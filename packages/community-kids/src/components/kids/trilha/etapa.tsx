@@ -60,6 +60,7 @@ export function EtapaQueAbre({
   item,
   href,
   agora = false,
+  sugestao = false,
   desafioDa = null,
   nivelPara = null,
   botao,
@@ -70,6 +71,8 @@ export function EtapaQueAbre({
   /** O destino que a trilha calculou, com a origem para a volta. */
   href: string | null
   agora?: boolean
+  /** O atalho lateral repete a etapa atual, que já está marcada no caminho. */
+  sugestao?: boolean
   /** O nome da faixa de onde o desafio vem. */
   desafioDa?: string | null
   /** A faixa da criança, para o nível de cada assunto (Visionário e Realizador). */
@@ -87,7 +90,7 @@ export function EtapaQueAbre({
   }
   const comum = {
     'aria-haspopup': 'dialog' as const,
-    'aria-current': agora ? ('step' as const) : undefined,
+    'aria-current': agora && !sugestao ? ('step' as const) : undefined,
     // A palavra do botão abre o nome que o leitor de tela diz.
     'aria-label': `${botao && typeof children === 'string' ? children : href ? itemStatus(item).action : 'Ainda fechada'}: ${item.title}`,
     className,

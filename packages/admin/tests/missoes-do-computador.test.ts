@@ -9,9 +9,13 @@ describe('as missões que o Admin oferece', () => {
   test.each(TODAS)('%s: três matérias, três níveis, três paradas e três rodadas', (_, missoes) => {
     const daBiblioteca = missoes.filter((m) => m.nivel !== 'aula')
     expect(daBiblioteca).toHaveLength(81)
-    const grupos = Map.groupBy(daBiblioteca, (m) => `${m.materia} ${m.nivel} ${m.parada}`)
+    const grupos = new Map<string, number>()
+    for (const { materia, nivel, parada } of daBiblioteca) {
+      const chave = `${materia} ${nivel} ${parada}`
+      grupos.set(chave, (grupos.get(chave) ?? 0) + 1)
+    }
     expect(grupos.size).toBe(27)
-    expect([...grupos.values()].every((g) => g.length === 3)).toBe(true)
+    expect([...grupos.values()].every((rodadas) => rodadas === 3)).toBe(true)
     expect(new Set(missoes.map((m) => m.id)).size).toBe(missoes.length)
     expect(new Set(missoes.map((m) => m.nome)).size).toBe(missoes.length)
   })

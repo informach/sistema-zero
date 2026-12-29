@@ -177,7 +177,9 @@ const CommitSchema = z.object({
 
 function pageQuery(
   request: Request,
-  schema: typeof ActivityCatalogueQuerySchema = ActivityCatalogueQuerySchema,
+  schema:
+    | typeof ActivityCatalogueQuerySchema
+    | typeof ActivityLibraryItemsQuerySchema = ActivityCatalogueQuerySchema,
 ): Record<string, string> | Response {
   const params = new URL(request.url).searchParams
   let repeated = false
@@ -186,10 +188,13 @@ function pageQuery(
   })
   const parsed = schema.safeParse(Object.fromEntries(params))
   if (repeated || !parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
-  const data = parsed.data
-  if ('withProgress' in data && data.withProgress === 'true') {
-    if (data.after) return failure('INVALID_PAGE', 'Página inválida.', 400)
-    return { limit: String(data.limit), withProgress: 'true' }
+  const data: z.infer<typeof ActivityLibraryItemsQuerySchema> = parsed.data
+  if (data.withProgress === 'true') {
+    return {
+      limit: String(data.limit),
+      withProgress: 'true',
+      ...(data.withAssessmentHint ? { withAssessmentHint: 'true' } : {}),
+    }
   }
   return { limit: String(data.limit), ...(data.after === undefined ? {} : { after: data.after }) }
 }
@@ -348,8 +353,9 @@ const storedProject = {
   },
 }
 
-const mapSchema = (libraryId: string) =>
+const mapSchema = (libraryId: string, withAssessmentHint = false) =>
   z.strictObject({
+    hasAssessments: (withAssessmentHint ? z.boolean() : z.never()).optional(),
     page: ActivityCataloguePageSchema,
     progress: z
       .array(ActivityAttemptCardSchema)
@@ -383,11 +389,7 @@ export async function initialLibraryMap(
   if (withAssessmentHint && catalog.status === 400 && !catalog.retryAfter)
     return { retryCatalog: true as const }
   if (catalog.status !== 200) return null
-  const parsed = mapSchema(libraryId)
-    .extend({
-      hasAssessments: (withAssessmentHint ? z.boolean() : z.never()).optional(),
-    })
-    .safeParse(catalog.body)
+  const parsed = mapSchema(libraryId, withAssessmentHint).safeParse(catalog.body)
   return parsed.success ? parsed.data : null
 }
 
@@ -584,7 +586,9 @@ export function createActivityPlayerRoutes(deps: {
               query,
             )
             if (result.status >= 400) return upstreamError(result)
-            const schema = query.withProgress ? mapSchema(libraryId) : ActivityCataloguePageSchema
+            const schema = query.withProgress
+              ? mapSchema(libraryId, query.withAssessmentHint === 'true')
+              : ActivityCataloguePageSchema
             const parsed = schema.safeParse(result.body)
             return parsed.success ? reply(parsed.data) : UNAVAILABLE()
           },

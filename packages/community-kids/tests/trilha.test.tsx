@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTrackItemView, LearnerTrackView } from '@sistemazero/core/band-tracks'
-import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import type { ReactNode } from 'react'
@@ -150,8 +149,7 @@ describe('a tela', () => {
     test(`${faixa}: as etapas todas, uma só de agora, o nome da trilha é o título`, () => {
       const view = na(faixa, tela(faixa))
       expect(view.getByRole('heading', { level: 1, name: 'Criação de Jogos' })).toBeTruthy()
-      const aberta = kidsLearningGuidance(faixa).view === 'path' ? 'Caminho' : 'Lista'
-      expect(view.getByRole('tab', { name: aberta }).getAttribute('aria-selected')).toBe('true')
+      expect(view.getByRole('tab', { name: 'Caminho' }).getAttribute('aria-selected')).toBe('true')
       const etapas = view.container.querySelectorAll('a[aria-haspopup="dialog"]')
       expect(new Set(Array.from(etapas, (a) => a.getAttribute('href'))).size).toBe(3)
       expect(etapas[0]?.getAttribute('href')).toContain(encodeURIComponent(`trilha-${TRACK}`))
@@ -159,6 +157,12 @@ describe('a tela', () => {
       expect(view.container.querySelectorAll('.kz-botao--seguir').length <= 1).toBe(true)
       expect(view.getByText('Primeiros passos')).toBeTruthy()
       expect(view.queryByText(/trancad|bloquead/i) === null).toBe(true)
+    })
+
+  for (const faixa of AGE_BANDS)
+    test(`${faixa}: respeita a preferência por Lista ao voltar à trilha`, () => {
+      const view = na(faixa, tela(faixa, trilha(), { vista: 'list' }))
+      expect(view.getByRole('tab', { name: 'Lista' }).getAttribute('aria-selected')).toBe('true')
     })
 
   test('o caminho: o balão só na etapa de agora, o visto na feita e o resumo da unidade', () => {

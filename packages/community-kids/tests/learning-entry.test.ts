@@ -312,15 +312,62 @@ test('o atalho de simulado usa a leitura atual sem consultar candidatos nem inic
   const ctrl = new AbortController()
   for (const hasAssessments of [true, false]) {
     const doc = Promise.resolve({ page, progress: [], hasAssessments })
-    expect(await verificarAvaliacoes(libraryId, ctrl.signal, doc)).toBe(hasAssessments)
+    expect(
+      await verificarAvaliacoes(
+        libraryId,
+        ctrl.signal,
+        lerMapa(libraryId, ctrl.signal, doc).simulados(),
+      ),
+    ).toBe(hasAssessments)
   }
-  expect(await verificarAvaliacoes(libraryId, ctrl.signal, Promise.resolve(null))).toBe(false)
+  expect(
+    await verificarAvaliacoes(
+      libraryId,
+      ctrl.signal,
+      lerMapa(libraryId, ctrl.signal, Promise.resolve(null)).simulados(),
+    ),
+  ).toBe(false)
   expect(calls).toHaveLength(0)
   expect(
-    await verificarAvaliacoes(libraryId, ctrl.signal, Promise.resolve({ page, progress: [] })),
+    await verificarAvaliacoes(
+      libraryId,
+      ctrl.signal,
+      lerMapa(libraryId, ctrl.signal, Promise.resolve({ page, progress: [] })).simulados(),
+    ),
   ).toBe(false)
   expect(calls.map((c) => c.url)).toEqual([`/api/bibliotecas/avaliacoes?libraryId=${libraryId}`])
   ctrl.abort()
   await expect(verificarAvaliacoes(libraryId, ctrl.signal)).rejects.toThrow()
   expect(calls).toHaveLength(1)
+})
+
+test('só a rota antiga sem o indicador repete a leitura simples, sem insistir na recusa', async () => {
+  for (const status of [400, 403, 503]) {
+    const urls: string[] = []
+    globalThis.fetch = Object.assign(
+      async (url: RequestInfo | URL) => {
+        urls.push(String(url))
+        return urls.length === 1
+          ? new Response(null, { status })
+          : Response.json({ page: { items: [], hasMore: false, nextCursor: null }, progress: [] })
+      },
+      { preconnect: oldFetch.preconnect },
+    )
+    const mapa = lerMapa(libraryId, new AbortController().signal, undefined, true)
+    const [acervo, historico, provas] = await Promise.all([
+      mapa.data,
+      mapa.history,
+      mapa.simulados(),
+    ])
+    expect(urls[0]).toContain('withProgress=true&withAssessmentHint=true')
+    if (status === 400) {
+      expect(urls).toHaveLength(2)
+      expect(urls[1]).toBe(urls[0]?.replace('&withAssessmentHint=true', ''))
+      expect(provas).toBeUndefined()
+      expect(acervo.ok && historico.ok).toBe(true)
+    } else {
+      expect(urls).toHaveLength(1)
+      expect([acervo.status, historico.status, provas]).toEqual([status, status, false])
+    }
+  }
 })

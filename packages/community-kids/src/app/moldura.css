@@ -1023,6 +1023,33 @@
   }
 }
 
+/* Sem ditado a área de escrita ocupa também o espaço do microfone.
+   Na Faísca a orientação acompanha a escolha sem deslocar as ações. */
+.kz-ajuda__orientacao {
+  display: none;
+}
+@media (width >= 57rem) and (height >= 42rem) {
+  .kz-ajuda--aula:not(:has([data-sz-voice-input])) textarea {
+    --kz-altura-voz: calc(var(--fx-toque) + var(--fx-texto) * 0.6);
+    min-height: calc(4.6em + var(--kz-altura-voz));
+  }
+  .kz-ajuda--aula:not(:has([data-sz-voice-input])) textarea[rows="1"] {
+    min-height: calc(var(--fx-toque) + var(--kz-altura-voz));
+  }
+  .kz-ajuda__orientacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 5.25rem;
+    margin: 0;
+    font-weight: 800;
+    background: var(--sz-ground-alt);
+    color: var(--sz-ink);
+    border-radius: var(--fx-raio);
+  }
+}
+
 /* A região de avisos da voz continua montada e só ocupa espaço quando tem texto. */
 .kz-ajuda--aula [data-sz-voice-input]:has(> [role="status"]:empty) {
   gap: 0;
@@ -2062,5 +2089,41 @@
   /* Reserva a altura de Clube e Avisos enquanto as ações estão carregando. */
   [data-band="explorador"] .kz-cabecalho:has(+ [aria-labelledby="mural-mostrar"]) > .kz-linha {
     min-height: var(--fx-toque);
+  }
+}
+
+.kz-carta.kz-pedido-mural {
+  gap: calc(var(--fx-vao) * 0.55);
+  padding: calc(var(--fx-vao) * 0.45);
+}
+
+@media (width >= 64rem) {
+  /* O cartão de boas-vindas e a grade de assuntos do Explorador. */
+  [data-band="explorador"] .kz-carta[aria-labelledby="clube-respeito"] {
+    padding: calc(var(--fx-vao) * 0.7);
+    & > div:has(> .kz-apoio) {
+      gap: 0;
+    }
+    & .kz-apoio {
+      margin-block-start: 0.2em;
+    }
+  }
+  [data-band="explorador"] [aria-labelledby="clube-assuntos"] > .kz-escolhas {
+    gap: calc(var(--fx-vao) * 0.8);
+    & > .kz-escolha {
+      padding: calc(var(--fx-vao) * 0.55);
+      gap: calc(var(--fx-vao) * 0.6);
+    }
+    & .kz-ladrilho {
+      --kz-lado: calc(var(--fx-ladrilho) * 1.4);
+    }
+    & > .kz-escolha > span:last-child {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5em;
+    }
   }
 }
