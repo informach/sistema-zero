@@ -19,14 +19,21 @@ interface Violacao {
   nodes: { target: unknown }[]
 }
 
-async function violacoesSerias(page: Page): Promise<{ id: string; alvos: unknown[] }[]> {
+/**
+ * As violações sérias e críticas. `escopo`: só um pedaço da página (a janela aberta; a página por
+ * trás já foi conferida no teste da aba, e o véu escuro da janela muda o contraste dela).
+ */
+async function violacoesSerias(
+  page: Page,
+  escopo?: string,
+): Promise<{ id: string; alvos: unknown[] }[]> {
   await page.addScriptTag({ path: AXE })
-  const violations = await page.evaluate(async () => {
+  const violations = await page.evaluate(async (seletor) => {
     const axe = (
       window as unknown as {
         axe: {
           run(
-            context: Document,
+            context: Document | Element,
             options: unknown,
           ): Promise<{
             violations: { id: string; impact: string | null; nodes: { target: unknown }[] }[]
@@ -34,14 +41,16 @@ async function violacoesSerias(page: Page): Promise<{ id: string; alvos: unknown
         }
       }
     ).axe
-    const result = await axe.run(document, {
+    const alvo = seletor ? document.querySelector(seletor) : null
+    if (seletor && !alvo) throw new Error(`Sem ${seletor} para o Axe.`)
+    const result = await axe.run(alvo ?? document, {
       runOnly: {
         type: 'tag',
         values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'],
       },
     })
     return result.violations
-  })
+  }, escopo ?? null)
   return (violations as Violacao[])
     .filter((violation) => violation.impact === 'serious' || violation.impact === 'critical')
     .map((violation) => ({ id: violation.id, alvos: violation.nodes.map((node) => node.target) }))
@@ -89,7 +98,7 @@ test('Axe sem violação séria nas janelas: o direito de quem abriu e o motivo'
   await expect(
     page.getByRole('dialog').getByRole('heading', { name: 'O que a sala gravou' }),
   ).toBeVisible()
-  expect(await violacoesSerias(page)).toEqual([])
+  expect(await violacoesSerias(page, '[role="dialog"]')).toEqual([])
   // A janela tem o X e o botão do rodapé com o mesmo nome; qualquer um fecha.
   await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).first().click()
   await page
@@ -97,5 +106,5 @@ test('Axe sem violação séria nas janelas: o direito de quem abriu e o motivo'
     .first()
     .click()
   await expect(page.getByRole('dialog').getByLabel('Motivo (vai para a Auditoria)')).toBeVisible()
-  expect(await violacoesSerias(page)).toEqual([])
+  expect(await violacoesSerias(page, '[role="dialog"]')).toEqual([])
 })
