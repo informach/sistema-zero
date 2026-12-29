@@ -12,6 +12,7 @@ import type { FerramentaDoCriar } from '@/lib/ferramentas-do-criar'
 import {
   barraNavItems,
   isNavActive,
+  menuPath,
   NAV_ITEMS,
   type NavWalls,
   navMatch,
@@ -80,6 +81,7 @@ export function BarraDoCelular({
   // biome-ignore lint/correctness/useExhaustiveDependencies: a página nova fecha a gaveta
   useEffect(fechar, [pathname])
 
+  const atual = menuPath(pathname, faixa)
   const itens = barraNavItems(platformNavItems(faixa, walls))
   const jogo = NAV_ITEMS.find((item) => item.href === '/arquipelago')
   if (arquipelagoLiberado && jogo) itens.splice(2, 0, jogo)
@@ -96,7 +98,7 @@ export function BarraDoCelular({
           const parte = {
             icone: item.icon,
             cor: item.cor,
-            atual: isNavActive(pathname, item.href, navMatch(item)),
+            atual: isNavActive(atual, item.href, navMatch(item)),
           }
           const nome = item.mobileLabel ?? item.label
           return visibleChildren(item, tools, walls).length ? (
@@ -142,7 +144,7 @@ export function BarraDoCelular({
                   icone={icon}
                   cor={cor ?? aberta.cor}
                   figura={tool ? <ToolArt tool={tool} /> : undefined}
-                  atual={isNavActive(pathname, href)}
+                  atual={isNavActive(atual, href)}
                 >
                   {label}
                 </ItemDoMenu>

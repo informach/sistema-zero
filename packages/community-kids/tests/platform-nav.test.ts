@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands'
-import { platformNavItems } from '../src/components/kids/nav'
+import {
+  barraNavItems,
+  isNavActive,
+  menuPath,
+  navMatch,
+  openGroupFor,
+  platformNavItems,
+} from '../src/components/kids/nav'
 
 describe('menu da plataforma por idade pessoal', () => {
   test('Faísca tem cinco entradas diretas, com o Mural', () => {
@@ -49,4 +56,28 @@ test('o Mural direto conserva a restrição comercial', () => {
         (item) => item.href === '/mural-dos-criadores',
       ),
     ).toBe(false)
+})
+
+test('a barra e a lateral destacam uma única seção nas páginas internas', () => {
+  for (const band of AGE_BANDS) {
+    const itens = platformNavItems(band)
+    const direto = band === 'faisca' || band === 'explorador'
+    for (const menu of [itens, barraNavItems(itens)]) {
+      const ativos = (path: string) =>
+        menu
+          .filter((item) => isNavActive(menuPath(path, band), item.href, navMatch(item)))
+          .map((item) => item.href)
+      for (const tool of ['estudio', 'pinta', 'pensa', 'molda', 'sonora', 'meu-computador'])
+        expect(ativos(`/${tool}`)).toEqual(['/criar'])
+      for (const route of ['/ranking', '/certificados', '/perfil/diario', '/meu-avatar', '/quarto'])
+        expect(ativos(route)).toEqual(['/perfil'])
+      expect(ativos('/clube-dos-criadores')).toEqual([
+        direto ? '/mural-dos-criadores' : '/comunidade',
+      ])
+      expect(ativos('/recados')).toEqual([])
+      expect(ativos('/rankingx')).toEqual([])
+    }
+    expect(openGroupFor(menuPath('/certificados', band))).toBe('/perfil')
+    if (!direto) expect(menuPath('/pinta', band)).toBe('/pinta')
+  }
 })
