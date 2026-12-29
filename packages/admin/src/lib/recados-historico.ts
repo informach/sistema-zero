@@ -43,6 +43,9 @@ export type Report = {
 // Esta tela atende uma captura completa e não vazia. A autoridade e o novo
 // confronto integral, sob trava, pertencem ao Members no momento de ativar.
 export function reconciled(plan: Plan, source: Source, report: Report) {
+  // Uma passagem por lista. Remover a correspondência impede que uma conversa
+  // repetida satisfaça duas linhas, mesmo quando os totais são iguais.
+  const porConversa = new Map(report.items.map((row) => [row.conversationId, row]))
   return (
     source.mode === 'frozen' &&
     report.source.mode === 'frozen' &&
@@ -57,17 +60,18 @@ export function reconciled(plan: Plan, source: Source, report: Report) {
     !report.range.hasMore &&
     !report.range.uncapturedTruncated &&
     report.range.uncapturedIds.length === 0 &&
-    new Set(plan.candidates.map((item) => item.id)).size === plan.candidates.length &&
-    plan.candidates.every((candidate) =>
-      report.items.some(
-        (row) =>
-          row.conversationId === candidate.id &&
-          !row.erasure &&
-          row.issues.length === 0 &&
-          row.messageCount === candidate.messageCount &&
-          row.staffReadCount === candidate.staffReadCount,
-      ),
-    )
+    porConversa.size === report.items.length &&
+    plan.candidates.every((candidate) => {
+      const row = porConversa.get(candidate.id)
+      if (!row) return false
+      porConversa.delete(candidate.id)
+      return (
+        !row.erasure &&
+        row.issues.length === 0 &&
+        row.messageCount === candidate.messageCount &&
+        row.staffReadCount === candidate.staffReadCount
+      )
+    })
   )
 }
 
