@@ -670,6 +670,23 @@
     background: var(--kz-noite);
     color: var(--kz-branco);
   }
+  /* A capa do curso e a de Aprender usam a mesma escala em todas as larguras. */
+  .kz-destaque:is([data-lugar="curso"], [data-lugar="aprender"]) {
+    & .kz-progresso {
+      max-width: 26.25rem;
+    }
+    :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+      &
+      .kz-destaque__titulo {
+      font-size: calc(var(--fx-secao) * 1.2);
+    }
+    :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+      &
+      .kz-destaque__titulo {
+      font-size: calc(var(--fx-secao) * 1.15);
+    }
+  }
+
   /* ── As aulas do curso ── */
   @media (width >= 64rem) {
     [data-band="faisca"] .kz-curso--medio .kz-titulo {
@@ -684,11 +701,6 @@
     }
     [data-band="faisca"] .kz-destaque[data-lugar="curso"] .kz-destaque__titulo {
       line-height: 1.08;
-    }
-    :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-      .kz-destaque[data-lugar="curso"]
-      .kz-destaque__titulo {
-      font-size: calc(var(--fx-secao) * 1.15);
     }
     /* Na capa sem a saudação, fica o respiro antes do enunciado. */
     .kz-destaque[data-lugar="curso"] .kz-destaque__texto > .kz-destaque__titulo:first-child {

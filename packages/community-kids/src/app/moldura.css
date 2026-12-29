@@ -1975,3 +1975,36 @@
     }
   }
 }
+
+@media (width >= 64rem) {
+  /* O lugar da leitura não muda quando o aluno desativa a voz. */
+  [data-band="construtor"]
+    :is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio)
+    .kz-recado__texto
+    > .kz-linha {
+    min-height: var(--fx-ouvir);
+  }
+  /* O cartão de certificados mede a coluna pelo conteúdo do título. */
+  [data-band="construtor"][data-sz-ouvir="false"]
+    .kz-certificados-vazio
+    .kz-recado__texto
+    > .kz-linha:has(> .kz-ouvir)::after {
+    width: var(--fx-ouvir);
+    content: "";
+  }
+
+  /* A chamada do Mural tem o mesmo respiro entre os itens e nas quatro bordas. */
+  .kz-carta[aria-labelledby="mural-mostrar"] {
+    padding: calc(var(--fx-vao) * 0.7);
+  }
+  .kz-carta[aria-labelledby="mural-mostrar"] > div:has(> .kz-apoio) {
+    gap: 0;
+  }
+  .kz-carta[aria-labelledby="mural-mostrar"] .kz-apoio {
+    margin-block-start: 0.2em;
+  }
+  /* Reserva a altura de Clube e Avisos enquanto as ações estão carregando. */
+  [data-band="explorador"] .kz-cabecalho:has(+ [aria-labelledby="mural-mostrar"]) > .kz-linha {
+    min-height: var(--fx-toque);
+  }
+}

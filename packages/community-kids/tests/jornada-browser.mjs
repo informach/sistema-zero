@@ -253,6 +253,31 @@ await runKidsComponentBrowser(
               if (largura >= 1280 && altura >= 900)
                 assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
             }
+            if (nome === 'Aprender' || nome === 'Curso') {
+              const capa = page.locator(
+                '.kz-destaque:is([data-lugar="aprender"], [data-lugar="curso"])',
+              )
+              const titulo = capa.locator('.kz-destaque__titulo')
+              if (faixa !== 'faisca' && (await titulo.count())) {
+                const escala = await titulo.evaluate((el) => {
+                  const estilo = getComputedStyle(el)
+                  const secao = parseFloat(estilo.getPropertyValue('--fx-secao'))
+                  return parseFloat(estilo.fontSize) / (secao * 16)
+                })
+                assert.ok(
+                  Math.abs(escala - (JOVENS.includes(faixa) ? 1.15 : 1.2)) < 0.001,
+                  'escala do título da capa',
+                )
+              }
+              for (const barra of await capa.locator('.kz-progresso').all()) {
+                assert.equal(await barra.evaluate((el) => getComputedStyle(el).maxWidth), '420px')
+              }
+              for (const barra of await page
+                .locator('[aria-labelledby^="aprender-desafio-"] .kz-progresso')
+                .all()) {
+                assert.equal(await barra.evaluate((el) => getComputedStyle(el).maxWidth), '380px')
+              }
+            }
             if (nome === 'ParaFazerFalha') {
               const erro = page.locator('.kz-para-fazer-vazio[role="alert"]')
               await erro.waitFor()
