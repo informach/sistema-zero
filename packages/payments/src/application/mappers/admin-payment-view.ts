@@ -1,3 +1,4 @@
+import type { Chargeback, ChargebackReview } from '../../domain/payment/chargeback'
 import type {
   CourseCreditClaim,
   CourseCreditRefundAcknowledgment,
@@ -32,6 +33,10 @@ export interface AdminPaymentView extends PaymentView {
   refundedAt: string | null
   providerRefundId: string | null
   refundOperation: RefundOperation | null
+  /** MP-13: contestação no cartão que liquidou o pagamento (REFUNDED sem operação nossa). */
+  chargeback: Chargeback | null
+  /** MP-13: contestação que ficou para a conferência da equipe (o status não mudou). */
+  chargebackReview: ChargebackReview | null
   /** Soma das devoluções PARCIAIS liquidadas (prova do provedor), em centavos; "0" sem nenhuma. */
   partialRefundedAmountInCents: string
   planChangeCredit: {
@@ -82,6 +87,8 @@ export function toAdminPaymentView(payment: PaymentAggregate): AdminPaymentView 
     refundedAt: typeof meta.refundedAt === 'string' ? meta.refundedAt : null,
     providerRefundId: typeof meta.providerRefundId === 'string' ? meta.providerRefundId : null,
     refundOperation: payment.refundOperation,
+    chargeback: payment.chargeback,
+    chargebackReview: payment.chargebackReview,
     partialRefundedAmountInCents: partialRefundSettledCents(payment.partialRefunds).toString(),
     planChangeCredit: payment.planChangeCredit
       ? {

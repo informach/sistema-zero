@@ -16,6 +16,14 @@ import {
   type PaymentMethodType,
 } from '../value-objects/payment-method'
 import {
+  type Chargeback,
+  type ChargebackObservation,
+  type ChargebackReview,
+  type ChargebackReviewReason,
+  readChargeback,
+  readChargebackReview,
+} from './chargeback'
+import {
   type CourseCreditClaim,
   CourseCreditConflictError,
   CourseCreditInUseError,
@@ -295,7 +303,24 @@ export class PaymentAggregate extends AggregateRoot<string> {
       )
         throw new ValidationError('Fonte financeira do crédito do curso foi alterada')
     const refund = readRefundOperation(snapshot.metadata.refundOperation)
-    if (refund && (refund.state === 'SUCCEEDED') !== (snapshot.status === 'REFUNDED'))
+    const chargeback = readChargeback(snapshot.metadata.chargeback)
+    readChargebackReview(snapshot.metadata.chargebackReview)
+    // A contestação (MP-13) liquida o pagamento sem operação nossa: só com a operação recusada
+    // (ou nenhuma), no próprio cartão e valor; o REFUNDED sem contestação segue a operação.
+    if (
+      chargeback &&
+      (snapshot.status !== 'REFUNDED' ||
+        snapshot.methodType !== 'CREDIT_CARD' ||
+        chargeback.providerPaymentId !== snapshot.providerPaymentId ||
+        chargeback.amountInCents !== snapshot.amountInCents.toString() ||
+        (refund !== null && refund.state !== 'REJECTED'))
+    )
+      throw new ValidationError('Contestação e estado do pagamento são incoerentes')
+    if (
+      !chargeback &&
+      refund &&
+      (refund.state === 'SUCCEEDED') !== (snapshot.status === 'REFUNDED')
+    )
       throw new ValidationError('Liquidação e estado da operação de estorno são incoerentes')
     for (const operation of [
       ...readRefundHistory(snapshot.metadata.refundOperationHistory),
@@ -551,11 +576,17 @@ export class PaymentAggregate extends AggregateRoot<string> {
         ...(info.providerRefundId ? { providerRefundId: info.providerRefundId } : {}),
       }
     }
+    this.recordRefunded('refund', info?.refundedAt ?? new Date())
+  }
+
+  /** O mesmo aviso para o estorno e a contestação: o consumidor revoga pelo mesmo caminho. */
+  private recordRefunded(cause: 'refund' | 'chargeback', refundedAt: Date): void {
     this.addEvent(
       new PaymentRefundedEvent(this.id, {
         consumerId: this.state.consumerId,
         subscriptionId: this.state.subscriptionId,
-        refundedAt: (info?.refundedAt ?? new Date()).toISOString(),
+        refundedAt: refundedAt.toISOString(),
+        cause,
         ...(this.state.cycleAccess ? { cycleAccess: structuredClone(this.state.cycleAccess) } : {}),
       }),
     )
@@ -563,6 +594,71 @@ export class PaymentAggregate extends AggregateRoot<string> {
 
   get refundOperation(): RefundOperation | null {
     return readRefundOperation(this.state.metadata.refundOperation)
+  }
+
+  get chargeback(): Chargeback | null {
+    return readChargeback(this.state.metadata.chargeback)
+  }
+
+  get chargebackReview(): ChargebackReview | null {
+    return readChargebackReview(this.state.metadata.chargebackReview)
+  }
+
+  /**
+   * Contestação no cartão (chargeback, MP-13) comprovada pela observação estrita da cobrança na
+   * Efí: mesmo `charge_id`, mesmo valor e status `CONTESTED`. O dinheiro saiu, então o pagamento
+   * vai a REFUNDED e emite o MESMO `payment.refunded` do estorno (com `cause: 'chargeback'`): o
+   * funil revoga só o que este pagamento concedeu, pelo caminho do estorno, e o fiscal trata a nota
+   * como no estorno. Idempotente: a contestação já registrada (ou o pagamento já estornado) não
+   * muda nada. Fica para a conferência, sem mudar o status, quando há um estorno nosso ainda sem
+   * desfecho ou um crédito financiado por este pagamento que não foi devolvido.
+   */
+  recordChargeback(
+    observation: ChargebackObservation,
+    now: Date,
+  ): 'settled' | 'review' | 'unchanged' {
+    if (!Number.isFinite(now.getTime()))
+      throw new ValidationError('Instante da contestação inválido')
+    if (
+      this.state.method.type !== 'CREDIT_CARD' ||
+      !this.state.providerPaymentId ||
+      observation.providerRefundId !== this.state.providerPaymentId ||
+      observation.amountInCents !== this.state.amount.amountInCents ||
+      observation.status !== 'CONTESTED'
+    )
+      throw new ValidationError('A contestação não corresponde a este pagamento')
+    if (this.state.status === PaymentStatus.REFUNDED) return 'unchanged'
+    if (this.state.status !== PaymentStatus.PAID)
+      throw new ValidationError('Só um pagamento pago é contestado')
+    const chargeback: Chargeback = {
+      providerPaymentId: this.state.providerPaymentId,
+      amountInCents: this.state.amount.amountInCents.toString(),
+      providerStatus: 'CONTESTED',
+      observedAt: now.toISOString(),
+    }
+    const operation = this.refundOperation
+    const reason: ChargebackReviewReason | null =
+      operation && operation.state !== 'REJECTED'
+        ? 'REFUND_IN_FLIGHT'
+        : (this.planChangeCredit && this.planChangeCredit.state !== 'RELEASED') ||
+            this.courseCreditClaims.some((claim) => claim.state !== 'RELEASED')
+          ? 'CREDIT_LINKED'
+          : null
+    if (reason) {
+      if (this.chargebackReview?.reason === reason) return 'unchanged'
+      this.state.metadata = { ...this.state.metadata, chargebackReview: { ...chargeback, reason } }
+      this.state.updatedAt = new Date(now)
+      return 'review'
+    }
+    this.transitionTo(PaymentStatus.REFUNDED)
+    this.state.metadata = {
+      ...this.state.metadata,
+      chargeback,
+      refundedAt: chargeback.observedAt,
+    }
+    this.state.updatedAt = new Date(now)
+    this.recordRefunded('chargeback', now)
+    return 'settled'
   }
 
   /**

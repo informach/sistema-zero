@@ -6,6 +6,7 @@ import type {
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import type { WebhookInbox } from '../../domain/ports/webhook-inbox.port'
 import type { Logger } from '../../infrastructure/logging/logger'
+import { RecordChargebackService } from '../chargeback/record-chargeback.service'
 import type { HandleSubscriptionNotificationService } from '../handle-subscription-notification/handle-subscription-notification.service'
 
 export interface HandleBoletoNotificationInput {
@@ -35,13 +36,17 @@ const MAX_CHARGES_PER_NOTIFICATION = 100
  * eventuais ciclos caem no caminho avulso (no-op até existir o pagamento).
  */
 export class HandleBoletoNotificationService {
+  private readonly chargebacks: RecordChargebackService
+
   constructor(
     private readonly payments: PaymentRepository,
     private readonly gateway: PaymentGateway,
     private readonly inbox: WebhookInbox,
     private readonly logger: Logger,
     private readonly subscriptions?: HandleSubscriptionNotificationService,
-  ) {}
+  ) {
+    this.chargebacks = new RecordChargebackService(payments, gateway, logger)
+  }
 
   async execute(input: HandleBoletoNotificationInput): Promise<void> {
     const notification = await this.gateway.getNotification(input.token)
@@ -145,6 +150,19 @@ export class HandleBoletoNotificationService {
       payment.markExpired()
     } else if (charge.status === 'FAILED' && payment.status === 'PENDING') {
       payment.markFailed(charge.failureReason ?? 'Cobrança cancelada/não paga no provedor')
+    } else if (charge.status === 'CONTESTED' && payment.status === 'PENDING') {
+      // Nunca vimos o pagamento pago: nada foi concedido, a cobrança só não vale.
+      payment.markFailed('Cobrança contestada no provedor')
+    } else if (charge.status === 'CONTESTED' && payment.status === 'PAID') {
+      // MP-13: contestação de um pagamento pago. O serviço relê a prova estrita e grava.
+      const outcome = await this.chargebacks.execute(payment.id)
+      await this.inbox.markProcessed(this.gateway.provider, eventId)
+      this.logger.info('cobrancas.notification.chargeback', {
+        paymentId: payment.id,
+        chargeId,
+        outcome,
+      })
+      return
     } else {
       // Status não-terminal (ou pagamento já fora de PENDING): nada a fazer.
       this.logger.info('cobrancas.notification.no_op', {

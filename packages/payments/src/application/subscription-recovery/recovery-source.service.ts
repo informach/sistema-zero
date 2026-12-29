@@ -60,7 +60,9 @@ export class RecoverySourceService {
       !providerSubscription.charges.some((entry) => entry.chargeId === item.providerPaymentId) ||
       charge.providerPaymentId !== item.providerPaymentId ||
       charge.amountInCents !== item.amountInCents ||
-      charge.status === 'REFUNDED'
+      charge.status === 'REFUNDED' ||
+      // MP-13: a cobrança contestada não se regulariza cobrando de novo.
+      charge.status === 'CONTESTED'
     )
       throw new ValidationError('A consulta ao provedor é divergente ou está vencida')
     if (
