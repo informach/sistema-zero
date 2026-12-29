@@ -34,7 +34,7 @@ export type Programa = ProgramaDoComputador<AppDoComputador>
 type Rosto = [nome: string, icone: Programa['icone'], cor: Programa['cor']]
 
 const ROSTOS: Record<AppDoComputador, Rosto> = {
-  [OFICINA]: [OFICINA, Lightbulb, 'amarelo'],
+  [OFICINA]: [OFICINA, Lightbulb, 'laranja'],
   Arquivos: ['Arquivos', Folder, 'azul'],
   Navegador: ['Navegador', Globe, 'teal'],
   Geometria: ['Geometria', DraftingCompass, 'azul'],

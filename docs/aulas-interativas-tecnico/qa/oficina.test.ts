@@ -41,7 +41,9 @@ for (const f of FAIXAS)
       expect(c.workshop?.round).toBe(i + 1)
       expect(simLogica.configIssue?.(c)).toBeNull()
       expect(simLogica.solutionIssue?.(c, s)).toBeNull()
-      for (const valor of ['sim', '', '99,0', '1,2,3,4', 'maçã', '999,8,1'])
+      // Uma fruta só é cesta pela metade na feira; nas outras faixas não quer dizer nada.
+      const fruta = f === 'faisca' || f === 'explorador' ? 'pera' : 'maçã'
+      for (const valor of ['sim', '99,0', '1,2,3,4', fruta, '999,8,1'])
         expect(reproduzir(c, [['oficina', valor]])).toBeNull()
       const avaliar = (steps: typeof s.example) =>
         simLogica.evaluate(c, s, { mechanic: 'simulador', id: c.id, steps }, {} as never).result

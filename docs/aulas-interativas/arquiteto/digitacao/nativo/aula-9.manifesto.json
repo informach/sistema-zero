@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Texto na tela. Fechar aspas e parênteses na ordem correta. Mostre o bloco Faça você. Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses. Demonstre “print(4)” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: Texto na tela. Fechar aspas e parênteses na ordem correta. Mostre o bloco Faça você. Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses. Demonstre “print(4)” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses. Comece com “print(4)”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+        "text": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses. Comece com “print(4)”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                 ],
@@ -44,7 +44,7 @@
                   "id": "dg-aq-a-9-1",
                   "band": "arquiteto",
                   "title": "Texto na tela",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -57,7 +57,7 @@
                     {
                       "title": "Feche os parênteses",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "done": [
                         {
@@ -79,7 +79,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "print(4)"]],
@@ -94,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                 ],
@@ -104,7 +104,7 @@
                   "id": "dg-aq-a-9-2",
                   "band": "arquiteto",
                   "title": "Texto na tela",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -117,7 +117,7 @@
                     {
                       "title": "Feche os parênteses",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "done": [
                         {
@@ -139,7 +139,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "print(\"Base\")"]],
@@ -154,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                 ],
@@ -164,7 +164,7 @@
                   "id": "dg-aq-a-9-3",
                   "band": "arquiteto",
                   "title": "Texto na tela",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -177,7 +177,7 @@
                     {
                       "title": "Feche os parênteses",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "done": [
                         {
@@ -199,7 +199,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "print(\"Área: 40\")"]],

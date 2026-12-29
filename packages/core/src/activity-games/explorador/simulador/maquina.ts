@@ -10,7 +10,7 @@ import { fraseDaDigitacao } from './digitacao'
 import { registrarTeste } from './experimentos'
 import { editarFluxo } from './fluxograma'
 import { ensaiarLab } from './laboratorios'
-import { resolveuOficina } from './oficina'
+import { diaDaOficina, lerEscolhas, resolveuNoDia } from './oficina'
 import { painelDe, painelDoTipo } from './painel'
 
 /** O arquivo dentro do computador. `origin` acompanha as cópias: é o arquivo de onde ela veio. */
@@ -208,14 +208,14 @@ function acoesDe(c: SimConfig, s: Machine) {
     },
     fluxo: (dado) => editarFluxo(c.flow, v, 'fluxo', dado),
     rodar: (dado) => editarFluxo(c.flow, v, 'rodar', dado),
+    // Cada escolha é uma ação, certa ou não: quem diz o que falta é o Conferir.
     oficina: (valor) => {
-      if (
-        !tem('Oficina de Ideias') ||
-        typeof c.workshop !== 'object' ||
-        !resolveuOficina(c.band, c.workshop.round - 1, valor, c.workshop.scenario)
-      )
-        return FORA
-      v.oficina = 'sim'
+      if (!tem('Oficina de Ideias') || typeof c.workshop !== 'object') return FORA
+      const dia = diaDaOficina(c.workshop)
+      if (!lerEscolhas(c.band, dia, valor)) return FORA
+      v.plano = valor
+      if (resolveuNoDia(c.band, dia, valor)) v.oficina = 'sim'
+      else delete v.oficina
       return ''
     },
     digitar: (frase) => {

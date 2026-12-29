@@ -138,3 +138,5 @@ await fechar()
 console.log(`${medida}: ${telas} atividades, ${falhas.size} palavras partidas`)
 for (const [oque, onde] of [...falhas].sort())
   console.log(`- ${oque} (${onde.length}x, ${onde[0]})`)
+
+if (falhas.size) process.exitCode = 1

@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Subtraia do preço os gastos do início e da entrega."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "of-rl-s15-1",
                       "band": "realizador",
                       "title": "Resultado líquido",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Subtraia do preço os gastos do início e da entrega.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -129,7 +129,7 @@
                         {
                           "title": "Resultado líquido",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Subtraia do preço os gastos do início e da entrega.",
                           "done": [
                             {
@@ -150,7 +150,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "2,0"]],
@@ -177,7 +177,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Subtraia do preço os gastos do início e da entrega."],
                     "config": {
                       "mechanic": "simulador",
@@ -185,7 +185,7 @@
                       "id": "of-rl-s15-2",
                       "band": "realizador",
                       "title": "Resultado líquido",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Subtraia do preço os gastos do início e da entrega.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -198,7 +198,7 @@
                         {
                           "title": "Resultado líquido",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Subtraia do preço os gastos do início e da entrega.",
                           "done": [
                             {
@@ -219,7 +219,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,1"]],
@@ -246,7 +246,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Subtraia do preço os gastos do início e da entrega."],
                     "config": {
                       "mechanic": "simulador",
@@ -254,7 +254,7 @@
                       "id": "of-rl-s15-3",
                       "band": "realizador",
                       "title": "Resultado líquido",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Subtraia do preço os gastos do início e da entrega.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -267,7 +267,7 @@
                         {
                           "title": "Resultado líquido",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Subtraia do preço os gastos do início e da entrega.",
                           "done": [
                             {
@@ -288,7 +288,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,2"]],
@@ -403,7 +403,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -446,7 +446,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Compare custos mais lucro mínimo com o teto informado pelo cliente."
                     ],
@@ -456,7 +456,7 @@
                       "id": "of-rl-s16-1",
                       "band": "realizador",
                       "title": "Dentro do orçamento",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -469,7 +469,7 @@
                         {
                           "title": "Dentro do orçamento",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                           "done": [
                             {
@@ -490,7 +490,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,0"]],
@@ -517,7 +517,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Compare custos mais lucro mínimo com o teto informado pelo cliente."
                     ],
@@ -527,7 +527,7 @@
                       "id": "of-rl-s16-2",
                       "band": "realizador",
                       "title": "Dentro do orçamento",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -540,7 +540,7 @@
                         {
                           "title": "Dentro do orçamento",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                           "done": [
                             {
@@ -561,7 +561,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
@@ -588,7 +588,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Compare custos mais lucro mínimo com o teto informado pelo cliente."
                     ],
@@ -598,7 +598,7 @@
                       "id": "of-rl-s16-3",
                       "band": "realizador",
                       "title": "Dentro do orçamento",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -611,7 +611,7 @@
                         {
                           "title": "Dentro do orçamento",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                           "done": [
                             {
@@ -632,7 +632,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "2,2"]],
@@ -747,7 +747,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -790,7 +790,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Verifique preço, limite de entrada, caixa inicial e lucro previsto."
                     ],
@@ -800,7 +800,7 @@
                       "id": "of-rl-s17-1",
                       "band": "realizador",
                       "title": "Condições finais",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -813,7 +813,7 @@
                         {
                           "title": "Condições finais",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                           "done": [
                             {
@@ -834,7 +834,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,0"]],
@@ -861,7 +861,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Verifique preço, limite de entrada, caixa inicial e lucro previsto."
                     ],
@@ -871,7 +871,7 @@
                       "id": "of-rl-s17-2",
                       "band": "realizador",
                       "title": "Condições finais",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -884,7 +884,7 @@
                         {
                           "title": "Condições finais",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                           "done": [
                             {
@@ -905,7 +905,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "2,1"]],
@@ -932,7 +932,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Verifique preço, limite de entrada, caixa inicial e lucro previsto."
                     ],
@@ -942,7 +942,7 @@
                       "id": "of-rl-s17-3",
                       "band": "realizador",
                       "title": "Condições finais",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -955,7 +955,7 @@
                         {
                           "title": "Condições finais",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                           "done": [
                             {
@@ -976,7 +976,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,2"]],

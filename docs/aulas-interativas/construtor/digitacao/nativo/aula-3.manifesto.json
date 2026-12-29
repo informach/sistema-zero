@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Canteiros separados. Usar o polegar para criar um espaço entre palavras. Mostre o bloco Faça você. Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço. Demonstre “a terra” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: Canteiros separados. Usar o polegar para criar um espaço entre palavras. Mostre o bloco Faça você. Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço. Demonstre “a terra” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço. Comece com “a terra”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+        "text": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço. Comece com “a terra”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço."
                 ],
@@ -44,7 +44,7 @@
                   "id": "dg-ct-a-3-1",
                   "band": "construtor",
                   "title": "Canteiros separados",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -57,7 +57,7 @@
                     {
                       "title": "Espaço entre palavras",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
                       "done": [
                         {
@@ -79,7 +79,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "a terra"]],
@@ -94,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço."
                 ],
@@ -104,7 +104,7 @@
                   "id": "dg-ct-a-3-2",
                   "band": "construtor",
                   "title": "Canteiros separados",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -117,7 +117,7 @@
                     {
                       "title": "Espaço entre palavras",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
                       "done": [
                         {
@@ -139,7 +139,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "um vaso azul"]],
@@ -154,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço."
                 ],
@@ -164,7 +164,7 @@
                   "id": "dg-ct-a-3-3",
                   "band": "construtor",
                   "title": "Canteiros separados",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -177,7 +177,7 @@
                     {
                       "title": "Espaço entre palavras",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.",
                       "done": [
                         {
@@ -199,7 +199,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "o dia de sol"]],

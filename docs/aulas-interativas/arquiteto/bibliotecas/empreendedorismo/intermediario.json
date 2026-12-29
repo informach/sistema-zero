@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Some o tempo de entrega do material aos dias de trabalho."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "of-aq-s12-1",
                       "band": "arquiteto",
                       "title": "Papel a caminho",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Some o tempo de entrega do material aos dias de trabalho.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -129,7 +129,7 @@
                         {
                           "title": "Papel a caminho",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Some o tempo de entrega do material aos dias de trabalho.",
                           "done": [
                             {
@@ -150,7 +150,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,2"]],
@@ -177,7 +177,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Some o tempo de entrega do material aos dias de trabalho."],
                     "config": {
                       "mechanic": "simulador",
@@ -185,7 +185,7 @@
                       "id": "of-aq-s12-2",
                       "band": "arquiteto",
                       "title": "Papel a caminho",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Some o tempo de entrega do material aos dias de trabalho.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -198,7 +198,7 @@
                         {
                           "title": "Papel a caminho",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Some o tempo de entrega do material aos dias de trabalho.",
                           "done": [
                             {
@@ -219,7 +219,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,1"]],
@@ -246,7 +246,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Some o tempo de entrega do material aos dias de trabalho."],
                     "config": {
                       "mechanic": "simulador",
@@ -254,7 +254,7 @@
                       "id": "of-aq-s12-3",
                       "band": "arquiteto",
                       "title": "Papel a caminho",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Some o tempo de entrega do material aos dias de trabalho.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -267,7 +267,7 @@
                         {
                           "title": "Papel a caminho",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Some o tempo de entrega do material aos dias de trabalho.",
                           "done": [
                             {
@@ -288,7 +288,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
@@ -406,7 +406,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -449,7 +449,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
                     ],
@@ -459,7 +459,7 @@
                       "id": "of-aq-s13-1",
                       "band": "arquiteto",
                       "title": "A conta da equipe",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -472,7 +472,7 @@
                         {
                           "title": "A conta da equipe",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
                           "done": [
                             {
@@ -493,7 +493,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,0"]],
@@ -520,7 +520,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
                     ],
@@ -530,7 +530,7 @@
                       "id": "of-aq-s13-2",
                       "band": "arquiteto",
                       "title": "A conta da equipe",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -543,7 +543,7 @@
                         {
                           "title": "A conta da equipe",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
                           "done": [
                             {
@@ -564,7 +564,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
@@ -591,7 +591,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
                     ],
@@ -601,7 +601,7 @@
                       "id": "of-aq-s13-3",
                       "band": "arquiteto",
                       "title": "A conta da equipe",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -614,7 +614,7 @@
                         {
                           "title": "A conta da equipe",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
                           "done": [
                             {
@@ -635,7 +635,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,2"]],
@@ -753,7 +753,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -796,7 +796,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
                     ],
@@ -806,7 +806,7 @@
                       "id": "of-aq-s14-1",
                       "band": "arquiteto",
                       "title": "Acordo local",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -819,7 +819,7 @@
                         {
                           "title": "Acordo local",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                           "done": [
                             {
@@ -840,7 +840,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,1"]],
@@ -867,7 +867,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
                     ],
@@ -877,7 +877,7 @@
                       "id": "of-aq-s14-2",
                       "band": "arquiteto",
                       "title": "Acordo local",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -890,7 +890,7 @@
                         {
                           "title": "Acordo local",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                           "done": [
                             {
@@ -911,7 +911,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,2"]],
@@ -938,7 +938,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
                       "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
                     ],
@@ -948,7 +948,7 @@
                       "id": "of-aq-s14-3",
                       "band": "arquiteto",
                       "title": "Acordo local",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -961,7 +961,7 @@
                         {
                           "title": "Acordo local",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
                           "done": [
                             {
@@ -982,7 +982,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,1"]],

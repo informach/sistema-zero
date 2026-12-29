@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Hora da leitura. Registrar horas e minutos com dois dígitos. Mostre o bloco Faça você. Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda. Demonstre “08:05” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: Hora da leitura. Registrar horas e minutos com dois dígitos. Mostre o bloco Faça você. Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda. Demonstre “08:05” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda. Comece com “08:05”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+        "text": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda. Comece com “08:05”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda."
                 ],
@@ -44,7 +44,7 @@
                   "id": "dg-iv-a-5-1",
                   "band": "inventor",
                   "title": "Hora da leitura",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -57,7 +57,7 @@
                     {
                       "title": "Confira os minutos",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
                       "done": [
                         {
@@ -79,7 +79,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "08:05"]],
@@ -94,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda."
                 ],
@@ -104,7 +104,7 @@
                   "id": "dg-iv-a-5-2",
                   "band": "inventor",
                   "title": "Hora da leitura",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -117,7 +117,7 @@
                     {
                       "title": "Confira os minutos",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
                       "done": [
                         {
@@ -139,7 +139,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Luz às 09:20"]],
@@ -154,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda."
                 ],
@@ -164,7 +164,7 @@
                   "id": "dg-iv-a-5-3",
                   "band": "inventor",
                   "title": "Hora da leitura",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -177,7 +177,7 @@
                     {
                       "title": "Confira os minutos",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.",
                       "done": [
                         {
@@ -199,7 +199,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Rega às 12:00"]],

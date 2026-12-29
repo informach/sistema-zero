@@ -1,1884 +1,943 @@
-/* Todas as medidas de largura acompanham a janela, inclusive quando o computador é ampliado. */
+/* A rodada da Oficina de Ideias. As medidas são da própria peça, porque ela mora em lugares de tamanhos
+   diferentes: a biblioteca, o cartão da aula e a janela do programa. */
 @layer components {
-  .kz-oficina .kz-programa__dentro {
-    padding: 0;
-    display: block;
-  }
-  .kz-of-conteudo {
-    min-height: 100%;
-    font-weight: 750;
-    line-height: 1.35;
-    color: var(--sz-ink);
-    background-color: color-mix(in srgb, var(--sz-ground), var(--sz-card) 50%);
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--sz-line) 40%, transparent) 1.2px,
-      transparent 1.3px
+  .kz-ofi {
+    --ofi-vao: calc(var(--fx-vao) * 0.5);
+    --ofi-rever: #e07b00;
+    --ofi-rever-texto: #a34700;
+    --ofi-vago: #7d8cab;
+    /* A largura da barraca que cabe na altura da tela. `--ofi-fora`: tudo o que não é a rodada. O mínimo
+       deixa cada fruta com 44 px de toque: daí em diante, a tela rola. */
+    --ofi-cena: clamp(
+      18rem,
+      calc((100dvh - var(--ofi-fora, 21rem) - var(--ofi-janela, 0rem)) * 1.2766),
+      36.75rem
     );
-    background-size: 22px 22px;
-    overflow-wrap: break-word;
-    :where(.lucide) {
-      width: 1.3em;
-      height: 1.3em;
-    }
-    :where(button) {
-      touch-action: manipulation;
-    }
-    h1,
-    h2,
+    container: kz-ofi / inline-size;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    color: var(--sz-ink);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.3;
     h3,
-    p {
+    p,
+    ul,
+    dl,
+    dd {
       margin: 0;
-    }
-    h1,
-    h2,
-    h3,
-    h1,
-    h2,
-    h3,
-    button:not(.kz-botao, .kz-ouvir),
-    .tempo,
-    .saldo,
-    .dados,
-    .linha,
-    .entre,
-    .rotulo,
-    .controle,
-    .missao,
-    .topo,
-    .clima,
-    .rodape,
-    .rodape > div,
-    .acoes,
-    .zappy,
-    .pedido,
-    .cesta,
-    .anunciar,
-    .etiqueta,
-    .utils,
-    .pontos,
-    .estrelas {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    button:not(.kz-botao, .kz-ouvir) {
-      background: none;
-      border: 0;
       padding: 0;
-      font: inherit;
-      color: inherit;
-      font-weight: 900;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-    button:disabled,
-    button[aria-disabled="true"] {
-      cursor: default;
-    }
-    button:focus-visible {
-      outline: 3px solid var(--sz-action);
-      outline-offset: 4px;
-    }
-    button:not(:disabled, [aria-disabled="true"]):active {
-      transform: translateY(2px);
-    }
-    svg {
-      flex: none;
-      vertical-align: middle;
-    }
-    svg.lucide {
-      stroke-width: 2.5;
-    }
-    .utils {
-      gap: 13px;
-    }
-    button.ferramenta,
-    .contador button:not(.kz-botao, .kz-ouvir) {
-      background: white;
-      border: 2px solid var(--sz-line);
-      border-radius: 15px;
-      box-shadow: 0 3px var(--sz-card-step);
-      width: 46px;
-      height: 44px;
-      flex: none;
-    }
-    button.ferramenta:hover {
-      color: var(--sz-action);
-      background: var(--kz-acao-suave);
-    }
-    .miolo {
-      width: min(95%, 1170px);
-      margin: auto;
-      padding: clamp(25px, 3vh, 56px) 0 30px;
-      --espaco: clamp(20px, 2.2cqw, 32px);
-      --raio: var(--fx-raio-carta);
-      font-size: var(--fx-texto);
-    }
-    .topo,
-    .linha,
-    .entre,
-    .controle,
-    .rodape {
-      justify-content: space-between;
-    }
-    .topo {
-      margin-bottom: clamp(22px, 3.7vh, 36px);
-    }
-    h1 {
-      font-size: clamp(31px, 3.45cqw, 48px);
-      gap: 15px;
-      letter-spacing: -1px;
-    }
-    h1 > svg {
-      width: 1.3em;
-      height: 1.3em;
-    }
-    h2 {
-      font-size: var(--fx-secao);
-      gap: 12px;
-      letter-spacing: -0.35px;
     }
     h3 {
-      font-size: var(--fx-cartao);
+      font: 800 calc(var(--fx-texto) * 1.08) / 1.2 var(--font-display);
     }
-    .dados {
-      gap: clamp(16px, 2.5cqw, 36px);
-      font-size: 18px;
-      font-weight: 900;
+    ul {
+      list-style: none;
     }
-    .tempo > svg {
-      color: var(--sz-action);
+    svg text {
+      font-family: var(--font-display);
     }
-    .tempo {
-      gap: 9px;
+    button {
+      touch-action: manipulation;
     }
-    .pontos {
-      gap: 5px;
-      margin-left: 4px;
-    }
-    .pontos i {
-      background: #d6e0f1;
-      width: 22px;
-      height: 9px;
-      border-radius: 6px;
-    }
-    .pontos .atual {
-      background: var(--sz-action);
-    }
-    .pontos .feito {
-      background: var(--kz-progresso);
-    }
-    .saldo {
-      background: #fff6d8;
-      border: 2px solid #ffdd7b;
-      color: #74470a;
-      gap: 8px;
-      border-radius: 18px;
-      padding: 7px 16px 7px 10px;
-    }
-    .saldo b {
-      font: 800 24px / 1.1 var(--font-display, "Baloo 2", sans-serif);
-      margin-top: 2px;
-      color: var(--sz-ink);
-    }
-    .jogo {
+  }
+  .kz-ofi[data-faixa="faisca"] {
+    --ofi-fora: 23.5rem;
+  }
+  .kz-ofi[data-faixa="explorador"] {
+    --ofi-fora: 22.25rem;
+  }
+  /* No Meu Computador a barra da janela e a dos programas também ocupam altura. */
+  .kz-programa .kz-ofi {
+    --ofi-janela: calc(5.75rem + var(--pc-extra, 0rem));
+  }
+  /* O palco dos jogos não aparece em volta: a rodada já tem os próprios cartões. */
+  .kz-palco:has(.kz-ofi) {
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kz-palco__frente:has(.kz-ofi) > .fg-stage {
+    display: flex;
+    flex: 1;
+  }
+
+  /* ── As duas colunas ── */
+  .kz-ofi-mesa {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ofi-vao);
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+  }
+  .kz-ofi-coluna {
+    display: contents;
+  }
+  /* Numa fila só, a escolha vem logo depois do que ela muda. */
+  .kz-ofi-mesa[data-quadro="laboratorio"] .kz-ofi-combinado,
+  .kz-ofi-mesa[data-quadro="fabrica"] .kz-ofi-conta,
+  .kz-ofi-mesa[data-quadro="proposta"] .kz-ofi-caixa {
+    order: 1;
+  }
+  .kz-ofi-mesa:is([data-quadro="fabrica"], [data-quadro="proposta"], [data-quadro="copos"])
+    .kz-ofi-combinado {
+    order: 2;
+  }
+  .kz-ofi-mesa[data-quadro="feira"] > .kz-ofi-coluna:last-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ofi-vao);
+  }
+  @container kz-ofi (width >= 48rem) {
+    .kz-ofi-mesa {
+      /* Com altura sobrando os cartões crescem, até um limite. */
+      flex: 0 1 auto;
+      min-height: min(100%, 38rem);
       display: grid;
-      grid-template-columns: 1.36fr 1fr;
-      gap: var(--espaco);
+      grid-template-columns: minmax(0, var(--ofi-esquerda, 1.1fr)) minmax(0, 1fr);
+      gap: calc(var(--fx-vao) * 0.6);
       align-items: stretch;
     }
-    .caixa {
-      border: var(--fx-contorno) solid var(--sz-line);
-      box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
-      border-radius: var(--raio);
-      min-width: 0;
-      background: var(--sz-card);
-      overflow: hidden;
-    }
-    .mundo,
-    .painel,
-    .mercado {
+    .kz-ofi-coluna,
+    .kz-ofi-mesa[data-quadro="feira"] > .kz-ofi-coluna:last-child {
       display: flex;
       flex-direction: column;
+      gap: var(--ofi-vao);
+      min-width: 0;
     }
-    .mundo {
-      position: relative;
+    .kz-ofi-mesa :is(.kz-ofi-combinado, .kz-ofi-conta, .kz-ofi-caixa) {
+      order: 0;
     }
-    .cenario {
-      position: relative;
+    .kz-ofi-mesa[data-quadro="feira"] {
+      grid-template-columns: minmax(0, var(--ofi-cena)) minmax(0, 1fr);
+      gap: var(--fx-vao);
+      max-width: calc(var(--ofi-cena) + 30rem);
+      min-height: 0;
+      /* O pedido, as moedas e o que está na cesta também cabem na altura da barraca. */
+      --ofi-cesta: calc((100dvh - var(--ofi-fora, 21rem) - var(--ofi-janela, 0rem) - 18rem) * 1.3);
+    }
+    .kz-ofi-mesa[data-quadro="limonada"] {
+      min-height: 0;
+    }
+    .kz-ofi-mesa:is([data-quadro="fabrica"], [data-quadro="laboratorio"]) {
+      --ofi-esquerda: 0.88fr;
+      --ofi-desenho: clamp(11rem, calc(34dvh - var(--ofi-janela, 0rem) * 0.5), 18rem);
+    }
+    .kz-programa .kz-ofi-mesa {
+      --ofi-barra: 5.5rem;
+    }
+    /* Em tela baixa, a cesta fica ao lado do que já está nela. */
+    @media (height < 52rem) {
+      .kz-programa .kz-ofi-na-cesta {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-content: center;
+        justify-items: center;
+        > .kz-ofi-cesta {
+          grid-row: 1 / span 2;
+        }
+        > :only-child {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+    .kz-ofi-mesa[data-quadro="proposta"] {
+      --ofi-esquerda: 0.93fr;
+    }
+    .kz-ofi-mesa
+      :is(
+        .kz-ofi-na-cesta,
+        .kz-ofi-conta,
+        .kz-ofi-caixa,
+        .kz-ofi-procura,
+        .kz-ofi-escolhas,
+        .kz-ofi-prototipo
+      ) {
       flex: 1;
-      min-height: 255px;
-      overflow: hidden;
-      background: #95d9f5;
-      container-type: inline-size;
     }
-    .feira {
+  }
+
+  /* ── Os cartões ── */
+  .kz-ofi-carta {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.3);
+    padding: calc(var(--fx-vao) * 0.55) calc(var(--fx-vao) * 0.6);
+  }
+  .kz-ofi-titulo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    span {
+      color: var(--sz-ink-muted);
+      font-size: var(--fx-apoio);
+    }
+  }
+
+  /* ── O combinado ── */
+  .kz-ofi-combinado {
+    ul {
+      display: grid;
+      gap: calc(var(--fx-vao) * 0.24);
+    }
+    li {
+      display: flex;
+      gap: 0.6em;
+      align-items: center;
+      line-height: 1.25;
+    }
+    i {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 3px var(--ofi-vago);
+      > svg {
+        width: 1.1rem;
+        height: 1.1rem;
+      }
+    }
+    b {
+      color: var(--ofi-rever-texto);
+    }
+    [data-estado="certo"] > i {
+      background: var(--kz-verde);
+      box-shadow: none;
+      color: #fff;
+    }
+    [data-estado="rever"] > i {
+      box-shadow: inset 0 0 0 3px var(--ofi-rever);
+      color: var(--ofi-rever-texto);
+    }
+  }
+
+  /* ── As opções ── */
+  .kz-ofi-escolhas {
+    justify-content: space-evenly;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-ofi-grupo {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.3);
+    > div {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(var(--fx-vao) * 0.4);
+    }
+  }
+  .kz-ofi-opcao.kz-ofi-opcao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 4rem;
+    padding: 0.625rem 0.375rem;
+    border-radius: var(--fx-raio);
+    font-weight: 800;
+    line-height: 1.18;
+    text-align: center;
+    > b {
+      font-size: var(--fx-texto);
+    }
+    > span:not(.kz-ofi-figura) {
+      color: var(--sz-ink-muted);
+      font-size: var(--fx-apoio);
+    }
+    &[data-rever] {
+      background: var(--kz-quase-suave);
+      box-shadow: 0 0 0 4px var(--ofi-rever);
+    }
+    &:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+  }
+  .kz-ofi-figura {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: clamp(3rem, 9.5dvh, 5rem);
+    color: var(--kz-azul);
+    > svg {
       width: 100%;
       height: 100%;
-      position: absolute;
-      inset: 0;
-      display: block;
     }
-    .mascote {
-      animation: kz-of-voa 4s ease-in-out infinite;
+    > svg:is(.lucide) {
+      width: 62%;
+      height: 62%;
     }
-    .nuvens {
-      animation: kz-of-passa 16s ease-in-out infinite alternate;
-    }
-    .chuva {
-      animation: kz-of-passaChuva 1.6s linear infinite;
-    }
-    @keyframes kz-of-voa {
-      50% {
-        transform: translateY(-5px);
-      }
-    }
-    @keyframes kz-of-passa {
-      to {
-        transform: translateX(-30px);
-      }
-    }
-    @keyframes kz-of-passaChuva {
-      0% {
-        opacity: 0;
-        transform: translate(12px, -25px);
-      }
-      50% {
-        opacity: 0.9;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-10px, 28px);
-      }
-    }
-    .clima {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      background: #ffffffee;
-      padding: 7px 13px 7px 9px;
-      border-radius: 25px;
-      font-weight: 900;
-      font-size: 15px;
-      gap: 7px;
-      box-shadow: 0 2px 0 #1b48602b;
-    }
-    .clima svg {
-      color: #eb9300;
-      fill: #ffda26;
-    }
-    .clima .lucide-cloud-rain {
-      color: #167aba;
-      fill: #b6edff;
-    }
-    .missao {
-      padding: clamp(16px, 1.8cqw, 26px);
-      gap: 17px;
-      flex: none;
-    }
-    .missao h3 {
-      font-size: 23px;
-      margin-bottom: 4px;
-    }
-    .missao p {
-      font-size: 17px;
-      color: var(--sz-ink-muted);
-      font-weight: 800;
-      text-wrap: pretty;
-    }
-    .alvo,
-    .logo {
-      display: grid;
-      place-items: center;
-      background: #eaf1ff;
-      color: var(--sz-action);
-      border-radius: 18px;
-      flex: none;
-      width: 54px;
-      height: 54px;
-    }
-    .alvo svg {
-      width: 33px;
-      height: 33px;
-    }
+  }
 
-    .painel {
-      padding: clamp(21px, 2.3cqw, 34px);
-      justify-content: space-between;
-      gap: clamp(18px, 2.63vh, 29px);
-      padding-bottom: clamp(25px, 2.6cqw, 38px);
+  /* ── Os contadores ── */
+  .kz-ofi-controles {
+    gap: calc(var(--fx-vao) * 0.45);
+    padding: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-ofi-contador {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    > span:nth-child(2) {
+      flex: 1;
+      min-width: 0;
+      > b,
+      > small {
+        display: block;
+      }
+      > small {
+        color: var(--sz-ink-muted);
+        font-size: var(--fx-apoio);
+        font-weight: 800;
+      }
     }
-    .painel > h2 {
-      padding-bottom: clamp(16px, 2.4vh, 24px);
-      border-bottom: 2px solid #e6ebf4;
-      font-size: clamp(24px, 2.15cqw, 32px);
-    }
-    .painel > h2 svg {
-      color: var(--sz-action);
-      width: 1.05em;
-      height: 1.05em;
-    }
-    .ajustes {
-      display: grid;
-      gap: clamp(22px, 3.2vh, 33px);
-      margin: 2px 0 6px;
-    }
-    .rotulo {
-      gap: 12px;
-    }
-    .rotulo strong,
-    .linha strong,
-    .linha b,
-    .anunciar {
-      font-weight: 900;
-    }
-    .rotulo strong {
-      font-size: clamp(16px, 1.38cqw, 19px);
-      line-height: 1.22;
-      display: block;
-    }
-    small {
-      font-size: 15px;
-      font-weight: 750;
-      display: block;
-      color: var(--sz-ink-muted);
-      margin-top: 4px;
-    }
-    .contador {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex: none;
-      gap: 4px;
-    }
-    .contador button:not(.kz-botao, .kz-ouvir) {
-      color: var(--sz-action);
-      box-shadow: 0 3px #b0c9f8;
-      border-color: #c9dcff;
-      background: #eff5ff;
-      width: clamp(42px, 3.55cqw, 52px);
-      height: clamp(41px, 3.55cqw, 52px);
-    }
-    .contador button:disabled {
-      opacity: 0.45;
-    }
-    .contador button:not(:disabled):hover {
-      background: #dfebff;
-    }
-    .contador svg {
-      stroke-width: 3;
-      width: 22px;
-    }
-    .contador output {
-      width: clamp(58px, 5cqw, 72px);
-      font: 800 clamp(23px, 2.05cqw, 28px) / 1 var(--font-display, "Baloo 2", sans-serif);
-      text-align: center;
-      white-space: nowrap;
-    }
-    .contas {
-      padding: 17px 19px;
-      background: #f3f7fd;
-      border-radius: var(--fx-raio);
-      display: grid;
-      gap: 12px;
-    }
-    .linha {
-      gap: 8px;
-      font-size: clamp(15px, 1.29cqw, 18px);
-      font-weight: 800;
-      color: var(--sz-ink-muted);
-    }
-    .linha > span {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .linha strong {
-      color: var(--sz-ink);
-      white-space: nowrap;
-      font-size: 1.11em;
+    output {
+      min-width: 2.9em;
+      padding-block: 0.3em;
+      border-radius: 0.875rem;
+      font: 800 calc(var(--fx-texto) * 1.4) / 1 var(--font-display);
       font-variant-numeric: tabular-nums;
-    }
-    .linha.total {
-      border-top: 2px dashed #ccd9ee;
-      padding-top: 12px;
-      font-weight: 900;
-      color: var(--sz-ink);
-    }
-    .total strong {
-      font: 800 1.37em / 1.1 var(--font-display, "Baloo 2", sans-serif);
-      color: var(--kz-verde);
-    }
-    .baixo strong,
-    .errado {
-      color: var(--kz-vermelho);
-    }
-    button.info {
-      border-radius: 50%;
-      color: #617395;
-      min-height: 24px;
-      min-width: 23px;
-    }
-    .info svg {
-      width: 18px;
-      height: 18px;
-    }
-    button.info:hover {
-      color: var(--sz-action);
-    }
-    .painel .kz-botao {
-      width: 100%;
-      font-size: clamp(19px, 1.6cqw, 24px);
-    }
-    .rodape {
-      margin-top: 27px;
-      gap: 12px;
-      color: var(--sz-ink-muted);
-      font-size: 16px;
-    }
-    .rodape > div {
-      gap: 24px;
-    }
-    .rodape button:not(.kz-botao, .kz-ouvir) {
-      min-height: 43px;
-      gap: 8px;
-    }
-    .rodape button:hover {
-      color: var(--sz-action);
-    }
-    .rodape svg {
-      width: 21px;
-      height: 21px;
-    }
-    .rodape button.dica {
-      background: white;
-      border: 2px solid var(--sz-line);
-      box-shadow: 0 2px #ced9eb;
-      border-radius: 15px;
-      padding: 2px 13px;
-      gap: 7px;
-      color: var(--sz-ink);
-    }
-    .dica svg:first-child {
-      fill: #ffda43;
-      color: #94610b;
-    }
-    .dica svg:last-child {
-      width: 17px;
-    }
-    .resultado {
-      gap: 15px;
-    }
-    .resultado .contas {
-      gap: 6px;
-    }
-    .analise {
-      font-size: var(--fx-apoio);
-      color: var(--sz-ink-muted);
-    }
-    .fim {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(26px, 4cqw, 65px);
-      gap: 6%;
       text-align: center;
-      max-width: 970px;
-      margin: auto;
-    }
-    .fim > div {
-      max-width: 490px;
-      flex: 1;
-      display: grid;
-      gap: 18px;
-    }
-    .fim img {
-      height: 145px;
-      margin: auto;
-    }
-    .fim h2,
-    .estrelas {
-      justify-content: center;
-    }
-    .estrelas svg {
-      width: 38px;
-      height: 38px;
-    }
-    .fim p {
-      color: var(--sz-ink-muted);
-    }
-    .estrelas {
-      gap: 2px;
-    }
-    .tabela {
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      font-size: 16px;
-      border-collapse: collapse;
-      text-align: left;
-    }
-    td,
-    th {
-      padding: 12px 6px;
       white-space: nowrap;
-      border-bottom: 1px solid var(--sz-line);
+      &[data-rever] {
+        background: var(--kz-quase-suave);
+        box-shadow: inset 0 0 0 3px var(--ofi-rever);
+      }
     }
-    td svg {
-      color: var(--kz-verde);
-      height: 17px;
-      margin-left: 4px;
+  }
+  .kz-ofi-divulgar {
+    min-height: 3rem;
+    border-radius: var(--fx-raio);
+    cursor: pointer;
+    &:disabled {
+      cursor: default;
     }
-    th {
-      background: var(--kz-acao-suave);
+  }
+  @container kz-ofi (width < 30rem) {
+    .kz-ofi-contador > .kz-ladrilho {
+      display: none;
     }
-    dialog {
-      width: min(490px, 94vw);
-      padding: 0;
-      border: none;
-      border-radius: var(--fx-raio-carta);
-      color: inherit;
-      box-shadow: 0 7px 0 var(--sz-card-step);
-      margin: auto;
-      max-height: 90dvh;
+    .kz-ofi-contador {
+      gap: 0.375rem;
+      output {
+        min-width: 2.4em;
+      }
     }
-    dialog::backdrop {
-      background: #0f1a3377;
-      backdrop-filter: blur(4px);
-    }
-    .folha {
-      padding: 28px;
-      display: grid;
-      gap: 23px;
-    }
-    .folha p {
-      line-height: 1.48;
-    }
-    .folha h2 {
-      font-size: 28px;
-    }
-    .folha .acoes {
-      justify-content: end;
-      flex-wrap: wrap;
-    }
-    .zappy img {
-      width: 100px;
-    }
+  }
 
-    [data-band="faisca"] & h1 svg {
-      color: var(--kz-laranja);
-      fill: #ffd667;
-    }
-    .pequeno {
-      grid-template-columns: 1.23fr 1fr;
-    }
-    .pequeno .missao h2 {
-      font-size: clamp(20px, 1.9cqw, 28px);
-    }
-    .pequeno .missao {
-      gap: 10px;
-      padding: 20px;
-    }
-    .pedido {
-      gap: 0;
-    }
-    .pedido svg {
-      width: clamp(34px, 3cqw, 47px);
-    }
-    .frutas {
-      gap: 18px;
-    }
-    .frutas > h2 {
-      font-size: 32px;
-      padding-bottom: 0;
-      border: none;
-    }
-    .frutas p {
-      font-size: 19px;
-      font-weight: 900;
-      text-align: center;
-    }
-    .escolhas {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .escolhas button:not(.kz-botao, .kz-ouvir) {
-      flex-direction: column;
-      border-radius: var(--fx-raio);
-      background: #fff2ee;
-      border: 2px solid #ffcdc3;
-      box-shadow: 0 4px #f4b8ae;
-      padding: 12px 3px;
-      gap: 5px;
-      font-size: 20px;
-    }
-    .escolhas button:nth-child(2) {
-      background: #fff9dd;
-      border-color: #ffde86;
-      box-shadow: 0 4px #f0cd70;
-    }
-    .escolhas button:nth-child(3) {
-      background: #f4edff;
-      border-color: #d7c7ff;
-      box-shadow: 0 4px #c8b4f7;
-    }
-    .escolhas button svg {
-      width: min(7cqw, 86px);
-      height: auto;
-      transition: transform 0.17s;
-    }
-    .escolhas button:not([aria-disabled="true"]):hover svg {
-      transform: rotate(-9deg) scale(1.1);
-    }
-    .cesta {
-      justify-content: center;
-      background: #f3f7ff;
-      padding: 14px;
-      gap: 12px;
-      border-radius: var(--fx-raio);
-    }
-    .cesta button:not(.kz-botao, .kz-ouvir) {
-      position: relative;
-      border-radius: 18px;
-      border: 3px dashed #b1c3e2;
-      height: 78px;
-      width: 78px;
-      color: #8aa3cc;
-    }
-    .cesta button:has(svg:not(.lucide)) {
-      background: white;
-      border: 2px solid #ccd9ee;
-      animation: kz-of-pop 0.24s ease;
-    }
-    .cesta button .lucide-x {
-      position: absolute;
-      top: -7px;
-      right: -7px;
-      width: 25px;
-      height: 25px;
-      border-radius: 50%;
-      background: var(--sz-action);
-      color: white;
-      padding: 3px;
-    }
-    @keyframes kz-of-pop {
-      from {
-        transform: scale(0.85);
-      }
-      to {
-        transform: scale(1);
-      }
-    }
-    [data-band="visionario"] & h1 {
-      font-size: var(--fx-titulo);
-    }
-    .logo {
-      background: var(--kz-verde);
-      color: white;
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-    }
-    .logo svg {
-      width: 29px;
-      height: 29px;
-    }
-    .estrategia {
-      grid-template-columns: 1.12fr 1fr;
-    }
-    .evento {
-      background:
-        radial-gradient(circle at 87% 77%, #168a94 0 17%, transparent 17.2%),
-        radial-gradient(circle at 86% 80%, #096279 0 27%, transparent 27.2%),
-        linear-gradient(110deg, #102249, #183670);
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-      padding: 26px 32% 30px 28px;
-    }
-    .etiqueta {
-      font-size: 15px;
-      color: #a9f8ed;
-      margin-bottom: 12px;
-    }
-    .etiqueta svg {
-      height: 20px;
-    }
-    .evento h2 {
-      font-size: 29px;
-      margin-bottom: 7px;
-    }
-    .evento p {
-      font-weight: 700;
-      color: #e6efff;
-    }
-    .copo {
-      position: absolute;
-      right: 9%;
-      bottom: 12%;
-      width: 90px;
-      height: 119px;
-      transform: rotate(14deg);
-      border-radius: 10px 10px 23px 23px;
-      color: #006764;
-      background: linear-gradient(100deg, #f1fff2, #83eed3);
-      display: grid;
-      place-items: center;
-      box-shadow: inset -11px -6px #0747342a;
-      z-index: -1;
-    }
-    .copo:before {
-      content: "";
-      position: absolute;
-      top: -2px;
-      left: -6%;
-      width: 112%;
-      height: 14px;
-      background: white;
-      border-radius: 8px;
-      box-shadow: 0 4px #03706533;
-    }
-    .copo svg {
-      width: 50px;
-      height: 50px;
-    }
-    .pesquisa {
-      padding: 23px 28px;
-      flex: 1;
-      display: grid;
-      gap: 12px;
-    }
-    .pesquisa h3 svg,
-    .estrategia .missao > svg {
-      color: var(--sz-action);
-    }
-    .pesquisa p,
-    .estrategia .missao p {
-      font-size: 16px;
-      color: var(--sz-ink-muted);
-    }
-    .grafico {
+  /* ── A conta ── */
+  .kz-ofi :is(.kz-ofi-conta, .kz-ofi-documento, .kz-ofi-caixa) dl {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-evenly;
+    > div {
       display: flex;
-      gap: 8px;
-      align-items: stretch;
-      font-size: 14px;
+      gap: 0.5rem 1rem;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-block: calc(var(--fx-vao) * 0.22);
     }
-    .grafico button:not(.kz-botao, .kz-ouvir) {
-      flex: 1;
-      flex-direction: column;
-      justify-content: end;
-      gap: 3px;
-      color: var(--sz-ink-muted);
-    }
-    .grafico i {
-      width: 73%;
-      background: #c5d8ff;
-      border-radius: 7px 7px 2px 2px;
-    }
-    .grafico button[aria-pressed="true"] i,
-    .grafico button:not(:disabled):hover i {
-      background: var(--sz-action);
-    }
-    .grafico button[aria-pressed="true"] {
-      color: var(--sz-action);
-    }
-    .estrategia .missao {
-      margin: 0 26px;
-      padding: 19px 0 21px;
+    > div + div {
       border-top: 2px solid var(--sz-line);
     }
-    .estrategia .missao h3 {
-      font-size: 19px;
+    dt {
+      color: var(--sz-ink-muted);
     }
-    .estrategia .painel {
-      gap: 18px;
-      padding: 25px 28px 28px;
+    dd {
+      font-weight: 900;
+      text-align: end;
     }
-    .estrategia .painel h2 {
-      font-size: 25px;
-      padding-bottom: 16px;
+    [data-tom] > dd {
+      font: 800 calc(var(--fx-texto) * 1.25) / 1.1 var(--font-display);
     }
-    .estrategia .ajustes {
-      gap: 17px;
-    }
-    .estrategia .contador button {
-      height: 41px;
-      width: 43px;
-      border-radius: 12px;
-    }
-    .estrategia .rotulo > svg,
-    .anunciar > svg {
-      color: var(--sz-action);
-    }
-    .estrategia .rotulo strong,
-    .estrategia .anunciar {
-      font-size: 17px;
-    }
-    .estrategia .contas {
-      gap: 7px;
-    }
-    .estrategia .linha {
-      font-size: 16px;
-    }
-    button.anunciar {
-      width: 100%;
-      text-align: left;
-      gap: 12px;
-    }
-    .anunciar small {
-      margin-top: 0;
-    }
-    .anunciar i {
-      display: flex;
-      padding: 4px;
-      background: #8190ad;
-      border-radius: 24px;
-      width: 53px;
-      flex: none;
-      margin-left: auto;
-    }
-    .anunciar i:after {
-      content: "";
-      height: 23px;
-      width: 23px;
-      border-radius: 50%;
-      background: white;
-    }
-    .anunciar[aria-checked="true"] i {
-      justify-content: end;
-      background: var(--kz-verde);
-    }
-    @media (max-height: 960px) {
-      .miolo {
-        padding: 24px 0 16px;
-        width: min(91%, 1090px);
-      }
-      .topo {
-        margin-bottom: 20px;
-      }
-      h1 {
-        font-size: 39px;
-      }
-      .rodape {
-        margin-top: 20px;
-      }
-      .painel {
-        gap: 18px;
-        padding: 24px 26px 28px;
-      }
-      .painel > h2 {
-        padding-bottom: 16px;
-      }
-      .ajustes {
-        gap: 23px;
-      }
-      .contas {
-        gap: 9px;
-      }
-      .estrategia .painel {
-        padding: 19px 23px 23px;
-        gap: 14px;
-      }
-      .estrategia .ajustes {
-        gap: 15px;
-      }
-      .pesquisa {
-        padding: 18px 24px;
-      }
-      .evento {
-        padding-block: 20px;
-      }
-      .estrategia .missao {
-        padding-block: 16px;
-      }
-    }
-    @container kz-janela (max-width: 1100px) {
-      .miolo {
-        width: 94%;
-        --espaco: 19px;
-      }
-      .painel,
-      .estrategia .painel {
-        padding: 21px 20px 25px;
-      }
-
-      .jogo {
-        grid-template-columns: 1.15fr 1fr;
-      }
-      .rotulo {
-        gap: 7px;
-      }
-      .rotulo > svg {
-        width: 32px;
-      }
-      .missao {
-        gap: 12px;
-        padding: 18px;
-      }
-      .missao p {
-        font-size: 16px;
-      }
-      .dados {
-        font-size: 16px;
-      }
-      .clima {
-        top: 10px;
-        left: 10px;
-        font-size: 13px;
-      }
-      .pedido {
-        display: none;
-      }
-    }
-    @container kz-janela (max-width: 960px) {
-      .miolo {
-        padding-top: 22px;
-      }
-      .jogo {
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-      }
-      .missao .alvo {
-        display: none;
-      }
-      .missao {
-        padding: 16px;
-      }
-      .missao h3 {
-        font-size: 20px;
-      }
-      .pontos {
-        display: none;
-      }
-      .dados {
-        gap: 14px;
-      }
-      .rotulo > svg {
-        display: none;
-      }
-      .estrategia .painel,
-      .painel {
-        padding: 19px 16px 25px;
-      }
-      .contador output {
-        width: 51px;
-      }
-      .contador {
-        gap: 2px;
-      }
-      .evento {
-        padding: 20px 29% 20px 18px;
-      }
-      .copo {
-        width: 65px;
-        height: 95px;
-        right: 7%;
-      }
-      .pesquisa {
-        padding: 16px;
-      }
-      .estrategia .missao {
-        margin-inline: 16px;
-      }
-      .estrategia .rotulo strong,
-      .estrategia .anunciar,
-      .estrategia .linha {
-        font-size: 15px;
-      }
-      .estrategia .contador button {
-        width: 39px;
-      }
-      .estrategia .anunciar small {
-        font-size: 14px;
-      }
-      .contas {
-        padding: 13px;
-      }
-      .feira {
-        overflow: visible;
-      }
-    }
-    @container kz-janela (max-width: 810px) {
-      .miolo {
-        width: min(94%, 620px);
-        padding-top: 18px;
-      }
-      .jogo {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-      .cenario {
-        min-height: 0;
-        aspect-ratio: 1.69;
-        flex: none;
-      }
-      .rotulo > svg,
-      .missao .alvo,
-      .pedido {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .pedido svg {
-        width: 32px;
-      }
-      .estrategia .missao {
-        margin-inline: 19px;
-      }
-      .painel,
-      .estrategia .painel {
-        padding: 22px;
-      }
-      .ajustes {
-        gap: 21px;
-      }
-      .topo {
-        margin-bottom: 15px;
-      }
-      h1 {
-        font-size: 30px;
-        gap: 8px;
-      }
-      .dados {
-        font-size: 16px;
-        gap: 14px;
-      }
-      .saldo {
-        padding: 4px 10px;
-        gap: 4px;
-      }
-      .saldo b {
-        font-size: 19px;
-      }
-      .saldo svg {
-        width: 26px;
-        height: 26px;
-      }
-      .rodape {
-        margin-top: 21px;
-      }
-      .fim {
-        flex-direction: column;
-        gap: 24px;
-      }
-      .fim > div {
-        width: 100%;
-      }
-      .contador {
-        gap: 5px;
-      }
-      .contador output {
-        width: 60px;
-      }
-      .pequeno .missao {
-        padding: 15px;
-      }
-      .estrategia .contador button {
-        width: 44px;
-      }
-      .copo {
-        width: 79px;
-        height: 106px;
-        right: 9%;
-      }
-      .escolhas button svg {
-        width: min(14cqw, 80px);
-      }
-    }
-    @container kz-janela (max-width: 625px) {
-      .utils {
-        gap: 10px;
-      }
-      button.ferramenta {
-        width: 40px;
-        height: 38px;
-        border-radius: 13px;
-      }
-      .utils .lucide {
-        width: 21px;
-      }
-
-      .miolo {
-        padding-top: 17px;
-        width: 92%;
-        --raio: 20px;
-      }
-      .topo {
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      h1,
-      [data-band="visionario"] & h1 {
-        font-size: 29px;
-        letter-spacing: -0.5px;
-      }
-      h1 > svg {
-        width: 32px;
-        height: 32px;
-      }
-      .logo {
-        width: 32px;
-        height: 32px;
-        border-radius: 10px;
-      }
-      .logo svg {
-        height: 22px;
-      }
-      .dados {
-        justify-content: space-between;
-        width: 100%;
-        font-size: 15px;
-      }
-      .tempo {
-        gap: 6px;
-      }
-      .tempo svg {
-        width: 19px;
-      }
-      .pontos {
-        display: flex;
-        gap: 3px;
-      }
-      .pontos i {
-        width: 14px;
-        height: 7px;
-      }
-      .saldo {
-        font-size: 14px;
-        border-radius: 13px;
-        padding: 2px 8px 2px 4px;
-      }
-      .saldo b {
-        font-size: 17px;
-      }
-      .saldo svg {
-        width: 24px;
-        height: 24px;
-      }
-      .clima {
-        top: 7px;
-        left: 7px;
-        font-size: 12px;
-        gap: 3px;
-        padding: 4px 7px;
-      }
-      .clima .lucide {
-        width: 16px;
-        height: 16px;
-      }
-      .cenario {
-        aspect-ratio: 1.61;
-      }
-      .missao,
-      .pequeno .missao {
-        padding: 12px;
-        gap: 11px;
-      }
-      .missao h3 {
-        font-size: 18px;
-        margin-bottom: 2px;
-      }
-      .missao p,
-      .estrategia .missao p,
-      .pesquisa p {
-        font-size: 15px;
-      }
-      .missao .alvo {
-        width: 36px;
-        height: 36px;
-        border-radius: 11px;
-      }
-      .missao .alvo svg {
-        width: 24px;
-        height: 24px;
-      }
-
-      .ouvir svg {
-        width: 21px;
-      }
-      .jogo {
-        gap: 17px;
-      }
-      .painel,
-      .estrategia .painel {
-        padding: 17px 16px 21px;
-        gap: 16px;
-      }
-      .painel > h2,
-      .estrategia .painel > h2 {
-        font-size: 22px;
-        padding-bottom: 12px;
-        gap: 9px;
-      }
-      .rotulo > svg {
-        display: none;
-      }
-      .rotulo strong {
-        font-size: 16px;
-      }
-      .rotulo small {
-        font-size: 14px;
-        margin-top: 1px;
-      }
-      .contador {
-        gap: 1px;
-      }
-      .contador output {
-        width: 53px;
-        font-size: 21px;
-      }
-      .contador button:not(.kz-botao, .kz-ouvir) {
-        width: 42px;
-        height: 42px;
-        border-radius: 13px;
-      }
-      .ajustes {
-        gap: 17px;
-      }
-      .contas {
-        gap: 7px;
-        padding: 12px;
-      }
-      .linha.total {
-        padding-top: 8px;
-      }
-      .painel .kz-botao {
-        font-size: 19px;
-        min-height: 50px;
-      }
-      .rodape {
-        font-size: 14px;
-        margin-top: 18px;
-      }
-      .rodape button.dica {
-        padding: 3px 7px;
-        gap: 4px;
-      }
-      .rodape svg {
-        width: 18px;
-      }
-      .rodape > div {
-        gap: 14px;
-      }
-      .frutas > h2 {
-        padding-bottom: 0;
-      }
-      .frutas p {
-        font-size: 16px;
-      }
-      .cesta {
-        padding: 10px;
-        gap: 10px;
-      }
-      .cesta button:not(.kz-botao, .kz-ouvir) {
-        width: 60px;
-        height: 60px;
-      }
-      .cesta button > svg:not(.lucide) {
-        width: 48px;
-      }
-      .escolhas button:not(.kz-botao, .kz-ouvir) {
-        padding: 7px 3px;
-        font-size: 16px;
-        border-radius: 15px;
-      }
-      .pedido {
-        display: none;
-      }
-      .pequeno .missao {
-        padding-inline: 16px;
-      }
-      .pequeno .missao h2 {
-        font-size: 20px;
-      }
-      .evento h2 {
-        font-size: 23px;
-      }
-      .evento p,
-      .etiqueta {
-        font-size: 14px;
-      }
-      .copo {
-        width: 59px;
-        height: 85px;
-        right: 7%;
-      }
-      .copo svg {
-        width: 34px;
-      }
-      .pesquisa h3 {
-        font-size: 18px;
-        gap: 7px;
-      }
-      .grafico {
-        gap: 4px;
-        font-size: 13px;
-      }
-      .fim {
-        padding: 20px 16px;
-      }
-      .fim img {
-        height: 100px;
-      }
-      .fim p {
-        font-size: 16px;
-      }
-      .fim h2 {
-        font-size: 24px;
-      }
-      .folha {
-        padding: 20px;
-        font-size: 16px;
-      }
-      .folha h2 {
-        font-size: 22px;
-      }
-      table {
-        font-size: 14px;
-      }
-      td,
-      th {
-        padding: 9px 3px;
-      }
-    }
-    @container kz-janela (max-width: 365px) {
-      .missao .alvo,
-      .pontos {
-        display: none;
-      }
-
-      .utils {
-        gap: 6px;
-      }
-      .tempo,
-      .saldo {
-        font-size: 13px;
-      }
-      .dados {
-        gap: 4px;
-      }
-      .rodape,
-      .rodape button.dica {
-        font-size: 13px;
-      }
-      .rodape button.dica svg:last-child,
-      .anunciar > svg {
-        display: none;
-      }
-      .contador button:not(.kz-botao, .kz-ouvir) {
-        width: 37px;
-      }
-      .linha,
-      .estrategia .linha {
-        font-size: 14px;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation: none;
-        transition: none;
-      }
-    }
-
-    .cesta.arraste {
-      box-shadow: 0 0 0 3px var(--sz-action) inset;
-    }
-    .placa,
-    .resultado,
-    .fim,
-    .estrelas {
-      animation: kz-of-pop 0.22s ease-out;
-    }
-    .placa {
-      transform-origin: 370px 60px;
-    }
-    .resultado .contas .linha {
-      animation: kz-of-aparecer 0.32s ease-out backwards;
-    }
-    .resultado .contas .linha:nth-child(2) {
-      animation-delay: 0.06s;
-    }
-    .resultado .contas .linha:nth-child(3) {
-      animation-delay: 0.12s;
-    }
-    .resultado .contas .linha:nth-child(4) {
-      animation-delay: 0.18s;
-    }
-    .resultado .contas .linha:nth-child(5) {
-      animation-delay: 0.24s;
-    }
-    .resultado .contas .linha:last-child {
-      animation-delay: 0.3s;
-    }
-    @keyframes kz-of-aparecer {
-      from {
-        opacity: 0;
-        transform: translateY(7px);
-      }
-    }
-    .grafico i {
-      transition:
-        height 0.2s,
-        background 0.2s;
-    }
-    @container (max-width: 560px) {
-      .clima {
-        left: 10px;
-        top: 10px;
-        padding: 7px;
-      }
-      .clima span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
-    }
-    @container (min-width: 561px) {
-      .clima {
-        left: 12px;
-        top: 12px;
-        font-size: 14px;
-        max-width: 26cqw;
-      }
-    }
-    @container kz-janela (max-width: 625px) {
-      .rodape,
-      .rodape > div {
-        flex-wrap: wrap;
-        row-gap: 5px;
-      }
-      .rodape > div {
-        margin-left: auto;
-      }
-      .painel .kz-botao {
-        min-height: 53px;
-      }
-      .cenario {
-        aspect-ratio: 1.52;
-      }
-      .miolo {
-        padding-bottom: 18px;
-      }
-    }
-    @media (max-height: 800px) {
-      .miolo {
-        padding-top: 18px;
-      }
-      .topo {
-        margin-bottom: 16px;
-      }
-      .painel,
-      .estrategia .painel {
-        gap: 14px;
-        padding-block: 19px 23px;
-      }
-      .rodape {
-        margin-top: 16px;
-      }
-      .painel .kz-botao {
-        min-height: 53px;
-      }
-      .estrategia .contas {
-        padding-block: 12px;
-      }
-    }
-    @container kz-janela (min-width: 761px) and (max-width: 960px) {
-      .grafico {
-        gap: 3px;
-      }
-    }
-
-    .pegar {
-      cursor: pointer;
-    }
-    .utils {
-      margin-left: auto;
-    }
-    .miolo {
-      padding-block: clamp(14px, 2.7vh, 32px);
-    }
-    .topo {
-      margin-bottom: clamp(14px, 2.3vh, 26px);
-      flex-wrap: wrap;
-    }
-    .topo h1 {
-      font-size: clamp(24px, 3cqw, 38px);
-      flex: 1 1 250px;
-      letter-spacing: -0.4px;
-    }
-    .dados {
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 16px;
-    }
-    .saldo b {
-      font-size: 21px;
-    }
-    .tempo {
-      white-space: nowrap;
-    }
-    .controle .contador button,
-    .ferramenta,
-    .estrategia .contador button,
-    button.ferramenta {
-      min-width: 44px;
-      min-height: 44px;
-    }
-    .rodape button:not(.kz-botao) {
-      min-height: 44px;
-    }
-    .missao .kz-ouvir {
-      flex: none;
-      margin-left: auto;
-    }
-    .total-cesta {
-      text-align: center;
+    [data-tom="bom"] > dd {
       color: var(--kz-verde);
     }
-    .frutas {
-      gap: 15px;
+    [data-tom="rever"] > dd {
+      color: var(--ofi-rever-texto);
     }
-    .frutas small {
-      font-size: var(--fx-apoio);
-      margin: 0;
+  }
+
+  /* ── A barraca ── */
+  .kz-ofi-cena {
+    position: relative;
+    width: 100%;
+    max-width: var(--ofi-cena);
+    margin-inline: auto;
+    aspect-ratio: 600 / 470;
+    overflow: hidden;
+  }
+  .kz-ofi-feira {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .kz-ofi-fruta {
+    position: absolute;
+    top: 49.4%;
+    height: 21.3%;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.1);
+    box-shadow: 0 0 0 3px #fff;
+    cursor: pointer;
+    &[data-preco] {
+      top: 42.1%;
+      height: 28.5%;
     }
-    .projeto .evento {
-      min-height: 136px;
+    &[data-luz] {
+      background: rgb(255 194 46 / 0.3);
+      box-shadow: 0 0 0 5px var(--kz-amarelo);
+    }
+    &:hover:not(:disabled) {
+      background: rgb(255 255 255 / 0.3);
+    }
+    &:focus-visible {
+      outline: 4px solid var(--kz-azul);
+      outline-offset: 4px;
+    }
+    &:disabled {
+      cursor: default;
+    }
+    > span {
+      position: absolute;
+      top: -0.625rem;
+      left: 50%;
       display: flex;
-      flex-direction: column;
+      gap: 1px;
+      padding: 0.2rem 0.35rem;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 2px 0 #cfd9e8;
+      translate: -50% 0;
+    }
+    > span > svg {
+      width: clamp(0.8rem, 2.9cqi, 1.15rem);
+      height: clamp(0.8rem, 2.9cqi, 1.15rem);
+    }
+  }
+  .kz-ofi-pedido > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.875rem;
+    justify-content: center;
+    > svg {
+      width: clamp(2.75rem, 11cqi, 5rem);
+      height: auto;
+    }
+  }
+  .kz-ofi-na-cesta {
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    > ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
       justify-content: center;
     }
-    .evento img,
-    .evento .emblema {
-      position: absolute;
-      right: 6%;
-      bottom: 8%;
-      height: 84%;
-      width: 22%;
-      object-fit: contain;
-    }
-    .evento .emblema {
-      color: var(--sz-card);
-      height: 58%;
-      bottom: 22%;
-      stroke-width: 1.6;
-    }
-    .briefing {
-      display: flex;
-      flex-direction: column;
-      gap: 17px;
-      padding: clamp(18px, 2.1cqw, 32px);
-      font-size: var(--fx-texto);
-    }
-    .briefing p {
-      line-height: 1.5;
-    }
-    .briefing .missao {
-      margin: 0;
-      padding-bottom: 0;
-    }
-    .projeto fieldset {
-      border: 0;
-      margin: 0;
-      padding: 0;
-      min-width: 0;
-    }
-    .projeto legend {
-      font-size: var(--fx-texto);
-      font-weight: 900;
-      margin-bottom: 10px;
-      padding: 0;
-    }
-    .alternativas {
+    > ul button {
+      position: relative;
       display: grid;
-      gap: 7px;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .alternativas button:not(.kz-botao) {
-      flex-direction: column;
-      border: 2px solid var(--sz-line);
+      place-items: center;
+      width: clamp(3rem, 8cqi, 4.25rem);
+      height: clamp(3rem, 8cqi, 4.25rem);
+      padding: 0;
+      border: 0;
+      border-radius: 1.125rem;
       background: var(--sz-card);
-      border-radius: var(--fx-raio);
-      padding: 10px 6px;
-      box-shadow: 0 2px var(--sz-card-step);
-      min-height: 76px;
-      font-size: max(15px, var(--fx-apoio));
-      line-height: 1.2;
-      gap: 4px;
-      overflow-wrap: normal;
-      white-space: normal;
-    }
-    .alternativas button:not(.kz-botao)[aria-pressed="true"] {
-      border-color: var(--sz-action);
-      background: var(--kz-acao-suave);
-      color: var(--sz-action);
-      box-shadow: 0 2px var(--sz-action-step);
-    }
-    .alternativas button:enabled:hover {
-      border-color: var(--sz-action);
-    }
-    .sucesso,
-    .rever {
-      display: flex;
-      gap: 10px;
-      padding: 14px;
-      font-weight: 850;
-      border-radius: var(--fx-raio);
-    }
-    .sucesso {
-      color: var(--kz-guardado-texto);
-      background: var(--kz-guardado-suave);
-    }
-    .rever {
-      color: var(--kz-quase-texto);
-      background: var(--kz-quase-suave);
-    }
-    .trofeu {
-      width: 84px;
-      height: 84px;
-      margin: auto;
-      color: var(--kz-amarelo-degrau);
-    }
-    .fim h2 {
-      display: block;
-    }
-    .fim img {
-      width: auto;
-      justify-self: center;
-    }
-    .painel .kz-botao {
-      min-height: var(--fx-toque);
-    }
-    .contas button.info {
-      position: relative;
-    }
-    .contas button.info::after,
-    .pesquisa button.info::after {
-      content: "";
-      position: absolute;
-      inset: -10px;
-    }
-    .pesquisa button.info {
-      position: relative;
-    }
-    @container kz-janela (max-width: 1000px) {
-      .painel,
-      .estrategia .painel {
-        padding: 18px 15px 22px;
-        gap: 17px;
-      }
-      .dados {
-        gap: 12px;
-      }
-      .topo h1 {
-        font-size: 26px;
-      }
-      .alternativas {
-        grid-template-columns: 1fr;
-      }
-      .alternativas button:not(.kz-botao) {
-        flex-direction: row;
-        min-height: 44px;
-      }
-    }
-    @container kz-janela (max-width: 810px) {
-      .miolo {
-        width: min(94%, 620px);
-      }
-      .topo {
-        gap: 12px;
-      }
-      .dados {
-        width: 100%;
-      }
-      .topo h1 {
-        flex: 1 1 100%;
-      }
-      .projeto .evento {
-        min-height: 125px;
-      }
-      .jogo {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-      .cenario {
-        aspect-ratio: 1.56;
-        flex: none;
-        min-height: 0;
-      }
-      .pequeno .missao {
-        gap: 7px;
-      }
-      .contas {
-        padding: 12px;
-      }
-      .kz-botao {
-        white-space: normal;
-      }
-      .rodape {
-        flex-wrap: wrap;
-      }
-      .rodape > div {
-        margin-left: auto;
-      }
-    }
-    @container kz-janela (max-width: 540px) {
-      .dados {
-        gap: 8px;
-        justify-content: flex-start;
-        font-size: 14px;
-      }
-      .tempo {
-        gap: 4px;
-      }
-      .tempo svg,
-      .pontos {
-        display: none;
-      }
-      .utils {
-        gap: 8px;
-      }
-      .topo h1 {
-        font-size: 24px;
-        gap: 6px;
-      }
-      .topo h1 .logo {
-        width: 32px;
-        height: 32px;
-        border-radius: 11px;
-      }
-      .saldo {
-        padding: 3px 6px;
-        gap: 4px;
-      }
-      .saldo b {
-        font-size: 16px;
-      }
-      .saldo svg {
-        width: 18px;
-        height: 18px;
-      }
-      .escolhas {
-        gap: 6px;
-      }
-      .escolhas button:not(.kz-botao) {
-        font-size: 16px;
-      }
-      .escolhas small {
-        font-size: 14px;
-      }
-      .missao p {
-        font-size: 15px;
-      }
-      .cenario .clima {
-        padding: 5px;
-      }
-      .cesta {
-        gap: 8px;
-        padding: 9px;
-      }
-      .frutas .cesta button:not(.kz-botao) {
-        width: 56px;
-        height: 56px;
-      }
-      .fim {
-        padding-inline: 10px;
-      }
-      .folha {
-        padding: 16px;
-      }
-      .contador output {
-        width: 51px;
-        font-size: 20px;
-      }
-      .frutas .escolhas svg {
-        width: min(15cqw, 70px);
+      box-shadow:
+        0 0 0 2px var(--sz-line),
+        0 4px 0 2px var(--sz-card-step);
+      cursor: pointer;
+      > svg {
+        width: 74%;
         height: auto;
       }
-      .linha {
-        gap: 4px;
+      > span {
+        position: absolute;
+        top: -0.5rem;
+        right: -0.45rem;
+        display: grid;
+        place-items: center;
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: 999px;
+        background: var(--kz-vermelho);
+        color: #fff;
+        > svg {
+          width: 1rem;
+          height: 1rem;
+        }
       }
-      .linha span {
-        gap: 3px;
+      &[data-rever] {
+        background: var(--kz-quase-suave);
+        box-shadow: 0 0 0 4px var(--ofi-rever);
       }
-      .tabela table {
-        font-size: 14px;
+      &:disabled {
+        cursor: default;
       }
-    }
-    @container kz-janela (max-width: 350px) {
-      .controle {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 6px;
-      }
-      .contador {
-        margin-left: auto;
-      }
-      .rotulo strong {
-        font-size: 15px;
-      }
-      .controle .rotulo {
-        max-width: 100%;
-      }
-      .painel,
-      .estrategia .painel {
-        padding: 14px 10px 18px;
-      }
-      .dados {
-        gap: 6px;
-      }
-      .saldo svg,
-      .clima span,
-      .missao .alvo,
-      .anunciar > svg {
-        display: none;
-      }
-      .saldo {
-        font-size: 13px;
-      }
-      .saldo b {
-        font-size: 15px;
-      }
-      .grafico {
-        font-size: 12px;
-        gap: 1px;
-      }
-      .grafico button {
-        min-width: 0;
-      }
-      .tabela td,
-      .tabela th {
-        padding-inline: 2px;
-      }
-      .dados .utils {
-        gap: 6px;
-      }
-      .topo h1 {
-        font-size: 22px;
-      }
-      .missao h2 {
-        font-size: 18px;
+      &:focus-visible {
+        outline: 4px solid var(--kz-azul);
+        outline-offset: 4px;
       }
     }
   }
-  [data-sz-reduced-motion="true"] .kz-of-conteudo * {
-    animation: none;
-    transition: none;
+  .kz-ofi-cesta {
+    width: clamp(7rem, min(24cqi, var(--ofi-cesta, 15rem)), 15rem);
+    max-width: 100%;
+    height: auto;
   }
-  @media (max-height: 610px) {
-    .kz-computador[data-ampliado]:has(.kz-oficina[data-em-uso="true"]:not([hidden])) {
-      min-height: 0;
-      padding: 3px;
-      --pc-borda: 4px;
+  .kz-ofi-moedas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 0.6rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    > span {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      justify-content: center;
     }
+    i {
+      display: grid;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+    }
+    i > svg {
+      width: 100%;
+      height: 100%;
+    }
+    i[data-vaga] {
+      border: 3px dashed var(--ofi-vago);
+    }
+    i[data-a-mais] {
+      box-shadow: 0 0 0 3px var(--ofi-rever);
+    }
+  }
+
+  /* ── A limonada ── */
+  .kz-ofi-mesa[data-quadro="limonada"] .kz-ofi-cena {
+    max-width: none;
+    aspect-ratio: 7 / 4;
+  }
+  @container kz-ofi (width >= 48rem) {
+    .kz-ofi-mesa[data-quadro="limonada"] .kz-ofi-cena {
+      height: clamp(
+        13.5rem,
+        calc(100dvh - var(--ofi-fora, 28.5rem) - var(--ofi-janela, 0rem)),
+        24.5rem
+      );
+      aspect-ratio: auto;
+    }
+  }
+  .kz-ofi-clima {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    gap: 0.4em;
+    align-items: center;
+    padding: 0.3em 0.8em;
+    border-radius: 999px;
+    background: var(--sz-card);
+    font-size: var(--fx-apoio);
+    font-weight: 900;
+    > svg {
+      width: 1.3em;
+      height: 1.3em;
+    }
+    /* Na barraca estreita, embaixo é o lugar da lousa com o preço. */
+    @container kz-ofi (width < 30rem) {
+      top: 0.4rem;
+      right: 0.4rem;
+      bottom: auto;
+      padding: 0.2em 0.6em;
+    }
+  }
+  .kz-ofi-placas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--fx-vao) * 0.35);
+    > div {
+      padding: 0.6rem 0.4rem;
+      line-height: 1.2;
+      text-align: center;
+    }
+    dt,
+    dd > span {
+      display: block;
+      color: var(--sz-ink-muted);
+      font-size: var(--fx-apoio);
+    }
+    b {
+      font: 800 calc(var(--fx-texto) * 1.12) / 1.25 var(--font-display);
+    }
+  }
+
+  /* ── O protótipo ── */
+  .kz-ofi-prototipo {
+    display: grid;
+    place-items: center;
+    padding: calc(var(--fx-vao) * 0.6);
+    background: #eaf1ff;
+    > svg {
+      width: auto;
+      max-width: 100%;
+      height: var(--ofi-desenho, clamp(8rem, 20dvh, 11rem));
+    }
+  }
+  .kz-ofi-ideia {
+    display: grid;
+    grid-template-columns: repeat(2, 6.5rem);
+    gap: 3.5rem 3rem;
+    place-items: center;
+    position: relative;
+    > span,
+    > b {
+      display: grid;
+      place-items: center;
+      border-radius: 1.75rem;
+      background: #fff;
+    }
+    /* Os dois braços que ligam cada escolha ao objeto. */
+    > span::after {
+      position: absolute;
+      top: 6.5rem;
+      width: 0.75rem;
+      height: 4.25rem;
+      background: color-mix(in oklab, var(--kz-cor) 45%, #fff);
+      content: "";
+    }
+    > span {
+      z-index: 1;
+      width: 6.5rem;
+      height: 6.5rem;
+      box-shadow: 0 0 0 4px var(--kz-cor);
+      color: var(--kz-cor);
+    }
+    > span[data-vago] {
+      box-shadow: none;
+      border: 4px dashed var(--ofi-vago);
+    }
+    > b {
+      z-index: 1;
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 7.5rem;
+      background: var(--kz-cor);
+      color: var(--kz-tinta, #fff);
+    }
+    svg {
+      width: 3.75rem;
+      height: 3.75rem;
+    }
+    > b > svg {
+      width: 5rem;
+      height: 5rem;
+    }
+  }
+
+  /* ── Os dias da encomenda ── */
+  .kz-ofi-dias > [role="img"] {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--ofi-dias), minmax(0, 1fr));
+    gap: 0.5rem 0.375rem;
+    &::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(100% * var(--ofi-prazo) / var(--ofi-dias) - 1.5px);
+      z-index: 1;
+      border-left: 3px dashed var(--ofi-rever-texto);
+      content: "";
+    }
+    > b {
+      grid-row: 1;
+      padding-block: 0.25rem;
+      border-radius: 0.5rem;
+      background: #e2ecff;
+      text-align: center;
+      white-space: nowrap;
+      &[data-fora] {
+        background: #f1f4f9;
+        color: var(--sz-ink-muted);
+      }
+    }
+    > span {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 2.75rem;
+      padding-inline: 0.25rem;
+      border-radius: 0.625rem;
+      background: var(--kz-azul);
+      color: #fff;
+      font-size: var(--fx-apoio);
+      white-space: nowrap;
+      /* O prazo tracejado passa por trás do nome. */
+      > * {
+        position: relative;
+        z-index: 2;
+        background: inherit;
+      }
+      > svg {
+        flex: none;
+        width: 1.15rem;
+        height: 1.15rem;
+      }
+      &[data-tipo="espera"] {
+        background: #5d6b8a;
+      }
+      &[data-tipo="entrega"] {
+        background: var(--kz-verde);
+      }
+      &[data-tipo="atrasa"] {
+        background: var(--ofi-rever-texto);
+      }
+    }
+    > p {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-column: 1 / -1;
+      place-items: center;
+      min-height: 5.25rem;
+      padding-inline: 0.75rem;
+      border: 3px dashed var(--ofi-vago);
+      border-radius: 0.75rem;
+      background: var(--sz-card);
+      color: var(--sz-ink-muted);
+      text-align: center;
+    }
+  }
+  /* Sem largura para a palavra inteira, fica o desenho. */
+  @container kz-ofi (width < 30rem) {
+    .kz-ofi-dias > [role="img"] > span > svg {
+      display: none;
+    }
+  }
+  .kz-ofi-dias > [data-apertado] > span:not([data-tipo="producao"]) > span,
+  .kz-ofi-dias > [data-apertado] > b > span {
+    display: none;
+  }
+  .kz-ofi-dias > [data-apertado] > span > svg.lucide {
+    display: block;
+  }
+
+  /* ── A procura em cada preço ── */
+  .kz-ofi-procura {
+    justify-content: space-between;
+    > p {
+      color: var(--sz-ink-muted);
+      font-size: var(--fx-apoio);
+    }
+  }
+  .kz-ofi-barras {
+    --ofi-alto: clamp(
+      var(--ofi-barra, 7rem),
+      calc(100dvh - var(--ofi-fora, 38rem) - var(--ofi-janela, 0rem)),
+      14.5rem
+    );
+    --ofi-rotulo: 1.9rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(0.375rem, 1.6cqi, 0.875rem);
+    grid-template-rows: calc(var(--ofi-alto) + var(--ofi-rotulo));
+    align-items: end;
+    padding-top: 1.75rem;
+    /* A linha tracejada: os copos preparados, na mesma escala das barras. */
+    &::after {
+      position: absolute;
+      right: 0;
+      bottom: calc(var(--ofi-rotulo) + var(--ofi-alto) * var(--ofi-preparados));
+      left: 0;
+      border-top: 3px dashed var(--ofi-rever-texto);
+      content: "";
+      pointer-events: none;
+    }
+    > button {
+      display: grid;
+      grid-template-rows: auto auto var(--ofi-rotulo);
+      gap: 0;
+      justify-items: center;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--sz-ink-muted);
+      font: inherit;
+      cursor: pointer;
+      &:disabled {
+        cursor: default;
+      }
+      &:focus-visible {
+        outline: 4px solid var(--kz-azul);
+        outline-offset: 4px;
+        border-radius: 0.5rem;
+      }
+    }
+    b {
+      position: relative;
+      z-index: 1;
+      padding-inline: 0.3rem;
+      border-radius: 0.375rem;
+      background: var(--sz-card);
+      line-height: 1.2;
+    }
+    i {
+      display: block;
+      width: 100%;
+      max-width: 4.5rem;
+      height: calc(var(--ofi-alto) * var(--ofi-parte));
+      border-radius: 6px 6px 0 0;
+      background: #a9c2f7;
+      transition: height 0.2s;
+    }
+    span {
+      align-self: end;
+      width: 100%;
+      height: 100%;
+      padding-top: 0.2rem;
+      border-top: 2px solid var(--ofi-vago);
+      text-align: center;
+      white-space: nowrap;
+    }
+    > [aria-pressed="true"] {
+      color: var(--sz-ink);
+      font-weight: 900;
+      > b {
+        font-size: calc(var(--fx-texto) * 1.12);
+      }
+      > i {
+        background: var(--kz-azul);
+      }
+    }
+  }
+  .kz-ofi-legenda::before {
+    display: inline-block;
+    width: 1.6rem;
+    margin-inline-end: 0.5rem;
+    border-top: 3px dashed var(--ofi-rever-texto);
+    content: "";
+    vertical-align: middle;
+  }
+
+  /* ── A proposta ── */
+  .kz-ofi-documento {
+    border-top: 0.625rem solid #b55a00;
+    h3 {
+      font-size: calc(var(--fx-texto) * 1.4);
+    }
+    strong {
+      display: flex;
+      gap: 0.4em;
+      align-items: center;
+      color: var(--kz-verde);
+      font-weight: 900;
+      > svg {
+        width: 1.4em;
+        height: 1.4em;
+      }
+    }
+  }
+  .kz-ofi .kz-ofi-caixa dl > div:not(:last-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+    align-items: center;
+    border: 0;
+    dd {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(4.6em, auto);
+      gap: 0.6rem;
+      align-items: center;
+    }
+    i {
+      display: block;
+      height: 1.35rem;
+      border-radius: 0.375rem;
+      background: #eef2f8;
+      overflow: hidden;
+    }
+    i > i {
+      height: 100%;
+      background: var(--kz-azul);
+      transition: width 0.2s;
+      &[data-tipo="entrada"] {
+        background: #6fa0ff;
+      }
+      &[data-tipo="gastos"] {
+        background: #5d6b8a;
+      }
+    }
+  }
+  @container kz-ofi (width < 30rem) {
+    .kz-ofi .kz-ofi-caixa dl > div:not(:last-child) {
+      grid-template-columns: minmax(0, 6.75rem) minmax(0, 1fr);
+    }
+  }
+
+  /* ── As rodadas, no pé da janela ── */
+  .kz-ofi-rodadas {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-inline-start: auto;
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+    white-space: nowrap;
+    + .kz-botao.kz-botao {
+      margin-inline-start: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kz-ofi-cai {
+      animation: kz-ofi-cai 0.28s ease-out;
+    }
+    .kz-ofi-na-cesta > ul[data-lembrar] button > span {
+      animation: kz-ofi-chama 0.5s ease-in-out;
+    }
+  }
+}
+@keyframes kz-ofi-cai {
+  from {
+    opacity: 0;
+    translate: 0 -46px;
+  }
+}
+@keyframes kz-ofi-chama {
+  30%,
+  70% {
+    scale: 1.35;
+  }
+  50% {
+    scale: 1;
   }
 }

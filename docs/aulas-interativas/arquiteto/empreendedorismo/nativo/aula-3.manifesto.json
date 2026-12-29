@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Custo por unidade. Estimar o custo total do material. Mostre o bloco Faça você. Multiplique o preço de um caderno pelo tamanho da encomenda. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+      "plannedVideo": "Título: Custo por unidade. Estimar o custo total do material. Mostre o bloco Faça você. Multiplique o preço de um caderno pelo tamanho da encomenda. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
     },
     {
       "key": "orientacao",
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
                 "config": {
                   "mechanic": "simulador",
@@ -42,7 +42,7 @@
                   "id": "of-aq-s3-1",
                   "band": "arquiteto",
                   "title": "Custo por unidade",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -55,7 +55,7 @@
                     {
                       "title": "Custo por unidade",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                       "done": [
                         {
@@ -76,7 +76,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "0,2"]],
@@ -91,7 +91,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
                 "config": {
                   "mechanic": "simulador",
@@ -99,7 +99,7 @@
                   "id": "of-aq-s3-2",
                   "band": "arquiteto",
                   "title": "Custo por unidade",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -112,7 +112,7 @@
                     {
                       "title": "Custo por unidade",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                       "done": [
                         {
@@ -133,7 +133,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "1,1"]],
@@ -148,7 +148,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
                 "config": {
                   "mechanic": "simulador",
@@ -156,7 +156,7 @@
                   "id": "of-aq-s3-3",
                   "band": "arquiteto",
                   "title": "Custo por unidade",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -169,7 +169,7 @@
                     {
                       "title": "Custo por unidade",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                       "done": [
                         {
@@ -190,7 +190,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "1,2"]],

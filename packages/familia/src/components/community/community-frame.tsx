@@ -50,7 +50,9 @@ export function CommunityFrame({
   children: ReactNode
 }) {
   const pathname = usePathname() ?? ''
-  const embedded = isEmbeddedAppPath(pathname)
+  // O Meu Computador também cabe na tela, embaixo do cabeçalho das ferramentas. No Kids ele é uma
+  // página com o menu do lado, por isso não entra na lista comum.
+  const embedded = isEmbeddedAppPath(pathname) || pathname === '/meu-computador'
   const lesson = isLessonPath(pathname)
   const live = isLiveRoomPath(pathname)
   // Aula e sala usam o mesmo espaço de conteúdo; as demais páginas cuidam da largura do

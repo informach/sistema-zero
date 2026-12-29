@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Perto de F e J. Localizar as letras da fileira do meio. Mostre o bloco Faça você. Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras. Demonstre “asa” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: Perto de F e J. Localizar as letras da fileira do meio. Mostre o bloco Faça você. Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras. Demonstre “asa” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
@@ -30,7 +30,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
         "hints": [],
         "required": true,
         "activity": {
@@ -43,7 +43,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras."
                 ],
@@ -53,7 +53,7 @@
                   "id": "dg-ex-a-1-1",
                   "band": "explorador",
                   "title": "Perto de F e J",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -66,7 +66,7 @@
                     {
                       "title": "Volte a F e J",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                       "done": [
                         {
@@ -88,7 +88,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "asa"]],
@@ -103,7 +103,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras."
                 ],
@@ -113,7 +113,7 @@
                   "id": "dg-ex-a-1-2",
                   "band": "explorador",
                   "title": "Perto de F e J",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -126,7 +126,7 @@
                     {
                       "title": "Volte a F e J",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                       "done": [
                         {
@@ -148,7 +148,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "sala"]],
@@ -163,7 +163,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras."
                 ],
@@ -173,7 +173,7 @@
                   "id": "dg-ex-a-1-3",
                   "band": "explorador",
                   "title": "Perto de F e J",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -186,7 +186,7 @@
                     {
                       "title": "Volte a F e J",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                       "done": [
                         {
@@ -208,7 +208,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "fada"]],

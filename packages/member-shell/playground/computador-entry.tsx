@@ -127,11 +127,27 @@ function Pagina({ missao }: { missao: Missao }) {
     />
   )
 }
+/** O Meu Computador na página do Kids: o menu do lado, ou o alto e a barra no tablet e no celular. */
+function PaginaDoComputador({ faixa }: { faixa: Parameters<typeof MeuComputador>[0]['faixa'] }) {
+  return (
+    <div className="pagina-do-pc" data-band={faixa}>
+      <aside aria-hidden />
+      <main>
+        <MeuComputador
+          faixa={faixa}
+          perfil="amostra"
+          voltar={<Voltar href="#" para="Criar" />}
+          apoios={null}
+        />
+      </main>
+    </div>
+  )
+}
 const raiz = document.getElementById('app')
 if (raiz)
   createRoot(raiz).render(
     pedido.has('livre') && missao ? (
-      <MeuComputador faixa={missao.config.band} perfil="amostra" />
+      <PaginaDoComputador faixa={missao.config.band} />
     ) : amostra ? (
       <PaginaDaAula
         amostra={{ ...amostra, faixa: band }}
