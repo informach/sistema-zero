@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
@@ -31,10 +32,25 @@ const marcarTudo = async (p) => {
   }
 }
 
+const muralVazio = (titulo) =>
+  depois(esperar(titulo), async (p) => {
+    const tela = p.viewportSize()
+    if (tela.width < 1024 || tela.height < 900) return
+    const medidas = await p.locator('.kz-mural-vazio').evaluate((el) => ({
+      faixa: el.closest('[data-band]').dataset.band,
+      altura: el.getBoundingClientRect().height,
+      foto: el.querySelector('img').getBoundingClientRect().width,
+      texto: el.querySelector('.kz-recado__texto').getBoundingClientRect().width,
+    }))
+    const minimo = { faisca: 520, explorador: 600, construtor: 560, inventor: 560 }
+    assert.ok(medidas.altura >= (minimo[medidas.faixa] ?? 460))
+    assert.ok(medidas.foto > 0 && medidas.texto > 0)
+  })
+
 /** Cada roteiro: [tela, cena, nome da foto, toques]. O Mural das duas faixas menores. */
 const MURAL = ({ convite, vazio, falha, motivo, avisar, obrigado }) => [
   ['mural', 'cheia', 'Mural', esperar('O sapo feliz')],
-  ['mural', 'vazia', 'MuralVazio', esperar(vazio)],
+  ['mural', 'vazia', 'MuralVazio', muralVazio(vazio)],
   ['mural', 'falha', 'MuralNao', esperar(falha)],
   ['mural-fechado', 'cheia', 'MuralFechado'],
   ['mural', 'cheia', 'MuralJogo', depois(abrirJogo('O sapo feliz'), esperar('Algo me incomodou'))],
@@ -97,7 +113,7 @@ const DAS_MAIORES = ({ comPedido, turma = false }) => [
     comPedido ? 'mural' : 'mural-direto',
     'vazia',
     'MuralVazio',
-    esperar('Os projetos dos criadores vão aparecer aqui!'),
+    muralVazio('Os projetos dos criadores vão aparecer aqui!'),
   ],
   ['mural', 'falha', 'MuralNao', esperar('Os jogos não vieram agora')],
   ['mural-fechado', 'cheia', 'MuralFechado'],

@@ -1436,31 +1436,68 @@
 }
 @media (width >= 64rem) {
   [data-band="faisca"]
-    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio) {
+    .kz-recado:is(
+      .kz-para-fazer-vazio,
+      .kz-certificados-vazio,
+      .kz-recados-vazio,
+      .kz-mural-vazio
+    ) {
     min-height: max(32.5rem, 100dvh - var(--kz-vazio-reserva, 12.375rem));
     padding: 3.25rem 2.5rem;
     gap: 1.625rem;
   }
   [data-band="faisca"]
-    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio)
+    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio, .kz-mural-vazio)
     .kz-recado__texto {
     font-size: var(--fx-cartao);
     gap: 1.625rem;
   }
   [data-band="faisca"]
-    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio)
+    .kz-recado:is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-recados-vazio, .kz-mural-vazio)
     .kz-secao {
     font-size: 2.625rem;
     line-height: 1.08;
   }
-  [data-band="faisca"] :is(.kz-para-fazer-vazio, .kz-certificados-vazio) .kz-linha {
+  [data-band="faisca"]
+    :is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-mural-vazio)
+    .kz-linha {
     gap: 1rem;
   }
-  [data-band="faisca"] :is(.kz-para-fazer-vazio, .kz-certificados-vazio) .kz-acoes {
+  [data-band="faisca"]
+    :is(.kz-para-fazer-vazio, .kz-certificados-vazio, .kz-mural-vazio)
+    .kz-acoes {
     margin-top: 0;
   }
   [data-band="faisca"] .kz-cabecalho > .kz-linha:has(> .kz-quadrado) {
     gap: 1.125rem;
+  }
+}
+
+/* Mural sem jogos. A foto pode encolher sem tirar o espaço da ação ao lado. */
+@media (width >= 64rem) {
+  .kz-mural-vazio {
+    min-height: min(var(--kz-mural-altura, 28.75rem), 100dvh - 12.375rem);
+  }
+  [data-band="explorador"] .kz-mural-vazio {
+    --kz-mural-altura: 37.5rem;
+  }
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-mural-vazio {
+    --kz-mural-altura: 35rem;
+  }
+  .kz-mural-vazio > .kz-familia {
+    max-width: min(100% - 23.5rem, 65%);
+    flex: none;
+    height: calc(var(--fx-zappy) * 2.6);
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+  }
+  [data-band="faisca"] .kz-mural-vazio {
+    /* Margens da página, altura do título e intervalo até o cartão. */
+    --kz-vazio-reserva: calc(6.5rem + var(--fx-titulo) * 1.08 + var(--fx-vao));
+  }
+  [data-band="faisca"] .kz-mural-vazio > .kz-familia {
+    height: 17.75rem;
+    max-width: 100%;
+    border-radius: 1.625rem;
   }
 }
 
@@ -2001,11 +2038,12 @@
     > .kz-linha {
     min-height: var(--fx-ouvir);
   }
-  /* O cartão de certificados mede a coluna pelo conteúdo do título. */
+  /* A coluna é medida pelo título mesmo quando a leitura está desativada. */
   [data-band="construtor"][data-sz-ouvir="false"]
-    .kz-certificados-vazio
+    :is(.kz-certificados-vazio, .kz-mural-vazio)
     .kz-recado__texto
     > .kz-linha:has(> .kz-ouvir)::after {
+    flex: none;
     width: var(--fx-ouvir);
     content: "";
   }
