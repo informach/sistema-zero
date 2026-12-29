@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Avisos de última hora. Combinar sinais e números em comunicados curtos. Mostre o bloco Faça você. Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido. Demonstre “Atenção!” no teclado e mostre como concluir a rodada e conferir."
+      "plannedVideo": "Título: Avisos de última hora. Combinar sinais e números em comunicados curtos. Mostre o bloco Faça você. Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido. Demonstre “Atenção!” no teclado e mostre que a última letra certa já confere a rodada."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido. Comece com “Atenção!”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
+        "text": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido. Comece com “Atenção!”. Toque em Dica para ver a próxima tecla. Vá no seu ritmo."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Digitação",
-        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Copie o modelo. A última letra já confere sozinha.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
                 ],
@@ -44,7 +44,7 @@
                   "id": "dg-vs-a-9-1",
                   "band": "visionario",
                   "title": "Avisos de última hora",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -57,7 +57,7 @@
                     {
                       "title": "Confira o sinal final",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
                       "done": [
                         {
@@ -79,7 +79,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Atenção!"]],
@@ -94,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
                 ],
@@ -104,7 +104,7 @@
                   "id": "dg-vs-a-9-2",
                   "band": "visionario",
                   "title": "Avisos de última hora",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -117,7 +117,7 @@
                     {
                       "title": "Confira o sinal final",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
                       "done": [
                         {
@@ -139,7 +139,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Lote 2 aberto."]],
@@ -154,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Copie o modelo. A última letra já confere sozinha.",
                 "hints": [
                   "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
                 ],
@@ -164,7 +164,7 @@
                   "id": "dg-vs-a-9-3",
                   "band": "visionario",
                   "title": "Avisos de última hora",
-                  "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                  "goal": "Copie o modelo. A última letra já confere sozinha.",
                   "help": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
                   "apps": ["Digitação"],
                   "model": "desktop",
@@ -177,7 +177,7 @@
                     {
                       "title": "Confira o sinal final",
                       "app": "Digitação",
-                      "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "say": "Copie o modelo. A última letra já confere sozinha.",
                       "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
                       "done": [
                         {
@@ -199,7 +199,7 @@
                     {
                       "key": "digitou",
                       "accept": ["sim"],
-                      "hint": "Complete a sequência e volte à atividade."
+                      "hint": "Digite até a última letra."
                     }
                   ],
                   "example": [["digitar", "Show às 21:30!"]],

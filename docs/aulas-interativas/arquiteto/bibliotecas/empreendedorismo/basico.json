@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Some o gasto com material e o custo dos dias de trabalho."],
                     "config": {
                       "mechanic": "simulador",
@@ -116,7 +116,7 @@
                       "id": "of-aq-1",
                       "band": "arquiteto",
                       "title": "Fábrica de cadernos",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Some o gasto com material e o custo dos dias de trabalho.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -129,7 +129,7 @@
                         {
                           "title": "Fábrica de cadernos",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Some o gasto com material e o custo dos dias de trabalho.",
                           "done": [
                             {
@@ -149,7 +149,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,2"]],
@@ -176,7 +176,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Some o gasto com material e o custo dos dias de trabalho."],
                     "config": {
                       "mechanic": "simulador",
@@ -184,7 +184,7 @@
                       "id": "of-aq-2",
                       "band": "arquiteto",
                       "title": "Fábrica de cadernos",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Some o gasto com material e o custo dos dias de trabalho.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -197,7 +197,7 @@
                         {
                           "title": "Fábrica de cadernos",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Some o gasto com material e o custo dos dias de trabalho.",
                           "done": [
                             {
@@ -217,7 +217,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
@@ -244,7 +244,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Some o gasto com material e o custo dos dias de trabalho."],
                     "config": {
                       "mechanic": "simulador",
@@ -252,7 +252,7 @@
                       "id": "of-aq-3",
                       "band": "arquiteto",
                       "title": "Fábrica de cadernos",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Some o gasto com material e o custo dos dias de trabalho.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -265,7 +265,7 @@
                         {
                           "title": "Fábrica de cadernos",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Some o gasto com material e o custo dos dias de trabalho.",
                           "done": [
                             {
@@ -285,7 +285,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,2"]],
@@ -403,7 +403,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -446,7 +446,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
                     "config": {
                       "mechanic": "simulador",
@@ -454,7 +454,7 @@
                       "id": "of-aq-s10-1",
                       "band": "arquiteto",
                       "title": "Equipe da vez",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -467,7 +467,7 @@
                         {
                           "title": "Equipe da vez",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
                           "done": [
                             {
@@ -488,7 +488,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,2"]],
@@ -515,7 +515,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
                     "config": {
                       "mechanic": "simulador",
@@ -523,7 +523,7 @@
                       "id": "of-aq-s10-2",
                       "band": "arquiteto",
                       "title": "Equipe da vez",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -536,7 +536,7 @@
                         {
                           "title": "Equipe da vez",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
                           "done": [
                             {
@@ -557,7 +557,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
@@ -584,7 +584,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
                     "config": {
                       "mechanic": "simulador",
@@ -592,7 +592,7 @@
                       "id": "of-aq-s10-3",
                       "band": "arquiteto",
                       "title": "Equipe da vez",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -605,7 +605,7 @@
                         {
                           "title": "Equipe da vez",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
                           "done": [
                             {
@@ -626,7 +626,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,2"]],
@@ -744,7 +744,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+        "startingInstructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -787,7 +787,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
                     "config": {
                       "mechanic": "simulador",
@@ -795,7 +795,7 @@
                       "id": "of-aq-s11-1",
                       "band": "arquiteto",
                       "title": "Preço do papel",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -808,7 +808,7 @@
                         {
                           "title": "Preço do papel",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                           "done": [
                             {
@@ -829,7 +829,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
@@ -856,7 +856,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
                     "config": {
                       "mechanic": "simulador",
@@ -864,7 +864,7 @@
                       "id": "of-aq-s11-2",
                       "band": "arquiteto",
                       "title": "Preço do papel",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -877,7 +877,7 @@
                         {
                           "title": "Preço do papel",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                           "done": [
                             {
@@ -898,7 +898,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "1,2"]],
@@ -925,7 +925,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
                     "config": {
                       "mechanic": "simulador",
@@ -933,7 +933,7 @@
                       "id": "of-aq-s11-3",
                       "band": "arquiteto",
                       "title": "Preço do papel",
-                      "goal": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
@@ -946,7 +946,7 @@
                         {
                           "title": "Preço do papel",
                           "app": "Oficina de Ideias",
-                          "say": "Alcance a meta e use Voltar à atividade. Depois, toque em Conferir.",
+                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                           "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
                           "done": [
                             {
@@ -967,7 +967,7 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Alcance a meta da rodada e confira."
+                          "hint": "Mude uma escolha e toque em Conferir."
                         }
                       ],
                       "example": [["oficina", "0,2"]],

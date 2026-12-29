@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A faixa de negociação. Estabelecer o preço mínimo viável. Mostre o bloco Faça você. Compare custos mais lucro mínimo com o teto informado pelo cliente. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+      "plannedVideo": "Título: A faixa de negociação. Estabelecer o preço mínimo viável. Mostre o bloco Faça você. Compare custos mais lucro mínimo com o teto informado pelo cliente. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
     },
     {
       "key": "orientacao",
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
         "hints": [],
         "required": true,
         "activity": {
@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": ["Compare custos mais lucro mínimo com o teto informado pelo cliente."],
                 "config": {
                   "mechanic": "simulador",
@@ -42,7 +42,7 @@
                   "id": "of-rl-s8-1",
                   "band": "realizador",
                   "title": "A faixa de negociação",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -55,7 +55,7 @@
                     {
                       "title": "A faixa de negociação",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                       "done": [
                         {
@@ -76,7 +76,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "2,2"]],
@@ -91,7 +91,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": ["Compare custos mais lucro mínimo com o teto informado pelo cliente."],
                 "config": {
                   "mechanic": "simulador",
@@ -99,7 +99,7 @@
                   "id": "of-rl-s8-2",
                   "band": "realizador",
                   "title": "A faixa de negociação",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -112,7 +112,7 @@
                     {
                       "title": "A faixa de negociação",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                       "done": [
                         {
@@ -133,7 +133,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "0,0"]],
@@ -148,7 +148,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": ["Compare custos mais lucro mínimo com o teto informado pelo cliente."],
                 "config": {
                   "mechanic": "simulador",
@@ -156,7 +156,7 @@
                   "id": "of-rl-s8-3",
                   "band": "realizador",
                   "title": "A faixa de negociação",
-                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                   "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
@@ -169,7 +169,7 @@
                     {
                       "title": "A faixa de negociação",
                       "app": "Oficina de Ideias",
-                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                       "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                       "done": [
                         {
@@ -190,7 +190,7 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Alcance a meta da rodada e confira."
+                      "hint": "Mude uma escolha e toque em Conferir."
                     }
                   ],
                   "example": [["oficina", "1,1"]],

@@ -65,7 +65,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -108,7 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
                     ],
@@ -118,7 +118,7 @@
                       "id": "dg-aq-b-3-1-1",
                       "band": "arquiteto",
                       "title": "Variáveis",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -131,7 +131,7 @@
                         {
                           "title": "Isole o sinal de igual",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                           "done": [
                             {
@@ -153,7 +153,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "fila = 2"]],
@@ -180,7 +180,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
                     ],
@@ -190,7 +190,7 @@
                       "id": "dg-aq-b-3-1-2",
                       "band": "arquiteto",
                       "title": "Variáveis",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -203,7 +203,7 @@
                         {
                           "title": "Isole o sinal de igual",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                           "done": [
                             {
@@ -225,7 +225,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "vagas = 12"]],
@@ -252,7 +252,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
                     ],
@@ -262,7 +262,7 @@
                       "id": "dg-aq-b-3-1-3",
                       "band": "arquiteto",
                       "title": "Variáveis",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -275,7 +275,7 @@
                         {
                           "title": "Isole o sinal de igual",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
                           "done": [
                             {
@@ -297,7 +297,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "totalVagas = 24"]],
@@ -343,7 +343,7 @@
               "objective": "Distinguir um identificador de seu valor.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
               ],
               "rubricVersion": 1
@@ -415,7 +415,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -444,7 +444,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -458,7 +458,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                     ],
@@ -468,7 +468,7 @@
                       "id": "dg-aq-b-3-2-1",
                       "band": "arquiteto",
                       "title": "Teste de espaço",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -481,7 +481,7 @@
                         {
                           "title": "Compare os valores",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                           "done": [
                             {
@@ -503,7 +503,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "fila < 8"]],
@@ -530,7 +530,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                     ],
@@ -540,7 +540,7 @@
                       "id": "dg-aq-b-3-2-2",
                       "band": "arquiteto",
                       "title": "Teste de espaço",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -553,7 +553,7 @@
                         {
                           "title": "Compare os valores",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                           "done": [
                             {
@@ -575,7 +575,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "vagas >= 2"]],
@@ -602,7 +602,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                     ],
@@ -612,7 +612,7 @@
                       "id": "dg-aq-b-3-2-3",
                       "band": "arquiteto",
                       "title": "Teste de espaço",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -625,7 +625,7 @@
                         {
                           "title": "Compare os valores",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                           "done": [
                             {
@@ -647,7 +647,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "altura <= 12"]],
@@ -693,7 +693,7 @@
               "objective": "Preservar operadores compostos em uma condição.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
               ],
               "rubricVersion": 1
@@ -765,7 +765,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "startingInstructions": "Copie o modelo. A última letra já confere sozinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -794,7 +794,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
               "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -808,7 +808,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                     ],
@@ -818,7 +818,7 @@
                       "id": "dg-aq-b-3-3-1",
                       "band": "arquiteto",
                       "title": "Texto na tela",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -831,7 +831,7 @@
                         {
                           "title": "Feche os parênteses",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                           "done": [
                             {
@@ -853,7 +853,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "print(12)"]],
@@ -880,7 +880,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                     ],
@@ -890,7 +890,7 @@
                       "id": "dg-aq-b-3-3-2",
                       "band": "arquiteto",
                       "title": "Texto na tela",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -903,7 +903,7 @@
                         {
                           "title": "Feche os parênteses",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                           "done": [
                             {
@@ -925,7 +925,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "print(\"Lado\")"]],
@@ -952,7 +952,7 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                    "prompt": "Copie o modelo. A última letra já confere sozinha.",
                     "hints": [
                       "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                     ],
@@ -962,7 +962,7 @@
                       "id": "dg-aq-b-3-3-3",
                       "band": "arquiteto",
                       "title": "Texto na tela",
-                      "goal": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                      "goal": "Copie o modelo. A última letra já confere sozinha.",
                       "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "apps": ["Digitação"],
                       "model": "desktop",
@@ -975,7 +975,7 @@
                         {
                           "title": "Feche os parênteses",
                           "app": "Digitação",
-                          "say": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                          "say": "Copie o modelo. A última letra já confere sozinha.",
                           "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                           "done": [
                             {
@@ -997,7 +997,7 @@
                         {
                           "key": "digitou",
                           "accept": ["sim"],
-                          "hint": "Complete a sequência e volte à atividade."
+                          "hint": "Digite até a última letra."
                         }
                       ],
                       "example": [["digitar", "print(\"Pátio A\")"]],
@@ -1043,7 +1043,7 @@
               "objective": "Fechar aspas e parênteses na ordem correta.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Toque em Dica para destacar a próxima tecla. Vá no seu ritmo.",
                 "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
               ],
               "rubricVersion": 1
