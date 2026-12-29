@@ -19,9 +19,14 @@ def aplicar(clipes):
     # Somente o primeiro clipe próprio. A numeração das aulas de Finanças recomeça.
     primeiro = clipes[0]
     assert primeiro['aula'] == 1
+    # A cena pode abrir com a família. A identificação acompanha a primeira
+    # fala de quem apresenta, sem cobrir o diálogo de outros personagens.
+    inicio = primeiro['eventos'][0]
+    if inicio.get('pose') == 'falando' and inicio.get('alvo') != primeiro['locutor']:
+        inicio = next(e for e in primeiro['eventos'] if e.get('alvo') == primeiro['locutor'])
     primeiro['identificacaoVisual'] = {
         **identificacao(primeiro['locutor']),
-        'ancora': primeiro['eventos'][0]['ancora'],
+        'ancora': inicio['ancora'],
     }
 
 def gerar_arte():

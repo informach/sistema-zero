@@ -4,9 +4,9 @@ Revisão de preparação de 28/12/2026. Leitura para a equipe e para famílias i
 
 ## A pergunta que organiza o curso
 
-Uma mãe percebe que o filho ri com ela de um vídeo e também perde a hora de sair porque começou outro. Pode gostar do primeiro momento e querer mudar o segundo. O curso começa com esse incômodo. Em seguida, ensina a proteger tempo e segurança. Só então compara duas tardes com a mesma duração e pergunta o que a criança precisou fazer em cada uma. Essa comparação permite enxergar a ferramenta e, depois, aprender a usá-la.
+Enquanto Júlio prepara o jantar, Dedé pede para assistir um pouco. A cena pode ser tranquila ou despertar preocupação. A aula pergunta o que a família pode fazer com a tecnologia que já usa. A analogia do fogo ajuda a pensar em finalidade e cuidado. Ela tem um limite importante. O desenho do aplicativo também influencia o que aparece e as escolhas disponíveis.
 
-A proposta é que o responsável consiga escolher um limite, reconhecer uma oportunidade, oferecer ajuda e conferir o que aconteceu. Uma decisão satisfatória pode ser desligar, escolher outro conteúdo ou deixar o filho descansar. O uso mais trabalhoso nem sempre é o que cabe naquela família ou naquele dia.
+A proposta é descobrir o que desperta a curiosidade da criança, reconhecer uma oportunidade, oferecer ajuda quando couber e observar o que aconteceu. A criança também pode se divertir e descansar. Há ocasiões em que a família vai preferir deixar a tela de lado.
 
 ## O que foi examinado
 
@@ -18,9 +18,9 @@ As fontes têm papéis diferentes. Um levantamento descreve hábitos. Um guia re
 
 O levantamento de dezembro de 2026 foi revisto pensando no que mudaria a decisão de uma família. A locução mostra a ação. Aqui ficam o contexto, o tamanho das amostras quando relevante e as limitações. A conferência usou os textos disponíveis, resumos científicos e comunicados oficiais. Os diálogos, as perguntas e a ordem das sugestões são adaptações do curso.
 
-### Aula 1. O que proteger
+### Aula 1. A tela é mesmo a vilã?
 
-A [orientação da Sociedade Brasileira de Pediatria](https://www.sbp.com.br/sbp-alerta-familias-sobre-a-necessidade-de-conferir-a-classificacao-indicativa-de-jogos-como-o-gta-vi/) ajuda a escolher o horário e o conteúdo. A página 2 traz as faixas etárias. Na cena, o desenho de vinte minutos não cabe nos dez que faltam até a história. A família consegue explicar por que vai guardar o desenho.
+A [orientação da Sociedade Brasileira de Pediatria](https://www.sbp.com.br/sbp-alerta-familias-sobre-a-necessidade-de-conferir-a-classificacao-indicativa-de-jogos-como-o-gta-vi/) ajuda a escolher o horário e o conteúdo. A página 2 traz as faixas etárias. Um dia imaginado com aula, lanche, recado e chamada de família ajuda a distinguir finalidades. Seria enganoso somar cada passagem diante de um visor para concluir que uma criança excedeu uma recomendação ou que qualquer limite perdeu a utilidade.
 
 A [orientação de 2026 da Academia Americana de Pediatria](https://doi.org/10.1542/peds.2025-075320), o [relatório técnico](https://doi.org/10.1542/peds.2025-075321) e os [5 Cs da AAP](https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/5cs-of-media-use/) ajudam a olhar a criança, o conteúdo, como ela se acalma, a atividade que pode perder espaço e a comunicação. No curso, uma pergunta de cada vez ajuda a escolher entre acompanhar, conferir primeiro, adiar ou oferecer companhia. O adulto pode também ajustar o ambiente, como desligar o início automático de outro vídeo. A consulta não dá nota nem faz triagem clínica. A prioridade de segurança e a redação das respostas são decisões da equipe.
 
@@ -72,7 +72,7 @@ O exemplo do passarinho vem de uma atividade de criação. É uma ilustração d
 
 Na [TIC Kids Online Brasil 2025, análise de resultados e gráfico 6](https://cetic.br/media/docs/publicacoes/2/pt-br/20260317181039/tic_kids_online_2025_livro_eletronico.pdf#page=84), entre usuários de Internet de 9 a 17 anos, 98% assistiram a vídeos e 70% jogaram on-line. Tutoriais apareceram para 74% e vídeos de pessoas jogando para 52%. Na parte de educação e interesses, 81% pesquisaram para trabalhos escolares e 70% buscaram temas de interesse. A medida de 33% sobre criação exige criar **e compartilhar** vídeos, mídias sonoras ou imagens. Ela deixa de fora, por exemplo, a criança que desenha e mostra só ao pai no sofá.
 
-São percentuais de atividades que podem se sobrepor. Jogar sem Internet fica fora do indicador de jogo on-line. O levantamento não autoriza dizer que toda criança ama telas, que corrida é o jogo mais popular ou que os mesmos percentuais valem aos cinco anos. Na aula 1, o vídeo curto explica o conflito sem exigir familiaridade com jogo. A corrida entra na aula 3 pela facilidade de manter a cena e mudar uma decisão. Quem vê um carro se aproximar pode antecipar a curva. Quem está no controle pode alterar o resultado. O exemplo dos aviões, na aula 4, serve para ver uma diferença clara e encerrar a experiência ali.
+São percentuais de atividades que podem se sobrepor. Jogar sem Internet fica fora do indicador de jogo on-line. O levantamento não autoriza dizer que toda criança ama telas, que corrida é o jogo mais popular ou que os mesmos percentuais valem aos cinco anos. Na aula 1, um vídeo curto sobre um gato aproxima o pai e o filho sem exigir familiaridade com jogos. A corrida entra na aula 3 pela facilidade de manter a cena e mudar uma decisão. Quem vê um carro se aproximar pode antecipar a curva. Quem está no controle pode alterar o resultado. O exemplo dos aviões, na aula 4, serve para ver uma diferença clara e encerrar a experiência ali.
 
 ## 2. Quanto tempo e com que cuidado
 
@@ -80,13 +80,13 @@ A [Sociedade Brasileira de Pediatria, recomendações gerais e classificação i
 
 A [orientação para famílias da Academia Americana de Pediatria](https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx) considera características da criança, conteúdo, uso para se acalmar, espaço que outras atividades perdem e comunicação. O [guia brasileiro de mediação familiar](https://www.gov.br/secom/pt-br/assuntos/uso-de-telas-por-criancas-e-adolescentes/guia/destaques-do-guia/dicas-para-o-exercicio-de-mediacao-familiar) reforça participação, exemplo do adulto e diálogo.
 
-**O que muda na aula 1.** A reprodução automática explica como o passeio se perdeu. A família pode trocar a ordem, desligar a sequência ou escolher algo com fim conhecido. Se alguém pede uma foto ou um contato, segurança vem primeiro, mesmo que só tenha passado um minuto. Se sono, convivência ou escola seguem prejudicados, oriente a família a conversar com o pediatra. Um episódio de choro ou uma tentativa frustrada não fecha diagnóstico.
+**O que muda na aula 1.** A montagem de um dia comum ilustra diferentes usos da tela. Evitamos pressupor culpa, calcular o tempo da escola ou somar o uso de um totem a uma recomendação diária. A referência da página 2 fica disponível para consulta. Os cuidados ocupam uma fala curta. O convite à apostila ocorre quando a família já tem um interesse para registrar.
 
-## 3. Por que comparar duas tardes
+## 3. O que se pode observar a partir de um interesse
 
 A [revisão de 102 meta-análises publicada na Nature Human Behaviour](https://www.nature.com/articles/s41562-023-01712-8) reuniu resultados heterogêneos. As associações encontradas tendem a ser pequenas ou moderadas. A associação geral com alfabetização foi negativa em uma síntese e positiva nas análises de uso acompanhado. Os grupos e as condições variam. Comparar essas associações não mede o efeito causal de um pai sentar ao lado do filho.
 
-Na aula, o tempo fica igual nas duas tardes. O que se torna observável na chamada com a avó é que Dedé precisa notar uma dobra ao contrário e explicar novamente. Isso mostra uma oportunidade de praticar comunicação. Seria indevido concluir que ele ficou mais inteligente ou que nada aconteceu quando assistiu ao outro vídeo. A pergunta para levar é “O que eu vi meu filho fazer?”. Se a resposta é “só vi a tela ligada”, ainda falta informação.
+Dedé mostra um gato dormindo no tênis. Pode ser que ele goste de gatos, de cenas engraçadas ou de adivinhar onde o gato vai se esconder. O mapa convida o responsável a observar, conversar e rever a hipótese. As sugestões de assistir, jogar ou criar são exemplos pedagógicos. O mapa não é um teste, não classifica a criança nem mede ganhos de desenvolvimento.
 
 ## 4. Que tipo de pensamento o adulto pode apoiar
 
@@ -134,7 +134,7 @@ Na [coorte de Ontário publicada em 2025](https://doi.org/10.1001/jamanetworkope
 
 O próximo teste recomendado é observar responsáveis usando o material sem receber explicações da equipe. Incluir alguém com pouco tempo, alguém cujo filho evita jogos e alguém com adolescente. As idades do guia são sugestões de linguagem. O grau de ajuda depende da resposta da criança. Apontar, mostrar ou pedir silêncio também são respostas.
 
-1. Depois da abertura, pedir que o adulto explique a proposta a outra pessoa. Se lembrar só de reduzir minutos ou ensinar programação, revisar a passagem da chamada com a avó.
+1. Depois da abertura, pedir que o adulto explique a proposta a outra pessoa. Se lembrar só de reduzir minutos ou aprender programação, revisar a passagem do fogo para o interesse da criança.
 2. Apresentar uma cena nova. Uma menina vê um vídeo de receita. O adulto pode dizer o que proteger, como participar e o que ela poderia decidir? Se quiser só assistir, a família consegue encerrar ali?
 3. Na prática da curva, verificar se o adulto distingue progresso na tentativa de vitória na partida. Nas cartas, perguntar se um palpite certo basta para provar que as pistas funcionam.
 4. Pedir ao adulto que ache o material sem ajuda e adapte a proposta a um assunto próprio. Se só repetir a frase impressa ou não achar a ficha, revisar o convite e o acesso.

@@ -20,6 +20,8 @@ def publicar(ensaios, prod, fontes, put):
     for nome in sorted({'casa','aviao2','arvorerio','pedrario','arvore','pedra'} | {c['arte'] for a in ensaios for c in a['cenas']}):
         desenho=icone(nome).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')
         artes[nome]='data:image/svg+xml;base64,'+b64encode(desenho.encode()).decode()
+    from abertura import paineis
+    paineis(artes,ensaios[0]['cenas'],icone)
     artes['ambiente']=imagem('art/aulas/estudio/jantar-casa.svg')
     for n, aula in enumerate(ensaios,1):
         cenas = aula['cenas']
@@ -27,14 +29,13 @@ def publicar(ensaios, prod, fontes, put):
         roteiro = [f"# Aula {n} · {aula['titulo']}", aula['objetivo'],f"[Ensaiar a aula](ensaio.html#{n})"]
         for j, c in enumerate(cenas,1):
             assert c['falas']
-            if n==1 and j==1:
-                roteiro.append("**Helena abre em plano médio.** " + c['falas'][0]['texto'])
-                c['abertura'] = True
-                roteiro.append(f"**Só na imagem, durante os primeiros {faixa['duracaoS']} segundos**\n\n{faixa['nome']}<br>{faixa['formacao']}")
             roteiro += [f"## {j}. {c['texto']}",f"Parte {c['parte']} · {c['funcao']} · {c['tipo']} de {c['segundos']} s · [Ensaiar](ensaio.html#{n}-{j})"]
-            for f in c['falas'][int(c.get('abertura',False)):]:
+            for f in c['falas']:
                 voz = 'Helena narra' if f['quem']=='Helena' and f['foco']!='Helena' else f['quem']
                 roteiro.append(f"**{voz}**\n\n{f['texto']}")
+                if n==1 and f['texto'].startswith('Oi, eu sou a Helena.'):
+                    f['apresentacao']=True
+                    roteiro.append(f"**Só na imagem, durante os primeiros {faixa['duracaoS']} segundos da fala de Helena**\n\n{faixa['nome']}<br>{faixa['formacao']}")
                 if f['pausa']:
                     roteiro.append(f"Esperar {f['pausa']} segundos em silêncio.")
         roteiro.append(f"[Prática · {aula['pratica']}](../index.html#{n})")

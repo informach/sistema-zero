@@ -6,13 +6,13 @@
 
 Reconhecer uma situação concreta em casa, decidir se o momento pede proteção, descanso ou participação, experimentar uma ajuda pequena e observar a resposta do filho. Um pai que saiu sabendo usar o vídeo de aviões sem propor nenhuma criação atingiu um objetivo legítimo do curso.
 
-Os cinco passos são a sequência de raciocínio aprovada. A divisão em oito aulas é uma escolha de ritmo. A aula 1 mantém os três primeiros passos em partes distintas para que a promessa de desenvolvimento apareça ainda no primeiro encontro.
+A aula 1 começa com uma situação que pode ser tranquila ou gerar dúvidas. O dia imaginado prepara a pergunta sobre o mal necessário. Na cozinha, a analogia do fogo introduz a ideia de ferramenta. A conversa sobre o gato faz a passagem para o que a criança já gosta de fazer.
 
 | Passo | Pergunta do responsável | Demonstração e passagem |
 | --- | --- | --- |
-| [1. Trabalhar a preocupação](ensaio.html#1) | “Eu também ri do vídeo. Onde foi que a gente se enrolou?” | O passeio era importante. O vídeo seguinte entrou sozinho. Escolher o que vale preservar leva à discussão dos limites. |
-| [2. Compreender riscos e limites](ensaio.html#1-4) | “O que é minha responsabilidade decidir?” | O tempo ajuda a proteger o sono. Um contato indesejado pode aparecer no primeiro minuto. Mesmo depois do limite combinado, falta entender o que aconteceu durante o uso. |
-| [3. Enxergar a ferramenta](ensaio.html#1-5) | “Com a mesma duração, tem diferença?” | Na chamada com a avó, o menino precisa reparar no erro e tentar outra explicação. Saber a duração por si só não permite ver esse esforço. |
+| [1. Reconhecer diferentes experiências](ensaio.html#1) | “Pai, posso assistir um pouquinho?” | O pedido de Dedé e a resposta tranquila de Júlio abrem espaço para diferentes reações, sem presumir culpa. |
+| [2. Entender o contexto](ensaio.html#1-3) | “Como seria um dia sem telas?” | Escola, lanche e videochamada têm finalidades distintas. A pergunta sobre o mal necessário leva à cozinha. |
+| [3. Enxergar a ferramenta](ensaio.html#1-5) | “O fogo é bom ou é ruim?” | A finalidade e os cuidados importam. A escolha da família também inclui como participar. O vídeo do gato vira assunto entre os dois. |
 | [4. Entender como pode se desenvolver](ensaio.html#2) | “O que eu ajudo meu filho a fazer e o que fica com ele?” | Primeiro a mochila, a vez de falar e a piscina. Depois, uma pesquisa e uma corrida. A diferença que interessa é a decisão que cabe à criança. |
 | [5. Aproveitar cada uso na família](ensaio.html#3) | “Como eu entro nessa história sem atrapalhar?” | A aula 3 mostra as diferenças. As aulas 4 a 7 ensaiam formas de participar. A 8 devolve a escolha à família, inclusive a de cuidar apenas da rotina por enquanto. |
 
@@ -24,7 +24,7 @@ A primeira e a última aula se encontram nas páginas 3 e 16 da apostila. O adul
 
 | Aula | Primeira tentativa | O que muda em “E se a situação mudar?” | Como reconhecer a aprendizagem do adulto |
 | --- | --- | --- | --- |
-| 1 | Proteger um momento do dia | A partida ao vivo envolve o avô | Explica o que precisa de horário fixo e o que pode mudar. |
+| 1 | Reconhecer um interesse em uma cena real | A partida ao vivo envolve o avô | Levanta uma hipótese sobre o interesse e sabe como observar ou perguntar sem impor uma resposta. |
 | 2 | Lembrar os chinelos | Uma notificação encobre o bilhete com dois pedidos | Muda o apoio sem tirar da criança a ação de conferir. |
 | 3 | Prever, dirigir ou inventar a pista | A criança vê uma receita e desenha três bolos | Distingue o que viu da conclusão que ainda precisa conferir. |
 | 4 | Ver um avião ao lado do filho | O vídeo de skate chegou quando o adulto estava ocupado | Retoma um detalhe sem exigir uma explicação. |
@@ -37,9 +37,9 @@ O responsável pode comparar oralmente, escrever ou demonstrar. Se outra pessoa 
 
 ## O que muda na mão do pai
 
-### Aula 1. A mesma tela, dois efeitos na tarde
+### Aula 1. A tela é mesmo a vilã?
 
-O curso abre com a finalidade, a voz da Helena e sua identificação discreta. Um responsável pode gostar da conexão criada pelo vídeo e se preocupar com a hora que passou. A prática combina quatro cenas e quatro prioridades. Se o passeio é importante, o link pode esperar. Se a questão é contato, a revisão das permissões precede qualquer conversa didática. Se o responsável ainda tiver dúvida, a consulta opcional na prática apresenta as cinco dimensões da AAP em linguagem de casa. Recoloca a idade, o conteúdo e o risco antes de sugerir como acompanhar. Quem chega chateado pode precisar de acolhimento. A página 3 guarda uma cena à qual o pai voltará no fim.
+O mapa parte da experiência da família. O responsável escolhe uma cena, um assunto, o que a criança mostra, o que costuma contar e algo que aprecia fora das telas. Pode começar sem ter certeza e rever as respostas. O resultado propõe um convite ou uma pista de observação, com exemplos para assistir, jogar e criar. Nas aulas 4 a 7, a adaptação é feita pela própria família com o mapa em mãos. A página 3 preserva a cena para a aula 8. A consulta opcional sobre cuidados continua disponível após o mapa.
 
 ### Aula 2. Ajudar na medida
 

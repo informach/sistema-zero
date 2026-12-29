@@ -25,6 +25,8 @@ article{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:cla
 figure{margin:0;aspect-ratio:16/9;border-radius:16px;isolation:isolate;overflow:hidden;position:relative;background:#cce9ff;container-type:inline-size}
 img{position:absolute;object-fit:contain}
 .room{width:100%;height:100%;object-fit:cover}
+.atras-balcao{position:absolute;inset:0;overflow:hidden}
+.atras-balcao .host{height:112%;bottom:-16%;left:8%}
 .host{height:95%;left:5%;bottom:0}
 .friend{height:78%;right:4%;bottom:0}
 .item{height:34%;width:24%;left:40%;bottom:9%;filter:drop-shadow(0 3px 1px #20345733)}
@@ -75,9 +77,8 @@ function start(){
  steps=[]
  a.cenas.forEach((c,i)=>{
    scene.add(new Option((i+1)+'. '+c.texto,i))
-   if(c.abertura)steps.push({i,f:c.falas[0],opening:true})
    if(c.tipo==='tela')steps.push({i})
-   c.falas.slice(c.abertura?1:0).forEach(f=>steps.push({i,f}))
+   c.falas.forEach(f=>steps.push({i,f,opening:f.apresentacao}))
  })
  at=Math.max(0,steps.findIndex(s=>s.i===part-1))
  if(Number.isInteger(posicao)&&posicao>0&&steps[at+posicao-1]?.i===part-1)at+=posicao-1
@@ -86,17 +87,48 @@ function start(){
  el('full').href='../leitura.html#a'+(n+1)
  draw()
 }
-function showImage(key,cls){
+function showImage(key,cls,container=el('stage')){
  const img=new Image()
  img.alt=''
  img.dataset.ator=key
  img.className=cls
  img.src=art[key]
- el('stage').append(img)
+ container.append(img)
 }
 // As perguntas reaproveitam o mesmo quadro. Só o avanço revela o resultado.
 function quadro(c,f){
  const chave=f.ficha,stage=el('stage')
+ if(f.painel==='cozinha'){
+   showImage('cozinha','room')
+   const fundo=document.createElement('div')
+   fundo.className='atras-balcao'
+   stage.append(fundo)
+   showImage('Júlio','host',fundo)
+   if(f.quem==='Dedé'||f.quem==='Júlio'){
+     showImage('Dedé','friend')
+     Object.assign(stage.lastChild.style,{height:'79%',bottom:'6%',right:'6%'})
+   }
+   showImage('balcao','room')
+   return true
+ }
+ if(f.painel){
+   stage.className='explica'
+   if(typeof f.painel==='string'){
+     showImage(f.painel,'room')
+     Object.assign(stage.lastChild.style,{inset:'0',position:'absolute',height:'100%',width:'100%'})
+   }else{
+     const fila=document.createElement('div')
+     fila.style.cssText='width:100%;display:flex;gap:2%;align-items:center;justify-content:center'
+     for(const k of f.painel){
+       const icon=new Image()
+       icon.src=art[k];icon.alt=''
+       icon.style.cssText='position:static;background:white;padding:2%;border-radius:4cqw;width:'+Math.min(49,89/f.painel.length)+'%'
+       fila.append(icon)
+     }
+     stage.append(fila)
+   }
+   return true
+ }
  const motores=c.arte==='aviao'&&f.foco==='Dedé'&&f.quem==='Helena'
  const mesa=n===6&&[1,2,3,4,6,7].includes(steps[at].i)&&f.quem==='Helena'&&f.foco!=='Helena'
  if(!(chave||motores||mesa))return false
@@ -130,7 +162,7 @@ function draw(){
      showImage('identificacao','identificacao')
      Object.assign(stage.lastChild.style,{left:info.x/19.2+'%',top:info.y/10.8+'%',width:info.largura/19.2+'%'})
    }else{
-     const key=c.arte
+     const key=f.objeto||c.arte
      showImage(key,'item')
      if(!solo) Object.assign(stage.lastChild.style,{width:'21%',height:'32%',left:'39%',bottom:'6%',top:'auto',background:'#fff9eb',borderRadius:'15%',padding:'1%'})
      if(solo&&stage.lastChild.classList.contains('item'))stage.lastChild.style.left='54%'

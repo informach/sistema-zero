@@ -1,65 +1,60 @@
 [
   {
     "id": "limites",
-    "title": "O tempo e o que cabe nele",
+    "title": "Uma pista no jantar",
     "n": 1,
-    "icon": "relogio",
-    "lead": "O que precisa continuar cabendo na rotina? Conte também TV, tablet e videogame, mesmo quando o uso está dividido entre aparelhos.",
+    "icon": "panela",
+    "lead": "O fogo prepara o jantar. O celular pode render uma boa conversa. Pra que a sua família quer usar essa ferramenta?",
     "items": [
+      [
+        "tenis",
+        "O que o pai percebeu",
+        "Dedé virou a tela pra mostrar um gato dormindo num tênis. Júlio achou que o filho gostava de gatos. Mas e se a graça fosse adivinhar onde o bicho ia se esconder?"
+      ],
+      [
+        "fala",
+        "Uma maneira de descobrir",
+        "“Me mostra outro desses?” Júlio pode ouvir o que o filho conta ou só rir com ele. Se a brincadeira voltar longe da tela, aí está mais uma pista."
+      ],
       [
         "relogio",
         "Referências de tempo diário",
         "A SBP orienta evitar passar de 30 a 60 minutos dos 3 aos 6 anos. Aos 6, usamos aqui a orientação de primeira infância. Dos 7 aos 10, o limite geral é de 1 a 2 horas. Dos 11 aos 17, de 2 a 3 horas. Você pode combinar menos."
-      ],
-      [
-        "casa",
-        "Antes de começar",
-        "Proteja as refeições, o sono, o movimento e a convivência. Deixe a última hora antes de dormir livre de telas. Combine um final que dê pra cumprir. “Depois dessa história, a gente guarda o tablet na sala e vai pro banho.”"
-      ],
-      [
-        "escudo",
-        "O que o relógio deixa escapar",
-        "Veja o conteúdo e os contatos. Se o uso estiver prejudicando sono, escola ou convivência de forma persistente, converse com o pediatra. Fontes de consulta no fim do caderno."
       ]
     ],
     "fields": []
   },
   {
     "id": "a1",
-    "title": "Uma tarde da nossa casa",
+    "title": "Mapa de interesses do meu filho",
     "n": 1,
-    "icon": "gato",
-    "lead": "Na dúvida, pense na última vez que seu filho pediu uma tela.",
+    "icon": "mapa",
+    "lead": "Lembre de uma cena. Pode ser a última vez que seu filho disse “Vem ver!” ou só apontou uma coisa. Se ainda não sabe, observe na próxima oportunidade.",
     "items": [
       [
+        "filme",
+        "O que ele escolhe na tela?",
+        "Um vídeo, uma partida, uma conversa, um desenho? Que assunto volta a aparecer?"
+      ],
+      [
         "coracao",
-        "De que ajuda ele precisa hoje?",
-        "Pela idade dele, preciso ficar junto ou já basta um combinado?"
+        "O que ele divide com você?",
+        "Que detalhe ele quer mostrar? O que ele adora contar, perguntar ou repetir? Se prefere ficar quieto, respeite."
       ],
       [
-        "escudo",
-        "O que vai aparecer?",
-        "Confira idade indicada, anúncios, compras e contatos."
+        "agua",
+        "E longe da tela?",
+        "Repare nas brincadeiras, no que ele observa na rua ou procura nos livros. O assunto pode ser outro."
       ],
       [
-        "fala",
-        "Como ele chegou?",
-        "“Quer me contar como foi?” Pode ser que ele só queira um abraço."
-      ],
-      [
-        "relogio",
-        "Vai sobrar tempo pro passeio?",
-        "Proteja o tempo de brincar, dormir e comer com calma."
-      ],
-      [
-        "casa",
-        "O que dá pra combinar?",
-        "“Vamos descer agora que tá claro? Na volta você me mostra o vídeo.” Lembre de voltar."
+        "livro",
+        "Como usar o mapa",
+        "Nas aulas 4 a 7, troque o tema dos exemplos por um interesse do seu filho. Na aula 8, releia a cena antes de escolher o que experimentar."
       ]
     ],
     "fields": [
-      "O que aconteceu? Como eu costumo agir?",
-      "O que quero preservar? O que eu tentaria hoje?"
+      "Minha cena. O que meu filho fez ou disse? E eu, como participei?",
+      "O que parece interessar a ele? O que eu gostaria de descobrir?"
     ]
   },
   {

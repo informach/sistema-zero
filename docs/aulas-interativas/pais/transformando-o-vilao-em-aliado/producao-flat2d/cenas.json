@@ -3,72 +3,73 @@
   "versao": 1,
   "clipes": [
     {
-      "clipe": "video-a1-passeio",
+      "clipe": "video-a1-cozinha",
       "aula": 1,
-      "titulo": "Só mais esse, pai",
-      "duracaoEstimadaS": 100,
+      "titulo": "Um dia sem telas?",
+      "duracaoEstimadaS": 87,
       "elenco": [
         "helena",
         "julio",
         "dede-inventor"
       ],
-      "cenario": "sala",
+      "cenario": "cozinha",
       "objetos": [
         "celular"
       ],
       "planos": [
         {
+          "ancora": "Pai, posso assistir um pouquinho?",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Pode, filho. Quando o jantar ficar pronto, eu te chamo.",
+          "plano": "proximo",
+          "alvo": "julio"
+        },
+        {
           "ancora": "Oi, eu sou a Helena.",
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "Vê se isso já aconteceu aí na sua casa.",
-          "plano": "conjunto"
+          "ancora": "Na aula de História, a professora passa um trecho de um documentário.",
+          "plano": "comparacao"
         },
         {
-          "ancora": "Pai, olha onde esse gato foi dormir!",
+          "ancora": "Parabéns, vó! Deixa eu ver o bolo!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "E a caminha dele ali do lado, ó!",
-          "plano": "proximo",
-          "alvo": "julio"
-        },
-        {
-          "ancora": "Ah, só mais esse, pai. Tá acabando.",
-          "plano": "proximo",
-          "alvo": "dede-inventor"
-        },
-        {
-          "ancora": "O vídeo acabou. Sem o Dedé encostar no celular, já entrou outro.",
-          "plano": "conjunto"
-        },
-        {
-          "ancora": "Ué, pai, a gente não ia andar de bicicleta?",
-          "plano": "proximo",
-          "alvo": "dede-inventor"
-        },
-        {
-          "ancora": "A gente ia. Agora já tá escuro lá embaixo.",
-          "plano": "proximo",
-          "alvo": "julio"
-        },
-        {
-          "ancora": "Vamos voltar um pouquinho.",
-          "plano": "medio-da-professora"
-        },
-        {
-          "ancora": "Filho, vamos aproveitar que tá claro? Na volta você me mostra o outro.",
-          "plano": "proximo",
-          "alvo": "julio"
-        },
-        {
-          "ancora": "Se os dois quiserem ver um vídeo antes do passeio, dá pra escolher um só e desligar aquela opção que emenda um vídeo no outro.",
+          "ancora": "E olha que ele nem pediu pra jogar!",
           "plano": "medio-da-professora"
         }
       ],
       "eventos": [
+        {
+          "ancora": "Pai, posso assistir um pouquinho?",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Pai, posso assistir um pouquinho?",
+          "alvo": "celular",
+          "mecanismo": "aparecer",
+          "detalhe": "Faixa “Antes do jantar” (1.8 s). Abrir direto com Dedé na entrada da sala, longe do fogão. Ao fundo, Júlio termina o jantar. Dedé só pega o celular depois da resposta. Sem fone."
+        },
+        {
+          "ancora": "Pode, filho. Quando o jantar ficar pronto, eu te chamo.",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[warmly]"
+        },
+        {
+          "ancora": "Pode, filho. Quando o jantar ficar pronto, eu te chamo.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio responde com naturalidade, continua junto à panela azul, cabo virado para dentro. Dedé se senta no sofá. Sem relógio nem reação de culpa."
+        },
         {
           "ancora": "Oi, eu sou a Helena.",
           "alvo": "helena",
@@ -78,325 +79,405 @@
         {
           "ancora": "Oi, eu sou a Helena.",
           "alvo": "celular",
-          "mecanismo": "aparecer",
-          "detalhe": "Identificação discreta com nome e formação. Entrar na sala depois da promessa. Depois, em “Vê se isso já aconteceu aí na sua casa.”, transição “No fim da tarde” (1.8 s)."
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Cortar para Helena em plano médio. Identificação com nome e formação só na imagem por cinco segundos. A faixa da cena entra depois. Após a identificação, faixa “A tela aí na sua casa” (2.2 s)."
         },
         {
-          "ancora": "Vê se isso já aconteceu aí na sua casa.",
+          "ancora": "Você já ouviu dizer que as telas são as grandes vilãs da infância?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Vê se isso já aconteceu aí na sua casa.",
+          "ancora": "Você já ouviu dizer que as telas são as grandes vilãs da infância?",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Sacola no balcão, capacete no gancho, luz de fim de tarde. Celular na mão de Dedé."
+          "detalhe": "Helena fala sem dramatizar. Nenhuma expressão de reprovação."
         },
         {
-          "ancora": "Pai, olha onde esse gato foi dormir!",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "Pai, olha onde esse gato foi dormir!",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé vira a tela. Gato dentro de um tênis."
-        },
-        {
-          "ancora": "E a caminha dele ali do lado, ó!",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[warmly]"
-        },
-        {
-          "ancora": "E a caminha dele ali do lado, ó!",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio olha e ri. Volta a guardar a última compra."
-        },
-        {
-          "ancora": "Pronto, filho. Vamos descer?",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[curious]"
-        },
-        {
-          "ancora": "Pronto, filho. Vamos descer?",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio tira o capacete do gancho."
-        },
-        {
-          "ancora": "Ah, só mais esse, pai. Tá acabando.",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "Ah, só mais esse, pai. Tá acabando.",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé mostra a barra perto do fim."
-        },
-        {
-          "ancora": "O vídeo acabou. Sem o Dedé encostar no celular, já entrou outro.",
+          "ancora": "Ou talvez você tenha olhado pro Júlio e pensado Ué, lá em casa é assim também.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "O vídeo acabou. Sem o Dedé encostar no celular, já entrou outro.",
+          "ancora": "Ou talvez você tenha olhado pro Júlio e pensado Ué, lá em casa é assim também.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Faixa “Começou outro” (1.8 s). Plano contínuo. Barra termina, outra começa. Relógio avança e janela escurece."
+          "detalhe": "Recuperar a mesma cozinha sem interromper o preparo. Nada de alerta, sinal de certo ou errado ou contagem de minutos."
         },
         {
-          "ancora": "Ué, pai, a gente não ia andar de bicicleta?",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[curious]"
-        },
-        {
-          "ancora": "Ué, pai, a gente não ia andar de bicicleta?",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé olha a janela."
-        },
-        {
-          "ancora": "A gente ia. Agora já tá escuro lá embaixo.",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[warmly]"
-        },
-        {
-          "ancora": "A gente ia. Agora já tá escuro lá embaixo.",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Capacete continua na mão do pai."
-        },
-        {
-          "ancora": "Vamos voltar um pouquinho.",
+          "ancora": "De qualquer jeito, faz uma experiência comigo.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Vamos voltar um pouquinho.",
+          "ancora": "De qualquer jeito, faz uma experiência comigo.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Voltar à luz e à posição do capacete antes que escureça. Fechar as sacolas. Repetir a primeira imagem do vídeo seguinte."
+          "detalhe": "Voltar à Helena. Abrir espaço para o responsável pensar."
         },
         {
-          "ancora": "O que você faria pra esse passeio não ficar pra depois?",
+          "ancora": "Como seria um dia inteiro do seu filho sem nenhuma tela?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
-          "pausaS": 6
+          "pausaS": 4
         },
         {
-          "ancora": "Eu ia querer ver o gato também.",
+          "ancora": "Amanhã, o celular fica guardado.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Eu ia querer ver o gato também.",
+          "ancora": "Amanhã, o celular fica guardado.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Faixa “Ainda dá tempo” (1.8 s). Retomar o início do segundo vídeo ainda com sol. O pai se aproxima."
+          "detalhe": "Transição “Um dia sem telas?” (2.0 s). Entrar num dia imaginado. Luz de manhã. Guardar o aparelho em casa."
         },
         {
-          "ancora": "Filho, vamos aproveitar que tá claro? Na volta você me mostra o outro.",
-          "alvo": "julio",
+          "ancora": "Na aula de História, a professora passa um trecho de um documentário.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na aula de História, a professora passa um trecho de um documentário.",
+          "alvo": "celular",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Enquadrar primeiro a projeção e depois o tablet na carteira. Sem cronômetro."
+        },
+        {
+          "ancora": "No recreio, ele pede um lanche naquela tela grandona da lanchonete.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "No recreio, ele pede um lanche naquela tela grandona da lanchonete.",
+          "alvo": "celular",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Cortar para o totem, sem marcas. O filho escolhe o lanche."
+        },
+        {
+          "ancora": "Chega em casa, tem uma atividade na plataforma da escola.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Chega em casa, tem uma atividade na plataforma da escola.",
+          "alvo": "celular",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Atividade no computador. Depois mostrar Dedé já em casa com o telefone apoiado para a chamada. Aguardar a resposta dele."
+        },
+        {
+          "ancora": "Parabéns, vó! Deixa eu ver o bolo!",
+          "alvo": "dede-inventor",
           "pose": "falando",
-          "tom": "[warmly]"
+          "tom": "[thoughtful]"
         },
         {
-          "ancora": "Filho, vamos aproveitar que tá claro? Na volta você me mostra o outro.",
+          "ancora": "Parabéns, vó! Deixa eu ver o bolo!",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio aponta para a bicicleta. A saída completa volta na aula 8."
+          "detalhe": "Dedé sorri para a avó em videochamada. Aparece o bolo ao lado dela. Usar a voz dele, sem narração por cima."
         },
         {
-          "ancora": "Se os dois quiserem ver um vídeo antes do passeio, dá pra escolher um só e desligar aquela opção que emenda um vídeo no outro.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Se os dois quiserem ver um vídeo antes do passeio, dá pra escolher um só e desligar aquela opção que emenda um vídeo no outro.",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Exibir as duas opções uma de cada vez. Mostrar onde acaba a primeira reprodução."
-        }
-      ],
-      "terminaEm": "Exibir as duas opções uma de cada vez. Mostrar onde acaba a primeira reprodução.",
-      "transicoes": [
-        {
-          "funcao": "Situação",
-          "tipo": "tela",
-          "texto": "No fim da tarde",
-          "arte": "gato",
-          "foco": "Dedé",
-          "segundos": 1.8,
-          "ancora": "Vê se isso já aconteceu aí na sua casa.",
-          "linha": 2
-        },
-        {
-          "funcao": "Impasse",
-          "tipo": "faixa",
-          "texto": "Começou outro",
-          "arte": "filme",
-          "foco": "Dedé",
-          "segundos": 1.8,
-          "ancora": "O vídeo acabou. Sem o Dedé encostar no celular, já entrou outro.",
-          "linha": 7
-        },
-        {
-          "funcao": "Resposta",
-          "tipo": "faixa",
-          "texto": "Ainda dá tempo",
-          "arte": "relogio",
-          "foco": "Helena",
-          "segundos": 1.8,
-          "ancora": "Eu ia querer ver o gato também.",
-          "linha": 12
-        }
-      ]
-    },
-    {
-      "clipe": "video-a1-cuidados",
-      "aula": 1,
-      "titulo": "Como escolher um limite?",
-      "duracaoEstimadaS": 125,
-      "elenco": [
-        "helena"
-      ],
-      "cenario": "sala",
-      "objetos": [
-        "relogio"
-      ],
-      "planos": [
-        {
-          "ancora": "A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam.",
-          "plano": "medio-da-professora"
-        }
-      ],
-      "eventos": [
-        {
-          "ancora": "A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam.",
-          "alvo": "relogio",
-          "mecanismo": "aparecer",
-          "detalhe": "Transição “O que o relógio conta?” (2.3 s). Relógio ao lado de cama, bola e mesa de jantar. Indicar a referência na apostila."
-        },
-        {
-          "ancora": "Tem um risco que o relógio nem vê.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Tem um risco que o relógio nem vê.",
-          "alvo": "relogio",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Mostrar o símbolo de privacidade e o adulto perto, sem reproduzir conteúdo assustador."
-        },
-        {
-          "ancora": "Com uma criança de cinco anos, eu escolho junto e fico por perto.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Com uma criança de cinco anos, eu escolho junto e fico por perto.",
-          "alvo": "relogio",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Uma família por quadro. Evitar três faixas simultâneas."
-        },
-        {
-          "ancora": "Pensa na última hora antes de dormir aí na sua casa.",
-          "alvo": "helena",
-          "pose": "pensar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Pensa na última hora antes de dormir aí na sua casa.",
-          "alvo": "relogio",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Helena guarda o próprio aparelho."
-        },
-        {
-          "ancora": "O que você gostaria de proteger nesse horário?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa",
-          "pausaS": 5
-        },
-        {
-          "ancora": "Pode ser o banho com calma, a história ou só aquele tempinho em que seu filho deita e resolve contar o dia inteiro.",
+          "ancora": "E olha que ele nem pediu pra jogar!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Pode ser o banho com calma, a história ou só aquele tempinho em que seu filho deita e resolve contar o dia inteiro.",
-          "alvo": "relogio",
+          "ancora": "E olha que ele nem pediu pra jogar!",
+          "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena deixa o aparelho fora do quarto. Mostrar uma conversa."
+          "detalhe": "Fechar a chamada. Helena volta ao quadro. Encerrar o dia imaginado."
+        }
+      ],
+      "terminaEm": "Fechar a chamada. Helena volta ao quadro. Encerrar o dia imaginado.",
+      "transicoes": [
+        {
+          "funcao": "Situação",
+          "tipo": "faixa",
+          "texto": "Antes do jantar",
+          "arte": "panela",
+          "foco": "Dedé",
+          "segundos": 1.8,
+          "ancora": "Pai, posso assistir um pouquinho?",
+          "linha": 1
         },
         {
-          "ancora": "Se às oito começa a história e agora já são dez pras oito, eu posso dizer Esse desenho dura vinte minutos.",
+          "funcao": "Apresentação",
+          "tipo": "faixa",
+          "texto": "A tela aí na sua casa",
+          "arte": "casa",
+          "foco": "Helena",
+          "segundos": 2.2,
+          "ancora": "Oi, eu sou a Helena.",
+          "linha": 3
+        },
+        {
+          "funcao": "Exemplo",
+          "tipo": "tela",
+          "texto": "Um dia sem telas?",
+          "arte": "mochila",
+          "foco": "Helena",
+          "segundos": 2.0,
+          "ancora": "Amanhã, o celular fica guardado.",
+          "linha": 8
+        }
+      ]
+    },
+    {
+      "clipe": "video-a1-fogo",
+      "aula": 1,
+      "titulo": "Um mal necessário?",
+      "duracaoEstimadaS": 100,
+      "elenco": [
+        "helena",
+        "julio",
+        "dede-inventor"
+      ],
+      "cenario": "cozinha",
+      "objetos": [
+        "fogao"
+      ],
+      "planos": [
+        {
+          "ancora": "Então, se a tela é essa vilã toda e vai continuar fazendo parte da vida dos nossos filhos, a gente vai ter que se conformar?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Repara no que ele tá usando pra cozinhar.",
+          "plano": "detalhe",
+          "alvo": "fogao"
+        },
+        {
+          "ancora": "O fogo pode causar queimaduras.",
+          "plano": "comparacao"
+        },
+        {
+          "ancora": "E aí, vilão ou aliado?",
+          "plano": "medio-da-professora"
+        },
+        {
+          "ancora": "Pai, olha onde esse gato foi dormir!",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Dentro do tênis? Com aquela caminha boa ali do lado?",
+          "plano": "proximo",
+          "alvo": "julio"
+        },
+        {
+          "ancora": "Um vídeo de gato virou assunto entre os dois.",
+          "plano": "medio-da-professora"
+        }
+      ],
+      "eventos": [
+        {
+          "ancora": "Então, se a tela é essa vilã toda e vai continuar fazendo parte da vida dos nossos filhos, a gente vai ter que se conformar?",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Então, se a tela é essa vilã toda e vai continuar fazendo parte da vida dos nossos filhos, a gente vai ter que se conformar?",
+          "alvo": "fogao",
+          "mecanismo": "aparecer",
+          "detalhe": "Transição “Um mal necessário?” (2.0 s). Helena faz a pergunta como quem escuta uma dúvida. Não rotular a criança nem a família."
+        },
+        {
+          "ancora": "Será que a tela é um mal necessário?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Vamos voltar lá pra cozinha do Júlio.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Se às oito começa a história e agora já são dez pras oito, eu posso dizer Esse desenho dura vinte minutos.",
-          "alvo": "relogio",
+          "ancora": "Vamos voltar lá pra cozinha do Júlio.",
+          "alvo": "fogao",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Desenho parado. Relógio às 19h50 e uma barra de vinte minutos que ultrapassa as 20h. Voltar ao livro."
+          "detalhe": "Retomar a primeira noite. Mesma roupa, mesma posição, panela azul na mesma boca do fogão."
         },
         {
-          "ancora": "Aqui na primeira aula você pode baixar a apostila.",
+          "ancora": "Repara no que ele tá usando pra cozinhar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Repara no que ele tá usando pra cozinhar.",
+          "alvo": "fogao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Faixa “Na cozinha do Júlio” (2.1 s). Aproximar da chama sob a panela. Júlio presente, crianças fora da cozinha."
+        },
+        {
+          "ancora": "O fogo é bom ou é ruim?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "O fogo pode causar queimaduras.",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O fogo pode causar queimaduras.",
+          "alvo": "fogao",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Ilustração simbólica de fogo fora de controle. Sem feridos, criança, alarme ou dramatização."
+        },
+        {
+          "ancora": "E é com o fogo que o Júlio tá fazendo o jantar da família.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E é com o fogo que o Júlio tá fazendo o jantar da família.",
+          "alvo": "fogao",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Voltar à panela sobre a chama controlada. Em seguida, colocar os dois usos lado a lado, sem demonstrar contato."
+        },
+        {
+          "ancora": "E aí, vilão ou aliado?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "E aí, vilão ou aliado?",
+          "alvo": "fogao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Voltar à Helena após a comparação. Não atribuir intenção ao fogo."
+        },
+        {
+          "ancora": "Com a tecnologia acontece algo parecido.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Aqui na primeira aula você pode baixar a apostila.",
-          "alvo": "relogio",
+          "ancora": "Com a tecnologia acontece algo parecido.",
+          "alvo": "fogao",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Apoio 2. Mostrar o acesso à apostila e a faixa de idade."
+          "detalhe": "Faixa “Pra que a gente usa?” (2.2 s). Mostrar o mesmo modelo de celular. Primeiro a sequência automática. Depois a chamada com o bolo. Uma imagem por vez."
+        },
+        {
+          "ancora": "A gente continua de olho no tempo, no conteúdo e em quem pode falar com o nosso filho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A gente continua de olho no tempo, no conteúdo e em quem pode falar com o nosso filho.",
+          "alvo": "fogao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Referência visual discreta à SBP. Sem tabela de horários, convite para download ou interrupção da fala."
+        },
+        {
+          "ancora": "Olha o que aconteceu quando o Júlio terminou o jantar e ouviu o Dedé rindo na sala.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Olha o que aconteceu quando o Júlio terminou o jantar e ouviu o Dedé rindo na sala.",
+          "alvo": "fogao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio desliga o fogão, põe a colher no descanso e só então vai até a entrada da sala. Deixar o aparelho com Dedé."
+        },
+        {
+          "ancora": "Pai, olha onde esse gato foi dormir!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Pai, olha onde esse gato foi dormir!",
+          "alvo": "fogao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé vira o celular para o pai. O gato está dentro de um tênis, com a cama ao lado."
+        },
+        {
+          "ancora": "Dentro do tênis? Com aquela caminha boa ali do lado?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Dentro do tênis? Com aquela caminha boa ali do lado?",
+          "alvo": "fogao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio e Dedé riem juntos. O vídeo termina. O pai chama o filho para jantar e os dois guardam o telefone antes de sentar."
+        },
+        {
+          "ancora": "Um vídeo de gato virou assunto entre os dois.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Um vídeo de gato virou assunto entre os dois.",
+          "alvo": "fogao",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Voltar à Helena, sem transformar a risada em tarefa. Recuperar o tênis na aula 8."
         }
       ],
-      "terminaEm": "Apoio 2. Mostrar o acesso à apostila e a faixa de idade.",
+      "terminaEm": "Voltar à Helena, sem transformar a risada em tarefa. Recuperar o tênis na aula 8.",
       "transicoes": [
         {
-          "funcao": "Explicação",
+          "funcao": "Reflexão",
           "tipo": "tela",
-          "texto": "O que o relógio conta?",
-          "arte": "relogio",
+          "texto": "Um mal necessário?",
+          "arte": "busca",
           "foco": "Helena",
-          "segundos": 2.3,
-          "ancora": "A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam.",
+          "segundos": 2.0,
+          "ancora": "Então, se a tela é essa vilã toda e vai continuar fazendo parte da vida dos nossos filhos, a gente vai ter que se conformar?",
           "linha": 1
+        },
+        {
+          "funcao": "Comparação",
+          "tipo": "faixa",
+          "texto": "Na cozinha do Júlio",
+          "arte": "chama",
+          "foco": "Helena",
+          "segundos": 2.1,
+          "ancora": "Repara no que ele tá usando pra cozinhar.",
+          "linha": 4
+        },
+        {
+          "funcao": "Explicação",
+          "tipo": "faixa",
+          "texto": "Pra que a gente usa?",
+          "arte": "chamada",
+          "foco": "Helena",
+          "segundos": 2.2,
+          "ancora": "Com a tecnologia acontece algo parecido.",
+          "linha": 9
         }
       ]
     },
     {
-      "clipe": "video-a1-ferramenta",
+      "clipe": "video-a1-curiosidade",
       "aula": 1,
-      "titulo": "A tela como ferramenta",
-      "duracaoEstimadaS": 179,
+      "titulo": "O que desperta a curiosidade dele?",
+      "duracaoEstimadaS": 175,
       "elenco": [
         "helena",
         "julio",
@@ -408,247 +489,273 @@
       ],
       "planos": [
         {
-          "ancora": "Dá pra tirar o celular da hora de dormir.",
+          "ancora": "Sabe quando você pensa Ele vai adorar essa atividade?",
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "Agora imagina duas tardes.",
-          "plano": "comparacao"
-        },
-        {
-          "ancora": "Quer que eu segure o celular pra você mostrar com as duas mãos?",
-          "plano": "proximo",
-          "alvo": "julio"
-        },
-        {
-          "ancora": "Não, vó. Vira a folha. Isso! Agora junta as pontinhas.",
+          "ancora": "Ah, pai, agora não.",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Agora eu vou esconder as imagens e deixar só o tempo das duas tardes.",
-          "plano": "comparacao"
-        },
-        {
-          "ancora": "Quando a avó dobrou pro outro lado, ele precisou descobrir onde ela se perdeu e achar um jeito de explicar melhor.",
-          "plano": "conjunto"
-        },
-        {
-          "ancora": "Reparou no que o Júlio fez?",
+          "ancora": "Agora, quando aparece um vídeo daquele assunto que ele adora, quem é que chama quem?",
           "plano": "medio-da-professora"
         }
       ],
       "eventos": [
         {
-          "ancora": "Dá pra tirar o celular da hora de dormir.",
+          "ancora": "Sabe quando você pensa Ele vai adorar essa atividade?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Dá pra tirar o celular da hora de dormir.",
+          "ancora": "Sabe quando você pensa Ele vai adorar essa atividade?",
           "alvo": "caderno",
           "mecanismo": "aparecer",
-          "detalhe": "Transição “Uma ferramenta, vários usos” (2.7 s). Totem genérico, computador, videochamada. Encerrar com a mesa da sala."
+          "detalhe": "Transição “O que ele adora?” (1.9 s). Mostrar Júlio em outra tarde com materiais de desenho sobre a mesa. Dedé está entretido com outra coisa."
         },
         {
-          "ancora": "Agora imagina duas tardes.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Agora imagina duas tardes.",
-          "alvo": "caderno",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Mesma extensão nas duas barras. Na segunda, Dedé tenta segurar o aparelho e dobrar o papel com uma mão. A avó dobra do outro lado."
-        },
-        {
-          "ancora": "Quer que eu segure o celular pra você mostrar com as duas mãos?",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[curious]"
-        },
-        {
-          "ancora": "Quer que eu segure o celular pra você mostrar com as duas mãos?",
-          "alvo": "caderno",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio segura apenas o aparelho. Dedé fica com o papel."
-        },
-        {
-          "ancora": "Não, vó. Vira a folha. Isso! Agora junta as pontinhas.",
+          "ancora": "Ah, pai, agora não.",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Não, vó. Vira a folha. Isso! Agora junta as pontinhas.",
+          "ancora": "Ah, pai, agora não.",
           "alvo": "caderno",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé aponta e espera a avó tentar."
+          "detalhe": "Dedé responde sem deboche. Júlio deixa o material na mesa e respeita a resposta."
         },
         {
-          "ancora": "Agora eu vou esconder as imagens e deixar só o tempo das duas tardes.",
-          "alvo": "helena",
-          "pose": "pensar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Agora eu vou esconder as imagens e deixar só o tempo das duas tardes.",
-          "alvo": "caderno",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Recolher as imagens e deixar as barras iguais."
-        },
-        {
-          "ancora": "Pelo relógio, você descobriria em qual delas ele precisou explicar alguma coisa pra alguém?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa",
-          "pausaS": 4
-        },
-        {
-          "ancora": "Quando a avó dobrou pro outro lado, ele precisou descobrir onde ela se perdeu e achar um jeito de explicar melhor.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Quando a avó dobrou pro outro lado, ele precisou descobrir onde ela se perdeu e achar um jeito de explicar melhor.",
-          "alvo": "caderno",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Faixa “A avó virou a folha” (2.1 s). Repetir a dobra e o gesto. A avó acerta sem o neto fazer por ela."
-        },
-        {
-          "ancora": "Reparou no que o Júlio fez?",
+          "ancora": "Agora, quando aparece um vídeo daquele assunto que ele adora, quem é que chama quem?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Reparou no que o Júlio fez?",
+          "ancora": "Agora, quando aparece um vídeo daquele assunto que ele adora, quem é que chama quem?",
           "alvo": "caderno",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Transição “De que ajuda ele precisou?” (2.6 s). Rever o apoio de Júlio e depois as mãos de Dedé na dobra. O aparelho permanece com o adulto."
+          "detalhe": "Voltar à Helena com um sorriso. Sem sugerir que toda criança prefere telas."
         },
         {
-          "ancora": "E se ele largou a mochila no canto e já pediu o celular?",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "E se ele largou a mochila no canto e já pediu o celular?",
-          "alvo": "caderno",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Helena olha para a câmera. Na lateral, uma mochila fechada no chão. Dar espaço depois do convite, sem sugerir uma resposta."
-        },
-        {
-          "ancora": "Na sua casa, o que seu filho costuma fazer na tela? E nessa hora, o que você faz?",
+          "ancora": "Aí na sua casa, qual é o assunto que faz seu filho vir correndo te contar uma novidade?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 5
         },
         {
-          "ancora": "Na prática Minha tarde em casa, escolha uma cena e o que mais te preocupa.",
+          "ancora": "Pode ser dinossauro, música, futebol...",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Pode ser dinossauro, música, futebol...",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Ilustrar um interesse por vez. Encerrar com um livro de animais."
+        },
+        {
+          "ancora": "Olha que oportunidade! A gente se desdobra pra despertar o interesse do filho.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Na prática Minha tarde em casa, escolha uma cena e o que mais te preocupa.",
+          "ancora": "Olha que oportunidade! A gente se desdobra pra despertar o interesse do filho.",
           "alvo": "caderno",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Faixa “Uma cena da sua casa” (2.2 s). Apoio 3. Exibir uma prévia da prática, destacar o botão das cinco perguntas e só depois a página 3 com dois espaços. Não preencher pelo responsável."
+          "detalhe": "Helena volta ao quadro. Destacar apenas “O interesse já existe” depois da frase."
         },
         {
-          "ancora": "Por exemplo, Eu só chego perto pra mandar desligar.",
+          "ancora": "Por exemplo, o que o Dedé achou tão divertido?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Por exemplo, Eu só chego perto pra mandar desligar.",
+          "ancora": "Por exemplo, o que o Dedé achou tão divertido?",
           "alvo": "caderno",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Retomar a risada da abertura. Guardar o passeio resolvido para a aula 8."
+          "detalhe": "Recuperar o gato no tênis e uma caixa vazia. Não apontar uma resposta nem mostrar a mochila da aula 8."
         },
         {
-          "ancora": "Ao longo do curso eu vou te mostrar como aproveitar um vídeo que seu filho adora, uma partida e até um desenho que ele inventou.",
+          "ancora": "A gente ouve muito a pergunta Como é que eu tiro meu filho dessa tela?",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A gente ouve muito a pergunta Como é que eu tiro meu filho dessa tela?",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Transição “Uma pergunta pra levar” (2.3 s). Helena deixa a primeira pergunta no ar. A pergunta seguinte só aparece quando for dita."
+        },
+        {
+          "ancora": "Como eu posso usar o que meu filho já gosta de fazer na tela pra ajudar no desenvolvimento dele?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Ao longo do curso eu vou te mostrar como aproveitar um vídeo que seu filho adora, uma partida e até um desenho que ele inventou.",
+          "ancora": "Como eu posso usar o que meu filho já gosta de fazer na tela pra ajudar no desenvolvimento dele?",
           "alvo": "caderno",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Faixa “Uma pergunta pra levar” (2.3 s). Helena fecha em quadro. Três imagens discretas, vídeo, controle, lápis."
+          "detalhe": "Exibir só a pergunta em uma tela de leitura, em blocos sucessivos. Deixar a última frase respirar. Voltar à Helena."
         },
         {
-          "ancora": "E como é que a gente percebe isso no dia a dia?",
+          "ancora": "É isso que eu vou te ensinar.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E como é que a gente percebe isso no dia a dia?",
+          "ancora": "É isso que eu vou te ensinar.",
           "alvo": "caderno",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Deixar só a mochila fechada."
+          "detalhe": "Três imagens sucessivas. Vídeo, partida, desenho. Não antecipar soluções, ensinar ferramentas ou mencionar outro produto."
+        },
+        {
+          "ancora": "São oportunidades de exercitar a atenção, a memória, a criatividade.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "São oportunidades de exercitar a atenção, a memória, a criatividade.",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Voltar à Helena. Sobrepor uma pista de cada vez, sem listar termos técnicos."
+        },
+        {
+          "ancora": "Dá pra fazer isso sem entender do jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Dá pra fazer isso sem entender do jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Sem aparelho extra ou registro obrigatório."
+        },
+        {
+          "ancora": "Pra começar, abre a prática Mapa de interesses do meu filho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Pra começar, abre a prática Mapa de interesses do meu filho.",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Faixa “O mapa do seu filho” (2.1 s). Mostrar a primeira escolha e o mapa ilustrado. Não preencher no lugar da família."
+        },
+        {
+          "ancora": "E se você pensou Eu só chego perto pra mandar desligar, tudo bem.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E se você pensou Eu só chego perto pra mandar desligar, tudo bem.",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Deixar visível a opção de observar primeiro. Mostrar o pai ouvindo sem interromper."
+        },
+        {
+          "ancora": "Quer guardar esse mapa pra usar nas próximas aulas?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quer guardar esse mapa pra usar nas próximas aulas?",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Apoio 2. Mostrar exemplo preenchido e o botão da apostila pela primeira vez."
+        },
+        {
+          "ancora": "Na página três, anota uma cena da sua casa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Na página três, anota uma cena da sua casa.",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Apoio 3. Mostrar os dois espaços do mapa, sem nomes nem dados pessoais."
+        },
+        {
+          "ancora": "Quando eu descubro o que deixa meu filho curioso, fica muito mais fácil aproveitar aquela tela a favor dele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Quando eu descubro o que deixa meu filho curioso, fica muito mais fácil aproveitar aquela tela a favor dele.",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Faixa “E como ele aprende?” (2.1 s). Helena encerra em plano médio. Retirar o mapa antes da pergunta."
+        },
+        {
+          "ancora": "Mas como é que uma criança aprende a prestar atenção, lembrar de uma coisa e mudar de plano?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Mas como é que uma criança aprende a prestar atenção, lembrar de uma coisa e mudar de plano?",
+          "alvo": "caderno",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Manter Helena até a última palavra. Mostrar mochila fechada só no fim."
         }
       ],
-      "terminaEm": "Deixar só a mochila fechada.",
+      "terminaEm": "Manter Helena até a última palavra. Mostrar mochila fechada só no fim.",
       "transicoes": [
         {
-          "funcao": "Explicação",
+          "funcao": "Descoberta",
           "tipo": "tela",
-          "texto": "Uma ferramenta, vários usos",
-          "arte": "filme",
+          "texto": "O que ele adora?",
+          "arte": "coracao",
           "foco": "Helena",
-          "segundos": 2.7,
-          "ancora": "Dá pra tirar o celular da hora de dormir.",
+          "segundos": 1.9,
+          "ancora": "Sabe quando você pensa Ele vai adorar essa atividade?",
           "linha": 1
         },
         {
-          "funcao": "Resposta",
-          "tipo": "faixa",
-          "texto": "A avó virou a folha",
-          "arte": "fala",
-          "foco": "Dedé",
-          "segundos": 2.1,
-          "ancora": "Quando a avó dobrou pro outro lado, ele precisou descobrir onde ela se perdeu e achar um jeito de explicar melhor.",
-          "linha": 7
-        },
-        {
-          "funcao": "Aplicação",
+          "funcao": "Proposta",
           "tipo": "tela",
-          "texto": "De que ajuda ele precisou?",
-          "arte": "casa",
+          "texto": "Uma pergunta pra levar",
+          "arte": "fala",
           "foco": "Helena",
-          "segundos": 2.6,
-          "ancora": "Reparou no que o Júlio fez?",
+          "segundos": 2.3,
+          "ancora": "A gente ouve muito a pergunta Como é que eu tiro meu filho dessa tela?",
           "linha": 8
         },
         {
           "funcao": "Aplicação",
           "tipo": "faixa",
-          "texto": "Uma cena da sua casa",
-          "arte": "livro",
+          "texto": "O mapa do seu filho",
+          "arte": "mapa",
           "foco": "Helena",
-          "segundos": 2.2,
-          "ancora": "Na prática Minha tarde em casa, escolha uma cena e o que mais te preocupa.",
-          "linha": 11
+          "segundos": 2.1,
+          "ancora": "Pra começar, abre a prática Mapa de interesses do meu filho.",
+          "linha": 13
         },
         {
           "funcao": "Fechamento",
           "tipo": "faixa",
-          "texto": "Uma pergunta pra levar",
-          "arte": "fala",
+          "texto": "E como ele aprende?",
+          "arte": "mochila",
           "foco": "Helena",
-          "segundos": 2.3,
-          "ancora": "Ao longo do curso eu vou te mostrar como aproveitar um vídeo que seu filho adora, uma partida e até um desenho que ele inventou.",
-          "linha": 13
+          "segundos": 2.1,
+          "ancora": "Quando eu descubro o que deixa meu filho curioso, fica muito mais fácil aproveitar aquela tela a favor dele.",
+          "linha": 17
         }
       ]
     },
