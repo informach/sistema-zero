@@ -10,6 +10,7 @@ import { CriarView } from '../../src/components/familia/criar/criar-view'
 import type {
   AcessoDaFerramenta,
   CriarDados,
+  FerramentaComCriacoes,
   FerramentaDeCriar,
   ItemCriado,
   ResumoDaFerramenta,
@@ -51,7 +52,7 @@ const atras = (dias: number, hora = 14, minuto = 20) => {
   return at.toISOString()
 }
 const item = (
-  ferramenta: FerramentaDeCriar,
+  ferramenta: FerramentaComCriacoes,
   n: number,
   nome: string,
   mudouEm: string,
@@ -73,6 +74,8 @@ const ABERTAS: Record<FerramentaDeCriar, AcessoDaFerramenta> = {
   pinta: { kind: 'aberta' },
   molda: { kind: 'aberta' },
   estudio: { kind: 'aberta' },
+  sonora: { kind: 'aberta' },
+  'meu-computador': { kind: 'aberta' },
 }
 
 const familia =
@@ -92,7 +95,7 @@ function criar(): CriarDados {
     const avulso = variacao === 'avulso' || variacao === 'helena'
     return {
       acesso: avulso
-        ? { pensa: bloqueio, pinta: bloqueio, molda: bloqueio, estudio: bloqueio }
+        ? { ...ABERTAS, pensa: bloqueio, pinta: bloqueio, molda: bloqueio, estudio: bloqueio }
         : variacao === 'blocos'
           ? { ...ABERTAS, estudio: { kind: 'fechada', motivo: 'no-blocks' } }
           : ABERTAS,
@@ -119,6 +122,7 @@ function criar(): CriarDados {
         ),
         molda: resumo([]),
         estudio: resumo([]),
+        sonora: resumo([], avulso ? { soNoAparelho: true } : {}),
       },
       trilha: null,
       experimentos: familia ? lido([]) : null,
@@ -135,8 +139,16 @@ function criar(): CriarDados {
         pinta: { kind: 'consultando' },
         molda: { kind: 'consultando' },
         estudio: { kind: 'consultando' },
+        sonora: { kind: 'aberta' },
+        'meu-computador': { kind: 'aberta' },
       },
-      resumos: { pensa: FALHOU, pinta: FALHOU, molda: FALHOU, estudio: FALHOU },
+      resumos: {
+        pensa: FALHOU,
+        pinta: FALHOU,
+        molda: FALHOU,
+        estudio: FALHOU,
+        sonora: FALHOU,
+      },
       trilha: null,
       experimentos: FALHOU,
       mural: FALHOU,
@@ -151,6 +163,7 @@ function criar(): CriarDados {
         pinta: resumo([]),
         molda: resumo([]),
         estudio: resumo([], { publicados: 0 }),
+        sonora: resumo([]),
       },
       trilha: null,
       experimentos: null,
@@ -173,6 +186,7 @@ function criar(): CriarDados {
   return {
     acesso: fechado
       ? {
+          ...ABERTAS,
           pensa: { kind: 'fechada', motivo: 'plan' },
           pinta: { kind: 'fechada', motivo: 'plan' },
           molda: { kind: 'fechada', motivo: 'plan' },
@@ -194,6 +208,10 @@ function criar(): CriarDados {
         ],
         { publicados: 1 },
       ),
+      sonora: resumo([
+        item('sonora', 1, 'Festa na lua', atras(1, 9, 40)),
+        item('sonora', 2, 'Banda da praia', atras(6)),
+      ]),
     },
     trilha: fechado ? null : { href: '/aprender/trilhas/criacao-de-jogos' },
     experimentos: lido([

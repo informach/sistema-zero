@@ -5,7 +5,11 @@ import {
   creationsCloudFor,
   type ServerCreationSource,
 } from '../../lib/canonical-creations-cloud'
-import type { CloudCreationSummary, CreationsCloud } from '../../lib/creations-cloud'
+import {
+  CLOUD_MESSAGES,
+  type CloudCreationSummary,
+  type CreationsCloud,
+} from '../../lib/creations-cloud'
 import { createStudioGameMarks, SONORA_SONG_MARKS_API } from '../../lib/studio-game-marks'
 import { capaEmDados } from './capa'
 import {
@@ -19,7 +23,8 @@ import {
   validarGaleria,
 } from './galeria'
 
-export type EstadoSonora = 'guardado' | 'guardando' | 'aqui'
+/** `aqui`: ainda não subiu, e tentar de novo adianta. `soAqui`: a conta não guarda músicas. */
+export type EstadoSonora = 'guardado' | 'guardando' | 'aqui' | 'soAqui'
 type Faixa = AgeBand
 export type Conta = { viewerId: string; audience: 'kids' | 'adult'; source?: ServerCreationSource }
 const perfilDaConta = ({ audience, viewerId }: Conta) =>
@@ -135,12 +140,8 @@ export class ContaSonora {
     if (this.fechada) return
     try {
       const s = this.cloud.getState()
-      if (
-        this.falha ||
-        s.deviceOnly ||
-        s.migrating ||
-        ['offline', 'unsupported', 'error'].includes(s.status)
-      )
+      if (s.deviceOnly || s.lastError === CLOUD_MESSAGES.forbidden) return this.estado('soAqui')
+      if (this.falha || s.migrating || ['offline', 'unsupported', 'error'].includes(s.status))
         return this.estado('aqui')
       if (s.pending || this.lendo) return this.estado('guardando')
       const db = this.ler()

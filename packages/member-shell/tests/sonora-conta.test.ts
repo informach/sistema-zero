@@ -25,6 +25,8 @@ function servidor() {
     thumb: string | null
     deletedAt?: string
   }
+  /** `recusa`: a conta lê, e não tem licença para guardar. */
+  const casa = { recusa: false }
   const itens = new Map<string, Item>(),
     objetos = new Map<string, Uint8Array<ArrayBuffer>>(),
     reservas = new Map<string, Item>()
@@ -56,6 +58,7 @@ function servidor() {
       return resposta({ downloadUrl: endereco, revision: item?.revision, item, parts: [] })
     }
     if (op === 'upload' || op === 'reservar') {
+      if (casa.recusa) return resposta({ error: { code: 'FORBIDDEN' } }, 403)
       const body = JSON.parse(String(init?.body))
       const r = body.request ?? body
       if ((item?.revision ?? 0) !== r.baseRevision)
@@ -91,7 +94,7 @@ function servidor() {
     }
     return resposta({}, 404)
   }
-  return { fetch, itens }
+  return { fetch, itens, casa }
 }
 type Fonte = 'canonical' | 'legacy'
 type Disco = Map<string, string>
@@ -182,6 +185,20 @@ async function emCasa(
     else Reflect.deleteProperty(globalThis, 'localStorage')
   }
 }
+
+test('a conta sem licença para guardar diz que a música fica aqui, e ela não se perde', async () => {
+  for (const fonte of ['canonical', 'legacy'] as const)
+    await emCasa('realizador', 'adult', fonte, async (casa) => {
+      casa.servidor.casa.recusa = true
+      casa.ligar()
+      const sync = casa.abrir(casa.a)
+      await sync.atualizar()
+      await sync.concluir()
+      expect(casa.estado()).toBe('soAqui')
+      expect(sync.ler()?.lista.map((m) => m.nome)).toEqual(['Minha criação'])
+      expect(casa.servidor.itens.size).toBe(0)
+    })
+})
 
 const cenario = (band: AgeBand, audience: 'adult' | 'kids', fonte: Fonte) =>
   emCasa(band, audience, fonte, async (casa) => {

@@ -4,12 +4,13 @@ import type { ReactNode } from 'react'
 import { PageBand, PageBody } from '@/components/community/page'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import {
+  COM_CRIACOES,
   type CriarDados,
   FERRAMENTA,
-  FERRAMENTAS,
   ferramentasQueFalharam,
   juntarRecentes,
   novaCriacao,
+  soComAssinatura,
 } from '@/lib/criar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { Ferramentas } from './ferramentas'
@@ -31,12 +32,9 @@ export function CriarView({
   const itens = juntarRecentes(dados.resumos)
   const ultimo = itens.find((item) => dados.acesso[item.ferramenta].kind === 'aberta')
   const abertas = novaCriacao(dados.acesso) !== null
-  const porPlano = FERRAMENTAS.every(({ key }) => {
-    const estado = dados.acesso[key]
-    return estado.kind === 'fechada' && estado.motivo === 'plan'
-  })
+  const porPlano = soComAssinatura(dados.acesso)
   const falharam = ferramentasQueFalharam(dados.resumos).map((ferramenta) => ferramenta.key)
-  const falhaGeral = dados.acessoFalhou && falharam.length === FERRAMENTAS.length
+  const falhaGeral = dados.acessoFalhou && falharam.length === COM_CRIACOES.length
   const comCriancas = dados.experimentos?.state === 'ok'
   const ideiasPrimeiro =
     falhaGeral || Boolean(dados.ideia) || (!ultimo && !dados.acessoFalhou && !dados.somenteLeitura)
@@ -64,7 +62,7 @@ export function CriarView({
       : dados.acessoFalhou
         ? 'Confira seus projetos e tente consultar o acesso novamente.'
         : porPlano
-          ? 'Experimente uma das ideias com papel e lápis. A assinatura inclui o uso livre das ferramentas digitais.'
+          ? 'Faça uma música no Sonora, treine no Meu Computador ou experimente uma ideia com papel e lápis.'
           : dados.ideia
             ? 'Escolha como colocar a ideia em prática. Você pode trocar de proposta quando quiser.'
             : ultimo
@@ -125,7 +123,7 @@ export function CriarView({
             </h2>
             <span className="flex items-center gap-2 text-[0.85rem] text-muted-foreground">
               <Laptop aria-hidden className="size-5 shrink-0" />
-              Para criar, use o computador.
+              Para desenhar, modelar e montar jogos, use o computador.
             </span>
           </div>
           <Ferramentas
@@ -143,8 +141,8 @@ export function CriarView({
             <div className="flex-1">
               <h2 className="sz-h3">Quer criar com essas ferramentas?</h2>
               <p className="mt-1 text-[0.9rem]">
-                A assinatura reúne as quatro ferramentas, todos os cursos do Família e a comunidade.
-                Você pode começar sem cadastrar uma criança.
+                A assinatura abre o Pensa, o Pinta, o Molda e o Estúdio, todos os cursos do Família
+                e a comunidade. Você pode começar sem cadastrar uma criança.
               </p>
             </div>
             <Link href={FAMILIA_ROUTES.pacote} className="sz-btn-outline min-h-11" prefetch={false}>

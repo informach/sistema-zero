@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
-// O Pinta, o Molda e o Estúdio do Família (18/12/2026): só o cabeçalho do Família (a seta
+// As ferramentas do Família por dentro (18/12/2026): só o cabeçalho do Família (a seta
 // "Voltar para Criar" e o menu das ferramentas) por cima da ferramenta original, com a barra
 // dela. Uma seta só, nenhum título do Família, nenhum rodapé da moldura do lote D. Fotos em
 // `.cache/familia-mesa/ferramenta-original/`.
@@ -12,12 +12,17 @@ await runFamiliaComponentBrowser(
     cache: 'familia-mesa',
     artifacts: 'ferramenta-original',
     sessionId: '66666666-aaaa-4666-8666-666666666666',
-    api: async (_request, _url, send) => send({ error: { code: 'NOT_FOUND' } }, 404),
+    // Quem não tem o Estúdio não guarda músicas na conta.
+    api: async (_request, url, send) =>
+      url.pathname.startsWith('/api/criacoes')
+        ? send({ error: { code: 'FORBIDDEN' } }, 403)
+        : send({ error: { code: 'NOT_FOUND' } }, 404),
   },
   async ({ page, origin, artifacts }) => {
-    for (const ferramenta of ['pinta', 'molda', 'estudio']) {
+    for (const ferramenta of ['pinta', 'molda', 'estudio', 'sonora', 'meu-computador']) {
       for (const [largura, altura] of [
         [1440, 900],
+        [834, 1112],
         [390, 844],
       ]) {
         await page.setViewportSize({ width: largura, height: altura })
@@ -62,6 +67,54 @@ await runFamiliaComponentBrowser(
         assert.deepEqual(baixos, [], `${ferramenta} ${largura}: controles achatados`)
         await page.screenshot({ path: join(artifacts, `${ferramenta}-${largura}.png`) })
       }
+    }
+    // O seletor tem as seis, cada uma com a sua cor.
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`${origin}/?ferramenta=sonora`)
+    await page.locator('header.sz-ed-top--nav button').first().click()
+    await page.waitForTimeout(300)
+    const cores = await page.evaluate(() =>
+      [...document.querySelectorAll('.sz-ed-menu__item .sz-ed-tile')].map(
+        (el) => getComputedStyle(el).backgroundColor,
+      ),
+    )
+    assert.equal(cores.length, 6, 'o seletor tem as seis ferramentas')
+    assert.equal(new Set(cores).size, 6, 'cada ferramenta com a sua cor')
+    await page.screenshot({ path: join(artifacts, 'seletor-1440.png') })
+    // O Sonora diz onde as músicas ficam e não oferece guardar na conta, que recusaria.
+    await page.goto(`${origin}/?ferramenta=sonora`)
+    await page.getByText('Suas músicas ficam guardadas neste computador.').first().waitFor()
+    assert.equal(await page.getByRole('button', { name: 'Guardar na conta' }).count(), 0)
+    for (const [largura, altura] of [
+      [1440, 900],
+      [834, 1112],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width: largura, height: altura })
+      await page.goto(`${origin}/?ferramenta=sonora&musica=musica-0`)
+      const tocar = page.getByRole('button', { name: 'Tocar', exact: true })
+      await tocar.waitFor()
+      assert.equal(
+        await tocar.evaluate((el) => getComputedStyle(el).backgroundColor),
+        await page.evaluate(() => {
+          const prova = document.querySelector('[data-sz-ferramenta]').appendChild(
+            Object.assign(document.createElement('i'), {
+              style: 'background: var(--sz-action)',
+            }),
+          )
+          const cor = getComputedStyle(prova).backgroundColor
+          prova.remove()
+          return cor
+        }),
+        'no Família, o botão principal é azul',
+      )
+      await page.waitForTimeout(500)
+      await page.screenshot({ path: join(artifacts, `sonora-musica-${largura}.png`) })
+      // O Meu Computador com um programa aberto.
+      await page.goto(`${origin}/?ferramenta=meu-computador`)
+      await page.locator('.kz-programas button').first().click()
+      await page.waitForTimeout(500)
+      await page.screenshot({ path: join(artifacts, `meu-computador-programa-${largura}.png`) })
     }
     // O editor do Pinta aberto: a barra do Pinta embaixo do cabeçalho, sem o recolhido da faixa.
     await page.setViewportSize({ width: 1440, height: 900 })

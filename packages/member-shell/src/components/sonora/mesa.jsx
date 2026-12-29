@@ -30,7 +30,7 @@ import {
 } from 'lucide-react'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { Capa } from './capa-guardada'
-import { temSom } from './galeria'
+import { estaSoAqui, temSom } from './galeria'
 import {
   ComoUsar,
   JanelaDeBaixar,
@@ -442,9 +442,9 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
           miniatura={<Capa musica={p} />}
           nome={p.nome}
           onMudarNome={faixa === 'faisca' ? undefined : () => mostrar('nome')}
-          estado={livre.estado === 'aqui' ? 'guardado' : livre.estado}
+          estado={estaSoAqui(livre.estado) ? 'guardado' : livre.estado}
           conta={
-            livre.estado === 'aqui'
+            estaSoAqui(livre.estado)
               ? {
                   tone: 'warn',
                   icon: 'cloud',

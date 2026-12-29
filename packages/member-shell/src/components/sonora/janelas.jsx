@@ -14,6 +14,7 @@ import { Dizer, JanelaDoZappy } from '@sistemazero/ui/kids/galeria'
 import { Check, Download, History, Music, Pencil, Plus, Trash2 } from 'lucide-react'
 import { BotaoDeOuvir } from './botao-de-ouvir'
 import { Capa, capaDe } from './capa-guardada'
+import { estaSoAqui } from './galeria'
 import { LETRAS } from './lateral'
 import { efeitos } from './motor.js'
 import { corDoSom, iconeDoSom } from './pistas'
@@ -33,7 +34,7 @@ export function MusicaPronta({
   const falhou = estado === 'falhou'
   const frase = falhou
     ? 'Ela continua aberta aqui. Tente guardar de novo antes de sair.'
-    : estado === 'aqui'
+    : estaSoAqui(estado)
       ? 'Ela está guardada só neste computador.'
       : estado === 'guardando'
         ? 'Estou guardando na sua conta.'

@@ -34,6 +34,7 @@ import { musicasProntas } from './prontas'
 
 const XILOFONE = '/ilustra/explorador/s-xilofone.svg'
 const NESTE_COMPUTADOR = 'Suas músicas estão guardadas só neste computador.'
+const FICAM_AQUI = 'Suas músicas ficam guardadas neste computador.'
 const DUAS_VERSOES = 'Uma música mudou em dois lugares. Guardamos as duas para você escolher.'
 const NAO_ABRIRAM = 'Suas músicas não abriram agora'
 const CONTINUAM_AQUI = 'Elas continuam guardadas neste computador.'
@@ -41,6 +42,7 @@ const ESTADO = {
   guardado: { tone: 'ok', text: 'Guardado na sua conta' },
   guardando: { tone: 'muted', text: 'Guardando na sua conta' },
   aqui: { tone: 'warn', text: NESTE_COMPUTADOR },
+  soAqui: { tone: 'warn', text: FICAM_AQUI },
   falhou: { tone: 'danger', text: 'Não consegui guardar' },
 } as const
 
@@ -213,6 +215,10 @@ export function GaleriaDeMusicas({
                 }
               >
                 {NESTE_COMPUTADOR}
+              </Lembrete>
+            ) : situacao === 'soAqui' && aVista.length ? (
+              <Lembrete icone={Monitor} ouvir={<Dizer frases={[FICAM_AQUI]} />}>
+                {FICAM_AQUI}
               </Lembrete>
             ) : null}
           </>

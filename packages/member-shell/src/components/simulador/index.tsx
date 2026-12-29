@@ -273,6 +273,7 @@ function Mesa({
           nome={c.title}
           frase={convida}
           recado={novidade}
+          fica={!!livre.aviso}
           ouvir={
             <ZappyOuvirButton
               textos={[c.title, convida, novidade].filter((texto): texto is string => !!texto)}

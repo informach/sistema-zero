@@ -222,6 +222,13 @@ mock.module('@/server/shell-context', () => ({
             nextCursor: 'mais',
           })
         if (tool === 'molda') return ok('molda', { items: [], nextCursor: null })
+        if (tool === 'sonora')
+          return ok('sonora', {
+            items: falha('sem-musicas')
+              ? []
+              : [criacao('s1', 'Festa na lua', '2026-12-10T10:00:00Z')],
+            nextCursor: null,
+          })
         return ok('estudio', {
           items: [
             criacao('e1', 'Noite de estrelas', '2026-12-15T17:20:00Z'),
@@ -332,7 +339,7 @@ describe('readCriar', () => {
   test('após a migração, lê as galerias da própria conta e reabre o quadro do Pensa', async () => {
     falhar.add('antiga')
     const { dados } = await readCriar()
-    for (const tool of ['molda', 'estudio'] as const)
+    for (const tool of ['molda', 'estudio', 'sonora'] as const)
       expect(dados.resumos[tool]).toMatchObject({
         state: 'ok',
         value: { total: 1, itens: [{ nome: 'Pássaro' }] },
@@ -385,6 +392,25 @@ describe('readCriar', () => {
     expect(dados.trilha).toBeNull()
   })
 
+  test('o Sonora abre sem a assinatura; sem o Estúdio e sem música na conta, elas ficam no aparelho', async () => {
+    const musicas = async () => (await readCriar()).dados.resumos.sonora
+    expect(await musicas()).toMatchObject({
+      value: { total: 1, itens: [{ href: '/sonora?musica=s1' }] },
+    })
+    fechadas = { pensa: 'plan', pinta: 'plan', molda: 'plan', estudio: 'plan' }
+    // O que a conta já guardou continua contado.
+    expect(await musicas()).toMatchObject({ value: { total: 1 } })
+    falhar.add('sem-musicas')
+    expect(await musicas()).toMatchObject({ value: { total: 0, soNoAparelho: true } })
+    const { acesso } = (await readCriar()).dados
+    expect([acesso.sonora, acesso['meu-computador']]).toEqual([
+      { kind: 'aberta' },
+      { kind: 'aberta' },
+    ])
+    fechadas = { estudio: 'no-blocks' }
+    expect(await musicas()).not.toMatchObject({ value: { soNoAparelho: true } })
+  })
+
   test('sem a leitura dos publicados, o Estúdio conta os jogos sem dizer quantos estão publicados', async () => {
     falhar.add('publicados')
     const { dados } = await readCriar()
@@ -401,6 +427,7 @@ describe('readCriar', () => {
     estado = 'unavailable'
     const sem = await readCriar()
     expect(sem.dados.acesso.pinta).toEqual({ kind: 'consultando' })
+    expect(sem.dados.acesso.sonora).toEqual({ kind: 'aberta' })
     expect(sem.dados.acessoFalhou).toBe(true)
   })
 

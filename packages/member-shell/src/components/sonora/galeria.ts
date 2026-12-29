@@ -120,3 +120,6 @@ export function sonsDoPerfil(
     return items
   })
 }
+
+/** A música está só neste computador, por qualquer motivo. */
+export const estaSoAqui = (estado: string) => estado === 'aqui' || estado === 'soAqui'

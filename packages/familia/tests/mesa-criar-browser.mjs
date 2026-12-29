@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
 // Criar e o Tema do mês da Mesa da família (lote 5), com o CSS e as fontes reais, a 1440 e a
-// 390 px. Confere os blocos de cada prancha (as quatro ferramentas com a contagem e o último item,
+// 390 px. Confere os blocos de cada prancha (as seis ferramentas com a contagem e o último item,
 // o cadeado com o motivo, o aviso do computador, "Recentes" com os filtros e só "Abrir", "Meus
 // experimentos", o convite da trilha, o Mural da família com o selo Adulto/Criança; no Tema do mês,
 // as abas da Comunidade, o estado do mês, os três passos com o passo 2 verdadeiro, a prateleira com
@@ -137,12 +137,33 @@ await runFamiliaComponentBrowser(
         const main = page.locator('main')
 
         if (nome.startsWith('criar')) {
-          for (const nomeFerramenta of ['Pensa', 'Pinta', 'Molda', 'Estúdio']) {
+          for (const nomeFerramenta of [
+            'Pensa',
+            'Pinta',
+            'Molda',
+            'Estúdio',
+            'Sonora',
+            'Meu Computador',
+          ]) {
             const botao = main.getByRole('button', { name: `Ampliar exemplo do ${nomeFerramenta}` })
             await botao.waitFor()
             await botao.locator('img').evaluate((img) => img.decode())
           }
-          await main.getByText('Para criar, use o computador.').waitFor()
+          await main.getByText('Para desenhar, modelar e montar jogos, use o computador.').waitFor()
+          // O Sonora e o Meu Computador abrem em qualquer conta, até com a leitura falha.
+          for (const [ferramenta, href] of [
+            ['Sonora', '/sonora'],
+            ['Meu Computador', '/meu-computador'],
+          ])
+            assert.equal(
+              await main
+                .locator('article')
+                .filter({ has: page.getByRole('heading', { level: 3, name: ferramenta }) })
+                .getByRole('link', { name: `Abrir o ${ferramenta}` })
+                .getAttribute('href'),
+              href,
+              `${onde}: o ${ferramenta} abre`,
+            )
           assert.equal(await main.getByText('Situação').count(), 0)
           if (nome === 'criar-avulso' || nome === 'criar-helena') {
             assert.equal(
@@ -155,6 +176,7 @@ await runFamiliaComponentBrowser(
               await main.getByRole('link', { name: 'Conhecer a assinatura' }).getAttribute('href'),
               '/pacote',
             )
+            await main.getByText('Músicas neste aparelho', { exact: true }).waitFor()
             await main
               .getByRole('link', {
                 name:
@@ -188,6 +210,8 @@ await runFamiliaComponentBrowser(
           await main.getByText('mais de 24 desenhos', { exact: true }).waitFor()
           await main.getByText('1 modelo', { exact: true }).waitFor()
           await main.getByText('2 jogos, 1 publicado', { exact: true }).waitFor()
+          await main.getByText('2 músicas', { exact: true }).waitFor()
+          await main.getByText('Arquivos neste aparelho', { exact: true }).waitFor()
           await main.getByText('Último: “Jogo da hora de dormir”, ontem').waitFor()
           // Recentes: a mais nova primeiro, só "Abrir", e o filtro de uma ferramenta.
           const tabela = main.getByRole('table')

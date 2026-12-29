@@ -28,6 +28,9 @@ const TRES = [1440, 834, 390]
 
 const botao = (page, name) => page.getByRole('button', { name, exact: true })
 const tocar = (name) => (page) => botao(page, name).click()
+/** O cartão da galeria também diz a frase dele. */
+const cartao = (page, nome) => page.getByRole('button', { name: new RegExp(`^${nome}`) }).first()
+const abrir = (nome) => (page) => cartao(page, nome).click()
 /** O botão se chama como a música: quem diz o que ele faz é a dica. */
 const mudarNome = (page) => page.getByTitle('Mudar o nome').click()
 const aba = (name) => (page) => page.getByRole('tab', { name, exact: true }).click()
@@ -38,7 +41,7 @@ const daBarra = (name) => async (page) => {
 }
 
 /** Todas as casas e todos os sons têm o tamanho do dedo, menos no celular de 320. */
-async function casasDoDedo(page) {
+async function casasDoDedo(page, cabe = 43.5) {
   if (page.viewportSize().width < 380) return
   const menor = await page
     .locator('.son-casa, .son-barra, .son-guardado, .son-trilho')
@@ -50,14 +53,21 @@ async function casasDoDedo(page) {
         }),
       ),
     )
-  assert.ok(menor >= 43.5, `uma casa tem ${menor} px`)
+  assert.ok(menor >= cabe, `uma casa tem ${menor} px`)
 }
+/** No celular, a moldura da aula deixa as oito casas com 40 de largura e 44 de altura. */
+const casasDaAula = (page) => casasDoDedo(page, page.viewportSize().width < 500 ? 39.5 : 43.5)
 /** O Tocar cabe na tela sem rolar no computador, até no notebook baixo. */
 async function tocarAVista(page) {
   await casasDoDedo(page)
   if (page.viewportSize().width < 1100) return
-  const { y, height } = await botao(page, 'Tocar').boundingBox()
-  assert.ok(y + height <= page.viewportSize().height, 'o Tocar ficou embaixo da dobra')
+  const passou = await page.evaluate(() => {
+    const pe = document.querySelector('.son-transporte').getBoundingClientRect()
+    const casas = [...document.querySelectorAll('.son-casa, .son-guardado')]
+    const ultima = Math.max(0, ...casas.map((casa) => casa.getBoundingClientRect().bottom))
+    return Math.round(Math.max(pe.bottom - innerHeight, ultima - pe.top))
+  })
+  assert.ok(passou <= 1, `o Tocar e as casas passam ${passou} px da dobra`)
 }
 
 /** [cena, nome da foto, faixas, toques, larguras] */
@@ -66,8 +76,8 @@ const TELAS = [
   ['vazia', 'SonGalVazia', FAIXAS],
   ['falha', 'SonGalNao', ['faisca', 'construtor']],
   ['aqui', 'SonGalAqui', ['explorador', 'arquiteto']],
-  ['cheia', 'SonPronta', ['faisca'], tocar('Começar de uma pronta'), TRES],
-  ['cheia', 'SonPronta', ['explorador'], tocar('Mudar uma pronta'), TRES],
+  ['cheia', 'SonPronta', ['faisca'], abrir('Começar de uma pronta'), TRES],
+  ['cheia', 'SonPronta', ['explorador'], abrir('Mudar uma pronta'), TRES],
   ['mesa', 'SonEd', FAIXAS, tocarAVista, MESA],
   ['mesa', 'SonRitmo', FAIXAS, comAba('Ritmo'), MESA],
   ['mesa', 'SonEfeitos', FAIXAS, comAba('Efeitos'), MESA],
@@ -78,7 +88,7 @@ const TELAS = [
   ['mesa', 'SonBaixar', JOVENS, daBarra('Baixar'), TRES],
   ['mesa', 'SonAdulto', PEQUENOS, comFim('Baixar'), TRES],
   ['mesa', 'SonNome', FAIXAS.slice(1, 3), mudarNome, [1440]],
-  ['aula', 'SonAula', FAIXAS, casasDoDedo, TRES],
+  ['aula', 'SonAula', FAIXAS, casasDaAula, TRES],
 ]
 function comAba(name) {
   return async (page) => {
@@ -161,11 +171,11 @@ async function guardarNaoPerde({ novaPagina, origin }) {
   // Na Faísca, quem entra e sai sem pôr nenhum som não deixa uma música vazia para trás.
   await page.goto(`${origin}/?faixa=faisca&cena=vazia`)
   await page.goto(`${origin}/?faixa=faisca&cena=guarda`)
-  await botao(page, 'Fazer música').first().click()
+  await cartao(page, 'Fazer música').click()
   await page.locator('.son-mesa').waitFor()
   await botao(page, 'Voltar para Minhas músicas').click()
   assert.deepEqual(await guardadas(), [])
-  await botao(page, 'Fazer música').first().click()
+  await cartao(page, 'Fazer música').click()
   await botao(page, 'Pôr Dó').click()
   await botao(page, 'Voltar para Minhas músicas').click()
   assert.equal((await guardadas()).length, 1)

@@ -101,7 +101,7 @@ export function PainelRealizador({
             linhas={
               revisao
                 ? [
-                    ['Sala', '9h', '—'],
+                    ['Sala', '9h', 'sem equipe'],
                     ['Revisora', '8h', 2],
                     ['Sua edição', `${a}h`, b],
                   ]

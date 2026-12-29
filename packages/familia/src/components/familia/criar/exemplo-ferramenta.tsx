@@ -3,11 +3,16 @@ import { Maximize2, X } from 'lucide-react'
 import { useRef } from 'react'
 import { FERRAMENTA, type FerramentaDeCriar } from '@/lib/criar'
 
-const exemplos = {
+const exemplos: Record<FerramentaDeCriar, readonly [arquivo: string, descricao: string]> = {
   pensa: ['825a73660197a65d', 'Um plano para organizar personagens, desafios e regras.'],
   pinta: ['bd70473837c5ad76', 'Um cenário de praia com sol e estrela feito com formas simples.'],
   molda: ['8e9b839d809e653f', 'Uma casa em três dimensões montada peça por peça.'],
   estudio: ['6853576ed4a4d4f8', 'Blocos que movimentam um gato na praia para coletar estrelas.'],
+  sonora: ['8ad40e0277142819', 'Uma melodia no sintetizador, com uma nota em cada passo.'],
+  'meu-computador': [
+    '483041b831279516',
+    'A mesa do computador com os programas para abrir e um deles em uso.',
+  ],
 }
 export function ExemploFerramenta({ tipo }: { tipo: FerramentaDeCriar }) {
   const dialog = useRef<HTMLDialogElement>(null)

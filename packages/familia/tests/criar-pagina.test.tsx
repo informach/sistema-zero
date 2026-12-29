@@ -50,6 +50,8 @@ function dados(parcial: Partial<CriarDados> = {}): CriarDados {
       pinta: { kind: 'aberta' },
       molda: { kind: 'aberta' },
       estudio: { kind: 'aberta' },
+      sonora: { kind: 'aberta' },
+      'meu-computador': { kind: 'aberta' },
     },
     resumos: {
       pensa: lido({
@@ -72,6 +74,11 @@ function dados(parcial: Partial<CriarDados> = {}): CriarDados {
         mais: false,
         publicados: 1,
         itens: [item('estudio', 'Noite de estrelas', '2026-12-15T17:20:00Z')],
+      }),
+      sonora: lido({
+        total: 8,
+        mais: false,
+        itens: [item('sonora', 'Festa na lua', '2026-12-14T17:20:00Z')],
       }),
     },
     trilha: { href: '/aprender/trilhas/criacao-de-jogos' },
@@ -124,7 +131,7 @@ describe('Criar', () => {
     expect(screen.getByRole('link', { name: 'Pedir ajuda' }).getAttribute('href')).toBe('/ajuda')
     expect(screen.queryByText('Adulto · Mariana')).toBeNull()
   })
-  test('cabeçalho, quatro ferramentas com a contagem e o último, Recentes e o Mural', () => {
+  test('cabeçalho, as seis ferramentas com a contagem e o último, Recentes e o Mural', () => {
     render(<CriarView dados={dados()} agora={AGORA} />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Criar')
     expect(screen.getByRole('link', { name: 'Trilha Criação de Jogos' }).getAttribute('href')).toBe(
@@ -141,7 +148,16 @@ describe('Criar', () => {
     expect(cartao('Molda').getByRole('link', { name: 'Abrir o Molda' }).getAttribute('href')).toBe(
       '/molda',
     )
-    expect(screen.getByText(/Para criar, use o computador\./)).toBeTruthy()
+    expect(cartao('Sonora').getByText('8 músicas')).toBeTruthy()
+    expect(cartao('Meu Computador').getByText('Arquivos neste aparelho')).toBeTruthy()
+    expect(
+      cartao('Meu Computador')
+        .getByRole('link', { name: 'Abrir o Meu Computador' })
+        .getAttribute('href'),
+    ).toBe('/meu-computador')
+    expect(
+      screen.getByText(/Para desenhar, modelar e montar jogos, use o computador\./),
+    ).toBeTruthy()
 
     const tabela = screen.getByRole('table')
     const cabecalhos = within(tabela)
@@ -162,6 +178,9 @@ describe('Criar', () => {
 
   test('o filtro escolhe as linhas da ferramenta', () => {
     render(<CriarView dados={dados()} agora={AGORA} />)
+    expect(screen.queryByRole('button', { name: 'Meu Computador' }) === null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Sonora' }))
+    expect(within(screen.getByRole('table')).getByText('Festa na lua')).toBeTruthy()
     const filtro = screen.getByRole('button', { name: 'Molda' })
     fireEvent.click(filtro)
     expect(filtro.getAttribute('aria-pressed')).toBe('true')
@@ -207,12 +226,23 @@ describe('Criar', () => {
     expect(screen.getByRole('link', { name: 'Ver minhas anotações' })).toBeTruthy()
   })
 
-  test('com todas as ferramentas fechadas não há "Nova criação"', () => {
+  test('sem a assinatura, o Sonora e o Meu Computador continuam abertos', () => {
     const fechada = { kind: 'fechada', motivo: 'plan' } as const
+    const base = dados()
     render(
       <CriarView
         dados={dados({
-          acesso: { pensa: fechada, pinta: fechada, molda: fechada, estudio: fechada },
+          acesso: {
+            ...base.acesso,
+            pensa: fechada,
+            pinta: fechada,
+            molda: fechada,
+            estudio: fechada,
+          },
+          resumos: {
+            ...base.resumos,
+            sonora: lido({ total: 0, mais: false, itens: [], soNoAparelho: true }),
+          },
         })}
         agora={AGORA}
       />,
@@ -225,6 +255,9 @@ describe('Criar', () => {
     expect(screen.getByRole('link', { name: 'Conhecer a assinatura' }).getAttribute('href')).toBe(
       '/pacote',
     )
+    expect(cartao('Sonora').getByText('Músicas neste aparelho')).toBeTruthy()
+    for (const nome of ['Sonora', 'Meu Computador'])
+      expect(cartao(nome).getByRole('link', { name: `Abrir o ${nome}` })).toBeTruthy()
     expect(screen.getByText(/Você também pode fazer/)).toBeTruthy()
   })
 })

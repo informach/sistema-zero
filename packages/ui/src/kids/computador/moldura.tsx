@@ -37,6 +37,7 @@ export function AltoDoComputador({
   nome,
   frase,
   recado,
+  fica,
   voltar,
   ouvir,
   apoios,
@@ -45,6 +46,8 @@ export function AltoDoComputador({
   /** O que fazer agora. Com um programa aberto não há frase: quem fala é a janela dele. */
   frase?: string
   recado?: string
+  /** Um aviso que vale até ser resolvido. Onde o recado some sozinho, este continua. */
+  fica?: boolean
   voltar?: ReactNode
   ouvir?: ReactNode
   apoios?: ReactNode
@@ -56,8 +59,8 @@ export function AltoDoComputador({
         <Placa nome={nome} lugar={frase} cor="verde" icone={Monitor} />
         {ouvir}
       </div>
-      <p role="status" className="kz-alto-do-pc__recado">
-        {recado}
+      <p role="status" className="kz-alto-do-pc__recado" data-fica={fica ? '' : undefined}>
+        {recado ? <span key={recado}>{recado}</span> : null}
       </p>
       <div className="kz-galeria__lado">{apoios}</div>
     </header>

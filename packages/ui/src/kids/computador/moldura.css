@@ -1636,6 +1636,18 @@
       --pc-programa: 4.5rem;
       --pc-vao-da-mesa: 1rem;
     }
+    /* Duas colunas de atalhos cabem inteiras no menor celular. */
+    .kz-computador:is(
+        [data-band="arquiteto"],
+        [data-band="visionario"],
+        [data-band="realizador"]
+      ) .kz-programas:not(.kz-programas--menu) {
+      column-gap: 0.25rem;
+      b {
+        padding-inline: 0.6em;
+        font-size: var(--fx-apoio);
+      }
+    }
     /* Muitos programas: três por linha, com o nome menor. */
     .kz-programas:is(
         [data-quantos="7"],
@@ -1809,7 +1821,7 @@
     }
     /* Numa linha só até no celular: o Ouvir fica com o desenho, como nas galerias. */
     @media (width < 60rem) {
-      .kz-ouvir {
+      .kz-ouvir:not(.kz-ouvir--apoios) {
         width: var(--fx-ouvir);
         padding: 0;
       }
@@ -1828,6 +1840,9 @@
       .kz-placa {
         padding-inline: 0.7em;
       }
+      .kz-placa .kz-nome {
+        font-size: 1rem;
+      }
       /* A frase fica com o Ouvir. O recado, quando vem, ganha a linha de baixo inteira. */
       .kz-placa__lugar {
         display: none;
@@ -1839,9 +1854,6 @@
       gap: 6px;
       > .kz-linha {
         gap: 6px;
-      }
-      .kz-placa .kz-nome {
-        font-size: 1rem;
       }
     }
   }

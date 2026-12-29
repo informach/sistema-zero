@@ -49,7 +49,7 @@ export function CadernoDeDecisoes({
     : 'Pulso Verde · conselho da escola'
   const linhas = painel?.testes.map(({ entrada, acao, codigo, primeira }) =>
     tecnico
-      ? `${entrada}% · primeira saída ${primeira ?? '—'} · atual ${codigo ?? '—'} · ${acao}`
+      ? `${entrada}% · primeira saída ${primeira ?? 'nenhuma'} · atual ${codigo ?? 'nenhuma'} · ${acao}`
       : `${entrada}% → ${acao}`,
   )
   const fonte = 'Fonte · leituras simuladas da horta e saídas do meu fluxograma.'
