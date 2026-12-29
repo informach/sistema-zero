@@ -70,9 +70,12 @@ test('Axe sem violação séria nas janelas: o direito de quem abriu e o motivo'
     .getByRole('button', { name: /^Ver o direito de quem abriu a sala / })
     .first()
     .click()
-  await expect(page.getByRole('dialog').getByText('O que a sala gravou')).toBeVisible()
+  await expect(
+    page.getByRole('dialog').getByRole('heading', { name: 'O que a sala gravou' }),
+  ).toBeVisible()
   expect(await violacoesSerias(page)).toEqual([])
-  await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click()
+  // A janela tem o X e o botão do rodapé com o mesmo nome; qualquer um fecha.
+  await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).first().click()
   await page
     .getByRole('button', { name: /^Encerrar a sala / })
     .first()

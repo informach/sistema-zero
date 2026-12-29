@@ -158,7 +158,7 @@ test.describe
       await expect(linha.getByText('O responsável encerrou pelo Família')).toBeVisible()
       await linha.getByRole('button', { name: /^Ver o direito de quem abriu a sala / }).click()
       const dialog = page.getByRole('dialog')
-      await expect(dialog.getByText('O que a sala gravou')).toBeVisible()
+      await expect(dialog.getByRole('heading', { name: 'O que a sala gravou' })).toBeVisible()
       // O que o Members resolve agora para Ana (o Members de mentira do ensaio).
       await expect(dialog.getByText('Plano da família')).toBeVisible()
       await expect(dialog.getByText('Versão 1 da regra')).toBeVisible()
