@@ -188,7 +188,8 @@ test('Pro: o Mundo 3D tira a foto da árvore do Pro e o personagem a pé vira o 
           void (window as unknown as { __szPhotoSeen: (value: unknown) => void }).__szPhotoSeen({
             fingerprint: String(text.length),
             capture: text.includes('sz-multiplayer-lab-world-photo'),
-            three: text.includes('three.module.js'),
+            // O three oficial pelo mapa de importação, como no Clássico.
+            three: text.includes('"three/addons/":"https://esm.sh/three@'),
           })
         }
     }).observe(document.body, { childList: true })
