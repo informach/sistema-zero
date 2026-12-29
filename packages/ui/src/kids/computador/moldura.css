@@ -105,6 +105,15 @@
     inset: 0;
     pointer-events: none;
   }
+  /* Na mesa do Realizador, deixe a coluna de atalhos livre da estante da sala. */
+  .kz-computador__parede .kz-palco__estante {
+    transform: translateX(36%);
+  }
+  @container kz-pc (max-width: 48rem) {
+    .kz-computador__parede .kz-palco__estante {
+      display: none;
+    }
+  }
   .kz-computador__area {
     position: relative;
     display: flex;
@@ -433,6 +442,15 @@
     align-content: flex-start;
     justify-content: flex-start;
     gap: 0.875rem;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+
+    /* O li ocupa a largura da coluna. Centralize cada atalho nessa mesma largura,
+       independentemente de o nome ser curto como Texto ou longo como Mensagens. */
+    & > li {
+      display: grid;
+    }
   }
   /* O menu Programas: uma folha por cima das janelas, saindo da barra. */
   .kz-programas--menu {
