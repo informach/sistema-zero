@@ -99,7 +99,7 @@ describe('seção Indicações (o Embaixador renomeado)', () => {
   test('pausado: recado com o Atendimento e nenhum link', () => {
     const out = html(enrolled({ status: 'paused' }))
     expect(out).toContain('está pausada no momento')
-    expect(out).toContain('href="/ajuda#atendimento"')
+    expect(out).toContain('href="/ajuda#falar"')
     expect(out).not.toContain('Copiar link')
     expect(out).not.toContain('Quero ser embaixador(a)')
   })

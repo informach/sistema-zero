@@ -2823,6 +2823,13 @@
   }
 }
 
+/* A palavra “atividade” cabe inteira na segunda coluna, mesmo com os apoios. */
+@media (width < 23rem) {
+  [data-band="faisca"] .kz-ajuda__figuras .kz-escolha {
+    padding-inline: 0.25em;
+  }
+}
+
 /* Com o Zappy oculto, Ouvir volta à primeira linha, ao lado de Fechar. */
 @media (width < 30rem) {
   :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])

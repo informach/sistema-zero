@@ -1,5 +1,7 @@
 'use client'
 
+import './preferencias.css'
+
 import { KidsPlatformPreferencesSchema } from '@sistemazero/core/kids-platform'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useId, useState } from 'react'
@@ -21,32 +23,33 @@ export const OPCOES_DE_USO: readonly OpcaoDeUso[] = [
   {
     key: 'largeText',
     titulo: 'Texto maior',
-    texto: 'Todas as letras sobem um pouco, inclusive nas aulas.',
+    texto: 'Aumenta o tamanho do texto nas páginas e nas aulas.',
     padrao: false,
   },
   {
     key: 'listen',
     titulo: 'Mostrar o botão Ouvir',
-    texto: 'Lê em voz alta os textos das páginas e das aulas.',
+    texto: 'Mostra a opção de escutar os trechos com leitura em voz alta.',
     padrao: true,
   },
   {
     key: 'captions',
     titulo: 'Legendas nos vídeos',
-    texto: 'Ligadas sempre que o vídeo tiver legenda.',
+    texto: 'Ativa as legendas nos vídeos das aulas que oferecem esse recurso.',
     padrao: false,
   },
   {
     key: 'reducedMotion',
     titulo: 'Menos movimento',
-    texto: 'Tira as animações de comemoração e as transições entre telas.',
+    texto: 'Reduz animações e transições entre telas.',
     padrao: false,
   },
   {
     key: 'voiceInput',
     titulo: 'Falar em vez de escrever',
-    texto: 'Nos campos de texto das aulas e dos recados.',
-    padrao: false,
+    texto:
+      'Mostra o botão de ditado onde estiver disponível, inclusive em Recados. O microfone só é usado quando você inicia a gravação.',
+    padrao: true,
   },
 ]
 
@@ -55,11 +58,34 @@ export function opcoesDeUso(keys: readonly PreferenciaDeUso[]): OpcaoDeUso[] {
   return OPCOES_DE_USO.filter((opcao) => keys.includes(opcao.key))
 }
 
+// Uma leitura iniciada no layout antes de uma edição não deve desfazê-la.
+let revisaoDeUso = 0
+
 const Resposta = z.object({ platform: KidsPlatformPreferencesSchema.nullable().optional() })
+
+// A escolha é o padrão ao abrir o vídeo. O controle nativo continua disponível.
+function ativarLegenda(video: HTMLVideoElement) {
+  if (document.documentElement.dataset.szLegendas !== 'true') return
+  const faixas = Array.from(video.textTracks).filter(
+    (t) => t.kind === 'captions' || t.kind === 'subtitles',
+  )
+  if (faixas.some((t) => t.mode === 'showing')) return
+  const faixa = faixas.find((t) => t.language?.startsWith('pt')) ?? faixas[0]
+  if (faixa) faixa.mode = 'showing'
+}
 
 /** Aplica as escolhas no <html>: a letra maior e o menos movimento valem em todas as telas. */
 export function aplicarPreferenciasDeUso(prefs: PreferenciasDeUso) {
   const html = document.documentElement
+  if (prefs.listen === false) html.dataset.szOcultarOuvir = 'true'
+  else delete html.dataset.szOcultarOuvir
+  if (prefs.voiceInput === false) html.dataset.szOcultarDitado = 'true'
+  else delete html.dataset.szOcultarDitado
+  if (prefs.captions) {
+    html.dataset.szLegendas = 'true'
+    for (const video of document.querySelectorAll('video'))
+      if (video.readyState >= 1) ativarLegenda(video)
+  } else delete html.dataset.szLegendas
   if (prefs.largeText) html.dataset.szTextoMaior = 'true'
   else delete html.dataset.szTextoMaior
   if (prefs.reducedMotion) html.dataset.szReducedMotion = 'true'
@@ -181,22 +207,33 @@ export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; read
   const [prefs, setPrefs] = useState<PreferenciasDeUso | null>(null)
   const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState(false)
+  const [falhaLeitura, setFalhaLeitura] = useState(false)
+  const [tentativa, tentar] = useState(0)
+  const [salva, setSalva] = useState(false)
 
   useEffect(() => {
     let vivo = true
+    setFalhaLeitura(false)
+    setPrefs(null)
+    void tentativa
     lerPreferenciasDeUso(viewerId).then((lidas) => {
-      if (vivo) setPrefs(lidas ?? {})
+      if (!vivo) return
+      setPrefs(lidas)
+      setFalhaLeitura(!lidas)
+      if (lidas && !readOnly) aplicarPreferenciasDeUso(lidas)
     })
     return () => {
       vivo = false
     }
-  }, [viewerId])
+  }, [viewerId, tentativa, readOnly])
 
   async function trocar(key: PreferenciaDeUso, valor: boolean) {
-    if (salvando || !prefs) return
+    if (readOnly || salvando || !prefs) return
+    setSalva(false)
     setSalvando(true)
     const anterior = prefs
     const proximas = { ...prefs, [key]: valor }
+    revisaoDeUso++
     setPrefs(proximas)
     aplicarPreferenciasDeUso(proximas)
     setErro(false)
@@ -204,7 +241,7 @@ export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; read
       setPrefs(anterior)
       aplicarPreferenciasDeUso(anterior)
       setErro(true)
-    }
+    } else setSalva(true)
     setSalvando(false)
   }
 
@@ -219,29 +256,51 @@ export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; read
           Como prefiro usar
         </h2>
         <p className="mb-1.5 text-[0.85rem] text-muted-foreground">
-          Vale para todas as telas da Família, neste e nos outros aparelhos em que você entrar.
+          {readOnly
+            ? 'Nesta sessão, você pode apenas consultar as preferências.'
+            : 'Cada ajuste é salvo automaticamente na sua conta do Família.'}
         </p>
-        <PreferenciasDeUsoCampos
-          opcoes={OPCOES_DE_USO}
-          valores={prefs}
-          onChange={(key, valor) => void trocar(key, valor)}
-          disabled={readOnly || salvando}
-        />
+        {falhaLeitura ? (
+          <div className="mt-3">
+            <p role="alert">
+              Não foi possível consultar suas preferências. Nenhum ajuste foi alterado.
+            </p>
+            <button
+              type="button"
+              className="sz-btn-outline min-h-11 mt-3"
+              onClick={() => tentar((t) => t + 1)}
+            >
+              Tentar de novo
+            </button>
+          </div>
+        ) : prefs ? (
+          <PreferenciasDeUsoCampos
+            opcoes={OPCOES_DE_USO}
+            valores={prefs}
+            onChange={(key, valor) => void trocar(key, valor)}
+            disabled={readOnly || salvando}
+          />
+        ) : (
+          <p role="status">Consultando preferências…</p>
+        )}
+        <p role="status" className="text-[0.85rem] font-bold">
+          {salvando ? 'Salvando…' : salva ? 'Preferência salva.' : ''}
+        </p>
         {erro ? (
           <p role="alert" className="text-[0.85rem] text-destructive">
-            Não deu para guardar agora. Tente de novo.
+            Não foi possível salvar. Restauramos a opção anterior. Tente de novo.
           </p>
         ) : null}
       </div>
       <div className="sz-flat flex flex-col gap-3 self-start p-5">
         <span className="sz-kicker">Assim fica o texto</span>
         <p className="text-[17px] leading-[1.55] [html[data-sz-texto-maior=true]_&]:text-[19px]">
-          Hoje tem aula nova no seu curso. Abra quando tiver uns minutos e anote uma ideia para
-          testar em casa.
+          Ao terminar uma aula, anote uma ideia que você gostaria de experimentar. Volte à sua
+          anotação depois e veja o que funcionou.
         </p>
         <hr className="border-border" />
         <p className="text-[0.85rem] text-muted-foreground">
-          Com “Texto maior” desligado, este trecho fica em 17 px. Ligado, em 19 px.
+          Ative ou desative “Texto maior” para comparar a leitura deste trecho.
         </p>
       </div>
     </section>
@@ -255,11 +314,18 @@ export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; read
 export function PreferenciasDeUsoNoHtml({ viewerId }: { viewerId: string }) {
   useEffect(() => {
     let vivo = true
+    const revisao = revisaoDeUso
+    const legenda = (e: Event) => {
+      if (e.target instanceof HTMLVideoElement) ativarLegenda(e.target)
+    }
+    document.addEventListener('loadedmetadata', legenda, true)
     lerPreferenciasDeUso(viewerId).then((prefs) => {
-      if (vivo && prefs) aplicarPreferenciasDeUso(prefs)
+      if (vivo && prefs && revisao === revisaoDeUso) aplicarPreferenciasDeUso(prefs)
     })
     return () => {
       vivo = false
+      document.removeEventListener('loadedmetadata', legenda, true)
+      aplicarPreferenciasDeUso({})
     }
   }, [viewerId])
   return null

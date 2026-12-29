@@ -293,6 +293,29 @@ export function SubscriptionsSection({
       <div role="alert" className="sz-card p-6">
         <FalhaParcial parte="a assinatura da família" onTentar={() => void load()} />
       </div>
+    ) : lerFamilia && !error ? (
+      <section className="sz-card flex flex-col gap-3 p-5 md:p-7" aria-labelledby="conta-avulso">
+        <h2 id="conta-avulso" className="sz-h2">
+          Cursos avulsos e assinatura
+        </h2>
+        <p>
+          Se você comprou um curso avulso, pode estudar em Aprender até o fim do prazo da compra. O
+          curso não se renova automaticamente.
+        </p>
+        <p>
+          Com a assinatura, você tem acesso a todos os cursos e ferramentas do Família. O Kids
+          também está incluído, para quando fizer sentido na sua rotina.
+        </p>
+        {!familia || familia.callerCanManageBilling ? (
+          <Link
+            href={FAMILIA_ROUTES.assinar}
+            prefetch={false}
+            className="sz-btn-outline self-start min-h-11"
+          >
+            Conhecer os planos
+          </Link>
+        ) : null}
+      </section>
     ) : null
   const comebackId = comebackSubscriptionId(subs)
   const outras = assinaturas.filter((item) => item.id !== destaque.id)
@@ -374,6 +397,13 @@ export function SubscriptionsSection({
             />
           ) : null}
         </dl>
+        {ativa && destaque.daFamilia && !prazo && !conferindo ? (
+          <p className="text-(--texto-claro-2)">
+            {criancas?.usadas
+              ? 'Você pode retomar seus cursos em Aprender e acompanhar os perfis do Kids em Minha família.'
+              : 'Você pode aproveitar os cursos e as ferramentas do Família mesmo sem criar um perfil no Kids.'}
+          </p>
+        ) : null}
       </div>
 
       {encerrada ? (
@@ -557,7 +587,7 @@ export function SubscriptionsSection({
           ) : null}
           {ativa && destaque.daFamilia ? (
             <p className="text-[0.85rem] text-muted-foreground">
-              Pausar, cancelar e trocar o cartão podem pedir que você confirme que é você.
+              Por segurança, podemos pedir que você confirme sua identidade antes de uma alteração.
             </p>
           ) : null}
           {rodape ? null : atualizar}
@@ -988,7 +1018,7 @@ export function PurchasesClient({
   return (
     <section aria-labelledby="compras-historico" className="sz-card flex flex-col gap-4 p-6 md:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="compras-historico" className="sz-h3">
+        <h2 id="compras-historico" className="sz-h3 scroll-mt-28">
           Histórico
         </h2>
         <div role="group" aria-label="Mostrar no histórico" className="flex flex-wrap gap-2">

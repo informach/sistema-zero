@@ -121,15 +121,15 @@ function SecaoDosCreditos({
           Crédito de curso
         </h2>
         <p className="text-[0.85rem] text-muted-foreground">
-          O valor de um curso avulso pode abater a primeira cobrança da assinatura da família,
-          dentro do limite e do prazo do curso. Se quem for assinar for o outro adulto da família,
-          você autoriza aqui o uso do crédito.
+          Se decidir assinar, o valor de um curso avulso pode virar desconto na primeira cobrança,
+          conforme o prazo e o limite do crédito. Confira o desconto antes de concluir a assinatura.
         </p>
-        {view.otherAdult ? null : (
-          <p className="text-[0.85rem] text-muted-foreground">
-            Quando o outro adulto estiver confirmado em Minha família, você poderá autorizar.
+        {view.otherAdult ? (
+          <p className="text-[0.9rem]">
+            Se outro adulto da família for assinar, você pode autorizar o uso do crédito. Essa
+            escolha não muda seu acesso ao curso.
           </p>
-        )}
+        ) : null}
       </div>
       <ul className="flex flex-col divide-y divide-border">
         {view.courses.map((course) => {
@@ -146,14 +146,16 @@ function SecaoDosCreditos({
                   <p className="text-[0.85rem] text-muted-foreground">{line.note}</p>
                 ) : null}
               </div>
-              <span
-                className={cn(
-                  line.tone === 'ok' ? 'sz-tag sz-tag-ok' : 'sz-tag sz-tag-azul',
-                  'h-auto whitespace-normal',
-                )}
-              >
-                {line.status}
-              </span>
+              {line.action ? (
+                <span
+                  className={cn(
+                    line.tone === 'ok' ? 'sz-tag sz-tag-ok' : 'sz-tag sz-tag-azul',
+                    'h-auto whitespace-normal',
+                  )}
+                >
+                  {line.status}
+                </span>
+              ) : null}
               {line.action === 'authorize' ? (
                 <button
                   type="button"
@@ -205,8 +207,8 @@ function SecaoDosCreditos({
         >
           <p className="text-muted-foreground">
             O outro adulto da família poderá usar o valor de “{confirming.name}” para abater a
-            primeira cobrança da assinatura. Você pode deixar de autorizar novos pedidos; pedidos já
-            aceitos com o crédito mantêm a autorização.
+            primeira cobrança da assinatura. Você pode retirar a autorização para pedidos futuros.
+            Pedidos já aceitos mantêm o desconto.
           </p>
         </Dialog>
       ) : null}

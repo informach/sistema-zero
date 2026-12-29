@@ -52,8 +52,8 @@ export class DrizzleLearningActivityRepository implements LearningActivityReposi
       lessonId,
       this.clock,
       async (tx, owner, at, course) => {
-        await assertLearningLessonPublication(tx, lessonId, course, expected)
-        return writeLearningNavigation(tx, owner, lessonId, sectionId, opening, at)
+        const validated = await assertLearningLessonPublication(tx, lessonId, course, expected)
+        return writeLearningNavigation(tx, owner, lessonId, sectionId, opening, at, validated)
       },
     )
   }

@@ -20,9 +20,9 @@ export function courseCreditLine(course: Course, otherAdult: boolean): CourseCre
   const note =
     until && !Number.isNaN(until.getTime()) ? `Acesso ao curso até ${dayPt.format(until)}.` : null
   if (course.authorized)
-    return { status: 'Autorizado para o outro adulto', note, action: 'revoke', tone: 'ok' }
+    return { status: 'Crédito compartilhado', note, action: 'revoke', tone: 'ok' }
   return {
-    status: 'Sem autorização para novos pedidos',
+    status: 'Crédito não compartilhado',
     note,
     action: otherAdult ? 'authorize' : null,
     tone: 'neutro',

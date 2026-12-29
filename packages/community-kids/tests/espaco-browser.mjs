@@ -272,8 +272,9 @@ const RANKING = [
 ]
 // As partes chegam com a tela; a cena 3D, um pouco depois.
 async function conferirCategorias(p) {
-  if (p.viewportSize().width >= 432) return
-  await comApoiosAmpliados(p, async () => {
+  const { width, height } = p.viewportSize()
+  if (width >= 432 && height >= 512) return
+  const conferir = async () => {
     const voltar = await p.locator('.kz-editor__comeco .kz-quadrado').first().boundingBox()
     const acoes = await p.locator('.kz-editor__fim button').first().boundingBox()
     assert.ok(voltar.x + voltar.width <= acoes.x, 'Desfazer cobre o botão Voltar')
@@ -282,7 +283,14 @@ async function conferirCategorias(p) {
       itens.filter((e) => e.scrollWidth > e.clientWidth + 2).map((e) => e.textContent),
     )
     assert.deepEqual(fora, [], 'Os nomes das categorias ultrapassam os botões')
-  })
+    if (height < 512) {
+      const categoria = p.locator('.kz-familias > button').first()
+      await categoria.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      await categoria.click({ trial: true })
+    }
+  }
+  await conferir()
+  await comApoiosAmpliados(p, conferir)
 }
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
 async function conferirMesaDoPersonagem(page) {

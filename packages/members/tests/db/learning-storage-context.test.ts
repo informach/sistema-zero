@@ -175,7 +175,10 @@ import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructu
 import { DrizzleLearningStudioBindingRepository } from '../../src/infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleLearningSubmissionDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission-delivery.repository'
-import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
+import {
+  lockLessonStructure,
+  lockLessonStructureForLearning,
+} from '../../src/infrastructure/persistence/drizzle/lesson-structure'
 import { DrizzleNativeOwnGamificationRepository } from '../../src/infrastructure/persistence/drizzle/native-own-gamification.repository'
 import { parentLessonAdmission } from '../../src/infrastructure/persistence/drizzle/parent-lesson-admission'
 import { DrizzleProgressRepository } from '../../src/infrastructure/persistence/drizzle/progress.repository'
@@ -13516,6 +13519,33 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .from(lessonEvidence)
         .where(eq(lessonEvidence.lessonId, fixture.lessonId)),
     ).toHaveLength(1)
+  })
+
+  test('navegação de outro aluno compartilha a leitura da aula e espera a edição do catálogo', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      repo = new DrizzleLearningRepository(current().db)
+    const navigate = () =>
+      repo.saveNavigation(
+        { userId: c.profileId, accountId: c.creator, subjectKind: 'learner_profile' },
+        fixture.lessonId,
+        fixture.sectionId,
+      )
+    const db = current().db
+    await db.transaction(async (tx) => {
+      await lockLessonStructureForLearning(tx, fixture.lessonId)
+      // A espera limitada evita que uma regressão deixe as duas transações travadas.
+      expect(
+        await Promise.race([navigate().then(() => true), Bun.sleep(2000).then(() => false)]),
+      ).toBe(true)
+    })
+    let pending: Promise<void> | undefined
+    await db.transaction(async (tx) => {
+      await lockLessonStructure(tx, fixture.lessonId)
+      pending = navigate()
+      await waitForDatabaseWait()
+    })
+    await pending
   })
 
   test('salvar progresso e editar aula obedecem à mesma ordem advisory antes da linha da aula', async () => {

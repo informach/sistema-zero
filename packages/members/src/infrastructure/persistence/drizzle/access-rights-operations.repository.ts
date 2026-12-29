@@ -17,6 +17,7 @@ import type {
   ManualGrantCommand,
   ManualRevokeCommand,
   ProfileAccessState,
+  ShadowObservation,
   WorkStartRow,
 } from '../../../domain/ports/access-rights-operations.port'
 import { accessResourceCoverageSql } from './access-resource-coverage'
@@ -721,20 +722,9 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
     })
   }
 
-  async recordShadow(
-    input: Readonly<{
-      id: string
-      surface: string
-      profileId: string
-      resource: ResourceRef
-      action: AccessAction
-      legacyAllowed: boolean
-      licenseState: string
-      outcome: string
-      observedAt: Date
-    }>,
-  ) {
-    await this.db.insert(accessShadowObservations).values({ ...input })
+  async recordShadow(observations: readonly ShadowObservation[]) {
+    if (observations.length)
+      await this.db.insert(accessShadowObservations).values([...observations])
   }
 
   async shadowSummary(since: Date) {

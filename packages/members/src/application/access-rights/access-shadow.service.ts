@@ -4,7 +4,10 @@ import { licenseCoverage } from '../../domain/access-rights/access-decision'
 import type { GrantEvidence } from '../../domain/access-rights/access-facts'
 import { legacyToolOf } from '../../domain/access-rights/legacy-coverage'
 import { shadowOutcome } from '../../domain/access-rights/shadow'
-import type { AccessRightsOperations } from '../../domain/ports/access-rights-operations.port'
+import type {
+  AccessRightsOperations,
+  ShadowObservation,
+} from '../../domain/ports/access-rights-operations.port'
 import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
 
 /** Observa sem mudar a resposta do guard antigo; falha da sombra só vira log. */
@@ -97,17 +100,19 @@ export class AccessShadowService {
     const outcome = shadowOutcome(legacyAllowed, selected.coverage.state)
     this.deps.logger.info('access.shadow.observed', { surface: 'recorded_course_guard', outcome })
     if ((this.deps.random ?? Math.random)() >= this.deps.sampleRate) return
-    await this.deps.operations.recordShadow({
-      id: this.deps.id(),
-      surface: 'recorded_course_guard',
-      profileId,
-      resource: selected.resource,
-      action,
-      legacyAllowed,
-      licenseState: selected.coverage.state,
-      outcome,
-      observedAt: at,
-    })
+    await this.deps.operations.recordShadow([
+      {
+        id: this.deps.id(),
+        surface: 'recorded_course_guard',
+        profileId,
+        resource: selected.resource,
+        action,
+        legacyAllowed,
+        licenseState: selected.coverage.state,
+        outcome,
+        observedAt: at,
+      },
+    ])
   }
 
   private async compareTools(profileId: string, legacy: Readonly<Record<string, boolean>>) {
@@ -124,6 +129,7 @@ export class AccessShadowService {
             tools.map(({ resource }) => resource),
           )
         : null
+    const sampled: ShadowObservation[] = []
     for (const { resource, legacyAllowed } of tools) {
       const { tool } = resource
       const selection = { profileId, resource, action: 'start' as const }
@@ -135,7 +141,7 @@ export class AccessShadowService {
       const outcome = shadowOutcome(legacyAllowed, coverage.state)
       this.deps.logger.info('access.shadow.observed', { surface: 'tools_access', tool, outcome })
       if ((this.deps.random ?? Math.random)() >= this.deps.sampleRate) continue
-      await this.deps.operations.recordShadow({
+      sampled.push({
         id: this.deps.id(),
         surface: 'tools_access',
         profileId,
@@ -147,5 +153,8 @@ export class AccessShadowService {
         observedAt: at,
       })
     }
+    // Uma abertura pode comparar várias ferramentas. Mantém a amostragem individual
+    // e grava as observações da própria consulta em um único INSERT, sem fila nem espera.
+    if (sampled.length) await this.deps.operations.recordShadow(sampled)
   }
 }

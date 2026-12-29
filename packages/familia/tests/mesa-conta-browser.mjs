@@ -109,6 +109,10 @@ async function letraMinima(page, onde) {
 /** O cenário de Compras: `pagador`, `outro-adulto`, `com-extra` ou `falha`. */
 let cenario = 'pagador'
 const pedidos = []
+let falhaPreferencias = false
+let falhaGravar = false
+let salvas = []
+let cadastro = []
 
 const pacote = {
   id: ASSINATURA,
@@ -158,7 +162,7 @@ const pagamento = (n, kind, description, amountInCents, payerFirstName, dia) => 
 const HISTORICO = [
   pagamento(1, 'subscription', 'Pacote da família · mensal', '29700', 'Mariana', '12-15'),
   pagamento(2, 'subscription', 'Pacote da família · mensal', '29700', 'Mariana', '11-15'),
-  pagamento(3, 'course', 'Transformando o vilão em aliado', '9700', 'Rafael', '10-02'),
+  pagamento(3, 'course', 'Transformando o vilão em aliado', '6700', 'Rafael', '10-02'),
 ]
 const terms = {
   version: 'termos-familia-2026-12',
@@ -202,8 +206,32 @@ async function api(request, url, send) {
   const erro = () => send({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
   if (caminho === '/api/familia/pendencias') return send({ count: 3, items: [] })
   if (caminho.includes('unread')) return send({ count: 1 })
+  if (caminho === '/api/familia/openrouter')
+    return send({
+      account: {
+        available: true,
+        connected: false,
+        source: 'platform',
+        externalDailyLimitMicroUsd: null,
+        externalMonthlyLimitMicroUsd: null,
+      },
+    })
+  if (caminho === '/api/auth/me' && request.method === 'PATCH') {
+    cadastro.push(await corpo(request))
+    return send({ ok: true })
+  }
+  if (caminho === '/api/members/adult/profile' && request.method === 'PUT') {
+    const prefs = await corpo(request)
+    salvas.push(prefs)
+    return send(prefs)
+  }
   if (caminho === '/api/members/preferences') {
-    if (request.method === 'PUT') return send({ ok: true })
+    if (falhaPreferencias) return erro()
+    if (falhaGravar && request.method === 'PUT') return erro()
+    if (request.method === 'PUT') {
+      salvas.push(await corpo(request))
+      return send({ ok: true })
+    }
     return send({
       palette: 'blue',
       platform: null,
@@ -212,14 +240,30 @@ async function api(request, url, send) {
   }
   // Compras e assinatura.
   if (caminho === '/api/payments/my/subscriptions')
-    return falha ? erro() : send({ items: cenario === 'outro-adulto' ? [] : [pacote] })
+    return falha
+      ? erro()
+      : send({ items: ['outro-adulto', 'avulso'].includes(cenario) ? [] : [pacote] })
   if (caminho === '/api/payments/my/family-subscriptions')
-    return falha ? erro() : send(daFamilia(cenario !== 'outro-adulto'))
+    return falha
+      ? erro()
+      : send(
+          cenario === 'avulso'
+            ? { ...daFamilia(true), items: [], adults: [] }
+            : cenario === 'depois'
+              ? { ...daFamilia(true), adults: [{ firstName: 'Mariana', isYou: true }] }
+              : daFamilia(cenario !== 'outro-adulto'),
+        )
   if (caminho === '/api/payments/my') {
     if (falha) return erro()
     pedidos.push(url.search)
     const tipo = url.searchParams.get('kind')
-    const items = HISTORICO.filter((item) => !tipo || item.kind === tipo)
+    const items = (
+      cenario === 'avulso'
+        ? [{ ...HISTORICO[2], payerFirstName: 'Mariana' }]
+        : cenario === 'depois'
+          ? HISTORICO.slice(0, 2)
+          : HISTORICO
+    ).filter((item) => !tipo || item.kind === tipo)
     return send({ items, total: items.length, limit: 20, offset: 0 })
   }
   if (caminho === '/api/familia/conta/extras')
@@ -252,18 +296,17 @@ async function api(request, url, send) {
   }
   if (caminho === '/api/familia/conta/creditos-de-curso')
     return send({
-      otherAdult: true,
-      courses:
-        cenario === 'outro-adulto'
-          ? []
-          : [
-              {
-                sourcePaymentId: '22222223-aaaa-4222-8222-222222222223',
-                name: 'Transformando o vilão em aliado',
-                accessEndsAt: '2027-04-02T03:00:00.000Z',
-                authorized: false,
-              },
-            ],
+      otherAdult: cenario !== 'avulso',
+      courses: ['outro-adulto', 'depois'].includes(cenario)
+        ? []
+        : [
+            {
+              sourcePaymentId: '22222223-aaaa-4222-8222-222222222223',
+              name: 'Transformando o vilão em aliado',
+              accessEndsAt: '2027-04-02T03:00:00.000Z',
+              authorized: false,
+            },
+          ],
     })
   if (caminho === '/api/familia/familias/criacao')
     return send({
@@ -333,12 +376,18 @@ async function api(request, url, send) {
 
 const TELAS_DA_PROVA = [
   ['conta', '/conta', 'Mariana Lima'],
+  ['conta-avulso', '/conta?variacao=avulso', 'Mariana Lima'],
+  ['conta-depois', '/conta?variacao=depois', 'Mariana Lima'],
+  ['conta-suporte', '/conta?variacao=suporte', 'Mariana Lima'],
+  ['conta-cadastro', '/conta?variacao=cadastro', 'Mariana Lima'],
   ['conta-falha', '/conta?variacao=falha', 'Mariana Lima'],
   ['conta-sem-resposta', '/conta?variacao=sem-resposta', 'Mariana Lima'],
   ['compras-pagador', '/conta/compras', 'Compras e assinatura', 'pagador'],
   ['compras-outro-adulto', '/conta/compras', 'Compras e assinatura', 'outro-adulto'],
   ['compras-com-extra', '/conta/compras', 'Compras e assinatura', 'com-extra'],
   ['compras-falha', '/conta/compras', 'Compras e assinatura', 'falha'],
+  ['compras-avulso', '/conta/compras?variacao=avulso', 'Compras e assinatura', 'avulso'],
+  ['compras-depois', '/conta/compras?variacao=depois', 'Compras e assinatura', 'depois'],
   ['assinar', '/conta/assinar', 'Assinatura da família'],
   ['pacote', '/pacote', 'Este curso faz parte do pacote da família'],
   ['pacote-geral', '/pacote?variacao=geral', 'Isto faz parte do pacote da família'],
@@ -360,7 +409,10 @@ await runFamiliaComponentBrowser(
       if (so && !nome.startsWith(so)) continue
       const larguras = nome === 'conta' ? [1440, 1024, 768, 390, 320] : [1440, 390, 320]
       for (const largura of larguras) {
-        if (qual) cenario = qual
+        cenario = qual ?? 'pagador'
+        falhaPreferencias = nome === 'conta-falha'
+        salvas = []
+        cadastro = []
         await page.setViewportSize({
           width: largura,
           height: largura === 320 ? 568 : largura === 390 ? 844 : 1000,
@@ -375,35 +427,53 @@ await runFamiliaComponentBrowser(
         const main = page.locator('main')
 
         if (nome.startsWith('conta')) {
-          await main.getByText('Lua Criadora · mariana@exemplo.com.br').waitFor()
-          assert.equal(
-            await main.getByRole('link', { name: 'Tenho um código' }).first().getAttribute('href'),
-            '/bilhete',
-          )
+          const suporte = nome === 'conta-suporte'
           const menu = main.getByRole('navigation', { name: 'Partes da conta' })
-          const rotulos = (await menu.getByRole('link').allTextContents()).map((t) => t.trim())
-          assert.deepEqual(
-            rotulos,
-            [
-              'Dados pessoais',
-              'Como prefiro usar',
-              'Cor da plataforma',
-              'Você no Sistema Zero',
-              'Na comunidade',
-              'Créditos e voz',
-              ...(nome === 'conta-falha' ? [] : ['Indicações']),
-              'Senha',
-              'Compras e assinatura',
-              'Tenho um código',
-            ],
-            `${onde}: o menu na ordem da prancha`,
+          const opcoes = menu.getByRole('button', { name: 'Opções da conta' })
+          if (largura < 1024) await opcoes.click()
+          assert.equal(
+            await menu.getByRole('link', { name: 'Código da escola' }).count(),
+            suporte ? 0 : 1,
           )
+          assert.equal(
+            await main
+              .getByRole('link', { name: 'Compras e assinatura' })
+              .first()
+              .getAttribute('href'),
+            '/conta/compras',
+          )
+          const rotulos = await menu.getByRole('link').allTextContents()
+          assert.deepEqual(rotulos, [
+            ...(suporte ? [] : ['Meu Início']),
+            'Dados pessoais',
+            'Na Comunidade',
+            ...(nome === 'conta-avulso' ? [] : ['Créditos e voz']),
+            'Senha',
+            'Como prefiro usar',
+            'Cor da plataforma',
+            ...(suporte ? [] : ['Assistentes no Estúdio']),
+            ...(['conta-falha', 'conta-suporte'].includes(nome) ? [] : ['Indicações']),
+            'Compras e assinatura',
+            ...(suporte ? [] : ['Código da escola']),
+            'Ajuda e chamados',
+          ])
           await main.getByRole('heading', { name: 'Como prefiro usar' }).waitFor()
-          await main.getByRole('heading', { name: 'Cor da plataforma' }).waitFor()
-          await main.getByRole('heading', { name: 'Você no Sistema Zero' }).waitFor()
-          // As gavetas: "Na comunidade", "Créditos e voz" e "Senha" fechadas de saída.
-          for (const gaveta of ['Na comunidade', 'Créditos e voz', 'Senha'])
-            await main.locator('summary', { hasText: gaveta }).first().waitFor()
+          if (nome !== 'conta-falha')
+            await main.getByRole('switch', { name: 'Texto maior' }).waitFor()
+          if (largura < 1024) await opcoes.click()
+          if (nome === 'conta-avulso') {
+            await main.getByText(/sem cadastrar uma criança/).waitFor()
+            assert.equal(await main.locator('#voce a[href="/minha-familia"]').count(), 0)
+          }
+          if (nome === 'conta-depois')
+            await main.getByText(/Você deixou o Kids para depois/).waitFor()
+          if (nome === 'conta-suporte') {
+            assert.equal(await main.locator('#voce').count(), 0)
+            assert.equal(await main.getByRole('button', { name: 'Salvar dados' }).count(), 0)
+            assert.equal(await main.locator('#firstName').isDisabled(), true)
+            assert.equal(await main.locator('#currentPassword').count(), 0)
+          }
+          if (nome === 'conta-cadastro') assert.equal(await main.locator('#phone').count(), 0)
         }
         if (nome === 'conta') {
           await page.evaluate(() => document.fonts.ready)
@@ -422,22 +492,31 @@ await runFamiliaComponentBrowser(
           }
           await main.getByText('1 · Acompanhar no Kids').waitFor()
           await main.getByText('2 · Criar').waitFor()
-          await main.getByRole('link', { name: 'Mudar as respostas' }).waitFor()
+          await main.getByRole('link', { name: 'Mudar minhas escolhas' }).waitFor()
           await main.getByRole('heading', { name: 'Indicações' }).waitFor()
-          if (largura === 1440) {
-            await main.locator('summary', { hasText: 'Senha' }).first().click()
-            await main.getByText('Senha atual', { exact: false }).first().waitFor()
-          }
         }
         if (nome === 'conta-falha') {
-          await main.getByText('Não deu para ler agora').first().waitFor()
+          await main.getByText(/Não foi possível consultar suas preferências/).waitFor()
+          assert.equal(await main.getByRole('switch').count(), 0)
           await main.getByRole('button', { name: 'Tentar de novo' }).first().waitFor()
-          assert.equal(await main.getByRole('link', { name: 'Mudar as respostas' }).count(), 0)
-          assert.equal(await main.getByRole('link', { name: 'Responder agora' }).count(), 0)
+          assert.equal(await main.getByRole('link', { name: 'Mudar minhas escolhas' }).count(), 0)
+          assert.equal(await main.getByRole('link', { name: 'Personalizar meu Início' }).count(), 0)
         }
         if (nome === 'conta-sem-resposta')
-          await main.getByRole('link', { name: 'Responder agora' }).waitFor()
+          await main.getByRole('link', { name: 'Personalizar meu Início' }).waitFor()
 
+        if (nome === 'compras-avulso') {
+          await main.getByRole('link', { name: 'Conhecer os planos' }).waitFor()
+          await main.getByText(/Acesso ao curso até/).waitFor()
+          assert.equal(await main.getByText('Crédito não compartilhado').count(), 0)
+        }
+        if (nome === 'compras-depois') {
+          await main.getByText(/mesmo sem criar um perfil no Kids/).waitFor()
+          assert.equal(
+            await main.getByRole('button', { name: 'Incluir uma criança extra' }).count(),
+            0,
+          )
+        }
         if (nome.startsWith('compras')) {
           const caminhoDaPagina = main.getByRole('navigation', { name: 'Caminho' })
           assert.equal(
@@ -588,7 +667,7 @@ await runFamiliaComponentBrowser(
         }
         if (nome === 'pacote') {
           await main.getByRole('heading', { name: 'Prefere só este curso?' }).waitFor()
-          await main.getByText(/R\$\s97 · acesso por 6 meses/).waitFor()
+          await main.getByText(/R\$\s67 · acesso por 6 meses/).waitFor()
           await main.getByRole('button', { name: 'Só este curso' }).waitFor()
           await main.getByText('Curso · 12 aulas').waitFor()
           await main.getByText('com Júlio Sousa').waitFor()
@@ -610,22 +689,147 @@ await runFamiliaComponentBrowser(
           if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
           window.scrollTo(0, 0)
         })
+        // Na foto de página inteira, o menu fixo do celular fica no fim, sem cobrir o conteúdo.
+        const janela = page.viewportSize()
+        if (largura <= 768)
+          await page.setViewportSize({
+            width: largura,
+            height: await page.evaluate(() => document.documentElement.scrollHeight),
+          })
         await page.screenshot({ path: join(artifacts, `${nome}-${largura}.png`), fullPage: true })
+        if (largura <= 768) await page.setViewportSize(janela)
+        const detalhe = async (id, arquivo) => {
+          await semRolagemLateral(page, arquivo)
+          await alvosDeToque(page, arquivo)
+          await letraMinima(page, arquivo)
+          // O recorte da seção aberta pode ser maior do que a janela do telefone.
+          const altura = await main.locator(id).evaluate((el) => el.scrollHeight)
+          if (altura > janela.height - 240)
+            await page.setViewportSize({ width: largura, height: altura + 300 })
+          await main.locator(id).scrollIntoViewIfNeeded()
+          await main.locator(id).evaluate((el) => el.scrollIntoView({ block: 'center' }))
+          await main.locator(id).screenshot({ path: join(artifacts, `${arquivo}-${largura}.png`) })
+          if (altura > janela.height - 240) await page.setViewportSize(janela)
+        }
+        const uso = main.locator('#como-prefiro-usar')
+        if (nome === 'conta-falha') {
+          falhaPreferencias = false
+          await uso.getByRole('button', { name: 'Tentar de novo' }).click()
+          await uso.getByRole('switch', { name: 'Texto maior' }).waitFor()
+        }
+        if (nome === 'conta-avulso') {
+          await main.locator('#senha summary').click()
+          await main.locator('#senha a[href="/esqueci-senha"]').waitFor()
+          assert.equal(await main.locator('#currentPassword').count(), 0)
+          await detalhe('#senha', 'codigo')
+        }
+        if (nome === 'conta') {
+          const menu = main.getByRole('navigation', { name: 'Partes da conta' })
+          const abrirSenha = async () => {
+            if (largura < 1024) await menu.getByRole('button', { name: 'Opções da conta' }).click()
+            await menu.getByRole('link', { name: 'Senha', exact: true }).click()
+            await main.locator('#currentPassword').waitFor()
+          }
+          await abrirSenha()
+          await detalhe('#senha', 'senha')
+          await main.locator('#senha summary').click()
+          await abrirSenha()
+          await main.locator('#senha summary').click()
+          const dados = main.locator('#dados')
+          await dados.locator('#firstName').fill('   ')
+          await dados.getByRole('button', { name: 'Salvar dados' }).click()
+          await dados.getByText('Informe seu nome.').waitFor()
+          assert.equal(cadastro.length, 0)
+          await dados.locator('#firstName').fill(' Mariana ')
+          await dados.getByRole('button', { name: 'Salvar dados' }).click()
+          await dados.getByText('Dados salvos.').waitFor()
+          assert.deepEqual(cadastro, [
+            { firstName: 'Mariana', lastName: 'Lima', phone: '11987654321' },
+          ])
+          await dados.getByRole('button', { name: 'Ver o que aparece na Comunidade' }).click()
+          const perfil = main.locator('#identidade')
+          await perfil.getByRole('checkbox').uncheck()
+          await perfil.getByRole('button', { name: 'Salvar preferências' }).click()
+          await perfil.getByText('Seu perfil está oculto para outros membros.').waitFor()
+          await detalhe('#identidade', 'privacidade')
+          await perfil.locator('summary').click()
+          const voz = main.locator('#creditos')
+          await voz.locator('summary').click()
+          await detalhe('#creditos', 'voz')
+          await voz.getByRole('checkbox').check()
+          await voz.getByRole('button', { name: 'Salvar preferência' }).click()
+          await voz.getByText('Ligada', { exact: true }).waitFor()
+          assert.equal(salvas.at(-1).publicEnabled, false)
+          assert.equal(salvas.at(-1).voiceEnabled, true)
+          await voz.locator('summary').click()
+          await main.locator('#assistentes summary').click()
+          await detalhe('#assistentes', 'assistentes')
+          await main.locator('#assistentes summary').click()
+          const trocar = async (name) => {
+            await uso.getByRole('switch', { name }).click()
+            await uso.getByText('Preferência salva.').waitFor()
+          }
+          await trocar('Legendas nos vídeos')
+          assert.equal(
+            await page.evaluate(() => {
+              const video = document.createElement('video')
+              const faixa = video.addTextTrack('captions', 'Português', 'pt-BR')
+              faixa.mode = 'disabled'
+              document.body.append(video)
+              video.dispatchEvent(new Event('loadedmetadata'))
+              video.remove()
+              return faixa.mode
+            }),
+            'showing',
+          )
+          await trocar('Mostrar o botão Ouvir')
+          await trocar('Falar em vez de escrever')
+          assert.deepEqual(
+            await page.evaluate(() => {
+              const botao = document.createElement('button')
+              document.body.append(botao)
+              botao.className = 'sz-zappy-ouvir'
+              const ouvir = getComputedStyle(botao).display
+              botao.className = ''
+              botao.dataset.szVoiceInput = ''
+              const ditado = getComputedStyle(botao).display
+              botao.remove()
+              return [ouvir, ditado]
+            }),
+            ['none', 'none'],
+          )
+          falhaGravar = true
+          const movimento = uso.getByRole('switch', { name: 'Menos movimento' })
+          await movimento.click()
+          await uso.getByText(/Restauramos a opção anterior/).waitFor()
+          assert.equal(await movimento.getAttribute('aria-checked'), 'false')
+          await detalhe('#como-prefiro-usar', 'erro-salvar')
+          falhaGravar = false
+          await trocar('Menos movimento')
+          await trocar('Texto maior')
+          assert.equal(
+            await page.evaluate(() => document.documentElement.dataset.szTextoMaior),
+            'true',
+          )
+          await detalhe('#como-prefiro-usar', 'preferencias')
+        }
       }
     }
 
     // As pranchas abertas no mesmo navegador, para olhar lado a lado (numa aba à parte: os scripts
     // do canvas não rodam fora dele e não contam como erro da tela).
-    const prancha = await page.context().newPage()
-    for (const nome of ['Conta', 'Compras', 'Assinar', 'Pacote']) {
-      await prancha.setViewportSize({ width: 1440, height: 1000 })
-      await prancha.goto(pathToFileURL(join(TELAS, `${nome}.dc.html`)).href, {
-        waitUntil: 'domcontentloaded',
-      })
-      await prancha.waitForTimeout(300)
-      await prancha.screenshot({ path: join(artifacts, `prancha-${nome}.png`), fullPage: true })
+    if (process.env.QA_COMPARAR_PRANCHA !== '0') {
+      const prancha = await page.context().newPage()
+      for (const nome of ['Conta', 'Compras', 'Assinar', 'Pacote']) {
+        await prancha.setViewportSize({ width: 1440, height: 1000 })
+        await prancha.goto(pathToFileURL(join(TELAS, `${nome}.dc.html`)).href, {
+          waitUntil: 'domcontentloaded',
+        })
+        await prancha.waitForTimeout(300)
+        await prancha.screenshot({ path: join(artifacts, `prancha-${nome}.png`), fullPage: true })
+      }
+      await prancha.close()
     }
-    await prancha.close()
   },
 )
 console.log('mesa-conta: ok')

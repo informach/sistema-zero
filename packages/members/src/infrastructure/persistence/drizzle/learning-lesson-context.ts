@@ -131,6 +131,8 @@ export async function assertLearningLessonPublication(
     })
   )
     throw new LearningConflictError()
+  // Só para uso dentro desta transação, sob os mesmos locks de publicação.
+  return { structure, blocks }
 }
 
 export async function withLearningLessonRead<T>(
