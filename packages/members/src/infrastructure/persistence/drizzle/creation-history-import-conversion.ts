@@ -261,6 +261,7 @@ function codecOf(
     return role === 'part' || hasParts ? 'studio_parts' : 'studio_legacy'
   }
   if (tool === 'molda' || tool === 'lesson-molda') return 'molda'
+  if (tool === 'sonora') return 'sonora'
   throw new CreationHistoryImportBlockedError('key_unmappable')
 }
 

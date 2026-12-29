@@ -348,6 +348,7 @@ describe('o Pinta livre e o Estúdio selado (a régua da V4)', () => {
         'lesson-pinta',
         'lesson-studio',
         'molda',
+        'sonora',
         'pinta',
         'studio',
       ].sort(),

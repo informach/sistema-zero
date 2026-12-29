@@ -62,10 +62,14 @@ export async function imagensDaMoldura(faixa: AgeBand, signal: AbortSignal, ler 
       signal,
     ),
   ])
+  const helena = rostos.helena
+  if ('pronta' in cena) return { zappy, helena, cena: vitoria }
   return {
     zappy,
-    helena: rostos.helena,
-    cena: 'pronta' in cena ? vitoria : { ...vitoria, zappy: zappy.celebrating },
+    // Deixar as duas referências à mesma arte juntas na janela de 32 KiB do gzip.
+    // Assim o pacote do mapa conserva as duas chaves e transmite a imagem uma única vez.
+    cena: { zappy: zappy.celebrating, ...vitoria },
+    helena,
   }
 }
 export type ImagensDaMoldura = Awaited<ReturnType<typeof imagensDaMoldura>>

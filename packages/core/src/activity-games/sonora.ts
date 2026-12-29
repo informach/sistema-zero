@@ -72,6 +72,30 @@ export function cabeNaFaixa(band: AgeBand, a: Arranjo) {
     return false
   return true
 }
+// O editor e o verificador do envio aceitam exatamente o mesmo documento.
+const musicaSonora = arranjoSchema
+  .extend({
+    id: z.string().regex(/^[a-z0-9-]{1,64}$/),
+    nome: z.string().min(1).max(120),
+    band: z.enum(AGE_BANDS),
+  })
+  .refine((p) => cabeNaFaixa(p.band, p))
+export const documentoSonora = z
+  .strictObject({
+    v: z.literal(1),
+    musica: musicaSonora,
+    versoes: z
+      .array(
+        z.strictObject({
+          data: z.number().int().nonnegative(),
+          p: musicaSonora,
+        }),
+      )
+      .max(12),
+  })
+  .refine(({ musica, versoes }) =>
+    versoes.every(({ p }) => p.id === musica.id && p.band === musica.band),
+  )
 export const sonoraConfig = z
   .strictObject({
     mechanic,

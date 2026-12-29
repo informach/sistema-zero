@@ -110,7 +110,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     const q = () => database.connection.sql
     const operator = { userId: randomUUID(), sessionId: randomUUID() }
 
-    async function grant(owner: string) {
+    async function grant(owner: string, ref = 'molda') {
       const id = randomUUID(),
         productId = randomUUID(),
         at = new Date(base - 1000)
@@ -122,7 +122,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           productId,
           productKind: 'content',
           accessType: 'community',
-          courseRef: 'molda',
+          courseRef: ref,
           sourceKind: 'manual',
           sourceId: id,
           idempotencyKey: id,
@@ -130,11 +130,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             offerId: id,
             offerSlug: 'fixture',
             productId,
-            sku: 'molda',
+            sku: ref,
             name: 'Ferramenta QA',
             kind: 'content',
             accessType: 'community',
-            courseRef: 'molda',
+            courseRef: ref,
             fulfillment: null,
             resolvedAt: at.toISOString(),
           },
@@ -279,6 +279,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         bytes: adultLessonFile.bytes,
       })
       await grant(ids.parent)
+      await grant(ids.parent, 'estudio-completo')
 
       const kidSession = {
           sessionId: randomUUID(),
@@ -673,6 +674,42 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           numberedProof: numberedProofFixture(reserved.result),
         })
         expect(confirmed.result.item.revision).toBe(1)
+      }
+      // Sonora: o mesmo id em dois sujeitos não mistura galerias nem objetos.
+      for (const [who, catalogAudience] of [
+        [kid, 'kids'],
+        [adult, 'adult'],
+      ] as const) {
+        const selection = { tool: 'sonora' as const, catalogAudience }
+        const command = {
+          ...selection,
+          itemId: 'teste-musica',
+          name: 'Órbita',
+          kind: 'sonora-realizador',
+          itemUpdatedAt: fixed(),
+          bytes: 20,
+          thumb: null,
+          formatVersion: 1,
+          baseRevision: 0,
+          parts: [],
+          numberedIntent: numberedAcceptanceFixture(),
+        }
+        const reserved = await t.free.reserve(who.actor, command)
+        expect(reserved.result.storageKey).toContain('/sonora/teste-musica/')
+        const confirmed = await t.free.confirm(who.actor, {
+          ...command,
+          revision: reserved.result.revision,
+          numberedProof: numberedProofFixture(reserved.result),
+        })
+        expect(confirmed.result.item.revision).toBe(1)
+        expect(
+          (await t.free.list(who.actor, selection)).result.items.map((i) =>
+            'name' in i ? i.name : null,
+          ),
+        ).toEqual(['Órbita'])
+        const item = await t.free.download(who.actor, { ...selection, itemId: command.itemId })
+        expect(item.result.storageKey).toBe(reserved.result.storageKey)
+        expect(item.result.storageKey).toContain(catalogAudience === 'kids' ? ids.kid : ids.adult)
       }
       // A obra nova só existe no canônico: a posse a encontra com a fonte virada.
       const [nativeKid] = await q()<{ id: string }[]>`
