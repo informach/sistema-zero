@@ -33,7 +33,7 @@ export function falaDoCriar(
   if (faixa !== 'faisca' && faixa !== 'explorador') return ['Criar', frase]
   return [
     'Criar',
-    faixa === 'faisca' ? frase : primeiraVez ? PRIMEIRA : O_QUE_FAZER,
+    ...(faixa === 'faisca' ? [frase] : primeiraVez ? [PRIMEIRA, O_QUE_FAZER] : [O_QUE_FAZER]),
     ...escolhas.map((escolha) => {
       const { faisca, explorador } = FERRAMENTA[escolha.id]
       const abre = escolha.estado === 'abre'
@@ -124,11 +124,7 @@ export function Criar({
       ) : null}
       {ultima ? <Continuar criacao={ultima} /> : null}
       {jovem || faixa === null ? <Orientacao faixa={faixa} /> : null}
-      <Escolhas
-        escolhas={escolhas}
-        comZappy={comZappy}
-        semTitulo={faixa === 'explorador' && primeiraVez}
-      />
+      <Escolhas escolhas={escolhas} comZappy={comZappy} primeiraVez={primeiraVez} />
       {comPonte ? (
         <div className="kz-ponte">
           <Balao pose="happy" largo ouvir={[PONTE]}>

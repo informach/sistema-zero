@@ -176,15 +176,15 @@ function EscolhaFechada({ escolha }: { escolha: Escolha }) {
   )
 }
 
-/** As quatro ferramentas. `semTitulo`: na primeira vez, quem convida é o Zappy. */
+/** As quatro ferramentas. Na primeira vez a Faísca vê as quatro juntas no desktop. */
 export function Escolhas({
   escolhas,
   comZappy,
-  semTitulo = false,
+  primeiraVez = false,
 }: {
   escolhas: readonly Escolha[]
   comZappy: boolean
-  semTitulo?: boolean
+  primeiraVez?: boolean
 }) {
   const faixa = useFaixa()
   const crianca = faixa === 'faisca' || faixa === 'explorador'
@@ -194,13 +194,19 @@ export function Escolhas({
     estado === 'abre' || (estado === 'cursos' && faixa === 'faisca')
   return (
     <section aria-label={titulo} className="flex flex-col gap-[calc(var(--fx-vao)*0.6)]">
-      {semTitulo || faixa === 'faisca' ? null : (
+      {faixa === 'faisca' ? null : (
         <TituloDaParte ouvir={crianca ? [titulo] : null}>{titulo}</TituloDaParte>
       )}
       <Grade
         colunas={emCartao ? 4 : 2}
         noTablet={2}
-        className={faixa === 'faisca' ? 'max-sm:grid-cols-2' : undefined}
+        className={
+          faixa === 'faisca'
+            ? primeiraVez && escolhas.length === 4 && escolhas.every(abre)
+              ? 'max-sm:grid-cols-2 kz-primeira-criacao'
+              : 'max-sm:grid-cols-2'
+            : undefined
+        }
       >
         {escolhas.map((escolha) =>
           !abre(escolha) ? (

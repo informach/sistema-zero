@@ -1,5 +1,6 @@
 'use client'
 
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import type { VideoBlock } from '../lib/types'
 import { parseVimeo, youtubeId } from '../lib/video-ids'
 import { LessonNativeVideo } from './lesson-native-video'
@@ -50,8 +51,10 @@ export function LessonVideo({ content }: { content: VideoBlock }) {
  */
 function VimeoLessonVideo({ vimeoId, vimeoHash }: { vimeoId: string; vimeoHash: string | null }) {
   const player = useLessonPlayer()
+  const kids = usePecasDoKids()
   return (
     <VimeoPlayer
+      kidsLesson={Boolean(kids && player)}
       vimeoId={vimeoId}
       vimeoHash={vimeoHash}
       watermark={player?.viewerWatermark ?? null}

@@ -222,21 +222,24 @@ export function MeusPedidos({
       ouvir={crianca ? [`${titulo}.`, 'Aqui você vê o que um adulto respondeu.'] : null}
       ver={crianca ? { href: `${MURAL}/pedidos`, nome: 'Ver tudo' } : null}
     >
-      <ul className="m-0 grid list-none grid-cols-1 gap-[calc(var(--fx-vao)*.7)] p-0 md:grid-cols-2">
+      <ul className="m-0 grid list-none grid-cols-1 gap-[calc(var(--fx-vao)*.8)] p-0 md:grid-cols-2">
         {(crianca ? emOrdem.slice(0, 2) : emOrdem).map((pedido) => (
           <Cartao
             como="li"
             key={pedido.id}
             data-pedido={pedido.estado}
-            className="flex flex-wrap items-center gap-[calc(var(--fx-vao)*.5)]"
+            className="kz-pedido-mural flex flex-wrap items-center"
           >
             <Foto src={pedido.capa} icone={Gamepad2} className="w-[7.25rem] flex-none" />
-            <div className="flex min-w-0 flex-[1_1_9rem] flex-col items-start gap-1.5">
+            <div className="flex min-w-0 flex-[1_1_9.375rem] flex-col items-start gap-[.35em]">
               <SeloDoPedido pedido={pedido} comAEquipe={comAEquipe} curto />
               <b className="kz-nome line-clamp-2">{pedido.titulo}</b>
               {crianca ? null : <RecadoDoAdulto pedido={pedido} />}
+              {!crianca && liberado(pedido) ? (
+                <PorNoMural pedido={pedido} pondo={pondo} onPor={onPor} papel="outro" />
+              ) : null}
             </div>
-            {liberado(pedido) ? (
+            {crianca && liberado(pedido) ? (
               <PorNoMural pedido={pedido} pondo={pondo} onPor={onPor} papel="outro" />
             ) : null}
             {erro?.pedidoId === pedido.id ? <AvisoDeFalha>{erro.texto}</AvisoDeFalha> : null}

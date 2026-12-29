@@ -36,6 +36,18 @@
   [data-band="faisca"] .kz-trilha {
     gap: 1.625rem;
   }
+  [data-band="faisca"] .kz-trilha [aria-labelledby="trilha-metas"] {
+    padding: 1.625rem min(1.875rem, 8vw);
+    gap: 1.125rem;
+    & > .kz-linha {
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    & #trilha-metas {
+      font-size: 1.875rem;
+      line-height: 1.08;
+    }
+  }
   /* ── O bloco verde ── */
   .kz-trilha-alto {
     display: flex;
