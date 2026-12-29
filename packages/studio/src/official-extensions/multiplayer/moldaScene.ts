@@ -52,6 +52,12 @@ export interface MoldaSceneField {
 export interface MoldaSceneCollision {
   readonly triangulos: ArrayLike<number>
   readonly campo: MoldaSceneField | null
+  /**
+   * O chão mais baixo da colisão (o `limiteInferior` do jogo individual) e as águas da cena, como
+   * o leitor as entrega (MP-38): só o Mundo 3D as usa (o resgate de quem afunda ou cai).
+   */
+  readonly limiteInferior?: number | null
+  readonly aguas?: readonly unknown[]
 }
 
 /** Uma placa de heightfield: as alturas coluna por coluna (x), cada coluna ao longo de z. */
@@ -271,16 +277,16 @@ export interface MoldaSceneCall {
   readonly location: MultiplayerSourceLocation
 }
 
-/** O que trocar no lugar do cenário, nos motores 3D em que ele ainda não entra na partida. */
-const MOLDA_SCENE_SWAP: Readonly<Record<string, string>> = Object.freeze({
-  'world-3d': 'o terreno do próprio Mundo 3D (os blocos de terreno, água e natureza)',
-})
-
 /**
- * Os motores em que o cenário do Molda entra na partida, com a colisão no kernel: o Jogo 3D (MP-36)
- * e o Jogo 3D Avançado (MP-37), que abrem a cena pelo mesmo módulo das cenas.
+ * Os motores em que o cenário do Molda entra na partida, com a colisão no kernel: o Jogo 3D (MP-36),
+ * o Jogo 3D Avançado (MP-37) e o Mundo 3D (MP-38, 29/12/2026), que abrem a cena pelo mesmo módulo
+ * das cenas. No Mundo 3D o chão do cenário vira o chão do mapa publicado (`world-3d/multiplayerMap.ts`).
  */
-const MOLDA_SCENE_ENGINES: ReadonlySet<string> = new Set(['game-3d', 'game-3d-advanced'])
+const MOLDA_SCENE_ENGINES: ReadonlySet<string> = new Set([
+  'game-3d',
+  'game-3d-advanced',
+  'world-3d',
+])
 
 /**
  * O cenário que a partida abre, entre as chamadas de cenário do código (`loadScene` e
@@ -294,15 +300,6 @@ export function moldaSceneOf(
   | { readonly call: MoldaSceneCall | null }
   | { readonly refusal: string; readonly location: MultiplayerSourceLocation } {
   if (!scene.length) return { call: null }
-  const swap = MOLDA_SCENE_SWAP[engineId]
-  if (swap) {
-    const call = scene[0]!
-    const named = typeof call.value === 'string' ? ` "${call.value}"` : ''
-    return {
-      refusal: `Este projeto usa o cenário do Molda${named} (bloco ${call.method} no trecho indicado), que ainda não entra na partida com quatro jogadores neste motor (por enquanto, só no Jogo 3D e no Jogo 3D Avançado). Para jogar junto, troque o cenário por ${swap}. Seu projeto foi preservado.`,
-      location: call.location,
-    }
-  }
   if (!MOLDA_SCENE_ENGINES.has(engineId)) return { call: null }
   const loads = scene.filter((item) => item.method === 'loadScene')
   if (!loads.length) return { call: null }
@@ -324,16 +321,25 @@ export function moldaSceneOf(
 
 const sceneName = (name: string | null) => (name ? ` "${name}"` : '')
 
+/** A frase do cenário que não cabe na partida, com o quadro mais carregado (também no Mundo 3D). */
+export function moldaSceneBudgetMessage(
+  name: string | null,
+  collision: MoldaSceneCollision,
+  pieces: MoldaScenePieces,
+): string {
+  const place = densestMoldaSceneCell(collision.triangulos)
+  const where = place ? ` A parte com mais detalhe fica perto de x ${place.x}, z ${place.z}.` : ''
+  return `O cenário do Molda${sceneName(name)} tem detalhe demais para jogar junto: ${pieces.triangles} triângulos de colisão${pieces.plates.length ? ` e ${pieces.plates.length} placas de relevo` : ''} não cabem na partida com quatro jogadores.${where} No Molda, troque a colisão dos objetos pequenos por caixa ou tire a colisão deles, ou use um cenário menor. Seu projeto foi preservado.`
+}
+
 function budgetIssue(
   name: string | null,
   collision: MoldaSceneCollision,
   pieces: MoldaScenePieces,
 ): MoldaSceneIssue {
-  const place = densestMoldaSceneCell(collision.triangulos)
-  const where = place ? ` A parte com mais detalhe fica perto de x ${place.x}, z ${place.z}.` : ''
   return {
     code: 'SCENE_BUDGET_EXCEEDED',
-    message: `O cenário do Molda${sceneName(name)} tem detalhe demais para jogar junto: ${pieces.triangles} triângulos de colisão${pieces.plates.length ? ` e ${pieces.plates.length} placas de relevo` : ''} não cabem na partida com quatro jogadores.${where} No Molda, troque a colisão dos objetos pequenos por caixa ou tire a colisão deles, ou use um cenário menor. Seu projeto foi preservado.`,
+    message: moldaSceneBudgetMessage(name, collision, pieces),
   }
 }
 

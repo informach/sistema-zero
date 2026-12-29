@@ -459,6 +459,41 @@ SZGameKit3D.loadScene(${JSON.stringify(fonte.assetId)});`
     expect(result.manifest.rulesHash).toBe(lab.rulesHash)
   }, 60_000)
 
+  test('MP-38: o Mundo 3D com o cenário do Molda abre a sala com o mesmo resultado do laboratório', async () => {
+    const { criarTransporteDeEnsaio } = await import('../../../testing/scene3dTransportFixture')
+    const fonte = await criarTransporteDeEnsaio({ comRampa: true })
+    const raw = familyProject('cooperative', 'world-3d')
+    raw.assets = fonte.assets as never
+    raw.files['script.js'] += `
+SZWorld3D.loadScene(${JSON.stringify(fonte.assetId)});`
+    const { field: _field, ...flat } = flatWorld3dMap()
+    const photo = {
+      ...flat,
+      worldSize: 64,
+      bounds: { minX: -30.5, maxX: 30.5, minZ: -30.5, maxZ: 30.5 },
+      terrain: { rows: 2, columns: 2, heights: [0, 0, 0, 0], sizeX: 64, sizeZ: 64 },
+      scene: 'molda' as const,
+      scenes: [fonte.assetId],
+      originGround: 0,
+    }
+    const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal(), {
+      captureWorld3dCollisionMap: async () => photo,
+    })
+    if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+    expect(result.manifest.engine).toMatchObject({ engineId: 'world-3d' })
+    expect(result.world3dMap?.scene?.id).toBe(fonte.assetId)
+    expect(result.rules.assets.some((a) => a.kind === 'packed-trimesh')).toBe(true)
+    expect(result.rules.entities.some((e) => e.id.startsWith('cenario-molda-'))).toBe(false)
+    const lab = await compileForLab(
+      await prepareEditableStudioProject(raw),
+      COMMITTED_KERNEL_HASH,
+      signal(),
+      photo,
+    )
+    expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+    expect<unknown>(result.world3dMap).toEqual(lab.world3dMap)
+  }, 60_000)
+
   test('a entrada de servidor carrega e compila num processo sem DOM', async () => {
     const run = Bun.spawn(
       [
