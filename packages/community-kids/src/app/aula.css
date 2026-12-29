@@ -356,8 +356,14 @@ body:has(.kz-internet--aula) .kz-internet:not(.kz-internet--aula) {
   box-shadow: 0 0 0 5px var(--sz-card);
   stroke-width: 2.6;
 }
+/* O desenho ocupa 46% da área interna do botão da proposta (1px 6px de respiro). */
+[data-band="explorador"] .sz-lesson-video-slot .kz-aula-reproduzir__icone {
+  padding: calc(var(--kz-lado-reproduzir) * 0.27 + 0.46px)
+    calc(var(--kz-lado-reproduzir) * 0.27 + 2.76px);
+}
 .kids-aula:has(.kz-aula-alto > .kz-estrelas) .sz-lesson-video-slot .kz-aula-reproduzir__icone {
   --kz-lado-reproduzir: 6.5rem;
+  padding: 1.75rem;
   top: 50%;
   box-shadow: 0 0 0 6px var(--sz-card);
 }
