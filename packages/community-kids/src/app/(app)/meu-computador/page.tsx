@@ -1,4 +1,4 @@
-import { MeuComputador } from '@sistemazero/member-shell/components/simulador'
+import { MeuComputador } from '@sistemazero/member-shell/components/simulador/meu-computador'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { redirect } from 'next/navigation'

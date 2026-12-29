@@ -6,7 +6,6 @@ import {
   type SimPlay,
   simConfig,
 } from '@sistemazero/core/activity-games/simulador'
-import ambientes from './ambientes.json'
 
 /** Ícones da prancha Mesa em propostas/computador-das-atividades-2026-12-28/gen/t1-computador.
  * O menu vem das missões da própria faixa (computador/uso-livre.ts). */
@@ -20,11 +19,14 @@ export const naMesa: Record<SimConfig['band'], AppDoComputador[]> = {
   realizador: ['Arquivos', 'Texto', 'Mensagens', 'Lixeira'],
 }
 
-export const computadorLivre = (band: SimConfig['band']) => simConfig.parse(ambientes[band].base)
+export type Paineis = Partial<Record<AppDoComputador, unknown>>
 
 /** Cada painel usa registros próprios, para que escolher uma notícia não mude outra simulação. */
-export function exemploLivre(c: SimConfig, app: AppDoComputador): SimConfig | null {
-  const paineis: Partial<Record<AppDoComputador, unknown>> = ambientes[c.band].paineis
+export function exemploLivre(
+  c: SimConfig,
+  app: AppDoComputador,
+  paineis: Paineis,
+): SimConfig | null {
   const exemplo = paineis[app]
   if (!exemplo || !c.apps.includes(app)) return null
   return simConfig.parse({ ...c, apps: [app], ...exemplo })

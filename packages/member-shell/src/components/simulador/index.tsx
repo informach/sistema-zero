@@ -24,7 +24,7 @@ import { Digitacao } from './digitacao'
 import { Banco, Investimentos, Jornal, Mercado } from './dinheiro'
 import { Desenho, Slides, Texto } from './editores'
 import { Laboratorio } from './laboratorios'
-import { chaveLivre, computadorLivre, exemploLivre, naMesa, restaurar } from './livre'
+import { chaveLivre, exemploLivre, naMesa, type Paineis, restaurar } from './livre'
 import { Navegador } from './navegador'
 import { Oficina } from './oficina'
 import { PerguntasDaMissao } from './perguntas'
@@ -148,16 +148,11 @@ function Mesa({
   onPlay,
   onSay,
   livre,
-}: Props & { livre?: { perfil: string; aviso: string } }) {
+}: Props & { livre?: { perfil: string; aviso: string; paineis: Paineis } }) {
   const faixa = c.band
   const programas = useMemo(() => c.apps.map((app) => programaDe(faixa, app)), [c.apps, faixa])
   // A prática fica sempre no menu. Os ícones da mesa e a abertura automática seguem a missão.
   const menuProgramas = livre ? programas : programasDoMenu(faixa, programas)
-  const perfilLivre = livre?.perfil
-  const exemplos = useMemo(
-    () => (perfilLivre ? new Map(c.apps.map((a) => [a, exemploLivre(c, a)])) : null),
-    [c, perfilLivre],
-  )
   // Uma prática guiada já registrada volta à mesa para conferir.
   const iniciarAberto = (): AppDoComputador[] => {
     if (c.workshop && (!c.steps?.[0]?.app || c.steps[0].app === OFICINA)) {
@@ -170,6 +165,11 @@ function Mesa({
     return c.apps
   }
   const [abertos, setAbertos] = useState<AppDoComputador[]>(iniciarAberto)
+  const paineis = livre?.paineis
+  const exemplos = useMemo(
+    () => (paineis ? new Map(abertos.map((a) => [a, exemploLivre(c, a, paineis)])) : null),
+    [c, abertos, paineis],
+  )
   /** Os que estão à vista, do mais antigo ao que está em uso. */
   const [frente, setFrente] = useState<AppDoComputador[]>(iniciarAberto)
   const [cheia, encher] = useState<AppDoComputador | null>(null)
@@ -444,15 +444,16 @@ function Experimento(tela: Tela) {
   )
 }
 
-type Pessoa = { faixa: SimConfig['band']; perfil: string }
-
-export function MeuComputador(props: Pessoa) {
-  return <ComputadorPessoal key={chaveLivre(props.perfil, props.faixa)} {...props} />
-}
-
-function ComputadorPessoal({ faixa, perfil }: Pessoa) {
-  const c = useMemo(() => computadorLivre(faixa), [faixa])
-  const chave = chaveLivre(perfil, faixa)
+export function ComputadorPessoal({
+  config: c,
+  perfil,
+  paineis,
+}: {
+  config: SimConfig
+  perfil: string
+  paineis: Paineis
+}) {
+  const chave = chaveLivre(perfil, c.band)
   const [play, jogar] = useState<SimPlay>()
   const [aviso, avisar] = useState('')
   useEffect(() => {
@@ -467,7 +468,7 @@ function ComputadorPessoal({ faixa, perfil }: Pessoa) {
   return (
     <Mesa
       config={c}
-      livre={{ perfil, aviso }}
+      livre={{ perfil, aviso, paineis }}
       play={play}
       disabled={false}
       marks={new Set()}

@@ -11,7 +11,7 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FaiscaGameStage } from '../src/components/activity-library/games/faisca-game-stage'
 import { Placa, Voltar } from '../src/components/kids'
-import { MeuComputador } from '../src/components/simulador'
+import { MeuComputador } from '../src/components/simulador/meu-computador'
 import { type AulaDaAmostra, PaginaDaAula } from './computador-aula'
 
 const pedido = new URLSearchParams(location.search)

@@ -17,13 +17,8 @@ import { faltaNoExplorador } from '../src/components/activity-library/games/expl
 import { ehFaiscaFinArt } from '../src/components/activity-library/games/faisca-fin-art'
 import MesaVirtual from '../src/components/simulador'
 import { desenhoDoComputador } from '../src/components/simulador/desenhos'
-import {
-  chaveLivre,
-  computadorLivre,
-  exemploLivre,
-  naMesa,
-  restaurar,
-} from '../src/components/simulador/livre'
+import { chaveLivre, exemploLivre, naMesa, restaurar } from '../src/components/simulador/livre'
+import { ambienteLivre } from '../src/components/simulador/meu-computador'
 import { convitePara } from '../src/components/simulador/programas'
 import { comMaisUma, pedidoDoPasso, semAUltima } from '../src/components/simulador/registro'
 
@@ -317,7 +312,7 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
 test('a Oficina abre sem mesa, menu ou controles de janela. No computador mantém o X', () => {
   for (const band of FAIXAS_DO_COMPUTADOR) {
     const c: SimConfig = {
-      ...computadorLivre(band),
+      ...ambienteLivre(band).config,
       apps: ['Oficina de Ideias'],
       panel: undefined,
       workshop: { round: 1 },
@@ -337,7 +332,7 @@ test('a Oficina abre sem mesa, menu ou controles de janela. No computador manté
 })
 test('o Meu Computador usa os programas da faixa e exemplos próprios para os painéis', () => {
   for (const band of FAIXAS_DO_COMPUTADOR) {
-    const c = computadorLivre(band)
+    const { config: c, paineis } = ambienteLivre(band)
     expect(c.band).toBe(band)
     expect(c.apps).toContain('Digitação')
     expect(c.apps).toContain('Oficina de Ideias')
@@ -345,18 +340,19 @@ test('o Meu Computador usa os programas da faixa e exemplos próprios para os pa
     expect(c.apps.includes('Texto')).toBe(band !== 'faisca')
     expect(c.apps.includes('Calculadora')).toBe(!['faisca', 'explorador'].includes(band))
     for (const app of c.apps) {
-      const painel = exemploLivre(c, app)
+      const painel = exemploLivre(c, app, paineis)
       if (['Banco', 'Mercado', 'Investimentos', 'Laboratório', 'Jornal'].includes(app))
         expect(painel?.panel).toBeDefined()
       if (painel) expect(mesa(painel, [])).toContain('kz-programa')
     }
   }
-  expect(exemploLivre(computadorLivre('faisca'), 'Slides')?.panel?.tipo).toBe('historia')
-  expect(computadorLivre('explorador').write?.blocks).toBeDefined()
-  expect(computadorLivre('visionario').files.some((f) => f.versions)).toBe(true)
+  const faisca = ambienteLivre('faisca')
+  expect(exemploLivre(faisca.config, 'Slides', faisca.paineis)?.panel?.tipo).toBe('historia')
+  expect(ambienteLivre('explorador').config.write?.blocks).toBeDefined()
+  expect(ambienteLivre('visionario').config.files.some((f) => f.versions)).toBe(true)
 })
 test('o arquivo salvo pode ser reaberto, com registro por perfil e faixa', () => {
-  const c = computadorLivre('construtor')
+  const c = ambienteLivre('construtor').config
   const passos = [
     ...Array.from({ length: 242 }, () => ['rascunho:Texto', 'Plano']),
     ['salvar:pc', 'texto|Minha ideia|Plano'],
