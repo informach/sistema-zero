@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -354,148 +354,187 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
     if (antigo) antigo.evidencia = { ...(antigo.evidencia as Json), mural: pythonNoMural }
   }
 
-  // ── MP-38/44, seção 6: o Mundo 3D com o cenário do Molda, a água e o Mundo 3D do Pro, criados
-  // pela própria conta da equipe. A aba "Jogar junto" do editor pede a chave "Abrir salas" do
-  // perfil: o responsável (a própria conta admin de teste) liga e, no fim, volta como estava.
+  // ── MP-38/44, seção 6 (Worker de staging republicado às 19:17 UTC, versão 7623c239): o Mundo 3D
+  // com o cenário do Molda, a água e o Mundo 3D do Pro. Primeiro pelo "Novo projeto" da equipe;
+  // depois trazendo os projetos do laboratório pela própria conta ("Trazer um arquivo") e abrindo
+  // a sala de cada um pelo BFF do Kids (o mesmo pedido do painel "Jogar junto").
   const mp38: Json = { inicio: new Date().toISOString() }
-  const caminhoDaChave = `/members/parents/children/${equipePerfil.profileId}/controls`
-  const lida = await borda(contas, 'GET', caminhoDaChave, undefined, admin)
-  const antes = objeto(lida.dados?.controls) ? lida.dados.controls : null
-  mp38.chaveAntes = antes
-    ? {
-        multiplayerHost: antes.multiplayerHost,
-        multiplayerParticipate: antes.multiplayerParticipate,
-      }
-    : { status: lida.status }
-  let ligou = false
   const editor = equipe.page
   try {
-    if (antes && antes.multiplayerHost !== true) {
-      const r = await borda(contas, 'PUT', caminhoDaChave, { multiplayerHost: true }, admin)
-      ligou = r.status === 200
-      mp38.ligarChave = r.status
-    }
     await abrirEstudio(editor, contas.kids)
     await editor.getByRole('button', { name: 'Novo projeto' }).click()
     const novo = editor.getByRole('dialog')
     await expect(novo).toBeVisible()
     const mais = novo.getByRole('button', { name: 'Mais criações' })
     if (await mais.isVisible().catch(() => false)) await mais.click()
-    mp38.pontosDePartida = await controles(editor, '[role="dialog"]')
+    mp38.pontosDePartida = (await controles(editor, '[role="dialog"]')).filter((c) =>
+      c.startsWith('button: '),
+    )
     await foto(editor, 'mp38-1-pontos-de-partida')
-    const mundo = novo.getByRole('button', { name: /^Mundo 3D/ })
-    if (!(await mundo.isVisible().catch(() => false))) {
-      mp38.mundo3d = 'o "Novo projeto" da equipe não oferece o Mundo 3D'
-      await novo.getByRole('button', { name: 'Agora não' }).click()
-    } else {
-      await mundo.click()
-      const inicio = performance.now()
-      await novo.getByRole('button', { name: 'Criar e abrir' }).click()
-      await expect(editor.getByRole('button', { name: /Mais blocos/ }).first()).toBeVisible({
-        timeout: 120_000,
+    mp38.mundo3dNoNovoProjeto = await novo
+      .getByRole('button', { name: /^Mundo 3D/ })
+      .isVisible()
+      .catch(() => false)
+    await novo.getByRole('button', { name: 'Agora não' }).click()
+
+    for (const [chave, fixture, argumento, nome] of [
+      ['mundo3d', 'multiplayer-editor-lab-world-3d', 'cooperative', 'Aceite MP-38 Mundo 3D'],
+      ['mundo3dPro', 'multiplayer-editor-lab-pro', 'mundo', 'Aceite MP-44 Mundo 3D Pro'],
+    ] as const) {
+      const caso: Json = {}
+      mp38[chave] = caso
+      const projeto = JSON.parse(
+        execFileSync(
+          'bun',
+          ['--no-env-file', `packages/studio/e2e/fixtures/${fixture}/project.ts`, argumento],
+          { cwd: RAIZ_DO_REPO, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
+        ),
+      ) as Json
+      projeto.name = nome
+      await abrirEstudio(editor, contas.kids)
+      const t0 = performance.now()
+      await editor.locator('input[name="project-import-file"]').setInputFiles({
+        name: `${chave}.szproject.json`,
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(projeto)),
       })
-      tempos.mp38_criar_mundo3d_ate_editor_ms = Math.round(performance.now() - inicio)
-      await foto(editor, 'mp38-2-mundo3d-no-editor')
-      const abas = async () =>
+      await expect(
         editor
-          .getByRole('tab')
-          .evaluateAll((els) => els.map((e) => (e.textContent ?? '').trim()).filter(Boolean))
-      mp38.abasAntes = await abas()
-      await editor
-        .getByRole('button', { name: /Mais blocos/ })
-        .first()
-        .click()
-      await editor.waitForTimeout(3_000)
-      await foto(editor, 'mp38-3-mais-blocos')
-      // Cada extensão oferecida e o botão de pôr no jogo (o texto do cartão, sem a descrição longa).
-      const oferta = await editor.evaluate(() =>
-        [...document.querySelectorAll('button')]
-          .filter((b) => /Pôr no meu jogo|Tirar do jogo/.test(b.textContent ?? ''))
-          .map((b) => {
-            let cartao: HTMLElement | null = b
-            for (let i = 0; i < 4 && cartao?.parentElement; i++) cartao = cartao.parentElement
-            return `${(b.textContent ?? '').trim()} :: ${(cartao?.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 90)}`
-          }),
-      )
-      mp38.extensoesOferecidas = oferta
-      const multiplayer = editor
-        .locator('div, li, article, section')
-        .filter({ hasText: /Multiplayer/ })
-        .filter({ has: editor.getByRole('button', { name: 'Pôr no meu jogo' }) })
-        .last()
-      if (await multiplayer.isVisible().catch(() => false)) {
-        await multiplayer.getByRole('button', { name: 'Pôr no meu jogo' }).click()
-        await editor.waitForTimeout(3_000)
-        mp38.multiplayerPosto = true
-      } else mp38.multiplayerPosto = 'o Multiplayer não aparece em "Mais blocos" para a equipe'
-      await editor.keyboard.press('Escape')
-      mp38.molda = (await controles(editor)).filter((c) => /Molda|cenário|Cenário/.test(c))
-      mp38.abasDepois = await abas()
-      mp38.pro = (await controles(editor)).filter((c) => /\bPro\b/.test(c))
-      const jogarJunto = editor.getByRole('tab', { name: 'Jogar junto' })
-      const quatro = editor.getByRole('tab', { name: 'Quatro jogadores' })
-      mp38.quatroJogadores = await quatro.isVisible().catch(() => false)
-      mp38.jogarJunto = await jogarJunto.isVisible().catch(() => false)
-      if (mp38.jogarJunto === true) {
-        await jogarJunto.click()
-        const painel = editor.locator('[data-multiplayer-online]').first()
-        await expect(painel).toBeVisible({ timeout: 30_000 })
-        const marcaDoWorker = equipe.rede.length
-        const abrirSala = painel.getByRole('button', { name: 'Abrir a sala online' })
-        await expect(abrirSala).toBeVisible({ timeout: 30_000 })
-        const t0 = performance.now()
-        mp38.salaPedidaUtc = new Date().toISOString()
-        await abrirSala.click()
-        await expect
-          .poll(async () => (await painel.getAttribute('data-phase')) ?? '', { timeout: 120_000 })
-          .toMatch(/lobby|error|closed|refused/)
-          .catch(() => undefined)
-        mp38.fase = await painel.getAttribute('data-phase')
-        tempos.mp38_abrir_sala_mundo3d_ms = Math.round(performance.now() - t0)
-        mp38.painel = (await painel.innerText()).replace(/\s+/g, ' ').slice(0, 400)
-        mp38.workerNaSala = [
-          ...new Set(
-            equipe.rede
-              .slice(marcaDoWorker)
-              .filter((l) => l.includes('/api/multiplayer/') || l.includes('workers.dev'))
-              .map((l) => l.replace(/[0-9a-f-]{36}|[0-9A-Z]{26}/g, ':id')),
-          ),
-        ]
-        await foto(editor, 'mp38-4-sala-do-mundo3d')
-        const encerrar = painel.getByRole('button', { name: 'Encerrar a sala' })
-        if (await encerrar.isVisible().catch(() => false)) {
-          await editor.waitForTimeout(30_000)
-          await encerrar.click()
-          mp38.salaEncerradaUtc = new Date().toISOString()
+          .getByRole('tab', { name: /Jogar junto|Quatro jogadores/ })
+          .or(editor.getByText('ainda vai conquistar'))
+          .or(editor.getByRole('button', { name: /Mais blocos/ }))
+          .first(),
+      ).toBeVisible({ timeout: 120_000 })
+      caso.trazerAteResposta = Math.round(performance.now() - t0)
+      caso.tela = (await editor.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 300)
+      caso.quatroJogadores = await editor
+        .getByRole('tab', { name: 'Quatro jogadores' })
+        .isVisible()
+        .catch(() => false)
+      await foto(editor, `mp38-2-${chave}-trazido`)
+      // O id que a galeria guardou (a cópia local da nuvem), pelo nome dado acima.
+      await editor.waitForTimeout(5_000)
+      const id = await editor.evaluate(async (procurado) => {
+        for (const { name } of await indexedDB.databases()) {
+          if (!name) continue
+          const db = await new Promise<IDBDatabase>((ok, erro) => {
+            const r = indexedDB.open(name)
+            r.onsuccess = () => ok(r.result)
+            r.onerror = () => erro(r.error)
+          })
+          for (const loja of Array.from(db.objectStoreNames)) {
+            const todos = await new Promise<unknown[]>((ok) => {
+              const r = db.transaction(loja, 'readonly').objectStore(loja).getAll(null, 300)
+              r.onsuccess = () => ok(r.result as unknown[])
+              r.onerror = () => ok([])
+            })
+            for (const item of todos) {
+              const texto = JSON.stringify(item) ?? ''
+              if (!texto.includes(procurado)) continue
+              const achado = /"id":"([0-9A-Z]{26})"/.exec(texto)?.[1]
+              if (achado) {
+                db.close()
+                return achado
+              }
+            }
+          }
+          db.close()
         }
-      }
+        return null
+      }, nome)
+      caso.guardado = Boolean(id)
+      if (!id) continue
+      mascarar(id)
+      const sala = await editor.evaluate(async (projectId) => {
+        const sessao =
+          document.querySelector('meta[name="sz-session"]')?.getAttribute('content') ?? ''
+        const cabecalhos = {
+          accept: 'application/json',
+          'content-type': 'application/json',
+          ...(sessao ? { 'x-sz-session': sessao } : {}),
+        }
+        const pedir = async (caminho: string, metodo: string, corpo?: unknown) => {
+          const inicio = performance.now()
+          const r = await fetch(caminho, {
+            method: metodo,
+            headers: { ...cabecalhos, 'idempotency-key': `aceite-${crypto.randomUUID()}` },
+            body: corpo === undefined ? undefined : JSON.stringify(corpo),
+            cache: 'no-store',
+          })
+          const texto = await r.text()
+          let dados: Record<string, unknown> | null = null
+          try {
+            dados = JSON.parse(texto)
+          } catch {}
+          return { status: r.status, ms: Math.round(performance.now() - inicio), dados, texto }
+        }
+        const aberta = new Date().toISOString()
+        const criada = await pedir('/api/multiplayer/salas', 'POST', {
+          origin: { kind: 'saved-project', projectId },
+        })
+        const room = (criada.dados?.room ?? null) as Record<string, unknown> | null
+        const erro = (criada.dados?.error ?? null) as Record<string, unknown> | null
+        const saida: Record<string, unknown> = {
+          abertaUtc: aberta,
+          criar: { status: criada.status, ms: criada.ms, codigo: erro?.code ?? null },
+          estado: room?.status ?? null,
+        }
+        if (room?.roomId) {
+          const sala = String(room.roomId)
+          for (const rota of ['jogo', 'jogo-pro']) {
+            const r = await pedir(`/api/multiplayer/salas/${sala}/${rota}`, 'GET')
+            const e = (r.dados?.error ?? null) as Record<string, unknown> | null
+            saida[rota] = {
+              status: r.status,
+              ms: r.ms,
+              codigo: e?.code ?? null,
+              bytes: r.texto.length,
+            }
+          }
+          await new Promise((ok) => setTimeout(ok, 60_000))
+          const fim = await pedir(`/api/multiplayer/salas/${sala}/fim`, 'POST', {
+            generation: Number(room.generation),
+          })
+          saida.fim = { status: fim.status }
+          saida.fechadaUtc = new Date().toISOString()
+        }
+        return saida
+      }, id)
+      caso.sala = sala
     }
   } catch (erro) {
     mp38.erro = String(erro).slice(0, 500)
     await foto(editor, 'mp38-erro')
-  } finally {
-    if (ligou) {
-      const volta = await borda(contas, 'PUT', caminhoDaChave, { multiplayerHost: false }, admin)
-      mp38.chaveDeVolta = volta.status
-    }
-    mp38.fim = new Date().toISOString()
   }
+  mp38.fim = new Date().toISOString()
   registrar('mp38-44', mp38)
   const motivoDoLaboratorio =
-    'a aba "Quatro jogadores" só existe no laboratório da equipe (`multiplayerLab`), que o Kids só liga com catálogo `all`, e o perfil da equipe é sessão de estudante (catálogo `earned`)'
-  resultado(
-    'mp38-1-mundo3d-cenario-molda',
-    mp38.quatroJogadores === true ? 'passou' : 'nao-provado',
-    { ...mp38, motivo: mp38.quatroJogadores === true ? null : motivoDoLaboratorio },
-  )
+    'a aba "Quatro jogadores" só existe no laboratório da equipe (`multiplayerLab`), que o Kids só liga com catálogo `all`; o perfil da equipe é sessão de estudante (catálogo `earned`)'
+  const salaDe = (caso: unknown) =>
+    objeto(caso) && objeto(caso.sala) && objeto(caso.sala.criar) ? caso.sala.criar.status : null
+  resultado('mp38-1-mundo3d-cenario-molda', 'nao-provado', {
+    motivo: `${motivoDoLaboratorio}; o "Novo projeto" da equipe não oferece o Mundo 3D; o cenário do Molda pede uma cena do Molda na conta`,
+    salaDoMundo3dSemCenario: objeto(mp38.mundo3d) ? mp38.mundo3d.sala : null,
+  })
   resultado('mp38-2-agua-do-cenario', 'nao-provado', {
     motivo: `pede a partida do laboratório com o cenário do Molda; ${motivoDoLaboratorio}`,
   })
-  resultado('mp38-3-mundo3d-pro', 'nao-provado', {
-    motivo: motivoDoLaboratorio,
-    pro: mp38.pro ?? null,
-    salaDoMundo3d: mp38.fase ?? null,
-  })
+  const pro = objeto(mp38.mundo3dPro) ? mp38.mundo3dPro : null
+  resultado(
+    'mp38-3-mundo3d-pro',
+    salaDe(pro) === 201 &&
+      objeto(pro?.sala) &&
+      objeto(pro.sala['jogo-pro']) &&
+      pro.sala['jogo-pro'].status === 200
+      ? 'nao-provado'
+      : salaDe(pro) === null
+        ? 'nao-provado'
+        : 'falhou',
+    {
+      motivo: `${motivoDoLaboratorio}; /jogar/<id>/sala pede a publicação no Mural, que a extensão Multiplayer bloqueia`,
+      caso: pro,
+    },
+  )
 
   // ── 3 e 4. Sala online com duas pessoas (o jogo guardado da equipe) e o tempo de entrar.
   // O jogo guardado na conta da equipe: o Jogo 2D do laboratório do Multiplayer ("Coleta da família").
