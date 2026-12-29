@@ -2355,11 +2355,32 @@
   }
 }
 @container kz-montar (width < 23rem) {
+  [data-band="faisca"] .kz-montar .kz-editor__fim > .kz-botao:last-child {
+    padding-inline: 0.35em;
+    gap: 0.25em;
+  }
   [data-band="faisca"][data-sz-large-controls="true"]
     .kz-montar
     .kz-editor__fim
     > .kz-botao:last-child
     > svg {
     display: none;
+  }
+}
+
+/* A cena cabe acima da lista quando há altura para tocar as peças.
+   Com o celular deitado ela acompanha a rolagem da mesa. */
+@media (height < 32rem) {
+  @container kz-montar (width < 56rem) {
+    .kz-montar .kz-montar__palco {
+      position: relative;
+      top: auto;
+    }
+  }
+}
+@media (width < 23rem) {
+  .kz-ferramentas__alto > .kz-ver.kz-botao,
+  .kz-eu .kz-eu__nome .kz-botao--grande {
+    padding-inline: 0.5em;
   }
 }
