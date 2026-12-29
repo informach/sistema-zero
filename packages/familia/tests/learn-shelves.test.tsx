@@ -9,6 +9,7 @@ import {
   type LearnCourse,
   learnCoursesOf,
   nextTrackCourse,
+  proximoEstudo,
   readLearnTab,
   savedShelf,
   shelfCourseState,
@@ -121,6 +122,13 @@ describe('o próximo curso do Início (lote FC1)', () => {
     expect(nextTrackCourse(track, [mine('trilha', 1), bought])?.courseSlug).toBe('trilha')
     const ongoing = { ...bought, ...mine('avulso', 1) }
     expect(nextTrackCourse(track, [mine('trilha', 0), bought, ongoing])).toBe(ongoing)
+  })
+  test('Início e Aprender retomam o que foi aberto antes de sugerir uma nova trilha', () => {
+    const track = view([{ slug: 'nova', done: false }])
+    const aberta = { ...mine('aberta', 0), continueLessonId: 'aula1' }
+    expect(proximoEstudo(track, [mine('nova', 0), aberta])).toBe(aberta)
+    const compra = { ...mine('avulso', 2), accessReason: 'direct-purchase' }
+    expect(proximoEstudo(track, [mine('nova', 0), aberta, compra])).toBe(compra)
   })
   test('sem trilha, o continuar de sempre; concluído e vazio não são alvo', () => {
     const courses = [mine('feito', 4), mine('vazio', 0, 0), mine('novo', 0), mine('andamento', 1)]

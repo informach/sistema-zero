@@ -27,8 +27,8 @@ import {
   type GuardianCreationTool,
 } from '@sistemazero/core/parent-controls/guardian-creations'
 import {
+  type GuardianGameTool,
   GuardianStudioGamesSchema,
-  type StudioGameMarkTool,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import {
@@ -465,7 +465,7 @@ async function lerCriacoes(
     return parsed.success && same(parsed.data.profileId, id) ? lido(parsed.data) : FALHOU
   }
   // Os jogos do Estúdio (18/12/2026): os vivos com o nome novo que espera e os tirados que voltam.
-  const jogos = async (ferramenta: StudioGameMarkTool = 'studio') => {
+  const jogos = async (ferramenta: GuardianGameTool = 'studio') => {
     const { pasta, rotas } = MARCAS_DA_FERRAMENTA[ferramenta]
     const url = new URL(`/api/familia/children/${encodeURIComponent(id)}/${pasta}`, request.url)
     const response = await Promise.resolve()

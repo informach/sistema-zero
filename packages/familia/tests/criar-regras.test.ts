@@ -4,6 +4,7 @@ import {
   type Experimento,
   etiquetaDaFerramenta,
   experimentosMaisNovos,
+  type FerramentaComCriacoes,
   type FerramentaDeCriar,
   ferramentasQueFalharam,
   type ItemCriado,
@@ -14,11 +15,13 @@ import {
   novaCriacao,
   RECENTES_POR_VEZ,
   type ResumoDaFerramenta,
+  type ResumosDeCriar,
   recentesDoFiltro,
   seloDoJogo,
+  soComAssinatura,
   ultimoDaFerramenta,
 } from '@/lib/criar'
-import { FALHOU, lido, type Read } from '@/lib/home-data'
+import { FALHOU, lido } from '@/lib/home-data'
 import {
   jogosAteAgora,
   linhaDoJogoDoTema,
@@ -38,7 +41,7 @@ const resumo = (total: number, extra: Partial<ResumoDaFerramenta> = {}): ResumoD
   ...extra,
 })
 
-const item = (ferramenta: FerramentaDeCriar, nome: string, mudouEm: string): ItemCriado => ({
+const item = (ferramenta: FerramentaComCriacoes, nome: string, mudouEm: string): ItemCriado => ({
   ferramenta,
   id: `${ferramenta}-${nome}`,
   nome,
@@ -59,6 +62,14 @@ describe('a etiqueta da ferramenta', () => {
 
   test('acima da primeira página, "mais de N"', () => {
     expect(etiquetaDaFerramenta('pinta', resumo(24, { mais: true }))).toBe('mais de 24 desenhos')
+  })
+
+  test('as músicas de quem não tem lugar na conta ficam só no aparelho', () => {
+    expect(etiquetaDaFerramenta('sonora', resumo(8))).toBe('8 músicas')
+    expect(etiquetaDaFerramenta('sonora', resumo(0))).toBe('Nenhuma música ainda')
+    expect(etiquetaDaFerramenta('sonora', resumo(0, { soNoAparelho: true }))).toBe(
+      'Músicas neste aparelho',
+    )
   })
 
   test('o Estúdio diz os publicados só com a leitura deles', () => {
@@ -111,13 +122,12 @@ describe('a coluna Mudou em', () => {
 })
 
 describe('Recentes', () => {
-  const resumos = (
-    parcial: Partial<Record<FerramentaDeCriar, Read<ResumoDaFerramenta>>>,
-  ): Record<FerramentaDeCriar, Read<ResumoDaFerramenta>> => ({
+  const resumos = (parcial: Partial<ResumosDeCriar>): ResumosDeCriar => ({
     pensa: lido(resumo(0)),
     pinta: lido(resumo(0)),
     molda: lido(resumo(0)),
     estudio: lido(resumo(0)),
+    sonora: lido(resumo(0)),
     ...parcial,
   })
 
@@ -157,6 +167,8 @@ describe('Nova criação', () => {
     pinta: { kind: 'aberta' },
     molda: { kind: 'aberta' },
     estudio: { kind: 'aberta' },
+    sonora: { kind: 'aberta' },
+    'meu-computador': { kind: 'aberta' },
     ...parcial,
   })
 
@@ -165,11 +177,20 @@ describe('Nova criação', () => {
     expect(novaCriacao(acesso({ pensa: { kind: 'fechada', motivo: 'plan' } }))?.key).toBe('pinta')
   })
 
-  test('sem ferramenta aberta (ou sem a leitura), o botão sai', () => {
+  test('sem a assinatura, as quatro fecham e o Sonora continua aberto', () => {
     const fechada = { kind: 'fechada', motivo: 'plan' } as const
-    expect(
-      novaCriacao(acesso({ pensa: fechada, pinta: fechada, molda: fechada, estudio: fechada })),
-    ).toBeNull()
+    const semAssinatura = acesso({
+      pensa: fechada,
+      pinta: fechada,
+      molda: fechada,
+      estudio: fechada,
+    })
+    expect(soComAssinatura(semAssinatura)).toBe(true)
+    expect(novaCriacao(semAssinatura)?.key).toBe('sonora')
+    expect(soComAssinatura(acesso({ pensa: fechada }))).toBe(false)
+  })
+
+  test('sem a leitura do acesso, o botão sai', () => {
     const consultando = { kind: 'consultando' } as const
     expect(
       novaCriacao(
@@ -178,6 +199,8 @@ describe('Nova criação', () => {
           pinta: consultando,
           molda: consultando,
           estudio: consultando,
+          sonora: consultando,
+          'meu-computador': consultando,
         }),
       ),
     ).toBeNull()
@@ -261,10 +284,17 @@ describe('o Tema do mês', () => {
 })
 
 describe('molduraDoEditor: a moldura dos editores sai das mesmas ferramentas do Criar', () => {
-  test('as quatro ferramentas, na ordem do Criar, com coleção e ação de cada uma', () => {
+  test('as seis ferramentas, na ordem do Criar, com coleção e ação de cada uma', () => {
     const moldura = molduraDoEditor('molda')
     expect(moldura.tool).toBe('molda')
-    expect(moldura.tools.map((item) => item.key)).toEqual(['pensa', 'pinta', 'molda', 'estudio'])
+    expect(moldura.tools.map((item) => item.key)).toEqual([
+      'pensa',
+      'pinta',
+      'molda',
+      'estudio',
+      'sonora',
+      'meu-computador',
+    ])
     const porChave = Object.fromEntries(moldura.tools.map((item) => [item.key, item]))
     expect(porChave.pensa?.acao).toEqual({ nome: 'Montar plano de jogo', icone: 'plano' })
     expect(porChave.pinta?.acao).toEqual({ nome: 'Ver desenho', icone: 'olho' })

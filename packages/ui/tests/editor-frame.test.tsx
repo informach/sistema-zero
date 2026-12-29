@@ -148,6 +148,8 @@ describe('tool-chrome.css: a moldura do Família', () => {
       ['pinta', '#6b3fd1'],
       ['molda', '#0e7c86'],
       ['estudio', '#1b5cf3'],
+      ['sonora', '#c8246f'],
+      ['meu-computador', '#0b7a54'],
     ])
       expect(bloco).toMatch(
         new RegExp(`\\[data-sz-ed-tool="${tool}"\\] \\{\\s*--sz-ed-tool: ${cor};`),

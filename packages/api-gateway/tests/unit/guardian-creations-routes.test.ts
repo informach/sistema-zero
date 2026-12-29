@@ -139,6 +139,9 @@ test('os modelos do Molda e as ideias do Pensa (19/12/2026): o responsável pela
     ['GET', '/members/molda-model-marks', 'members-molda-model-marks-get'],
     ['POST', '/members/molda-model-marks/removed', 'members-molda-model-marks-removed'],
     ['POST', `/members/molda-model-marks/${DROP}/resolve`, 'members-molda-model-mark-resolve'],
+    ['GET', '/members/sonora-song-marks', 'members-sonora-song-marks-get'],
+    ['POST', '/members/sonora-song-marks/removed', 'members-sonora-song-marks-removed'],
+    ['POST', `/members/sonora-song-marks/${DROP}/resolve`, 'members-sonora-song-mark-resolve'],
     ['GET', '/members/pensa-idea-marks', 'members-pensa-idea-marks-get'],
     ['POST', '/members/pensa-idea-marks/removed', 'members-pensa-idea-marks-removed'],
     ['POST', `/members/pensa-idea-marks/${DROP}/resolve`, 'members-pensa-idea-mark-resolve'],
@@ -153,7 +156,11 @@ test('os modelos do Molda e as ideias do Pensa (19/12/2026): o responsável pela
     expect(kidsMayAccess(claim, `${ideas}/${DROP}/download`, 'GET', ID)).toBe(false)
     expect(kidsMayAccess(claim, `${ideas}/${DROP}/restore`, 'POST', ID)).toBe(false)
   }
-  for (const marks of ['/members/molda-model-marks', '/members/pensa-idea-marks']) {
+  for (const marks of [
+    '/members/molda-model-marks',
+    '/members/sonora-song-marks',
+    '/members/pensa-idea-marks',
+  ]) {
     expect(kidsMayAccess(student, marks, 'GET', ID)).toBe(true)
     expect(kidsMayAccess(student, `${marks}/removed`, 'POST', ID)).toBe(true)
     expect(kidsMayAccess(support, `${marks}/removed`, 'POST', ID)).toBe(false)

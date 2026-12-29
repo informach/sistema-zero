@@ -1,0 +1,2 @@
+ALTER TABLE "members"."studio_game_marks" DROP CONSTRAINT "studio_game_marks_tool_check";--> statement-breakpoint
+ALTER TABLE "members"."studio_game_marks" ADD CONSTRAINT "studio_game_marks_tool_check" CHECK ("members"."studio_game_marks"."tool" in ('studio', 'pinta', 'molda', 'pensa', 'sonora'));

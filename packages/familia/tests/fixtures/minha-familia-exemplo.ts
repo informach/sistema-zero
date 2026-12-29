@@ -137,7 +137,16 @@ export const ADULTOS: readonly AdultoDaCasa[] = [
   },
 ]
 
-export type VariacaoDaFamilia = 'decisoes' | 'em-dia' | 'uma-crianca' | 'falha' | 'guarda'
+export type VariacaoDaFamilia =
+  | 'decisoes'
+  | 'em-dia'
+  | 'uma-crianca'
+  | 'falha'
+  | 'guarda'
+  | 'avulso'
+  | 'primeira'
+  | 'lotado'
+  | 'pendente'
 
 /** A guarda nova de quem acompanha sem ser a responsável principal (só vê a semana). */
 export const LUA_GUARDADA: GuardedProfileSummary = {
@@ -150,6 +159,27 @@ export const LUA_GUARDADA: GuardedProfileSummary = {
 }
 
 export function visaoDeExemplo(variacao: VariacaoDaFamilia): VisaoGeral {
+  if (variacao === 'avulso' || variacao === 'primeira')
+    return {
+      criancas: [],
+      adultos: null,
+      decisoes: lido([]),
+      arquipelago: false,
+      vaga:
+        variacao === 'avulso'
+          ? { kind: 'plano', allowance: { kind: 'none' }, usados: 0 }
+          : { kind: 'pacote', limite: 2, usadas: 0, fim: null },
+    }
+  if (variacao === 'lotado')
+    return {
+      ...visaoDeExemplo('em-dia'),
+      vaga: { kind: 'pacote', limite: 2, usadas: 2, fim: null },
+    }
+  if (variacao === 'pendente')
+    return {
+      ...visaoDeExemplo('uma-crianca'),
+      criancas: [theo({ pendente: true, stats: null, aparelhos: null, limite: null })],
+    }
   if (variacao === 'guarda')
     return {
       criancas: [

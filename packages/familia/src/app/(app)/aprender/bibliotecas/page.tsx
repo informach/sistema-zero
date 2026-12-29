@@ -54,7 +54,7 @@ export default async function LibrariesPage({
       <CabecalhoAprender
         atual="bibliotecas"
         titulo="Bibliotecas de atividades"
-        lead={`Atividades para fazer junto ou para a criança escolher no Kids. Todas as bibliotecas estão incluídas na assinatura da família. Sem XP, sem ranking e sem nota. ${LIBRARY_PROMISE}`}
+        lead={`Escolha uma atividade para fazer em família ou envie uma sugestão ao Kids. A assinatura inclui todas as bibliotecas. ${LIBRARY_PROMISE}`}
         temCrianca={children.length > 0 || directory?.kind !== 'ok'}
       />
       <PageBody>

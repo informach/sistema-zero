@@ -1,9 +1,11 @@
 import { clsx } from 'clsx'
 import type { ComponentProps, ReactNode } from 'react'
 
-export type FerramentaDeCriar = 'estudio' | 'pinta' | 'molda' | 'pensa'
+export type FerramentaDeCriar = 'estudio' | 'pinta' | 'molda' | 'pensa' | 'sonora'
+/** O Meu Computador também tem desenho, mas não tem galeria. */
+export type FerramentaComFigura = FerramentaDeCriar | 'computador'
 
-const ARTE: Readonly<Record<FerramentaDeCriar, ReactNode>> = {
+const ARTE: Readonly<Record<FerramentaComFigura, ReactNode>> = {
   pinta: (
     <>
       <path
@@ -64,6 +66,39 @@ const ARTE: Readonly<Record<FerramentaDeCriar, ReactNode>> = {
       <rect x="35.5" y="88" width="29" height="8.5" rx="4.25" fill="#BE5F03" />
     </>
   ),
+  sonora: (
+    <>
+      <path
+        d="M36 22 84 10v14L36 36z"
+        fill="#c8246f"
+        stroke="#c8246f"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <path d="M36 24v52M84 12v50" stroke="#f0529a" strokeWidth="9" strokeLinecap="round" />
+      <ellipse cx="25" cy="78" rx="15.5" ry="12.5" transform="rotate(-18 25 78)" fill="#f0529a" />
+      <ellipse cx="73" cy="64" rx="15.5" ry="12.5" transform="rotate(-18 73 64)" fill="#f0529a" />
+      <circle cx="56" cy="88" r="6" fill="#FEB204" />
+      <circle cx="12" cy="40" r="5" fill="#8452ec" />
+    </>
+  ),
+  computador: (
+    <>
+      <rect x="6" y="12" width="88" height="60" rx="10" fill="#0b7a54" />
+      <rect x="14" y="20" width="72" height="44" rx="4" fill="#c9f2df" />
+      <path d="M42 72h16l3 12H39z" fill="#075c3f" />
+      <rect x="27" y="82" width="46" height="9" rx="4.5" fill="#0b7a54" />
+      <rect x="21" y="27" width="13" height="13" rx="3.5" fill="#FEB204" />
+      <rect x="21" y="45" width="13" height="13" rx="3.5" fill="#0D64FF" />
+      <path
+        d="m46 30 26 13-11 4-5 11z"
+        fill="#075c3f"
+        stroke="#fff"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
 }
 
 /** O desenho da ferramenta, com as cores próprias: para entrar nela, em Criar, no Início e na galeria. */
@@ -71,7 +106,7 @@ export function FiguraDaFerramenta({
   ferramenta,
   className,
   ...resto
-}: { ferramenta: FerramentaDeCriar } & Omit<ComponentProps<'svg'>, 'children'>) {
+}: { ferramenta: FerramentaComFigura } & Omit<ComponentProps<'svg'>, 'children'>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -87,6 +122,6 @@ export function FiguraDaFerramenta({
 }
 
 /** Só o desenho (0 0 100 100), para entrar numa cena que já é um SVG. */
-export function DesenhoDaFerramenta({ ferramenta }: { ferramenta: FerramentaDeCriar }) {
+export function DesenhoDaFerramenta({ ferramenta }: { ferramenta: FerramentaComFigura }) {
   return ARTE[ferramenta]
 }

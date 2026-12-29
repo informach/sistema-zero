@@ -1,0 +1,633 @@
+import { SONORA } from '@sistemazero/core/activity-games/sonora'
+import {
+  Abas,
+  ApoiosDaGaleriaContexto,
+  BarraDaFerramenta,
+  Botao,
+  BotaoDeDesenho,
+  desde,
+  LARGURA_DO_CELULAR,
+  LugarDoFim,
+  useLargura,
+} from '@sistemazero/ui/kids'
+import { Dizer, JanelaDoNome } from '@sistemazero/ui/kids/galeria'
+import {
+  CircleHelp,
+  Download,
+  History,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  Redo2,
+  Repeat2,
+  Shuffle,
+  Square,
+  Trash2,
+  Undo2,
+  Volume2,
+  VolumeX,
+} from 'lucide-react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { Capa } from './capa-guardada'
+import { estaSoAqui, temSom } from './galeria'
+import {
+  ComoUsar,
+  JanelaDeBaixar,
+  JanelaDeVersoes,
+  MusicaPronta,
+  PedirUmAdulto,
+  TirarParte,
+} from './janelas'
+import { CenaDoZappy, DicaDoZappy, dicaDoCanal, Partes, Sons } from './lateral'
+import { canais, efeitos, novoCompasso, tempos, tipos, wav } from './motor.js'
+import { Brinquedo, Grade, ICONES, Mixagem, TECLAS, Trilho } from './pistas'
+import { useControleDeTempo, VOLUME } from './tempo'
+
+/** Abaixo disto, dezesseis passos não cabem com casas do tamanho do dedo: vão de oito em oito. */
+const OITO_PASSOS = 820
+/** Abaixo disto, os sons ficam em cima do trabalho, e não ao lado (os 62.5rem do `editor.css`). */
+const AO_LADO = 1000
+const MIN_BPM = 48
+const MAX_BPM = 200
+const NAO_GUARDOU = ['A música não foi guardada.', 'Não feche esta tela. Tente de novo.']
+const entre = (v, a, b) => Math.max(a, Math.min(b, v))
+
+function baixarArquivo(p, n) {
+  const bytes = wav(p, n === undefined ? null : [2, n])
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `${(n === undefined ? p.nome : efeitos[n]).replace(/[\\/:*?"<>|]/g, '-')}.wav`
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 30000)
+}
+
+/** Uma escolha entre poucas, em linha: o andamento e a metade da grade que aparece no celular. */
+function EmLinha({ nome, opcoes, escolhida, aoEscolher }) {
+  return (
+    <fieldset className="kz-abas kz-abas--naturais" aria-label={nome}>
+      {opcoes.map(([valor, texto]) => (
+        <button
+          type="button"
+          key={valor}
+          aria-pressed={valor === escolhida}
+          onClick={() => aoEscolher(valor)}
+        >
+          {texto}
+        </button>
+      ))}
+    </fieldset>
+  )
+}
+
+function Volume({ volume, ajustar }) {
+  const antes = useRef(VOLUME)
+  return (
+    <div className="son-volume">
+      <BotaoDeDesenho
+        icone={volume ? Volume2 : VolumeX}
+        rotulo={volume ? 'Tirar o som' : 'Ligar o som'}
+        onClick={() => {
+          if (volume) antes.current = volume
+          ajustar(volume ? 0 : antes.current)
+        }}
+      />
+      <Trilho
+        rotulo="Volume"
+        valor={Math.round(volume * 100)}
+        diz={`${Math.round(volume * 100)}%`}
+        onMudar={(v) => ajustar(v / 100)}
+      />
+    </div>
+  )
+}
+
+function Andamento({ p, editar }) {
+  if (SONORA[p.band].sequencia)
+    return (
+      <EmLinha
+        nome="Velocidade"
+        opcoes={['Devagar', 'Normal', 'Rápido'].map((nome, i) => [tempos[i], nome])}
+        escolhida={p.bpm}
+        aoEscolher={(bpm) => editar((q) => (q.bpm = bpm))}
+      />
+    )
+  const mudar = (bpm) => editar((q) => (q.bpm = entre(bpm, MIN_BPM, MAX_BPM)))
+  return (
+    <div className="son-andamento">
+      <span className="kz-apoio">Andamento</span>
+      <BotaoDeDesenho
+        icone={Minus}
+        rotulo="Mais devagar"
+        disabled={p.bpm <= MIN_BPM}
+        onClick={() => mudar(p.bpm - 4)}
+      />
+      <label>
+        <input
+          type="number"
+          aria-label="Batidas por minuto"
+          min={MIN_BPM}
+          max={MAX_BPM}
+          key={p.bpm}
+          defaultValue={p.bpm}
+          onFocus={(e) => e.target.select()}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') e.target.blur()
+          }}
+          onBlur={(e) => {
+            const novo = entre(Math.round(+e.target.value || p.bpm), MIN_BPM, MAX_BPM)
+            e.target.value = novo
+            mudar(novo)
+          }}
+        />
+        <span className="kz-apoio">BPM</span>
+      </label>
+      <BotaoDeDesenho
+        icone={Plus}
+        rotulo="Mais rápido"
+        disabled={p.bpm >= MAX_BPM}
+        onClick={() => mudar(p.bpm + 4)}
+      />
+    </div>
+  )
+}
+
+/** Uma ideia para começar, na pista aberta. */
+function surpresa(q, canal, parte) {
+  const rand = (n) => Math.floor(Math.random() * n)
+  const { sequencia } = SONORA[q.band]
+  if (sequencia) {
+    q.seq = Array.from({ length: sequencia }, () => [canal, rand(canal ? 6 : 8)])
+    return
+  }
+  const base = [0, 2, 3, 4, 5, 7]
+  q.partes[parte][tipos[canal]] = Array.from({ length: 16 }, (_, i) => {
+    const k = i * 8
+    if (canal === 1) return i % 4 === 0 ? [k + (i % 8 === 0 ? 0 : 1), k + 2] : [k + 2 + rand(4)]
+    if (canal === 2) return i % 4 === 2 ? [k + rand(6)] : []
+    if (canal === 3) return i % 2 === 0 ? [k + base[rand(5)]] : []
+    return i === 0 || i === 15 ? [k] : [k + base[rand(6)]]
+  }).flat()
+}
+
+/**
+ * Uma música aberta: a barra, os sons à esquerda, o trabalho no meio e tocar embaixo. Vale na galeria
+ * livre e dentro da aula (`livre` é `null`), nas sete faixas. Quem guarda é quem chama: `aoMudar`
+ * recebe a música inteira e `atual` traz a de agora, mesmo entre dois toques seguidos.
+ */
+export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMudar, livre }) {
+  const [caixa, largura] = useLargura()
+  const apoios = useContext(ApoiosDaGaleriaContexto)
+  const [canal, escolher] = useState(0)
+  const [fx, setFx] = useState(0)
+  const [aberta, setParte] = useState(0)
+  const [pagina, pag] = useState(0)
+  const [repetir, loop] = useState(false)
+  const [janela, abrir] = useState('')
+  const [recado, avisar] = useState('')
+  const sumir = useRef(undefined)
+  const passado = useRef([])
+  const futuro = useRef([])
+  const { sequencia, partes, baixo, mixagem } = SONORA[p.band]
+  const parte = Math.min(aberta, p.partes.length - 1)
+  const celular = largura < LARGURA_DO_CELULAR
+  const compacto = largura < OITO_PASSOS
+  const jovem = desde(faixa, 'construtor')
+  const ativo = temSom(p)
+  const play = useControleDeTempo(audio, p, repetir, (i) => {
+    setParte(Math.floor(i / 16))
+    pag(Math.floor((i % 16) / 8))
+  })
+  useEffect(() => () => clearTimeout(sumir.current), [])
+
+  function contar(frase) {
+    avisar(frase)
+    clearTimeout(sumir.current)
+    sumir.current = setTimeout(() => avisar(''), 3500)
+  }
+  function mostrar(nome) {
+    play.parar()
+    avisar('')
+    abrir(nome)
+  }
+  function fechar() {
+    livre?.pararDeOuvir()
+    abrir('')
+  }
+  function projetar(obj) {
+    if (!bloqueado) aoMudar(obj)
+  }
+  function editar(fn, junto = false) {
+    const antes = atual.current
+    const q = structuredClone(antes)
+    fn(q)
+    if (JSON.stringify(antes) === JSON.stringify(q)) return
+    if (!junto) passado.current = [...passado.current.slice(-64), antes]
+    futuro.current = []
+    projetar(q)
+  }
+  function voltar(refazer = false) {
+    const [de, para] = refazer
+      ? [futuro.current, passado.current]
+      : [passado.current, futuro.current]
+    if (!de.length) return
+    play.parar()
+    para.push(atual.current)
+    projetar({ ...de.pop(), id: atual.current.id, band: atual.current.band })
+  }
+  const ouvir = (c, n) => audio.nota(atual.current, c, n)
+  function adicionar(c, n) {
+    play.parar()
+    ouvir(c, n)
+    if (atual.current.seq.length >= sequencia) {
+      contar('A sequência está cheia. Toque num som dela para tirar.')
+      return
+    }
+    editar((q) => q.seq.push([c, n]))
+  }
+  function limpar() {
+    play.parar()
+    if (sequencia ? !p.seq.length : !p.partes[parte][tipos[canal]].length) return
+    editar((q) => {
+      if (sequencia) q.seq = []
+      else q.partes[parte][tipos[canal]] = []
+    })
+    contar('Tudo limpo. Para trazer de volta, toque em Desfazer.')
+  }
+  function baixar(n) {
+    try {
+      baixarArquivo(p, n)
+      contar(n === undefined ? 'A música foi baixada.' : `O efeito ${efeitos[n]} foi baixado.`)
+    } catch (erro) {
+      contar(erro.message)
+    }
+  }
+  function tocar() {
+    if (!ativo) return contar('Escolha um som para começar.')
+    if (!volume && !play.tocando)
+      contar(
+        celular && livre
+          ? 'O som está desligado. Ligue em Mais opções.'
+          : 'O som está desligado. Toque no alto-falante para ligar.',
+      )
+    play.alternar()
+  }
+  function irParte(i) {
+    play.parar()
+    setParte(i)
+    pag(0)
+  }
+  function duplicar(copiar) {
+    if (p.partes.length >= partes) return
+    editar((q) => q.partes.push(copiar ? structuredClone(q.partes[parte]) : novoCompasso()))
+    irParte(p.partes.length)
+  }
+  // Até o Explorador, antes do arquivo vem a pergunta para o adulto.
+  const pedirParaBaixar = () => mostrar(jovem ? 'baixar' : 'adulto')
+
+  useEffect(() => {
+    const tecla = (e) => {
+      if (
+        bloqueado ||
+        janela ||
+        e.repeat ||
+        !caixa.current?.contains(e.target) ||
+        e.target.closest('input,textarea,select,dialog,[contenteditable]')
+      )
+        return
+      if (e.ctrlKey || e.metaKey) {
+        if (e.code === 'KeyZ' || e.code === 'KeyY') {
+          e.preventDefault()
+          voltar(e.shiftKey || e.code === 'KeyY')
+        }
+        return
+      }
+      if (e.altKey) return
+      if (e.code === 'Space' && !e.target.closest('button,a')) {
+        e.preventDefault()
+        tocar()
+        return
+      }
+      if (e.code === 'Escape') return play.parar()
+      const n = TECLAS.indexOf(e.key.toLowerCase())
+      if (n < 0 || canal === 4 || ((canal === 1 || canal === 2) && n >= 6)) return
+      if (sequencia) adicionar(canal, n)
+      else {
+        if (canal === 2) setFx(n)
+        ouvir(canal, n)
+      }
+    }
+    window.addEventListener('keydown', tecla)
+    return () => window.removeEventListener('keydown', tecla)
+  })
+
+  const desfazer = { pode: passado.current.length > 0, onClick: () => voltar() }
+  const refazer = { pode: futuro.current.length > 0, onClick: () => voltar(true) }
+  const pistas = mixagem ? [0, 1, 3, 2, 4] : baixo ? [0, 1, 3, 2] : [0, 1, 2]
+  const dica = dicaDoCanal(sequencia > 0, canal)
+  const janelas = {
+    ajuda: () => <ComoUsar p={p} dica={dica} completa aoFechar={fechar} />,
+    dica: () => <ComoUsar p={p} dica={dica} completa={false} aoFechar={fechar} />,
+    adulto: () => (
+      <PedirUmAdulto
+        faixa={faixa}
+        aoFechar={fechar}
+        aoBaixar={() => {
+          if (faixa !== 'faisca') return abrir('baixar')
+          fechar()
+          baixar()
+        }}
+      />
+    ),
+    baixar: () => (
+      <JanelaDeBaixar
+        p={p}
+        faixa={faixa}
+        temSom={ativo}
+        fx={fx}
+        recado={recado}
+        aoEscolher={(n) => {
+          setFx(n)
+          ouvir(2, n)
+        }}
+        aoBaixar={baixar}
+        aoFechar={fechar}
+      />
+    ),
+    parte: () => (
+      <TirarParte
+        parte={parte}
+        aoFechar={fechar}
+        aoTirar={() => {
+          editar((q) => q.partes.splice(parte, 1))
+          irParte(0)
+          fechar()
+        }}
+      />
+    ),
+    fim: () => (
+      <MusicaPronta
+        p={p}
+        faixa={faixa}
+        estado={livre.estado}
+        ouvindo={livre.ouvindo}
+        aoOuvir={livre.ouvir}
+        aoBaixar={() => {
+          livre.pararDeOuvir()
+          pedirParaBaixar()
+        }}
+        aoFechar={fechar}
+        aoSair={livre.sair}
+        tentar={livre.tentar}
+      />
+    ),
+    versoes: () => (
+      <JanelaDeVersoes
+        versoes={livre.versoes}
+        ouvindo={livre.ouvindo}
+        aoOuvir={livre.ouvir}
+        recado={recado}
+        aoGuardar={() =>
+          contar(
+            livre.guardarVersao()
+              ? 'Versão guardada.'
+              : 'Esta versão não foi guardada. Tente de novo.',
+          )
+        }
+        aoVoltar={(antiga) => {
+          editar((q) => Object.assign(q, structuredClone(antiga), { nome: q.nome }))
+          irParte(0)
+          fechar()
+          contar('Pronto. Esta é a versão que você escolheu.')
+        }}
+        aoFechar={fechar}
+      />
+    ),
+    nome: () => (
+      <JanelaDoNome
+        ferramenta="sonora"
+        comSugestoes={!jovem}
+        titulo="Mudar o nome"
+        rotulo={jovem ? 'Nome da música' : undefined}
+        figura={<Capa musica={p} />}
+        tema="musica"
+        atual={p.nome}
+        usados={livre.nomesEmUso}
+        botao="Guardar"
+        onFechar={fechar}
+        onGuardar={(nome) => {
+          editar((q) => (q.nome = nome))
+          fechar()
+        }}
+      />
+    ),
+  }
+
+  return (
+    <div
+      ref={caixa}
+      tabIndex={-1}
+      className="sonora"
+      data-band={faixa}
+      data-na-aula={livre ? undefined : ''}
+      data-sequencia={sequencia ? '' : undefined}
+    >
+      {livre ? (
+        <BarraDaFerramenta
+          faixa={faixa}
+          voltar={{ rotulo: 'Voltar para Minhas músicas', onClick: livre.sair }}
+          miniatura={<Capa musica={p} />}
+          nome={p.nome}
+          onMudarNome={faixa === 'faisca' ? undefined : () => mostrar('nome')}
+          estado={estaSoAqui(livre.estado) ? 'guardado' : livre.estado}
+          conta={
+            estaSoAqui(livre.estado)
+              ? {
+                  tone: 'warn',
+                  icon: 'cloud',
+                  label: 'Neste computador',
+                  text: 'Guardado só neste computador',
+                }
+              : null
+          }
+          acoes={[
+            ...(jovem
+              ? [
+                  {
+                    id: 'versoes',
+                    nome: 'Versões',
+                    icone: History,
+                    onClick: () => mostrar('versoes'),
+                  },
+                  { id: 'baixar', nome: 'Baixar', icone: Download, onClick: pedirParaBaixar },
+                ]
+              : []),
+            ...(livre.ajuda
+              ? []
+              : [
+                  {
+                    id: 'ajuda',
+                    nome: 'Como usar',
+                    icone: CircleHelp,
+                    onClick: () => mostrar('ajuda'),
+                  },
+                ]),
+          ]}
+          mais={
+            celular
+              ? [
+                  {
+                    id: 'volume',
+                    nome: volume ? 'Tirar o som' : 'Ligar o som',
+                    icone: volume ? VolumeX : Volume2,
+                    onClick: () => ajustar(volume ? 0 : VOLUME),
+                  },
+                ]
+              : []
+          }
+          apoios={apoios}
+          ajuda={livre.ajuda}
+          desfazer={desfazer}
+          refazer={refazer}
+          fim={{
+            rotulo: 'Pronto!',
+            onClick: () =>
+              ativo ? mostrar('fim') : contar('Ponha pelo menos um som na sua música.'),
+          }}
+          naoGuardou={{
+            frases: NAO_GUARDOU,
+            ouvir: <Dizer frases={NAO_GUARDOU} />,
+            tentar: livre.tentar,
+          }}
+        />
+      ) : (
+        <div className="son-da-aula">
+          <BotaoDeDesenho
+            icone={Undo2}
+            rotulo="Desfazer"
+            disabled={!desfazer.pode}
+            onClick={desfazer.onClick}
+          />
+          <BotaoDeDesenho
+            icone={Redo2}
+            rotulo="Refazer"
+            disabled={!refazer.pode}
+            onClick={refazer.onClick}
+          />
+          <BotaoDeDesenho icone={Download} rotulo="Baixar" onClick={pedirParaBaixar} />
+          <BotaoDeDesenho icone={CircleHelp} rotulo="Ajuda" onClick={() => mostrar('ajuda')} />
+        </div>
+      )}
+      <div className="son-mesa">
+        <div className="son-lado">
+          <Sons
+            {...{ p, faixa, canal, editar, ouvir, fx, audio }}
+            baixarEfeito={() => baixar(fx)}
+          />
+          {sequencia ? (
+            <DicaDoZappy emCima={largura >= AO_LADO}>{dica}</DicaDoZappy>
+          ) : partes > 1 ? (
+            <Partes {...{ p, parte, irParte, duplicar }} remover={() => mostrar('parte')} />
+          ) : (
+            <CenaDoZappy tocando={play.tocando} aoAbrir={() => mostrar('dica')} />
+          )}
+        </div>
+        <section className="kz-carta son-trabalho" aria-label="Sua música">
+          <div className="son-topo">
+            <Abas
+              rotulo="Pistas"
+              className="son-pistas"
+              abas={pistas.map((i) => ({
+                id: String(i),
+                nome: canais[i] ?? 'Mixagem',
+                icone: ICONES[i],
+              }))}
+              aberta={String(canal)}
+              onAbrir={(id) => escolher(Number(id))}
+            />
+            {canal === 4 ? null : (
+              <div className="son-acoes">
+                {compacto && !sequencia ? (
+                  <EmLinha
+                    nome="Passos"
+                    opcoes={[
+                      [0, '1 a 8'],
+                      [1, '9 a 16'],
+                    ]}
+                    escolhida={pagina}
+                    aoEscolher={pag}
+                  />
+                ) : null}
+                {celular && !sequencia ? (
+                  <BotaoDeDesenho
+                    icone={Shuffle}
+                    rotulo="Surpresa"
+                    onClick={() => {
+                      play.parar()
+                      editar((q) => surpresa(q, canal, parte))
+                    }}
+                  />
+                ) : (
+                  <Botao
+                    papel="outro"
+                    icone={Shuffle}
+                    onClick={() => {
+                      play.parar()
+                      editar((q) => surpresa(q, canal, parte))
+                    }}
+                  >
+                    Surpresa
+                  </Botao>
+                )}
+                <BotaoDeDesenho
+                  icone={Trash2}
+                  rotulo={sequencia ? 'Limpar a sequência' : 'Limpar esta pista'}
+                  onClick={limpar}
+                />
+              </div>
+            )}
+          </div>
+          {sequencia ? (
+            <Brinquedo {...{ p, canal, editar, play, adicionar }} />
+          ) : canal === 4 ? (
+            <Mixagem p={p} editar={editar} ir={escolher} />
+          ) : (
+            <Grade
+              {...{ p, canal, parte, play, editar, ouvir, fx, pagina, compacto }}
+              selecionar={setFx}
+            />
+          )}
+          <div className="son-transporte">
+            <div className="son-tocar">
+              <Botao
+                papel="seguir"
+                grande={sequencia > 0}
+                icone={play.tocando ? Pause : Play}
+                onClick={tocar}
+              >
+                {play.tocando ? 'Pausar' : 'Tocar'}
+              </Botao>
+              <BotaoDeDesenho icone={Square} rotulo="Parar" onClick={() => play.parar()} />
+              <BotaoDeDesenho
+                icone={Repeat2}
+                rotulo="Repetir"
+                aria-pressed={repetir}
+                onClick={() => loop(!repetir)}
+              />
+            </div>
+            {celular && livre ? null : <Volume volume={volume} ajustar={ajustar} />}
+            <Andamento p={p} editar={editar} />
+          </div>
+        </section>
+      </div>
+      {livre ? <LugarDoFim /> : null}
+      {janelas[janela]?.() ?? null}
+      <div className="son-recado" role="status">
+        {recado && !janela ? <p>{recado}</p> : null}
+      </div>
+    </div>
+  )
+}

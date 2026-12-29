@@ -51,7 +51,7 @@ export function MuralAudienceSwitch({ current }: { current: MuralAudience }) {
                 scroll={false}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-h-11 items-center whitespace-nowrap rounded-[10px] px-4 font-extrabold text-[0.9375rem] no-underline transition-colors',
+                  'inline-flex min-h-11 items-center whitespace-nowrap rounded-[10px] px-4 max-[390px]:px-2 font-extrabold text-[0.9375rem] no-underline transition-colors',
                   active
                     ? 'bg-(--pen-tinta) text-(--pen-cartao)'
                     : 'text-foreground hover:bg-muted',

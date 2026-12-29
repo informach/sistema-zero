@@ -1452,6 +1452,7 @@ export const COPY = {
     front: 'Na frente',
     back2: 'Atrás',
     remove: 'Tirar',
+    selectAll: 'Tudo',
     colors: 'Cores',
     color: {
       preto: 'Preto',

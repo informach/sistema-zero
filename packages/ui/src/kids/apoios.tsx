@@ -180,7 +180,7 @@ export function Apoios({
             <p className="kz-apoio">
               {pequena
                 ? 'Vale aqui e nas ferramentas. Fica guardado no seu perfil.'
-                : 'As mudanças valem na hora, na plataforma e nas quatro ferramentas.'}
+                : 'As mudanças valem na hora, na plataforma e nas ferramentas.'}
             </p>
           )}
         </Janela>

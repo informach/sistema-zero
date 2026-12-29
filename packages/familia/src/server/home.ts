@@ -41,7 +41,7 @@ import { soCompras } from '@/lib/inicio-adulto'
 import {
   type LearnCourse,
   learnCoursesOf,
-  nextTrackCourse,
+  proximoEstudo,
   savedShelf,
   withParentCourses,
 } from '@/lib/learn-shelves'
@@ -594,16 +594,10 @@ type StudyCourses = NonNullable<ReturnType<typeof studyCoursesOf>>
 /** O "continuar": o próximo curso pelas trilhas, o detalhe dele, a próxima aula e o próximo passo. */
 async function readContinuation(
   myCourses: StudyCourses,
-  tracks: Parameters<typeof nextTrackCourse>[0],
+  tracks: Parameters<typeof proximoEstudo>[0],
   parentIds: ReadonlySet<string>,
 ) {
-  // No Início, retomar tem prioridade sobre uma trilha ainda não iniciada. A ordem em Aprender permanece a da trilha.
-  const emAndamento = myCourses.filter(
-    (item) =>
-      item.progress.completedLessons < item.progress.totalLessons &&
-      (item.progress.completedLessons > 0 || item.continueLessonId != null),
-  )
-  const nextCourse = nextTrackCourse(tracks, emAndamento.length ? emAndamento : myCourses)
+  const nextCourse = proximoEstudo(tracks, myCourses)
   const detail = nextCourse
     ? await getMyCourse(
         nextCourse.courseSlug,

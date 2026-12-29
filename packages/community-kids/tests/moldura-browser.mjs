@@ -213,8 +213,8 @@ await runKidsComponentBrowser(
           faixa === 'construtor' ? 6 : faixa === 'realizador' ? 4 : 5,
           faixa,
         )
-        assert.deepEqual(grupo.alturas, Array(5).fill(altura), faixa)
-        assert.deepEqual(grupo.passos, Array(4).fill(altura + 2), faixa)
+        assert.deepEqual(grupo.alturas, Array(7).fill(altura), faixa)
+        assert.deepEqual(grupo.passos, Array(6).fill(altura + 2), faixa)
         await foto('grupo')
       }
       await abrir('/quarto', 1440, 900)
@@ -229,6 +229,64 @@ await runKidsComponentBrowser(
       await page.waitForFunction(
         () => document.getElementById('kids-app-sidebar').offsetWidth === 0,
       )
+
+      // Na tela deitada a altura mínima do editor não pode empurrar o último
+      // cartão da galeria para baixo da barra. O menu e a sua medição são reais.
+      for (const [rota, classe] of [
+        ['/molda/cenarios', 'sz-tool-bands'],
+        ['/pinta', 'kz-galeria'],
+      ]) {
+        await page.setViewportSize({ width: 812, height: 375 })
+        await page.goto(`${origin}${rota}?faixa=${faixa}`)
+        await page.waitForFunction((f) => document.documentElement.dataset.band === f, faixa)
+        const barra = page.locator('.kids-menu.kz-menu--barra')
+        await barra.waitFor()
+        await page.evaluate(() => document.fonts.ready)
+        await page.locator('main').evaluate((main, classe) => {
+          const quadro = document.createElement('div')
+          quadro.className = 'flex min-h-[34rem] w-full flex-1 flex-col overflow-hidden'
+          const lista = document.createElement('div')
+          lista.className = 'min-h-0 flex-1 overflow-y-auto'
+          const raiz = document.createElement('div')
+          raiz.className = 'flex min-h-0 flex-1 flex-col'
+          if (classe === 'sz-tool-bands') raiz.classList.add('mcn-raiz')
+          const galeria = document.createElement('div')
+          galeria.className = classe
+          galeria.style.paddingTop = '36rem'
+          const ultimo = document.createElement('button')
+          ultimo.textContent = 'Criar'
+          ultimo.style.minHeight = '5rem'
+          galeria.append(ultimo)
+          lista.append(galeria)
+          raiz.append(lista)
+          quadro.append(raiz)
+          main.replaceChildren(quadro)
+        }, classe)
+        await page.waitForFunction(() => {
+          const menu = document.querySelector('.kids-menu.kz-menu--barra')
+          return (
+            menu &&
+            // A barra pode ter a medida certa antes de o main abandonar a altura
+            // mínima do editor. Role apenas com a área real da galeria disponível.
+            getComputedStyle(document.querySelector('main')).minHeight === '0px' &&
+            getComputedStyle(document.querySelector('main > .overflow-hidden')).minHeight ===
+              '0px' &&
+            parseFloat(
+              getComputedStyle(document.documentElement).getPropertyValue(
+                '--sz-lesson-tabs-height',
+              ),
+            ) === Math.ceil(menu.getBoundingClientRect().height)
+          )
+        })
+        const ultimo = page.locator('main button')
+        await ultimo.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
+        const alvo = await ultimo.boundingBox()
+        assert.ok(
+          alvo.y + alvo.height <= (await barra.boundingBox()).y + 1,
+          `${faixa} ${rota}: botão atrás da barra`,
+        )
+        await ultimo.click({ trial: true })
+      }
 
       // ── Tablet em pé e celular ──
       for (const [nome, largura, altura] of [

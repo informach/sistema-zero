@@ -62,7 +62,11 @@ export function ComecarProjeto() {
         No Pinta, desenhe três momentos do dia. Experimente trocar a ordem das cenas e inventar uma
         história com elas.
       </p>
-      <Link href={FAMILIA_ROUTES.criar} prefetch={false} className="sz-btn mt-auto max-sm:w-full">
+      <Link
+        href={`${FAMILIA_ROUTES.criar}?ideia=rotina`}
+        prefetch={false}
+        className="sz-btn mt-auto max-sm:w-full"
+      >
         Explorar ferramentas
       </Link>
     </section>

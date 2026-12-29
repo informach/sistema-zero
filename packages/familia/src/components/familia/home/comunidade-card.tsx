@@ -30,10 +30,12 @@ export function ComunidadeCard({
         </h3>
         {community.state === 'fechado' ? (
           <span className="text-[0.85rem] text-muted-foreground">
-            Acesso fechado para esta conta
+            Conversas incluídas na assinatura
           </span>
         ) : community.state !== 'ok' ? null : canal ? null : (
-          <span className="text-[0.85rem] text-muted-foreground">Nada novo</span>
+          <span className="text-[0.85rem] text-muted-foreground">
+            Sem novas conversas nesta semana
+          </span>
         )}
       </div>
       {community.state === 'falhou' ? <FalhaParcial parte="as conversas novas" compacta /> : null}
@@ -50,7 +52,7 @@ export function ComunidadeCard({
         </>
       ) : (
         <Link href={FAMILIA_ROUTES.comunidade} prefetch={false} className={LINK}>
-          Ir para a Comunidade
+          {community.state === 'fechado' ? 'Conhecer a Comunidade' : 'Ir para a Comunidade'}
         </Link>
       )}
     </section>

@@ -2631,6 +2631,38 @@
     height: 100%;
     object-fit: cover;
   }
+  /* O fone das músicas: redondo no canto da foto; com a palavra, na tabela. */
+  .kz-com-tocar {
+    position: relative;
+  }
+  .kz-tocar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    cursor: pointer;
+  }
+  .kz-tocar--na-foto {
+    --kz-lado: max(2.875rem, var(--fx-toque));
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    width: var(--kz-lado);
+    height: var(--kz-lado);
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--kz-cor);
+    box-shadow: 0 0 0 4px #fff;
+    color: #fff;
+  }
+  .kz-tocar--na-foto > svg {
+    width: 52%;
+    height: 52%;
+  }
+  .kz-tocar[data-tocando] > svg {
+    fill: currentColor;
+  }
   .kz-criacao__tipo {
     position: absolute;
     top: 0.5rem;
@@ -2847,7 +2879,7 @@
     gap: calc(var(--fx-vao) * 0.8);
     padding: calc(var(--fx-vao) * 0.6);
   }
-  .kz-continuar > .kz-foto {
+  .kz-continuar > :is(.kz-foto, .kz-com-tocar) {
     flex: none;
     width: 12.5rem;
   }
@@ -2884,7 +2916,7 @@
     }
   }
   @media (width < 64rem) {
-    .kz-continuar > .kz-foto {
+    .kz-continuar > :is(.kz-foto, .kz-com-tocar) {
       width: 9.5rem;
     }
     .kz-continuar__texto {
@@ -2892,7 +2924,7 @@
     }
   }
   @media (width < 40rem) {
-    .kz-continuar > .kz-foto {
+    .kz-continuar > :is(.kz-foto, .kz-com-tocar) {
       width: 100%;
     }
     .kz-continuar__texto {
@@ -4596,7 +4628,9 @@
   .kz-placa .kz-ladrilho {
     display: none;
   }
-  :is([data-band="faisca"], [data-band="explorador"], .kz-galeria) .kz-placa .kz-ladrilho {
+  :is([data-band="faisca"], [data-band="explorador"], .kz-galeria, .kz-alto-do-pc)
+    .kz-placa
+    .kz-ladrilho {
     display: grid;
   }
 
@@ -4961,11 +4995,21 @@
         }
         &.kz-comeco--claro .kz-comeco__arte {
           width: 100%;
-          height: 8.5rem;
-          flex: none;
+          flex: 1;
+          align-items: center;
+          justify-content: center;
           margin-top: 0;
-          padding: 1.75rem 1.5rem 0;
-          gap: 0.75rem;
+          padding: 1.375rem 1.5rem 0;
+          gap: 1rem;
+          /* Três capas de 150 × 112 no desktop. Encolhem juntas antes do tablet. */
+          > * {
+            flex: 0 1 9.375rem;
+            width: 9.375rem;
+            min-width: 0;
+            height: auto;
+            aspect-ratio: 150 / 112;
+            border-radius: 1.375rem;
+          }
         }
         .kz-comeco__pe {
           padding: 0.875rem 1.5rem 1.5rem;
@@ -5129,6 +5173,12 @@
     font-weight: 800;
     font-size: var(--fx-apoio);
     cursor: pointer;
+  }
+  .kz-tres-acoes > .kz-tocar {
+    background: color-mix(in oklab, var(--kz-cor) 14%, #fff);
+  }
+  .kz-tres-acoes[data-com-ouvir] {
+    grid-template-columns: repeat(4, minmax(4.5rem, 1fr));
   }
   .kz-tres-acoes > button > svg {
     width: 1.125rem;

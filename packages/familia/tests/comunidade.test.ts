@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   alternarReacao,
   autoria,
+  canalInicial,
   consultaDasRespostas,
   consultaDoFiltro,
   conversaNova,
@@ -20,6 +21,7 @@ import {
   TONS_DE_ADULTO,
   tomDoAdulto,
 } from '../src/lib/comunidade'
+import { conviteHref, lerConvite } from '../src/lib/convite-comunidade'
 import {
   capaDoJogo,
   chaveDaPessoa,
@@ -256,5 +258,26 @@ describe('o Mural da família', () => {
     expect(pedidosTexto(3)).toBe('3 pedidos esperando você')
     expect(capaDoJogo('jogo-1')).toBe(capaDoJogo('jogo-1'))
     expect(capaDoJogo('jogo-1')).toMatch(/^bg-\(--parte-[a-z]+-suave\) text-\(--parte-[a-z]+\)$/)
+  })
+})
+
+describe('entrada na Comunidade', () => {
+  test('um convite preserva o canal escolhido e tem volta definida pelo app', () => {
+    expect(conviteHref('vivi')).toBe('/comunidade?canal=dia-a-dia-em-casa&de=vivi')
+    expect(lerConvite('helena')?.canal).toBe('telas-e-aparelhos')
+    expect(lerConvite('criar-juntos')?.href).toBe('/criar?ideia=juntos')
+    expect(lerConvite('criar-__proto__')).toBeNull()
+    expect(lerConvite('https://exemplo.com')).toBeNull()
+  })
+  test('prioriza a troca entre adultos e respeita links diretos e canais disponíveis', () => {
+    const canais = [
+      { slug: 'recados-da-equipe', postingPolicy: 'staff_only' },
+      { slug: 'geral', postingPolicy: 'members' },
+      { slug: 'dia-a-dia-em-casa', postingPolicy: 'members' },
+    ] as import('../src/lib/types').HubChannelView[]
+    expect(canalInicial(canais, null)?.slug).toBe('dia-a-dia-em-casa')
+    expect(canalInicial(canais, 'recados-da-equipe')?.slug).toBe('recados-da-equipe')
+    expect(canalInicial(canais.slice(0, 2), 'antigo')?.slug).toBe('geral')
+    expect(canalInicial([], null)).toBeNull()
   })
 })

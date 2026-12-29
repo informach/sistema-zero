@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { card, cardSolution } from '../../comum'
+import { contratoEstudo } from './estudos'
 import { tipoOficina } from './experimentos'
 import { contratoFluxo } from './fluxograma'
 import { contratoLab } from './laboratorios'
@@ -366,7 +367,9 @@ const schema = z.strictObject({
   steps: z.array(passo).min(1).max(6).optional(),
   panel: painel.optional(),
   /** Nível e rodada da prática avaliada, ambos contados a partir de 1. */
+  estudo: contratoEstudo.optional(),
   lab: contratoLab.optional(),
+  comparacaoOrientada: z.literal(true).optional(),
   workshop: z
     .union([
       tipoOficina,

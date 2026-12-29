@@ -90,10 +90,13 @@ export const ensaioPesquisa = z.tuple([
   z.number().int().min(0).max(999),
 ])
 export function estatistica(valores: number[], tipo: number, largura: number) {
-  const amostra = valores.filter(
-    (_, i) =>
-      tipo === 0 || (tipo === 1 ? i < 4 : tipo === 2 ? i % 3 === 1 : [0, 4, 6, 10].includes(i)),
-  )
+  const linhas = valores
+    .map((_, i) => i)
+    .filter(
+      (i) =>
+        tipo === 0 || (tipo === 1 ? i < 4 : tipo === 2 ? i % 3 === 1 : [0, 4, 6, 10].includes(i)),
+    )
+  const amostra = linhas.map((i) => valores[i]!)
   const ordem = [...amostra].sort((a, b) => a - b)
   const contagem = new Map<number, number>()
   const classes = new Map<number, number>()
@@ -105,6 +108,7 @@ export function estatistica(valores: number[], tipo: number, largura: number) {
   const n = ordem.length,
     pico = Math.max(...contagem.values())
   return {
+    linhas,
     amostra,
     media: ordem.reduce((a, b) => a + b, 0) / n,
     mediana: (ordem[n / 2 - 1]! + ordem[n / 2]!) / 2,
@@ -313,7 +317,7 @@ export function testar(tipo: TemaLab, raw: string) {
   )
 }
 
-export function ensaiarLab(tipo: TemaLab | undefined, v: Valores, raw: string) {
+export function ensaiarLab(tipo: TemaLab | undefined, v: Valores, raw: string, orientada = false) {
   if (!tipo) return 'Abra o laboratório da atividade.'
   const resultado = testar(tipo, raw)
   if (!resultado)
@@ -331,6 +335,7 @@ export function ensaiarLab(tipo: TemaLab | undefined, v: Valores, raw: string) {
   if (!anterior) return ''
   delete v.comparou
   delete v.explicou
+  delete v.revisaoLab
   const a = JSON.parse(anterior),
     b = JSON.parse(novo)
   const mesmo = (i: number) => JSON.stringify(a[i]) === JSON.stringify(b[i])
@@ -338,6 +343,51 @@ export function ensaiarLab(tipo: TemaLab | undefined, v: Valores, raw: string) {
   return ''
 
   function comparacaoValida(tipo: TemaLab) {
+    // A exploração livre continua aceitando outras comparações. Numa investigação
+    // orientada, conferir a variável de controle antes de aceitar a justificativa.
+    if (orientada) {
+      switch (tipo) {
+        case 'triangulo':
+          return a[0].every(([x, y]: Ponto, i: number) => b[0][i][0] === x + 1 && b[0][i][1] === y)
+        case 'cilindro':
+          return (
+            a[0]
+              .slice(0, 2)
+              .every(([x, y]: Ponto, i: number) => b[0][i][0] === x && b[0][i][1] === y) &&
+            medir(a[0]).ac !== medir(b[0]).ac
+          )
+        case 'gráfico':
+          return (
+            mesmo(0) &&
+            mesmo(1) &&
+            a[3] === 0 &&
+            b[3] === 0 &&
+            a[4] === 2 &&
+            b[4] === 0 &&
+            turma.every((valor, i) => a[0][i] === valor)
+          )
+        case 'pesquisa':
+          return mesmo(0) && a[1] === 1 && b[1] === 0 && b[2] === 3
+        case 'dispersao': {
+          const maior = turma.indexOf(Math.max(...turma))
+          return (
+            a[1] === 0 &&
+            b[1] === 0 &&
+            b[3] === 2 &&
+            turma.every(
+              (valor, i) =>
+                a[0][i] === valor && (i === maior ? b[0][i] > valor : b[0][i] === valor),
+            )
+          )
+        }
+        case 'inversa':
+          return a[0] === 1 && b[0] > 1 && mesmo(1)
+        case 'carteira':
+          return a[0] === 400 && b[0] > 0 && b[0] < 400 && mesmo(1) && mesmo(2) && b[1] !== b[2]
+        case 'inclinar':
+          return mesmo(0) && mesmo(1) && a[0] !== 0 && a[1] !== 0 && b[2] === a[2] + 1
+      }
+    }
     if (tipo === 'catraca')
       return (
         [1, 0, 0, 1, 2, 0, 0, 0, 0].every((x, i) => b[0][i] === x) &&

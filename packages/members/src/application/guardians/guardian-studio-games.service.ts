@@ -8,13 +8,13 @@ import {
   GUARDIAN_STUDIO_GAMES_LIMIT,
   GUARDIAN_STUDIO_REMOVED_MAX,
   GUARDIAN_STUDIO_REMOVED_MS,
+  type GuardianGameTool,
   GuardianStudioGameActionSchema,
   GuardianStudioGamesSchema,
   GuardianStudioRenameInputSchema,
   moldaModelName,
   pensaIdeaName,
   pintaDrawingName,
-  type StudioGameMarkTool,
   studioGameName,
   studioGameRemovedExpiresAt,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
@@ -45,7 +45,7 @@ const nameOf = (name: string) => name.trim().slice(0, 200) || 'Sem nome'
  * ferramenta guarda) e o aviso de quando o item tirado precisa voltar antes de mudar de nome.
  */
 const TOOL_RULES: Record<
-  StudioGameMarkTool,
+  GuardianGameTool,
   { name: (input: string) => string | null; bringBackFirst: string }
 > = {
   studio: { name: studioGameName, bringBackFirst: 'Traga o jogo de volta antes de mudar o nome.' },
@@ -82,11 +82,11 @@ export class GuardianStudioGamesService {
        * do Molda ou as ideias do Pensa, com as mesmas regras. O nome novo segue a régua de cada
        * uma (`TOOL_RULES`).
        */
-      tool?: StudioGameMarkTool
+      tool?: GuardianGameTool
     },
   ) {}
 
-  private get tool(): StudioGameMarkTool {
+  private get tool(): GuardianGameTool {
     return this.deps.tool ?? 'studio'
   }
 

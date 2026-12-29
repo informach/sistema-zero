@@ -250,7 +250,9 @@ jobs:
   ci-pacotes:
     name: ci-pacotes
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # Em 52611209888, os testes de pacotes passaram em 40 min e 44 s,
+    # mas a soma com a instalação e os kits atingiu 45 min. Manter os prazos de cada teste.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
 
@@ -1738,6 +1740,8 @@ jobs:
           node packages/community-kids/tests/criar-browser.mjs
           node packages/community-kids/tests/galerias-browser.mjs
           node packages/community-kids/tests/ajuda-ao-lado-browser.mjs
+          node packages/community-kids/tests/sonora-browser.mjs
+          node packages/community-kids/tests/meu-computador-browser.mjs
           node packages/community-kids/tests/galerias-de-verdade-browser.mjs
           node packages/community-kids/tests/avisos-browser.mjs
           node packages/community-kids/tests/entrada-browser.mjs

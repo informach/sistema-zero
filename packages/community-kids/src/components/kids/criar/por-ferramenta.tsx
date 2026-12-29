@@ -1,6 +1,5 @@
 'use client'
 
-import type { CreativeToolId } from '@sistemazero/core/journey'
 import {
   AvisoDeFalha,
   Botao,
@@ -15,23 +14,17 @@ import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { ArrowRight, ListChecks } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useState } from 'react'
-import { FERRAMENTAS_DO_ACERVO, PaginaDoAcervo } from '@/lib/acervo-explorador'
+import { PaginaDoAcervo } from '@/lib/acervo-explorador'
 import {
   type CriacoesPorFerramenta,
   criacoesDaPagina,
   type ParteDaFerramenta,
   somarCriacoes,
 } from '@/lib/criacoes-por-ferramenta'
+import { COM_INDICE_NA_CONTA, type FerramentaComCriacoes } from '@/lib/ferramentas-do-criar'
 import { ToolArt } from '../tool-art'
 import { FERRAMENTA } from './ferramentas'
 import { VerMais } from './minhas-criacoes'
-
-const PARAMETRO: Record<CreativeToolId, string> = {
-  'estudio-completo': 'projeto',
-  pinta: 'desenho',
-  molda: 'criacao',
-  pensa: 'quadro',
-}
 
 /** O alto do cartão: a ferramenta, o que há nele e a porta da galeria (no celular, só a seta). */
 function Alto({
@@ -40,8 +33,8 @@ function Alto({
   nome,
   porta,
 }: {
-  id: CreativeToolId
-  icone?: (typeof FERRAMENTA)[CreativeToolId]['icone']
+  id: FerramentaComCriacoes
+  icone?: (typeof FERRAMENTA)[FerramentaComCriacoes]['icone']
   nome: string
   porta?: { nome: string; href: string } | null
 }) {
@@ -74,7 +67,7 @@ function Parte({ parte, viewerId }: { parte: ParteDaFerramenta; viewerId: string
   const [quantas, setQuantas] = useState(4)
   const [ocupado, setOcupado] = useState(false)
   const [falhou, setFalhou] = useState(false)
-  const rota = FERRAMENTAS_DO_ACERVO.find((item) => item.id === id)?.rota
+  const indice = COM_INDICE_NA_CONTA.find((item) => item.id === id)
 
   async function verMais() {
     if (quantas < itens.length) return setQuantas((atual) => atual + 8)
@@ -83,7 +76,7 @@ function Parte({ parte, viewerId }: { parte: ParteDaFerramenta; viewerId: string
     setFalhou(false)
     try {
       const resposta = await sessionFetch(
-        `/api/plataforma/acervo/${rota}?cursor=${encodeURIComponent(cursor)}`,
+        `/api/plataforma/acervo/${indice?.rota}?cursor=${encodeURIComponent(cursor)}`,
         { headers: { 'x-sz-viewer': viewerId } },
       )
       if (!resposta.ok) throw new Error('acervo')
@@ -101,7 +94,7 @@ function Parte({ parte, viewerId }: { parte: ParteDaFerramenta; viewerId: string
   const abrir = (item: string, dentro: ReactNode) =>
     abre ? (
       <Link
-        href={`${href}?${PARAMETRO[id]}=${encodeURIComponent(item)}`}
+        href={(indice?.abre ?? '/pensa?quadro=') + encodeURIComponent(item)}
         prefetch={false}
         className="flex flex-col gap-1.5 text-inherit no-underline"
       >
@@ -164,7 +157,7 @@ export function PorFerramenta({ viewerId, partes, planos }: CriacoesPorFerrament
         </li>
       ))}
       {planos === undefined ? null : (
-        <li className="lg:col-span-2">
+        <li>
           <Cartao className="flex flex-col gap-[calc(var(--fx-vao)*0.55)]">
             <Alto
               id="pensa"
@@ -175,7 +168,7 @@ export function PorFerramenta({ viewerId, partes, planos }: CriacoesPorFerrament
             {planos === null ? (
               <AvisoDeFalha>Seus planos não vieram agora. Eles continuam guardados.</AvisoDeFalha>
             ) : planos.length ? (
-              <Grade colunas={2} noTablet={1}>
+              <Grade colunas={1} noTablet={1}>
                 {planos.map(({ id, nome, feitas, total }) => (
                   <Linha
                     key={id}

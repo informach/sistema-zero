@@ -9123,8 +9123,8 @@ export const studioGameMarks = members.table(
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').notNull(),
     /**
-     * A ferramenta (19/12/2026): os jogos do Estúdio, os desenhos do Pinta, os modelos do Molda ou
-     * as ideias do Pensa.
+     * A ferramenta (19/12/2026): os jogos do Estúdio, os desenhos do Pinta, os modelos do Molda, as
+     * ideias do Pensa ou as músicas do Sonora (29/12/2026).
      */
     tool: text('tool').$type<StudioGameMarkTool>().notNull().default('studio'),
     itemId: text('item_id').notNull(),

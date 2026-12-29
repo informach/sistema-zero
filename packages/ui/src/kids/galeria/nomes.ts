@@ -1,6 +1,6 @@
 /**
  * Os nomes das criações: a sugestão, o repetido e o da cópia. Módulo puro (sem React), comum às
- * quatro galerias.
+ * galerias.
  */
 
 /** Os temas de nome: o que a criança acabou de escolher (o palco, o personagem, o céu). */
@@ -16,6 +16,7 @@ export type TemaDeNome =
   | 'pintura'
   | 'ceu'
   | 'ideia'
+  | 'musica'
 
 const NOMES: Readonly<Record<TemaDeNome, readonly string[]>> = {
   palco: [
@@ -138,6 +139,17 @@ const NOMES: Readonly<Record<TemaDeNome, readonly string[]>> = {
     'O segredo do bosque',
     'Robô com medo',
     'A estrela perdida',
+  ],
+  musica: [
+    'Festa na lua',
+    'Chuva na janela',
+    'Passo do robô',
+    'Ninar do gato',
+    'Banda da praia',
+    'Voo do besouro',
+    'Dança dos sapos',
+    'Trem da manhã',
+    'Canto da baleia',
   ],
 }
 

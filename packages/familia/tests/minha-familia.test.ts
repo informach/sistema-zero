@@ -54,7 +54,7 @@ describe('as etiquetas do cartão da criança', () => {
       lido(DECISOES),
       NOW,
     )
-    expect(vencendo[0]?.texto).toMatch(/^Acesso termina em 18 de dez/)
+    expect(vencendo[0]?.texto).toMatch(/^Autorização do aparelho termina em 18 de dez/)
     expect(vencendo[0]?.tom).toBe('atencao')
     expect(vencendo.some((item) => item.texto === 'Autorização para rever')).toBe(true)
     const vencido = etiquetasDaCrianca(
@@ -62,7 +62,7 @@ describe('as etiquetas do cartão da criança', () => {
       lido([]),
       NOW,
     )
-    expect(vencido[0]).toEqual({ texto: 'Acesso terminou', tom: 'erro' })
+    expect(vencido[0]).toEqual({ texto: 'Autorização do aparelho vencida', tom: 'erro' })
     const dois = etiquetasDaCrianca(
       theo({
         aparelhos: lido([aparelho(THEO, 'A', 40, NOW), aparelho(THEO, 'B', 50, NOW)]),
@@ -82,7 +82,7 @@ describe('as etiquetas do cartão da criança', () => {
     expect(etiqueta(NOW)?.tom).toBe('atencao')
     const fim = Date.parse(tablet.expiresAt)
     expect(etiqueta(fim - 1)?.tom).toBe('atencao')
-    expect(etiqueta(fim)).toEqual({ texto: 'Acesso terminou', tom: 'erro' })
+    expect(etiqueta(fim)).toEqual({ texto: 'Autorização do aparelho vencida', tom: 'erro' })
   })
 
   test('a leitura que falhou não vira etiqueta, e a entrada em preparação aparece', () => {
@@ -96,19 +96,22 @@ describe('as etiquetas do cartão da criança', () => {
 })
 
 describe('os ladrilhos das abas', () => {
-  test('quem tem tudo vê as cinco abas; Autorizações diz quantas mudaram', () => {
+  test('quem tem tudo vê as quatro abas e Permissões diz quantas mudaram', () => {
     expect(ladrilhosDaCrianca(sofia(), lido(DECISOES))).toEqual([
-      { aba: 'semana', titulo: 'Semana', apoio: 'O que fez e contou' },
-      { aba: 'criacoes', titulo: 'Criações', apoio: 'Jogos, desenhos, modelos e ideias' },
-      { aba: 'limites', titulo: 'Limites e aparelhos', apoio: 'Tempo, aparelhos, conversas' },
-      { aba: 'autorizacoes', titulo: 'Autorizações', apoio: '1 mudou, leia e decida' },
+      { aba: 'semana', titulo: 'Semana', apoio: 'Atividades e descobertas' },
+      { aba: 'criacoes', titulo: 'Criações', apoio: 'Desenhos, modelos e jogos' },
+      { aba: 'autorizacoes', titulo: 'Permissões', apoio: '1 autorização para rever' },
       { aba: 'perfil', titulo: 'Perfil', apoio: 'Nome, apelido, faixa' },
     ])
     const emDia = ladrilhosDaCrianca(theo(), lido([]))
-    expect(emDia.find((item) => item.aba === 'autorizacoes')?.apoio).toBe('Tudo em dia')
+    expect(emDia.find((item) => item.aba === 'autorizacoes')?.apoio).toBe(
+      'Tempo, aparelhos e autorizações',
+    )
     // Sem ler as decisões, a tela não diz "em dia".
     const falhou = ladrilhosDaCrianca(theo(), FALHOU)
-    expect(falhou.find((item) => item.aba === 'autorizacoes')?.apoio).toBe('O que você permitiu')
+    expect(falhou.find((item) => item.aba === 'autorizacoes')?.apoio).toBe(
+      'Tempo, aparelhos e autorizações',
+    )
   })
 
   test('quem só acompanha a semana não ganha ladrilho que daria numa aba recusada', () => {
@@ -149,9 +152,7 @@ describe('a linha "Adicionar uma criança"', () => {
     expect(linhaDaVaga({ kind: 'plano', allowance: { kind: 'unlimited' }, usados: 4 }).texto).toBe(
       'Seu acesso tem perfis ilimitados.',
     )
-    expect(linhaDaVaga({ kind: 'cadastro' }).texto.startsWith('A vaga vem de uma compra')).toBe(
-      true,
-    )
+    expect(linhaDaVaga({ kind: 'cadastro' }).texto.startsWith('Confira no cadastro')).toBe(true)
   })
 })
 
@@ -160,7 +161,7 @@ describe('os adultos da casa', () => {
     const [voce, rafael] = ADULTOS
     if (!voce || !rafael) throw new Error('Exemplo incompleto.')
     expect(fraseDoAdulto(voce)).toBe(
-      'Responsável principal de Theo e Sofia. Decide tudo, inclusive excluir um perfil.',
+      'Responsável principal de Theo e Sofia. Gerencia o perfil e as permissões.',
     )
     expect(fraseDoAdulto(rafael)).toBe(
       'Acompanha Theo e Sofia. Pode ver a semana e organizar atividades e aparelhos. Não decide autorizações.',

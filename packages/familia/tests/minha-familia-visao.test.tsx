@@ -64,18 +64,19 @@ describe('a visão geral com decisões', () => {
     expect(precisa.textContent).toContain('ainda não tem aparelho autorizado')
     expect(precisa.textContent).toContain('Publicação de criações')
     const theo = screen.getByRole('article', { name: 'Theo' })
+    expect(
+      within(theo).getByRole('link', { name: 'Ver recados de Theo' }).getAttribute('href'),
+    ).toBe(`/recados?de=${THEO}`)
     const etiquetas = within(theo).getByRole('list', { name: 'Como está' })
     expect(etiquetas.textContent).toContain('Sem aparelho autorizado')
     expect(etiquetas.textContent).toContain('Limite de 1 h 30 por dia')
     expect(etiquetas.textContent).toContain('Pedido no Mural')
     expect(
-      within(theo)
-        .getByRole('link', { name: /Limites e aparelhos/ })
-        .getAttribute('href'),
-    ).toBe(`/minha-familia/crianca/${THEO}?aba=limites`)
+      within(theo).getByRole('link', { name: 'Autorizar outro aparelho' }).getAttribute('href'),
+    ).toBe(`/minha-familia/crianca/${THEO}?aba=limites#tempo-e-aparelhos`)
     const sofia = screen.getByRole('article', { name: 'Sofia' })
-    expect(within(sofia).getByRole('link', { name: /Autorizações/ }).textContent).toContain(
-      '1 mudou, leia e decida',
+    expect(within(sofia).getByRole('link', { name: /Permissões/ }).textContent).toContain(
+      '1 autorização para rever',
     )
     expect(within(sofia).getByRole('link', { name: 'Sofia' }).getAttribute('href')).toBe(
       `/minha-familia/crianca/${SOFIA}`,
@@ -103,10 +104,7 @@ describe('a visão geral com decisões', () => {
     expect(
       within(adultos).getByRole('link', { name: 'Mudar o que pode fazer' }).getAttribute('href'),
     ).toBe('/minha-familia/responsaveis')
-    expect(
-      within(adultos).getByRole('link', { name: 'Convidar outro adulto' }).getAttribute('href'),
-    ).toBe('/minha-familia/responsaveis#convidar')
-    expect(within(adultos).getByText(/Os dois estão ocupados/)).toBeTruthy()
+    expect(within(adultos).queryByRole('link', { name: 'Convidar outro adulto' })).toBeNull()
     const junto = screen.getByRole('region', { name: 'Fazer junto' })
     expect(
       within(junto)
@@ -118,7 +116,7 @@ describe('a visão geral com decisões', () => {
       '/minha-familia/fazer-junto#duplas',
       '/minha-familia/fazer-junto#sugestoes',
     ])
-    expect(await screen.findByText(/Exclusões marcadas: nenhuma/)).toBeTruthy()
+    expect(screen.queryByText(/Exclusões marcadas: nenhuma/)).toBeNull()
     expect(screen.getByRole('link', { name: 'Recados das crianças' }).getAttribute('href')).toBe(
       '/recados',
     )
@@ -142,8 +140,8 @@ test('em dia: a linha verde no lugar de Precisa de você', () => {
   expect(screen.queryByRole('region', { name: 'Precisa de você' }) === null).toBe(true)
   expect(
     within(screen.getByRole('article', { name: 'Sofia' }))
-      .getByRole('link', { name: /Autorizações/ })
-      .textContent?.includes('Tudo em dia'),
+      .getByRole('link', { name: /Permissões/ })
+      .textContent?.includes('Tempo, aparelhos e autorizações'),
   ).toBe(true)
 })
 
@@ -171,6 +169,7 @@ test('quem acompanha pela guarda nova: sem vaga paga, sem Arquipélago e só as 
   arquipelagoVe = true
   render(<VisaoGeralFamilia visao={visaoDeExemplo('guarda')} />)
   const lua = screen.getByRole('article', { name: 'Lua' })
+  expect(within(lua).queryByRole('link', { name: /Ver recados/ })).toBeNull()
   expect(within(lua).getByRole('link', { name: 'Lua' }).getAttribute('href')).toBe(
     `/minha-familia/crianca/${LUA_GUARDADA.profileId}`,
   )
@@ -180,7 +179,7 @@ test('quem acompanha pela guarda nova: sem vaga paga, sem Arquipélago e só as 
     .filter((href) => href?.includes('?aba='))
   expect(abas.some((href) => /aba=(limites|autorizacoes)/.test(href ?? ''))).toBe(false)
   expect(screen.queryByText(/Seu plano tem|Você usa|Nenhum perfil liberado/) === null).toBe(true)
-  expect(screen.getByText(/A vaga vem de uma compra, de uma bolsa ou da escola/)).toBeTruthy()
+  expect(screen.queryByRole('link', { name: 'Conferir vagas no cadastro' })).toBeNull()
   expect(screen.getByText(/a convite de outro adulto/)).toBeTruthy()
   expect(pedidos.some((item) => item.url.includes('arquipelago'))).toBe(false)
 })
@@ -191,7 +190,34 @@ test('sem criança: o convite para adicionar, sem os blocos da casa', () => {
     <VisaoGeralFamilia visao={{ ...visaoDeExemplo('uma-crianca'), criancas: [], adultos: null }} />,
   )
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Minha família')
-  expect(screen.getByText(/Nenhuma criança por aqui ainda/)).toBeTruthy()
+  expect(screen.getByText(/Como você acompanha a criança/)).toBeTruthy()
   expect(screen.queryByRole('region', { name: 'Adultos da casa' }) === null).toBe(true)
   expect(screen.getAllByRole('link', { name: /Adicionar uma criança/ }).length).toBe(1)
+})
+
+test('convite só com gestão do perfil e lugar para outro adulto', () => {
+  install()
+  const visao = visaoDeExemplo('uma-crianca')
+  const criancas = visao.criancas.map((c) => ({ ...c, formato: 'guarda' as const }))
+  const { rerender } = render(<VisaoGeralFamilia visao={{ ...visao, criancas }} />)
+  expect(screen.getByRole('link', { name: 'Convidar outro adulto' }).getAttribute('href')).toBe(
+    '/minha-familia/responsaveis#convidar',
+  )
+  rerender(
+    <VisaoGeralFamilia visao={{ ...visao, criancas, adultos: visaoDeExemplo('em-dia').adultos }} />,
+  )
+  expect(screen.queryByRole('link', { name: 'Convidar outro adulto' })).toBeNull()
+  expect(screen.getByText(/Os dois estão ocupados/)).toBeTruthy()
+})
+
+test('com mais de uma origem de vagas, o cadastro confere a disponibilidade sem cobrar por uma criança extra', () => {
+  install()
+  render(
+    <VisaoGeralFamilia visao={{ ...visaoDeExemplo('primeira'), vaga: { kind: 'cadastro' } }} />,
+  )
+  expect(
+    screen.getByRole('link', { name: 'Conferir vagas no cadastro' }).getAttribute('href'),
+  ).toBe('/minha-familia/criancas/nova')
+  expect(screen.queryByText(/R\$/)).toBeNull()
+  expect(screen.queryByRole('link', { name: 'Adicionar uma criança' })).toBeNull()
 })

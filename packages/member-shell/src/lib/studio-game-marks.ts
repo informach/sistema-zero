@@ -11,6 +11,8 @@ export const PINTA_DRAWING_MARKS_API = '/api/criacoes/desenhos-do-pinta'
 /** As marcas dos modelos do Molda e das ideias do Pensa (19/12/2026): o mesmo cliente. */
 export const MOLDA_MODEL_MARKS_API = '/api/criacoes/modelos-do-molda'
 export const PENSA_IDEA_MARKS_API = '/api/criacoes/ideias-do-pensa'
+/** As marcas das músicas do Sonora (29/12/2026): o mesmo cliente. */
+export const SONORA_SONG_MARKS_API = '/api/criacoes/musicas-do-sonora'
 
 export interface StudioGameMarksClient {
   /** As marcas abertas do perfil (os jogos tirados e os nomes novos que esperam). */

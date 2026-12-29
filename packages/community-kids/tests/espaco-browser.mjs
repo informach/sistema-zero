@@ -8,6 +8,66 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  * diário, os certificados, o ranking, o personagem e o quarto. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/espaco/`.
  */
+async function conferirMeusBlocos(page) {
+  const faixa = new URL(page.url()).searchParams.get('faixa')
+  const cartao = page.getByRole('region', { name: 'Meus blocos' })
+  await cartao.waitFor({ state: 'attached' })
+  const ouvir = cartao.getByRole('button', { name: 'Ouvir', exact: true })
+  if (faixa === 'faisca' || faixa === 'explorador') await ouvir.waitFor()
+  else assert.equal(await ouvir.count(), 0)
+  // A lista muda de altura conforme os blocos liberados. A ação acompanha o pé do cartão.
+  if (faixa === 'faisca' && page.viewportSize().width === 390) {
+    const abrir = cartao.getByRole('link', { name: 'Abrir o Estúdio' })
+    const conferirRodape = async () => {
+      const caixa = await cartao.boundingBox()
+      const acao = await abrir.boundingBox()
+      assert.deepEqual([acao.x - caixa.x, caixa.width - acao.width, acao.height], [20, 40, 68])
+      assert.equal(caixa.y + caixa.height - acao.y - acao.height, 22)
+    }
+    await conferirRodape()
+    const primeira = cartao.locator('details > summary').first()
+    await primeira.click()
+    await conferirRodape()
+    await primeira.click()
+  }
+  // O modo de apoio também precisa ampliar a área clicável das extensões.
+  if (page.viewportSize().width === 390) {
+    const altura = await cartao.evaluate(async (el) => {
+      const root = document.documentElement
+      const atributo = 'data-sz-large-controls'
+      const antes = root.getAttribute(atributo)
+      root.setAttribute(atributo, 'true')
+      const linha = el.querySelector('summary')
+      const minimo =
+        parseFloat(getComputedStyle(linha).getPropertyValue('--fx-toque')) *
+        parseFloat(getComputedStyle(root).fontSize)
+      // O tema faz uma transição de tamanho. Medir no mesmo quadro lê o tamanho anterior.
+      await Promise.all(linha.getAnimations().map((animacao) => animacao.finished))
+      const medida = linha.getBoundingClientRect().height
+      if (antes === null) root.removeAttribute(atributo)
+      else root.setAttribute(atributo, antes)
+      return { minimo, medida }
+    })
+    assert.ok(altura.medida >= altura.minimo)
+  }
+  const abertos = cartao.locator('details[open]')
+  assert.equal(await abertos.count(), 1)
+  const cabecalhos = cartao.locator('summary')
+  await cabecalhos.first().click()
+  assert.equal(await abertos.count(), 0)
+  await cabecalhos.nth(1).click()
+  assert.ok(await abertos.locator('.kz-gaveta li b').first().isVisible())
+  await cabecalhos.nth(1).click()
+  await cabecalhos.first().click()
+  assert.equal(
+    await cartao
+      .locator('.kz-gaveta li')
+      .evaluateAll((itens) => itens.every((item) => item.scrollWidth <= item.clientWidth + 1)),
+    true,
+  )
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+}
+
 async function conferirCartaoDaFaisca(page) {
   const cartao = page.locator('.kz-eu-faisca')
   const opcao = page.locator('.kz-jeito__bloco .kz-escolha').first()
@@ -19,6 +79,23 @@ async function conferirCartaoDaFaisca(page) {
   await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
   const largura = page.viewportSize().width
+  if (largura === 390 || largura >= 1024) {
+    const nomes = page.locator('.kz-jeito__bloco .kz-chaves--lado .kz-nome')
+    assert.ok((await nomes.count()) >= 2)
+    for (const nome of await nomes.all()) {
+      const estilo = await nome.evaluate((el) => {
+        const { fontFamily, fontWeight, letterSpacing } = getComputedStyle(el)
+        return [fontFamily.split(',')[0].replaceAll('"', ''), fontWeight, letterSpacing]
+      })
+      assert.deepEqual(estilo, ['Nunito', '900', 'normal'])
+    }
+    const chaves = page.locator('.kz-jeito__bloco .kz-chave')
+    assert.ok((await chaves.count()) >= 2)
+    for (const chave of await chaves.all()) {
+      const { width, height } = await chave.boundingBox()
+      assert.deepEqual([width, height], [92, 52])
+    }
+  }
   if (largura === 390 && (await page.locator('#vou-viajar').count())) {
     const pergunta = page.locator('#vou-viajar-pergunta')
     assert.equal(await pergunta.evaluate((el) => getComputedStyle(el).fontSize), '23px')
@@ -532,7 +609,7 @@ const DO_EXPLORADOR = [
   ['espaco', 'vazia', 'EspacoNovo', conferirApelido],
   ['espaco', 'cheia', 'MeuNome', mudarNome],
   ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],
-  ['conquistas', 'cheia', 'Conquistas'],
+  ['conquistas', 'cheia', 'Conquistas', conferirMeusBlocos],
   ['conquistas', 'vazia', 'ConquistasVazio'],
   ['dias', 'cheia', 'Dias'],
   ['dias', 'ferias', 'Ferias'],
@@ -551,7 +628,7 @@ const COM_DIARIO = [
 ]
 const ROTEIROS = {
   faisca: [
-    ['espaco', 'cheia', 'Espaco', conferirCartaoDaFaisca],
+    ['espaco', 'cheia', 'Espaco', depois(conferirCartaoDaFaisca, conferirMeusBlocos)],
     ['espaco', 'vazia', 'EspacoNovo', conferirCartaoDaFaisca],
     ['espaco', 'ferias', 'Ferias'],
     ['espaco', 'cheia', 'MeuNome', mudarNome],

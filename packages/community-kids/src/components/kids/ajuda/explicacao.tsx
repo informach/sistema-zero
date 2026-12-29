@@ -267,7 +267,7 @@ function UmPassoPorVez({
     <Cartao
       como="section"
       aria-label={`Passo ${indice + 1} de ${passos.length}`}
-      className="flex flex-col items-center gap-(--fx-vao)"
+      className="kz-passo-guiado flex flex-col items-center gap-(--fx-vao)"
     >
       <FiguraDoPasso passo={passo} className="max-w-175" />
       <div aria-live="polite" className="w-full max-w-225">

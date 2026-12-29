@@ -18,6 +18,7 @@ import {
   Hand,
   Lightbulb,
   Move,
+  Music,
   PaintBucket,
   Palette,
   Pencil,
@@ -26,7 +27,6 @@ import {
 } from 'lucide-react'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { apiGet } from '../../lib/api'
-import { HelpTutorialView } from '../help-tutorial-view'
 import {
   AvisoDeFalha,
   Botao,
@@ -50,10 +50,11 @@ import {
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { useFaiscaToolHost } from './faisca-tool-host'
 
-export type FerramentaComAjuda = 'estudio' | 'pinta' | 'molda' | 'pensa'
+export type FerramentaComAjuda = 'estudio' | 'pinta' | 'molda' | 'pensa' | 'sonora'
 
 const COMO_FAZER = '/como-fazer'
-const NA_BIBLIOTECA: Readonly<Record<FerramentaComAjuda, HelpToolRef>> = {
+/** De quem são os assuntos de "Como fazer". O Sonora ainda não tem os dele. */
+const NA_BIBLIOTECA: Readonly<Partial<Record<FerramentaComAjuda, HelpToolRef>>> = {
   estudio: 'estudio-completo',
   pinta: 'pinta',
   molda: 'molda',
@@ -149,6 +150,24 @@ const EXPLICACAO: Readonly<Record<FerramentaComAjuda, (faixa: AgeBand) => Explic
       ),
     ],
   }),
+  sonora: (faixa) =>
+    desde(faixa, 'construtor')
+      ? {
+          titulo: 'Montar a música',
+          passos: [
+            p(Music, 'rosa', 'Escolha um instrumento.'),
+            p(Pointer, 'azul', 'Toque nas casas da grade. Cada coluna é um passo.'),
+            p(Play, 'verde', 'Toque em Tocar e escute.'),
+          ],
+        }
+      : {
+          titulo: 'Vamos fazer uma música?',
+          passos: [
+            p(Music, 'rosa', 'Escolha o som'),
+            p(Pointer, 'azul', 'Toque nas cores'),
+            p(Play, 'verde', 'Aperte Tocar'),
+          ],
+        },
 }
 
 /** O que a barra da ferramenta recebe e o que o `ComAjudaAoLado` mostra. */
@@ -162,7 +181,7 @@ export interface AjudaAoLado {
 }
 
 /**
- * O "Me ajuda" e o "Como fazer" das quatro ferramentas (25/12/2026): abrem ao lado do trabalho, sem
+ * O "Me ajuda" e o "Como fazer" das ferramentas (25/12/2026): abrem ao lado do trabalho, sem
  * sair dele. `askHelp` vai no `hostChrome`, e o botão da barra chama o `onNavigate`; o `ajuda` vai no
  * `ComAjudaAoLado`, em volta da ferramenta. Fora do Kids não há ajuda na barra, como hoje.
  */
@@ -231,6 +250,11 @@ export function ComAjudaAoLado({
   )
 }
 
+const VOLTAR: Readonly<Partial<Record<FerramentaComAjuda, string>>> = {
+  pinta: 'Voltar ao desenho',
+  sonora: 'Voltar à música',
+}
+
 /** Na Faísca, uma janela com três figuras: ler uma coluna ainda é difícil. */
 function AjudaDaFaisca({ ferramenta, onFechar }: Pick<AjudaAoLado, 'ferramenta' | 'onFechar'>) {
   const chamarAdulto = useChamarAdulto()
@@ -246,7 +270,7 @@ function AjudaDaFaisca({ ferramenta, onFechar }: Pick<AjudaAoLado, 'ferramenta' 
       acoes={(fechar) => (
         <>
           <Botao papel="seguir" icone={Play} onClick={fechar}>
-            {ferramenta === 'pinta' ? 'Voltar ao desenho' : 'Voltar à mesa'}
+            {VOLTAR[ferramenta] ?? 'Voltar à mesa'}
           </Botao>
           {chamarAdulto?.({})}
         </>
@@ -388,24 +412,38 @@ function PainelDaAjuda({
   )
 }
 
+/**
+ * O leitor traz o player de vídeo e o catálogo das aulas: vem com o assunto, e não com a ferramenta,
+ * que abriria mais devagar por uma ajuda fechada.
+ */
+const lerAssunto = async (slug: string) => {
+  const [tutorial, { HelpTutorialView: Leitor }] = await Promise.all([
+    apiGet<Tutorial>(`/api/ajuda/assuntos/${encodeURIComponent(slug)}`),
+    import('../help-tutorial-view'),
+  ])
+  return { tutorial, Leitor }
+}
+
 function UmAssunto({ slug, marca }: { slug: string; marca: string | null }) {
   const [tentativa, setTentativa] = useState(0)
-  const [tutorial, setTutorial] = useState<Tutorial | 'falhou' | null>(null)
+  const [assunto, setAssunto] = useState<Awaited<ReturnType<typeof lerAssunto>> | 'falhou' | null>(
+    null,
+  )
   // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` só pede a leitura de novo.
   useEffect(() => {
     let vale = true
-    setTutorial(null)
-    apiGet<Tutorial>(`/api/ajuda/assuntos/${encodeURIComponent(slug)}`).then(
-      (lido) => vale && setTutorial(lido),
-      () => vale && setTutorial('falhou'),
+    setAssunto(null)
+    lerAssunto(slug).then(
+      (lido) => vale && setAssunto(lido),
+      () => vale && setAssunto('falhou'),
     )
     return () => {
       vale = false
     }
   }, [slug, tentativa])
 
-  if (tutorial === null) return <EsperaCurta>Buscando</EsperaCurta>
-  if (tutorial === 'falhou')
+  if (assunto === null) return <EsperaCurta>Buscando</EsperaCurta>
+  if (assunto === 'falhou')
     return (
       <>
         <AvisoDeFalha>Esta ajuda não veio agora.</AvisoDeFalha>
@@ -414,5 +452,5 @@ function UmAssunto({ slug, marca }: { slug: string; marca: string | null }) {
         </Botao>
       </>
     )
-  return <HelpTutorialView tutorial={tutorial} watermark={marca} headingLevel={3} />
+  return <assunto.Leitor tutorial={assunto.tutorial} watermark={marca} headingLevel={3} />
 }

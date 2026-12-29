@@ -458,3 +458,65 @@ export function aulaDeExemplo(): {
     },
   }
 }
+
+/** A vitrine de lançamento com matrículas e prazos fictícios. */
+export function aprenderFamilia(cenario: string): AprenderData {
+  const base = aprenderDeExemplo()
+  const kids = cenario === 'kids'
+  const avulso = ['compra', 'retomar', 'dupla', 'concluido'].includes(cenario)
+  const iniciou = ['retomar', 'dupla', 'kids', 'estudo'].includes(cenario)
+  const fim = cenario === 'concluido'
+  const vivi: LearnCourse = {
+    ...(CURSOS[2] as LearnCourse),
+    courseSlug: 'como-ajudar-seu-filho-autista-nas-frustracoes',
+    progress: progresso(fim ? 5 : iniciou ? 2 : 0, 5),
+    compraAvulsa: avulso,
+    prazo: avulso ? '05/05/2027, 16:00' : null,
+    continueLessonId: iniciou ? id(103) : null,
+  }
+  const helena: LearnCourse = {
+    ...(CURSOS[0] as LearnCourse),
+    hasAccess: !avulso || cenario === 'dupla',
+    progress: avulso && cenario !== 'dupla' ? null : progresso(0, 7),
+    compraAvulsa: cenario === 'dupla',
+    prazo: cenario === 'dupla' ? '27/05/2027, 09:00' : null,
+  }
+  return {
+    ...base,
+    courses: [vivi, helena],
+    temCrianca: kids,
+    criancas: kids
+      ? {
+          state: 'ok',
+          value: [
+            { id: THEO, name: 'Theo', band: 'explorador', guia: null },
+            { id: SOFIA, name: 'Sofia', band: 'inventor', guia: null },
+          ],
+        }
+      : null,
+    saved:
+      cenario === 'falha-lista' ? null : cenario === 'lista' ? [{ courseId: helena.courseId }] : [],
+    convite: avulso && (iniciou || fim),
+    trilhas: { state: 'ok', value: [] },
+    emAndamento: iniciou
+      ? [
+          {
+            course: vivi,
+            proxima: {
+              number: 3,
+              lessonId: id(103),
+              title: 'Antes da crise: de pais reativos a pais estrategistas',
+            },
+            nota: {
+              state: 'ok',
+              value: {
+                lessonNumber: 2,
+                text: 'Avisar antes de guardar os brinquedos e observar o que ajuda na transição.',
+                updatedAt: '2026-12-20T19:00:00Z',
+              },
+            },
+          },
+        ]
+      : [],
+  }
+}

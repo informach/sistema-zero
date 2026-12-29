@@ -35,8 +35,8 @@ export function MeusExperimentos({
         </Link>
       </div>
       <p className="m-0 text-[0.85rem] text-muted-foreground">
-        Atividades que você fez como adulto nas bibliotecas. Nada aqui conta como trabalho das
-        crianças.
+        Experimente uma atividade antes de sugerir ao seu filho. Suas tentativas ficam separadas do
+        progresso dele.
       </p>
       {experimentos.state !== 'ok' ? (
         <NaoDeuParaLer className="pt-1" />

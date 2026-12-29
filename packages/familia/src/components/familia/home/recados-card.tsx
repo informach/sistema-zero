@@ -1,10 +1,10 @@
 import Link from 'next/link'
-import { CONTEXT_LABELS } from '@/components/community/home/recados-card'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { FAMILIA_ROUTES, recadoHref } from '@/lib/familia-routes'
 import type { HomeData } from '@/lib/home-data'
 import { naDia } from '@/lib/inicio'
 import { plainPreview } from '@/lib/plain-preview'
+import { ROTULO_DO_ASSUNTO } from '@/lib/recados'
 
 const LINK = 'inline-flex min-h-11 items-center self-start font-bold text-(--link) text-[0.85rem]'
 
@@ -45,7 +45,7 @@ export function RecadosCard({ recados, now }: { recados: HomeData['recados']; no
           className="-mx-2 flex flex-col gap-0.5 rounded-[12px] p-2 text-foreground hover:bg-muted"
         >
           <span className="font-extrabold text-[0.85rem] text-muted-foreground">
-            {CONTEXT_LABELS[novo.contextType] ?? 'Recado'}
+            {ROTULO_DO_ASSUNTO[novo.contextType] ?? 'Recado'}
             {novo.lastMessageRole === 'teacher' ? ' · equipe' : ''}
           </span>
           <b className="line-clamp-2">{novo.title?.trim() || 'Conversa com a equipe'}</b>
@@ -54,21 +54,23 @@ export function RecadosCard({ recados, now }: { recados: HomeData['recados']; no
               {plainPreview(novo.lastMessagePreview)}
             </span>
           ) : null}
+          <span className="font-bold text-(--link) text-[0.9rem]">Ler a conversa</span>
         </Link>
-      ) : (
-        <>
-          {ultimo ? (
-            <span className="text-[0.85rem] text-muted-foreground">{ultimoFrase(ultimo, now)}</span>
-          ) : threads ? (
-            <span className="text-[0.85rem] text-muted-foreground">
-              Quando a equipe escrever, o recado aparece aqui.
-            </span>
-          ) : null}
-          <Link href={FAMILIA_ROUTES.recados} prefetch={false} className={LINK}>
-            Abrir recados
-          </Link>
-        </>
-      )}
+      ) : threads && unread && unread > 0 ? (
+        <span className="text-[0.85rem] text-muted-foreground">
+          Abra os recados para ler o que chegou para você.
+        </span>
+      ) : ultimo ? (
+        <span className="text-[0.85rem] text-muted-foreground">{ultimoFrase(ultimo, now)}</span>
+      ) : threads ? (
+        <span className="text-[0.85rem] text-muted-foreground">
+          Na aula, use “Preciso de ajuda” para enviar sua dúvida. A resposta da equipe aparece em
+          Recados.
+        </span>
+      ) : null}
+      <Link href={FAMILIA_ROUTES.recados} prefetch={false} className={LINK}>
+        Abrir recados
+      </Link>
     </section>
   )
 }

@@ -85,7 +85,9 @@ if (
   const load = createRequire(import.meta.url)
   globalThis[Symbol.for('@sistemazero/member-shell:preload')] = async (area) => {
     const entries =
-      area === 'kids' ? ['trilhas/page', 'page'] : ['minha-familia/criancas/page', 'page']
+      area === 'kids'
+        ? ['trilhas/page', 'page', 'perfil/page']
+        : ['minha-familia/criancas/page', 'page', 'criar/page']
     for (const entry of entries) {
       const { routeModule } = load(`./.next/server/app/(app)/${entry}.js`)
       let tree = routeModule.userland.loaderTree
