@@ -81,6 +81,7 @@ const ROTEIROS = [
   ['para-fazer', 'faltou', 'ParaFazerNao'],
   ['para-fazer', 'falhou', 'ParaFazerFalha'],
   ['trilha', 'cheia', 'Trilha', null, { vista: 'path' }],
+  ['trilha', 'objetivo', 'TrilhaObjetivo', null, { vista: 'path' }],
   ['trilha', 'cheia', 'TrilhaLista', null, { vista: 'list' }],
   ['trilha', 'comeco', 'TrilhaComeco', null, { vista: 'path' }],
   ['trilha', 'bibliotecas', 'TrilhaBib', null, { vista: 'path' }],
@@ -293,6 +294,34 @@ await runKidsComponentBrowser(
               const caixa = await ver.boundingBox()
               await conferirAtalho(ver, 'Ver o curso', '20px', 26, 26 * 0.42, 58 * 0.4)
               assert.equal(caixa.height, 58)
+            }
+            if (nome === 'TrilhaObjetivo') {
+              const resumo = page.locator('.kz-trilha-objetivo summary')
+              const texto = page.locator('.kz-trilha-objetivo p')
+              await resumo.waitFor()
+              assert.equal(await texto.isVisible(), false)
+              const abas = page.getByRole('tablist', { name: 'Visualização da trilha' })
+              const antes = await abas.boundingBox()
+              await resumo.focus()
+              await page.keyboard.press('Enter')
+              await texto.waitFor()
+              assert.match(await texto.innerText(), /dificuldade progressiva/)
+              assert.ok((await abas.boundingBox()).y > antes.y)
+              await page.keyboard.press('Space')
+              await texto.waitFor({ state: 'hidden' })
+              assert.equal((await abas.boundingBox()).y, antes.y)
+              if (faixa === 'faisca' || faixa === 'explorador') {
+                const ouvir = page.locator('.kz-trilha-alto__nome .kz-ouvir__palavra')
+                assert.ok((await ouvir.boundingBox()).width > 1)
+              }
+            }
+            if (nome === 'Aprender' && JOVENS.includes(faixa)) {
+              const passos = page.locator('.kz-passos-aprender > li')
+              assert.equal(await passos.count(), 3)
+              assert.equal(
+                await passos.first().evaluate((el) => getComputedStyle(el, '::after').content),
+                'none',
+              )
             }
             if (nome === 'Trilha' && faixa === 'faisca' && largura === 390) {
               const abas = page.getByRole('tablist', { name: 'Visualização da trilha' })

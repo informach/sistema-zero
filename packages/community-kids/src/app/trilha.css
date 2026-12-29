@@ -4,18 +4,18 @@
    ============================================================ */
 @layer components {
   /* As orientações usam a mesma régua no Aprender, no curso e na trilha. */
-  .kz-passos {
+  .kz-passos-aprender {
     width: 100%;
     gap: calc(var(--fx-vao) * 0.7);
   }
-  .kz-passos > li {
+  .kz-passos-aprender > li {
     gap: calc(var(--fx-icone) * 0.6);
   }
-  .kz-passos > li > b {
+  .kz-passos-aprender > li > b {
     width: calc(var(--fx-ladrilho) * 0.9);
     height: calc(var(--fx-ladrilho) * 0.9);
   }
-  .kz-passos > li > span {
+  .kz-passos-aprender > li > span {
     padding-top: 0.2em;
   }
   .kz-como-aprender > summary {
@@ -27,6 +27,15 @@
     }
   }
 
+  .kz-trilha {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: var(--fx-vao);
+  }
+  [data-band="faisca"] .kz-trilha {
+    gap: 1.625rem;
+  }
   /* ── O bloco verde ── */
   .kz-trilha-alto {
     display: flex;
@@ -120,6 +129,77 @@
     }
   }
 
+  /* A linha mantém a altura de Ouvir, inclusive enquanto a voz carrega. */
+  :is([data-band="construtor"], [data-band="inventor"]) .kz-trilha-alto__nome {
+    min-height: var(--fx-ouvir);
+  }
+
+  .kz-trilha-objetivo {
+    max-width: min(100%, 42rem);
+    overflow-wrap: anywhere;
+  }
+  /* O alvo de toque aproveita a folga acima e abaixo da linha de leitura. */
+  .kz-trilha-objetivo > summary {
+    --folga: max(0px, 2.75rem - 1.85em);
+    padding-block: 0.5em var(--folga);
+    margin-block: -0.5em calc(-1 * var(--folga));
+    cursor: pointer;
+    list-style: none;
+  }
+  .kz-trilha-objetivo > summary::-webkit-details-marker {
+    display: none;
+  }
+  .kz-trilha-objetivo > summary::after {
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin: 0 0.2em 0.22em 0.65em;
+    border-right: 0.13em solid;
+    border-bottom: 0.13em solid;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .kz-trilha-objetivo[open] > summary::after {
+    margin-bottom: 0;
+    transform: rotate(225deg);
+  }
+  .kz-trilha-objetivo > summary:hover {
+    text-decoration: underline;
+  }
+  .kz-trilha-objetivo > p {
+    margin: 0.5em 0 0;
+  }
+  @media (width < 50rem) {
+    :is([data-band="faisca"], [data-band="explorador"]) .kz-trilha-alto__nome .kz-ouvir {
+      width: auto;
+      padding-inline: calc(var(--fx-ouvir) * 0.36);
+    }
+    :is([data-band="faisca"], [data-band="explorador"])
+      .kz-trilha-alto__nome
+      .kz-ouvir
+      > .kz-ouvir__palavra {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+  }
+  @media (width < 40rem) {
+    [data-band="faisca"] .kz-trilha {
+      gap: 1.25rem;
+    }
+    [data-band="faisca"] .kz-trilha-alto {
+      --fx-vao: 1.875rem;
+    }
+    [data-band="faisca"] .kz-trilha-alto {
+      --fx-titulo: 3.5rem;
+    }
+    [data-band="faisca"] .kz-trilha-alto__conta[data-estrelas] {
+      --kz-estrela-lado: 2.375rem;
+    }
+  }
+
   /* ── Caminho ou Lista: aqui o desenho ajuda em todas as faixas ── */
   .kz-trilha-troca {
     display: flex;
@@ -138,6 +218,11 @@
     align-items: center;
     gap: calc(var(--fx-vao) * 0.6);
     padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.75);
+  }
+  @media (width < 40rem) {
+    [data-band="faisca"] .kz-trilha .kz-unidade {
+      --fx-vao: 1.875rem;
+    }
   }
   .kz-unidade__conta {
     margin: 0;

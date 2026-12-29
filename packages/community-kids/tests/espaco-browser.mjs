@@ -13,7 +13,25 @@ async function conferirCartaoDaFaisca(page) {
   await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
   const largura = page.viewportSize().width
-  if (largura >= 1280) return
+  if (largura >= 1280) {
+    const portas = cartao.locator('.kz-eu-faisca__botoes > .kz-botao')
+    assert.equal((await portas.first().boundingBox()).height, 84)
+    const chamada = page.locator('[aria-labelledby="primeiro-adesivo"]')
+    if (await chamada.count()) {
+      assert.equal((await chamada.locator('.kz-figura').boundingBox()).width, 170)
+      assert.equal((await chamada.locator('.kz-botao').boundingBox()).height, 84)
+    }
+    return
+  }
+  if (largura < 640) {
+    const cartoes = page.locator('.kz-porta--mao')
+    assert.ok((await cartoes.count()) >= 2)
+    for (const porta of await cartoes.all()) {
+      const texto = await porta.locator('.kz-porta__texto').boundingBox()
+      const arte = await porta.locator('.kz-porta__arte').boundingBox()
+      assert.ok(texto.y >= arte.y + arte.height, 'o nome deve ficar abaixo da arte')
+    }
+  }
   const rosto = await cartao.locator('.kz-eu-faisca__rosto').boundingBox()
   assert.equal(rosto.width, 140)
   assert.equal(rosto.height, 140)
