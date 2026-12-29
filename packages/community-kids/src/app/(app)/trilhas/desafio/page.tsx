@@ -31,7 +31,7 @@ export default async function DesafioPage({
   if (!(await getSession())) redirect('/login')
   const [{ trilha }, view, catalogo, plataforma] = await Promise.all([
     searchParams,
-    bandTracksReadonly(),
+    bandTracksReadonly('required'),
     ageBandsReadonly(),
     getKidsPlatformContext(),
   ])

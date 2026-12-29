@@ -24,7 +24,7 @@ export default async function TrilhasPage() {
     return { faixa, paraFazer }
   })
   const [trilhas, catalogo, colecao, { faixa, paraFazer }] = await Promise.all([
-    bandTracksReadonly(),
+    bandTracksReadonly('required'),
     ageBandsReadonly(),
     shell.gateway
       .gatewayFetchReadonly<NativeCourseCollectionView>('/members/courses', {

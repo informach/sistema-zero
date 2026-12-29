@@ -61,3 +61,17 @@ Ao testar a lista de simulados, aguardar também `/api/bibliotecas/avaliacoes` e
 O relógio da sala espera o passo assíncrono anterior antes de agendar o próximo ponto da mesma grade. Se um cálculo passa poucos milissegundos do intervalo, o próximo disparo já pode acontecer ao concluir o cálculo. Períodos inteiros perdidos durante uma parada não viram uma fila. Parar a sala também impede que a conclusão de um passo pendente rearme o relógio.
 
 Conferir `fixed-rate-ticker.test.ts` com tempo simulado e `room-tick-rate.test.ts` com PostgreSQL, Redis e os processos do kernel. A referência é 30 Hz com tolerância de 2%. Registrar também os comandos sem resposta e o tempo até o estado confirmado. Para medir o ritmo, separar a prova de compilações e testes de carga concorrentes. A varredura global de salas abandonadas deve usar banco próprio, pois outros testes gravam salas sem slots para validar o esquema.
+
+### Recuperação de um arquivo público lento e atalho de simulados
+
+Na revisão de 29 de dezembro (UTC), os dois JSON públicos de Computação continuam em paralelo e no mesmo nível. Quando um deles terminou e o outro permanece mais 1,5 s sem responder, o navegador pode fazer uma única leitura alternativa desse arquivo. O primeiro resultado válido encerra a espera. Não repetir depois que os cabeçalhos chegaram nem com economia de dados ligada. Sair da tela cancela as leituras. Não se aplica a progresso, tentativas, consultas da conta ou gravações.
+
+Para reproduzir, abrir o Intermediário em um contexto novo do Chromium e atrasar somente a primeira resposta de `intermediario.json` em 7,44 s. Conferir que há um único pedido com `?reserva=1` e que a combinação continua sendo a moldura da Faísca e o jogo Intermediário. Na prova controlada com os arquivos de staging, o par local passou de 7,59 s a 2,25 s. A prova com a leitura alternativa no endereço público de staging terminou em 2,83 s. São tempos do par de arquivos, sem sessão nem montagem completa do mapa.
+
+No primeiro documento avulso, o Kids pode solicitar `withAssessmentHint=true` junto com `withProgress=true`. A resposta indica apenas se há uma avaliação de casa na biblioteca já autorizada. O Members aproveita a seleção de variantes das revisões vigentes. Se a página for parcial ou houver recorte por composição e nenhuma avaliação visível, o indicador fica ausente e o Kids consulta as candidatas como antes. A ausência de permissão continua impedindo a leitura. A página dos simulados verifica o acesso e busca a lista atual ao abrir.
+
+Subir primeiro o Members e depois o Kids. Com o indicador presente, conferir no documento avulso que o botão corresponde ao resultado da lista e que a montagem não pede `/api/bibliotecas/avaliacoes`. No caminho sem indicador, vale a verificação anterior das duas chamadas secundárias. Um Members anterior pode recusar o parâmetro com HTTP 400. Nesse caso a aba usa a leitura anterior sem o parâmetro. Não há migração nem mudança na confirmação das gravações.
+
+### Entrada em Aprender
+
+Em 29/12 às 00h44 UTC, a rota de Aprender devolveu o documento com HTTP 200 e mostrou a tela de erro durante a renderização. O Gateway registrou o cancelamento da consulta de trilhas com HTTP 499 após 1.471 ms. O resumo opcional do Início mantém 1.500 ms. Nas páginas Aprender e Desafios, que dependem da lista, o limite passa a cinco segundos para o mesmo GET. Nenhuma leitura extra é disparada por essa mudança. Validar o conteúdo renderizado, a ausência do aviso de erro e a disponibilidade das trilhas na sessão de teste.

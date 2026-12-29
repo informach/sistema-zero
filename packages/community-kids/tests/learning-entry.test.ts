@@ -304,3 +304,23 @@ test('a recuperação não insiste na recusa, não entra em ciclo e respeita a s
   expect((await recusa.data).ok).toBe(false)
   expect(calls).toHaveLength(1)
 })
+
+test('o atalho de simulado usa a leitura atual sem consultar candidatos nem iniciar partida', async () => {
+  const { verificarAvaliacoes } = await import('../src/components/kids/bibliotecas/avaliacoes')
+  setup(403)
+  const page = { items: [], hasMore: false, nextCursor: null }
+  const ctrl = new AbortController()
+  for (const hasAssessments of [true, false]) {
+    const doc = Promise.resolve({ page, progress: [], hasAssessments })
+    expect(await verificarAvaliacoes(libraryId, ctrl.signal, doc)).toBe(hasAssessments)
+  }
+  expect(await verificarAvaliacoes(libraryId, ctrl.signal, Promise.resolve(null))).toBe(false)
+  expect(calls).toHaveLength(0)
+  expect(
+    await verificarAvaliacoes(libraryId, ctrl.signal, Promise.resolve({ page, progress: [] })),
+  ).toBe(false)
+  expect(calls.map((c) => c.url)).toEqual([`/api/bibliotecas/avaliacoes?libraryId=${libraryId}`])
+  ctrl.abort()
+  await expect(verificarAvaliacoes(libraryId, ctrl.signal)).rejects.toThrow()
+  expect(calls).toHaveLength(1)
+})
