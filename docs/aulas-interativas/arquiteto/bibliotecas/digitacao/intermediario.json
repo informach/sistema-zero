@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-arquiteto-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-arquiteto-intermediario",
     "title": "Digitação · Arquiteto · Intermediário",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.2.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Cotas da planta",
         "description": "Registrar dimensões e rótulos com precisão.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
+          "Observe a ordem dos toques nas três rodadas. Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -129,7 +129,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe a medida",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
@@ -201,7 +201,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe a medida",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
@@ -273,7 +273,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe a medida",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
@@ -343,7 +343,7 @@
               "objective": "Registrar dimensões e rótulos com precisão.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha."
               ],
               "rubricVersion": 1
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.2.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Sinais de cálculo",
         "description": "Usar operadores e igualdade no teclado.",
@@ -420,10 +420,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
+          "Observe a ordem dos toques nas três rodadas. Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -444,7 +444,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -479,7 +479,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira a operação",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
@@ -551,7 +551,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira a operação",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
@@ -623,7 +623,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira a operação",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
@@ -693,7 +693,7 @@
               "objective": "Usar operadores e igualdade no teclado.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual."
               ],
               "rubricVersion": 1
@@ -719,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.2.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Perímetro",
         "description": "Manter os pares de parênteses e a ordem dos sinais.",
@@ -770,10 +770,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
+          "Observe a ordem dos toques nas três rodadas. Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -794,7 +794,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -829,7 +829,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Agrupe a soma",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
@@ -901,7 +901,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Agrupe a soma",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
@@ -973,7 +973,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Agrupe a soma",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.",
@@ -1043,7 +1043,7 @@
               "objective": "Manter os pares de parênteses e a ordem dos sinais.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
               ],
               "rubricVersion": 1

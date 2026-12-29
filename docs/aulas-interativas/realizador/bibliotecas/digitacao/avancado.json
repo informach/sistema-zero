@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-realizador-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-realizador-avancado",
     "title": "Digitação · Realizador · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.3.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Abertura da mensagem",
         "description": "Usar vírgula e pontuação no cumprimento.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
+          "Observe a ordem dos toques nas três rodadas. Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -129,7 +129,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Vírgula antes do nome",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
@@ -201,7 +201,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Vírgula antes do nome",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
@@ -273,7 +273,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Vírgula antes do nome",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.",
@@ -340,7 +340,7 @@
               "objective": "Usar vírgula e pontuação no cumprimento.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final."
               ],
               "rubricVersion": 1
@@ -366,7 +366,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.3.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Canal de contato",
         "description": "Transcrever endereços fictícios com arroba e ponto.",
@@ -417,10 +417,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+          "Observe a ordem dos toques nas três rodadas. Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -441,8 +441,8 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
-              "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
             "steps": [
@@ -457,7 +457,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+                      "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -466,7 +466,7 @@
                       "band": "realizador",
                       "title": "Canal de contato",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                      "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -476,10 +476,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Digite sem espaços",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                          "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                           "done": [
                             {
                               "key": "digitou"
@@ -529,7 +529,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+                      "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -538,7 +538,7 @@
                       "band": "realizador",
                       "title": "Canal de contato",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                      "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -548,10 +548,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Digite sem espaços",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                          "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                           "done": [
                             {
                               "key": "digitou"
@@ -601,7 +601,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+                      "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -610,7 +610,7 @@
                       "band": "realizador",
                       "title": "Canal de contato",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                      "help": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -620,10 +620,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Digite sem espaços",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.",
+                          "tip": "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.",
                           "done": [
                             {
                               "key": "digitou"
@@ -687,8 +687,8 @@
               "objective": "Transcrever endereços fictícios com arroba e ponto.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
-                "Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços."
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal."
               ],
               "rubricVersion": 1
             }
@@ -713,7 +713,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.3.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Confirmação escrita",
         "description": "Distinguir perguntas e confirmações ao concluir uma mensagem.",
@@ -764,10 +764,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
+          "Observe a ordem dos toques nas três rodadas. Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -788,7 +788,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -823,7 +823,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
@@ -895,7 +895,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
@@ -967,7 +967,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
@@ -1034,7 +1034,7 @@
               "objective": "Distinguir perguntas e confirmações ao concluir uma mensagem.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado."
               ],
               "rubricVersion": 1

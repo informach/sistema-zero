@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-visionario-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-visionario-avancado",
     "title": "Digitação · Visionário · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "vs.digitacao.3.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Público por sessão",
         "description": "Reproduzir os rótulos e totais de uma sessão.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
+          "Observe a ordem dos toques nas três rodadas. Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -129,7 +129,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Associe nome e valor",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
@@ -201,7 +201,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Associe nome e valor",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
@@ -273,7 +273,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Associe nome e valor",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
@@ -343,7 +343,7 @@
               "objective": "Reproduzir os rótulos e totais de uma sessão.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo."
               ],
               "rubricVersion": 1
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "vs.digitacao.3.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Balanço de caixa",
         "description": "Distinguir milhares e centavos no padrão brasileiro.",
@@ -420,10 +420,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
+          "Observe a ordem dos toques nas três rodadas. Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -444,7 +444,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -479,7 +479,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Revise os separadores",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
@@ -551,7 +551,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Revise os separadores",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
@@ -623,7 +623,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Revise os separadores",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.",
@@ -693,7 +693,7 @@
               "objective": "Distinguir milhares e centavos no padrão brasileiro.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda."
               ],
               "rubricVersion": 1
@@ -719,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "vs.digitacao.3.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avisos de última hora",
         "description": "Combinar sinais e números em comunicados curtos.",
@@ -770,10 +770,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
+          "Observe a ordem dos toques nas três rodadas. Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -794,7 +794,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -829,7 +829,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
@@ -901,7 +901,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
@@ -973,7 +973,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira o sinal final",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
@@ -1043,7 +1043,7 @@
               "objective": "Combinar sinais e números em comunicados curtos.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido."
               ],
               "rubricVersion": 1

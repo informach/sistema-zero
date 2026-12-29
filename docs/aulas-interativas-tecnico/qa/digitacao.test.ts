@@ -29,6 +29,7 @@ import { arquivos } from '../digitacao/gerar'
 
 for (const f of FAIXAS)
   test(`Digitação · ${f} · cinco etapas e 57 rodadas distintas`, () => {
+    const praticados = new Set<string>()
     const alvos = new Set<string>()
     const ids = new Set<string>()
     const base = AULAS_DA_FAIXA(f)
@@ -44,6 +45,15 @@ for (const f of FAIXAS)
       const alvo = c.typing?.phrase
       if (!alvo) throw Error(c.id)
       expect(c.band).toBe(f)
+      expect(c.steps?.[0]?.app).toBe('Digitação')
+      expect(c.steps?.[0]?.tip).toBe(c.help)
+      expect(c.steps?.[0]?.title.length).toBeGreaterThan(0)
+      if (f === 'faisca') expect(alvo).toMatch(/^(?:[aeiou]+|[123]+)$/)
+      // O desafio combina gestos já trabalhados, incluindo caixa, acentos e símbolos.
+      for (const caractere of alvo) {
+        if (nivel === 4) expect(praticados.has(caractere)).toBe(true)
+        else praticados.add(caractere)
+      }
       expect(c.typing).toEqual({ level: nivel, round: r + 1, phrase: alvo })
       expect(simLogica.configIssue?.(c)).toBeNull()
       expect(simLogica.solutionIssue?.(c, s)).toBeNull()

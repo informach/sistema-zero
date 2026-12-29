@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso. Comece com “Tem sol?”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso. Comece com “Tem sol?”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift com a barra para perguntar e com o número 1 para dar um aviso.",

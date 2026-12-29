@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-faisca-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-faisca-avancado",
     "title": "Digitação · Faísca · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "fa.digitacao.3.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Volte ao começo",
         "description": "Voltar à primeira vogal depois da segunda.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Guarde a primeira letra. Ela volta no fim."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Guarde a primeira letra. Ela volta no fim."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Guarde a primeira letra. Ela volta no fim.",
+          "Observe a ordem dos toques nas três rodadas. Guarde a primeira letra. Ela volta no fim.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Guarde a primeira letra. Ela volta no fim."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -127,7 +127,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Volte à primeira",
                           "app": "Digitação",
                           "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                           "tip": "Guarde a primeira letra. Ela volta no fim.",
@@ -197,7 +197,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Volte à primeira",
                           "app": "Digitação",
                           "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                           "tip": "Guarde a primeira letra. Ela volta no fim.",
@@ -267,7 +267,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Volte à primeira",
                           "app": "Digitação",
                           "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                           "tip": "Guarde a primeira letra. Ela volta no fim.",
@@ -337,7 +337,7 @@
               "objective": "Voltar à primeira vogal depois da segunda.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Guarde a primeira letra. Ela volta no fim."
               ],
               "rubricVersion": 1
@@ -363,7 +363,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "fa.digitacao.3.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Batida dupla",
         "description": "Encontrar o par de números iguais.",
@@ -414,10 +414,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Olhe onde estão os dois iguais. Toque duas vezes ali."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Olhe onde estão os dois iguais. Toque duas vezes ali."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Olhe onde estão os dois iguais. Toque duas vezes ali.",
+          "Observe a ordem dos toques nas três rodadas. Olhe onde estão os dois iguais. Toque duas vezes ali.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -438,7 +438,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Olhe onde estão os dois iguais. Toque duas vezes ali."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -471,7 +471,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache os dois iguais",
                           "app": "Digitação",
                           "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                           "tip": "Olhe onde estão os dois iguais. Toque duas vezes ali.",
@@ -541,7 +541,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache os dois iguais",
                           "app": "Digitação",
                           "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                           "tip": "Olhe onde estão os dois iguais. Toque duas vezes ali.",
@@ -611,7 +611,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache os dois iguais",
                           "app": "Digitação",
                           "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                           "tip": "Olhe onde estão os dois iguais. Toque duas vezes ali.",
@@ -681,7 +681,7 @@
               "objective": "Encontrar o par de números iguais.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Olhe onde estão os dois iguais. Toque duas vezes ali."
               ],
               "rubricVersion": 1
@@ -707,7 +707,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "fa.digitacao.3.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Dois de cada vez",
         "description": "Repetir um par de vogais.",
@@ -758,10 +758,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Faça a dupla uma vez. Agora faça de novo."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Faça a dupla uma vez. Agora faça de novo."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Faça a dupla uma vez. Agora faça de novo.",
+          "Observe a ordem dos toques nas três rodadas. Faça a dupla uma vez. Agora faça de novo.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -782,7 +782,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Faça a dupla uma vez. Agora faça de novo."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -815,7 +815,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Repita a dupla",
                           "app": "Digitação",
                           "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                           "tip": "Faça a dupla uma vez. Agora faça de novo.",
@@ -885,7 +885,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Repita a dupla",
                           "app": "Digitação",
                           "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                           "tip": "Faça a dupla uma vez. Agora faça de novo.",
@@ -955,7 +955,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Repita a dupla",
                           "app": "Digitação",
                           "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                           "tip": "Faça a dupla uma vez. Agora faça de novo.",
@@ -1025,7 +1025,7 @@
               "objective": "Repetir um par de vogais.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Faça a dupla uma vez. Agora faça de novo."
               ],
               "rubricVersion": 1

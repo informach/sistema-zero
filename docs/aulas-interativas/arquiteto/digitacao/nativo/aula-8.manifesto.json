@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles. Comece com “lado > 3”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço. Comece com “lado > 3”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -26,13 +26,13 @@
             {
               "key": "rodada-1",
               "title": "Para começar",
-              "rever": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+              "rever": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles."
+                  "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -41,7 +41,7 @@
                   "band": "arquiteto",
                   "title": "Teste de espaço",
                   "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                  "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -51,10 +51,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Compare os valores",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                      "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                       "done": [
                         {
                           "key": "digitou"
@@ -86,13 +86,13 @@
             {
               "key": "rodada-2",
               "title": "Outra sequência",
-              "rever": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+              "rever": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles."
+                  "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -101,7 +101,7 @@
                   "band": "arquiteto",
                   "title": "Teste de espaço",
                   "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                  "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -111,10 +111,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Compare os valores",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                      "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                       "done": [
                         {
                           "key": "digitou"
@@ -146,13 +146,13 @@
             {
               "key": "rodada-3",
               "title": "Última rodada",
-              "rever": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+              "rever": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles."
+                  "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -161,7 +161,7 @@
                   "band": "arquiteto",
                   "title": "Teste de espaço",
                   "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                  "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -171,10 +171,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Compare os valores",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                      "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                       "done": [
                         {
                           "key": "digitou"

@@ -19,14 +19,20 @@ export function Digitacao({ c, s, act, faixa, janela, programa, bloqueada }: Tel
     <DigitacaoDoPc
       key={JSON.stringify([storage, faixa, c.id, c.typing])}
       faixa={faixa}
-      storage={storage}
+      storage={c.typing?.phrase ? undefined : storage}
       janela={{ programa, ...janela }}
       ativo={!!janela.emUso && !bloqueada}
       missions={treinos[faixa]}
       tarefa={
         c.typing && {
           ...c.typing,
-          ...(c.typing.phrase ? { titulo: c.title } : {}),
+          ...(c.typing.phrase
+            ? {
+                titulo: c.title,
+                dica: c.help,
+                pista: c.steps?.[0]?.app === 'Digitação' ? c.steps[0].title : undefined,
+              }
+            : {}),
           concluir: (frase) => {
             if (s.values.digitou === 'sim' || act('digitar', frase)) janela.onFechar?.()
           },

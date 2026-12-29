@@ -34,7 +34,7 @@ import { Ladrilho } from '../ladrilho'
 import { HortaDoPc, MaoDoPc } from './arte-teclado'
 import { carregar, type Historico, type Resultado, registrar, ritmo } from './historico-digitacao'
 import { Programa } from './programa'
-import { marks, nextKey, TecladoDoPc, virtualKey } from './teclado'
+import { marks, nextKey, nomeTecla, TecladoDoPc, virtualKey } from './teclado'
 import { coresDaMissao, icones, niveis } from './treinos'
 
 const fingers = [
@@ -100,7 +100,12 @@ type Props = {
   janela: Omit<ComponentProps<typeof Programa>, 'children'>
   faixa: AgeBand
   missions: readonly Missao[]
-  tarefa?: NonNullable<SimConfig['typing']> & { titulo?: string; concluir: (frase: string) => void }
+  tarefa?: NonNullable<SimConfig['typing']> & {
+    titulo?: string
+    dica?: string
+    pista?: string
+    concluir: (frase: string) => void
+  }
   storage?: string
   ativo: boolean
   sound: (frequencia: number) => void
@@ -147,7 +152,9 @@ export function DigitacaoDoPc({
   const [s, update] = useState(empty),
     [modal, show] = useState<'' | 'pause' | 'restart' | 'finish' | 'close'>(''),
     [soundOn, volume] = useState(true),
-    [tips, guide] = useState(faixa !== 'visionario')
+    [tips, guide] = useState(
+      faixa !== 'visionario' || Boolean(tarefa?.phrase && tarefa.level === 1),
+    )
   const [shift, up] = useState(false),
     [caps, lock] = useState(false),
     [accent, mark] = useState(''),
@@ -161,7 +168,7 @@ export function DigitacaoDoPc({
     expected = phrase[s.pos] || ' '
   const target = nextKey(expected, accent, shift, caps),
     finger = target[1],
-    goal = target[0] === ' ' ? 'Espaço' : target[0].toUpperCase()
+    goal = nomeTecla(target[0], shift)
   const running = tab === 0 && !modal && ativo
   const passed = (i: number) => [0, 1, 2].filter((j) => history[`${i}-${j}`]).length
   const total = Object.keys(history).length
@@ -361,27 +368,24 @@ export function DigitacaoDoPc({
     </nav>
   )
   const restart = () => (s.pos || s.errors || accent ? show('restart') : begin(mission, round))
-  const prompt = inicio
-    ? s.bad
-      ? tips
-        ? 'Tente a tecla iluminada.'
-        : 'Tente outra vez.'
-      : 'Toque na tecla igual'
-    : s.bad
-      ? s.bad.toLowerCase() === expected.toLowerCase()
-        ? expected === expected.toLowerCase()
-          ? 'Use a letra minúscula.'
-          : 'Use a letra maiúscula.'
-        : 'Tente outra vez.'
-      : target[0] === 'Apagar'
-        ? 'Apague o acento.'
-        : accent
-          ? marks[target[0]]
-            ? 'Troque o acento.'
-            : 'Agora complete o acento.'
-          : pequeno
-            ? 'Digite o que aparece'
-            : 'Digite a frase'
+  function orientacao() {
+    if (inicio) {
+      if (s.bad) return tips ? 'Tente a tecla iluminada.' : 'Tente outra vez.'
+      return tarefa?.pista ?? 'Toque na tecla igual'
+    }
+    if (target[0] === 'Apagar') return 'Apague o acento.'
+    if (accent) return marks[target[0]] ? 'Troque o acento.' : 'Agora complete o acento.'
+    if (!s.bad) return tarefa?.pista ?? (pequeno ? 'Digite o que aparece' : 'Digite a frase')
+    if (s.bad.toLowerCase() === expected.toLowerCase())
+      return expected === expected.toLowerCase()
+        ? 'Use a letra minúscula.'
+        : 'Use a letra maiúscula.'
+    if (expected === ' ') return 'Use a barra de espaço.'
+    if (expected === 'ç') return 'Procure o Ç perto do L.'
+    if (expected.normalize('NFD')[1]) return 'Acento antes da letra.'
+    if (target[0] === 'Shift') return shift ? 'Solte o Shift.' : 'Use o Shift.'
+    return 'Tente outra vez.'
+  }
   const hint =
     target[0] === 'Shift' && shift
       ? 'Solte o Shift'
@@ -440,7 +444,7 @@ export function DigitacaoDoPc({
               <button
                 type="button"
                 className="kz-dt-square"
-                title="Pausar"
+                title={tarefa?.dica ? 'Pausar e rever a dica' : 'Pausar'}
                 aria-label="Pausar"
                 onClick={() => show('pause')}
               >
@@ -458,7 +462,7 @@ export function DigitacaoDoPc({
               />
             )}
             <div className="kz-dt-prompt" aria-live="polite">
-              {prompt}
+              {orientacao()}
             </div>
             <div
               className={`kz-dt-phrase ${phrase.length > 17 ? 'kz-dt-long' : ''}`}
@@ -610,13 +614,19 @@ export function DigitacaoDoPc({
           {result ? (
             <>
               {!tarefa?.phrase && <Stars n={passed(mission)} />}
-              <p>{end ? lesson.name : 'Você conseguiu!'}</p>
+              <p>
+                {end
+                  ? lesson.name
+                  : tarefa?.phrase && !pequeno
+                    ? `Você digitou “${phrase}”.`
+                    : 'Você conseguiu!'}
+              </p>
               {!pequeno && <Stats acc={acc} ppm={ppm} />}
             </>
           ) : (
             <p>
               {modal === 'pause'
-                ? 'A frase fica aqui esperando por você.'
+                ? (tarefa?.dica ?? 'A frase fica aqui esperando por você.')
                 : modal === 'close'
                   ? 'Ao fechar, você perde o que digitou nesta rodada.'
                   : 'Você vai voltar ao começo desta frase.'}

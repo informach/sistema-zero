@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha. Comece com “Base: 8 m”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha. Comece com “Base: 8 m”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Separe a medida",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Separe a medida",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Separe a medida",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.",

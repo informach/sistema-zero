@@ -46,7 +46,7 @@ Digitar três palavras com dois espaços.
 
 Localizar o Ç no teclado.
 
-### Aula 8. O chapéu de onda
+### Aula 8. A onda do til
 
 Formar ã e õ com o til.
 

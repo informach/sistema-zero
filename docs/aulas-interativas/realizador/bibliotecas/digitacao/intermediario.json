@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-realizador-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-realizador-intermediario",
     "title": "Digitação · Realizador · Intermediário",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.2.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Agenda do mês",
         "description": "Manter a ordem de dia, mês e ano.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+          "Observe a ordem dos toques nas três rodadas. Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,8 +94,8 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
-              "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
             "steps": [
@@ -110,7 +110,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                      "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -119,7 +119,7 @@
                       "band": "realizador",
                       "title": "Agenda do mês",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                      "help": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -129,10 +129,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe com barras",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                          "tip": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                           "done": [
                             {
                               "key": "digitou"
@@ -182,7 +182,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                      "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -191,7 +191,7 @@
                       "band": "realizador",
                       "title": "Agenda do mês",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                      "help": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -201,10 +201,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe com barras",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                          "tip": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                           "done": [
                             {
                               "key": "digitou"
@@ -254,7 +254,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                      "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -263,7 +263,7 @@
                       "band": "realizador",
                       "title": "Agenda do mês",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                      "help": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -273,10 +273,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe com barras",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.",
+                          "tip": "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.",
                           "done": [
                             {
                               "key": "digitou"
@@ -340,8 +340,8 @@
               "objective": "Manter a ordem de dia, mês e ano.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
-                "Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos."
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras."
               ],
               "rubricVersion": 1
             }
@@ -366,7 +366,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.2.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Hora marcada",
         "description": "Escrever um horário com crase e dois pontos.",
@@ -417,10 +417,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
+          "Observe a ordem dos toques nas três rodadas. Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -441,7 +441,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -476,7 +476,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira os minutos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
@@ -548,7 +548,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira os minutos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
@@ -620,7 +620,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira os minutos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.",
@@ -687,7 +687,7 @@
               "objective": "Escrever um horário com crase e dois pontos.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave."
               ],
               "rubricVersion": 1
@@ -713,7 +713,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "rl.digitacao.2.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Recibo",
         "description": "Registrar preço e centavos na moeda brasileira.",
@@ -764,10 +764,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
+          "Observe a ordem dos toques nas três rodadas. Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -788,7 +788,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -823,7 +823,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Revise os centavos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
@@ -895,7 +895,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Revise os centavos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
@@ -967,7 +967,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Revise os centavos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.",
@@ -1034,7 +1034,7 @@
               "objective": "Registrar preço e centavos na moeda brasileira.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos."
               ],
               "rubricVersion": 1

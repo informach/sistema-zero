@@ -49,7 +49,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Volte à primeira",
                       "app": "Digitação",
                       "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                       "tip": "Guarde a primeira letra. Ela volta no fim.",
@@ -107,7 +107,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Volte à primeira",
                       "app": "Digitação",
                       "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                       "tip": "Guarde a primeira letra. Ela volta no fim.",
@@ -165,7 +165,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Volte à primeira",
                       "app": "Digitação",
                       "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                       "tip": "Guarde a primeira letra. Ela volta no fim.",

@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira. Comece com “pilha”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira. Comece com “pilha”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Alterne as mãos",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Alterne as mãos",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Alterne as mãos",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.",

@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual. Comece com “3 + 5 = 8”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual. Comece com “3 + 5 = 8”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira a operação",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira a operação",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira a operação",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.",

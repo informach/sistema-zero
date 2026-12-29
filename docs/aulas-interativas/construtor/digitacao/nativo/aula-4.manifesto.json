@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra. Comece com “Bia”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra. Comece com “Bia”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Comece com maiúscula",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Comece com maiúscula",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Comece com maiúscula",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.",

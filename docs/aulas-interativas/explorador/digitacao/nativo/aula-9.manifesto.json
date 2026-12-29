@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé. Comece com “pé”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé. Comece com “pé”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Acento antes da vogal",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Acento antes da vogal",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Acento antes da vogal",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.",

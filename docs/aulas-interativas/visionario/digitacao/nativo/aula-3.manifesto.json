@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora. Comece com “08/05”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora. Comece com “08/05”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Leia em pares",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Leia em pares",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Leia em pares",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.",

@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-construtor-desafio-final",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-construtor-desafio-final",
     "title": "Digitação · Construtor · Desafio final",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ct.digitacao.4.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "O anúncio da feira",
         "description": "Montar um anúncio com convite, horário e quantidade.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Confira a inicial, os acentos e o sinal que fecha cada parte."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Confira a inicial, os acentos e o sinal que fecha cada parte."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Confira a inicial, os acentos e o sinal que fecha cada parte.",
+          "Observe a ordem dos toques nas três rodadas. Confira a inicial, os acentos e o sinal que fecha cada parte.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Confira a inicial, os acentos e o sinal que fecha cada parte."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -127,7 +127,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Faça o convite",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Confira a inicial, os acentos e o sinal que fecha cada parte.",
@@ -197,7 +197,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Indique o horário",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Confira a inicial, os acentos e o sinal que fecha cada parte.",
@@ -267,7 +267,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Informe a quantidade",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Confira a inicial, os acentos e o sinal que fecha cada parte.",
@@ -295,7 +295,7 @@
                         }
                       ],
                       "example": [["digitar", "Temos 20 maçãs!"]],
-                      "explanation": "Você digitou “Temos 20 maçãs!” na ordem certa."
+                      "explanation": "Seu anúncio informa a hora da feira e quantas maçãs há para vender!"
                     }
                   }
                 },
@@ -337,7 +337,7 @@
               "objective": "Montar um anúncio com convite, horário e quantidade.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Confira a inicial, os acentos e o sinal que fecha cada parte."
               ],
               "rubricVersion": 1

@@ -27,13 +27,23 @@ function rodadas(f: Faixa, p: Pratica, nivel: number, id: string, textos: Pratic
         dica: p.dica,
         apps: 'Digitação',
         digitacao: { level: nivel + 1, round: i + 1, phrase },
-        passos: [['Copie o modelo', 'Digitação', instrucao(f), p.dica, 'digitou']],
+        passos: [
+          [
+            typeof p.pista === 'string' ? p.pista : p.pista[i]!,
+            'Digitação',
+            instrucao(f),
+            p.dica,
+            'digitou',
+          ],
+        ],
         faz: [`digitar ${phrase}`],
         confere: [['digitou', 'sim', 'Complete a sequência e volte à atividade.']],
         fim:
-          f === 'faisca'
-            ? 'Você tocou nas teclas na ordem certa!'
-            : `Você digitou “${phrase}” na ordem certa.`,
+          i === 2 && p.conclusao
+            ? p.conclusao
+            : f === 'faisca'
+              ? 'Você tocou nas teclas na ordem certa!'
+              : `Você digitou “${phrase}” na ordem certa.`,
       },
       f,
       `dg-${daFaixa(f).chave}-${id}-${i + 1}`,
@@ -46,7 +56,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, nivel: number, n: number) {
   const ajuda =
     n === 1
       ? 'Você pode usar o teclado físico ou o da tela.'
-      : 'Use Dicas para ver a próxima tecla. Se errar, tente de novo.'
+      : 'Ative Dicas para ver a próxima tecla. Pause para rever a orientação.'
   const titulo = 'Faça você'
   const pratica = rodadas(f, p, nivel, `a-${n}`, p.treino)
   const momentos = pratica.map((interaction, i) => ({
@@ -115,13 +125,16 @@ function atividade(f: Faixa, p: Pratica, j: number, i: number) {
   const desafio = j === 3
   const difficulty = niveis[j]![2]
   const series = rodadas(f, p, j, `b-${j + 1}-${i + 1}`, p.textos)
-  const supports = ['Teclado na tela com indicação da próxima tecla.', p.dica]
+  const supports = [
+    'Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.',
+    p.dica,
+  ]
   const levels = faixa.anos[0]
   const medio = ['realizador', 'visionario'].includes(f)
   return {
     sourceNamespace,
     key,
-    contentVersion: 1,
+    contentVersion: 2,
     content: {
       title: p.titulo,
       description: p.objetivo,
@@ -155,9 +168,11 @@ function atividade(f: Faixa, p: Pratica, j: number, i: number) {
       playtestProcedure: [],
       homeGuide: null,
       professionalGuide: null,
-      homeGuidance: [`Peça que a pessoa mostre como digitou a primeira sequência. ${p.dica}`],
+      homeGuidance: [
+        `Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. ${p.dica}`,
+      ],
       professionalGuidance: [
-        `Observe a ordem dos toques nas três tentativas. ${p.dica}`,
+        `Observe a ordem dos toques nas três rodadas. ${p.dica}`,
         'Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo.',
       ],
       variants: [
@@ -239,7 +254,7 @@ export function arquivos(f: Faixa) {
   const bibliotecas = niveis.map(([id]) => `${slug}-${id}`)
   const saida = new Map<string, unknown>()
   const lessonFiles: string[] = []
-  const metas = curso.modulos.map((m) => m[3].objetivo)
+  const metas = curso.metas
   const convites = bibliotecas.map((b) => libraryLearnerName(b)!.invitation)
   const objetivo = convites.join(' ')
   const md = [
@@ -274,7 +289,7 @@ export function arquivos(f: Faixa) {
       kind: 'library',
       sourceNamespace,
       key,
-      contentVersion: 1,
+      contentVersion: 2,
       library: {
         slug: key,
         title: `${titulo} · ${nivel}`,

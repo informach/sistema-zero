@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta. Comece com “Pátio”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta. Comece com “Pátio”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira as iniciais",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira as iniciais",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira as iniciais",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",

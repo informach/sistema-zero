@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo. Comece com “Sala A: 80”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo. Comece com “Sala A: 80”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Associe nome e valor",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Associe nome e valor",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Associe nome e valor",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.",

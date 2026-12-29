@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido. Comece com “Atenção!”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido. Comece com “Atenção!”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.",

@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado. Comece com “Pode confirmar?”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado. Comece com “Pode confirmar?”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o sinal final",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.",

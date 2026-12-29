@@ -6,9 +6,9 @@
   "nome": "Digitação",
   "objetivo": "Alterne as mãos para registrar o material do laboratório. Registre horários, unidades e leituras dos aparelhos. Digite as condições que controlam a rega e a luz. Registre a leitura, a condição de alerta e o comando de rega.",
   "metas": [
-    "Separar nomes de componentes com espaços.",
-    "Copiar medidas respeitando vírgula, unidade e caixa.",
-    "Fechar os parênteses de uma chamada.",
+    "Digitar nomes de componentes alternando as mãos e usando o espaço.",
+    "Registrar códigos, horários e medidas com suas unidades.",
+    "Transcrever leituras, condições e comandos de um sensor.",
     "Registrar uma medida, a condição de solo seco e a ação correspondente."
   ],
   "cursos": [

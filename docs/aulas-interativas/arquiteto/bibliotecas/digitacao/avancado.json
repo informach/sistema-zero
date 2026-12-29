@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-arquiteto-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-arquiteto-avancado",
     "title": "Digitação · Arquiteto · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.3.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Variáveis",
         "description": "Distinguir um identificador de seu valor.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
+          "Observe a ordem dos toques nas três rodadas. Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -129,7 +129,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Isole o sinal de igual",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
@@ -201,7 +201,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Isole o sinal de igual",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
@@ -273,7 +273,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Isole o sinal de igual",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
@@ -343,7 +343,7 @@
               "objective": "Distinguir um identificador de seu valor.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual."
               ],
               "rubricVersion": 1
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.3.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Teste de espaço",
         "description": "Preservar operadores compostos em uma condição.",
@@ -420,10 +420,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+          "Observe a ordem dos toques nas três rodadas. Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -444,8 +444,8 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
-              "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles."
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
             "steps": [
@@ -460,7 +460,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles."
+                      "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -469,7 +469,7 @@
                       "band": "arquiteto",
                       "title": "Teste de espaço",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                      "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -479,10 +479,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Compare os valores",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                          "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                           "done": [
                             {
                               "key": "digitou"
@@ -532,7 +532,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles."
+                      "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -541,7 +541,7 @@
                       "band": "arquiteto",
                       "title": "Teste de espaço",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                      "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -551,10 +551,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Compare os valores",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                          "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                           "done": [
                             {
                               "key": "digitou"
@@ -604,7 +604,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles."
+                      "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -613,7 +613,7 @@
                       "band": "arquiteto",
                       "title": "Teste de espaço",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                      "help": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -623,10 +623,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Compare os valores",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.",
+                          "tip": "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.",
                           "done": [
                             {
                               "key": "digitou"
@@ -693,8 +693,8 @@
               "objective": "Preservar operadores compostos em uma condição.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
-                "Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles."
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço."
               ],
               "rubricVersion": 1
             }
@@ -719,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.3.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Texto na tela",
         "description": "Fechar aspas e parênteses na ordem correta.",
@@ -770,10 +770,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+          "Observe a ordem dos toques nas três rodadas. Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -794,8 +794,8 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
-              "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
             "steps": [
@@ -810,7 +810,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                      "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -819,7 +819,7 @@
                       "band": "arquiteto",
                       "title": "Texto na tela",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                      "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -829,10 +829,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Feche os parênteses",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                          "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                           "done": [
                             {
                               "key": "digitou"
@@ -882,7 +882,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                      "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -891,7 +891,7 @@
                       "band": "arquiteto",
                       "title": "Texto na tela",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                      "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -901,10 +901,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Feche os parênteses",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                          "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                           "done": [
                             {
                               "key": "digitou"
@@ -954,7 +954,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                      "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -963,7 +963,7 @@
                       "band": "arquiteto",
                       "title": "Texto na tela",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                      "help": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -973,10 +973,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Feche os parênteses",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.",
+                          "tip": "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.",
                           "done": [
                             {
                               "key": "digitou"
@@ -1043,8 +1043,8 @@
               "objective": "Fechar aspas e parênteses na ordem correta.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
-                "Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses."
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses."
               ],
               "rubricVersion": 1
             }

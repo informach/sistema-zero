@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia o título inteiro. Para um acento na inicial, toque no acento antes de usar Shift com a vogal. Comece com “Ação”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Leia o título inteiro. Para um acento na inicial, toque no acento antes de usar Shift com a vogal. Comece com “Ação”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Revise as iniciais",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o título inteiro. Para um acento na inicial, toque no acento antes de usar Shift com a vogal.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Revise as iniciais",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o título inteiro. Para um acento na inicial, toque no acento antes de usar Shift com a vogal.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Revise as iniciais",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o título inteiro. Para um acento na inicial, toque no acento antes de usar Shift com a vogal.",

@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total. Comece com “4 * 25”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total. Comece com “4 * 25”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira os valores",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira os valores",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira os valores",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.",

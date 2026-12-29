@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses. Comece com “ler()”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses. Comece com “ler()”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Feche os parênteses",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Feche os parênteses",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Feche os parênteses",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",

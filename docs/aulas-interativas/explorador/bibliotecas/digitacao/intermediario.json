@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-explorador-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-explorador-intermediario",
     "title": "Digitação · Explorador · Intermediário",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.2.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "A barra comprida",
         "description": "Separar duas palavras com um espaço.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Quando aparecer o sinal de espaço, toque na barra comprida com o polegar."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Quando aparecer o sinal de espaço, toque na barra comprida com o polegar."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
+          "Observe a ordem dos toques nas três rodadas. Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -129,7 +129,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Use o polegar",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
@@ -201,7 +201,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Use o polegar",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
@@ -273,7 +273,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Use o polegar",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
@@ -343,7 +343,7 @@
               "objective": "Separar duas palavras com um espaço.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar."
               ],
               "rubricVersion": 1
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.2.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Dois nomes juntos",
         "description": "Manter a ordem das letras em palavras maiores.",
@@ -420,10 +420,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
+          "Observe a ordem dos toques nas três rodadas. Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -444,7 +444,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -479,7 +479,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Solte após o espaço",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
@@ -551,7 +551,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Solte após o espaço",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
@@ -623,7 +623,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Solte após o espaço",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.",
@@ -693,7 +693,7 @@
               "objective": "Manter a ordem das letras em palavras maiores.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima."
               ],
               "rubricVersion": 1
@@ -719,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.2.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Um passo a mais",
         "description": "Digitar três palavras com dois espaços.",
@@ -770,10 +770,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras.",
+          "Observe a ordem dos toques nas três rodadas. Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -794,7 +794,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -829,7 +829,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Conte dois espaços",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras.",
@@ -901,7 +901,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Conte dois espaços",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras.",
@@ -973,7 +973,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Conte dois espaços",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras.",
@@ -1043,7 +1043,7 @@
               "objective": "Digitar três palavras com dois espaços.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras."
               ],
               "rubricVersion": 1

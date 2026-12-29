@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras. Comece com “eu vi luz”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras. Comece com “eu vi luz”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Conte dois espaços",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Conte dois espaços",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Conte dois espaços",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras.",

@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais. Comece com “OS 04”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais. Comece com “OS 04”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira os zeros",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira os zeros",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira os zeros",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.",

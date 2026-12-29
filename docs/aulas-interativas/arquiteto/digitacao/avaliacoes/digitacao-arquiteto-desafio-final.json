@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-arquiteto-desafio-final",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-arquiteto-desafio-final",
     "title": "Digitação · Arquiteto · Desafio final",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.4.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "A entrega do pátio",
         "description": "Transcrever os dados de um pátio quadrado até a exibição da área.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas.",
+          "Observe a ordem dos toques nas três rodadas. Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -129,7 +129,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Registre o lado",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas.",
@@ -201,7 +201,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Calcule a área",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas.",
@@ -273,7 +273,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Exiba o resultado",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas.",
@@ -301,7 +301,7 @@
                         }
                       ],
                       "example": [["digitar", "print(\"Área: 36\")"]],
-                      "explanation": "Você digitou “print(\"Área: 36\")” na ordem certa."
+                      "explanation": "O pátio tem 6 metros de lado. Você registrou a área de 36 metros quadrados!"
                     }
                   }
                 },
@@ -343,7 +343,7 @@
               "objective": "Transcrever os dados de um pátio quadrado até a exibição da área.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas."
               ],
               "rubricVersion": 1

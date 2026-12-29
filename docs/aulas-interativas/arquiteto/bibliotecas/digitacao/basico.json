@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-arquiteto-basico",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-arquiteto-basico",
     "title": "Digitação · Arquiteto · Básico",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.1.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Referência tátil",
         "description": "Digitar nomes sem perder a posição das mãos.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
+          "Observe a ordem dos toques nas três rodadas. Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -129,7 +129,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Alinhe os punhos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
@@ -201,7 +201,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Alinhe os punhos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
@@ -273,7 +273,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Alinhe os punhos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.",
@@ -343,7 +343,7 @@
               "objective": "Digitar nomes sem perder a posição das mãos.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras."
               ],
               "rubricVersion": 1
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.1.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Legenda da planta",
         "description": "Usar Shift e acentos nos nomes de ambientes.",
@@ -420,10 +420,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
+          "Observe a ordem dos toques nas três rodadas. Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -444,7 +444,7 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -479,7 +479,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira as iniciais",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
@@ -551,7 +551,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira as iniciais",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
@@ -623,7 +623,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira as iniciais",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.",
@@ -693,7 +693,7 @@
               "objective": "Usar Shift e acentos nos nomes de ambientes.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta."
               ],
               "rubricVersion": 1
@@ -719,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "aq.digitacao.1.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Escala e medida",
         "description": "Alternar letras e números sem perder a unidade.",
@@ -770,10 +770,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+          "Observe a ordem dos toques nas três rodadas. Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -794,8 +794,8 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
-              "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
             "steps": [
@@ -810,7 +810,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
+                      "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -819,7 +819,7 @@
                       "band": "arquiteto",
                       "title": "Escala e medida",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                      "help": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -829,10 +829,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Espaço antes de m",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                          "tip": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                           "done": [
                             {
                               "key": "digitou"
@@ -882,7 +882,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
+                      "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -891,7 +891,7 @@
                       "band": "arquiteto",
                       "title": "Escala e medida",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                      "help": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -901,10 +901,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Espaço antes de m",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                          "tip": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                           "done": [
                             {
                               "key": "digitou"
@@ -954,7 +954,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
+                      "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -963,7 +963,7 @@
                       "band": "arquiteto",
                       "title": "Escala e medida",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                      "help": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -973,10 +973,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Espaço antes de m",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                          "tip": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                           "done": [
                             {
                               "key": "digitou"
@@ -1043,8 +1043,8 @@
               "objective": "Alternar letras e números sem perder a unidade.",
               "prerequisites": ["Pode começar com as indicações do teclado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
-                "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
               ],
               "rubricVersion": 1
             }

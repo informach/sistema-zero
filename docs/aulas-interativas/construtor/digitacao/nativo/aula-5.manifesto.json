@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra. Comece com “A flor abriu.”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra. Comece com “A flor abriu.”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Feche com ponto",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Feche com ponto",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Feche com ponto",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Comece com Shift e uma letra. Toque no ponto logo após a última palavra.",

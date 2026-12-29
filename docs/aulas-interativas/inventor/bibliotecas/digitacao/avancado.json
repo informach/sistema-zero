@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-inventor-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-inventor-avancado",
     "title": "Digitação · Inventor · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "iv.digitacao.3.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Leituras no painel",
         "description": "Usar dois pontos e porcentagem em um relatório.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
+          "Observe a ordem dos toques nas três rodadas. Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -129,7 +129,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Use Shift e 5 para %",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
@@ -201,7 +201,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Use Shift e 5 para %",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
@@ -273,7 +273,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Use Shift e 5 para %",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.",
@@ -343,7 +343,7 @@
               "objective": "Usar dois pontos e porcentagem em um relatório.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5."
               ],
               "rubricVersion": 1
@@ -369,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "iv.digitacao.3.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Limite do sensor",
         "description": "Digitar comparações sem inverter os sinais.",
@@ -420,10 +420,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
+          "Observe a ordem dos toques nas três rodadas. O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -444,7 +444,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -479,7 +479,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira a comparação",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
@@ -551,7 +551,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira a comparação",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
@@ -623,7 +623,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Confira a comparação",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.",
@@ -693,7 +693,7 @@
               "objective": "Digitar comparações sem inverter os sinais.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >."
               ],
               "rubricVersion": 1
@@ -719,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "iv.digitacao.3.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Ação programada",
         "description": "Fechar os parênteses de uma chamada.",
@@ -770,10 +770,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
+          "Observe a ordem dos toques nas três rodadas. Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -794,7 +794,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -829,7 +829,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Feche os parênteses",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
@@ -901,7 +901,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Feche os parênteses",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
@@ -973,7 +973,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Feche os parênteses",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.",
@@ -1043,7 +1043,7 @@
               "objective": "Fechar os parênteses de uma chamada.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses."
               ],
               "rubricVersion": 1

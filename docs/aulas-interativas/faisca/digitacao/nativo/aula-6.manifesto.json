@@ -49,7 +49,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Conte três toques",
                       "app": "Digitação",
                       "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                       "tip": "Acompanhe com o dedo. Pare depois do terceiro toque.",
@@ -107,7 +107,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Conte três toques",
                       "app": "Digitação",
                       "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                       "tip": "Acompanhe com o dedo. Pare depois do terceiro toque.",
@@ -165,7 +165,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Conte três toques",
                       "app": "Digitação",
                       "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                       "tip": "Acompanhe com o dedo. Pare depois do terceiro toque.",

@@ -4,6 +4,8 @@ type Trio<T> = [T, T, T]
 type Rodadas = Trio<string>
 export type Pratica = {
   titulo: string
+  pista: string | Rodadas
+  conclusao?: string
   objetivo: string
   dica: string
   textos: Rodadas
@@ -11,27 +13,35 @@ export type Pratica = {
 export type Aula = Pratica & { treino: Rodadas }
 type Curso = {
   nome: string
+  metas: Rodadas
   bncc: string
   modulos: Trio<[string, Aula, Aula, Aula]>
-  final: Omit<Pratica, 'titulo'>
+  final: Omit<Pratica, 'titulo' | 'pista'> & { pista: Rodadas; conclusao: string }
 }
 const aula = (
   titulo: string,
+  pista: string,
   objetivo: string,
   dica: string,
   treino: Rodadas,
   textos: Rodadas,
-): Aula => ({ titulo, objetivo, dica, treino, textos })
+): Aula => ({ titulo, pista, objetivo, dica, treino, textos })
 
 // Primeiro trio no curso. Segundo trio na biblioteca, para transferir o gesto a outro texto.
 export const cursos: Record<Faixa, Curso> = {
   faisca: {
     nome: 'Faísca',
     bncc: 'EI03CG05',
+    metas: [
+      'Localizar vogais, repetir uma tecla e alternar entre duas letras.',
+      'Reconhecer os números de 1 a 3 e seguir a ordem dos toques.',
+      'Identificar repetições e reproduzir padrões de até quatro toques.',
+    ],
     modulos: [
       [
         'As vogais do Zappy',
         aula(
+          'Ache a vogal',
           'Ache a vogal',
           'Reconhecer a vogal mostrada.',
           'Olhe a forma da letra. Toque na igual.',
@@ -40,6 +50,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'O eco da letra',
+          'Solte e toque de novo',
           'Repetir uma tecla e soltar entre os toques.',
           'Toque, solte e toque de novo.',
           ['ee', 'ii', 'oo'],
@@ -47,6 +58,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Troca de tecla',
+          'Mude de vogal',
           'Passar de uma vogal para outra.',
           'Toque na primeira letra. Agora procure a outra.',
           ['ai', 'oi', 'eu'],
@@ -57,6 +69,7 @@ export const cursos: Record<Faixa, Curso> = {
         'O tambor dos números',
         aula(
           'Um toque por vez',
+          'Ache o número',
           'Encontrar os números de 1 a 3.',
           'Ache o número igual. Dê um toque só por vez.',
           ['1', '2', '3'],
@@ -64,6 +77,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Dois sons',
+          'Mude de número',
           'Tocar dois números diferentes em ordem.',
           'Veja qual vem primeiro. Depois, mude de tecla.',
           ['12', '23', '31'],
@@ -71,6 +85,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Três batidas',
+          'Conte três toques',
           'Seguir uma sequência de três números.',
           'Acompanhe com o dedo. Pare depois do terceiro toque.',
           ['123', '321', '213'],
@@ -81,6 +96,7 @@ export const cursos: Record<Faixa, Curso> = {
         'De ida e de volta',
         aula(
           'Volte ao começo',
+          'Volte à primeira',
           'Voltar à primeira vogal depois da segunda.',
           'Guarde a primeira letra. Ela volta no fim.',
           ['aea', 'ioi', 'uau'],
@@ -88,6 +104,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Batida dupla',
+          'Ache os dois iguais',
           'Encontrar o par de números iguais.',
           'Olhe onde estão os dois iguais. Toque duas vezes ali.',
           ['112', '233', '331'],
@@ -95,6 +112,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Dois de cada vez',
+          'Repita a dupla',
           'Repetir um par de vogais.',
           'Faça a dupla uma vez. Agora faça de novo.',
           ['aiai', 'oeoe', 'uiui'],
@@ -103,33 +121,43 @@ export const cursos: Record<Faixa, Curso> = {
       ],
     ],
     final: {
+      pista: ['Volte ao O', 'Dois no meio', 'Repita A e E'],
+      conclusao: 'Você encontrou as vogais e os números da senha do Zappy!',
       objetivo: 'Reproduzir a senha de vogais e números em três partes.',
-      dica: 'Siga a luz. Veja se a tecla muda ou se repete.',
+      dica: 'Olhe um sinal por vez. Veja se a tecla muda ou se repete.',
       textos: ['oio', '1221', 'aeae'],
     },
   },
   explorador: {
     nome: 'Explorador',
     bncc: 'EF15LP08',
+    metas: [
+      'Localizar letras nas três fileiras do teclado a partir de F e J.',
+      'Separar duas ou três palavras com um espaço entre elas.',
+      'Escrever palavras com cedilha, til e acento agudo.',
+    ],
     modulos: [
       [
         'Pelas letras do parque',
         aula(
           'Perto de F e J',
+          'Volte a F e J',
           'Localizar as letras da fileira do meio.',
-          'Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.',
+          'Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.',
           ['asa', 'sala', 'fada'],
-          ['fala', 'salsa', 'as'],
+          ['fala', 'salsa', 'ala'],
         ),
         aula(
           'Olhe para cima',
+          'Suba uma fileira',
           'Alcançar a fileira de cima e voltar.',
-          'Suba o dedo para tocar em O ou U. Depois volte à fileira do meio.',
+          'Suba até a fileira de O, U e P. Depois volte à fileira do meio.',
           ['sol', 'lua', 'pato'],
-          ['rua', 'gato', 'pipa'],
+          ['rua', 'jogo', 'pipa'],
         ),
         aula(
           'Perto do espaço',
+          'Desça uma fileira',
           'Usar as letras da fileira de baixo.',
           'Procure B, V e M perto da barra comprida. Dê um toque leve em cada letra.',
           ['bola', 'vela', 'mala'],
@@ -140,6 +168,7 @@ export const cursos: Record<Faixa, Curso> = {
         'Um passeio em palavras',
         aula(
           'A barra comprida',
+          'Use o polegar',
           'Separar duas palavras com um espaço.',
           'Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.',
           ['o pato', 'a pipa', 'um gato'],
@@ -147,6 +176,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Dois nomes juntos',
+          'Solte após o espaço',
           'Manter a ordem das letras em palavras maiores.',
           'Olhe uma palavra de cada vez. Solte a barra antes de começar a próxima.',
           ['sol forte', 'lua cheia', 'pipa azul'],
@@ -154,6 +184,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Um passo a mais',
+          'Conte dois espaços',
           'Digitar três palavras com dois espaços.',
           'Conte as pausas. Há um espaço depois de cada uma das duas primeiras palavras.',
           ['eu vi luz', 'eu vi sol', 'eu vi flores'],
@@ -164,20 +195,23 @@ export const cursos: Record<Faixa, Curso> = {
         'Os sinais da praça',
         aula(
           'O C de laço',
+          'Ache o Ç perto do L',
           'Localizar o Ç no teclado.',
           'Procure a tecla Ç perto do L. Um toque já coloca o rabinho no C.',
           ['laço', 'poço', 'praça'],
           ['moça', 'a taça', 'o palhaço'],
         ),
         aula(
-          'O chapéu de onda',
+          'A onda do til',
+          'Til antes da vogal',
           'Formar ã e õ com o til.',
           'Toque no til e depois na vogal. O sinal aparece junto com a letra.',
-          ['mão', 'pão', 'balão'],
+          ['mão', 'pão', 'põe'],
           ['cão', 'irmã', 'balões'],
         ),
         aula(
           'Acento agudo',
+          'Acento antes da vogal',
           'Combinar o acento agudo com a vogal.',
           'Toque no acento que sobe para a direita e depois na vogal. Experimente na palavra pé.',
           ['pé', 'céu', 'café'],
@@ -186,6 +220,8 @@ export const cursos: Record<Faixa, Curso> = {
       ],
     ],
     final: {
+      pista: ['Acentue o A', 'Separe as palavras', 'Ache o Ç da praça'],
+      conclusao: 'Seu convite tem acento, espaços e o Ç de praça!',
       objetivo: 'Escrever um convite com acento, espaços e cedilha.',
       dica: 'Leia uma parte de cada vez. Procure o Ç ao lado do L.',
       textos: ['olá', 'vamos jogar', 'na praça do sol'],
@@ -194,11 +230,17 @@ export const cursos: Record<Faixa, Curso> = {
   construtor: {
     nome: 'Construtor',
     bncc: 'EF15LP08',
+    metas: [
+      'Posicionar as mãos e digitar grupos de palavras com espaços.',
+      'Usar Shift para iniciar nomes e pontuar frases, perguntas e avisos.',
+      'Combinar acentos, quantidades e horários em frases de uma feira.',
+    ],
     modulos: [
       [
         'O teclado da horta',
         aula(
           'Mãos na base',
+          'Volte à base',
           'Alternar as mãos a partir das teclas F e J.',
           'Apoie os indicadores nas marquinhas de F e J. Mova um dedo por vez e volte à base.',
           ['flor', 'alho', 'folha'],
@@ -206,6 +248,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Folha por folha',
+          'Relaxe os punhos',
           'Alcançar as três fileiras de letras.',
           'Suba para buscar o T e desça para o M. Mantenha os punhos relaxados.',
           ['tomate', 'menta', 'broto'],
@@ -213,6 +256,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Canteiros separados',
+          'Espaço entre palavras',
           'Usar o polegar para criar um espaço entre palavras.',
           'Leia a próxima palavra enquanto o polegar dá um toque na barra de espaço.',
           ['a terra', 'um vaso azul', 'o dia de sol'],
@@ -223,6 +267,7 @@ export const cursos: Record<Faixa, Curso> = {
         'A turma do jardim',
         aula(
           'Nomes na placa',
+          'Comece com maiúscula',
           'Usar Shift só na inicial de um nome.',
           'Use o Shift do lado oposto à letra. Solte depois da inicial. Na tela, toque em Shift antes da letra.',
           ['Bia', 'Davi', 'Zappy'],
@@ -230,6 +275,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Fim da frase',
+          'Feche com ponto',
           'Combinar inicial maiúscula e ponto final.',
           'Comece com Shift e uma letra. Toque no ponto logo após a última palavra.',
           ['A flor abriu.', 'O sol saiu.', 'Ana regou a muda.'],
@@ -237,6 +283,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Pergunta ou aviso',
+          'Confira o sinal final',
           'Distinguir a interrogação da exclamação ao digitar.',
           'Use Shift com a barra para perguntar e com o número 1 para dar um aviso.',
           ['Tem sol?', 'Vamos regar?', 'Que calor!'],
@@ -247,13 +294,15 @@ export const cursos: Record<Faixa, Curso> = {
         'A feira da colheita',
         aula(
           'Frutas com sinais',
+          'Observe os acentos',
           'Usar acento, til e cedilha nos nomes das frutas.',
-          'Para escrever maçã, use a tecla Ç, depois o til e por último A.',
+          'Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.',
           ['limão', 'maçã', 'pêssego'],
           ['mamão', 'açaí', 'maracujá'],
         ),
         aula(
           'Quantos cestos?',
+          'Separe a quantidade',
           'Combinar números e palavras em uma etiqueta.',
           'Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta.',
           ['3 peras', '6 maçãs', '12 limões'],
@@ -261,14 +310,17 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Hora da venda',
+          'Hora e h juntos',
           'Registrar horário e quantidade com pontuação.',
-          'Depois do número da hora digite h sem espaço. Confira o acento em às.',
+          'Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.',
           ['Hoje às 9h.', 'Às 10h, 4 caixas.', 'Às 11h, 6 maçãs!'],
           ['Venda às 8h.', 'Às 12h, 5 cestos.', 'Às 14h, 9 limões!'],
         ),
       ],
     ],
     final: {
+      pista: ['Faça o convite', 'Indique o horário', 'Informe a quantidade'],
+      conclusao: 'Seu anúncio informa a hora da feira e quantas maçãs há para vender!',
       objetivo: 'Montar um anúncio com convite, horário e quantidade.',
       dica: 'Confira a inicial, os acentos e o sinal que fecha cada parte.',
       textos: ['Venha à feira!', 'Amanhã às 9h.', 'Temos 20 maçãs!'],
@@ -277,11 +329,17 @@ export const cursos: Record<Faixa, Curso> = {
   inventor: {
     nome: 'Inventor',
     bncc: 'EF69LP56',
+    metas: [
+      'Digitar nomes de componentes alternando as mãos e usando o espaço.',
+      'Registrar códigos, horários e medidas com suas unidades.',
+      'Transcrever leituras, condições e comandos de um sensor.',
+    ],
     modulos: [
       [
         'Laboratório em ordem',
         aula(
           'Ponto de partida',
+          'Volte a F e J',
           'Retomar a fileira central entre movimentos.',
           'Encontre os relevos de F e J com os indicadores. Volte a eles sem apertar as teclas.',
           ['fio', 'luz', 'rede'],
@@ -289,6 +347,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'De mão em mão',
+          'Alterne as mãos',
           'Alternar os lados do teclado mantendo o ritmo.',
           'Antecipe a próxima letra com a outra mão. Deixe os ombros soltos ao mudar de fileira.',
           ['pilha', 'motor', 'sensor'],
@@ -296,6 +355,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Kit de montagem',
+          'Separe as palavras',
           'Separar nomes de componentes com espaços.',
           'Divida o nome em palavras. Toque o espaço com o polegar e retome a posição inicial.',
           ['fio de cobre', 'sensor de luz', 'placa de teste'],
@@ -306,6 +366,7 @@ export const cursos: Record<Faixa, Curso> = {
         'O caderno de campo',
         aula(
           'Nome da amostra',
+          'Confira o código',
           'Distinguir maiúsculas e dígitos nos códigos.',
           'Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.',
           ['Lote A1', 'Teste B02', 'Sensor L10'],
@@ -313,6 +374,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Hora da leitura',
+          'Confira os minutos',
           'Registrar horas e minutos com dois dígitos.',
           'Use Shift com ponto e vírgula para os dois pontos. Preserve o zero à esquerda.',
           ['08:05', 'Luz às 09:20', 'Rega às 12:00'],
@@ -320,6 +382,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Dados com unidade',
+          'Separe a unidade',
           'Copiar medidas respeitando vírgula, unidade e caixa.',
           'Leia valor e unidade juntos. Digite a vírgula sem espaços e deixe um espaço antes da unidade.',
           ['5 V', '2,5 m', 'Volume de 50 mL'],
@@ -330,6 +393,7 @@ export const cursos: Record<Faixa, Curso> = {
         'Controle da estufa',
         aula(
           'Leituras no painel',
+          'Use Shift e 5 para %',
           'Usar dois pontos e porcentagem em um relatório.',
           'Digite os dois pontos junto ao nome. Para a porcentagem, use Shift e 5.',
           ['Luz: 60%', 'Solo: 35%', 'Bateria: 92%'],
@@ -337,6 +401,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Limite do sensor',
+          'Confira a comparação',
           'Digitar comparações sem inverter os sinais.',
           'O lado aberto aponta para o maior valor. Use Shift com vírgula para < e com ponto para >.',
           ['luz < 30', 'solo > 50', 'se luz < 15'],
@@ -344,6 +409,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Ação programada',
+          'Feche os parênteses',
           'Fechar os parênteses de uma chamada.',
           'Digite o nome sem espaço. Use Shift com 9 para abrir e com 0 para fechar os parênteses.',
           ['ler()', 'ligar(1)', 'esperar(10)'],
@@ -352,19 +418,28 @@ export const cursos: Record<Faixa, Curso> = {
       ],
     ],
     final: {
+      pista: ['Registre a umidade', 'Teste o limite', 'Acione a rega'],
+      conclusao:
+        'A umidade de 18% está abaixo do limite de 20%. A condição para regar foi atendida!',
       objetivo: 'Registrar uma medida, a condição de solo seco e a ação correspondente.',
-      dica: 'Confira a porcentagem, o lado aberto do sinal e o par de parênteses.',
+      dica: 'Digite a umidade em porcentagem. O sinal < indica um valor menor que 20. Feche os parênteses da rega.',
       textos: ['Solo: 18%', 'se solo < 20', 'regar(5)'],
     },
   },
   arquiteto: {
     nome: 'Arquiteto',
     bncc: 'EF69LP56',
+    metas: [
+      'Digitar legendas e medidas de uma planta com postura confortável.',
+      'Registrar dimensões e digitar operações com parênteses.',
+      'Transcrever variáveis, comparações e comandos de exibição.',
+    ],
     modulos: [
       [
         'Mapa da escola',
         aula(
           'Referência tátil',
+          'Alinhe os punhos',
           'Digitar nomes sem perder a posição das mãos.',
           'Localize F e J pelo toque. Mantenha os punhos alinhados com o antebraço e volte à base entre palavras.',
           ['sala', 'bloco', 'jardim'],
@@ -372,6 +447,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Legenda da planta',
+          'Confira as iniciais',
           'Usar Shift e acentos nos nomes de ambientes.',
           'Acione o acento antes da vogal. Para a inicial maiúscula, use o Shift da mão oposta.',
           ['Pátio', 'Área verde', 'Galpão de arte'],
@@ -379,8 +455,9 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Escala e medida',
+          'Espaço antes de m',
           'Alternar letras e números sem perder a unidade.',
-          'Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.',
+          'Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.',
           ['3 m', 'Rampa de 6 m', 'Lado de 4,5 m'],
           ['10 m', 'Banco de 2 m', 'Faixa de 1,2 m'],
         ),
@@ -389,6 +466,7 @@ export const cursos: Record<Faixa, Curso> = {
         'Cálculo do espaço',
         aula(
           'Cotas da planta',
+          'Separe a medida',
           'Registrar dimensões e rótulos com precisão.',
           'Depois do rótulo, digite dois pontos e um espaço. Confira a unidade no fim da linha.',
           ['Base: 8 m', 'Altura: 3 m', 'Largura: 2,4 m'],
@@ -396,6 +474,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Sinais de cálculo',
+          'Confira a operação',
           'Usar operadores e igualdade no teclado.',
           'Na fileira dos números, combine Shift com 8 para multiplicar. Solte Shift antes de digitar o sinal de igual.',
           ['3 + 5 = 8', '4 * 6 = 24', '24 / 3 = 8'],
@@ -403,6 +482,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Perímetro',
+          'Agrupe a soma',
           'Manter os pares de parênteses e a ordem dos sinais.',
           'Observe onde a soma termina. Feche o parêntese antes de continuar a expressão.',
           ['(3 + 4)', '2 * (3 + 4)', '2 * (3 + 4) = 14'],
@@ -413,6 +493,7 @@ export const cursos: Record<Faixa, Curso> = {
         'Painel em código',
         aula(
           'Variáveis',
+          'Isole o sinal de igual',
           'Distinguir um identificador de seu valor.',
           'Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.',
           ['lado = 4', 'base = 10', 'areaTotal = 40'],
@@ -420,21 +501,25 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Teste de espaço',
+          'Compare os valores',
           'Preservar operadores compostos em uma condição.',
-          'Leia os dois sinais como um par. Digite o sinal de comparação seguido de igual, sem espaço entre eles.',
+          'Observe para onde o sinal aponta. Se houver um sinal de igual, digite os dois juntos, sem espaço.',
           ['lado > 3', 'base >= 5', 'area <= 100'],
           ['fila < 8', 'vagas >= 2', 'altura <= 12'],
         ),
         aula(
           'Texto na tela',
+          'Feche os parênteses',
           'Fechar aspas e parênteses na ordem correta.',
-          'Abra parênteses e aspas. Depois do texto, feche primeiro as aspas e depois os parênteses.',
+          'Em print, deixe o número sem aspas. Para exibir texto, coloque as aspas dentro dos parênteses.',
           ['print(4)', 'print("Base")', 'print("Área: 40")'],
           ['print(12)', 'print("Lado")', 'print("Pátio A")'],
         ),
       ],
     ],
     final: {
+      pista: ['Registre o lado', 'Calcule a área', 'Exiba o resultado'],
+      conclusao: 'O pátio tem 6 metros de lado. Você registrou a área de 36 metros quadrados!',
       objetivo: 'Transcrever os dados de um pátio quadrado até a exibição da área.',
       dica: 'Compare o lado com os fatores do cálculo. Confira se o resultado está dentro das aspas.',
       textos: ['Lado: 6 m', '6 * 6 = 36', 'print("Área: 36")'],
@@ -443,11 +528,17 @@ export const cursos: Record<Faixa, Curso> = {
   visionario: {
     nome: 'Visionário',
     bncc: 'EM13LP18',
+    metas: [
+      'Digitar títulos, datas e horários para a agenda de um evento.',
+      'Registrar preços, cálculos de custos e percentuais.',
+      'Revisar quantidades, separadores monetários e pontuação de avisos.',
+    ],
     modulos: [
       [
         'Produção do festival',
         aula(
           'Ritmo de trabalho',
+          'Antecipe as letras',
           'Manter a posição das mãos entre palavras longas.',
           'Parta das referências em F e J. Antecipe o próximo grupo de letras sem apoiar o peso nas mãos.',
           ['palco', 'equipe', 'credencial'],
@@ -455,6 +546,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Títulos da agenda',
+          'Revise as iniciais',
           'Respeitar maiúsculas, cedilha e acentos em títulos.',
           'Leia o título inteiro. Para um acento na inicial, toque no acento antes de usar Shift com a vogal.',
           ['Ação', 'Área VIP', 'Palco das Artes'],
@@ -462,6 +554,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Data e hora',
+          'Leia em pares',
           'Digitar datas e horários com separadores diferentes.',
           'Trate cada par de dígitos como um grupo. Confira a barra na data e os dois pontos na hora.',
           ['08/05', 'Início às 18:30', '09/05 às 20:00'],
@@ -472,6 +565,7 @@ export const cursos: Record<Faixa, Curso> = {
         'Orçamento e metas',
         aula(
           'Custos por item',
+          'Confira os centavos',
           'Digitar valores monetários com centavos.',
           'Use Shift com 4 para o cifrão. Separe o símbolo do valor e preserve os dois dígitos dos centavos.',
           ['R$ 5,00', 'Som: R$ 90,50', 'Luz: R$ 120,00'],
@@ -479,6 +573,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Do preço à soma',
+          'Confira os valores',
           'Alternar operadores e valores em uma conta.',
           'Use o asterisco para multiplicar. Confira cada parcela antes de digitar o total.',
           ['4 * 25', '4 * 25 = 100', '100 + 50 = 150'],
@@ -486,6 +581,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Cotas e descontos',
+          'Use Shift e 5 para %',
           'Preservar porcentagens e comparações.',
           'Acione Shift com 5 para %. Compare a direção do sinal com a meta informada.',
           ['Cota: 10%', 'Desconto de 15%', 'Vendas > 75%'],
@@ -496,6 +592,7 @@ export const cursos: Record<Faixa, Curso> = {
         'Comunicação de dados',
         aula(
           'Público por sessão',
+          'Associe nome e valor',
           'Reproduzir os rótulos e totais de uma sessão.',
           'Leia o nome do campo e depois o valor. Confira se cada número ficou ao lado do rótulo certo.',
           ['Sala A: 80', 'Sala B: 120', 'Total: 200 pessoas'],
@@ -503,6 +600,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Balanço de caixa',
+          'Revise os separadores',
           'Distinguir milhares e centavos no padrão brasileiro.',
           'Use ponto para separar milhares e vírgula para centavos. Revise da direita para a esquerda.',
           ['R$ 1.200,00', 'R$ 2.050,90', 'Caixa: R$ 3.250,90'],
@@ -510,6 +608,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Avisos de última hora',
+          'Confira o sinal final',
           'Combinar sinais e números em comunicados curtos.',
           'Leia o aviso como se fosse publicá-lo. Verifique o horário e feche a frase com o sinal pedido.',
           ['Atenção!', 'Lote 2 aberto.', 'Show às 21:30!'],
@@ -518,19 +617,27 @@ export const cursos: Record<Faixa, Curso> = {
       ],
     ],
     final: {
+      pista: ['Informe o público', 'Registre a receita', 'Confira a meta'],
+      conclusao: 'Boletim completo! Você informou público, receita e o percentual da meta.',
       objetivo: 'Digitar um boletim com público, receita e percentual da meta.',
-      dica: 'Revise os milhares, a casa dos centavos e a posição do símbolo de porcentagem.',
-      textos: ['Público: 320', 'Renda: R$ 6.400,00', 'Meta em 100%!'],
+      dica: 'Revise os milhares, os dois dígitos dos centavos e a posição do símbolo de porcentagem.',
+      textos: ['Público: 320', 'Renda: R$ 6.400,00', 'Meta atingida: 100%'],
     },
   },
   realizador: {
     nome: 'Realizador',
     bncc: 'EM13LP18',
+    metas: [
+      'Digitar nomes de pastas e códigos de pedidos, preservando zeros iniciais.',
+      'Registrar prazos, horários e valores em reais.',
+      'Escrever saudações, endereços eletrônicos fictícios e confirmações.',
+    ],
     modulos: [
       [
         'A rotina de atendimento',
         aula(
           'Posição e conforto',
+          'Relaxe os ombros',
           'Usar as referências táteis para digitar com as duas mãos.',
           'Relaxe os ombros. Localize F e J pelo relevo e retome a posição entre palavras.',
           ['mesa', 'setor', 'arquivo'],
@@ -538,6 +645,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Pastas de trabalho',
+          'Agrupe as palavras',
           'Manter espaços e iniciais em títulos de arquivos.',
           'Visualize o nome por grupos. Use Shift apenas na inicial e o polegar na barra de espaço.',
           ['Pedidos', 'Nota fiscal', 'Lista de compras'],
@@ -545,6 +653,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Ficha do pedido',
+          'Confira os zeros',
           'Alternar letras e números em um identificador.',
           'Leia o código em dois grupos. Confira a diferença entre a letra O e o zero e preserve os zeros iniciais.',
           ['OS 04', 'Pedido A102', 'Ficha XP002'],
@@ -555,13 +664,15 @@ export const cursos: Record<Faixa, Curso> = {
         'Datas e valores',
         aula(
           'Agenda do mês',
+          'Separe com barras',
           'Manter a ordem de dia, mês e ano.',
-          'Digite dois números para dia e mês e quatro para o ano. Use a barra entre os grupos.',
+          'Use dois dígitos para o dia e dois para o mês. Se houver ano, digite os quatro dígitos. Separe com barras.',
           ['03/08', '15/08/2027', 'Prazo: 20/08/2027'],
           ['09/11', '18/11/2027', 'Visita: 22/11/2027'],
         ),
         aula(
           'Hora marcada',
+          'Confira os minutos',
           'Escrever um horário com crase e dois pontos.',
           'Para escrever às, use o acento grave antes do A. Na tela, toque em Shift e na tecla de acento agudo para obter o grave.',
           ['08:30', 'Hoje às 14:00', 'Retorno às 16:05'],
@@ -569,6 +680,7 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Recibo',
+          'Revise os centavos',
           'Registrar preço e centavos na moeda brasileira.',
           'Depois de R, use Shift com 4 para obter o cifrão. Insira um espaço e confira a vírgula e os centavos.',
           ['R$ 8,50', 'Taxa: R$ 12,00', 'Total: R$ 20,50'],
@@ -579,6 +691,7 @@ export const cursos: Record<Faixa, Curso> = {
         'Mensagens profissionais',
         aula(
           'Abertura da mensagem',
+          'Vírgula antes do nome',
           'Usar vírgula e pontuação no cumprimento.',
           'Digite a vírgula logo após a saudação. Deixe um espaço antes do nome e confira o sinal final.',
           ['Olá, Ana!', 'Bom dia, João.', 'Boa tarde, Lúcia.'],
@@ -586,13 +699,15 @@ export const cursos: Record<Faixa, Curso> = {
         ),
         aula(
           'Canal de contato',
+          'Digite sem espaços',
           'Transcrever endereços fictícios com arroba e ponto.',
-          'Use Shift com 2 para a arroba. Confira os pontos e mantenha o endereço sem espaços.',
+          'Use Shift com 2 para a arroba. Copie o endereço fictício sem espaços. Não use seu e-mail pessoal.',
           ['loja@site.test', 'sac@loja.test', 'oi@equipe.test'],
           ['apoio@loja.test', 'caixa@loja.test', 'vendas@site.test'],
         ),
         aula(
           'Confirmação escrita',
+          'Confira o sinal final',
           'Distinguir perguntas e confirmações ao concluir uma mensagem.',
           'Observe a intenção da mensagem. Confira se o texto pede uma resposta ou confirma o combinado.',
           ['Pode confirmar?', 'Está agendado.', 'Obrigado, Ana!'],
@@ -601,9 +716,11 @@ export const cursos: Record<Faixa, Curso> = {
       ],
     ],
     final: {
+      pista: ['Confirme o serviço', 'Indique data e hora', 'Informe o preço'],
+      conclusao: 'Confirmação pronta! O cliente já pode conferir a data, o horário e o preço.',
       objetivo: 'Confirmar uma entrega com data, hora e preço.',
       dica: 'Leia como cliente. Confira qual serviço foi marcado, quando será feito e quanto custa.',
-      textos: ['Entrega confirmada.', 'Dia 8 às 13:30.', 'Total de R$ 89,90.'],
+      textos: ['Entrega confirmada.', '08/11 às 13:30.', 'Total de R$ 89,90.'],
     },
   },
 }

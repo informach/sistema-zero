@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula. Comece com “3 m”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços. Comece com “3 m”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -26,13 +26,13 @@
             {
               "key": "rodada-1",
               "title": "Para começar",
-              "rever": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+              "rever": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
+                  "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -41,7 +41,7 @@
                   "band": "arquiteto",
                   "title": "Escala e medida",
                   "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                  "help": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -51,10 +51,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Espaço antes de m",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                      "tip": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                       "done": [
                         {
                           "key": "digitou"
@@ -86,13 +86,13 @@
             {
               "key": "rodada-2",
               "title": "Outra sequência",
-              "rever": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+              "rever": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
+                  "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -101,7 +101,7 @@
                   "band": "arquiteto",
                   "title": "Escala e medida",
                   "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                  "help": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -111,10 +111,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Espaço antes de m",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                      "tip": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                       "done": [
                         {
                           "key": "digitou"
@@ -146,13 +146,13 @@
             {
               "key": "rodada-3",
               "title": "Última rodada",
-              "rever": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+              "rever": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula."
+                  "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -161,7 +161,7 @@
                   "band": "arquiteto",
                   "title": "Escala e medida",
                   "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                  "help": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -171,10 +171,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Espaço antes de m",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Copie as medidas por partes. Deixe espaço antes de m e confira o zero após a vírgula.",
+                      "tip": "Deixe espaço antes de m. Quando houver vírgula, digite os algarismos junto dela, sem espaços.",
                       "done": [
                         {
                           "key": "digitou"

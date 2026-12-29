@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual. Comece com “lado = 4”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual. Comece com “lado = 4”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Isole o sinal de igual",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Isole o sinal de igual",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Isole o sinal de igual",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Leia a variável inteira e confira as maiúsculas internas. Use um espaço de cada lado do igual.",

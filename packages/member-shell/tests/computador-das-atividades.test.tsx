@@ -274,6 +274,27 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
   const tela = mesa(c, [])
   expect(tela).toContain('A alface está viçosa.')
   expect(tela).not.toContain('Missões')
+  const tarefa = mesa(
+    {
+      ...c,
+      title: 'Hora da venda',
+      steps: [
+        {
+          title: 'Hora e h juntos',
+          app: 'Digitação',
+          say: c.goal,
+          tip: c.help,
+          done: [{ key: 'digitou' }],
+        },
+      ],
+      typing: { level: 3, round: 2, phrase: 'Às 10h, 4 caixas.' },
+    },
+    [],
+  )
+  expect(tarefa).toContain('Hora e h juntos')
+  expect(tarefa).toContain('Às 10h, 4 caixas.')
+  expect(tarefa).toContain('Pausar e rever a dica')
+  expect(tarefa).not.toContain('A alface está viçosa.')
   const retomada = mesa(c, [['digitar', 'A alface está viçosa.']])
   expect(retomada).not.toContain('kz-digitacao')
   expect(retomada).not.toContain('data-ampliado="true"')

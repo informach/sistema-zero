@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-explorador-desafio-final",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-explorador-desafio-final",
     "title": "Digitação · Explorador · Desafio final",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ex.digitacao.4.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Um convite no parque",
         "description": "Escrever um convite com acento, espaços e cedilha.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Leia uma parte de cada vez. Procure o Ç ao lado do L."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Leia uma parte de cada vez. Procure o Ç ao lado do L."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Leia uma parte de cada vez. Procure o Ç ao lado do L.",
+          "Observe a ordem dos toques nas três rodadas. Leia uma parte de cada vez. Procure o Ç ao lado do L.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,7 +94,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Leia uma parte de cada vez. Procure o Ç ao lado do L."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -127,7 +127,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Acentue o A",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia uma parte de cada vez. Procure o Ç ao lado do L.",
@@ -197,7 +197,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe as palavras",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia uma parte de cada vez. Procure o Ç ao lado do L.",
@@ -267,7 +267,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Ache o Ç da praça",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Leia uma parte de cada vez. Procure o Ç ao lado do L.",
@@ -295,7 +295,7 @@
                         }
                       ],
                       "example": [["digitar", "na praça do sol"]],
-                      "explanation": "Você digitou “na praça do sol” na ordem certa."
+                      "explanation": "Seu convite tem acento, espaços e o Ç de praça!"
                     }
                   }
                 },
@@ -337,7 +337,7 @@
               "objective": "Escrever um convite com acento, espaços e cedilha.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Leia uma parte de cada vez. Procure o Ç ao lado do L."
               ],
               "rubricVersion": 1

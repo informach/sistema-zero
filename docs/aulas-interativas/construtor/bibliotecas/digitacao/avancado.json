@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.digitacao",
   "key": "digitacao-construtor-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "digitacao-construtor-avancado",
     "title": "Digitação · Construtor · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ct.digitacao.3.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Frutas com sinais",
         "description": "Usar acento, til e cedilha nos nomes das frutas.",
@@ -70,10 +70,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Para escrever maçã, use a tecla Ç, depois o til e por último A."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Para escrever maçã, use a tecla Ç, depois o til e por último A.",
+          "Observe a ordem dos toques nas três rodadas. Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -94,8 +94,8 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
-              "Para escrever maçã, use a tecla Ç, depois o til e por último A."
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
             "steps": [
@@ -109,7 +109,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                    "hints": ["Para escrever maçã, use a tecla Ç, depois o til e por último A."],
+                    "hints": [
+                      "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -117,7 +119,7 @@
                       "band": "construtor",
                       "title": "Frutas com sinais",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Para escrever maçã, use a tecla Ç, depois o til e por último A.",
+                      "help": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -127,10 +129,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Observe os acentos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Para escrever maçã, use a tecla Ç, depois o til e por último A.",
+                          "tip": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                           "done": [
                             {
                               "key": "digitou"
@@ -179,7 +181,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                    "hints": ["Para escrever maçã, use a tecla Ç, depois o til e por último A."],
+                    "hints": [
+                      "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -187,7 +191,7 @@
                       "band": "construtor",
                       "title": "Frutas com sinais",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Para escrever maçã, use a tecla Ç, depois o til e por último A.",
+                      "help": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -197,10 +201,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Observe os acentos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Para escrever maçã, use a tecla Ç, depois o til e por último A.",
+                          "tip": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                           "done": [
                             {
                               "key": "digitou"
@@ -249,7 +253,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                    "hints": ["Para escrever maçã, use a tecla Ç, depois o til e por último A."],
+                    "hints": [
+                      "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -257,7 +263,7 @@
                       "band": "construtor",
                       "title": "Frutas com sinais",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Para escrever maçã, use a tecla Ç, depois o til e por último A.",
+                      "help": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -267,10 +273,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Observe os acentos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Para escrever maçã, use a tecla Ç, depois o til e por último A.",
+                          "tip": "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E.",
                           "done": [
                             {
                               "key": "digitou"
@@ -337,8 +343,8 @@
               "objective": "Usar acento, til e cedilha nos nomes das frutas.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
-                "Para escrever maçã, use a tecla Ç, depois o til e por último A."
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Em maçã, digite M, A, Ç, til e A. Em pêssego, use Shift com o til para obter o circunflexo antes do E."
               ],
               "rubricVersion": 1
             }
@@ -363,7 +369,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ct.digitacao.3.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Quantos cestos?",
         "description": "Combinar números e palavras em uma etiqueta.",
@@ -414,10 +420,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta.",
+          "Observe a ordem dos toques nas três rodadas. Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -438,7 +444,7 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
               "Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
@@ -473,7 +479,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe a quantidade",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta.",
@@ -545,7 +551,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe a quantidade",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta.",
@@ -617,7 +623,7 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Separe a quantidade",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                           "tip": "Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta.",
@@ -687,7 +693,7 @@
               "objective": "Combinar números e palavras em uma etiqueta.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
                 "Busque o número na fileira de cima. Deixe um espaço antes do nome da fruta."
               ],
               "rubricVersion": 1
@@ -713,7 +719,7 @@
     {
       "sourceNamespace": "informach.digitacao",
       "key": "ct.digitacao.3.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Hora da venda",
         "description": "Registrar horário e quantidade com pontuação.",
@@ -764,10 +770,10 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que a pessoa mostre como digitou a primeira sequência. Depois do número da hora digite h sem espaço. Confira o acento em às."
+          "Peça uma demonstração da primeira sequência. Dê tempo para tentar de novo. Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A."
         ],
         "professionalGuidance": [
-          "Observe a ordem dos toques nas três tentativas. Depois do número da hora digite h sem espaço. Confira o acento em às.",
+          "Observe a ordem dos toques nas três rodadas. Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
           "Permita novas tentativas e pausas. O critério é terminar os modelos corretamente, sem limite de tempo."
         ],
         "variants": [
@@ -788,8 +794,8 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Teclado na tela com indicação da próxima tecla.",
-              "Depois do número da hora digite h sem espaço. Confira o acento em às."
+              "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+              "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A."
             ],
             "alternatives": ["Usar o teclado físico ou tocar nas teclas indicadas na tela."],
             "steps": [
@@ -804,7 +810,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Depois do número da hora digite h sem espaço. Confira o acento em às."
+                      "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -813,7 +819,7 @@
                       "band": "construtor",
                       "title": "Hora da venda",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                      "help": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -823,10 +829,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Hora e h juntos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                          "tip": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                           "done": [
                             {
                               "key": "digitou"
@@ -876,7 +882,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Depois do número da hora digite h sem espaço. Confira o acento em às."
+                      "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -885,7 +891,7 @@
                       "band": "construtor",
                       "title": "Hora da venda",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                      "help": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -895,10 +901,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Hora e h juntos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                          "tip": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                           "done": [
                             {
                               "key": "digitou"
@@ -948,7 +954,7 @@
                     "kind": "faisca_game",
                     "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                     "hints": [
-                      "Depois do número da hora digite h sem espaço. Confira o acento em às."
+                      "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -957,7 +963,7 @@
                       "band": "construtor",
                       "title": "Hora da venda",
                       "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "help": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                      "help": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                       "apps": ["Digitação"],
                       "model": "desktop",
                       "data": [],
@@ -967,10 +973,10 @@
                       "fields": [],
                       "steps": [
                         {
-                          "title": "Copie o modelo",
+                          "title": "Hora e h juntos",
                           "app": "Digitação",
                           "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                          "tip": "Depois do número da hora digite h sem espaço. Confira o acento em às.",
+                          "tip": "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A.",
                           "done": [
                             {
                               "key": "digitou"
@@ -1037,8 +1043,8 @@
               "objective": "Registrar horário e quantidade com pontuação.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Teclado na tela com indicação da próxima tecla.",
-                "Depois do número da hora digite h sem espaço. Confira o acento em às."
+                "Ative Dicas para destacar a próxima tecla. Pause para rever a orientação.",
+                "Para o acento grave de às, use Shift com o acento agudo antes da vogal. Para À, use Shift também com o A."
               ],
               "rubricVersion": 1
             }

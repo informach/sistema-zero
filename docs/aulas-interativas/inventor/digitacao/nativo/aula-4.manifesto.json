@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir. Comece com “Lote A1”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir. Comece com “Lote A1”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o código",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o código",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Confira o código",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Use Shift só nas letras grandes. Compare a letra O com o zero antes de seguir.",

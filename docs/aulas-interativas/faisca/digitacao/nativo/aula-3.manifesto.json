@@ -49,7 +49,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Mude de vogal",
                       "app": "Digitação",
                       "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                       "tip": "Toque na primeira letra. Agora procure a outra.",
@@ -107,7 +107,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Mude de vogal",
                       "app": "Digitação",
                       "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                       "tip": "Toque na primeira letra. Agora procure a outra.",
@@ -165,7 +165,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Mude de vogal",
                       "app": "Digitação",
                       "say": "Abra Digitação. Toque na tecla igual. Volte e confira.",
                       "tip": "Toque na primeira letra. Agora procure a outra.",

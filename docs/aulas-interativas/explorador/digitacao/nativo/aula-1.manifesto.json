@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras. Comece com “asa”. Você pode usar o teclado físico ou o da tela."
+        "text": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras. Comece com “asa”. Você pode usar o teclado físico ou o da tela."
       }
     },
     {
@@ -35,13 +35,13 @@
             {
               "key": "rodada-1",
               "title": "Para começar",
-              "rever": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.",
+              "rever": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras."
+                  "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -50,7 +50,7 @@
                   "band": "explorador",
                   "title": "Perto de F e J",
                   "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.",
+                  "help": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -60,10 +60,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Volte a F e J",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.",
+                      "tip": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                       "done": [
                         {
                           "key": "digitou"
@@ -95,13 +95,13 @@
             {
               "key": "rodada-2",
               "title": "Outra sequência",
-              "rever": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.",
+              "rever": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras."
+                  "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -110,7 +110,7 @@
                   "band": "explorador",
                   "title": "Perto de F e J",
                   "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.",
+                  "help": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -120,10 +120,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Volte a F e J",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.",
+                      "tip": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                       "done": [
                         {
                           "key": "digitou"
@@ -155,13 +155,13 @@
             {
               "key": "rodada-3",
               "title": "Última rodada",
-              "rever": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.",
+              "rever": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                 "hints": [
-                  "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras."
+                  "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -170,7 +170,7 @@
                   "band": "explorador",
                   "title": "Perto de F e J",
                   "goal": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                  "help": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.",
+                  "help": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                   "apps": ["Digitação"],
                   "model": "desktop",
                   "data": [],
@@ -180,10 +180,10 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Volte a F e J",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
-                      "tip": "Sinta as marquinhas em F e J com os indicadores. Volte a elas depois de tocar nas letras.",
+                      "tip": "Ache F e J com os indicadores. No teclado físico, sinta as marquinhas. Volte a essas teclas entre as palavras.",
                       "done": [
                         {
                           "key": "digitou"

@@ -9,7 +9,7 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar. Comece com “o pato”. Use Dicas para ver a próxima tecla. Se errar, tente de novo."
+        "text": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar. Comece com “o pato”. Ative Dicas para ver a próxima tecla. Pause para rever a orientação."
       }
     },
     {
@@ -51,7 +51,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Use o polegar",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
@@ -111,7 +111,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Use o polegar",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
@@ -171,7 +171,7 @@
                   "fields": [],
                   "steps": [
                     {
-                      "title": "Copie o modelo",
+                      "title": "Use o polegar",
                       "app": "Digitação",
                       "say": "Abra Digitação, copie o modelo e toque em Voltar à atividade. Depois, confira.",
                       "tip": "Quando aparecer o sinal de espaço, toque na barra comprida com o polegar.",
