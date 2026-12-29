@@ -223,9 +223,9 @@ export async function focarTela(
     const frame = await (await quadro.elementHandle())?.contentFrame()
     return (await frame?.evaluate(() => document.hasFocus()).catch(() => false)) ?? false
   }
-  // A tela que já tem o foco não leva outro clique, e o foco sem clique vem primeiro: no Python, o
-  // clique (ou o toque) no jogo também é um controle e leva o personagem na direção dele.
-  if (await temFoco()) return
+  // O foco sem clique vem primeiro e é pedido toda vez: no Python, o clique (ou o toque) no jogo
+  // também é um controle e leva o personagem na direção dele. O `hasFocus` só confere depois:
+  // sozinho ele não basta (no Firefox a tela de antes ainda recebia a seta com ele verdadeiro).
   if (semClique) {
     await semClique().catch(() => {})
     if (await temFoco()) return
