@@ -319,6 +319,9 @@ Recibo: `docs/qa/multiplayer/MP-51-E2E-E-NATIVO-20261229.md`. O que não pode re
   pessoa a pé só (`person` é sempre a mesma): o exemplo liga só a de quem joga, e ligar a mesma
   pessoa a outro jogador falha com "já tem um vínculo". O `requiredBlocks` exige `bind_player`,
   `my_player` e `use_player_controls` nas duas linguagens, e `for_each_player` fora do Mundo 3D.
+- **Jogo 2D Avançado visto de cima** (`game2dAdvancedControls`): além de `(x, pular)` (plataforma)
+  e da aventura, o andar `(x: -1..1, y: -1..1)` vira `topDown`: setas e WASD nos dois eixos, sem
+  pulo. Antes a ponte ignorava esse andar e nada andava.
 - **O Espaço é botão do controle no Jogo 2D e no Python** (`GAME_2D_BUTTON_KEYS`,
   `LAB_PYTHON_ACTION_KEYS`): com os controles ligados, ele manda a primeira ação sem valores das
   regras. Os exemplos desses motores não pedem marcar nem pegar a bandeira no programa

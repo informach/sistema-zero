@@ -44,9 +44,9 @@
     "game-2d-advanced": {
       "browser": {
         "competitive-action": {
-          "evidence": "84939954a152ac61730fdcbde312eb5b3a36456d868bd4b086ec6c5d60fb6321",
+          "evidence": "1aa8a06cba7a6de9c0ab9d28717d7f3327769c6e40559d84777ff079cdb2f415",
           "artifacts": {
-            "game-2d-advanced-adapter": "91486cfd139a27a1ef2dcd8ba1726b360332fc044e50a7ba5aab462f176c385b",
+            "game-2d-advanced-adapter": "31721c8c700e9449e192c3af9b78ffc37f2dce40325df14a5b83f1d85ef386c2",
             "game-2d-advanced-runtime": "622576c9891d480779b0d8618c338df9775f83d395639a272975b44852a42f3d",
             "kernel": "01e42e168a05d594c6b685e5912c2984b816f6a678a1918186e018bd2bffb99f",
             "rules:competitive-action": "0840f21a1eefd60ece5a06d4f145e272a70fad7f76977eb75ab5e34b3a36d4c2",
@@ -56,9 +56,9 @@
           }
         },
         "cooperative": {
-          "evidence": "b39595e71d686476e7e87c9f9099d9a47ede1ede520ec9bb77d8a947494af826",
+          "evidence": "a22b60467d7248a8ed4f40eb4e55e4d63de6c7c4229cecc173350efa34090dc5",
           "artifacts": {
-            "game-2d-advanced-adapter": "91486cfd139a27a1ef2dcd8ba1726b360332fc044e50a7ba5aab462f176c385b",
+            "game-2d-advanced-adapter": "31721c8c700e9449e192c3af9b78ffc37f2dce40325df14a5b83f1d85ef386c2",
             "game-2d-advanced-runtime": "622576c9891d480779b0d8618c338df9775f83d395639a272975b44852a42f3d",
             "kernel": "01e42e168a05d594c6b685e5912c2984b816f6a678a1918186e018bd2bffb99f",
             "rules:competitive-action": "0840f21a1eefd60ece5a06d4f145e272a70fad7f76977eb75ab5e34b3a36d4c2",
@@ -68,9 +68,9 @@
           }
         },
         "turn-based": {
-          "evidence": "8abee0c33559e025d5a2310d18c8096794d54975f4dd6d88913c7011cc0c8b68",
+          "evidence": "58965a173b174e4b4f1a7e2a5bf6426ceef78d95efec5169fa3716522c483252",
           "artifacts": {
-            "game-2d-advanced-adapter": "91486cfd139a27a1ef2dcd8ba1726b360332fc044e50a7ba5aab462f176c385b",
+            "game-2d-advanced-adapter": "31721c8c700e9449e192c3af9b78ffc37f2dce40325df14a5b83f1d85ef386c2",
             "game-2d-advanced-runtime": "622576c9891d480779b0d8618c338df9775f83d395639a272975b44852a42f3d",
             "kernel": "01e42e168a05d594c6b685e5912c2984b816f6a678a1918186e018bd2bffb99f",
             "rules:competitive-action": "0840f21a1eefd60ece5a06d4f145e272a70fad7f76977eb75ab5e34b3a36d4c2",
