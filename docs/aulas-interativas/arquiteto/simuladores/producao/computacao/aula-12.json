@@ -12,10 +12,7 @@
         "aula": 12,
         "titulo": "Antes de repassar",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "corredor-da-escola",
         "objetos": [
           "celular-do-dede",
@@ -208,10 +205,7 @@
         "aula": 12,
         "titulo": "Autorização e crédito",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "quadra-da-escola",
         "objetos": [
           "cartaz-do-campeonato",

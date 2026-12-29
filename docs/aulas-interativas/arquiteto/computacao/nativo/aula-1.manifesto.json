@@ -44,42 +44,23 @@
                   "grupos": [
                     {
                       "nome": "A cada posto",
-                      "opcoes": [
-                        "Até 3",
-                        "Menos de 3",
-                        "Mais de 3"
-                      ]
+                      "opcoes": ["Até 3", "Menos de 3", "Mais de 3"]
                     },
                     {
                       "nome": "Guardar",
-                      "opcoes": [
-                        "Nome do posto",
-                        "Quantidade"
-                      ]
+                      "opcoes": ["Nome do posto", "Quantidade"]
                     }
                   ],
-                  "exemplo": [
-                    2,
-                    1
-                  ],
+                  "exemplo": [2, 1],
                   "previsao": {
                     "nome": "Quantos postos entram na lista?",
-                    "opcoes": [
-                      "1",
-                      "2",
-                      "3"
-                    ]
+                    "opcoes": ["1", "2", "3"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "estoque",
-                  "planos": [
-                    [
-                      1,
-                      0
-                    ]
-                  ],
+                  "planos": [[1, 0]],
                   "ajuste": "C tem exatamente três. Examine se a comparação inclui o limite.",
                   "tente": "A regra está certa. Agora pense em quem vai levar os kits: o que a lista precisa guardar?",
                   "explanation": "B e D precisam de kits. C tem exatamente três e já pode abrir, por isso ficou fora."
@@ -107,44 +88,23 @@
                   "grupos": [
                     {
                       "nome": "Posição",
-                      "opcoes": [
-                        "1",
-                        "2",
-                        "3",
-                        "4"
-                      ]
+                      "opcoes": ["1", "2", "3", "4"]
                     },
                     {
                       "nome": "Operação",
-                      "opcoes": [
-                        "Definir 2",
-                        "Somar 2",
-                        "Retirar 1"
-                      ]
+                      "opcoes": ["Definir 2", "Somar 2", "Retirar 1"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    2
-                  ],
+                  "exemplo": [0, 2],
                   "previsao": {
                     "nome": "Qual será o novo saldo de B?",
-                    "opcoes": [
-                      "2",
-                      "3",
-                      "4"
-                    ]
+                    "opcoes": ["2", "3", "4"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "editar",
-                  "planos": [
-                    [
-                      1,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 1]],
                   "ajuste": "O saldo mudou no posto errado. Compare a coluna destacada com a etiqueta B.",
                   "tente": "A posição está certa. Agora a operação: o kit que já estava em B continua contado?",
                   "explanation": "Só B mudou, de um para três. Conferir as demais posições ajuda a detectar alterações indevidas."
@@ -162,17 +122,13 @@
       "title": "Uma regra para a lista inteira",
       "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -180,17 +136,13 @@
       "title": "Mexer em um item só",
       "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -198,17 +150,13 @@
       "title": "Faça você",
       "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

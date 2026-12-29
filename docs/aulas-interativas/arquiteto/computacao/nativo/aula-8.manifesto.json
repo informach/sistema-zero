@@ -44,34 +44,19 @@
                   "grupos": [
                     {
                       "nome": "Anexo",
-                      "opcoes": [
-                        "Abrir para conferir",
-                        "Manter fechado",
-                        "Repassar ao grupo"
-                      ]
+                      "opcoes": ["Abrir para conferir", "Manter fechado", "Repassar ao grupo"]
                     },
                     {
                       "nome": "Confirmar por",
-                      "opcoes": [
-                        "Contato oficial já conhecido",
-                        "Resposta ao remetente"
-                      ]
+                      "opcoes": ["Contato oficial já conhecido", "Resposta ao remetente"]
                     }
                   ],
-                  "exemplo": [
-                    2,
-                    1
-                  ]
+                  "exemplo": [2, 1]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "convite",
-                  "planos": [
-                    [
-                      1,
-                      0
-                    ]
-                  ],
+                  "planos": [[1, 0]],
                   "ajuste": "Abrir ou repassar um arquivo desconhecido aumenta a exposição.",
                   "tente": "O anexo ficou seguro. Falta a confirmação: se a mensagem for falsa, quem responde ao remetente fala com quem?",
                   "explanation": "O arquivo não foi aberto. A equipe pode confirmar o pedido por um contato independente."
@@ -99,10 +84,7 @@
                   "grupos": [
                     {
                       "nome": "Primeira ação",
-                      "opcoes": [
-                        "Continuar digitando",
-                        "Interromper o uso"
-                      ]
+                      "opcoes": ["Continuar digitando", "Interromper o uso"]
                     },
                     {
                       "nome": "Relato ao suporte",
@@ -113,20 +95,12 @@
                       ]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1
-                  ]
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "incidente",
-                  "planos": [
-                    [
-                      1,
-                      2
-                    ]
-                  ],
+                  "planos": [[1, 2]],
                   "ajuste": "Continuar usando pode expor mais informações. Procure apoio.",
                   "tente": "Parar de usar foi a escolha certa. Agora o relato: conte ao suporte o que você viu, não o que acha.",
                   "explanation": "A equipe recebeu sinais observáveis. Isso permite investigar uma possível ação maliciosa sem afirmar uma causa ainda incerta."
@@ -144,17 +118,13 @@
       "title": "Arquivo sem pedido",
       "objective": "Distinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -162,17 +132,13 @@
       "title": "O que você viu",
       "objective": "Distinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -180,17 +146,13 @@
       "title": "Faça você",
       "objective": "Distinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

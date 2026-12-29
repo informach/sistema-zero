@@ -12,11 +12,7 @@
         "aula": 15,
         "titulo": "O jogo sem manual",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "sala-de-aula",
         "objetos": [
           "tablet-da-sala",
@@ -187,11 +183,7 @@
         "aula": 15,
         "titulo": "Antes de mostrar para a escola",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",

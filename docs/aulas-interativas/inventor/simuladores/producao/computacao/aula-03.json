@@ -12,11 +12,7 @@
         "aula": 3,
         "titulo": "Contar não é somar",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "quadra-da-escola",
         "objetos": [
           "bola",
@@ -218,12 +214,7 @@
         "aula": 3,
         "titulo": "Barrada aos 12",
         "duracaoEstimadaS": 113,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",

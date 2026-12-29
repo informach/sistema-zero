@@ -44,59 +44,27 @@
                   "grupos": [
                     {
                       "nome": "Posição 1",
-                      "opcoes": [
-                        "Provedor",
-                        "Serviço",
-                        "Celular",
-                        "Rede da feira"
-                      ]
+                      "opcoes": ["Provedor", "Serviço", "Celular", "Rede da feira"]
                     },
                     {
                       "nome": "Posição 2",
-                      "opcoes": [
-                        "Provedor",
-                        "Serviço",
-                        "Celular",
-                        "Rede da feira"
-                      ]
+                      "opcoes": ["Provedor", "Serviço", "Celular", "Rede da feira"]
                     },
                     {
                       "nome": "Posição 3",
-                      "opcoes": [
-                        "Provedor",
-                        "Serviço",
-                        "Celular",
-                        "Rede da feira"
-                      ]
+                      "opcoes": ["Provedor", "Serviço", "Celular", "Rede da feira"]
                     },
                     {
                       "nome": "Posição 4",
-                      "opcoes": [
-                        "Provedor",
-                        "Serviço",
-                        "Celular",
-                        "Rede da feira"
-                      ]
+                      "opcoes": ["Provedor", "Serviço", "Celular", "Rede da feira"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
+                  "exemplo": [0, 1, 2, 3]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "rede",
-                  "planos": [
-                    [
-                      2,
-                      3,
-                      0,
-                      1
-                    ]
-                  ],
+                  "planos": [[2, 3, 0, 1]],
                   "ajuste": "O serviço responde a um pedido iniciado no celular.",
                   "tente": "O pedido começa no lugar certo. Agora olhe onde a ligação caiu: a rede do pavilhão alcança o serviço sozinha?",
                   "explanation": "O celular pediu o mapa através de redes conectadas. A resposta pode seguir outro caminho."
@@ -124,33 +92,19 @@
                   "grupos": [
                     {
                       "nome": "Usar",
-                      "opcoes": [
-                        "Cópia local",
-                        "Réplica remota"
-                      ]
+                      "opcoes": ["Cópia local", "Réplica remota"]
                     },
                     {
                       "nome": "Conexão",
-                      "opcoes": [
-                        "Direta",
-                        "Alternativa"
-                      ]
+                      "opcoes": ["Direta", "Alternativa"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    0
-                  ]
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "replica",
-                  "planos": [
-                    [
-                      1,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 1]],
                   "ajuste": "A cópia local abre sem rede, mas é anterior à mudança.",
                   "tente": "A réplica tem a mudança de hoje. Agora: por qual conexão o pedido chega até ela?",
                   "explanation": "A réplica atual chegou pela rede alternativa. Sem rede, restaria o mapa anterior, com aviso de data."
@@ -168,17 +122,13 @@
       "title": "A viagem do pedido",
       "objective": "Traçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -186,17 +136,13 @@
       "title": "Qual cópia abrir?",
       "objective": "Traçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -204,17 +150,13 @@
       "title": "Faça você",
       "objective": "Traçar uma solicitação entre redes e avaliar quando uma cópia local ou um serviço alternativo ajuda.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

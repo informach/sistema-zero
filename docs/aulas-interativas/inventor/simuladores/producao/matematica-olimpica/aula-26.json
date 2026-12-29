@@ -12,10 +12,7 @@
         "aula": 26,
         "titulo": "Triângulos a partir de um canto",
         "duracaoEstimadaS": 76,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor"
@@ -166,11 +163,7 @@
         "aula": 26,
         "titulo": "A tabela e o porquê",
         "duracaoEstimadaS": 112,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",

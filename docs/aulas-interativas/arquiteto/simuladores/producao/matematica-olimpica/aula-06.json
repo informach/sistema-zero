@@ -12,11 +12,7 @@
         "aula": 6,
         "titulo": "O produto é um encontro, mas é o primeiro?",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto",
@@ -190,11 +186,7 @@
         "aula": 6,
         "titulo": "Listar ou decompor",
         "duracaoEstimadaS": 104,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto-escola",
@@ -370,11 +362,7 @@
         "aula": 6,
         "titulo": "Revisão com critério: o maior é múltiplo do menor?",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto",

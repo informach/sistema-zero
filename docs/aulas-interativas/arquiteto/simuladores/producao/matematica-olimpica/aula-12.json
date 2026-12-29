@@ -12,24 +12,14 @@
         "aula": 12,
         "titulo": "A escala é uma razão",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto",
           "dede-arquiteto": "dede-arquiteto"
         },
         "cenario": "centro-de-visitantes-do-parque",
-        "objetos": [
-          "mapa-da-trilha",
-          "regua",
-          "solucao-em-linhas",
-          "equacao",
-          "perfil-da-trilha"
-        ],
+        "objetos": ["mapa-da-trilha", "regua", "solucao-em-linhas", "equacao", "perfil-da-trilha"],
         "planos": [
           {
             "ancora": "Na viagem de formatura do nono ano, a turma vai fazer uma trilha.",
@@ -184,11 +174,7 @@
         "aula": 12,
         "titulo": "O atalho e a fórmula",
         "duracaoEstimadaS": 125,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -365,23 +351,14 @@
         "aula": 12,
         "titulo": "Revisão com critério: a unidade da planta",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "laboratorio-maker",
-        "objetos": [
-          "planta-da-escola",
-          "regua",
-          "solucao-em-linhas",
-          "seta-de-ida-e-volta"
-        ],
+        "objetos": ["planta-da-escola", "regua", "solucao-em-linhas", "seta-de-ida-e-volta"],
         "planos": [
           {
             "ancora": "Para a feira de ciências, o Dedé desenhou a planta da escola na escala um para quinhentos.",

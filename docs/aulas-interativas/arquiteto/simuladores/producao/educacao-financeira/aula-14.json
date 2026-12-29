@@ -11,10 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a14-p01",
         "aula": 14,
         "duracaoEstimadaS": 100,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "quarto-loja-online",
         "objetos": [
           "notebook",
@@ -170,11 +167,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a14-p02",
         "aula": 14,
         "duracaoEstimadaS": 141,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
         "cenario": "mesa-prova",
         "objetos": [
           "cartao-questao",

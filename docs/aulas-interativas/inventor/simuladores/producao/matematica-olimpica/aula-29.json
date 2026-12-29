@@ -12,11 +12,7 @@
         "aula": 29,
         "titulo": "A sobra também viaja",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-inventor": "debinha-inventor-escola"
@@ -184,11 +180,7 @@
         "aula": 29,
         "titulo": "De seis em seis ou pela tabuada",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

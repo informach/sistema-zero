@@ -12,10 +12,7 @@
         "aula": 17,
         "titulo": "Um triângulo por lado?",
         "duracaoEstimadaS": 108,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto"
@@ -180,11 +177,7 @@
         "aula": 17,
         "titulo": "Do centro ou de um canto",
         "duracaoEstimadaS": 138,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -376,23 +369,14 @@
         "aula": 17,
         "titulo": "Revisão com critério: a volta do centro",
         "duracaoEstimadaS": 83,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "horta-comunitaria",
-        "objetos": [
-          "canteiro-de-cinco-lados",
-          "tabua-da-borda",
-          "prancheta",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["canteiro-de-cinco-lados", "tabua-da-borda", "prancheta", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "Na horta comunitária, o canteiro do meio tem cinco lados, e o Dedé vai cortar as tábuas da borda.",

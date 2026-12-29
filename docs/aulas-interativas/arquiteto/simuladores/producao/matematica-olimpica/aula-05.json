@@ -12,11 +12,7 @@
         "aula": 5,
         "titulo": "Sorte não é garantia",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto-escola",
@@ -184,12 +180,7 @@
         "aula": 5,
         "titulo": "Cem sorteios ou um pior caso",
         "duracaoEstimadaS": 123,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -414,11 +405,7 @@
         "aula": 5,
         "titulo": "Revisão com critério: quem garante não escolhe",
         "duracaoEstimadaS": 82,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",

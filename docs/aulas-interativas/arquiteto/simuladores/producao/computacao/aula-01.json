@@ -12,11 +12,7 @@
         "aula": 1,
         "titulo": "Uma regra para a lista inteira",
         "duracaoEstimadaS": 108,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
         "cenario": "estudio-da-radio",
         "objetos": [
           "playlist-e-mapa",
@@ -338,11 +334,7 @@
         "aula": 1,
         "titulo": "Mexer em um item só",
         "duracaoEstimadaS": 108,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "quarto-da-debinha",
         "objetos": [
           "tela-do-jogo",

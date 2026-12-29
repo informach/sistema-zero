@@ -12,10 +12,7 @@
         "aula": 3,
         "titulo": "Dez por cento de quê?",
         "duracaoEstimadaS": 84,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor"
@@ -167,11 +164,7 @@
         "aula": 3,
         "titulo": "Passo a passo ou pela barra",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",
@@ -323,11 +316,7 @@
         "aula": 3,
         "titulo": "Olho no raciocínio: desconto em cima de desconto",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

@@ -12,11 +12,7 @@
         "aula": 7,
         "titulo": "A viagem do pedido",
         "duracaoEstimadaS": 73,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
         "cenario": "sala-de-casa",
         "objetos": [
           "celular-do-dede",
@@ -255,10 +251,7 @@
         "aula": 7,
         "titulo": "Qual cópia abrir?",
         "duracaoEstimadaS": 89,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "ponto-de-onibus",
         "objetos": [
           "celular-da-debinha",

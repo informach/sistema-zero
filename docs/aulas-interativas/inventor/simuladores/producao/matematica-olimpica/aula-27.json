@@ -12,11 +12,7 @@
         "aula": 27,
         "titulo": "A soma de todos, repartida",
         "duracaoEstimadaS": 83,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",
@@ -192,11 +188,7 @@
         "aula": 27,
         "titulo": "Se cada número cresce",
         "duracaoEstimadaS": 85,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",

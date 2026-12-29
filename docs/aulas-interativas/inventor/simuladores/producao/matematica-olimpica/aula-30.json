@@ -12,11 +12,7 @@
         "aula": 30,
         "titulo": "Quilos e gramas na mesma conta",
         "duracaoEstimadaS": 76,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -173,11 +169,7 @@
         "aula": 30,
         "titulo": "Tirar ou completar",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

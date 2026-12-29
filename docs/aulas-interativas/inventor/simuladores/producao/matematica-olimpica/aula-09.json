@@ -12,10 +12,7 @@
         "aula": 9,
         "titulo": "A cor do segundo cinquenta",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor"
@@ -186,12 +183,7 @@
         "aula": 9,
         "titulo": "Quando não sobra nada",
         "duracaoEstimadaS": 124,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -401,11 +393,7 @@
         "aula": 9,
         "titulo": "Olho no raciocínio: par não decide",
         "duracaoEstimadaS": 83,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-esporte",

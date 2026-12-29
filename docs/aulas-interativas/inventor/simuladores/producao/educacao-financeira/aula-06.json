@@ -11,10 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a06-p01",
         "aula": 6,
         "duracaoEstimadaS": 72,
-        "elenco": [
-          "helena",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "debinha-inventor"],
         "cenario": "cozinha-avo",
         "objetos": [
           "geladeira",
@@ -132,10 +129,7 @@
         "clipe": "olitef-inventor-fundamentos-a06-p02",
         "aula": 6,
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "cenario": "cantina-escola",
         "objetos": [
           "primeiro-desafio-06",

@@ -44,41 +44,23 @@
                   "grupos": [
                     {
                       "nome": "Funcionamento",
-                      "opcoes": [
-                        "24 horas",
-                        "8 horas"
-                      ]
+                      "opcoes": ["24 horas", "8 horas"]
                     },
                     {
                       "nome": "Decisão editorial",
-                      "opcoes": [
-                        "Conselho local com critérios públicos",
-                        "Somente patrocinadores"
-                      ]
+                      "opcoes": ["Conselho local com critérios públicos", "Somente patrocinadores"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1
-                  ],
+                  "exemplo": [0, 1],
                   "previsao": {
                     "nome": "Quanto o painel gasta em 8 horas?",
-                    "opcoes": [
-                      "0,8 kWh",
-                      "2,4 kWh",
-                      "8 kWh"
-                    ]
+                    "opcoes": ["0,8 kWh", "2,4 kWh", "8 kWh"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "impacto",
-                  "planos": [
-                    [
-                      1,
-                      0
-                    ]
-                  ],
+                  "planos": [[1, 0]],
                   "ajuste": "Em 24 horas, o painel consome 2.400 Wh. O limite é 1.000 Wh.",
                   "tente": "O horário cabe no limite de energia. Agora: quem pode propor avisos e questionar as escolhas?",
                   "explanation": "Em oito horas o consumo foi de 0,8 kWh. O conselho pode abrir espaço para diferentes grupos."
@@ -106,42 +88,23 @@
                   "grupos": [
                     {
                       "nome": "Escala",
-                      "opcoes": [
-                        "Plano A",
-                        "Plano B"
-                      ]
+                      "opcoes": ["Plano A", "Plano B"]
                     },
                     {
                       "nome": "Revisão",
-                      "opcoes": [
-                        "Equipe pode contestar",
-                        "Aplicar sem revisão"
-                      ]
+                      "opcoes": ["Equipe pode contestar", "Aplicar sem revisão"]
                     },
                     {
                       "nome": "Monitorar",
-                      "opcoes": [
-                        "Só velocidade",
-                        "Fila e pausas"
-                      ]
+                      "opcoes": ["Só velocidade", "Fila e pausas"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    1,
-                    0
-                  ]
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "trabalho",
-                  "planos": [
-                    [
-                      1,
-                      0,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 0, 1]],
                   "ajuste": "A fila caiu, mas o primeiro plano eliminou três pausas.",
                   "tente": "A escala escolhida preserva as pausas. Agora: o que a equipe faz se ela falhar, e o que vale acompanhar?",
                   "explanation": "O segundo plano preserva as pausas e reduz a fila na simulação. A equipe ainda precisa avaliar a experiência real."
@@ -159,17 +122,13 @@
       "title": "Energia e voz",
       "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -177,17 +136,13 @@
       "title": "Mais de uma medida",
       "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -195,17 +150,13 @@
       "title": "Faça você",
       "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

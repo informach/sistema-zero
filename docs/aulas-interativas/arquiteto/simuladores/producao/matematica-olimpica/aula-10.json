@@ -12,24 +12,14 @@
         "aula": 10,
         "titulo": "Somar as condições",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
           "debinha-arquiteto": "debinha-arquiteto-escola"
         },
         "cenario": "sala-do-gremio",
-        "objetos": [
-          "camisetas",
-          "quadro-de-investigacao",
-          "equacao",
-          "numeral-grande"
-        ],
+        "objetos": ["camisetas", "quadro-de-investigacao", "equacao", "numeral-grande"],
         "planos": [
           {
             "ancora": "O grêmio encomendou dezoito camisetas da formatura do nono ano, de dois tamanhos, médio e grande.",
@@ -200,11 +190,7 @@
         "aula": 10,
         "titulo": "Somar ou substituir",
         "duracaoEstimadaS": 123,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-esporte",
@@ -436,23 +422,14 @@
         "aula": 10,
         "titulo": "Revisão com critério: a resposta que não voltou ao enunciado",
         "duracaoEstimadaS": 75,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "laboratorio-maker",
-        "objetos": [
-          "caixa-de-pecas",
-          "nota-fiscal",
-          "solucao-em-linhas",
-          "barra-de-preco"
-        ],
+        "objetos": ["caixa-de-pecas", "nota-fiscal", "solucao-em-linhas", "barra-de-preco"],
         "planos": [
           {
             "ancora": "Na robótica, o Dedé e a Debinha compraram uma caixa de sensores e uma de cabos.",

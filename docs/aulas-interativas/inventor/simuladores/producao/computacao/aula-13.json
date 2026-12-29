@@ -12,12 +12,7 @@
         "aula": 13,
         "titulo": "A chuva no modelo",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "cenario": "horta-da-escola",
         "objetos": [
           "horta",
@@ -217,10 +212,7 @@
         "aula": 13,
         "titulo": "O que o modelo não mostra",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "debinha-inventor"],
         "cenario": "horta-da-escola",
         "objetos": [
           "lista-da-semana",

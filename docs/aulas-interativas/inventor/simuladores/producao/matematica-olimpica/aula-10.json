@@ -12,12 +12,7 @@
         "aula": 10,
         "titulo": "O voo do drone",
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-maker",
@@ -165,11 +160,7 @@
         "aula": 10,
         "titulo": "O mesmo triângulo, maior",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -326,11 +317,7 @@
         "aula": 10,
         "titulo": "Olho no raciocínio: a vareta da pipa grande",
         "duracaoEstimadaS": 70,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

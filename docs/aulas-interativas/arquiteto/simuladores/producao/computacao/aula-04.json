@@ -12,11 +12,7 @@
         "aula": 4,
         "titulo": "Perguntas que abrem ramos",
         "duracaoEstimadaS": 73,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -257,10 +253,7 @@
         "aula": 4,
         "titulo": "Pontos e ligações",
         "duracaoEstimadaS": 100,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "sala-de-casa",
         "objetos": [
           "celular-da-debinha",

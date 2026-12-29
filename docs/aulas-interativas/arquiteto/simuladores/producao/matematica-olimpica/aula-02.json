@@ -12,10 +12,7 @@
         "aula": 2,
         "titulo": "Um terço de quê?",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto-escola"
@@ -163,11 +160,7 @@
         "aula": 2,
         "titulo": "Se a verba muda",
         "duracaoEstimadaS": 103,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -334,11 +327,7 @@
         "aula": 2,
         "titulo": "Revisão com critério: de qual inteiro é o quinto?",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",

@@ -12,11 +12,7 @@
         "aula": 29,
         "titulo": "Do fim para o começo",
         "duracaoEstimadaS": 83,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -186,11 +182,7 @@
         "aula": 29,
         "titulo": "Os parênteses guardam a ordem",
         "duracaoEstimadaS": 108,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",

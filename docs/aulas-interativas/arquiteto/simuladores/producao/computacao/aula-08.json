@@ -12,10 +12,7 @@
         "aula": 8,
         "titulo": "Arquivo sem pedido",
         "duracaoEstimadaS": 73,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "sala-de-casa",
         "objetos": [
           "celular-do-dede",
@@ -240,11 +237,7 @@
         "aula": 8,
         "titulo": "O que você viu",
         "duracaoEstimadaS": 74,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "zappy"],
         "cenario": "sala-de-casa",
         "objetos": [
           "tablet-da-debinha",

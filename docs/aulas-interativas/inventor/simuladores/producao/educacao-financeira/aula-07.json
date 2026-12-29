@@ -11,11 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a07-p01",
         "aula": 7,
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "zappy"],
         "cenario": "manchete-copom",
         "objetos": [
           "celular-manchete",
@@ -177,9 +173,7 @@
         "clipe": "olitef-inventor-fundamentos-a07-p02",
         "aula": 7,
         "duracaoEstimadaS": 112,
-        "elenco": [
-          "helena"
-        ],
+        "elenco": ["helena"],
         "cenario": "cidade-exemplo",
         "objetos": [
           "primeiro-desafio-07",

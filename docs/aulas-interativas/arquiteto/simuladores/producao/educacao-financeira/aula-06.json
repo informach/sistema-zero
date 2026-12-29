@@ -11,10 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a06-p01",
         "aula": 6,
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "oficina-tio",
         "objetos": [
           "figurante-tio",
@@ -136,10 +133,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a06-p02",
         "aula": 6,
         "duracaoEstimadaS": 155,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "ponto-onibus",
         "objetos": [
           "barra-onibus",

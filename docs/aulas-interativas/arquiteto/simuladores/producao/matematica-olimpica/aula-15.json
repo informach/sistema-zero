@@ -12,11 +12,7 @@
         "aula": 15,
         "titulo": "O lado triplica, e a tinta?",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -185,11 +181,7 @@
         "aula": 15,
         "titulo": "Recalcular ou usar o fator",
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -366,24 +358,14 @@
         "aula": 15,
         "titulo": "Revisão com critério: a moldura e o vidro",
         "duracaoEstimadaS": 67,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto-escola",
           "dede-arquiteto": "dede-arquiteto-escola"
         },
         "cenario": "sala-de-aula-9-ano",
-        "objetos": [
-          "mural",
-          "foto-do-time",
-          "moldura",
-          "solucao-em-linhas",
-          "copias-do-quadrado"
-        ],
+        "objetos": ["mural", "foto-do-time", "moldura", "solucao-em-linhas", "copias-do-quadrado"],
         "planos": [
           {
             "ancora": "A Debinha vai ampliar a foto do time de vôlei para o mural da escola.",

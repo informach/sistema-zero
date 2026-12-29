@@ -12,10 +12,7 @@
         "aula": 14,
         "titulo": "Uniformes numa tabela",
         "duracaoEstimadaS": 75,
-        "elenco": [
-          "helena",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-inventor": "debinha-inventor-esporte"
@@ -151,11 +148,7 @@
         "aula": 14,
         "titulo": "A lista e a tabela",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",
@@ -311,11 +304,7 @@
         "aula": 14,
         "titulo": "Olho no raciocínio: somar não faz pares",
         "duracaoEstimadaS": 51,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

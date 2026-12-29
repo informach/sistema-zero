@@ -12,11 +12,7 @@
         "aula": 13,
         "titulo": "Número ou proporção?",
         "duracaoEstimadaS": 72,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -242,10 +238,7 @@
         "aula": 13,
         "titulo": "Quem consegue se inscrever?",
         "duracaoEstimadaS": 95,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "bancada-tres-areas",

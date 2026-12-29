@@ -12,11 +12,7 @@
         "aula": 38,
         "titulo": "O zero do quociente",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -160,11 +156,7 @@
         "aula": 38,
         "titulo": "O que a calculadora esconde",
         "duracaoEstimadaS": 107,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",

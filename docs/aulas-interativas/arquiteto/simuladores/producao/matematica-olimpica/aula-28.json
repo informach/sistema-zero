@@ -12,11 +12,7 @@
         "aula": 28,
         "titulo": "Suco e pão de queijo",
         "duracaoEstimadaS": 81,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -164,11 +160,7 @@
         "aula": 28,
         "titulo": "Uma relação só não decide",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",

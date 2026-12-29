@@ -11,12 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a01-p01",
         "aula": 1,
         "duracaoEstimadaS": 125,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "cenario": "sala-clube",
         "objetos": [
           "paginas-fanzine",
@@ -243,10 +238,7 @@
         "clipe": "olitef-inventor-fundamentos-a01-p02",
         "aula": 1,
         "duracaoEstimadaS": 136,
-        "elenco": [
-          "helena",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "debinha-inventor"],
         "cenario": "quarto-debinha",
         "objetos": [
           "primeiro-desafio-01",

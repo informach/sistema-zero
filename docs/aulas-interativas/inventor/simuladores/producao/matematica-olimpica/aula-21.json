@@ -12,11 +12,7 @@
         "aula": 21,
         "titulo": "Duas condições ao mesmo tempo",
         "duracaoEstimadaS": 88,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-esporte",
@@ -163,11 +159,7 @@
         "aula": 21,
         "titulo": "Tabela de tentativas ou barras",
         "duracaoEstimadaS": 99,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

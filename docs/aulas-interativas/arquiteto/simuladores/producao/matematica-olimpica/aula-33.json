@@ -12,11 +12,7 @@
         "aula": 33,
         "titulo": "Dois litros e mil trezentos e cinquenta",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -182,11 +178,7 @@
         "aula": 33,
         "titulo": "Tirar ou completar",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",

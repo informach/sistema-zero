@@ -12,23 +12,14 @@
         "aula": 21,
         "titulo": "O regulamento do interclasse",
         "duracaoEstimadaS": 79,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-esporte",
           "debinha-arquiteto": "debinha-arquiteto-esporte"
         },
         "cenario": "quadra-da-escola",
-        "objetos": [
-          "regulamento",
-          "quadro-de-investigacao",
-          "seta-de-implicacao",
-          "notacao"
-        ],
+        "objetos": ["regulamento", "quadro-de-investigacao", "seta-de-implicacao", "notacao"],
         "planos": [
           {
             "ancora": "O regulamento do interclasse diz: todo atleta do vôlei treina na terça.",
@@ -182,12 +173,7 @@
         "aula": 21,
         "titulo": "Três casos ou um contraexemplo",
         "duracaoEstimadaS": 97,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-esporte",
@@ -378,24 +364,14 @@
         "aula": 21,
         "titulo": "Revisão com critério: a palavra que manda",
         "duracaoEstimadaS": 79,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "laboratorio-maker",
-        "objetos": [
-          "motor",
-          "etiqueta-verde",
-          "procedimento",
-          "tablet",
-          "solucao-em-linhas"
-        ],
+        "objetos": ["motor", "etiqueta-verde", "procedimento", "tablet", "solucao-em-linhas"],
         "planos": [
           {
             "ancora": "No laboratório, o procedimento da robótica diz: todo motor aprovado no teste recebe etiqueta verde, e toda peça com etiqueta verde vai para a competição.",

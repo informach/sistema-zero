@@ -12,11 +12,7 @@
         "aula": 14,
         "titulo": "O endereço e a distância",
         "duracaoEstimadaS": 97,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -180,12 +176,7 @@
         "aula": 14,
         "titulo": "Refazer as contas ou usar o fator",
         "duracaoEstimadaS": 128,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -388,23 +379,14 @@
         "aula": 14,
         "titulo": "Revisão com critério: o fator da rampa",
         "duracaoEstimadaS": 74,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "laboratorio-maker",
-        "objetos": [
-          "maquete-da-rampa",
-          "malha",
-          "solucao-em-linhas",
-          "quadrado-sobre-o-lado"
-        ],
+        "objetos": ["maquete-da-rampa", "malha", "solucao-em-linhas", "quadrado-sobre-o-lado"],
         "planos": [
           {
             "ancora": "No laboratório, o Dedé montou a maquete de uma rampa de skate para a praça do bairro.",

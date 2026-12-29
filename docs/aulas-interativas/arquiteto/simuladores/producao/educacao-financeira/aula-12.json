@@ -11,10 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a12-p01",
         "aula": 12,
         "duracaoEstimadaS": 100,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "sala-aula-simulacao",
         "objetos": [
           "painel-simulacao",
@@ -159,10 +156,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a12-p02",
         "aula": 12,
         "duracaoEstimadaS": 153,
-        "elenco": [
-          "helena",
-          "zappy"
-        ],
+        "elenco": ["helena", "zappy"],
         "cenario": "feira-bolsa",
         "objetos": [
           "feira-pedacos",

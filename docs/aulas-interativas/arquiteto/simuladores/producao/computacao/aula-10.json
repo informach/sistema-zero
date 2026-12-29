@@ -12,10 +12,7 @@
         "aula": 10,
         "titulo": "Só o dado necessário",
         "duracaoEstimadaS": 73,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "sala-de-casa",
         "objetos": [
           "celular-do-dede",
@@ -233,10 +230,7 @@
         "aula": 10,
         "titulo": "O que os termos dizem",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "sala-de-casa",
         "objetos": [
           "celular-da-debinha",

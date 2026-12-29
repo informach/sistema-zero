@@ -12,11 +12,7 @@
         "aula": 11,
         "titulo": "Duas músicas para o vídeo",
         "duracaoEstimadaS": 64,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -208,11 +204,7 @@
         "aula": 11,
         "titulo": "Quando não é discordância",
         "duracaoEstimadaS": 89,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "cenario": "corredor-da-escola",
         "objetos": [
           "caso-um",

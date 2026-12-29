@@ -12,11 +12,7 @@
         "aula": 4,
         "titulo": "Um centímetro no mapa",
         "duracaoEstimadaS": 80,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-inventor": "debinha-inventor-esporte"
@@ -154,11 +150,7 @@
         "aula": 4,
         "titulo": "Quando a escala muda",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -352,11 +344,7 @@
         "aula": 4,
         "titulo": "Olho no raciocínio: um quarto do tamanho de uma piscina",
         "duracaoEstimadaS": 68,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

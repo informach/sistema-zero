@@ -12,11 +12,7 @@
         "aula": 22,
         "titulo": "Contado duas vezes",
         "duracaoEstimadaS": 73,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",
@@ -168,12 +164,7 @@
         "aula": 22,
         "titulo": "Tirar o meio uma vez só",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",

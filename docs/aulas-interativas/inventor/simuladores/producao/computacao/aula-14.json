@@ -12,11 +12,7 @@
         "aula": 14,
         "titulo": "O Pega-Pipoca",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -224,12 +220,7 @@
         "aula": 14,
         "titulo": "A fase mais longa",
         "duracaoEstimadaS": 90,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "tela-do-pega-pipoca",

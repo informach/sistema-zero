@@ -11,11 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a03-p01",
         "aula": 3,
         "duracaoEstimadaS": 94,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
         "cenario": "bancada-lojas",
         "objetos": [
           "notebook",
@@ -156,10 +152,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a03-p02",
         "aula": 3,
         "duracaoEstimadaS": 158,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "linha-meta",
         "objetos": [
           "celular-trincado",

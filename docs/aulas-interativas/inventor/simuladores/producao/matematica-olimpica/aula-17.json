@@ -12,11 +12,7 @@
         "aula": 17,
         "titulo": "O que a placa garante",
         "duracaoEstimadaS": 96,
-        "elenco": [
-          "helena",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-inventor": "debinha-inventor-escola"
@@ -216,11 +212,7 @@
         "aula": 17,
         "titulo": "Três testes ou um contraexemplo",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",
@@ -384,11 +376,7 @@
         "aula": 17,
         "titulo": "Olho no raciocínio: a seta ao contrário",
         "duracaoEstimadaS": 62,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-skate",

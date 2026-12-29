@@ -12,11 +12,7 @@
         "aula": 16,
         "titulo": "O varal de luzes",
         "duracaoEstimadaS": 109,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "debinha-arquiteto": "debinha-arquiteto-esporte",
@@ -201,11 +197,7 @@
         "aula": 16,
         "titulo": "Desenhar e medir ou tirar os quadrados",
         "duracaoEstimadaS": 117,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -382,24 +374,14 @@
         "aula": 16,
         "titulo": "Revisão com critério: o maior lado da tirolesa",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
           "debinha-arquiteto": "debinha-arquiteto"
         },
         "cenario": "trilha-do-parque-estadual",
-        "objetos": [
-          "tirolesa",
-          "cabo",
-          "solucao-em-linhas",
-          "quadrado-sobre-o-lado"
-        ],
+        "objetos": ["tirolesa", "cabo", "solucao-em-linhas", "quadrado-sobre-o-lado"],
         "planos": [
           {
             "ancora": "Na viagem de formatura, a turma vai descer de tirolesa.",

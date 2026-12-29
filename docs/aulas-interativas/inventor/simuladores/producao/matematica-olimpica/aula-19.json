@@ -12,11 +12,7 @@
         "aula": 19,
         "titulo": "Tirar o que você já conhece",
         "duracaoEstimadaS": 91,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -179,12 +175,7 @@
         "aula": 19,
         "titulo": "Começar pela pista mais simples",
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

@@ -12,12 +12,7 @@
         "aula": 8,
         "titulo": "Cachorro come pizza",
         "duracaoEstimadaS": 66,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor", "zappy"],
         "cenario": "corredor-da-escola",
         "objetos": [
           "cartao-cachorro",
@@ -232,11 +227,7 @@
         "aula": 8,
         "titulo": "O cartão repetido",
         "duracaoEstimadaS": 85,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "corredor-da-escola",
         "objetos": [
           "cartoes-recebidos",

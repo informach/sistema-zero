@@ -12,11 +12,7 @@
         "aula": 1,
         "titulo": "A regra que o robô precisa seguir",
         "duracaoEstimadaS": 138,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "zappy"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto"
@@ -246,11 +242,7 @@
         "aula": 1,
         "titulo": "Dois cartões iguais",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -449,11 +441,7 @@
         "aula": 1,
         "titulo": "Revisão com critério: o zero não guarda a casa",
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",

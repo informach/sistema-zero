@@ -44,50 +44,27 @@
                   "grupos": [
                     {
                       "nome": "Centro",
-                      "opcoes": [
-                        "20%",
-                        "40%"
-                      ]
+                      "opcoes": ["20%", "40%"]
                     },
                     {
                       "nome": "Vale",
-                      "opcoes": [
-                        "12%",
-                        "20%",
-                        "40%"
-                      ]
+                      "opcoes": ["12%", "20%", "40%"]
                     },
                     {
                       "nome": "Primeiro teste",
-                      "opcoes": [
-                        "Centro",
-                        "Vale"
-                      ]
+                      "opcoes": ["Centro", "Vale"]
                     }
                   ],
-                  "exemplo": [
-                    1,
-                    0,
-                    0
-                  ],
+                  "exemplo": [1, 0, 0],
                   "previsao": {
                     "nome": "Qual bairro tem mais pessoas sem transporte em números absolutos?",
-                    "opcoes": [
-                      "Centro",
-                      "Vale"
-                    ]
+                    "opcoes": ["Centro", "Vale"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "bairro",
-                  "planos": [
-                    [
-                      0,
-                      2,
-                      1
-                    ]
-                  ],
+                  "planos": [[0, 2, 1]],
                   "ajuste": "O Centro já tem base de cem pessoas.",
                   "tente": "A parcela do Centro está certa. Agora o Vale: quantos de cada cem precisam de transporte?",
                   "explanation": "O Vale tem quarenta por cento contra vinte do Centro. O critério escolhido muda a prioridade."
@@ -115,33 +92,19 @@
                   "grupos": [
                     {
                       "nome": "Versão digital",
-                      "opcoes": [
-                        "Vídeo obrigatório",
-                        "Texto acessível"
-                      ]
+                      "opcoes": ["Vídeo obrigatório", "Texto acessível"]
                     },
                     {
                       "nome": "Sem conexão",
-                      "opcoes": [
-                        "Só formulário online",
-                        "Balcão presencial"
-                      ]
+                      "opcoes": ["Só formulário online", "Balcão presencial"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    0
-                  ]
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "acesso",
-                  "planos": [
-                    [
-                      1,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 1]],
                   "ajuste": "Trinta megabytes ultrapassam o plano disponível.",
                   "tente": "A versão digital cabe no plano. Agora: como se inscreve quem está sem internet nenhuma?",
                   "explanation": "Texto leve e atendimento presencial cobrem os três perfis simulados. A turma ainda precisa ouvir quem usa cada opção."
@@ -159,17 +122,13 @@
       "title": "Número ou proporção?",
       "objective": "Analisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -177,17 +136,13 @@
       "title": "Quem consegue se inscrever?",
       "objective": "Analisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -195,17 +150,13 @@
       "title": "Faça você",
       "objective": "Analisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

@@ -11,11 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a02-p01",
         "aula": 2,
         "duracaoEstimadaS": 86,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "estudio-podcast",
         "objetos": [
           "microfone",
@@ -175,11 +171,7 @@
         "clipe": "olitef-inventor-fundamentos-a02-p02",
         "aula": 2,
         "duracaoEstimadaS": 122,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "zappy"
-        ],
+        "elenco": ["helena", "dede-inventor", "zappy"],
         "cenario": "escrivaninha-dede",
         "objetos": [
           "primeiro-desafio-02",

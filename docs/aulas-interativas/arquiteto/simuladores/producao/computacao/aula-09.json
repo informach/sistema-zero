@@ -12,11 +12,7 @@
         "aula": 9,
         "titulo": "Guardado no aparelho",
         "duracaoEstimadaS": 74,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -253,10 +249,7 @@
         "aula": 9,
         "titulo": "Protegido no caminho",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "praca-do-bairro",
         "objetos": [
           "celular-da-debinha",

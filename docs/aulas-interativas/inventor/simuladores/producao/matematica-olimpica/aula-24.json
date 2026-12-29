@@ -12,10 +12,7 @@
         "aula": 24,
         "titulo": "Cortar os lados",
         "duracaoEstimadaS": 92,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola"
@@ -139,11 +136,7 @@
         "aula": 24,
         "titulo": "Os quatro pedaços",
         "duracaoEstimadaS": 89,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-horta",

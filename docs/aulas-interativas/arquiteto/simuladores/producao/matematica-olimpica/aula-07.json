@@ -12,11 +12,7 @@
         "aula": 7,
         "titulo": "O resto é menor que o divisor",
         "duracaoEstimadaS": 79,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto",
@@ -171,11 +167,7 @@
         "aula": 7,
         "titulo": "Três testes ou uma conta com o resto",
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-escola",
@@ -360,23 +352,14 @@
         "aula": 7,
         "titulo": "Revisão com critério: a sobra maior que o grupo",
         "duracaoEstimadaS": 77,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "figurino": {
           "helena": "helena-aula",
           "dede-arquiteto": "dede-arquiteto-esporte",
           "debinha-arquiteto": "debinha-arquiteto-esporte"
         },
         "cenario": "quadra-da-escola",
-        "objetos": [
-          "placar-eletronico",
-          "colete",
-          "solucao-em-linhas",
-          "numeral-grande"
-        ],
+        "objetos": ["placar-eletronico", "colete", "solucao-em-linhas", "numeral-grande"],
         "planos": [
           {
             "ancora": "No interclasse, os quarenta e quatro alunos do nono ano vão ser divididos em times de seis para o vôlei.",

@@ -12,10 +12,7 @@
         "aula": 14,
         "titulo": "Energia e voz",
         "duracaoEstimadaS": 76,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "estudio-da-radio",
         "objetos": [
           "computador-da-radio",
@@ -231,10 +228,7 @@
         "aula": 14,
         "titulo": "Mais de uma medida",
         "duracaoEstimadaS": 108,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "bancada-tres-areas",

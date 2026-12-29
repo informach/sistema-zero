@@ -12,11 +12,7 @@
         "aula": 6,
         "titulo": "Dividir o trabalho",
         "duracaoEstimadaS": 75,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -255,11 +251,7 @@
         "aula": 6,
         "titulo": "A última gravação",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "sala-de-projetos",
         "objetos": [
           "planilha-do-placar",

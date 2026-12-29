@@ -11,10 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a08-p01",
         "aula": 8,
         "duracaoEstimadaS": 102,
-        "elenco": [
-          "helena",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "debinha-arquiteto"],
         "cenario": "extrato-viagem",
         "objetos": [
           "notebook",
@@ -156,10 +153,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a08-p02",
         "aula": 8,
         "duracaoEstimadaS": 143,
-        "elenco": [
-          "helena",
-          "dede-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto"],
         "cenario": "quarto-dede-show",
         "objetos": [
           "poster-banda",

@@ -44,42 +44,23 @@
                   "grupos": [
                     {
                       "nome": "Parar quando",
-                      "opcoes": [
-                        "Nível = 1",
-                        "Nível = 0"
-                      ]
+                      "opcoes": ["Nível = 1", "Nível = 0"]
                     },
                     {
                       "nome": "Enviar para cada ponta",
-                      "opcoes": [
-                        "Mesmo nível",
-                        "Nível menos 1",
-                        "Nível menos 2"
-                      ]
+                      "opcoes": ["Mesmo nível", "Nível menos 1", "Nível menos 2"]
                     }
                   ],
-                  "exemplo": [
-                    0,
-                    2
-                  ],
+                  "exemplo": [0, 2],
                   "previsao": {
                     "nome": "Quantos segmentos vão aparecer?",
-                    "opcoes": [
-                      "3",
-                      "6",
-                      "7"
-                    ]
+                    "opcoes": ["3", "6", "7"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "ramos",
-                  "planos": [
-                    [
-                      1,
-                      1
-                    ]
-                  ],
+                  "planos": [[1, 1]],
                   "ajuste": "Parar em um corta o último nível.",
                   "tente": "A parada está certa. Agora siga os níveis a partir do 3: a árvore desenhou os três?",
                   "explanation": "Um ramo gerou dois, depois quatro. O caso zero encerrou as chamadas. São sete segmentos."
@@ -107,42 +88,23 @@
                   "grupos": [
                     {
                       "nome": "Próxima chamada",
-                      "opcoes": [
-                        "soma(n − 1)",
-                        "soma(n)",
-                        "soma(n − 2)"
-                      ]
+                      "opcoes": ["soma(n − 1)", "soma(n)", "soma(n − 2)"]
                     },
                     {
                       "nome": "Na volta",
-                      "opcoes": [
-                        "Devolver só n",
-                        "Adicionar n ao subtotal"
-                      ]
+                      "opcoes": ["Devolver só n", "Adicionar n ao subtotal"]
                     }
                   ],
-                  "exemplo": [
-                    1,
-                    0
-                  ],
+                  "exemplo": [1, 0],
                   "previsao": {
                     "nome": "Quanto vale soma(4)?",
-                    "opcoes": [
-                      "4",
-                      "6",
-                      "10"
-                    ]
+                    "opcoes": ["4", "6", "10"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "soma",
-                  "planos": [
-                    [
-                      0,
-                      1
-                    ]
-                  ],
+                  "planos": [[0, 1]],
                   "ajuste": "A chamada precisa diminuir e visitar todas as fileiras.",
                   "tente": "A chamada está certa. Agora olhe a volta: soma(4) contou as cadeiras das fileiras de baixo?",
                   "explanation": "Ao voltar do zero, os subtotais foram um, três, seis e dez."
@@ -160,17 +122,13 @@
       "title": "A regra que chama a si mesma",
       "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -178,17 +136,13 @@
       "title": "A volta das chamadas",
       "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2"
-      ],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -196,17 +150,13 @@
       "title": "Faça você",
       "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

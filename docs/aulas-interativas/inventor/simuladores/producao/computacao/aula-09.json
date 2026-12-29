@@ -12,11 +12,7 @@
         "aula": 9,
         "titulo": "Cartaz final de verdade",
         "duracaoEstimadaS": 65,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "cenario": "laboratorio-de-projetos",
         "objetos": [
           "bancada-tres-areas",
@@ -216,10 +212,7 @@
         "aula": 9,
         "titulo": "Nove bandeirinhas em três grupos",
         "duracaoEstimadaS": 93,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "cenario": "patio-festa-junina",
         "objetos": [
           "varal-de-bandeirinhas",

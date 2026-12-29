@@ -11,10 +11,7 @@
         "clipe": "olitef-inventor-fundamentos-a08-p01",
         "aula": 8,
         "duracaoEstimadaS": 76,
-        "elenco": [
-          "helena",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "debinha-inventor"],
         "cenario": "extrato-viagem",
         "objetos": [
           "celular",
@@ -136,10 +133,7 @@
         "clipe": "olitef-inventor-fundamentos-a08-p02",
         "aula": 8,
         "duracaoEstimadaS": 115,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "cenario": "calendario-festival",
         "objetos": [
           "primeiro-desafio-08",

@@ -12,11 +12,7 @@
         "aula": 8,
         "titulo": "Tirar a diferença primeiro",
         "duracaoEstimadaS": 75,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-skate",
@@ -173,11 +169,7 @@
         "aula": 8,
         "titulo": "A tabela e as barras",
         "duracaoEstimadaS": 98,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -316,11 +308,7 @@
         "aula": 8,
         "titulo": "Olho no raciocínio: o que sobra depois de tirar",
         "duracaoEstimadaS": 58,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola",

@@ -26,10 +26,7 @@
         "kind": "studio",
         "purpose": "experiment",
         "level": "avancado-2d",
-        "allowedModes": [
-          "blocks",
-          "bridge"
-        ],
+        "allowedModes": ["blocks", "bridge"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_css_body_background",
@@ -153,10 +150,7 @@
                 {
                   "type": "funcDecl",
                   "name": "visitante",
-                  "params": [
-                    "oficina",
-                    "som"
-                  ],
+                  "params": ["oficina", "som"],
                   "body": [
                     {
                       "type": "if",
@@ -862,45 +856,23 @@
                   "grupos": [
                     {
                       "nome": "Sem oficina",
-                      "opcoes": [
-                        "Pátio",
-                        "Estúdio",
-                        "Bancada"
-                      ]
+                      "opcoes": ["Pátio", "Estúdio", "Bancada"]
                     },
                     {
                       "nome": "Com oficina e som",
-                      "opcoes": [
-                        "Bancada",
-                        "Estúdio",
-                        "Pátio"
-                      ]
+                      "opcoes": ["Bancada", "Estúdio", "Pátio"]
                     },
                     {
                       "nome": "Com oficina sem som",
-                      "opcoes": [
-                        "Estúdio",
-                        "Pátio",
-                        "Bancada"
-                      ]
+                      "opcoes": ["Estúdio", "Pátio", "Bancada"]
                     }
                   ],
-                  "exemplo": [
-                    1,
-                    0,
-                    0
-                  ]
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "arvore",
-                  "planos": [
-                    [
-                      0,
-                      1,
-                      2
-                    ]
-                  ],
+                  "planos": [[0, 1, 2]],
                   "ajuste": "Uma pessoa sem oficina foi encaminhada a uma atividade.",
                   "tente": "Quem veio passear está no lugar certo. Siga o ramo de quem tem oficina: o lugar escolhido combina com som ou sem som?",
                   "explanation": "Os três perfis chegaram a seus destinos. A segunda pergunta só foi necessária em duas rotas."
@@ -928,47 +900,23 @@
                   "grupos": [
                     {
                       "nome": "Primeiro trecho",
-                      "opcoes": [
-                        "Jardim",
-                        "Café",
-                        "Praça"
-                      ]
+                      "opcoes": ["Jardim", "Café", "Praça"]
                     },
                     {
                       "nome": "Segundo trecho",
-                      "opcoes": [
-                        "Café",
-                        "Palco",
-                        "Entrada"
-                      ]
+                      "opcoes": ["Café", "Palco", "Entrada"]
                     }
                   ],
-                  "exemplo": [
-                    1,
-                    2
-                  ],
+                  "exemplo": [1, 2],
                   "previsao": {
                     "nome": "Quantas rotas de dois trechos atendem?",
-                    "opcoes": [
-                      "1",
-                      "2",
-                      "3"
-                    ]
+                    "opcoes": ["1", "2", "3"]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "grafo",
-                  "planos": [
-                    [
-                      0,
-                      1
-                    ],
-                    [
-                      2,
-                      1
-                    ]
-                  ],
+                  "planos": [[0, 1], [2, 1]],
                   "ajuste": "O Café não tem ligação direta com a Entrada.",
                   "tente": "O primeiro trecho está certo. Agora confira onde o segundo trecho termina.",
                   "explanation": "A rota tem dois trechos. Troque Jardim por Praça, ou o contrário, para testar outro caminho."
@@ -986,17 +934,13 @@
       "title": "Perguntas que abrem ramos",
       "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1"
-      ],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1"
-        ]
+        "blockIds": ["video-1"]
       }
     },
     {
@@ -1004,19 +948,13 @@
       "title": "Pontos e ligações",
       "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
       "intent": "explanation",
-      "blockKeys": [
-        "fala-crie",
-        "video-2",
-        "crie"
-      ],
+      "blockKeys": ["fala-crie", "video-2", "crie"],
       "workspaceKey": "crie",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2"
-        ],
+        "blockIds": ["video-2"],
         "projectChecks": [
           {
             "id": "arquiteto-crie-1",
@@ -1027,17 +965,11 @@
               "name": "visitante",
               "cases": [
                 {
-                  "args": [
-                    "não",
-                    "não"
-                  ],
+                  "args": ["não", "não"],
                   "expected": "Pátio"
                 },
                 {
-                  "args": [
-                    "não",
-                    "sim"
-                  ],
+                  "args": ["não", "sim"],
                   "expected": "Pátio"
                 }
               ]
@@ -1053,10 +985,7 @@
               "name": "visitante",
               "cases": [
                 {
-                  "args": [
-                    "sim",
-                    "sim"
-                  ],
+                  "args": ["sim", "sim"],
                   "expected": "Estúdio"
                 }
               ]
@@ -1072,10 +1001,7 @@
               "name": "visitante",
               "cases": [
                 {
-                  "args": [
-                    "sim",
-                    "não"
-                  ],
+                  "args": ["sim", "não"],
                   "expected": "Bancada"
                 }
               ]
@@ -1090,17 +1016,13 @@
       "title": "Faça você",
       "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ]

@@ -12,10 +12,7 @@
         "aula": 12,
         "titulo": "Menos palco, mais fita",
         "duracaoEstimadaS": 87,
-        "elenco": [
-          "helena",
-          "dede-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor-escola"
@@ -180,11 +177,7 @@
         "aula": 12,
         "titulo": "Dividir ou completar",
         "duracaoEstimadaS": 111,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",
@@ -342,11 +335,7 @@
         "aula": 12,
         "titulo": "Olho no raciocínio: a borda que muda de lugar",
         "duracaoEstimadaS": 76,
-        "elenco": [
-          "helena",
-          "dede-inventor",
-          "debinha-inventor"
-        ],
+        "elenco": ["helena", "dede-inventor", "debinha-inventor"],
         "figurino": {
           "helena": "helena-aula",
           "dede-inventor": "dede-inventor",

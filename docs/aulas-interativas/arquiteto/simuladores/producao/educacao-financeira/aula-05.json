@@ -11,11 +11,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a05-p01",
         "aula": 5,
         "duracaoEstimadaS": 83,
-        "elenco": [
-          "helena",
-          "dede-arquiteto",
-          "debinha-arquiteto"
-        ],
+        "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
         "cenario": "bancada-juros",
         "objetos": [
           "meme-patinete-alugado",
@@ -149,10 +145,7 @@
         "clipe": "olitef-arquiteto-fundamentos-a05-p02",
         "aula": 5,
         "duracaoEstimadaS": 142,
-        "elenco": [
-          "helena",
-          "zappy"
-        ],
+        "elenco": ["helena", "zappy"],
         "cenario": "quadro-caminhos",
         "objetos": [
           "meme-video-compartilhado",
