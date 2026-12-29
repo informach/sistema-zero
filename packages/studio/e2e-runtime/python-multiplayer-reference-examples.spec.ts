@@ -132,8 +132,9 @@ async function abrirEditor(page: Page, plano: PlanoDoExemplo, erros: string[]) {
 }
 
 /**
- * A tela Python do jogador recebe o foco: primeiro sem clique (o clique no jogo também leva o
- * personagem na direção dele); se o navegador não passar o foco assim, o clique num canto.
+ * A tela Python do jogador recebe o foco pelo clique do botão do meio num canto do jogo: o clique
+ * do botão principal (ou o toque) também é um controle e leva o personagem na direção dele, e o
+ * foco por script não bastava no WebKit (o quadro dizia ter o foco e a seta caía na tela de antes).
  */
 const focar: Focar = async (page, vaga) => {
   const quadro = page.locator(`iframe[title="Tela do Jogador ${vaga}"]`)
@@ -141,10 +142,8 @@ const focar: Focar = async (page, vaga) => {
     .frameLocator(`iframe[title="Tela do Jogador ${vaga}"]`)
     .locator('canvas')
     .first()
-  await focarTela(
-    quadro,
-    () => canvas.click({ position: { x: 5, y: 5 }, timeout: 60_000 }),
-    () => canvas.focus({ timeout: 60_000 }),
+  await focarTela(quadro, () =>
+    canvas.click({ button: 'middle', position: { x: 5, y: 5 }, timeout: 60_000 }),
   )
 }
 
