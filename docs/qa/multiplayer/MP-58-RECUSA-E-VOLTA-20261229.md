@@ -3,29 +3,29 @@
 Duas pendências: a da MP-58 ("a recusa na publicação do jogo que projeta passar de 256 KiB/s") e a da
 MP-49 (no ensaio da rede de casa, o computador que ficou 30 s sem rede levou cerca de 52 s para voltar, e
 a sala guarda o lugar só 60 s). Branch `feat/multiplayer-mp58-vigia-20261229` (worktree
-`D:/sz-mp58-vigia-20261229`), a partir da origin/staging `42423f848e`.
+`D:/sz-mp58-vigia-20261229`), a partir da origin/staging `42423f848e` e juntada por merge com a `1f8724cbf5`.
 
 ## Resultado
 
-- **Código verificado:** `398946b346708a7a81a392e26882e6b1fc3b76bc` (ref `qa/multiplayer-mp58-20261229-b`,
-  já com a origin/staging `42423f848e`), CI completo run
-  [`52464036824`](https://github.com/informach/sistema-zero/actions/runs/52464036824) (tentativa 2 só
-  dos que reprovaram). Verdes os 45 jobs que rodaram, entre eles `multiplayer-rede-de-casa` (a volta em
-  0,769 s, exigida em até 3 s), os três `multiplayer-pacote-local` (os testes novos do servidor em
-  Windows, macOS e Linux), `multiplayer-baixar-fonte`, `multiplayer-raylib-mac`, `ci-multiplayer` (o
-  teste da projeção com o kernel), `ci-estudio`, `ci-demais`, `ci-banco`, `ci-sandbox`, typecheck 0, 2 e
-  3 (o Core, o `multiplayer-sim` e o `multiplayer-python`) e as e2e do Estúdio e do Multiplayer.
-- **Reprovados iguais na origin/staging `42423f848e`** (run
-  [`52449200304`](https://github.com/informach/sistema-zero/actions/runs/52449200304); nada desta
-  entrega toca neles; o agregador `ci` reprova com eles, como na staging):
+- **Código verificado:** `3791d5f4d2076c1c4946e1c0eacdc68ccc402e47` (ref `qa/multiplayer-mp58-20261229-d`, com a origin/staging
+  `1f8724cbf5` juntada por merge), CI completo run
+  [`52476299297`](https://github.com/informach/sistema-zero/actions/runs/52476299297), na primeira
+  tentativa. Verdes os 45 jobs que rodaram, entre eles `multiplayer-rede-de-casa` (a volta em 0,766 s,
+  exigida em até 3 s), os três `multiplayer-pacote-local` (os testes novos do servidor em Windows, macOS
+  e Linux), `multiplayer-baixar-fonte`, `multiplayer-raylib-mac`, `multiplayer-kernel`, `ci-multiplayer`
+  (o teste da projeção com o kernel), `ci-estudio`, `ci-demais`, `ci-banco`, `ci-sandbox`, typecheck 0, 2
+  e 3 (o Core, o `multiplayer-sim` e o `multiplayer-python`) e as e2e do Estúdio e do Multiplayer.
+- **Reprovados iguais na origin/staging** (nada desta entrega toca neles; o agregador `ci` reprova com
+  eles, como na staging):
   - `ci-pacotes`: `core/src/kids-platform/learning.test.ts` ("orientação cresce por faixa sem remover apoio
-    e fundamentos do Realizador": a frase do Realizador não tem "apoio"). Igual na staging (job
-    162273208696). Na tentativa 1, antes do Core, um teste do community-kids
-    (`bibliotecas/carregamento-do-mapa.test.ts`) reprovou uma vez e passou na tentativa 2 e no run `-a`.
+    e fundamentos do Realizador": a frase do Realizador não tem "apoio"). Igual na staging `1f8724cbf5`
+    (run `52465067240`, job 162302952141) e na `42423f848e` (run `52449200304`, job 162273208696).
   - `typecheck-1`: o typecheck do `admin` sem memória ("JavaScript heap out of memory"). Igual na staging
-    (job 162273208781).
-- **Run anterior** (`52457367828`, ref `-a`, o mesmo código com o limite provisório de 5 s): os mesmos
-  verdes; o `ci-demais` foi cancelado com o checkout parado 30 min (infraestrutura) e passou no `-b`.
+    `1f8724cbf5` (job 162302952271) e na `42423f848e` (job 162273208781).
+- **Runs anteriores, o mesmo código sem a staging nova:** `52464036824` (ref `-b`, `398946b346`, os mesmos
+  verdes e reprovados; um teste do community-kids, `bibliotecas/carregamento-do-mapa.test.ts`, reprovou uma
+  vez e passou na tentativa 2) e `52457367828` (ref `-a`, limite provisório de 5 s; o `ci-demais` foi
+  cancelado com o checkout parado 30 min, infraestrutura).
 - Depois do código verificado, só documentação mudou (este recibo).
 
 ## Parte 1: a saída de um jogo pelas regras, e por que a recusa ainda não está ligada
@@ -133,7 +133,7 @@ A sala mostrou "Jogador 3 caiu. O lugar fica guardado por 60 segundos." e o pc3 
 vaga 3, com todo tick com o hash do kernel. Os comandos do Docker levaram 43 ms (`disconnect`) e 35 ms
 (`connect`). **O limite do ensaio ficou em 3 s** (`VOLTA_MAXIMA_SEGUNDOS`): a espera de 1 s entre
 tentativas mais uma tentativa inteira de 2 s (a de uma rede que volta no meio dela), cerca de 4 vezes o
-medido. O run `-a` mediu com o limite provisório de 5 s; o código final exige 3 s e mediu 0,769 s no run `52464036824` (silêncio 30,8 s, 1.423 ticks, maior intervalo dos outros 40 ms).
+medido. O run `-a` mediu com o limite provisório de 5 s; o código final exige 3 s e mediu 0,769 s no run `52464036824` e 0,766 s no `52476299297` (silêncio 30,8 s, 1.423 ticks, maior intervalo dos outros 40 a 41 ms).
 
 **Regenerados:** `packages/studio/src/export/multiplayerPythonPackage.generated.ts`
 (`packages/multiplayer-python/scripts/gerar.ts`) e o manifesto `packages/multiplayer-sim/releases/1.0.0.json`
