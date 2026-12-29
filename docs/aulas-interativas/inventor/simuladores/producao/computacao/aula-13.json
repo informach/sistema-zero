@@ -1,0 +1,442 @@
+{
+  "aula": 13,
+  "titulo": "O laboratório de luz",
+  "manifesto": "cursos/computacao/aula-13.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] A turma quer saber quanta água de chuva a horta da escola consegue guardar em cinco dias. Medir de verdade demora, então a equipe montou um modelo: uma versão simplificada, com números inventados para testar a ideia. No modelo, cada dia de chuva junta 5 litros no tambor, e dia seco junta zero. [curious] Os cinco dias viraram uma lista: chuva, seco, seco, chuva, chuva. O programa percorre a lista, olha cada dia e, se for de chuva, soma 5 no total. [curious] Quantos dias de chuva tem na lista? Mostre com os dedos. [short pause] [pleased, lively voice] Três, então o modelo prevê 15 litros. [curious] E se eu somar 5 todo dia, sem nem olhar a lista? [thoughtful] Boa pergunta, Zappy! Que resultado essa versão daria, e por que ele não serve para a pergunta da turma? [short pause] [upbeat, encouraging voice] Daria 25 litros em cinco dias, contando até os secos. No painel, confira quando somar.",
+      "cena": {
+        "clipe": "computacao-inventor-a13-p01",
+        "aula": 13,
+        "titulo": "A chuva no modelo",
+        "duracaoEstimadaS": 66,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "cenario": "horta-da-escola",
+        "objetos": [
+          "horta",
+          "tambor-de-chuva",
+          "lista-da-semana",
+          "icone-chuva",
+          "icone-seco",
+          "seta-de-leitura",
+          "total-de-litros",
+          "versao-sem-olhar",
+          "painel-luz-e-sombra"
+        ],
+        "planos": [
+          {
+            "ancora": "a horta da escola",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a equipe montou um modelo:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "cada dia de chuva junta 5 litros no tambor,",
+            "plano": "detalhe",
+            "alvo": "icone-chuva"
+          },
+          {
+            "ancora": "chuva, seco, seco, chuva, chuva.",
+            "plano": "detalhe",
+            "alvo": "lista-da-semana"
+          },
+          {
+            "ancora": "olha cada dia e, se for de chuva, soma 5 no total.",
+            "plano": "detalhe",
+            "alvo": "seta-de-leitura"
+          },
+          {
+            "ancora": "Quantos dias de chuva tem na lista? Mostre com os dedos.",
+            "plano": "detalhe",
+            "alvo": "lista-da-semana"
+          },
+          {
+            "ancora": "Três, então o modelo prevê 15 litros.",
+            "plano": "detalhe",
+            "alvo": "total-de-litros"
+          },
+          {
+            "ancora": "E se eu somar 5 todo dia, sem nem olhar a lista?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Que resultado essa versão daria, e por que ele não serve para a pergunta da turma?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Daria 25 litros em cinco dias, contando até os secos.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "a horta da escola",
+            "alvo": "horta",
+            "mecanismo": "aparecer",
+            "detalhe": "Horta da escola com canteiros e um tambor de chuva ligado à calha do telhado; a dupla com uma prancheta"
+          },
+          {
+            "ancora": "a horta da escola",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a horta da escola",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a horta da escola",
+            "alvo": "debinha-inventor",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a equipe montou um modelo:",
+            "alvo": "tambor-de-chuva",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado de um tambor desenhado em esquema, mais simples que o de verdade, com a etiqueta modelo e números inventados"
+          },
+          {
+            "ancora": "a equipe montou um modelo:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "cada dia de chuva junta 5 litros no tambor,",
+            "alvo": "icone-chuva",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Um ícone de nuvem com chuva faz o tambor do esquema subir um degrau de 5; um ícone de sol não muda nada"
+          },
+          {
+            "ancora": "cada dia de chuva junta 5 litros no tambor,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "chuva, seco, seco, chuva, chuva.",
+            "alvo": "lista-da-semana",
+            "mecanismo": "contar",
+            "detalhe": "Cinco quadradinhos aparecem em fila, um por dia, com o ícone de chuva (gotas) ou de seco (sol), quando são ditos"
+          },
+          {
+            "ancora": "chuva, seco, seco, chuva, chuva.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "olha cada dia e, se for de chuva, soma 5 no total.",
+            "alvo": "seta-de-leitura",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta de leitura passa pelo primeiro dia, e o total sobe para 5; a seta para antes do segundo dia"
+          },
+          {
+            "ancora": "olha cada dia e, se for de chuva, soma 5 no total.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quantos dias de chuva tem na lista? Mostre com os dedos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos dias de chuva tem na lista? Mostre com os dedos.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Três, então o modelo prevê 15 litros.",
+            "alvo": "total-de-litros",
+            "mecanismo": "contar",
+            "detalhe": "A seta percorre a lista; os três dias de chuva acendem um a um e o total sobe 5, 10 e 15"
+          },
+          {
+            "ancora": "Três, então o modelo prevê 15 litros.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E se eu somar 5 todo dia, sem nem olhar a lista?",
+            "alvo": "versao-sem-olhar",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Ao lado da lista, a versão do Dedé: a mesma lista com um mais 5 em cada dia, inclusive nos secos; o total dela fica em branco e não aparece depois"
+          },
+          {
+            "ancora": "E se eu somar 5 todo dia, sem nem olhar a lista?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Que resultado essa versão daria, e por que ele não serve para a pergunta da turma?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Daria 25 litros em cinco dias, contando até os secos.",
+            "alvo": "painel-luz-e-sombra",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, um painel solar de esquema com ícones de luz e sombra ainda apagados"
+          },
+          {
+            "ancora": "Daria 25 litros em cinco dias, contando até os secos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas versões lado a lado, com o total do Dedé em branco, e o painel de luz e sombra apagado ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] Na horta, o modelo soma 5 litros por dia de chuva. Na primeira simulação, choveu três dias. Agora choveu um dia só. [interested, animated voice] Quantos litros a menos que na primeira simulação? Diga em voz alta. [short pause] [pleased, lively voice] Dez a menos: 5 litros contra 15. [pleased, lively voice] Vou pôr no cartaz: a horta junta 5 litros por dia de chuva. [engaging, energetic, conversational voice] Só que essa frase parece uma medição de verdade, e não é. Os números foram inventados, e o modelo deixa coisas de fora: uma chuva forte e uma garoa contam igual, e a água que evapora nem aparece. Quem lê precisa saber de onde vieram os dados. [thoughtful] Que outra coisa do mundo real o modelo deixa de fora? E como a Debinha poderia reescrever a frase? [short pause] [interested, animated voice] O modelo também ignora vazamentos. No cartaz, eu escreveria que são 5 litros por dia de chuva nessa simulação.\n\n[engaging, energetic, conversational voice] Uma previsão é diferente de uma medição. No navegador da missão, procuro a origem dos dados e confiro como cada equipe mediu a luz antes de citar. Uma hora iluminada produz duas unidades. Se o sensor passar a hora seguinte na sombra, registro zero nessa linha. A soma e o gráfico contam a mesma história.\n\n[upbeat, encouraging voice] Agora é a sua vez: calcule a energia no modelo de luz e sombra e, depois, compare duas séries e diga de onde vieram os dados. Pesquise os relatórios no navegador da missão e confira o gráfico na planilha.",
+      "cena": {
+        "clipe": "computacao-inventor-a13-p02",
+        "aula": 13,
+        "titulo": "O que o modelo não mostra",
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "debinha-inventor"
+        ],
+        "cenario": "horta-da-escola",
+        "objetos": [
+          "lista-da-semana",
+          "segunda-semana",
+          "barras-das-semanas",
+          "cartaz-da-horta",
+          "chuva-forte-e-garoa",
+          "evaporacao",
+          "selo-de-simulacao",
+          "series-de-luz",
+          "computador-iv-0-13-3",
+          "computador-iv-0-13-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Na horta, o modelo soma 5 litros por dia de chuva.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Agora choveu um dia só.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Quantos litros a menos que na primeira simulação? Diga em voz alta.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Dez a menos:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "essa frase parece uma medição de verdade,",
+            "plano": "proximo",
+            "alvo": "debinha-inventor"
+          },
+          {
+            "ancora": "uma chuva forte e uma garoa contam igual,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "a água que evapora nem aparece.",
+            "plano": "detalhe",
+            "alvo": "evaporacao"
+          },
+          {
+            "ancora": "Que outra coisa do mundo real o modelo deixa de fora? E como a Debinha poderia reescrever a frase?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O modelo também ignora vazamentos. No cartaz, eu escreveria que são 5 litros por dia de chuva nessa simulação.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Uma previsão é diferente de uma medição",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-13-3"
+          },
+          {
+            "ancora": "Uma hora iluminada produz duas unidades",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-13-4"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na horta, o modelo soma 5 litros por dia de chuva.",
+            "alvo": "segunda-semana",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da lista da primeira semana, aparece a da segunda, com cinco dias e só um de chuva; as duas no mesmo tamanho"
+          },
+          {
+            "ancora": "Na horta, o modelo soma 5 litros por dia de chuva.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Agora choveu um dia só.",
+            "alvo": "barras-das-semanas",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Ao lado de cada lista, uma barra em escala fixa: a primeira em 15; a segunda, sem número, com a mesma escala"
+          },
+          {
+            "ancora": "Agora choveu um dia só.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quantos litros a menos que na primeira simulação? Diga em voz alta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Dez a menos:",
+            "alvo": "barras-das-semanas",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A segunda barra chega a 5, e a diferença de 10 aparece pontilhada entre as duas"
+          },
+          {
+            "ancora": "Dez a menos:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.",
+            "alvo": "cartaz-da-horta",
+            "mecanismo": "aparecer",
+            "detalhe": "A Debinha na horta, segurando um cartaz com um tambor desenhado e o número 5 grande"
+          },
+          {
+            "ancora": "Vou pôr no cartaz: a horta junta 5 litros por dia de chuva.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "essa frase parece uma medição de verdade,",
+            "alvo": "debinha-inventor",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A Debinha olha o cartaz de novo e franze a testa"
+          },
+          {
+            "ancora": "essa frase parece uma medição de verdade,",
+            "alvo": "debinha-inventor",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "uma chuva forte e uma garoa contam igual,",
+            "alvo": "chuva-forte-e-garoa",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Uma nuvem de chuva forte e uma de garoa lado a lado, e as duas apontam para o mesmo 5 no modelo"
+          },
+          {
+            "ancora": "uma chuva forte e uma garoa contam igual,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a água que evapora nem aparece.",
+            "alvo": "evaporacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Do tambor de verdade sobem setinhas de vapor, que não existem no tambor do modelo ao lado"
+          },
+          {
+            "ancora": "a água que evapora nem aparece.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Que outra coisa do mundo real o modelo deixa de fora? E como a Debinha poderia reescrever a frase?",
+            "alvo": "selo-de-simulacao",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "O cartaz da Debinha com um espaço vazio embaixo da frase, pulsando de leve; nada é escrito"
+          },
+          {
+            "ancora": "Que outra coisa do mundo real o modelo deixa de fora? E como a Debinha poderia reescrever a frase?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "O modelo também ignora vazamentos. No cartaz, eu escreveria que são 5 litros por dia de chuva nessa simulação.",
+            "alvo": "selo-de-simulacao",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Mostrar uma gota escapando e voltar ao cartaz. Marcar a origem como simulação ao lado do número"
+          },
+          {
+            "ancora": "O modelo também ignora vazamentos. No cartaz, eu escreveria que são 5 litros por dia de chuva nessa simulação.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Uma previsão é diferente de uma medição",
+            "alvo": "computador-iv-0-13-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Navegador na mesa do Inventor. Mostrar De onde veio a medição?. Demonstrar com outros dados. Uma previsão é diferente de uma medição. No navegador da missão, procuro a origem dos dados e confiro como cada equipe mediu a luz antes de citar. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Uma hora iluminada produz duas unidades",
+            "alvo": "computador-iv-0-13-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Inventor. Mostrar Energia por período. Demonstrar com outros dados. Uma hora iluminada produz duas unidades. Se o sensor passar a hora seguinte na sombra, registro zero nessa linha. A soma e o gráfico contam a mesma história. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "series-de-luz",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, duas séries de luz e sombra em esquema, lado a lado, sem totais"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o cartaz com o espaço vazio embaixo da frase e as duas séries de luz e sombra sem totais; Helena em escuta"
+      }
+    }
+  ]
+}

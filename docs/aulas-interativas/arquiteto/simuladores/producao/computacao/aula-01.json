@@ -1,0 +1,648 @@
+{
+  "aula": 1,
+  "titulo": "O inventário da feira",
+  "manifesto": "cursos/computacao/aula-1.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o curso de computação. Sabe a playlist que se monta sozinha, ou o mapa que acha o caminho no celular? Alguém pensou nas regras por trás deles, passo a passo. Comigo está o Zappy. [playful] Eu testo tudo até quebrar, e depois ajudo a consertar. [engaging, energetic, conversational voice] Então você vai gostar daqui, Zappy. Neste curso, você vai programar regras que percorrem listas, descobrir como um pedido atravessa a internet e decidir o que proteger antes de publicar. Primeiro você assiste a uma situação, e depois é você quem programa e testa. [upbeat, encouraging voice] Vamos começar? A turma da escola está organizando a feira de ciência na Estação Aberta, a antiga estação de trem do bairro. [engaging, energetic, conversational voice] Antes da feira, tem o intervalo de todo dia, e quem cuida da rádio da escola é o Dedé. No intervalo, só cabem músicas de até 3 minutos, e a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos. Um programa resolve isso percorrendo a lista item por item: compara cada duração com o limite e guarda o nome de quem passa. [curious] Quais músicas entram na playlist? Aponte. [short pause] [pleased, lively voice] A de 3 e a de 2, porque até 3 inclui o próprio 3. [thoughtful] E se a regra fosse menos de 3 minutos, quem sairia? E por que guardar o nome da música, e não a duração? [short pause] [pleased, lively voice] Sai a de três minutos. Duas músicas podem durar o mesmo tempo, então é o nome que nos ajuda a reconhecer a faixa. [upbeat, encouraging voice] Na feira, você vai percorrer a lista de kits de cada posto.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a01-p01",
+        "aula": 1,
+        "titulo": "Uma regra para a lista inteira",
+        "duracaoEstimadaS": 108,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "zappy"
+        ],
+        "cenario": "estudio-da-radio",
+        "objetos": [
+          "playlist-e-mapa",
+          "quadros-do-curso",
+          "maquete-da-estacao",
+          "mesa-de-som",
+          "lista-de-musicas",
+          "duracoes",
+          "seta-de-leitura",
+          "regra-ate-tres",
+          "playlist-do-intervalo",
+          "regra-menos-de-tres",
+          "lista-dos-postos"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi! Eu sou a Helena,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Sabe a playlist que se monta sozinha,",
+            "plano": "proximo",
+            "alvo": "playlist-e-mapa"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Eu testo tudo até quebrar, e depois ajudo a consertar.",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "programar regras que percorrem listas,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Primeiro você assiste a uma situação,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "A turma da escola está organizando a feira de ciência",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "quem cuida da rádio da escola é o Dedé.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos.",
+            "plano": "detalhe",
+            "alvo": "lista-de-musicas"
+          },
+          {
+            "ancora": "percorrendo a lista item por item:",
+            "plano": "detalhe",
+            "alvo": "seta-de-leitura"
+          },
+          {
+            "ancora": "compara cada duração com o limite e guarda o nome de quem passa.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Quais músicas entram na playlist?",
+            "plano": "detalhe",
+            "alvo": "lista-de-musicas"
+          },
+          {
+            "ancora": "A de 3 e a de 2,",
+            "plano": "detalhe",
+            "alvo": "playlist-do-intervalo"
+          },
+          {
+            "ancora": "E se a regra fosse menos de 3 minutos,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Sai a de três minutos.",
+            "plano": "detalhe",
+            "alvo": "regra-menos-de-tres"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi! Eu sou a Helena,",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena na sala de projetos da escola, ao lado da bancada de três áreas"
+          },
+          {
+            "ancora": "Oi! Eu sou a Helena,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Sabe a playlist que se monta sozinha,",
+            "alvo": "playlist-e-mapa",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado de Helena, um celular desenhado com uma playlist e, junto dele, um mapa de bairro com uma rota; as duas telas acendem uma de cada vez"
+          },
+          {
+            "ancora": "Sabe a playlist que se monta sozinha,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy entra voando, aceso, e pousa na ponta da bancada, longe do celular e do mapa"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "alvo": "zappy",
+            "pose": "saudacao",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Eu testo tudo até quebrar, e depois ajudo a consertar.",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "programar regras que percorrem listas,",
+            "alvo": "quadros-do-curso",
+            "mecanismo": "contar",
+            "detalhe": "Três quadros do curso entram um por um, cada um na sua frase: uma lista com uma seta descendo pelos itens, um celular ligado a um prédio de servidores por várias nuvens de rede e um cadeado ao lado de um cartaz; nenhum mostra número nem resposta"
+          },
+          {
+            "ancora": "programar regras que percorrem listas,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Primeiro você assiste a uma situação,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "zappy",
+            "mecanismo": "trajeto",
+            "detalhe": "Os quadros saem, e o Zappy acena e voa para fora do quadro"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "zappy",
+            "pose": "saudacao",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A turma da escola está organizando a feira de ciência",
+            "alvo": "maquete-da-estacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Numa prateleira atrás de Helena, a maquete da Estação Aberta, uma estação de trem antiga com uma faixa de feira de ciência na fachada"
+          },
+          {
+            "ancora": "A turma da escola está organizando a feira de ciência",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "quem cuida da rádio da escola é o Dedé.",
+            "alvo": "mesa-de-som",
+            "mecanismo": "aparecer",
+            "detalhe": "Corte para o estúdio da rádio da escola: o Dedé de fone no pescoço na mesa de som, com o notebook aberto"
+          },
+          {
+            "ancora": "quem cuida da rádio da escola é o Dedé.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "quem cuida da rádio da escola é o Dedé.",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos.",
+            "alvo": "lista-de-musicas",
+            "mecanismo": "contar",
+            "detalhe": "Na tela do notebook, uma lista de quatro músicas com um ícone de nota e a duração ao lado; cada duração acende quando é dita: 4, 3, 5 e 2"
+          },
+          {
+            "ancora": "a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "percorrendo a lista item por item:",
+            "alvo": "seta-de-leitura",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta de leitura desce pela lista, parando em cada música; ao lado, a regra \"até 3 min\" num cartão fixo"
+          },
+          {
+            "ancora": "percorrendo a lista item por item:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "compara cada duração com o limite e guarda o nome de quem passa.",
+            "alvo": "regra-ate-tres",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "A seta para na primeira música e o 4 aparece ao lado do cartão \"até 3\", sem veredito; uma caixa vazia de playlist fica à direita"
+          },
+          {
+            "ancora": "compara cada duração com o limite e guarda o nome de quem passa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quais músicas entram na playlist?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quais músicas entram na playlist?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A de 3 e a de 2,",
+            "alvo": "playlist-do-intervalo",
+            "mecanismo": "mover",
+            "detalhe": "Os nomes da música de 3 e da de 2 deslizam da lista para a caixa da playlist; o 3 ganha um contorno de limite incluído"
+          },
+          {
+            "ancora": "A de 3 e a de 2,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A de 3 e a de 2,",
+            "alvo": "dede-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E se a regra fosse menos de 3 minutos,",
+            "alvo": "regra-menos-de-tres",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Dois cartões lado a lado, \"até 3\" e \"menos de 3\", cada um com a mesma lista embaixo e a caixa da playlist vazia; nada se move"
+          },
+          {
+            "ancora": "E se a regra fosse menos de 3 minutos,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Sai a de três minutos.",
+            "alvo": "regra-menos-de-tres",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Sai a de três minutos. Duas músicas podem durar o mesmo tempo, então é o nome que nos ajuda a reconhecer a faixa"
+          },
+          {
+            "ancora": "Sai a de três minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "lista-dos-postos",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano na sala de projetos; ao fundo, na tela grande, uma lista de postos da feira com espaços vazios no lugar dos números"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os dois cartões de regra lado a lado e, ao fundo, a lista dos postos da feira sem números; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] No jogo da Debinha, a mochila é uma lista: na posição 1 ficam 2 poções, na 2, 10 flechas, e na 3, 1 maçã. Ela achou 3 maçãs num baú, e o Dedé quis ajudar. [playful] Deixa comigo, eu ponho as maçãs na mochila. [interested, animated voice] Ele escreveu 3 na posição 2, e as flechas viraram 3. Depois, pôs 3 na posição 3, e a maçã que já estava lá sumiu da conta. [engaging, energetic, conversational voice] Atualizar um item pede duas decisões: a posição certa e a operação certa, somar ao que já tinha ou trocar pelo valor novo. Para conferir, compare cada posição antes e depois: só uma pode mudar. [curious] Quantas maçãs a mochila devia ter? Mostre com os dedos. [short pause] [pleased, lively voice] Quatro: a de antes mais as 3 do baú. [thoughtful] Por que olhar só o total de itens da mochila pode esconder um erro de posição? [short pause] [pleased, lively voice] As duas mochilas têm dezesseis itens. Só ao conferir a posição das maçãs aparece o erro.\n\n[engaging, energetic, conversational voice] Vou testar uma regra no fluxograma. Se o mínimo fosse dois, eu testaria um, dois e três. O valor bem na fronteira revela se a comparação inclui o mínimo. Agora vamos testar uma segunda ideia. Na entrada eu leio uma lista. A seta me leva à pergunta sobre o primeiro item. A saída só recebe o que passar no filtro. Se não houver outro item, termino.\n\n[upbeat, encouraging voice] Agora é a sua vez: monte a lista de reposição e, depois, registre uma entrega sem mexer nos outros postos. Por fim, monte a regra no fluxograma e confira todas as entradas.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a01-p02",
+        "aula": 1,
+        "titulo": "Mexer em um item só",
+        "duracaoEstimadaS": 108,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "cenario": "quarto-da-debinha",
+        "objetos": [
+          "tela-do-jogo",
+          "mochila-do-jogo",
+          "posicoes-da-mochila",
+          "bau-com-macas",
+          "escrita-na-posicao-2",
+          "escrita-na-posicao-3",
+          "antes-e-depois",
+          "total-da-mochila",
+          "lista-dos-postos",
+          "computador-aq-0-1-3",
+          "computador-aq-0-1-4"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo da Debinha, a mochila é uma lista:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "na posição 1 ficam 2 poções,",
+            "plano": "detalhe",
+            "alvo": "posicoes-da-mochila"
+          },
+          {
+            "ancora": "Ela achou 3 maçãs num baú,",
+            "plano": "detalhe",
+            "alvo": "bau-com-macas"
+          },
+          {
+            "ancora": "Deixa comigo, eu ponho as maçãs na mochila.",
+            "plano": "proximo",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "Ele escreveu 3 na posição 2,",
+            "plano": "detalhe",
+            "alvo": "escrita-na-posicao-2"
+          },
+          {
+            "ancora": "a maçã que já estava lá sumiu da conta.",
+            "plano": "detalhe",
+            "alvo": "escrita-na-posicao-3"
+          },
+          {
+            "ancora": "a posição certa e a operação certa,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "compare cada posição antes e depois:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Quantas maçãs a mochila devia ter?",
+            "plano": "detalhe",
+            "alvo": "posicoes-da-mochila"
+          },
+          {
+            "ancora": "Quatro: a de antes mais as 3 do baú.",
+            "plano": "detalhe",
+            "alvo": "posicoes-da-mochila"
+          },
+          {
+            "ancora": "Por que olhar só o total de itens da mochila",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "As duas mochilas têm dezesseis itens.",
+            "plano": "detalhe",
+            "alvo": "total-da-mochila"
+          },
+          {
+            "ancora": "Vou testar uma regra no fluxograma",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-1-3"
+          },
+          {
+            "ancora": "Na entrada eu leio uma lista",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-1-4"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo da Debinha, a mochila é uma lista:",
+            "alvo": "tela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha: ela no computador, o Dedé numa cadeira ao lado; na tela, o jogo com a mochila aberta"
+          },
+          {
+            "ancora": "No jogo da Debinha, a mochila é uma lista:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo da Debinha, a mochila é uma lista:",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "No jogo da Debinha, a mochila é uma lista:",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "na posição 1 ficam 2 poções,",
+            "alvo": "posicoes-da-mochila",
+            "mecanismo": "contar",
+            "detalhe": "A mochila vira uma fileira de três casas numeradas 1, 2 e 3: poção com 2, flecha com 10, maçã com 1; cada casa acende quando é dita"
+          },
+          {
+            "ancora": "na posição 1 ficam 2 poções,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ela achou 3 maçãs num baú,",
+            "alvo": "bau-com-macas",
+            "mecanismo": "aparecer",
+            "detalhe": "Um baú aberto no jogo com três maçãs e um mais 3 flutuando"
+          },
+          {
+            "ancora": "Ela achou 3 maçãs num baú,",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Ela achou 3 maçãs num baú,",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Deixa comigo, eu ponho as maçãs na mochila.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Deixa comigo, eu ponho as maçãs na mochila.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Ele escreveu 3 na posição 2,",
+            "alvo": "escrita-na-posicao-2",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O 10 das flechas vira 3; a maçã continua com 1"
+          },
+          {
+            "ancora": "Ele escreveu 3 na posição 2,",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "a maçã que já estava lá sumiu da conta.",
+            "alvo": "escrita-na-posicao-3",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "As flechas voltam a 10; o 1 da maçã é trocado por 3, e a maçã antiga sai da casa com um pequeno puf"
+          },
+          {
+            "ancora": "a maçã que já estava lá sumiu da conta.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "a maçã que já estava lá sumiu da conta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "a posição certa e a operação certa,",
+            "alvo": "antes-e-depois",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Duas fileiras iguais, antes e depois, uma em cima da outra; entre elas, dois cartões: \"somar\" e \"trocar\""
+          },
+          {
+            "ancora": "a posição certa e a operação certa,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "compare cada posição antes e depois:",
+            "alvo": "antes-e-depois",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um contorno passa de casa em casa nas duas fileiras, ligando cada posição à de baixo"
+          },
+          {
+            "ancora": "compare cada posição antes e depois:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quantas maçãs a mochila devia ter?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas maçãs a mochila devia ter?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quatro: a de antes mais as 3 do baú.",
+            "alvo": "posicoes-da-mochila",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A casa da maçã passa de 1 para 4; poções e flechas ficam como estavam"
+          },
+          {
+            "ancora": "Quatro: a de antes mais as 3 do baú.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Quatro: a de antes mais as 3 do baú.",
+            "alvo": "debinha-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que olhar só o total de itens da mochila",
+            "alvo": "total-da-mochila",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Duas mochilas lado a lado: a certa (2, 10, 4) e uma que somou as 3 maçãs na posição 2 (2, 13, 1), cada uma com o mesmo total embaixo, 16; nenhuma é marcada"
+          },
+          {
+            "ancora": "Por que olhar só o total de itens da mochila",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "As duas mochilas têm dezesseis itens.",
+            "alvo": "total-da-mochila",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: As duas mochilas têm dezesseis itens. Só ao conferir a posição das maçãs aparece o erro"
+          },
+          {
+            "ancora": "As duas mochilas têm dezesseis itens.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Vou testar uma regra no fluxograma",
+            "alvo": "computador-aq-0-1-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Arquiteto. Mostrar Reposição automática. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — O posto precisa ter pelo menos cinco kits. Se faltarem kits, ajuste o saldo para cinco. Caso contrário, preserve o saldo. Use uma decisão. Selecione cada entrada e use Rodar. Ao editar, repita os testes. Mostrar a entrada, seguir as setas com Um passo e manter a saída e o estado visíveis. Indicar o treino de digitação como opcional. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Na entrada eu leio uma lista",
+            "alvo": "computador-aq-0-1-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Arquiteto. Mostrar Uma regra para a lista inteira. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Emita, em ordem, só os saldos abaixo de cinco. Cada entrada identifica uma lista. Percorra todas, incluindo a que começa no limite. Selecione cada entrada e use Rodar. Ao editar, repita os testes. Mostrar a entrada, seguir as setas com Um passo e manter a saída e o estado visíveis. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "lista-dos-postos",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a lista dos quatro postos da feira, A, B, C e D, com os números escondidos"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

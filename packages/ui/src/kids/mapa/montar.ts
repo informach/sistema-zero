@@ -191,7 +191,11 @@ const semRodadas = (lugares: PedidoDoMapa['lugares']) =>
  * desenhado, a medida da faixa e a largura da tela. Nada aqui toca no DOM.
  */
 export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
-  if (pedido.banda === 'faisca' && pedido.materia !== 'digitacao')
+  if (
+    pedido.banda === 'faisca' &&
+    pedido.materia !== 'digitacao' &&
+    pedido.materia !== 'empreendedorismo'
+  )
     return montarMapaDaFaisca({ ...pedido, lugares: semRodadas(pedido.lugares) })
   const { banda, materia, largura: W, fim = null, agora, abertos = [] } = pedido
   const { parada: P, apoio, cartao, zappy } = pedido.medidas ?? medidasDoMapa(banda)

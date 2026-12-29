@@ -243,7 +243,9 @@ const casas = defineExplorador(
       return registroPlayIssue(config.lacunas, play.registro)
     },
     answered: (_config, play) =>
-      play.casas.some((cartao) => cartao !== null) || temNumero(play.registro),
+      play.direta != null ||
+      play.casas.some((cartao) => cartao !== null) ||
+      temNumero(play.registro),
     evaluate(config, solution, play) {
       const valores = play.casas.map((cartao) =>
         cartao === null ? null : (config.cartas[cartao] ?? null),

@@ -1,0 +1,506 @@
+{
+  "aula": 20,
+  "titulo": "Contar chances sem supor igualdade indevida",
+  "manifesto": "cursos/matematica-olimpica/20-probabilidade.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai sortear duas camisetas autografadas entre os inscritos: quatro do nono ano e oito do oitavo. Quem ganha a primeira não concorre à segunda. [confident, clear, unhurried voice] São dois anos, então o nono tem metade da chance na primeira. [curious] Dois resultados possíveis querem dizer metade de chance para cada um? [short pause] [confident, clear, unhurried voice] Só se os dois tivessem a mesma chance. A regra geral: a chance é casos favoráveis sobre casos possíveis, quando cada peça tem a mesma chance. Aqui, cada papel é uma peça: quatro em doze, um terço, e não metade. [engaging, energetic, conversational voice] Agora, a segunda camiseta. Se a primeira saiu para alguém do nono, o papel dessa pessoa não volta para o saco. [curious] Qual é a chance de a segunda também ir para o nono? [short pause] [pleased, lively voice] O saco mudou: sobraram onze papéis, três do nono. A segunda chance é três em onze, e não quatro em doze de novo. [thoughtful] O limite: contar casos só funciona quando cada caso tem a mesma chance. Numa roleta com fatias de tamanhos diferentes, contar fatias engana. [upbeat, encouraging voice] Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta. [short pause] Uma camiseta saiu. A segunda escolha tem um item a menos.",
+      "cena": {
+        "clipe": "video-20-ideia",
+        "aula": 20,
+        "titulo": "Dois anos, metade de chance?",
+        "duracaoEstimadaS": 92,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "saco-de-sorteio",
+          "papel-com-nome",
+          "camiseta-autografada",
+          "quadro-de-investigacao",
+          "notacao"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai sortear duas camisetas autografadas entre os inscritos: quatro do nono ano e oito do oitavo.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "São dois anos, então o nono tem metade da chance na primeira.",
+            "plano": "medio",
+            "alvo": "debinha-arquiteto"
+          },
+          {
+            "ancora": "Dois resultados possíveis querem dizer metade de chance para cada um?",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "O limite: contar casos só funciona quando cada caso tem a mesma chance.",
+            "plano": "medio",
+            "alvo": "limite"
+          },
+          {
+            "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
+            "plano": "conjunto",
+            "alvo": "saco"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai sortear duas camisetas autografadas entre os inscritos: quatro do nono ano e oito do oitavo.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; um saco com 12 papéis dobrados, 4 amarelos do 9º ano e 8 azuis do 8º; duas camisetas autografadas na mesa; Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai sortear duas camisetas autografadas entre os inscritos: quatro do nono ano e oito do oitavo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai sortear duas camisetas autografadas entre os inscritos: quatro do nono ano e oito do oitavo.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio vai sortear duas camisetas autografadas entre os inscritos: quatro do nono ano e oito do oitavo.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "São dois anos, então o nono tem metade da chance na primeira.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, olhando o saco do sorteio; no quadro de investigação, área Hipótese: “2 anos → 1/2 para o 9º?”; nada mais se mexe."
+          },
+          {
+            "ancora": "São dois anos, então o nono tem metade da chance na primeira.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Dois resultados possíveis querem dizer metade de chance para cada um?",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Teste pulsa."
+          },
+          {
+            "ancora": "Dois resultados possíveis querem dizer metade de chance para cada um?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Só se os dois tivessem a mesma chance.",
+            "alvo": "notacao",
+            "mecanismo": "contar",
+            "detalhe": "Na área Teste, os 12 papéis enfileirados, 4 amarelos acesos; embaixo, P = favoráveis ÷ possíveis = 4/12 = 1/3; sob o 4, “papéis do 9º”; sob o 12, “todos os papéis”; a hipótese 1/2 ganha um traço."
+          },
+          {
+            "ancora": "Agora, a segunda camiseta.",
+            "alvo": "saco",
+            "mecanismo": "mover",
+            "detalhe": "Um papel amarelo sai do saco e fica fora, sobre a camiseta; o saco fica com 11 papéis, 3 amarelos."
+          },
+          {
+            "ancora": "Qual é a chance de a segunda também ir para o nono?",
+            "alvo": "saco",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; uma fração vazia ☐/☐ aparece ao lado do saco."
+          },
+          {
+            "ancora": "Qual é a chance de a segunda também ir para o nono?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual é a chance de a segunda também ir para o nono?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O saco mudou: sobraram onze papéis, três do nono.",
+            "alvo": "saco",
+            "mecanismo": "troca-estado",
+            "detalhe": "A fração se completa: 3/11; ao lado, 4/12 com um traço."
+          },
+          {
+            "ancora": "O limite: contar casos só funciona quando cada caso tem a mesma chance.",
+            "alvo": "limite",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente; ao lado, uma roleta com uma fatia grande e duas pequenas, e um ponto de interrogação."
+          },
+          {
+            "ancora": "O limite: contar casos só funciona quando cada caso tem a mesma chance.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
+            "alvo": "saco",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao saco com o papel fora e as duas frações, paradas."
+          },
+          {
+            "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga em voz alta, para a Debinha, o que mudou no saco entre a primeira e a segunda camiseta.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o saco do sorteio com um papel fora e as duas frações, parado enquanto quem assiste diz o que mudou no saco"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na aula de hoje, vou sortear duas pessoas de um grupo de seis para apresentar o trabalho: quatro são da robótica e duas do teatro. Qual é a chance de as duas serem da robótica? [engaging, energetic, conversational voice] A Debinha fez uma tabela com todos os pares em ordem: seis para a primeira ficha, cinco para a segunda, trinta pares. Desses, quatro vezes três, doze, são de duas pessoas da robótica. O Dedé escreveu em linhas. Um: primeira da robótica, quatro em seis. Dois: saiu uma, e a segunda da robótica é três em cinco. Três: as duas, quatro sextos vezes três quintos, doze trinta avos. [curious] A linha dois está certa? Que critério confere? [short pause] [reassuring, encouraging voice] O critério: depois da primeira retirada, conte de novo a urna que sobrou. A ficha sorteada não volta: ficam cinco fichas, três da robótica. A linha dois confere. [pleased, lively voice] Os dois chegaram a doze em trinta. A tabela da Debinha mostra que cada par tem a mesma chance, e por isso pode ser contado; só que ela cresce rápido. A árvore do Dedé atualiza a urna em cada passo e serve para grupos de qualquer tamanho.\n\n[engaging, energetic, conversational voice] Vou mudar uma regra. Aqui, depois de cada sorteio a peça volta. Assim a composição permanece a mesma, mesmo quando duas sequências de sorteios dão resultados diferentes.\n\n[upbeat, encouraging voice] Agora é a sua vez, com uma urna. O plano tem três passos: a primeira retirada, a segunda retirada e as duas. [engaging, energetic, conversational voice] Na urna há peças A, amarelas, e peças B, azuis. [curious] Antes de tirar, faça a sua aposta: sem devolver a peça, duas A seguidas ficam mais ou menos prováveis do que com a peça devolvida? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "video-20-ideia-1",
+        "aula": 20,
+        "titulo": "A tabela de pares ou a árvore",
+        "duracaoEstimadaS": 126,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "ficha-com-nome",
+          "tabela-de-pares",
+          "arvore-de-possibilidades",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "urna-do-jogo",
+          "computador-aq-2-20-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na aula de hoje, vou sortear duas pessoas de um grupo de seis para apresentar o trabalho: quatro são da robótica e duas do teatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha fez uma tabela com todos os pares em ordem: seis para a primeira ficha, cinco para a segunda, trinta pares.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "Vou mudar uma regra",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-20-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma urna.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Na urna há peças A, amarelas, e peças B, azuis.",
+            "plano": "conjunto",
+            "alvo": "urna-do-jogo"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na aula de hoje, vou sortear duas pessoas de um grupo de seis para apresentar o trabalho: quatro são da robótica e duas do teatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; na mesa da professora, 6 fichas com nome, 4 com o selo da robótica e 2 com o do teatro; Dedé e Debinha nas carteiras. Helena à frente."
+          },
+          {
+            "ancora": "Na aula de hoje, vou sortear duas pessoas de um grupo de seis para apresentar o trabalho: quatro são da robótica e duas do teatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na aula de hoje, vou sortear duas pessoas de um grupo de seis para apresentar o trabalho: quatro são da robótica e duas do teatro.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na aula de hoje, vou sortear duas pessoas de um grupo de seis para apresentar o trabalho: quatro são da robótica e duas do teatro.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha fez uma tabela com todos os pares em ordem: seis para a primeira ficha, cinco para a segunda, trinta pares.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a tabela de pares da Debinha: 6 linhas por 6 colunas, com a diagonal vazia; 12 casas acesas; embaixo, 12/30."
+          },
+          {
+            "ancora": "A Debinha fez uma tabela com todos os pares em ordem: seis para a primeira ficha, cinco para a segunda, trinta pares.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Dedé escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, a árvore do Dedé com dois níveis e, embaixo, a solução em linhas: “1. 1ª da robótica: 4/6.” “2. Saiu uma: 2ª da robótica, 3/5.” “3. As duas: 4/6 × 3/5 = 12/30.”"
+          },
+          {
+            "ancora": "A linha dois está certa?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a linha 2 pulsa."
+          },
+          {
+            "ancora": "A linha dois está certa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha dois está certa?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois está certa?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O critério: depois da primeira retirada, conte de novo a urna que sobrou.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Na árvore, a ficha sorteada sai e o grupo fica com 5 fichas, 3 com o selo da robótica; a linha 2 ganha um visto verde."
+          },
+          {
+            "ancora": "Os dois chegaram a doze em trinta.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "O 12/30 acende ao mesmo tempo na tabela e na árvore; embaixo da tabela, “mostra os casos iguais”; embaixo da árvore, “atualiza a urna”."
+          },
+          {
+            "ancora": "Vou mudar uma regra",
+            "alvo": "computador-aq-2-20-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Outra regra de retirada. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Use duas azuis em cinco e dez sorteios com reposição. Use Testar. Mantenha a urna e faça cem sorteios. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma urna.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 20; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “A 1ª retirada”, “A 2ª retirada”, “As duas”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma urna.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na urna há peças A, amarelas, e peças B, azuis.",
+            "alvo": "urna-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a urna transparente com 3 peças A amarelas e 4 B azuis, nenhuma fora."
+          },
+          {
+            "ancora": "Na urna há peças A, amarelas, e peças B, azuis.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar, faça a sua aposta: sem devolver a peça, duas A seguidas ficam mais ou menos prováveis do que com a peça devolvida?",
+            "alvo": "urna-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça sai da urna."
+          },
+          {
+            "ancora": "Antes de tirar, faça a sua aposta: sem devolver a peça, duas A seguidas ficam mais ou menos prováveis do que com a peça devolvida?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na rifa da formatura, foram vendidos doze bilhetes, e a Debinha comprou três. Serão sorteados dois prêmios, e o bilhete sorteado não volta. Ela calculou a chance de ganhar os dois e escreveu em linhas. [confident, clear, unhurried voice] Linha um: tenho três dos doze bilhetes. Linha dois: primeiro prêmio, três em doze. Linha três: a urna continua igual, então o segundo prêmio também é três em doze. Linha quatro: os dois, três doze avos vezes três doze avos, nove em cento e quarenta e quatro. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. Multiplicar, na linha quatro, está certo; o problema é o que entra na conta. O critério: depois de cada retirada, reconte a urna. Para ganhar os dois, o primeiro bilhete sorteado é da Debinha e não volta: sobram onze bilhetes, dois dela. [confident, clear, unhurried voice] A Debinha corrigiu: o segundo prêmio é dois em onze, e os dois juntos dão três doze avos vezes dois onze avos, seis em cento e trinta e dois, ou um em vinte e dois. [upbeat, encouraging voice] Explique em voz alta, como se fosse a Debinha, o que muda na segunda retirada e por quê. [short pause] Se o primeiro bilhete era dela, restam dois dela entre onze bilhetes.",
+      "cena": {
+        "clipe": "video-20-conferir",
+        "aula": 20,
+        "titulo": "Revisão com critério: a urna que sobrou",
+        "duracaoEstimadaS": 88,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-da-debinha-arquiteto",
+        "objetos": [
+          "bilhete-de-rifa",
+          "celular",
+          "urna-da-rifa",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "Na rifa da formatura, foram vendidos doze bilhetes, e a Debinha comprou três.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Linha um: tenho três dos doze bilhetes.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse a Debinha, o que muda na segunda retirada e por quê.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na rifa da formatura, foram vendidos doze bilhetes, e a Debinha comprou três.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; 3 bilhetes de rifa presos no quadro de cortiça; ela sentada com o celular; Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na rifa da formatura, foram vendidos doze bilhetes, e a Debinha comprou três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na rifa da formatura, foram vendidos doze bilhetes, e a Debinha comprou três.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na rifa da formatura, foram vendidos doze bilhetes, e a Debinha comprou três.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Linha um: tenho três dos doze bilhetes.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "O celular da Debinha; a solução em linhas: “1. 3 dos 12 bilhetes.” “2. 1º prêmio: 3/12.” “3. A urna continua igual: 2º prêmio, 3/12.” “4. Os dois: 3/12 × 3/12 = 9/144.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha um contorno laranja; ao lado, a urna da rifa com 12 bilhetes; um bilhete da Debinha sai e fica fora; a urna fica com 11, e 2 dela acesos."
+          },
+          {
+            "ancora": "A Debinha corrigiu: o segundo prêmio é dois em onze, e os dois juntos dão três doze avos vezes dois onze avos, seis em cento e trinta e dois, ou um em vinte e dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da linha 3 riscada: 2/11; embaixo, 3/12 × 2/11 = 6/132 = 1/22, com contorno verde."
+          },
+          {
+            "ancora": "A Debinha corrigiu: o segundo prêmio é dois em onze, e os dois juntos dão três doze avos vezes dois onze avos, seis em cento e trinta e dois, ou um em vinte e dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "A Debinha corrigiu: o segundo prêmio é dois em onze, e os dois juntos dão três doze avos vezes dois onze avos, seis em cento e trinta e dois, ou um em vinte e dois.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse a Debinha, o que muda na segunda retirada e por quê.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse a Debinha, o que muda na segunda retirada e por quê.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, como se fosse a Debinha, o que muda na segunda retirada e por quê.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Debinha com a linha três riscada e a conta nova, parada enquanto quem assiste explica o que muda na segunda retirada"
+      }
+    }
+  ]
+}

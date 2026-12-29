@@ -1,0 +1,313 @@
+{
+  "aula": 5,
+  "titulo": "O tempo e os juros",
+  "manifesto": "cursos/educacao-financeira/aula-5.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Pegar dinheiro emprestado é como alugar uma bicicleta: você usa o que é de outra pessoa por um tempo e paga por esse uso. No dinheiro, o valor emprestado se chama capital, o aluguel se chama juros, e o total devolvido, capital mais juros, se chama montante. Numa simulação, o clube pega trezentos reais de capital, com juros simples de dois por cento ao mês, por três meses.\n\nJuros simples querem dizer que todo mês a conta volta ao capital do começo, os trezentos, e não ao total que já se juntou. Para achar dois por cento, comece por um por cento: um por cento de trezentos é a centésima parte, três reais. Repare também nas unidades: a taxa é ao mês e o prazo está em meses, então a conta combina. E se a taxa viesse ao ano, com o prazo em meses? Aí, Zappy, ia precisar de outro cuidado: as duas unidades têm de combinar.\n\nAgora, antes de fazer a conta inteira, um palpite: nos três meses, os juros passam de vinte reais?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a05-p01",
+        "aula": 5,
+        "duracaoEstimadaS": 80,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "cenario": "bancada-juros",
+        "objetos": [
+          "meme-bicicleta-alugada",
+          "barra-azul",
+          "barra-dourada",
+          "rotulos-capital-juros-montante",
+          "linha-meses",
+          "seta-base",
+          "barra-centesimos",
+          "cartao-unidade"
+        ],
+        "planos": [
+          {
+            "ancora": "Pegar dinheiro emprestado é como alugar uma bicicleta",
+            "plano": "médio"
+          },
+          {
+            "ancora": "o valor emprestado se chama capital",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "um por cento de trezentos é a centésima parte, três reais",
+            "plano": "detalhe",
+            "alvo": "barra"
+          },
+          {
+            "ancora": "Repare também nas unidades",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Pegar dinheiro emprestado é como alugar uma bicicleta",
+            "alvo": "meme-bicicleta-alugada",
+            "mecanismo": "troca de estado",
+            "detalhe": "Meme vetorial de 2 a 3 s: Dedé pedala uma bicicleta com a plaquinha alugada, e um taxímetro de brincadeira gira no guidão."
+          },
+          {
+            "ancora": "Pegar dinheiro emprestado é como alugar uma bicicleta",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o valor emprestado se chama capital",
+            "alvo": "rotulos-capital-juros-montante",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma barra azul com o rótulo capital; uma barrinha dourada com brilho no contorno, rótulo juros; uma chave junta as duas com o rótulo montante."
+          },
+          {
+            "ancora": "o valor emprestado se chama capital",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "o clube pega trezentos reais de capital",
+            "alvo": "linha-meses",
+            "mecanismo": "aparecer",
+            "detalhe": "A barra azul vira 300; ao lado, os cartões 2% ao mês e três meses, e uma linha do tempo de três meses vazios."
+          },
+          {
+            "ancora": "todo mês a conta volta ao capital do começo",
+            "alvo": "seta-base",
+            "mecanismo": "trajeto",
+            "detalhe": "De cada mês da linha sai uma seta que volta à mesma barra azul de 300, sem tocar em nada que se juntou."
+          },
+          {
+            "ancora": "todo mês a conta volta ao capital do começo",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "um por cento de trezentos é a centésima parte, três reais",
+            "alvo": "barra-centesimos",
+            "mecanismo": "contar",
+            "detalhe": "A barra de 300 em cem segmentos finos; um segmento acende com o número 3."
+          },
+          {
+            "ancora": "um por cento de trezentos é a centésima parte, três reais",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Repare também nas unidades",
+            "alvo": "cartao-unidade",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "Os cartões ao mês e meses ganham o mesmo contorno, lado a lado."
+          },
+          {
+            "ancora": "Repare também nas unidades",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "E se a taxa viesse ao ano, com o prazo em meses?",
+            "alvo": "cartao-unidade",
+            "mecanismo": "troca de estado",
+            "detalhe": "O Zappy pousa ao lado dos cartões e vira o cartão ao mês, que mostra ao ano no verso; o cartão meses fica parado."
+          },
+          {
+            "ancora": "E se a taxa viesse ao ano, com o prazo em meses?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "os juros passam de vinte reais?",
+            "alvo": "linha-meses",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A linha dos três meses com os lugares das barrinhas douradas vazios e uma marca tracejada em 20. Pausa de 4 s."
+          },
+          {
+            "ancora": "os juros passam de vinte reais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra azul de 300, a linha dos três meses com os lugares dos juros vazios e a marca tracejada em 20."
+      }
+    },
+    {
+      "voz": "Sabe a bola de neve que desce o morro e vai ficando maior? Ela cresce porque a neve nova gruda em tudo o que ela já juntou. Com os juros pode acontecer a mesma coisa.\n\nImagine quinhentos reais a dez por cento por período. No primeiro período, dez por cento de quinhentos são cinquenta, e o total vai a quinhentos e cinquenta. E no segundo período, os dois caminhos somam o mesmo valor? Não, e é aí que eles se separam. Nos juros simples, a conta volta aos quinhentos do começo: mais cinquenta, e o total chega a seiscentos. Nos juros compostos, a base passa a ser os quinhentos e cinquenta, juros de antes incluídos: dez por cento disso são cinquenta e cinco, e o total chega a seiscentos e cinco. Esses cinco a mais são juros sobre juros.\n\nO mesmo número ao lado do sinal de porcentagem pode valer para um mês ou para um ano inteiro. Em juros simples, uso sempre o capital inicial. Na coluna dos compostos, os juros recebidos entram na base seguinte. Nos simples, mantenho o capital inicial. Vamos procurar o primeiro mês em que os saldos se separam.\n\nE isso vale para os dois lados: numa dívida que fica parada, os juros de antes também passam a ter juros. Agora dois caminhos começam com duzentos reais, a dez por cento por período, por dois períodos, um com juros simples e o outro com juros compostos. Eles terminam iguais? Se não, de quanto é a diferença e de onde ela vem?\n\nCalcule os juros do empréstimo. Depois, compare os dois caminhos de crescimento.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a05-p02",
+        "aula": 5,
+        "duracaoEstimadaS": 124,
+        "elenco": [
+          "helena"
+        ],
+        "cenario": "quadro-caminhos",
+        "objetos": [
+          "primeiro-desafio-05",
+          "meme-bola-neve",
+          "quadro-caminhos",
+          "seta-base",
+          "cartao-juros-sobre-juros",
+          "divida-parada",
+          "quadro-caminhos-vazio",
+          "computador-iv-1-5-3",
+          "computador-iv-1-5-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Sabe a bola de neve que desce o morro",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Imagine quinhentos reais a dez por cento por período",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "O mesmo número ao lado do sinal de porcentagem pode valer para um mês ou para um ano inteiro",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-5-3"
+          },
+          {
+            "ancora": "Na coluna dos compostos, os juros recebidos entram na base seguinte",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-5-4"
+          },
+          {
+            "ancora": "numa dívida que fica parada",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Agora dois caminhos começam com duzentos reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Calcule os juros do empréstimo.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Sabe a bola de neve que desce o morro",
+            "alvo": "meme-bola-neve",
+            "mecanismo": "troca de estado",
+            "detalhe": "Meme vetorial de 2 a 3 s: uma bola de neve rola morro abaixo e cresce, levando a neve que já tinha grudado."
+          },
+          {
+            "ancora": "Sabe a bola de neve que desce o morro",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Imagine quinhentos reais a dez por cento por período",
+            "alvo": "quadro-caminhos",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de duas linhas, simples em cima e compostos embaixo, com as colunas começo, primeiro e segundo período; 500 no começo das duas."
+          },
+          {
+            "ancora": "o total vai a quinhentos e cinquenta",
+            "alvo": "quadro-caminhos",
+            "mecanismo": "aparecer",
+            "detalhe": "As duas linhas preenchem o primeiro período com 550, uma de cada vez."
+          },
+          {
+            "ancora": "os dois caminhos somam o mesmo valor?",
+            "alvo": "quadro-caminhos",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A coluna do segundo período vazia nas duas linhas. Pausa de 3 s."
+          },
+          {
+            "ancora": "os dois caminhos somam o mesmo valor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Nos juros simples, a conta volta aos quinhentos do começo",
+            "alvo": "seta-base",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta sai do 500 da linha de cima até o segundo período, que recebe 600."
+          },
+          {
+            "ancora": "Nos juros simples, a conta volta aos quinhentos do começo",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Nos juros compostos, a base passa a ser os quinhentos e cinquenta",
+            "alvo": "seta-base",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta sai do 550 da linha de baixo até o segundo período, que recebe 605; a bola de neve pequena passa no canto."
+          },
+          {
+            "ancora": "Nos juros compostos, a base passa a ser os quinhentos e cinquenta",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Esses cinco a mais são juros sobre juros",
+            "alvo": "cartao-juros-sobre-juros",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "Os 5 de diferença entre 600 e 605 ganham contorno dourado, com o rótulo juros sobre juros."
+          },
+          {
+            "ancora": "Esses cinco a mais são juros sobre juros",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O mesmo número ao lado do sinal de porcentagem pode valer para um mês ou para um ano inteiro",
+            "alvo": "computador-iv-1-5-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Inventor. Mostrar Mês ou ano?. Demonstrar com outros dados. O mesmo número ao lado do sinal de porcentagem pode valer para um mês ou para um ano inteiro. Em juros simples, uso sempre o capital inicial. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Na coluna dos compostos, os juros recebidos entram na base seguinte",
+            "alvo": "computador-iv-1-5-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Inventor. Mostrar Quando as curvas se separam?. Demonstrar com outros dados. Na coluna dos compostos, os juros recebidos entram na base seguinte. Nos simples, mantenho o capital inicial. Vamos procurar o primeiro mês em que os saldos se separam. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "numa dívida que fica parada",
+            "alvo": "divida-parada",
+            "mecanismo": "troca de estado",
+            "detalhe": "Um envelope de conta esquecido na gaveta cresce um pouco, como a bola de neve."
+          },
+          {
+            "ancora": "Agora dois caminhos começam com duzentos reais",
+            "alvo": "quadro-caminhos-vazio",
+            "mecanismo": "aparecer",
+            "detalhe": "Um quadro novo de duas linhas com 200 no começo e as colunas do primeiro e do segundo período vazias."
+          },
+          {
+            "ancora": "de quanto é a diferença e de onde ela vem?",
+            "alvo": "quadro-caminhos-vazio",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As colunas vazias pulsando nas duas linhas. Pausa de 4 s."
+          },
+          {
+            "ancora": "de quanto é a diferença e de onde ela vem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Calcule os juros do empréstimo.",
+            "alvo": "primeiro-desafio-05",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar uma linha de três meses com a base inicial e os campos vazios. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Calcule os juros do empréstimo.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com uma linha de três meses com a base inicial e os campos vazios, sem resposta marcada."
+      }
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+{
+  "aula": 12,
+  "titulo": "O custo de uma atualização",
+  "manifesto": "cursos/computacao/aula-12.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé percebeu um defeito no controle: o personagem anda mesmo sem ele tocar no botão. [pleased, lively voice] Aposto que o modelo novo, com luzinhas, resolve tudo! [curious] Só que esse controle tem uma história longa: alguém tirou da terra os metais e o petróleo do plástico, uma fábrica montou as peças, um navio e um caminhão trouxeram tudo, e um dia ele vai virar lixo eletrônico. Cada aparelho novo começa tudo outra vez. [interested, animated voice] Na assistência, o defeito era uma peça do botão gasta, que dá para trocar. [curious] Responda com o polegar: o controle antigo ficou inútil só porque saiu outro? [short pause] [pleased, lively voice] Não ficou: ele ainda faz tudo o que o Dedé precisa. [thoughtful] Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história? [short pause] [upbeat, encouraging voice] Trocar só a peça evita descarte. No tablet, investigue primeiro a falha.",
+      "cena": {
+        "clipe": "computacao-inventor-a12-p01",
+        "aula": 12,
+        "titulo": "O controle que anda sozinho",
+        "duracaoEstimadaS": 65,
+        "elenco": [
+          "helena",
+          "dede-inventor"
+        ],
+        "cenario": "sala-de-casa",
+        "objetos": [
+          "controle-de-videogame",
+          "tela-do-jogo",
+          "controle-novo",
+          "linha-da-vida",
+          "mineracao",
+          "fabrica",
+          "navio-e-caminhao",
+          "lixo-eletronico",
+          "peca-do-analogico",
+          "tablet-da-missao"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé percebeu um defeito no controle:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
+            "plano": "detalhe",
+            "alvo": "controle-novo"
+          },
+          {
+            "ancora": "alguém tirou da terra os metais e o petróleo do plástico,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "uma fábrica montou as peças,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "um navio e um caminhão trouxeram tudo,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "e um dia ele vai virar lixo eletrônico.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Cada aparelho novo começa tudo outra vez.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "uma peça do botão gasta,",
+            "plano": "detalhe",
+            "alvo": "peca-do-analogico"
+          },
+          {
+            "ancora": "o controle antigo ficou inútil só porque saiu outro?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Não ficou:",
+            "plano": "detalhe",
+            "alvo": "controle-de-videogame"
+          },
+          {
+            "ancora": "Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Trocar só a peça evita descarte.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé percebeu um defeito no controle:",
+            "alvo": "tela-do-jogo",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Sala de casa: o Dedé no sofá, de mãos para cima, sem tocar no controle; na televisão, o personagem continua andando para a esquerda"
+          },
+          {
+            "ancora": "O Dedé percebeu um defeito no controle:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé percebeu um defeito no controle:",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
+            "alvo": "controle-novo",
+            "mecanismo": "aparecer",
+            "detalhe": "No celular do Dedé, o anúncio de um controle novo com luzes coloridas; nenhuma marca de verdade"
+          },
+          {
+            "ancora": "Aposto que o modelo novo, com luzinhas, resolve tudo!",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "alguém tirou da terra os metais e o petróleo do plástico,",
+            "alvo": "mineracao",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma linha da vida começa à esquerda do quadro: uma mina e um poço, com o controle desenhado pequeno acima"
+          },
+          {
+            "ancora": "alguém tirou da terra os metais e o petróleo do plástico,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "uma fábrica montou as peças,",
+            "alvo": "fabrica",
+            "mecanismo": "trajeto",
+            "detalhe": "A linha avança até uma fábrica, e o controle ganha forma"
+          },
+          {
+            "ancora": "uma fábrica montou as peças,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "um navio e um caminhão trouxeram tudo,",
+            "alvo": "navio-e-caminhao",
+            "mecanismo": "trajeto",
+            "detalhe": "A linha segue por um navio e um caminhão até uma casa"
+          },
+          {
+            "ancora": "um navio e um caminhão trouxeram tudo,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e um dia ele vai virar lixo eletrônico.",
+            "alvo": "lixo-eletronico",
+            "mecanismo": "trajeto",
+            "detalhe": "A linha termina numa pilha de aparelhos descartados"
+          },
+          {
+            "ancora": "e um dia ele vai virar lixo eletrônico.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Cada aparelho novo começa tudo outra vez.",
+            "alvo": "linha-da-vida",
+            "mecanismo": "copiar",
+            "detalhe": "Uma segunda linha da vida, igual, aparece embaixo da primeira, começando de novo na mina"
+          },
+          {
+            "ancora": "Cada aparelho novo começa tudo outra vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "uma peça do botão gasta,",
+            "alvo": "peca-do-analogico",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "O controle aberto na bancada da assistência; uma peça pequena do botão se separa e fica destacada"
+          },
+          {
+            "ancora": "uma peça do botão gasta,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o controle antigo ficou inútil só porque saiu outro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "o controle antigo ficou inútil só porque saiu outro?",
+            "alvo": "dede-inventor",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Não ficou:",
+            "alvo": "controle-de-videogame",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O controle antigo ganha um visto; o personagem na televisão para quando o Dedé solta o botão"
+          },
+          {
+            "ancora": "Não ficou:",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não ficou:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história?",
+            "alvo": "linha-da-vida",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "As duas linhas da vida, uma em cima da outra, com a peça pequena ao lado da primeira; nada é riscado nem escolhido"
+          },
+          {
+            "ancora": "Trocar a peça ou comprar outro controle: o que cada escolha muda nessa história?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Trocar só a peça evita descarte.",
+            "alvo": "tablet-da-missao",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o tablet da missão com um cabo solto, parado na bancada"
+          },
+          {
+            "ancora": "Trocar só a peça evita descarte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas linhas da vida lado a lado, sem escolha marcada, e o tablet da missão com o cabo solto ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] Na casa da Debinha, o notebook antigo da família não liga mais e não tem conserto. [playful] Eu jogava no lixo de casa e pronto, ué! [engaging, energetic, conversational voice] Calma, Zappy. Só que um eletrônico guarda duas coisas que pedem cuidado. Uma são as informações: fotos, documentos, senhas salvas. A outra são as peças: a bateria pode pegar fogo se for amassada, e alguns metais contaminam a terra e a água. E muitas peças têm materiais que podem ser recuperados no lugar certo. [curious] Responda com o polegar: o lixo comum é um bom destino para ele? [short pause] [confident, clear, unhurried voice] Não é, porque a bateria e os metais precisam de tratamento especial. [thoughtful] Antes de entregar, o que precisa sair dele, e quem deveria fazer isso com a Debinha? [short pause] [interested, animated voice] Os dados pessoais. Um adulto pode procurar ajuda técnica para apagar tudo com segurança.\n\n[engaging, energetic, conversational voice] Compare o mesmo tempo de uso. Um aparelho novo dura quatro anos no cenário. Trocar só a bateria mantém a carcaça e a tela.\n\n[upbeat, encouraging voice] Agora é a sua vez: resolva a falha de um tablet com menos descarte e, depois, prepare um aparelho sem conserto para o descarte responsável. No simulador, compare o que vai para o descarte em cada escolha.",
+      "cena": {
+        "clipe": "computacao-inventor-a12-p02",
+        "aula": 12,
+        "titulo": "O notebook sem conserto",
+        "duracaoEstimadaS": 90,
+        "elenco": [
+          "helena",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "cenario": "sala-de-casa",
+        "objetos": [
+          "notebook-antigo",
+          "lixo-de-casa",
+          "pasta-de-fotos",
+          "bateria",
+          "metais-do-notebook",
+          "materiais-recuperaveis",
+          "tablet-da-missao",
+          "computador-iv-0-12-3"
+        ],
+        "planos": [
+          {
+            "ancora": "o notebook antigo da família não liga mais",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Eu jogava no lixo de casa e pronto, ué!",
+            "plano": "detalhe",
+            "alvo": "lixo-de-casa"
+          },
+          {
+            "ancora": "Uma são as informações:",
+            "plano": "detalhe",
+            "alvo": "pasta-de-fotos"
+          },
+          {
+            "ancora": "a bateria pode pegar fogo se for amassada,",
+            "plano": "detalhe",
+            "alvo": "bateria"
+          },
+          {
+            "ancora": "alguns metais contaminam a terra e a água.",
+            "plano": "detalhe",
+            "alvo": "metais-do-notebook"
+          },
+          {
+            "ancora": "materiais que podem ser recuperados no lugar certo.",
+            "plano": "detalhe",
+            "alvo": "materiais-recuperaveis"
+          },
+          {
+            "ancora": "o lixo comum é um bom destino para ele?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Não é, porque a bateria e os metais precisam de tratamento especial.",
+            "plano": "detalhe",
+            "alvo": "bateria"
+          },
+          {
+            "ancora": "o que precisa sair dele, e quem deveria fazer isso com a Debinha?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Os dados pessoais. Um adulto pode procurar ajuda técnica para apagar tudo com segurança.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Compare o mesmo tempo de uso",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-12-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "o notebook antigo da família não liga mais",
+            "alvo": "notebook-antigo",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de casa: a Debinha diante de um notebook antigo, de tela preta; um adulto da família em silhueta ao fundo"
+          },
+          {
+            "ancora": "o notebook antigo da família não liga mais",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "o notebook antigo da família não liga mais",
+            "alvo": "debinha-inventor",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Eu jogava no lixo de casa e pronto, ué!",
+            "alvo": "lixo-de-casa",
+            "mecanismo": "aparecer",
+            "detalhe": "Um saco de lixo comum ao lado do notebook; nada entra nele"
+          },
+          {
+            "ancora": "Eu jogava no lixo de casa e pronto, ué!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Eu jogava no lixo de casa e pronto, ué!",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Uma são as informações:",
+            "alvo": "pasta-de-fotos",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Do notebook sai uma pasta com miniaturas de fotos sem rosto, um documento e um cadeado de senha"
+          },
+          {
+            "ancora": "Uma são as informações:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a bateria pode pegar fogo se for amassada,",
+            "alvo": "bateria",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A bateria do notebook aparece em corte, com um ícone de chama de alerta ao lado; nada pega fogo"
+          },
+          {
+            "ancora": "a bateria pode pegar fogo se for amassada,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "alguns metais contaminam a terra e a água.",
+            "alvo": "metais-do-notebook",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma placa do notebook com alguns pontos de metal destacados e, ao lado, um ícone de gota e de terra"
+          },
+          {
+            "ancora": "alguns metais contaminam a terra e a água.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "materiais que podem ser recuperados no lugar certo.",
+            "alvo": "materiais-recuperaveis",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Alguns pedaços da placa se separam e viram pequenas barras de metal, com uma seta circular de reaproveitamento"
+          },
+          {
+            "ancora": "materiais que podem ser recuperados no lugar certo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "o lixo comum é um bom destino para ele?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "o lixo comum é um bom destino para ele?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Não é, porque a bateria e os metais precisam de tratamento especial.",
+            "alvo": "bateria",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O saco de lixo comum ganha um x; a bateria e os metais ficam com contorno"
+          },
+          {
+            "ancora": "Não é, porque a bateria e os metais precisam de tratamento especial.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Não é, porque a bateria e os metais precisam de tratamento especial.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o que precisa sair dele, e quem deveria fazer isso com a Debinha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Os dados pessoais. Um adulto pode procurar ajuda técnica para apagar tudo com segurança.",
+            "alvo": "pasta-de-fotos",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O notebook continua fechado. A pasta fica protegida até a remoção dos dados por assistência técnica"
+          },
+          {
+            "ancora": "Os dados pessoais. Um adulto pode procurar ajuda técnica para apagar tudo com segurança.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Compare o mesmo tempo de uso",
+            "alvo": "computador-iv-0-12-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Mais tempo de uso. Demonstrar com outros dados. Compare o mesmo tempo de uso. Um aparelho novo dura quatro anos no cenário. Trocar só a bateria mantém a carcaça e a tela. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "tablet-da-missao",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o tablet da missão com o cabo solto e um segundo tablet apagado, parados"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o notebook com a pasta de fotos dentro e os dois tablets da missão ao fundo; Helena em escuta"
+      }
+    }
+  ]
+}

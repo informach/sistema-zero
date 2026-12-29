@@ -1029,7 +1029,7 @@
   display: none;
 }
 @media (width >= 57rem) and (height >= 42rem) {
-  .kz-ajuda--aula:not(:has([data-sz-voice-input])) textarea {
+  .kz-ajuda--aula:not(:has([data-sz-voice-input])) textarea[rows] {
     --kz-altura-voz: calc(var(--fx-toque) + var(--fx-texto) * 0.6);
     min-height: calc(4.6em + var(--kz-altura-voz));
   }
@@ -2125,5 +2125,76 @@
       flex-wrap: wrap;
       gap: 0.5em;
     }
+  }
+}
+
+/* Me ajuda. A figura e as ações compartilham uma linha a partir do tablet. */
+[data-band="explorador"] .kz-carta[aria-labelledby="ajuda-gente"] {
+  padding: calc(var(--fx-vao) * 0.6) var(--fx-vao);
+  & > img {
+    height: 7.5rem;
+    width: auto;
+  }
+  @media (width >= 64rem) {
+    & > img {
+      height: 9.375rem;
+    }
+  }
+  @media (width < 40rem) {
+    & > div:last-child {
+      gap: calc(var(--fx-vao) * 0.8);
+    }
+    & .kz-botao--adulto {
+      min-height: var(--fx-toque);
+      padding-inline: calc(var(--fx-toque) * 0.4);
+      border-radius: var(--fx-raio);
+      font-size: var(--fx-letra);
+    }
+    & .kz-linha {
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
+    }
+  }
+}
+[data-band="explorador"] [aria-labelledby="ajuda-assuntos"] .kz-porta {
+  padding: calc(var(--fx-vao) * 0.7);
+}
+@media (width >= 40rem) {
+  :is([data-band="faisca"], [data-band="explorador"]) [aria-labelledby="ajuda-gente"] {
+    & #ajuda-gente {
+      flex: 1;
+    }
+    & .kz-linha {
+      gap: calc(var(--fx-vao) * 0.8);
+    }
+  }
+}
+@media (width >= 76rem) {
+  [data-band="faisca"] .kz-carta[aria-labelledby="ajuda-gente"] {
+    gap: 1.75rem;
+    padding: 1.25rem 1.875rem;
+    & > img {
+      height: 10.625rem;
+      width: auto;
+    }
+    & .kz-linha {
+      gap: 1.75rem;
+    }
+    & #ajuda-gente {
+      font-size: 2.25rem;
+      line-height: 1.08;
+    }
+  }
+}
+[data-band="realizador"] [aria-labelledby="ajuda-dicas"] {
+  & .kz-lista {
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  & .kz-item .kz-apoio {
+    display: inline;
+    line-height: calc(var(--fx-texto) * 1.35);
+  }
+  & .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.2);
   }
 }

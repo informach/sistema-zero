@@ -1,9 +1,11 @@
 import {
   dinheiro as brl,
   demanda,
+  eventoDaVez,
   eventos,
   leitura,
   type Plano,
+  pistaDoDia,
   pistas,
   type Resultado,
   simular,
@@ -81,10 +83,10 @@ export function Negocio({
 }: Rodada & { caixa: number; abrir: (t: TelaAjuda) => void; repetir: () => void }) {
   const { dia, etapa, plano } = dados
   const v = faixa === 'visionario'
-  const evento = eventos[dia]!,
-    feira = pistas[dia]!
+  const evento = eventoDaVez(dia),
+    feira = pistaDoDia(dia)
   const pista = v ? evento : feira
-  const Tempo = [Sun, CloudRain, PartyPopper][dia]!
+  const Tempo = [Sun, CloudRain, PartyPopper][dia % 3]!
   const res = etapa === 'resultado'
   const r = simular(v, dia, plano, caixa)
   const falhou =
@@ -221,7 +223,7 @@ export function Negocio({
         <section className="caixa mundo">
           <div className="cenario">
             <Feira
-              day={dia}
+              day={dia % 3}
               price={plano.preco}
               imagem={res ? (r.meta ? imagens.celebrating : imagens.thinking) : imagens.happy}
               sold={res ? r.vendas : null}
@@ -348,7 +350,7 @@ export function Explicacao({
 }: Pick<Rodada, 'dados' | 'faixa' | 'imagens'> & { caixa: number; janela: TelaAjuda }) {
   const { dia, plano } = dados
   const v = faixa === 'visionario'
-  const pista = (v ? eventos : pistas)[dia]!
+  const pista = v ? eventoDaVez(dia) : pistaDoDia(dia)
   const r = simular(v, dia, plano, caixa)
   return (
     <>

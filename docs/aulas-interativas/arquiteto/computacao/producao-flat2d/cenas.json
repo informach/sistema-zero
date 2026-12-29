@@ -6,8 +6,12 @@
       "clipe": "computacao-arquiteto-a01-p01",
       "aula": 1,
       "titulo": "Uma regra para a lista inteira",
-      "duracaoEstimadaS": 102,
-      "elenco": ["helena", "dede-arquiteto", "zappy"],
+      "duracaoEstimadaS": 108,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "zappy"
+      ],
       "cenario": "estudio-da-radio",
       "objetos": [
         "playlist-e-mapa",
@@ -90,7 +94,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Sai a de três minutos.",
+          "plano": "detalhe",
+          "alvo": "regra-menos-de-tres"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -290,13 +299,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Sai a de três minutos.",
+          "alvo": "regra-menos-de-tres",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Sai a de três minutos. Duas músicas podem durar o mesmo tempo, então é o nome que nos ajuda a reconhecer a faixa"
+        },
+        {
+          "ancora": "Sai a de três minutos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "alvo": "lista-dos-postos",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano na sala de projetos; ao fundo, na tela grande, uma lista de postos da feira com espaços vazios no lugar dos números"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na feira, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -308,8 +329,12 @@
       "clipe": "computacao-arquiteto-a01-p02",
       "aula": 1,
       "titulo": "Mexer em um item só",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 74,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto"
+      ],
       "cenario": "quarto-da-debinha",
       "objetos": [
         "tela-do-jogo",
@@ -373,6 +398,11 @@
         {
           "ancora": "Por que olhar só o total de itens da mochila",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "As duas mochilas têm dezesseis itens.",
+          "plano": "detalhe",
+          "alvo": "total-da-mochila"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -546,6 +576,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "As duas mochilas têm dezesseis itens.",
+          "alvo": "total-da-mochila",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: As duas mochilas têm dezesseis itens. Só ao conferir a posição das maçãs aparece o erro"
+        },
+        {
+          "ancora": "As duas mochilas têm dezesseis itens.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "lista-dos-postos",
           "mecanismo": "aparecer",
@@ -564,8 +606,13 @@
       "clipe": "computacao-arquiteto-a02-p01",
       "aula": 2,
       "titulo": "O menor de cada vez",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto",
+        "zappy"
+      ],
       "cenario": "patio-da-escola",
       "objetos": [
         "figurinhas",
@@ -622,7 +669,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "O menor pode estar no fundo.",
+          "plano": "detalhe",
+          "alvo": "figurinha-quinze"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -774,13 +826,25 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "O menor pode estar no fundo.",
+          "alvo": "figurinha-quinze",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: O menor pode estar no fundo. Só dá para escolher com segurança depois de comparar todas as que sobraram"
+        },
+        {
+          "ancora": "O menor pode estar no fundo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "alvo": "bandeja-de-crachas",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, a recepção da feira com uma bandeja de crachás virados para baixo"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Com essa ideia, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -792,8 +856,12 @@
       "clipe": "computacao-arquiteto-a02-p02",
       "aula": 2,
       "titulo": "Metade de cada vez",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 74,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto"
+      ],
       "cenario": "patio-da-escola",
       "objetos": [
         "reta-de-1-a-100",
@@ -852,6 +920,11 @@
         {
           "ancora": "Por que esse método não serve se os números estiverem fora de ordem?",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Sem ordem, um código menor pode estar à direita.",
+          "plano": "detalhe",
+          "alvo": "numeros-embaralhados"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -1001,6 +1074,18 @@
           "pausaS": 5
         },
         {
+          "ancora": "Sem ordem, um código menor pode estar à direita.",
+          "alvo": "numeros-embaralhados",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Sem ordem, um código menor pode estar à direita. Descartar essa metade pode jogar a resposta fora"
+        },
+        {
+          "ancora": "Sem ordem, um código menor pode estar à direita.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "bandeja-de-crachas",
           "mecanismo": "aparecer",
@@ -1019,8 +1104,11 @@
       "clipe": "computacao-arquiteto-a03-p01",
       "aula": 3,
       "titulo": "A regra que chama a si mesma",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 73,
+      "elenco": [
+        "helena",
+        "dede-arquiteto"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -1082,7 +1170,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Não. O nível precisa diminuir até chegar a zero.",
+          "plano": "detalhe",
+          "alvo": "mesmo-nivel"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -1216,13 +1309,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Não. O nível precisa diminuir até chegar a zero.",
+          "alvo": "mesmo-nivel",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Não. O nível precisa diminuir até chegar a zero. Repetir o mesmo nível deixa a chamada sem fim"
+        },
+        {
+          "ancora": "Não. O nível precisa diminuir até chegar a zero.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "arvore-de-luz",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, na tela grande, a instalação de luz da feira apagada, só com o tronco"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -1234,8 +1339,11 @@
       "clipe": "computacao-arquiteto-a03-p02",
       "aula": 3,
       "titulo": "A volta das chamadas",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-arquiteto"],
+      "duracaoEstimadaS": 75,
+      "elenco": [
+        "helena",
+        "debinha-arquiteto"
+      ],
       "cenario": "corredor-da-escola",
       "objetos": [
         "fila-do-show",
@@ -1283,6 +1391,11 @@
         {
           "ancora": "E se cada pessoa só repassasse o número que recebeu,",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Chegaria um.",
+          "plano": "detalhe",
+          "alvo": "repassar-sem-somar"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -1401,6 +1514,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "Chegaria um.",
+          "alvo": "repassar-sem-somar",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Chegaria um. Se ninguém acrescentar a própria posição, a fila inteira repete a resposta da primeira pessoa"
+        },
+        {
+          "ancora": "Chegaria um.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "fileiras-do-palco",
           "mecanismo": "aparecer",
@@ -1419,8 +1544,12 @@
       "clipe": "computacao-arquiteto-a04-p01",
       "aula": 4,
       "titulo": "Perguntas que abrem ramos",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-arquiteto", "zappy"],
+      "duracaoEstimadaS": 73,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "zappy"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -1482,7 +1611,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Pagamento já leva à equipe.",
+          "plano": "detalhe",
+          "alvo": "arvore-de-decisao"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -1622,13 +1756,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Pagamento já leva à equipe.",
+          "alvo": "arvore-de-decisao",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Pagamento já leva à equipe. A ordem dá prioridade a esse caso, mesmo que o jogo também trave"
+        },
+        {
+          "ancora": "Pagamento já leva à equipe.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "alvo": "totem-da-feira",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, o totem de orientação da entrada da feira com a tela apagada"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na feira, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -1640,8 +1786,11 @@
       "clipe": "computacao-arquiteto-a04-p02",
       "aula": 4,
       "titulo": "Pontos e ligações",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-arquiteto"],
+      "duracaoEstimadaS": 73,
+      "elenco": [
+        "helena",
+        "debinha-arquiteto"
+      ],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-da-debinha",
@@ -1693,6 +1842,11 @@
         {
           "ancora": "Se a rua entre a praça e o cinema fechar,",
           "plano": "superior"
+        },
+        {
+          "ancora": "Sim, pelo terminal.",
+          "plano": "detalhe",
+          "alvo": "rua-fechada"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -1823,6 +1977,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "Sim, pelo terminal.",
+          "alvo": "rua-fechada",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Sim, pelo terminal. A padaria só tem uma ligação com a casa. Por ali, seria preciso voltar"
+        },
+        {
+          "ancora": "Sim, pelo terminal.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "mapa-da-feira",
           "mecanismo": "aparecer",
@@ -1841,8 +2007,12 @@
       "clipe": "computacao-arquiteto-a05-p01",
       "aula": 5,
       "titulo": "Estados e eventos",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto"
+      ],
       "cenario": "quarto-da-debinha",
       "objetos": [
         "tela-do-jogo",
@@ -1903,7 +2073,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "A seta do pulo levava da patrulha à perseguição.",
+          "plano": "detalhe",
+          "alvo": "seta-a-mais"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -2049,13 +2224,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "A seta do pulo levava da patrulha à perseguição.",
+          "alvo": "seta-a-mais",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: A seta do pulo levava da patrulha à perseguição. Quem deve disparar a perseguição é o guarda ver o jogador"
+        },
+        {
+          "ancora": "A seta do pulo levava da patrulha à perseguição.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "alvo": "catraca-da-feira",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, a catraca da entrada da feira, parada"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Com essa ideia, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -2067,8 +2254,12 @@
       "clipe": "computacao-arquiteto-a05-p02",
       "aula": 5,
       "titulo": "A seta que faltava",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 75,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto"
+      ],
       "cenario": "patio-da-escola",
       "objetos": [
         "celular-do-dede",
@@ -2124,6 +2315,11 @@
         {
           "ancora": "Por que acrescentar só a seta do tempo,",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "A digital já funcionava.",
+          "plano": "detalhe",
+          "alvo": "seta-do-tempo"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -2260,6 +2456,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "A digital já funcionava.",
+          "alvo": "seta-do-tempo",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: A digital já funcionava. Teste o desbloqueio, espere o tempo previsto e tente desbloquear de novo"
+        },
+        {
+          "ancora": "A digital já funcionava.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "catraca-da-feira",
           "mecanismo": "aparecer",
@@ -2278,8 +2486,12 @@
       "clipe": "computacao-arquiteto-a06-p01",
       "aula": 6,
       "titulo": "Dividir o trabalho",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 75,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -2332,7 +2544,12 @@
           "alvo": "urna-contada-duas-vezes"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "A mesma urna entraria duas vezes na soma.",
+          "plano": "detalhe",
+          "alvo": "urna-contada-duas-vezes"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -2479,13 +2696,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "A mesma urna entraria duas vezes na soma.",
+          "alvo": "urna-contada-duas-vezes",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: A mesma urna entraria duas vezes na soma. Dividir o trabalho exige conferir também se as partes se sobrepõem"
+        },
+        {
+          "ancora": "A mesma urna entraria duas vezes na soma.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "balcoes-da-feira",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, os dois balcões da feira com caixas de kits fechadas entre eles"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -2497,8 +2726,12 @@
       "clipe": "computacao-arquiteto-a06-p02",
       "aula": 6,
       "titulo": "A última gravação",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 77,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "planilha-do-placar",
@@ -2553,6 +2786,11 @@
         {
           "ancora": "Por que a planilha não percebeu nada,",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Os dois partiram do mesmo dez.",
+          "plano": "detalhe",
+          "alvo": "linha-do-tempo-das-operacoes"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -2689,6 +2927,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "Os dois partiram do mesmo dez.",
+          "alvo": "linha-do-tempo-das-operacoes",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Os dois partiram do mesmo dez. A segunda gravação substituiu a primeira em vez de somar ao placar atualizado"
+        },
+        {
+          "ancora": "Os dois partiram do mesmo dez.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "estoque-dos-balcoes",
           "mecanismo": "aparecer",
@@ -2707,8 +2957,12 @@
       "clipe": "computacao-arquiteto-a07-p01",
       "aula": 7,
       "titulo": "A viagem do pedido",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-arquiteto", "zappy"],
+      "duracaoEstimadaS": 73,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "zappy"
+      ],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-do-dede",
@@ -2768,7 +3022,12 @@
           "plano": "superior"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Se houver outro caminho disponível, o vídeo pode continuar por ele.",
+          "plano": "detalhe",
+          "alvo": "ligacao-caida"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -2908,13 +3167,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Se houver outro caminho disponível, o vídeo pode continuar por ele.",
+          "alvo": "ligacao-caida",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Se houver outro caminho disponível, o vídeo pode continuar por ele. Sem uma rota até o servidor, a transmissão para"
+        },
+        {
+          "ancora": "Se houver outro caminho disponível, o vídeo pode continuar por ele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "alvo": "celular-do-visitante",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, a entrada da feira, com o celular de um visitante mostrando um mapa ainda em branco"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na feira, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -2926,8 +3197,11 @@
       "clipe": "computacao-arquiteto-a07-p02",
       "aula": 7,
       "titulo": "Qual cópia abrir?",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-arquiteto"],
+      "duracaoEstimadaS": 74,
+      "elenco": [
+        "helena",
+        "debinha-arquiteto"
+      ],
       "cenario": "ponto-de-onibus",
       "objetos": [
         "celular-da-debinha",
@@ -2984,6 +3258,11 @@
         {
           "ancora": "Antes de confiar numa cópia,",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Confira a fonte e a data.",
+          "plano": "detalhe",
+          "alvo": "datas-das-copias"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -3121,6 +3400,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "Confira a fonte e a data.",
+          "alvo": "datas-das-copias",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Confira a fonte e a data. Aqui os dados móveis ainda dão acesso à réplica com o horário de hoje"
+        },
+        {
+          "ancora": "Confira a fonte e a data.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "mapa-da-feira",
           "mecanismo": "aparecer",
@@ -3139,8 +3430,11 @@
       "clipe": "computacao-arquiteto-a08-p01",
       "aula": 8,
       "titulo": "Arquivo sem pedido",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 73,
+      "elenco": [
+        "helena",
+        "dede-arquiteto"
+      ],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-do-dede",
@@ -3197,7 +3491,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Ele pode confirmar na escola ou por outro contato que já conhecia.",
+          "plano": "detalhe",
+          "alvo": "outro-canal"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -3326,13 +3625,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Ele pode confirmar na escola ou por outro contato que já conhecia.",
+          "alvo": "outro-canal",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Ele pode confirmar na escola ou por outro contato que já conhecia. Até lá, o arquivo fica fechado"
+        },
+        {
+          "ancora": "Ele pode confirmar na escola ou por outro contato que já conhecia.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "alvo": "convite-com-anexo",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, um cartão de convite da feira com um anexo fechado"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Com essa ideia, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -3344,8 +3655,12 @@
       "clipe": "computacao-arquiteto-a08-p02",
       "aula": 8,
       "titulo": "O que você viu",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-arquiteto", "zappy"],
+      "duracaoEstimadaS": 74,
+      "elenco": [
+        "helena",
+        "debinha-arquiteto",
+        "zappy"
+      ],
       "cenario": "sala-de-casa",
       "objetos": [
         "tablet-da-debinha",
@@ -3399,6 +3714,11 @@
         {
           "ancora": "Por que contar o que você viu ajuda mais",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "A mudança da página é uma pista.",
+          "plano": "detalhe",
+          "alvo": "frase-do-que-viu"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -3523,6 +3843,18 @@
           "pausaS": 5
         },
         {
+          "ancora": "A mudança da página é uma pista.",
+          "alvo": "frase-do-que-viu",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: A mudança da página é uma pista. Contar exatamente o que mudou permite investigar outras causas"
+        },
+        {
+          "ancora": "A mudança da página é uma pista.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "computador-da-feira",
           "mecanismo": "aparecer",
@@ -3541,8 +3873,12 @@
       "clipe": "computacao-arquiteto-a09-p01",
       "aula": 9,
       "titulo": "Guardado no aparelho",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 74,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -3599,7 +3935,12 @@
           "alvo": "celular-desbloqueado-na-mesa"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Ela protege os dados guardados.",
+          "plano": "detalhe",
+          "alvo": "celular-desbloqueado-na-mesa"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -3740,13 +4081,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Ela protege os dados guardados.",
+          "alvo": "celular-desbloqueado-na-mesa",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Ela protege os dados guardados. Com a tela já aberta, alguém pode ler as fotos. Falta bloquear a tela"
+        },
+        {
+          "ancora": "Ela protege os dados guardados.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "aparelho-da-feira",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, um aparelho da recepção da feira com uma tela de bloqueio e uma lista fechada"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -3758,8 +4111,11 @@
       "clipe": "computacao-arquiteto-a09-p02",
       "aula": 9,
       "titulo": "Protegido no caminho",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-arquiteto"],
+      "duracaoEstimadaS": 77,
+      "elenco": [
+        "helena",
+        "debinha-arquiteto"
+      ],
       "cenario": "praca-do-bairro",
       "objetos": [
         "celular-da-debinha",
@@ -3778,16 +4134,16 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "No endereço, apareceu um cadeado.",
+          "ancora": "Nesse navegador, a conexão segura aparece com um cadeado.",
           "plano": "detalhe",
           "alvo": "cadeado-do-endereco"
         },
         {
-          "ancora": "um protocolo que embaralha o caminho entre o celular e o site.",
+          "ancora": "um protocolo que protege os dados em trânsito entre o celular e o site.",
           "plano": "superior"
         },
         {
-          "ancora": "Quem está na mesma rede da praça vê que ela acessou o site, mas não vê a senha.",
+          "ancora": "Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão.",
           "plano": "superior"
         },
         {
@@ -3809,6 +4165,11 @@
         {
           "ancora": "Se ela mandasse uma foto da turma ao grupo errado,",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto.",
+          "plano": "detalhe",
+          "alvo": "grupo-errado"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -3835,37 +4196,37 @@
           "expressao": "neutra"
         },
         {
-          "ancora": "No endereço, apareceu um cadeado.",
+          "ancora": "Nesse navegador, a conexão segura aparece com um cadeado.",
           "alvo": "cadeado-do-endereco",
           "mecanismo": "aparecer",
           "detalhe": "Na barra de endereço do celular, um cadeado pequeno ao lado de um endereço genérico"
         },
         {
-          "ancora": "No endereço, apareceu um cadeado.",
+          "ancora": "Nesse navegador, a conexão segura aparece com um cadeado.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "um protocolo que embaralha o caminho entre o celular e o site.",
+          "ancora": "um protocolo que protege os dados em trânsito entre o celular e o site.",
           "alvo": "caminho-embaralhado",
           "mecanismo": "trajeto",
           "detalhe": "A cena vira esquema: do celular ao site, um tubo; a senha entra no tubo como palavra e viaja como blocos de símbolos"
         },
         {
-          "ancora": "um protocolo que embaralha o caminho entre o celular e o site.",
+          "ancora": "um protocolo que protege os dados em trânsito entre o celular e o site.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
         },
         {
-          "ancora": "Quem está na mesma rede da praça vê que ela acessou o site, mas não vê a senha.",
+          "ancora": "Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão.",
           "alvo": "pessoa-na-mesma-rede",
           "mecanismo": "aparecer",
           "detalhe": "Uma pessoa em silhueta perto do tubo enxerga só a placa do site no fim dele; os blocos passam sem formar palavra"
         },
         {
-          "ancora": "Quem está na mesma rede da praça vê que ela acessou o site, mas não vê a senha.",
+          "ancora": "Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -3939,6 +4300,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto.",
+          "alvo": "grupo-errado",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto. Confira o destinatário primeiro"
+        },
+        {
+          "ancora": "Não. A conexão protege o envio, mas o grupo errado recebe e abre a foto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "relatorio-da-feira",
           "mecanismo": "aparecer",
@@ -3957,8 +4330,11 @@
       "clipe": "computacao-arquiteto-a10-p01",
       "aula": 10,
       "titulo": "Só o dado necessário",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 73,
+      "elenco": [
+        "helena",
+        "dede-arquiteto"
+      ],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-do-dede",
@@ -4015,7 +4391,12 @@
           "alvo": "contatos-expostos"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na lista há nomes e números de outras pessoas.",
+          "plano": "detalhe",
+          "alvo": "contatos-expostos"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -4137,13 +4518,25 @@
           "pausaS": 5
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na lista há nomes e números de outras pessoas.",
+          "alvo": "contatos-expostos",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Na lista há nomes e números de outras pessoas. Autorizar o aplicativo pode compartilhar dados delas também"
+        },
+        {
+          "ancora": "Na lista há nomes e números de outras pessoas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "alvo": "mapa-da-feira",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, o mapa da feira num celular com dois pedidos de permissão desenhados, sem resposta"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na feira, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -4155,8 +4548,11 @@
       "clipe": "computacao-arquiteto-a10-p02",
       "aula": 10,
       "titulo": "O que os termos dizem",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "debinha-arquiteto"],
+      "duracaoEstimadaS": 75,
+      "elenco": [
+        "helena",
+        "debinha-arquiteto"
+      ],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-da-debinha",
@@ -4206,6 +4602,11 @@
         {
           "ancora": "Por que o prazo indeterminado pesa tanto quanto as empresas parceiras?",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Sem um prazo, você não sabe até quando os dados vão circular.",
+          "plano": "detalhe",
+          "alvo": "calendario-sem-fim"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -4324,6 +4725,18 @@
           "pausaS": 5
         },
         {
+          "ancora": "Sem um prazo, você não sabe até quando os dados vão circular.",
+          "alvo": "calendario-sem-fim",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Sem um prazo, você não sabe até quando os dados vão circular. Importam tanto a duração quanto quem recebe"
+        },
+        {
+          "ancora": "Sem um prazo, você não sabe até quando os dados vão circular.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "termos-dos-lembretes",
           "mecanismo": "aparecer",
@@ -4342,8 +4755,11 @@
       "clipe": "computacao-arquiteto-a11-p01",
       "aula": 11,
       "titulo": "Quem foi ouvido?",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 73,
+      "elenco": [
+        "helena",
+        "dede-arquiteto"
+      ],
       "cenario": "quadra-da-escola",
       "objetos": [
         "celular-do-dede",
@@ -4396,7 +4812,12 @@
           "alvo": "balao-de-resumo"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Peça a pergunta original e veja quem respondeu.",
+          "plano": "detalhe",
+          "alvo": "balao-de-resumo"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -4512,13 +4933,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Peça a pergunta original e veja quem respondeu.",
+          "alvo": "balao-de-resumo",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Peça a pergunta original e veja quem respondeu. Um texto convincente pode ter trocado doze jogadores pela escola inteira"
+        },
+        {
+          "ancora": "Peça a pergunta original e veja quem respondeu.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "alvo": "resumo-da-consulta",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, um resumo de consulta sobre a feira com o mesmo ícone genérico de assistente, ainda fechado"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Com essa ideia, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -4530,8 +4963,12 @@
       "clipe": "computacao-arquiteto-a11-p02",
       "aula": 11,
       "titulo": "Anúncio ou teste?",
-      "duracaoEstimadaS": 66,
-      "elenco": ["helena", "debinha-arquiteto", "zappy"],
+      "duracaoEstimadaS": 75,
+      "elenco": [
+        "helena",
+        "debinha-arquiteto",
+        "zappy"
+      ],
       "cenario": "sala-de-casa",
       "objetos": [
         "celular-da-debinha",
@@ -4588,6 +5025,11 @@
         },
         {
           "ancora": "Patrocínio quer dizer que a promessa é falsa?",
+          "plano": "detalhe",
+          "alvo": "teste-da-bateria"
+        },
+        {
+          "ancora": "Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste.",
           "plano": "detalhe",
           "alvo": "teste-da-bateria"
         },
@@ -4726,6 +5168,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste.",
+          "alvo": "teste-da-bateria",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste. Depoimentos não medem horas"
+        },
+        {
+          "ancora": "Não. Compare a duração da bateria com o mesmo uso e o mesmo brilho, repetindo o teste.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "video-da-catraca",
           "mecanismo": "aparecer",
@@ -4744,8 +5198,11 @@
       "clipe": "computacao-arquiteto-a12-p01",
       "aula": 12,
       "titulo": "Antes de repassar",
-      "duracaoEstimadaS": 62,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 67,
+      "elenco": [
+        "helena",
+        "dede-arquiteto"
+      ],
       "cenario": "corredor-da-escola",
       "objetos": [
         "celular-do-dede",
@@ -4794,7 +5251,12 @@
           "plano": "superior"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Cada envio espalha o boato.",
+          "plano": "detalhe",
+          "alvo": "cadeia-de-reenvios"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -4899,13 +5361,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Cada envio espalha o boato.",
+          "alvo": "cadeia-de-reenvios",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Cada envio espalha o boato. Leve o aviso confirmado ao mesmo grupo que recebeu a informação errada"
+        },
+        {
+          "ancora": "Cada envio espalha o boato.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "aviso-da-feira",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, um recorte de aviso sobre a feira, sem data, num celular"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -4917,8 +5391,11 @@
       "clipe": "computacao-arquiteto-a12-p02",
       "aula": 12,
       "titulo": "Autorização e crédito",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 76,
+      "elenco": [
+        "helena",
+        "dede-arquiteto"
+      ],
       "cenario": "quadra-da-escola",
       "objetos": [
         "cartaz-do-campeonato",
@@ -4970,6 +5447,11 @@
         },
         {
           "ancora": "Por que a licença do ilustrador pede o crédito,",
+          "plano": "detalhe",
+          "alvo": "ficha-de-credito"
+        },
+        {
+          "ancora": "A licença permite o uso com uma condição.",
           "plano": "detalhe",
           "alvo": "ficha-de-credito"
         },
@@ -5108,6 +5590,18 @@
           "pausaS": 5
         },
         {
+          "ancora": "A licença permite o uso com uma condição.",
+          "alvo": "ficha-de-credito",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: A licença permite o uso com uma condição. Ao indicar a autoria, você cumpre essa condição e mostra de onde veio a arte"
+        },
+        {
+          "ancora": "A licença permite o uso com uma condição.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "pagina-da-feira",
           "mecanismo": "aparecer",
@@ -5126,8 +5620,12 @@
       "clipe": "computacao-arquiteto-a13-p01",
       "aula": 13,
       "titulo": "Número ou proporção?",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 72,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -5180,7 +5678,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "No B, falta computador para uma parcela maior.",
+          "plano": "detalhe",
+          "alvo": "criterio"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -5314,13 +5817,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "No B, falta computador para uma parcela maior.",
+          "alvo": "criterio",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: No B, falta computador para uma parcela maior. Pelo total sozinho, o B ficaria para depois"
+        },
+        {
+          "ancora": "No B, falta computador para uma parcela maior.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na feira, você vai",
           "alvo": "mapa-dos-bairros",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, um mapa com dois bairros e um micro-ônibus parado entre eles"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na feira, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -5332,8 +5847,11 @@
       "clipe": "computacao-arquiteto-a13-p02",
       "aula": 13,
       "titulo": "Quem consegue se inscrever?",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "debinha-arquiteto"],
+      "duracaoEstimadaS": 77,
+      "elenco": [
+        "helena",
+        "debinha-arquiteto"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -5386,6 +5904,11 @@
         {
           "ancora": "Por que só gravar um vídeo parece fácil para quem decide as regras?",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Quem tem internet rápida pode nem perceber a barreira.",
+          "plano": "detalhe",
+          "alvo": "video-pesado"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -5504,6 +6027,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "Quem tem internet rápida pode nem perceber a barreira.",
+          "alvo": "video-pesado",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Quem tem internet rápida pode nem perceber a barreira. Pergunte quem consegue enviar o vídeo e ofereça outra forma de inscrição"
+        },
+        {
+          "ancora": "Quem tem internet rápida pode nem perceber a barreira.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "balcao-de-inscricao",
           "mecanismo": "aparecer",
@@ -5522,8 +6057,11 @@
       "clipe": "computacao-arquiteto-a14-p01",
       "aula": 14,
       "titulo": "Energia e voz",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 76,
+      "elenco": [
+        "helena",
+        "dede-arquiteto"
+      ],
       "cenario": "estudio-da-radio",
       "objetos": [
         "computador-da-radio",
@@ -5578,7 +6116,12 @@
           "alvo": "quem-escolhe"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "O ranking nacional deixa artistas locais de fora.",
+          "plano": "detalhe",
+          "alvo": "quem-escolhe"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -5700,13 +6243,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "O ranking nacional deixa artistas locais de fora.",
+          "alvo": "quem-escolhe",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: O ranking nacional deixa artistas locais de fora. A turma e as bandas podem propor e testar um horário para produções da escola"
+        },
+        {
+          "ancora": "O ranking nacional deixa artistas locais de fora.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Com essa ideia, você vai",
           "alvo": "painel-de-avisos",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, o painel de avisos da feira, apagado, na entrada da Estação Aberta"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Com essa ideia, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -5718,8 +6273,11 @@
       "clipe": "computacao-arquiteto-a14-p02",
       "aula": 14,
       "titulo": "Mais de uma medida",
-      "duracaoEstimadaS": 68,
-      "elenco": ["helena", "dede-arquiteto"],
+      "duracaoEstimadaS": 77,
+      "elenco": [
+        "helena",
+        "dede-arquiteto"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -5778,6 +6336,11 @@
         {
           "ancora": "Que outra medida você poria ao lado do tempo de entrega?",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Uma opção é comparar o tempo de entrega com o número de pausas.",
+          "plano": "detalhe",
+          "alvo": "duas-medidas"
         },
         {
           "ancora": "Agora é a sua vez:",
@@ -5909,6 +6472,18 @@
           "pausaS": 6
         },
         {
+          "ancora": "Uma opção é comparar o tempo de entrega com o número de pausas.",
+          "alvo": "duas-medidas",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Uma opção é comparar o tempo de entrega com o número de pausas. Quem faz as entregas precisa participar da revisão"
+        },
+        {
+          "ancora": "Uma opção é comparar o tempo de entrega com o número de pausas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "alvo": "fila-dos-atendentes",
           "mecanismo": "aparecer",
@@ -5927,8 +6502,13 @@
       "clipe": "computacao-arquiteto-a15-p01",
       "aula": 15,
       "titulo": "Mapa, carga e portão",
-      "duracaoEstimadaS": 69,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
+      "duracaoEstimadaS": 76,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto",
+        "zappy"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -5986,7 +6566,12 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Vencer uma vez só testa um caminho.",
+          "plano": "detalhe",
+          "alvo": "chegada-sem-trofeu"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "plano": "medio-da-professora"
         }
       ],
@@ -6126,13 +6711,25 @@
           "pausaS": 6
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Vencer uma vez só testa um caminho.",
+          "alvo": "chegada-sem-trofeu",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Vencer uma vez só testa um caminho. Sem troféu, o portão deve ficar fechado. Sem carga, o patinete precisa parar"
+        },
+        {
+          "ancora": "Vencer uma vez só testa um caminho.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
+        },
+        {
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "mapa-da-estacao",
           "mecanismo": "aparecer",
           "detalhe": "Helena volta ao primeiro plano; ao fundo, o mapa da Estação Aberta com a estação, um painel solar, a oficina e o palco, sem rota marcada"
         },
         {
-          "ancora": "Guarde essa ideia,",
+          "ancora": "Na Estação Aberta, você vai",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -6144,8 +6741,12 @@
       "clipe": "computacao-arquiteto-a15-p02",
       "aula": 15,
       "titulo": "Uma fase possível",
-      "duracaoEstimadaS": 67,
-      "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
+      "duracaoEstimadaS": 78,
+      "elenco": [
+        "helena",
+        "dede-arquiteto",
+        "debinha-arquiteto"
+      ],
       "cenario": "sala-de-projetos",
       "objetos": [
         "bancada-tres-areas",
@@ -6159,7 +6760,7 @@
       ],
       "planos": [
         {
-          "ancora": "Agora o Dedé fez a versão dele, mais difícil:",
+          "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
           "plano": "conjunto"
         },
         {
@@ -6197,31 +6798,36 @@
           "plano": "comparacao"
         },
         {
+          "ancora": "Se eu mudar a rota e a carga juntas, não sei o que fez a diferença.",
+          "plano": "detalhe",
+          "alvo": "ficha-de-registro"
+        },
+        {
           "ancora": "Agora é a sua vez:",
           "plano": "medio-da-professora"
         }
       ],
       "eventos": [
         {
-          "ancora": "Agora o Dedé fez a versão dele, mais difícil:",
+          "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
           "alvo": "versao-do-dede",
           "mecanismo": "aparecer",
           "detalhe": "Sala de projetos: o Dedé na bancada, com ar de vilão de desenho, mexendo nos números do jogo; a Debinha ao lado"
         },
         {
-          "ancora": "Agora o Dedé fez a versão dele, mais difícil:",
+          "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Agora o Dedé fez a versão dele, mais difícil:",
+          "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
           "alvo": "dede-arquiteto",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora o Dedé fez a versão dele, mais difícil:",
+          "ancora": "No jogo de entrega de patinete, o Dedé mudou a regra de energia:",
           "alvo": "debinha-arquiteto",
           "pose": "repouso",
           "expressao": "curiosa"
@@ -6324,6 +6930,18 @@
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 5
+        },
+        {
+          "ancora": "Se eu mudar a rota e a carga juntas, não sei o que fez a diferença.",
+          "alvo": "ficha-de-registro",
+          "mecanismo": "contorno-progressivo",
+          "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Se eu mudar a rota e a carga juntas, não sei o que fez a diferença. Mantendo a rota, consigo testar só o efeito da recarga"
+        },
+        {
+          "ancora": "Se eu mudar a rota e a carga juntas, não sei o que fez a diferença.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "descoberta"
         },
         {
           "ancora": "Agora é a sua vez:",

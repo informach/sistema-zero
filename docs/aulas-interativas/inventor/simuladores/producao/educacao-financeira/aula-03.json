@@ -1,0 +1,321 @@
+{
+  "aula": 3,
+  "titulo": "Comparar e planejar",
+  "manifesto": "cursos/educacao-financeira/aula-3.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "O clube precisa de sessenta adesivos para distribuir na feira. Na loja A, um pacote com vinte custa catorze reais. Na loja B, um pacote com trinta custa vinte e três. Com pacotes de tamanhos diferentes, a etiqueta sozinha engana. Qual parece mais vantajosa?\n\nUm jeito é achar o preço de cada adesivo: dividir o preço pela quantidade. Em A, catorze dividido por vinte dá setenta centavos. Em B, vinte e três dividido por trinta dá um pouco menos de setenta e sete. Tem jeito de comparar sem arredondar nada? Tem, Zappy: é montar a mesma quantidade nas duas lojas, e sessenta adesivos são três pacotes de A ou dois de B. Assim a comparação é justa, porque o clube recebe a mesma coisa.\n\nSó que tem uma letrinha embaixo do preço: a loja A cobra seis reais de entrega por pedido, e a B entrega sem cobrar a mais. Faça o seu palpite antes da conta: com a entrega incluída, qual pedido de sessenta adesivos sai mais barato?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a03-p01",
+        "aula": 3,
+        "duracaoEstimadaS": 80,
+        "elenco": [
+          "helena",
+          "debinha-inventor",
+          "dede-inventor",
+          "zappy"
+        ],
+        "cenario": "bancada-lojas",
+        "objetos": [
+          "notebook",
+          "pagina-loja-a",
+          "pagina-loja-b",
+          "pacote-adesivos",
+          "etiqueta-unidade",
+          "grade-sessenta",
+          "linha-frete",
+          "selo-entrega"
+        ],
+        "planos": [
+          {
+            "ancora": "O clube precisa de sessenta adesivos",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Na loja A, um pacote com vinte custa catorze reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "tem uma letrinha embaixo do preço",
+            "plano": "detalhe",
+            "alvo": "linha do frete"
+          },
+          {
+            "ancora": "qual pedido de sessenta adesivos sai mais barato?",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O clube precisa de sessenta adesivos",
+            "alvo": "grade-sessenta",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do clube: Debinha e Dedé diante do notebook; uma grade de 60 espaços vazios no painel."
+          },
+          {
+            "ancora": "O clube precisa de sessenta adesivos",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Na loja A, um pacote com vinte custa catorze reais",
+            "alvo": "pagina-loja-a",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "As páginas das lojas A e B lado a lado, cada uma com o seu pacote e a sua etiqueta: 20 por 14 e 30 por 23."
+          },
+          {
+            "ancora": "Qual parece mais vantajosa?",
+            "alvo": "pagina-loja-a",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas etiquetas paradas. Pausa de 3 s."
+          },
+          {
+            "ancora": "Qual parece mais vantajosa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "dividir o preço pela quantidade",
+            "alvo": "etiqueta-unidade",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo de cada loja, uma divisão por vez: 14 ÷ 20 = 0,70 e 23 ÷ 30, com o resultado pouco abaixo de 0,77."
+          },
+          {
+            "ancora": "dividir o preço pela quantidade",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Tem jeito de comparar sem arredondar nada?",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa no canto da bancada, longe das divisões, e fala; os dois resultados continuam à vista."
+          },
+          {
+            "ancora": "Tem jeito de comparar sem arredondar nada?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "sessenta adesivos são três pacotes de A ou dois de B",
+            "alvo": "grade-sessenta",
+            "mecanismo": "contar",
+            "detalhe": "Pacotes de A, três, e de B, dois, preenchem cada um a sua grade de 60; os totais ficam sem número."
+          },
+          {
+            "ancora": "sessenta adesivos são três pacotes de A ou dois de B",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "tem uma letrinha embaixo do preço",
+            "alvo": "linha-frete",
+            "mecanismo": "aparecer",
+            "detalhe": "Aproximar a linha do frete embaixo da etiqueta de A: 6 por pedido; em B, o selo de entrega incluída."
+          },
+          {
+            "ancora": "qual pedido de sessenta adesivos sai mais barato?",
+            "alvo": "grade-sessenta",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas grades cheias, o frete de A ao lado e o lugar do total de cada loja vazio. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual pedido de sessenta adesivos sai mais barato?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "As duas lojas com as grades de 60 preenchidas, o frete de A ao lado e os totais vazios."
+      }
+    },
+    {
+      "voz": "Dedé quer um fone de ouvido de cento e cinco reais e já tem trinta guardados. Antes de contar semanas, ele descobre quanto falta: de trinta até cento e cinco, setenta e cinco. Cada depósito do plano se chama aporte, e o plano dele é um aporte de quinze por semana, então setenta e cinco divididos por quinze dão cinco semanas. Aqui o dinheiro parado não rende nada: tudo o que cresce vem dos aportes.\n\nSó que, na terceira semana, ele gastou parte da mesada com o presente de aniversário de um amigo e só conseguiu guardar cinco. Valeu a pena, o presente do meu amigo vinha primeiro. Os saldos seguintes ficam todos dez reais para trás, e no fim da quinta semana faltam dez. Como fechar essa diferença? Dá para resolver de dois jeitos: esperar uma sexta semana ou reforçar dois aportes com cinco a mais. Os dois funcionam, e a escolha depende de quando ele quer o fone.\n\nUma loja cobra menos por unidade e acrescenta um frete por pedido. Em uma compra maior esse frete se divide entre mais itens. Uma semana sem guardar dinheiro desloca a chegada à meta. Posso esperar outra semana ou dividir a diferença entre os próximos depósitos.\n\nAgora a meta do clube: um equipamento de duzentos e dez reais. O clube já tem sessenta e planeja guardar trinta por semana, mas, na terceira semana, só vai conseguir guardar dez. No fim da quinta semana, a meta fecha?\n\nCompare os pedidos de adesivos com a entrega. Depois, acompanhe a meta semana a semana.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a03-p02",
+        "aula": 3,
+        "duracaoEstimadaS": 120,
+        "elenco": [
+          "helena",
+          "dede-inventor"
+        ],
+        "cenario": "linha-meta",
+        "objetos": [
+          "primeiro-desafio-03",
+          "fone",
+          "barra-meta",
+          "bloco-quinze",
+          "linha-semanas",
+          "bloco-cinco",
+          "presente-amigo",
+          "dois-ajustes",
+          "barra-meta-clube",
+          "computador-iv-1-3-3",
+          "computador-iv-1-3-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé quer um fone de ouvido de cento e cinco reais",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "de trinta até cento e cinco, setenta e cinco",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Uma loja cobra menos por unidade e acrescenta um frete por pedido",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-3-3"
+          },
+          {
+            "ancora": "Uma semana sem guardar dinheiro desloca a chegada à meta",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-3-4"
+          },
+          {
+            "ancora": "Compare os pedidos de adesivos com a entrega.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé quer um fone de ouvido de cento e cinco reais",
+            "alvo": "barra-meta",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Dedé olha o fone numa vitrine desenhada, com a etiqueta 105; ao lado, uma barra de 105 com o trecho de 30 preenchido."
+          },
+          {
+            "ancora": "Dedé quer um fone de ouvido de cento e cinco reais",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "de trinta até cento e cinco, setenta e cinco",
+            "alvo": "barra-meta",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "O trecho vazio da barra ganha contorno e o número 75."
+          },
+          {
+            "ancora": "de trinta até cento e cinco, setenta e cinco",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Cada depósito do plano se chama aporte",
+            "alvo": "bloco-quinze",
+            "mecanismo": "aparecer",
+            "detalhe": "Um bloco de 15 com o rótulo aporte e, embaixo, a linha do tempo de cinco semanas vazias."
+          },
+          {
+            "ancora": "Cada depósito do plano se chama aporte",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "dão cinco semanas",
+            "alvo": "linha-semanas",
+            "mecanismo": "contar",
+            "detalhe": "Cinco blocos de 15 encaixam na barra, um por semana, até ela encher."
+          },
+          {
+            "ancora": "na terceira semana, ele gastou parte da mesada",
+            "alvo": "bloco-cinco",
+            "mecanismo": "troca de estado",
+            "detalhe": "O bloco da terceira semana encolhe para 5; um presentinho desenhado aparece ao lado."
+          },
+          {
+            "ancora": "Valeu a pena, o presente do meu amigo vinha primeiro.",
+            "alvo": "dede-inventor",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala, dando de ombros, ao lado do presentinho desenhado; o bloco de 5 continua na terceira semana."
+          },
+          {
+            "ancora": "Valeu a pena, o presente do meu amigo vinha primeiro.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Os saldos seguintes ficam todos dez reais para trás",
+            "alvo": "barra-meta",
+            "mecanismo": "mover",
+            "detalhe": "Os blocos da quarta e da quinta semana escorregam para trás, e um trecho de 10 fica vazio no fim da barra."
+          },
+          {
+            "ancora": "Os saldos seguintes ficam todos dez reais para trás",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Como fechar essa diferença?",
+            "alvo": "barra-meta",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O trecho de 10 vazio e pulsando. Pausa de 3 s."
+          },
+          {
+            "ancora": "Como fechar essa diferença?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "esperar uma sexta semana ou reforçar dois aportes",
+            "alvo": "dois-ajustes",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Duas linhas de hipótese embaixo da barra: uma ganha a sexta semana, a outra ganha dois blocos de 5 nas semanas quatro e cinco."
+          },
+          {
+            "ancora": "esperar uma sexta semana ou reforçar dois aportes",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Uma loja cobra menos por unidade e acrescenta um frete por pedido",
+            "alvo": "computador-iv-1-3-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Mercado na mesa do Inventor. Mostrar Duas entregas. Demonstrar com outros dados. Uma loja cobra menos por unidade e acrescenta um frete por pedido. Em uma compra maior esse frete se divide entre mais itens. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Uma semana sem guardar dinheiro desloca a chegada à meta",
+            "alvo": "computador-iv-1-3-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Inventor. Mostrar Uma semana sem depósito. Demonstrar com outros dados. Uma semana sem guardar dinheiro desloca a chegada à meta. Posso esperar outra semana ou dividir a diferença entre os próximos depósitos. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora a meta do clube",
+            "alvo": "barra-meta-clube",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Uma barra nova de 210 com o trecho de 60 preenchido e a linha de cinco semanas; a terceira semana marcada com 10, as outras com 30, sem saldos."
+          },
+          {
+            "ancora": "No fim da quinta semana, a meta fecha?",
+            "alvo": "barra-meta-clube",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A linha das semanas sem saldos e o fim da barra pontilhado. Pausa de 4 s."
+          },
+          {
+            "ancora": "No fim da quinta semana, a meta fecha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Compare os pedidos de adesivos com a entrega.",
+            "alvo": "primeiro-desafio-03",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar os dois pacotes e os espaços dos três totais. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Compare os pedidos de adesivos com a entrega.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com os dois pacotes e os espaços dos três totais, sem resposta marcada."
+      }
+    }
+  ]
+}

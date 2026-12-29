@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "inventor",
+  "area": "empreendedorismo",
+  "nome": "Empreendedorismo",
+  "objetivo": "Teste um protótipo que resolva as duas necessidades da pessoa. Crie soluções acessíveis e teste como funcionam. Ouça as pessoas e melhore um serviço de cada vez. Adapte o atendimento e a entrega às necessidades de três pessoas.",
+  "metas": [
+    "Separar duas necessidades. Combinar canal e horário de aviso. Testar uma combinação de recursos.",
+    "Adaptar um mapa ao modo de uso. Rever uma parte do protótipo. Planejar a coleta de opiniões.",
+    "Conciliar inscrição e confirmação. Facilitar a reutilização. Testar a solução completa.",
+    "Adapte o atendimento e a entrega às necessidades de três pessoas."
+  ],
+  "cursos": [
+    {
+      "slug": "empreendedorismo-inventor",
+      "titulo": "Empreendedorismo · Inventor",
+      "bncc": ["EF06CO05"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "empreendedorismo-inventor-basico",
+    "empreendedorismo-inventor-intermediario",
+    "empreendedorismo-inventor-avancado",
+    "empreendedorismo-inventor-desafio-final"
+  ]
+}

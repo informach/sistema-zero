@@ -1,0 +1,231 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-explorador",
+  "lessonSlug": "empreendedorismo-explorador-aula-1",
+  "title": "Quanto custa?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quanto custa?. Ler o preço de uma fruta. Mostre o bloco Faça você. Compare as moedas do pedido com o preço de cada fruta. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Compare as moedas do pedido com o preço de cada fruta."
+      }
+    },
+    {
+      "key": "caderno",
+      "content": {
+        "kind": "materials",
+        "title": "Passo a passo do projeto · Empreendedorismo",
+        "bookPreview": false,
+        "items": []
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Compare as moedas do pedido com o preço de cada fruta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Compare as moedas do pedido com o preço de cada fruta."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-ex-s1-1",
+                  "band": "explorador",
+                  "title": "Quanto custa?",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Compare as moedas do pedido com o preço de cada fruta.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Quanto custa?",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Compare as moedas do pedido com o preço de cada fruta.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 1
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-ex-s1-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Compare as moedas do pedido com o preço de cada fruta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Compare as moedas do pedido com o preço de cada fruta."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-ex-s1-2",
+                  "band": "explorador",
+                  "title": "Quanto custa?",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Compare as moedas do pedido com o preço de cada fruta.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Quanto custa?",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Compare as moedas do pedido com o preço de cada fruta.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 1
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-ex-s1-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "banana"]],
+                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Compare as moedas do pedido com o preço de cada fruta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                "hints": ["Compare as moedas do pedido com o preço de cada fruta."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-ex-s1-3",
+                  "band": "explorador",
+                  "title": "Quanto custa?",
+                  "goal": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                  "help": "Compare as moedas do pedido com o preço de cada fruta.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Quanto custa?",
+                      "app": "Oficina de Ideias",
+                      "say": "Alcance a meta, toque em Concluir rodada e depois em Conferir.",
+                      "tip": "Compare as moedas do pedido com o preço de cada fruta.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 1
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-ex-s1-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "uva"]],
+                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Ler o preço de uma fruta.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "caderno", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

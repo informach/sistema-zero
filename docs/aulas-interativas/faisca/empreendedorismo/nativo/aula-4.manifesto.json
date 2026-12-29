@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-faisca",
+  "lessonSlug": "empreendedorismo-faisca-aula-4",
+  "title": "Contar até três",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Contar até três. Contar os lugares da cesta. Mostre o bloco Faça você. Conte os espaços. Cada fruta ocupa um lugar. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Conte os espaços. Cada fruta ocupa um lugar."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Entregue a cesta. Conclua a rodada e confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Conte os espaços. Cada fruta ocupa um lugar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Conte os espaços. Cada fruta ocupa um lugar."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s4-1",
+                  "band": "faisca",
+                  "title": "Contar até três",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Conte os espaços. Cada fruta ocupa um lugar.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Contar até três",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Conte os espaços. Cada fruta ocupa um lugar.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 4
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s4-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,maçã,maçã"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Conte os espaços. Cada fruta ocupa um lugar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Conte os espaços. Cada fruta ocupa um lugar."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s4-2",
+                  "band": "faisca",
+                  "title": "Contar até três",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Conte os espaços. Cada fruta ocupa um lugar.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Contar até três",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Conte os espaços. Cada fruta ocupa um lugar.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 4
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s4-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "banana,banana,banana"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Conte os espaços. Cada fruta ocupa um lugar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Conte os espaços. Cada fruta ocupa um lugar."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s4-3",
+                  "band": "faisca",
+                  "title": "Contar até três",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Conte os espaços. Cada fruta ocupa um lugar.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Contar até três",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Conte os espaços. Cada fruta ocupa um lugar.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 4
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s4-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "uva,uva,uva"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Contar os lugares da cesta.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "aula": 4,
+  "titulo": "Uma pergunta ou um caminho?",
+  "manifesto": "cursos/computacao/aula-4.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O atendimento automático do jogo do Dedé primeiro pergunta se o problema é com pagamento. Se é, manda para uma pessoa da equipe. Se não é, faz outra pergunta: o jogo trava? Se trava, mostra a página de atualização; se não trava, manda para o fórum. [curious] Desenhado, isso parece uma árvore de cabeça para baixo: a primeira pergunta é a raiz, cada resposta abre um ramo, e cada ponta é um destino. Por isso se chama árvore de decisão. [playful] E se for pagamento e o jogo também travar? [interested, animated voice] Boa, Zappy. O Dedé perdeu uma skin, não pagou nada e o jogo não trava. Para onde ele vai? Aponte. [short pause] [pleased, lively voice] Para o fórum, depois de duas perguntas. [thoughtful] E o caso do Zappy: por que ele nunca vê a segunda pergunta? O que isso diz sobre a ordem das perguntas? [short pause] [pleased, lively voice] Pagamento já leva à equipe. A ordem dá prioridade a esse caso, mesmo que o jogo também trave. [upbeat, encouraging voice] Na feira, você vai programar o totem que orienta os visitantes.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a04-p01",
+        "aula": 4,
+        "titulo": "Perguntas que abrem ramos",
+        "duracaoEstimadaS": 73,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "zappy"
+        ],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "celular-do-dede",
+          "chat-de-suporte",
+          "pergunta-pagamento",
+          "pergunta-trava",
+          "destinos-do-suporte",
+          "arvore-de-decisao",
+          "caminho-do-dede",
+          "totem-da-feira"
+        ],
+        "planos": [
+          {
+            "ancora": "O atendimento automático do jogo do Dedé",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "primeiro pergunta se o problema é com pagamento.",
+            "plano": "detalhe",
+            "alvo": "pergunta-pagamento"
+          },
+          {
+            "ancora": "faz outra pergunta: o jogo trava?",
+            "plano": "detalhe",
+            "alvo": "pergunta-trava"
+          },
+          {
+            "ancora": "se não trava, manda para o fórum.",
+            "plano": "detalhe",
+            "alvo": "destinos-do-suporte"
+          },
+          {
+            "ancora": "a primeira pergunta é a raiz,",
+            "plano": "detalhe",
+            "alvo": "arvore-de-decisao"
+          },
+          {
+            "ancora": "Por isso se chama árvore de decisão.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "E se for pagamento e o jogo também travar?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Para onde ele vai?",
+            "plano": "detalhe",
+            "alvo": "arvore-de-decisao"
+          },
+          {
+            "ancora": "Para o fórum, depois de duas perguntas.",
+            "plano": "detalhe",
+            "alvo": "caminho-do-dede"
+          },
+          {
+            "ancora": "E o caso do Zappy: por que ele nunca vê a segunda pergunta?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Pagamento já leva à equipe.",
+            "plano": "detalhe",
+            "alvo": "arvore-de-decisao"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O atendimento automático do jogo do Dedé",
+            "alvo": "celular-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: o Dedé na bancada, de cara fechada, com o celular na mão; Helena ao lado"
+          },
+          {
+            "ancora": "O atendimento automático do jogo do Dedé",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O atendimento automático do jogo do Dedé",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "primeiro pergunta se o problema é com pagamento.",
+            "alvo": "pergunta-pagamento",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área do objeto, a tela do chat de suporte com a primeira pergunta num balão: pagamento?"
+          },
+          {
+            "ancora": "primeiro pergunta se o problema é com pagamento.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "faz outra pergunta: o jogo trava?",
+            "alvo": "pergunta-trava",
+            "mecanismo": "aparecer",
+            "detalhe": "Um segundo balão aparece abaixo do primeiro, ligado pelo ramo do não: trava?"
+          },
+          {
+            "ancora": "faz outra pergunta: o jogo trava?",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "se não trava, manda para o fórum.",
+            "alvo": "destinos-do-suporte",
+            "mecanismo": "contar",
+            "detalhe": "Três ícones de destino aparecem nas pontas, um de cada vez: pessoa da equipe, página de atualização e fórum"
+          },
+          {
+            "ancora": "se não trava, manda para o fórum.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "a primeira pergunta é a raiz,",
+            "alvo": "arvore-de-decisao",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O esquema vira uma árvore de cabeça para baixo no quadro de hipótese: o contorno passa pela raiz, pelos ramos do sim e do não e pelas três pontas"
+          },
+          {
+            "ancora": "a primeira pergunta é a raiz,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Por isso se chama árvore de decisão.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado da árvore, com a etiqueta \"árvore de decisão\" sobre a raiz"
+          },
+          {
+            "ancora": "Por isso se chama árvore de decisão.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "E se for pagamento e o jogo também travar?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se for pagamento e o jogo também travar?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para onde ele vai?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Para onde ele vai?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para o fórum, depois de duas perguntas.",
+            "alvo": "caminho-do-dede",
+            "mecanismo": "trajeto",
+            "detalhe": "O caminho do Dedé acende da raiz ao fórum, passando pelas duas perguntas"
+          },
+          {
+            "ancora": "Para o fórum, depois de duas perguntas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Para o fórum, depois de duas perguntas.",
+            "alvo": "dede-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E o caso do Zappy: por que ele nunca vê a segunda pergunta?",
+            "alvo": "arvore-de-decisao",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "A árvore com o ramo do pagamento destacado em contorno, ao lado da segunda pergunta sem ligação acesa; nada se move"
+          },
+          {
+            "ancora": "E o caso do Zappy: por que ele nunca vê a segunda pergunta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Pagamento já leva à equipe.",
+            "alvo": "arvore-de-decisao",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Pagamento já leva à equipe. A ordem dá prioridade a esse caso, mesmo que o jogo também trave"
+          },
+          {
+            "ancora": "Pagamento já leva à equipe.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "totem-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o totem de orientação da entrada da feira com a tela apagada"
+          },
+          {
+            "ancora": "Na feira, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a árvore do suporte com o ramo do pagamento em contorno e o totem da feira apagado ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] A Debinha quer ir de casa até o cinema e abriu o mapa do bairro. Ela desenhou cada lugar como um ponto e cada rua como uma linha: da casa saem linhas para o terminal, para a praça e para a padaria, e o terminal e a praça também se ligam ao cinema. [engaging, energetic, conversational voice] Uma rua vale nos dois sentidos, e dá para passar duas vezes pelo mesmo lugar. Um desenho de pontos e ligações assim se chama grafo. Na árvore, cada resposta só leva adiante; no grafo, pode haver mais de um caminho. [interested, animated voice] Quantos lugares estão a um trecho da casa? Mostre com os dedos. [short pause] [pleased, lively voice] Três: terminal, praça e padaria. [thoughtful] Se a rua entre a praça e o cinema fechar, ela ainda chega em dois trechos? Por onde, e por que a padaria não ajuda? [short pause] [pleased, lively voice] Sim, pelo terminal. A padaria só tem uma ligação com a casa. Por ali, seria preciso voltar.\n\n[engaging, energetic, conversational voice] Veja o mapa. Sem interrupção, consigo chegar a D passando por B. Para investigar uma falha, mantenho o destino e mudo uma ligação de cada vez. Agora vamos testar uma segunda ideia. Vou desenhar uma ligação e simular o caminho. Se a praça fechar, o mapa ainda precisa oferecer outra saída.\n\n[upbeat, encouraging voice] Agora é a sua vez: programe o totem para três visitantes e, depois, ligue a entrada da feira ao palco. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a04-p02",
+        "aula": 4,
+        "titulo": "Pontos e ligações",
+        "duracaoEstimadaS": 100,
+        "elenco": [
+          "helena",
+          "debinha-arquiteto"
+        ],
+        "cenario": "sala-de-casa",
+        "objetos": [
+          "celular-da-debinha",
+          "mapa-do-bairro",
+          "ponto-casa",
+          "ponto-terminal",
+          "ponto-praca",
+          "ponto-padaria",
+          "ponto-cinema",
+          "ligacoes-do-bairro",
+          "vizinhos-da-casa",
+          "rua-fechada",
+          "mapa-da-feira",
+          "computador-aq-0-4-3",
+          "computador-aq-0-4-4"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha quer ir de casa até o cinema",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Ela desenhou cada lugar como um ponto",
+            "plano": "superior"
+          },
+          {
+            "ancora": "da casa saem linhas para o terminal, para a praça e para a padaria,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "o terminal e a praça também se ligam ao cinema.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Uma rua vale nos dois sentidos,",
+            "plano": "detalhe",
+            "alvo": "ponto-terminal"
+          },
+          {
+            "ancora": "se chama grafo.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Quantos lugares estão a um trecho da casa?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Três: terminal, praça e padaria.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Se a rua entre a praça e o cinema fechar,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Sim, pelo terminal.",
+            "plano": "detalhe",
+            "alvo": "rua-fechada"
+          },
+          {
+            "ancora": "Veja o mapa",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-4-3"
+          },
+          {
+            "ancora": "Vou desenhar uma ligação e simular o caminho",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-4-4"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha quer ir de casa até o cinema",
+            "alvo": "celular-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de casa: a Debinha no sofá, de cardigã, com o celular mostrando um mapa"
+          },
+          {
+            "ancora": "A Debinha quer ir de casa até o cinema",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha quer ir de casa até o cinema",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "Ela desenhou cada lugar como um ponto",
+            "alvo": "mapa-do-bairro",
+            "mecanismo": "aparecer",
+            "detalhe": "Vista de cima do bairro desenhado; os prédios viram cinco pontos com ícone: casa, terminal, praça, padaria e cinema"
+          },
+          {
+            "ancora": "Ela desenhou cada lugar como um ponto",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "da casa saem linhas para o terminal, para a praça e para a padaria,",
+            "alvo": "ligacoes-do-bairro",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Três linhas saem da casa, uma de cada vez: até o terminal, até a praça e até a padaria"
+          },
+          {
+            "ancora": "da casa saem linhas para o terminal, para a praça e para a padaria,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "o terminal e a praça também se ligam ao cinema.",
+            "alvo": "ponto-cinema",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Mais duas linhas aparecem: do terminal ao cinema e da praça ao cinema; a padaria continua só com a linha da casa"
+          },
+          {
+            "ancora": "o terminal e a praça também se ligam ao cinema.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Uma rua vale nos dois sentidos,",
+            "alvo": "ponto-terminal",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma bolinha vai da casa ao terminal e volta pela mesma linha"
+          },
+          {
+            "ancora": "Uma rua vale nos dois sentidos,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "se chama grafo.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do esquema, com a etiqueta \"grafo\" sobre os pontos"
+          },
+          {
+            "ancora": "se chama grafo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quantos lugares estão a um trecho da casa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos lugares estão a um trecho da casa?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Três: terminal, praça e padaria.",
+            "alvo": "vizinhos-da-casa",
+            "mecanismo": "contar",
+            "detalhe": "Terminal, praça e padaria acendem um por vez"
+          },
+          {
+            "ancora": "Três: terminal, praça e padaria.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Três: terminal, praça e padaria.",
+            "alvo": "debinha-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Se a rua entre a praça e o cinema fechar,",
+            "alvo": "rua-fechada",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A linha da praça ao cinema ganha uma cerca de obra e fica tracejada; nenhum caminho acende"
+          },
+          {
+            "ancora": "Se a rua entre a praça e o cinema fechar,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Sim, pelo terminal.",
+            "alvo": "rua-fechada",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Sim, pelo terminal. A padaria só tem uma ligação com a casa. Por ali, seria preciso voltar"
+          },
+          {
+            "ancora": "Sim, pelo terminal.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Veja o mapa",
+            "alvo": "computador-aq-0-4-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar O desvio funciona?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Passe por B com a ligação de B até D interrompida. Use Testar. Mantenha a interrupção e passe por C. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Vou desenhar uma ligação e simular o caminho",
+            "alvo": "computador-aq-0-4-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Duas rotas até a feira. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Ligue A a B e C por rotas diferentes. Em B e C, a rota dois vai a D. Registre os dois caminhos até D, sem mudar o mapa. Ligue A a B e C por rotas diferentes. Em B e C, a rota dois vai a D. Registre os dois caminhos até D, sem mudar o mapa. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "mapa-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o totem da feira apagado e o mapa da Estação Aberta com os pontos sem ligações"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

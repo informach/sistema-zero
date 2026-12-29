@@ -1,0 +1,387 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-16-probabilidade",
+  "title": "Sorteio sem devolver a peça",
+  "blocks": [
+    {
+      "key": "video-16-ideia",
+      "plannedVideo": "Título: A urna muda\n\nFala integral e direção visual no roteiro 16-probabilidade.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-16-ideia-1",
+      "plannedVideo": "Título: Todos os casos ou uma fração da fração\n\nFala integral e direção visual no roteiro 16-probabilidade.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nAqui a peça volta à urna. Antes de sortear, estimo a parte azul. A frequência conta o que saiu de verdade."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a chance é casos favoráveis sobre casos possíveis. Sem devolver, a urna muda: conte de novo antes da segunda retirada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração.",
+                "hints": ["Em cima, quantas A; embaixo, quantas peças ao todo."],
+                "config": {
+                  "mechanic": "aula_inv_urna",
+                  "momento": 1,
+                  "urna": "BABBBAB",
+                  "primeiraPronta": false,
+                  "plano": ["A 1ª retirada", "A 2ª retirada", "As duas"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Há 2 A e 5 B. Sem devolver, tirar duas A é mais ou menos provável que tirar uma?",
+                    "opcoes": ["Mais", "Menos"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que a 2ª chance é 1/6?",
+                    "itens": [
+                      "Porque A e B têm a mesma chance.",
+                      "A primeira A saiu e não voltou: sobra 1 A entre 6 peças.",
+                      "É igual à primeira, 2/7."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_urna",
+                  "fracoes": [
+                    {
+                      "certo": [2, 7],
+                      "erros": [
+                        {
+                          "fracao": [2, 5],
+                          "fala": "O total são 7 peças, A e B juntas."
+                        },
+                        {
+                          "fracao": [1, 2],
+                          "igual": true,
+                          "fala": "A e B não têm a mesma chance: são 2 A e 5 B."
+                        },
+                        {
+                          "fracao": [5, 7],
+                          "fala": "5 em 7 são as B. Em cima vão as A."
+                        }
+                      ],
+                      "outro": "Em cima, quantas A. Embaixo, quantas peças ao todo."
+                    },
+                    {
+                      "certo": [1, 6],
+                      "erros": [
+                        {
+                          "fracao": [2, 7],
+                          "fala": "A A que saiu não voltou: sobram 6 peças."
+                        },
+                        {
+                          "fracao": [1, 7],
+                          "fala": "A peça saiu: agora há menos peças na urna."
+                        },
+                        {
+                          "fracao": [2, 6],
+                          "fala": "Uma A saiu: conte as A que sobraram."
+                        }
+                      ],
+                      "outro": "Conte só o que ficou na urna: as A em cima, todas embaixo."
+                    },
+                    {
+                      "certo": [2, 42],
+                      "erros": [
+                        {
+                          "fracao": [4, 49],
+                          "igual": true,
+                          "fala": "A 2ª chance não é 2/7: a urna mudou."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! 2/7 × 1/6 = 2/42, ou 1/21. Duas A seguidas é bem raro.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "São 2 A e 5 B: as chances são diferentes.",
+                      "Isso! 2/7 × 1/6 = 2/42, ou 1/21. Duas A seguidas é bem raro.",
+                      "Sem reposição, a urna muda depois de cada retirada."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a chance das duas juntas é uma fração da chance da primeira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 A e 4 B. A 1ª ser A: 4/8. Tire uma A da urna.",
+                "hints": ["Tire uma A e conte de novo o que sobrou na urna."],
+                "config": {
+                  "mechanic": "aula_inv_urna",
+                  "momento": 2,
+                  "urna": "ABBABAAB",
+                  "primeiraPronta": true,
+                  "plano": ["Tirar uma A", "A 2ª retirada", "As duas"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Com 4 A e 4 B, sem devolver, a chance de duas A seguidas é 1/4?",
+                    "opcoes": ["É 1/4", "Menos que 1/4"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que não é 1/4?",
+                    "itens": [
+                      "Depois da 1ª A sobram 3 A em 7: 4/8 × 3/7 = 3/14.",
+                      "Metade vezes metade dá 1/4.",
+                      "Testei 10 vezes e deu menos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_urna",
+                  "fracoes": [
+                    {
+                      "certo": [4, 8]
+                    },
+                    {
+                      "certo": [3, 7],
+                      "erros": [
+                        {
+                          "fracao": [1, 2],
+                          "igual": true,
+                          "fala": "A A que saiu não voltou: não é mais metade."
+                        },
+                        {
+                          "fracao": [4, 7],
+                          "fala": "Uma A saiu: conte as A que sobraram."
+                        },
+                        {
+                          "fracao": [3, 8],
+                          "fala": "A peça saiu: agora há menos peças na urna."
+                        }
+                      ],
+                      "outro": "Conte só o que ficou na urna: as A em cima, todas embaixo."
+                    },
+                    {
+                      "certo": [12, 56],
+                      "erros": [
+                        {
+                          "fracao": [1, 4],
+                          "igual": true,
+                          "fala": "Na 2ª retirada não é mais metade: são 3 A em 7."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "4/8 × 3/7 = 12/56, ou 3/14. Menos que 1/4!",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "4/8 × 3/7 = 12/56, ou 3/14. Menos que 1/4!",
+                      "Na 2ª retirada não é mais metade: são 3 A em 7.",
+                      "Poucos testes variam. O modelo da urna dá o valor exato."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A cor vai se repetir?",
+              "rever": "Em cada tentativa há cinco peças outra vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque duas azuis entre cinco. Preveja e teste dez sorteios. Compare os testes antes de concluir.",
+                "hints": ["Em cada tentativa há cinco peças outra vez."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-16-3",
+                  "band": "inventor",
+                  "title": "A cor vai se repetir?",
+                  "goal": "Coloque duas azuis entre cinco. Preveja e teste dez sorteios. Compare os testes antes de concluir.",
+                  "help": "Em cada tentativa há cinco peças outra vez.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que a frequência pode mudar?",
+                      "choices": [
+                        "O sorteio varia mesmo com a mesma chance",
+                        "Cada azul que sai reduz a chance seguinte"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Coloque duas azuis entre cinco. Preveja e teste dez sorteios. Use Testar.",
+                      "tip": "Em cada tentativa há cinco peças outra vez.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Com a mesma urna, teste cem sorteios. Use Testar.",
+                      "tip": "Em cada tentativa há cinco peças outra vez.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Laboratório",
+                      "say": "Rode outra série de cem com a mesma composição. Use Testar.",
+                      "tip": "Em cada tentativa há cinco peças outra vez.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Em cada tentativa há cinco peças outra vez.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "urna"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-16-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:2,0",
+                      "accept": ["sim"],
+                      "hint": "Coloque duas azuis entre cinco. Preveja e teste dez sorteios."
+                    },
+                    {
+                      "key": "ensaio:2,1",
+                      "accept": ["sim"],
+                      "hint": "Com a mesma urna, teste cem sorteios."
+                    },
+                    {
+                      "key": "ensaio:2,2",
+                      "accept": ["sim"],
+                      "hint": "Rode outra série de cem com a mesma composição."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O sorteio varia mesmo com a mesma chance"],
+                      "hint": "Em cada tentativa há cinco peças outra vez."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "2,0"],
+                    ["ensaiar", "2,1"],
+                    ["ensaiar", "2,2"],
+                    ["campo:fim", "O sorteio varia mesmo com a mesma chance"]
+                  ],
+                  "explanation": "Com reposição, a chance continua em dois quintos. Uma série curta ou longa pode fugir da previsão."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-16-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: metade vezes metade\n\nFala integral e direção visual no roteiro 16-probabilidade.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A urna muda",
+      "objective": "Escrever a chance de uma retirada como casos favoráveis sobre casos possíveis, contar a urna de novo depois de cada retirada sem devolução e achar a chance de duas retiradas seguidas como uma fração da chance da primeira.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Todos os casos ou uma fração da fração",
+      "objective": "Escrever a chance de uma retirada como casos favoráveis sobre casos possíveis, contar a urna de novo depois de cada retirada sem devolução e achar a chance de duas retiradas seguidas como uma fração da chance da primeira.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escrever a chance de uma retirada como casos favoráveis sobre casos possíveis, contar a urna de novo depois de cada retirada sem devolução e achar a chance de duas retiradas seguidas como uma fração da chance da primeira.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: metade vezes metade",
+      "objective": "Escrever a chance de uma retirada como casos favoráveis sobre casos possíveis, contar a urna de novo depois de cada retirada sem devolução e achar a chance de duas retiradas seguidas como uma fração da chance da primeira.",
+      "intent": "explanation",
+      "blockKeys": ["video-16-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-16-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-16-ideia-2",
+    "video-16-ideia-3",
+    "video-16-ideia-4",
+    "video-16-ideia-5"
+  ]
+}

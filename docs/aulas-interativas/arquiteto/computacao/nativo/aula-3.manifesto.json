@@ -38,29 +38,48 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "ramos",
-                  "historia": "O Dedé está desenhando a estampa da camiseta da feira: um triângulo com triângulos menores nos cantos, e esses com outros ainda menores. Ele escreveu uma regra só: se o nível ainda não chegou a zero, desenha o triângulo e chama a mesma regra três vezes, uma por canto, com o nível menos 1. No nível zero, não desenha nada e para. Uma regra que chama a si mesma num problema menor se chama recursão, e o zero é o caso de parada. Na primeira versão, sem a parada, o notebook ficou desenhando até o limite de segurança cortar. Com nível 2, quantos triângulos aparecem? Mostre com os dedos. Quatro: o grande e os três do nível 1. E se cada chamada recebesse o mesmo nível, o desenho terminaria? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai programar a árvore de luz da feira.",
+                  "historia": "O Dedé está desenhando a estampa da camiseta da feira: um triângulo com triângulos menores nos cantos, e esses com outros ainda menores. Ele escreveu uma regra só: se o nível ainda não chegou a zero, desenha o triângulo e chama a mesma regra três vezes, uma por canto, com o nível menos 1. No nível zero, não desenha nada e para. Uma regra que chama a si mesma num problema menor se chama recursão, e o zero é o caso de parada. Na primeira versão, sem a parada, o notebook ficou desenhando até o limite de segurança cortar. Com nível 2, quantos triângulos aparecem? Mostre com os dedos. Quatro: o grande e os três do nível 1.",
                   "titulo": "A regra que chama a si mesma",
                   "quadro": "A árvore tem três níveis de ramos. A função começa no nível 3, e cada ramo chama a função duas vezes.",
                   "grupos": [
                     {
                       "nome": "Parar quando",
-                      "opcoes": ["Nível = 1", "Nível = 0"]
+                      "opcoes": [
+                        "Nível = 1",
+                        "Nível = 0"
+                      ]
                     },
                     {
                       "nome": "Enviar para cada ponta",
-                      "opcoes": ["Mesmo nível", "Nível menos 1", "Nível menos 2"]
+                      "opcoes": [
+                        "Mesmo nível",
+                        "Nível menos 1",
+                        "Nível menos 2"
+                      ]
                     }
                   ],
-                  "exemplo": [0, 2],
+                  "exemplo": [
+                    0,
+                    2
+                  ],
                   "previsao": {
                     "nome": "Quantos segmentos vão aparecer?",
-                    "opcoes": ["3", "6", "7"]
+                    "opcoes": [
+                      "3",
+                      "6",
+                      "7"
+                    ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "ramos",
-                  "planos": [[1, 1]],
+                  "planos": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
                   "ajuste": "Parar em um corta o último nível.",
                   "tente": "A parada está certa. Agora siga os níveis a partir do 3: a árvore desenhou os três?",
                   "explanation": "Um ramo gerou dois, depois quatro. O caso zero encerrou as chamadas. São sete segmentos."
@@ -82,29 +101,48 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "soma",
-                  "historia": "Na fila do show da escola, a Debinha queria saber a posição dela, mas a fila dobrava o corredor. “Ei, você sabe a sua posição na fila?” A pessoa da frente também não sabia e perguntou adiante, até o primeiro da fila, que respondeu: um, não tem ninguém na minha frente. Aí a resposta voltou: cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás. Na ida, as perguntas só se empilham; o cálculo acontece na volta, quando cada chamada devolve a sua parte. A Debinha era a quinta. Que número a pessoa da frente devolveu para ela? Diga em voz alta. Quatro, e ela somou 1. E se cada pessoa só repassasse o número que recebeu, que resposta chegaria à Debinha? Por quê? Agora é a sua vez: programe a árvore de luz e, depois, some as cadeiras do palco por recursão.",
+                  "historia": "Na fila do show da escola, a Debinha queria saber a posição dela, mas a fila dobrava o corredor. “Ei, você sabe a sua posição na fila?” A pessoa da frente também não sabia e perguntou adiante, até o primeiro da fila, que respondeu: um, não tem ninguém na minha frente. Aí a resposta voltou: cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás. Na ida, as perguntas só se empilham; o cálculo acontece na volta, quando cada chamada devolve a sua parte. A Debinha era a quinta. Que número a pessoa da frente devolveu para ela? Diga em voz alta. Quatro, e ela somou 1.",
                   "titulo": "A volta das chamadas",
                   "quadro": "Fileiras de 4, 3, 2 e 1 cadeiras. soma(0) devolve 0: sem fileira, não há cadeira.",
                   "grupos": [
                     {
                       "nome": "Próxima chamada",
-                      "opcoes": ["soma(n − 1)", "soma(n)", "soma(n − 2)"]
+                      "opcoes": [
+                        "soma(n − 1)",
+                        "soma(n)",
+                        "soma(n − 2)"
+                      ]
                     },
                     {
                       "nome": "Na volta",
-                      "opcoes": ["Devolver só n", "Adicionar n ao subtotal"]
+                      "opcoes": [
+                        "Devolver só n",
+                        "Adicionar n ao subtotal"
+                      ]
                     }
                   ],
-                  "exemplo": [1, 0],
+                  "exemplo": [
+                    1,
+                    0
+                  ],
                   "previsao": {
                     "nome": "Quanto vale soma(4)?",
-                    "opcoes": ["4", "6", "10"]
+                    "opcoes": [
+                      "4",
+                      "6",
+                      "10"
+                    ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "soma",
-                  "planos": [[0, 1]],
+                  "planos": [
+                    [
+                      0,
+                      1
+                    ]
+                  ],
                   "ajuste": "A chamada precisa diminuir e visitar todas as fileiras.",
                   "tente": "A chamada está certa. Agora olhe a volta: soma(4) contou as cadeiras das fileiras de baixo?",
                   "explanation": "Ao voltar do zero, os subtotais foram um, três, seis e dez."
@@ -122,13 +160,17 @@
       "title": "A regra que chama a si mesma",
       "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
       "intent": "explanation",
-      "blockKeys": ["video-1"],
+      "blockKeys": [
+        "video-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": [
+          "video-1"
+        ]
       }
     },
     {
@@ -136,13 +178,17 @@
       "title": "A volta das chamadas",
       "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
       "intent": "explanation",
-      "blockKeys": ["video-2"],
+      "blockKeys": [
+        "video-2"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-2"]
+        "blockIds": [
+          "video-2"
+        ]
       }
     },
     {
@@ -150,13 +196,17 @@
       "title": "Faça você",
       "objective": "Programar um caso de parada e uma chamada menor, observando a ida e a volta da recursão.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": [
+        "faca-voce"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce"]
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     }
   ]

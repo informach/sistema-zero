@@ -1,0 +1,359 @@
+{
+  "aula": 27,
+  "titulo": "Somar linhas, colunas e diagonais sem tentar às cegas",
+  "manifesto": "cursos/matematica-olimpica/27-quadrados-magicos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três. [engaging, energetic, conversational voice] A regra é que todas as linhas, todas as colunas e as duas diagonais tenham a mesma soma. [curious] Antes de preencher, quanto você aposta que cada linha vai somar? [short pause] [confident, clear, unhurried voice] Vou chutando números até encaixar, uma hora dá certo. [thoughtful] Só que cada troca desmanchava outra linha. [confident, clear, unhurried voice] Então o Dedé sugeriu olhar só as linhas. As três linhas usam todos os números, uma vez cada, então a soma de todos se reparte igualmente entre elas. De zero a oito, a soma de todos é trinta e seis. Repartido em três linhas iguais, dá doze para cada uma. [pleased, lively voice] A Debinha testou numa linha: sete, zero e cinco somam doze. [thoughtful] Mas uma linha certa é só um caso. O que garante as três é a conta da soma de todos. [upbeat, encouraging voice] Explique do seu jeito por que a conta da soma de todos vale para as três linhas ao mesmo tempo. [short pause] As três linhas repartem a mesma soma em três partes iguais.",
+      "cena": {
+        "clipe": "video-27-ideia",
+        "aula": 27,
+        "titulo": "A soma de todos, repartida",
+        "duracaoEstimadaS": 83,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "mural-do-intervalo",
+        "objetos": [
+          "quadrado-tres-por-tres",
+          "caneta",
+          "cartela-de-numeros",
+          "numeral-grande",
+          "quadro-de-investigacao"
+        ],
+        "planos": [
+          {
+            "ancora": "No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A regra é que todas as linhas, todas as colunas e as duas diagonais tenham a mesma soma.",
+            "plano": "detalhe",
+            "alvo": "grade"
+          },
+          {
+            "ancora": "Vou chutando números até encaixar, uma hora dá certo.",
+            "plano": "conjunto",
+            "alvo": "debinha-inventor"
+          },
+          {
+            "ancora": "Então o Dedé sugeriu olhar só as linhas.",
+            "plano": "detalhe",
+            "alvo": "linhas"
+          },
+          {
+            "ancora": "Mas uma linha certa é só um caso.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
+            "plano": "conjunto",
+            "alvo": "conta"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Corredor da escola; Debinha de caneta na mão diante do mural com a grade vazia; Dedé ao lado, com a cartela dos números de 0 a 8. Helena à esquerda."
+          },
+          {
+            "ancora": "No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No mural do intervalo, o desafio da semana é um quadrado mágico: os números de zero a oito, cada um uma vez, numa grade de três por três.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A regra é que todas as linhas, todas as colunas e as duas diagonais tenham a mesma soma.",
+            "alvo": "grade",
+            "mecanismo": "contorno",
+            "detalhe": "A grade vazia; as linhas, as colunas e as diagonais acendem, uma família de cada vez."
+          },
+          {
+            "ancora": "Antes de preencher, quanto você aposta que cada linha vai somar?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação pulsa."
+          },
+          {
+            "ancora": "Antes de preencher, quanto você aposta que cada linha vai somar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Vou chutando números até encaixar, uma hora dá certo.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Vou chutando números até encaixar, uma hora dá certo.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Só que cada troca desmanchava outra linha.",
+            "alvo": "grade",
+            "mecanismo": "troca-estado",
+            "detalhe": "Debinha escreve e apaga números na grade; uma linha fica certa e outra fica errada."
+          },
+          {
+            "ancora": "Só que cada troca desmanchava outra linha.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Só que cada troca desmanchava outra linha.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então o Dedé sugeriu olhar só as linhas.",
+            "alvo": "linhas",
+            "mecanismo": "separar-juntar",
+            "detalhe": "As três linhas da grade ganham cores diferentes; os nove números da cartela caem, cada um numa linha, sem sobrar nenhum."
+          },
+          {
+            "ancora": "De zero a oito, a soma de todos é trinta e seis.",
+            "alvo": "conta",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da grade, 0 + 1 + … + 8 = 36 e, embaixo, 36 ÷ 3 = 12, com os rótulos “soma de todos” e “linhas”."
+          },
+          {
+            "ancora": "A Debinha testou numa linha: sete, zero e cinco somam doze.",
+            "alvo": "linha-1",
+            "mecanismo": "aparecer",
+            "detalhe": "A primeira linha da grade recebe 7, 0 e 5; o 12 aparece ao lado dela."
+          },
+          {
+            "ancora": "Mas uma linha certa é só um caso.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Mas uma linha certa é só um caso.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Mas uma linha certa é só um caso.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique do seu jeito por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique do seu jeito por que a conta da soma de todos vale para as três linhas ao mesmo tempo.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadrado do mural com a linha 7, 0 e 5 preenchida e a conta da soma de todos ao lado, parados, enquanto quem assiste explica por que vale para as três linhas"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No clube de programação, o Dedé e a Debinha querem um quadrado mágico com os números de quatro a doze. [engaging, energetic, conversational voice] A Debinha somou tudo de novo: de quatro a doze dá setenta e dois, e setenta e dois dividido por três são vinte e quatro. O Dedé comparou com o quadrado do mural: cada número cresceu quatro. Então cada linha cresce três vezes quatro, e doze mais doze são vinte e quatro. [curious] Por que o atalho do Dedé é seguro? Por que a linha não cresce só quatro? [short pause] [confident, clear, unhurried voice] Porque cada linha tem três números, então, se cada número cresce, a linha cresce três vezes isso. [pleased, lively voice] A conta da Debinha funciona para qualquer lista de números. O atalho do Dedé é mais rápido quando todos os números cresceram igual.\n\n[engaging, energetic, conversational voice] Verifico uma linha quase completa. Depois uso a casa que ela revelou para testar uma coluna e uma diagonal.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: somar todos, repartir em três e completar. [engaging, energetic, conversational voice] Os números vão de um a nove. [curious] Antes de completar, aposte: a soma de cada linha passa de dez? [short pause] [upbeat, encouraging voice] Some as cartas e confira cada linha.",
+      "cena": {
+        "clipe": "video-27-aplicar",
+        "aula": 27,
+        "titulo": "Se cada número cresce",
+        "duracaoEstimadaS": 85,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "clube-de-programacao",
+        "objetos": [
+          "notebook",
+          "quadrado-tres-por-tres",
+          "cartela-de-numeros",
+          "folha-de-contas",
+          "cartao-do-plano",
+          "grade-do-jogo",
+          "computador-iv-2-27-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No clube de programação, o Dedé e a Debinha querem um quadrado mágico com os números de quatro a doze.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha somou tudo de novo: de quatro a doze dá setenta e dois, e setenta e dois dividido por três são vinte e quatro.",
+            "plano": "comparacao",
+            "alvo": "contas-da-debinha"
+          },
+          {
+            "ancora": "A conta da Debinha funciona para qualquer lista de números.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Verifico uma linha quase completa",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-27-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Os números vão de um a nove.",
+            "plano": "conjunto",
+            "alvo": "grade-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No clube de programação, o Dedé e a Debinha querem um quadrado mágico com os números de quatro a doze.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do clube; no notebook, uma grade três por três vazia e a cartela 4, 5, …, 12. Dedé e Debinha sentados. Helena à esquerda."
+          },
+          {
+            "ancora": "No clube de programação, o Dedé e a Debinha querem um quadrado mágico com os números de quatro a doze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No clube de programação, o Dedé e a Debinha querem um quadrado mágico com os números de quatro a doze.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No clube de programação, o Dedé e a Debinha querem um quadrado mágico com os números de quatro a doze.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha somou tudo de novo: de quatro a doze dá setenta e dois, e setenta e dois dividido por três são vinte e quatro.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a folha de contas da Debinha: 4 + 5 + … + 12 = 72 e 72 ÷ 3 = 24."
+          },
+          {
+            "ancora": "O Dedé comparou com o quadrado do mural: cada número cresceu quatro.",
+            "alvo": "linha-do-dede",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na metade direita, na mesma altura, uma linha 7, 0, 5 do mural vira 11, 4, 9; um +4 aparece em cima de cada número e um +12 no fim da linha."
+          },
+          {
+            "ancora": "Por que o atalho do Dedé é seguro? Por que a linha não cresce só quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Porque cada linha tem três números, então, se cada número cresce, a linha cresce três vezes isso.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Os três +4 da linha do Dedé se juntam num +12; o 24 acende ao mesmo tempo nas duas metades."
+          },
+          {
+            "ancora": "A conta da Debinha funciona para qualquer lista de números.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A conta da Debinha funciona para qualquer lista de números.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A conta da Debinha funciona para qualquer lista de números.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Verifico uma linha quase completa",
+            "alvo": "computador-iv-2-27-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Mais de uma direção. Demonstrar com outros dados. Verifico uma linha quase completa. Depois uso a casa que ela revelou para testar uma coluna e uma diagonal. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 27; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Somar todos”, “Repartir em 3”, “Completar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Os números vão de um a nove.",
+            "alvo": "grade-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a grade três por três vazia e os números de 1 a 9 ao lado, aparecendo quando falados."
+          },
+          {
+            "ancora": "Os números vão de um a nove.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de completar, aposte: a soma de cada linha passa de dez?",
+            "alvo": "grade-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum número entra na grade."
+          },
+          {
+            "ancora": "Antes de completar, aposte: a soma de cada linha passa de dez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a grade do jogo vazia e os números de 1 a 9 ao lado, com o cartão do plano: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

@@ -169,7 +169,11 @@
         }
       ],
       "draw": {
-        "colors": ["amarelo", "vermelho", "verde"],
+        "colors": [
+          "amarelo",
+          "vermelho",
+          "verde"
+        ],
         "size": 6
       }
     },
@@ -201,7 +205,11 @@
           {
             "id": "fim",
             "label": "Você plantou tudo! Quantas flores cabem?",
-            "choices": ["5", "6", "7"],
+            "choices": [
+              "5",
+              "6",
+              "7"
+            ],
             "inside": true
           }
         ]
@@ -232,7 +240,11 @@
           {
             "id": "fim",
             "label": "Achar o que dá para comprar",
-            "choices": ["Maçã", "Pipa", "Bolo"],
+            "choices": [
+              "Maçã",
+              "Pipa",
+              "Bolo"
+            ],
             "inside": true
           }
         ]
@@ -347,22 +359,31 @@
       "panel": {
         "tipo": "tabela",
         "titulo": "Lanches",
-        "colunas": ["Lanche", "Quantos"],
+        "colunas": [
+          "Lanche",
+          "Quantos"
+        ],
         "linhas": [
           {
             "nome": "Maçã",
             "art": "maca",
-            "valores": [5]
+            "valores": [
+              5
+            ]
           },
           {
             "nome": "Banana",
             "art": "banana",
-            "valores": [3]
+            "valores": [
+              3
+            ]
           },
           {
             "nome": "Sorvete",
             "art": "sorvete",
-            "valores": [4]
+            "valores": [
+              4
+            ]
           }
         ],
         "preencher": "contar",
@@ -380,24 +401,52 @@
           "nome": "balão"
         }
       ],
-      "names": ["Passarinho", "Coisa", "Azul"],
+      "names": [
+        "Passarinho",
+        "Coisa",
+        "Azul"
+      ],
       "draw": {
-        "colors": ["amarelo", "verde", "azul", "vermelho"],
+        "colors": [
+          "amarelo",
+          "verde",
+          "azul",
+          "vermelho"
+        ],
         "size": 8
       },
       "write": {
         "title": "Convite",
-        "blocks": ["na praça.", "Venha", "para a festa"]
+        "blocks": [
+          "na praça.",
+          "Venha",
+          "para a festa"
+        ]
       },
       "slides": {
-        "asks": ["Onde é a festa", "O que levar"],
-        "ready": ["A festa é na praça!", ""],
-        "choices": ["Traga um brinquedo.", "Fique em casa."],
-        "art": ["bandeira", "bola"]
+        "asks": [
+          "Onde é a festa",
+          "O que levar"
+        ],
+        "ready": [
+          "A festa é na praça!",
+          ""
+        ],
+        "choices": [
+          "Traga um brinquedo.",
+          "Fique em casa."
+        ],
+        "art": [
+          "bandeira",
+          "bola"
+        ]
       },
       "mail": {
         "to": "Turma da vila",
-        "notes": ["Vamos fazer uma festa na praça!", "Não venha à praça."]
+        "notes": [
+          "Vamos fazer uma festa na praça!",
+          "Não venha à praça."
+        ]
       }
     },
     "paineis": {
@@ -450,7 +499,10 @@
           {
             "id": "fim",
             "label": "Qual loja você escolhe?",
-            "choices": ["Loja amarela", "Loja azul"],
+            "choices": [
+              "Loja amarela",
+              "Loja azul"
+            ],
             "inside": true
           }
         ]
@@ -623,27 +675,44 @@
       "panel": {
         "tipo": "tabela",
         "titulo": "Sucos vendidos",
-        "colunas": ["Sabor", "Copos"],
+        "colunas": [
+          "Sabor",
+          "Copos"
+        ],
         "linhas": [
           {
             "nome": "Coco",
-            "valores": [6]
+            "valores": [
+              6
+            ]
           },
           {
             "nome": "Uva",
-            "valores": [5]
+            "valores": [
+              5
+            ]
           },
           {
             "nome": "Manga",
-            "valores": [2]
+            "valores": [
+              2
+            ]
           }
         ],
         "preencher": "escrever",
         "coluna": 1,
-        "comandos": ["grafico", "ordem", "soma"]
+        "comandos": [
+          "grafico",
+          "ordem",
+          "soma"
+        ]
       },
       "draw": {
-        "colors": ["verde", "azul", "amarelo"],
+        "colors": [
+          "verde",
+          "azul",
+          "amarelo"
+        ],
         "size": 8
       },
       "mail": {
@@ -768,6 +837,7 @@
         "Jornal",
         "Investimentos",
         "Digitação",
+        "Fluxograma",
         "Oficina de Ideias"
       ],
       "files": [
@@ -927,31 +997,51 @@
       "panel": {
         "tipo": "tabela",
         "titulo": "Votos por cor",
-        "colunas": ["Cor", "Votos"],
+        "colunas": [
+          "Cor",
+          "Votos"
+        ],
         "linhas": [
           {
             "nome": "Azul",
-            "valores": [14]
+            "valores": [
+              14
+            ]
           },
           {
             "nome": "Laranja",
-            "valores": [9]
+            "valores": [
+              9
+            ]
           },
           {
             "nome": "Verde",
-            "valores": [6]
+            "valores": [
+              6
+            ]
           },
           {
             "nome": "Branco",
-            "valores": [3]
+            "valores": [
+              3
+            ]
           }
         ],
         "preencher": "escrever",
         "coluna": 1,
-        "comandos": ["soma", "grafico", "ordem"]
+        "comandos": [
+          "soma",
+          "grafico",
+          "ordem"
+        ]
       },
       "draw": {
-        "colors": ["escuro", "claro", "azul", "laranja"],
+        "colors": [
+          "escuro",
+          "claro",
+          "azul",
+          "laranja"
+        ],
         "size": 8
       },
       "mail": {
@@ -1083,6 +1173,7 @@
         "Planilha",
         "Calculadora",
         "Mensagens",
+        "Ajustes",
         "Lixeira",
         "Laboratório",
         "Mercado",
@@ -1090,6 +1181,8 @@
         "Jornal",
         "Investimentos",
         "Digitação",
+        "Geometria",
+        "Fluxograma",
         "Oficina de Ideias"
       ],
       "files": [
@@ -1233,26 +1326,46 @@
       "panel": {
         "tipo": "tabela",
         "titulo": "O público por palco",
-        "colunas": ["Palco", "Público", "Noites"],
+        "colunas": [
+          "Palco",
+          "Público",
+          "Noites"
+        ],
         "linhas": [
           {
             "nome": "Principal",
-            "valores": [900, 3]
+            "valores": [
+              900,
+              3
+            ]
           },
           {
             "nome": "Lago",
-            "valores": [640, 2]
+            "valores": [
+              640,
+              2
+            ]
           },
           {
             "nome": "Jardim",
-            "valores": [420, 2]
+            "valores": [
+              420,
+              2
+            ]
           }
         ],
         "coluna": 1,
-        "comandos": ["grafico", "ordem"]
+        "comandos": [
+          "grafico",
+          "ordem"
+        ]
       },
       "draw": {
-        "colors": ["azul", "amarelo", "escuro"],
+        "colors": [
+          "azul",
+          "amarelo",
+          "escuro"
+        ],
         "size": 8
       },
       "mail": {
@@ -1557,42 +1670,77 @@
       "panel": {
         "tipo": "tabela",
         "titulo": "A fila por horário",
-        "colunas": ["Horário", "Pessoas", "Minutos"],
+        "colunas": [
+          "Horário",
+          "Pessoas",
+          "Minutos"
+        ],
         "linhas": [
           {
             "nome": "10h",
-            "valores": [12, 4]
+            "valores": [
+              12,
+              4
+            ]
           },
           {
             "nome": "11h",
-            "valores": [18, 8]
+            "valores": [
+              18,
+              8
+            ]
           },
           {
             "nome": "14h",
-            "valores": [32, 12]
+            "valores": [
+              32,
+              12
+            ]
           },
           {
             "nome": "15h",
-            "valores": [30, 15]
+            "valores": [
+              30,
+              15
+            ]
           },
           {
             "nome": "16h",
-            "valores": [28, 21]
+            "valores": [
+              28,
+              21
+            ]
           },
           {
             "nome": "17h",
-            "valores": [30, 24]
+            "valores": [
+              30,
+              24
+            ]
           }
         ],
         "coluna": 2,
-        "comandos": ["filtro", "media", "grafico"],
+        "comandos": [
+          "filtro",
+          "media",
+          "grafico"
+        ],
         "filtro": {
           "nome": "a tarde",
-          "linhas": [2, 3, 4, 5]
+          "linhas": [
+            2,
+            3,
+            4,
+            5
+          ]
         }
       },
       "draw": {
-        "colors": ["azul", "verde", "laranja"],
+        "colors": [
+          "azul",
+          "verde",
+          "laranja"
+        ],
         "size": 8
       },
       "mail": {
@@ -1861,30 +2009,55 @@
       "panel": {
         "tipo": "tabela",
         "titulo": "O relatório do mês",
-        "colunas": ["Semana", "Entradas", "Entregas"],
+        "colunas": [
+          "Semana",
+          "Entradas",
+          "Entregas"
+        ],
         "linhas": [
           {
             "nome": "1ª",
-            "valores": [900, 5]
+            "valores": [
+              900,
+              5
+            ]
           },
           {
             "nome": "2ª",
-            "valores": [1100, 4]
+            "valores": [
+              1100,
+              4
+            ]
           },
           {
             "nome": "3ª",
-            "valores": [1400, 4]
+            "valores": [
+              1400,
+              4
+            ]
           },
           {
             "nome": "4ª",
-            "valores": [800, 6]
+            "valores": [
+              800,
+              6
+            ]
           }
         ],
         "coluna": 1,
-        "comandos": ["soma", "media", "grafico", "ordem"]
+        "comandos": [
+          "soma",
+          "media",
+          "grafico",
+          "ordem"
+        ]
       },
       "draw": {
-        "colors": ["verde", "laranja", "azul"],
+        "colors": [
+          "verde",
+          "laranja",
+          "azul"
+        ],
         "size": 8
       },
       "mail": {

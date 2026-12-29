@@ -1,0 +1,562 @@
+{
+  "aula": 9,
+  "titulo": "O que se repete na sequência?",
+  "manifesto": "cursos/matematica-olimpica/09-padroes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo. [engaging, energetic, conversational voice] Ele quer programar um efeito para o segundo cinquenta e precisa saber que cor vai estar acesa nessa hora. [curious] Que cor você aposta para o segundo cinquenta? [short pause] [confident, clear, unhurried voice] Aposto no azul: cinquenta é um número redondo. [engaging, energetic, conversational voice] Para testar sem esperar cinquenta segundos, ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra. [confident, clear, unhurried voice] O bloco tem quatro cores, então os blocos fecham no quatro, no oito, no doze, e assim por diante. O último que cabe antes do cinquenta fecha no quarenta e oito, depois de doze blocos. Do quarenta e oito até o cinquenta, sobram dois segundos: a segunda cor do bloco, o verde. Dá para escrever tudo numa linha: cinquenta é igual a doze vezes quatro, mais dois. O doze conta os blocos inteiros, o quatro é o tamanho do bloco, e o dois é a sobra, que diz o lugar dentro do bloco. [thoughtful] A aposta no azul não resistiu ao teste: número redondo não decide nada, quem decide é a sobra. [upbeat, encouraging voice] Que cor vai aparecer no segundo cinquenta e três? [short pause] Sobrou um. A sequência recomeça no azul.",
+      "cena": {
+        "clipe": "video-9-ideia",
+        "aula": 9,
+        "titulo": "A cor do segundo cinquenta",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "dede-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "fita-de-led",
+          "notebook",
+          "quadro-de-investigacao",
+          "reta-numerada",
+          "arco-de-bloco",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele quer programar um efeito para o segundo cinquenta e precisa saber que cor vai estar acesa nessa hora.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Que cor você aposta para o segundo cinquenta?",
+            "plano": "conjunto",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Para testar sem esperar cinquenta segundos, ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra.",
+            "plano": "detalhe",
+            "alvo": "bloco"
+          },
+          {
+            "ancora": "A aposta no azul não resistiu ao teste: número redondo não decide nada, quem decide é a sobra.",
+            "plano": "medio",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Que cor vai aparecer no segundo cinquenta e três?",
+            "plano": "detalhe",
+            "alvo": "reta"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele sentado à escrivaninha; acima dela, a fita de LED acende as quatro cores na ordem falada. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé instalou no quarto uma fita de LED que troca de cor a cada segundo, sempre na mesma ordem: azul, verde, roxo e amarelo.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele quer programar um efeito para o segundo cinquenta e precisa saber que cor vai estar acesa nessa hora.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação aparece ao lado da fita, com as áreas Problema, Hipótese e Teste; na área Problema, “segundo 50: ?”."
+          },
+          {
+            "ancora": "Que cor você aposta para o segundo cinquenta?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese, vazia, pulsa."
+          },
+          {
+            "ancora": "Que cor você aposta para o segundo cinquenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que cor você aposta para o segundo cinquenta?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Aposto no azul: cinquenta é um número redondo.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, virado para a fita; na área Hipótese aparece “azul?”; nada mais se mexe."
+          },
+          {
+            "ancora": "Aposto no azul: cinquenta é um número redondo.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Aposto no azul: cinquenta é um número redondo.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para testar sem esperar cinquenta segundos, ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra.",
+            "alvo": "bloco",
+            "mecanismo": "contorno",
+            "detalhe": "Embaixo da fita, um arco envolve as quatro primeiras cores."
+          },
+          {
+            "ancora": "O bloco tem quatro cores, então os blocos fecham no quatro, no oito, no doze, e assim por diante.",
+            "alvo": "reta",
+            "mecanismo": "contar",
+            "detalhe": "Uma reta numerada de 0 a 50; arcos de quatro em quatro acendem até o 48, com o número de blocos contando em cima."
+          },
+          {
+            "ancora": "Do quarenta e oito até o cinquenta, sobram dois segundos: a segunda cor do bloco, o verde.",
+            "alvo": "sobra",
+            "mecanismo": "contorno",
+            "detalhe": "O trecho do 49 ao 50 acende; acima dele, as duas primeiras cores do bloco, azul e verde, com o verde contornado."
+          },
+          {
+            "ancora": "Dá para escrever tudo numa linha: cinquenta é igual a doze vezes quatro, mais dois.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da reta, 50 = 12 × 4 + 2; cada número ganha um rótulo curto: blocos, tamanho do bloco, sobra."
+          },
+          {
+            "ancora": "A aposta no azul não resistiu ao teste: número redondo não decide nada, quem decide é a sobra.",
+            "alvo": "hipotese",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de volta; atrás dela, o quadro com “azul?” riscado e “verde” na área Teste."
+          },
+          {
+            "ancora": "A aposta no azul não resistiu ao teste: número redondo não decide nada, quem decide é a sobra.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "A aposta no azul não resistiu ao teste: número redondo não decide nada, quem decide é a sobra.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Que cor vai aparecer no segundo cinquenta e três?",
+            "alvo": "reta",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A reta parada, com os doze blocos e a sobra de dois marcados."
+          },
+          {
+            "ancora": "Que cor vai aparecer no segundo cinquenta e três?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a reta numerada com os doze blocos marcados, a sobra de dois acesa e a escrita 50 = 12 × 4 + 2, parados, enquanto quem assiste diz a cor do segundo cinquenta e três"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem. [curious] A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar? [short pause] [engaging, energetic, conversational voice] O Dedé contou de cinco em cinco nos dedos: cinco, dez, quinze, até trinta e cinco. Cada número desses fecha um bloco, então a música trinta e cinco é a última do bloco, a quinta. A Debinha dividiu: trinta e cinco dividido por cinco dá sete, e não sobra nada. [curious] Não sobrou nada, então vai tocar a música número zero? Não existe música zero, Zappy. Sobrar zero quer dizer que a música é a primeira do bloco, ou a última? [short pause] [pleased, lively voice] A última. Resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco. [engaging, energetic, conversational voice] A contagem do Dedé mostra o porquê, e a divisão da Debinha é mais rápida com números grandes.\n\n[engaging, energetic, conversational voice] Uma mesa tem quatro lugares. Juntar outra tampa duas pontas e cria dois lugares a mais. Vou contar também por fileiras e pontas. Os dias da semana se repetem a cada sete dias. Já uma folha dobrada ao meio ganha o dobro de camadas a cada dobra. Ao abrir, cada marca separa duas partes vizinhas.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar o bloco, pular blocos e ver a sobra. [engaging, energetic, conversational voice] A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois. [curious] Antes de pular, aposte: a posição cinquenta e dois cai no começo, no meio ou no fim de um bloco? [short pause] [upbeat, encouraging voice] Marque o bloco que se repete e teste sua previsão.",
+      "cena": {
+        "clipe": "video-9-ideia-1",
+        "aula": 9,
+        "titulo": "Quando não sobra nada",
+        "duracaoEstimadaS": 124,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "onibus-da-excursao",
+        "objetos": [
+          "celular",
+          "caixinha-de-som",
+          "capa-de-musica",
+          "reta-numerada",
+          "arco-de-bloco",
+          "folha-de-contas",
+          "cartao-do-plano",
+          "figura-do-jogo",
+          "computador-iv-2-9-3",
+          "computador-iv-2-9-4"
+        ],
+        "planos": [
+          {
+            "ancora": "No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé contou de cinco em cinco nos dedos: cinco, dez, quinze, até trinta e cinco.",
+            "plano": "comparacao",
+            "alvo": "reta-do-dede"
+          },
+          {
+            "ancora": "Uma mesa tem quatro lugares",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-9-3"
+          },
+          {
+            "ancora": "Os dias da semana se repetem a cada sete dias",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-9-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois.",
+            "plano": "conjunto",
+            "alvo": "fila-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Ônibus da excursão; Debinha e Dedé sentados lado a lado; na tela do celular dela, cinco capas numeradas de 1 a 5. Helena à esquerda."
+          },
+          {
+            "ancora": "No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No ônibus da excursão, a Debinha pôs a playlist da turma para repetir: são cinco músicas, sempre na mesma ordem.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A viagem vai durar trinta e cinco músicas. Qual música vai tocar por último, quando o ônibus chegar?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé contou de cinco em cinco nos dedos: cinco, dez, quinze, até trinta e cinco.",
+            "alvo": "reta-do-dede",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, uma reta de 0 a 35 com arcos de cinco em cinco; o último arco fecha exatamente no 35, que ganha contorno."
+          },
+          {
+            "ancora": "A Debinha dividiu: trinta e cinco dividido por cinco dá sete, e não sobra nada.",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a folha de contas da Debinha com 35 = 7 × 5 + 0; o 0 ganha contorno."
+          },
+          {
+            "ancora": "Não sobrou nada, então vai tocar a música número zero?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Não sobrou nada, então vai tocar a música número zero?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Não sobrou nada, então vai tocar a música número zero?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Não sobrou nada, então vai tocar a música número zero?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não existe música zero, Zappy. Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o 0 da conta pulsa."
+          },
+          {
+            "ancora": "Não existe música zero, Zappy. Sobrar zero quer dizer que a música é a primeira do bloco, ou a última?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A última.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "O último arco da reta do Dedé e o 0 da conta da Debinha acendem juntos; a quinta capa da playlist ganha contorno."
+          },
+          {
+            "ancora": "A contagem do Dedé mostra o porquê, e a divisão da Debinha é mais rápida com números grandes.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da reta, o rótulo “Mostra o porquê”; embaixo da conta, “Rápida com números grandes”."
+          },
+          {
+            "ancora": "Uma mesa tem quatro lugares",
+            "alvo": "computador-iv-2-9-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Mesas em fila. Demonstrar com outros dados. Uma mesa tem quatro lugares. Juntar outra tampa duas pontas e cria dois lugares a mais. Vou contar também por fileiras e pontas. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Os dias da semana se repetem a cada sete dias",
+            "alvo": "computador-iv-2-9-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Dobrar, abrir e contar. Demonstrar com outros dados. Os dias da semana se repetem a cada sete dias. Já uma folha dobrada ao meio ganha o dobro de camadas a cada dobra. Ao abrir, cada marca separa duas partes vizinhas. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 9; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar o bloco”, “Pular blocos”, “Ver a sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois.",
+            "alvo": "fila-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a fila de estrela, círculo e quadrado, com a casa 52 vazia, sem nenhum bloco marcado."
+          },
+          {
+            "ancora": "A fila é estrela, círculo e quadrado, e a pergunta é a posição cinquenta e dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pular, aposte: a posição cinquenta e dois cai no começo, no meio ou no fim de um bloco?",
+            "alvo": "casa-52",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum bloco é marcado; a casa 52 pulsa."
+          },
+          {
+            "ancora": "Antes de pular, aposte: a posição cinquenta e dois cai no começo, no meio ou no fim de um bloco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a fila de estrela, círculo e quadrado do jogo, com a casa 52 vazia e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O time de vôlei do Dedé reveza três treinos, um por dia: saque, defesa e ataque, sempre nessa ordem. O dia primeiro do mês foi de saque. [thoughtful] O Dedé quer saber o treino do dia vinte e oito. Ele pensou: o dia dois foi de defesa, e vinte e oito também é par, então vai ser defesa. [curious] Onde está a falha no raciocínio do Dedé? [short pause] [reassuring, encouraging voice] O bloco tem três treinos, e não dois. Par ou ímpar só decide quando o bloco tem duas coisas; aqui, quem decide é a sobra na divisão por três. [confident, clear, unhurried voice] O dia vinte e sete fecha nove blocos, então o dia vinte e oito é o primeiro do bloco seguinte: saque. [pleased, lively voice] E o dia quatro, que também é par, foi de saque, e não de defesa. Esse caso sozinho já derrubava a regra do par: é um contraexemplo. [engaging, energetic, conversational voice] Para achar o lugar dentro de um bloco, divida pelo tamanho do bloco e olhe a sobra. [upbeat, encouraging voice] Como você explicaria ao Dedé por que o par ou ímpar não serve para um bloco de três? [short pause] Quem decide a posição é o resto.",
+      "cena": {
+        "clipe": "video-9-conferir",
+        "aula": 9,
+        "titulo": "Olho no raciocínio: par não decide",
+        "duracaoEstimadaS": 83,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-esporte",
+          "debinha-inventor": "debinha-inventor-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "calendario-de-treino",
+          "bola-de-volei",
+          "balao-de-pensamento",
+          "arco-de-bloco",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O time de vôlei do Dedé reveza três treinos, um por dia: saque, defesa e ataque, sempre nessa ordem.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O bloco tem três treinos, e não dois.",
+            "plano": "detalhe",
+            "alvo": "calendario"
+          },
+          {
+            "ancora": "Para achar o lugar dentro de um bloco, divida pelo tamanho do bloco e olhe a sobra.",
+            "plano": "conjunto",
+            "alvo": "balao"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que o par ou ímpar não serve para um bloco de três?",
+            "plano": "medio",
+            "alvo": "calendario"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O time de vôlei do Dedé reveza três treinos, um por dia: saque, defesa e ataque, sempre nessa ordem.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; Dedé de camiseta de time segura um calendário de treinos; Debinha quica a bola ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O time de vôlei do Dedé reveza três treinos, um por dia: saque, defesa e ataque, sempre nessa ordem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O time de vôlei do Dedé reveza três treinos, um por dia: saque, defesa e ataque, sempre nessa ordem.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O time de vôlei do Dedé reveza três treinos, um por dia: saque, defesa e ataque, sempre nessa ordem.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé quer saber o treino do dia vinte e oito.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de pensamento sobre o Dedé: “2 é par → defesa”, “28 é par → defesa”."
+          },
+          {
+            "ancora": "O Dedé quer saber o treino do dia vinte e oito.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé quer saber o treino do dia vinte e oito.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde está a falha no raciocínio do Dedé?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Onde está a falha no raciocínio do Dedé?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde está a falha no raciocínio do Dedé?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O bloco tem três treinos, e não dois.",
+            "alvo": "calendario",
+            "mecanismo": "contorno",
+            "detalhe": "O calendário de frente; arcos envolvem os dias de três em três: 1 a 3, 4 a 6, e assim por diante."
+          },
+          {
+            "ancora": "O dia vinte e sete fecha nove blocos, então o dia vinte e oito é o primeiro do bloco seguinte: saque.",
+            "alvo": "dia-28",
+            "mecanismo": "contorno",
+            "detalhe": "O arco do 25 ao 27 fecha o nono bloco; o 28 acende no começo do arco seguinte, com o desenho do saque."
+          },
+          {
+            "ancora": "E o dia quatro, que também é par, foi de saque, e não de defesa.",
+            "alvo": "dia-4",
+            "mecanismo": "contorno",
+            "detalhe": "O dia 4 pisca no calendário com o desenho do saque; o rótulo “contraexemplo” aparece ao lado."
+          },
+          {
+            "ancora": "Para achar o lugar dentro de um bloco, divida pelo tamanho do bloco e olhe a sobra.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão some; Dedé olha o calendário e faz cara de descoberta; Debinha aponta o dia 4."
+          },
+          {
+            "ancora": "Para achar o lugar dentro de um bloco, divida pelo tamanho do bloco e olhe a sobra.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Para achar o lugar dentro de um bloco, divida pelo tamanho do bloco e olhe a sobra.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Para achar o lugar dentro de um bloco, divida pelo tamanho do bloco e olhe a sobra.",
+            "alvo": "debinha-inventor",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que o par ou ímpar não serve para um bloco de três?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que o par ou ímpar não serve para um bloco de três?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que o par ou ímpar não serve para um bloco de três?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o calendário com os blocos de três marcados e o dia 28 no começo de um bloco, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

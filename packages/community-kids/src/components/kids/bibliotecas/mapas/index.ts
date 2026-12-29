@@ -7,12 +7,16 @@ type Carregar = () => Promise<{ default: MapasDaMateria }>
 /** Os desenhos de cada faixa e matéria. Só o da biblioteca aberta é baixado. */
 export const MAPAS: Readonly<Record<AgeBand, Readonly<Record<Materia, Carregar>>>> = {
   faisca: {
+    empreendedorismo: () =>
+      import('./empreendedorismo').then((m) => ({ default: m.mapasDaOficina('faisca') })),
     digitacao: () => import('./digitacao').then((m) => ({ default: m.mapasDeDigitacao('faisca') })),
     matematica: () => import('./faisca-matematica'),
     financas: () => import('./faisca-financas'),
     computacao: () => import('./faisca-computacao'),
   },
   explorador: {
+    empreendedorismo: () =>
+      import('./empreendedorismo').then((m) => ({ default: m.mapasDaOficina('explorador') })),
     digitacao: () =>
       import('./digitacao').then((m) => ({ default: m.mapasDeDigitacao('explorador') })),
     matematica: () => import('./explorador-matematica'),
@@ -20,6 +24,8 @@ export const MAPAS: Readonly<Record<AgeBand, Readonly<Record<Materia, Carregar>>
     computacao: () => import('./explorador-computacao'),
   },
   construtor: {
+    empreendedorismo: () =>
+      import('./empreendedorismo').then((m) => ({ default: m.mapasDaOficina('construtor') })),
     digitacao: () =>
       import('./digitacao').then((m) => ({ default: m.mapasDeDigitacao('construtor') })),
     matematica: () => import('./construtor-matematica'),
@@ -27,6 +33,8 @@ export const MAPAS: Readonly<Record<AgeBand, Readonly<Record<Materia, Carregar>>
     computacao: () => import('./construtor-computacao'),
   },
   inventor: {
+    empreendedorismo: () =>
+      import('./empreendedorismo').then((m) => ({ default: m.mapasDaOficina('inventor') })),
     digitacao: () =>
       import('./digitacao').then((m) => ({ default: m.mapasDeDigitacao('inventor') })),
     matematica: () => import('./inventor-matematica'),
@@ -34,6 +42,8 @@ export const MAPAS: Readonly<Record<AgeBand, Readonly<Record<Materia, Carregar>>
     computacao: () => import('./inventor-computacao'),
   },
   arquiteto: {
+    empreendedorismo: () =>
+      import('./empreendedorismo').then((m) => ({ default: m.mapasDaOficina('arquiteto') })),
     digitacao: () =>
       import('./digitacao').then((m) => ({ default: m.mapasDeDigitacao('arquiteto') })),
     matematica: () => import('./arquiteto-matematica'),
@@ -41,6 +51,8 @@ export const MAPAS: Readonly<Record<AgeBand, Readonly<Record<Materia, Carregar>>
     computacao: () => import('./arquiteto-computacao'),
   },
   visionario: {
+    empreendedorismo: () =>
+      import('./empreendedorismo').then((m) => ({ default: m.mapasDaOficina('visionario') })),
     digitacao: () =>
       import('./digitacao').then((m) => ({ default: m.mapasDeDigitacao('visionario') })),
     matematica: () => import('./visionario-matematica'),
@@ -48,6 +60,8 @@ export const MAPAS: Readonly<Record<AgeBand, Readonly<Record<Materia, Carregar>>
     computacao: () => import('./visionario-computacao'),
   },
   realizador: {
+    empreendedorismo: () =>
+      import('./empreendedorismo').then((m) => ({ default: m.mapasDaOficina('realizador') })),
     digitacao: () =>
       import('./digitacao').then((m) => ({ default: m.mapasDeDigitacao('realizador') })),
     matematica: () => import('./realizador-matematica'),

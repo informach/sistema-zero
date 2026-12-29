@@ -1,0 +1,517 @@
+{
+  "aula": 16,
+  "titulo": "Sorteio sem devolver a peça",
+  "manifesto": "cursos/matematica-olimpica/16-probabilidade.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No sorteio de brindes do grêmio, o saco tem cinco papéis: dois premiados e três em branco. A Debinha tira um primeiro, e o Dedé tira outro depois, sem devolver. [confident, clear, unhurried voice] Na primeira retirada, são dois papéis premiados entre cinco. A chance é casos favoráveis sobre casos possíveis: dois em cinco, que se escreve dois quintos. [engaging, energetic, conversational voice] A Debinha tirou um premiado e ficou com ele. [curious] E agora, qual é a chance de o Dedé tirar um premiado? [short pause] [pleased, lively voice] Conte de novo: sobraram quatro papéis, e só um é premiado. A chance do Dedé é um em quatro, menor que a da Debinha. [confident, clear, unhurried voice] Sem devolver, a urna muda: conte de novo antes da segunda retirada. [thoughtful] Se a Debinha devolvesse o papel, a urna voltaria a ser a mesma, e a chance também. [upbeat, encouraging voice] E se a Debinha devolvesse o papel? Qual seria a chance do Dedé? [short pause] Com a devolução, voltam a ser dois prêmios em cinco papéis.",
+      "cena": {
+        "clipe": "video-16-ideia",
+        "aula": 16,
+        "titulo": "A urna muda",
+        "duracaoEstimadaS": 70,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "saco-de-sorteio",
+          "papel-premiado",
+          "papel-em-branco",
+          "fracao-grande",
+          "quadro-de-investigacao"
+        ],
+        "planos": [
+          {
+            "ancora": "No sorteio de brindes do grêmio, o saco tem cinco papéis: dois premiados e três em branco.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Na primeira retirada, são dois papéis premiados entre cinco.",
+            "plano": "detalhe",
+            "alvo": "fracao"
+          },
+          {
+            "ancora": "Se a Debinha devolvesse o papel, a urna voltaria a ser a mesma, e a chance também.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
+            "plano": "detalhe",
+            "alvo": "fracao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No sorteio de brindes do grêmio, o saco tem cinco papéis: dois premiados e três em branco.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; o saco de pano na mesa e, ao lado, cinco papéis desenhados, 2 com estrela e 3 em branco. Debinha com a mão no saco; Dedé esperando. Helena à esquerda."
+          },
+          {
+            "ancora": "No sorteio de brindes do grêmio, o saco tem cinco papéis: dois premiados e três em branco.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No sorteio de brindes do grêmio, o saco tem cinco papéis: dois premiados e três em branco.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No sorteio de brindes do grêmio, o saco tem cinco papéis: dois premiados e três em branco.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na primeira retirada, são dois papéis premiados entre cinco.",
+            "alvo": "fracao",
+            "mecanismo": "contar",
+            "detalhe": "Os 2 papéis com estrela acendem entre os 5; ao lado, a fração 2/5, com “favoráveis” em cima e “possíveis” embaixo."
+          },
+          {
+            "ancora": "A Debinha tirou um premiado e ficou com ele.",
+            "alvo": "papeis",
+            "mecanismo": "mover",
+            "detalhe": "Um papel com estrela sai do grupo e vai para a mão da Debinha."
+          },
+          {
+            "ancora": "A Debinha tirou um premiado e ficou com ele.",
+            "alvo": "debinha-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "E agora, qual é a chance de o Dedé tirar um premiado?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação pulsa."
+          },
+          {
+            "ancora": "E agora, qual é a chance de o Dedé tirar um premiado?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E agora, qual é a chance de o Dedé tirar um premiado?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Conte de novo: sobraram quatro papéis, e só um é premiado.",
+            "alvo": "fracao",
+            "mecanismo": "comparar",
+            "detalhe": "Os 4 papéis que sobraram acendem e só 1 tem estrela; a fração 1/4 aparece ao lado da 2/5, as duas na mesma escala de barra."
+          },
+          {
+            "ancora": "Sem devolver, a urna muda: conte de novo antes da segunda retirada.",
+            "alvo": "teste",
+            "mecanismo": "comparar",
+            "detalhe": "Na área Teste do quadro, a urna antes (5 papéis) e a urna depois (4 papéis), lado a lado."
+          },
+          {
+            "ancora": "Se a Debinha devolvesse o papel, a urna voltaria a ser a mesma, e a chance também.",
+            "alvo": "cena",
+            "mecanismo": "mover",
+            "detalhe": "Helena de volta; ao lado dela, o papel premiado voltando para o saco com um ponto de interrogação."
+          },
+          {
+            "ancora": "Se a Debinha devolvesse o papel, a urna voltaria a ser a mesma, e a chance também.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
+            "alvo": "fracao",
+            "mecanismo": "contorno",
+            "detalhe": "O saco com os papéis e as duas frações, parados."
+          },
+          {
+            "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E se a Debinha devolvesse o papel? Qual seria a chance do Dedé?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o saco com quatro papéis, um premiado e três em branco, e a fração um em quatro, enquanto quem assiste diz a chance com e sem devolução"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Num saquinho, há quatro fichas: duas douradas e duas cinzas. Tirando duas, sem devolver, qual é a chance de as duas serem douradas? [engaging, energetic, conversational voice] A Debinha escreveu todos os casos numa tabela: a primeira ficha nas linhas, a segunda nas colunas, sem a mesma ficha duas vezes. São doze casos, e só dois têm as duas douradas. O Dedé foi por etapas: a primeira dourada sai em metade das vezes. Depois, sobram três fichas, e uma é dourada: um terço. Então as duas juntas são um terço da metade. [curious] Um terço da metade é a mesma coisa que dois em doze? [short pause] [pleased, lively voice] É: os dois dão um sexto. A tabela mostra cada caso, e a barra mostra o motivo: a chance das duas juntas é uma fração da chance da primeira. [curious] Por que na segunda o Dedé usou um terço, e não metade de novo? [thoughtful] Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada.\n\n[engaging, energetic, conversational voice] Aqui a peça volta à urna. Antes de sortear, estimo a parte azul. A frequência conta o que saiu de verdade.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: a primeira retirada, a segunda retirada e as duas juntas. [engaging, energetic, conversational voice] Na urna há duas peças A e cinco peças B. [curious] Antes de tirar, aposte: tirar duas A seguidas é mais ou menos provável do que tirar uma A só? [short pause] [upbeat, encouraging voice] Complete a fração e acompanhe a retirada.",
+      "cena": {
+        "clipe": "video-16-ideia-1",
+        "aula": 16,
+        "titulo": "Todos os casos ou uma fração da fração",
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "ficha-dourada",
+          "ficha-cinza",
+          "saquinho",
+          "tabela-de-pares",
+          "barra-de-chance",
+          "cartao-do-plano",
+          "urna-do-jogo",
+          "computador-iv-2-16-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Num saquinho, há quatro fichas: duas douradas e duas cinzas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha escreveu todos os casos numa tabela: a primeira ficha nas linhas, a segunda nas colunas, sem a mesma ficha duas vezes.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada.",
+            "plano": "detalhe",
+            "alvo": "urna"
+          },
+          {
+            "ancora": "Aqui a peça volta à urna",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-16-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Na urna há duas peças A e cinco peças B.",
+            "plano": "conjunto",
+            "alvo": "urna-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Num saquinho, há quatro fichas: duas douradas e duas cinzas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório maker; na bancada, um saquinho e 4 fichas, 2 douradas e 2 cinzas; Debinha e Dedé sentados. Helena à esquerda."
+          },
+          {
+            "ancora": "Num saquinho, há quatro fichas: duas douradas e duas cinzas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Num saquinho, há quatro fichas: duas douradas e duas cinzas.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Num saquinho, há quatro fichas: duas douradas e duas cinzas.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha escreveu todos os casos numa tabela: a primeira ficha nas linhas, a segunda nas colunas, sem a mesma ficha duas vezes.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, a tabela da Debinha, 4 por 4, com a diagonal riscada; 12 casas válidas; as 2 casas dourado com dourado acendem; embaixo, 2/12."
+          },
+          {
+            "ancora": "O Dedé foi por etapas: a primeira dourada sai em metade das vezes.",
+            "alvo": "barra-do-dede",
+            "mecanismo": "barra",
+            "detalhe": "Na metade direita, na mesma altura, uma barra inteira; metade acende; dessa metade, um terço acende mais forte."
+          },
+          {
+            "ancora": "Um terço da metade é a mesma coisa que dois em doze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "É: os dois dão um sexto.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "O 2/12 da tabela vira 1/6; na barra, o pedaço mais forte ganha o rótulo 1/6; os dois rótulos acendem juntos."
+          },
+          {
+            "ancora": "Por que na segunda o Dedé usou um terço, e não metade de novo?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Por que na segunda o Dedé usou um terço, e não metade de novo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Por que na segunda o Dedé usou um terço, e não metade de novo?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Por que na segunda o Dedé usou um terço, e não metade de novo?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada.",
+            "alvo": "urna",
+            "mecanismo": "troca-estado",
+            "detalhe": "A urna de 4 fichas vira uma urna de 3, com 1 dourada."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy: porque a urna mudou depois da primeira retirada.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Aqui a peça volta à urna",
+            "alvo": "computador-iv-2-16-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar A cor vai se repetir?. Demonstrar com outros dados. Aqui a peça volta à urna. Antes de sortear, estimo a parte azul. A frequência conta o que saiu de verdade. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 16; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “A 1ª retirada”, “A 2ª retirada”, “As duas”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na urna há duas peças A e cinco peças B.",
+            "alvo": "urna-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a urna com 2 peças A e 5 peças B, nenhuma retirada."
+          },
+          {
+            "ancora": "Na urna há duas peças A e cinco peças B.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar, aposte: tirar duas A seguidas é mais ou menos provável do que tirar uma A só?",
+            "alvo": "urna-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça sai."
+          },
+          {
+            "ancora": "Antes de tirar, aposte: tirar duas A seguidas é mais ou menos provável do que tirar uma A só?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a urna do jogo com duas peças A e cinco peças B, nenhuma retirada, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns. Ele vai tirar duas, sem devolver. [thoughtful] Ele quer saber a chance de tirar duas raras. [confident, clear, unhurried voice] Moleza: metade são raras, então é metade vezes metade, um quarto. [curious] Em que retirada a conta do Dedé escorregou? [short pause] [reassuring, encouraging voice] Na segunda. A primeira rara sai mesmo em metade das vezes. Mas, depois que ela sai, sobram cinco figurinhas, e só duas são raras: dois quintos, que é menos que metade. [confident, clear, unhurried voice] As duas raras juntas são dois quintos da metade: um quinto, um pouco menos que o um quarto do Dedé. [engaging, energetic, conversational voice] Metade vezes metade só valeria se ele devolvesse a primeira figurinha. Sem devolver, a urna muda. [upbeat, encouraging voice] Como você explicaria ao Dedé por que a segunda chance não é mais metade? [short pause] Cada retirada sem devolução muda o sorteio.",
+      "cena": {
+        "clipe": "video-16-conferir",
+        "aula": 16,
+        "titulo": "Olho no raciocínio: metade vezes metade",
+        "duracaoEstimadaS": 62,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "pacote-de-figurinhas",
+          "figurinha-rara",
+          "figurinha-comum",
+          "balao-de-pensamento",
+          "barra-de-chance"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Na segunda.",
+            "plano": "detalhe",
+            "alvo": "figurinhas"
+          },
+          {
+            "ancora": "Metade vezes metade só valeria se ele devolvesse a primeira figurinha.",
+            "plano": "medio",
+            "alvo": "balao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; 6 figurinhas viradas na escrivaninha; Dedé de mão estendida; Debinha observando. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé tem seis figurinhas viradas para baixo: três raras e três comuns.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele quer saber a chance de tirar duas raras.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ele quer saber a chance de tirar duas raras.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Moleza: metade são raras, então é metade vezes metade, um quarto.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, com a mão sobre as figurinhas; um balão de pensamento sobre ele com ½ × ½ = ¼; nada mais se mexe."
+          },
+          {
+            "ancora": "Moleza: metade são raras, então é metade vezes metade, um quarto.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Moleza: metade são raras, então é metade vezes metade, um quarto.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que retirada a conta do Dedé escorregou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que retirada a conta do Dedé escorregou?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que retirada a conta do Dedé escorregou?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na segunda.",
+            "alvo": "figurinhas",
+            "mecanismo": "contar",
+            "detalhe": "Uma figurinha rara sai do grupo; as 5 que sobram acendem, 2 raras e 3 comuns; a fração 2/5 aparece."
+          },
+          {
+            "ancora": "As duas raras juntas são dois quintos da metade: um quinto, um pouco menos que o um quarto do Dedé.",
+            "alvo": "barra",
+            "mecanismo": "barra",
+            "detalhe": "Uma barra inteira; metade acende; dessa metade, dois quintos acendem mais forte e ganham o rótulo 1/5; ao lado, uma marca de 1/4 um pouco maior."
+          },
+          {
+            "ancora": "Metade vezes metade só valeria se ele devolvesse a primeira figurinha.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão do Dedé some; ele faz cara de descoberta; Debinha aponta a barra."
+          },
+          {
+            "ancora": "Metade vezes metade só valeria se ele devolvesse a primeira figurinha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Metade vezes metade só valeria se ele devolvesse a primeira figurinha.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Metade vezes metade só valeria se ele devolvesse a primeira figurinha.",
+            "alvo": "debinha-inventor",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que a segunda chance não é mais metade?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que a segunda chance não é mais metade?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que a segunda chance não é mais metade?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a barra com metade acesa e dois quintos dela mais fortes, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

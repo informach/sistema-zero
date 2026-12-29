@@ -1,0 +1,279 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-15",
+  "title": "Resgate na Estação",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Mapa, carga e portão\n\nIntegrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a15-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma fase possível\n\nIntegrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a15-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou partir do caminho do totem. Uma rota nova tem custo maior. Em vez de começar de novo, vou recuperar meu primeiro plano e mudar a recarga."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um jogo junta peças: um mapa de lugares, uma carga que cada trecho gasta e um portão com uma regra; teste o caso que funciona, o que fica sem carga e a chegada sem o troféu, como no jogo do patinete da dupla.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a bateria ao Palco.",
+                "hints": [
+                  "Calcule quanto de energia sobra em cada rota antes de testar.",
+                  "Teste também uma chegada sem a bateria. O portão deixa entrar?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "resgate",
+                  "historia": "A Debinha e o Dedé estão juntando tudo num jogo só: um patinete elétrico precisa levar o troféu da secretaria até o pódio. O mapa é um grafo de lugares. A carga é um valor que cada trecho gasta: o patinete sai da quadra com 7, ir direto à secretaria custa 4, e de lá ao pódio, 2. Também dá para passar pela tomada, que custa 2 e devolve 3, e de lá à secretaria são mais 2. E o portão do pódio tem uma regra: só abre com o troféu. “E se eu chegar sem o troféu?” Guarde esse teste, Zappy. Pela rota direta, quanto de carga sobra no pódio? Diga em voz alta. Sobra 1: 7, menos 4, menos 2.",
+                  "titulo": "Mapa, carga e portão",
+                  "quadro": "Energia inicial • 5. Estação → Oficina custa 3. Estação → Solar custa 1 e recupera 2. Solar → Oficina custa 2. Oficina → Palco custa 2. O Palco só recebe entregas com bateria.",
+                  "grupos": [
+                    {
+                      "nome": "Saída",
+                      "opcoes": ["Oficina", "Solar"]
+                    },
+                    {
+                      "nome": "Na Oficina",
+                      "opcoes": ["Retirar bateria", "Seguir sem bateria"]
+                    },
+                    {
+                      "nome": "Portão do Palco",
+                      "opcoes": ["Abrir sempre", "Exigir bateria"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0],
+                  "previsao": {
+                    "nome": "Quanto resta pela rota direta?",
+                    "opcoes": ["0", "1", "2"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "resgate",
+                  "planos": [[0, 0, 1], [1, 0, 1]],
+                  "ajuste": "Confira a saída no mapa.",
+                  "tente": "A rota chega ao Palco. Agora a bateria: ela vai com você? E o portão recusa quem chega sem ela?",
+                  "explanation": "As duas rotas funcionam. A direta gasta toda a energia. A outra deixa duas unidades de reserva."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma fase precisa ser possível: compare a carga com o custo de cada rota, mude uma coisa de cada vez e registre a previsão, a tentativa que falhou e a mudança que resolveu, como na versão do Dedé, que só fechou quando a tomada passou a devolver 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie uma fase possível que bloqueie entregas sem bateria.",
+                "hints": [
+                  "Antes de testar, siga uma rota no mapa. A energia dá para todos os trechos?",
+                  "A energia resolve o deslocamento. O que resolve a entrega sem bateria?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "projeto",
+                  "historia": "No jogo de entrega de patinete, o Dedé mudou a regra de energia: o patinete sai com 3 de carga, e a tomada devolve só 1. Ele testou, e o patinete parou antes da secretaria em todas as rotas. Uma fase que ninguém consegue vencer não é difícil, é impossível. “Calma, Dedé: muda uma coisa só e testa de novo.” A carga ficou em 3, e a tomada subiu. E registraram a previsão, a tentativa que falhou e a mudança que resolveu, com um manual para outra dupla jogar e tentar quebrar. Com 3 de carga, gasta 2 até a tomada e mais 2 até a secretaria. Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta. 3.",
+                  "titulo": "Uma fase possível",
+                  "quadro": "As duas rotas custam 5. A rota solar recebe a recarga uma única vez. Programe o portão para os dois casos.",
+                  "grupos": [
+                    {
+                      "nome": "Energia inicial",
+                      "opcoes": ["3", "4", "5"]
+                    },
+                    {
+                      "nome": "Recarga solar",
+                      "opcoes": ["0", "1", "2"]
+                    },
+                    {
+                      "nome": "Portão",
+                      "opcoes": ["Abrir sempre", "Exigir bateria"]
+                    }
+                  ],
+                  "exemplo": [0, 0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "projeto",
+                  "planos": [[0, 2, 1], [1, 1, 1], [1, 2, 1], [2, 0, 1], [2, 1, 1], [2, 2, 1]],
+                  "ajuste": "Tente uma energia inicial maior ou outra recarga.",
+                  "tente": "A energia inicial pode funcionar. Agora some energia e recarga: dá para a rota? E o portão barra quem chega sem bateria?",
+                  "explanation": "O teste encontrou uma rota e o portão recusou uma entrega sem bateria. Agora jogue e peça que alguém teste outra estratégia."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Revise o plano de resgate",
+              "rever": "A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha energia, recarga e custo de rota até sete. Registre. Aumente o custo e ajuste a recarga ou a energia para ainda conseguir chegar.",
+                "hints": [
+                  "A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-15-3",
+                  "band": "arquiteto",
+                  "title": "Revise o plano de resgate",
+                  "goal": "Escolha energia, recarga e custo de rota até sete. Registre. Aumente o custo e ajuste a recarga ou a energia para ainda conseguir chegar.",
+                  "help": "A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Como verificar a nova solução?",
+                      "choices": [
+                        "Repetir a primeira rota sem mudar o custo",
+                        "Comparar o custo maior com a energia disponível"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Escolha energia, recarga e custo de rota até sete. Registre. Aumente o custo e ajuste a recarga ou a energia para ainda conseguir chegar.",
+                      "tip": "A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Escolha energia, recarga e custo de rota até sete. Registre. Aumente o custo e ajuste a recarga ou a energia para ainda conseguir chegar.",
+                      "tip": "A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "projeto"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-15-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Comparar o custo maior com a energia disponível"],
+                      "hint": "A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[3,1,4]"],
+                    ["investigar", "[3,3,6]"],
+                    ["revisarLab", "V1 → V2 · Comparar o custo maior com a energia disponível"],
+                    ["campo:fim", "Comparar o custo maior com a energia disponível"]
+                  ],
+                  "explanation": "Comparar o custo maior com a energia disponível. A soma da energia com a recarga deve cobrir o novo trajeto. Explique qual parte do plano você preservou."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Mapa, carga e portão",
+      "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma fase possível",
+      "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Integrar um mapa, uma regra de energia e eventos em um jogo com duas estratégias, testar e documentar a solução.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

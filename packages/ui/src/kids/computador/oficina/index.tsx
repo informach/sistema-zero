@@ -2,6 +2,7 @@
 import {
   dinheiro as brl,
   capitalInicial,
+  diaDaOficina,
   respostaOficina,
   simular,
   soma,
@@ -52,7 +53,7 @@ export function OficinaDoPc({
   const [ligado, volume] = useState(true)
   const conteudo = useRef<HTMLDivElement>(null)
   const chave = tarefa ? undefined : storage
-  const comeco = () => ({ ...inicial(faixa), dia: tarefa ? tarefa.round - 1 : 0 })
+  const comeco = () => ({ ...inicial(faixa), dia: tarefa ? diaDaOficina(tarefa) : 0 })
   const [vez, reiniciar] = useState(0)
   const [dados, salvar] = useState<Partida>(comeco)
   const [pronto, carregado] = useState(!chave)
@@ -184,7 +185,7 @@ export function OficinaDoPc({
             <div className="dados">
               <div className="tempo">
                 {feira ? <Star /> : <CalendarDays />}
-                {rotulo} {dia + 1} de 3
+                {dia < 0 ? 'Encomenda da aula' : `${rotulo} ${tarefa?.round ?? dia + 1} de 3`}
                 {!tarefa && (
                   <span className="pontos">
                     {[0, 1, 2].map((i) => (

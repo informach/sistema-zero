@@ -1,0 +1,470 @@
+{
+  "aula": 12,
+  "titulo": "Um mural com autoria",
+  "manifesto": "cursos/computacao/aula-12.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] No grupo da turma apareceu um print: escola fechada amanhã por falta de água. O pedaço com a data foi cortado, e ninguém sabe quem escreveu primeiro. [playful] Vou mandar no grupo da família, só por garantia. [curious] Antes de repassar, vale conferir quem escreveu e quando. A fonte que resolve é o canal oficial, o site ou o aplicativo da escola, que dizia: aula normal. E cada reenvio leva a mensagem para gente que nem estava na conversa. [interested, animated voice] O que falta no print para alguém confiar nele? Aponte. [short pause] [pleased, lively voice] A data e quem escreveu. [thoughtful] Se o print era falso, por que repassar por garantia piora a situação? E onde a correção precisa aparecer? [short pause] [pleased, lively voice] Cada envio espalha o boato. Leve o aviso confirmado ao mesmo grupo que recebeu a informação errada. [upbeat, encouraging voice] Na Estação Aberta, você vai corrigir um aviso que está circulando sobre a feira.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a12-p01",
+        "aula": 12,
+        "titulo": "Antes de repassar",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "dede-arquiteto"
+        ],
+        "cenario": "corredor-da-escola",
+        "objetos": [
+          "celular-do-dede",
+          "print-sem-data",
+          "grupo-da-turma",
+          "grupo-da-familia",
+          "canal-oficial",
+          "cadeia-de-reenvios",
+          "aviso-da-feira"
+        ],
+        "planos": [
+          {
+            "ancora": "No grupo da turma apareceu um print:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O pedaço com a data foi cortado,",
+            "plano": "detalhe",
+            "alvo": "print-sem-data"
+          },
+          {
+            "ancora": "Vou mandar no grupo da família, só por garantia.",
+            "plano": "detalhe",
+            "alvo": "grupo-da-familia"
+          },
+          {
+            "ancora": "A fonte que resolve é o canal oficial,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "E cada reenvio leva a mensagem para gente que nem estava na conversa.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "O que falta no print para alguém confiar nele?",
+            "plano": "detalhe",
+            "alvo": "print-sem-data"
+          },
+          {
+            "ancora": "A data e quem escreveu.",
+            "plano": "detalhe",
+            "alvo": "print-sem-data"
+          },
+          {
+            "ancora": "Se o print era falso, por que repassar por garantia piora a situação?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Cada envio espalha o boato.",
+            "plano": "detalhe",
+            "alvo": "cadeia-de-reenvios"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No grupo da turma apareceu um print:",
+            "alvo": "grupo-da-turma",
+            "mecanismo": "aparecer",
+            "detalhe": "Corredor da escola no fim da aula: o Dedé encostado na parede olhando o celular; na tela, o grupo da turma com balões cinza ilegíveis e um print novo"
+          },
+          {
+            "ancora": "No grupo da turma apareceu um print:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No grupo da turma apareceu um print:",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "O pedaço com a data foi cortado,",
+            "alvo": "print-sem-data",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "O print aparece grande: um aviso com um ícone de torneira seca; a faixa de cima, onde ficariam a data e o autor, está rasgada e some"
+          },
+          {
+            "ancora": "O pedaço com a data foi cortado,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Vou mandar no grupo da família, só por garantia.",
+            "alvo": "grupo-da-familia",
+            "mecanismo": "mover",
+            "detalhe": "O Dedé fala, e o dedo dele arrasta o print em direção ao ícone do grupo da família e para no meio do caminho"
+          },
+          {
+            "ancora": "Vou mandar no grupo da família, só por garantia.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "expressao": "atencao",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "A fonte que resolve é o canal oficial,",
+            "alvo": "canal-oficial",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: o print sem data e a página da escola com o ícone oficial, a data de hoje e um visto: aula normal"
+          },
+          {
+            "ancora": "A fonte que resolve é o canal oficial,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "E cada reenvio leva a mensagem para gente que nem estava na conversa.",
+            "alvo": "cadeia-de-reenvios",
+            "mecanismo": "copiar",
+            "detalhe": "Vista de cima: o print se copia de um grupo para outro, em leque, e cada cópia chega a mais silhuetas; o original continua no grupo da turma"
+          },
+          {
+            "ancora": "E cada reenvio leva a mensagem para gente que nem estava na conversa.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O que falta no print para alguém confiar nele?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que falta no print para alguém confiar nele?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A data e quem escreveu.",
+            "alvo": "print-sem-data",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "O espaço da faixa rasgada pulsa, com dois ícones apagados: calendário e pessoa"
+          },
+          {
+            "ancora": "A data e quem escreveu.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Se o print era falso, por que repassar por garantia piora a situação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Cada envio espalha o boato.",
+            "alvo": "cadeia-de-reenvios",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Cada envio espalha o boato. Leve o aviso confirmado ao mesmo grupo que recebeu a informação errada"
+          },
+          {
+            "ancora": "Cada envio espalha o boato.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "aviso-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, um recorte de aviso sobre a feira, sem data, num celular"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o leque de reenvios parado e o recorte sem data sobre a feira ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] O Dedé está montando o cartaz do campeonato para o perfil aberto do time. Ele tem três imagens: uma foto do goleiro, que autorizou só para o grupo do time; um desenho de bola de um ilustrador, com licença que libera o uso se o autor for citado; e um escudo que ele mesmo desenhou. [engaging, energetic, conversational voice] Autorização de imagem tem alcance: para o grupo não é para a internet. E dar crédito não aumenta esse alcance; o crédito diz quem fez, a autorização diz onde pode aparecer. [interested, animated voice] Pôr o nome do goleiro embaixo da foto libera o perfil aberto? Responda com o polegar. [short pause] [pleased, lively voice] Não libera. Para isso, ele precisa pedir de novo. [thoughtful] Por que a licença do ilustrador pede o crédito, se o desenho já está liberado? [short pause] [pleased, lively voice] A licença permite o uso com uma condição. Ao indicar a autoria, você cumpre essa condição e mostra de onde veio a arte.\n\n[engaging, energetic, conversational voice] No navegador da missão, vou abrir uma notícia e procurar quem escreveu e quando. Até uma notícia verdadeira pode virar um aviso errado se a data ficar de fora. Agora vamos testar uma segunda ideia. Depois de cruzar as fontes, vou preservar a notícia antiga e escrever uma correção datada. A prévia permite comparar o alcance da mensagem antes de publicar na feira fictícia.\n\n[upbeat, encouraging voice] Agora é a sua vez: corrija um boato sobre a feira com uma fonte e, depois, escolha e credite uma imagem para a página pública. No editor de texto, revise sua proposta e salve o documento.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a12-p02",
+        "aula": 12,
+        "titulo": "Autorização e crédito",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "dede-arquiteto"
+        ],
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "cartaz-do-campeonato",
+          "foto-do-goleiro",
+          "desenho-do-ilustrador",
+          "escudo-do-dede",
+          "alcance-da-autorizacao",
+          "credito-e-autorizacao",
+          "ficha-de-credito",
+          "pagina-da-feira",
+          "computador-aq-0-12-3",
+          "computador-aq-0-12-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está montando o cartaz do campeonato",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "uma foto do goleiro, que autorizou só para o grupo do time;",
+            "plano": "detalhe",
+            "alvo": "foto-do-goleiro"
+          },
+          {
+            "ancora": "um desenho de bola de um ilustrador,",
+            "plano": "detalhe",
+            "alvo": "desenho-do-ilustrador"
+          },
+          {
+            "ancora": "e um escudo que ele mesmo desenhou.",
+            "plano": "detalhe",
+            "alvo": "escudo-do-dede"
+          },
+          {
+            "ancora": "Autorização de imagem tem alcance:",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "o crédito diz quem fez, a autorização diz onde pode aparecer.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Pôr o nome do goleiro embaixo da foto libera o perfil aberto?",
+            "plano": "detalhe",
+            "alvo": "foto-do-goleiro"
+          },
+          {
+            "ancora": "Não libera.",
+            "plano": "detalhe",
+            "alvo": "foto-do-goleiro"
+          },
+          {
+            "ancora": "Por que a licença do ilustrador pede o crédito,",
+            "plano": "detalhe",
+            "alvo": "ficha-de-credito"
+          },
+          {
+            "ancora": "A licença permite o uso com uma condição.",
+            "plano": "detalhe",
+            "alvo": "ficha-de-credito"
+          },
+          {
+            "ancora": "No navegador da missão, vou abrir uma notícia e procurar quem escreveu e quando",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-12-3"
+          },
+          {
+            "ancora": "Depois de cruzar as fontes, vou preservar a notícia antiga e escrever uma correção datada",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-12-4"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No editor de texto, revise sua proposta e salve o documento.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está montando o cartaz do campeonato",
+            "alvo": "cartaz-do-campeonato",
+            "mecanismo": "aparecer",
+            "detalhe": "Arquibancada da quadra: o Dedé com o notebook no colo; na tela, um cartaz em branco com três espaços"
+          },
+          {
+            "ancora": "O Dedé está montando o cartaz do campeonato",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está montando o cartaz do campeonato",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "uma foto do goleiro, que autorizou só para o grupo do time;",
+            "alvo": "foto-do-goleiro",
+            "mecanismo": "aparecer",
+            "detalhe": "A foto do goleiro em silhueta, sem rosto, com um cartão de autorização preso: um ícone de grupo pequeno"
+          },
+          {
+            "ancora": "uma foto do goleiro, que autorizou só para o grupo do time;",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "um desenho de bola de um ilustrador,",
+            "alvo": "desenho-do-ilustrador",
+            "mecanismo": "aparecer",
+            "detalhe": "Um desenho de bola com um cartão de licença: ícone de pessoa com lápis e uma etiqueta de crédito"
+          },
+          {
+            "ancora": "um desenho de bola de um ilustrador,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e um escudo que ele mesmo desenhou.",
+            "alvo": "escudo-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Um escudo desenhado à mão pelo Dedé, com o cartão do autor: ele mesmo"
+          },
+          {
+            "ancora": "e um escudo que ele mesmo desenhou.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e um escudo que ele mesmo desenhou.",
+            "alvo": "dede-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Autorização de imagem tem alcance:",
+            "alvo": "alcance-da-autorizacao",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Dois círculos lado a lado: o grupo do time, pequeno, e a internet, grande; a foto do goleiro fica dentro do pequeno"
+          },
+          {
+            "ancora": "Autorização de imagem tem alcance:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "o crédito diz quem fez, a autorização diz onde pode aparecer.",
+            "alvo": "credito-e-autorizacao",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "No quadro de hipótese, dois cartões lado a lado: uma etiqueta de nome e um mapa com uma cerca"
+          },
+          {
+            "ancora": "o crédito diz quem fez, a autorização diz onde pode aparecer.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Pôr o nome do goleiro embaixo da foto libera o perfil aberto?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pôr o nome do goleiro embaixo da foto libera o perfil aberto?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Não libera.",
+            "alvo": "foto-do-goleiro",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A foto continua dentro do círculo pequeno; um ícone de pedido de autorização aparece ao lado"
+          },
+          {
+            "ancora": "Não libera.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Não libera.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Por que a licença do ilustrador pede o crédito,",
+            "alvo": "ficha-de-credito",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "O desenho da bola com uma ficha de crédito vazia pulsando embaixo"
+          },
+          {
+            "ancora": "Por que a licença do ilustrador pede o crédito,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "A licença permite o uso com uma condição.",
+            "alvo": "ficha-de-credito",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: A licença permite o uso com uma condição. Ao indicar a autoria, você cumpre essa condição e mostra de onde veio a arte"
+          },
+          {
+            "ancora": "A licença permite o uso com uma condição.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "No navegador da missão, vou abrir uma notícia e procurar quem escreveu e quando",
+            "alvo": "computador-aq-0-12-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Navegador na mesa do Arquiteto. Mostrar Qual entrada está aberta?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — No Navegador, pesquise entrada da feira. Cite os dois comunicados válidos para hoje, dia 18. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Depois de cruzar as fontes, vou preservar a notícia antiga e escrever uma correção datada",
+            "alvo": "computador-aq-0-12-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Texto na mesa do Arquiteto. Mostrar A correção do aviso. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escreva dia, entrada e horário corrigidos. Dê crédito a quem confirmou a informação. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "pagina-da-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a página pública da feira com um espaço de imagem vazio e um campo de crédito vazio"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No editor de texto, revise sua proposta e salve o documento.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

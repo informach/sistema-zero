@@ -1,0 +1,531 @@
+{
+  "aula": 13,
+  "titulo": "O volume do prisma e da pirâmide",
+  "manifesto": "cursos/matematica-olimpica/13-espaco.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia. [confident, clear, unhurried voice] A caixa tem o fundo de três por quatro cubinhos: doze cubinhos por camada. Com três camadas, são três vezes doze, trinta e seis cubinhos. O volume do bloco é a área da base vezes a altura. A área da base diz quantos cubinhos cabem numa camada, e a altura diz quantas camadas cabem. [engaging, energetic, conversational voice] Agora a rampa: ela tem o mesmo fundo e a mesma altura da caixa, mas é cortada na diagonal. [curious] Quantas rampas cheias de areia você acha que enchem a caixa? [short pause] [pleased, lively voice] O teste: a Debinha encheu a rampa de areia e despejou na caixa duas vezes. Na segunda, a caixa ficou cheia. Então a rampa ocupa metade da caixa: dezoito cubinhos. [curious] Então qualquer sólido com o mesmo fundo e a mesma altura vale metade? [thoughtful] Calma, Zappy: a metade vale para essa rampa. Um sólido com outro formato, de mesmo fundo e mesma altura, pode ocupar outra fração, e só o teste diz qual. [upbeat, encouraging voice] Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa. [short pause] Duas rampas iguais, viradas uma para a outra, completam a caixa.",
+      "cena": {
+        "clipe": "video-13-ideia",
+        "aula": 13,
+        "titulo": "Camadas e uma rampa de areia",
+        "duracaoEstimadaS": 89,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-feira",
+          "debinha-inventor": "debinha-inventor-feira"
+        },
+        "cenario": "feira-de-ciencias",
+        "objetos": [
+          "caixa-transparente",
+          "cubinho",
+          "rampa-oca",
+          "balde-de-areia",
+          "quadro-de-investigacao",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A caixa tem o fundo de três por quatro cubinhos: doze cubinhos por camada.",
+            "plano": "detalhe",
+            "alvo": "camadas"
+          },
+          {
+            "ancora": "Quantas rampas cheias de areia você acha que enchem a caixa?",
+            "plano": "conjunto",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "O teste: a Debinha encheu a rampa de areia e despejou na caixa duas vezes.",
+            "plano": "detalhe",
+            "alvo": "caixa"
+          },
+          {
+            "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa.",
+            "plano": "detalhe",
+            "alvo": "caixa"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Ginásio da feira; Dedé e Debinha de jaleco atrás da bancada, com uma caixa transparente, uma rampa oca de acrílico e um balde de areia. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, o estande do Dedé e da Debinha compara sólidos enchendo cada um de areia.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A caixa tem o fundo de três por quatro cubinhos: doze cubinhos por camada.",
+            "alvo": "camadas",
+            "mecanismo": "contar",
+            "detalhe": "Uma camada de 3 por 4 cubinhos se monta no fundo da caixa e ganha o rótulo 12; mais duas camadas iguais sobem por cima; embaixo, 3 × 12 = 36."
+          },
+          {
+            "ancora": "O volume do bloco é a área da base vezes a altura.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da caixa, “base × altura”; uma seta liga “base” à camada de 12 e outra liga “altura” às 3 camadas."
+          },
+          {
+            "ancora": "Agora a rampa: ela tem o mesmo fundo e a mesma altura da caixa, mas é cortada na diagonal.",
+            "alvo": "rampa",
+            "mecanismo": "contorno",
+            "detalhe": "A rampa oca ao lado da caixa, na mesma escala; o fundo dela acende igual ao da caixa e a altura também."
+          },
+          {
+            "ancora": "Quantas rampas cheias de areia você acha que enchem a caixa?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação, atrás da bancada, pulsa."
+          },
+          {
+            "ancora": "Quantas rampas cheias de areia você acha que enchem a caixa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantas rampas cheias de areia você acha que enchem a caixa?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantas rampas cheias de areia você acha que enchem a caixa?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O teste: a Debinha encheu a rampa de areia e despejou na caixa duas vezes.",
+            "alvo": "caixa",
+            "mecanismo": "troca-estado",
+            "detalhe": "A areia da rampa cai na caixa até a marca da metade; a segunda leva até a borda; o rótulo 36 ÷ 2 = 18 aparece."
+          },
+          {
+            "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então qualquer sólido com o mesmo fundo e a mesma altura vale metade?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Calma, Zappy: a metade vale para essa rampa.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de volta; atrás dela, na bancada, uma pirâmide oca ainda vazia ao lado da caixa."
+          },
+          {
+            "ancora": "Calma, Zappy: a metade vale para essa rampa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Calma, Zappy: a metade vale para essa rampa.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa.",
+            "alvo": "caixa",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à caixa com a areia de uma rampa na metade, parada."
+          },
+          {
+            "ancora": "Com as mãos, mostre o espaço da caixa inteira e, depois, o espaço da rampa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a caixa com uma rampa de areia despejada e a marca da metade, enquanto quem assiste mostra com as mãos o espaço da caixa e o da rampa"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha vai imprimir uma rampa maciça para a maquete de uma pista de skate, dentro de um bloco de fundo sete por dois e altura quatro. [curious] Quanto material a rampa vai gastar, em cubinhos? [short pause] [engaging, energetic, conversational voice] O Dedé mediu: encheu um molde da rampa de areia e despejou numa caixa marcada em cubinhos. Deu quase vinte e oito. A Debinha calculou: o bloco inteiro tem catorze cubinhos de base vezes quatro de altura, cinquenta e seis. A rampa ocupa metade do bloco, então são vinte e oito. [curious] Os dois chegaram perto do mesmo número. Por que a medida do Dedé deu quase, e a conta da Debinha deu exato? [short pause] [pleased, lively voice] Toda medida de verdade é aproximada: sobra areia no molde, e a marca é grossa. A conta não perde nada: primeiro o volume do bloco inteiro, depois a fração que o sólido ocupa.\n\n[engaging, energetic, conversational voice] Quando abro uma caixa, as faces se separam no desenho. Para contar arestas, preciso imaginar quais bordas voltam a se encontrar.\n\n[upbeat, encouraging voice] Agora é a sua vez, com uma pirâmide. O plano tem três passos: o prisma, encher com a pirâmide e o volume. [engaging, energetic, conversational voice] O prisma tem base trinta e altura dois, e a pirâmide tem a mesma base e a mesma altura. [curious] Ela vai afinando até uma ponta. Antes de encher, aposte: a pirâmide cabe quantas vezes no prisma? [short pause] [upbeat, encouraging voice] Monte o prisma.",
+      "cena": {
+        "clipe": "video-13-ideia-1",
+        "aula": 13,
+        "titulo": "Medir ou calcular",
+        "duracaoEstimadaS": 102,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "maquete-de-skate",
+          "rampa-de-impressao-3d",
+          "balde-de-areia",
+          "caixa-medidora",
+          "folha-de-contas",
+          "cartao-do-plano",
+          "prisma-do-jogo",
+          "piramide-oca-do-jogo",
+          "computador-iv-2-13-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha vai imprimir uma rampa maciça para a maquete de uma pista de skate, dentro de um bloco de fundo sete por dois e altura quatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé mediu: encheu um molde da rampa de areia e despejou numa caixa marcada em cubinhos.",
+            "plano": "comparacao",
+            "alvo": "medida-do-dede"
+          },
+          {
+            "ancora": "Quando abro uma caixa, as faces se separam no desenho",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-13-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma pirâmide.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O prisma tem base trinta e altura dois, e a pirâmide tem a mesma base e a mesma altura.",
+            "plano": "conjunto",
+            "alvo": "palco"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha vai imprimir uma rampa maciça para a maquete de uma pista de skate, dentro de um bloco de fundo sete por dois e altura quatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório maker; a maquete da pista na bancada; Debinha diante da impressora 3D; Dedé com um balde de areia. O bloco transparente com a rampa dentro. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha vai imprimir uma rampa maciça para a maquete de uma pista de skate, dentro de um bloco de fundo sete por dois e altura quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha vai imprimir uma rampa maciça para a maquete de uma pista de skate, dentro de um bloco de fundo sete por dois e altura quatro.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha vai imprimir uma rampa maciça para a maquete de uma pista de skate, dentro de um bloco de fundo sete por dois e altura quatro.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quanto material a rampa vai gastar, em cubinhos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quanto material a rampa vai gastar, em cubinhos?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quanto material a rampa vai gastar, em cubinhos?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé mediu: encheu um molde da rampa de areia e despejou numa caixa marcada em cubinhos.",
+            "alvo": "medida-do-dede",
+            "mecanismo": "trajeto",
+            "detalhe": "Na metade esquerda, o molde da rampa despeja areia numa caixa medidora com marcas de cubinhos; a areia para perto da marca 28, um pouco abaixo."
+          },
+          {
+            "ancora": "A Debinha calculou: o bloco inteiro tem catorze cubinhos de base vezes quatro de altura, cinquenta e seis.",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a folha da Debinha: 7 × 2 = 14, 14 × 4 = 56, 56 ÷ 2 = 28."
+          },
+          {
+            "ancora": "Os dois chegaram perto do mesmo número. Por que a medida do Dedé deu quase, e a conta da Debinha deu exato?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Toda medida de verdade é aproximada: sobra areia no molde, e a marca é grossa.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da medida, o rótulo “Aproximado”; embaixo da conta, “Exato”; o 56 e o “÷ 2” da folha ganham contorno."
+          },
+          {
+            "ancora": "Quando abro uma caixa, as faces se separam no desenho",
+            "alvo": "computador-iv-2-13-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Da caixa à rede. Demonstrar com outros dados. Quando abro uma caixa, as faces se separam no desenho. Para contar arestas, preciso imaginar quais bordas voltam a se encontrar. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma pirâmide.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 13; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “O prisma”, “Encher com a pirâmide”, “O volume”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com uma pirâmide.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O prisma tem base trinta e altura dois, e a pirâmide tem a mesma base e a mesma altura.",
+            "alvo": "palco",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o prisma vazio, de base 30 e altura 2, e a pirâmide oca ao lado, sem areia."
+          },
+          {
+            "ancora": "O prisma tem base trinta e altura dois, e a pirâmide tem a mesma base e a mesma altura.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ela vai afinando até uma ponta. Antes de encher, aposte: a pirâmide cabe quantas vezes no prisma?",
+            "alvo": "palco",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada é despejado."
+          },
+          {
+            "ancora": "Ela vai afinando até uma ponta. Antes de encher, aposte: a pirâmide cabe quantas vezes no prisma?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o prisma do jogo, de base 30 e altura 2, ainda vazio, e a pirâmide oca ao lado, com o cartão do plano: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha vai fazer velas numa forma de pirâmide. A base da forma tem nove centímetros quadrados, e a altura é seis centímetros. [thoughtful] Ela lembrou que a pirâmide é um terço do prisma. [confident, clear, unhurried voice] Então é nove dividido por três: três centímetros cúbicos de parafina. [curious] O que ficou de fora dessa conta? [short pause] [reassuring, encouraging voice] A altura. A pirâmide é um terço do prisma, mas o prisma não é só a base: são seis camadas de nove, cinquenta e quatro centímetros cúbicos. [confident, clear, unhurried voice] Um terço de cinquenta e quatro são dezoito. A vela gasta dezoito centímetros cúbicos, seis vezes mais do que a conta dela. [engaging, energetic, conversational voice] A fração vem depois: primeiro a área da base vezes a altura, e só então o terço. [upbeat, encouraging voice] Como você explicaria à Debinha por que nove dividido por três não é o volume da vela? [short pause] Confira a base e a altura antes de comparar volumes.",
+      "cena": {
+        "clipe": "video-13-conferir",
+        "aula": 13,
+        "titulo": "Olho no raciocínio: faltou a altura",
+        "duracaoEstimadaS": 66,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "cozinha-de-casa",
+        "objetos": [
+          "forma-de-vela",
+          "parafina",
+          "cubinho",
+          "balao-de-pensamento",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha vai fazer velas numa forma de pirâmide.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A altura.",
+            "plano": "detalhe",
+            "alvo": "camadas"
+          },
+          {
+            "ancora": "A fração vem depois: primeiro a área da base vezes a altura, e só então o terço.",
+            "plano": "medio",
+            "alvo": "balao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha vai fazer velas numa forma de pirâmide.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha; Debinha com uma forma de vela em pirâmide e um pote de parafina; Dedé ao lado. Na forma, “base 9” e “altura 6”. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha vai fazer velas numa forma de pirâmide.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha vai fazer velas numa forma de pirâmide.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha vai fazer velas numa forma de pirâmide.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela lembrou que a pirâmide é um terço do prisma.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de pensamento sobre a Debinha com “pirâmide = ⅓ do prisma”."
+          },
+          {
+            "ancora": "Ela lembrou que a pirâmide é um terço do prisma.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ela lembrou que a pirâmide é um terço do prisma.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então é nove dividido por três: três centímetros cúbicos de parafina.",
+            "alvo": "debinha-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, já abrindo o pote de parafina; no balão aparece 9 ÷ 3 = 3; nada mais se mexe."
+          },
+          {
+            "ancora": "Então é nove dividido por três: três centímetros cúbicos de parafina.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Então é nove dividido por três: três centímetros cúbicos de parafina.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que ficou de fora dessa conta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que ficou de fora dessa conta?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que ficou de fora dessa conta?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A altura.",
+            "alvo": "camadas",
+            "mecanismo": "contar",
+            "detalhe": "Um prisma de base 9 envolve a forma; seis camadas de 9 sobem uma de cada vez; embaixo, 9 × 6 = 54."
+          },
+          {
+            "ancora": "Um terço de cinquenta e quatro são dezoito.",
+            "alvo": "prisma",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O 54 se divide em três partes de 18; uma acende dentro da pirâmide; ao lado, o 3 do balão, bem pequeno."
+          },
+          {
+            "ancora": "A fração vem depois: primeiro a área da base vezes a altura, e só então o terço.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão da Debinha some; ela faz cara de descoberta e corrige o pote de parafina; Dedé sorri."
+          },
+          {
+            "ancora": "A fração vem depois: primeiro a área da base vezes a altura, e só então o terço.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A fração vem depois: primeiro a área da base vezes a altura, e só então o terço.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A fração vem depois: primeiro a área da base vezes a altura, e só então o terço.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que nove dividido por três não é o volume da vela?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que nove dividido por três não é o volume da vela?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que nove dividido por três não é o volume da vela?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o bloco de nove por seis com a pirâmide dentro e as duas contas, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

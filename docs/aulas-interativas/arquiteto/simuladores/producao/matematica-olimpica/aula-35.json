@@ -1,0 +1,396 @@
+{
+  "aula": 35,
+  "titulo": "Como saber que não existe uma escolha melhor",
+  "manifesto": "cursos/matematica-olimpica/35-extremos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na horta comunitária, a Debinha e o Dedé vão montar um canteiro retangular com trinta e seis placas quadradas de um metro, e a cerca vai em volta. [confident, clear, unhurried voice] Aposto que o canteiro comprido gasta menos cerca, porque é fininho. [engaging, energetic, conversational voice] Ele mediu o de um por trinta e seis: setenta e quatro metros. [confident, clear, unhurried voice] Com a área fixa, a vezes b é trinta e seis, e o contorno é P igual a dois vezes a mais b: a é o número de linhas, b o de colunas, e cada lado aparece duas vezes na volta. [engaging, energetic, conversational voice] Depois ele escreveu em linhas: um por trinta e seis, setenta e quatro; dois por dezoito, quarenta; quatro por nove, vinte e seis. O menor é vinte e seis. [curious] O critério da prova: a lista não pode pular nenhuma linha. A lista do Dedé passa? [short pause] [reassuring, encouraging voice] Não passa: faltaram três por doze, com trinta, e seis por seis, com vinte e quatro. A Debinha refez em ordem: liste os pares de lados em ordem, sem pular nenhuma linha. Com cinco linhas não fecha, e depois do seis os pares só se repetem girados. [thoughtful] O seis por seis vence, e quem prova é a lista completa, não o palpite de que o mais quadrado ganha. O limite: a prova vale para lados inteiros. [upbeat, encouraging voice] Explique em voz alta por que a lista pode parar no seis. [short pause] Depois de seis por seis, só muda a orientação dos pares.",
+      "cena": {
+        "clipe": "video-35-ideia",
+        "aula": 35,
+        "titulo": "A cerca do canteiro",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "horta-comunitaria",
+        "objetos": [
+          "placa-de-grama",
+          "cerca",
+          "quadro-de-investigacao",
+          "solucao-em-linhas",
+          "formula-com-legenda"
+        ],
+        "planos": [
+          {
+            "ancora": "Na horta comunitária, a Debinha e o Dedé vão montar um canteiro retangular com trinta e seis placas quadradas de um metro, e a cerca vai em volta.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Aposto que o canteiro comprido gasta menos cerca, porque é fininho.",
+            "plano": "medio",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "Ele mediu o de um por trinta e seis: setenta e quatro metros.",
+            "plano": "detalhe",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Explique em voz alta por que a lista pode parar no seis.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na horta comunitária, a Debinha e o Dedé vão montar um canteiro retangular com trinta e seis placas quadradas de um metro, e a cerca vai em volta.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Horta comunitária; uma pilha de 36 placas quadradas e um rolo de cerca; Dedé segura a prancheta, Debinha agachada ao lado do canteiro vazio. Helena à esquerda."
+          },
+          {
+            "ancora": "Na horta comunitária, a Debinha e o Dedé vão montar um canteiro retangular com trinta e seis placas quadradas de um metro, e a cerca vai em volta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na horta comunitária, a Debinha e o Dedé vão montar um canteiro retangular com trinta e seis placas quadradas de um metro, e a cerca vai em volta.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na horta comunitária, a Debinha e o Dedé vão montar um canteiro retangular com trinta e seis placas quadradas de um metro, e a cerca vai em volta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "agachado"
+          },
+          {
+            "ancora": "Aposto que o canteiro comprido gasta menos cerca, porque é fininho.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, com a prancheta na mão; no quadro de investigação, área Hipótese: “o mais comprido gasta menos”; nada mais se mexe."
+          },
+          {
+            "ancora": "Aposto que o canteiro comprido gasta menos cerca, porque é fininho.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Aposto que o canteiro comprido gasta menos cerca, porque é fininho.",
+            "alvo": "debinha-arquiteto",
+            "pose": "agachado"
+          },
+          {
+            "ancora": "Ele mediu o de um por trinta e seis: setenta e quatro metros.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da hipótese, a faixa 1 × 36 com o contorno 74 m."
+          },
+          {
+            "ancora": "Ele mediu o de um por trinta e seis: setenta e quatro metros.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Com a área fixa, a vezes b é trinta e seis, e o contorno é P igual a dois vezes a mais b: a é o número de linhas, b o de colunas, e cada lado aparece duas vezes na volta.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: a × b = 36 e P = 2(a + b), com a legenda: a = linhas; b = colunas; 2 = cada lado aparece duas vezes."
+          },
+          {
+            "ancora": "Depois ele escreveu em linhas: um por trinta e seis, setenta e quatro; dois por dezoito, quarenta; quatro por nove, vinte e seis.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé em linhas numeradas: 1. 1 × 36 → 74. 2. 2 × 18 → 40. 3. 4 × 9 → 26. 4. O menor é 26."
+          },
+          {
+            "ancora": "O critério da prova: a lista não pode pular nenhuma linha.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; entre as linhas 2 e 3, um espaço pulsa."
+          },
+          {
+            "ancora": "O critério da prova: a lista não pode pular nenhuma linha.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O critério da prova: a lista não pode pular nenhuma linha.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O critério da prova: a lista não pode pular nenhuma linha.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não passa: faltaram três por doze, com trinta, e seis por seis, com vinte e quatro.",
+            "alvo": "teste",
+            "mecanismo": "aparecer",
+            "detalhe": "A lista da Debinha cresce linha a linha: 1 × 36 (74), 2 × 18 (40), 3 × 12 (30), 4 × 9 (26), 5 × ? (não fecha), 6 × 6 (24); o 9 × 4 aparece apagado como “o 4 × 9 girado”."
+          },
+          {
+            "ancora": "Não passa: faltaram três por doze, com trinta, e seis por seis, com vinte e quatro.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O seis por seis vence, e quem prova é a lista completa, não o palpite de que o mais quadrado ganha.",
+            "alvo": "teste",
+            "mecanismo": "contorno",
+            "detalhe": "O 6 × 6 ganha contorno verde; ao lado, “lista completa = prova” e “lados inteiros”."
+          },
+          {
+            "ancora": "Explique em voz alta por que a lista pode parar no seis.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Explique em voz alta por que a lista pode parar no seis.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que a lista pode parar no seis.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que a lista pode parar no seis.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com a lista completa dos cinco canteiros e os contornos, parados, enquanto quem assiste explica por que a lista para no seis"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na aula, a professora pediu todos os retângulos com trinta e dois quadradinhos, de lados inteiros. [engaging, energetic, conversational voice] O Dedé testou todas as linhas, de uma até trinta e duas: trinta e dois testes, e só três pares fecharam. A Debinha testou as linhas uma a uma até elas passarem das colunas. [curious] Mas por que parar no seis, se ainda sobra linha para testar? [engaging, energetic, conversational voice] Boa pergunta, Zappy! Teste as linhas uma a uma até elas passarem das colunas: com seis linhas já não cabe, porque seis vezes seis passa de trinta e dois. [curious] As duas listas têm os mesmos retângulos. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] A tabela do Dedé não precisa de argumento, mas cresce com o número. A da Debinha para cedo e precisa de um porquê: depois das linhas passarem das colunas, cada par é um par antigo girado. Os dois provam que a lista está completa.\n\n[engaging, energetic, conversational voice] Num terreno retangular de área fixa, uma faixa estreita pode gastar muita cerca. Com um metro por trinta e seis, preciso de setenta e quatro metros. Quero provar onde parar.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, listar todos; depois, medir o contorno; e, por fim, escolher o menor. [engaging, energetic, conversational voice] São dezoito quadradinhos, e o um por dezoito já está na lista. [curious] Faça a sua aposta: quantos retângulos diferentes cabem na lista de dezoito, contando o um por dezoito? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "video-35-aplicar",
+        "aula": 35,
+        "titulo": "Até onde testar",
+        "duracaoEstimadaS": 111,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "papel-quadriculado",
+          "lista-de-pares",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-aq-2-35-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na aula, a professora pediu todos os retângulos com trinta e dois quadradinhos, de lados inteiros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé testou todas as linhas, de uma até trinta e duas: trinta e dois testes, e só três pares fecharam.",
+            "plano": "comparacao",
+            "alvo": "estrategia-do-dede"
+          },
+          {
+            "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "comparacao",
+            "alvo": "estrategia-da-debinha"
+          },
+          {
+            "ancora": "Num terreno retangular de área fixa, uma faixa estreita pode gastar muita cerca",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-35-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São dezoito quadradinhos, e o um por dezoito já está na lista.",
+            "plano": "conjunto",
+            "alvo": "quadradinhos-do-jogo"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na aula, a professora pediu todos os retângulos com trinta e dois quadradinhos, de lados inteiros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; Dedé e Debinha de uniforme, cada um com uma folha quadriculada; no quadro branco: “32 quadradinhos”. Helena à esquerda."
+          },
+          {
+            "ancora": "Na aula, a professora pediu todos os retângulos com trinta e dois quadradinhos, de lados inteiros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na aula, a professora pediu todos os retângulos com trinta e dois quadradinhos, de lados inteiros.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na aula, a professora pediu todos os retângulos com trinta e dois quadradinhos, de lados inteiros.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé testou todas as linhas, de uma até trinta e duas: trinta e dois testes, e só três pares fecharam.",
+            "alvo": "estrategia-do-dede",
+            "mecanismo": "contar",
+            "detalhe": "Metade esquerda: uma tabela longa de 1 a 32 linhas, a maioria riscada; ficam 1 × 32, 2 × 16 e 4 × 8, e os mesmos girados lá embaixo."
+          },
+          {
+            "ancora": "A Debinha testou as linhas uma a uma até elas passarem das colunas.",
+            "alvo": "estrategia-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade direita, mesma altura: as linhas 1 a 5; 1 × 32, 2 × 16 e 4 × 8 fecham; 3 e 5 não fecham."
+          },
+          {
+            "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Mas por que parar no seis, se ainda sobra linha para testar?",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "estrategia-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "Na metade direita, o 6 aparece com 6 × 6 = 36 > 32 e uma barreira."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A tabela do Dedé não precisa de argumento, mas cresce com o número.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do Dedé, o rótulo “Testa tudo”; embaixo da Debinha, “Para cedo, com um porquê”; o 8 × 4 do Dedé ganha uma seta até o 4 × 8 da Debinha."
+          },
+          {
+            "ancora": "Num terreno retangular de área fixa, uma faixa estreita pode gastar muita cerca",
+            "alvo": "computador-aq-2-35-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar A melhor cerca possível. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Use dois por dezoito. Use Testar. Use três por doze. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 35; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Listar todos”, “Medir o contorno”, “Escolher o menor”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São dezoito quadradinhos, e o um por dezoito já está na lista.",
+            "alvo": "quadradinhos-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: 18 quadradinhos numa linha, o controle de linhas em 1 e a lista com 1 × 18 e o contorno dele."
+          },
+          {
+            "ancora": "São dezoito quadradinhos, e o um por dezoito já está na lista.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: quantos retângulos diferentes cabem na lista de dezoito, contando o um por dezoito?",
+            "alvo": "quadradinhos-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O controle de linhas não se mexe."
+          },
+          {
+            "ancora": "Faça a sua aposta: quantos retângulos diferentes cabem na lista de dezoito, contando o um por dezoito?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

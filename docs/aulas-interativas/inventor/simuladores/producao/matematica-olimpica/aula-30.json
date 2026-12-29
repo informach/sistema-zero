@@ -1,0 +1,343 @@
+{
+  "aula": 30,
+  "titulo": "Quanto cabe em gramas e quilogramas?",
+  "manifesto": "cursos/matematica-olimpica/30-medidas-unidades.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha está arrumando a mochila do acampamento da escola. O limite é de cinco quilos, e a balança de mão já marca quatro mil e duzentos gramas. [interested, animated voice] Quatro mil e duzentos já passou muito de cinco, não cabe mais nada! [curious] Cabe mais alguma coisa? Mais ou menos que um quilo? [short pause] [confident, clear, unhurried voice] O cinco conta quilos, e o quatro mil e duzentos conta gramas. É como comparar cinco notas com quatro mil e duzentas moedas sem saber quanto vale cada uma. O quilo, que se escreve com as letras k e g, quer dizer mil gramas. Então o limite é de cinco mil gramas. Agora, sim, as duas medidas falam a mesma língua: de quatro mil e duzentos até cinco mil faltam oitocentos gramas. [pleased, lively voice] Cabem oitocentos gramas, menos que um quilo, e mais que nada. Só dá para subtrair quando as duas medidas estão na mesma unidade. [upbeat, encouraging voice] Quantos gramas tem um quilo? Por que o Dedé precisava converter primeiro? [short pause] Um quilo vale mil gramas. Agora dá para comparar.",
+      "cena": {
+        "clipe": "video-30-ideia",
+        "aula": 30,
+        "titulo": "Quilos e gramas na mesma conta",
+        "duracaoEstimadaS": 76,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-da-debinha-inventor",
+        "objetos": [
+          "mochila-de-acampamento",
+          "balanca-de-mao",
+          "etiqueta-de-limite",
+          "barra-em-escala",
+          "numeral-grande",
+          "quadro-de-investigacao"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha está arrumando a mochila do acampamento da escola.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O cinco conta quilos, e o quatro mil e duzentos conta gramas.",
+            "plano": "detalhe",
+            "alvo": "unidades"
+          },
+          {
+            "ancora": "Cabem oitocentos gramas, menos que um quilo, e mais que nada.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quantos gramas tem um quilo? Por que o Dedé precisava converter primeiro?",
+            "plano": "detalhe",
+            "alvo": "barra"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha está arrumando a mochila do acampamento da escola.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; ela segura a mochila pendurada numa balança de mão com o visor 4200 g; na mochila, a etiqueta “máximo 5 kg”; Dedé sentado na cama. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha está arrumando a mochila do acampamento da escola.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha está arrumando a mochila do acampamento da escola.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha está arrumando a mochila do acampamento da escola.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala da cama, rindo; um balão de pensamento sobre ele com 4200 > 5; nada mais se mexe."
+          },
+          {
+            "ancora": "Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!",
+            "alvo": "dede-inventor",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Quatro mil e duzentos já passou muito de cinco, não cabe mais nada!",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Cabe mais alguma coisa? Mais ou menos que um quilo?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação pulsa."
+          },
+          {
+            "ancora": "Cabe mais alguma coisa? Mais ou menos que um quilo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Cabe mais alguma coisa? Mais ou menos que um quilo?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Cabe mais alguma coisa? Mais ou menos que um quilo?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O cinco conta quilos, e o quatro mil e duzentos conta gramas.",
+            "alvo": "unidades",
+            "mecanismo": "contorno",
+            "detalhe": "O 5 ganha o rótulo “kg” e o 4200, o rótulo “g”; os dois rótulos piscam."
+          },
+          {
+            "ancora": "O quilo, que se escreve com as letras k e g, quer dizer mil gramas.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Aparece 1 kg = 1000 g e, embaixo, 5 kg = 5000 g; o “k” de “kg” ganha o rótulo “mil”."
+          },
+          {
+            "ancora": "Agora, sim, as duas medidas falam a mesma língua: de quatro mil e duzentos até cinco mil faltam oitocentos gramas.",
+            "alvo": "barra",
+            "mecanismo": "barra",
+            "detalhe": "Uma barra em escala fixa de 0 a 5000 g; o trecho até 4200 fica cinza e o trecho até 5000 acende com 800."
+          },
+          {
+            "ancora": "Cabem oitocentos gramas, menos que um quilo, e mais que nada.",
+            "alvo": "cena",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de volta; o balão do Dedé some e ele faz cara de descoberta."
+          },
+          {
+            "ancora": "Cabem oitocentos gramas, menos que um quilo, e mais que nada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Cabem oitocentos gramas, menos que um quilo, e mais que nada.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Cabem oitocentos gramas, menos que um quilo, e mais que nada.",
+            "alvo": "debinha-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "Quantos gramas tem um quilo? Por que o Dedé precisava converter primeiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a barra de cinco mil gramas com o trecho de oitocentos aceso, enquanto quem assiste explica quantos gramas tem um quilo"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na viagem da família do Dedé, cada mala de mão pode ter até dois quilos de lembranças, e a dele já tem mil trezentos e sessenta gramas. [engaging, energetic, conversational voice] Os dois passaram o limite para dois mil gramas. Depois, a Debinha armou a conta de menos: dois mil menos mil trezentos e sessenta, com trocas em várias casas. O Dedé completou até o limite em dois saltos: de mil trezentos e sessenta até mil e quatrocentos são quarenta, e de lá até dois mil, mais seiscentos. [curious] Os dois chegaram a seiscentos e quarenta gramas. Qual caminho é mais seguro para fazer de cabeça? [short pause] [pleased, lively voice] Completar evita as trocas em cadeia por cima dos zeros, e a conta armada funciona em qualquer caso. As duas servem, desde que as medidas estejam em gramas. [confident, clear, unhurried voice] Para ter certeza, complete até o limite e confira somando: mil trezentos e sessenta mais seiscentos e quarenta dá dois mil.\n\n[engaging, energetic, conversational voice] Um litro equivale a mil mililitros. Observe se o nível coincide com uma marca ou fica entre duas. Mantenho a abertura do compasso enquanto traço a roda. Do centro à borda tenho o raio. Ao atravessar o centro, meço dois raios.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: tudo em gramas, completar até o limite e ver quanto falta. [engaging, energetic, conversational voice] A caixa aguenta oito quilos e já tem sete mil trezentos e cinquenta gramas. [curious] Antes de pôr qualquer peso, aposte: ainda cabe mais ou menos que meio quilo? [short pause] [upbeat, encouraging voice] Compare os pesos na mesma unidade.",
+      "cena": {
+        "clipe": "video-30-aplicar",
+        "aula": 30,
+        "titulo": "Tirar ou completar",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "mala-de-mao",
+          "balanca-digital",
+          "folha-de-contas",
+          "reta-numerada",
+          "cartao-do-plano",
+          "caixa-do-jogo",
+          "balanca-de-ponteiro",
+          "computador-iv-2-30-3",
+          "computador-iv-2-30-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Na viagem da família do Dedé, cada mala de mão pode ter até dois quilos de lembranças, e a dele já tem mil trezentos e sessenta gramas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Os dois passaram o limite para dois mil gramas.",
+            "plano": "comparacao",
+            "alvo": "conta-da-debinha"
+          },
+          {
+            "ancora": "Para ter certeza, complete até o limite e confira somando: mil trezentos e sessenta mais seiscentos e quarenta dá dois mil.",
+            "plano": "detalhe",
+            "alvo": "conferencia"
+          },
+          {
+            "ancora": "Um litro equivale a mil mililitros",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-30-3"
+          },
+          {
+            "ancora": "Mantenho a abertura do compasso enquanto traço a roda",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-30-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A caixa aguenta oito quilos e já tem sete mil trezentos e cinquenta gramas.",
+            "plano": "conjunto",
+            "alvo": "balanca-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na viagem da família do Dedé, cada mala de mão pode ter até dois quilos de lembranças, e a dele já tem mil trezentos e sessenta gramas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; a mala de mão aberta sobre a balança digital com o visor 1360 g; Debinha ao lado com uma folha. Helena à esquerda."
+          },
+          {
+            "ancora": "Na viagem da família do Dedé, cada mala de mão pode ter até dois quilos de lembranças, e a dele já tem mil trezentos e sessenta gramas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na viagem da família do Dedé, cada mala de mão pode ter até dois quilos de lembranças, e a dele já tem mil trezentos e sessenta gramas.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na viagem da família do Dedé, cada mala de mão pode ter até dois quilos de lembranças, e a dele já tem mil trezentos e sessenta gramas.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os dois passaram o limite para dois mil gramas.",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a conta armada 2000 − 1360 da Debinha, com as trocas marcadas em cima dos zeros."
+          },
+          {
+            "ancora": "O Dedé completou até o limite em dois saltos: de mil trezentos e sessenta até mil e quatrocentos são quarenta, e de lá até dois mil, mais seiscentos.",
+            "alvo": "reta-do-dede",
+            "mecanismo": "trajeto",
+            "detalhe": "Na metade direita, na mesma altura, uma reta de 1360 a 2000 com dois saltos: +40 e +600."
+          },
+          {
+            "ancora": "Os dois chegaram a seiscentos e quarenta gramas. Qual caminho é mais seguro para fazer de cabeça?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Completar evita as trocas em cadeia por cima dos zeros, e a conta armada funciona em qualquer caso.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da conta, o rótulo “Funciona sempre”; embaixo da reta, “Sem trocas”."
+          },
+          {
+            "ancora": "Para ter certeza, complete até o limite e confira somando: mil trezentos e sessenta mais seiscentos e quarenta dá dois mil.",
+            "alvo": "conferencia",
+            "mecanismo": "aparecer",
+            "detalhe": "Aparece 1360 + 640 = 2000, e a mala na balança chega exatamente ao limite."
+          },
+          {
+            "ancora": "Um litro equivale a mil mililitros",
+            "alvo": "computador-iv-2-30-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar A escala do medidor. Demonstrar com outros dados. Um litro equivale a mil mililitros. Observe se o nível coincide com uma marca ou fica entre duas. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Mantenho a abertura do compasso enquanto traço a roda",
+            "alvo": "computador-iv-2-30-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Quantos diâmetros na volta?. Demonstrar com outros dados. Mantenho a abertura do compasso enquanto traço a roda. Do centro à borda tenho o raio. Ao atravessar o centro, meço dois raios. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 30; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tudo em gramas”, “Completar até o limite”, “Quanto falta”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A caixa aguenta oito quilos e já tem sete mil trezentos e cinquenta gramas.",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a caixa na balança de ponteiro, com o ponteiro antes da linha vermelha."
+          },
+          {
+            "ancora": "A caixa aguenta oito quilos e já tem sete mil trezentos e cinquenta gramas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pôr qualquer peso, aposte: ainda cabe mais ou menos que meio quilo?",
+            "alvo": "balanca-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O ponteiro não se mexe."
+          },
+          {
+            "ancora": "Antes de pôr qualquer peso, aposte: ainda cabe mais ou menos que meio quilo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a caixa do jogo na balança de ponteiro, com o ponteiro antes da linha vermelha e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

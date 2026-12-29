@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/21-logica-n2.roteiro.md). As
 
 ## Clipe video-21-ideia · O regulamento do interclasse
 
-Duração estimada: 75 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-esporte`, Debinha Arquiteto `debinha-arquiteto-esporte`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `quadra-da-escola` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-esporte`, Debinha Arquiteto `debinha-arquiteto-esporte`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 97 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-21-conferir · Revisão com critério: a palavra que manda
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `laboratorio-maker` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto`, Debinha Arquiteto `debinha-arquiteto`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

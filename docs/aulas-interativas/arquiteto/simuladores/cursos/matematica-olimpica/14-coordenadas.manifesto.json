@@ -1,0 +1,537 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-14-coordenadas",
+  "title": "Pontos e movimentos no plano",
+  "blocks": [
+    {
+      "key": "video-14-ideia",
+      "plannedVideo": "Título: O endereço e a distância\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-14-ideia-1",
+      "plannedVideo": "Título: Refazer as contas ou usar o fator\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou refletir o triângulo no eixo horizontal. Uma coordenada troca de sinal e a outra fica como estava. Quero saber se um giro dá o mesmo resultado.\n\nAntes do Faça você, mostre Geometria no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nPrimeiro marco o ponto médio de A e B. A perpendicular por ele é a mediatriz. Vou procurar um terceiro ponto que fique tão perto de A quanto de B."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: construa quadrados sobre os lados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A está em (0, 0). Leve o ponto até B = (20, 15). Cada quadrado vale 5.",
+                "hints": ["Primeiro x: para a direita até 20. Depois y: para cima até 15."],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 1,
+                  "unidade": 5,
+                  "alvo": [4, 3],
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Andar até B", "Os dois lados", "A reta AB"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "A reta AB é menor que 20 + 15?",
+                    "opcoes": ["Menor", "Igual", "Maior"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para B = (20, 15)",
+                    "linhas": [
+                      "A = (0, 0) e B = (20, 15).",
+                      "Os lados do triângulo medem 20 e 15.",
+                      "AB é o caminho pela malha: 20 + 15 = 35.",
+                      "Resposta: AB = 35."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "AB é o que se vê no desenho: medir com a régua.",
+                      "AB é a reta: 20 × 20 + 15 × 15 = 625 = 25 × 25.",
+                      "AB é a metade do caminho: 35 ÷ 2 = 17,5."
+                    ]
+                  },
+                  "apoio": {
+                    "estrategias": [
+                      "Nos pontos (2, 1) e (8, 5), faça a média em cada eixo separadamente. Confira se o resultado está à mesma distância dos extremos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 625,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "20 + 15 soma os lados. Aqui some os quadrados dos lados."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        },
+                        {
+                          "valor": 225,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        }
+                      ],
+                      "outro": "Some os números dos dois quadrados."
+                    },
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "Pela malha são 35. AB é a reta, mais curta."
+                        },
+                        {
+                          "valor": 625,
+                          "fala": "625 é AB vezes AB."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 35,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 35,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "Isso! AB = 25. A reta é mais curta que os 35 pela malha.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "Esta está certa: 20 para a direita e 15 para cima.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Medir no desenho engana. A conta 400 + 225 = 625 garante.",
+                      "Isso! AB = 25. A reta é mais curta que os 35 pela malha.",
+                      "Metade do caminho não vem de regra nenhuma: 17,5 × 17,5 não dá 625."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: os quadrados ficam quatro vezes maiores, enquanto a reta só dobra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora cada quadrado vale 15. Leve o ponto até B = (60, 45) e ache AB.",
+                "hints": [
+                  "Cada quadrado vale 15. Compare o triângulo com o de antes, e só depois calcule."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 2,
+                  "unidade": 15,
+                  "alvo": [4, 3],
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Andar até B", "A reta AB"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Os dois lados ficaram 3 vezes maiores (60 e 45). E a distância?",
+                    "opcoes": ["Fica 3 vezes maior", "Fica 9 vezes maior", "Fica igual"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para B = (60, 45)",
+                    "linhas": [
+                      "B = (60, 45): os lados medem 60 e 45.",
+                      "Lados 3 vezes maiores: AB fica 9 vezes maior.",
+                      "Antes AB era 25; agora 9 × 25.",
+                      "Resposta: AB = 225."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Só os quadrados ficam 9 vezes maiores. AB triplica: 3 × 25 = 75.",
+                      "AB fica igual: o triângulo tem a mesma forma.",
+                      "AB soma os lados novos: 60 + 45 = 105."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 75,
+                      "erros": [
+                        {
+                          "valor": 105,
+                          "fala": "Pela malha são 105. AB é a reta."
+                        },
+                        {
+                          "valor": 5625,
+                          "fala": "5625 é AB vezes AB."
+                        },
+                        {
+                          "valor": 225,
+                          "fala": "225 = 9 × 25 usa o fator da área. AB é um comprimento, como os lados."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "25 é a AB de antes. Os lados agora são maiores."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 105,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "AB = 75: os lados triplicaram, e a distância também triplicou.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: 60 para a direita e 45 para cima.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "AB = 75: os lados triplicaram, e a distância também triplicou.",
+                      "A forma é a mesma, mas os lados cresceram. 25 × 25 = 625 não dá 5625.",
+                      "Pela malha são 105. AB é a reta, mais curta."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Duas imagens iguais?",
+              "rever": "Siga o vértice que começou no ponto um, um. Veja o sinal de cada coordenada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reflita no eixo y, sem deslocar e com escala 1. Compare os testes antes de concluir.",
+                "hints": [
+                  "Siga o vértice que começou no ponto um, um. Veja o sinal de cada coordenada."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-14-3",
+                  "band": "arquiteto",
+                  "title": "Duas imagens iguais?",
+                  "goal": "Reflita no eixo y, sem deslocar e com escala 1. Compare os testes antes de concluir.",
+                  "help": "Siga o vértice que começou no ponto um, um. Veja o sinal de cada coordenada.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que distingue a meia volta da reflexão no eixo vertical?",
+                      "choices": [
+                        "As duas imagens ficam na mesma posição",
+                        "No giro, as duas coordenadas trocam de sinal"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Reflita no eixo y, sem deslocar e com escala 1. Use Testar.",
+                      "tip": "Siga o vértice que começou no ponto um, um. Veja o sinal de cada coordenada.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Troque a reflexão por meia volta, sem deslocar e com escala 1. Use Testar.",
+                      "tip": "Siga o vértice que começou no ponto um, um. Veja o sinal de cada coordenada.",
+                      "done": [
+                        {
+                          "key": "ensaio:3,0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Siga o vértice que começou no ponto um, um. Veja o sinal de cada coordenada.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "espelho"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-14-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:2,0,1",
+                      "accept": ["sim"],
+                      "hint": "Reflita no eixo y, sem deslocar e com escala 1."
+                    },
+                    {
+                      "key": "ensaio:3,0,1",
+                      "accept": ["sim"],
+                      "hint": "Troque a reflexão por meia volta, sem deslocar e com escala 1."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["No giro, as duas coordenadas trocam de sinal"],
+                      "hint": "Siga o vértice que começou no ponto um, um. Veja o sinal de cada coordenada."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "2,0,1"],
+                    ["ensaiar", "3,0,1"],
+                    ["campo:fim", "No giro, as duas coordenadas trocam de sinal"]
+                  ],
+                  "explanation": "O ponto (1, 1) chega a (-1, 1) na reflexão e a (-1, -1) no giro."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Um posto à mesma distância",
+              "rever": "Acompanhe a diferença entre as distâncias e mantenha C fora de AB.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mova C até igualar AC e BC. Registre dois lugares diferentes na mesma mediatriz, sem mexer em A e B.",
+                "hints": ["Acompanhe a diferença entre as distâncias e mantenha C fora de AB."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-14-4",
+                  "band": "arquiteto",
+                  "title": "Um posto à mesma distância",
+                  "goal": "Mova C até igualar AC e BC. Registre dois lugares diferentes na mesma mediatriz, sem mexer em A e B.",
+                  "help": "Acompanhe a diferença entre as distâncias e mantenha C fora de AB.",
+                  "apps": ["Geometria"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Por que os dois pontos servem?",
+                      "choices": [
+                        "Ambos pertencem à mediatriz",
+                        "Qualquer ponto acima da base serve"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Geometria",
+                      "say": "Mova C até igualar AC e BC. Registre dois lugares diferentes na mesma mediatriz, sem mexer em A e B.",
+                      "tip": "Acompanhe a diferença entre as distâncias e mantenha C fora de AB.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Geometria",
+                      "say": "Mova C até igualar AC e BC. Registre dois lugares diferentes na mesma mediatriz, sem mexer em A e B.",
+                      "tip": "Acompanhe a diferença entre as distâncias e mantenha C fora de AB.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Geometria",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Acompanhe a diferença entre as distâncias e mantenha C fora de AB.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Acompanhe a diferença entre as distâncias e mantenha C fora de AB.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "mediatriz"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-14-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Acompanhe a diferença entre as distâncias e mantenha C fora de AB."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Ambos pertencem à mediatriz"],
+                      "hint": "Acompanhe a diferença entre as distâncias e mantenha C fora de AB."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[[[5,4],[11,4],[8,9]],5,\"mediatriz\"]"],
+                    ["investigar", "[[[5,4],[11,4],[8,7]],5,\"mediatriz\"]"],
+                    ["revisarLab", "V1 → V2 · Ambos pertencem à mediatriz"],
+                    ["campo:fim", "Ambos pertencem à mediatriz"]
+                  ],
+                  "explanation": "Ambos pertencem à mediatriz. Acompanhe a diferença entre as distâncias e mantenha C fora de AB."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-14-conferir",
+      "plannedVideo": "Título: Revisão com critério: o fator da rampa\n\nFala integral e direção visual no roteiro 14-coordenadas.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "O endereço e a distância",
+      "objective": "Localizar um ponto pelo par ordenado, andando primeiro na horizontal e depois na vertical, distinguir o caminho pela malha da distância em linha reta, calcular a distância pela soma das áreas dos quadrados sobre os lados e prever o que acontece com ela quando a malha muda de escala.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Refazer as contas ou usar o fator",
+      "objective": "Localizar um ponto pelo par ordenado, andando primeiro na horizontal e depois na vertical, distinguir o caminho pela malha da distância em linha reta, calcular a distância pela soma das áreas dos quadrados sobre os lados e prever o que acontece com ela quando a malha muda de escala.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Localizar um ponto pelo par ordenado, andando primeiro na horizontal e depois na vertical, distinguir o caminho pela malha da distância em linha reta, calcular a distância pela soma das áreas dos quadrados sobre os lados e prever o que acontece com ela quando a malha muda de escala.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: o fator da rampa",
+      "objective": "Localizar um ponto pelo par ordenado, andando primeiro na horizontal e depois na vertical, distinguir o caminho pela malha da distância em linha reta, calcular a distância pela soma das áreas dos quadrados sobre os lados e prever o que acontece com ela quando a malha muda de escala.",
+      "intent": "explanation",
+      "blockKeys": ["video-14-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-14-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-14-ideia-2",
+    "video-14-ideia-3",
+    "video-14-ideia-4",
+    "video-14-ideia-5"
+  ]
+}

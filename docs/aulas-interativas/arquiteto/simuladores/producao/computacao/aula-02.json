@@ -1,0 +1,534 @@
+{
+  "aula": 2,
+  "titulo": "Em busca do crachá",
+  "manifesto": "cursos/computacao/aula-2.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé tem figurinhas repetidas para trocar com a turma, mas elas estão fora de ordem: 31, 7, 22 e 15. No olho, ele arrumou 7, 22, 15 e 31, e na hora da troca ninguém achou nada. [curious] A Debinha propôs um método: olhar a pilha inteira, tirar a menor que ainda está lá e pôr no fim da fila pronta. Depois, repetir com o que sobrou, até a pilha acabar. Esse método se chama ordenação por seleção, porque a cada rodada você seleciona o menor. [interested, animated voice] Qual figurinha sai da pilha na primeira rodada? Aponte. [short pause] [pleased, lively voice] A 7. Na rodada seguinte, sobram 31, 22 e 15, e sai a 15. [playful] Não era mais rápido pegar sempre a figurinha de cima? [thoughtful] Mais rápido é, Zappy. Mas por que o método manda olhar a pilha inteira a cada rodada? [short pause] [pleased, lively voice] O menor pode estar no fundo. Só dá para escolher com segurança depois de comparar todas as que sobraram. [upbeat, encouraging voice] Com essa ideia, você vai pôr em ordem os crachás da recepção da feira.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a02-p01",
+        "aula": 2,
+        "titulo": "O menor de cada vez",
+        "duracaoEstimadaS": 72,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto",
+          "zappy"
+        ],
+        "cenario": "patio-da-escola",
+        "objetos": [
+          "figurinhas",
+          "pilha-de-figurinhas",
+          "fila-pronta",
+          "fila-do-dede",
+          "seta-de-selecao",
+          "figurinha-sete",
+          "figurinha-quinze",
+          "bandeja-de-crachas"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé tem figurinhas repetidas",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "31, 7, 22 e 15.",
+            "plano": "detalhe",
+            "alvo": "pilha-de-figurinhas"
+          },
+          {
+            "ancora": "No olho, ele arrumou 7, 22, 15 e 31,",
+            "plano": "detalhe",
+            "alvo": "fila-do-dede"
+          },
+          {
+            "ancora": "olhar a pilha inteira, tirar a menor que ainda está lá",
+            "plano": "superior"
+          },
+          {
+            "ancora": "pôr no fim da fila pronta.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Esse método se chama ordenação por seleção,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Qual figurinha sai da pilha na primeira rodada?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "A 7.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Não era mais rápido pegar sempre a figurinha de cima?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O menor pode estar no fundo.",
+            "plano": "detalhe",
+            "alvo": "figurinha-quinze"
+          },
+          {
+            "ancora": "Com essa ideia, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé tem figurinhas repetidas",
+            "alvo": "figurinhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Pátio da escola no intervalo: o Dedé num banco com um maço de figurinhas, a Debinha chegando com o álbum"
+          },
+          {
+            "ancora": "O Dedé tem figurinhas repetidas",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé tem figurinhas repetidas",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé tem figurinhas repetidas",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "31, 7, 22 e 15.",
+            "alvo": "pilha-de-figurinhas",
+            "mecanismo": "contar",
+            "detalhe": "Quatro figurinhas espalhadas no banco, com os números grandes no verso; cada uma acende quando é dita"
+          },
+          {
+            "ancora": "31, 7, 22 e 15.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "No olho, ele arrumou 7, 22, 15 e 31,",
+            "alvo": "fila-do-dede",
+            "mecanismo": "mover",
+            "detalhe": "O Dedé enfileira as quatro na ordem 7, 22, 15 e 31; o par 22 e 15 fica fora de ordem, sem marca"
+          },
+          {
+            "ancora": "No olho, ele arrumou 7, 22, 15 e 31,",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "olhar a pilha inteira, tirar a menor que ainda está lá",
+            "alvo": "seta-de-selecao",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Vista de cima do banco: a pilha à esquerda e uma fila pronta vazia à direita; um contorno passa por todas as figurinhas da pilha antes de escolher"
+          },
+          {
+            "ancora": "olhar a pilha inteira, tirar a menor que ainda está lá",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "olhar a pilha inteira, tirar a menor que ainda está lá",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "pôr no fim da fila pronta.",
+            "alvo": "fila-pronta",
+            "mecanismo": "mover",
+            "detalhe": "Uma figurinha qualquer desliza da pilha para o fim da fila pronta, só para mostrar o lugar; os números não aparecem nesse movimento"
+          },
+          {
+            "ancora": "pôr no fim da fila pronta.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Esse método se chama ordenação por seleção,",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do esquema da pilha e da fila pronta, com a etiqueta \"seleção\" sobre a seta"
+          },
+          {
+            "ancora": "Esse método se chama ordenação por seleção,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Qual figurinha sai da pilha na primeira rodada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual figurinha sai da pilha na primeira rodada?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A 7.",
+            "alvo": "figurinha-sete",
+            "mecanismo": "mover",
+            "detalhe": "O 7 vai para a primeira vaga da fila pronta; depois a pilha fica com 31, 22 e 15, e o 15 vai para a segunda vaga"
+          },
+          {
+            "ancora": "A 7.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A 7.",
+            "alvo": "debinha-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não era mais rápido pegar sempre a figurinha de cima?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Não era mais rápido pegar sempre a figurinha de cima?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
+            "alvo": "figurinha-quinze",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: a pilha que sobrou, 31 e 22, e a figurinha de cima destacada; nenhuma escolha acontece"
+          },
+          {
+            "ancora": "Mas por que o método manda olhar a pilha inteira a cada rodada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "O menor pode estar no fundo.",
+            "alvo": "figurinha-quinze",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: O menor pode estar no fundo. Só dá para escolher com segurança depois de comparar todas as que sobraram"
+          },
+          {
+            "ancora": "O menor pode estar no fundo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Com essa ideia, você vai",
+            "alvo": "bandeja-de-crachas",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a recepção da feira com uma bandeja de crachás virados para baixo"
+          },
+          {
+            "ancora": "Com essa ideia, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a pilha com 31 e 22 e a bandeja de crachás da feira, virados para baixo, ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[upbeat, encouraging voice] A Debinha pensou num número de 1 a 100 e desafiou o Dedé: ele chuta, e ela só responde maior ou menor. O Dedé começou no 1, depois 2, depois 3, e no chute 30 desistiu. [engaging, energetic, conversational voice] A Debinha mostrou outro jeito: chutar sempre o meio do que ainda pode ser. Primeiro chute: 50. Se a resposta for menor, todo o pedaço de 50 para cima sai de uma vez, e sobra de 1 a 49. Com os números em ordem, cada resposta descarta metade. Isso se chama busca binária. Quando o trecho tem dois meios, combine antes qual usar, e use sempre o mesmo. [playful] Menor que 50, e duvido que você acerte. [curious] Qual é o próximo chute? Diga em voz alta. [short pause] [pleased, lively voice] 25, o meio de 1 a 49. [thoughtful] Por que esse método não serve se os números estiverem fora de ordem? [short pause] [pleased, lively voice] Sem ordem, um código menor pode estar à direita. Descartar essa metade pode jogar a resposta fora.\n\n[engaging, energetic, conversational voice] Para verificar o pedido da feira, represento cada proposta por um número. A centena informa quantos dias são necessários e os dois últimos algarismos guardam o lucro em reais.\n\n[upbeat, encouraging voice] Agora é a sua vez: ordene os crachás por seleção e, depois, ache um código pela busca binária. Por fim, monte a regra no fluxograma e confira todas as entradas.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a02-p02",
+        "aula": 2,
+        "titulo": "Metade de cada vez",
+        "duracaoEstimadaS": 92,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "cenario": "patio-da-escola",
+        "objetos": [
+          "reta-de-1-a-100",
+          "chutes-do-dede",
+          "chute-cinquenta",
+          "metade-descartada",
+          "dois-meios",
+          "chute-vinte-e-cinco",
+          "numeros-embaralhados",
+          "bandeja-de-crachas",
+          "computador-aq-0-2-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha pensou num número de 1 a 100",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "O Dedé começou no 1, depois 2, depois 3,",
+            "plano": "detalhe",
+            "alvo": "chutes-do-dede"
+          },
+          {
+            "ancora": "Primeiro chute: 50.",
+            "plano": "detalhe",
+            "alvo": "chute-cinquenta"
+          },
+          {
+            "ancora": "todo o pedaço de 50 para cima sai de uma vez,",
+            "plano": "detalhe",
+            "alvo": "metade-descartada"
+          },
+          {
+            "ancora": "Isso se chama busca binária.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Quando o trecho tem dois meios,",
+            "plano": "detalhe",
+            "alvo": "dois-meios"
+          },
+          {
+            "ancora": "Menor que 50, e duvido que você acerte.",
+            "plano": "proximo",
+            "alvo": "debinha-arquiteto"
+          },
+          {
+            "ancora": "Qual é o próximo chute?",
+            "plano": "detalhe",
+            "alvo": "reta-de-1-a-100"
+          },
+          {
+            "ancora": "25, o meio de 1 a 49.",
+            "plano": "detalhe",
+            "alvo": "chute-vinte-e-cinco"
+          },
+          {
+            "ancora": "Por que esse método não serve se os números estiverem fora de ordem?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Sem ordem, um código menor pode estar à direita.",
+            "plano": "detalhe",
+            "alvo": "numeros-embaralhados"
+          },
+          {
+            "ancora": "Para verificar o pedido da feira, represento cada proposta por um número",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-2-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha pensou num número de 1 a 100",
+            "alvo": "reta-de-1-a-100",
+            "mecanismo": "aparecer",
+            "detalhe": "O mesmo pátio: a Debinha de braços cruzados com um sorriso de desafio, o Dedé à frente dela; acima, uma faixa numerada de 1 a 100"
+          },
+          {
+            "ancora": "A Debinha pensou num número de 1 a 100",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha pensou num número de 1 a 100",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha pensou num número de 1 a 100",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé começou no 1, depois 2, depois 3,",
+            "alvo": "chutes-do-dede",
+            "mecanismo": "contar",
+            "detalhe": "Na faixa, as casas 1, 2, 3 se apagam uma a uma, depois de forma acelerada até o 30; o Dedé desaba no banco"
+          },
+          {
+            "ancora": "O Dedé começou no 1, depois 2, depois 3,",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Primeiro chute: 50.",
+            "alvo": "chute-cinquenta",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Uma seta cai no 50, no meio da faixa"
+          },
+          {
+            "ancora": "Primeiro chute: 50.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "todo o pedaço de 50 para cima sai de uma vez,",
+            "alvo": "metade-descartada",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "A metade de 50 a 100 se desprende da faixa e fica esmaecida; sobra o trecho de 1 a 49 aceso"
+          },
+          {
+            "ancora": "todo o pedaço de 50 para cima sai de uma vez,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Isso se chama busca binária.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado da faixa, com a etiqueta \"busca binária\" sobre a seta"
+          },
+          {
+            "ancora": "Isso se chama busca binária.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quando o trecho tem dois meios,",
+            "alvo": "dois-meios",
+            "mecanismo": "aparecer",
+            "detalhe": "Um trecho pequeno de quatro casas mostra os dois do meio destacados; um cartão \"combinar antes\" aparece ao lado"
+          },
+          {
+            "ancora": "Quando o trecho tem dois meios,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Menor que 50, e duvido que você acerte.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Menor que 50, e duvido que você acerte.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Qual é o próximo chute?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Qual é o próximo chute?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "25, o meio de 1 a 49.",
+            "alvo": "chute-vinte-e-cinco",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A seta cai no 25, no meio do trecho aceso"
+          },
+          {
+            "ancora": "25, o meio de 1 a 49.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "25, o meio de 1 a 49.",
+            "alvo": "dede-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que esse método não serve se os números estiverem fora de ordem?",
+            "alvo": "numeros-embaralhados",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: a faixa em ordem e uma faixa com os mesmos números embaralhados, cada uma com uma seta no meio; nada é descartado"
+          },
+          {
+            "ancora": "Por que esse método não serve se os números estiverem fora de ordem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Sem ordem, um código menor pode estar à direita.",
+            "alvo": "numeros-embaralhados",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Sem ordem, um código menor pode estar à direita. Descartar essa metade pode jogar a resposta fora"
+          },
+          {
+            "ancora": "Sem ordem, um código menor pode estar à direita.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Para verificar o pedido da feira, represento cada proposta por um número",
+            "alvo": "computador-aq-0-2-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Arquiteto. Mostrar A encomenda da feira. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Prazo de até dois dias e lucro de pelo menos setenta e cinco reais. A entrada 180 significa um dia e oitenta reais. Devolva um para aceitar ou zero para recusar. Selecione cada entrada e use Rodar. Ao editar, repita os testes. Mostrar a entrada, seguir as setas com Um passo e manter a saída e o estado visíveis. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "bandeja-de-crachas",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a bandeja de crachás da recepção da feira e uma fila de vagas vazias"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

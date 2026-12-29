@@ -1,0 +1,222 @@
+{
+  "version": 5,
+  "courseSlug": "empreendedorismo-faisca",
+  "lessonSlug": "empreendedorismo-faisca-aula-5",
+  "title": "Quem se repete?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quem se repete?. Identificar a fruta repetida. Mostre o bloco Faça você. Pegue as duas iguais. Agora procure a que sobrou. Mostre uma escolha na Oficina de Ideias e como usar a resposta do teste para decidir o que mudar."
+    },
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Pegue as duas iguais. Agora procure a que sobrou."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Oficina de Ideias",
+        "instructions": "Entregue a cesta. Conclua a rodada e confira.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "rodada-1",
+              "title": "Para começar",
+              "rever": "Pegue as duas iguais. Agora procure a que sobrou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Pegue as duas iguais. Agora procure a que sobrou."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s5-1",
+                  "band": "faisca",
+                  "title": "Quem se repete?",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Pegue as duas iguais. Agora procure a que sobrou.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Quem se repete?",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Pegue as duas iguais. Agora procure a que sobrou.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 1,
+                    "scenario": 5
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s5-1",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,maçã,banana"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-2",
+              "title": "Outro pedido",
+              "rever": "Pegue as duas iguais. Agora procure a que sobrou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Pegue as duas iguais. Agora procure a que sobrou."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s5-2",
+                  "band": "faisca",
+                  "title": "Quem se repete?",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Pegue as duas iguais. Agora procure a que sobrou.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Quem se repete?",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Pegue as duas iguais. Agora procure a que sobrou.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 2,
+                    "scenario": 5
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s5-2",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "banana,banana,uva"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            },
+            {
+              "key": "rodada-3",
+              "title": "Última rodada",
+              "rever": "Pegue as duas iguais. Agora procure a que sobrou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue a cesta. Conclua a rodada e confira.",
+                "hints": ["Pegue as duas iguais. Agora procure a que sobrou."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "of-fa-s5-3",
+                  "band": "faisca",
+                  "title": "Quem se repete?",
+                  "goal": "Entregue a cesta. Conclua a rodada e confira.",
+                  "help": "Pegue as duas iguais. Agora procure a que sobrou.",
+                  "apps": ["Oficina de Ideias"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Quem se repete?",
+                      "app": "Oficina de Ideias",
+                      "say": "Entregue a cesta. Conclua a rodada e confira.",
+                      "tip": "Pegue as duas iguais. Agora procure a que sobrou.",
+                      "done": [
+                        {
+                          "key": "oficina"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": {
+                    "round": 3,
+                    "scenario": 5
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "of-fa-s5-3",
+                  "rules": [
+                    {
+                      "key": "oficina",
+                      "accept": ["sim"],
+                      "hint": "Alcance a meta da rodada e confira."
+                    }
+                  ],
+                  "example": [["oficina", "maçã,uva,uva"]],
+                  "explanation": "Você entregou a cesta certa!"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "faca-voce",
+      "title": "Oficina de Ideias",
+      "objective": "Identificar a fruta repetida.",
+      "intent": "application",
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

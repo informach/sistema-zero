@@ -1,0 +1,550 @@
+{
+  "aula": 17,
+  "titulo": "Pistas, certezas e contraexemplos",
+  "manifesto": "cursos/matematica-olimpica/17-logica.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na feira cultural, a turma da Debinha montou uma sala de fuga, e na parede tem uma placa: toda porta com cadeado vermelho abre com a chave dourada. [curious] A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza? [short pause] [confident, clear, unhurried voice] Vai. A placa fala de toda porta com cadeado vermelho, e essa é uma delas. Dá para escrever a regra com uma seta: cadeado vermelho, seta, chave dourada. A seta se lê assim: se o cadeado é vermelho, então a chave dourada abre. [curious] E as portas de cadeado azul? Então a chave dourada não abre nenhuma porta azul, né? Vamos conferir, Zappy: o que a regra diz delas? [short pause] [pleased, lively voice] Nada. A placa só fala das vermelhas, então a chave dourada pode abrir uma porta azul ou não, e só testando para saber. Uma regra com todo vale para cada um daquele tipo e não diz nada dos outros. [engaging, energetic, conversational voice] É como o aviso da piscina: todo mundo que entra na água usa touca. O aviso não diz nada de quem fica sentado na beira. [upbeat, encouraging voice] Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz. [short pause] Quem usa touca pode estar só na beira.",
+      "cena": {
+        "clipe": "video-17-ideia",
+        "aula": 17,
+        "titulo": "O que a placa garante",
+        "duracaoEstimadaS": 96,
+        "elenco": [
+          "helena",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "escape-room-da-feira",
+        "objetos": [
+          "porta-de-papelao",
+          "cadeado-vermelho",
+          "cadeado-azul",
+          "chave-dourada",
+          "placa-da-regra",
+          "seta-da-regra",
+          "quadro-de-investigacao",
+          "analogia-aviso-da-piscina"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira cultural, a turma da Debinha montou uma sala de fuga, e na parede tem uma placa: toda porta com cadeado vermelho abre com a chave dourada.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza?",
+            "plano": "detalhe",
+            "alvo": "problema"
+          },
+          {
+            "ancora": "E as portas de cadeado azul?",
+            "plano": "conjunto",
+            "alvo": "portas-azuis"
+          },
+          {
+            "ancora": "Então a chave dourada não abre nenhuma porta azul, né?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Vamos conferir, Zappy: o que a regra diz delas?",
+            "plano": "conjunto",
+            "alvo": "portas-azuis"
+          },
+          {
+            "ancora": "Nada.",
+            "plano": "detalhe",
+            "alvo": "portas-azuis"
+          },
+          {
+            "ancora": "É como o aviso da piscina: todo mundo que entra na água usa touca.",
+            "plano": "proximo",
+            "alvo": "quadro-analogia",
+            "transicao": "corte"
+          },
+          {
+            "ancora": "Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz.",
+            "plano": "conjunto",
+            "alvo": "placa",
+            "transicao": "corte"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira cultural, a turma da Debinha montou uma sala de fuga, e na parede tem uma placa: toda porta com cadeado vermelho abre com a chave dourada.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de fuga da feira; Debinha de uniforme diante de três portas de papelão, uma com cadeado vermelho e duas com cadeado azul; na parede, a placa da regra. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira cultural, a turma da Debinha montou uma sala de fuga, e na parede tem uma placa: toda porta com cadeado vermelho abre com a chave dourada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira cultural, a turma da Debinha montou uma sala de fuga, e na parede tem uma placa: toda porta com cadeado vermelho abre com a chave dourada.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza?",
+            "alvo": "problema",
+            "mecanismo": "aparecer",
+            "detalhe": "A porta do cadeado vermelho de perto e a chave dourada na mão da Debinha; na área Problema do quadro de investigação, o cadeado vermelho com um ponto de interrogação."
+          },
+          {
+            "ancora": "A Debinha está diante da porta de cadeado vermelho, com a chave dourada na mão. Essa chave vai abrir a porta, com certeza?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Vai.",
+            "alvo": "teste",
+            "mecanismo": "troca-estado",
+            "detalhe": "A chave gira e o cadeado vermelho se abre; na área Teste, um sinal de certo."
+          },
+          {
+            "ancora": "Dá para escrever a regra com uma seta: cadeado vermelho, seta, chave dourada.",
+            "alvo": "seta",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da placa aparece o cadeado vermelho → a chave dourada; a seta pisca uma vez, da esquerda para a direita."
+          },
+          {
+            "ancora": "E as portas de cadeado azul?",
+            "alvo": "portas-azuis",
+            "mecanismo": "contorno",
+            "detalhe": "As duas portas de cadeado azul ganham contorno."
+          },
+          {
+            "ancora": "E as portas de cadeado azul?",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E as portas de cadeado azul?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então a chave dourada não abre nenhuma porta azul, né?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Então a chave dourada não abre nenhuma porta azul, né?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Então a chave dourada não abre nenhuma porta azul, né?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Vamos conferir, Zappy: o que a regra diz delas?",
+            "alvo": "portas-azuis",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As portas azuis com contorno; a área Hipótese pulsa."
+          },
+          {
+            "ancora": "Vamos conferir, Zappy: o que a regra diz delas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Vamos conferir, Zappy: o que a regra diz delas?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Nada.",
+            "alvo": "portas-azuis",
+            "mecanismo": "aparecer",
+            "detalhe": "Sobre as portas azuis aparecem pontos de interrogação; a seta continua apontando só do cadeado vermelho para a chave."
+          },
+          {
+            "ancora": "É como o aviso da piscina: todo mundo que entra na água usa touca.",
+            "alvo": "quadro-analogia",
+            "mecanismo": "analogia",
+            "detalhe": "Desenho de 2 a 3 s no mesmo traço: uma piscina com o aviso da touca; quem está na água usa touca, e quem está sentado na beira aparece com e sem touca."
+          },
+          {
+            "ancora": "É como o aviso da piscina: todo mundo que entra na água usa touca.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz.",
+            "alvo": "placa",
+            "mecanismo": "contorno",
+            "detalhe": "Volta à sala de fuga: a placa, a seta e as três portas, paradas."
+          },
+          {
+            "ancora": "Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Invente uma regra com todo e pense uma coisa que ela garante e uma que ela não diz.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a placa da regra, a seta e as três portas, paradas, enquanto quem assiste inventa uma regra com todo"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na sala seguinte, outra placa: todo baú com fita verde tem uma pista dentro. O Dedé achou uma pista e quis saber se ela só podia ter saído de um baú de fita verde. [engaging, energetic, conversational voice] Ele abriu três baús que tinham pista, e os três tinham fita verde. Então concluiu: quem tem pista tem fita verde. A Debinha procurou outro caso: um baú sem fita, com uma pista dentro. [curious] A placa proíbe esse baú? [short pause] [confident, clear, unhurried voice] Não proíbe, porque a placa só fala dos baús de fita verde. Esse baú respeita a regra e derruba a conclusão do Dedé. Um caso assim se chama contraexemplo. [curious] Os três testes do Dedé deram certo. Por que eles não bastaram? [short pause] [pleased, lively voice] Porque testes que dão certo só falam daqueles casos. Para derrubar uma conclusão, basta um contraexemplo: um caso que respeita a regra e quebra a conclusão.\n\n[engaging, energetic, conversational voice] Em uma lista de ordens possíveis, retiro primeiro as que contradizem uma pista. Depois verifico se cada sobrevivente respeita também a outra.\n\n[upbeat, encouraging voice] Agora é a sua vez, com cartões. O plano tem três passos: ler a regra, olhar o cartão e concluir. [engaging, energetic, conversational voice] A placa diz: todo quadrado é liso. E o cartão que chega é um quadrado. [curious] O que essa regra garante sobre esse cartão? [short pause] [upbeat, encouraging voice] Teste sua regra com os cartões.",
+      "cena": {
+        "clipe": "video-17-ideia-1",
+        "aula": 17,
+        "titulo": "Três testes ou um contraexemplo",
+        "duracaoEstimadaS": 98,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "escape-room-da-feira",
+        "objetos": [
+          "bau",
+          "fita-verde",
+          "pista-de-papel",
+          "placa-da-regra",
+          "tabela-de-testes",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-iv-2-17-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na sala seguinte, outra placa: todo baú com fita verde tem uma pista dentro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele abriu três baús que tinham pista, e os três tinham fita verde.",
+            "plano": "comparacao",
+            "alvo": "tabela-do-dede"
+          },
+          {
+            "ancora": "Em uma lista de ordens possíveis, retiro primeiro as que contradizem uma pista",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-17-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A placa diz: todo quadrado é liso.",
+            "plano": "conjunto",
+            "alvo": "placa-e-cartao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na sala seguinte, outra placa: todo baú com fita verde tem uma pista dentro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Segunda sala da sala de fuga; Dedé e Debinha de uniforme entre cinco baús, alguns com fita verde; a placa na parede; Dedé segura um papel de pista. Helena à esquerda."
+          },
+          {
+            "ancora": "Na sala seguinte, outra placa: todo baú com fita verde tem uma pista dentro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na sala seguinte, outra placa: todo baú com fita verde tem uma pista dentro.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na sala seguinte, outra placa: todo baú com fita verde tem uma pista dentro.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele abriu três baús que tinham pista, e os três tinham fita verde.",
+            "alvo": "tabela-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela de testes do Dedé com três linhas, cada uma com um baú, uma pista e a fita verde marcada."
+          },
+          {
+            "ancora": "A Debinha procurou outro caso: um baú sem fita, com uma pista dentro.",
+            "alvo": "bau-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a Debinha segura um baú sem fita, aberto, com uma pista dentro; a placa ao lado."
+          },
+          {
+            "ancora": "A placa proíbe esse baú?",
+            "alvo": "bau-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "Nada se mexe; o baú da Debinha pulsa."
+          },
+          {
+            "ancora": "A placa proíbe esse baú?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Não proíbe, porque a placa só fala dos baús de fita verde.",
+            "alvo": "bau-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "O baú da Debinha ganha contorno verde e o rótulo “Contraexemplo”; a conclusão do Dedé, na tabela, fica riscada."
+          },
+          {
+            "ancora": "Os três testes do Dedé deram certo. Por que eles não bastaram?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Porque testes que dão certo só falam daqueles casos.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da tabela, o rótulo “Só esses casos”; embaixo do baú, “Derruba a conclusão”."
+          },
+          {
+            "ancora": "Em uma lista de ordens possíveis, retiro primeiro as que contradizem uma pista",
+            "alvo": "computador-iv-2-17-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar A tabela de suspeitos. Demonstrar com outros dados. Em uma lista de ordens possíveis, retiro primeiro as que contradizem uma pista. Depois verifico se cada sobrevivente respeita também a outra. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 17; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ler a regra”, “Olhar o cartão”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com cartões.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A placa diz: todo quadrado é liso.",
+            "alvo": "placa-e-cartao",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a placa “todo quadrado é liso” e o cartão quadrado, sem nada desenhado por dentro."
+          },
+          {
+            "ancora": "A placa diz: todo quadrado é liso.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O que essa regra garante sobre esse cartão?",
+            "alvo": "cartao-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O cartão continua sem nada por dentro."
+          },
+          {
+            "ancora": "O que essa regra garante sobre esse cartão?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a placa “todo quadrado é liso” e o cartão quadrado do jogo, sem nada desenhado por dentro, com o cartão do plano ao lado: a pergunta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete. [thoughtful] Aí o Dedé apareceu de capacete. [interested, animated voice] Olha o Dedé de capacete: então ele vai no passeio de domingo! [curious] Onde está a falha nessa conclusão? [short pause] [reassuring, encouraging voice] A regra vai num sentido só: de quem vai ao passeio para o capacete. A Debinha usou a seta ao contrário, do capacete para o passeio, e a regra não garante isso. [confident, clear, unhurried voice] E o próprio Dedé é o contraexemplo: ele usa capacete porque anda de skate, e nem tem bicicleta. [engaging, energetic, conversational voice] Uma regra com todo funciona no sentido da seta. Ao contrário, ela não garante nada. [upbeat, encouraging voice] Como você explicaria à Debinha por que o capacete do Dedé não prova que ele vai ao passeio? [short pause] Um contraexemplo já derruba a volta da regra.",
+      "cena": {
+        "clipe": "video-17-conferir",
+        "aula": 17,
+        "titulo": "Olho no raciocínio: a seta ao contrário",
+        "duracaoEstimadaS": 62,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-skate",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "praca-com-pista-de-skate",
+        "objetos": [
+          "cartaz-do-passeio",
+          "capacete",
+          "skate",
+          "seta-da-regra",
+          "balao-de-pensamento"
+        ],
+        "planos": [
+          {
+            "ancora": "O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A regra vai num sentido só: de quem vai ao passeio para o capacete.",
+            "plano": "detalhe",
+            "alvo": "setas"
+          },
+          {
+            "ancora": "E o próprio Dedé é o contraexemplo: ele usa capacete porque anda de skate, e nem tem bicicleta.",
+            "plano": "conjunto",
+            "alvo": "balao"
+          },
+          {
+            "ancora": "Uma regra com todo funciona no sentido da seta.",
+            "plano": "medio",
+            "alvo": "cena"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Praça com a pista de skate; Debinha sentada num banco perto do cartaz do passeio de bicicleta, com a regra do capacete. Helena à esquerda."
+          },
+          {
+            "ancora": "O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O clube de ciclismo do bairro tem uma regra: todo mundo que vai ao passeio de domingo usa capacete.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Aí o Dedé apareceu de capacete.",
+            "alvo": "cena",
+            "mecanismo": "mover",
+            "detalhe": "Dedé chega de capacete, com o skate debaixo do braço."
+          },
+          {
+            "ancora": "Aí o Dedé apareceu de capacete.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Aí o Dedé apareceu de capacete.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Olha o Dedé de capacete: então ele vai no passeio de domingo!",
+            "alvo": "debinha-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, apontando o capacete do Dedé; um balão de pensamento sobre ela: capacete → passeio; nada mais se mexe."
+          },
+          {
+            "ancora": "Olha o Dedé de capacete: então ele vai no passeio de domingo!",
+            "alvo": "debinha-inventor",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Olha o Dedé de capacete: então ele vai no passeio de domingo!",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde está a falha nessa conclusão?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Onde está a falha nessa conclusão?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde está a falha nessa conclusão?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A regra vai num sentido só: de quem vai ao passeio para o capacete.",
+            "alvo": "setas",
+            "mecanismo": "contorno",
+            "detalhe": "No cartaz, a seta passeio → capacete; ao lado, a seta do balão, capacete → passeio, fica riscada."
+          },
+          {
+            "ancora": "E o próprio Dedé é o contraexemplo: ele usa capacete porque anda de skate, e nem tem bicicleta.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "Dedé mostra o skate e dá de ombros, sorrindo; a Debinha ri."
+          },
+          {
+            "ancora": "E o próprio Dedé é o contraexemplo: ele usa capacete porque anda de skate, e nem tem bicicleta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E o próprio Dedé é o contraexemplo: ele usa capacete porque anda de skate, e nem tem bicicleta.",
+            "alvo": "dede-inventor",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "E o próprio Dedé é o contraexemplo: ele usa capacete porque anda de skate, e nem tem bicicleta.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Uma regra com todo funciona no sentido da seta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o capacete do Dedé não prova que ele vai ao passeio?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o capacete do Dedé não prova que ele vai ao passeio?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o capacete do Dedé não prova que ele vai ao passeio?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o cartaz com a seta passeio → capacete e a seta do balão riscada, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

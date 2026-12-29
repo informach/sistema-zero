@@ -1,0 +1,408 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-37-multiplicar-decompor",
+  "title": "Multiplicação pela decomposição dos fatores",
+  "blocks": [
+    {
+      "key": "video-37-ideia",
+      "plannedVideo": "Título: Os dois pedaços que sumiram\n\nFala integral e direção visual no roteiro 37-multiplicar-decompor.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-37-aplicar",
+      "plannedVideo": "Título: A conta armada e as quatro áreas\n\nFala integral e direção visual no roteiro 37-multiplicar-decompor.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUm retângulo perde uma faixa em cada direção. A área que sobra é o produto dos comprimentos restantes. Vou expandir e fatorar para conferir as duas formas."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cada parte de um lado multiplica cada parte do outro lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O retângulo mede 32 por 14. Corte cada lado em dezenas e unidades.",
+                "hints": [
+                  "Corte cada lado em dezenas e unidades. Depois faça a área de cada parte."
+                ],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 1,
+                  "largura": 32,
+                  "altura": 14,
+                  "cortesLargura": [[16, 16], [30, 2], [31, 1]],
+                  "cortesAltura": [[7, 7], [13, 1], [10, 4]],
+                  "prontas": [0, 3],
+                  "malha": true,
+                  "ordem": [0, 2, 1, 3],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#b3261e",
+                  "previsao": {
+                    "pergunta": "32 × 14 passa de 450?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 32 × 14",
+                    "linhas": [
+                      "Corto 32 em 30 + 2 e 14 em 10 + 4.",
+                      "Multiplico dezena com dezena e unidade com unidade: 30 × 10 = 300 e 2 × 4 = 8.",
+                      "Somo as partes: 300 + 8 = 308.",
+                      "Resposta: 32 × 14 = 308."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Faço 32 + 14 = 46 e ponho um 0: 460.",
+                      "Faço também 30 × 4, mas o 2 × 10 não precisa.",
+                      "Faço as 4 partes: 30 × 10, 30 × 4, 2 × 10 e 2 × 4."
+                    ]
+                  },
+                  "semAntecipar": true,
+                  "apoio": {
+                    "estrategias": [
+                      "Corte um quadrado de lado a + b nas duas direções. Aparecem dois quadrados e dois retângulos de área ab. Junte para obter a² + 2ab + b²."
+                    ],
+                    "sondagem": [
+                      "Uma placa de 23 por 12 perde um retângulo de 3 por 4. Qual é a área restante?",
+                      "Decomponha 23 em 20 e 3. Some os dois produtos por 12 e subtraia a área removida."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 300
+                    },
+                    {
+                      "certo": 20
+                    },
+                    {
+                      "certo": 120
+                    },
+                    {
+                      "certo": 8
+                    },
+                    {
+                      "certo": 448,
+                      "erros": [
+                        {
+                          "valor": 308,
+                          "fala": "Faltaram dois retângulos."
+                        },
+                        {
+                          "valor": 148,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 428,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 328,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 440,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 300 + 20 + 120 + 8 = 448. Então 32 × 14 = (30 + 2)(10 + 4) = 448.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são as dezenas e as unidades de cada lado.",
+                      "",
+                      "A soma está certa, mas faltam partes desde a linha de antes.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Somar os lados não dá a área. A área junta as partes do retângulo.",
+                      "O corte faz 4 partes. O 2 × 10 também é um pedaço do retângulo.",
+                      "Isso! 300 + 20 + 120 + 8 = 448. Então 32 × 14 = (30 + 2)(10 + 4) = 448."
+                    ]
+                  },
+                  "direta": 264
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a dezena do segundo fator vale dez vezes o algarismo e multiplica o primeiro fator inteiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 37 por 22, sem nenhuma área pronta. Corte os lados.",
+                "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 2,
+                  "largura": 37,
+                  "altura": 22,
+                  "cortesLargura": [[18, 19], [30, 7], [27, 10]],
+                  "cortesAltura": [[20, 2], [11, 11], [21, 1]],
+                  "prontas": [],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#b3261e",
+                  "previsao": {
+                    "pergunta": "37 × 22 passa de 800?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 37 × 22",
+                    "linhas": [
+                      "37 × 22: o 22 é 2 dezenas e 2 unidades.",
+                      "Pelas unidades: 37 × 2 = 74.",
+                      "Pelas dezenas do 22, que valem 2: 37 × 2 = 74.",
+                      "Resposta: 74 + 74 = 148."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "As dezenas do 22 valem 20: 37 × 20 = 740. Então 740 + 74 = 814.",
+                      "As dezenas valem 20, então 37 + 20 = 57.",
+                      "As dezenas do 22 valem 2 × 2 = 4: 37 × 4 = 148."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 600
+                    },
+                    {
+                      "certo": 140
+                    },
+                    {
+                      "certo": 60
+                    },
+                    {
+                      "certo": 14
+                    },
+                    {
+                      "certo": 814,
+                      "erros": [
+                        {
+                          "valor": 614,
+                          "fala": "Faltaram dois retângulos."
+                        },
+                        {
+                          "valor": 214,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 674,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 754,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 800,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 600 + 140 + 60 + 14 = 814. Então 37 × 22 = 814.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: 22 = 20 + 2.",
+                      "Esta está certa: 37 × 2 = 74.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 600 + 140 + 60 + 14 = 814. Então 37 × 22 = 814.",
+                      "Vale 20 vezes o 37, não 20 a mais: é uma multiplicação.",
+                      "O 2 da dezena vale 20, não 4. Confira: 37 × 22 é bem mais que 37 × 4."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "As medidas possíveis do terreno",
+              "rever": "Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha duas raízes diferentes. Registre um x que zera a expressão e depois o outro, mantendo as mesmas raízes.",
+                "hints": [
+                  "Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-37-3",
+                  "band": "arquiteto",
+                  "title": "As medidas possíveis do terreno",
+                  "goal": "Escolha duas raízes diferentes. Registre um x que zera a expressão e depois o outro, mantendo as mesmas raízes.",
+                  "help": "Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual é a restrição para dois comprimentos positivos?",
+                      "choices": [
+                        "Qualquer raiz serve como comprimento",
+                        "x precisa superar as duas raízes"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Escolha duas raízes diferentes. Registre um x que zera a expressão e depois o outro, mantendo as mesmas raízes.",
+                      "tip": "Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Escolha duas raízes diferentes. Registre um x que zera a expressão e depois o outro, mantendo as mesmas raízes.",
+                      "tip": "Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "fatores"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-37-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["x precisa superar as duas raízes"],
+                      "hint": "Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[2,2,5]"],
+                    ["investigar", "[5,2,5]"],
+                    ["revisarLab", "V1 → V2 · x precisa superar as duas raízes"],
+                    ["campo:fim", "x precisa superar as duas raízes"]
+                  ],
+                  "explanation": "x precisa superar as duas raízes. Quando um fator zera, o produto zera. Um terreno com lado zero não tem área positiva."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Os dois pedaços que sumiram",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, achar as quatro áreas de (a + b)(c + d) e somá-las, e explicar por que a dezena do segundo fator multiplica o primeiro fator inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "A conta armada e as quatro áreas",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, achar as quatro áreas de (a + b)(c + d) e somá-las, e explicar por que a dezena do segundo fator multiplica o primeiro fator inteiro.",
+      "intent": "explanation",
+      "blockKeys": ["video-37-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-37-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Multiplicar dois números de dois algarismos cortando cada fator em dezenas e unidades, achar as quatro áreas de (a + b)(c + d) e somá-las, e explicar por que a dezena do segundo fator multiplica o primeiro fator inteiro.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

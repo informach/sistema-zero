@@ -1,0 +1,396 @@
+{
+  "aula": 25,
+  "titulo": "Dividir em etapas e interpretar o resto",
+  "manifesto": "cursos/matematica-olimpica/25-divisao-euclidiana.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O clube de robótica do Dedé e da Debinha recebeu seiscentos e oitenta e três parafusos, e cada kit de montagem leva quatro. [curious] Quantos kits completos dá para montar, e sobra algum parafuso? [short pause] [interested, animated voice] Eu separo de quatro em quatro; só vai levar a tarde inteira! [engaging, energetic, conversational voice] Tem jeito mais rápido, Zappy: tire primeiro os grupos grandes e depois os menores. [confident, clear, unhurried voice] Cem kits usam quatrocentos parafusos, e sobram duzentos e oitenta e três. Mais cem kits já não cabem, mas setenta cabem: usam duzentos e oitenta, e sobram três. [curious] Dá para montar mais um kit com esses três parafusos? [short pause] [pleased, lively voice] Não dá, porque um kit precisa de quatro. São cento e setenta kits, e o resto é três. [confident, clear, unhurried voice] Dá para escrever tudo numa linha só: seiscentos e oitenta e três é igual a quatro vezes cento e setenta, mais três. Cada número conta uma coisa: o total, o tamanho do kit, quantos kits e o que sobrou. [engaging, energetic, conversational voice] É como pagar uma compra com as notas maiores primeiro: só no fim entram as moedas. [upbeat, encouraging voice] Aponte cada número da conta e pense o que ele conta: o total, o kit, os kits ou a sobra. [short pause] O resto conta as peças que não completam outro kit.",
+      "cena": {
+        "clipe": "video-25-ideia",
+        "aula": 25,
+        "titulo": "Grupos grandes primeiro",
+        "duracaoEstimadaS": 92,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-oficina",
+          "debinha-inventor": "debinha-inventor-oficina"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "parafuso",
+          "kit-de-robotica",
+          "pote-de-parafusos",
+          "quadro-de-investigacao",
+          "quadro-de-registro",
+          "numeral-grande",
+          "analogia-pagar-com-notas"
+        ],
+        "planos": [
+          {
+            "ancora": "O clube de robótica do Dedé e da Debinha recebeu seiscentos e oitenta e três parafusos, e cada kit de montagem leva quatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Tem jeito mais rápido, Zappy: tire primeiro os grupos grandes e depois os menores.",
+            "plano": "detalhe",
+            "alvo": "registro"
+          },
+          {
+            "ancora": "É como pagar uma compra com as notas maiores primeiro: só no fim entram as moedas.",
+            "plano": "proximo",
+            "alvo": "quadro-analogia",
+            "transicao": "corte"
+          },
+          {
+            "ancora": "Aponte cada número da conta e pense o que ele conta: o total, o kit, os kits ou a sobra.",
+            "plano": "detalhe",
+            "alvo": "notacao",
+            "transicao": "corte"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O clube de robótica do Dedé e da Debinha recebeu seiscentos e oitenta e três parafusos, e cada kit de montagem leva quatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; Dedé e Debinha de avental diante de um pote enorme de parafusos e de uma fila de kits vazios. Helena à esquerda."
+          },
+          {
+            "ancora": "O clube de robótica do Dedé e da Debinha recebeu seiscentos e oitenta e três parafusos, e cada kit de montagem leva quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O clube de robótica do Dedé e da Debinha recebeu seiscentos e oitenta e três parafusos, e cada kit de montagem leva quatro.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O clube de robótica do Dedé e da Debinha recebeu seiscentos e oitenta e três parafusos, e cada kit de montagem leva quatro.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quantos kits completos dá para montar, e sobra algum parafuso?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Na área Problema do quadro de investigação: 683 parafusos, kits de 4; a área Hipótese pulsa."
+          },
+          {
+            "ancora": "Quantos kits completos dá para montar, e sobra algum parafuso?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos kits completos dá para montar, e sobra algum parafuso?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantos kits completos dá para montar, e sobra algum parafuso?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Eu separo de quatro em quatro; só vai levar a tarde inteira!",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Tem jeito mais rápido, Zappy: tire primeiro os grupos grandes e depois os menores.",
+            "alvo": "registro",
+            "mecanismo": "aparecer",
+            "detalhe": "Um quadro de registro aparece embaixo do pote, com três linhas vazias."
+          },
+          {
+            "ancora": "Tem jeito mais rápido, Zappy: tire primeiro os grupos grandes e depois os menores.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Cem kits usam quatrocentos parafusos, e sobram duzentos e oitenta e três.",
+            "alvo": "registro",
+            "mecanismo": "separar-juntar",
+            "detalhe": "No registro, a linha 100 kits → 400 acende e o pote baixa; depois a linha 70 kits → 280, e o pote fica só com 3 parafusos."
+          },
+          {
+            "ancora": "Dá para montar mais um kit com esses três parafusos?",
+            "alvo": "sobra",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Os três parafusos parados no fundo do pote."
+          },
+          {
+            "ancora": "Dá para montar mais um kit com esses três parafusos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Não dá, porque um kit precisa de quatro.",
+            "alvo": "registro",
+            "mecanismo": "contar",
+            "detalhe": "O 170 aparece somando as duas linhas do registro; o 3 ganha contorno com o rótulo “resto”."
+          },
+          {
+            "ancora": "Dá para escrever tudo numa linha só: seiscentos e oitenta e três é igual a quatro vezes cento e setenta, mais três.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do registro aparece 683 = 4 × 170 + 3, e cada número ganha um rótulo curto: total, por kit, kits, resto."
+          },
+          {
+            "ancora": "É como pagar uma compra com as notas maiores primeiro: só no fim entram as moedas.",
+            "alvo": "quadro-analogia",
+            "mecanismo": "analogia",
+            "detalhe": "Desenho de 2 a 3 s no mesmo traço: uma mão separa duas notas grandes, depois uma nota pequena e, por último, algumas moedas sobre o balcão."
+          },
+          {
+            "ancora": "É como pagar uma compra com as notas maiores primeiro: só no fim entram as moedas.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Aponte cada número da conta e pense o que ele conta: o total, o kit, os kits ou a sobra.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao registro com a conta 683 = 4 × 170 + 3, parada."
+          },
+          {
+            "ancora": "Aponte cada número da conta e pense o que ele conta: o total, o kit, os kits ou a sobra.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o quadro de registro com cem kits, setenta kits e a sobra de três, e a conta escrita embaixo, parados, enquanto quem assiste explica o que cada número da conta quer dizer"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No dia da corrida da escola, o Dedé e a Debinha precisavam guardar quinhentas e trinta garrafinhas de água em caixas de nove. [engaging, energetic, conversational voice] O Dedé foi de dez em dez caixas: cinquenta caixas usaram quatrocentas e cinquenta garrafinhas, e sobraram oitenta. Depois, mais sete caixas usaram sessenta e três, e sobraram dezessete. [confident, clear, unhurried voice] Sobraram dezessete, então anoto aqui: resto dezessete. [engaging, energetic, conversational voice] A Debinha também começou com cinquenta caixas e as oitenta que sobraram. Depois, oito caixas usaram setenta e duas, e sobraram oito. [curious] Os dois partiram do mesmo começo e chegaram a sobras diferentes. Qual sobra pode ser o resto, e como dá para saber sem refazer a conta? [short pause] [reassuring, encouraging voice] Dezessete garrafinhas ainda enchem mais uma caixa de nove. Por isso, o resto é sempre menor que o tamanho do grupo: se sobrar nove ou mais, ainda cabe mais um grupo. [pleased, lively voice] O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa.\n\n[engaging, energetic, conversational voice] A operação Resto por devolve o que ficou fora dos grupos. Testo uma divisão exata e outra em que sobrou uma peça.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: grupos grandes, grupos menores e o que sobra. [engaging, energetic, conversational voice] O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito. [curious] Antes de tirar, aposte: cabem mais ou menos que duzentos grupos? [short pause] [upbeat, encouraging voice] Forme os grupos e confira o resto.",
+      "cena": {
+        "clipe": "video-25-aplicar",
+        "aula": 25,
+        "titulo": "Um resto grande demais",
+        "duracaoEstimadaS": 102,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "deposito-da-escola",
+        "objetos": [
+          "garrafinha-de-agua",
+          "caixa-de-papelao",
+          "prancheta",
+          "folha-de-contas",
+          "cartao-do-plano",
+          "estoque-do-jogo",
+          "computador-iv-2-25-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No dia da corrida da escola, o Dedé e a Debinha precisavam guardar quinhentas e trinta garrafinhas de água em caixas de nove.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé foi de dez em dez caixas: cinquenta caixas usaram quatrocentas e cinquenta garrafinhas, e sobraram oitenta.",
+            "plano": "comparacao",
+            "alvo": "prancheta-do-dede"
+          },
+          {
+            "ancora": "O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A operação Resto por devolve o que ficou fora dos grupos",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-25-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito.",
+            "plano": "conjunto",
+            "alvo": "estoque-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No dia da corrida da escola, o Dedé e a Debinha precisavam guardar quinhentas e trinta garrafinhas de água em caixas de nove.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Depósito da escola; Dedé e Debinha de uniforme, cada um com uma prancheta, diante de uma montanha de garrafinhas e de caixas de papelão vazias. Helena à esquerda."
+          },
+          {
+            "ancora": "No dia da corrida da escola, o Dedé e a Debinha precisavam guardar quinhentas e trinta garrafinhas de água em caixas de nove.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No dia da corrida da escola, o Dedé e a Debinha precisavam guardar quinhentas e trinta garrafinhas de água em caixas de nove.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No dia da corrida da escola, o Dedé e a Debinha precisavam guardar quinhentas e trinta garrafinhas de água em caixas de nove.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé foi de dez em dez caixas: cinquenta caixas usaram quatrocentas e cinquenta garrafinhas, e sobraram oitenta.",
+            "alvo": "prancheta-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a prancheta do Dedé, uma linha de cada vez: 50 caixas → 450, sobram 80; 7 caixas → 63, sobram 17."
+          },
+          {
+            "ancora": "Sobraram dezessete, então anoto aqui: resto dezessete.",
+            "alvo": "dede-inventor",
+            "mecanismo": "contorno",
+            "detalhe": "Dedé fala e circula o 17 na prancheta; nada mais se mexe."
+          },
+          {
+            "ancora": "Sobraram dezessete, então anoto aqui: resto dezessete.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Sobraram dezessete, então anoto aqui: resto dezessete.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha também começou com cinquenta caixas e as oitenta que sobraram.",
+            "alvo": "prancheta-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a prancheta da Debinha: 50 caixas → 450, sobram 80; 8 caixas → 72, sobram 8."
+          },
+          {
+            "ancora": "Os dois partiram do mesmo começo e chegaram a sobras diferentes. Qual sobra pode ser o resto, e como dá para saber sem refazer a conta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Dezessete garrafinhas ainda enchem mais uma caixa de nove.",
+            "alvo": "prancheta-do-dede",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Nove das 17 garrafinhas do Dedé pulam para uma caixa nova; sobram 8, igual à prancheta da Debinha."
+          },
+          {
+            "ancora": "O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa.",
+            "alvo": "cena",
+            "mecanismo": "troca-estado",
+            "detalhe": "Volta ao depósito: Dedé corrige a prancheta e mostra para a Debinha, que confere; os dois sorriem."
+          },
+          {
+            "ancora": "O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa.",
+            "alvo": "dede-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "O Dedé acrescentou a caixa que faltava, e as duas pranchetas passaram a dizer a mesma coisa.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A operação Resto por devolve o que ficou fora dos grupos",
+            "alvo": "computador-iv-2-25-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Inventor. Mostrar A caixa e o resto. Demonstrar com outros dados. A operação Resto por devolve o que ficou fora dos grupos. Testo uma divisão exata e outra em que sobrou uma peça. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 25; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Grupos grandes”, “Grupos menores”, “O que sobra”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito.",
+            "alvo": "estoque-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o estoque com 1647 peças e o grupo de 8, sem nenhum grupo tirado."
+          },
+          {
+            "ancora": "O estoque tem mil seiscentos e quarenta e sete peças, e cada grupo leva oito.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar, aposte: cabem mais ou menos que duzentos grupos?",
+            "alvo": "estoque-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum grupo sai do estoque."
+          },
+          {
+            "ancora": "Antes de tirar, aposte: cabem mais ou menos que duzentos grupos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o estoque do jogo com mil seiscentos e quarenta e sete peças e o grupo de oito, sem nenhum grupo tirado, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

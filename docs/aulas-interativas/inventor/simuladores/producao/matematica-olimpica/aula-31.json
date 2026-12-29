@@ -1,0 +1,347 @@
+{
+  "aula": 31,
+  "titulo": "Quanto tempo passa da hora marcada?",
+  "manifesto": "cursos/matematica-olimpica/31-calendario.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé vai fazer uma live do jogo dele: começa às sete e quarenta da noite e dura setenta minutos. Só que, às oito em ponto, a família senta para jantar. [curious] A live passa das oito por mais ou menos de meia hora? [short pause] [confident, clear, unhurried voice] Desenhe a live como uma linha do tempo, das sete e quarenta até o fim, e finque uma bandeirinha nas oito horas. [curious] Para que a bandeirinha, se a live nem para às oito? [confident, clear, unhurried voice] Boa pergunta, Zappy! O marco corta o intervalo em dois pedaços, o de antes e o de depois. Antes das oito, a live tem vinte minutos, de sete e quarenta até a hora cheia. Os dois pedaços juntos dão a live inteira: setenta é igual a vinte mais o pedaço de depois. Então, depois das oito, sobram cinquenta minutos. [pleased, lively voice] Cinquenta minutos é bem mais que meia hora: o jantar vai esperar, ou a live vai ter de mudar de horário. [upbeat, encouraging voice] Com as mãos, mostre onde fica o marco na linha e qual pedaço passa das oito. [short pause] Do marco até o fim, são cinquenta minutos.",
+      "cena": {
+        "clipe": "video-31-ideia",
+        "aula": 31,
+        "titulo": "O marco corta o intervalo",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "notebook",
+          "relogio-digital",
+          "linha-do-tempo",
+          "bandeirinha-do-marco",
+          "numeral-grande",
+          "quadro-de-investigacao"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé vai fazer uma live do jogo dele: começa às sete e quarenta da noite e dura setenta minutos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Desenhe a live como uma linha do tempo, das sete e quarenta até o fim, e finque uma bandeirinha nas oito horas.",
+            "plano": "detalhe",
+            "alvo": "linha-do-tempo"
+          },
+          {
+            "ancora": "Para que a bandeirinha, se a live nem para às oito?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "detalhe",
+            "alvo": "pedaco-antes"
+          },
+          {
+            "ancora": "Cinquenta minutos é bem mais que meia hora: o jantar vai esperar, ou a live vai ter de mudar de horário.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Com as mãos, mostre onde fica o marco na linha e qual pedaço passa das oito.",
+            "plano": "detalhe",
+            "alvo": "linha-do-tempo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé vai fazer uma live do jogo dele: começa às sete e quarenta da noite e dura setenta minutos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele ajeita o headset diante do notebook, com o botão “Ao vivo” na tela; no relógio digital da parede, 19:40. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé vai fazer uma live do jogo dele: começa às sete e quarenta da noite e dura setenta minutos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé vai fazer uma live do jogo dele: começa às sete e quarenta da noite e dura setenta minutos.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A live passa das oito por mais ou menos de meia hora?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação pulsa."
+          },
+          {
+            "ancora": "A live passa das oito por mais ou menos de meia hora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A live passa das oito por mais ou menos de meia hora?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Desenhe a live como uma linha do tempo, das sete e quarenta até o fim, e finque uma bandeirinha nas oito horas.",
+            "alvo": "linha-do-tempo",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma linha do tempo horizontal começando em 19h40, com uma bandeirinha vermelha em 20h; o fim da linha ainda sem rótulo."
+          },
+          {
+            "ancora": "Para que a bandeirinha, se a live nem para às oito?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Para que a bandeirinha, se a live nem para às oito?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para que a bandeirinha, se a live nem para às oito?",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "pedaco-antes",
+            "mecanismo": "trajeto",
+            "detalhe": "O trecho de 19h40 até 20h acende com 20 min em cima."
+          },
+          {
+            "ancora": "Os dois pedaços juntos dão a live inteira: setenta é igual a vinte mais o pedaço de depois.",
+            "alvo": "pedaco-depois",
+            "mecanismo": "trajeto",
+            "detalhe": "Aparece 70 = 20 + ?; o trecho depois da bandeirinha acende e o ponto de interrogação vira 50."
+          },
+          {
+            "ancora": "Cinquenta minutos é bem mais que meia hora: o jantar vai esperar, ou a live vai ter de mudar de horário.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Cinquenta minutos é bem mais que meia hora: o jantar vai esperar, ou a live vai ter de mudar de horário.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Com as mãos, mostre onde fica o marco na linha e qual pedaço passa das oito.",
+            "alvo": "linha-do-tempo",
+            "mecanismo": "contorno",
+            "detalhe": "A linha do tempo parada, com a bandeirinha e os dois pedaços, 20 e 50."
+          },
+          {
+            "ancora": "Com as mãos, mostre onde fica o marco na linha e qual pedaço passa das oito.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a linha do tempo da live cortada nas oito horas, com os dois pedaços de vinte e de cinquenta, enquanto quem assiste mostra o marco com as mãos"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A prova de redação começa à uma e trinta e cinco e dura oitenta minutos, e às duas toca o sinal do intervalo das outras turmas. [curious] Quantos minutos de prova ficam depois do sinal? [short pause] [thoughtful] O Dedé fez oitenta menos trinta e cinco. Mas trinta e cinco é o que o relógio marca, e não o que falta para as duas. [confident, clear, unhurried voice] Então ele corrigiu: primeiro, quanto falta para o marco. Depois, tire esse pedaço do total. Faltam vinte e cinco, e oitenta menos vinte e cinco dá cinquenta e cinco. [engaging, energetic, conversational voice] A Debinha achou a hora do fim, duas e cinquenta e cinco, e mediu do sinal até lá: cinquenta e cinco minutos. [curious] Por que os dois caminhos tinham de dar igual? [short pause] [pleased, lively voice] Porque os dois olham o mesmo pedaço da linha, o que fica depois da bandeirinha: um mede esse pedaço, o outro tira do total o pedaço de antes.\n\n[engaging, energetic, conversational voice] A saída é no último dia de abril. Quando completo vinte e quatro horas, o relógio volta a zero e o calendário avança um dia.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem dois passos: até as nove e o que passa das nove. [engaging, energetic, conversational voice] O ensaio começa às oito e meia e dura cento e cinquenta minutos. [curious] Antes de andar, aposte: o ensaio passa das nove por mais ou menos de uma hora? [short pause] [upbeat, encouraging voice] Avance até as nove e confira quanto falta.",
+      "cena": {
+        "clipe": "video-31-aplicar",
+        "aula": 31,
+        "titulo": "Pelo fim ou pelo total",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "sala-de-aula-fundamental",
+        "objetos": [
+          "relogio-de-ponteiros",
+          "linha-do-tempo",
+          "bandeirinha-do-marco",
+          "folha-de-contas",
+          "balao-de-pensamento",
+          "cartao-do-plano",
+          "linha-do-tempo-do-jogo",
+          "computador-iv-2-31-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A prova de redação começa à uma e trinta e cinco e dura oitenta minutos, e às duas toca o sinal do intervalo das outras turmas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Então ele corrigiu: primeiro, quanto falta para o marco.",
+            "plano": "comparacao",
+            "alvo": "linha-do-dede"
+          },
+          {
+            "ancora": "A saída é no último dia de abril",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-31-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O ensaio começa às oito e meia e dura cento e cinquenta minutos.",
+            "plano": "conjunto",
+            "alvo": "linha-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A prova de redação começa à uma e trinta e cinco e dura oitenta minutos, e às duas toca o sinal do intervalo das outras turmas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de aula; Dedé e Debinha de uniforme nas carteiras, com a folha de redação; o relógio de ponteiros marca 13h35. Helena à esquerda."
+          },
+          {
+            "ancora": "A prova de redação começa à uma e trinta e cinco e dura oitenta minutos, e às duas toca o sinal do intervalo das outras turmas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A prova de redação começa à uma e trinta e cinco e dura oitenta minutos, e às duas toca o sinal do intervalo das outras turmas.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A prova de redação começa à uma e trinta e cinco e dura oitenta minutos, e às duas toca o sinal do intervalo das outras turmas.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Quantos minutos de prova ficam depois do sinal?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos minutos de prova ficam depois do sinal?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantos minutos de prova ficam depois do sinal?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé fez oitenta menos trinta e cinco.",
+            "alvo": "balao",
+            "mecanismo": "contorno",
+            "detalhe": "Um balão de pensamento sobre o Dedé com 80 − 35 = 45; o 35 ganha contorno e um ponto de interrogação."
+          },
+          {
+            "ancora": "O Dedé fez oitenta menos trinta e cinco.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé fez oitenta menos trinta e cinco.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então ele corrigiu: primeiro, quanto falta para o marco.",
+            "alvo": "linha-do-dede",
+            "mecanismo": "trajeto",
+            "detalhe": "Na metade esquerda, a linha do Dedé: o trecho até 14h acende com 25 min; embaixo, 80 − 25 = 55."
+          },
+          {
+            "ancora": "A Debinha achou a hora do fim, duas e cinquenta e cinco, e mediu do sinal até lá: cinquenta e cinco minutos.",
+            "alvo": "linha-da-debinha",
+            "mecanismo": "trajeto",
+            "detalhe": "Na metade direita, na mesma escala, a linha da Debinha com o fim marcado em 14h55 e o trecho de 14h até 14h55 aceso com 55 min."
+          },
+          {
+            "ancora": "Por que os dois caminhos tinham de dar igual?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Porque os dois olham o mesmo pedaço da linha, o que fica depois da bandeirinha: um mede esse pedaço, o outro tira do total o pedaço de antes.",
+            "alvo": "duas-linhas",
+            "mecanismo": "comparar",
+            "detalhe": "O trecho depois da bandeirinha acende ao mesmo tempo nas duas linhas."
+          },
+          {
+            "ancora": "A saída é no último dia de abril",
+            "alvo": "computador-iv-2-31-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar A viagem de abril. Demonstrar com outros dados. A saída é no último dia de abril. Quando completo vinte e quatro horas, o relógio volta a zero e o calendário avança um dia. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 31; o cartão do plano aparece à direita com duas linhas, acesas uma de cada vez: “Até as 9h”, “O que passa das 9h”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O ensaio começa às oito e meia e dura cento e cinquenta minutos.",
+            "alvo": "linha-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a linha do tempo começando às 8h30, com a marca das 9h e os blocos apagados."
+          },
+          {
+            "ancora": "O ensaio começa às oito e meia e dura cento e cinquenta minutos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de andar, aposte: o ensaio passa das nove por mais ou menos de uma hora?",
+            "alvo": "linha-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum bloco acende."
+          },
+          {
+            "ancora": "Antes de andar, aposte: o ensaio passa das nove por mais ou menos de uma hora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a linha do tempo do jogo começando às 8h30, com a marca das 9h e os blocos apagados, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

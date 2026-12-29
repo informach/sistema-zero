@@ -1,0 +1,401 @@
+{
+  "aula": 1,
+  "titulo": "Dinheiro, reserva e conta",
+  "manifesto": "cursos/educacao-financeira/aula-1.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[warmly] Oi, eu sou a Helena. Neste curso, a gente vai decidir com números coisas que já são suas: o primeiro trabalho, a formatura, uma compra pela internet e o celular que trincou. Comigo está o Zappy. Eu faço a conta rápida, e você me pega no erro! Combinado, Zappy! Você vai prever antes de calcular, testar o que muda quando um dado muda e justificar a sua escolha. Primeiro você assiste, e depois é você quem testa no Faça você. Vamos começar?\n\n[upbeat, welcoming voice] O clube de fotografia da escola vai montar uma mostra no pátio, e Debinha ficou com as compras. Na gráfica, ela teve uma ideia ousada: pagar as impressões com uma das fotos da mostra. Será que a gráfica topou? O dono até gostou da foto, mas explicou que precisa pagar o papel, a tinta e a conta de luz, e nenhum fornecedor dele aceita foto como pagamento. É para isso que o dinheiro existe: em vez de procurar alguém que queira exatamente o que você tem, todo mundo aceita a mesma medida, o real. E, com tudo em reais, dá para somar, comparar e saber se cabe.\n\n[confident, clear, unhurried voice] O caixa da mostra tem cento e oitenta reais. Antes de escolher qualquer coisa, o clube protege quarenta para a próxima mostra. Essa é a reserva, e ela sai primeiro, porque é um dinheiro que já tem destino. Sobram cento e quarenta para o pedido. As impressões custam oitenta e nove reais e cinquenta centavos, e com elas o pedido já ocupa boa parte desse espaço.\n\n[curious] Falta o suporte para pendurar as fotos, e há duas propostas: um painel, por cinquenta reais, ou um varal, por trinta e dois. Arrisque um palpite antes da conta: sem mexer na reserva, quais suportes cabem no que sobrou, testando um de cada vez?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a01-p01",
+        "aula": 1,
+        "duracaoEstimadaS": 137,
+        "elenco": [
+          "helena",
+          "debinha-arquiteto",
+          "zappy"
+        ],
+        "cenario": "sala-clube-foto",
+        "objetos": [
+          "fotos-mostra",
+          "meme-foto-balcao",
+          "etiquetas-reais",
+          "barra-caixa",
+          "cadeado-reserva",
+          "bloco-impressoes",
+          "cartao-painel",
+          "cartao-varal",
+          "figurante-grafico",
+          "figurantes-clube",
+          "abertura-curso",
+          "desenho-prever",
+          "desenho-testar",
+          "desenho-justificar"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi, eu sou a Helena",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Você vai prever antes de calcular",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+            "plano": "médio"
+          },
+          {
+            "ancora": "O clube de fotografia da escola vai montar uma mostra no pátio",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "pagar as impressões com uma das fotos da mostra",
+            "plano": "médio"
+          },
+          {
+            "ancora": "todo mundo aceita a mesma medida, o real",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi, eu sou a Helena",
+            "alvo": "abertura-curso",
+            "mecanismo": "aparecer",
+            "detalhe": "Abertura do curso: Helena na bancada de projeto, sobre fundo azul; atrás dela, quatro ícones aparecem um por vez, presos às palavras da fala: um crachá de trabalho, um capelo de formatura, um carrinho de compras e um celular trincado."
+          },
+          {
+            "ancora": "Oi, eu sou a Helena",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Eu faço a conta rápida, e você me pega no erro!",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy entra voando e pousa na bancada, longe dos ícones, e fala."
+          },
+          {
+            "ancora": "Eu faço a conta rápida, e você me pega no erro!",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Eu faço a conta rápida, e você me pega no erro!",
+            "alvo": "helena",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Você vai prever antes de calcular",
+            "alvo": "desenho-prever",
+            "mecanismo": "aparecer",
+            "detalhe": "Três desenhos entram um por vez, cada um quando é falado: um balão com ponto de interrogação (prever), uma alavanca que muda uma condição (testar) e uma seta que volta com um visto (justificar), sem nenhum caso da atividade."
+          },
+          {
+            "ancora": "Você vai prever antes de calcular",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+            "alvo": "desenho-testar",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Os três desenhos se juntam num quadro do Faça você, sem nenhum caso da atividade."
+          },
+          {
+            "ancora": "Primeiro você assiste, e depois é você quem testa no Faça você",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "abertura-curso",
+            "mecanismo": "mover",
+            "detalhe": "A abertura sai da tela por fusão; o Zappy voa para fora."
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "O clube de fotografia da escola vai montar uma mostra no pátio",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do clube: Debinha organiza fotos na bancada, em três áreas fixas (fotos, gráfica e verba); colegas figurantes penduram molduras ao fundo. Helena entra pela direita."
+          },
+          {
+            "ancora": "O clube de fotografia da escola vai montar uma mostra no pátio",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "pagar as impressões com uma das fotos da mostra",
+            "alvo": "meme-foto-balcao",
+            "mecanismo": "troca de estado",
+            "detalhe": "Meme vetorial de 2 s: no balcão da gráfica, Debinha estende a foto emoldurada e o dono, figurante, levanta uma sobrancelha."
+          },
+          {
+            "ancora": "pagar as impressões com uma das fotos da mostra",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Será que a gráfica topou?",
+            "alvo": "meme-foto-balcao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O meme parado no balcão, a foto no ar. Pausa de 3 s."
+          },
+          {
+            "ancora": "Será que a gráfica topou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "todo mundo aceita a mesma medida, o real",
+            "alvo": "etiquetas-reais",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "A seta foto e impressão entre as áreas é riscada; no lugar, etiquetas de impressão, papel e tinta em reais aparecem lado a lado, do mesmo tamanho."
+          },
+          {
+            "ancora": "todo mundo aceita a mesma medida, o real",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O caixa da mostra tem cento e oitenta reais",
+            "alvo": "barra-caixa",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Uma barra de 180 em escala fixa, presa ao painel da bancada."
+          },
+          {
+            "ancora": "Essa é a reserva, e ela sai primeiro",
+            "alvo": "cadeado-reserva",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O trecho de 40 da barra se separa, ganha um cadeado e o rótulo reserva; o resto da barra recebe o número 140."
+          },
+          {
+            "ancora": "As impressões custam oitenta e nove reais e cinquenta centavos",
+            "alvo": "bloco-impressoes",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "O bloco das impressões, 89,50, ocupa a sua parte da barra; o que sobra fica pontilhado, sem número."
+          },
+          {
+            "ancora": "um painel, por cinquenta reais, ou um varal, por trinta e dois",
+            "alvo": "cartao-painel",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Os cartões do painel, 50, e do varal, 32, na mesma escala, encostados ao lado do trecho pontilhado, sem entrar nele."
+          },
+          {
+            "ancora": "um painel, por cinquenta reais, ou um varal, por trinta e dois",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "quais suportes cabem no que sobrou, testando um de cada vez?",
+            "alvo": "barra-caixa",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois cartões fora da barra e o trecho livre pontilhado, sem conta. Pausa de 4 s."
+          },
+          {
+            "ancora": "quais suportes cabem no que sobrou, testando um de cada vez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra de 180 com a reserva trancada, o bloco das impressões e o trecho livre pontilhado; os cartões do painel e do varal ficam fora, sem conta."
+      }
+    },
+    {
+      "voz": "[curious] Dedé arrumou o primeiro trabalho: editar os vídeos da padaria do bairro para as redes sociais. No fim da semana, a dona mandou um Pix de cinquenta reais, e ele já tinha trinta na conta. Oitenta reais, sou praticamente um empresário! Ele se sentiu rico por uns cinco segundos. O Pix não cria dinheiro: ele só leva o dinheiro de uma conta para outra, da conta da padaria para a dele. Quem guarda a conta e registra cada movimento é o banco. Depois, Dedé pagou catorze reais no débito, e o débito tira na hora do que já está na conta. Trinta mais cinquenta, menos catorze: o saldo de hoje é sessenta e seis.\n\n[thoughtful] Só que o aplicativo mostra mais um número, bem grande: limite, cem reais. Dá para somar esse limite ao saldo? Não dá, porque esse dinheiro não é de Dedé. É um valor que o banco aceita emprestar, e o que for usado vira uma conta para pagar depois, muitas vezes com juros. Somar os dois daria uma falsa impressão de riqueza. E ainda tem a mensalidade do curso de edição, agendada para sexta: enquanto sexta não chega, ela está no plano, mas o dinheiro ainda não saiu.\n\n[engaging, energetic, conversational voice] Neste extrato simulado, hoje vejo setenta reais. Se eu reservar dez, o saldo ainda é setenta, mas só sessenta ficam livres. Agora vou olhar também os agendamentos.\n\n[upbeat, encouraging voice] Agora uma conta que começa o dia com noventa e cinco reais. Entra um Pix de sessenta e cinco, sai um débito de quarenta e dois, a tela mostra um limite de oitenta e há uma transferência de trinta marcada para amanhã. Antes de calcular, um palpite: o saldo de hoje passa de cem reais? E o que muda amanhã?\n\n[upbeat, encouraging voice] Na atividade, comece pela mostra de fotos. Proteja a reserva antes de escolher os suportes. Depois, volte ao extrato e separe o que já aconteceu do que está agendado. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a01-p02",
+        "aula": 1,
+        "duracaoEstimadaS": 150,
+        "elenco": [
+          "helena",
+          "dede-arquiteto"
+        ],
+        "cenario": "quarto-dede",
+        "objetos": [
+          "notebook-edicao",
+          "celular",
+          "caixa-conta",
+          "seta-pix",
+          "predio-banco",
+          "cartao-debito",
+          "etiqueta-limite",
+          "calendario-semana",
+          "cartao-agendado",
+          "extrato-cinco-linhas",
+          "figurante-padeira",
+          "computador-aq-1-1-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé arrumou o primeiro trabalho",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Oitenta reais, sou praticamente um empresário!",
+            "plano": "médio"
+          },
+          {
+            "ancora": "ele só leva o dinheiro de uma conta para outra",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "agendada para sexta",
+            "plano": "detalhe",
+            "alvo": "calendário"
+          },
+          {
+            "ancora": "Neste extrato simulado, hoje vejo setenta reais",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-1-3"
+          },
+          {
+            "ancora": "Agora uma conta que começa o dia com noventa e cinco reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé arrumou o primeiro trabalho",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto de Dedé: ele edita um vídeo da padaria no notebook; na tela, um pão girando. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Dedé arrumou o primeiro trabalho",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Oitenta reais, sou praticamente um empresário!",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala, de peito estufado, com o celular na mão."
+          },
+          {
+            "ancora": "Oitenta reais, sou praticamente um empresário!",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[excited]"
+          },
+          {
+            "ancora": "se sentiu rico por uns cinco segundos",
+            "alvo": "celular",
+            "mecanismo": "troca de estado",
+            "detalhe": "O celular desenhado vibra com uma notificação sem marca; Dedé ergue o punho e, no quadro seguinte, abaixa devagar."
+          },
+          {
+            "ancora": "ele só leva o dinheiro de uma conta para outra",
+            "alvo": "seta-pix",
+            "mecanismo": "trajeto",
+            "detalhe": "Duas caixas de conta, a da padaria e a de Dedé; uma seta Pix leva 50 de uma para a outra, e a primeira fica 50 menor. O prédio do banco, ao fundo, registra a linha."
+          },
+          {
+            "ancora": "ele só leva o dinheiro de uma conta para outra",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "o débito tira na hora do que já está na conta",
+            "alvo": "cartao-debito",
+            "mecanismo": "mover",
+            "detalhe": "O cartão de débito tira 14 da caixa de Dedé, que fica com 66; a conta 30 + 50 − 14 aparece ao lado."
+          },
+          {
+            "ancora": "o débito tira na hora do que já está na conta",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Dá para somar esse limite ao saldo?",
+            "alvo": "etiqueta-limite",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A etiqueta limite, 100, flutua ao lado da caixa de 66, sem encostar. Pausa de 3 s."
+          },
+          {
+            "ancora": "Dá para somar esse limite ao saldo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "esse dinheiro não é de Dedé",
+            "alvo": "etiqueta-limite",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A etiqueta do limite vai para fora da caixa, presa a uma corrente que leva ao prédio do banco, com o rótulo crédito."
+          },
+          {
+            "ancora": "esse dinheiro não é de Dedé",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "agendada para sexta",
+            "alvo": "cartao-agendado",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão da mensalidade fica preso na folha de sexta de um calendário da semana; a caixa de 66 não se mexe."
+          },
+          {
+            "ancora": "agendada para sexta",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Neste extrato simulado, hoje vejo setenta reais",
+            "alvo": "computador-aq-1-1-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Arquiteto. Mostrar O compromisso de amanhã. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Selecione Hoje e reserve R$ 30. Use Testar. Passe para Amanhã mantendo R$ 30 de reserva. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora uma conta que começa o dia com noventa e cinco reais",
+            "alvo": "extrato-cinco-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Um extrato de cinco linhas: 95 no começo, Pix +65, débito −42, limite 80 e transferência de amanhã −30; o saldo fica vazio."
+          },
+          {
+            "ancora": "E o que muda amanhã?",
+            "alvo": "extrato-cinco-linhas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O extrato parado com a linha do saldo vazia pulsando e uma marca tracejada em 100. Pausa de 4 s."
+          },
+          {
+            "ancora": "E o que muda amanhã?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Na atividade, comece pela mostra de fotos",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Na atividade, comece pela mostra de fotos",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

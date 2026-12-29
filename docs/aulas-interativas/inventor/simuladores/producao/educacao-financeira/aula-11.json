@@ -1,0 +1,331 @@
+{
+  "aula": 11,
+  "titulo": "Quem deve e quem protege",
+  "manifesto": "cursos/educacao-financeira/aula-11.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Debinha estava ao lado da avó quando o aplicativo do banco mostrou uma lista: CDB, debênture, ação. A avó perguntou: e quem fica com o meu dinheiro? Aposto que fica tudo com o banco do aplicativo, vó. O segredo é seguir a seta até quem emitiu o papel, que nem sempre é o dono do aplicativo.\n\nNum CDB, a pessoa empresta para um banco: quem emite e deve é o banco que aparece no papel, mesmo quando a oferta está no aplicativo de outro. Numa debênture, quem pega o dinheiro emprestado é uma empresa, como uma fábrica de bicicletas. Nesses casos, quem aplica é credor: tem o direito de receber de volta, com juros, se o emissor conseguir pagar. Já a ação é diferente. Ela não é empréstimo, é um pedaço da empresa, como uma fatia de pizza, e quem tem uma ação é sócio: pode ganhar ou perder junto com a empresa.\n\nAgora pense numa cooperativa de crédito, que funciona como um banco dos próprios associados. Quando alguém deposita nela, para onde aponta a seta, e esse depósito é dívida ou participação?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a11-p01",
+        "aula": 11,
+        "duracaoEstimadaS": 87,
+        "elenco": [
+          "helena",
+          "debinha-inventor"
+        ],
+        "cenario": "sala-avo-app",
+        "objetos": [
+          "celular-app",
+          "cartao-cdb",
+          "cartao-debenture",
+          "cartao-acao",
+          "predio-banco",
+          "fabrica-bicicletas",
+          "seta-volta",
+          "meme-pizza",
+          "casa-cooperativa",
+          "figurante-avo"
+        ],
+        "planos": [
+          {
+            "ancora": "o aplicativo do banco mostrou uma lista",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "seguir a seta até quem emitiu o papel",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "como uma fatia de pizza",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Agora pense numa cooperativa de crédito",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "o aplicativo do banco mostrou uma lista",
+            "alvo": "celular-app",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da avó: a avó, figurante, e Debinha olham um celular com uma lista desenhada de três cartões, CDB, debênture e ação, sem marca."
+          },
+          {
+            "ancora": "o aplicativo do banco mostrou uma lista",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "e quem fica com o meu dinheiro?",
+            "alvo": "celular-app",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os três cartões saem do celular e ficam parados sobre a mesa. Pausa de 3 s."
+          },
+          {
+            "ancora": "e quem fica com o meu dinheiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Aposto que fica tudo com o banco do aplicativo, vó.",
+            "alvo": "debinha-inventor",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, apontando o celular da avó; os três cartões continuam sobre a mesa."
+          },
+          {
+            "ancora": "Aposto que fica tudo com o banco do aplicativo, vó.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "seguir a seta até quem emitiu o papel",
+            "alvo": "cartao-cdb",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma seta espera ao lado de cada cartão; o celular fica de lado, apagado."
+          },
+          {
+            "ancora": "seguir a seta até quem emitiu o papel",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Num CDB, a pessoa empresta para um banco",
+            "alvo": "predio-banco",
+            "mecanismo": "trajeto",
+            "detalhe": "A seta do CDB chega a um prédio de banco sem logotipo, com o nome do banco que emitiu num cartão; o celular de outro banco fica fora da seta."
+          },
+          {
+            "ancora": "Numa debênture, quem pega o dinheiro emprestado é uma empresa",
+            "alvo": "fabrica-bicicletas",
+            "mecanismo": "trajeto",
+            "detalhe": "A seta da debênture chega à fábrica de bicicletas da cidade."
+          },
+          {
+            "ancora": "Numa debênture, quem pega o dinheiro emprestado é uma empresa",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "quem aplica é credor",
+            "alvo": "seta-volta",
+            "mecanismo": "aparecer",
+            "detalhe": "As duas setas ganham uma seta tracejada de volta, com o rótulo credor."
+          },
+          {
+            "ancora": "quem aplica é credor",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Já a ação é diferente",
+            "alvo": "cartao-acao",
+            "mecanismo": "troca de estado",
+            "detalhe": "O cartão ação fica sem seta."
+          },
+          {
+            "ancora": "Já a ação é diferente",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "como uma fatia de pizza",
+            "alvo": "meme-pizza",
+            "mecanismo": "mover",
+            "detalhe": "Meme vetorial de 2 s: uma pizza com o desenho da fábrica, e uma fatia vai para o cartão ação, com o rótulo sócio."
+          },
+          {
+            "ancora": "Agora pense numa cooperativa de crédito",
+            "alvo": "casa-cooperativa",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma casa com várias pessoas lado a lado, a cooperativa, e um cartão de depósito com uma seta que ainda não aponta para lugar nenhum."
+          },
+          {
+            "ancora": "Agora pense numa cooperativa de crédito",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "esse depósito é dívida ou participação?",
+            "alvo": "casa-cooperativa",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A seta do depósito parada no meio do caminho. Pausa de 4 s."
+          },
+          {
+            "ancora": "esse depósito é dívida ou participação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O cartão de depósito com a seta parada no meio do caminho, ao lado da cooperativa; nada ligado."
+      }
+    },
+    {
+      "voz": "Lembra do CDB, em que a pessoa empresta para o banco? E se o banco quebrar e não conseguir devolver? Para alguns produtos, como o CDB, o RDB e a poupança, existe uma proteção chamada FGC, o Fundo Garantidor de Créditos. Ele funciona como um escudo: se o banco não pagar, o FGC devolve o dinheiro, até um limite.\n\nSó que o escudo tem regras escritas. Ele não cobre tudo: ação, debênture e título do Tesouro ficam de fora, mesmo quando aparecem no aplicativo de um banco. E o limite é de duzentos e cinquenta mil reais por pessoa, em cada grupo de bancos. Grupo, aqui, é uma família de bancos com o mesmo dono, que os contratos chamam de conglomerado. Se alguém tem duzentos mil num banco do grupo Sol e cento e cinquenta mil num banco do grupo Lua, são dois grupos, cada um com o seu limite, e tudo fica coberto.\n\nO Fundo Garantidor de Créditos, ou FGC, tem regras e limites. Um Certificado de Depósito Bancário é um CDB. Um fundo de investimento imobiliário é um FII. Vou separar risco de preço e risco do emissor.\n\nAgora uma pessoa tem cento e setenta mil reais num CDB e noventa e cinco mil num RDB, em dois bancos com nomes diferentes, mas do mesmo grupo. Cada banco ganha o seu escudo, ou os dois dividem um só? E quanto ficaria fora?\n\nComece ligando cada aplicação a quem deve o dinheiro. Depois, confira o limite do grupo.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a11-p02",
+        "aula": 11,
+        "duracaoEstimadaS": 116,
+        "elenco": [
+          "helena"
+        ],
+        "cenario": "painel-escudo",
+        "objetos": [
+          "primeiro-desafio-11",
+          "cartao-cdb",
+          "escudo-fgc",
+          "regua-limite",
+          "folha-regras",
+          "cartoes-fora",
+          "faixa-grupo",
+          "predios-grupo-sol",
+          "predios-grupo-lua",
+          "cartoes-cdb-rdb",
+          "computador-iv-1-11-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Lembra do CDB",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "O Fundo Garantidor de Créditos, ou FGC, tem regras e limites",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-11-3"
+          },
+          {
+            "ancora": "Comece ligando cada aplicação a quem deve o dinheiro.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Lembra do CDB",
+            "alvo": "cartao-cdb",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão CDB com a seta tracejada de volta, do banco para quem aplicou."
+          },
+          {
+            "ancora": "Lembra do CDB",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "E se o banco quebrar e não conseguir devolver?",
+            "alvo": "cartao-cdb",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A seta de volta se apaga devagar e para. Pausa de 3 s."
+          },
+          {
+            "ancora": "E se o banco quebrar e não conseguir devolver?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "existe uma proteção chamada FGC",
+            "alvo": "escudo-fgc",
+            "mecanismo": "aparecer",
+            "detalhe": "Um escudo com as letras FGC cobre o cartão CDB."
+          },
+          {
+            "ancora": "existe uma proteção chamada FGC",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Ele funciona como um escudo",
+            "alvo": "regua-limite",
+            "mecanismo": "aparecer",
+            "detalhe": "O escudo ganha uma marca de altura, como uma régua."
+          },
+          {
+            "ancora": "Ele não cobre tudo",
+            "alvo": "cartoes-fora",
+            "mecanismo": "mover",
+            "detalhe": "Uma folha de regras com três ícones em linha, produto, pessoa e limite; os cartões ação, debênture e título do Tesouro ficam ao lado, fora do escudo."
+          },
+          {
+            "ancora": "Ele não cobre tudo",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "duzentos e cinquenta mil reais por pessoa, em cada grupo de bancos",
+            "alvo": "regua-limite",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A régua do escudo mostra 250 mil, com uma pessoa desenhada ao lado. Câmera parada."
+          },
+          {
+            "ancora": "duzentos e cinquenta mil reais por pessoa, em cada grupo de bancos",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "uma família de bancos com o mesmo dono",
+            "alvo": "faixa-grupo",
+            "mecanismo": "aparecer",
+            "detalhe": "Três prédios de banco com toldos de cores diferentes, ligados por uma faixa com o mesmo desenho e o rótulo conglomerado."
+          },
+          {
+            "ancora": "uma família de bancos com o mesmo dono",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "um banco do grupo Sol",
+            "alvo": "predios-grupo-sol",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Dois grupos separados, Sol e Lua, cada um com o seu escudo: 200 mil cabem no do Sol e 150 mil no da Lua."
+          },
+          {
+            "ancora": "um banco do grupo Sol",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O Fundo Garantidor de Créditos, ou FGC, tem regras e limites",
+            "alvo": "computador-iv-1-11-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Investimentos na mesa do Inventor. Mostrar Quem responde pelo contrato?. Demonstrar com outros dados. O Fundo Garantidor de Créditos, ou FGC, tem regras e limites. Um Certificado de Depósito Bancário é um CDB. Um fundo de investimento imobiliário é um FII. Vou separar risco de preço e risco do emissor. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora uma pessoa tem cento e setenta mil reais num CDB",
+            "alvo": "cartoes-cdb-rdb",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois cartões, CDB 170 mil e RDB 95 mil, em dois prédios com nomes diferentes dentro da mesma faixa de grupo; um escudo parado acima, sem cobrir nenhum."
+          },
+          {
+            "ancora": "E quanto ficaria fora?",
+            "alvo": "cartoes-cdb-rdb",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O escudo parado acima dos dois cartões, sem soma desenhada. Pausa de 4 s."
+          },
+          {
+            "ancora": "E quanto ficaria fora?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Comece ligando cada aplicação a quem deve o dinheiro.",
+            "alvo": "primeiro-desafio-11",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar os quatro cartões e os três destinos possíveis. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Comece ligando cada aplicação a quem deve o dinheiro.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com os quatro cartões e os três destinos possíveis, sem resposta marcada."
+      }
+    }
+  ]
+}

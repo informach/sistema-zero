@@ -2,115 +2,131 @@
 
 Versão de leitura. As perguntas são convites para pensar. Para testar cada ideia, abra as [práticas](index.html) ou use a [apostila](apostila.pdf).
 
-## 1. O que está ficando pra depois?
+## 1. A tela é mesmo a vilã?
 
-Proteger uma parte da rotina e reconhecer uma decisão que a criança pôde tomar com a tela.
+Descobrir como um interesse do seu filho pode virar uma oportunidade de conversar, pensar e experimentar com a ajuda da tecnologia.
 
-### Só mais esse, pai
+### Um dia sem telas?
 
-Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o vilão em aliado. Sabe aquele tempo que seu filho já passa na tela? A gente vai ver quando ele atrapalha e como aproveitar uma parte dele pra ajudar seu filho a pensar, fazer escolhas e resolver problemas.
+#### Antes do jantar
 
-#### No fim da tarde
+Dedé pergunta “Pai, posso assistir um pouquinho?”
 
-Vê se isso já aconteceu aí na sua casa. O Júlio tá guardando as compras. Assim que terminar, vai descer com o Dedé pra andar de bicicleta.
+Júlio diz “Pode, filho. Quando o jantar ficar pronto, eu te chamo.”
+
+#### A tela aí na sua casa
+
+Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o Vilão em Aliado.
+
+Você já ouviu dizer que as telas são as grandes vilãs da infância? Talvez você mesmo já tenha pensado “Será que meu filho tá ficando tempo demais no celular?”
+
+Ou talvez você tenha olhado pro Júlio e pensado “Ué, lá em casa é assim também. E tá tudo bem”.
+
+De qualquer jeito, faz uma experiência comigo.
+
+Como seria um dia inteiro do seu filho sem nenhuma tela?
+
+#### Um dia sem telas?
+
+Amanhã, o celular fica guardado. Nada de TV, nada de videogame. Seu filho vai pra escola.
+
+Na aula de História, a professora passa um trecho de um documentário. Na de Matemática, a turma usa o tablet pra resolver um problema.
+
+No recreio, ele pede um lanche naquela tela grandona da lanchonete.
+
+Chega em casa, tem uma atividade na plataforma da escola. E hoje é aniversário da avó, que mora longe. Como é que ele vai dar os parabéns pra ela?
+
+Dedé diz “Parabéns, vó! Deixa eu ver o bolo!”
+
+E olha que ele nem pediu pra jogar! A tecnologia tá na escola, no trabalho, até no jeito que a gente mata a saudade.
+
+### Um mal necessário?
+
+#### Um mal necessário?
+
+Então, se a tela é essa vilã toda e vai continuar fazendo parte da vida dos nossos filhos, a gente vai ter que se conformar?
+
+Será que a tela é um mal necessário?
+
+Vamos voltar lá pra cozinha do Júlio.
+
+#### Na cozinha do Júlio
+
+Repara no que ele tá usando pra cozinhar. O fogo.
+
+O fogo é bom ou é ruim?
+
+O fogo pode causar queimaduras. Um incêndio pode destruir uma casa, até uma floresta inteira.
+
+E é com o fogo que o Júlio tá fazendo o jantar da família. É com ele que a gente ferve a água, faz o café, assa um bolo...
+
+E aí, vilão ou aliado? Depende do uso que a gente faz e dos cuidados que a gente toma, né?
+
+#### Pra que a gente usa?
+
+Com a tecnologia acontece algo parecido. O celular é uma ferramenta. Um aplicativo pode emendar um vídeo no outro sem o Dedé nem escolher. E, com esse mesmo celular, o Dedé pode cantar parabéns pra avó que mora longe.
+
+A gente continua de olho no tempo, no conteúdo e em quem pode falar com o nosso filho. E tem uma escolha que a gente pode fazer junto com ele. Pra que vamos usar essa ferramenta?
+
+Olha o que aconteceu quando o Júlio terminou o jantar e ouviu o Dedé rindo na sala.
 
 Dedé diz “Pai, olha onde esse gato foi dormir!”
 
-Júlio diz “E a caminha dele ali do lado, ó!”
+Júlio pergunta “Dentro do tênis? Com aquela caminha boa ali do lado?”
 
-Júlio pergunta “Pronto, filho. Vamos descer?”
+Um vídeo de gato virou assunto entre os dois. E tem dia que é só pra rir junto mesmo.
 
-Dedé diz “Ah, só mais esse, pai. Tá acabando.”
+### O que desperta a curiosidade dele?
 
-#### Começou outro
+#### O que ele adora?
 
-#### Começou outro
+Sabe quando você pensa “Ele vai adorar essa atividade”? Aí você separa tudo com o maior carinho, chama seu filho e escuta...
 
-O vídeo acabou. Sem o Dedé encostar no celular, já entrou outro. E o céu lá fora foi escurecendo.
+Dedé diz “Ah, pai, agora não.”
 
-Dedé pergunta “Ué, pai, a gente não ia andar de bicicleta?”
+Agora, quando aparece um vídeo daquele assunto que ele adora, quem é que chama quem?
 
-Júlio diz “A gente ia. Agora já tá escuro lá embaixo.”
+Aí na sua casa, qual é o assunto que faz seu filho vir correndo te contar uma novidade?
 
-Vamos voltar um pouquinho. Ainda tá claro lá fora. Acabou o vídeo do gato e começou outro. O Júlio já guardou as compras.
+Pode ser dinossauro, música, futebol... Tem criança que nem liga pra jogo, mas sabe o nome de tudo quanto é bicho.
 
-O que você faria pra esse passeio não ficar pra depois?
+Olha que oportunidade! A gente se desdobra pra despertar o interesse do filho. E, às vezes, o interesse já existe.
 
-#### Ainda dá tempo
-
-#### Ainda dá tempo
-
-Eu ia querer ver o gato também. Agora, olha o que o Júlio pode fazer quando o próximo vídeo começa.
-
-Júlio diz “Filho, vamos aproveitar que tá claro? Na volta você me mostra o outro.”
-
-Se os dois quiserem ver um vídeo antes do passeio, dá pra escolher um só e desligar aquela opção que emenda um vídeo no outro. E no dia em que já tá ficando escuro? A bicicleta vem primeiro.
-
-### Como escolher um limite?
-
-#### O que o relógio conta?
-
-A Sociedade Brasileira de Pediatria orienta as famílias a limitar o tempo de tela conforme a idade e a acompanhar o que as crianças acessam. Mesmo uma atividade interessante pode atravessar a hora de dormir. Quando isso acontece com frequência, vale mexer no horário, na duração ou nos dois.
-
-Tem um risco que o relógio nem vê. Uma mensagem de um desconhecido ou um vídeo que assusta pode aparecer no primeiro minuto. Cabe a nós escolher o que é adequado pra idade, cuidar de quem pode entrar em contato e garantir que o filho saiba que pode chamar a gente se alguma coisa incomodar.
-
-Com uma criança de cinco anos, eu escolho junto e fico por perto. Com um filho mais velho, dá pra combinar o que precisa estar pronto antes de começar. Com adolescente, eu quero saber também quando a turma se encontra. O limite continua sendo responsabilidade nossa.
-
-Pensa na última hora antes de dormir aí na sua casa. Como seria deixar esse tempo livre de telas? Eu tô incluindo o nosso celular também.
-
-O que você gostaria de proteger nesse horário?
-
-Pode ser o banho com calma, a história ou só aquele tempinho em que seu filho deita e resolve contar o dia inteiro. Eu começaria pelo horário que eu quero deixar livre.
-
-Se às oito começa a história e agora já são dez pras oito, eu posso dizer “Esse desenho dura vinte minutos. Vamos guardar pra amanhã? Hoje você escolhe o livro”. Assim, antes de dar o play, os dois já sabem por que não vai dar tempo.
-
-Aqui na primeira aula você pode baixar a apostila. Na página dois estão as referências por idade. E se o uso continuar atrapalhando o sono ou a rotina, vale conversar com o pediatra.
-
-### A tela como ferramenta
-
-#### Uma ferramenta, vários usos
-
-Dá pra tirar o celular da hora de dormir. Agora, tirar a tecnologia da vida deles? A gente vê tela na escola, na conversa com a família, até no painel em que a gente pede um lanche. Já que ela tá presente, como é que a gente usa essa ferramenta a favor do nosso filho?
-
-Agora imagina duas tardes. Nas duas, o celular ficou ligado pelo mesmo tempo. Numa delas, o Dedé ficou passando de um vídeo pro outro. Na outra, mostrou pra avó, numa chamada, como se faz um avião de papel.
-
-Júlio pergunta “Quer que eu segure o celular pra você mostrar com as duas mãos?”
-
-Dedé diz “Não, vó. Vira a folha. Isso! Agora junta as pontinhas.”
-
-Agora eu vou esconder as imagens e deixar só o tempo das duas tardes.
-
-Pelo relógio, você descobriria em qual delas ele precisou explicar alguma coisa pra alguém?
-
-#### A avó virou a folha
-
-Quando a avó dobrou pro outro lado, ele precisou descobrir onde ela se perdeu e achar um jeito de explicar melhor. O relógio ajuda a decidir quando parar. Pra saber o que ele teve a oportunidade de praticar, eu preciso olhar o que aconteceu ali.
-
-#### De que ajuda ele precisou?
-
-Reparou no que o Júlio fez? Ele segurou o celular. Quem teve que pensar num jeito de explicar a dobra foi o Dedé. Às vezes, com uma ajuda tão pequena a gente dá ao filho uma chance de resolver alguma coisa por conta própria.
-
-E se ele largou a mochila no canto e já pediu o celular? Antes de decidir, eu quero saber como foi o dia dele. Pode ser só vontade de ver um vídeo. Pode ter acontecido alguma coisa. A gente ainda vai voltar a essa mochila.
-
-Na sua casa, o que seu filho costuma fazer na tela? E nessa hora, o que você faz?
-
-#### Uma cena da sua casa
-
-Na prática Minha tarde em casa, escolha uma cena e o que mais te preocupa. Se estiver em dúvida, abra as cinco perguntas. Na página três da apostila, guarde como costuma ser aí na sua casa e o que você gostaria de mudar. Vale só pensar.
-
-Por exemplo, “Eu só chego perto pra mandar desligar. Queria saber o que ele vê de tão engraçado”. Se esse for o seu caso, guarda essa ideia.
+Por exemplo, o que o Dedé achou tão divertido? Será que ele adora gatos? Ou será que a graça é tentar adivinhar onde o gato vai se esconder da próxima vez? Dá vontade de perguntar pra ele, né?
 
 #### Uma pergunta pra levar
 
-Ao longo do curso eu vou te mostrar como aproveitar um vídeo que seu filho adora, uma partida e até um desenho que ele inventou. Você vai aprender a perceber quando ele tá comparando, planejando ou tentando de outro jeito. E como dar uma força sem resolver tudo por ele.
+A gente ouve muito a pergunta “Como é que eu tiro meu filho dessa tela?” Hoje eu quero te propor outra.
 
-E como é que a gente percebe isso no dia a dia? Na próxima aula eu vou começar com uma mochila e uma toalha molhada.
+Como eu posso usar o que meu filho já gosta de fazer na tela pra ajudar no desenvolvimento dele?
 
-### Minha tarde em casa
+É isso que eu vou te ensinar. Quando vocês assistem a um vídeo, o que ele percebeu que passou batido pra você? Quando ele joga e uma ideia dá errado, o que ele tenta depois? E quando ele cria um desenho, que escolhas ele faz?
 
-Escolha uma cena e o que você quer preservar. Se ficar em dúvida, abra as cinco perguntas.
+São oportunidades de exercitar a atenção, a memória, a criatividade. E você vai descobrir como dar uma força sem resolver tudo por ele.
 
-Escolha uma coisa pra proteger hoje. Antes de começar, combinem o que termina, quando e onde guardar o aparelho.
+Dá pra fazer isso sem entender do jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.
+
+#### O mapa do seu filho
+
+Pra começar, abre a prática “Mapa de interesses do meu filho”. Pensa no que ele adora ver, no que te chama pra mostrar e no que gosta de fazer longe da tela.
+
+E se você pensou “Eu só chego perto pra mandar desligar”, tudo bem. Da próxima vez, chega perto só pra ver o que chamou a atenção dele.
+
+Quer guardar esse mapa pra usar nas próximas aulas? Baixa a apostila aqui mesmo. Na página dois eu deixei um exemplo.
+
+Na página três, anota uma cena da sua casa. Vale até uma coisa que ele apontou. Se preferir, só guarde na memória. No fim do curso a gente volta a essa cena.
+
+#### E como ele aprende?
+
+Quando eu descubro o que deixa meu filho curioso, fica muito mais fácil aproveitar aquela tela a favor dele. É aí que ela pode virar uma aliada.
+
+Mas como é que uma criança aprende a prestar atenção, lembrar de uma coisa e mudar de plano? Na próxima aula, eu vou te mostrar o que uma toalha molhada tem a ver com isso.
+
+### Mapa de interesses do meu filho
+
+Pense em algo que seu filho gosta de fazer, na tela e fora dela. Monte seu mapa e escolha uma ideia que combine com ele.
+
+Guarde uma cena da sua casa. O que o seu filho quis mostrar, contar ou repetir? Se ainda não sabe, só observe na próxima vez que estiverem juntos.
 
 ## 2. O que é que ele precisa pensar?
 

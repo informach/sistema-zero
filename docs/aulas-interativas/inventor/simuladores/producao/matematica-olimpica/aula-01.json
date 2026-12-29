@@ -1,0 +1,580 @@
+{
+  "aula": 1,
+  "titulo": "Como formar o maior número?",
+  "manifesto": "cursos/matematica-olimpica/01-contar-e-comparar.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo. [curious] É tipo jogo novo, quando eu pulo o tutorial e vou testando? [pleased, lively voice] Quase isso, Zappy! Você vai levantar hipóteses, pôr cada uma à prova e explicar por que a estratégia funciona. [engaging, energetic, conversational voice] Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê. [curious] Vamos começar? [upbeat, welcoming voice] O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número. [engaging, energetic, conversational voice] Para isso, o Dedé precisa de uma regra que funcione com quaisquer cartas. [curious] Que regra você colocaria no programa? [short pause] [engaging, energetic, conversational voice] A hipótese do Dedé: o maior algarismo vai na casa que vale mais, e assim por diante. [confident, clear, unhurried voice] Ele testou com seis, um e oito e chegou a oitocentos e sessenta e um. [curious] Um teste que deu certo prova que a regra vale sempre? [short pause] [thoughtful] Ainda não: o teste mostra um caso, e a regra precisa de um porquê. Repare no que cada casa vale: oitocentos e sessenta e um é oito vezes cem, mais seis vezes dez, mais um. [confident, clear, unhurried voice] Agora troque o oito e o seis de lugar: seiscentos e oitenta e um. A centena perdeu duzentos, e a dezena ganhou só vinte. [pleased, lively voice] Por isso a regra vale para quaisquer cartas: uma centena a mais vale mais do que tudo o que cabe nas duas casas de trás, que chegam no máximo a noventa e nove. [upbeat, encouraging voice] Olhe as cartas oito, um e seis. Como formar o maior número? [short pause] Oito na centena, seis na dezena e um na unidade. Nenhuma troca melhora.",
+      "cena": {
+        "clipe": "video-1-ideia",
+        "aula": 1,
+        "titulo": "Uma regra para o adversário",
+        "duracaoEstimadaS": 126,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "abertura-do-curso",
+          "notebook",
+          "carta-de-numero",
+          "quadro-de-investigacao",
+          "casa-tracejada",
+          "numeral-grande",
+          "barra-de-valor"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo.",
+            "plano": "medio",
+            "alvo": "abertura"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "plano": "conjunto",
+            "alvo": "abertura",
+            "transicao": "iris"
+          },
+          {
+            "ancora": "Para isso, o Dedé precisa de uma regra que funcione com quaisquer cartas.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Que regra você colocaria no programa?",
+            "plano": "conjunto",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "A hipótese do Dedé: o maior algarismo vai na casa que vale mais, e assim por diante.",
+            "plano": "detalhe",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Agora troque o oito e o seis de lugar: seiscentos e oitenta e um.",
+            "plano": "comparacao",
+            "alvo": "troca"
+          },
+          {
+            "ancora": "Por isso a regra vale para quaisquer cartas: uma centena a mais vale mais do que tudo o que cabe nas duas casas de trás, que chegam no máximo a noventa e nove.",
+            "plano": "detalhe",
+            "alvo": "barras"
+          },
+          {
+            "ancora": "Olhe as cartas oito, um e seis. Como formar o maior número?",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo.",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Fundo claro do curso; Helena de frente, com o título “Estratégias para problemas novos” ao lado dela."
+          },
+          {
+            "ancora": "Oi, eu sou a Helena, e este é o curso Estratégias para problemas novos: problemas de olimpíada que você nunca viu, como a primeira fase de um jogo novo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "É tipo jogo novo, quando eu pulo o tutorial e vou testando?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "É tipo jogo novo, quando eu pulo o tutorial e vou testando?",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quase isso, Zappy!",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: um balão com um ponto de interrogação; um quadro com um teste e um visto; uma seta com a palavra “porquê”."
+          },
+          {
+            "ancora": "Quase isso, Zappy!",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quase isso, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê.",
+            "alvo": "abertura",
+            "mecanismo": "aparecer",
+            "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você."
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Em cada aula, primeiro você assiste; depois, no Faça você, aposta, resolve e explica o porquê.",
+            "alvo": "zappy",
+            "pose": "saudacao"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "abertura",
+            "mecanismo": "troca-estado",
+            "detalhe": "A abertura sai da tela; entra o quarto do Dedé."
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele sentado à escrivaninha, de frente para o notebook; na tela, três cartas viradas e a palavra “Adversário”. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está programando um jogo de cartas no Estúdio, e o adversário é o computador: com três cartas, ele precisa montar o maior número.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Para isso, o Dedé precisa de uma regra que funcione com quaisquer cartas.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação aparece ao lado do notebook com as três áreas fixas: Problema, Hipótese e Teste; na área Problema, três cartas com um ponto de interrogação em cada."
+          },
+          {
+            "ancora": "Que regra você colocaria no programa?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese, vazia, pulsa."
+          },
+          {
+            "ancora": "Que regra você colocaria no programa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que regra você colocaria no programa?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A hipótese do Dedé: o maior algarismo vai na casa que vale mais, e assim por diante.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Hipótese, três casas tracejadas com uma seta de cima para baixo em cada: “maior”, “segundo”, “menor”."
+          },
+          {
+            "ancora": "Ele testou com seis, um e oito e chegou a oitocentos e sessenta e um.",
+            "alvo": "teste",
+            "mecanismo": "mover",
+            "detalhe": "Na área Teste, as cartas 6, 1 e 8 entram nas casas na ordem 8, 6 e 1, uma de cada vez; embaixo, 861 grande."
+          },
+          {
+            "ancora": "Um teste que deu certo prova que a regra vale sempre?",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "O 861 parado; um ponto de interrogação aparece entre a área Hipótese e a área Teste."
+          },
+          {
+            "ancora": "Um teste que deu certo prova que a regra vale sempre?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Repare no que cada casa vale: oitocentos e sessenta e um é oito vezes cem, mais seis vezes dez, mais um.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do 861 aparece 8 × 100 + 6 × 10 + 1, e cada parcela ganha o nome da casa: centenas, dezenas, unidades."
+          },
+          {
+            "ancora": "Agora troque o oito e o seis de lugar: seiscentos e oitenta e um.",
+            "alvo": "troca",
+            "mecanismo": "comparar",
+            "detalhe": "Lado a lado, na mesma escala: 861 e 681; embaixo das centenas, uma barra de 800 e uma de 600; embaixo das dezenas, duas barras curtas de 60 e 80."
+          },
+          {
+            "ancora": "Por isso a regra vale para quaisquer cartas: uma centena a mais vale mais do que tudo o que cabe nas duas casas de trás, que chegam no máximo a noventa e nove.",
+            "alvo": "barras",
+            "mecanismo": "barra",
+            "detalhe": "A barra de 100 aparece ao lado de uma barra de 99, um pouco mais baixa; a área Teste ganha um contorno verde."
+          },
+          {
+            "ancora": "Olhe as cartas oito, um e seis. Como formar o maior número?",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "O quadro mostra só as três cartas soltas, 8, 1 e 6. Depois da pausa, o Dedé forma 861."
+          },
+          {
+            "ancora": "Olhe as cartas oito, um e seis. Como formar o maior número?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Olhe as cartas oito, um e seis. Como formar o maior número?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com a hipótese, o teste 861 e a decomposição, parados, enquanto quem assiste escolhe três cartas e explica a regra"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No clube de programação da escola, a Debinha quis conferir a regra do Dedé com outras cartas: dois, nove e seis. [engaging, energetic, conversational voice] O Dedé fez uma tabela com todas as ordens possíveis, da menor para a maior: são seis números. A Debinha foi casa por casa: o nove na centena, porque é a casa que vale mais. Sobraram o dois e o seis. [curious] Sessenta e dois ou vinte e seis: qual das duas cartas vai na dezena? [short pause] [confident, clear, unhurried voice] O seis. A dezena vale mais que a unidade, então o segundo maior vai na dezena: novecentos e sessenta e dois. [curious] Os dois chegaram ao mesmo número. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] A tabela do Dedé mostra que não sobrou nenhum candidato, porque olhou todos. A regra da Debinha explica por que o maior vence, e continua rápida com mais cartas: com cinco cartas, a tabela teria cento e vinte linhas.\n\n[engaging, energetic, conversational voice] Na reta, cinco décimos chegam à metade. Se eu andar mais um centésimo, passo só um pouquinho da metade.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, o maior na centena; depois, a dezena; e, por fim, ler o número. [engaging, energetic, conversational voice] As cartas são zero, quatro e oito. [curious] Antes de montar, faça a sua aposta: o maior número com essas cartas passa de oitocentos? [short pause] [upbeat, encouraging voice] Organize os cartões e teste sua ideia.",
+      "cena": {
+        "clipe": "video-1-ideia-1",
+        "aula": 1,
+        "titulo": "A tabela e a regra",
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-escola",
+          "debinha-inventor": "debinha-inventor-escola"
+        },
+        "cenario": "clube-de-programacao",
+        "objetos": [
+          "carta-de-numero",
+          "tabela-de-ordens",
+          "casa-tracejada",
+          "numeral-grande",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-iv-2-1-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No clube de programação da escola, a Debinha quis conferir a regra do Dedé com outras cartas: dois, nove e seis.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé fez uma tabela com todas as ordens possíveis, da menor para a maior: são seis números.",
+            "plano": "comparacao",
+            "alvo": "tabela-do-dede"
+          },
+          {
+            "ancora": "Na reta, cinco décimos chegam à metade",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-1-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "As cartas são zero, quatro e oito.",
+            "plano": "conjunto",
+            "alvo": "casas-e-cartoes"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No clube de programação da escola, a Debinha quis conferir a regra do Dedé com outras cartas: dois, nove e seis.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do clube; Dedé e Debinha de uniforme na bancada, com o notebook aberto e três cartas grandes, 2, 9 e 6. Helena à esquerda."
+          },
+          {
+            "ancora": "No clube de programação da escola, a Debinha quis conferir a regra do Dedé com outras cartas: dois, nove e seis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No clube de programação da escola, a Debinha quis conferir a regra do Dedé com outras cartas: dois, nove e seis.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No clube de programação da escola, a Debinha quis conferir a regra do Dedé com outras cartas: dois, nove e seis.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé fez uma tabela com todas as ordens possíveis, da menor para a maior: são seis números.",
+            "alvo": "tabela-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda do quadro, uma tabela cresce linha a linha: 269, 296, 629, 692, 926 e 962."
+          },
+          {
+            "ancora": "A Debinha foi casa por casa: o nove na centena, porque é a casa que vale mais.",
+            "alvo": "casas-da-debinha",
+            "mecanismo": "mover",
+            "detalhe": "Na metade direita, na mesma altura, três casas tracejadas da Debinha; o 9 entra na centena; o 2 e o 6 ficam fora, esperando."
+          },
+          {
+            "ancora": "Sessenta e dois ou vinte e seis: qual das duas cartas vai na dezena?",
+            "alvo": "casa-das-dezenas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a casa das dezenas pulsa."
+          },
+          {
+            "ancora": "Sessenta e dois ou vinte e seis: qual das duas cartas vai na dezena?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O seis.",
+            "alvo": "casas-da-debinha",
+            "mecanismo": "mover",
+            "detalhe": "O 6 entra na dezena e o 2 na unidade; 962 aparece embaixo das casas; na tabela do Dedé, a última linha, 962, ganha contorno."
+          },
+          {
+            "ancora": "Os dois chegaram ao mesmo número. O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A tabela do Dedé mostra que não sobrou nenhum candidato, porque olhou todos.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da tabela, o rótulo “Olhou todos”; embaixo das casas, “Explica o porquê”; atrás da tabela, uma tabela-fantasma muito comprida desce além do quadro."
+          },
+          {
+            "ancora": "Na reta, cinco décimos chegam à metade",
+            "alvo": "computador-iv-2-1-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar As casas depois da vírgula. Demonstrar com outros dados. Na reta, cinco décimos chegam à metade. Se eu andar mais um centésimo, passo só um pouquinho da metade. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 1; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Maior na centena”, “Depois a dezena”, “Ler o número”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "As cartas são zero, quatro e oito.",
+            "alvo": "casas-e-cartoes",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: três casas vazias e os cartões 4, 0 e 8 fora delas, aparecendo quando nomeados."
+          },
+          {
+            "ancora": "As cartas são zero, quatro e oito.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, faça a sua aposta: o maior número com essas cartas passa de oitocentos?",
+            "alvo": "casas-vazias",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum cartão entra nas casas."
+          },
+          {
+            "ancora": "Antes de montar, faça a sua aposta: o maior número com essas cartas passa de oitocentos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "três casas vazias e os cartões 4, 0 e 8 fora delas, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na educação física, a turma cronometrou uma volta na quadra. A Debinha fez em nove vírgula oito segundos, e o Dedé, em nove vírgula setenta e cinco. [thoughtful] Perdi: setenta e cinco é maior que oito, então meu tempo foi maior. [curious] Onde está a falha no raciocínio do Dedé? [short pause] [reassuring, encouraging voice] Depois da vírgula, cada casa também vale pela posição. O sete de nove vírgula setenta e cinco está na casa dos décimos, e o cinco, na dos centésimos. Comparar setenta e cinco com oito mistura casas diferentes. [confident, clear, unhurried voice] Comparando casa por casa, da esquerda para a direita: os dois têm nove inteiros, e nos décimos o Dedé tem sete e a Debinha tem oito. Então o tempo do Dedé é menor. [pleased, lively voice] E, numa corrida, o menor tempo vence. O Dedé foi o mais rápido e nem tinha percebido. [engaging, energetic, conversational voice] É a mesma ideia das cartas: a casa da esquerda decide, e as de trás só desempatam. [upbeat, encouraging voice] Como você explicaria ao Dedé por que nove vírgula setenta e cinco é menor que nove vírgula oito? [short pause] Alinhe as vírgulas e compare casa por casa.",
+      "cena": {
+        "clipe": "video-1-conferir",
+        "aula": 1,
+        "titulo": "Olho no raciocínio: setenta e cinco contra oito",
+        "duracaoEstimadaS": 80,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-esporte",
+          "debinha-inventor": "debinha-inventor-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "placar-eletronico",
+          "cronometro",
+          "balao-de-pensamento",
+          "quadro-de-casas-decimais",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Na educação física, a turma cronometrou uma volta na quadra.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Depois da vírgula, cada casa também vale pela posição.",
+            "plano": "detalhe",
+            "alvo": "casas"
+          },
+          {
+            "ancora": "E, numa corrida, o menor tempo vence.",
+            "plano": "conjunto",
+            "alvo": "balao"
+          },
+          {
+            "ancora": "É a mesma ideia das cartas: a casa da esquerda decide, e as de trás só desempatam.",
+            "plano": "medio",
+            "alvo": "cena"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na educação física, a turma cronometrou uma volta na quadra.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; Dedé e Debinha de camiseta de time, ofegantes, ao lado da arquibancada; no placar eletrônico, dois tempos: 9,8 s e 9,75 s. Helena à esquerda."
+          },
+          {
+            "ancora": "Na educação física, a turma cronometrou uma volta na quadra.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na educação física, a turma cronometrou uma volta na quadra.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na educação física, a turma cronometrou uma volta na quadra.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Perdi: setenta e cinco é maior que oito, então meu tempo foi maior.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, de ombros caídos; um balão de pensamento sobre ele com 75 > 8; nada mais se mexe."
+          },
+          {
+            "ancora": "Perdi: setenta e cinco é maior que oito, então meu tempo foi maior.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "Perdi: setenta e cinco é maior que oito, então meu tempo foi maior.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde está a falha no raciocínio do Dedé?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Onde está a falha no raciocínio do Dedé?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde está a falha no raciocínio do Dedé?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Depois da vírgula, cada casa também vale pela posição.",
+            "alvo": "casas",
+            "mecanismo": "contorno",
+            "detalhe": "Os dois tempos um embaixo do outro, com as vírgulas alinhadas; sobre as casas, os nomes unidades, décimos e centésimos; o 7 e o 8 ganham contorno."
+          },
+          {
+            "ancora": "Comparando casa por casa, da esquerda para a direita: os dois têm nove inteiros, e nos décimos o Dedé tem sete e a Debinha tem oito.",
+            "alvo": "decimos",
+            "mecanismo": "comparar",
+            "detalhe": "Uma seta compara os dois 9, iguais, e depois o 7 e o 8; os centésimos ficam apagados."
+          },
+          {
+            "ancora": "E, numa corrida, o menor tempo vence.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão do Dedé some; ele olha o placar e sorri; a Debinha bate a mão na dele."
+          },
+          {
+            "ancora": "E, numa corrida, o menor tempo vence.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E, numa corrida, o menor tempo vence.",
+            "alvo": "dede-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "E, numa corrida, o menor tempo vence.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "É a mesma ideia das cartas: a casa da esquerda decide, e as de trás só desempatam.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que nove vírgula setenta e cinco é menor que nove vírgula oito?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé por que nove vírgula setenta e cinco é menor que nove vírgula oito?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os dois tempos alinhados pela vírgula no placar, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

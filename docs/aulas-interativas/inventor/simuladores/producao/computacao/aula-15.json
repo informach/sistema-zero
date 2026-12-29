@@ -1,0 +1,412 @@
+{
+  "aula": 15,
+  "titulo": "Uma página para a turma",
+  "manifesto": "cursos/computacao/aula-15.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] No intervalo, um colega abriu o Pega-Pipoca no tablet da sala e ficou parado, sem saber o que fazer nem como ganhar. O jogo estava pronto, mas faltava conversar com quem joga. [curious] Uma página de jogo responde a poucas perguntas: o que é o jogo, como se joga, como a partida termina e quem fez. Esse texto é a documentação, e vale tanto quanto a programação, porque deixa outra pessoa jogar sem você do lado. [interested, animated voice] Na fase um, a Debinha escreveu: Pega-Pipoca, pegue as pipocas com o pote, milho queimado não vale ponto, faça 5 pontos para vencer. [curious] Responda com o polegar: só com o título, dá para saber como ganhar? [short pause] [pleased, lively voice] Não dá, porque quem diz como ganhar é a meta. [thoughtful] E se a meta mudar de 5 para 8, o que precisa mudar junto na página? [short pause] [upbeat, encouraging voice] A instrução precisa acompanhar a meta. Confira a sua página com esse olhar.",
+      "cena": {
+        "clipe": "computacao-inventor-a15-p01",
+        "aula": 15,
+        "titulo": "O jogo sem manual",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "cenario": "sala-de-aula",
+        "objetos": [
+          "tablet-da-sala",
+          "colega-confuso",
+          "quatro-perguntas",
+          "pagina-do-jogo",
+          "manual-da-debinha",
+          "meta-cinco",
+          "pagina-em-branco"
+        ],
+        "planos": [
+          {
+            "ancora": "No intervalo, um colega abriu o Pega-Pipoca no tablet da sala",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o que é o jogo, como se joga, como a partida termina e quem fez.",
+            "plano": "detalhe",
+            "alvo": "quatro-perguntas"
+          },
+          {
+            "ancora": "Esse texto é a documentação,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Na fase um, a Debinha escreveu:",
+            "plano": "detalhe",
+            "alvo": "manual-da-debinha"
+          },
+          {
+            "ancora": "só com o título, dá para saber como ganhar?",
+            "plano": "detalhe",
+            "alvo": "pagina-do-jogo"
+          },
+          {
+            "ancora": "Não dá, porque quem diz como ganhar é a meta.",
+            "plano": "detalhe",
+            "alvo": "meta-cinco"
+          },
+          {
+            "ancora": "E se a meta mudar de 5 para 8, o que precisa mudar junto na página?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "A instrução precisa acompanhar a meta.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No intervalo, um colega abriu o Pega-Pipoca no tablet da sala",
+            "alvo": "colega-confuso",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de aula no intervalo; um colega em silhueta segura o tablet com o jogo aberto, cercado de pontos de interrogação; a dupla observa de longe"
+          },
+          {
+            "ancora": "No intervalo, um colega abriu o Pega-Pipoca no tablet da sala",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No intervalo, um colega abriu o Pega-Pipoca no tablet da sala",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "No intervalo, um colega abriu o Pega-Pipoca no tablet da sala",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "o que é o jogo, como se joga, como a partida termina e quem fez.",
+            "alvo": "quatro-perguntas",
+            "mecanismo": "contar",
+            "detalhe": "No quadro de hipótese, quatro perguntas curtas acendem uma a uma, cada uma com um ícone: lâmpada, mão, bandeira e pessoas"
+          },
+          {
+            "ancora": "o que é o jogo, como se joga, como a partida termina e quem fez.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Esse texto é a documentação,",
+            "alvo": "pagina-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado de uma página de jogo desenhada, com o título no alto e espaços para as respostas"
+          },
+          {
+            "ancora": "Esse texto é a documentação,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na fase um, a Debinha escreveu:",
+            "alvo": "manual-da-debinha",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "A página ganha quatro linhas, uma a uma, cada uma ao lado do ícone da pergunta que responde; a linha da meta tem um 5 grande"
+          },
+          {
+            "ancora": "Na fase um, a Debinha escreveu:",
+            "alvo": "debinha-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "só com o título, dá para saber como ganhar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Não dá, porque quem diz como ganhar é a meta.",
+            "alvo": "meta-cinco",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A linha da meta se descobre e ganha contorno; o colega em silhueta acena que entendeu"
+          },
+          {
+            "ancora": "Não dá, porque quem diz como ganhar é a meta.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não dá, porque quem diz como ganhar é a meta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E se a meta mudar de 5 para 8, o que precisa mudar junto na página?",
+            "alvo": "meta-cinco",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "No jogo, ao lado, o fim da partida passa a 8; a página continua com o 5, parada"
+          },
+          {
+            "ancora": "E se a meta mudar de 5 para 8, o que precisa mudar junto na página?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "A instrução precisa acompanhar a meta.",
+            "alvo": "pagina-em-branco",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, uma página de jogo em branco, com espaços para título, meta e tema"
+          },
+          {
+            "ancora": "A instrução precisa acompanhar a meta.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o jogo com a meta 8 ao lado da página que ainda diz 5 e a página em branco ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] A dupla quer mostrar o Pega-Pipoca numa página do mural da escola. [pleased, lively voice] Antes de publicar, vou ler tudo como se fosse de fora. [engaging, energetic, conversational voice] Na capa, o Dedé pôs uma foto de um colega rindo no intervalo, sem perguntar se ele deixava. Nos créditos estava só feito pelo Dedé, mas a Debinha programou o placar, a base do jogo veio pronta, e uma ferramenta de inteligência artificial deu a ideia do milho queimado. E a página ia ficar aberta para qualquer pessoa da internet. [curious] Aponte o que não pode entrar na página sem pedir antes. [short pause] [pleased, lively voice] A foto do colega: imagem de uma pessoa só entra com a autorização dela. [thoughtful] E por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta? [short pause] [interested, animated voice] Assim dá para distinguir o que a dupla criou, o que adaptou e de onde veio a ideia.\n\n[engaging, energetic, conversational voice] Minha página mostra a meta da corrida. Se eu mudar a meta, preciso mudar a instrução também. Testo como leitora e verifico a autorização da arte e os créditos antes de publicar.\n\n[upbeat, encouraging voice] Agora é a sua vez: crie a página do seu jogo e, depois, prepare o mural da turma com autorização e créditos. Por fim, escreva a sua instrução, teste a página e publique no mural simulado.",
+      "cena": {
+        "clipe": "computacao-inventor-a15-p02",
+        "aula": 15,
+        "titulo": "Antes de mostrar para a escola",
+        "duracaoEstimadaS": 93,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "mural-da-escola",
+          "capa-com-foto",
+          "foto-do-colega",
+          "creditos-so-dede",
+          "quem-contribuiu",
+          "cadeado-de-publico",
+          "mural-da-turma",
+          "computador-iv-0-15-3"
+        ],
+        "planos": [
+          {
+            "ancora": "numa página do mural da escola.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Antes de publicar, vou ler tudo como se fosse de fora.",
+            "plano": "proximo",
+            "alvo": "debinha-inventor"
+          },
+          {
+            "ancora": "uma foto de um colega rindo no intervalo,",
+            "plano": "detalhe",
+            "alvo": "foto-do-colega"
+          },
+          {
+            "ancora": "Nos créditos estava só feito pelo Dedé,",
+            "plano": "detalhe",
+            "alvo": "creditos-so-dede"
+          },
+          {
+            "ancora": "mas a Debinha programou o placar,",
+            "plano": "detalhe",
+            "alvo": "quem-contribuiu"
+          },
+          {
+            "ancora": "a página ia ficar aberta para qualquer pessoa da internet.",
+            "plano": "detalhe",
+            "alvo": "cadeado-de-publico"
+          },
+          {
+            "ancora": "Aponte o que não pode entrar na página sem pedir antes.",
+            "plano": "detalhe",
+            "alvo": "capa-com-foto"
+          },
+          {
+            "ancora": "A foto do colega:",
+            "plano": "detalhe",
+            "alvo": "foto-do-colega"
+          },
+          {
+            "ancora": "por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Assim dá para distinguir o que a dupla criou, o que adaptou e de onde veio a ideia.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Minha página mostra a meta da corrida",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-15-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "numa página do mural da escola.",
+            "alvo": "mural-da-escola",
+            "mecanismo": "aparecer",
+            "detalhe": "A dupla diante do computador da bancada, com a prévia da página do Pega-Pipoca no mural da escola"
+          },
+          {
+            "ancora": "numa página do mural da escola.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "numa página do mural da escola.",
+            "alvo": "dede-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "numa página do mural da escola.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de publicar, vou ler tudo como se fosse de fora.",
+            "alvo": "debinha-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "A Debinha se afasta da tela, com a mão no queixo, e lê de longe"
+          },
+          {
+            "ancora": "Antes de publicar, vou ler tudo como se fosse de fora.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "expressao": "atencao",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "uma foto de um colega rindo no intervalo,",
+            "alvo": "foto-do-colega",
+            "mecanismo": "aparecer",
+            "detalhe": "A capa com a foto do colega, desenhada em silhueta, sem rosto reconhecível"
+          },
+          {
+            "ancora": "uma foto de um colega rindo no intervalo,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Nos créditos estava só feito pelo Dedé,",
+            "alvo": "creditos-so-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Os créditos da página com uma linha só, o nome do Dedé"
+          },
+          {
+            "ancora": "Nos créditos estava só feito pelo Dedé,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "mas a Debinha programou o placar,",
+            "alvo": "quem-contribuiu",
+            "mecanismo": "contar",
+            "detalhe": "Ao lado dos créditos, três ícones aparecem um a um: a Debinha com o placar, uma caixa de base pronta e um balão de sugestão de assistente, sem logotipo"
+          },
+          {
+            "ancora": "mas a Debinha programou o placar,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "a página ia ficar aberta para qualquer pessoa da internet.",
+            "alvo": "cadeado-de-publico",
+            "mecanismo": "aparecer",
+            "detalhe": "Um globo aparece acima da página, com um cadeado aberto ao lado"
+          },
+          {
+            "ancora": "a página ia ficar aberta para qualquer pessoa da internet.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Aponte o que não pode entrar na página sem pedir antes.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A foto do colega:",
+            "alvo": "foto-do-colega",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A foto ganha um contorno de alerta e um ícone de pedido de autorização"
+          },
+          {
+            "ancora": "A foto do colega:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Assim dá para distinguir o que a dupla criou, o que adaptou e de onde veio a ideia.",
+            "alvo": "quem-contribuiu",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Ligar o trabalho da dupla, a base pronta e a sugestão da ferramenta às respectivas linhas dos créditos"
+          },
+          {
+            "ancora": "Assim dá para distinguir o que a dupla criou, o que adaptou e de onde veio a ideia.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Minha página mostra a meta da corrida",
+            "alvo": "computador-iv-0-15-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Texto na mesa do Inventor. Mostrar Manual da corrida. Demonstrar com outros dados. Minha página mostra a meta da corrida. Se eu mudar a meta, preciso mudar a instrução também. Testo como leitora e verifico a autorização da arte e os créditos antes de publicar. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "mural-da-turma",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a página em branco do jogo e o mural da turma com uma capa vazia, um campo de créditos e um cadeado"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os créditos com só o nome do Dedé ao lado dos ícones de quem contribuiu e o mural da turma vazio ao fundo; Helena em escuta"
+      }
+    }
+  ]
+}

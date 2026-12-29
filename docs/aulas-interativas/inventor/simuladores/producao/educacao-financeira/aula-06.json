@@ -1,0 +1,308 @@
+{
+  "aula": 6,
+  "titulo": "Compromissos e preços",
+  "manifesto": "cursos/educacao-financeira/aula-6.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "A avó de Debinha pegou trezentos reais emprestados no banco para consertar a geladeira e vai pagar em prestações de noventa e cinco. Debinha fez a conta rápida: pagou noventa e cinco, a dívida cai noventa e cinco. Faz sentido?\n\nAinda não, porque a prestação faz dois serviços ao mesmo tempo. Lembra do aluguel do dinheiro? Primeiro, ela paga os juros do mês, calculados sobre o que a avó ainda deve. Neste empréstimo, são cinco por cento ao mês sobre os trezentos. O que sobra da prestação, depois dos juros, é a parte que de fato devolve o dinheiro e diminui a dívida, e ela tem um nome: amortização. Cada prestação também é um compromisso: ela precisa caber no orçamento de todos os meses do empréstimo.\n\nAgora é com você: antes de calcular, dá um palpite. Dos noventa e cinco da primeira prestação, quanto vai mesmo diminuir a dívida?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a06-p01",
+        "aula": 6,
+        "duracaoEstimadaS": 72,
+        "elenco": [
+          "helena",
+          "debinha-inventor"
+        ],
+        "cenario": "cozinha-avo",
+        "objetos": [
+          "geladeira",
+          "barra-divida",
+          "faixa-prestacao",
+          "meme-bicicleta-alugada",
+          "coluna-juros",
+          "coluna-amortizacao",
+          "calendario-meses",
+          "figurante-avo"
+        ],
+        "planos": [
+          {
+            "ancora": "A avó de Debinha pegou trezentos reais emprestados",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Debinha fez a conta rápida",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A avó de Debinha pegou trezentos reais emprestados",
+            "alvo": "barra-divida",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Cozinha da avó: a geladeira consertada, a avó, figurante, com um papel do banco, e Debinha ao lado. Uma barra de dívida de 300 e uma faixa de prestação de 95 aparecem no painel."
+          },
+          {
+            "ancora": "A avó de Debinha pegou trezentos reais emprestados",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Debinha fez a conta rápida",
+            "alvo": "faixa-prestacao",
+            "mecanismo": "mover",
+            "detalhe": "Um balão de Debinha arrasta a faixa inteira de 95 para dentro da barra da dívida."
+          },
+          {
+            "ancora": "Faz sentido?",
+            "alvo": "faixa-prestacao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A faixa de 95 parada encostada na barra da dívida. Pausa de 3 s."
+          },
+          {
+            "ancora": "Faz sentido?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "a prestação faz dois serviços ao mesmo tempo",
+            "alvo": "faixa-prestacao",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A faixa de 95 volta e se divide em duas partes sem número: uma com o rótulo juros do mês e outra pontilhada."
+          },
+          {
+            "ancora": "a prestação faz dois serviços ao mesmo tempo",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Primeiro, ela paga os juros do mês",
+            "alvo": "coluna-juros",
+            "mecanismo": "mover",
+            "detalhe": "A bicicleta alugada da aula de juros aparece pequena no canto; a parte dos juros vai para uma coluna própria, sem tocar a dívida."
+          },
+          {
+            "ancora": "Primeiro, ela paga os juros do mês",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "ela tem um nome: amortização",
+            "alvo": "coluna-amortizacao",
+            "mecanismo": "aparecer",
+            "detalhe": "A parte pontilhada ganha o rótulo amortização e uma seta até a barra da dívida, sem encostar nela."
+          },
+          {
+            "ancora": "ela tem um nome: amortização",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Cada prestação também é um compromisso",
+            "alvo": "calendario-meses",
+            "mecanismo": "aparecer",
+            "detalhe": "Um calendário de meses com uma faixa de 95 em cada folha."
+          },
+          {
+            "ancora": "Cada prestação também é um compromisso",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "quanto vai mesmo diminuir a dívida?",
+            "alvo": "coluna-amortizacao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A barra de 300 inteira e a amortização pontilhada, sem número. Pausa de 4 s."
+          },
+          {
+            "ancora": "quanto vai mesmo diminuir a dívida?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "A barra da dívida de 300 inteira, a coluna dos juros sem número e a amortização pontilhada com a seta parada."
+      }
+    },
+    {
+      "voz": "A mesada de Dedé subiu dez por cento, de cinquenta para cinquenta e cinco reais. Dez por cento a mais, finalmente uma mesada de respeito! A festa durou até ele ver que o lanche da cantina subiu de cinco para seis. Antes, cinquenta reais pagavam dez lanches. E agora, com cinquenta e cinco?\n\nAgora pagam nove, e ainda sobra um real. Ele tem mais reais na mão, mas compra menos lanches: o dinheiro dele perdeu poder de compra. Quando muitos preços sobem ao longo do tempo, isso tem um nome: inflação. E ela não é medida por um produto só. Um índice de preços, como o IPCA, acompanha uma cesta grande de produtos e serviços, por isso o lanche de Dedé sozinho não mede a inflação, e cada família pode sentir uma alta diferente da média.\n\nAmortizar é reduzir o que se deve. Dos reais de cada parcela, só parte reduz a dívida. O restante paga juros. Vou avançar até uma despesa já marcada.\n\nAgora a cesta de compras de uma família: antes, duzentos reais pagavam tudo. O orçamento cresceu cinco por cento, e a mesma cesta ficou dez por cento mais cara. Com o orçamento novo, dá para repetir a mesma compra?\n\nSepare as partes da prestação. Depois, compare o novo orçamento com o preço da cesta.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a06-p02",
+        "aula": 6,
+        "duracaoEstimadaS": 102,
+        "elenco": [
+          "helena",
+          "dede-inventor"
+        ],
+        "cenario": "cantina-escola",
+        "objetos": [
+          "primeiro-desafio-06",
+          "barra-mesada",
+          "etiqueta-lanche",
+          "lanches",
+          "foto-antes",
+          "etiquetas-cidade",
+          "cesta-indice",
+          "barras-cesta",
+          "computador-iv-1-6-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A mesada de Dedé subiu dez por cento",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o lanche da cantina subiu de cinco para seis",
+            "plano": "próximo",
+            "alvo": "etiqueta"
+          },
+          {
+            "ancora": "E agora, com cinquenta e cinco?",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "isso tem um nome: inflação",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Um índice de preços, como o IPCA",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Amortizar é reduzir o que se deve",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-6-3"
+          },
+          {
+            "ancora": "Separe as partes da prestação.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A mesada de Dedé subiu dez por cento",
+            "alvo": "barra-mesada",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Cantina da escola: Dedé com o celular mostrando a mesada; uma barra de 50 cresce para 55."
+          },
+          {
+            "ancora": "A mesada de Dedé subiu dez por cento",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Dez por cento a mais, finalmente uma mesada de respeito!",
+            "alvo": "dede-inventor",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala, com o celular no alto; a barra de 55 continua à vista."
+          },
+          {
+            "ancora": "Dez por cento a mais, finalmente uma mesada de respeito!",
+            "alvo": "dede-inventor",
+            "pose": "falando"
+          },
+          {
+            "ancora": "o lanche da cantina subiu de cinco para seis",
+            "alvo": "etiqueta-lanche",
+            "mecanismo": "troca de estado",
+            "detalhe": "A etiqueta do lanche troca de 5 para 6; Dedé para no meio da comemoração."
+          },
+          {
+            "ancora": "E agora, com cinquenta e cinco?",
+            "alvo": "lanches",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "À esquerda, a foto de antes com 50 e dez lanches; à direita, 55 sem lanches desenhados. Pausa de 3 s."
+          },
+          {
+            "ancora": "E agora, com cinquenta e cinco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Agora pagam nove",
+            "alvo": "lanches",
+            "mecanismo": "contar",
+            "detalhe": "Nove lanches aparecem do lado direito, um por número, e uma moeda de 1 sobra."
+          },
+          {
+            "ancora": "Agora pagam nove",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "perdeu poder de compra",
+            "alvo": "foto-antes",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Antes e agora lado a lado: mais reais e menos lanches."
+          },
+          {
+            "ancora": "perdeu poder de compra",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "isso tem um nome: inflação",
+            "alvo": "etiquetas-cidade",
+            "mecanismo": "troca de estado",
+            "detalhe": "Várias etiquetas da cidade sobem um pouco ao mesmo tempo."
+          },
+          {
+            "ancora": "isso tem um nome: inflação",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Um índice de preços, como o IPCA",
+            "alvo": "cesta-indice",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma cesta grande com muitos itens e o cartão IPCA; o lanche de Dedé é um item pequeno dentro dela."
+          },
+          {
+            "ancora": "Um índice de preços, como o IPCA",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Amortizar é reduzir o que se deve",
+            "alvo": "computador-iv-1-6-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Inventor. Mostrar O caixa no mês seguinte. Demonstrar com outros dados. Amortizar é reduzir o que se deve. Dos reais de cada parcela, só parte reduz a dívida. O restante paga juros. Vou avançar até uma despesa já marcada. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora a cesta de compras de uma família",
+            "alvo": "barras-cesta",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Duas barras de 200 alinhadas, uma do orçamento e outra da cesta; ao lado delas, as setas 5% e 10%, sem barras novas."
+          },
+          {
+            "ancora": "dá para repetir a mesma compra?",
+            "alvo": "barras-cesta",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas barras iguais e as setas paradas; nenhum trecho novo desenhado. Pausa de 4 s."
+          },
+          {
+            "ancora": "dá para repetir a mesma compra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Separe as partes da prestação.",
+            "alvo": "primeiro-desafio-06",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar a prestação de R$ 95 e os lugares dos juros e da amortização. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Separe as partes da prestação.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com a prestação de R$ 95 e os lugares dos juros e da amortização, sem resposta marcada."
+      }
+    }
+  ]
+}

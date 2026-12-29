@@ -1,0 +1,256 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-27-conjuntos",
+  "title": "Conjuntos que se sobrepõem",
+  "blocks": [
+    {
+      "key": "video-27-ideia",
+      "plannedVideo": "Título: Praia ou serra\n\nFala integral e direção visual no roteiro 27-conjuntos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-27-aplicar",
+      "plannedVideo": "Título: O meio grande\n\nFala integral e direção visual no roteiro 27-conjuntos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: quem aceita os dois fica no meio, dentro dos dois aros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "34 usam A, 27 usam B e 8 usam os dois. Onde ficam os 8? Toque na região.",
+                "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 1,
+                  "a": 34,
+                  "b": 27,
+                  "ab": 8,
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Quem usa pelo menos um: dá 34 + 27 = 61?",
+                    "opcoes": ["Dá 61", "Dá menos"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 34, 27 e 8",
+                    "linhas": [
+                      "34 usam A, 27 usam B e 8 usam os dois.",
+                      "Pelo menos um: 34 + 27 = 61.",
+                      "Confiro: 61 é mais que 34 e mais que 27.",
+                      "Resposta: 61 usam pelo menos um."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Pelo menos um: 34 + 27 + 8 = 69.",
+                      "Pelo menos um: 34 − 8 = 26.",
+                      "Os 8 do meio estão no 34 e no 27: 34 + 27 − 8 = 53."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 26,
+                      "erros": [
+                        {
+                          "valor": 34,
+                          "fala": "34 conta também os 8 do meio. Só A é sem eles."
+                        }
+                      ],
+                      "outro": "Só A é quem usa A e não está no meio."
+                    },
+                    {
+                      "certo": 19,
+                      "erros": [
+                        {
+                          "valor": 27,
+                          "fala": "27 conta também os 8 do meio. Só B é sem eles."
+                        }
+                      ],
+                      "outro": "Só B é quem usa B e não está no meio."
+                    },
+                    {
+                      "certo": 53,
+                      "erros": [
+                        {
+                          "valor": 61,
+                          "fala": "Os 8 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "Faltou o meio: os 8 que usam os dois."
+                        },
+                        {
+                          "valor": 37,
+                          "fala": "Tirou o meio duas vezes: o meio conta uma vez."
+                        }
+                      ],
+                      "outro": "Some as três regiões, cada uma uma vez."
+                    }
+                  ],
+                  "explanation": "Isso! 26 + 8 + 19 = 53. Os 8 do meio contam uma vez só.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "",
+                      "Comparar não confere a conta. O 61 vem do erro de antes: procure.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Somar o meio de novo piora: os 8 já estão dentro do 34 e do 27.",
+                      "26 é só A. Faltam o meio e só B.",
+                      "Isso! 26 + 8 + 19 = 53. Os 8 do meio contam uma vez só."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: só sensor e só motor já estão sem o meio, então o meio entra somando, uma vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora: 40 usam A, 33 usam B e 17 usam os dois. Quantos usam pelo menos um?",
+                "hints": ["Ponha o 17 no meio. Depois pense em só A e só B."],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 2,
+                  "a": 40,
+                  "b": 33,
+                  "ab": 17,
+                  "lacunas": [2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Agora 40, 33 e 17 nos dois. O total passa de 50?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 40, 33 e 17",
+                    "linhas": [
+                      "40 usam A, 33 usam B e 17 usam os dois.",
+                      "Só A: 40 − 17 = 23. Só B: 33 − 17 = 16.",
+                      "A regra é sempre tirar o meio: 23 + 16 − 17 = 22.",
+                      "Resposta: 22 usam pelo menos um."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Só A e só B já não têm o meio: some o meio uma vez, 23 + 17 + 16 = 56.",
+                      "Tirar o meio mais uma vez: 23 + 16 − 17 − 17 = 5.",
+                      "Faltou só somar 40 + 33 = 73."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 56,
+                      "erros": [
+                        {
+                          "valor": 73,
+                          "fala": "Os 17 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 39,
+                          "fala": "Tirou o meio duas vezes."
+                        },
+                        {
+                          "valor": 90,
+                          "fala": "Somar o meio de novo piora: os 17 já estão no 40 e no 33."
+                        }
+                      ],
+                      "outro": "Conte cada região uma vez: só A, o meio e só B."
+                    }
+                  ],
+                  "explanation": "Isso! 23 + 17 + 16 = 56. O meio conta uma vez só.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "Esta está certa: só A e só B já estão sem os 17 do meio.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 23 + 17 + 16 = 56. O meio conta uma vez só.",
+                      "Tirar de novo piora. Só A e só B já estão sem o meio.",
+                      "Em 73, os 17 do meio contam duas vezes."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Praia ou serra",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio dos aros quem está nos dois, separar só A e só B, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "O meio grande",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio dos aros quem está nos dois, separar só A e só B, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
+      "intent": "explanation",
+      "blockKeys": ["video-27-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-27-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Contar quem está em pelo menos um de dois grupos pondo no meio dos aros quem está nos dois, separar só A e só B, e explicar por que a soma dos dois grupos conta o meio duas vezes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

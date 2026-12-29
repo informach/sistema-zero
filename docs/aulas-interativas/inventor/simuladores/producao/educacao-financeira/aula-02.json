@@ -1,0 +1,361 @@
+{
+  "aula": 2,
+  "titulo": "Escolhas e organização",
+  "manifesto": "cursos/educacao-financeira/aula-2.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Faltam vinte minutos para o clube gravar o primeiro episódio do podcast, e Dedé descobre que o único cabo do microfone quebrou. Na mesma hora, pisca no celular um anúncio de luzes coloridas para estúdio, com um relógio contando os últimos minutos da promoção. São dois relógios correndo. Com essas luzes, o podcast vai parecer coisa de profissional! Qual dos dois prazos atrapalha mesmo a gravação?\n\nO da gravação, porque sem cabo o som não chega ao gravador. Por isso, antes de comprar qualquer coisa, vale separar três coisas: o que impede o objetivo de hoje, o que o clube já tem e o que só está fazendo pressão. O cabo quebrado impede, o microfone já está na mesa, e o relógio do anúncio é pressão, feito para a gente decidir antes de pensar. Querer as luzes é natural, e elas podem até entrar no plano, só que depois, com calma e comparando preços.\n\nAgora imagine que uma turma vizinha oferece um cabo emprestado, e a gravação continua no mesmo horário. Só um dado mudou. Comprar alguma coisa continua sendo urgente?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a02-p01",
+        "aula": 2,
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "cenario": "estudio-podcast",
+        "objetos": [
+          "microfone",
+          "cabo-quebrado",
+          "relogio-gravacao",
+          "celular-anuncio",
+          "relogio-promocao",
+          "balao-luzes",
+          "tres-colunas",
+          "cabo-emprestado",
+          "figurantes-turma-vizinha"
+        ],
+        "planos": [
+          {
+            "ancora": "Faltam vinte minutos para o clube gravar o primeiro episódio do podcast",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o único cabo do microfone quebrou",
+            "plano": "detalhe",
+            "alvo": "cabo"
+          },
+          {
+            "ancora": "pisca no celular um anúncio de luzes coloridas",
+            "plano": "próximo",
+            "alvo": "celular"
+          },
+          {
+            "ancora": "Com essas luzes, o podcast vai parecer coisa de profissional!",
+            "plano": "próximo"
+          },
+          {
+            "ancora": "Qual dos dois prazos atrapalha mesmo a gravação?",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Querer as luzes é natural",
+            "plano": "médio"
+          },
+          {
+            "ancora": "uma turma vizinha oferece um cabo emprestado",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Faltam vinte minutos para o clube gravar o primeiro episódio do podcast",
+            "alvo": "relogio-gravacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Estúdio improvisado: Debinha ajeita o fone, Dedé segura o microfone; um relógio de parede marca a hora da gravação."
+          },
+          {
+            "ancora": "Faltam vinte minutos para o clube gravar o primeiro episódio do podcast",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o único cabo do microfone quebrou",
+            "alvo": "cabo-quebrado",
+            "mecanismo": "troca de estado",
+            "detalhe": "O cabo partido ao meio na mão de Dedé."
+          },
+          {
+            "ancora": "pisca no celular um anúncio de luzes coloridas",
+            "alvo": "celular-anuncio",
+            "mecanismo": "aparecer",
+            "detalhe": "Celular desenhado com o anúncio de luzes e um relógio de promoção, sem marca nem botão; um balão mostra Dedé imaginando o estúdio todo colorido."
+          },
+          {
+            "ancora": "Com essas luzes, o podcast vai parecer coisa de profissional!",
+            "alvo": "dede-inventor",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala, de olho no balão com o estúdio todo colorido; os dois relógios continuam correndo."
+          },
+          {
+            "ancora": "Com essas luzes, o podcast vai parecer coisa de profissional!",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[excited]"
+          },
+          {
+            "ancora": "Qual dos dois prazos atrapalha mesmo a gravação?",
+            "alvo": "relogio-promocao",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois relógios lado a lado, o da gravação e o da promoção, parados. Pausa de 3 s."
+          },
+          {
+            "ancora": "Qual dos dois prazos atrapalha mesmo a gravação?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "sem cabo o som não chega ao gravador",
+            "alvo": "cabo-quebrado",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma onda de som sai do microfone e para no corte do cabo."
+          },
+          {
+            "ancora": "sem cabo o som não chega ao gravador",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "vale separar três coisas",
+            "alvo": "tres-colunas",
+            "mecanismo": "aparecer",
+            "detalhe": "Três colunas desenhadas com um ícone em cada, sem palavras: sinal de pare, caixa cheia e relógio."
+          },
+          {
+            "ancora": "vale separar três coisas",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "O cabo quebrado impede",
+            "alvo": "tres-colunas",
+            "mecanismo": "mover",
+            "detalhe": "O cabo, o microfone e o relógio da promoção vão, um por vez, para a sua coluna."
+          },
+          {
+            "ancora": "O cabo quebrado impede",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Querer as luzes é natural",
+            "alvo": "balao-luzes",
+            "mecanismo": "mover",
+            "detalhe": "Helena em plano médio; o balão das luzes fica pequeno num canto do quadro de planos."
+          },
+          {
+            "ancora": "uma turma vizinha oferece um cabo emprestado",
+            "alvo": "cabo-emprestado",
+            "mecanismo": "mover",
+            "detalhe": "Na porta, figurantes da turma vizinha estendem um cabo; o relógio da gravação continua com a mesma hora."
+          },
+          {
+            "ancora": "Comprar alguma coisa continua sendo urgente?",
+            "alvo": "celular-anuncio",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O cabo emprestado na mão de Debinha, o celular com o anúncio aceso e as colunas paradas. Pausa de 4 s."
+          },
+          {
+            "ancora": "Comprar alguma coisa continua sendo urgente?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O cabo emprestado, o anúncio ainda aceso e as três colunas; nenhuma compra decidida."
+      }
+    },
+    {
+      "voz": "Dedé resolveu descobrir para onde vai a mesada. Ele começou março com quinze reais guardados. No mês, entraram cinquenta de mesada e vinte de um trabalho de fim de semana, ajudando a tia na feira. Saíram vinte e cinco em lanches e doze na recarga do celular. E a tia já prometeu mais vinte para abril.\n\nEntão ele separa o que é de março. Entradas: cinquenta mais vinte, setenta. Saídas: vinte e cinco mais doze, trinta e sete. Setenta menos trinta e sete dão trinta e três, e esse é o resultado do mês, o quanto março acrescentou. Só que o mês não começou do zero: com os quinze que já estavam lá, o saldo final de março é quarenta e oito. Já soma os vinte da tia, que é dinheiro certo! Calma, Zappy: e os vinte prometidos entram nessa conta? Ainda não, porque são de abril e nem chegaram.\n\nAntes de aumentar um gasto, separo transporte e reserva. Posso comparar dois planos que usam o mesmo dinheiro. A mesma assinatura volta todo mês. Vou comparar dois meses, com e sem a assinatura. O banco mostra os lançamentos. Para cancelar a assinatura, a turma procura o serviço que fez a cobrança.\n\nAgora o caixa do clube: abril começou com trinta reais, entraram cento e quarenta, saíram oitenta e cinco de materiais e vinte e cinco de transporte, e o patrocínio de maio já foi prometido. Qual foi o resultado de abril, e com quanto o caixa termina o mês?\n\nPrimeiro, separe o que impede a gravação do que pode esperar. Depois, organize o caixa de abril.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a02-p02",
+        "aula": 2,
+        "duracaoEstimadaS": 122,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "zappy"
+        ],
+        "cenario": "escrivaninha-dede",
+        "objetos": [
+          "primeiro-desafio-02",
+          "folha-colunas",
+          "cofrinho",
+          "notas",
+          "lanche",
+          "celular-recarga",
+          "bilhete-promessa",
+          "quadro-plano",
+          "folha-clube",
+          "computador-iv-1-2-3",
+          "computador-iv-1-2-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé resolveu descobrir para onde vai a mesada",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "entraram cinquenta de mesada e vinte de um trabalho de fim de semana",
+            "plano": "superior",
+            "alvo": "folha"
+          },
+          {
+            "ancora": "Antes de aumentar um gasto, separo transporte e reserva",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-2-3"
+          },
+          {
+            "ancora": "A mesma assinatura volta todo mês",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-2-4"
+          },
+          {
+            "ancora": "Primeiro, separe o que impede a gravação do que pode esperar.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé resolveu descobrir para onde vai a mesada",
+            "alvo": "folha-colunas",
+            "mecanismo": "aparecer",
+            "detalhe": "Escrivaninha de Dedé: ele abre uma folha com duas colunas, a seta que entra e a seta que sai, e um cofrinho com 15. Helena entra pela esquerda."
+          },
+          {
+            "ancora": "Dedé resolveu descobrir para onde vai a mesada",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "entraram cinquenta de mesada e vinte de um trabalho de fim de semana",
+            "alvo": "notas",
+            "mecanismo": "mover",
+            "detalhe": "Cinquenta e vinte entram na coluna da seta que entra."
+          },
+          {
+            "ancora": "Saíram vinte e cinco em lanches e doze na recarga do celular",
+            "alvo": "notas",
+            "mecanismo": "mover",
+            "detalhe": "Vinte e cinco e doze vão para a coluna da seta que sai, com o lanche e o celular desenhados ao lado."
+          },
+          {
+            "ancora": "a tia já prometeu mais vinte para abril",
+            "alvo": "bilhete-promessa",
+            "mecanismo": "aparecer",
+            "detalhe": "Um bilhete tracejado de 20 aparece fora da folha, preso à palavra abril."
+          },
+          {
+            "ancora": "Entradas: cinquenta mais vinte, setenta",
+            "alvo": "folha-colunas",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O total 70 embaixo da coluna que entra."
+          },
+          {
+            "ancora": "Entradas: cinquenta mais vinte, setenta",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Saídas: vinte e cinco mais doze, trinta e sete",
+            "alvo": "folha-colunas",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O total 37 embaixo da coluna que sai."
+          },
+          {
+            "ancora": "esse é o resultado do mês",
+            "alvo": "folha-colunas",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A conta 70 − 37 = 33 numa faixa com o rótulo resultado do mês."
+          },
+          {
+            "ancora": "esse é o resultado do mês",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o saldo final de março é quarenta e oito",
+            "alvo": "cofrinho",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O cofrinho com 15 recebe os 33 e mostra 48, com o rótulo saldo final."
+          },
+          {
+            "ancora": "o saldo final de março é quarenta e oito",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Já soma os vinte da tia, que é dinheiro certo!",
+            "alvo": "bilhete-promessa",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa na beirada da folha, longe do cofrinho, e puxa o bilhete tracejado para perto da coluna de março."
+          },
+          {
+            "ancora": "Já soma os vinte da tia, que é dinheiro certo!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "e os vinte prometidos entram nessa conta?",
+            "alvo": "bilhete-promessa",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O bilhete tracejado parado fora da folha. Pausa de 3 s."
+          },
+          {
+            "ancora": "e os vinte prometidos entram nessa conta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Antes de aumentar um gasto, separo transporte e reserva",
+            "alvo": "computador-iv-1-2-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Inventor. Mostrar Uma escolha cabe?. Demonstrar com outros dados. Antes de aumentar um gasto, separo transporte e reserva. Posso comparar dois planos que usam o mesmo dinheiro. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "A mesma assinatura volta todo mês",
+            "alvo": "computador-iv-1-2-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Planilha na mesa do Inventor. Mostrar Dois meses de assinatura. Demonstrar com outros dados. A mesma assinatura volta todo mês. Vou comparar dois meses, com e sem a assinatura. O banco mostra os lançamentos. Para cancelar a assinatura, a turma procura o serviço que fez a cobrança. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora o caixa do clube",
+            "alvo": "folha-clube",
+            "mecanismo": "aparecer",
+            "detalhe": "Folha nova do clube com abril no alto: saldo inicial 30 no canto e quatro cartões com valor fora das colunas, entre eles o patrocínio de maio."
+          },
+          {
+            "ancora": "com quanto o caixa termina o mês?",
+            "alvo": "folha-clube",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os quatro cartões fora das colunas e os lugares de resultado e saldo final vazios. Pausa de 4 s."
+          },
+          {
+            "ancora": "com quanto o caixa termina o mês?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Primeiro, separe o que impede a gravação do que pode esperar.",
+            "alvo": "primeiro-desafio-02",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar o cabo, o microfone e o relógio da promoção. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Primeiro, separe o que impede a gravação do que pode esperar.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com o cabo, o microfone e o relógio da promoção, sem resposta marcada."
+      }
+    }
+  ]
+}

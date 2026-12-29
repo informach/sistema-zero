@@ -102,7 +102,7 @@ def montar_caderno(out,font,put):
             key=f'campo{n}_{m}'
             html.append(f'<label for="{key}">{escape(field)}</label><textarea class="blank" id="{key}" rows="3" maxlength="130"></textarea>')
         if n==16:
-            html.append('<div class="caso mini"><i>'+icone('livro')+'</i><div><h3>Para consultar</h3>SBP (2024 e 2025), guia federal (2025) e AAP (2026). Perguntas da pág. 3 adaptadas dos 5 Cs da AAP. Harvard, UNESCO (2023), Taylor e colaboradores (2024), Papert e Harel (1991). Veja as fontes por aula no curso. Para orientação individual, procure a equipe de saúde da criança.</div></div>')
+            html.append('<div class="caso mini"><i>'+icone('livro')+'</i><div><h3>Para consultar</h3>SBP (2024 e 2025), guia federal (2025) e AAP (2026). A consulta opcional da prática 1 adapta os 5 Cs da AAP. Harvard, UNESCO (2023), Taylor e colaboradores (2024), Papert e Harel (1991). Veja as fontes por aula no curso. Para orientação individual, procure a equipe de saúde da criança.</div></div>')
         html.append(f'''<nav class="barra"><a class="acao" href="index.html#{p['n']}">Prática {p['n']}</a><a class="acao" href="#limites">Índice</a><a class="acao" href="#gravar">Guardar anotações</a><a class="acao" href="pesquisa.html">Ver fontes</a></nav></div><footer><span>Sistema Zero Família · Transformando o vilão em aliado</span><b>{n} / 16</b></footer></section>''')
     put(out/'apostila.html','\n'.join(html)+f'</main><script>{js}</script></html>')
     from guia_familia import guia

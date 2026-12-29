@@ -1,0 +1,611 @@
+{
+  "aula": 1,
+  "titulo": "O painel de bordo",
+  "manifesto": "cursos/computacao/aula-1.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o curso de computação da Missão Aurora, em que a turma do laboratório da escola prepara um veículo lunar. [engaging, energetic, conversational voice] Sabe o jogo do celular? Ele só faz o que as instruções mandam. Comigo está o Zappy. [pleased, lively voice] Eu topo testar tudo, mas aviso que adoro apertar o botão errado! [engaging, energetic, conversational voice] Então vai ter trabalho, Zappy! Aqui, você vai planejar o caminho de um veículo lunar, remontar um recado que chega em pedaços e programar um jogo seu. Primeiro a gente assiste, e depois é você quem testa. [upbeat, encouraging voice] Vamos começar? [engaging, energetic, conversational voice] Repare no aplicativo de ônibus da Debinha. Ele mostra a linha 702, a chegada em 4 minutos e se o ônibus está lotado: sim. [curious] As três parecem dados iguais, mas cada uma serve para uma coisa. Com o 4 dá para fazer conta: daqui a 2 minutos, faltam 2. Já o 702 é o nome da linha, e ninguém soma 1 ao 702. E o lotado só pode ser sim ou não. [interested, animated voice] Na programação, esses jeitos de usar se chamam tipos de dados: texto, número e o tipo lógico, de sim ou não. [curious] Qual das três informações você usaria numa conta? Aponte. [short pause] [pleased, lively voice] Isso, os 4 minutos. [thoughtful] E o número da sua casa: ele é texto ou número? Por quê? [short pause] [upbeat, encouraging voice] Na placa, ele identifica a casa. No painel lunar, olhe o uso de cada dado.",
+      "cena": {
+        "clipe": "computacao-inventor-a01-p01",
+        "aula": 1,
+        "titulo": "Que tipo de dado é esse?",
+        "duracaoEstimadaS": 94,
+        "elenco": [
+          "helena",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "maquete-lua-7",
+          "celular-com-jogo",
+          "quadrinho-veiculo",
+          "quadrinho-recado",
+          "quadrinho-jogo",
+          "bancada-tres-areas",
+          "celular-da-debinha",
+          "app-de-onibus",
+          "campo-linha",
+          "campo-minutos",
+          "campo-lotado",
+          "cartoes-de-tipo",
+          "porta-com-numero"
+        ],
+        "planos": [
+          {
+            "ancora": "Oi! Eu sou a Helena,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Sabe o jogo do celular?",
+            "plano": "proximo",
+            "alvo": "celular-com-jogo"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Eu topo testar tudo, mas aviso que adoro apertar o botão errado!",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "você vai planejar o caminho de um veículo lunar,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "remontar um recado que chega em pedaços",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "programar um jogo seu.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Primeiro a gente assiste,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Repare no aplicativo de ônibus da Debinha.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Com o 4 dá para fazer conta:",
+            "plano": "detalhe",
+            "alvo": "campo-minutos"
+          },
+          {
+            "ancora": "Já o 702 é o nome da linha,",
+            "plano": "detalhe",
+            "alvo": "campo-linha"
+          },
+          {
+            "ancora": "E o lotado só pode ser sim ou não.",
+            "plano": "detalhe",
+            "alvo": "campo-lotado"
+          },
+          {
+            "ancora": "esses jeitos de usar se chamam tipos de dados:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Qual das três informações você usaria numa conta? Aponte.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Isso, os 4 minutos.",
+            "plano": "detalhe",
+            "alvo": "campo-minutos"
+          },
+          {
+            "ancora": "E o número da sua casa: ele é texto ou número? Por quê?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Na placa, ele identifica a casa.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Oi! Eu sou a Helena,",
+            "alvo": "maquete-lua-7",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena no laboratório de projetos da escola, ao lado da bancada; numa prateleira atrás dela, a maquete do veículo lunar Lua 7 com a plaquinha da Missão Aurora"
+          },
+          {
+            "ancora": "Oi! Eu sou a Helena,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Sabe o jogo do celular?",
+            "alvo": "celular-com-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Um celular aparece ao lado de Helena; na tela, um bonequinho anda e pula só quando um dedo toca nas setas"
+          },
+          {
+            "ancora": "Sabe o jogo do celular?",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "alvo": "zappy",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy entra voando, aceso, e pousa na bancada ao lado de Helena"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Comigo está o Zappy.",
+            "alvo": "zappy",
+            "pose": "saudacao",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Eu topo testar tudo, mas aviso que adoro apertar o botão errado!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "você vai planejar o caminho de um veículo lunar,",
+            "alvo": "quadrinho-veiculo",
+            "mecanismo": "aparecer",
+            "detalhe": "Primeiro quadrinho do curso: o veículo lunar diante de uma cratera e de uma antena, sem nenhum caminho desenhado"
+          },
+          {
+            "ancora": "você vai planejar o caminho de um veículo lunar,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "remontar um recado que chega em pedaços",
+            "alvo": "quadrinho-recado",
+            "mecanismo": "aparecer",
+            "detalhe": "Segundo quadrinho: cartões numerados chegando fora de ordem, todos virados para baixo"
+          },
+          {
+            "ancora": "remontar um recado que chega em pedaços",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "programar um jogo seu.",
+            "alvo": "quadrinho-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Terceiro quadrinho: uma panela soltando pipocas sobre um pote, com o placar zerado"
+          },
+          {
+            "ancora": "programar um jogo seu.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Primeiro a gente assiste,",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena se vira para a câmera; os três quadrinhos ficam ao fundo"
+          },
+          {
+            "ancora": "Primeiro a gente assiste,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "maquete-lua-7",
+            "mecanismo": "aparecer",
+            "detalhe": "Os quadrinhos saem, o Zappy acena e voa para fora; a bancada fica limpa, com a maquete do Lua 7 na prateleira"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "helena",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Vamos começar?",
+            "alvo": "zappy",
+            "pose": "saudacao",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Repare no aplicativo de ônibus da Debinha.",
+            "alvo": "app-de-onibus",
+            "mecanismo": "aparecer",
+            "detalhe": "A Debinha na bancada, de celular na mão; a tela do aplicativo aparece grande na área do objeto, à esquerda, com três linhas: 702, 4 min e lotado sim"
+          },
+          {
+            "ancora": "Repare no aplicativo de ônibus da Debinha.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Repare no aplicativo de ônibus da Debinha.",
+            "alvo": "debinha-inventor",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Com o 4 dá para fazer conta:",
+            "alvo": "campo-minutos",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O 4 min vira 2 min no painel de estado, com uma seta de menos 2 entre os dois; as outras linhas não se mexem"
+          },
+          {
+            "ancora": "Com o 4 dá para fazer conta:",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Já o 702 é o nome da linha,",
+            "alvo": "campo-linha",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "O 702 ganha um contorno de etiqueta; ao lado, um mais 1 tracejado aparece e é riscado"
+          },
+          {
+            "ancora": "Já o 702 é o nome da linha,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "E o lotado só pode ser sim ou não.",
+            "alvo": "campo-lotado",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O campo lotado vira um interruptor de duas posições, que passa de sim para não e volta; nenhum outro valor aparece"
+          },
+          {
+            "ancora": "E o lotado só pode ser sim ou não.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "esses jeitos de usar se chamam tipos de dados:",
+            "alvo": "cartoes-de-tipo",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro de hipótese, à direita, três cartões com ícone: aspas para texto, uma régua de números para número e um interruptor para sim ou não"
+          },
+          {
+            "ancora": "esses jeitos de usar se chamam tipos de dados:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Qual das três informações você usaria numa conta? Aponte.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual das três informações você usaria numa conta? Aponte.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Isso, os 4 minutos.",
+            "alvo": "campo-minutos",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A linha dos 4 minutos ganha contorno, e o cartão número acende ao lado dela"
+          },
+          {
+            "ancora": "Isso, os 4 minutos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E o número da sua casa: ele é texto ou número? Por quê?",
+            "alvo": "porta-com-numero",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Uma porta de casa com o número na placa, ao lado dos três cartões de tipo; nenhum cartão se liga a ela"
+          },
+          {
+            "ancora": "E o número da sua casa: ele é texto ou número? Por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Na placa, ele identifica a casa.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a maquete do Lua 7 na prateleira e os três cartões de tipo soltos na bancada"
+          },
+          {
+            "ancora": "Na placa, ele identifica a casa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a maquete do Lua 7 na prateleira e os três cartões de tipo soltos na bancada, sem nenhum dado ligado a eles; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] Na cantina, o aplicativo do cartão responde uma pergunta só: dá para comprar o lanche? Ele recebe o saldo do cartão e compara com o preço. O dado que entra se chama entrada, e a resposta que sai é a saída. [engaging, energetic, conversational voice] A entrada é um número, porque entra em conta, e a saída é do tipo lógico, porque a pergunta só aceita sim ou não. Definir um problema é isso: dizer o que entra, o que sai e a regra que liga os dois. [interested, animated voice] O lanche custa 6 reais, e o Dedé tem 3 no cartão. [pleased, lively voice] Tomara que o aplicativo esteja de bom humor hoje. [interested, animated voice] Dá para comprar? Responda com o polegar. [short pause] [pleased, lively voice] Não dá: 3 não cobre 6. [thoughtful] E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê? [short pause] [interested, animated voice] Não. O nome identifica o Dedé, mas só o saldo diz quanto ele tem.\n\n[engaging, energetic, conversational voice] Na ficha de Lua cinco, o cinco do nome identifica. Se a carga mudar, o nome continua. Uma pergunta pode devolver texto, quantidade ou uma resposta lógica.\n\n[upbeat, encouraging voice] Agora é a sua vez: separe por tipo os dados do veículo Lua 7 e, depois, monte a entrada e a saída do teste de partida. No laboratório, mude a carga e observe qual resposta muda.",
+      "cena": {
+        "clipe": "computacao-inventor-a01-p02",
+        "aula": 1,
+        "titulo": "A pergunta do aplicativo",
+        "duracaoEstimadaS": 87,
+        "elenco": [
+          "helena",
+          "dede-inventor"
+        ],
+        "cenario": "cantina-da-escola",
+        "objetos": [
+          "balcao-da-cantina",
+          "cartao-da-cantina",
+          "app-da-cantina",
+          "seta-de-entrada",
+          "caixa-da-regra",
+          "seta-de-saida",
+          "preco-do-lanche",
+          "etiqueta-de-nome",
+          "maquete-lua-7",
+          "painel-do-veiculo",
+          "computador-iv-0-1-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na cantina,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "dá para comprar o lanche?",
+            "plano": "detalhe",
+            "alvo": "app-da-cantina"
+          },
+          {
+            "ancora": "O dado que entra se chama entrada,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "e a resposta que sai é a saída.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "dizer o que entra, o que sai e a regra que liga os dois.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "O lanche custa 6 reais, e o Dedé tem 3 no cartão.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Tomara que o aplicativo esteja de bom humor hoje.",
+            "plano": "proximo",
+            "alvo": "dede-inventor"
+          },
+          {
+            "ancora": "Responda com o polegar.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Não dá: 3 não cobre 6.",
+            "plano": "detalhe",
+            "alvo": "seta-de-saida"
+          },
+          {
+            "ancora": "E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Não. O nome identifica o Dedé, mas só o saldo diz quanto ele tem.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Na ficha de Lua cinco, o cinco do nome identifica",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-1-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na cantina,",
+            "alvo": "balcao-da-cantina",
+            "mecanismo": "aparecer",
+            "detalhe": "Balcão da cantina da escola com a vitrine de lanches; o Dedé na fila, de cartão na mão, e a Helena ao lado do balcão"
+          },
+          {
+            "ancora": "Na cantina,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na cantina,",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "dá para comprar o lanche?",
+            "alvo": "app-da-cantina",
+            "mecanismo": "aparecer",
+            "detalhe": "A tela do aplicativo do cartão, com a pergunta escrita no alto e um espaço vazio para a resposta"
+          },
+          {
+            "ancora": "dá para comprar o lanche?",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O dado que entra se chama entrada,",
+            "alvo": "seta-de-entrada",
+            "mecanismo": "trajeto",
+            "detalhe": "Esquema da bancada: o ícone do cartão à esquerda, uma seta entra numa caixa no meio, a regra, onde o preço fica parado"
+          },
+          {
+            "ancora": "O dado que entra se chama entrada,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "e a resposta que sai é a saída.",
+            "alvo": "seta-de-saida",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta sai da caixa da regra para a direita e chega a um interruptor de sim ou não, ainda sem posição"
+          },
+          {
+            "ancora": "e a resposta que sai é a saída.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "dizer o que entra, o que sai e a regra que liga os dois.",
+            "alvo": "caixa-da-regra",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "A entrada, a caixa da regra e a saída ganham contorno uma depois da outra, na ordem da fala"
+          },
+          {
+            "ancora": "dizer o que entra, o que sai e a regra que liga os dois.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O lanche custa 6 reais, e o Dedé tem 3 no cartão.",
+            "alvo": "preco-do-lanche",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Duas barras na mesma escala: o preço do lanche, 6, e o saldo do Dedé, 3; o interruptor de saída continua sem posição"
+          },
+          {
+            "ancora": "O lanche custa 6 reais, e o Dedé tem 3 no cartão.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "O lanche custa 6 reais, e o Dedé tem 3 no cartão.",
+            "alvo": "dede-inventor",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Tomara que o aplicativo esteja de bom humor hoje.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "Responda com o polegar.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Responda com o polegar.",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Não dá: 3 não cobre 6.",
+            "alvo": "seta-de-saida",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O interruptor de saída vai para não; o Dedé guarda o cartão e dá de ombros"
+          },
+          {
+            "ancora": "Não dá: 3 não cobre 6.",
+            "alvo": "helena",
+            "pose": "joinha-baixo",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não dá: 3 não cobre 6.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Não dá: 3 não cobre 6.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê?",
+            "alvo": "etiqueta-de-nome",
+            "mecanismo": "mover",
+            "detalhe": "Uma etiqueta com o nome Dedé desliza para o lugar do cartão, na entrada do esquema; a caixa da regra e a saída ficam paradas, sem resposta"
+          },
+          {
+            "ancora": "E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Não. O nome identifica o Dedé, mas só o saldo diz quanto ele tem.",
+            "alvo": "etiqueta-de-nome",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O nome volta para a identificação. O saldo de 3 entra na comparação com o preço de 6 e a saída volta a indicar que não dá"
+          },
+          {
+            "ancora": "Não. O nome identifica o Dedé, mas só o saldo diz quanto ele tem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Na ficha de Lua cinco, o cinco do nome identifica",
+            "alvo": "computador-iv-0-1-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Um cinco, três usos. Demonstrar com outros dados. Na ficha de Lua cinco, o cinco do nome identifica. Se a carga mudar, o nome continua. Uma pergunta pode devolver texto, quantidade ou uma resposta lógica. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "painel-do-veiculo",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a maquete do Lua 7 e um painel do veículo com campos ainda sem tipo, entrada e saída vazias"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a maquete do Lua 7 e o painel do veículo com campos sem tipo e entrada e saída vazias; Helena em escuta"
+      }
+    }
+  ]
+}

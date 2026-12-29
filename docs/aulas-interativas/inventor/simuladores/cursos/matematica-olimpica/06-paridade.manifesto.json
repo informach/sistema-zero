@@ -1,0 +1,340 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-06-paridade",
+  "title": "Pares, ímpares e impossibilidades",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: As sobras formam um par\n\nFala integral e direção visual no roteiro 06-paridade.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-ideia-1",
+      "plannedVideo": "Título: Tentar ou contar\n\nFala integral e direção visual no roteiro 06-paridade.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo losango, o valor segue por Sim ou por Não. Posso mandar uma saída para Trocar por e a outra direto ao fim. Vou conferir cada seta com Um passo."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: as sobras de dois ímpares formam mais um par.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.",
+                "hints": ["Junte dois cartões e veja as bolinhas sozinhas: elas formam um par?"],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 1,
+                  "trios": [[3, 5, 7], [1, 9, 11]],
+                  "plano": ["Juntar dois", "Juntar o terceiro", "Concluir"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Três ímpares podem somar um número par?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que nunca dá par?",
+                    "itens": [
+                      "Porque testei dois trios e deu ímpar.",
+                      "Porque 15 é ímpar.",
+                      "Dois ímpares fazem par; o terceiro deixa uma bolinha sem par."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 15,
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é a soma de só dois cartões. Falta o terceiro."
+                        }
+                      ],
+                      "outro": "Conte de novo: os dois primeiros cartões e depois o terceiro."
+                    }
+                  ],
+                  "explanation": "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 2,
+                    "falas": [
+                      "Testes ajudam, mas não provam. A bolinha que sobra explica.",
+                      "15 é um caso. Precisa valer para quaisquer três ímpares.",
+                      "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cada dominó cobre duas casas, então um número ímpar de casas nunca fecha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa casa para pôr um dominó. \"Girar\" deixa o dominó deitado ou em pé.",
+                "hints": ["Ponha alguns dominós. Depois conte as casas: cada dominó cobre duas."],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 2,
+                  "lado": 5,
+                  "plano": ["Pôr dominós", "Contar as casas"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Dá para cobrir o tabuleiro 5×5 com dominós?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que não dá?",
+                    "itens": [
+                      "São 25 casas e cada dominó cobre 2: sempre sobra uma.",
+                      "Porque eu tentei e não consegui.",
+                      "Porque o tabuleiro é quadrado."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 1,
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "Conte as casas de 2 em 2. A conta chega certinho no fim?"
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 são os dominós que cabem. A pergunta é quantas casas sobram."
+                        }
+                      ],
+                      "outro": "Se sobram {n}, ainda cabe mais um dominó."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                      "Não conseguir não prova. A conta das casas prova.",
+                      "Um 4×4 também é quadrado e dá para cobrir."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Separador de pares",
+              "rever": "Adicione três blocos. No primeiro, escolha É par? Ligue cada ramo a um Trocar por e termine cada saída em Fim.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte um teste É par? Para pares, devolva 1. Para ímpares, devolva 0. Crie os dois blocos de saída antes de ligar as setas.",
+                "hints": [
+                  "Adicione três blocos. No primeiro, escolha É par? Ligue cada ramo a um Trocar por e termine cada saída em Fim."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-6-3",
+                  "band": "inventor",
+                  "title": "Separador de pares",
+                  "goal": "Monte um teste É par? Para pares, devolva 1. Para ímpares, devolva 0. Crie os dois blocos de saída antes de ligar as setas.",
+                  "help": "Adicione três blocos. No primeiro, escolha É par? Ligue cada ramo a um Trocar por e termine cada saída em Fim.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "Monte um teste É par? Para pares, devolva 1. Para ímpares, devolva 0. Crie os dois blocos de saída antes de ligar as setas.",
+                      "tip": "Adicione três blocos. No primeiro, escolha É par? Ligue cada ramo a um Trocar por e termine cada saída em Fim.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Adicione três blocos. No primeiro, escolha É par? Ligue cada ramo a um Trocar por e termine cada saída em Fim.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [4, 7, 0, 13],
+                    "inicial": []
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-6-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 4, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 7, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 0, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 13, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "caminhos",
+                      "accept": ["sim"],
+                      "hint": "Use uma pergunta para separar os dois caminhos."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"par\",0,2,3],[\"definir\",1,0,0],[\"definir\",0,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"]
+                  ],
+                  "explanation": "Zero também é par. A condição funcionou para quatro entradas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Olho no raciocínio: quadrado não é o motivo\n\nFala integral e direção visual no roteiro 06-paridade.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "As sobras formam um par",
+      "objective": "Explicar a soma de números pares e ímpares pelas sobras ao formar pares e usar a contagem de casas para mostrar que uma cobertura com dominós é impossível, sem depender de tentativas.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Tentar ou contar",
+      "objective": "Explicar a soma de números pares e ímpares pelas sobras ao formar pares e usar a contagem de casas para mostrar que uma cobertura com dominós é impossível, sem depender de tentativas.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar a soma de números pares e ímpares pelas sobras ao formar pares e usar a contagem de casas para mostrar que uma cobertura com dominós é impossível, sem depender de tentativas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Olho no raciocínio: quadrado não é o motivo",
+      "objective": "Explicar a soma de números pares e ímpares pelas sobras ao formar pares e usar a contagem de casas para mostrar que uma cobertura com dominós é impossível, sem depender de tentativas.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["video-6-ideia-2", "video-6-ideia-3", "video-6-ideia-4", "video-6-ideia-5"]
+}

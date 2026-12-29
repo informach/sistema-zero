@@ -168,7 +168,8 @@ async function videosNoLugar(page) {
     return videos.length === 6 && videos.every((v) => v.videoWidth > 0)
   })
   try {
-    for (const viewport of [antes, { width: 320, height: 640 }]) {
+    // Conferir também a volta ao tamanho inicial sem esperar outra pintura.
+    for (const viewport of [antes, { width: 320, height: 640 }, antes]) {
       await page.setViewportSize(viewport)
       await barraNoLugar(page)
       const medidas = await page.evaluate(() => {

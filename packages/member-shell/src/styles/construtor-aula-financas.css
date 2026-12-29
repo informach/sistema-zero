@@ -49,6 +49,10 @@
     display: block;
     width: 100%;
   }
+  /* O botão claro de áudio não pode herdar o branco do título. */
+  .ct-painel header .sz-zappy-ouvir:not([aria-pressed="true"]) {
+    color: var(--foreground, #182754);
+  }
   .ct-painel header > svg {
     color: #ffcd58;
     width: 28px;

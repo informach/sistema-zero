@@ -1,0 +1,419 @@
+{
+  "aula": 7,
+  "titulo": "Rotas de comunicação",
+  "manifesto": "cursos/computacao/aula-7.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Na gincana, cada equipe ficou num ponto da escola com um rádio: portaria, quadra, biblioteca, cantina e laboratório. Só que, por causa das paredes, cada rádio alcança só alguns. A Debinha desenhou isso no quadro: um círculo para cada ponto e uma linha entre dois pontos quando um rádio alcança o outro, nos dois sentidos. [curious] Um desenho assim se chama grafo, e os pontos ligados diretamente são vizinhos. [interested, animated voice] O Dedé, na quadra, precisa avisar o laboratório, que não é vizinho dela. Com o dedo, trace um caminho da quadra até o laboratório. [short pause] [pleased, lively voice] Pela biblioteca: a mensagem pula de rádio em rádio. [thoughtful] Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê? [short pause] [upbeat, encouraging voice] Uma linha até a biblioteca já conecta a cantina. Na base lunar, procure outra rota.",
+      "cena": {
+        "clipe": "computacao-inventor-a07-p01",
+        "aula": 7,
+        "titulo": "Os rádios da gincana",
+        "duracaoEstimadaS": 68,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "cenario": "patio-da-escola",
+        "objetos": [
+          "radio-de-mao",
+          "quadro-branco",
+          "grafo-da-escola",
+          "ponto-portaria",
+          "ponto-quadra",
+          "ponto-biblioteca",
+          "ponto-cantina",
+          "ponto-laboratorio",
+          "bolinha-da-mensagem",
+          "estacoes-lunares"
+        ],
+        "planos": [
+          {
+            "ancora": "Na gincana,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "portaria, quadra, biblioteca, cantina e laboratório.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "uma linha entre dois pontos quando um rádio alcança o outro,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "se chama grafo,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "os pontos ligados diretamente são vizinhos.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "trace um caminho da quadra até o laboratório.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Pela biblioteca:",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Uma linha até a biblioteca já conecta a cantina.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na gincana,",
+            "alvo": "radio-de-mao",
+            "mecanismo": "aparecer",
+            "detalhe": "Pátio da escola em dia de gincana, com bandeirinhas de equipe; o Dedé e a Debinha de rádio de mão"
+          },
+          {
+            "ancora": "Na gincana,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Na gincana,",
+            "alvo": "dede-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Na gincana,",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "portaria, quadra, biblioteca, cantina e laboratório.",
+            "alvo": "grafo-da-escola",
+            "mecanismo": "contar",
+            "detalhe": "No quadro branco, cinco círculos aparecem um a um, cada um com um ícone do lugar"
+          },
+          {
+            "ancora": "portaria, quadra, biblioteca, cantina e laboratório.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "uma linha entre dois pontos quando um rádio alcança o outro,",
+            "alvo": "grafo-da-escola",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Quatro linhas se desenham: portaria e quadra, portaria e biblioteca, quadra e biblioteca, biblioteca e laboratório. A cantina fica sem linha"
+          },
+          {
+            "ancora": "uma linha entre dois pontos quando um rádio alcança o outro,",
+            "alvo": "debinha-inventor",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "se chama grafo,",
+            "alvo": "grafo-da-escola",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do quadro, com o desenho completo"
+          },
+          {
+            "ancora": "se chama grafo,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "os pontos ligados diretamente são vizinhos.",
+            "alvo": "ponto-biblioteca",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A biblioteca acende, e os três círculos ligados a ela acendem de leve junto"
+          },
+          {
+            "ancora": "os pontos ligados diretamente são vizinhos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "trace um caminho da quadra até o laboratório.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Pela biblioteca:",
+            "alvo": "bolinha-da-mensagem",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma bolinha sai da quadra, para na biblioteca e segue até o laboratório"
+          },
+          {
+            "ancora": "Pela biblioteca:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê?",
+            "alvo": "ponto-cantina",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "O círculo da cantina pulsa de leve, isolado; nenhuma linha nova aparece"
+          },
+          {
+            "ancora": "Agora repare na cantina, que não tem nenhuma linha. Que ligação nova você criaria para ela entrar na rede, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Uma linha até a biblioteca já conecta a cantina.",
+            "alvo": "estacoes-lunares",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, no quadro, quatro estações lunares desenhadas como círculos, uma delas sem linha"
+          },
+          {
+            "ancora": "Uma linha até a biblioteca já conecta a cantina.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o grafo da escola com a cantina isolada e as estações lunares ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] Na gincana, a cantina ficou isolada. Em vez de usar a biblioteca, a escola trocou o rádio da cantina por outro, ligado à quadra e ao laboratório. A Debinha quer saber qual ponto é o mais importante da rede. [engaging, energetic, conversational voice] Uma pista é contar os vizinhos diretos de cada ponto: as linhas que chegam nele. Esse número se chama grau. [curious] E quem eu alcanço passando por outro, conta também? [engaging, energetic, conversational voice] Não, Zappy: um ponto que você só alcança passando por outro não é vizinho direto. [curious] Conte as linhas que chegam na quadra. Mostre com os dedos. [short pause] [pleased, lively voice] Três: portaria, biblioteca e cantina. [interested, animated voice] Num dia de chuva, a ligação entre a biblioteca e o laboratório caiu. [thoughtful] Ainda dá para a portaria avisar o laboratório? Por onde, e por que a rede não se partiu? [short pause] [interested, animated voice] Dá sim! Da portaria, passe pela quadra e pela cantina. Ainda há um caminho até o laboratório.\n\n[engaging, energetic, conversational voice] Da origem ao destino há duas estações possíveis. Antes de transmitir, confira se os dois trechos do caminho estão disponíveis.\n\n[upbeat, encouraging voice] Agora é a sua vez: ligue a base à estação isolada passando por uma só parada e, depois, ache a estação mais conectada quando uma linha cai. Na rede simulada, descubra por onde a mensagem ainda consegue passar.",
+      "cena": {
+        "clipe": "computacao-inventor-a07-p02",
+        "aula": 7,
+        "titulo": "Quando uma ligação cai",
+        "duracaoEstimadaS": 91,
+        "elenco": [
+          "helena",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "cenario": "patio-da-escola",
+        "objetos": [
+          "quadro-branco",
+          "grafo-da-escola",
+          "ponto-cantina",
+          "ponto-quadra",
+          "linhas-da-quadra",
+          "ligacao-caida",
+          "nuvem-de-chuva",
+          "estacoes-lunares",
+          "computador-iv-0-7-3"
+        ],
+        "planos": [
+          {
+            "ancora": "trocou o rádio da cantina por outro,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "qual ponto é o mais importante da rede.",
+            "plano": "proximo",
+            "alvo": "debinha-inventor"
+          },
+          {
+            "ancora": "as linhas que chegam nele.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Esse número se chama grau.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "E quem eu alcanço passando por outro, conta também?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "não é vizinho direto.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Conte as linhas que chegam na quadra. Mostre com os dedos.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Três: portaria, biblioteca e cantina.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "a ligação entre a biblioteca e o laboratório caiu.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Ainda dá para a portaria avisar o laboratório? Por onde, e por que a rede não se partiu?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Dá sim! Da portaria, passe pela quadra e pela cantina. Ainda há um caminho até o laboratório.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Da origem ao destino há duas estações possíveis",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-7-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "trocou o rádio da cantina por outro,",
+            "alvo": "ponto-cantina",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "No quadro, duas linhas novas saem da cantina: uma até a quadra e outra até o laboratório"
+          },
+          {
+            "ancora": "trocou o rádio da cantina por outro,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "qual ponto é o mais importante da rede.",
+            "alvo": "debinha-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "A Debinha diante do quadro, de braços cruzados e olhando o desenho"
+          },
+          {
+            "ancora": "qual ponto é o mais importante da rede.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "as linhas que chegam nele.",
+            "alvo": "linhas-da-quadra",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Na biblioteca, as três linhas que chegam nela ganham contorno uma a uma"
+          },
+          {
+            "ancora": "as linhas que chegam nele.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Esse número se chama grau.",
+            "alvo": "grafo-da-escola",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do quadro; ao lado da biblioteca aparece um 3 pequeno"
+          },
+          {
+            "ancora": "Esse número se chama grau.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "E quem eu alcanço passando por outro, conta também?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "não é vizinho direto.",
+            "alvo": "grafo-da-escola",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Um caminho de dois saltos, da biblioteca até a cantina, aparece tracejado e com um x; ele não vira linha"
+          },
+          {
+            "ancora": "não é vizinho direto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Conte as linhas que chegam na quadra. Mostre com os dedos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Conte as linhas que chegam na quadra. Mostre com os dedos.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Três: portaria, biblioteca e cantina.",
+            "alvo": "linhas-da-quadra",
+            "mecanismo": "contar",
+            "detalhe": "As três linhas da quadra acendem uma a uma, e o 3 aparece ao lado dela"
+          },
+          {
+            "ancora": "Três: portaria, biblioteca e cantina.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a ligação entre a biblioteca e o laboratório caiu.",
+            "alvo": "ligacao-caida",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Uma nuvem de chuva passa sobre o quadro, e a linha entre a biblioteca e o laboratório fica tracejada"
+          },
+          {
+            "ancora": "a ligação entre a biblioteca e o laboratório caiu.",
+            "alvo": "helena",
+            "pose": "surpresa",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Ainda dá para a portaria avisar o laboratório? Por onde, e por que a rede não se partiu?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Dá sim! Da portaria, passe pela quadra e pela cantina. Ainda há um caminho até o laboratório.",
+            "alvo": "grafo-da-escola",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Seguir o aviso da portaria à quadra, à cantina e ao laboratório. Manter a ligação interrompida tracejada"
+          },
+          {
+            "ancora": "Dá sim! Da portaria, passe pela quadra e pela cantina. Ainda há um caminho até o laboratório.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Da origem ao destino há duas estações possíveis",
+            "alvo": "computador-iv-0-7-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Outro caminho para a mensagem. Demonstrar com outros dados. Da origem ao destino há duas estações possíveis. Antes de transmitir, confira se os dois trechos do caminho estão disponíveis. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "estacoes-lunares",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, as estações lunares no quadro, com uma delas isolada e nenhuma ligação nova"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o grafo com a linha tracejada e as estações lunares ao fundo, sem ligação nova; Helena em escuta"
+      }
+    }
+  ]
+}

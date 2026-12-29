@@ -28,7 +28,7 @@ Duração estimada: 100 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `quarto-loja-online`; objetos `notebook`, `pagina-loja-a`, `pagina-loja-b`, `cartao-frete`, `cartao-cupom-oficial`, `mensagem-codigo`, `cadeado-conta`, `figurante-adulto`, `lista-conferir`, `quadro-total`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a14-p02 · Como pensar e conferir suas respostas
-Duração estimada: 113 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: mesa de estudo com o cartão da questão
+Duração estimada: 123 s (pela fala, com 7 s de pausas) · Elenco: Helena, Dedé Arquiteto, Zappy · Cenário: mesa de estudo com o cartão da questão
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,11 +43,12 @@ Duração estimada: 113 s (pela fala, com 7 s de pausas) · Elenco: Helena, Ded�
 | 9 | “dá para conferir ao contrário” | detalhe | Uma seta volta de 126, dividido por 6, até 21. | Helena `apontar-d` | passos | conferir |
 | 10 | “Agora uma questão de prova” | comparação | O cartão da questão nova: 750 emprestados, 840 devolvidos, quatro meses, juros simples, taxa total do período; a resposta e a unidade ficam vazias. | Helena sai do quadro; câmera parada | passos pequenos no canto | nova situação |
 | 11 | “essa taxa passa de dez por cento?” | comparação | O cartão da questão parado, com a palavra que decide ainda sem contorno e a resposta vazia. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 12 | “Primeiro, confira quanto cada loja cobra nas condições da oferta” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Zappy:** “Vinte e um, que é o preço da assinatura!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 2, somando 7 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** O cartão da questão de 750 e 840 com a resposta vazia e a palavra que decide ainda sem contorno.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `dede-arquiteto`, `zappy`; cenário `mesa-prova`; objetos `cartao-questao`, `cartoes-alternativas`, `cartao-unidade`, `calendario-seis-meses`, `quatro-passos`, `seta-conferir`, `cartao-questao-prova`. O que ainda falta desenhar está no [README](README.md).

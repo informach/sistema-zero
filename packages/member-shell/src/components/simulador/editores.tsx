@@ -5,7 +5,6 @@ import {
   painelDoTipo,
   papelEmBranco,
   quantosSlides,
-  soParaLer,
 } from '@sistemazero/core/activity-games/simulador'
 import {
   Comando,
@@ -34,6 +33,8 @@ import {
 } from 'lucide-react'
 import { type ChangeEvent, Fragment, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Campo, CampoDeLista, desde, Desenho as Icone, Numero } from '../kids'
+import { useLearningEntry } from '../learning-entry'
+import { useLearningExecution } from '../learning-execution-context'
 import { abertoEm, Janela, semInternet, type Tela, tintasDe, useAtalhos } from './comum'
 import { Figura } from './figura'
 
@@ -142,6 +143,26 @@ function GuardarComNome({ tela, aoGuardar }: { tela: Tela; aoGuardar: (nome: str
 export function Texto(tela: Tela) {
   const { c, s, act, faixa } = tela
   const comecos = c.write?.lines
+  const pessoa = useLearningEntry()?.viewerId
+  const aula = useLearningExecution()
+  const perfil = tela.perfilLivre ?? pessoa ?? aula?.viewerId
+  const chave = perfil ? `sz:aviso-feira:${perfil}` : null
+  const [publico, divulgar] = useState(0)
+  const [aviso, retomar] = useState('')
+  useEffect(() => {
+    if (!chave) return
+    try {
+      if (c.id === 'aq-0-12-4') {
+        const salvo = s.files.findLast(
+          (f) => f.kind === 'texto' && f.id !== 'antigo' && f.folder === 'pc',
+        )
+        if (salvo?.body) localStorage.setItem(chave, salvo.body)
+      }
+      if (c.id === 'aq-0-13-3') retomar(localStorage.getItem(chave) ?? '')
+    } catch {
+      /* A versão de exemplo também funciona sem armazenamento. */
+    }
+  }, [chave, c.id, s.files])
   const body = s.values['rascunho:Texto'] ?? ''
   const forte = s.values.formato === 'forte'
   const { pe, salvar } = useSalvar(tela, 'Texto', body, c.write?.name)
@@ -228,6 +249,55 @@ export function Texto(tela: Tela) {
           <p>{lendo.body}</p>
         </section>
       ) : null}
+      {c.id === 'aq-0-13-3' && (
+        <aside className="kz-carta">
+          <strong>Aviso da feira</strong>
+          <p>
+            {aviso ||
+              'Dia 18, portão sul, das 9 às 16 horas. Organização da feira e administração do prédio.'}
+          </p>
+          <small>
+            IBGE · PNAD Contínua TIC · usuários de internet · variação entre 2019 e 2024 · Norte
+            +18,2 p.p. · Nordeste +17,2 p.p.
+          </small>
+        </aside>
+      )}
+      {c.id === 'aq-0-12-4' && (
+        <aside className="kz-carta">
+          <strong>Prévia local · {publico ? 'duas turmas' : 'uma equipe'}</strong>
+          <p>{body || 'Escreva a correção para visualizar.'}</p>
+          <label>
+            Simular alcance
+            <select value={publico} onChange={(e) => divulgar(+e.target.value)}>
+              <option value="0">Equipe · 4 leitores</option>
+              <option value="1">Mural · 48 leitores</option>
+            </select>
+          </label>
+        </aside>
+      )}
+      {emLinhas && c.write?.sugestoes && (
+        <details>
+          <summary>Usar trechos editáveis</summary>
+          {c.write.sugestoes.map((frase, i) => (
+            <button
+              type="button"
+              className="kz-resposta-do-pc"
+              disabled={tela.bloqueada}
+              key={frase}
+              onClick={() =>
+                act(
+                  'rascunho:Texto',
+                  emLinhas
+                    .map((rotulo, j) => (j === i ? `${rotulo} ${frase}` : linhas[j] || rotulo))
+                    .join('\n'),
+                )
+              }
+            >
+              {frase}
+            </button>
+          ))}
+        </details>
+      )}
       <FolhaDoPc titulo={c.write?.title} forte={forte}>
         {emLinhas ? (
           emLinhas.map((comeco, i) => (

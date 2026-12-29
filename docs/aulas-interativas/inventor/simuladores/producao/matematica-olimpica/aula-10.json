@@ -1,0 +1,494 @@
+{
+  "aula": 10,
+  "titulo": "Caminhos e distâncias na malha",
+  "manifesto": "cursos/matematica-olimpica/10-coordenadas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No clube de robótica, a Debinha testa um drone de entrega sobre um tapete quadriculado. [confident, clear, unhurried voice] No programa, cada lugar tem um endereço com dois números: a base é o ponto zero, zero, e a casa de entrega é o ponto três, quatro. O primeiro número diz quanto andar para a direita, e o segundo, quanto subir. [engaging, energetic, conversational voice] Um robô preso às linhas do tapete anda três e depois quatro: sete quadrados. O drone voa reto. [curious] O voo em linha reta tem quantos quadrados? Faça a sua aposta. [short pause] [confident, clear, unhurried voice] A Debinha esticou um barbante da base até a casa e o deitou na borda do tapete: cinco quadrados. [pleased, lively voice] A reta é mais curta que o caminho pela malha: cinco contra sete, porque ela corta o canto. [interested, animated voice] E uma curiosidade: desenhe um quadrado em cada lado do triângulo. Nove quadradinhos e dezesseis quadradinhos, juntos, dão vinte e cinco, exatamente o quadrado do lado inclinado. [curious] Isso funciona em qualquer triângulo, ou só nesse do drone? [thoughtful] Boa pergunta, Zappy! Vale em todo triângulo com um canto reto, e você vai estudar essa relação com calma mais adiante. [upbeat, encouraging voice] Com o dedo no ar, mostre o caminho do robô e o voo do drone, e diga qual é mais curto. [short pause] O drone faz o caminho mais curto, em linha reta.",
+      "cena": {
+        "clipe": "video-10-ideia",
+        "aula": 10,
+        "titulo": "O voo do drone",
+        "duracaoEstimadaS": 94,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-maker",
+          "debinha-inventor": "debinha-inventor-maker"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "drone",
+          "tapete-quadriculado",
+          "robo-de-rodinhas",
+          "barbante",
+          "quadro-de-investigacao",
+          "quadrado-nos-lados",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "No clube de robótica, a Debinha testa um drone de entrega sobre um tapete quadriculado.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "No programa, cada lugar tem um endereço com dois números: a base é o ponto zero, zero, e a casa de entrega é o ponto três, quatro.",
+            "plano": "superior",
+            "alvo": "enderecos"
+          },
+          {
+            "ancora": "E uma curiosidade: desenhe um quadrado em cada lado do triângulo.",
+            "plano": "detalhe",
+            "alvo": "quadrados"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Com o dedo no ar, mostre o caminho do robô e o voo do drone, e diga qual é mais curto.",
+            "plano": "superior",
+            "alvo": "dois-caminhos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No clube de robótica, a Debinha testa um drone de entrega sobre um tapete quadriculado.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório maker; um tapete quadriculado no chão, o drone pousado num canto e uma casinha de papelão na outra ponta; Debinha com o controle, Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No clube de robótica, a Debinha testa um drone de entrega sobre um tapete quadriculado.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No clube de robótica, a Debinha testa um drone de entrega sobre um tapete quadriculado.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No clube de robótica, a Debinha testa um drone de entrega sobre um tapete quadriculado.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No programa, cada lugar tem um endereço com dois números: a base é o ponto zero, zero, e a casa de entrega é o ponto três, quatro.",
+            "alvo": "enderecos",
+            "mecanismo": "aparecer",
+            "detalhe": "Vista de cima do tapete: os eixos com as marcas 0 a 5, uma seta para a direita e uma para cima; os rótulos (0, 0) na base e (3, 4) na casa aparecem quando falados."
+          },
+          {
+            "ancora": "Um robô preso às linhas do tapete anda três e depois quatro: sete quadrados.",
+            "alvo": "caminho-em-L",
+            "mecanismo": "trajeto",
+            "detalhe": "O caminho em L acende, três quadrados para a direita e quatro para cima, com 7 no fim; uma linha tracejada liga a base à casa."
+          },
+          {
+            "ancora": "O voo em linha reta tem quantos quadrados? Faça a sua aposta.",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação, ao lado, pulsa."
+          },
+          {
+            "ancora": "O voo em linha reta tem quantos quadrados? Faça a sua aposta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A Debinha esticou um barbante da base até a casa e o deitou na borda do tapete: cinco quadrados.",
+            "alvo": "barbante",
+            "mecanismo": "mover",
+            "detalhe": "Um barbante vermelho cobre a linha tracejada e depois gira até ficar deitado sobre a borda, marcando 5."
+          },
+          {
+            "ancora": "A reta é mais curta que o caminho pela malha: cinco contra sete, porque ela corta o canto.",
+            "alvo": "dois-caminhos",
+            "mecanismo": "comparar",
+            "detalhe": "O caminho em L, com 7, e o barbante, com 5, lado a lado na mesma escala."
+          },
+          {
+            "ancora": "E uma curiosidade: desenhe um quadrado em cada lado do triângulo.",
+            "alvo": "quadrados",
+            "mecanismo": "contar",
+            "detalhe": "Sobre cada lado do triângulo nasce um quadrado quadriculado; os quadradinhos se contam, 9 e 16, e depois os 25 do quadrado inclinado."
+          },
+          {
+            "ancora": "Isso funciona em qualquer triângulo, ou só nesse do drone?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Com o dedo no ar, mostre o caminho do robô e o voo do drone, e diga qual é mais curto.",
+            "alvo": "dois-caminhos",
+            "mecanismo": "contorno",
+            "detalhe": "A vista de cima do tapete, parada, com os dois caminhos."
+          },
+          {
+            "ancora": "Com o dedo no ar, mostre o caminho do robô e o voo do drone, e diga qual é mais curto.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a vista de cima do tapete com o caminho em L de sete quadrados, o barbante de cinco e os três quadrados nos lados, parados, enquanto quem assiste mostra os dois caminhos no ar"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na fase do Dedé, um dragão voa reto do castelo, no ponto zero, zero, até a torre, no ponto seis, oito. [curious] Quantos quadrados tem o voo do dragão? [short pause] [engaging, energetic, conversational voice] A Debinha desenhou os quadrados nos lados: trinta e seis e sessenta e quatro quadradinhos, cem ao todo, e o quadrado de cem tem lado dez. O Dedé reconheceu o triângulo do drone, com tudo dobrado: se os lados dobram, a reta também dobra, dez. [curious] Os quadrados da Debinha ficaram quatro vezes maiores que os do drone. Por que a reta só dobrou? [short pause] [pleased, lively voice] Porque, quando o triângulo é ampliado, todos os lados crescem na mesma proporção. Quem fica quatro vezes maior é a área de cada quadrado. [engaging, energetic, conversational voice] O atalho do Dedé só serve para um triângulo ampliado; os quadrados da Debinha servem para qualquer canto reto.\n\n[engaging, energetic, conversational voice] Ao abrir uma folha dobrada, cada furo aparece à mesma distância do outro lado da dobra. O eixo da dobra funciona como espelho.\n\n[upbeat, encouraging voice] Agora é a sua vez, numa malha em que cada quadrado vale quatro. O plano tem três passos: andar até B, olhar os dois lados e achar a reta de A até B. [curious] A está no ponto zero, zero, e B no ponto doze, dezesseis. Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis? [short pause] [upbeat, encouraging voice] Teste na malha.",
+      "cena": {
+        "clipe": "video-10-ideia-1",
+        "aula": 10,
+        "titulo": "O mesmo triângulo, maior",
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "notebook",
+          "mapa-em-malha",
+          "dragao-do-jogo",
+          "quadrado-nos-lados",
+          "triangulo-ampliado",
+          "cartao-do-plano",
+          "malha-do-jogo",
+          "computador-iv-2-10-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na fase do Dedé, um dragão voa reto do castelo, no ponto zero, zero, até a torre, no ponto seis, oito.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha desenhou os quadrados nos lados: trinta e seis e sessenta e quatro quadradinhos, cem ao todo, e o quadrado de cem tem lado dez.",
+            "plano": "comparacao",
+            "alvo": "quadrados-da-debinha"
+          },
+          {
+            "ancora": "Ao abrir uma folha dobrada, cada furo aparece à mesma distância do outro lado da dobra",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-10-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, numa malha em que cada quadrado vale quatro.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A está no ponto zero, zero, e B no ponto doze, dezesseis. Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis?",
+            "plano": "conjunto",
+            "alvo": "malha-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na fase do Dedé, um dragão voa reto do castelo, no ponto zero, zero, até a torre, no ponto seis, oito.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no notebook, um mapa em malha com o castelo no canto, a torre em (6, 8) e o dragão; Debinha sentada ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na fase do Dedé, um dragão voa reto do castelo, no ponto zero, zero, até a torre, no ponto seis, oito.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na fase do Dedé, um dragão voa reto do castelo, no ponto zero, zero, até a torre, no ponto seis, oito.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na fase do Dedé, um dragão voa reto do castelo, no ponto zero, zero, até a torre, no ponto seis, oito.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Quantos quadrados tem o voo do dragão?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quantos quadrados tem o voo do dragão?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quantos quadrados tem o voo do dragão?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha desenhou os quadrados nos lados: trinta e seis e sessenta e quatro quadradinhos, cem ao todo, e o quadrado de cem tem lado dez.",
+            "alvo": "quadrados-da-debinha",
+            "mecanismo": "contar",
+            "detalhe": "Na metade esquerda, o triângulo de lados 6 e 8 com um quadrado em cada lado: 36, 64 e o inclinado com 100; embaixo, lado 10."
+          },
+          {
+            "ancora": "O Dedé reconheceu o triângulo do drone, com tudo dobrado: se os lados dobram, a reta também dobra, dez.",
+            "alvo": "triangulos-do-dede",
+            "mecanismo": "copiar",
+            "detalhe": "Na metade direita, na mesma escala, o triângulo 3, 4 e 5 e, ao lado, o mesmo triângulo ampliado duas vezes, com 6, 8 e 10."
+          },
+          {
+            "ancora": "Os quadrados da Debinha ficaram quatro vezes maiores que os do drone. Por que a reta só dobrou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Porque, quando o triângulo é ampliado, todos os lados crescem na mesma proporção.",
+            "alvo": "quadrados-da-debinha",
+            "mecanismo": "comparar",
+            "detalhe": "O quadrado de lado 3 é coberto por quatro cópias de si mesmo dentro do quadrado de lado 6, enquanto o lado só dobra."
+          },
+          {
+            "ancora": "O atalho do Dedé só serve para um triângulo ampliado; os quadrados da Debinha servem para qualquer canto reto.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo dos triângulos, o rótulo “Só se for ampliado”; embaixo dos quadrados, “Qualquer canto reto”."
+          },
+          {
+            "ancora": "Ao abrir uma folha dobrada, cada furo aparece à mesma distância do outro lado da dobra",
+            "alvo": "computador-iv-2-10-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar O furo na dobra. Demonstrar com outros dados. Ao abrir uma folha dobrada, cada furo aparece à mesma distância do outro lado da dobra. O eixo da dobra funciona como espelho. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, numa malha em que cada quadrado vale quatro.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 10; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Andar até B”, “Os dois lados”, “A reta AB”."
+          },
+          {
+            "ancora": "Agora é a sua vez, numa malha em que cada quadrado vale quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A está no ponto zero, zero, e B no ponto doze, dezesseis. Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis?",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Visual do jogo: a malha com A em (0, 0) e B em (12, 16), sem nenhum caminho traçado."
+          },
+          {
+            "ancora": "A está no ponto zero, zero, e B no ponto doze, dezesseis. Antes de andar, aposte: a reta de A até B é menor, igual ou maior que doze mais dezesseis?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a malha do jogo com A em (0, 0) e B em (12, 16), sem nenhum caminho traçado, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha fez uma pipa com uma vareta atravessada de canto a canto, de cinquenta centímetros. Agora ela quer uma pipa maior, com a largura e a altura dobradas. [thoughtful] Ela lembrou que, quando o tamanho dobra, a área fica quatro vezes maior. [confident, clear, unhurried voice] Então a vareta também quadruplica: vou comprar uma de dois metros. [curious] Será que a vareta de dois metros serve na pipa nova? [short pause] [reassuring, encouraging voice] Não serve. Numa ampliação, todo comprimento dobra junto: a largura, a altura e também a vareta de canto a canto. Quem fica quatro vezes maior é o papel, porque ele cobre uma área. [confident, clear, unhurried voice] Então a vareta nova tem cem centímetros, um metro. A de dois metros sairia muito para fora da pipa. [pleased, lively voice] Comprimento dobra, área quadruplica: são medidas diferentes, que crescem de jeitos diferentes. [upbeat, encouraging voice] Como você explicaria à Debinha por que a vareta dobra e o papel fica quatro vezes maior? [short pause] Dobrar o lado também muda a quantidade de fileiras.",
+      "cena": {
+        "clipe": "video-10-conferir",
+        "aula": 10,
+        "titulo": "Olho no raciocínio: a vareta da pipa grande",
+        "duracaoEstimadaS": 70,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "praca-do-bairro",
+        "objetos": [
+          "pipa",
+          "vareta",
+          "papel-de-seda",
+          "balao-de-pensamento",
+          "quadrado-nos-lados",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha fez uma pipa com uma vareta atravessada de canto a canto, de cinquenta centímetros.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Não serve.",
+            "plano": "detalhe",
+            "alvo": "pipas"
+          },
+          {
+            "ancora": "Comprimento dobra, área quadruplica: são medidas diferentes, que crescem de jeitos diferentes.",
+            "plano": "medio",
+            "alvo": "balao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha fez uma pipa com uma vareta atravessada de canto a canto, de cinquenta centímetros.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Praça do bairro; Debinha no banco com uma pipa pronta e varetas soltas; Dedé segura o carretel. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha fez uma pipa com uma vareta atravessada de canto a canto, de cinquenta centímetros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha fez uma pipa com uma vareta atravessada de canto a canto, de cinquenta centímetros.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha fez uma pipa com uma vareta atravessada de canto a canto, de cinquenta centímetros.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela lembrou que, quando o tamanho dobra, a área fica quatro vezes maior.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de pensamento sobre a Debinha com “área × 4”."
+          },
+          {
+            "ancora": "Ela lembrou que, quando o tamanho dobra, a área fica quatro vezes maior.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ela lembrou que, quando o tamanho dobra, a área fica quatro vezes maior.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então a vareta também quadruplica: vou comprar uma de dois metros.",
+            "alvo": "debinha-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, segurando a vareta velha; no balão aparece 50 cm × 4 = 2 m; nada mais se mexe."
+          },
+          {
+            "ancora": "Então a vareta também quadruplica: vou comprar uma de dois metros.",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Então a vareta também quadruplica: vou comprar uma de dois metros.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Será que a vareta de dois metros serve na pipa nova?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Será que a vareta de dois metros serve na pipa nova?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Será que a vareta de dois metros serve na pipa nova?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não serve.",
+            "alvo": "pipas",
+            "mecanismo": "comparar",
+            "detalhe": "A pipa pequena e a grande lado a lado, na mesma escala; a pipa pequena cabe quatro vezes dentro da grande, e a vareta grande tem o comprimento de duas varetas pequenas."
+          },
+          {
+            "ancora": "Então a vareta nova tem cem centímetros, um metro.",
+            "alvo": "vareta",
+            "mecanismo": "troca-estado",
+            "detalhe": "A vareta de 1 m encaixa de canto a canto na pipa grande; uma vareta de 2 m, tracejada, passa da borda."
+          },
+          {
+            "ancora": "Comprimento dobra, área quadruplica: são medidas diferentes, que crescem de jeitos diferentes.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão da Debinha some; ela faz cara de descoberta e pega a vareta certa; Dedé sorri."
+          },
+          {
+            "ancora": "Comprimento dobra, área quadruplica: são medidas diferentes, que crescem de jeitos diferentes.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Comprimento dobra, área quadruplica: são medidas diferentes, que crescem de jeitos diferentes.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Comprimento dobra, área quadruplica: são medidas diferentes, que crescem de jeitos diferentes.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que a vareta dobra e o papel fica quatro vezes maior?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que a vareta dobra e o papel fica quatro vezes maior?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que a vareta dobra e o papel fica quatro vezes maior?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a pipa pequena e a pipa grande na mesma escala, com a vareta de um metro dentro da grande, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

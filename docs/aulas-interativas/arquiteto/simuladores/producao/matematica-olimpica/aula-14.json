@@ -1,0 +1,545 @@
+{
+  "aula": 14,
+  "titulo": "Pontos e movimentos no plano",
+  "manifesto": "cursos/matematica-olimpica/14-coordenadas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No jogo que o Dedé faz no Estúdio, o robô começa em A, na origem da malha, e o baú está em B, com x igual a oito e y igual a seis. [confident, clear, unhurried voice] O par ordenado oito, seis é um endereço: o primeiro número, x, diz quanto andar na horizontal a partir da origem; o segundo, y, quanto subir. Trocar a ordem dá outro ponto. O robô anda oito e sobe seis, então o baú fica a catorze. [thoughtful] A Debinha registrou o teste em três linhas. [curious] Catorze é a distância de A até B? [short pause] [reassuring, encouraging voice] Catorze é o caminho pela malha. A distância é a reta AB, o lado comprido do triângulo, e ela é mais curta que os dois lados juntos: a linha três troca o caminho pela distância. [confident, clear, unhurried voice] Para medir a reta, construa quadrados sobre os lados: um de oito por oito, com sessenta e quatro quadradinhos, e um de seis por seis, com trinta e seis. [interested, animated voice] O quadrado sobre a reta AB cobre exatamente a soma, cem quadradinhos, e dez vezes dez dá cem: AB mede dez. Na aula dezesseis, você vai ver por que essa soma sempre vale no triângulo retângulo. [upbeat, encouraging voice] Diga em voz alta a diferença entre o caminho pela malha e a distância em linha reta. [short pause] Na malha, somamos trechos. A diagonal corta caminho.",
+      "cena": {
+        "clipe": "video-14-ideia",
+        "aula": 14,
+        "titulo": "O endereço e a distância",
+        "duracaoEstimadaS": 97,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "notebook",
+          "malha",
+          "par-ordenado",
+          "solucao-em-linhas",
+          "quadrado-sobre-o-lado"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo que o Dedé faz no Estúdio, o robô começa em A, na origem da malha, e o baú está em B, com x igual a oito e y igual a seis.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O par ordenado oito, seis é um endereço: o primeiro número, x, diz quanto andar na horizontal a partir da origem; o segundo, y, quanto subir.",
+            "plano": "detalhe",
+            "alvo": "par-ordenado"
+          },
+          {
+            "ancora": "Diga em voz alta a diferença entre o caminho pela malha e a distância em linha reta.",
+            "plano": "conjunto",
+            "alvo": "malha"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo que o Dedé faz no Estúdio, o robô começa em A, na origem da malha, e o baú está em B, com x igual a oito e y igual a seis.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no notebook, o jogo com uma malha quadriculada, o robô em A = (0, 0) e um baú em B = (8, 6). Debinha sentada ao lado, com o controle. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo que o Dedé faz no Estúdio, o robô começa em A, na origem da malha, e o baú está em B, com x igual a oito e y igual a seis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo que o Dedé faz no Estúdio, o robô começa em A, na origem da malha, e o baú está em B, com x igual a oito e y igual a seis.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo que o Dedé faz no Estúdio, o robô começa em A, na origem da malha, e o baú está em B, com x igual a oito e y igual a seis.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O par ordenado oito, seis é um endereço: o primeiro número, x, diz quanto andar na horizontal a partir da origem; o segundo, y, quanto subir.",
+            "alvo": "par-ordenado",
+            "mecanismo": "aparecer",
+            "detalhe": "B = (8, 6); embaixo de 8, “x: quanto anda na horizontal”; embaixo de 6, “y: quanto sobe”; um ponto fantasma em (6, 8) com “outro ponto”."
+          },
+          {
+            "ancora": "O robô anda oito e sobe seis, então o baú fica a catorze.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "trajeto",
+            "detalhe": "Debinha fala, com o controle na mão; na malha, o robô faz o caminho em degraus até o baú."
+          },
+          {
+            "ancora": "O robô anda oito e sobe seis, então o baú fica a catorze.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "O robô anda oito e sobe seis, então o baú fica a catorze.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O robô anda oito e sobe seis, então o baú fica a catorze.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha registrou o teste em três linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução da Debinha em linhas numeradas: 1. “A = (0, 0) e B = (8, 6).” 2. “O robô anda 8 e sobe 6.” 3. “Distância AB = 8 + 6 = 14.”; na malha, o caminho em degraus fica marcado."
+          },
+          {
+            "ancora": "Catorze é a distância de A até B?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o caminho em degraus e a reta tracejada de A a B, lado a lado."
+          },
+          {
+            "ancora": "Catorze é a distância de A até B?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Catorze é a distância de A até B?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Catorze é a distância de A até B?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Catorze é o caminho pela malha.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A reta AB acende sobre o caminho em degraus; a linha 3 ganha contorno."
+          },
+          {
+            "ancora": "Para medir a reta, construa quadrados sobre os lados: um de oito por oito, com sessenta e quatro quadradinhos, e um de seis por seis, com trinta e seis.",
+            "alvo": "quadrados",
+            "mecanismo": "aparecer",
+            "detalhe": "Um quadrado de 8 × 8 cresce sobre o lado horizontal e um de 6 × 6 sobre o vertical, com os números 64 e 36 dentro."
+          },
+          {
+            "ancora": "O quadrado sobre a reta AB cobre exatamente a soma, cem quadradinhos, e dez vezes dez dá cem: AB mede dez.",
+            "alvo": "quadrados",
+            "mecanismo": "mover",
+            "detalhe": "Um quadrado inclinado cresce sobre AB; os quadradinhos dos dois quadrados menores deslizam para dentro dele e o enchem; “100 = 10 × 10” e “AB = 10”."
+          },
+          {
+            "ancora": "Diga em voz alta a diferença entre o caminho pela malha e a distância em linha reta.",
+            "alvo": "malha",
+            "mecanismo": "contorno",
+            "detalhe": "A malha parada com o triângulo, os três quadrados e a reta AB."
+          },
+          {
+            "ancora": "Diga em voz alta a diferença entre o caminho pela malha e a distância em linha reta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga em voz alta a diferença entre o caminho pela malha e a distância em linha reta.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga em voz alta a diferença entre o caminho pela malha e a distância em linha reta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a malha com o triângulo, os três quadrados e a reta AB, parada, enquanto quem assiste explica a diferença entre caminho e distância"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na fase dois do jogo do Dedé, o mapa cresceu: cada quadrado da malha passou a valer dois metros, e o baú foi para dezesseis, doze. [engaging, energetic, conversational voice] O Dedé refez tudo com quadrados: dezesseis vezes dezesseis dá duzentos e cinquenta e seis, doze vezes doze dá cento e quarenta e quatro, e a soma é quatrocentos, vinte vezes vinte. A Debinha nem fez conta: o triângulo é o de antes ampliado, com os dois lados vezes dois. Então a reta também fica vezes dois: dez vezes dois, vinte. [curious] O que cada jeito mostra que o outro não mostra? [short pause] E se só o lado de baixo dobrar, a reta dobra também? [pleased, lively voice] Boa pergunta, Zappy: aí ela não dobra. O fator da Debinha vale para qualquer ampliação, desde que os dois lados mudem pelo mesmo número. As contas do Dedé mostram as áreas: quatrocentos é quatro vezes cem. Os quadrados ficam quatro vezes maiores, enquanto a reta só dobra.\n\n[engaging, energetic, conversational voice] Vou refletir o triângulo no eixo horizontal. Uma coordenada troca de sinal e a outra fica como estava. Quero saber se um giro dá o mesmo resultado. Agora vamos testar uma segunda ideia. Primeiro marco o ponto médio de A e B. A perpendicular por ele é a mediatriz. Vou procurar um terceiro ponto que fique tão perto de A quanto de B.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: andar até B, olhar os dois lados e calcular a reta AB. [engaging, energetic, conversational voice] A está na origem, e B está em vinte, quinze. Cada quadrado vale cinco. [curious] Antes de andar, aposte: a reta AB é menor, igual ou maior que vinte mais quinze? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano. No desafio de Geometria, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-14-ideia-1",
+        "aula": 14,
+        "titulo": "Refazer as contas ou usar o fator",
+        "duracaoEstimadaS": 128,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "notebook",
+          "malha",
+          "folha-de-contas",
+          "quadrado-sobre-o-lado",
+          "cartao-do-plano",
+          "malha-do-jogo",
+          "computador-aq-2-14-3",
+          "computador-aq-2-14-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Na fase dois do jogo do Dedé, o mapa cresceu: cada quadrado da malha passou a valer dois metros, e o baú foi para dezesseis, doze.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé refez tudo com quadrados: dezesseis vezes dezesseis dá duzentos e cinquenta e seis, doze vezes doze dá cento e quarenta e quatro, e a soma é quatrocentos, vinte vezes vinte.",
+            "plano": "comparacao",
+            "alvo": "contas-do-dede"
+          },
+          {
+            "ancora": "Vou refletir o triângulo no eixo horizontal",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-14-3"
+          },
+          {
+            "ancora": "Primeiro marco o ponto médio de A e B",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-14-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A está na origem, e B está em vinte, quinze.",
+            "plano": "conjunto",
+            "alvo": "malha-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na fase dois do jogo do Dedé, o mapa cresceu: cada quadrado da malha passou a valer dois metros, e o baú foi para dezesseis, doze.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "O notebook com a fase 2: a mesma malha, agora com os rótulos de 2 em 2, e o baú em B = (16, 12). Dedé e Debinha sentados. Helena à esquerda."
+          },
+          {
+            "ancora": "Na fase dois do jogo do Dedé, o mapa cresceu: cada quadrado da malha passou a valer dois metros, e o baú foi para dezesseis, doze.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na fase dois do jogo do Dedé, o mapa cresceu: cada quadrado da malha passou a valer dois metros, e o baú foi para dezesseis, doze.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na fase dois do jogo do Dedé, o mapa cresceu: cada quadrado da malha passou a valer dois metros, e o baú foi para dezesseis, doze.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé refez tudo com quadrados: dezesseis vezes dezesseis dá duzentos e cinquenta e seis, doze vezes doze dá cento e quarenta e quatro, e a soma é quatrocentos, vinte vezes vinte.",
+            "alvo": "contas-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as contas do Dedé: 256 + 144 = 400 = 20 × 20."
+          },
+          {
+            "ancora": "A Debinha nem fez conta: o triângulo é o de antes ampliado, com os dois lados vezes dois.",
+            "alvo": "fator-da-debinha",
+            "mecanismo": "copiar",
+            "detalhe": "Na metade direita, na mesma altura, o triângulo de antes e o ampliado, com “× 2” em cada lado e em AB: 10 × 2 = 20."
+          },
+          {
+            "ancora": "O que cada jeito mostra que o outro não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada jeito mostra que o outro não mostra?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que cada jeito mostra que o outro não mostra?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E se só o lado de baixo dobrar, a reta dobra também?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se só o lado de baixo dobrar, a reta dobra também?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se só o lado de baixo dobrar, a reta dobra também?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "E se só o lado de baixo dobrar, a reta dobra também?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy: aí ela não dobra.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do fator, “os dois lados × o mesmo número”; nas contas, 400 = 4 × 100 acende; o quadrado sobre AB fica 4 vezes maior, e AB só 2."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy: aí ela não dobra.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Vou refletir o triângulo no eixo horizontal",
+            "alvo": "computador-aq-2-14-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Duas imagens iguais?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Reflita no eixo y, sem deslocar e com escala 1. Use Testar. Troque a reflexão por meia volta, sem deslocar e com escala 1. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Primeiro marco o ponto médio de A e B",
+            "alvo": "computador-aq-2-14-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria na mesa do Arquiteto. Mostrar Um posto à mesma distância. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Mova C até igualar AC e BC. Registre dois lugares diferentes na mesma mediatriz, sem mexer em A e B. Mova C até igualar AC e BC. Registre dois lugares diferentes na mesma mediatriz, sem mexer em A e B. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 14; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Andar até B”, “Os dois lados”, “A reta AB”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A está na origem, e B está em vinte, quinze.",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a malha de 5 quadrados com rótulos de 5 em 5, A em (0, 0), o ponto em A e B marcado em (20, 15)."
+          },
+          {
+            "ancora": "A está na origem, e B está em vinte, quinze.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de andar, aposte: a reta AB é menor, igual ou maior que vinte mais quinze?",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O ponto parado em A."
+          },
+          {
+            "ancora": "Antes de andar, aposte: a reta AB é menor, igual ou maior que vinte mais quinze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No laboratório, o Dedé montou a maquete de uma rampa de skate para a praça do bairro. Na malha da maquete, a rampa anda quatro, sobe três e mede cinco. Na praça, os dois lados vão ser quatro vezes maiores. [engaging, energetic, conversational voice] Ele escreveu a solução em quatro linhas. [curious] Qual linha tem a falha? [short pause] [reassuring, encouraging voice] A linha três. Um critério rápido: a rampa nunca pode passar dos dois lados juntos, dezesseis mais doze, vinte e oito. Oitenta passa muito disso. O fator dezesseis é o das áreas: os quadrados sobre os lados ficam dezesseis vezes maiores. A rampa é um comprimento, como os lados, e fica quatro vezes maior. [pleased, lively voice] O Dedé corrigiu para cinco vezes quatro, vinte, e conferiu com os quadrados: dezesseis vezes dezesseis mais doze vezes doze dá quatrocentos, e vinte vezes vinte também. [upbeat, encouraging voice] Explique em voz alta por que a rampa multiplica por quatro e os quadrados, por dezesseis. [short pause] Quatro vezes quatro dá dezesseis. Uma medida de comprimento tem só um fator.",
+      "cena": {
+        "clipe": "video-14-conferir",
+        "aula": 14,
+        "titulo": "Revisão com critério: o fator da rampa",
+        "duracaoEstimadaS": 74,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "maquete-da-rampa",
+          "malha",
+          "solucao-em-linhas",
+          "quadrado-sobre-o-lado"
+        ],
+        "planos": [
+          {
+            "ancora": "No laboratório, o Dedé montou a maquete de uma rampa de skate para a praça do bairro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a solução em quatro linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O Dedé corrigiu para cinco vezes quatro, vinte, e conferiu com os quadrados: dezesseis vezes dezesseis mais doze vezes doze dá quatrocentos, e vinte vezes vinte também.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Explique em voz alta por que a rampa multiplica por quatro e os quadrados, por dezesseis.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No laboratório, o Dedé montou a maquete de uma rampa de skate para a praça do bairro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; a maquete da rampa sobre uma malha, com os lados 4, 3 e a rampa 5; ao lado, o desenho da praça. Dedé e Debinha diante da maquete. Helena à esquerda."
+          },
+          {
+            "ancora": "No laboratório, o Dedé montou a maquete de uma rampa de skate para a praça do bairro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No laboratório, o Dedé montou a maquete de uma rampa de skate para a praça do bairro.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No laboratório, o Dedé montou a maquete de uma rampa de skate para a praça do bairro.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu a solução em quatro linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé em linhas numeradas: 1. “Maquete: lados 4 e 3, rampa 5.” 2. “Na praça: lados 16 e 12.” 3. “Lados × 4, então a rampa fica × 16: 5 × 16 = 80.” 4. “Resposta: rampa de 80.”"
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe."
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado da linha 3: 16 + 12 = 28 e “80 > 28” com um x; a linha 3 ganha contorno."
+          },
+          {
+            "ancora": "O fator dezesseis é o das áreas: os quadrados sobre os lados ficam dezesseis vezes maiores.",
+            "alvo": "quadrados",
+            "mecanismo": "comparar",
+            "detalhe": "O quadrado sobre o lado 3 da maquete e o quadrado sobre o lado 12 da praça, lado a lado: 16 cópias do pequeno cobrem o grande; o lado só 4."
+          },
+          {
+            "ancora": "O Dedé corrigiu para cinco vezes quatro, vinte, e conferiu com os quadrados: dezesseis vezes dezesseis mais doze vezes doze dá quatrocentos, e vinte vezes vinte também.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "O Dedé troca a linha 3 por “Lados × 4, rampa × 4: 5 × 4 = 20” e escreve 256 + 144 = 400 = 20 × 20 com visto."
+          },
+          {
+            "ancora": "O Dedé corrigiu para cinco vezes quatro, vinte, e conferiu com os quadrados: dezesseis vezes dezesseis mais doze vezes doze dá quatrocentos, e vinte vezes vinte também.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé corrigiu para cinco vezes quatro, vinte, e conferiu com os quadrados: dezesseis vezes dezesseis mais doze vezes doze dá quatrocentos, e vinte vezes vinte também.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé corrigiu para cinco vezes quatro, vinte, e conferiu com os quadrados: dezesseis vezes dezesseis mais doze vezes doze dá quatrocentos, e vinte vezes vinte também.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que a rampa multiplica por quatro e os quadrados, por dezesseis.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A solução corrigida parada, com a conferência pelos quadrados."
+          },
+          {
+            "ancora": "Explique em voz alta por que a rampa multiplica por quatro e os quadrados, por dezesseis.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que a rampa multiplica por quatro e os quadrados, por dezesseis.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que a rampa multiplica por quatro e os quadrados, por dezesseis.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução corrigida do Dedé com a conferência pelos quadrados, parada, enquanto quem assiste explica os dois fatores"
+      }
+    }
+  ]
+}

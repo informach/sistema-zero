@@ -1,0 +1,478 @@
+{
+  "aula": 22,
+  "titulo": "O que uma transformação não consegue mudar",
+  "manifesto": "cursos/matematica-olimpica/22-invariantes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No jogo que o Dedé está fazendo no Estúdio, o personagem começa com nove moedas, e cada fase dá duas moedas ou tira duas. A Debinha está testando e quer chegar a vinte moedas para comprar um item. [confident, clear, unhurried voice] É só jogar bastante, uma hora eu chego lá. [engaging, energetic, conversational voice] Ela jogou: nove, onze, treze, onze, nove, sete, nove. [curious] O que todos os números do histórico têm em comum? [short pause] [confident, clear, unhurried voice] Todos são ímpares. Um número ímpar é n igual a dois q mais um: q pares de moedas e uma sobrando. O q conta os pares; o um é a sobra. [pleased, lively voice] Pôr ou tirar dois mexe só em pares: a sobra nunca muda. Dois q mais um, mais dois, é dois vezes q mais um, mais um. Isso vale para qualquer jogada, não só para as testadas. E vinte não tem sobra. [thoughtful] O limite: o invariante depende da jogada. Se uma fase desse três moedas, a sobra mudaria, e o argumento cairia. [upbeat, encouraging voice] Explique em voz alta, para a Debinha, por que jogar mais não resolve. [short pause] Ganhar ou perder duas moedas conserva a quantidade ímpar.",
+      "cena": {
+        "clipe": "video-22-ideia",
+        "aula": 22,
+        "titulo": "Moedas de duas em duas",
+        "duracaoEstimadaS": 81,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "notebook",
+          "moeda-do-jogo",
+          "historico",
+          "quadro-de-investigacao",
+          "notacao"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo que o Dedé está fazendo no Estúdio, o personagem começa com nove moedas, e cada fase dá duas moedas ou tira duas.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "É só jogar bastante, uma hora eu chego lá.",
+            "plano": "medio",
+            "alvo": "debinha-arquiteto"
+          },
+          {
+            "ancora": "Ela jogou: nove, onze, treze, onze, nove, sete, nove.",
+            "plano": "detalhe",
+            "alvo": "historico"
+          },
+          {
+            "ancora": "O limite: o invariante depende da jogada.",
+            "plano": "medio",
+            "alvo": "limite"
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que jogar mais não resolve.",
+            "plano": "conjunto",
+            "alvo": "historico"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo que o Dedé está fazendo no Estúdio, o personagem começa com nove moedas, e cada fase dá duas moedas ou tira duas.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no notebook, o jogo com o contador “9 moedas” e uma loja com um item de 20 moedas; Debinha jogando, Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo que o Dedé está fazendo no Estúdio, o personagem começa com nove moedas, e cada fase dá duas moedas ou tira duas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo que o Dedé está fazendo no Estúdio, o personagem começa com nove moedas, e cada fase dá duas moedas ou tira duas.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo que o Dedé está fazendo no Estúdio, o personagem começa com nove moedas, e cada fase dá duas moedas ou tira duas.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "É só jogar bastante, uma hora eu chego lá.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fala, com o controle na mão; no quadro de investigação, área Problema: “de 9, com +2 e −2, chegar a 20?”; área Hipótese: “jogar bastante”; nada mais se mexe."
+          },
+          {
+            "ancora": "É só jogar bastante, uma hora eu chego lá.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "É só jogar bastante, uma hora eu chego lá.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela jogou: nove, onze, treze, onze, nove, sete, nove.",
+            "alvo": "historico",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Teste, o histórico cresce número a número: 9, 11, 13, 11, 9, 7, 9."
+          },
+          {
+            "ancora": "O que todos os números do histórico têm em comum?",
+            "alvo": "historico",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o histórico parado."
+          },
+          {
+            "ancora": "O que todos os números do histórico têm em comum?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que todos os números do histórico têm em comum?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Todos são ímpares.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O histórico se pinta de amarelo; embaixo, n = 2q + 1; sob o 2q, “q pares de moedas”; sob o + 1, “a sobra”; ao lado, 9 moedas agrupadas em 4 pares e 1 sobrando."
+          },
+          {
+            "ancora": "Pôr ou tirar dois mexe só em pares: a sobra nunca muda.",
+            "alvo": "notacao",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Um par entra no desenho e se junta aos outros pares; a moeda da sobra fica no lugar; embaixo, 2q + 1 + 2 = 2(q + 1) + 1; o 20 aparece em 10 pares, sem sobra."
+          },
+          {
+            "ancora": "O limite: o invariante depende da jogada.",
+            "alvo": "limite",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de frente; ao lado, uma jogada “+3” e a sobra mudando de lugar, com um ponto de interrogação."
+          },
+          {
+            "ancora": "O limite: o invariante depende da jogada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que jogar mais não resolve.",
+            "alvo": "historico",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao histórico pintado e à notação, parados."
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que jogar mais não resolve.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que jogar mais não resolve.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, para a Debinha, por que jogar mais não resolve.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o histórico das moedas pintado de ímpar e a notação n = 2q + 1, parados, enquanto quem assiste explica por que jogar mais não resolve"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No grêmio, os ingressos do festival estão em duas caixas: sete na do oitavo e doze na do nono. Só dá para passar ingressos de uma caixa para a outra, e a Debinha quer deixar dez em cada. [engaging, energetic, conversational voice] A Debinha foi tentando: passou um, depois outro, e anotou sete e doze, oito e onze, nove e dez, dez e nove. Passou do ponto e voltou. O Dedé escreveu em linhas. Um: cada passada faz a mais um e b menos um. Dois: a mais um, mais b menos um, é a mais b. Três: o começo soma dezenove, e dez e dez somam vinte. Quatro: não dá. [curious] A linha dois vale só para as passadas que a Debinha fez? Que critério confere? [short pause] [reassuring, encouraging voice] O critério: a conta da linha dois usa letras, então vale para qualquer a e qualquer b. O que entra em a é o que sai de b, então a soma não muda. [pleased, lively voice] As tentativas da Debinha mostram o caminho e fazem desconfiar, mas não provam que nenhuma sequência chega. O invariante do Dedé prova para todas de uma vez. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: jogar, olhar o histórico e concluir. [engaging, energetic, conversational voice] No jogo, o monte começa com onze peças, e a bandeira está no seis. Cada jogada põe duas ou tira duas. [curious] Antes de jogar, faça a sua aposta: começando em onze, pondo ou tirando duas, dá para chegar a seis? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos.",
+      "cena": {
+        "clipe": "video-22-ideia-1",
+        "aula": 22,
+        "titulo": "Tentar ou achar o que não muda",
+        "duracaoEstimadaS": 108,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "caixa-de-ingressos",
+          "ingresso",
+          "historico",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "monte-do-jogo",
+          "bandeira-do-alvo"
+        ],
+        "planos": [
+          {
+            "ancora": "No grêmio, os ingressos do festival estão em duas caixas: sete na do oitavo e doze na do nono.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha foi tentando: passou um, depois outro, e anotou sete e doze, oito e onze, nove e dez, dez e nove.",
+            "plano": "comparacao",
+            "alvo": "historico-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "No jogo, o monte começa com onze peças, e a bandeira está no seis.",
+            "plano": "conjunto",
+            "alvo": "monte-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No grêmio, os ingressos do festival estão em duas caixas: sete na do oitavo e doze na do nono.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; duas caixas com as etiquetas a (8º), com 7 ingressos, e b (9º), com 12; Dedé e Debinha de uniforme na mesa. Helena à esquerda."
+          },
+          {
+            "ancora": "No grêmio, os ingressos do festival estão em duas caixas: sete na do oitavo e doze na do nono.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No grêmio, os ingressos do festival estão em duas caixas: sete na do oitavo e doze na do nono.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No grêmio, os ingressos do festival estão em duas caixas: sete na do oitavo e doze na do nono.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha foi tentando: passou um, depois outro, e anotou sete e doze, oito e onze, nove e dez, dez e nove.",
+            "alvo": "historico-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, o histórico da Debinha: (7, 12), (8, 11), (9, 10), (10, 9), e uma seta voltando."
+          },
+          {
+            "ancora": "A Debinha foi tentando: passou um, depois outro, e anotou sete e doze, oito e onze, nove e dez, dez e nove.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, a solução em linhas do Dedé: “1. Passar 1: a + 1 e b − 1.” “2. (a + 1) + (b − 1) = a + b.” “3. Começo: 7 + 12 = 19. Alvo: 10 + 10 = 20.” “4. Não dá.”"
+          },
+          {
+            "ancora": "A linha dois vale só para as passadas que a Debinha fez?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a linha 2 pulsa."
+          },
+          {
+            "ancora": "A linha dois vale só para as passadas que a Debinha fez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha dois vale só para as passadas que a Debinha fez?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois vale só para as passadas que a Debinha fez?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O critério: a conta da linha dois usa letras, então vale para qualquer a e qualquer b.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "mover",
+            "detalhe": "Na linha 2, o a e o b ganham etiquetas “qualquer”; um ingresso sai de b e entra em a, e o total 19 fica parado em cima das caixas; a linha 2 ganha um visto verde."
+          },
+          {
+            "ancora": "As tentativas da Debinha mostram o caminho e fazem desconfiar, mas não provam que nenhuma sequência chega.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do histórico, “mostra tentativas”; embaixo das linhas, “prova para todas”, com contorno verde."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 22; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Jogar”, “Olhar o histórico”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo, o monte começa com onze peças, e a bandeira está no seis.",
+            "alvo": "monte-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o monte de 11 peças soltas e a bandeira com o 6; os botões +2 e −2."
+          },
+          {
+            "ancora": "No jogo, o monte começa com onze peças, e a bandeira está no seis.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de jogar, faça a sua aposta: começando em onze, pondo ou tirando duas, dá para chegar a seis?",
+            "alvo": "monte-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma jogada acontece."
+          },
+          {
+            "ancora": "Antes de jogar, faça a sua aposta: começando em onze, pondo ou tirando duas, dá para chegar a seis?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o monte de onze peças do jogo e a bandeira do seis, com o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha inventou um jogo de tabuleiro: o peão começa na casa zero e, em cada vez, anda duas casas para a frente ou duas para trás. Ela quer saber se o peão chega à casa sete e escreveu em linhas. [confident, clear, unhurried voice] Linha um: começa no zero e anda duas para a frente ou para trás. Linha dois: do zero ao sete faltam sete casas. Linha três: três vezes duas para a frente dá seis; no fim, anda mais uma. Linha quatro: chega ao sete. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. A conta das casas está certa, mas andar uma casa não é jogada do jogo. O critério: cada linha só pode usar as jogadas permitidas. Com duas para a frente ou para trás, o peão sai do zero, que é par, e só visita casas pares. [confident, clear, unhurried voice] A Debinha corrigiu: a sobra da divisão por dois começa zero e nunca muda, e o sete tem sobra um. Não dá para chegar, por mais vezes que se jogue. [upbeat, encouraging voice] Justifique em voz alta, como se fosse a Debinha: por que nenhuma sequência de jogadas leva o peão à casa sete? [short pause] Partindo do zero, o peão continua em casas pares. Sete é ímpar.",
+      "cena": {
+        "clipe": "video-22-conferir",
+        "aula": 22,
+        "titulo": "Revisão com critério: só jogadas permitidas",
+        "duracaoEstimadaS": 90,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-da-debinha-arquiteto",
+        "objetos": [
+          "tabuleiro",
+          "peao",
+          "caderno",
+          "solucao-em-linhas"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha inventou um jogo de tabuleiro: o peão começa na casa zero e, em cada vez, anda duas casas para a frente ou duas para trás.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Linha um: começa no zero e anda duas para a frente ou para trás.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Justifique em voz alta, como se fosse a Debinha: por que nenhuma sequência de jogadas leva o peão à casa sete?",
+            "plano": "medio",
+            "alvo": "tabuleiro"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha inventou um jogo de tabuleiro: o peão começa na casa zero e, em cada vez, anda duas casas para a frente ou duas para trás.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; na escrivaninha, um tabuleiro de casas numeradas de 0 a 12 e um peão na casa 0; Dedé sentado na cama. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha inventou um jogo de tabuleiro: o peão começa na casa zero e, em cada vez, anda duas casas para a frente ou duas para trás.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha inventou um jogo de tabuleiro: o peão começa na casa zero e, em cada vez, anda duas casas para a frente ou duas para trás.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha inventou um jogo de tabuleiro: o peão começa na casa zero e, em cada vez, anda duas casas para a frente ou duas para trás.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Linha um: começa no zero e anda duas para a frente ou para trás.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "O caderno da Debinha; a solução em linhas: “1. Começa no 0; anda +2 ou −2.” “2. Do 0 ao 7: faltam 7.” “3. 3 × (+2) = 6; no fim, +1.” “4. Chega ao 7.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as quatro linhas paradas."
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 ganha um contorno laranja no “+1”; no tabuleiro, as casas pares se acendem uma a uma: 0, 2, 4, 6, 8; o 7 fica apagado."
+          },
+          {
+            "ancora": "A Debinha corrigiu: a sobra da divisão por dois começa zero e nunca muda, e o sete tem sobra um.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Ao lado da linha 3 riscada: 0 = 2 × 0 + 0 e 7 = 2 × 3 + 1; a conclusão “Não chega ao 7” com contorno verde."
+          },
+          {
+            "ancora": "A Debinha corrigiu: a sobra da divisão por dois começa zero e nunca muda, e o sete tem sobra um.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "A Debinha corrigiu: a sobra da divisão por dois começa zero e nunca muda, e o sete tem sobra um.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Justifique em voz alta, como se fosse a Debinha: por que nenhuma sequência de jogadas leva o peão à casa sete?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Justifique em voz alta, como se fosse a Debinha: por que nenhuma sequência de jogadas leva o peão à casa sete?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Justifique em voz alta, como se fosse a Debinha: por que nenhuma sequência de jogadas leva o peão à casa sete?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o tabuleiro com as casas pares acesas e a solução da Debinha corrigida, parados enquanto quem assiste justifica em voz alta"
+      }
+    }
+  ]
+}

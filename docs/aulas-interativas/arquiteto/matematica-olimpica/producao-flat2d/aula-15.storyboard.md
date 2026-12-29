@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/15-semelhanca.roteiro.md). A
 
 ## Clipe video-15-ideia · O lado triplica, e a tinta?
 
-Duração estimada: 84 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
+Duração estimada: 86 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-do-gremio` · Figurino: Helena `helena-aula`, Dedé Arquiteto `dede-arquiteto-escola`, Debinha Arquiteto `debinha-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Duração estimada: 88 s (pela fala, com as pausas) · Elenco: Helena, Dedé Arq
 
 ## Clipe video-15-conferir · Revisão com critério: a moldura e o vidro
 
-Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `sala-de-aula-9-ano` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto-escola`, Dedé Arquiteto `dede-arquiteto-escola`
+Duração estimada: 67 s (pela fala, com as pausas) · Elenco: Helena, Debinha Arquiteto, Dedé Arquiteto · Cenário: `sala-de-aula-9-ano` · Figurino: Helena `helena-aula`, Debinha Arquiteto `debinha-arquiteto-escola`, Dedé Arquiteto `dede-arquiteto-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

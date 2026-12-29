@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "construtor",
+  "area": "empreendedorismo",
+  "nome": "Empreendedorismo",
+  "objetivo": "Venda a quantidade pedida sem sobras e com lucro. Ajuste a produção à procura e pague os ingredientes. Mude o preço para alcançar a meta de vendas com lucro. Planeje três vendas com custos e públicos diferentes.",
+  "metas": [
+    "Estimar quantos copos vender. Escolher o tamanho do lote. Calcular a receita das vendas.",
+    "Calcular o gasto de produção. Rever o preço diante do custo. Distinguir lucro e receita.",
+    "Ajustar o preço para atrair clientes. Ajustar a produção à demanda. Equilibrar vendas, lucro e sobras.",
+    "Planeje três vendas com custos e públicos diferentes."
+  ],
+  "cursos": [
+    {
+      "slug": "empreendedorismo-construtor",
+      "titulo": "Empreendedorismo · Construtor",
+      "bncc": ["EF04MA25"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    }
+  ],
+  "bibliotecas": [
+    "empreendedorismo-construtor-basico",
+    "empreendedorismo-construtor-intermediario",
+    "empreendedorismo-construtor-avancado",
+    "empreendedorismo-construtor-desafio-final"
+  ]
+}

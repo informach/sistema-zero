@@ -24,12 +24,6 @@ import {
   serializeSeen,
 } from '@/lib/track-celebrations'
 import type { GamificationMeView } from '@/lib/types'
-import {
-  FestaDaFaixaNova,
-  FestaDaFerramenta,
-  FestaDaTrilha,
-  FestaDoDesafio,
-} from './moldura/festas'
 import { useChildOverlayState } from './platform-renovation-notice'
 
 interface DrawerSnapshotResponse {
@@ -168,8 +162,26 @@ export function CelebrationWatcher({
     }
   }, [ownsStudio, profileKey, toolsRevision, noticePending])
 
-  if (noticePending || guideOpen) return null
+  // Nas aulas e nos mapas comuns não baixar as janelas, imagens e textos das festas.
+  // Um erro nesse arquivo opcional não deve impedir a entrada da criança.
+  const pendente = !noticePending && !guideOpen && (queue.length > 0 || !!toolsGain)
+  const [festas, carregar] = useState<typeof import('./moldura/festas') | null>(null)
+  useEffect(() => {
+    if (!pendente || festas) return
+    let ativa = true
+    void import('./moldura/festas').then(
+      (modulo) => {
+        if (ativa) carregar(modulo)
+      },
+      () => {},
+    )
+    return () => {
+      ativa = false
+    }
+  }, [pendente, festas])
 
+  if (!pendente || !festas) return null
+  const { FestaDaFaixaNova, FestaDaFerramenta, FestaDaTrilha, FestaDoDesafio } = festas
   const current = queue[0]
   if (current) {
     const close = () => {

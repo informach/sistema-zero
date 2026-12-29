@@ -1,0 +1,476 @@
+{
+  "aula": 3,
+  "titulo": "O desenho que se repete",
+  "manifesto": "cursos/computacao/aula-3.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] O Dedé está desenhando a estampa da camiseta da feira: um triângulo com triângulos menores nos cantos, e esses com outros ainda menores. Ele escreveu uma regra só: se o nível ainda não chegou a zero, desenha o triângulo e chama a mesma regra três vezes, uma por canto, com o nível menos 1. No nível zero, não desenha nada e para. [interested, animated voice] Uma regra que chama a si mesma num problema menor se chama recursão, e o zero é o caso de parada. Na primeira versão, sem a parada, o notebook ficou desenhando até o limite de segurança cortar. [curious] Com nível 2, quantos triângulos aparecem? Mostre com os dedos. [short pause] [pleased, lively voice] Quatro: o grande e os três do nível 1. [thoughtful] E se cada chamada recebesse o mesmo nível, o desenho terminaria? Por quê? [short pause] [pleased, lively voice] Não. O nível precisa diminuir até chegar a zero. Repetir o mesmo nível deixa a chamada sem fim. [upbeat, encouraging voice] Na Estação Aberta, você vai programar a árvore de luz da feira.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a03-p01",
+        "aula": 3,
+        "titulo": "A regra que chama a si mesma",
+        "duracaoEstimadaS": 73,
+        "elenco": [
+          "helena",
+          "dede-arquiteto"
+        ],
+        "cenario": "sala-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "estampa-da-camiseta",
+          "regra-do-triangulo",
+          "triangulo-nivel-dois",
+          "triangulos-do-nivel-um",
+          "notebook-do-dede",
+          "aviso-de-seguranca",
+          "mesmo-nivel",
+          "arvore-de-luz"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está desenhando a estampa da camiseta da feira:",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "um triângulo com triângulos menores nos cantos,",
+            "plano": "detalhe",
+            "alvo": "estampa-da-camiseta"
+          },
+          {
+            "ancora": "se o nível ainda não chegou a zero,",
+            "plano": "detalhe",
+            "alvo": "regra-do-triangulo"
+          },
+          {
+            "ancora": "chama a mesma regra três vezes,",
+            "plano": "detalhe",
+            "alvo": "triangulos-do-nivel-um"
+          },
+          {
+            "ancora": "No nível zero, não desenha nada e para.",
+            "plano": "detalhe",
+            "alvo": "regra-do-triangulo"
+          },
+          {
+            "ancora": "se chama recursão,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "o notebook ficou desenhando até o limite de segurança cortar.",
+            "plano": "detalhe",
+            "alvo": "aviso-de-seguranca"
+          },
+          {
+            "ancora": "Com nível 2, quantos triângulos aparecem?",
+            "plano": "detalhe",
+            "alvo": "regra-do-triangulo"
+          },
+          {
+            "ancora": "Quatro: o grande e os três do nível 1.",
+            "plano": "detalhe",
+            "alvo": "triangulo-nivel-dois"
+          },
+          {
+            "ancora": "E se cada chamada recebesse o mesmo nível,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Não. O nível precisa diminuir até chegar a zero.",
+            "plano": "detalhe",
+            "alvo": "mesmo-nivel"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está desenhando a estampa da camiseta da feira:",
+            "alvo": "bancada-tres-areas",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de projetos: o Dedé na bancada, de moletom, com o notebook; na área do objeto, à esquerda, uma camiseta lisa"
+          },
+          {
+            "ancora": "O Dedé está desenhando a estampa da camiseta da feira:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está desenhando a estampa da camiseta da feira:",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "neutra"
+          },
+          {
+            "ancora": "um triângulo com triângulos menores nos cantos,",
+            "alvo": "estampa-da-camiseta",
+            "mecanismo": "aparecer",
+            "detalhe": "Na camiseta, a estampa pronta: um triângulo grande com três menores nos cantos, e cada um deles com três ainda menores"
+          },
+          {
+            "ancora": "um triângulo com triângulos menores nos cantos,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "se o nível ainda não chegou a zero,",
+            "alvo": "regra-do-triangulo",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro de hipótese, à direita, a regra em três linhas curtas: nível zero, parar; senão, desenhar; chamar três vezes com nível menos 1"
+          },
+          {
+            "ancora": "se o nível ainda não chegou a zero,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "chama a mesma regra três vezes,",
+            "alvo": "triangulos-do-nivel-um",
+            "mecanismo": "copiar",
+            "detalhe": "No painel de estado, um triângulo grande ganha três cópias menores nos cantos, cada uma com a etiqueta \"nível 1\"; o original fica"
+          },
+          {
+            "ancora": "chama a mesma regra três vezes,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "No nível zero, não desenha nada e para.",
+            "alvo": "regra-do-triangulo",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A linha \"nível zero, parar\" acende, e as chamadas do nível zero aparecem como cantos vazios"
+          },
+          {
+            "ancora": "No nível zero, não desenha nada e para.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "se chama recursão,",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do quadro de hipótese, com a etiqueta \"recursão\" sobre a regra"
+          },
+          {
+            "ancora": "se chama recursão,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "o notebook ficou desenhando até o limite de segurança cortar.",
+            "alvo": "aviso-de-seguranca",
+            "mecanismo": "aparecer",
+            "detalhe": "Na tela do notebook, triângulos cada vez menores até virarem um borrão; a ventoinha sopra o cabelo do Dedé; um aviso de limite de segurança aparece"
+          },
+          {
+            "ancora": "o notebook ficou desenhando até o limite de segurança cortar.",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Com nível 2, quantos triângulos aparecem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Com nível 2, quantos triângulos aparecem?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quatro: o grande e os três do nível 1.",
+            "alvo": "triangulo-nivel-dois",
+            "mecanismo": "contar",
+            "detalhe": "O triângulo grande aparece e, em seguida, os três do nível 1, cada um acendendo na contagem; os cantos do nível zero ficam vazios"
+          },
+          {
+            "ancora": "Quatro: o grande e os três do nível 1.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E se cada chamada recebesse o mesmo nível,",
+            "alvo": "mesmo-nivel",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: a regra com \"nível menos 1\" e a mesma regra com \"mesmo nível\", cada uma sobre uma área de desenho vazia; nada é desenhado"
+          },
+          {
+            "ancora": "E se cada chamada recebesse o mesmo nível,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Não. O nível precisa diminuir até chegar a zero.",
+            "alvo": "mesmo-nivel",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Não. O nível precisa diminuir até chegar a zero. Repetir o mesmo nível deixa a chamada sem fim"
+          },
+          {
+            "ancora": "Não. O nível precisa diminuir até chegar a zero.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "arvore-de-luz",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, na tela grande, a instalação de luz da feira apagada, só com o tronco"
+          },
+          {
+            "ancora": "Na Estação Aberta, você vai",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "as duas regras lado a lado e, ao fundo, a árvore de luz da feira apagada, só com o tronco; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] Na fila do show da escola, a Debinha queria saber a posição dela, mas a fila dobrava o corredor. [playful] Ei, você sabe a sua posição na fila? [curious] A pessoa da frente também não sabia e perguntou adiante, até o primeiro da fila, que respondeu: um, não tem ninguém na minha frente. [engaging, energetic, conversational voice] Aí a resposta voltou: cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás. Na ida, as perguntas só se empilham; o cálculo acontece na volta, quando cada chamada devolve a sua parte. [interested, animated voice] A Debinha era a quinta. Que número a pessoa da frente devolveu para ela? Diga em voz alta. [short pause] [pleased, lively voice] Quatro, e ela somou 1. [thoughtful] E se cada pessoa só repassasse o número que recebeu, que resposta chegaria à Debinha? Por quê? [short pause] [pleased, lively voice] Chegaria um. Se ninguém acrescentar a própria posição, a fila inteira repete a resposta da primeira pessoa.\n\n[engaging, energetic, conversational voice] Uma função chama outra cópia de si com um problema menor. Guardo o valor atual. Quando chego à parada, volto pela pilha e uso o que guardei.\n\n[upbeat, encouraging voice] Agora é a sua vez: programe a árvore de luz e, depois, some as cadeiras do palco por recursão. Por fim, monte a regra no fluxograma e confira todas as entradas.",
+      "cena": {
+        "clipe": "computacao-arquiteto-a03-p02",
+        "aula": 3,
+        "titulo": "A volta das chamadas",
+        "duracaoEstimadaS": 92,
+        "elenco": [
+          "helena",
+          "debinha-arquiteto"
+        ],
+        "cenario": "corredor-da-escola",
+        "objetos": [
+          "fila-do-show",
+          "colegas-na-fila",
+          "balao-da-pergunta",
+          "primeiro-da-fila",
+          "numeros-de-volta",
+          "pilha-de-perguntas",
+          "repassar-sem-somar",
+          "fileiras-do-palco",
+          "computador-aq-0-3-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na fila do show da escola,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Ei, você sabe a sua posição na fila?",
+            "plano": "detalhe",
+            "alvo": "balao-da-pergunta"
+          },
+          {
+            "ancora": "um, não tem ninguém na minha frente.",
+            "plano": "detalhe",
+            "alvo": "primeiro-da-fila"
+          },
+          {
+            "ancora": "cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "as perguntas só se empilham;",
+            "plano": "detalhe",
+            "alvo": "pilha-de-perguntas"
+          },
+          {
+            "ancora": "Que número a pessoa da frente devolveu para ela?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Quatro, e ela somou 1.",
+            "plano": "detalhe",
+            "alvo": "numeros-de-volta"
+          },
+          {
+            "ancora": "E se cada pessoa só repassasse o número que recebeu,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Chegaria um.",
+            "plano": "detalhe",
+            "alvo": "repassar-sem-somar"
+          },
+          {
+            "ancora": "Uma função chama outra cópia de si com um problema menor",
+            "plano": "detalhe",
+            "alvo": "computador-aq-0-3-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na fila do show da escola,",
+            "alvo": "fila-do-show",
+            "mecanismo": "aparecer",
+            "detalhe": "Corredor da escola com uma fila que dobra a esquina; a Debinha no meio dela, olhando para a frente, e colegas em silhueta"
+          },
+          {
+            "ancora": "Na fila do show da escola,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na fila do show da escola,",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Ei, você sabe a sua posição na fila?",
+            "alvo": "balao-da-pergunta",
+            "mecanismo": "trajeto",
+            "detalhe": "A Debinha fala com a pessoa da frente; um balão com um ponto de interrogação sai dela, e a pessoa da frente passa outro balão adiante, de cabeça em cabeça"
+          },
+          {
+            "ancora": "Ei, você sabe a sua posição na fila?",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "um, não tem ninguém na minha frente.",
+            "alvo": "primeiro-da-fila",
+            "mecanismo": "aparecer",
+            "detalhe": "Na frente da fila, um colega em silhueta ao lado da porta do auditório levanta um cartão com o número 1"
+          },
+          {
+            "ancora": "um, não tem ninguém na minha frente.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás.",
+            "alvo": "numeros-de-volta",
+            "mecanismo": "trajeto",
+            "detalhe": "Vista de cima da fila: os cartões voltam de pessoa em pessoa, com 1, 2 e 3 aparecendo um de cada vez; a casa da Debinha ainda fica vazia"
+          },
+          {
+            "ancora": "cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "as perguntas só se empilham;",
+            "alvo": "pilha-de-perguntas",
+            "mecanismo": "aparecer",
+            "detalhe": "No canto, uma pilha de cartões de pergunta cresce na ida e começa a encolher na volta, um cartão por vez"
+          },
+          {
+            "ancora": "as perguntas só se empilham;",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Que número a pessoa da frente devolveu para ela?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Que número a pessoa da frente devolveu para ela?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Quatro, e ela somou 1.",
+            "alvo": "numeros-de-volta",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O cartão em branco vira 4, e o da Debinha vira 5"
+          },
+          {
+            "ancora": "Quatro, e ela somou 1.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Quatro, e ela somou 1.",
+            "alvo": "debinha-arquiteto",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E se cada pessoa só repassasse o número que recebeu,",
+            "alvo": "repassar-sem-somar",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "Lado a lado: a fila com mais 1 em cada pessoa e uma fila igual em que os cartões voltam sem conta nenhuma; a casa da Debinha fica vazia nas duas"
+          },
+          {
+            "ancora": "E se cada pessoa só repassasse o número que recebeu,",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Chegaria um.",
+            "alvo": "repassar-sem-somar",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Retomar a comparação e destacar a evidência da conclusão de Helena: Chegaria um. Se ninguém acrescentar a própria posição, a fila inteira repete a resposta da primeira pessoa"
+          },
+          {
+            "ancora": "Chegaria um.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Uma função chama outra cópia de si com um problema menor",
+            "alvo": "computador-aq-0-3-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Arquiteto. Mostrar A pilha das chamadas. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Some de um até a entrada, incluindo a entrada. Para zero devolva zero. Use uma chamada com variação negativa e some ao voltar. Selecione cada entrada e use Rodar. Ao editar, repita os testes. Mostrar a entrada, seguir as setas com Um passo e manter a saída e o estado visíveis. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "fileiras-do-palco",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, o palco da feira com fileiras de cadeiras vazias e a instalação de luz apagada"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por fim, monte a regra no fluxograma e confira todas as entradas.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}
