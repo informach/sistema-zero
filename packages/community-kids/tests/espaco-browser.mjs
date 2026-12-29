@@ -155,7 +155,21 @@ const RANKING = [
   ],
   ['ranking', 'vazia', 'RankingVazio'],
   ['ranking', 'falha', 'RankingPausa'],
-  ['ranking', 'desligado', 'RankingDesligado'],
+  [
+    'ranking',
+    'desligado',
+    'RankingDesligado',
+    async (page) => {
+      if (new URL(page.url()).searchParams.get('faixa') !== 'faisca') return
+      const { width, height } = page.viewportSize()
+      if (width !== 1440 || height !== 900) return
+      await page.evaluate(() => document.fonts.ready)
+      const titulo = page.getByText('Aqui você brinca no seu ritmo', { exact: true })
+      const voltar = page.getByRole('link', { name: 'Ir para o Início', exact: true })
+      assert.equal(Math.round((await titulo.boundingBox()).y), 486)
+      assert.equal(Math.round((await voltar.boundingBox()).y), 621)
+    },
+  ],
   ['ranking', 'fora', 'RankingFora'],
   ['ranking', 'conferir', 'RankingConferir'],
 ]
@@ -196,6 +210,12 @@ async function conferirMesaDoPersonagem(page) {
   const foto = await botao(page, 'Tirar foto').first().boundingBox()
   assert.equal(Math.round(surpresa.y), Math.round(foto.y))
   assert.ok(foto.y + foto.height <= caixa.y + caixa.height)
+  if (faixa === 'explorador') {
+    const desfazer = botao(page, 'Desfazer').first()
+    const figura = await desfazer.locator('.kz-ladrilho').boundingBox()
+    assert.ok(Math.abs(figura.width - 58 * 0.64) < 0.02)
+    assert.equal(figura.height, figura.width)
+  }
   if (faixa === 'faisca') {
     assert.equal(caixa.width, 640)
     assert.equal(pronto.height, 84)

@@ -2353,16 +2353,31 @@
   }
 }
 
-/* Na retomada do Explorador, o Ouvir fica ao lado da chamada e do selo.
-   Em telas estreitas o texto pode quebrar sem passar por baixo do botão. */
-@media (width < 64rem) {
-  [data-band="explorador"] .kz-destaque[data-lugar="inicio"]:has(.kz-partes) {
-    & .kz-destaque__placas .kz-selo {
-      min-height: 0;
-      padding: 0.3em 0.8em;
-      line-height: 1.35;
-      white-space: normal;
+/* A contagem da retomada usa o mesmo peso da legenda em negrito da prancha. */
+.kz-destaque[data-lugar="inicio"] .kz-progresso__conta {
+  font-weight: 900;
+}
+[data-band="explorador"] .kz-destaque[data-lugar="inicio"]:has(.kz-partes) {
+  & .kz-destaque__placas .kz-selo {
+    min-height: 0;
+    padding: 0.3em 0.8em;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  @media (width >= 64rem) {
+    & .kz-partes > ol {
+      gap: 0.625rem;
     }
+    & .kz-partes li {
+      font-weight: 800;
+    }
+    & .kz-partes__bola {
+      width: var(--fx-ladrilho);
+      height: var(--fx-ladrilho);
+      font-size: var(--fx-letra);
+    }
+  }
+  @media (width < 64rem) {
     & .kz-partes {
       gap: calc(var(--fx-vao) * 0.55);
     }
@@ -2411,6 +2426,45 @@
         min-width: 0;
         overflow-wrap: anywhere;
       }
+    }
+  }
+}
+
+/* No desktop, o primeiro acervo e o ranking desligado usam o mesmo recado da Faísca. */
+@media (width >= 80rem) {
+  .kids-pagina:has(> .kz-ranking-desligado) {
+    min-height: 100dvh;
+    padding-bottom: 4rem;
+  }
+  .kz-ranking-desligado .kz-recado__texto > .kz-acoes {
+    margin-top: 0;
+  }
+  [data-band="faisca"] section:has(> .kz-primeira-criacao) + #acervo > .kz-recado,
+  .kz-recado.kz-ranking-desligado {
+    flex: 1;
+    min-height: 32.5rem;
+    padding: 3.25rem 2.5rem;
+    gap: 1.625rem;
+    & .kz-figura {
+      width: 11.875rem;
+      height: 11.875rem;
+    }
+    & .kz-recado__texto {
+      gap: 1.625rem;
+    }
+    & .kz-linha {
+      gap: 1rem;
+    }
+    & .kz-secao {
+      font-size: 2.625rem;
+      line-height: 1.08;
+    }
+    & p {
+      font-size: 1.5rem;
+      max-width: 30ch;
+      line-height: 1.35;
+      text-wrap: balance;
+      font-weight: 800;
     }
   }
 }

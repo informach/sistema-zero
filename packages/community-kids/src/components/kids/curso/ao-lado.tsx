@@ -54,7 +54,7 @@ export function Premios({
     <Cartao
       como="section"
       aria-labelledby="curso-premios"
-      className="flex flex-wrap items-center gap-[calc(var(--fx-vao)*0.6)]"
+      className="flex flex-wrap items-center gap-[calc(var(--fx-vao)*0.6)] py-[calc(var(--fx-vao)*0.6)]"
     >
       <h2 id="curso-premios" className="kz-nome min-w-0 flex-[1_1_11rem]">
         {terminou ? 'O que você ganhou' : 'No fim você ganha'}

@@ -257,6 +257,14 @@ await runKidsComponentBrowser(
               if (largura >= 1280 && altura >= 900)
                 assert.ok(fim < altura, 'a arte empurrou o caminho da trilha para fora da tela')
             }
+            if (nome === 'Curso' && ['explorador', 'construtor', 'inventor'].includes(faixa)) {
+              const premios = page.locator('[aria-labelledby="curso-premios"]')
+              const [vertical, horizontal] = await premios.evaluate((el) => {
+                const css = getComputedStyle(el)
+                return [Number.parseFloat(css.paddingTop), Number.parseFloat(css.paddingLeft)]
+              })
+              assert.ok(vertical > 0 && Math.abs(vertical - horizontal * 0.75) < 0.01)
+            }
             if (nome === 'Aprender' || nome === 'Curso') {
               const capa = page.locator(
                 '.kz-destaque:is([data-lugar="aprender"], [data-lugar="curso"])',
@@ -322,6 +330,14 @@ await runKidsComponentBrowser(
                   'palavra Ouvir na Faísca',
                 )
               }
+            }
+            if (nome === 'Inicio' && faixa === 'explorador' && largura === 1440) {
+              const capa = page.locator('.kz-destaque[data-lugar="inicio"]')
+              const selo = await capa.locator('.kz-destaque__placas .kz-selo').first().boundingBox()
+              const bola = await capa.locator('.kz-partes__bola').first().boundingBox()
+              assert.equal(Math.round(selo.height), 33)
+              assert.equal(bola.width, 44)
+              assert.equal(bola.height, 44)
             }
             if (nome === 'Inicio' && faixa === 'explorador' && largura === 390) {
               const ver = page.getByRole('link', { name: /^Ver o curso / }).first()
