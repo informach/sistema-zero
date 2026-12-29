@@ -538,6 +538,13 @@
     }
   }
 
+  /* Sem largura para as teclas dos lados, elas saem: antes, o Enter caía sozinho numa linha inteira. */
+  @container kz-dig (width < 47rem) {
+    .kz-dig-tecla[data-extra] {
+      display: none;
+    }
+  }
+
   /* ── Celular: sem mãos e sem números, e só as teclas que a frase pede ── */
   @container kz-dig (width < 38rem) {
     .kz-dig-mesa,
@@ -560,7 +567,6 @@
     .kz-dig-mao,
     .kz-dig-numero,
     .kz-dig-inteiro,
-    .kz-dig-tecla[data-extra],
     .kz-dig-tecla__cima {
       display: none;
     }
@@ -667,7 +673,7 @@
     }
   }
 
-  /* ── Na aula e na biblioteca: a rodada inteira numa tela só ── */
+  /* ── Na aula, na biblioteca e no Meu Computador: a rodada inteira numa tela só ── */
   .kz-missao-na-aula .kz-dig-teclado {
     scroll-margin-block: 0.75rem
       calc(var(--sz-lesson-nav-height, 0px) + var(--sz-lesson-tabs-height, 0px) + 5.25rem);
@@ -684,7 +690,7 @@
     }
   }
   @media (height < 52rem) and (width >= 40rem) {
-    :is(.kz-missao-na-aula:not([data-cheia]), .kz-jogo) .kz-dig:not([data-no-programa]) {
+    :is(.kz-missao-na-aula:not([data-cheia]), .kz-jogo, .kz-programa) .kz-dig {
       --dig-mao: 4.25rem;
       .kz-dig-palco > .kz-palco__frente {
         gap: 0.5rem;
@@ -713,6 +719,7 @@
       }
       .kz-dig-inicio {
         gap: 0.75rem;
+        min-height: 0;
         .kz-dig-frase {
           --dig-quadro: 4.5rem;
         }
@@ -731,8 +738,8 @@
   }
   /* As teclas do Explorador são maiores: ali o dedo da vez já vai para o lado da palavra. */
   @media (height < 52rem) and (width >= 64rem) {
-    :is(.kz-missao-na-aula:not([data-cheia]), .kz-jogo)
-      .kz-dig[data-faixa="explorador"]:not([data-no-programa]) {
+    :is(.kz-missao-na-aula:not([data-cheia]), .kz-jogo, .kz-programa)
+      .kz-dig[data-faixa="explorador"] {
       .kz-dig-folha {
         flex-direction: row;
         gap: 1.25rem;
@@ -763,7 +770,19 @@
   }
   /* Janela muito baixa: a frase e o dedo da vez dividem a mesma linha. */
   @media (height < 46rem) and (width >= 64rem) {
-    :is(.kz-missao-na-aula, .kz-jogo) .kz-dig:not([data-no-programa]) {
+    /* Na janela do Meu Computador, a fala e o que ela explica também. */
+    .kz-programa:has(.kz-dig) .kz-balao__texto {
+      flex-flow: row wrap;
+      gap: 0 0.6em;
+      align-items: baseline;
+    }
+    .kz-programa .kz-dig .kz-dig-tecla {
+      --dig-tecla: 2.75rem;
+    }
+    .kz-programa .kz-dig .kz-dig-inicio .kz-dig-tecla {
+      --dig-tecla: 5.25rem;
+    }
+    :is(.kz-missao-na-aula, .kz-jogo, .kz-programa) .kz-dig {
       .kz-dig-folha {
         flex-direction: row;
         align-items: center;
@@ -803,8 +822,8 @@
       margin-inline-start: auto;
     }
   }
-  /* Em tela baixa o miolo rola, e o próximo passo continua à vista. */
-  @container kz-janela (width >= 48rem) {
+  /* Em tela baixa o miolo rola, e o próximo passo continua à vista, também na janela do tablet. */
+  @container kz-janela (width >= 32rem) {
     .kz-pe-no-programa {
       position: sticky;
       z-index: 2;

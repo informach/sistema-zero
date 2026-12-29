@@ -54,6 +54,8 @@ const medir = async (pg, peca, faixa) => {
     for (const e of raiz.querySelectorAll('b,span,small,dt,dd,h3,p,output,li')) {
       const texto = e.innerText?.trim().slice(0, 30)
       if (!texto || e.closest('.sr-only, .kz-so-leitor')) continue
+      // O texto que fica só para o leitor de tela não aparece, e por isso não corta.
+      if (getComputedStyle(e).clipPath === 'inset(50%)') continue
       const r = e.getBoundingClientRect()
       if (e.scrollWidth - e.clientWidth > 2 && getComputedStyle(e).display !== 'inline')
         achados.add(`corta "${texto}"`)
@@ -135,9 +137,17 @@ async function digitacao(pg, m, erro) {
   if (!(await chegou(pg, 'certa'))) erro('não passou')
   if ((await feitas()) !== letras.length) erro('faltou letra')
   const { botoes } = await olhar(pg)
-  if (!botoes.includes('Fazer de novo')) erro('sem Fazer de novo')
   if (botoes.includes('Conferir')) erro('tem Conferir')
   for (const x of await medir(pg, '.kz-dig', m.faixa)) erro(`fim: ${x}`)
+  if (!(await apertar(pg, 'Fazer de novo'))) return erro('sem Fazer de novo')
+  await pg.waitForFunction(
+    () =>
+      document.querySelector('.kz-dig-letra') &&
+      !document.querySelector('.kz-dig-letra[data-estado="feita"]') &&
+      !document.querySelector('.kz-balao__caixa[data-resposta="certa"]'),
+    undefined,
+    { timeout: 3000 },
+  )
 }
 
 const jogar = pratica === 'oficina' ? oficina : digitacao

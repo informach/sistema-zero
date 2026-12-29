@@ -34,6 +34,19 @@ await runKidsComponentBrowser(
     const conta = visivel(page.getByRole('button', { name: /^Menu da conta/ }))
     const navegacao = visivel(page.getByRole('navigation', { name: 'Navegação principal' }))
     for (const faixa of faixas) {
+      const conferirNomes = async (nomes) => {
+        const fora = await nomes.evaluateAll(
+          (itens) =>
+            itens.filter((item) => {
+              const estilo = getComputedStyle(item)
+              return (
+                Math.abs(parseFloat(estilo.lineHeight) / parseFloat(estilo.fontSize) - 1.35) >=
+                0.001
+              )
+            }).length,
+        )
+        assert.equal(fora, 0, `Altura dos nomes do menu em ${faixa} ${page.viewportSize().width}`)
+      }
       const foto = (nome) => page.screenshot({ path: join(artifacts, `${faixa}-${nome}.png`) })
       const abrir = async (rota, largura, altura, jogo = '&jogo') => {
         await page.setViewportSize({ width: largura, height: altura })
@@ -67,19 +80,11 @@ await runKidsComponentBrowser(
             `Entrelinha do menu em ${faixa} ${largura}`,
           )
           const nomes = visivel(
-            page.locator('.kids-menu.kz-menu--barra:not(:has(> :nth-child(6))) .kz-menu__nome'),
+            page.locator(
+              '.kids-menu:is(.kz-lateral, .kz-menu--barra:not(:has(> :nth-child(6)))) .kz-menu__nome',
+            ),
           )
-          const fora = await nomes.evaluateAll(
-            (itens) =>
-              itens.filter((item) => {
-                const estilo = getComputedStyle(item)
-                return (
-                  Math.abs(parseFloat(estilo.lineHeight) / parseFloat(estilo.fontSize) - 1.35) >=
-                  0.001
-                )
-              }).length,
-          )
-          assert.equal(fora, 0, `Altura dos nomes da barra em ${faixa} ${largura}`)
+          await conferirNomes(nomes)
         }
         if (recolhido) {
           await page.getByRole('button', { name: 'Mostrar menu' }).waitFor()
@@ -104,6 +109,7 @@ await runKidsComponentBrowser(
         await abrir('/', 1440, 900, '&adulto')
         await page.getByRole('button', { name: 'Chamar um adulto', exact: true }).last().click()
         await janela.waitFor()
+        await conferirNomes(janela.locator('.kz-menu__nome'))
         await page.evaluate(() => document.fonts.ready)
         const principal = janela.getByRole('button', { name: 'Um adulto está aqui' })
         const secundaria = janela.getByRole('button', { name: 'Não precisa mais' })
@@ -141,6 +147,7 @@ await runKidsComponentBrowser(
       await foto('computador')
       await conta.click()
       await janela.waitFor()
+      await conferirNomes(janela.locator('.kz-menu__nome'))
       if (faixa === 'faisca') {
         const medidas = await janela.evaluate((el) => [
           el.offsetWidth,
@@ -258,6 +265,7 @@ await runKidsComponentBrowser(
         if (nome === 'celular-pequeno') continue
         await conta.click()
         await janela.waitFor()
+        await conferirNomes(janela.locator('.kz-menu__nome'))
         await foto(`${nome}-conta`)
         await page.keyboard.press('Escape')
         if (!['faisca', 'explorador'].includes(faixa)) {

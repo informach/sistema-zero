@@ -1575,6 +1575,37 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   }
 }
 
+/* A preferência usa o contorno de seleção da própria carta. */
+.kz-participacao {
+  gap: calc(var(--fx-vao) * 0.8);
+}
+.kz-participacao .kz-escolha {
+  padding: calc(var(--fx-vao) * 0.5);
+  gap: calc(var(--fx-vao) * 0.5);
+  font-size: var(--fx-texto);
+}
+.kz-participacao .kz-escolha__texto {
+  display: block;
+}
+.kz-participacao .kz-nome {
+  display: block;
+}
+.kz-participacao .kz-apoio {
+  font-weight: 400;
+  line-height: normal;
+}
+
+.kz-agenda-encontros .kz-item > .kz-ladrilho {
+  --kz-lado: calc(var(--fx-ladrilho) * 1.3);
+}
+.kz-agenda-encontros .kz-item__texto {
+  font-size: var(--fx-texto);
+  line-height: 1.35;
+}
+.kz-agenda-encontros .kz-item__texto > .kz-apoio {
+  display: inline;
+}
+
 /* Na agenda, o verde claro indica que já dá para entrar na sala. */
 .kz-oficina-estado.kz-selo--feito {
   background: var(--kz-certo-suave);

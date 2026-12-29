@@ -17,6 +17,13 @@ async function conferirCartaoDaFaisca(page) {
   await cartao.getByRole('button', { name: 'Ouvir meu nome' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
   const largura = page.viewportSize().width
+  if (largura === 390 && (await page.locator('#vou-viajar').count())) {
+    const pergunta = page.locator('#vou-viajar-pergunta')
+    assert.equal(await pergunta.evaluate((el) => getComputedStyle(el).fontSize), '23px')
+    const dias = page.locator('.kz-quantos button')
+    assert.equal(await dias.count(), 6)
+    assert.equal((await dias.first().boundingBox()).height, 72)
+  }
   if (largura >= 1280) {
     const portas = cartao.locator('.kz-eu-faisca__botoes > .kz-botao')
     assert.equal((await portas.first().boundingBox()).height, 84)
@@ -155,7 +162,21 @@ const RANKING = [
   ],
   ['ranking', 'vazia', 'RankingVazio'],
   ['ranking', 'falha', 'RankingPausa'],
-  ['ranking', 'desligado', 'RankingDesligado'],
+  [
+    'ranking',
+    'desligado',
+    'RankingDesligado',
+    async (page) => {
+      if (new URL(page.url()).searchParams.get('faixa') !== 'faisca') return
+      const { width, height } = page.viewportSize()
+      if (width !== 1440 || height !== 900) return
+      await page.evaluate(() => document.fonts.ready)
+      const titulo = page.getByText('Aqui você brinca no seu ritmo', { exact: true })
+      const voltar = page.getByRole('link', { name: 'Ir para o Início', exact: true })
+      assert.equal(Math.round((await titulo.boundingBox()).y), 486)
+      assert.equal(Math.round((await voltar.boundingBox()).y), 621)
+    },
+  ],
   ['ranking', 'fora', 'RankingFora'],
   ['ranking', 'conferir', 'RankingConferir'],
 ]
@@ -163,8 +184,35 @@ const RANKING = [
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
 async function conferirMesaDoPersonagem(page) {
   const { width, height } = page.viewportSize()
+  if (
+    new URL(page.url()).searchParams.get('faixa') === 'explorador' &&
+    [390, 834, 1440].includes(width)
+  ) {
+    const prateleira = page.locator('[data-montando="personagem"] .kz-prateleira').first()
+    const medidas = await prateleira.evaluate((grade) => {
+      const arte = grade.querySelector('.kz-peca__figura:has(> img)')
+      return {
+        colunas: getComputedStyle(grade).gridTemplateColumns.split(' ').length,
+        altura: arte?.getBoundingClientRect().height,
+      }
+    })
+    assert.equal(medidas.colunas, width === 834 ? 4 : 3)
+    assert.equal(medidas.altura, 84)
+  }
   if ((width === 390 && height === 844) || (width === 834 && height === 1112)) {
     if (new URL(page.url()).searchParams.get('faixa') === 'faisca') return
+    const pe = page.locator('[data-montando="personagem"] .kz-montar__pe')
+    const medidas = await pe.evaluate((barra) => {
+      const botoes = [...barra.querySelectorAll('button')].map((b) => b.getBoundingClientRect())
+      const caixa = barra.getBoundingClientRect()
+      return {
+        posicao: getComputedStyle(barra).position,
+        antes: botoes[0].top - caixa.top,
+        depois: caixa.bottom - botoes.at(-1).bottom,
+        ladoALado: botoes[0].top === botoes[1].top,
+      }
+    })
+    assert.deepEqual(medidas, { posicao: 'static', antes: 0, depois: 0, ladoALado: width === 834 })
     const palco = await page.locator('[data-montando="personagem"] .kz-montar__palco').boundingBox()
     assert.equal(palco.height, width === 390 ? 340 : 520)
     const botoes = page.locator('.kz-partes-do-personagem button')
@@ -196,6 +244,12 @@ async function conferirMesaDoPersonagem(page) {
   const foto = await botao(page, 'Tirar foto').first().boundingBox()
   assert.equal(Math.round(surpresa.y), Math.round(foto.y))
   assert.ok(foto.y + foto.height <= caixa.y + caixa.height)
+  if (faixa === 'explorador') {
+    const desfazer = botao(page, 'Desfazer').first()
+    const figura = await desfazer.locator('.kz-ladrilho').boundingBox()
+    assert.ok(Math.abs(figura.width - 58 * 0.64) < 0.02)
+    assert.equal(figura.height, figura.width)
+  }
   if (faixa === 'faisca') {
     assert.equal(caixa.width, 640)
     assert.equal(pronto.height, 84)

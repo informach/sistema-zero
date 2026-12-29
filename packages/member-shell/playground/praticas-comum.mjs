@@ -32,6 +32,14 @@ export const rodadasDa = async (cx, base, pratica) => {
   await p.close()
   return lista
 }
+/** As aulas que a página conhece (`--inteiras`). */
+export const aulasDa = async (cx, base) => {
+  const p = await cx.newPage()
+  await p.goto(base)
+  const lista = await p.evaluate(() => window.AULAS.map((a) => a.aula))
+  await p.close()
+  return lista
+}
 export const endereco = (base, { m, a, r }, mais = {}) =>
   `${base}?${new URLSearchParams({ m, a, r, ...mais })}`
 

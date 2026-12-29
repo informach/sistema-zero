@@ -16,7 +16,7 @@
     border-radius: var(--fx-raio-carta);
   }
   @media (width < 40rem) {
-    [data-band="faisca"] .kz-primeira-criacao .kz-comeco {
+    [data-band="faisca"] .kz-criar-blocos .kz-comeco {
       border-radius: calc(var(--fx-raio) + 4px);
     }
   }
@@ -142,36 +142,119 @@
       display: none;
     }
   }
-  [data-band="faisca"] section:has(> .kz-primeira-criacao) + #acervo > .kz-recado {
-    flex: 1;
-    min-height: 32.5rem;
-    padding: 3.25rem 2.5rem;
-    gap: 1.625rem;
-    & .kz-figura {
-      width: 11.875rem;
-      height: 11.875rem;
-    }
-    & .kz-recado__texto {
-      gap: 1.625rem;
-    }
-    & .kz-linha {
-      gap: 1rem;
-    }
-    & .kz-secao {
-      font-size: 2.625rem;
-      line-height: 1.08;
-    }
-    & p {
-      font-size: 1.5rem;
-      max-width: 30ch;
-      line-height: 1.35;
-      text-wrap: balance;
-      font-weight: 800;
-    }
-  }
   [data-band="explorador"] .kz-grade .kz-comeco__arte {
     aspect-ratio: 4 / 3;
     width: 100%;
     min-height: 100%;
+  }
+}
+@media (width < 40rem) {
+  .kz-criar-blocos {
+    gap: 1rem;
+  }
+  .kz-criar-blocos .kz-comeco {
+    justify-content: flex-start;
+    padding: 1.25rem 0.625rem;
+    gap: 0.75rem;
+    box-shadow: 0 0.5rem 0 var(--kz-degrau);
+  }
+  .kz-criar-blocos .kz-comeco .kz-comeco__arte {
+    width: 5.5rem;
+    margin-top: 0;
+    border-radius: 1.75rem;
+  }
+  .kz-criar-blocos .kz-comeco .kz-comeco__pe {
+    padding: 0;
+  }
+  .kz-criar-blocos .kz-comeco .kz-nome {
+    font-size: 1.5625rem;
+    line-height: 1.08;
+  }
+}
+
+.kz-escolha-projeto .kz-ferramenta-nivel {
+  gap: calc(var(--fx-texto) * 0.6);
+}
+.kz-escolha-projeto .kz-selo {
+  color: var(--sz-ink);
+  font-family: var(--font-body, "Nunito", sans-serif);
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+/* O último projeto da página Criar tem prévia panorâmica no celular. */
+.kz-continuar[aria-labelledby="criar-continuar"]:not(:has(+ section > .kz-criar-blocos)) {
+  gap: calc(var(--fx-vao) * 0.9);
+  & .kz-secao {
+    font-size: calc(var(--fx-secao) * 1.1);
+  }
+  @media (40rem <= width < 64rem) {
+    & > .kz-foto {
+      width: 9.375rem;
+    }
+  }
+  @media (width < 40rem) {
+    flex-direction: column;
+    align-items: flex-start;
+    & > .kz-foto {
+      aspect-ratio: 8 / 5;
+    }
+    & .kz-continuar__texto {
+      flex: none;
+      width: 100%;
+    }
+  }
+}
+@media (width < 40rem) {
+  .kz-cabecalho:has(~ section > .kz-criar-blocos) {
+    & > .kz-linha,
+    & .kz-cabecalho__titulo {
+      gap: 0.75rem;
+    }
+    & .kz-titulo {
+      max-width: none;
+    }
+  }
+  .kz-balao:has(~ section > .kz-criar-blocos) {
+    gap: 1.125rem;
+    & .kz-figura {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+    & .kz-balao__caixa {
+      padding: 1rem 1rem 1rem 1.625rem;
+      gap: 1rem;
+      font-size: 1.25rem;
+    }
+    & .kz-balao__texto > [role="status"]:empty {
+      display: none;
+    }
+  }
+  .kz-continuar[aria-labelledby="criar-continuar"]:has(+ section > .kz-criar-blocos) {
+    padding: 0.875rem;
+    gap: 1rem 0.75rem;
+    & .kz-secao {
+      font-size: 1.75rem;
+      line-height: 1.08;
+    }
+  }
+}
+
+[data-band="faisca"] .kz-galeria .kz-comeco--claro .kz-comeco__texto > .kz-apoio {
+  color: var(--sz-ink);
+}
+
+.kz-arte-ferramenta {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+@media (width >= 40rem) {
+  .kz-arte-ferramenta {
+    width: 4rem;
+    height: 4rem;
+  }
+  .kz-escolha-projeto .kz-arte-ferramenta {
+    width: 4.25rem;
+    height: 4.25rem;
   }
 }
