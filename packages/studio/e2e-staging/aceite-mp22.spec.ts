@@ -401,7 +401,7 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
       await expect(
         editor
           .getByRole('tab', { name: /Jogar junto|Quatro jogadores/ })
-          .or(editor.getByText('ainda vai conquistar'))
+          .or(editor.getByText(/ainda vai (ganhar|conquistar)/))
           .or(editor.getByRole('button', { name: /Mais blocos/ }))
           .first(),
       ).toBeVisible({ timeout: 120_000 })
@@ -412,6 +412,8 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
         .isVisible()
         .catch(() => false)
       await foto(editor, `mp38-2-${chave}-trazido`)
+      const depois = editor.getByRole('button', { name: 'Ver depois' })
+      if (await depois.isVisible().catch(() => false)) await depois.click()
       // O id que a galeria guardou (a cópia local da nuvem), pelo nome dado acima.
       await editor.waitForTimeout(5_000)
       const id = await editor.evaluate(async (procurado) => {
@@ -430,7 +432,7 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
             })
             for (const item of todos) {
               const texto = JSON.stringify(item) ?? ''
-              if (!texto.includes(procurado)) continue
+              if (!texto.includes(`"name":"${procurado}"`)) continue
               const achado = /"id":"([0-9A-Z]{26})"/.exec(texto)?.[1]
               if (achado) {
                 db.close()
@@ -453,11 +455,16 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
           'content-type': 'application/json',
           ...(sessao ? { 'x-sz-session': sessao } : {}),
         }
-        const pedir = async (caminho: string, metodo: string, corpo?: unknown) => {
+        const pedir = async (
+          caminho: string,
+          metodo: string,
+          corpo?: unknown,
+          chave = `aceite-${crypto.randomUUID()}`,
+        ) => {
           const inicio = performance.now()
           const r = await fetch(caminho, {
             method: metodo,
-            headers: { ...cabecalhos, 'idempotency-key': `aceite-${crypto.randomUUID()}` },
+            headers: { ...cabecalhos, 'idempotency-key': chave },
             body: corpo === undefined ? undefined : JSON.stringify(corpo),
             cache: 'no-store',
           })
@@ -469,14 +476,40 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
           return { status: r.status, ms: Math.round(performance.now() - inicio), dados, texto }
         }
         const aberta = new Date().toISOString()
-        const criada = await pedir('/api/multiplayer/salas', 'POST', {
-          origin: { kind: 'saved-project', projectId },
-        })
+        // O Mundo 3D: 202 enquanto o servidor prepara o mapa (no Worker); o Estúdio repete a MESMA
+        // criação depois do prazo pedido. Aqui igual, por até 5 minutos.
+        const chaveDaCriacao = `aceite-${crypto.randomUUID()}`
+        const tentativas: unknown[] = []
+        const inicioDaCriacao = performance.now()
+        let criada = await pedir(
+          '/api/multiplayer/salas',
+          'POST',
+          { origin: { kind: 'saved-project', projectId } },
+          chaveDaCriacao,
+        )
+        while (criada.status === 202 && performance.now() - inicioDaCriacao < 300_000) {
+          const espera = Number(
+            (criada.dados?.preparing as Record<string, unknown> | undefined)?.retryAfterMs ?? 2000,
+          )
+          tentativas.push({ status: 202, ms: criada.ms, retryAfterMs: espera })
+          await new Promise((ok) => setTimeout(ok, Math.min(Math.max(espera, 500), 15_000)))
+          criada = await pedir(
+            '/api/multiplayer/salas',
+            'POST',
+            { origin: { kind: 'saved-project', projectId } },
+            chaveDaCriacao,
+          )
+        }
         const room = (criada.dados?.room ?? null) as Record<string, unknown> | null
         const erro = (criada.dados?.error ?? null) as Record<string, unknown> | null
         const saida: Record<string, unknown> = {
           abertaUtc: aberta,
-          criar: { status: criada.status, ms: criada.ms, codigo: erro?.code ?? null },
+          criar: {
+            status: criada.status,
+            ateResposta: Math.round(performance.now() - inicioDaCriacao),
+            preparando: tentativas,
+            codigo: erro?.code ?? null,
+          },
           estado: room?.status ?? null,
         }
         if (room?.roomId) {
@@ -608,7 +641,7 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
           })
           for (const item of todos) {
             const texto = JSON.stringify(item) ?? ''
-            if (!texto.includes('Coleta da fam')) continue
+            if (!texto.includes('"name":"Coleta da família"')) continue
             const id = /"id":"([0-9A-Z]{26})"/.exec(texto)?.[1]
             if (id) {
               db.close()
