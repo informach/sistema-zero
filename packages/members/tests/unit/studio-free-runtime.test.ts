@@ -36,6 +36,7 @@ async function setup(
   provided?: StudioRuntimeRelease,
   capabilities?: readonly StudioProjectCapability[],
   blockIds: string[] = [...APPROVED_BLOCK_IDS],
+  preview?: ConstructorParameters<typeof FreeStudioAccessService>[3],
 ) {
   const fixture = await authoringFixture('python', kind, capabilities)
   fixture.configuration.releases[0]!.blockIds = blockIds
@@ -127,6 +128,7 @@ async function setup(
         return learner.kind === 'kids' ? [...state.capabilities] : ['studio', 'bridge', 'pro']
       },
     },
+    preview,
   )
   const runtime = await createStudioRuntimePolicy(
     fixture.configuration,
@@ -627,4 +629,33 @@ test('tools unavailable denies a new child runtime operation; staff keeps every 
       .canCreatePython,
   ).toBe(true)
   expect(f.state.reads.some(({ port }) => port === 'palette' || port === 'frozen')).toBe(false)
+})
+
+test('prévia da equipe em perfil próprio confere os direitos de novo ao executar, sem conceder blocos', async () => {
+  const proof = { role: true, owner: true, valid: true }
+  const f = await setup('classic', undefined, undefined, undefined, {
+    activeTeam: async (account) => account === f.actor.accountId && proof.role,
+    ownsProfile: async (account, profile) =>
+      account === f.actor.accountId && profile === f.actor.userId && proof.owner,
+    standing: async (input) =>
+      input.profileId === f.actor.userId && input.accountId === f.actor.accountId && proof.valid,
+  })
+  f.state.blocks = []
+  const staff = { ...f.actor, privileged: true }
+  expect(await f.service.options(staff)).toMatchObject({
+    teamPreview: true,
+    canCreatePython: true,
+    canCreatePro: true,
+  })
+  await f.service.execute(staff, f.request)
+  expect(f.state.reads).toEqual([])
+  for (const key of ['role', 'owner', 'valid'] as const) {
+    proof[key] = false
+    await expect(f.service.execute(staff, f.request)).rejects.toThrow('Prévia')
+    await expect(f.service.options(staff)).rejects.toThrow('Prévia')
+    proof[key] = true
+  }
+  await expect(f.service.options({ ...staff, readOnly: true })).rejects.toThrow('suporte')
+  await expect(f.service.options(f.actor)).rejects.toThrow('curso')
+  expect(f.state.frozen).toEqual([])
 })

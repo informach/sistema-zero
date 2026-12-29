@@ -101,3 +101,47 @@ test('faixa pessoal do dia anterior expira à meia-noite de São Paulo dentro da
   }
   expect(errorCode).toBe('CURRENT_COHORT_UNAVAILABLE')
 })
+
+test('não monta a coorte oculta e respeita a escolha da família mesmo na Faísca', async () => {
+  const account = randomUUID()
+  let ranking: boolean | null = null
+  let stale = false
+  let calls = 0
+  const source = currentLearningActorFixture({
+    kind: 'learner_profile',
+    profileId: randomUUID(),
+    creatorAccountSnapshotId: account,
+    authorizerAccountId: account,
+    familyId: randomUUID(),
+    financialOriginAccountId: account,
+    clock: () => new Date(),
+    authCreatedAtUTC6: '2020-01-01T00:00:00.000001Z',
+  })
+  const service = new NativeOwnGamificationService({
+    clock: () => new Date(),
+    actors: { resolve: async () => source },
+    store: {
+      me: async () => ({ xp: 12, parentControls: { ranking } }),
+      celebrateBand: async () => ({ view: null, coinsGranted: 0 }),
+    },
+    bands: { readingOf: async () => ({ ageBand: 'faisca', view: { band: 'explorador', stale } }) },
+    tools: { forSession: async () => ({}) },
+    ranking: {
+      monthly: async () => {
+        calls++
+        return { me: { position: 1 }, total: 3 }
+      },
+    },
+  } as unknown as ConstructorParameters<typeof NativeOwnGamificationService>[0])
+  const read = () => service.me(source.actor, 'kids', true)
+  expect(await read()).not.toHaveProperty('ranking')
+  ranking = false
+  expect(await read()).not.toHaveProperty('ranking')
+  expect(calls).toBe(0)
+  ranking = true
+  expect(await read()).toHaveProperty('ranking.position', 1)
+  stale = true
+  ranking = null
+  await read()
+  expect(calls).toBe(2)
+})

@@ -31,6 +31,11 @@ export class FreeStudioAccessService {
     private readonly unlocks: Pick<GetStudioUnlocksService, 'execute'>,
     /** Trilhas por faixa (T8): as ferramentas vêm da faixa (o adulto é Realizador). */
     private readonly tools: Pick<ToolAccessService, 'capabilitiesOf'>,
+    private readonly preview?: {
+      activeTeam(accountId: string): Promise<boolean>
+      ownsProfile(accountId: string, profileId: string): Promise<boolean>
+      standing(input: { accountId: string; profileId: string; audience: 'kids' }): Promise<boolean>
+    },
   ) {}
 
   async execute(
@@ -93,8 +98,22 @@ export class FreeStudioAccessService {
     // staff account or a profile of its OWN account. Support sessions were refused above
     // (`readOnly`) and at the HTTP boundary, so they never reach the preview.
     // A prévia da equipe tem todas as ferramentas.
-    if (actor.privileged && actor.userId === actor.accountId)
+    if (actor.privileged && (actor.userId === actor.accountId || this.preview)) {
+      const { accountId, userId: profileId } = actor
+      if (profileId !== accountId && this.preview) {
+        // O Multiplayer já reconfirma papel e situação antes de executeWithWindow.
+        // No editor a checagem ocorre aqui a cada pedido, inclusive após a descoberta.
+        const proofs = [this.preview.ownsProfile(accountId, profileId)]
+        if (!window)
+          proofs.push(
+            this.preview.activeTeam(accountId),
+            this.preview.standing({ accountId, profileId, audience: 'kids' }),
+          )
+        if (!(await Promise.all(proofs)).every(Boolean))
+          throw new AccessDeniedError('Prévia da equipe indisponível neste perfil.')
+      }
       return { blocks: null, pro: true, modes: ['blocks' as const, 'bridge' as const] }
+    }
     const qualified = actor.privileged
       ? null
       : await this.access.executeQualified(actor.accountId, ['estudio-completo'], actor.userId)
@@ -130,8 +149,6 @@ export class FreeStudioAccessService {
     purpose: 'discovery' | 'creation' | 'existing-pro',
     programmingLanguage: 'javascript' | 'python',
   ): Promise<readonly string[] | null> {
-    if (actor.privileged && actor.audience === 'kids' && actor.userId === actor.accountId)
-      return null
     const { blocks } = await this.unlocks.execute(
       actor.userId,
       actor.audience,

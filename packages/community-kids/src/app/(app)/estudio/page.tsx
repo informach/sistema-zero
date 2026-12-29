@@ -24,6 +24,7 @@ import {
 import { childMayOpenRooms } from '@/server/multiplayer-kids'
 import { getSession } from '@/server/session'
 import { studioGate } from '@/server/studio-gate'
+import { studioToolsForSession } from '@/server/studio-preview'
 import { prepareStudioServices } from '@/server/studio-services'
 import { vozDoNome } from '@/server/voz-do-nome'
 
@@ -82,8 +83,9 @@ export default async function EstudioPage({
   // Falha ao ler as ferramentas não pode virar Faísca: isso esconderia ferramentas de uma
   // criança que já as tem. Mantemos o mesmo estado honesto de indisponibilidade.
   if (gam?.status !== 200) return NAO_ABRIU
-  const tools = learnerToolsForSession(gam.body, session)
-  if (!tools) return NAO_ABRIU
+  const learner = learnerToolsForSession(gam.body, session)
+  if (!learner) return NAO_ABRIU
+  const tools = await studioToolsForSession(learner, session)
   // As ferramentas da faixa decidem livre/Ponte/Pro; a paleta vem do CURRÍCULO e os cursos
   // conquistados decidem os BLOCOS. O produto pode estar comprado pela conta, mas a criação
   // livre só começa com algum bloco conquistado. Dentro das aulas o Estúdio segue disponível.
@@ -109,7 +111,7 @@ export default async function EstudioPage({
   const { tier } = gate
   // No Explorador, falar o nome do jogo não depende do Zappy.
   const [services, falaDoNome] = await Promise.all([
-    readServices(session, tools, gam.body),
+    readServices(session, learner, gam.body),
     vozDoNome(tools.band, session),
   ])
   // Exemplos prontos (vitrine + "Exemplos clássicos") aparecem SÓ p/ a EQUIPE
