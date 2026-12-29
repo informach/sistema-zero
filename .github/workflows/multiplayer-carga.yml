@@ -10,7 +10,8 @@ on:
   # O disparo manual só aparece depois que este arquivo chega à main; antes disso, um push numa ref
   # `carga/multiplayer-*` roda carga, caos, diário, rollback e deltas (o antes e o depois dos deltas),
   # e uma `carga/multiplayer-*-soak-*` roda só o soak: os dois segmentos de 4 h (8 h); `-soak1h-`
-  # roda um segmento de 1 h, para comparar a inclinação da memória. As refs são apagadas depois.
+  # roda um segmento de 1 h, para comparar a inclinação da memória; `-protocolo1-` no nome faz o soak
+  # com os jogadores do protocolo 1 (o retrato inteiro, o antes dos deltas). As refs são apagadas depois.
   push:
     branches: ['carga/multiplayer-*']
   workflow_dispatch:
@@ -103,6 +104,7 @@ jobs:
       - name: Multiplayer (soak, segmento 1)
         run: >-
           bun --no-env-file scripts/multiplayer/test-load.ts --mode soak
+          --protocolo "${{ contains(github.ref_name, '-protocolo1-') && '1' || '2' }}"
           --soak-seconds "${{ inputs.soak_segundos || (contains(github.ref_name, '-soak1h-') && '3600' || '14400') }}" --soak-rooms "${{ inputs.soak_salas || '8' }}"
           --out .cache/multiplayer-carga
       - name: Guardar o relatório bruto
@@ -136,6 +138,7 @@ jobs:
       - name: Multiplayer (soak, segmento 2)
         run: >-
           bun --no-env-file scripts/multiplayer/test-load.ts --mode soak
+          --protocolo "${{ contains(github.ref_name, '-protocolo1-') && '1' || '2' }}"
           --soak-seconds "${{ inputs.soak_segundos || '14400' }}" --soak-rooms "${{ inputs.soak_salas || '8' }}"
           --out .cache/multiplayer-carga
       - name: Guardar o relatório bruto

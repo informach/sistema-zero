@@ -198,7 +198,13 @@ export async function runStage(
   await Bun.sleep(spec.warmupSeconds * 1000)
   tell('measure')
   const before = await scrape(stack)
-  const memory: MemorySample[] = [{ atSeconds: 0, bytes: before.usage.rssBytes }]
+  const sampleOf = (atSeconds: number, usage: typeof before.usage): MemorySample => ({
+    atSeconds,
+    bytes: usage.rssBytes,
+    serviceBytes: usage.serviceRssBytes,
+    childBytes: usage.childRssBytes,
+  })
+  const memory: MemorySample[] = [sampleOf(0, before.usage)]
   let peakRss = before.usage.rssBytes
   // Sala aberta em dois nós em duas leituras seguidas (uma só pode ser a passagem da drenagem).
   const doubleOwned = new Set<string>()
@@ -225,7 +231,7 @@ export async function runStage(
       nextMemory += memoryEvery
       const usage = await stack.usage()
       peakRss = Math.max(peakRss, usage.rssBytes)
-      memory.push({ atSeconds: (performance.now() - before.at) / 1000, bytes: usage.rssBytes })
+      memory.push(sampleOf((performance.now() - before.at) / 1000, usage))
     }
   }
   const plans = await chaos

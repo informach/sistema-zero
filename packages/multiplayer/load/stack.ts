@@ -294,22 +294,34 @@ export class LoadStack {
     return pids
   }
 
-  /** Memória residente e CPU somadas dos processos de todos os nós. */
-  async usage(): Promise<{ rssBytes: number; cpuSeconds: number }> {
+  /**
+   * Memória residente e CPU somadas dos processos de todos os nós. `serviceRssBytes` é a do processo
+   * de cada nó (o serviço) e `childRssBytes` a dos processos que ele abriu (o kernel): o soak separa
+   * as duas para saber de onde vem um crescimento.
+   */
+  async usage(): Promise<{
+    rssBytes: number
+    serviceRssBytes: number
+    childRssBytes: number
+    cpuSeconds: number
+  }> {
     let rssBytes = 0
+    let serviceRssBytes = 0
     let cpuSeconds = 0
     for (const name of this.nodes.keys())
-      for (const pid of await this.processTree(name)) {
+      for (const [index, pid] of (await this.processTree(name)).entries()) {
         const status = await readFile(`/proc/${pid}/status`, 'utf8').catch(() => '')
         const rss = status.split('\n').find((line) => line.startsWith('VmRSS:'))
-        rssBytes += Number(rss?.replace(/\D+/g, '') ?? 0) * 1024
+        const bytes = Number(rss?.replace(/\D+/g, '') ?? 0) * 1024
+        rssBytes += bytes
+        if (index === 0) serviceRssBytes += bytes
         const stat = await readFile(`/proc/${pid}/stat`, 'utf8').catch(() => '')
         if (stat) {
           const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ')
           cpuSeconds += (Number(fields[11]) + Number(fields[12])) / 100
         }
       }
-    return { rssBytes, cpuSeconds }
+    return { rssBytes, serviceRssBytes, childRssBytes: rssBytes - serviceRssBytes, cpuSeconds }
   }
 
   async walBytes(): Promise<number> {
