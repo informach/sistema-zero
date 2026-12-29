@@ -1750,6 +1750,22 @@
   /* A partir do tablet a capa ocupa a coluna inteira. O quadro de 16 por 9
      continua disponível nos demais destaques. */
   @media (40rem <= width < 64rem) {
+    /* No Início o personagem mantém a escala do computador. Em Aprender e Curso
+       a chamada pode descer por inteiro quando o texto não cabe ao lado dele. */
+    :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+      .kz-destaque[data-lugar] {
+      & .kz-destaque__figura {
+        width: calc(var(--fx-zappy) * 0.62);
+        height: calc(var(--fx-zappy) * 0.62);
+      }
+      &[data-lugar="inicio"] .kz-destaque__figura {
+        width: calc(var(--fx-zappy) * 0.9);
+        height: calc(var(--fx-zappy) * 0.9);
+      }
+      &:is([data-lugar="aprender"], [data-lugar="curso"]) .kz-destaque__sobre {
+        flex-wrap: wrap;
+      }
+    }
     [data-band]:not([data-band="faisca"]) .kz-destaque[data-lugar] .kz-destaque__arte {
       container: none;
     }
@@ -1838,6 +1854,20 @@
   }
   .kz-destaque :is(.kz-nota, .kz-progresso) {
     max-width: 32.5rem;
+  }
+  /* No Início a conta é uma legenda. Nas capas de Aprender e Curso ela
+     acompanha o tamanho e a cor do texto corrido da faixa. */
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-destaque {
+    &[data-lugar="inicio"] .kz-progresso {
+      gap: 0.75rem;
+    }
+    &:is([data-lugar="curso"], [data-lugar="aprender"]) .kz-progresso {
+      max-width: 26.25rem;
+      & .kz-progresso__conta {
+        font-size: var(--fx-texto);
+        color: inherit;
+      }
+    }
   }
   .kz-destaque .kz-nota {
     background: var(--sz-card);
