@@ -53,7 +53,6 @@ jobs:
         env:
           ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
           ACEITE_SALA_ABERTA_MIN: '10'
-          ACEITE_SPEC: descoberta.spec.ts
         run: bunx playwright test --config playwright.aceite-staging.config.ts
 
       - name: Apagar as contas do disco

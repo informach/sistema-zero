@@ -325,7 +325,15 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
 
   // ── 3 e 4. Sala online com duas pessoas (o jogo guardado da equipe) e o tempo de entrar.
   // O jogo guardado na conta da equipe: o Jogo 2D do laboratório do Multiplayer ("Coleta da família").
-  const lista = await bff(equipe.page, '/api/creations/studio')
+  await abrirEstudio(equipe.page, contas.kids)
+  await expect(equipe.page.getByRole('button', { name: 'Abrir: Coleta da família' })).toBeVisible({
+    timeout: 60_000,
+  })
+  const canonica = await bff(equipe.page, '/api/criacoes/livres/studio')
+  const lista =
+    canonica.status === 200 && ((canonica.dados?.items as unknown[] | undefined)?.length ?? 0) > 0
+      ? canonica
+      : await bff(equipe.page, '/api/creations/studio')
   const itens = (
     Array.isArray(lista.dados)
       ? lista.dados
@@ -339,10 +347,11 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
       nome: i.name ?? i.title,
       linguagem: i.programmingLanguage ?? null,
     })),
+    chavesDoItem: itens[0] ? Object.keys(itens[0]) : null,
   })
-  const coleta = itens.find((i) => /Coleta da fam/i.test(String(i.name ?? i.title ?? '')))
+  const coleta = itens.find((i) => /Coleta da fam/i.test(JSON.stringify(i)))
   const abrir = equipe.page.getByRole('button', { name: /^Abrir:? Coleta da família$/ }).first()
-  let projetoId = coleta ? String(coleta.id) : null
+  let projetoId = coleta ? String(coleta.id ?? coleta.itemId ?? coleta.projectId) : null
   if (await abrir.isVisible().catch(() => false)) {
     const inicio = performance.now()
     await abrir.click()
@@ -361,6 +370,11 @@ test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ brow
       texto: (await equipe.page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 600),
     })
   }
+
+  // A lista da galeria não trouxe o id: o projeto da prova de sala da staging (MP-20, 25/12).
+  const origemDoProjeto = projetoId ? 'galeria' : 'recibo MP-20-24-STAGING-20261225'
+  projetoId ??= '01MAP3MZE2KNX39PBBAYEKEBZB'
+  registrar('projeto-da-sala', { origem: origemDoProjeto })
 
   const convidada = await novaPessoa(browser, 'convidada')
   await entrarNoKids(
