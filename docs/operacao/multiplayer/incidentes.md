@@ -277,6 +277,7 @@ responsável; as frases entre aspas estão na tela citada.
 | `erro:RATE_LIMITED` | Orçamento de tentativas por pessoa, conta, sala ou IP. Muitos da mesma conta: possível abuso, veja os registros. | Core `RATE_LIMITED` |
 | `erro:STALE_GENERATION` | A sala mudou de geração (retomada) ou fechou. A tela pede admissão nova; persistente: confira a sala no banco. | Core `STALE_GENERATION` |
 | `erro:RECONNECT_EXPIRED` | Passou o prazo de volta. Nova entrada depende de admissão. Nada a fazer. | Core `RECONNECT_EXPIRED` |
+| `erro:ROOM_OUTPUT_EXCEEDED` | O jogo projeta mandar às telas mais que 256 KiB/s com deltas (`projectRoomOutput`), e a sala não abre (recusa na publicação). A criança diminui o que se mexe junto; não suba o teto nem afrouxe a conta. | Core `ROOM_OUTPUT_EXCEEDED` |
 | `erro:RUNTIME_BUDGET_EXCEEDED` | O kernel passou de memória, trabalho ou saída. Repetido no mesmo jogo: suba com o código das salas. | Core `RUNTIME_BUDGET_EXCEEDED` |
 | `erro:RECOVERY_FAILED` | A retomada não conferiu checkpoint, diário ou regras. Veja `room.recovery_failed` e o armazenamento privado. | Core `RECOVERY_FAILED` |
 | `erro:SERVICE_UNAVAILABLE` | Dependência fora do ar (banco, Redis, Members, armazenamento). Siga os cenários de indisponibilidade. | Core `SERVICE_UNAVAILABLE` |

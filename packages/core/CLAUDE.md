@@ -1,3 +1,18 @@
+## O estado do Multiplayer em deltas (`multiplayer/snapshot-delta`, MP-58, 29/12/2026)
+
+- `encodeSnapshotDelta(base, next)` / `applySnapshotDelta(base, delta)`: o delta do estado confirmado
+  (formato no topo do arquivo). O aplicado tem de sair IGUAL ao retrato inteiro, byte a byte
+  (`JSON.stringify`): as chaves na ordem da base e os números como vieram. O vetor da física em
+  maiúscula (`P`, `R`, `V`, `W`) leva o decimal curto do número de 32 bits e volta pelo
+  `Math.fround`; só vai assim quando todos os números voltam exatos. Mudou o formato: mude o
+  `delta.py` do pacote local junto (`multiplayer-python`, `testes/deltas-do-core.generated.json` pelo `gerar.ts`)
+  e a projeção de saída (`output-projection.ts`, que conta o pior delta).
+- `SnapshotDeltaSender` (a sala, um por conexão) e `SnapshotDeltaReceiver` (quem recebe): retrato de
+  referência a cada `REFERENCE_SNAPSHOT_TICKS`; a base só muda com `sent` (a entrega que saiu).
+- `projectRoomOutput` conta o pior segundo com deltas; `fullBytesPerSecond` é o protocolo 1. As
+  chaves que mudam só num acontecimento da sala (`ROOM_EVENT_PUBLIC_KEYS`) ficam fora do ritmo, como
+  os efeitos. `ROOM_OUTPUT_EXCEEDED` (errors.ts) é a recusa na publicação.
+
 ## Regras do Multiplayer: o corpo de peças `tile-platformer` (26/12/2026)
 
 Lote C2 do passo 3 (`docs/qa/multiplayer/PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md`). O controlador
