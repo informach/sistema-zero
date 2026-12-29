@@ -13,10 +13,12 @@ await runFamiliaComponentBrowser(
     artifacts: 'ferramenta-original',
     sessionId: '66666666-aaaa-4666-8666-666666666666',
     // Quem não tem o Estúdio não guarda músicas na conta.
-    api: async (_request, url, send) =>
-      url.pathname.startsWith('/api/criacoes')
-        ? send({ error: { code: 'FORBIDDEN' } }, 403)
-        : send({ error: { code: 'NOT_FOUND' } }, 404),
+    api: async (request, url, send) =>
+      !url.pathname.startsWith('/api/criacoes')
+        ? send({ error: { code: 'NOT_FOUND' } }, 404)
+        : request.headers.referer?.includes('conta=guarda')
+          ? send({ items: [], nextCursor: null })
+          : send({ error: { code: 'FORBIDDEN' } }, 403),
   },
   async ({ page, origin, artifacts }) => {
     for (const ferramenta of ['pinta', 'molda', 'estudio', 'sonora', 'meu-computador']) {
@@ -121,6 +123,12 @@ await runFamiliaComponentBrowser(
       await page.waitForTimeout(500)
       await page.screenshot({ path: join(artifacts, `meu-computador-programa-${largura}.png`) })
     }
+    // Com o Estúdio, a conta guarda. Esta é a foto do cartão do Sonora em Criar.
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`${origin}/?ferramenta=sonora&musica=musica-0&conta=guarda`)
+    await page.getByText('Guardado', { exact: true }).first().waitFor()
+    await page.waitForTimeout(500)
+    await page.screenshot({ path: join(artifacts, 'exemplo-sonora.png') })
     // O editor do Pinta aberto: a barra do Pinta embaixo do cabeçalho, sem o recolhido da faixa.
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`${origin}/?ferramenta=pinta`)

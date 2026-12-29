@@ -20,11 +20,13 @@ import { molduraDoEditor } from '../../src/lib/criar'
  * As ferramentas do Família por dentro (18/12/2026): o cabeçalho do Família por cima da ferramenta
  * ORIGINAL, como as páginas `(app)/{pinta,molda,estudio,sonora,meu-computador}` montam.
  * `?ferramenta=` escolhe. Sem conta (`viewerId` nulo): a ferramenta guarda só no navegador. O Sonora
- * abre como o de quem não tem o Estúdio: a conta recusa e as músicas ficam no aparelho.
+ * abre como o de quem não tem o Estúdio: a conta recusa e as músicas ficam no aparelho. Com
+ * `&conta=guarda`, como o de quem tem.
  */
 const params = new URLSearchParams(window.location.search)
 const ferramenta = params.get('ferramenta') ?? 'pinta'
 const musica = params.get('musica') ?? undefined
+const contaGuarda = params.get('conta') === 'guarda'
 const CONTA = '66666666-aaaa-4666-8666-666666666666'
 if (ferramenta === 'sonora') {
   const lista = ['Festa na lua', 'Banda da praia', 'Ninar do gato', 'Voo do besouro'].map(
@@ -33,7 +35,11 @@ if (ferramenta === 'sonora') {
   const nuvem = Object.fromEntries(
     lista.map(({ id }, i) => [
       id,
-      { revisao: 0, pendente: true, em: Date.now() - (i + 1) * 86_400_000 },
+      {
+        revisao: contaGuarda ? 1 : 0,
+        pendente: !contaGuarda,
+        em: Date.now() - (i + 1) * 86_400_000,
+      },
     ]),
   )
   localStorage.setItem(
