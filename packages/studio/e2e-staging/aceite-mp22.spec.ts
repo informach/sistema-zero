@@ -1,4 +1,10 @@
-import { expect, test } from '@playwright/test'
+import { spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { expect, type Page, test } from '@playwright/test'
 import {
   bff,
   borda,
@@ -8,201 +14,448 @@ import {
   entrarNoKids,
   foto,
   lerContas,
+  mascarar,
   novaPessoa,
+  RAIZ,
   registrar,
 } from './staging'
 
 /**
- * Aceite da release Python Multiplayer na staging (MP-22). Segunda leitura: o catálogo que o Members
- * oferece a cada conta, as aulas Python da staging e o que o editor mostra no projeto guardado.
+ * Aceite da release Python Multiplayer na staging (MP-22, passo 7 do roteiro
+ * `docs/qa/multiplayer/MP-22-RELEASE-STAGING-20261228.md`), com as contas de teste e nada mais.
+ *
+ * Cada item termina num resultado registrado (`resultado.json`): `passou`, `falhou` (defeito ou
+ * falha do produto, com a evidência) ou `nao-provado` (a conta de teste não alcança o caso pelo
+ * produto; o motivo é lido do próprio Members ou da tela). O caso só reprova o job com `falhou`.
  */
+
+const WORKER = 'https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'
+const NOVA = {
+  releaseId: '2026-12-28-multiplayer-sdk-1',
+  manifestSha256: '036f7caa6e34e135d8709436efe6472bd3d6a65c74c0307f3b4fc767a05045db',
+}
+const ANTIGA = {
+  releaseId: '2026-12-24-multiplayer-raylib-1',
+  manifestSha256: '5b2c99712c42dc4d89c3e8d1d082250dd80437d6c21075f63bfa5f4e6d79ce38',
+}
+const RAIZ_DO_REPO = fileURLToPath(new URL('../../..', import.meta.url))
+const SALA_MINUTOS = Number(process.env.ACEITE_SALA_ABERTA_MIN ?? '10')
 
 type Json = Record<string, unknown>
 const objeto = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v)
+type Estado = 'passou' | 'falhou' | 'nao-provado'
+const resultados: Record<string, { estado: Estado; evidencia: unknown }> = {}
+const tempos: Record<string, number | null> = {}
 
-function resumoDasOpcoes(dados: Json | null) {
-  const catalogo = objeto(dados?.catalog) ? (dados.catalog as Json) : null
-  const releases = objeto(catalogo?.catalog)
-    ? ((catalogo.catalog as Json).releases as Json[] | undefined)
-    : undefined
-  const politicas = (catalogo?.releases as Json[] | undefined) ?? []
+function resultado(item: string, estado: Estado, evidencia: unknown) {
+  resultados[item] = { estado, evidencia }
+  registrar('resultado', { item, estado, evidencia })
+}
+
+function politicas(dados: Json | null) {
+  const catalogo = objeto(dados?.catalog) ? dados.catalog : null
+  return ((catalogo?.releases as Json[] | undefined) ?? []).map((p) => {
+    const runtime = objeto(p.runtime) ? p.runtime : {}
+    return { releaseId: runtime.releaseId, manifest: runtime.manifestSha256, status: p.status }
+  })
+}
+
+/**
+ * O projeto Python de referência do curso arquivado "A Tartaruga" (Turtle, salvo na release
+ * `2026-10-25-integrated-games-2`), fixado em outra release só para a pergunta ao Members.
+ */
+function sujeitoTurtle(release: { releaseId: string; manifestSha256: string } | null) {
+  const arquivo = join(
+    RAIZ_DO_REPO,
+    'docs/aulas-interativas/arquivados/a-tartaruga/tartaruga-aula-1.szproject.json',
+  )
+  const projeto = JSON.parse(readFileSync(arquivo, 'utf8')) as Json & {
+    runtime: Json
+    python: Json & { dependencyLock: Json }
+    installedExtensions: Json[]
+    files?: unknown
+  }
+  const runtime = release
+    ? { profileId: 'python-browser', ...release }
+    : (projeto.runtime as { profileId: string; releaseId: string; manifestSha256: string })
+  const python = {
+    ...projeto.python,
+    dependencyLock: {
+      ...projeto.python.dependencyLock,
+      runtimeManifestSha256: runtime.manifestSha256,
+    },
+  }
   return {
-    canCreatePython: dados?.canCreatePython ?? null,
-    canCreateJavaScript: dados?.canCreateJavaScript ?? null,
-    canCreatePro: dados?.canCreatePro ?? null,
-    pythonGrantedExtensionIds: dados?.pythonGrantedExtensionIds ?? null,
-    releases: (releases ?? []).map(
-      (r) => `${String(r.releaseId)} ${String(r.manifestSha256).slice(0, 8)}`,
-    ),
-    politicas: politicas.map((p) => {
-      const runtime = objeto(p.runtime) ? p.runtime : {}
-      return `${String(runtime.releaseId)} ${String(runtime.manifestSha256).slice(0, 8)} ${String(p.status)}`
-    }),
+    formatVersion: 3,
+    id: projeto.id,
+    programmingLanguage: 'python',
+    kind: projeto.kind,
+    mode: projeto.mode,
+    runtime,
+    installedExtensions: projeto.installedExtensions.map(({ id, version }) => ({ id, version })),
+    python,
+    requirements: '',
   }
 }
 
-/** As aulas e os blocos com Python numa resposta do admin (sem texto da aula). */
-function blocosPython(conteudo: unknown) {
-  const achados: Json[] = []
-  const visitar = (no: unknown, aula: Json | null) => {
-    if (Array.isArray(no)) {
-      for (const item of no) visitar(item, aula)
-      return
-    }
-    if (!objeto(no)) return
-    if (Array.isArray(no.blocks)) {
-      for (const bloco of no.blocks) {
-        const texto = JSON.stringify(bloco)
-        if (!/python/i.test(texto)) continue
-        const release = /"releaseId":"([^"]+)"/.exec(texto)?.[1] ?? null
-        achados.push({
-          bloco: objeto(bloco) ? bloco.id : null,
-          tipo: objeto(bloco) ? (bloco.type ?? bloco.kind) : null,
-          release,
-          objetivos: /objective|objetivo/i.test(texto),
-        })
-      }
-    }
-    for (const [chave, valor] of Object.entries(no)) if (chave !== 'blocks') visitar(valor, aula)
-  }
-  visitar(conteudo, null)
-  return achados
+/** Abre a galeria do Estúdio e mede até "Novo projeto" estar na tela. */
+async function abrirEstudio(page: Page, kids: string) {
+  const inicio = performance.now()
+  await page.goto(`${kids}/estudio`)
+  await expect(page.getByRole('button', { name: 'Novo projeto' })).toBeVisible({ timeout: 90_000 })
+  return Math.round(performance.now() - inicio)
 }
 
-test('descoberta 2: catálogo do Members, aulas Python e o editor', async ({ browser }) => {
+test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ browser }) => {
+  test.setTimeout(55 * 60_000)
   const contas = lerContas()
+  const equipePerfil = contas.adminPerfil
+  const [anfitriaPerfil, convidadaPerfil] = contas.criancas
+  if (!anfitriaPerfil || !convidadaPerfil) throw new Error('Faltam as crianças de teste.')
+
+  // ── 0. O Worker de staging serve as duas releases (público, sem segredo).
+  const worker: Json = {}
+  for (const [nome, caminho] of [
+    ['healthz', '/healthz'],
+    ['nova', `/v1/runtime-deployments/${NOVA.manifestSha256}`],
+    ['antiga', `/v1/runtime-deployments/${ANTIGA.manifestSha256}`],
+  ] as const) {
+    const inicio = performance.now()
+    const r = await fetch(`${WORKER}${caminho}`)
+    const corpo = await r.text()
+    const release = /"releaseId":"([^"]+)"/.exec(corpo)?.[1] ?? null
+    worker[nome] = { status: r.status, release, ms: Math.round(performance.now() - inicio) }
+  }
+  registrar('worker', worker)
+
   const familia = await entrarNaBorda(contas, contas.familia, 'familia')
   const admin = await entrarNaBorda(contas, contas.admin, 'admin')
 
-  for (const [quem, token, publico] of [
-    ['admin-prévia-kids', admin, 'kids'],
-    ['admin-adulto', admin, 'adult'],
-    ['familia-adulto', familia, 'adult'],
+  // ── 1 e 2. O que o Members oferece a cada pessoa e a autorização da execução por release.
+  const equipe = await novaPessoa(browser, 'equipe')
+  await entrarNoKids(contas, equipe, await codigoDeAcesso(contas, admin, equipePerfil, 'equipe'))
+  tempos.equipe_abrir_estudio_ms = await abrirEstudio(equipe.page, contas.kids)
+  const opcoesEquipe = await bff(equipe.page, '/api/studio/free-options')
+  const catalogoKids = politicas(opcoesEquipe.dados as Json | null)
+  registrar('opcoes-livres-kids', {
+    quem: 'equipe',
+    status: opcoesEquipe.status,
+    canCreatePython: opcoesEquipe.dados?.canCreatePython ?? null,
+    politicas: catalogoKids,
+  })
+  await equipe.page.getByRole('button', { name: 'Novo projeto' }).click()
+  const dialogo = equipe.page.getByRole('dialog')
+  await expect(dialogo).toBeVisible()
+  await foto(equipe.page, '1-equipe-novo-projeto')
+  const opcoesDoDialogo = await controles(equipe.page, '[role="dialog"]')
+  registrar('novo-projeto', { quem: 'equipe', controles: opcoesDoDialogo })
+  await dialogo.getByRole('button', { name: 'Agora não' }).click()
+
+  const ativaNoCatalogo = catalogoKids.some(
+    (p) => p.manifest === NOVA.manifestSha256 && p.status === 'active',
+  )
+  const antigaNoCatalogo = catalogoKids.some(
+    (p) => p.manifest === ANTIGA.manifestSha256 && p.status === 'retired',
+  )
+
+  // A pergunta que o editor faz ao abrir e rodar um projeto Python (`/members/studio/free-runtime`),
+  // pela prévia da equipe na própria conta (a única identidade de teste com Python liberado).
+  const execucao: Json = {}
+  for (const [nome, release] of [
+    ['nova', NOVA],
+    ['antiga-24-12', ANTIGA],
+    ['salva-25-10', null],
   ] as const) {
+    const sujeito = sujeitoTurtle(release)
+    const revisao = createHash('sha256').update(JSON.stringify(sujeito)).digest('hex')
+    const r = await borda(
+      contas,
+      'POST',
+      '/members/studio/free-runtime',
+      {
+        operation: 'execute',
+        subject: sujeito,
+        revision: revisao,
+        context: { kind: 'free', audience: 'kids', projectId: sujeito.id },
+      },
+      admin,
+    )
+    const decisao = r.dados
+    const frame = objeto(decisao?.frame) ? String(decisao.frame.url) : null
+    let frameStatus: number | null = null
+    if (frame) frameStatus = (await fetch(frame)).status
+    execucao[nome] = {
+      status: r.status,
+      release: objeto(decisao?.runtime) ? decisao.runtime.releaseId : null,
+      releaseStatus: decisao?.releaseStatus ?? null,
+      frameOrigem: frame ? new URL(frame).origin : null,
+      frameCaminho: frame ? new URL(frame).pathname : null,
+      frameStatus,
+      erro: r.status === 200 ? null : (decisao?.error ?? decisao),
+    }
+  }
+  registrar('autorizacao-da-execucao', execucao)
+
+  const n = execucao.nova as Json
+  const a = execucao['antiga-24-12'] as Json
+  const pythonNaTela = opcoesEquipe.dados?.canCreatePython === true
+  resultado(
+    '1-projeto-python-novo',
+    n.status === 200 && n.release === NOVA.releaseId && ativaNoCatalogo
+      ? pythonNaTela
+        ? 'passou'
+        : 'nao-provado'
+      : 'falhou',
+    {
+      worker: worker.nova,
+      catalogoDoMembersNoKids: { novaAtiva: ativaNoCatalogo },
+      autorizacao: n,
+      telaDoKids: { canCreatePython: opcoesEquipe.dados?.canCreatePython ?? null, opcoesDoDialogo },
+    },
+  )
+  resultado(
+    '2-projeto-python-antigo',
+    a.status === 200 && a.release === ANTIGA.releaseId && antigaNoCatalogo
+      ? 'nao-provado'
+      : 'falhou',
+    {
+      worker: worker.antiga,
+      catalogoDoMembersNoKids: { antigaRetirada: antigaNoCatalogo },
+      autorizacao: a,
+      salvaEm2510: execucao['salva-25-10'],
+    },
+  )
+
+  // ── 6. Objetivos Python de uma aula: as aulas Python publicadas que a conta alcança.
+  const cursos: Json[] = []
+  for (let offset = 0; offset < 600; offset += 100) {
     const r = await borda(
       contas,
       'GET',
-      `/members/studio/free-options?audience=${publico}`,
+      `/members/admin/courses?audience=kids&status=published&limit=100&offset=${offset}`,
       undefined,
-      token,
+      admin,
     )
-    registrar('opcoes-livres-borda', {
-      quem,
-      status: r.status,
-      ...resumoDasOpcoes(r.dados),
-      erro: r.status === 200 ? null : r.dados,
-    })
+    const itens = ((r.dados?.items as Json[] | undefined) ?? []) as Json[]
+    cursos.push(...itens)
+    if (itens.length < 100) break
   }
-
-  // As aulas Python publicadas (leitura do admin; nada muda).
-  const cursos: Json[] = []
-  for (const publico of ['kids', 'adult']) {
-    for (let offset = 0; offset < 400; offset += 100) {
-      const r = await borda(
-        contas,
-        'GET',
-        `/members/admin/courses?audience=${publico}&limit=100&offset=${offset}`,
-        undefined,
-        admin,
-      )
-      const itens = (
-        Array.isArray(r.dados) ? r.dados : ((r.dados?.items ?? r.dados?.courses ?? []) as unknown[])
-      ) as Json[]
-      if (offset === 0)
-        registrar('cursos-admin', {
-          publico,
-          status: r.status,
-          chaves: r.dados && !Array.isArray(r.dados) ? Object.keys(r.dados) : 'array',
-          n: itens.length,
-        })
-      cursos.push(...itens)
-      if (itens.length < 100) break
-    }
-  }
-  const candidatos = cursos.filter((c) => /python|turtle|raylib|pygame/i.test(JSON.stringify(c)))
-  registrar('cursos-python', {
-    total: cursos.length,
-    candidatos: candidatos.map((c) => ({
-      id: c.id,
-      slug: c.slug,
-      titulo: c.title,
-      publico: c.audience,
-      status: c.status,
-    })),
-  })
-  let leituras = 0
-  for (const curso of candidatos.slice(0, 12)) {
-    const detalhe = await borda(
+  const comPython: Json[] = []
+  for (const curso of cursos.slice(0, 150)) {
+    const d = await borda(
       contas,
       'GET',
       `/members/admin/courses/${String(curso.id)}`,
       undefined,
       admin,
     )
-    const aulas: Json[] = []
-    const juntar = (no: unknown) => {
-      if (Array.isArray(no)) return no.forEach(juntar)
-      if (!objeto(no)) return
-      if (Array.isArray(no.lessons)) for (const a of no.lessons) if (objeto(a)) aulas.push(a)
-      for (const v of Object.values(no)) if (Array.isArray(v) || objeto(v)) juntar(v)
-    }
-    juntar(detalhe.dados)
-    const comPython: Json[] = []
-    for (const aula of aulas) {
-      if (leituras >= 80) break
-      leituras++
-      const c = await borda(
-        contas,
-        'GET',
-        `/members/admin/lessons/${String(aula.id)}/content`,
-        undefined,
-        admin,
-      )
-      const blocos = blocosPython(c.dados)
-      if (blocos.length)
-        comPython.push({ aula: aula.id, titulo: aula.title, status: aula.status ?? null, blocos })
-    }
-    registrar('curso-python-aulas', {
-      curso: curso.slug,
-      status: detalhe.status,
-      aulas: aulas.length,
-      comPython,
+    const texto = JSON.stringify(d.dados ?? {})
+    const desbloqueia = /sz_py_/.test(texto)
+    if (!desbloqueia && !/python/i.test(texto)) continue
+    comPython.push({
+      slug: curso.slug,
+      titulo: curso.title,
+      desbloqueiaPython: desbloqueia,
+      faixas: objeto(d.dados) ? (d.dados.bands ?? d.dados.ageBands ?? null) : null,
+    })
+  }
+  registrar('cursos-publicados-com-python', { publicados: cursos.length, comPython })
+  resultado('6-objetivos-python-de-aula', 'nao-provado', {
+    cursosPublicadosNoKids: cursos.length,
+    comPython,
+  })
+
+  // ── 5. Os casos do Pro do MP-38/44 (o laboratório "Quatro jogadores" e a sala do Mundo 3D do Pro).
+  resultado('5-casos-pro-do-worker', 'nao-provado', {
+    laboratorio:
+      'multiplayerLab só com catalog=all e papel de equipe; o perfil da equipe no Kids é sessão de estudante (catálogo earned)',
+    novoProjeto: opcoesDoDialogo,
+  })
+
+  // ── 2 (pelo produto). Jogos Python já publicados no Mural (salvos em releases anteriores): a
+  // página de jogar pede o ambiente ao Members e roda o Python no Worker.
+  await equipe.page.goto(`${contas.kids}/mural-dos-criadores`)
+  await equipe.page.waitForLoadState('networkidle', { timeout: 60_000 }).catch(() => undefined)
+  const jogos = [
+    ...new Set(
+      await equipe.page
+        .locator('a[href*="/jogar/"]')
+        .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)),
+    ),
+  ].slice(0, 20)
+  const doMural: Json[] = []
+  for (const endereco of jogos) {
+    const pagina = await equipe.contexto.newPage()
+    const pedidosAoWorker: string[] = []
+    const ambientes: Json[] = []
+    pagina.on('request', (p) => {
+      if (p.url().startsWith(WORKER)) pedidosAoWorker.push(new URL(p.url()).pathname)
+    })
+    pagina.on('response', (r) => {
+      if (!r.url().includes('/api/studio/public-runtime')) return
+      void r
+        .json()
+        .then((d: Json) =>
+          ambientes.push({
+            status: r.status(),
+            release: objeto(d?.runtime) ? d.runtime.releaseId : null,
+            releaseStatus: d?.releaseStatus ?? null,
+          }),
+        )
+        .catch(() => ambientes.push({ status: r.status() }))
+    })
+    const inicio = performance.now()
+    await pagina.goto(endereco).catch(() => undefined)
+    await pagina.waitForTimeout(20_000)
+    doMural.push({
+      jogo: new URL(endereco).pathname,
+      ms: Math.round(performance.now() - inicio),
+      ambientes,
+      worker: [...new Set(pedidosAoWorker.map((c) => c.split('/').slice(0, 4).join('/')))],
+    })
+    if (ambientes.length) await foto(pagina, `2-mural-${doMural.length}`)
+    await pagina.close()
+  }
+  registrar('mural', { jogos: jogos.length, doMural })
+  const pythonNoMural = doMural.filter((j) => (j.ambientes as Json[]).length > 0)
+  if (pythonNoMural.length) {
+    const antigo = resultados['2-projeto-python-antigo']
+    if (antigo) antigo.evidencia = { ...(antigo.evidencia as Json), mural: pythonNoMural }
+  }
+
+  // ── 3 e 4. Sala online com duas pessoas (o jogo guardado da equipe) e o tempo de entrar.
+  // O jogo guardado na conta da equipe: o Jogo 2D do laboratório do Multiplayer ("Coleta da família").
+  const lista = await bff(equipe.page, '/api/creations/studio')
+  const itens = (
+    Array.isArray(lista.dados)
+      ? lista.dados
+      : ((lista.dados?.items ?? lista.dados?.creations ?? []) as unknown[])
+  ) as Json[]
+  registrar('criacoes-da-equipe', {
+    status: lista.status,
+    chaves: lista.dados && !Array.isArray(lista.dados) ? Object.keys(lista.dados) : null,
+    itens: itens.map((i) => ({
+      id: i.id,
+      nome: i.name ?? i.title,
+      linguagem: i.programmingLanguage ?? null,
+    })),
+  })
+  const coleta = itens.find((i) => /Coleta da fam/i.test(String(i.name ?? i.title ?? '')))
+  const abrir = equipe.page.getByRole('button', { name: /^Abrir:? Coleta da família$/ }).first()
+  let projetoId = coleta ? String(coleta.id) : null
+  if (await abrir.isVisible().catch(() => false)) {
+    const inicio = performance.now()
+    await abrir.click()
+    await equipe.page.waitForTimeout(12_000)
+    tempos.equipe_abrir_projeto_guardado_ms = Math.round(performance.now() - inicio)
+    await foto(equipe.page, '3-equipe-projeto-guardado')
+    const aqui = new URL(equipe.page.url())
+    projetoId ??= aqui.searchParams.get('projeto')
+    registrar('projeto-guardado', {
+      url: aqui.pathname,
+      projeto: projetoId,
+      jogarJunto: await equipe.page
+        .getByRole('tab', { name: 'Jogar junto' })
+        .isVisible()
+        .catch(() => false),
+      texto: (await equipe.page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 600),
     })
   }
 
-  const pessoas = [
-    { quem: 'equipe', token: admin, perfil: contas.adminPerfil },
-    { quem: 'anfitria', token: familia, perfil: contas.criancas[0] },
-  ] as const
-  for (const p of pessoas) {
-    if (!p.perfil) throw new Error(`sem perfil: ${p.quem}`)
-    const codigo = await codigoDeAcesso(contas, p.token, p.perfil, p.quem)
-    const pessoa = await novaPessoa(browser, p.quem)
-    await entrarNoKids(contas, pessoa, codigo)
-    const opcoes = await bff(pessoa.page, '/api/studio/free-options')
-    registrar('opcoes-livres-kids', {
-      quem: p.quem,
-      status: opcoes.status,
-      ...resumoDasOpcoes(opcoes.dados),
+  const convidada = await novaPessoa(browser, 'convidada')
+  await entrarNoKids(
+    contas,
+    convidada,
+    await codigoDeAcesso(contas, familia, convidadaPerfil, 'convidada'),
+  )
+  tempos.convidada_abrir_estudio_ms = await abrirEstudio(convidada.page, contas.kids)
+
+  if (!projetoId) {
+    resultado('3-sala-online-duas-pessoas', 'falhou', {
+      motivo: 'o jogo guardado da equipe não foi achado',
     })
-    // O projeto guardado (o Jogo 2D do laboratório, de 25/12): o que o editor mostra.
-    const abrir = pessoa.page.getByRole('button', { name: /^Abrir/ }).first()
-    if (await abrir.isVisible().catch(() => false)) {
-      await abrir.click()
-      await pessoa.page.waitForTimeout(15_000)
-      await foto(pessoa.page, `${p.quem}-editor`)
-      registrar('controles-editor', {
-        quem: p.quem,
-        url: new URL(pessoa.page.url()).pathname,
-        controles: await controles(pessoa.page),
-      })
-      const jogarJunto = pessoa.page.getByRole('tab', { name: 'Jogar junto' })
-      registrar('jogar-junto', {
-        quem: p.quem,
-        visivel: await jogarJunto.isVisible().catch(() => false),
-      })
-    }
-    await pessoa.contexto.close()
+  } else {
+    // A prova de sala da staging (`scripts/multiplayer/prova-staging-sala.ts`, MP-20/24), com as
+    // sessões destas duas janelas: a equipe abre e convida, o responsável da convidada deixa, a
+    // equipe aprova, as duas entram com o host oficial do navegador e jogam por SALA_MINUTOS.
+    const pasta = join(process.env.RUNNER_TEMP ?? tmpdir(), 'aceite-sessoes')
+    const estadoEquipe = join(pasta, 'equipe.json')
+    const estadoConvidada = join(pasta, 'convidada.json')
+    await equipe.contexto.storageState({ path: estadoEquipe })
+    await convidada.contexto.storageState({ path: estadoConvidada })
+    const saida = join(RAIZ, 'sala.jsonl')
+    mascarar(projetoId)
+    const codigo = await new Promise<number | null>((resolver) => {
+      const filho = spawn(
+        'bun',
+        [
+          '--no-env-file',
+          'scripts/multiplayer/prova-staging-sala.ts',
+          '--kids',
+          contas.kids,
+          '--borda',
+          contas.gateway,
+          '--anfitria',
+          estadoEquipe,
+          '--convidada',
+          estadoConvidada,
+          '--projeto',
+          projetoId,
+          '--minutos',
+          String(SALA_MINUTOS),
+          '--saida',
+          saida,
+        ],
+        {
+          cwd: RAIZ_DO_REPO,
+          env: { ...process.env, MP_PROVA_RESPONSAVEL_TOKEN: familia },
+          stdio: ['ignore', 'inherit', 'inherit'],
+        },
+      )
+      filho.on('exit', (code) => resolver(code))
+    })
+    rmSync(pasta, { recursive: true, force: true })
+    const linhas = readFileSync(saida, 'utf8')
+      .trim()
+      .split('\n')
+      .filter(Boolean)
+      .map((l) => JSON.parse(l) as Json)
+    const evento = (nome: string) => linhas.filter((l) => l.event === nome)
+    const criada = evento('sala-criada')[0]
+    const encerrada = evento('sala-encerrada')[0]
+    const resumos = evento('resumo')
+    const conectadas = evento('conectada')
+    const ms = (de: unknown, ate: unknown) =>
+      typeof de === 'string' && typeof ate === 'string' ? Date.parse(ate) - Date.parse(de) : null
+    tempos.sala_criada_ate_anfitria_conectada_ms = ms(criada?.t, conectadas[0]?.t)
+    tempos.sala_criada_ate_convidada_conectada_ms = ms(criada?.t, conectadas[1]?.t)
+    const andou =
+      resumos.length === 2 &&
+      resumos.every((r) => Number(r.tickFinal) > 0 && Number(r.estadosConfirmados) > 100)
+    registrar('sala', {
+      saida: codigo,
+      aberta: criada?.t ?? null,
+      fechada: encerrada?.t ?? null,
+      fim: encerrada ?? null,
+      resumos,
+    })
+    resultado('3-sala-online-duas-pessoas', codigo === 0 && andou ? 'passou' : 'falhou', {
+      jogo: 'Jogo 2D do laboratório (JavaScript), guardado na conta da equipe',
+      turtle: 'nao-provado: nenhuma conta de teste cria projeto Python (ver item 1)',
+      abertaUtc: criada?.t ?? null,
+      fechadaUtc: encerrada?.t ?? null,
+      resumos,
+    })
   }
-  expect(true).toBe(true)
+  resultado('4-raylib-2d-3d-online', 'nao-provado', {
+    motivo:
+      'sem projeto Python na conta de teste (item 1); a sala de Raylib nasce de um projeto Python guardado',
+  })
+
+  // ── 7. Tempos.
+  registrar('tempos', tempos)
+  const arquivo = join(RAIZ, 'resultado.json')
+  writeFileSync(arquivo, `${JSON.stringify({ worker, resultados, tempos }, null, 2)}\n`)
+  for (const [item, { estado }] of Object.entries(resultados))
+    expect.soft(estado, `${item} falhou`).not.toBe('falhou')
 })
