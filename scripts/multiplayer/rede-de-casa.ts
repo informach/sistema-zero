@@ -47,9 +47,11 @@ const SEGUNDOS_SEM_REDE = 30
 /**
  * Quanto o pc3 pode levar, no máximo, entre a rede voltar e o primeiro estado chegar de novo. A
  * biblioteca já está tentando voltar (o silêncio da sala é percebido em 3 s, bem antes dos 30 s
- * sem rede) e tenta a cada segundo; antes desta mudança eram 22 a 23 s (o TCP retransmitindo).
+ * sem rede) e tenta a cada segundo. Medido no CI (run 52457367828): 0,77 s; antes desta mudança,
+ * 22 a 23 s (o TCP retransmitindo). 3 s cobre a espera de 1 s entre tentativas mais uma tentativa
+ * inteira de 2 s (a de uma rede que volta no meio dela), cerca de 4 vezes o medido.
  */
-const VOLTA_MAXIMA_SEGUNDOS = 5
+const VOLTA_MAXIMA_SEGUNDOS = 3
 const ip = (pc: number) => `${SUBREDE}.${10 + pc}`
 const nome = (pc: number) => `sz-mp49-pc${pc}`
 // O Python qualificado (3.14.2), pela imagem oficial, fixada pelo digest.
