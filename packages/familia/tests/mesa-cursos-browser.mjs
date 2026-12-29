@@ -652,6 +652,9 @@ await runFamiliaComponentBrowser(
             })
             .waitFor()
           await tela
+            .getByText(nome === 'vivi' ? 'Continue aqui' : 'Comece aqui', { exact: true })
+            .waitFor()
+          await tela
             .locator('header img[src^="/entrada/"]')
             .first()
             .evaluate((img) => img.decode())

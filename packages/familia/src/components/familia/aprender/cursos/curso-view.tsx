@@ -58,6 +58,7 @@ export function CursoView({
   const modulos = aulasDoCursoComEstado(course, aqui)
   const { progress } = course
   const concluido = isCourseDone(course)
+  const iniciado = progress.completedLessons > 0 || !!course.continueLessonId
   const foto = entrada?.cover ?? course.presenterPhotoUrl ?? course.coverImageUrl ?? null
   const fotoAlt =
     !entrada && course.presenterPhotoUrl && course.presenterName ? course.presenterName : ''
@@ -144,7 +145,7 @@ export function CursoView({
                 <Play className="fill-current" aria-hidden />
                 {concluido
                   ? 'Rever o curso'
-                  : progress.completedLessons > 0 || course.continueLessonId
+                  : iniciado
                     ? 'Continuar de onde parei'
                     : entrada
                       ? 'Começar a primeira aula'
@@ -210,6 +211,7 @@ export function CursoView({
                     lessonId={aula.lesson.id}
                     number={aula.number}
                     estado={aula.estado}
+                    comecar={aula.estado === 'aqui' && !iniciado}
                     nota={nota && notaEm === aula.lesson.id ? nota.text : null}
                     explicaTrava={aula.lesson.id === primeiraTravada}
                   />
@@ -350,6 +352,7 @@ function LinhaDaAula({
   title,
   number,
   estado,
+  comecar,
   nota,
   resumo,
   explicaTrava,
@@ -359,6 +362,7 @@ function LinhaDaAula({
   title: string
   number: number
   estado: EstadoDaAula
+  comecar: boolean
   nota: string | null
   resumo?: string
   explicaTrava: boolean
@@ -416,14 +420,16 @@ function LinhaDaAula({
             Concluída
           </span>
         ) : null}
-        {estado === 'aqui' ? <span className="sz-tag sz-tag-azul">Continue aqui</span> : null}
+        {estado === 'aqui' ? (
+          <span className="sz-tag sz-tag-azul">{comecar ? 'Comece aqui' : 'Continue aqui'}</span>
+        ) : null}
         {estado === 'travada' ? null : (
           <Link
             href={cursoHref(slug, lessonId)}
             prefetch={false}
             className={cn(estado === 'aqui' ? 'sz-btn' : 'sz-btn-quiet', BOTAO_PEQUENO)}
           >
-            {ACAO_DA_AULA[estado]}
+            {comecar ? 'Começar' : ACAO_DA_AULA[estado]}
             <span className="sr-only">: aula {number}</span>
           </Link>
         )}
