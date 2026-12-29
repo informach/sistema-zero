@@ -1,0 +1,432 @@
+{
+  "aula": 23,
+  "titulo": "Reais, raízes e potências sem regras inventadas",
+  "manifesto": "cursos/matematica-olimpica/23-reais-potencias.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé está fazendo no Estúdio um mapa quadrado para a fase nova do jogo, com duzentos e vinte e cinco blocos de chão. [engaging, energetic, conversational voice] O editor pede uma medida só: quantos blocos tem o lado. [thoughtful] A hipótese do Dedé: o lado é a metade da área, cento e doze e meio. [curious] Antes de conferir, o que você acha dessa hipótese? [short pause] [confident, clear, unhurried voice] A Debinha testou: um quadrado com cento e doze e meio de lado teria mais de dez mil blocos. A metade não é o lado. Na malha, o quadrado cresce uma borda de cada vez: um, quatro, nove, dezesseis, até fechar os duzentos e vinte e cinco com quinze blocos de lado. Na notação, xis vezes xis, ou xis ao quadrado, é a área A. E o lado xis é a raiz quadrada de A: o número que, vezes ele mesmo, dá A. [curious] Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco? [thoughtful] Boa pergunta, Zappy! Dá, sim. Por isso se combina: a raiz quadrada é o número não negativo. É a raiz principal, e um lado também nunca é negativo. [upbeat, encouraging voice] Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área. [short pause] Multiplique o lado por ele mesmo. O resultado precisa ser a área.",
+      "cena": {
+        "clipe": "video-23-ideia",
+        "aula": 23,
+        "titulo": "O lado do mapa quadrado",
+        "duracaoEstimadaS": 96,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "notebook",
+          "quadro-de-investigacao",
+          "malha-quadriculada",
+          "numeral-grande",
+          "notacao-algebrica"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está fazendo no Estúdio um mapa quadrado para a fase nova do jogo, com duzentos e vinte e cinco blocos de chão.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O editor pede uma medida só: quantos blocos tem o lado.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está fazendo no Estúdio um mapa quadrado para a fase nova do jogo, com duzentos e vinte e cinco blocos de chão.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele sentado à escrivaninha, com o editor de fases aberto no notebook; na tela, um quadrado vazio e “225 blocos”. Debinha em pé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé está fazendo no Estúdio um mapa quadrado para a fase nova do jogo, com duzentos e vinte e cinco blocos de chão.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está fazendo no Estúdio um mapa quadrado para a fase nova do jogo, com duzentos e vinte e cinco blocos de chão.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé está fazendo no Estúdio um mapa quadrado para a fase nova do jogo, com duzentos e vinte e cinco blocos de chão.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O editor pede uma medida só: quantos blocos tem o lado.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação aparece ao lado do notebook, com as três áreas fixas; na área Problema, um quadrado com “área 225” dentro e “lado ?” embaixo."
+          },
+          {
+            "ancora": "A hipótese do Dedé: o lado é a metade da área, cento e doze e meio.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Hipótese: 225 ÷ 2 = 112,5."
+          },
+          {
+            "ancora": "Antes de conferir, o que você acha dessa hipótese?",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Teste, vazia, pulsa."
+          },
+          {
+            "ancora": "Antes de conferir, o que você acha dessa hipótese?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Antes de conferir, o que você acha dessa hipótese?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Antes de conferir, o que você acha dessa hipótese?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha testou: um quadrado com cento e doze e meio de lado teria mais de dez mil blocos.",
+            "alvo": "teste",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Teste: 112,5 × 112,5 > 10 000, com um x vermelho ao lado do 225."
+          },
+          {
+            "ancora": "Na malha, o quadrado cresce uma borda de cada vez: um, quatro, nove, dezesseis, até fechar os duzentos e vinte e cinco com quinze blocos de lado.",
+            "alvo": "malha",
+            "mecanismo": "contar",
+            "detalhe": "Uma malha quadriculada ao lado do quadro: o quadrado cresce borda a borda, cada borda nova em L e em amarelo, e a área aparece a cada passo: 1, 4, 9, 16 … 225; a fila de cima, com 15, acende."
+          },
+          {
+            "ancora": "Na notação, xis vezes xis, ou xis ao quadrado, é a área A.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da malha: x · x = x² = A, com “x: o lado” e “A: a área” escritos embaixo de cada símbolo; depois, x = √A."
+          },
+          {
+            "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Menos quinze vezes menos quinze também não dá duzentos e vinte e cinco?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Ao lado de 15 × 15 = 225 aparece (−15) × (−15) = 225, mais apagado; o 15 ganha o rótulo “raiz principal”."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado, com a malha de 15 por 15 ao lado."
+          },
+          {
+            "ancora": "Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que a raiz quadrada é o lado do quadrado, e não a metade da área.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com a hipótese da metade riscada e a malha de quinze por quinze ao lado, parados, enquanto quem assiste explica em voz alta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai montar no pátio um tabuleiro de xadrez gigante, quadrado, com trezentas e vinte e quatro placas de borracha. [engaging, energetic, conversational voice] O Dedé foi pelo mais perto: dezessete vezes dezessete dá duzentos e oitenta e nove. [confident, clear, unhurried voice] É perto, então o lado deve ser uns dezessete. [engaging, energetic, conversational voice] A Debinha primeiro cercou: dez ao quadrado é cem, e vinte ao quadrado é quatrocentos. O lado está entre dez e vinte. [curious] Que número entre dez e vinte, vezes ele mesmo, termina em quatro? [short pause] [confident, clear, unhurried voice] Os que terminam em dois ou em oito. A Debinha testou dezoito vezes dezoito: trezentos e vinte e quatro, exato. [engaging, energetic, conversational voice] A solução do Dedé, escrita em linhas: um, a área é trezentos e vinte e quatro. Dois, dezessete vezes dezessete dá duzentos e oitenta e nove. Três, é perto, então o lado é dezessete. [curious] Qual linha não passa no critério lado vezes lado igual à área? [short pause] [reassuring, encouraging voice] A linha três. Perto não basta: lado vezes lado precisa dar a área exata. [pleased, lively voice] A conta do Dedé dá um palpite. O jeito da Debinha funciona com qualquer área: cercar entre dois quadrados, olhar o final e conferir o exato.\n\n[engaging, energetic, conversational voice] Na notação científica, escrevo um fator entre um e dez, sem chegar a dez, vezes uma potência de dez. Expoente negativo indica divisões sucessivas. Agora vamos testar uma segunda ideia. Uma área de oito quadradinhos tem lado entre dois e três. Uma aproximação na reta não torna o decimal exibido uma igualdade exata.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: montar cento e quarenta e quatro, ler o lado e escolher a raiz principal. [engaging, energetic, conversational voice] São cento e quarenta e quatro quadradinhos. [curious] Antes de montar, aposte: o lado tem setenta e dois quadradinhos, bem menos ou bem mais? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-23-aplicar",
+        "aula": 23,
+        "titulo": "Perto não é exato",
+        "duracaoEstimadaS": 136,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "placa-de-borracha",
+          "quadro-branco",
+          "solucao-em-linhas",
+          "numeral-grande",
+          "cartao-do-plano",
+          "malha-do-jogo",
+          "computador-aq-2-23-3",
+          "computador-aq-2-23-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai montar no pátio um tabuleiro de xadrez gigante, quadrado, com trezentas e vinte e quatro placas de borracha.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé foi pelo mais perto: dezessete vezes dezessete dá duzentos e oitenta e nove.",
+            "plano": "comparacao",
+            "alvo": "conta-do-dede"
+          },
+          {
+            "ancora": "A solução do Dedé, escrita em linhas: um, a área é trezentos e vinte e quatro.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A conta do Dedé dá um palpite.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Na notação científica, escrevo um fator entre um e dez, sem chegar a dez, vezes uma potência de dez",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-23-3"
+          },
+          {
+            "ancora": "Uma área de oito quadradinhos tem lado entre dois e três",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-23-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São cento e quarenta e quatro quadradinhos.",
+            "plano": "conjunto",
+            "alvo": "malha-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai montar no pátio um tabuleiro de xadrez gigante, quadrado, com trezentas e vinte e quatro placas de borracha.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; sobre a mesa, uma pilha de placas quadradas e um cartaz “324 placas”; Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai montar no pátio um tabuleiro de xadrez gigante, quadrado, com trezentas e vinte e quatro placas de borracha.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai montar no pátio um tabuleiro de xadrez gigante, quadrado, com trezentas e vinte e quatro placas de borracha.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio vai montar no pátio um tabuleiro de xadrez gigante, quadrado, com trezentas e vinte e quatro placas de borracha.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé foi pelo mais perto: dezessete vezes dezessete dá duzentos e oitenta e nove.",
+            "alvo": "conta-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda do quadro branco, a conta do Dedé: 17 × 17 = 289."
+          },
+          {
+            "ancora": "É perto, então o lado deve ser uns dezessete.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, diante da conta dele; “perto” aparece ao lado do 289; nada mais se mexe."
+          },
+          {
+            "ancora": "É perto, então o lado deve ser uns dezessete.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "É perto, então o lado deve ser uns dezessete.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha primeiro cercou: dez ao quadrado é cem, e vinte ao quadrado é quatrocentos.",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 10² = 100 < 324 < 400 = 20², com uma faixa marcada de 10 a 20."
+          },
+          {
+            "ancora": "Que número entre dez e vinte, vezes ele mesmo, termina em quatro?",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "As duas metades paradas; o algarismo 4 de 324 pulsa."
+          },
+          {
+            "ancora": "Que número entre dez e vinte, vezes ele mesmo, termina em quatro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Os que terminam em dois ou em oito.",
+            "alvo": "conta-da-debinha",
+            "mecanismo": "contorno",
+            "detalhe": "Os finais 2 e 8 acendem na faixa; 18 × 18 = 324 aparece com um visto verde."
+          },
+          {
+            "ancora": "A solução do Dedé, escrita em linhas: um, a área é trezentos e vinte e quatro.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé em três linhas numeradas: “1. Área: 324 placas.”, “2. 17 × 17 = 289.”, “3. É perto: o lado é 17.”"
+          },
+          {
+            "ancora": "Qual linha não passa no critério lado vezes lado igual à área?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Qual linha não passa no critério lado vezes lado igual à área?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 fica riscada; ao lado, 289 ≠ 324."
+          },
+          {
+            "ancora": "A conta do Dedé dá um palpite.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; embaixo da da Debinha, “cercar · final · conferir”."
+          },
+          {
+            "ancora": "Na notação científica, escrevo um fator entre um e dez, sem chegar a dez, vezes uma potência de dez",
+            "alvo": "computador-aq-2-23-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Do pixel à escala do mapa. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre uma medida com expoente negativo. Aumente o expoente em uma unidade, mantenha o fator e registre de novo. Registre uma medida com expoente negativo. Aumente o expoente em uma unidade, mantenha o fator e registre de novo. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Uma área de oito quadradinhos tem lado entre dois e três",
+            "alvo": "computador-aq-2-23-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Uma raiz entre duas marcas. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Use uma área sem raiz inteira. Registre um palpite fora da marca da raiz. Mantenha a área e refine o lado até o centésimo mais próximo. Use uma área sem raiz inteira. Registre um palpite fora da marca da raiz. Mantenha a área e refine o lado até o centésimo mais próximo. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 23; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Montar 144”, “Ler o lado”, “Raiz principal”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São cento e quarenta e quatro quadradinhos.",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a malha vazia com um quadradinho no canto e o alvo 144 em cima."
+          },
+          {
+            "ancora": "São cento e quarenta e quatro quadradinhos.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de montar, aposte: o lado tem setenta e dois quadradinhos, bem menos ou bem mais?",
+            "alvo": "malha-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada cresce na malha."
+          },
+          {
+            "ancora": "Antes de montar, aposte: o lado tem setenta e dois quadradinhos, bem menos ou bem mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

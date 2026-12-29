@@ -1,0 +1,332 @@
+{
+  "aula": 27,
+  "titulo": "Conjuntos que se sobrepõem",
+  "manifesto": "cursos/matematica-olimpica/27-conjuntos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois. [confident, clear, unhurried voice] Quarenta e dois mais trinta: setenta e dois votos, fechou. [thoughtful] Só que a turma tem sessenta alunos, e todos votaram. [curious] De onde vieram os doze votos a mais? [short pause] [engaging, energetic, conversational voice] A Debinha desenhou dois aros que se cruzam, praia e serra. Quem aceita os dois fica no meio, dentro dos dois aros. [confident, clear, unhurried voice] Os doze do meio votaram nos dois: estão dentro dos quarenta e dois e também dentro dos trinta. Só praia são trinta, só serra são dezoito, e o meio tem doze: sessenta. Na notação de conjuntos, quem está em A ou em B é o número de A, mais o de B, menos o de quem está em A e em B. O menos tira a segunda contagem do meio. [upbeat, encouraging voice] Diga em voz alta por que o meio entra uma vez só na conta. [short pause] Quem está nos dois grupos entrou duas vezes. Tire só uma dessas entradas.",
+      "cena": {
+        "clipe": "video-27-ideia",
+        "aula": 27,
+        "titulo": "Praia ou serra",
+        "duracaoEstimadaS": 77,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "quadro-branco",
+          "quadro-de-investigacao",
+          "aro-desenhado",
+          "bolinha-de-pessoa",
+          "notacao-algebrica",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Quarenta e dois mais trinta: setenta e dois votos, fechou.",
+            "plano": "medio",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "Só que a turma tem sessenta alunos, e todos votaram.",
+            "plano": "detalhe",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Diga em voz alta por que o meio entra uma vez só na conta.",
+            "plano": "conjunto",
+            "alvo": "aros"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; no quadro branco, um guarda-sol com 42, uma montanha com 30 e os dois juntos com 12, cada um quando é falado; Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para escolher o destino da viagem de formatura, a turma votou: quarenta e dois querem praia, trinta querem serra, e doze aceitam os dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quarenta e dois mais trinta: setenta e dois votos, fechou.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, diante do quadro branco; na área Hipótese do quadro de investigação: 42 + 30 = 72; nada mais se mexe."
+          },
+          {
+            "ancora": "Quarenta e dois mais trinta: setenta e dois votos, fechou.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quarenta e dois mais trinta: setenta e dois votos, fechou.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Só que a turma tem sessenta alunos, e todos votaram.",
+            "alvo": "hipotese",
+            "mecanismo": "aparecer",
+            "detalhe": "Na área Problema, “turma: 60, todos votaram”, ao lado do 72."
+          },
+          {
+            "ancora": "Só que a turma tem sessenta alunos, e todos votaram.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "De onde vieram os doze votos a mais?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; o 72 e o 60 pulsam."
+          },
+          {
+            "ancora": "De onde vieram os doze votos a mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A Debinha desenhou dois aros que se cruzam, praia e serra.",
+            "alvo": "aros",
+            "mecanismo": "mover",
+            "detalhe": "Na área Teste, dois aros que se cruzam, com o guarda-sol sobre um e a montanha sobre o outro; doze bolinhas entram no meio."
+          },
+          {
+            "ancora": "Os doze do meio votaram nos dois: estão dentro dos quarenta e dois e também dentro dos trinta.",
+            "alvo": "regioes",
+            "mecanismo": "contar",
+            "detalhe": "As bolinhas do meio piscam uma vez dentro de cada aro; as três regiões acendem com 30, 12 e 18; um 60 aparece embaixo."
+          },
+          {
+            "ancora": "Na notação de conjuntos, quem está em A ou em B é o número de A, mais o de B, menos o de quem está em A e em B.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo dos aros: n(A ∪ B) = n(A) + n(B) − n(A ∩ B), com “∪: ou” e “∩: e, o meio” embaixo dos símbolos; ao lado, 42 + 30 − 12 = 60."
+          },
+          {
+            "ancora": "Diga em voz alta por que o meio entra uma vez só na conta.",
+            "alvo": "aros",
+            "mecanismo": "contorno",
+            "detalhe": "Volta aos aros cheios e à fórmula, parados."
+          },
+          {
+            "ancora": "Diga em voz alta por que o meio entra uma vez só na conta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga em voz alta por que o meio entra uma vez só na conta.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga em voz alta por que o meio entra uma vez só na conta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os dois aros com trinta, doze e dezoito nas regiões e a fórmula com o significado de cada símbolo embaixo, parados, enquanto quem assiste explica em voz alta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, vinte e cinco trabalhos usam sensor, vinte e dois usam motor, e quinze usam os dois. [engaging, energetic, conversational voice] O Dedé foi pela fórmula: vinte e cinco mais vinte e dois, menos quinze, dá trinta e dois trabalhos. A Debinha foi pelas regiões: só sensor são dez, só motor são sete, e o meio tem quinze. Dez, mais quinze, mais sete: trinta e dois também. Depois, o Dedé usou a fórmula nas regiões e escreveu em linhas: um, só sensor, dez. Dois, só motor, sete. Três, tiro o meio: dez mais sete menos quinze dá dois. [curious] Pelo critério de contar cada trabalho uma vez só, qual linha falha? [short pause] [reassuring, encouraging voice] A linha três. Só sensor e só motor já estão sem o meio, então o meio entra somando, uma vez. Tirar de novo apaga os quinze que usam os dois. [pleased, lively voice] A fórmula é rápida, mas só tira o meio quando os dois grupos o contam. As regiões da Debinha mostram antes de somar se as partes se cruzam ou não, e servem para qualquer pergunta. [upbeat, encouraging voice] Agora é a sua vez, com dois aros. O plano tem três passos: os dois juntos, só A e só B, e todos. [engaging, energetic, conversational voice] Trinta e quatro usam A, vinte e sete usam B, e oito usam os dois. [curious] Antes de contar, aposte: quem usa pelo menos um dá trinta e quatro mais vinte e sete, sessenta e um, ou dá menos? [short pause] [upbeat, encouraging voice] Compare sua previsão com o resultado.",
+      "cena": {
+        "clipe": "video-27-aplicar",
+        "aula": 27,
+        "titulo": "O meio grande",
+        "duracaoEstimadaS": 106,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "feira-de-ciencias-9-ano",
+        "objetos": [
+          "painel-de-votacao",
+          "aro-desenhado",
+          "conta-armada",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "aros-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, vinte e cinco trabalhos usam sensor, vinte e dois usam motor, e quinze usam os dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé foi pela fórmula: vinte e cinco mais vinte e dois, menos quinze, dá trinta e dois trabalhos.",
+            "plano": "comparacao",
+            "alvo": "conta-do-dede"
+          },
+          {
+            "ancora": "Depois, o Dedé usou a fórmula nas regiões e escreveu em linhas: um, só sensor, dez.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A fórmula é rápida, mas só tira o meio quando os dois grupos o contam.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Agora é a sua vez, com dois aros.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Trinta e quatro usam A, vinte e sete usam B, e oito usam os dois.",
+            "plano": "conjunto",
+            "alvo": "aros-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, vinte e cinco trabalhos usam sensor, vinte e dois usam motor, e quinze usam os dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Feira de ciências; no painel, um ícone de sensor com 25, um de motor com 22 e os dois juntos com 15; Dedé e Debinha de uniforme diante do painel. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, vinte e cinco trabalhos usam sensor, vinte e dois usam motor, e quinze usam os dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, vinte e cinco trabalhos usam sensor, vinte e dois usam motor, e quinze usam os dois.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, vinte e cinco trabalhos usam sensor, vinte e dois usam motor, e quinze usam os dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé foi pela fórmula: vinte e cinco mais vinte e dois, menos quinze, dá trinta e dois trabalhos.",
+            "alvo": "conta-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda do painel, a conta do Dedé: 25 + 22 − 15 = 32."
+          },
+          {
+            "ancora": "A Debinha foi pelas regiões: só sensor são dez, só motor são sete, e o meio tem quinze.",
+            "alvo": "aros-da-debinha",
+            "mecanismo": "contar",
+            "detalhe": "Na metade direita, na mesma altura, os aros da Debinha com 10, 15 e 7 nas regiões, acesos um de cada vez."
+          },
+          {
+            "ancora": "Depois, o Dedé usou a fórmula nas regiões e escreveu em linhas: um, só sensor, dez.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé em três linhas numeradas: “1. Só sensor: 10.”, “2. Só motor: 7.”, “3. Tiro o meio: 10 + 7 − 15 = 2.”"
+          },
+          {
+            "ancora": "Pelo critério de contar cada trabalho uma vez só, qual linha falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Pelo critério de contar cada trabalho uma vez só, qual linha falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 3 fica riscada; nos aros, o meio esvazia por um instante e volta a encher."
+          },
+          {
+            "ancora": "A fórmula é rápida, mas só tira o meio quando os dois grupos o contam.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; os aros da Debinha ganham contorno."
+          },
+          {
+            "ancora": "Agora é a sua vez, com dois aros.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 27; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Os dois juntos”, “Só A e só B”, “Todos”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com dois aros.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Trinta e quatro usam A, vinte e sete usam B, e oito usam os dois.",
+            "alvo": "aros-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: dois aros vazios, A e B, e os números 34, 27 e 8 ao lado, aparecendo quando falados."
+          },
+          {
+            "ancora": "Trinta e quatro usam A, vinte e sete usam B, e oito usam os dois.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de contar, aposte: quem usa pelo menos um dá trinta e quatro mais vinte e sete, sessenta e um, ou dá menos?",
+            "alvo": "aros-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum número entra nos aros."
+          },
+          {
+            "ancora": "Antes de contar, aposte: quem usa pelo menos um dá trinta e quatro mais vinte e sete, sessenta e um, ou dá menos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "os dois aros vazios do jogo, A e B, com trinta e quatro, vinte e sete e oito ao lado e o cartão do plano: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

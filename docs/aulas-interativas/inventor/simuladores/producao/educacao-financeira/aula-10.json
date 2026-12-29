@@ -1,0 +1,330 @@
+{
+  "aula": 10,
+  "titulo": "Poupança e títulos públicos",
+  "manifesto": "cursos/educacao-financeira/aula-10.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Poupar é guardar uma parte do dinheiro para depois, num cofrinho, numa gaveta ou num banco. Já a poupança é um produto do banco, com regras próprias. Parece tudo a mesma coisa? Não é: uma é o que você faz, e a outra é onde o dinheiro pode ficar.\n\nUma regra da poupança é o aniversário do depósito. Se a avó de Debinha deposita no dia quinze de agosto, o aniversário é no dia quinze de setembro, e é nesse dia que o rendimento do mês entra, calculado sobre o menor saldo do período. Então o dinheiro fica preso até o aniversário? Não fica, Zappy: o dinheiro fica à mão, e ela pode sacar no dia vinte de agosto, se precisar. Só que, se tirar tudo antes do dia quinze de setembro, aquele depósito não completa o ciclo, e o rendimento dele não vem. Poder sacar é uma data; receber o rendimento é outra.\n\nAgora um depósito único foi feito no dia oito de maio. A pessoa pode precisar tirar tudo no dia sete de junho. Se o dinheiro ficar na conta, qual é a primeira data em que o rendimento entra?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a10-p01",
+        "aula": 10,
+        "duracaoEstimadaS": 90,
+        "elenco": [
+          "helena",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "cenario": "calendario-poupanca",
+        "objetos": [
+          "cofrinho",
+          "gaveta",
+          "predio-banco",
+          "caderneta",
+          "calendario-dois-meses",
+          "bolo-aniversario",
+          "linha-ciclo",
+          "cartao-menor-saldo",
+          "calendario-maio-junho",
+          "figurante-avo"
+        ],
+        "planos": [
+          {
+            "ancora": "Poupar é guardar uma parte do dinheiro para depois",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Uma regra da poupança é o aniversário do depósito",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o aniversário é no dia quinze de setembro",
+            "plano": "superior",
+            "alvo": "calendário"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Poupar é guardar uma parte do dinheiro para depois",
+            "alvo": "cofrinho",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Um cofrinho, uma gaveta e um prédio de banco sem logotipo, lado a lado."
+          },
+          {
+            "ancora": "Poupar é guardar uma parte do dinheiro para depois",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Já a poupança é um produto do banco",
+            "alvo": "caderneta",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "Só o prédio do banco fica em destaque, com uma caderneta desenhada."
+          },
+          {
+            "ancora": "Já a poupança é um produto do banco",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Parece tudo a mesma coisa?",
+            "alvo": "caderneta",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O cofrinho e a caderneta lado a lado. Pausa de 3 s."
+          },
+          {
+            "ancora": "Parece tudo a mesma coisa?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Uma regra da poupança é o aniversário do depósito",
+            "alvo": "calendario-dois-meses",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala da avó: a avó, figurante, e Debinha diante de um calendário de agosto e setembro."
+          },
+          {
+            "ancora": "o aniversário é no dia quinze de setembro",
+            "alvo": "bolo-aniversario",
+            "mecanismo": "trajeto",
+            "detalhe": "O dia 15 de agosto marcado; um bolo de aniversário pequeno no dia 15 de setembro e uma linha que liga um ao outro."
+          },
+          {
+            "ancora": "calculado sobre o menor saldo do período",
+            "alvo": "cartao-menor-saldo",
+            "mecanismo": "aparecer",
+            "detalhe": "Um cartão pequeno com uma escadinha que desce e o rótulo menor saldo, preso à linha."
+          },
+          {
+            "ancora": "calculado sobre o menor saldo do período",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Então o dinheiro fica preso até o aniversário?",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa no alto do calendário, longe da linha do ciclo, e fala."
+          },
+          {
+            "ancora": "Então o dinheiro fica preso até o aniversário?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "ela pode sacar no dia vinte de agosto",
+            "alvo": "calendario-dois-meses",
+            "mecanismo": "troca de estado",
+            "detalhe": "O dia 20 de agosto pisca uma vez; a caderneta abre e uma nota sai, com a linha do ciclo ainda inteira."
+          },
+          {
+            "ancora": "ela pode sacar no dia vinte de agosto",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "se tirar tudo antes do dia quinze de setembro",
+            "alvo": "linha-ciclo",
+            "mecanismo": "troca de estado",
+            "detalhe": "Num caminho de baixo, a caderneta fica vazia e a linha do ciclo se apaga antes do bolo."
+          },
+          {
+            "ancora": "se tirar tudo antes do dia quinze de setembro",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Agora um depósito único foi feito no dia oito de maio",
+            "alvo": "calendario-maio-junho",
+            "mecanismo": "aparecer",
+            "detalhe": "Um calendário novo de maio e junho, com o dia 8 de maio marcado e o dia 7 de junho com um ponto de interrogação; nenhum bolo desenhado."
+          },
+          {
+            "ancora": "qual é a primeira data em que o rendimento entra?",
+            "alvo": "calendario-maio-junho",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O calendário de maio e junho sem bolo e sem linha. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual é a primeira data em que o rendimento entra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O calendário de maio e junho com o depósito no dia 8 e o ponto de interrogação no dia 7, sem bolo nem linha."
+      }
+    },
+    {
+      "voz": "A escola pública, o posto de saúde e a pracinha custam dinheiro, e às vezes o governo federal pega dinheiro emprestado para pagar as contas do país. Um jeito de emprestar para ele é comprar um título público, do Tesouro Nacional. A compra pode acontecer pelo aplicativo de um banco ou de uma corretora, mas quem deve é o governo federal: o banco só faz a ponte.\n\nAlguns títulos têm um objetivo no próprio nome, como juntar para os estudos ou garantir uma renda mensal por muitos anos. Imagine um que paga renda por dois anos e outro, por seis. Dois anos são vinte e quatro meses, e seis anos, setenta e dois: o segundo tem três vezes mais pagamentos. Dá para dizer que ele paga três vezes mais dinheiro? Não dá, porque contar pagamentos não diz o valor de cada um.\n\nVamos isolar um depósito. No modelo, o dinheiro que sai antes do aniversário perde o rendimento do período naquela parte. A parte que fica pode render. Para ajudar nos estudos ou na aposentadoria, podemos imaginar pagamentos mensais por prazos diferentes. Se a parcela permanece igual, receber por mais meses muda o total.\n\nAgora dois títulos do Tesouro, o Educa Mais e o Renda Mais, começam a pagar no mesmo ano. Um paga renda mensal por cinco anos, e o outro, por vinte. Quantos pagamentos tem cada um, e o que essa comparação permite concluir?\n\nMarque as datas da poupança. Depois, compare os pagamentos dos dois títulos.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a10-p02",
+        "aula": 10,
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena"
+        ],
+        "cenario": "rua-governo",
+        "objetos": [
+          "primeiro-desafio-10",
+          "escola",
+          "posto-saude",
+          "pracinha",
+          "predio-governo",
+          "balao-contas",
+          "seta-emprestimo",
+          "celular-banco",
+          "cartao-titulo",
+          "linhas-meses",
+          "cartoes-educa-renda",
+          "figurantes-familia",
+          "computador-iv-1-10-3",
+          "computador-iv-1-10-4"
+        ],
+        "planos": [
+          {
+            "ancora": "A escola pública, o posto de saúde e a pracinha custam dinheiro",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "comprar um título público, do Tesouro Nacional",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Vamos isolar um depósito",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-10-3"
+          },
+          {
+            "ancora": "Para ajudar nos estudos ou na aposentadoria, podemos imaginar pagamentos mensais por prazos diferentes",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-10-4"
+          },
+          {
+            "ancora": "Marque as datas da poupança.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A escola pública, o posto de saúde e a pracinha custam dinheiro",
+            "alvo": "predio-governo",
+            "mecanismo": "aparecer",
+            "detalhe": "Rua com a escola, o posto de saúde e a pracinha; um prédio de colunas sem bandeira, brasão nem texto, com um balão de contas a pagar."
+          },
+          {
+            "ancora": "A escola pública, o posto de saúde e a pracinha custam dinheiro",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "comprar um título público, do Tesouro Nacional",
+            "alvo": "seta-emprestimo",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta sai de uma família, figurante, e chega ao prédio; uma seta tracejada de outra cor faz o caminho de volta."
+          },
+          {
+            "ancora": "o banco só faz a ponte",
+            "alvo": "celular-banco",
+            "mecanismo": "aparecer",
+            "detalhe": "Um celular com um aplicativo de banco desenhado fica no meio da seta, como uma ponte; a ponta da seta continua no prédio do governo."
+          },
+          {
+            "ancora": "o banco só faz a ponte",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Alguns títulos têm um objetivo no próprio nome",
+            "alvo": "cartao-titulo",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois cartões de título sem nome, um com um livro e uma mochila e outro com uma cadeira de balanço."
+          },
+          {
+            "ancora": "Alguns títulos têm um objetivo no próprio nome",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Dois anos são vinte e quatro meses",
+            "alvo": "linhas-meses",
+            "mecanismo": "contar",
+            "detalhe": "Duas linhas de meses alinhadas pelo mesmo começo: 24 casinhas numa e 72 na outra. Câmera parada."
+          },
+          {
+            "ancora": "Dois anos são vinte e quatro meses",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Dá para dizer que ele paga três vezes mais dinheiro?",
+            "alvo": "linhas-meses",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As casinhas das duas linhas vazias, sem valor. Pausa de 3 s."
+          },
+          {
+            "ancora": "Dá para dizer que ele paga três vezes mais dinheiro?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "contar pagamentos não diz o valor de cada um",
+            "alvo": "linhas-meses",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma casinha de cada linha ganha um ponto de interrogação no lugar do valor."
+          },
+          {
+            "ancora": "contar pagamentos não diz o valor de cada um",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Vamos isolar um depósito",
+            "alvo": "computador-iv-1-10-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Inventor. Mostrar Um dia faz diferença. Demonstrar com outros dados. Vamos isolar um depósito. No modelo, o dinheiro que sai antes do aniversário perde o rendimento do período naquela parte. A parte que fica pode render. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Para ajudar nos estudos ou na aposentadoria, podemos imaginar pagamentos mensais por prazos diferentes",
+            "alvo": "computador-iv-1-10-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Banco na mesa do Inventor. Mostrar Quanto dura o pagamento?. Demonstrar com outros dados. Para ajudar nos estudos ou na aposentadoria, podemos imaginar pagamentos mensais por prazos diferentes. Se a parcela permanece igual, receber por mais meses muda o total. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "o Educa Mais e o Renda Mais",
+            "alvo": "cartoes-educa-renda",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois cartões com os nomes Educa Mais e Renda Mais e os prazos de 5 e 20 anos; embaixo, duas linhas de meses vazias, sem casinhas desenhadas."
+          },
+          {
+            "ancora": "o que essa comparação permite concluir?",
+            "alvo": "cartoes-educa-renda",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os dois cartões e as linhas vazias. Pausa de 4 s."
+          },
+          {
+            "ancora": "o que essa comparação permite concluir?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Marque as datas da poupança.",
+            "alvo": "primeiro-desafio-10",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar o calendário de maio e junho e os três espaços de data. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Marque as datas da poupança.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com o calendário de maio e junho e os três espaços de data, sem resposta marcada."
+      }
+    }
+  ]
+}

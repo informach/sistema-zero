@@ -1,0 +1,541 @@
+{
+  "aula": 4,
+  "titulo": "Contagem em etapas e por casos",
+  "manifesto": "cursos/matematica-olimpica/04-contagem-casos.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio vai escolher a camiseta da formatura do nono ano. São quatro cores de camiseta, duas cores de estampa e a estampa na frente ou nas costas. [engaging, energetic, conversational voice] A Debinha quer saber quantos modelos diferentes vão para a votação. [confident, clear, unhurried voice] Para mim são oito modelos: quatro mais dois mais dois. [curious] Essa soma conta modelos ou conta peças? [short pause] [confident, clear, unhurried voice] No teste, a Debinha desenhou uma árvore: cada camiseta abre dois galhos de estampa, e cada estampa abre dois de posição. São dezesseis pontas, dezesseis modelos. A árvore mostra o princípio multiplicativo: a vezes b vezes c. O a conta as escolhas da primeira etapa, e, para cada uma delas, há b escolhas na segunda e c na terceira. [thoughtful] Mas a estampa branca some na camiseta branca, e esses modelos não valem. Agora as escolhas da estampa dependem da camiseta, e o produto sozinho deixa de contar só o que vale. [pleased, lively voice] Então conte todas as combinações e tire só as proibidas: estampa branca na camiseta branca, na frente ou nas costas, são um vezes um vezes dois, dois modelos. Ficam catorze. [upbeat, encouraging voice] Diga em voz alta quantos modelos haveria se a estampa também pudesse ir na manga. [short pause] São sete pares de cores permitidos em três posições. Vinte e um modelos.",
+      "cena": {
+        "clipe": "video-4-ideia",
+        "aula": 4,
+        "titulo": "A camiseta da formatura",
+        "duracaoEstimadaS": 91,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "camiseta-da-formatura",
+          "arvore-de-escolhas",
+          "quadro-de-investigacao",
+          "notacao-a-b-c",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio vai escolher a camiseta da formatura do nono ano.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha quer saber quantos modelos diferentes vão para a votação.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Mas a estampa branca some na camiseta branca, e esses modelos não valem.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Então conte todas as combinações e tire só as proibidas: estampa branca na camiseta branca, na frente ou nas costas, são um vezes um vezes dois, dois modelos.",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "Diga em voz alta quantos modelos haveria se a estampa também pudesse ir na manga.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio vai escolher a camiseta da formatura do nono ano.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; Dedé e Debinha à mesa com amostras de camiseta em quatro cores e duas estampas. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio vai escolher a camiseta da formatura do nono ano.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio vai escolher a camiseta da formatura do nono ano.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio vai escolher a camiseta da formatura do nono ano.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha quer saber quantos modelos diferentes vão para a votação.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação aparece com as três áreas fixas; na área Problema, “quantos modelos?”."
+          },
+          {
+            "ancora": "Para mim são oito modelos: quatro mais dois mais dois.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, contando as amostras na mesa; na área Hipótese aparece 4 + 2 + 2 = 8."
+          },
+          {
+            "ancora": "Para mim são oito modelos: quatro mais dois mais dois.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Para mim são oito modelos: quatro mais dois mais dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Essa soma conta modelos ou conta peças?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a soma pulsa."
+          },
+          {
+            "ancora": "Essa soma conta modelos ou conta peças?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Essa soma conta modelos ou conta peças?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Essa soma conta modelos ou conta peças?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "No teste, a Debinha desenhou uma árvore: cada camiseta abre dois galhos de estampa, e cada estampa abre dois de posição.",
+            "alvo": "teste",
+            "mecanismo": "trajeto",
+            "detalhe": "Na área Teste, uma árvore cresce: 4 galhos de camiseta, cada um com 2 de estampa e cada um desses com 2 de posição; as 16 pontas acendem; na área Hipótese, o 8 é riscado."
+          },
+          {
+            "ancora": "A árvore mostra o princípio multiplicativo: a vezes b vezes c.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo da árvore, a · b · c = 4 · 2 · 2; sob cada letra, o nome da etapa: “camiseta”, “estampa”, “posição”."
+          },
+          {
+            "ancora": "Mas a estampa branca some na camiseta branca, e esses modelos não valem.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente; ao lado dela, uma camiseta branca com a estampa branca quase invisível e um ponto de interrogação."
+          },
+          {
+            "ancora": "Mas a estampa branca some na camiseta branca, e esses modelos não valem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Mas a estampa branca some na camiseta branca, e esses modelos não valem.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Mas a estampa branca some na camiseta branca, e esses modelos não valem.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então conte todas as combinações e tire só as proibidas: estampa branca na camiseta branca, na frente ou nas costas, são um vezes um vezes dois, dois modelos.",
+            "alvo": "teste",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na árvore, as duas pontas da camiseta branca com estampa branca são riscadas; embaixo, 16 − 1 · 1 · 2 = 14."
+          },
+          {
+            "ancora": "Diga em voz alta quantos modelos haveria se a estampa também pudesse ir na manga.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Diga em voz alta quantos modelos haveria se a estampa também pudesse ir na manga.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga em voz alta quantos modelos haveria se a estampa também pudesse ir na manga.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga em voz alta quantos modelos haveria se a estampa também pudesse ir na manga.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a árvore de dezesseis pontas com as duas pontas proibidas riscadas e a notação a vezes b vezes c, paradas, enquanto quem assiste refaz com a manga"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na feira de ciências, a turma vai vender lanche: cinco sabores de suco e três de sanduíche. Mas o sanduíche de atum não combina com o suco de laranja nem com o de uva. [engaging, energetic, conversational voice] A Debinha contou por casos, sanduíche por sanduíche: o de atum vai com três sucos, e os outros dois, com cinco cada. Três mais cinco mais cinco, treze combos. O Dedé usou o complemento: cinco vezes três, quinze combos ao todo, menos os dois proibidos, treze. [confident, clear, unhurried voice] Ele escreveu em linhas e conferiu a linha dois por um critério: cada par proibido é uma casa da tabela, e sai uma vez só. [curious] Se fossem dez sanduíches e um só par proibido, qual estratégia você escolheria? [short pause] [pleased, lively voice] Os casos mostram, linha por linha, onde está cada proibição. O complemento fica curto quando os proibidos são poucos. [curious] Então eu risco a linha inteira do atum e pronto? [reassuring, encouraging voice] Boa tentativa, Zappy, mas atenção: o complemento tira só os pares proibidos, cada um uma vez, e não a linha nem a coluna inteira. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: todos os pares, tirar o proibido e contar. [engaging, energetic, conversational voice] São três símbolos e quatro molduras, e a casa do coração no losango tem cadeado. [curious] Antes de tocar, aposte: há mais de dez pares permitidos? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos.",
+      "cena": {
+        "clipe": "video-4-ideia-1",
+        "aula": 4,
+        "titulo": "Complemento ou casos",
+        "duracaoEstimadaS": 98,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "cardapio-da-feira",
+          "tabela-de-pares",
+          "casos-em-linhas",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "tabela-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Na feira de ciências, a turma vai vender lanche: cinco sabores de suco e três de sanduíche.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha contou por casos, sanduíche por sanduíche: o de atum vai com três sucos, e os outros dois, com cinco cada.",
+            "plano": "comparacao",
+            "alvo": "casos-da-debinha"
+          },
+          {
+            "ancora": "Ele escreveu em linhas e conferiu a linha dois por um critério: cada par proibido é uma casa da tabela, e sai uma vez só.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Se fossem dez sanduíches e um só par proibido, qual estratégia você escolheria?",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São três símbolos e quatro molduras, e a casa do coração no losango tem cadeado.",
+            "plano": "conjunto",
+            "alvo": "tabela-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na feira de ciências, a turma vai vender lanche: cinco sabores de suco e três de sanduíche.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; Dedé e Debinha de uniforme montando o cardápio da feira num cartaz: 5 sucos e 3 sanduíches, com dois pares marcados com X. Helena à esquerda."
+          },
+          {
+            "ancora": "Na feira de ciências, a turma vai vender lanche: cinco sabores de suco e três de sanduíche.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na feira de ciências, a turma vai vender lanche: cinco sabores de suco e três de sanduíche.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na feira de ciências, a turma vai vender lanche: cinco sabores de suco e três de sanduíche.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha contou por casos, sanduíche por sanduíche: o de atum vai com três sucos, e os outros dois, com cinco cada.",
+            "alvo": "casos-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, os casos da Debinha, uma linha por sanduíche: atum 3, queijo 5, frango 5; embaixo, 3 + 5 + 5 = 13."
+          },
+          {
+            "ancora": "O Dedé usou o complemento: cinco vezes três, quinze combos ao todo, menos os dois proibidos, treze.",
+            "alvo": "tabela-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, a tabela 3 × 5 do Dedé com duas casas de cadeado; embaixo, 5 · 3 − 2 = 13."
+          },
+          {
+            "ancora": "Ele escreveu em linhas e conferiu a linha dois por um critério: cada par proibido é uma casa da tabela, e sai uma vez só.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "Solução em linhas numeradas do Dedé: 1. “5 · 3 = 15 combos.” 2. “Saem os 2 proibidos: atum com laranja, atum com uva.” 3. “15 − 2 = 13.” A linha 2 ganha contorno, e as duas casas de cadeado da tabela acendem."
+          },
+          {
+            "ancora": "Se fossem dez sanduíches e um só par proibido, qual estratégia você escolheria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Se fossem dez sanduíches e um só par proibido, qual estratégia você escolheria?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Se fossem dez sanduíches e um só par proibido, qual estratégia você escolheria?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Os casos mostram, linha por linha, onde está cada proibição.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo dos casos, o rótulo “Onde está cada proibição”; embaixo da tabela, “Curto com poucos proibidos”."
+          },
+          {
+            "ancora": "Então eu risco a linha inteira do atum e pronto?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Então eu risco a linha inteira do atum e pronto?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Então eu risco a linha inteira do atum e pronto?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Então eu risco a linha inteira do atum e pronto?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy, mas atenção: o complemento tira só os pares proibidos, cada um uma vez, e não a linha nem a coluna inteira.",
+            "alvo": "tabela-do-dede",
+            "mecanismo": "troca-estado",
+            "detalhe": "A linha do atum é riscada e volta; só as duas casas de cadeado ficam riscadas."
+          },
+          {
+            "ancora": "Boa tentativa, Zappy, mas atenção: o complemento tira só os pares proibidos, cada um uma vez, e não a linha nem a coluna inteira.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa tentativa, Zappy, mas atenção: o complemento tira só os pares proibidos, cada um uma vez, e não a linha nem a coluna inteira.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Todos os pares”, “Tirar o proibido”, “Contar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São três símbolos e quatro molduras, e a casa do coração no losango tem cadeado.",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: a tabela vazia com estrela, lua e coração nas linhas, círculo, quadrado, triângulo e losango nas colunas, e o cadeado na casa do coração com o losango."
+          },
+          {
+            "ancora": "São três símbolos e quatro molduras, e a casa do coração no losango tem cadeado.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tocar, aposte: há mais de dez pares permitidos?",
+            "alvo": "tabela-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma casa é feita."
+          },
+          {
+            "ancora": "Antes de tocar, aposte: há mais de dez pares permitidos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "a tabela do jogo vazia, com três símbolos, quatro molduras e o cadeado no coração com o losango, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha organiza o plantão de dúvidas da olimpíada: cinco monitores e três horários, e cada monitor pode ficar em qualquer horário. Mas um dos monitores não pode no horário das sete. [engaging, energetic, conversational voice] Ela escreveu em linhas. Linha um: cada monitor tem três horários. Linha dois: cinco vezes três, quinze plantões. Linha três: um par não pode. Linha quatro: tiro um horário de cada monitor, quinze menos cinco, dez. [curious] Qual linha tem a falha? [short pause] [reassuring, encouraging voice] A linha quatro. Tirar um de cada monitor tira cinco pares, mas só um par é proibido. O critério é apontar na tabela cada casa que sai: só a do monitor que não pode às sete. [pleased, lively voice] A Debinha refez a linha quatro: quinze menos um, quatorze plantões. [upbeat, encouraging voice] Refaça em voz alta, como se fosse para a Debinha: e se dois monitores não pudessem no horário das sete? [short pause] Saem dois dos quinze pares. Restam treze plantões.",
+      "cena": {
+        "clipe": "video-4-conferir",
+        "aula": 4,
+        "titulo": "Revisão com critério: tirar o proibido, e só ele",
+        "duracaoEstimadaS": 68,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "escala-do-plantao",
+          "tabela-de-pares",
+          "solucao-em-linhas",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha organiza o plantão de dúvidas da olimpíada: cinco monitores e três horários, e cada monitor pode ficar em qualquer horário.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Debinha refez a linha quatro: quinze menos um, quatorze plantões.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Refaça em voz alta, como se fosse para a Debinha: e se dois monitores não pudessem no horário das sete?",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha organiza o plantão de dúvidas da olimpíada: cinco monitores e três horários, e cada monitor pode ficar em qualquer horário.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; Debinha com uma folha da escala do plantão; Dedé ao lado com o notebook. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha organiza o plantão de dúvidas da olimpíada: cinco monitores e três horários, e cada monitor pode ficar em qualquer horário.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha organiza o plantão de dúvidas da olimpíada: cinco monitores e três horários, e cada monitor pode ficar em qualquer horário.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha organiza o plantão de dúvidas da olimpíada: cinco monitores e três horários, e cada monitor pode ficar em qualquer horário.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ela escreveu em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Solução em linhas numeradas, uma de cada vez: 1. “Cada monitor tem 3 horários.” 2. “5 · 3 = 15.” 3. “Um par não pode.” 4. “Tiro 1 de cada monitor: 15 − 5 = 10.”"
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha quatro.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 4 ganha contorno; ao lado, a tabela 5 × 3 com cinco casas riscadas, uma por linha; quatro voltam e fica riscada só uma."
+          },
+          {
+            "ancora": "A Debinha refez a linha quatro: quinze menos um, quatorze plantões.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "Debinha risca a linha 4 e escreve 15 − 1 = 14; Dedé confere a tabela."
+          },
+          {
+            "ancora": "A Debinha refez a linha quatro: quinze menos um, quatorze plantões.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha refez a linha quatro: quinze menos um, quatorze plantões.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "A Debinha refez a linha quatro: quinze menos um, quatorze plantões.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Refaça em voz alta, como se fosse para a Debinha: e se dois monitores não pudessem no horário das sete?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Refaça em voz alta, como se fosse para a Debinha: e se dois monitores não pudessem no horário das sete?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Refaça em voz alta, como se fosse para a Debinha: e se dois monitores não pudessem no horário das sete?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução da Debinha com a linha quatro corrigida e a tabela cinco por três com uma casa só riscada, enquanto quem assiste refaz em voz alta"
+      }
+    }
+  ]
+}

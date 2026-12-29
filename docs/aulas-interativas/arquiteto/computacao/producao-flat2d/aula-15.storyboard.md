@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-15.md). 
 
 ## Clipe computacao-arquiteto-a15-p01 · Mapa, carga e portão
 
-Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `sala-de-projetos`
+Duração estimada: 76 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto, Zappy · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,8 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 8 | “Pela rota direta, quanto de carga sobra no pódio?” | superior | O mapa com a rota direta em contorno e a barra de carga em 7; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | calcular a carga |
 | 9 | “Sobra 1: 7, menos 4, menos 2.” | superior | O patinete percorre a rota direta; a barra desce de 7 para 3 e de 3 para 1. | Helena `apresentar`; Debinha `comemorar` | mapa | confirmar o aquecimento |
 | 10 | “Por que testar também uma chegada sem ele,” | comparação | Lado a lado: um patinete sem troféu parado diante do portão e um patinete com a barra vazia no meio de um trecho; nada se move. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | testar casos diferentes |
-| 11 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da Estação Aberta com a estação, um painel solar, a oficina e o palco, sem rota marcada. | Helena `apresentar` | mapa | passar a vez |
+| 11 | “Vencer uma vez só testa um caminho.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Vencer uma vez só testa um caminho. Sem troféu, o portão deve ficar fechado. Sem carga, o patinete precisa parar. | Helena `apresentar` | tela | conferir a hipótese |
+| 12 | “Na Estação Aberta, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da Estação Aberta com a estação, um painel solar, a oficina e o palco, sem rota marcada. | Helena `apresentar` | mapa | passar a vez |
 
 **Voz do Zappy:** “E se eu chegar sem o troféu?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -30,11 +31,11 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 
 ## Clipe computacao-arquiteto-a15-p02 · Uma fase possível
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-projetos`
+Duração estimada: 78 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Agora o Dedé fez a versão dele, mais difícil:” | conjunto | Sala de projetos: o Dedé na bancada, com ar de vilão de desenho, mexendo nos números do jogo; a Debinha ao lado. | Helena `apresentar`; Dedé `apresentar`; Debinha `repouso` | sala | situar |
+| 1 | “No jogo de entrega de patinete, o Dedé mudou a regra de energia:” | conjunto | Sala de projetos: o Dedé na bancada, com ar de vilão de desenho, mexendo nos números do jogo; a Debinha ao lado. | Helena `apresentar`; Dedé `apresentar`; Debinha `repouso` | sala | situar |
 | 2 | “o patinete sai com 3 de carga, e a tomada devolve só 1.” | superior | No mapa do patinete, a barra de carga marca 3, e a etiqueta da tomada muda para mais 1. | Helena `contar-dedos`, câmera parada no mapa | mapa | a versão |
 | 3 | “e o patinete parou antes da secretaria em todas as rotas.” | superior | O patinete tenta a rota direta e para no meio; tenta a da tomada e para de novo antes da secretaria. O Dedé cai para trás na cadeira. | Dedé `surpresa` | mapa | o teste que falha |
 | 4 | “não é difícil, é impossível.” | médio da professora | Helena ao lado do mapa, com as duas rotas paradas. | Helena `apresentar` | mapa | possível e impossível |
@@ -43,7 +44,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 7 | “Quanto a tomada precisa devolver para chegar lá com 2?” | superior | O mapa com a rota da tomada em contorno, a carga em 3 e a etiqueta da tomada vazia; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | calcular a fase possível |
 | 8 | “3.” | superior | A etiqueta da tomada vira mais 3, e o patinete chega à secretaria com a barra em 2. | Helena `apresentar`; Debinha `comemorar` | carga | confirmar o aquecimento |
 | 9 | “Por que mudar uma coisa de cada vez ajuda a saber o que resolveu?” | comparação | A ficha de registro e o manual lado a lado, com as três linhas acesas; nada se escreve. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o método |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da Estação Aberta com a estação, o painel solar, a oficina, o palco e um portão fechado, sem números. | Helena `apresentar` | mapa | passar a vez |
+| 10 | “Se eu mudar a rota e a carga juntas, não sei o que fez a diferença.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Se eu mudar a rota e a carga juntas, não sei o que fez a diferença. Mantendo a rota, consigo testar só o efeito da recarga. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, o mapa da Estação Aberta com a estação, o painel solar, a oficina, o palco e um portão fechado, sem números. | Helena `apresentar` | mapa | passar a vez |
 
 **Voz da Debinha:** “Calma, Dedé: muda uma coisa só e testa de novo.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 

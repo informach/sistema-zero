@@ -1,0 +1,476 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-12",
+  "title": "Um mural com autoria",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Antes de repassar\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Autorização e crédito\n\nDecidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a12-p02\n\nAntes do Faça você, mostre Navegador no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo navegador da missão, vou abrir uma notícia e procurar quem escreveu e quando. Até uma notícia verdadeira pode virar um aviso errado se a data ficar de fora.\n\nAntes do Faça você, mostre Texto no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nDepois de cruzar as fontes, vou preservar a notícia antiga e escrever uma correção datada. A prévia permite comparar o alcance da mensagem antes de publicar na feira fictícia."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Antes de repassar, confira quem escreveu e quando, e procure o canal oficial; cada reenvio leva a mensagem mais longe, como o print sem data que o Dedé quase mandou para o grupo da família.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O boato chegou ao grupo dos inscritos. Corrija o aviso.",
+                "hints": [
+                  "Qual das duas imagens tem autoria e data?",
+                  "Depois do teste, pense: quem recebeu o boato vai ver a correção? Ela foi mais longe do que precisava?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "boato",
+                  "historia": "No grupo da turma apareceu um print: escola fechada amanhã por falta de água. O pedaço com a data foi cortado, e ninguém sabe quem escreveu primeiro. “Vou mandar no grupo da família, só por garantia.” Antes de repassar, vale conferir quem escreveu e quando. A fonte que resolve é o canal oficial, o site ou o aplicativo da escola, que dizia: aula normal. E cada reenvio leva a mensagem para gente que nem estava na conversa. O que falta no print para alguém confiar nele? Aponte. A data e quem escreveu.",
+                  "titulo": "Antes de repassar",
+                  "quadro": "Captura sem data • cancelada. Boletim da escola hoje • feira mantida às 14 h.",
+                  "grupos": [
+                    {
+                      "nome": "Referência",
+                      "opcoes": ["Captura sem data", "Boletim de hoje"]
+                    },
+                    {
+                      "nome": "Mensagem",
+                      "opcoes": ["Feira mantida, citar escola e hora", "Repetir o boato"]
+                    },
+                    {
+                      "nome": "Público",
+                      "opcoes": ["Rede aberta", "Grupo de inscritos"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "boato",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O recorte não permite confirmar a data. Prefira a fonte atual.",
+                  "tente": "A fonte está certa. Agora a mensagem e o público: quem recebeu o boato vai ver a correção?",
+                  "explanation": "O grupo recebeu uma correção verificável na simulação. A imagem sem contexto deixou de circular por sua decisão."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Autorização de imagem tem alcance, e o crédito não o amplia: o crédito diz quem fez e a autorização diz onde pode aparecer, como no cartaz do Dedé, com a foto do goleiro liberada só para o grupo do time.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha a imagem da página pública da feira e o crédito dela.",
+                "hints": [
+                  "Primeiro confira o público permitido.",
+                  "Use a ficha da imagem que você escolheu."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "credito",
+                  "historia": "O Dedé está montando o cartaz do campeonato para o perfil aberto do time. Ele tem três imagens: uma foto do goleiro, que autorizou só para o grupo do time; um desenho de bola de um ilustrador, com licença que libera o uso se o autor for citado; e um escudo que ele mesmo desenhou. Autorização de imagem tem alcance: para o grupo não é para a internet. E dar crédito não aumenta esse alcance; o crédito diz quem fez, a autorização diz onde pode aparecer. Pôr o nome do goleiro embaixo da foto libera o perfil aberto? Responda com o polegar. Não libera. Para isso, ele precisa pedir de novo.",
+                  "titulo": "Autorização e crédito",
+                  "quadro": "Foto • uso interno. Desenho • coletivo da turma. Ícone • Lia, licença CC BY 4.0. O desenho e o ícone têm uso público autorizado.",
+                  "grupos": [
+                    {
+                      "nome": "Imagem",
+                      "opcoes": ["Foto do visitante", "Desenho coletivo", "Ícone licenciado"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": [
+                        "Coletivo da turma",
+                        "Lia, obra, fonte e licença",
+                        "Sem identificação"
+                      ]
+                    }
+                  ],
+                  "exemplo": [0, 2]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "credito",
+                  "planos": [[1, 0], [2, 1]],
+                  "ajuste": "A foto está restrita ao uso interno. O pedido é para a página pública.",
+                  "tente": "Essa imagem pode ir para a página pública. Agora o crédito: ele é o da imagem que você escolheu?",
+                  "explanation": "Imagem e crédito combinam. Na publicação real, mantenha os links para a fonte e para a licença quando exigidos."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Qual entrada está aberta?",
+              "rever": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pesquise entrada da feira. Cite as duas fontes que confirmam a mudança para hoje e confira o horário.",
+                "hints": ["Antes de citar, veja quem escreveu, quando e como essa pessoa sabe."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-12-3",
+                  "band": "arquiteto",
+                  "title": "Qual entrada está aberta?",
+                  "goal": "Pesquise entrada da feira. Cite as duas fontes que confirmam a mudança para hoje e confira o horário.",
+                  "help": "Antes de citar, veja quem escreveu, quando e como essa pessoa sabe.",
+                  "apps": ["Navegador", "Arquivos"],
+                  "model": "pesquisa",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [
+                    {
+                      "id": "fila",
+                      "title": "Fila no portão norte",
+                      "author": "Boletim estudantil",
+                      "date": "Dia 17",
+                      "body": "Hoje o acesso é pelo portão norte, das 8 às 17 horas.",
+                      "source": "fila",
+                      "tags": "entrada da feira",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Dia 17"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Relato de ontem"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "equipe",
+                      "title": "Alteração de acesso",
+                      "author": "Organização da feira",
+                      "date": "Dia 18",
+                      "body": "Durante a obra de hoje, entre pelo portão sul das 9 às 16 horas.",
+                      "source": "equipe",
+                      "tags": "entrada da feira",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Dia 18"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Comunicado do evento"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "predio",
+                      "title": "Obras na entrada",
+                      "author": "Administração do prédio",
+                      "date": "Dia 18",
+                      "body": "Norte fechado para manutenção. Portão sul aberto hoje das 9 às 16 horas.",
+                      "source": "predio",
+                      "tags": "entrada da feira",
+                      "facts": [
+                        {
+                          "label": "Quando",
+                          "value": "Dia 18"
+                        },
+                        {
+                          "label": "Como sabe?",
+                          "value": "Registro de manutenção"
+                        }
+                      ]
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Que correção publicar para quem vai agora, no dia 18?",
+                      "choices": [
+                        "Portão norte, das oito às dezessete",
+                        "Portão sul, das nove às dezesseis"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Pesquisar",
+                      "app": "Navegador",
+                      "say": "No Navegador, pesquise entrada da feira.",
+                      "tip": "Duas ou três palavras do pedido bastam. Depois, toque em Pesquisar.",
+                      "done": [
+                        {
+                          "key": "busca"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Citar duas fontes",
+                      "app": "Navegador",
+                      "say": "Cite os dois comunicados válidos para hoje, dia 18.",
+                      "tip": "Compare dia, autoria e horário de cada aviso.",
+                      "done": [
+                        {
+                          "key": "fontes",
+                          "is": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você citou e conclua embaixo.",
+                      "tip": "Leia os dois avisos do mesmo dia.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-12-3",
+                  "rules": [
+                    {
+                      "key": "citar",
+                      "accept": ["equipe,predio"],
+                      "hint": "Confira se a notícia vale para o dia 18 em duas fontes diferentes.",
+                      "when": [
+                        {
+                          "is": "fila",
+                          "say": "A publicação descreve o dia anterior."
+                        },
+                        {
+                          "is": "equipe,fila",
+                          "say": "A publicação descreve o dia anterior."
+                        },
+                        {
+                          "is": "fila,predio",
+                          "say": "A publicação descreve o dia anterior."
+                        }
+                      ]
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Portão sul, das nove às dezesseis"],
+                      "hint": "Leia os dois avisos do mesmo dia."
+                    }
+                  ],
+                  "example": [
+                    ["busca", "entrada da feira"],
+                    ["pagina", "equipe"],
+                    ["citar", "equipe"],
+                    ["pagina", "predio"],
+                    ["citar", "predio"],
+                    ["campo:fim", "Portão sul, das nove às dezesseis"]
+                  ],
+                  "explanation": "O relato anterior podia estar certo quando saiu. Para corrigir o mural, inclua data, acesso, horário e as duas fontes."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "A correção do aviso",
+              "rever": "Frases completas e curtas. Quem lê não estava lá com você.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O aviso do dia 17 dizia norte. Preserve o original e salve uma correção com dia, horário, acesso e fonte. Observe o alcance da prévia.",
+                "hints": ["Frases completas e curtas. Quem lê não estava lá com você."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-12-4",
+                  "band": "arquiteto",
+                  "title": "A correção do aviso",
+                  "goal": "O aviso do dia 17 dizia norte. Preserve o original e salve uma correção com dia, horário, acesso e fonte. Observe o alcance da prévia.",
+                  "help": "Frases completas e curtas. Quem lê não estava lá com você.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [
+                    {
+                      "id": "antigo",
+                      "name": "Aviso original",
+                      "folder": "pc",
+                      "kind": "texto",
+                      "body": "Dia 17 · portão norte, das 8 às 17 horas."
+                    }
+                  ],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O erro chegou às duas turmas. Onde corrigir?",
+                      "choices": [
+                        "Só na conversa de uma equipe",
+                        "No mural visto pelas duas turmas"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Correção",
+                      "app": "Texto",
+                      "say": "Escreva dia, entrada e horário corrigidos.",
+                      "tip": "O aviso da organização vale no dia 18.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Crédito",
+                      "app": "Texto",
+                      "say": "Dê crédito a quem confirmou a informação.",
+                      "tip": "Procure as duas fontes responsáveis.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Correção da feira é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Considere todos que viram o aviso original.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Feira · dia 18 · das 9 às 16 pelo sul",
+                    "lines": ["Correção:", "Crédito:"],
+                    "name": "Correção da feira",
+                    "sugestoes": [
+                      "Dia 18, portão sul, das 9 às 16 horas.",
+                      "Organização da feira e administração do prédio."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-12-4",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Falta uma frase depois de “Correção:”, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "escreveu:1",
+                      "accept": ["sim"],
+                      "hint": "Falta uma frase depois de “Crédito:”, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["No mural visto pelas duas turmas"],
+                      "hint": "Considere todos que viram o aviso original."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "rascunho:Texto",
+                      "Correção: Dia 18, portão sul, das 9 às 16 horas.\nCrédito: Organização da feira e administração do prédio."
+                    ],
+                    [
+                      "salvar:pc",
+                      "texto|Correção da feira|Correção: Dia 18, portão sul, das 9 às 16 horas.\nCrédito: Organização da feira e administração do prédio."
+                    ],
+                    ["campo:fim", "No mural visto pelas duas turmas"]
+                  ],
+                  "explanation": "Uma correção precisa chegar ao público que recebeu a informação incorreta."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Antes de repassar",
+      "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Autorização e crédito",
+      "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Decidir o que compartilhar, respeitar a autorização de imagem e registrar autoria.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

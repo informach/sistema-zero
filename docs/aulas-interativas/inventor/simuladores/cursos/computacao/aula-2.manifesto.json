@@ -1,0 +1,284 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-2",
+  "title": "O primeiro percurso",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O caminho por mensagem\n\nRepresentar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Carteira por carteira\n\nRepresentar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a02-p02\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nO losango é pedra e o círculo é espaço vazio. Primeiro avanço, depois observo a casa. Antes de rodar, prevejo quantas tentativas darão em vazio."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Quem executa segue as instruções na ordem em que estão escritas, como o Dedé com a mensagem da Debinha. Trocar a ordem muda onde se chega, e pode existir mais de um caminho certo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Chegue à antena em quatro passos sem pisar na cratera.",
+                "hints": [
+                  "Antes de montar, siga a grade com o dedo: por quais casas o veículo chega à antena sem passar pelo centro?",
+                  "Teste e veja onde o veículo para. Em que passo ele mudou de direção?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "trilha",
+                  "historia": "No primeiro dia, a Debinha mandou ao Dedé, por mensagem, o caminho do laboratório. O certo era: sobe a escada, vira à esquerda e entra na terceira porta. Na pressa, ela trocou duas instruções de lugar. O Dedé seguiu na ordem, sem pular nenhuma, e abriu a porta da sala dos professores. “Eu mandei certinho, conferi antes de enviar!” As instruções eram as mesmas; o que mudou foi a ordem. Uma sequência de instruções precisas, que alguém executa na ordem, é um algoritmo. Quem executa não adivinha: faz o que está escrito. Compare as versões e aponte as instruções que trocaram de lugar. Isso, o vira à esquerda e o entra na terceira porta. Existe só um caminho certo até o laboratório? Por quê? Outra rota também pode servir. Confira cada passo até a antena.",
+                  "titulo": "O caminho por mensagem",
+                  "quadro": "O veículo segue a ordem dos blocos. O centro está bloqueado.",
+                  "grupos": [
+                    {
+                      "nome": "1º passo",
+                      "opcoes": ["Direita", "Cima"]
+                    },
+                    {
+                      "nome": "2º passo",
+                      "opcoes": ["Direita", "Cima"]
+                    },
+                    {
+                      "nome": "3º passo",
+                      "opcoes": ["Direita", "Cima"]
+                    },
+                    {
+                      "nome": "4º passo",
+                      "opcoes": ["Direita", "Cima"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0, 1]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "trilha",
+                  "planos": [[0, 0, 1, 1], [1, 1, 0, 0]],
+                  "ajuste": "Observe a borda escolhida.",
+                  "tente": "O primeiro passo está bom. Siga o veículo na grade: em que passo ele pisou na cratera ou saiu do caminho?",
+                  "explanation": "Você criou uma sequência executável. Outra rota funciona se você começar pela outra borda."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A repetição faz o mesmo trecho uma vez para cada lugar, e a condição dentro dela decide o que fazer em cada um, como o Dedé recolhendo o que ficou nas carteiras.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Visite as quatro casas. Recolha só as pedras.",
+                "hints": [
+                  "Compare o número de voltas com o número de casas da faixa.",
+                  "Depois do teste, olhe as tentativas no vazio: em que casas a garra fechou sem precisar?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ciclo",
+                  "historia": "No fim da aula, o Dedé ficou de recolher o que a turma esqueceu na fileira. Ele faz assim: anda até a próxima carteira, olha em cima e, se tiver alguma coisa esquecida, põe na caixa de achados. “Eu copiava o trecho para cada carteira!” Dá, Zappy, mas a repetição faz o mesmo trecho uma vez para cada carteira, sem escrever tudo de novo. E, dentro dela, a condição decide: só recolhe se tiver objeto. A fileira tem cinco carteiras, e só duas têm coisas esquecidas: um estojo e um fone. Quantas vezes o trecho se repete? Mostre com os dedos. Cinco, uma por carteira, mesmo recolhendo só duas coisas. E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias? Ele tentaria pegar algo até nas carteiras vazias. Recolher só faz sentido dentro do se.",
+                  "titulo": "Carteira por carteira",
+                  "quadro": "Cada volta avança uma casa e depois faz a ação escolhida.",
+                  "previsao": {
+                    "nome": "Quantas pedras vão para o depósito?",
+                    "opcoes": ["2", "3", "4"]
+                  },
+                  "grupos": [
+                    {
+                      "nome": "Repetir",
+                      "opcoes": ["2 vezes", "4 vezes", "3 vezes"]
+                    },
+                    {
+                      "nome": "Depois de avançar",
+                      "opcoes": [
+                        "Coletar sempre",
+                        "Coletar se houver pedra",
+                        "Coletar se estiver vazio"
+                      ]
+                    }
+                  ],
+                  "exemplo": [0, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ciclo",
+                  "planos": [[1, 1]],
+                  "ajuste": "Depois do teste, olhe onde a garra parou. Ela passou por todas as casas?",
+                  "tente": "As voltas estão certas. Agora a ação: a garra fechou em alguma casa vazia?",
+                  "explanation": "A repetição visitou quatro casas. A condição ativou a garra somente nas duas com pedra."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Uma pista diferente",
+              "rever": "Conte as pedras alcançadas, inclusive na última posição.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na primeira pista avance quatro vezes e colete sempre. Compare os testes antes de concluir.",
+                "hints": ["Conte as pedras alcançadas, inclusive na última posição."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-0-2-3",
+                  "band": "inventor",
+                  "title": "Uma pista diferente",
+                  "goal": "Na primeira pista avance quatro vezes e colete sempre. Compare os testes antes de concluir.",
+                  "help": "Conte as pedras alcançadas, inclusive na última posição.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que funcionou nas duas pistas sem tentar pegar o vazio?",
+                      "choices": ["Coletar em toda casa", "Examinar a casa depois do avanço"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Na primeira pista avance quatro vezes e colete sempre. Use Testar.",
+                      "tip": "Conte as pedras alcançadas, inclusive na última posição.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,4,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Repita os quatro avanços e colete só nas pedras. Use Testar.",
+                      "tip": "Conte as pedras alcançadas, inclusive na última posição.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,4,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Laboratório",
+                      "say": "Leve a mesma regra de quatro avanços à segunda pista. Use Testar.",
+                      "tip": "Conte as pedras alcançadas, inclusive na última posição.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,4,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Conte as pedras alcançadas, inclusive na última posição.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "trilha"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-0-2-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,4,0",
+                      "accept": ["sim"],
+                      "hint": "Na primeira pista avance quatro vezes e colete sempre."
+                    },
+                    {
+                      "key": "ensaio:0,4,1",
+                      "accept": ["sim"],
+                      "hint": "Repita os quatro avanços e colete só nas pedras."
+                    },
+                    {
+                      "key": "ensaio:1,4,1",
+                      "accept": ["sim"],
+                      "hint": "Leve a mesma regra de quatro avanços à segunda pista."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Examinar a casa depois do avanço"],
+                      "hint": "Conte as pedras alcançadas, inclusive na última posição."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,4,0"],
+                    ["ensaiar", "0,4,1"],
+                    ["ensaiar", "1,4,1"],
+                    ["campo:fim", "Examinar a casa depois do avanço"]
+                  ],
+                  "explanation": "A condição adapta a coleta ao que o percurso apresenta."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O caminho por mensagem",
+      "objective": "Representar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Carteira por carteira",
+      "objective": "Representar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Representar uma rota com blocos ordenados e combinar repetição e seleção no programa de coleta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

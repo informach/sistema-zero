@@ -1,0 +1,309 @@
+{
+  "aula": 7,
+  "titulo": "Entender a economia",
+  "manifesto": "cursos/educacao-financeira/aula-7.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Dedé estava rolando o celular quando apareceu uma manchete: o Copom subiu a Selic. O tio dele, o da oficina, comentou na hora que o empréstimo podia ficar mais caro. Mas o que é isso? A Selic é a taxa básica de juros da economia, uma espécie de ponteiro grande que puxa as outras taxas. Quem define a meta dessa taxa é o Copom, um comitê do Banco Central que se reúne de tempos em tempos. Ela influencia o crédito, mas não decide sozinha a taxa de cada empréstimo, que depende também do banco, do prazo e do risco. Nas notícias aparecem ainda a taxa DI, ligada ao CDI, que é a referência dos empréstimos entre os bancos, e o IPCA, que mede os preços.\n\n[confident, clear, unhurried voice] Quando uma taxa muda, a mesma notícia pode ser contada de dois jeitos. Imagine uma taxa que foi de cinco para seis por cento. A diferença é de um ponto percentual: é só a distância entre os dois números. Mas, comparando com os cinco do começo, o aumento foi de um quinto, ou seja, vinte por cento. Por isso, antes de concluir, vale ler a unidade: a pergunta quer pontos percentuais ou o aumento em relação ao valor inicial?\n\n[curious] Agora um boletim de exemplo, com dados do mesmo ano: a meta da Selic passou de oito para dez por cento ao ano, a taxa DI acumulou nove por cento, e o IPCA, quatro. Antes de ligar os números, um palpite: de quantos pontos percentuais foi a alta da meta?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a07-p01",
+        "aula": 7,
+        "duracaoEstimadaS": 114,
+        "elenco": [
+          "helena",
+          "dede-arquiteto"
+        ],
+        "cenario": "manchete-copom",
+        "objetos": [
+          "celular-manchete",
+          "figurante-tio",
+          "mostrador-ponteiro",
+          "mesa-copom",
+          "cartao-di",
+          "cartao-ipca",
+          "escala-taxa",
+          "boletim-exemplo"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé estava rolando o celular quando apareceu uma manchete",
+            "plano": "médio"
+          },
+          {
+            "ancora": "uma espécie de ponteiro grande que puxa as outras taxas",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Quem define a meta dessa taxa é o Copom",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a taxa DI, ligada ao CDI, que é a referência dos empréstimos entre os bancos",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "A diferença é de um ponto percentual",
+            "plano": "detalhe",
+            "alvo": "escala"
+          },
+          {
+            "ancora": "o aumento foi de um quinto, ou seja, vinte por cento",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé estava rolando o celular quando apareceu uma manchete",
+            "alvo": "celular-manchete",
+            "mecanismo": "aparecer",
+            "detalhe": "Celular desenhado com a manchete o Copom subiu a Selic, com selo de exemplo; o tio, figurante, espia por cima do ombro."
+          },
+          {
+            "ancora": "Dedé estava rolando o celular quando apareceu uma manchete",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "uma espécie de ponteiro grande que puxa as outras taxas",
+            "alvo": "mostrador-ponteiro",
+            "mecanismo": "troca de estado",
+            "detalhe": "Um mostrador com um ponteiro grande, Selic; quando ele sobe, ponteiros menores, empréstimo e cartão, sobem um pouco, cada um num ritmo."
+          },
+          {
+            "ancora": "uma espécie de ponteiro grande que puxa as outras taxas",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Quem define a meta dessa taxa é o Copom",
+            "alvo": "mesa-copom",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa do Copom desenhada, com figurantes de terno e blazer sem rosto detalhado e um calendário de reuniões."
+          },
+          {
+            "ancora": "Quem define a meta dessa taxa é o Copom",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "a taxa DI, ligada ao CDI, que é a referência dos empréstimos entre os bancos",
+            "alvo": "cartao-di",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois cartões entram ao lado do mostrador: taxa DI, com dois prédios de banco ligados por uma seta, e IPCA, com uma cesta de compras."
+          },
+          {
+            "ancora": "a taxa DI, ligada ao CDI, que é a referência dos empréstimos entre os bancos",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Imagine uma taxa que foi de cinco para seis por cento",
+            "alvo": "escala-taxa",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Uma escala vertical de taxas com marcas em 5 e 6; uma régua mede a distância entre as duas."
+          },
+          {
+            "ancora": "A diferença é de um ponto percentual",
+            "alvo": "escala-taxa",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A distância entre 5 e 6 acende com o rótulo 1 ponto percentual."
+          },
+          {
+            "ancora": "o aumento foi de um quinto, ou seja, vinte por cento",
+            "alvo": "escala-taxa",
+            "mecanismo": "separar e juntar",
+            "detalhe": "O trecho de 0 a 5 se divide em cinco partes iguais; o trecho de 5 a 6 tem o tamanho de uma delas."
+          },
+          {
+            "ancora": "o aumento foi de um quinto, ou seja, vinte por cento",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Agora um boletim de exemplo, com dados do mesmo ano",
+            "alvo": "boletim-exemplo",
+            "mecanismo": "aparecer",
+            "detalhe": "Um boletim com selo de exemplo e três linhas: meta da Selic de 8 para 10, taxa DI 9 e IPCA 4; nenhuma diferença desenhada."
+          },
+          {
+            "ancora": "de quantos pontos percentuais foi a alta da meta?",
+            "alvo": "boletim-exemplo",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O boletim parado e uma régua vazia ao lado da linha da meta. Pausa de 4 s."
+          },
+          {
+            "ancora": "de quantos pontos percentuais foi a alta da meta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O boletim de exemplo com as três linhas e a régua vazia ao lado da meta, sem diferença calculada."
+      }
+    },
+    {
+      "voz": "[curious] Para a feira de ciências, o grupo de Dedé quer mostrar o que uma vila de exemplo produziu no ano. Lá, um sítio produziu leite, que a queijaria transformou em queijo. Uma professora deu aulas de violão. E alguém vendeu um celular usado, comprado anos antes. Tudo isso envolveu dinheiro, mas nem tudo é produção nova.\n\n[confident, clear, unhurried voice] O PIB, o Produto Interno Bruto, soma o valor dos bens e serviços finais produzidos num lugar, durante um período. Final quer dizer o que chega pronto a quem usa. O leite de cinquenta reais virou queijo vendido por cento e cinquenta, e o preço do queijo já carrega o leite dentro dele: somar os dois contaria o leite duas vezes. As aulas de violão, de sessenta reais, são um serviço feito no período, então entram. Já o celular usado foi produzido antes, e revendê-lo não produz um celular novo. Somando só o que é final e novo, a vila produziu duzentos e dez.\n\n[engaging, energetic, conversational voice] Uma manchete pode soar convincente. Na edição de março, vou separar a opinião do autor da medição da cesta e procurar o mesmo registro em outro mês.\n\n[thoughtful] Agora a ilha da atividade: frutas de oitenta reais viram sucos vendidos por duzentos e vinte, consertos novos valem cento e quarenta, e uma bicicleta usada é revendida por cento e vinte, sem comissão. Antes de somar, um palpite: qual é o valor final produzido? E, se esse total subir, o que ele ainda não conta sobre cada pessoa da ilha?\n\n[upbeat, encouraging voice] Leia primeiro o boletim e confira a unidade de cada número. Depois, investigue a ilha. Cuidado para não contar duas vezes o mesmo valor. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a07-p02",
+        "aula": 7,
+        "duracaoEstimadaS": 128,
+        "elenco": [
+          "helena",
+          "dede-arquiteto"
+        ],
+        "cenario": "vila-exemplo",
+        "objetos": [
+          "painel-feira",
+          "sitio-leite",
+          "queijaria",
+          "sala-violao",
+          "vitrine-usados",
+          "barra-leite",
+          "barra-queijo",
+          "cartao-pib",
+          "caixa-producao",
+          "painel-ilha",
+          "computador-aq-1-7-3"
+        ],
+        "planos": [
+          {
+            "ancora": "o grupo de Dedé quer mostrar o que uma vila de exemplo produziu no ano",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "nem tudo é produção nova",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "O PIB, o Produto Interno Bruto",
+            "plano": "detalhe",
+            "alvo": "cartão"
+          },
+          {
+            "ancora": "o preço do queijo já carrega o leite dentro dele",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Uma manchete pode soar convincente",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-7-3"
+          },
+          {
+            "ancora": "Agora a ilha da atividade",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "o grupo de Dedé quer mostrar o que uma vila de exemplo produziu no ano",
+            "alvo": "painel-feira",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé monta um painel para a feira com o mapa desenhado de uma vila: sítio, queijaria, sala de violão e vitrine de usados."
+          },
+          {
+            "ancora": "o grupo de Dedé quer mostrar o que uma vila de exemplo produziu no ano",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "nem tudo é produção nova",
+            "alvo": "vitrine-usados",
+            "mecanismo": "aparecer",
+            "detalhe": "Quatro cartões de valor surgem sobre o mapa, um em cada lugar: leite 50, queijo 150, aulas 60 e celular usado 200."
+          },
+          {
+            "ancora": "nem tudo é produção nova",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O PIB, o Produto Interno Bruto",
+            "alvo": "cartao-pib",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão PIB com uma caixa vazia ao lado, a caixa da produção do ano."
+          },
+          {
+            "ancora": "O PIB, o Produto Interno Bruto",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "o preço do queijo já carrega o leite dentro dele",
+            "alvo": "barra-queijo",
+            "mecanismo": "separar e juntar",
+            "detalhe": "A barra do leite, 50, entra dentro da barra do queijo, 150, e some ali; só a barra do queijo vai para a caixa."
+          },
+          {
+            "ancora": "o preço do queijo já carrega o leite dentro dele",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "As aulas de violão, de sessenta reais",
+            "alvo": "sala-violao",
+            "mecanismo": "mover",
+            "detalhe": "O cartão das aulas, 60, vai para a caixa; o do celular usado volta para a vitrine com uma etiqueta de data antiga."
+          },
+          {
+            "ancora": "As aulas de violão, de sessenta reais",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "a vila produziu duzentos e dez",
+            "alvo": "caixa-producao",
+            "mecanismo": "aparecer",
+            "detalhe": "A caixa da produção mostra 150 + 60 = 210."
+          },
+          {
+            "ancora": "Uma manchete pode soar convincente",
+            "alvo": "computador-aq-1-7-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Jornal na mesa do Arquiteto. Mostrar O que a manchete prova?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Em março, abra Registro de preços. Use Testar. Leia o mesmo registro em abril. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora a ilha da atividade",
+            "alvo": "painel-ilha",
+            "mecanismo": "aparecer",
+            "detalhe": "Um painel novo da ilha: frutas 80, sucos 220, consertos 140 e bicicleta usada 120; a caixa da produção fica vazia, e uma fila de casinhas com ponto de interrogação aparece embaixo."
+          },
+          {
+            "ancora": "o que ele ainda não conta sobre cada pessoa da ilha?",
+            "alvo": "painel-ilha",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A caixa vazia da ilha e as casinhas com ponto de interrogação, paradas. Pausa de 4 s."
+          },
+          {
+            "ancora": "o que ele ainda não conta sobre cada pessoa da ilha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Leia primeiro o boletim e confira a unidade de cada número",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Leia primeiro o boletim e confira a unidade de cada número",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

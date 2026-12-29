@@ -1,0 +1,456 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-30-medidas-unidades",
+  "title": "Quanto cabe em gramas e quilogramas?",
+  "blocks": [
+    {
+      "key": "video-30-ideia",
+      "plannedVideo": "Título: Quilos e gramas na mesma conta\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-30-aplicar",
+      "plannedVideo": "Título: Tirar ou completar\n\nFala integral e direção visual no roteiro 30-medidas-unidades.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUm litro equivale a mil mililitros. Observe se o nível coincide com uma marca ou fica entre duas.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nMantenho a abertura do compasso enquanto traço a roda. Do centro à borda tenho o raio. Ao atravessar o centro, meço dois raios."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: só dá para subtrair quando as duas medidas estão na mesma unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A caixa aguenta 8 kg e já tem 7350 g. Primeiro, tudo em gramas: 8 kg são quantos gramas?",
+                "hints": [
+                  "1 kg são 1000 g.",
+                  "Ponha pesos até o ponteiro chegar na linha vermelha."
+                ],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 1,
+                  "kg": 8,
+                  "ja": 7350,
+                  "escala": 7000,
+                  "pesos": [100, 50],
+                  "conta": true,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "A caixa aguenta 8 kg e já tem 7350 g. Ainda cabe mais de meio quilo?",
+                    "opcoes": ["Mais de meio quilo", "Menos de meio quilo"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que passar 8 kg para gramas?",
+                    "itens": [
+                      "Só dá para subtrair na mesma unidade: 8 kg = 8000 g.",
+                      "Porque 7350 − 8 = 7342.",
+                      "Porque 1 kg = 100 g."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 8000,
+                      "erros": [
+                        {
+                          "valor": 80,
+                          "fala": "1 kg são 1000 g. 80 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 800,
+                          "fala": "1 kg são 1000 g. 800 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 650,
+                      "erros": [
+                        {
+                          "valor": 7992,
+                          "fala": "8 está em quilos e 7350 em gramas."
+                        },
+                        {
+                          "valor": 7342,
+                          "fala": "8 está em quilos e 7350 em gramas."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 8000 − 7350 = 650. A caixa ainda recebe 650 g.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 8000 − 7350 = 650. A caixa ainda recebe 650 g.",
+                      "O 8 está em quilos: essa conta mistura unidades.",
+                      "1 kg são 1000 g."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: complete até o limite e confira somando.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora aguenta 9 kg e já tem 8375 g. Quantos gramas ainda cabem?",
+                "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 2,
+                  "kg": 9,
+                  "ja": 8375,
+                  "escala": 8000,
+                  "pesos": [100, 25],
+                  "conta": false,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Agora aguenta 9 kg e já tem 8375 g. Cabe mais de 1 kg?",
+                    "opcoes": ["Mais de 1 kg", "Menos de 1 kg"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 625?",
+                    "itens": [
+                      "Porque 8375 − 9 = 8366.",
+                      "9 kg = 9000 g; 9000 − 8375 = 625.",
+                      "Porque 9000 − 8375 = 725."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 9000,
+                      "erros": [
+                        {
+                          "valor": 90,
+                          "fala": "1 kg são 1000 g. 90 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 900,
+                          "fala": "1 kg são 1000 g. 900 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 625,
+                      "erros": [
+                        {
+                          "valor": 8991,
+                          "fala": "9 está em quilos e 8375 em gramas."
+                        },
+                        {
+                          "valor": 8366,
+                          "fala": "9 está em quilos e 8375 em gramas."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 9 kg são 9000 g. Cabem mais 625 g.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Unidades diferentes: passe 9 kg para gramas.",
+                      "Isso! 9 kg são 9000 g. Cabem mais 625 g.",
+                      "Confira: 8375 + 725 passa de 9000."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A escala do medidor",
+              "rever": "Compare a distância entre as marcas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Despeje três copos de duzentos e cinquenta mililitros com marcas de cem. Compare os testes antes de concluir.",
+                "hints": ["Compare a distância entre as marcas."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-30-3",
+                  "band": "inventor",
+                  "title": "A escala do medidor",
+                  "goal": "Despeje três copos de duzentos e cinquenta mililitros com marcas de cem. Compare os testes antes de concluir.",
+                  "help": "Compare a distância entre as marcas.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que mudou ao refinar a escala?",
+                      "choices": ["A precisão da leitura", "O líquido ficou mais volumoso"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Despeje três copos de duzentos e cinquenta mililitros com marcas de cem. Use Testar.",
+                      "tip": "Compare a distância entre as marcas.",
+                      "done": [
+                        {
+                          "key": "ensaio:3,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Troque apenas a graduação para cinquenta. Use Testar.",
+                      "tip": "Compare a distância entre as marcas.",
+                      "done": [
+                        {
+                          "key": "ensaio:3,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Compare a distância entre as marcas.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "capacidade"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-30-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:3,0",
+                      "accept": ["sim"],
+                      "hint": "Despeje três copos de duzentos e cinquenta mililitros com marcas de cem."
+                    },
+                    {
+                      "key": "ensaio:3,1",
+                      "accept": ["sim"],
+                      "hint": "Troque apenas a graduação para cinquenta."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A precisão da leitura"],
+                      "hint": "Compare a distância entre as marcas."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "3,0"],
+                    ["ensaiar", "3,1"],
+                    ["campo:fim", "A precisão da leitura"]
+                  ],
+                  "explanation": "Os mesmos setecentos e cinquenta mililitros agora coincidem com uma marca."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Quantos diâmetros na volta?",
+              "rever": "Divida a medida da volta pelo diâmetro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Meça uma volta com raio de dois centímetros. Compare os testes antes de concluir.",
+                "hints": ["Divida a medida da volta pelo diâmetro."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-2-30-4",
+                  "band": "inventor",
+                  "title": "Quantos diâmetros na volta?",
+                  "goal": "Meça uma volta com raio de dois centímetros. Compare os testes antes de concluir.",
+                  "help": "Divida a medida da volta pelo diâmetro.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que acontece com a razão entre volta e diâmetro?",
+                      "choices": [
+                        "Dobra quando o raio dobra",
+                        "Fica perto de três vírgula quatorze"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Meça uma volta com raio de dois centímetros. Use Testar.",
+                      "tip": "Divida a medida da volta pelo diâmetro.",
+                      "done": [
+                        {
+                          "key": "ensaio:2,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Dobre o raio e meça outra volta. Use Testar.",
+                      "tip": "Divida a medida da volta pelo diâmetro.",
+                      "done": [
+                        {
+                          "key": "ensaio:4,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Divida a medida da volta pelo diâmetro.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "roda"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-2-30-4",
+                  "rules": [
+                    {
+                      "key": "ensaio:2,1",
+                      "accept": ["sim"],
+                      "hint": "Meça uma volta com raio de dois centímetros."
+                    },
+                    {
+                      "key": "ensaio:4,1",
+                      "accept": ["sim"],
+                      "hint": "Dobre o raio e meça outra volta."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Fica perto de três vírgula quatorze"],
+                      "hint": "Divida a medida da volta pelo diâmetro."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "2,1"],
+                    ["ensaiar", "4,1"],
+                    ["campo:fim", "Fica perto de três vírgula quatorze"]
+                  ],
+                  "explanation": "Essa razão é π. O visor arredonda as medidas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Quilos e gramas na mesma conta",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-30-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-30-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Tirar ou completar",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
+      "intent": "explanation",
+      "blockKeys": ["video-30-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-30-aplicar"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["verificacao"]
+}

@@ -1,0 +1,504 @@
+{
+  "aula": 18,
+  "titulo": "O que uma transformação não consegue mudar",
+  "manifesto": "cursos/matematica-olimpica/18-invariantes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás. [curious] O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá? [short pause] [engaging, energetic, conversational voice] Ele jogou várias vezes e passou pelo nove, pelo onze, voltou ao nove, ao sete, desceu ao cinco. Nunca caiu no dez. [curious] E se ele jogar cem vezes e nunca cair no dez, aí prova? [thoughtful] Boa pergunta, Zappy! Nem cem tentativas provam: talvez a próxima desse certo. Por isso, procure o que nenhuma jogada consegue mudar. [confident, clear, unhurried voice] Veja o sete como pares de bolinhas: três pares e uma bolinha sozinha. Andar duas casas põe ou tira um par inteiro, e a bolinha sozinha continua lá. [pleased, lively voice] Ou seja, o peão está sempre numa casa ímpar, e o dez é par. Nenhuma sequência de cartas leva até lá. Uma propriedade que nenhuma jogada muda se chama invariante. [thoughtful] Repare no limite: se existisse uma carta de andar uma casa só, o argumento deixaria de valer. [upbeat, encouraging voice] Pense em uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê. [short pause] Da sete, dá para chegar à nove. A dez é par.",
+      "cena": {
+        "clipe": "video-18-ideia",
+        "aula": 18,
+        "titulo": "O que nenhuma jogada muda",
+        "duracaoEstimadaS": 91,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "tabuleiro-do-gremio",
+          "peao",
+          "carta-de-jogada",
+          "quadro-de-investigacao",
+          "bolinhas-em-pares",
+          "cadeado"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá?",
+            "plano": "detalhe",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "E se ele jogar cem vezes e nunca cair no dez, aí prova?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Veja o sete como pares de bolinhas: três pares e uma bolinha sozinha.",
+            "plano": "detalhe",
+            "alvo": "bolinhas"
+          },
+          {
+            "ancora": "Repare no limite: se existisse uma carta de andar uma casa só, o argumento deixaria de valer.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Pense em uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
+            "plano": "conjunto",
+            "alvo": "casas-impares"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; o tabuleiro numerado de 1 a 20 na mesa, o peão na casa 7; Dedé com as cartas “+2” e “−2” na mão. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio inventou um jogo de tabuleiro: o peão começa na casa sete, e cada carta manda andar duas casas para frente ou duas para trás.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "A casa 10 ganha uma estrela; na área Problema do quadro de investigação, 7 → 10?; a área Hipótese pulsa."
+          },
+          {
+            "ancora": "O Dedé quer cair na casa dez, que dá prêmio. Aposte: com as cartas certas, ele chega lá?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Ele jogou várias vezes e passou pelo nove, pelo onze, voltou ao nove, ao sete, desceu ao cinco.",
+            "alvo": "casas-visitadas",
+            "mecanismo": "trajeto",
+            "detalhe": "O peão pula de duas em duas casas; cada casa visitada fica marcada: 9, 11, 9, 7, 5."
+          },
+          {
+            "ancora": "E se ele jogar cem vezes e nunca cair no dez, aí prova?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se ele jogar cem vezes e nunca cair no dez, aí prova?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se ele jogar cem vezes e nunca cair no dez, aí prova?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Veja o sete como pares de bolinhas: três pares e uma bolinha sozinha.",
+            "alvo": "bolinhas",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Sete bolinhas: três pares e uma sozinha, destacada; um par entra e o 9 aparece, depois sai e volta o 7; a bolinha sozinha nunca se mexe."
+          },
+          {
+            "ancora": "Ou seja, o peão está sempre numa casa ímpar, e o dez é par.",
+            "alvo": "casas-impares",
+            "mecanismo": "contorno",
+            "detalhe": "Todas as casas ímpares do tabuleiro acendem; a casa 10 fica apagada, com um cadeado."
+          },
+          {
+            "ancora": "Repare no limite: se existisse uma carta de andar uma casa só, o argumento deixaria de valer.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente; ao lado dela, uma carta “+1” com um ponto de interrogação."
+          },
+          {
+            "ancora": "Repare no limite: se existisse uma carta de andar uma casa só, o argumento deixaria de valer.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Pense em uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
+            "alvo": "casas-impares",
+            "mecanismo": "contorno",
+            "detalhe": "O tabuleiro parado, com as casas ímpares acesas."
+          },
+          {
+            "ancora": "Pense em uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Pense em uma casa onde o peão pode cair e uma onde ele nunca cai, com o porquê.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o tabuleiro com as casas ímpares acesas e a casa 10 com o cadeado, enquanto quem assiste diz uma casa possível e uma impossível"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No mesmo jogo, cada um tem um monte de fichas: o Dedé tem quatro, a Debinha tem dez, e cada rodada passa uma ficha do monte dela para o dele. [curious] Dá para os montes ficarem com sete e oito? [short pause] [engaging, energetic, conversational voice] A Debinha foi jogando e anotando: cinco e nove, seis e oito, sete e sete, oito e seis. O sete e oito não apareceu. O Dedé olhou para os dois montes juntos. O que sai de um monte entra no outro, então a soma dos dois nunca muda: começa em catorze e fica em catorze. E sete mais oito não dá catorze. [curious] As duas estratégias apontam para o mesmo lado. Qual delas garante que nunca vai dar? [short pause] [pleased, lively voice] A soma. A tabela mostra só as rodadas que alguém jogou, e a soma vale para qualquer rodada, até as que ninguém jogou. Mas foi a tabela que fez desconfiar, e foi olhando para ela que a soma apareceu.\n\n[engaging, energetic, conversational voice] Girar meia volta leva cada ponto para o outro lado do centro. Vou conferir a distância entre os vértices.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: jogar, olhar o histórico e concluir. [engaging, energetic, conversational voice] Você começa com cinco peças, e cada jogada põe duas ou tira duas. [curious] Antes de jogar, aposte: dá para chegar a doze? [short pause] [upbeat, encouraging voice] Jogue quatro vezes e observe o que não muda.",
+      "cena": {
+        "clipe": "video-18-ideia-1",
+        "aula": 18,
+        "titulo": "Tentar muito ou achar o que não muda",
+        "duracaoEstimadaS": 101,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "ficha-do-jogo",
+          "monte-de-fichas",
+          "tabela-de-tentativas",
+          "barra-de-fichas",
+          "cartao-do-plano",
+          "pecas-do-jogo",
+          "computador-iv-2-18-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No mesmo jogo, cada um tem um monte de fichas: o Dedé tem quatro, a Debinha tem dez, e cada rodada passa uma ficha do monte dela para o dele.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha foi jogando e anotando: cinco e nove, seis e oito, sete e sete, oito e seis.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "Girar meia volta leva cada ponto para o outro lado do centro",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-18-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Você começa com cinco peças, e cada jogada põe duas ou tira duas.",
+            "plano": "conjunto",
+            "alvo": "pecas-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No mesmo jogo, cada um tem um monte de fichas: o Dedé tem quatro, a Debinha tem dez, e cada rodada passa uma ficha do monte dela para o dele.",
+            "alvo": "cena",
+            "mecanismo": "mover",
+            "detalhe": "Dedé e Debinha à mesa do grêmio, cada um com o seu monte; uma ficha desliza do monte da Debinha para o do Dedé. Helena à esquerda."
+          },
+          {
+            "ancora": "No mesmo jogo, cada um tem um monte de fichas: o Dedé tem quatro, a Debinha tem dez, e cada rodada passa uma ficha do monte dela para o dele.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No mesmo jogo, cada um tem um monte de fichas: o Dedé tem quatro, a Debinha tem dez, e cada rodada passa uma ficha do monte dela para o dele.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No mesmo jogo, cada um tem um monte de fichas: o Dedé tem quatro, a Debinha tem dez, e cada rodada passa uma ficha do monte dela para o dele.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Dá para os montes ficarem com sete e oito?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Dá para os montes ficarem com sete e oito?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Dá para os montes ficarem com sete e oito?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha foi jogando e anotando: cinco e nove, seis e oito, sete e sete, oito e seis.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela de tentativas da Debinha, uma linha de cada vez: 5 e 9, 6 e 8, 7 e 7, 8 e 6."
+          },
+          {
+            "ancora": "O Dedé olhou para os dois montes juntos.",
+            "alvo": "barra-dos-montes",
+            "mecanismo": "barra",
+            "detalhe": "Na metade direita, na mesma altura, os dois montes juntos numa barra de 14 fichas; a fronteira entre os montes anda uma ficha de cada vez, e a barra não muda de tamanho; ao lado, 7 + 8 com o sinal de diferente de 14."
+          },
+          {
+            "ancora": "As duas estratégias apontam para o mesmo lado. Qual delas garante que nunca vai dar?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A soma.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da tabela, o rótulo “Fez desconfiar”; embaixo da barra, “Vale para toda rodada”."
+          },
+          {
+            "ancora": "Girar meia volta leva cada ponto para o outro lado do centro",
+            "alvo": "computador-iv-2-18-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar O que o giro conserva?. Demonstrar com outros dados. Girar meia volta leva cada ponto para o outro lado do centro. Vou conferir a distância entre os vértices. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 18; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Jogar”, “Olhar o histórico”, “Concluir”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Você começa com cinco peças, e cada jogada põe duas ou tira duas.",
+            "alvo": "pecas-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as 5 peças e o alvo 12 ao lado, sem nenhuma jogada feita."
+          },
+          {
+            "ancora": "Você começa com cinco peças, e cada jogada põe duas ou tira duas.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de jogar, aposte: dá para chegar a doze?",
+            "alvo": "pecas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça se mexe."
+          },
+          {
+            "ancora": "Antes de jogar, aposte: dá para chegar a doze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as cinco peças do jogo e o alvo 12 ao lado, sem nenhuma jogada feita, com o cartão do plano: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três. A Debinha quer chegar ao onze. [confident, clear, unhurried voice] Fácil: o quatro é par, fica sempre par, e o onze é ímpar. [curious] A conclusão até pode estar certa. Mas onde o argumento do Dedé falha? [short pause] [reassuring, encouraging voice] Ele não conferiu uma jogada. Quatro mais três dá sete, que é ímpar: somar três troca a paridade. Antes de usar um invariante, teste se cada jogada permitida conserva mesmo a propriedade. [confident, clear, unhurried voice] Aqui, o que não muda é outra coisa: o resto na divisão por três. Quatro deixa resto um, sete deixa resto um, dez deixa resto um. E onze deixa resto dois, por isso nunca aparece. [pleased, lively voice] A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence. [upbeat, encouraging voice] Como você explicaria ao Dedé como conferir se uma propriedade é mesmo um invariante? [short pause] Confira se a propriedade resiste a cada jogada possível.",
+      "cena": {
+        "clipe": "video-18-conferir",
+        "aula": 18,
+        "titulo": "Olho no raciocínio: o invariante errado",
+        "duracaoEstimadaS": 72,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-do-dede-inventor",
+        "objetos": [
+          "celular",
+          "balao-de-pensamento",
+          "numeral-grande",
+          "bolinhas-em-grupos-de-tres"
+        ],
+        "planos": [
+          {
+            "ancora": "No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele não conferiu uma jogada.",
+            "plano": "detalhe",
+            "alvo": "conta"
+          },
+          {
+            "ancora": "A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence.",
+            "plano": "conjunto",
+            "alvo": "balao"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé como conferir se uma propriedade é mesmo um invariante?",
+            "plano": "medio",
+            "alvo": "grupos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele e a Debinha olhando o celular; na tela, o número 4 e a jogada “+3”. Helena à esquerda."
+          },
+          {
+            "ancora": "No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No celular, o Dedé achou um jogo de números: começa no quatro, e cada jogada soma três.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Fácil: o quatro é par, fica sempre par, e o onze é ímpar.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, mostrando o celular; um balão de pensamento sobre ele: 4 par → sempre par → 11 nunca; nada mais se mexe."
+          },
+          {
+            "ancora": "Fácil: o quatro é par, fica sempre par, e o onze é ímpar.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Fácil: o quatro é par, fica sempre par, e o onze é ímpar.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A conclusão até pode estar certa. Mas onde o argumento do Dedé falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A conclusão até pode estar certa. Mas onde o argumento do Dedé falha?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A conclusão até pode estar certa. Mas onde o argumento do Dedé falha?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ele não conferiu uma jogada.",
+            "alvo": "conta",
+            "mecanismo": "contorno",
+            "detalhe": "A conta 4 + 3 = 7, com o 7 em destaque; no balão, “sempre par” fica riscado."
+          },
+          {
+            "ancora": "Aqui, o que não muda é outra coisa: o resto na divisão por três.",
+            "alvo": "grupos",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Os números 4, 7 e 10 enfileirados, cada um em grupos de 3 bolinhas com uma sobrando; o 11, ao lado, com duas sobrando."
+          },
+          {
+            "ancora": "A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão some; o Dedé faz cara de descoberta; a Debinha sorri."
+          },
+          {
+            "ancora": "A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A resposta do Dedé estava certa, mas o porquê estava errado, e num argumento é o porquê que convence.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé como conferir se uma propriedade é mesmo um invariante?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé como conferir se uma propriedade é mesmo um invariante?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé como conferir se uma propriedade é mesmo um invariante?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os números 4, 7 e 10 com os grupos de três e o 11 ao lado, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

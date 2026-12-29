@@ -1,0 +1,578 @@
+{
+  "aula": 16,
+  "titulo": "Distâncias com triângulos retângulos",
+  "manifesto": "cursos/matematica-olimpica/16-pitagoras.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para o festival da escola, a turma vai esticar um varal de luzes do alto de um poste de seis metros até uma estaca no chão, a oito metros do pé do poste. [confident, clear, unhurried voice] É só somar seis e oito: compro catorze metros de fio. [thoughtful] A Debinha registrou o cálculo em três linhas. [curious] Qual linha não resiste a um teste? [short pause] [reassuring, encouraging voice] A linha dois. A hipotenusa é o lado de frente para o ângulo reto, aqui o fio, e ela é mais curta que os outros dois lados juntos. [confident, clear, unhurried voice] No triângulo retângulo, vale uma relação entre áreas: a ao quadrado mais b ao quadrado é igual a c ao quadrado. O a e o b são os catetos, que formam o ângulo reto; o c é a hipotenusa; e cada quadrado é a área do quadrado construído sobre aquele lado. [interested, animated voice] Por que vale? Num quadrado de lado seis mais oito, quatro cópias do triângulo deixam livre o quadrado da hipotenusa. Rearrumadas, deixam livres os quadrados dos catetos. A área livre é a mesma nos dois arranjos. [pleased, lively voice] Então trinta e seis mais sessenta e quatro dá cem, e o fio mede dez metros, porque dez vezes dez dá cem. [thoughtful] O limite: isso só vale com ângulo reto. Num triângulo de lados quatro, cinco e seis, dezesseis mais vinte e cinco dá quarenta e um, e não trinta e seis. [upbeat, encouraging voice] Aponte no varal qual lado é a hipotenusa e diga por quê. [short pause] É o lado oposto ao ângulo reto, o mais comprido.",
+      "cena": {
+        "clipe": "video-16-ideia",
+        "aula": 16,
+        "titulo": "O varal de luzes",
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "debinha-arquiteto",
+          "dede-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-arquiteto": "debinha-arquiteto-esporte",
+          "dede-arquiteto": "dede-arquiteto-esporte"
+        },
+        "cenario": "quadra-da-escola",
+        "objetos": [
+          "poste",
+          "varal-de-luzes",
+          "solucao-em-linhas",
+          "quadrado-sobre-o-lado",
+          "copias-do-triangulo"
+        ],
+        "planos": [
+          {
+            "ancora": "Para o festival da escola, a turma vai esticar um varal de luzes do alto de um poste de seis metros até uma estaca no chão, a oito metros do pé do poste.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha registrou o cálculo em três linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Por que vale?",
+            "plano": "comparacao",
+            "alvo": "dois-arranjos"
+          },
+          {
+            "ancora": "Então trinta e seis mais sessenta e quatro dá cem, e o fio mede dez metros, porque dez vezes dez dá cem.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O limite: isso só vale com ângulo reto.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Aponte no varal qual lado é a hipotenusa e diga por quê.",
+            "plano": "conjunto",
+            "alvo": "dois-arranjos"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para o festival da escola, a turma vai esticar um varal de luzes do alto de um poste de seis metros até uma estaca no chão, a oito metros do pé do poste.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadra da escola; um poste de 6 m, a estaca no chão a 8 m do pé do poste e o rolo de fio de luzes; Debinha com a trena, Dedé segurando o rolo. Helena à esquerda."
+          },
+          {
+            "ancora": "Para o festival da escola, a turma vai esticar um varal de luzes do alto de um poste de seis metros até uma estaca no chão, a oito metros do pé do poste.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para o festival da escola, a turma vai esticar um varal de luzes do alto de um poste de seis metros até uma estaca no chão, a oito metros do pé do poste.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para o festival da escola, a turma vai esticar um varal de luzes do alto de um poste de seis metros até uma estaca no chão, a oito metros do pé do poste.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "É só somar seis e oito: compro catorze metros de fio.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "É só somar seis e oito: compro catorze metros de fio.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "É só somar seis e oito: compro catorze metros de fio.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha registrou o cálculo em três linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução da Debinha em linhas numeradas: 1. “Poste: 6 m; chão: 8 m.” 2. “Fio = 6 + 8.” 3. “Fio de 14 m.”; ao lado, o triângulo poste, chão e fio, com o ângulo reto marcado."
+          },
+          {
+            "ancora": "Qual linha não resiste a um teste?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Qual linha não resiste a um teste?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha não resiste a um teste?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual linha não resiste a um teste?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O fio ganha o rótulo “hipotenusa” e o ângulo reto, entre o poste e o chão, pisca; a linha 2 ganha contorno."
+          },
+          {
+            "ancora": "No triângulo retângulo, vale uma relação entre áreas: a ao quadrado mais b ao quadrado é igual a c ao quadrado.",
+            "alvo": "quadrados",
+            "mecanismo": "aparecer",
+            "detalhe": "a² + b² = c²; embaixo de a e b, “catetos: formam o ângulo reto”; embaixo de c, “hipotenusa: de frente para o ângulo reto”; os três quadrados aparecem sobre os lados do triângulo."
+          },
+          {
+            "ancora": "Por que vale?",
+            "alvo": "dois-arranjos",
+            "mecanismo": "mover",
+            "detalhe": "Lado a lado, dois quadrados iguais de lado 6 + 8; no primeiro, quatro cópias do triângulo nos cantos e o quadrado inclinado livre no meio; no segundo, as mesmas quatro cópias em dois retângulos e os quadrados de 6 × 6 e 8 × 8 livres."
+          },
+          {
+            "ancora": "Então trinta e seis mais sessenta e quatro dá cem, e o fio mede dez metros, porque dez vezes dez dá cem.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "36 + 64 = 100 = 10 × 10; a linha 3 da solução vira “Fio de 10 m”."
+          },
+          {
+            "ancora": "O limite: isso só vale com ângulo reto.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente; ao lado, um triângulo 4, 5, 6 sem ângulo reto e 16 + 25 = 41 ≠ 36 com um x."
+          },
+          {
+            "ancora": "O limite: isso só vale com ângulo reto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Aponte no varal qual lado é a hipotenusa e diga por quê.",
+            "alvo": "dois-arranjos",
+            "mecanismo": "contorno",
+            "detalhe": "Os dois arranjos parados ao lado do triângulo do varal."
+          },
+          {
+            "ancora": "Aponte no varal qual lado é a hipotenusa e diga por quê.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Aponte no varal qual lado é a hipotenusa e diga por quê.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Aponte no varal qual lado é a hipotenusa e diga por quê.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "os dois arranjos do quadrado grande, lado a lado, com as áreas livres marcadas, parados, enquanto quem assiste aponta a hipotenusa do varal"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio ganhou uma TV para a sala: cinquenta polegadas de diagonal e quarenta de largura. A Debinha quer saber a altura, para ver se cabe no armário. [engaging, energetic, conversational voice] O Dedé desenhou a TV em escala no caderno e mediu a altura com a régua: deu mais ou menos trinta. A Debinha usou os quadrados: a diagonal é a hipotenusa, então o quadrado da altura é o que sobra. Cinquenta vezes cinquenta, dois mil e quinhentos, menos quarenta vezes quarenta, mil e seiscentos, dá novecentos, e trinta vezes trinta é novecentos. [curious] Os dois acharam trinta. O que cada jeito garante? [short pause] [pleased, lively voice] O desenho mostra o tamanho e serve para conferir, mas a régua dá um valor aproximado. A conta da Debinha é exata com quaisquer medidas, com uma condição: saber quem é a hipotenusa. Para achar um cateto, tire os quadrados, e não os lados.\n\n[engaging, energetic, conversational voice] Vou abrir o ângulo em A e traçar a bissetriz. Ela divide o ângulo em dois de mesma medida. Será que também divide o lado oposto ao meio? Agora vamos testar uma segunda ideia. Posso calcular o centro de uma diagonal pela média das coordenadas. Vou verificar a outra sem supor que os comprimentos sejam iguais.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: achar a hipotenusa, tirar os quadrados e encontrar o outro lado. [engaging, energetic, conversational voice] Um retângulo tem lado oito e diagonal dezessete. [curious] Antes de tocar, aposte: o outro lado vai dar mais ou menos que dezessete menos oito, nove? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos. No desafio de Geometria, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-16-ideia-1",
+        "aula": 16,
+        "titulo": "Desenhar e medir ou tirar os quadrados",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "tv",
+          "caderno",
+          "regua",
+          "folha-de-contas",
+          "cartao-do-plano",
+          "retangulo-do-jogo",
+          "computador-aq-2-16-3",
+          "computador-aq-2-16-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio ganhou uma TV para a sala: cinquenta polegadas de diagonal e quarenta de largura.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé desenhou a TV em escala no caderno e mediu a altura com a régua: deu mais ou menos trinta.",
+            "plano": "comparacao",
+            "alvo": "desenho-do-dede"
+          },
+          {
+            "ancora": "Vou abrir o ângulo em A e traçar a bissetriz",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-16-3"
+          },
+          {
+            "ancora": "Posso calcular o centro de uma diagonal pela média das coordenadas",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-16-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Um retângulo tem lado oito e diagonal dezessete.",
+            "plano": "conjunto",
+            "alvo": "retangulo-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio ganhou uma TV para a sala: cinquenta polegadas de diagonal e quarenta de largura.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; a caixa da TV com “50 polegadas” e “largura 40”; o armário aberto ao lado. Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio ganhou uma TV para a sala: cinquenta polegadas de diagonal e quarenta de largura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio ganhou uma TV para a sala: cinquenta polegadas de diagonal e quarenta de largura.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio ganhou uma TV para a sala: cinquenta polegadas de diagonal e quarenta de largura.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé desenhou a TV em escala no caderno e mediu a altura com a régua: deu mais ou menos trinta.",
+            "alvo": "desenho-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, o caderno do Dedé: o retângulo desenhado, a régua na altura e “≈ 30”."
+          },
+          {
+            "ancora": "A Debinha usou os quadrados: a diagonal é a hipotenusa, então o quadrado da altura é o que sobra.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: 2500 − 1600 = 900 = 30 × 30, com o quadrado da diagonal e o da largura desenhados."
+          },
+          {
+            "ancora": "Os dois acharam trinta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Os dois acharam trinta.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os dois acharam trinta.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O desenho mostra o tamanho e serve para conferir, mas a régua dá um valor aproximado.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo do desenho, “aproximado”; embaixo das contas, “exato, se a hipotenusa for a diagonal”; a diagonal pisca."
+          },
+          {
+            "ancora": "Vou abrir o ângulo em A e traçar a bissetriz",
+            "alvo": "computador-aq-2-16-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria na mesa do Arquiteto. Mostrar A direção do meio. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre duas aberturas diferentes movendo C. Observe onde a linha auxiliar encontra o lado oposto. Registre duas aberturas diferentes movendo C. Observe onde a linha auxiliar encontra o lado oposto. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Posso calcular o centro de uma diagonal pela média das coordenadas",
+            "alvo": "computador-aq-2-16-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria na mesa do Arquiteto. Mostrar O encontro das diagonais. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre o encontro das diagonais. Mova um vértice e registre de novo. Compare os pontos médios. Registre o encontro das diagonais. Mova um vértice e registre de novo. Compare os pontos médios. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 16; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Achar a hipotenusa”, “Tirar os quadrados”, “O outro lado”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Um retângulo tem lado oito e diagonal dezessete.",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o retângulo com o lado 8 e a diagonal 17 marcados, o triângulo de baixo com o ângulo reto e o outro lado com um ponto de interrogação."
+          },
+          {
+            "ancora": "Um retângulo tem lado oito e diagonal dezessete.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tocar, aposte: o outro lado vai dar mais ou menos que dezessete menos oito, nove?",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum lado tocado."
+          },
+          {
+            "ancora": "Antes de tocar, aposte: o outro lado vai dar mais ou menos que dezessete menos oito, nove?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na viagem de formatura, a turma vai descer de tirolesa. O cabo mede treze metros, e a plataforma de chegada fica cinco metros abaixo da de saída. [engaging, energetic, conversational voice] O Dedé quis saber a distância na horizontal entre as plataformas e escreveu quatro linhas. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha três. Um critério rápido: um cateto é sempre menor que a hipotenusa, e quase catorze passa do cabo de treze. [curious] E como saber qual lado é a hipotenusa sem medir nada? [confident, clear, unhurried voice] Boa pergunta, Zappy. Pelo ângulo reto: o cabo fica de frente para ele, então é a hipotenusa, e não um cateto. Então o quadrado do cabo é a soma dos outros dois, e o que falta se acha tirando: cento e sessenta e nove menos vinte e cinco dá cento e quarenta e quatro. [pleased, lively voice] O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser. [upbeat, encouraging voice] Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê? [short pause] A hipotenusa fica em frente ao ângulo reto e supera cada cateto.",
+      "cena": {
+        "clipe": "video-16-conferir",
+        "aula": 16,
+        "titulo": "Revisão com critério: o maior lado da tirolesa",
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "trilha-do-parque-estadual",
+        "objetos": [
+          "tirolesa",
+          "cabo",
+          "solucao-em-linhas",
+          "quadrado-sobre-o-lado"
+        ],
+        "planos": [
+          {
+            "ancora": "Na viagem de formatura, a turma vai descer de tirolesa.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé quis saber a distância na horizontal entre as plataformas e escreveu quatro linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê?",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na viagem de formatura, a turma vai descer de tirolesa.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Trilha do parque; a tirolesa com o cabo de 13 m e o desnível de 5 m marcado entre as plataformas; Dedé de capacete na plataforma de saída; Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na viagem de formatura, a turma vai descer de tirolesa.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na viagem de formatura, a turma vai descer de tirolesa.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na viagem de formatura, a turma vai descer de tirolesa.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé quis saber a distância na horizontal entre as plataformas e escreveu quatro linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé em linhas numeradas: 1. “Cabo: 13 m; desnível: 5 m.” 2. “13 × 13 = 169 e 5 × 5 = 25.” 3. “Os quadrados dos catetos somam: 169 + 25 = 194.” 4. “Na horizontal: quase 14 m.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe."
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "“14 > 13” com um x ao lado da linha 3; a linha 3 ganha contorno."
+          },
+          {
+            "ancora": "E como saber qual lado é a hipotenusa sem medir nada?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E como saber qual lado é a hipotenusa sem medir nada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E como saber qual lado é a hipotenusa sem medir nada?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E como saber qual lado é a hipotenusa sem medir nada?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O triângulo da tirolesa com o ângulo reto embaixo da plataforma de saída, que pisca; o cabo ganha o rótulo “hipotenusa”."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Então o quadrado do cabo é a soma dos outros dois, e o que falta se acha tirando: cento e sessenta e nove menos vinte e cinco dá cento e quarenta e quatro.",
+            "alvo": "quadrados",
+            "mecanismo": "separar-juntar",
+            "detalhe": "O quadrado sobre o cabo e o quadrado sobre o desnível; o menor sai de dentro do maior: 169 − 25 = 144."
+          },
+          {
+            "ancora": "O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "O Dedé troca a linha 3 por “O cabo é a hipotenusa: 169 − 25 = 144” e a linha 4 por “12 × 12 = 144: 12 m”, com “12 < 13” e visto."
+          },
+          {
+            "ancora": "O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé corrigiu: doze vezes doze dá cento e quarenta e quatro, então são doze metros na horizontal, menos que o cabo, como devia ser.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A solução corrigida parada, com o cabo marcado como hipotenusa."
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Refaça em voz alta a conferência que pegou o erro: qual lado tem que ser o maior, e por quê?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução corrigida do Dedé, com o cabo marcado como hipotenusa, parada, enquanto quem assiste refaz a conferência"
+      }
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "aula": 2,
+  "titulo": "O primeiro percurso",
+  "manifesto": "cursos/computacao/aula-2.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] No primeiro dia, a Debinha mandou ao Dedé, por mensagem, o caminho do laboratório. O certo era: sobe a escada, vira à esquerda e entra na terceira porta. [interested, animated voice] Na pressa, ela trocou duas instruções de lugar. O Dedé seguiu na ordem, sem pular nenhuma, e abriu a porta da sala dos professores. [pleased, lively voice] Eu mandei certinho, conferi antes de enviar! [thoughtful] As instruções eram as mesmas; o que mudou foi a ordem. [curious] Uma sequência de instruções precisas, que alguém executa na ordem, é um algoritmo. Quem executa não adivinha: faz o que está escrito. [curious] Compare as versões e aponte as instruções que trocaram de lugar. [short pause] [pleased, lively voice] Isso, o vira à esquerda e o entra na terceira porta. [thoughtful] Existe só um caminho certo até o laboratório? Por quê? [short pause] [upbeat, encouraging voice] Outra rota também pode servir. Confira cada passo até a antena.",
+      "cena": {
+        "clipe": "computacao-inventor-a02-p01",
+        "aula": 2,
+        "titulo": "O caminho por mensagem",
+        "duracaoEstimadaS": 64,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "cenario": "corredor-da-escola",
+        "objetos": [
+          "escada",
+          "portas-do-corredor",
+          "celular-do-dede",
+          "mensagem-certa",
+          "mensagem-trocada",
+          "planta-do-corredor",
+          "bolinha-do-trajeto",
+          "sala-dos-professores",
+          "porta-do-laboratorio"
+        ],
+        "planos": [
+          {
+            "ancora": "No primeiro dia,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "sobe a escada, vira à esquerda e entra na terceira porta.",
+            "plano": "detalhe",
+            "alvo": "mensagem-certa"
+          },
+          {
+            "ancora": "trocou duas instruções de lugar.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "sem pular nenhuma,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "e abriu a porta da sala dos professores.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Eu mandei certinho, conferi antes de enviar!",
+            "plano": "proximo",
+            "alvo": "debinha-inventor"
+          },
+          {
+            "ancora": "é um algoritmo.",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "aponte as instruções que trocaram de lugar.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Isso, o vira à esquerda e o entra na terceira porta.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Existe só um caminho certo até o laboratório? Por quê?",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Outra rota também pode servir.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No primeiro dia,",
+            "alvo": "escada",
+            "mecanismo": "aparecer",
+            "detalhe": "Corredor da escola no alto da escada, com uma fileira de portas dos dois lados; o Dedé de mochila, olhando o celular"
+          },
+          {
+            "ancora": "No primeiro dia,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No primeiro dia,",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "sobe a escada, vira à esquerda e entra na terceira porta.",
+            "alvo": "mensagem-certa",
+            "mecanismo": "contar",
+            "detalhe": "No quadro de hipótese, o caminho certo com três instruções; cada uma acende quando é dita"
+          },
+          {
+            "ancora": "sobe a escada, vira à esquerda e entra na terceira porta.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "trocou duas instruções de lugar.",
+            "alvo": "mensagem-trocada",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "O caminho certo e a mensagem enviada lado a lado, com as mesmas três instruções; na mensagem, duas estão em outra ordem, sem destaque"
+          },
+          {
+            "ancora": "trocou duas instruções de lugar.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "sem pular nenhuma,",
+            "alvo": "planta-do-corredor",
+            "mecanismo": "aparecer",
+            "detalhe": "Vista de cima do andar, desenhada como planta: a escada, o corredor, as portas numeradas e o laboratório; uma bolinha marca o Dedé no topo da escada"
+          },
+          {
+            "ancora": "sem pular nenhuma,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e abriu a porta da sala dos professores.",
+            "alvo": "bolinha-do-trajeto",
+            "mecanismo": "trajeto",
+            "detalhe": "Na planta, a bolinha segue a mensagem trocada e para na sala dos professores; o laboratório continua do outro lado"
+          },
+          {
+            "ancora": "e abriu a porta da sala dos professores.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Eu mandei certinho, conferi antes de enviar!",
+            "alvo": "debinha-inventor",
+            "pose": "falando",
+            "expressao": "duvida",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "é um algoritmo.",
+            "alvo": "mensagem-certa",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado da mensagem certa, que ganha um contorno e um número em cada passo"
+          },
+          {
+            "ancora": "é um algoritmo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "aponte as instruções que trocaram de lugar.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Isso, o vira à esquerda e o entra na terceira porta.",
+            "alvo": "mensagem-trocada",
+            "mecanismo": "mover",
+            "detalhe": "As duas instruções trocadas se destacam e uma seta curva mostra que mudaram de lugar"
+          },
+          {
+            "ancora": "Isso, o vira à esquerda e o entra na terceira porta.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Existe só um caminho certo até o laboratório? Por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Outra rota também pode servir.",
+            "alvo": "helena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano no corredor; ao fundo, a porta do laboratório"
+          },
+          {
+            "ancora": "Outra rota também pode servir.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a planta do andar sem nenhum caminho desenhado e a porta do laboratório ao fundo; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] No fim da aula, o Dedé ficou de recolher o que a turma esqueceu na fileira. Ele faz assim: anda até a próxima carteira, olha em cima e, se tiver alguma coisa esquecida, põe na caixa de achados. [pleased, lively voice] Eu copiava o trecho para cada carteira! [engaging, energetic, conversational voice] Dá, Zappy, mas a repetição faz o mesmo trecho uma vez para cada carteira, sem escrever tudo de novo. E, dentro dela, a condição decide: só recolhe se tiver objeto. [interested, animated voice] A fileira tem cinco carteiras, e só duas têm coisas esquecidas: um estojo e um fone. Quantas vezes o trecho se repete? Mostre com os dedos. [short pause] [pleased, lively voice] Cinco, uma por carteira, mesmo recolhendo só duas coisas. [thoughtful] E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias? [short pause] [interested, animated voice] Ele tentaria pegar algo até nas carteiras vazias. Recolher só faz sentido dentro do se.\n\n[engaging, energetic, conversational voice] O losango é pedra e o círculo é espaço vazio. Primeiro avanço, depois observo a casa. Antes de rodar, prevejo quantas tentativas darão em vazio.\n\n[upbeat, encouraging voice] Agora é a sua vez: leve o veículo até a antena sem cair na cratera e, depois, programe a garra que recolhe as pedras. Por fim, teste a garra numa pista diferente.",
+      "cena": {
+        "clipe": "computacao-inventor-a02-p02",
+        "aula": 2,
+        "titulo": "Carteira por carteira",
+        "duracaoEstimadaS": 88,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "zappy"
+        ],
+        "cenario": "sala-de-aula",
+        "objetos": [
+          "fileira-de-carteiras",
+          "caixa-de-achados",
+          "estojo",
+          "fone",
+          "seta-circular",
+          "losango-do-se",
+          "contador-de-voltas",
+          "grade-da-pista",
+          "garra-do-veiculo",
+          "computador-iv-0-2-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No fim da aula,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "anda até a próxima carteira, olha em cima e,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "se tiver alguma coisa esquecida, põe na caixa de achados.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Eu copiava o trecho para cada carteira!",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "a repetição faz o mesmo trecho uma vez para cada carteira,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "a condição decide: só recolhe se tiver objeto.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "só duas têm coisas esquecidas: um estojo e um fone.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Quantas vezes o trecho se repete? Mostre com os dedos.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Cinco, uma por carteira,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Ele tentaria pegar algo até nas carteiras vazias. Recolher só faz sentido dentro do se.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O losango é pedra e o círculo é espaço vazio",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-2-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No fim da aula,",
+            "alvo": "fileira-de-carteiras",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de aula vazia no fim da tarde; o Dedé na ponta da fileira da janela, com a caixa de achados nas mãos"
+          },
+          {
+            "ancora": "No fim da aula,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No fim da aula,",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "anda até a próxima carteira, olha em cima e,",
+            "alvo": "dede-inventor",
+            "mecanismo": "trajeto",
+            "detalhe": "Vista de cima da fileira: o Dedé dá um passo até a primeira carteira e se inclina para olhar"
+          },
+          {
+            "ancora": "anda até a próxima carteira, olha em cima e,",
+            "alvo": "dede-inventor",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "se tiver alguma coisa esquecida, põe na caixa de achados.",
+            "alvo": "caixa-de-achados",
+            "mecanismo": "mover",
+            "detalhe": "Na segunda carteira há um estojo; ele vai da carteira para a caixa de achados"
+          },
+          {
+            "ancora": "se tiver alguma coisa esquecida, põe na caixa de achados.",
+            "alvo": "dede-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Eu copiava o trecho para cada carteira!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "a repetição faz o mesmo trecho uma vez para cada carteira,",
+            "alvo": "seta-circular",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Uma seta circular envolve o trecho andar, olhar e decidir, desenhado como três ícones no painel de estado"
+          },
+          {
+            "ancora": "a repetição faz o mesmo trecho uma vez para cada carteira,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "a condição decide: só recolhe se tiver objeto.",
+            "alvo": "losango-do-se",
+            "mecanismo": "aparecer",
+            "detalhe": "Dentro da seta circular aparece um losango de decisão; do lado do sim sai a mão que recolhe, do lado do não, uma seta que segue em frente"
+          },
+          {
+            "ancora": "a condição decide: só recolhe se tiver objeto.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "só duas têm coisas esquecidas: um estojo e um fone.",
+            "alvo": "fileira-de-carteiras",
+            "mecanismo": "aparecer",
+            "detalhe": "A fileira inteira vista de cima, com cinco carteiras; um estojo na segunda e um fone na quarta"
+          },
+          {
+            "ancora": "só duas têm coisas esquecidas: um estojo e um fone.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Quantas vezes o trecho se repete? Mostre com os dedos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Cinco, uma por carteira,",
+            "alvo": "contador-de-voltas",
+            "mecanismo": "contar",
+            "detalhe": "O Dedé passa por cada carteira e o contador de voltas sobe de 1 a 5; o estojo e o fone vão para a caixa quando ele passa por eles"
+          },
+          {
+            "ancora": "Cinco, uma por carteira,",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Cinco, uma por carteira,",
+            "alvo": "dede-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias?",
+            "alvo": "losango-do-se",
+            "mecanismo": "mover",
+            "detalhe": "No painel, a mão que recolhe sai de dentro do losango e fica solta na seta circular, tracejada; nada acontece na fileira"
+          },
+          {
+            "ancora": "E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "Ele tentaria pegar algo até nas carteiras vazias. Recolher só faz sentido dentro do se.",
+            "alvo": "losango-do-se",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A mão tenta recolher no vazio. A ação volta para dentro do se e a mão passa direto pela carteira vazia"
+          },
+          {
+            "ancora": "Ele tentaria pegar algo até nas carteiras vazias. Recolher só faz sentido dentro do se.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O losango é pedra e o círculo é espaço vazio",
+            "alvo": "computador-iv-0-2-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Uma pista diferente. Demonstrar com outros dados. O losango é pedra e o círculo é espaço vazio. Primeiro avanço, depois observo a casa. Antes de rodar, prevejo quantas tentativas darão em vazio. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "grade-da-pista",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a grade da pista lunar com a cratera no centro e a garra do veículo aberta, sem nenhum caminho marcado"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a grade da pista lunar com a cratera no centro e a garra aberta, sem caminho marcado; Helena em escuta"
+      }
+    }
+  ]
+}

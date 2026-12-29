@@ -1,5 +1,8 @@
 import { z } from 'zod'
 import { card, cardSolution } from '../../comum'
+import { tipoOficina } from './experimentos'
+import { contratoFluxo } from './fluxograma'
+import { contratoLab } from './laboratorios'
 
 /** O contrato do computador das atividades: o que a missão traz, o que a criança fez e a resposta. */
 export const apps = [
@@ -19,6 +22,8 @@ export const apps = [
   'Jornal',
   'Investimentos',
   'Digitação',
+  'Geometria',
+  'Fluxograma',
   'Oficina de Ideias',
 ] as const
 /** As cores do Desenho. O número pintado é a posição na lista da missão, a partir do 1. */
@@ -361,12 +366,21 @@ const schema = z.strictObject({
   steps: z.array(passo).min(1).max(6).optional(),
   panel: painel.optional(),
   /** Nível e rodada da prática avaliada, ambos contados a partir de 1. */
+  lab: contratoLab.optional(),
   workshop: z
-    .strictObject({
-      round: z.number().int().min(1).max(3),
-      scenario: z.number().int().min(1).max(18).optional(),
-    })
+    .union([
+      tipoOficina,
+      z
+        .strictObject({
+          round: z.number().int().min(1).max(5),
+          scenario: z.number().int().min(1).max(18).optional(),
+        })
+        .refine((v) => !v.scenario || v.round <= 3),
+    ])
     .optional(),
+  flow: contratoFluxo.optional(),
+  treinoLivre: z.string().min(1).max(20).optional(),
+  montagemLivre: z.literal('arquiteto-basico').optional(),
   typing: z
     .strictObject({
       level: z.number().int().min(1).max(4),
@@ -402,6 +416,7 @@ const schema = z.strictObject({
       title: curto.optional(),
       /** O começo de cada linha: "Vantagem:", "Cuidado:". */
       lines: z.array(curto).max(4).optional(),
+      sugestoes: z.array(text).max(4).optional(),
       /** Os pedaços da frase, fora de ordem, onde a criança monta em vez de digitar. */
       blocks: z.array(curto).min(2).max(5).optional(),
       /** O nome sugerido para o arquivo. */

@@ -29,7 +29,7 @@ Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena, Ded�
 **Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `sala-aula-simulacao`; objetos `painel-simulacao`, `cartao-socio`, `cartao-dividendo`, `linha-tempo-acao`, `etiqueta-cotacao`, `setas-caixa`, `barra-resultado`, `linha-tempo-nova`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a12-p02 · Bolsa, índices e diferentes fundos
-Duração estimada: 110 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: feira gigante que vira painel fictício de negociação
+Duração estimada: 120 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: feira gigante que vira painel fictício de negociação
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,11 +44,12 @@ Duração estimada: 110 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zapp
 | 9 | “Na bolsa também há fundos, cestas que juntam vários investimentos” | comparação | Duas cestas: ETF, com pedaços de várias empresas e uma setinha para o placar; FII, com prédios e galpões e uma moedinha de aluguel. | Helena `apresentar` | placar | nomear |
 | 10 | “Agora uma carteira de exemplo com trezentos reais na ação A e cem na ação B” | comparação | Duas barras em escala fixa, A 300 e B 100, com os cartões +10% e −20%; os pedaços em reais e o total ficam vazios. | Helena sai do quadro; câmera parada | cestas pequenas no canto | nova situação |
 | 11 | “a carteira termina em alta, em queda ou sem variação?” | comparação | As barras paradas com os lugares dos pedaços vazios e o placar da carteira em branco. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 12 | “Primeiro, reconstrua o caixa com o que saiu e o que voltou” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Zappy:** “Sobe dois, cai dez, então o grupo caiu oito por cento!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** A carteira com as barras de 300 e 100, os cartões de +10% e −20% e o placar em branco.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `zappy`; cenário `feira-bolsa`; objetos `feira-pedacos`, `painel-ficticio`, `cartao-b3`, `cartao-ibovespa`, `meme-placar`, `barras-gigante-pequena`, `cesta-fundo`, `cartao-etf`, `cartao-fii`, `carteira-a-b`. O que ainda falta desenhar está no [README](README.md).

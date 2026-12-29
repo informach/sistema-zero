@@ -1,4 +1,4 @@
-A turma da escola está organizando a feira de ciência na Estação Aberta, a antiga estação de trem do bairro. Antes da feira, tem o intervalo de todo dia, e quem cuida da rádio da escola é o Dedé. No intervalo, só cabem músicas de até 3 minutos, e a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos. Um programa resolve isso percorrendo a lista item por item: compara cada duração com o limite e guarda o nome de quem passa. Quais músicas entram na playlist? Aponte. A de 3 e a de 2, porque até 3 inclui o próprio 3. E se a regra fosse menos de 3 minutos, quem sairia? E por que guardar o nome da música, e não a duração? Guarde essa ideia, porque daqui a pouco é você quem vai percorrer a lista de kits da feira.
+A turma da escola está organizando a feira de ciência na Estação Aberta, a antiga estação de trem do bairro. Antes da feira, tem o intervalo de todo dia, e quem cuida da rádio da escola é o Dedé. No intervalo, só cabem músicas de até 3 minutos, e a lista dele tem quatro músicas com 4, 3, 5 e 2 minutos. Um programa resolve isso percorrendo a lista item por item: compara cada duração com o limite e guarda o nome de quem passa. Quais músicas entram na playlist? Aponte. A de 3 e a de 2, porque até 3 inclui o próprio 3.
 
 Monte a lista dos postos que precisam de reposição.
 
@@ -14,7 +14,7 @@ A regra está certa. Agora pense em quem vai levar os kits: o que a lista precis
 
 B e D precisam de kits. C tem exatamente três e já pode abrir, por isso ficou fora.
 
-No jogo da Debinha, a mochila é uma lista: na posição 1 ficam 2 poções, na 2, 10 flechas, e na 3, 1 maçã. Ela achou 3 maçãs num baú, e o Dedé quis ajudar. “Deixa comigo, eu ponho as maçãs na mochila.” Ele escreveu 3 na posição 2, e as flechas viraram 3. Depois, pôs 3 na posição 3, e a maçã que já estava lá sumiu da conta. Atualizar um item pede duas decisões: a posição certa e a operação certa, somar ao que já tinha ou trocar pelo valor novo. Para conferir, compare cada posição antes e depois: só uma pode mudar. Quantas maçãs a mochila devia ter? Mostre com os dedos. Quatro: a de antes mais as 3 do baú. Por que olhar só o total de itens da mochila pode esconder um erro de posição? Agora é a sua vez: monte a lista de reposição e, depois, registre uma entrega sem mexer nos outros postos.
+No jogo da Debinha, a mochila é uma lista: na posição 1 ficam 2 poções, na 2, 10 flechas, e na 3, 1 maçã. Ela achou 3 maçãs num baú, e o Dedé quis ajudar. “Deixa comigo, eu ponho as maçãs na mochila.” Ele escreveu 3 na posição 2, e as flechas viraram 3. Depois, pôs 3 na posição 3, e a maçã que já estava lá sumiu da conta. Atualizar um item pede duas decisões: a posição certa e a operação certa, somar ao que já tinha ou trocar pelo valor novo. Para conferir, compare cada posição antes e depois: só uma pode mudar. Quantas maçãs a mochila devia ter? Mostre com os dedos. Quatro: a de antes mais as 3 do baú.
 
 Chegaram dois kits para o posto B. Atualize o saldo dele.
 
@@ -30,7 +30,7 @@ A posição está certa. Agora a operação: o kit que já estava em B continua 
 
 Só B mudou, de um para três. Conferir as demais posições ajuda a detectar alterações indevidas.
 
-O Dedé tem figurinhas repetidas para trocar com a turma, mas elas estão fora de ordem: 31, 7, 22 e 15. No olho, ele arrumou 7, 22, 15 e 31, e na hora da troca ninguém achou nada. A Debinha propôs um método: olhar a pilha inteira, tirar a menor que ainda está lá e pôr no fim da fila pronta. Depois, repetir com o que sobrou, até a pilha acabar. Esse método se chama ordenação por seleção, porque a cada rodada você seleciona o menor. Qual figurinha sai da pilha na primeira rodada? Aponte. A 7. Na rodada seguinte, sobram 31, 22 e 15, e sai a 15. “Não era mais rápido pegar sempre a figurinha de cima?” Mais rápido é, Zappy. Mas por que o método manda olhar a pilha inteira a cada rodada? Guarde essa ideia, porque daqui a pouco é você quem vai pôr em ordem os crachás da recepção da feira.
+O Dedé tem figurinhas repetidas para trocar com a turma, mas elas estão fora de ordem: 31, 7, 22 e 15. No olho, ele arrumou 7, 22, 15 e 31, e na hora da troca ninguém achou nada. A Debinha propôs um método: olhar a pilha inteira, tirar a menor que ainda está lá e pôr no fim da fila pronta. Depois, repetir com o que sobrou, até a pilha acabar. Esse método se chama ordenação por seleção, porque a cada rodada você seleciona o menor. Qual figurinha sai da pilha na primeira rodada? Aponte. A 7. Na rodada seguinte, sobram 31, 22 e 15, e sai a 15. “Não era mais rápido pegar sempre a figurinha de cima?”
 
 Organize os códigos do menor para o maior.
 
@@ -46,7 +46,7 @@ O primeiro código está certo. Leia a fila da esquerda para a direita: onde um 
 
 Com os códigos em ordem, uma comparação pode eliminar vários candidatos.
 
-A Debinha pensou num número de 1 a 100 e desafiou o Dedé: ele chuta, e ela só responde maior ou menor. O Dedé começou no 1, depois 2, depois 3, e no chute 30 desistiu. A Debinha mostrou outro jeito: chutar sempre o meio do que ainda pode ser. Primeiro chute: 50. Se a resposta for menor, todo o pedaço de 50 para cima sai de uma vez, e sobra de 1 a 49. Com os números em ordem, cada resposta descarta metade. Isso se chama busca binária. Quando o trecho tem dois meios, combine antes qual usar, e use sempre o mesmo. “Menor que 50, e duvido que você acerte.” Qual é o próximo chute? Diga em voz alta. 25, o meio de 1 a 49. Por que esse método não serve se os números estiverem fora de ordem? Agora é a sua vez: ordene os crachás por seleção e, depois, ache um código pela busca binária.
+A Debinha pensou num número de 1 a 100 e desafiou o Dedé: ele chuta, e ela só responde maior ou menor. O Dedé começou no 1, depois 2, depois 3, e no chute 30 desistiu. A Debinha mostrou outro jeito: chutar sempre o meio do que ainda pode ser. Primeiro chute: 50. Se a resposta for menor, todo o pedaço de 50 para cima sai de uma vez, e sobra de 1 a 49. Com os números em ordem, cada resposta descarta metade. Isso se chama busca binária. Quando o trecho tem dois meios, combine antes qual usar, e use sempre o mesmo. “Menor que 50, e duvido que você acerte.” Qual é o próximo chute? Diga em voz alta. 25, o meio de 1 a 49.
 
 Ache o código 12 pela busca binária.
 
@@ -62,7 +62,7 @@ O primeiro meio está certo. Agora: que trecho ainda pode ter o 12? O meio dele 
 
 A busca consultou 18, depois 6 e enfim 12. Com a lista em ordem, era seguro descartar um trecho inteiro.
 
-O Dedé está desenhando a estampa da camiseta da feira: um triângulo com triângulos menores nos cantos, e esses com outros ainda menores. Ele escreveu uma regra só: se o nível ainda não chegou a zero, desenha o triângulo e chama a mesma regra três vezes, uma por canto, com o nível menos 1. No nível zero, não desenha nada e para. Uma regra que chama a si mesma num problema menor se chama recursão, e o zero é o caso de parada. Na primeira versão, sem a parada, o notebook ficou desenhando até o limite de segurança cortar. Com nível 2, quantos triângulos aparecem? Mostre com os dedos. Quatro: o grande e os três do nível 1. E se cada chamada recebesse o mesmo nível, o desenho terminaria? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai programar a árvore de luz da feira.
+O Dedé está desenhando a estampa da camiseta da feira: um triângulo com triângulos menores nos cantos, e esses com outros ainda menores. Ele escreveu uma regra só: se o nível ainda não chegou a zero, desenha o triângulo e chama a mesma regra três vezes, uma por canto, com o nível menos 1. No nível zero, não desenha nada e para. Uma regra que chama a si mesma num problema menor se chama recursão, e o zero é o caso de parada. Na primeira versão, sem a parada, o notebook ficou desenhando até o limite de segurança cortar. Com nível 2, quantos triângulos aparecem? Mostre com os dedos. Quatro: o grande e os três do nível 1.
 
 Programe a função que desenha a árvore de luz.
 
@@ -78,7 +78,7 @@ A parada está certa. Agora siga os níveis a partir do 3: a árvore desenhou os
 
 Um ramo gerou dois, depois quatro. O caso zero encerrou as chamadas. São sete segmentos.
 
-Na fila do show da escola, a Debinha queria saber a posição dela, mas a fila dobrava o corredor. “Ei, você sabe a sua posição na fila?” A pessoa da frente também não sabia e perguntou adiante, até o primeiro da fila, que respondeu: um, não tem ninguém na minha frente. Aí a resposta voltou: cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás. Na ida, as perguntas só se empilham; o cálculo acontece na volta, quando cada chamada devolve a sua parte. A Debinha era a quinta. Que número a pessoa da frente devolveu para ela? Diga em voz alta. Quatro, e ela somou 1. E se cada pessoa só repassasse o número que recebeu, que resposta chegaria à Debinha? Por quê? Agora é a sua vez: programe a árvore de luz e, depois, some as cadeiras do palco por recursão.
+Na fila do show da escola, a Debinha queria saber a posição dela, mas a fila dobrava o corredor. “Ei, você sabe a sua posição na fila?” A pessoa da frente também não sabia e perguntou adiante, até o primeiro da fila, que respondeu: um, não tem ninguém na minha frente. Aí a resposta voltou: cada pessoa pegou o número que recebeu, somou 1 e devolveu para trás. Na ida, as perguntas só se empilham; o cálculo acontece na volta, quando cada chamada devolve a sua parte. A Debinha era a quinta. Que número a pessoa da frente devolveu para ela? Diga em voz alta. Quatro, e ela somou 1.
 
 Some as quatro fileiras por recursão.
 
@@ -94,7 +94,7 @@ A chamada está certa. Agora olhe a volta: soma(4) contou as cadeiras das fileir
 
 Ao voltar do zero, os subtotais foram um, três, seis e dez.
 
-O atendimento automático do jogo do Dedé primeiro pergunta se o problema é com pagamento. Se é, manda para uma pessoa da equipe. Se não é, faz outra pergunta: o jogo trava? Se trava, mostra a página de atualização; se não trava, manda para o fórum. Desenhado, isso parece uma árvore de cabeça para baixo: a primeira pergunta é a raiz, cada resposta abre um ramo, e cada ponta é um destino. Por isso se chama árvore de decisão. “E se for pagamento e o jogo também travar?” Boa, Zappy. O Dedé perdeu uma skin, não pagou nada e o jogo não trava. Para onde ele vai? Aponte. Para o fórum, depois de duas perguntas. E o caso do Zappy: por que ele nunca vê a segunda pergunta? O que isso diz sobre a ordem das perguntas? Guarde essa ideia, porque daqui a pouco é você quem vai programar o totem da feira.
+O atendimento automático do jogo do Dedé primeiro pergunta se o problema é com pagamento. Se é, manda para uma pessoa da equipe. Se não é, faz outra pergunta: o jogo trava? Se trava, mostra a página de atualização; se não trava, manda para o fórum. Desenhado, isso parece uma árvore de cabeça para baixo: a primeira pergunta é a raiz, cada resposta abre um ramo, e cada ponta é um destino. Por isso se chama árvore de decisão. “E se for pagamento e o jogo também travar?” Boa, Zappy. O Dedé perdeu uma skin, não pagou nada e o jogo não trava. Para onde ele vai? Aponte. Para o fórum, depois de duas perguntas.
 
 Programe o totem para levar cada visitante ao lugar certo.
 
@@ -110,7 +110,7 @@ Quem veio passear está no lugar certo. Siga o ramo de quem tem oficina: o lugar
 
 Os três perfis chegaram a seus destinos. A segunda pergunta só foi necessária em duas rotas.
 
-A Debinha quer ir de casa até o cinema e abriu o mapa do bairro. Ela desenhou cada lugar como um ponto e cada rua como uma linha: da casa saem linhas para o terminal, para a praça e para a padaria, e o terminal e a praça também se ligam ao cinema. Uma rua vale nos dois sentidos, e dá para passar duas vezes pelo mesmo lugar. Um desenho de pontos e ligações assim se chama grafo. Na árvore, cada resposta só leva adiante; no grafo, pode haver mais de um caminho. Quantos lugares estão a um trecho da casa? Mostre com os dedos. Três: terminal, praça e padaria. Se a rua entre a praça e o cinema fechar, ela ainda chega em dois trechos? Por onde, e por que a padaria não ajuda? Agora é a sua vez: programe o totem para três visitantes e, depois, ligue a entrada da feira ao palco.
+A Debinha quer ir de casa até o cinema e abriu o mapa do bairro. Ela desenhou cada lugar como um ponto e cada rua como uma linha: da casa saem linhas para o terminal, para a praça e para a padaria, e o terminal e a praça também se ligam ao cinema. Uma rua vale nos dois sentidos, e dá para passar duas vezes pelo mesmo lugar. Um desenho de pontos e ligações assim se chama grafo. Na árvore, cada resposta só leva adiante; no grafo, pode haver mais de um caminho. Quantos lugares estão a um trecho da casa? Mostre com os dedos. Três: terminal, praça e padaria.
 
 Ligue a Entrada ao Palco em dois trechos.
 
@@ -126,7 +126,7 @@ O primeiro trecho está certo. Agora confira onde o segundo trecho termina.
 
 A rota tem dois trechos. Troque Jardim por Praça, ou o contrário, para testar outro caminho.
 
-No jogo que a Debinha está programando, o guarda do castelo faz só duas coisas: ou patrulha, ou persegue. Cada situação é um estado. O que faz trocar de estado é um evento: se ele vê o jogador, passa a perseguir; se perde o jogador de vista, volta a patrulhar. No desenho, os estados viram caixas e os eventos viram setas entre elas. Um sistema assim se chama máquina de estados, ou autômato. Na versão antiga, quando o jogador pulava, o guarda saía correndo atrás dele. Começando em patrulha, o guarda vê o jogador, e o jogador pula. Em que estado o guarda termina? Aponte. Perseguindo: o pulo não tem seta. Então que seta a mais fazia o pulo mudar o guarda? Por que ela não deveria existir? Guarde essa ideia, porque daqui a pouco é você quem vai programar a catraca da feira.
+No jogo que a Debinha está programando, o guarda do castelo faz só duas coisas: ou patrulha, ou persegue. Cada situação é um estado. O que faz trocar de estado é um evento: se ele vê o jogador, passa a perseguir; se perde o jogador de vista, volta a patrulhar. No desenho, os estados viram caixas e os eventos viram setas entre elas. Um sistema assim se chama máquina de estados, ou autômato. Na versão antiga, quando o jogador pulava, o guarda saía correndo atrás dele. Começando em patrulha, o guarda vê o jogador, e o jogador pula. Em que estado o guarda termina? Aponte. Perseguindo: o pulo não tem seta.
 
 Programe a catraca para que cada ingresso válido deixe passar uma pessoa só.
 
@@ -142,7 +142,7 @@ O ingresso já abre a catraca. Mas o segundo visitante passou sem ingresso: o qu
 
 Um ingresso liberou uma única passagem. O último evento foi ignorado com a catraca fechada.
 
-O celular do Dedé tem dois estados: bloqueado e desbloqueado. A digital desbloqueia, e o botão do lado bloqueia. Só que ele tirou o bloqueio por tempo e deixou o celular na mesa do intervalo. “Quem colocou a careta da Debinha no meu papel de parede?” Faltava uma transição: o evento tempo sem uso, saindo de desbloqueado. Para achar uma falha assim, primeiro reproduza a sequência; depois mude só a seta que faltou e teste de novo. Depois da digital e de cinco minutos sem uso, o celular do Dedé continua desbloqueado? Responda com o polegar. Continua, e qualquer pessoa mexe. Por que acrescentar só a seta do tempo, sem mexer na digital? E que teste mostra que a digital ainda funciona? Agora é a sua vez: programe a catraca e, depois, corrija a falha de quem valida o ingresso e desiste.
+O celular do Dedé tem dois estados: bloqueado e desbloqueado. A digital desbloqueia, e o botão do lado bloqueia. Só que ele tirou o bloqueio por tempo e deixou o celular na mesa do intervalo. “Quem colocou a careta da Debinha no meu papel de parede?” Faltava uma transição: o evento tempo sem uso, saindo de desbloqueado. Para achar uma falha assim, primeiro reproduza a sequência; depois mude só a seta que faltou e teste de novo. Depois da digital e de cinco minutos sem uso, o celular do Dedé continua desbloqueado? Responda com o polegar. Continua, e qualquer pessoa mexe.
 
 Corrija a falha sem bloquear o ingresso válido.
 
@@ -158,7 +158,7 @@ A entrada com ingresso continua certa. Agora o fim do prazo: em que estado a cat
 
 O ingresso abriu a catraca e o prazo a fechou. A última passagem foi bloqueada.
 
-Na eleição do grêmio, a Debinha e o Dedé contam os votos de seis urnas, e cada urna leva um minuto. Sozinha, a Debinha levaria seis minutos. Se cada um pega uma parte e os dois contam juntos, o trabalho anda em paralelo. “Deixa que eu conto quatro, sou mais rápido.” Com duas urnas, a Debinha terminou em dois minutos e ficou esperando. Em paralelo, o tempo é o de quem demora mais. No fim, cada um tem um subtotal, e o resultado é a soma dos dois, com cada urna contada uma vez. Como dividir as seis urnas para terminar mais rápido, e em quantos minutos? Mostre com os dedos. Três urnas para cada um, em três minutos. E se uma mesma urna fosse contada pelos dois, o que aconteceria com o total? Guarde essa ideia, porque daqui a pouco é você quem vai dividir a contagem de kits entre dois balcões.
+Na eleição do grêmio, a Debinha e o Dedé contam os votos de seis urnas, e cada urna leva um minuto. Sozinha, a Debinha levaria seis minutos. Se cada um pega uma parte e os dois contam juntos, o trabalho anda em paralelo. “Deixa que eu conto quatro, sou mais rápido.” Com duas urnas, a Debinha terminou em dois minutos e ficou esperando. Em paralelo, o tempo é o de quem demora mais. No fim, cada um tem um subtotal, e o resultado é a soma dos dois, com cada urna contada uma vez. Como dividir as seis urnas para terminar mais rápido, e em quantos minutos? Mostre com os dedos. Três urnas para cada um, em três minutos.
 
 Conte as quatro caixas em dois minutos e registre o total.
 
@@ -174,7 +174,7 @@ A divisão cabe nos dois minutos. Agora o registro: ele junta o que os dois balc
 
 Os balcões contaram sete e cinco em paralelo. Em dois minutos havia doze kits registrados.
 
-Na gincana, o placar da sala fica numa planilha que a turma toda edita. Estava em 10. O Dedé abriu, leu 10 e foi somar os 3 pontos da prova de música. Ao mesmo tempo, a Debinha também leu 10 e foi somar os 5 da dança. O Dedé gravou 13. Logo depois, a Debinha gravou 15, feito com o 10 que tinha lido. A última gravação apagou a primeira, e nenhum erro apareceu. Quando dois usam o mesmo valor ao mesmo tempo, a ordem de ler e gravar muda o resultado; isso se chama concorrência, e a pontuação sumida é uma atualização perdida. Quanto o placar deveria mostrar? Diga em voz alta. 18: 10, mais 3, mais 5. Por que a planilha não percebeu nada, se cada conta estava certa? Agora é a sua vez: divida a contagem entre dois balcões e, depois, registre duas retiradas do mesmo estoque sem perder nenhuma.
+Na gincana, o placar da sala fica numa planilha que a turma toda edita. Estava em 10. O Dedé abriu, leu 10 e foi somar os 3 pontos da prova de música. Ao mesmo tempo, a Debinha também leu 10 e foi somar os 5 da dança. O Dedé gravou 13. Logo depois, a Debinha gravou 15, feito com o 10 que tinha lido. A última gravação apagou a primeira, e nenhum erro apareceu. Quando dois usam o mesmo valor ao mesmo tempo, a ordem de ler e gravar muda o resultado; isso se chama concorrência, e a pontuação sumida é uma atualização perdida. Quanto o placar deveria mostrar? Diga em voz alta. 18: 10, mais 3, mais 5.
 
 Registre as duas retiradas sem perder uma atualização.
 
@@ -190,7 +190,7 @@ Começar por uma leitura está certo. Agora acompanhe o saldo: quando o segundo 
 
 Restaram dois kits. Encerrar uma atualização antes da outra protegeu o saldo compartilhado.
 
-O Dedé abriu um vídeo no celular. “Então o vídeo está guardado aqui dentro, né?” Parece, Zappy, mas ele mora num computador de uma empresa, bem longe, chamado servidor. O pedido sai do celular, passa pelo roteador do wi-fi de casa, que é a rede local, chega ao provedor, a empresa que leva a internet até a casa, e atravessa outras redes até o servidor. A internet é isso: muitas redes ligadas umas às outras, uma rede de redes. A resposta faz o caminho de volta, nem sempre pelas mesmas ligações. Depois de sair do celular, por onde o pedido passa primeiro? Aponte. Pelo roteador de casa. Se uma ligação entre duas redes do meio cair, por que às vezes o vídeo continua e às vezes trava? Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de um pedido na feira.
+O Dedé abriu um vídeo no celular. “Então o vídeo está guardado aqui dentro, né?” Parece, Zappy, mas ele mora num computador de uma empresa, bem longe, chamado servidor. O pedido sai do celular, passa pelo roteador do wi-fi de casa, que é a rede local, chega ao provedor, a empresa que leva a internet até a casa, e atravessa outras redes até o servidor. A internet é isso: muitas redes ligadas umas às outras, uma rede de redes. A resposta faz o caminho de volta, nem sempre pelas mesmas ligações. Depois de sair do celular, por onde o pedido passa primeiro? Aponte. Pelo roteador de casa.
 
 Monte o caminho do pedido até o serviço.
 
@@ -206,7 +206,7 @@ O pedido começa no lugar certo. Agora olhe onde a ligação caiu: a rede do pav
 
 O celular pediu o mapa através de redes conectadas. A resposta pode seguir outro caminho.
 
-A Debinha guarda um print com o horário do ônibus, porque print abre até sem internet. “Com o print, eu nunca perco o ônibus.” Só que hoje a empresa mudou o horário, e o print é de ontem. Na saída da escola, o wi-fi caiu. Ela tem duas cópias do horário. A do celular, a cópia local, abre na hora, mas pode estar velha. A do aplicativo da empresa fica em outro servidor, uma réplica atualizada, e só chega pela rede. O caminho do wi-fi caiu; o dos dados móveis, não. O print abre sem internet? Responda com o polegar. Abre, só que com o horário de ontem. Antes de confiar numa cópia, o que você confere nela? E o que precisa estar funcionando para chegar à de hoje? Agora é a sua vez: monte o caminho do pedido do mapa e, depois, mostre a mudança de hoje mesmo com uma conexão fora do ar.
+A Debinha guarda um print com o horário do ônibus, porque print abre até sem internet. “Com o print, eu nunca perco o ônibus.” Só que hoje a empresa mudou o horário, e o print é de ontem. Na saída da escola, o wi-fi caiu. Ela tem duas cópias do horário. A do celular, a cópia local, abre na hora, mas pode estar velha. A do aplicativo da empresa fica em outro servidor, uma réplica atualizada, e só chega pela rede. O caminho do wi-fi caiu; o dos dados móveis, não. O print abre sem internet? Responda com o polegar. Abre, só que com o horário de ontem.
 
 Mostre a mudança de hoje apesar da falha.
 
@@ -222,7 +222,7 @@ A réplica tem a mudança de hoje. Agora: por qual conexão o pedido chega até 
 
 A réplica atual chegou pela rede alternativa. Sem rede, restaria o mapa anterior, com aviso de data.
 
-O Dedé recebeu uma mensagem de um amigo do time: baixa esse mod, skin infinita, só funciona hoje! Junto veio um arquivo para instalar. “Vou instalar agora, antes que acabe.” Três coisas não batem: o amigo nunca escreve assim, o arquivo chegou sem pedido, e a mensagem tem pressa, para você agir antes de pensar. Um programa feito para causar dano, um programa malicioso, costuma se disfarçar de coisa divertida, e precisa ser aberto para agir. Abrir o arquivo para ver se ele é seguro é uma boa ideia? Responda com o polegar. Não. O arquivo fica fechado, e na dúvida, um adulto de confiança ajuda. Se a conta do amigo foi invadida, como o Dedé confirma que foi ele mesmo, sem usar essa conversa? Guarde essa ideia, porque daqui a pouco é você quem vai conferir um convite da feira com anexo.
+O Dedé recebeu uma mensagem de um amigo do time: baixa esse mod, skin infinita, só funciona hoje! Junto veio um arquivo para instalar. “Vou instalar agora, antes que acabe.” Três coisas não batem: o amigo nunca escreve assim, o arquivo chegou sem pedido, e a mensagem tem pressa, para você agir antes de pensar. Um programa feito para causar dano, um programa malicioso, pode vir disfarçado de jogo. Instalar o arquivo pode pôr o aparelho em risco. Abrir o arquivo para ver se ele é seguro é uma boa ideia? Responda com o polegar. Não. O arquivo fica fechado, e na dúvida, um adulto de confiança ajuda.
 
 Decida o que fazer com essa mensagem.
 
@@ -238,7 +238,7 @@ O anexo ficou seguro. Falta a confirmação: se a mensagem for falsa, quem respo
 
 O arquivo não foi aberto. A equipe pode confirmar o pedido por um contato independente.
 
-A Debinha instalou um aplicativo de papel de parede no tablet. Depois, a página inicial do navegador mudou sozinha e começaram a pular anúncios. “É vírus, então apaga tudo, né?” Calma, Zappy. Pode ser um programa malicioso, que copia o que você digita. Mas pode ser outra coisa, como um aplicativo cheio de propaganda. Um sinal sozinho não confirma nada. O mais seguro é parar de usar, não digitar senha nenhuma e chamar quem cuida do aparelho, contando o que viu. Qual destas frases é o que ela viu: a página inicial mudou sozinha, ou o tablet pegou vírus? Aponte. A primeira. A outra é um palpite. Por que contar o que você viu ajuda mais do que um diagnóstico com certeza? Agora é a sua vez: confira o convite com anexo e, depois, decida o que fazer com um computador da feira que age sozinho.
+A Debinha instalou um aplicativo de papel de parede no tablet. Depois, a página inicial do navegador mudou sozinha e começaram a pular anúncios. “É vírus, então apaga tudo, né?” Calma, Zappy. Pode ser um programa malicioso, que copia o que você digita. Mas pode ser outra coisa, como um aplicativo cheio de propaganda. Um sinal sozinho não confirma nada. O mais seguro é parar de usar, não digitar senha nenhuma e chamar quem cuida do aparelho, contando o que viu. Qual destas frases é o que ela viu: a página inicial mudou sozinha, ou o tablet pegou vírus? Aponte. A primeira. A outra é um palpite.
 
 Decida o que fazer com o computador da feira.
 
@@ -254,7 +254,7 @@ Parar de usar foi a escolha certa. Agora o relato: conte ao suporte o que você 
 
 A equipe recebeu sinais observáveis. Isso permite investigar uma possível ação maliciosa sem afirmar uma causa ainda incerta.
 
-Na mesma semana, o Dedé perdeu um pen drive e a Debinha esqueceu o celular no ônibus. No pen drive, as fotos da turma estavam numa pasta com nome de disfarce: trabalho de geografia. “Relaxa, ninguém abre pasta de geografia.” Quem achar abre a pasta e vê tudo, porque o nome não muda o conteúdo. O celular da Debinha guarda tudo embaralhado com criptografia: sem a chave, quem copia vê só uma sopa de letras. Quando ela desbloqueia, o sistema usa a chave e mostra tudo a quem está usando. Quem achar o pen drive consegue ver as fotos? Responda com o polegar. Consegue: o disfarce não protege nada. E se o celular criptografado ficar desbloqueado na mesa, o que a criptografia ainda protege? O que falta? Guarde essa ideia, porque daqui a pouco é você quem vai proteger uma lista num aparelho da feira.
+Na mesma semana, o Dedé perdeu um pen drive e a Debinha esqueceu o celular no ônibus. No pen drive, as fotos da turma estavam numa pasta com nome de disfarce: trabalho de geografia. “Relaxa, ninguém abre pasta de geografia.” Quem achar abre a pasta e vê tudo, porque o nome não muda o conteúdo. O celular da Debinha guarda tudo embaralhado com criptografia: sem a chave, quem copia vê só uma sopa de letras. Quando ela desbloqueia, o sistema usa a chave e mostra tudo a quem está usando. Quem achar o pen drive consegue ver as fotos? Responda com o polegar. Consegue: o disfarce não protege nada.
 
 Proteja a lista guardada no aparelho da feira.
 
@@ -270,7 +270,7 @@ O disco está protegido. Mas, depois do desbloqueio, quem consegue abrir a lista
 
 O disco protegido reduz a exposição em caso de perda. As permissões restringem a leitura durante o uso.
 
-No wi-fi aberto da praça, a Debinha entrou no site do jogo para trocar a senha. No endereço, apareceu um cadeado. Ele quer dizer que a conexão usa TLS, um protocolo que embaralha o caminho entre o celular e o site. Quem está na mesma rede da praça vê que ela acessou o site, mas não vê a senha. Do outro lado, o site lê a senha normalmente: ela é para ele. E um site falso também pode ter cadeado: o cadeado protege o caminho, não diz se o destino é o certo. Alguém na rede da praça consegue ler a senha nova? Responda com o polegar. Não consegue. Se ela mandasse uma foto da turma ao grupo errado, por um aplicativo com cadeado, o cadeado resolveria? Agora é a sua vez: proteja uma lista no aparelho e, depois, mande um relatório da feira pelo caminho protegido para quem pode recebê-lo.
+No wi-fi aberto da praça, a Debinha entrou no site do jogo para trocar a senha. Nesse navegador, a conexão segura aparece com um cadeado. Ele quer dizer que a conexão usa TLS, um protocolo que protege os dados em trânsito entre o celular e o site. Quem só observa o tráfego nessa rede não consegue ler a senha nessa conexão. Do outro lado, o site lê a senha normalmente: ela é para ele. E um site falso também pode ter cadeado: o cadeado protege o caminho, não diz se o destino é o certo. Alguém na rede da praça consegue ler a senha nova? Responda com o polegar. Não consegue.
 
 Envie o relatório com segurança.
 
@@ -286,7 +286,7 @@ O caminho está protegido. Agora o destino: quem vai estar do outro lado?
 
 O canal protege o trânsito. O destinatário autorizado ainda lê o conteúdo e precisa cuidar da cópia.
 
-O Dedé baixou um aplicativo de teste: qual personagem de anime você é? Antes do resultado, o aplicativo pediu três coisas: a câmera, para montar a foto com o personagem, a localização o tempo todo e a lista de contatos. Dado pessoal é o que diz quem você é, onde está ou com quem fala. A localização contínua mostra a sua rotina inteira: a casa, a escola, a hora em que você sai. E os contatos entregam gente que nunca baixou o aplicativo. A pergunta que resolve é: para esta tarefa, esse dado é necessário? Qual dos três pedidos tem a ver com montar a foto? Aponte. A câmera. Os outros dois não mudam o resultado. Por que dar os contatos expõe pessoas que nem sabem que o aplicativo existe? Guarde essa ideia, porque daqui a pouco é você quem vai traçar uma rota no mapa da feira.
+O Dedé baixou um aplicativo de teste: qual personagem de anime você é? Antes do resultado, o aplicativo pediu três coisas: a câmera, para montar a foto com o personagem, a localização o tempo todo e a lista de contatos. Dado pessoal é o que diz quem você é, onde está ou com quem fala. A localização contínua mostra a sua rotina inteira: a casa, a escola, a hora em que você sai. E os contatos entregam gente que nunca baixou o aplicativo. A pergunta que resolve é: para esta tarefa, esse dado é necessário? Qual dos três pedidos tem a ver com montar a foto? Aponte. A câmera. Os outros dois não mudam o resultado.
 
 Trace uma rota usando apenas o dado necessário.
 
@@ -302,7 +302,7 @@ A origem está certa. Agora os contatos: eles mudam alguma coisa na rota?
 
 A rota manual usa o portão e dispensa acesso aos contatos e ao histórico de movimentos.
 
-A Debinha viu um sorteio de fone: era só se cadastrar com nome, e-mail e telefone. Nos termos, depois de muita rolagem, estava escrito: os dados poderão ser compartilhados com empresas parceiras para fins de marketing, por prazo indeterminado. Para entregar o fone, a loja precisa de um contato. Só que a frase abre outros usos, sem dizer quem recebe e sem data para apagar. Três perguntas ajudam a ler um termo: para que os dados vão servir, por quanto tempo ficam guardados e com quem são compartilhados. Para entregar o prêmio, a loja precisa de um contato? Responda com o polegar. Precisa. O problema é o resto da frase. Por que o prazo indeterminado pesa tanto quanto as empresas parceiras? Agora é a sua vez: trace uma rota no mapa da feira e, depois, leia os termos de um serviço de lembretes.
+A Debinha viu um sorteio de fone: era só se cadastrar com nome, e-mail e telefone. Nos termos, depois de muita rolagem, estava escrito: os dados poderão ser compartilhados com empresas parceiras para fins de marketing, por prazo indeterminado. Para entregar o fone, a loja precisa de um contato. Só que a frase abre outros usos, sem dizer quem recebe e sem data para apagar. Três perguntas ajudam a ler um termo: para que os dados vão servir, por quanto tempo ficam guardados e com quem são compartilhados. Para entregar o prêmio, a loja precisa de um contato? Responda com o polegar. Precisa. O problema é o resto da frase.
 
 Leia a cláusula e decida o que fazer com os lembretes.
 
@@ -318,7 +318,7 @@ Você achou o uso a mais. Agora releia a pergunta e a decisão: elas tratam do q
 
 A cláusula amplia a finalidade. Sem prazo e destinatários claros, é possível adiar o aceite e pedir apoio.
 
-O Dedé fez uma enquete no grupo do time de futsal: treino no sábado de manhã? Nove dos doze jogadores votaram sim. Ele pediu para uma ferramenta de inteligência artificial resumir, e veio a frase: 75% dos alunos da escola preferem treinar no sábado. A conta está certa: 9 de 12 é 75%. O problema é quem foi ouvido. Só o time viu a pergunta, e o resumo falou da escola inteira. O grupo de pessoas que respondeu se chama amostra, e uma conclusão só vale para quem a amostra representa. Quem respondeu à enquete do Dedé? Aponte. Só os doze do time. Que informação você pediria antes de repassar essa frase? E por que uma resposta bem escrita não prova que está certa? Guarde essa ideia, porque daqui a pouco é você quem vai revisar o resumo de uma consulta sobre a feira.
+O Dedé fez uma enquete no grupo do time de futsal: treino no sábado de manhã? Nove dos doze jogadores votaram sim. Ele pediu para uma ferramenta de inteligência artificial resumir, e veio a frase: 75% dos alunos da escola preferem treinar no sábado. A conta está certa: 9 de 12 é 75%. O problema é quem foi ouvido. Só o time viu a pergunta, e o resumo falou da escola inteira. O grupo de pessoas que respondeu se chama amostra, e uma conclusão só vale para quem a amostra representa. Quem respondeu à enquete do Dedé? Aponte. Só os doze do time.
 
 Confira se o resumo da IA está certo.
 
@@ -334,7 +334,7 @@ A conta está certa. Agora: quem respondeu à pergunta? E o que fazer antes de f
 
 Oito de dez equivalem a oitenta por cento entre os respondentes. A seleção pelo clube limita a conclusão.
 
-A Debinha viu um vídeo com cara de teste sério: um fone gamer cuja bateria dura três dias. No canto, uma hashtag publi pequena, e no fim, um link de compra com desconto. Publicidade paga não quer dizer mentira; quer dizer que quem fala tem interesse na venda. Por isso a pergunta muda: como essa bateria foi medida, por quanto tempo e por quem? “Mas mil comentários elogiando não provam nada?” Provam outra coisa, Zappy: quantas pessoas gostaram, não quantas horas a bateria aguentou. Qual pista mostra que o vídeo é um anúncio? Aponte. A hashtag publi e o link de compra. Patrocínio quer dizer que a promessa é falsa? Que teste mostraria se a bateria dura mesmo três dias? Agora é a sua vez: revise o resumo de uma consulta e, depois, avalie a promessa de um vídeo patrocinado.
+A Debinha viu um vídeo com cara de teste sério: um fone gamer cuja bateria dura três dias. No canto, uma hashtag publi pequena, e no fim, um link de compra com desconto. Publicidade paga não quer dizer mentira; quer dizer que quem fala tem interesse na venda. Por isso a pergunta muda: como essa bateria foi medida, por quanto tempo e por quem? “Mas mil comentários elogiando não provam nada?” Provam outra coisa, Zappy: quantas pessoas gostaram, não quantas horas a bateria aguentou. Qual pista mostra que o vídeo é um anúncio? Aponte. A hashtag publi e o link de compra.
 
 Analise o vídeo antes de acreditar na promessa.
 
@@ -350,7 +350,7 @@ A finalidade está certa. Agora: que dado mostraria se a fila ficou mesmo menor?
 
 A fonte tem interesse na venda. Uma comparação justa exige condições semelhantes e dados verificáveis.
 
-No grupo da turma apareceu um print: escola fechada amanhã por falta de água. O pedaço com a data foi cortado, e ninguém sabe quem escreveu primeiro. “Vou mandar no grupo da família, só por garantia.” Antes de repassar, vale conferir quem escreveu e quando. A fonte que resolve é o canal oficial, o site ou o aplicativo da escola, que dizia: aula normal. E cada reenvio leva a mensagem para gente que nem estava na conversa. O que falta no print para alguém confiar nele? Aponte. A data e quem escreveu. Se o print era falso, por que repassar por garantia piora a situação? E onde a correção precisa aparecer? Guarde essa ideia, porque daqui a pouco é você quem vai corrigir um aviso que está circulando sobre a feira.
+No grupo da turma apareceu um print: escola fechada amanhã por falta de água. O pedaço com a data foi cortado, e ninguém sabe quem escreveu primeiro. “Vou mandar no grupo da família, só por garantia.” Antes de repassar, vale conferir quem escreveu e quando. A fonte que resolve é o canal oficial, o site ou o aplicativo da escola, que dizia: aula normal. E cada reenvio leva a mensagem para gente que nem estava na conversa. O que falta no print para alguém confiar nele? Aponte. A data e quem escreveu.
 
 O boato chegou ao grupo dos inscritos. Corrija o aviso.
 
@@ -366,7 +366,7 @@ A fonte está certa. Agora a mensagem e o público: quem recebeu o boato vai ver
 
 O grupo recebeu uma correção verificável na simulação. A imagem sem contexto deixou de circular por sua decisão.
 
-O Dedé está montando o cartaz do campeonato para o perfil aberto do time. Ele tem três imagens: uma foto do goleiro, que autorizou só para o grupo do time; um desenho de bola de um ilustrador, com licença que libera o uso se o autor for citado; e um escudo que ele mesmo desenhou. Autorização de imagem tem alcance: para o grupo não é para a internet. E dar crédito não aumenta esse alcance; o crédito diz quem fez, a autorização diz onde pode aparecer. Pôr o nome do goleiro embaixo da foto libera o perfil aberto? Responda com o polegar. Não libera. Para isso, ele precisa pedir de novo. Por que a licença do ilustrador pede o crédito, se o desenho já está liberado? Agora é a sua vez: corrija um boato sobre a feira com uma fonte e, depois, escolha e credite uma imagem para a página pública.
+O Dedé está montando o cartaz do campeonato para o perfil aberto do time. Ele tem três imagens: uma foto do goleiro, que autorizou só para o grupo do time; um desenho de bola de um ilustrador, com licença que libera o uso se o autor for citado; e um escudo que ele mesmo desenhou. Autorização de imagem tem alcance: para o grupo não é para a internet. E dar crédito não aumenta esse alcance; o crédito diz quem fez, a autorização diz onde pode aparecer. Pôr o nome do goleiro embaixo da foto libera o perfil aberto? Responda com o polegar. Não libera. Para isso, ele precisa pedir de novo.
 
 Escolha a imagem da página pública da feira e o crédito dela.
 
@@ -382,7 +382,7 @@ Essa imagem pode ir para a página pública. Agora o crédito: ele é o da image
 
 Imagem e crédito combinam. Na publicação real, mantenha os links para a fonte e para a licença quando exigidos.
 
-A escola conseguiu alguns notebooks para emprestar e precisa decidir por qual turma começar. No oitavo A, 10 de 40 estudantes não têm computador em casa; no oitavo B, 9 de 20. Pelo número de pessoas, o A parece precisar mais: 10 contra 9. Mas cada turma tem um total diferente. Dentro do A, 10 em 40 é um em cada quatro, 25%. Dentro do B, 9 em 20 é quase metade, 45%. Número absoluto e proporção respondem perguntas diferentes, e o critério escolhido muda quem vem primeiro. Em número de pessoas, qual turma tem mais estudantes sem computador? Aponte. O oitavo A, com 10. Se a pergunta é onde a falta pesa mais, que número você usaria? E quem ficaria para depois olhando só o total? Guarde essa ideia, porque daqui a pouco é você quem vai decidir onde a feira testa primeiro um transporte de apoio.
+A escola conseguiu alguns notebooks para emprestar e precisa decidir por qual turma começar. No oitavo A, 10 de 40 estudantes não têm computador em casa; no oitavo B, 9 de 20. Pelo número de pessoas, o A parece precisar mais: 10 contra 9. Mas cada turma tem um total diferente. Dentro do A, 10 em 40 é um em cada quatro, 25%. Dentro do B, 9 em 20 é quase metade, 45%. Número absoluto e proporção respondem perguntas diferentes, e o critério escolhido muda quem vem primeiro. Em número de pessoas, qual turma tem mais estudantes sem computador? Aponte. O oitavo A, com 10.
 
 Decida qual bairro recebe o transporte primeiro.
 
@@ -398,7 +398,7 @@ A parcela do Centro está certa. Agora o Vale: quantos de cada cem precisam de t
 
 O Vale tem quarenta por cento contra vinte do Centro. O critério escolhido muda a prioridade.
 
-O campeonato de jogos da escola abriu inscrição só por vídeo: dois minutos de apresentação, pelo aplicativo. Com wi-fi em casa, é fácil. Mas a prima da Debinha divide um celular com a família e tem um plano de dados que acaba no meio do mês. O vídeo pesa mais que o plano inteiro dela. Ou seja, uma decisão técnica, o formato da inscrição, escolheu quem participa antes de qualquer partida. Isso também acontece entre bairros, cidades e países com acesso desigual à internet. Quem fica de fora dessa inscrição? Aponte. Quem não tem conexão nem dados suficientes. Por que só gravar um vídeo parece fácil para quem decide as regras? Que pergunta faltou fazer antes? Agora é a sua vez: compare as proporções de dois bairros e, depois, monte uma inscrição para a feira que não deixe ninguém de fora.
+O campeonato de jogos da escola abriu inscrição só por vídeo: dois minutos de apresentação, pelo aplicativo. Com wi-fi em casa, é fácil. Mas a prima da Debinha divide um celular com a família e tem um plano de dados que acaba no meio do mês. O vídeo pesa mais que o plano inteiro dela. Ou seja, uma decisão técnica, o formato da inscrição, escolheu quem participa antes de qualquer partida. Isso também acontece entre bairros, cidades e países com acesso desigual à internet. Quem fica de fora dessa inscrição? Aponte. Quem não tem conexão nem dados suficientes.
 
 Monte uma inscrição que atenda os três perfis.
 
@@ -414,7 +414,7 @@ A versão digital cabe no plano. Agora: como se inscreve quem está sem internet
 
 Texto leve e atendimento presencial cobrem os três perfis simulados. A turma ainda precisa ouvir quem usa cada opção.
 
-A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são 1.200 watts-hora, e o intervalo dura só duas. A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. 100 watts-hora. Por que uma playlist automática pode calar as bandas da escola sem ninguém querer? E quem deveria opinar? Guarde essa ideia, porque daqui a pouco é você quem vai programar o painel de avisos da feira.
+A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são 1.200 watts-hora, e o intervalo dura só duas. A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. 100 watts-hora.
 
 Programe o painel de avisos do bairro.
 
@@ -430,7 +430,7 @@ O horário cabe no limite de energia. Agora: quem pode propor avisos e questiona
 
 Em oito horas o consumo foi de 0,8 kWh. O conselho pode abrir espaço para diferentes grupos.
 
-O primo do Dedé faz entregas de bicicleta. O aplicativo ganhou um sistema que monta a rota e a escala para tudo chegar mais rápido, e o tempo médio caiu de 40 para 30 minutos. Só que o sistema cortou as pausas, e não existe botão para contestar a escala. “Meu primo chega em casa moído, e o aplicativo comemora.” Um teste responsável de uma mudança assim olha mais de uma medida, inclui quem faz o trabalho e deixa um jeito de contestar e revisar. Se só o tempo de entrega for medido, o aplicativo vê que o primo do Dedé não parou para almoçar? Responda com o polegar. Não vê. Que outra medida você poria ao lado do tempo de entrega? E quem participa da revisão? Agora é a sua vez: programe o painel de avisos da feira e, depois, escolha uma escala de atendentes que reduza a fila sem piorar o turno.
+O primo do Dedé faz entregas de bicicleta. O aplicativo ganhou um sistema que monta a rota e a escala para tudo chegar mais rápido, e o tempo médio caiu de 40 para 30 minutos. Só que o sistema cortou as pausas, e não existe botão para contestar a escala. “Meu primo chega em casa moído, e o aplicativo comemora.” Um teste responsável de uma mudança assim olha mais de uma medida, inclui quem faz o trabalho e deixa um jeito de contestar e revisar. Se só o tempo de entrega for medido, o aplicativo vê que o primo do Dedé não parou para almoçar? Responda com o polegar. Não vê.
 
 Decida a nova escala da fila e como acompanhá-la.
 
@@ -446,7 +446,7 @@ A escala escolhida preserva as pausas. Agora: o que a equipe faz se ela falhar, 
 
 O segundo plano preserva as pausas e reduz a fila na simulação. A equipe ainda precisa avaliar a experiência real.
 
-A Debinha e o Dedé estão juntando tudo num jogo só: um patinete elétrico precisa levar o troféu da secretaria até o pódio. O mapa é um grafo de lugares. A carga é um valor que cada trecho gasta: o patinete sai da quadra com 7, ir direto à secretaria custa 4, e de lá ao pódio, 2. Também dá para passar pela tomada, que custa 2 e devolve 3, e de lá à secretaria são mais 2. E o portão do pódio tem uma regra: só abre com o troféu. “E se eu chegar sem o troféu?” Guarde esse teste, Zappy. Pela rota direta, quanto de carga sobra no pódio? Diga em voz alta. Sobra 1: 7, menos 4, menos 2. O jogo funcionou com o troféu. Por que testar também uma chegada sem ele, e uma carga que acaba no meio do caminho? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma entrega na Estação Aberta.
+A Debinha e o Dedé estão juntando tudo num jogo só: um patinete elétrico precisa levar o troféu da secretaria até o pódio. O mapa é um grafo de lugares. A carga é um valor que cada trecho gasta: o patinete sai da quadra com 7, ir direto à secretaria custa 4, e de lá ao pódio, 2. Também dá para passar pela tomada, que custa 2 e devolve 3, e de lá à secretaria são mais 2. E o portão do pódio tem uma regra: só abre com o troféu. “E se eu chegar sem o troféu?” Guarde esse teste, Zappy. Pela rota direta, quanto de carga sobra no pódio? Diga em voz alta. Sobra 1: 7, menos 4, menos 2.
 
 Entregue a bateria ao Palco.
 
@@ -462,7 +462,7 @@ A rota chega ao Palco. Agora a bateria: ela vai com você? E o portão recusa qu
 
 As duas rotas funcionam. A direta gasta toda a energia. A outra deixa duas unidades de reserva.
 
-Agora o Dedé fez a versão dele, mais difícil: o patinete sai com 3 de carga, e a tomada devolve só 1. Ele testou, e o patinete parou antes da secretaria em todas as rotas. Uma fase que ninguém consegue vencer não é difícil, é impossível. “Calma, Dedé: muda uma coisa só e testa de novo.” A carga ficou em 3, e a tomada subiu. E registraram a previsão, a tentativa que falhou e a mudança que resolveu, com um manual para outra dupla jogar e tentar quebrar. Com 3 de carga, gasta 2 até a tomada e mais 2 até a secretaria. Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta. 3. Por que mudar uma coisa de cada vez ajuda a saber o que resolveu? Agora é a sua vez: entregue a bateria ao palco da Estação e, depois, crie uma fase possível que barre entregas sem bateria.
+No jogo de entrega de patinete, o Dedé mudou a regra de energia: o patinete sai com 3 de carga, e a tomada devolve só 1. Ele testou, e o patinete parou antes da secretaria em todas as rotas. Uma fase que ninguém consegue vencer não é difícil, é impossível. “Calma, Dedé: muda uma coisa só e testa de novo.” A carga ficou em 3, e a tomada subiu. E registraram a previsão, a tentativa que falhou e a mudança que resolveu, com um manual para outra dupla jogar e tentar quebrar. Com 3 de carga, gasta 2 até a tomada e mais 2 até a secretaria. Quanto a tomada precisa devolver para chegar lá com 2? Diga em voz alta. 3.
 
 Crie uma fase possível que bloqueie entregas sem bateria.
 

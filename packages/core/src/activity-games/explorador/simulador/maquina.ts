@@ -7,6 +7,9 @@ import {
   type VirtualFile,
 } from './contrato'
 import { treinos } from './digitacao'
+import { registrarTeste } from './experimentos'
+import { editarFluxo } from './fluxograma'
+import { ensaiarLab } from './laboratorios'
 import { resolveuOficina } from './oficina'
 import { painelDe, painelDoTipo } from './painel'
 
@@ -169,10 +172,46 @@ function acoesDe(c: SimConfig, s: Machine) {
   }
 
   const acoes: Record<string, Mexida> = {
+    investigar: (dado) => ensaiarLab(c.lab, v, dado),
+    revisarLab: (dado) => {
+      if (
+        !(c.lab || c.flow || typeof c.workshop === 'string') ||
+        !(v.fluxo || v.ensaio || v.laboratorio) ||
+        dado.trim().length < 8 ||
+        dado.length > 420
+      )
+        return 'Indique o que mudou e o que você observou.'
+      if (c.lab && !v.comparou)
+        return 'Registre duas versões que atendam ao pedido antes de concluir.'
+      v.explicou = 'sim'
+      v.revisaoLab = dado.trim()
+      return ''
+    },
+    prever: (dado) => {
+      const opcoes = c.fields[0]?.choices
+      if (
+        typeof c.workshop !== 'string' ||
+        !opcoes ||
+        v.ensaio ||
+        v.palpite ||
+        (!opcoes.includes(dado) && dado !== 'Ainda vou descobrir')
+      )
+        return FORA
+      v.palpite = dado
+      return ''
+    },
+    ensaiar: (dado) => {
+      if (typeof c.workshop !== 'string') return FORA
+      if (c.fields.length && !v.palpite)
+        return 'Escolha uma hipótese antes do primeiro teste. Você pode mudar de ideia.'
+      return registrarTeste(c.workshop, v, dado)
+    },
+    fluxo: (dado) => editarFluxo(c.flow, v, 'fluxo', dado),
+    rodar: (dado) => editarFluxo(c.flow, v, 'rodar', dado),
     oficina: (valor) => {
       if (
         !tem('Oficina de Ideias') ||
-        !c.workshop ||
+        typeof c.workshop !== 'object' ||
         !resolveuOficina(c.band, c.workshop.round - 1, valor, c.workshop.scenario)
       )
         return FORA
@@ -198,6 +237,7 @@ function acoesDe(c: SimConfig, s: Machine) {
         return 'Este arquivo precisa de internet.'
       v.aberto = a.id
       v.abertoDe = a.origin
+      if (a.origin !== a.id) v[`reaberta:${a.id}`] = a.name
       v[`abriu:${a.origin}`] = 'sim'
       const editor = a.kind === 'imagem' ? undefined : EDITOR[a.kind]
       // Cada programa lembra o seu: abrir a tabela não tira do Texto o que a criança estava lendo.

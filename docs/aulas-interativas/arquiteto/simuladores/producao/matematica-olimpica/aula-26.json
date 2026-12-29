@@ -1,0 +1,371 @@
+{
+  "aula": 26,
+  "titulo": "Sinais, frações e operações com significado",
+  "manifesto": "cursos/matematica-olimpica/26-inteiros-racionais.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Para a viagem de formatura do nono ano, a Debinha e o Dedé venderam juntos quarenta rifas, e a Debinha vendeu oito a mais. [engaging, energetic, conversational voice] São duas condições ao mesmo tempo: a soma é quarenta, e a diferença é oito. [confident, clear, unhurried voice] Tirando os oito e dividindo por dois, você vendeu dezesseis. [curious] Essa conclusão passa nas duas condições? [short pause] [confident, clear, unhurried voice] Não: dezesseis é quem vendeu menos. Nas barras, tirar o pedaço de oito deixa duas barras iguais, de dezesseis. Depois de repartir, o pedaço volta ao maior: a Debinha vendeu vinte e quatro. Em equações: xis mais ípsilon é igual a quarenta, e xis menos ípsilon é igual a oito. Xis são as rifas da Debinha, e ípsilon, as do Dedé. [interested, animated voice] Somando as duas equações, o ípsilon some: dois xis é igual a quarenta e oito. É o que as barras mostram quando o pedaço volta: duas barras do tamanho do maior. [pleased, lively voice] Vinte e quatro mais dezesseis dá quarenta, e vinte e quatro menos dezesseis dá oito. O par passa nas duas condições. [upbeat, encouraging voice] Explique em voz alta onde o dezesseis do Dedé entra na resposta certa. [short pause] Dezesseis é a venda menor. Oito a mais dá vinte e quatro.",
+      "cena": {
+        "clipe": "video-26-ideia",
+        "aula": 26,
+        "titulo": "Duas condições, duas equações",
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "bloco-de-rifas",
+          "quadro-de-investigacao",
+          "barra-de-medida",
+          "chave-de-total",
+          "notacao-algebrica",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a viagem de formatura do nono ano, a Debinha e o Dedé venderam juntos quarenta rifas, e a Debinha vendeu oito a mais.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "São duas condições ao mesmo tempo: a soma é quarenta, e a diferença é oito.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Tirando os oito e dividindo por dois, você vendeu dezesseis.",
+            "plano": "medio",
+            "alvo": "dede-arquiteto"
+          },
+          {
+            "ancora": "Essa conclusão passa nas duas condições?",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "Explique em voz alta onde o dezesseis do Dedé entra na resposta certa.",
+            "plano": "conjunto",
+            "alvo": "barras"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a viagem de formatura do nono ano, a Debinha e o Dedé venderam juntos quarenta rifas, e a Debinha vendeu oito a mais.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; dois blocos de rifas na mesa, um rosa e um azul, e um cartaz “juntos: 40 · Debinha: +8”; Dedé e Debinha de uniforme. Helena à esquerda."
+          },
+          {
+            "ancora": "Para a viagem de formatura do nono ano, a Debinha e o Dedé venderam juntos quarenta rifas, e a Debinha vendeu oito a mais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a viagem de formatura do nono ano, a Debinha e o Dedé venderam juntos quarenta rifas, e a Debinha vendeu oito a mais.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para a viagem de formatura do nono ano, a Debinha e o Dedé venderam juntos quarenta rifas, e a Debinha vendeu oito a mais.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "São duas condições ao mesmo tempo: a soma é quarenta, e a diferença é oito.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação ao lado; na área Problema, “soma 40” e “diferença 8”."
+          },
+          {
+            "ancora": "Tirando os oito e dividindo por dois, você vendeu dezesseis.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, virado para a Debinha; na área Hipótese: 40 − 8 = 32, 32 ÷ 2 = 16 e “Debinha: 16”; nada mais se mexe."
+          },
+          {
+            "ancora": "Tirando os oito e dividindo por dois, você vendeu dezesseis.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Tirando os oito e dividindo por dois, você vendeu dezesseis.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Essa conclusão passa nas duas condições?",
+            "alvo": "teste",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Teste, vazia, pulsa."
+          },
+          {
+            "ancora": "Essa conclusão passa nas duas condições?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Não: dezesseis é quem vendeu menos.",
+            "alvo": "barras",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Duas barras na mesma escala, a rosa com um pedaço de 8 a mais; o pedaço sai, as barras iguais mostram 16 e 16, e o pedaço volta à rosa, que fica com 24."
+          },
+          {
+            "ancora": "Em equações: xis mais ípsilon é igual a quarenta, e xis menos ípsilon é igual a oito.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das barras: x + y = 40 e x − y = 8, com “x: rifas da Debinha” e “y: rifas do Dedé” embaixo dos símbolos."
+          },
+          {
+            "ancora": "Somando as duas equações, o ípsilon some: dois xis é igual a quarenta e oito.",
+            "alvo": "notacao",
+            "mecanismo": "analogia",
+            "detalhe": "As duas equações se somam linha a linha: + y e − y se apagam e fica 2x = 48; ao lado, as duas barras ficam do tamanho da rosa."
+          },
+          {
+            "ancora": "Vinte e quatro mais dezesseis dá quarenta, e vinte e quatro menos dezesseis dá oito.",
+            "alvo": "teste",
+            "mecanismo": "troca-estado",
+            "detalhe": "Na área Teste: 24 + 16 = 40 e 24 − 16 = 8, os dois com visto verde."
+          },
+          {
+            "ancora": "Explique em voz alta onde o dezesseis do Dedé entra na resposta certa.",
+            "alvo": "barras",
+            "mecanismo": "contorno",
+            "detalhe": "Volta às barras com o pedaço devolvido e às equações, paradas."
+          },
+          {
+            "ancora": "Explique em voz alta onde o dezesseis do Dedé entra na resposta certa.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta onde o dezesseis do Dedé entra na resposta certa.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta onde o dezesseis do Dedé entra na resposta certa.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as duas barras com o pedaço devolvido ao maior e as duas equações embaixo, paradas, enquanto quem assiste explica em voz alta"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No clube de robótica, o braço do robô tem duas peças que somam trinta e um centímetros, e uma é nove centímetros mais comprida. [engaging, energetic, conversational voice] A Debinha fez uma tabela de pares que somam trinta e um e foi aumentando a diferença de dois em dois, até chegar a nove. O Dedé usou as duas equações: somando trinta e um com nove, chega a duas vezes a peça maior. A maior tem vinte, e a menor, onze. Um colega do clube resolveu em linhas: um, as peças somam trinta e um. Dois, testei dezesseis e quinze: dá trinta e um, serve. Três, a peça maior tem dezesseis. [curious] Pelo critério de valer nas duas condições, qual linha falha? [short pause] [reassuring, encouraging voice] A linha dois. Dezesseis e quinze conferem a soma, mas a diferença dá um, e não nove. Um par só vale quando confere as duas condições. [pleased, lively voice] A tabela mostra o caminho e serve bem com números pequenos. As equações do Dedé valem para qualquer soma e qualquer diferença, e a conferência nas duas condições fecha a resposta.\n\n[engaging, energetic, conversational voice] Agora troco comprimentos por saldos. A soma é um e a diferença é quatro. Tirando a diferença, sobra menos três para repartir em dois. O menor saldo vale menos três meios. Como voltar ao valor antes da divisão? Agora vamos testar uma segunda ideia. Se um algarismo se repete, multiplico por dez e subtraio o original. A parte repetida desaparece. Para duas casas, multiplico por cem.\n\n[upbeat, encouraging voice] Agora é a sua vez, com as barras. O plano tem três passos: tirar a diferença, repartir e achar o maior. [engaging, energetic, conversational voice] Juntos são vinte e três, e o maior tem cinco a mais. [curious] Antes de tirar o pedaço, aposte: o menor fica abaixo de dez? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-26-aplicar",
+        "aula": 26,
+        "titulo": "Tabela ou equações",
+        "duracaoEstimadaS": 133,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "braco-de-robo",
+          "tabela-de-tentativas",
+          "solucao-em-linhas",
+          "numeral-grande",
+          "cartao-do-plano",
+          "barras-do-jogo",
+          "computador-aq-2-26-3",
+          "computador-aq-2-26-4"
+        ],
+        "planos": [
+          {
+            "ancora": "No clube de robótica, o braço do robô tem duas peças que somam trinta e um centímetros, e uma é nove centímetros mais comprida.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha fez uma tabela de pares que somam trinta e um e foi aumentando a diferença de dois em dois, até chegar a nove.",
+            "plano": "comparacao",
+            "alvo": "tabela-da-debinha"
+          },
+          {
+            "ancora": "Um colega do clube resolveu em linhas: um, as peças somam trinta e um.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A tabela mostra o caminho e serve bem com números pequenos.",
+            "plano": "comparacao",
+            "alvo": "duas-estrategias"
+          },
+          {
+            "ancora": "Agora troco comprimentos por saldos",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-26-3"
+          },
+          {
+            "ancora": "Se um algarismo se repete, multiplico por dez e subtraio o original",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-26-4"
+          },
+          {
+            "ancora": "Agora é a sua vez, com as barras.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "Juntos são vinte e três, e o maior tem cinco a mais.",
+            "plano": "conjunto",
+            "alvo": "barras-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No clube de robótica, o braço do robô tem duas peças que somam trinta e um centímetros, e uma é nove centímetros mais comprida.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada do laboratório; um braço de robô desmontado em duas peças, com uma régua ao lado e “31 cm” e “+9 cm” num cartão; Dedé e Debinha na bancada. Helena à esquerda."
+          },
+          {
+            "ancora": "No clube de robótica, o braço do robô tem duas peças que somam trinta e um centímetros, e uma é nove centímetros mais comprida.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No clube de robótica, o braço do robô tem duas peças que somam trinta e um centímetros, e uma é nove centímetros mais comprida.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No clube de robótica, o braço do robô tem duas peças que somam trinta e um centímetros, e uma é nove centímetros mais comprida.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha fez uma tabela de pares que somam trinta e um e foi aumentando a diferença de dois em dois, até chegar a nove.",
+            "alvo": "tabela-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, a tabela da Debinha cresce linha a linha: 16 e 15 (1), 17 e 14 (3), 18 e 13 (5), 19 e 12 (7), 20 e 11 (9)."
+          },
+          {
+            "ancora": "O Dedé usou as duas equações: somando trinta e um com nove, chega a duas vezes a peça maior.",
+            "alvo": "equacoes-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: x + y = 31 e x − y = 9; somando, 2x = 40, x = 20 e y = 11."
+          },
+          {
+            "ancora": "Um colega do clube resolveu em linhas: um, as peças somam trinta e um.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução em três linhas numeradas: “1. Somam 31.”, “2. Testei 16 e 15: 16 + 15 = 31. Serve!”, “3. A maior tem 16.”"
+          },
+          {
+            "ancora": "Pelo critério de valer nas duas condições, qual linha falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Pelo critério de valer nas duas condições, qual linha falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A linha dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 fica riscada; ao lado, 16 − 15 = 1 ≠ 9 com um x vermelho."
+          },
+          {
+            "ancora": "A tabela mostra o caminho e serve bem com números pequenos.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "As duas metades lado a lado; embaixo das equações, “qualquer soma, qualquer diferença”."
+          },
+          {
+            "ancora": "Agora troco comprimentos por saldos",
+            "alvo": "computador-aq-2-26-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Mais perto ou mais longe de zero?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha menos três meios e multiplique por meio. Use Testar. Mantenha menos três meios e divida por meio. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Se um algarismo se repete, multiplico por dez e subtraio o original",
+            "alvo": "computador-aq-2-26-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Do período à fração. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre um período de um algarismo e outro de dois. Confira os denominadores. Os parênteses marcam o trecho que se repete. Registre um período de um algarismo e outro de dois. Confira os denominadores. Os parênteses marcam o trecho que se repete. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez, com as barras.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 26; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Tirar a diferença”, “Repartir”, “Achar o maior”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com as barras.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Juntos são vinte e três, e o maior tem cinco a mais.",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: as duas barras, a de cima com o pedaço de 5 a mais, e o 23 na chave, sem nenhum corte."
+          },
+          {
+            "ancora": "Juntos são vinte e três, e o maior tem cinco a mais.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de tirar o pedaço, aposte: o menor fica abaixo de dez?",
+            "alvo": "barras-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "O pedaço continua no lugar; nada se corta."
+          },
+          {
+            "ancora": "Antes de tirar o pedaço, aposte: o menor fica abaixo de dez?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

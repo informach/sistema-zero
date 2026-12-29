@@ -63,6 +63,8 @@ const lotes = [
   { n: 40, prazo: 2, receita: 300, minimo: 50, material: 3 },
   { n: 60, prazo: 2, receita: 425, minimo: 75, material: 3 },
   { n: 80, prazo: 2, receita: 650, minimo: 80, material: 4 },
+  { n: 48, prazo: 2, receita: 390, minimo: 75, material: 3, caixa: 310 },
+  { n: 72, prazo: 2, receita: 630, minimo: 90, material: 4, caixa: 530 },
 ]
 const servicos = [
   {
@@ -140,14 +142,25 @@ export function desafio(f: FaixaProjeto, dia: number): Desafio {
     }
   }
   if (f === 'arquiteto') {
-    const { n, prazo, receita, minimo, material } = dia < 3 ? lotes[dia]! : encomenda(dia)
+    const indice = dia < 0 ? 2 - dia : dia
+    const lote = dia < 3 ? lotes[indice]! : encomenda(dia)
+    const { n, prazo, receita, minimo, material } = lote
+    const caixa = dia < 0 ? lotes[indice]?.caixa : undefined
     return {
       titulo:
         dia >= 3
           ? 'Encomenda de cadernos'
-          : ['Papelaria da praça', 'Feira do livro', 'Encontro de artes'][dia]!,
+          : [
+              'Papelaria da praça',
+              'Feira do livro',
+              'Encontro de artes',
+              'Clube de leitura',
+              'Mostra de projetos',
+            ][indice]!,
       pedido: `Entregue ${n} cadernos em até ${prazo} dias por ${dinheiro(receita)}. A equipe recebe por dia de trabalho.`,
-      meta: `Cumpra o prazo e obtenha pelo menos ${dinheiro(minimo)} de lucro.`,
+      meta:
+        `Cumpra o prazo e obtenha pelo menos ${dinheiro(minimo)} de lucro.` +
+        (caixa ? ` Caixa disponível para produção: ${dinheiro(caixa)}.` : ''),
       grupos: ['Fornecedor por caderno', 'Equipe por dia'],
       opcoes: [
         [
@@ -175,9 +188,11 @@ export function desafio(f: FaixaProjeto, dia: number): Desafio {
           recado:
             tempo > prazo
               ? 'A entrega atrasaria. Some o prazo do fornecedor aos dias de produção. Teste outra equipe ou entrega imediata.'
-              : lucro < minimo
-                ? 'O prazo está certo, mas os custos estão altos. Compare o custo da equipe com os dias necessários.'
-                : '',
+              : caixa && custo > caixa
+                ? 'O caixa não cobre a produção. Teste outro fornecedor ou equipe.'
+                : lucro < minimo
+                  ? 'O prazo está certo, mas os custos estão altos. Compare o custo da equipe com os dias necessários.'
+                  : '',
         }
       },
     }

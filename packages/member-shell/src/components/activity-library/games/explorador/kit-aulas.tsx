@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useCallback, useContext, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { FormatoDoPalco } from '../formato-do-palco'
-import { BALOO, COR, NUNITO, Quadro } from './m1-pecas'
+import { BALOO, COR, NUNITO, Quadro, useRetrato } from './m1-pecas'
 
 /**
  * O kit comum das experiências das aulas do Construtor (`aula_con_*`) e do Inventor (`aula_inv_*`),
@@ -129,6 +129,7 @@ export const varsTema = (tema: TemaAula): CSSProperties =>
 
 // ── O quadro da aula, com o plano, a previsão e o “Por quê?” ─────────────────────────────────
 type KitConfigTela = Readonly<{
+  apoio?: { estrategias: readonly string[]; sondagem?: readonly [string, string] }
   tema?: string
   plano?: readonly string[]
   previsao?: Readonly<{ pergunta: string; opcoes: readonly string[] }>
@@ -138,6 +139,7 @@ type KitConfigTela = Readonly<{
   situacao?: SituacaoTela
 }>
 type KitJogadaTela = Readonly<{
+  direta?: number | null
   previsao?: number | null
   porque?: number | null
   revisaoLinha?: number | null
@@ -215,6 +217,10 @@ export function QuadroAula<P extends KitJogadaTela>({
   const medidas = pedidas ?? { largura: AULA_LARGURA, altura: AULA_ALTURA - corte }
   const tema = temaAula(config.tema)
   const decide = onDecide ?? onPlay
+  const [rascunho, anotar] = useState('')
+  const [palpite, digitar] = useState(String(play.direta ?? ''))
+  const [conferido, conferir] = useState(false)
+  const desafio = config.apoio?.sondagem
   const previsao = config.previsao
   const prevendo = Boolean(previsao) && play.previsao == null && !disabled
   const prevista = previsao && play.previsao != null ? previsao.opcoes[play.previsao] : undefined
@@ -229,8 +235,103 @@ export function QuadroAula<P extends KitJogadaTela>({
   const situacao = config.situacao
   const situacaoAberta =
     Boolean(situacao) && !prevendo && (marks.has('situacao') || play.situacaoMetodo != null)
+  // As perguntas do Inventor precisam de espaço de leitura, mesmo em uma coluna estreita.
+  // Preserve o palco das bibliotecas, que já calcula a escala de cada rodada.
+  const [caixa, estreita] = useRetrato(720)
+  const compacto = naAula && estreita && Boolean(porque)
+  const pergunta =
+    prevendo && previsao ? (
+      <PrevisaoAula
+        previsao={previsao}
+        tema={tema}
+        compacto={compacto}
+        onEscolher={(indice) => onPlay({ ...play, previsao: indice })}
+      />
+    ) : porqueAberto && porque ? (
+      <PorqueAula
+        porque={porque}
+        escolha={play.porque ?? null}
+        marks={marks}
+        passou={disabled}
+        prevista={prevista}
+        tema={tema}
+        compacto={compacto}
+        onEscolher={(indice) => decide({ ...play, porque: indice })}
+      />
+    ) : null
+  if (compacto && pergunta) {
+    return (
+      <div ref={caixa} style={varsTema(tema)}>
+        {pergunta}
+      </div>
+    )
+  }
   return (
-    <div style={varsTema(tema)}>
+    <div ref={caixa} style={varsTema(tema)}>
+      {config.apoio && (
+        <aside className="kz-oficina">
+          {desafio && !prevendo && !disabled && !revisaoAberta && (
+            <fieldset>
+              <legend>Resolva diretamente ou use o quadro abaixo</legend>
+              <label>
+                {desafio[0]}
+                <input
+                  inputMode="numeric"
+                  value={palpite}
+                  onChange={(e) => {
+                    if (/^\d{0,6}$/.test(e.target.value)) {
+                      if (play.direta != null) onPlay({ ...play, direta: null })
+                      digitar(e.target.value)
+                      conferir(false)
+                    }
+                  }}
+                />
+              </label>
+              <button
+                type="button"
+                className="kz-resposta-do-pc"
+                disabled={!palpite}
+                onClick={() => decide({ ...play, direta: Number(palpite) })}
+              >
+                Conferir solução direta
+              </button>
+              <button
+                type="button"
+                className="kz-resposta-do-pc"
+                onClick={() => {
+                  conferir(true)
+                  onPlay({ ...play, direta: null })
+                }}
+              >
+                Ainda vou descobrir · usar o quadro
+              </button>
+              {(conferido || marks.has('direta')) && (
+                <output>{desafio[1]} Para retomar a conta por etapas, use o quadro abaixo.</output>
+              )}
+            </fieldset>
+          )}
+          <article>
+            <details>
+              <summary>Treino de estratégia</summary>
+              {config.apoio.estrategias.map((texto) => (
+                <p key={texto}>{texto}</p>
+              ))}
+              <label>
+                Rascunho nesta tela · que argumento sustenta sua resposta?
+                <textarea
+                  value={rascunho}
+                  placeholder="Mostre sua conta ou outro caminho."
+                  maxLength={500}
+                  onChange={(e) => anotar(e.target.value)}
+                />
+              </label>
+              <small>
+                Confira o resultado, justifique cada passagem e teste seu método em outro caso.
+              </small>
+            </details>
+          </article>
+        </aside>
+      )}
       {/* No palco da biblioteca, mais largo que o quadro, ele fica no meio. */}
       <Quadro
         largura={medidas.largura}
@@ -253,25 +354,14 @@ export function QuadroAula<P extends KitJogadaTela>({
             />
           ) : null}
           {prevista !== undefined ? <SeloPrevisao texto={prevista} tema={tema} /> : null}
-          {children}
-          {prevendo && previsao ? (
-            <PrevisaoAula
-              previsao={previsao}
-              tema={tema}
-              onEscolher={(indice) => onPlay({ ...play, previsao: indice })}
-            />
-          ) : null}
-          {porqueAberto && porque ? (
-            <PorqueAula
-              porque={porque}
-              escolha={play.porque ?? null}
-              marks={marks}
-              passou={disabled}
-              prevista={prevista}
-              tema={tema}
-              onEscolher={(indice) => decide({ ...play, porque: indice })}
-            />
-          ) : null}
+          {naAula && porque ? (
+            <div className="contents" inert={Boolean(pergunta)}>
+              {children}
+            </div>
+          ) : (
+            children
+          )}
+          {pergunta}
           {revisaoAberta && revisao ? (
             <RevisaoAula
               revisao={revisao}
@@ -501,9 +591,11 @@ export function SeloPrevisao({ texto, tema }: Readonly<{ texto: string; tema: Te
 export function PrevisaoAula({
   previsao,
   tema,
+  compacto = false,
   onEscolher,
 }: Readonly<{
   previsao: Readonly<{ pergunta: string; opcoes: readonly string[] }>
+  compacto?: boolean
   tema: TemaAula
   onEscolher: (indice: number) => void
 }>) {
@@ -512,15 +604,15 @@ export function PrevisaoAula({
   const denso = previsao.opcoes.length > 2 || previsao.pergunta.length > 80
   return (
     <div
-      className="absolute inset-0 grid place-items-center"
-      style={{ background: 'rgba(255,255,255,.88)', zIndex: 50 }}
+      className={compacto ? 'px-1 pt-1 pb-4' : 'absolute inset-0 grid place-items-center'}
+      style={compacto ? undefined : { background: 'rgba(255,255,255,.88)', zIndex: 50 }}
     >
       <section
         aria-label="Antes de fazer, preveja"
         className="fg-pop flex flex-col items-center"
         style={{
-          width: 880,
-          padding: denso ? '22px 36px 26px' : '30px 36px 36px',
+          width: compacto ? '100%' : 880,
+          padding: compacto ? '16px' : denso ? '22px 36px 26px' : '30px 36px 36px',
           gap: denso ? 14 : 20,
           borderRadius: 32,
           background: '#ffffff',
@@ -536,7 +628,7 @@ export function PrevisaoAula({
             borderRadius: 999,
             background: tema.main,
             color: '#fff',
-            fontSize: 20,
+            fontSize: compacto ? 15 : 20,
           }}
         >
           Antes de fazer, preveja
@@ -544,7 +636,7 @@ export function PrevisaoAula({
         <strong
           style={{
             ...BALOO,
-            fontSize: 32,
+            fontSize: compacto ? 19 : 32,
             lineHeight: 1.12,
             color: tema.deep,
             textAlign: 'center',
@@ -552,7 +644,10 @@ export function PrevisaoAula({
         >
           {previsao.pergunta}
         </strong>
-        <div className="flex flex-wrap justify-center" style={{ gap: denso ? 14 : 18 }}>
+        <div
+          className={compacto ? 'flex w-full flex-col' : 'flex flex-wrap justify-center'}
+          style={{ gap: denso ? 14 : 18 }}
+        >
           {previsao.opcoes.map((texto, indice) => (
             <button
               key={texto}
@@ -561,13 +656,15 @@ export function PrevisaoAula({
               className="border-0 active:translate-y-1"
               style={{
                 ...BALOO,
-                minWidth: 220,
-                height: denso ? 76 : 96,
-                padding: '0 26px',
+                minWidth: compacto ? 0 : 220,
+                width: compacto ? '100%' : undefined,
+                minHeight: compacto ? 48 : undefined,
+                height: compacto ? 'auto' : denso ? 76 : 96,
+                padding: compacto ? '10px 14px' : '0 26px',
                 borderRadius: 26,
                 background: '#ffffff',
                 boxShadow: `0 0 0 3px ${tema.edge}, 0 7px 0 3px ${tema.edge}`,
-                fontSize: 28,
+                fontSize: compacto ? 17 : 28,
                 color: tema.deep,
                 cursor: 'pointer',
               }}
@@ -576,7 +673,7 @@ export function PrevisaoAula({
             </button>
           ))}
         </div>
-        <span style={{ ...NUNITO, fontSize: 17, color: '#5b6880' }}>
+        <span style={{ ...NUNITO, fontSize: compacto ? 15 : 17, color: '#5b6880' }}>
           Não precisa acertar: depois você confere.
         </span>
       </section>
@@ -1269,6 +1366,7 @@ export function PorqueAula({
   passou,
   prevista,
   tema,
+  compacto = false,
   onEscolher,
 }: Readonly<{
   porque: Readonly<{ pergunta: string; itens: readonly string[] }>
@@ -1276,6 +1374,7 @@ export function PorqueAula({
   marks: ReadonlySet<string>
   passou: boolean
   prevista: string | undefined
+  compacto?: boolean
   tema: TemaAula
   onEscolher: (indice: number) => void
 }>) {
@@ -1289,22 +1388,22 @@ export function PorqueAula({
         : `Sua previsão: ${prevista}. Deu diferente: prever também é testar.`
   return (
     <div
-      className="absolute inset-0 grid place-items-center"
-      style={{ background: 'rgba(255,255,255,.86)', zIndex: 50 }}
+      className={compacto ? 'px-1 pt-1 pb-4' : 'absolute inset-0 grid place-items-center'}
+      style={compacto ? undefined : { background: 'rgba(255,255,255,.86)', zIndex: 50 }}
     >
       <section
         aria-label={porque.pergunta}
         className="fg-pop flex flex-col"
         style={{
-          width: 980,
-          padding: '24px 32px 30px',
+          width: compacto ? '100%' : 980,
+          padding: compacto ? '16px' : '24px 32px 30px',
           gap: 12,
           borderRadius: 32,
           background: '#ffffff',
           boxShadow: `0 0 0 3px ${tema.edge}, 0 10px 0 3px ${tema.edge}`,
         }}
       >
-        <div className="flex items-center" style={{ gap: 14 }}>
+        <div className="flex flex-wrap items-center" style={{ gap: 14 }}>
           <span
             className="flex flex-none items-center"
             style={{
@@ -1314,12 +1413,14 @@ export function PorqueAula({
               borderRadius: 999,
               background: tema.main,
               color: '#fff',
-              fontSize: 20,
+              fontSize: compacto ? 15 : 20,
             }}
           >
             Por quê?
           </span>
-          <strong style={{ ...BALOO, fontSize: 27, lineHeight: 1.12, color: tema.deep }}>
+          <strong
+            style={{ ...BALOO, fontSize: compacto ? 18 : 27, lineHeight: 1.12, color: tema.deep }}
+          >
             {porque.pergunta}
           </strong>
         </div>
@@ -1327,7 +1428,7 @@ export function PorqueAula({
           role="status"
           style={{
             ...NUNITO,
-            fontSize: 17,
+            fontSize: compacto ? 15 : 17,
             minHeight: 22,
             color: certa ? COR.verdeEscuro : '#8a5a00',
           }}
@@ -1349,9 +1450,9 @@ export function PorqueAula({
                 errado && 'fg-wrong',
               )}
               style={{
-                minHeight: 80,
+                minHeight: compacto ? 56 : 80,
                 padding: '10px 20px 10px 12px',
-                gap: 16,
+                gap: compacto ? 10 : 16,
                 borderRadius: 22,
                 cursor: passou ? 'default' : 'pointer',
                 background: ok ? COR.verdeClaro : errado ? COR.vermelhoClaro : '#ffffff',
@@ -1367,17 +1468,24 @@ export function PorqueAula({
                 className="grid flex-none place-items-center"
                 style={{
                   ...BALOO,
-                  width: 44,
-                  height: 44,
+                  width: compacto ? 32 : 44,
+                  height: compacto ? 32 : 44,
                   borderRadius: 14,
                   background: tema.light,
                   color: tema.deep,
-                  fontSize: 24,
+                  fontSize: compacto ? 18 : 24,
                 }}
               >
                 {'ABC'[indice]}
               </span>
-              <span style={{ ...NUNITO, fontSize: 21, lineHeight: 1.2, color: COR.tinta }}>
+              <span
+                style={{
+                  ...NUNITO,
+                  fontSize: compacto ? 16 : 21,
+                  lineHeight: 1.2,
+                  color: COR.tinta,
+                }}
+              >
                 {texto}
               </span>
             </button>

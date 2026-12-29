@@ -376,14 +376,14 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.conjuntos.intermediate.2",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "O meio da lista de gols",
-        "description": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
+        "description": "Ordenar os gols e identificar a mediana da distribuição.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
+            "observableResult": "Ordenar os gols e identificar a mediana da distribuição.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -403,20 +403,7 @@
             "framework": "BNCC",
             "code": "EF08MA25",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-            "practice": "playing"
-          },
-          {
-            "framework": "BNCC",
-            "code": "EF09MA21",
-            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-            "practice": "playing"
-          },
-          {
-            "framework": "BNCC",
-            "code": "EF08MA26",
-            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-            "practice": "playing"
-          }
+            "practice": "playing"}
         ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],

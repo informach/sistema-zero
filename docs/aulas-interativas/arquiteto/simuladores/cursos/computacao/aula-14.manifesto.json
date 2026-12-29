@@ -1,0 +1,438 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-14",
+  "title": "Tecnologia em debate",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Energia e voz\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Mais de uma medida\n\nComparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a14-p02\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma regra para a fila precisa de um teste de fronteira. Se a placa diz acima de dez, dez ainda fica de fora. Vou seguir as setas com Um passo.\n\nAntes do Faça você, mostre Texto no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo painel da feira, uma fila menor pode custar mais energia. Vou comparar quem economiza tempo e quem paga pelo equipamento ligado o dia inteiro."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma mudança técnica tem efeito no ambiente e na cultura: energia é potência vezes tempo, e quem decide o conteúdo muda quem tem voz, como na rádio do intervalo, que ficou ligada o dia todo e tirou do ar as bandas da escola.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Programe o painel de avisos do bairro.",
+                "hints": [
+                  "Energia em Wh é potência em W vezes horas de uso.",
+                  "Quem pode propor avisos e questionar escolhas?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "impacto",
+                  "historia": "A rádio do intervalo trocou a escolha do grêmio por uma playlist automática, num computador sempre ligado, e isso mudou duas coisas. Uma é a energia: o computador gasta 50 watts. Energia é potência vezes tempo, então em 24 horas são 1.200 watts-hora, e o intervalo dura só duas. A outra é quem escolhe: a playlist toca as mais tocadas do país, e as bandas da escola, que o grêmio punha no ar, sumiram sem ninguém decidir. Uma mudança técnica mexe no ambiente e na cultura ao mesmo tempo. Ligado só nas duas horas do intervalo, quantos watts-hora ele gasta? Diga em voz alta. 100 watts-hora.",
+                  "titulo": "Energia e voz",
+                  "quadro": "Painel de 100 W. A feira dura 8 h. Limite diário de 1 kWh.",
+                  "grupos": [
+                    {
+                      "nome": "Funcionamento",
+                      "opcoes": ["24 horas", "8 horas"]
+                    },
+                    {
+                      "nome": "Decisão editorial",
+                      "opcoes": ["Conselho local com critérios públicos", "Somente patrocinadores"]
+                    }
+                  ],
+                  "exemplo": [0, 1],
+                  "previsao": {
+                    "nome": "Quanto o painel gasta em 8 horas?",
+                    "opcoes": ["0,8 kWh", "2,4 kWh", "8 kWh"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "impacto",
+                  "planos": [[1, 0]],
+                  "ajuste": "Em 24 horas, o painel consome 2.400 Wh. O limite é 1.000 Wh.",
+                  "tente": "O horário cabe no limite de energia. Agora: quem pode propor avisos e questionar as escolhas?",
+                  "explanation": "Em oito horas o consumo foi de 0,8 kWh. O conselho pode abrir espaço para diferentes grupos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Para testar uma mudança no trabalho, olhe mais de uma medida, inclua quem faz o trabalho e deixe um jeito de contestar e revisar, como no aplicativo do primo do Dedé, que ficou mais rápido e cortou as pausas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Decida a nova escala da fila e como acompanhá-la.",
+                "hints": [
+                  "Compare os dois planos com a situação inicial, nas duas medidas.",
+                  "O que a equipe pode fazer se a escala falhar no turno real?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "trabalho",
+                  "historia": "O primo do Dedé faz entregas de bicicleta. O aplicativo ganhou um sistema que monta a rota e a escala para tudo chegar mais rápido, e o tempo médio caiu de 40 para 30 minutos. Só que o sistema cortou as pausas, e não existe botão para contestar a escala. “Meu primo chega em casa moído, e o aplicativo comemora.” Um teste responsável de uma mudança assim olha mais de uma medida, inclui quem faz o trabalho e deixa um jeito de contestar e revisar. Se só o tempo de entrega for medido, o aplicativo vê que o primo do Dedé não parou para almoçar? Responda com o polegar. Não vê.",
+                  "titulo": "Mais de uma medida",
+                  "quadro": "Antes • 12 min de fila e 4 pausas. Plano A • 6 min e 1 pausa. Plano B • 8 min e 4 pausas.",
+                  "grupos": [
+                    {
+                      "nome": "Escala",
+                      "opcoes": ["Plano A", "Plano B"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Equipe pode contestar", "Aplicar sem revisão"]
+                    },
+                    {
+                      "nome": "Monitorar",
+                      "opcoes": ["Só velocidade", "Fila e pausas"]
+                    }
+                  ],
+                  "exemplo": [0, 1, 0]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "trabalho",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "A fila caiu, mas o primeiro plano eliminou três pausas.",
+                  "tente": "A escala escolhida preserva as pausas. Agora: o que a equipe faz se ela falhar, e o que vale acompanhar?",
+                  "explanation": "O segundo plano preserva as pausas e reduz a fila na simulação. A equipe ainda precisa avaliar a experiência real."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A fila passou do limite?",
+              "rever": "Separe a lotação total do excesso. Compare o caso em que a sala está cheia com uma pessoa a mais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Exiba a quantidade de pessoas que excede a capacidade de doze. Mostre zero quando todos couberem. Use uma decisão.",
+                "hints": [
+                  "Separe a lotação total do excesso. Compare o caso em que a sala está cheia com uma pessoa a mais."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-14-3",
+                  "band": "arquiteto",
+                  "title": "A fila passou do limite?",
+                  "goal": "Exiba a quantidade de pessoas que excede a capacidade de doze. Mostre zero quando todos couberem. Use uma decisão.",
+                  "help": "Separe a lotação total do excesso. Compare o caso em que a sala está cheia com uma pessoa a mais.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "Exiba a quantidade de pessoas que excede a capacidade de doze. Mostre zero quando todos couberem. Use uma decisão.",
+                      "tip": "Separe a lotação total do excesso. Compare o caso em que a sala está cheia com uma pessoa a mais.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Separe a lotação total do excesso. Compare o caso em que a sala está cheia com uma pessoa a mais.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        },
+                        {
+                          "key": "resultado:4"
+                        }
+                      ]
+                    }
+                  ],
+                  "treinoLivre": "fila > 12",
+                  "flow": {
+                    "entradas": [0, 11, 12, 13, 20],
+                    "inicial": []
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-14-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 0, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 11, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["0"],
+                      "hint": "Com a entrada 12, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 13, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:4",
+                      "accept": ["8"],
+                      "hint": "Com a entrada 20, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "caminhos",
+                      "accept": ["sim"],
+                      "hint": "Use uma pergunta para separar os dois caminhos."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"maior\",12,2,3],[\"subtrair\",12,0,0],[\"definir\",0,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"],
+                    ["rodar", "4"]
+                  ],
+                  "explanation": "A regra mede o excesso. Para decidir se a fila melhorou, ainda precisamos acompanhar o tempo de espera."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O custo de reduzir a fila",
+              "rever": "Frases completas e curtas. Quem lê não estava lá com você.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O painel da feira consome cem watts. Compare oito horas ligado com quatro horas no pico. Registre quem ganha e uma limitação do plano.",
+                "hints": ["Frases completas e curtas. Quem lê não estava lá com você."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-0-14-4",
+                  "band": "arquiteto",
+                  "title": "O custo de reduzir a fila",
+                  "goal": "O painel da feira consome cem watts. Compare oito horas ligado com quatro horas no pico. Registre quem ganha e uma limitação do plano.",
+                  "help": "Frases completas e curtas. Quem lê não estava lá com você.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Ao reduzir à metade o tempo com a mesma potência, o que acontece?",
+                      "choices": ["O consumo dobra", "O consumo cai à metade"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Benefício",
+                      "app": "Texto",
+                      "say": "Quem se beneficia da mudança?",
+                      "tip": "Pense em quem enfrenta a fila.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Impacto",
+                      "app": "Texto",
+                      "say": "Compare o consumo de energia.",
+                      "tip": "Potência vezes horas dá energia em watts-hora.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Revisão",
+                      "app": "Texto",
+                      "say": "Quem ainda precisa de orientação?",
+                      "tip": "Pense em quem chega fora do pico.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        },
+                        {
+                          "key": "escreveu:2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Plano do painel é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "escreveu:1"
+                        },
+                        {
+                          "key": "escreveu:2"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Compare os tempos de uso.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Painel de 100 W · uso diário de 8 h ou 4 h",
+                    "lines": ["Benefício:", "Impacto:", "Revisão:"],
+                    "name": "Plano do painel",
+                    "sugestoes": [
+                      "O público do horário de pico.",
+                      "No pico, o consumo cai pela metade.",
+                      "Usar aviso estático nos outros horários."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-0-14-4",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Falta uma frase depois de “Benefício:”, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "escreveu:1",
+                      "accept": ["sim"],
+                      "hint": "Falta uma frase depois de “Impacto:”, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "escreveu:2",
+                      "accept": ["sim"],
+                      "hint": "Falta uma frase depois de “Revisão:”, com duas palavras ou mais."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O consumo cai à metade"],
+                      "hint": "Compare os tempos de uso."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "rascunho:Texto",
+                      "Benefício: O público do horário de pico.\nImpacto: No pico, o consumo cai pela metade.\nRevisão: Usar aviso estático nos outros horários."
+                    ],
+                    [
+                      "salvar:pc",
+                      "texto|Plano do painel|Benefício: O público do horário de pico.\nImpacto: No pico, o consumo cai pela metade.\nRevisão: Usar aviso estático nos outros horários."
+                    ],
+                    ["campo:fim", "O consumo cai à metade"]
+                  ],
+                  "explanation": "Uma decisão pode reduzir custos e exigir outro canal para manter o atendimento."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Energia e voz",
+      "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Mais de uma medida",
+      "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar efeitos ambientais, culturais e trabalhistas de uma mudança técnica e planejar sua revisão coletiva.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

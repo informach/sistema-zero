@@ -1,0 +1,373 @@
+{
+  "aula": 14,
+  "titulo": "Ler com calma e conferir",
+  "manifesto": "cursos/educacao-financeira/aula-14.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Debinha está procurando uma mochila para a viagem de formatura e achou o mesmo modelo em duas lojas pela internet. A loja A cobra duzentos e cinquenta reais, mais vinte e quatro de frete, e oferece um cupom oficial de trinta, que aparece no próprio site. A loja B cobra duzentos e quarenta e nove, com a entrega incluída. E, no meio da pesquisa, chega uma mensagem: mande o código que chegou no seu celular e ganhe mais quarenta reais de desconto! Desconto em troca de código está com cara de golpe.\n\n[confident, clear, unhurried voice] Primeiro, a mensagem. Código e senha não se mandam para ninguém, nem um pedacinho deles, porque eles abrem a sua conta. Uma promessa que pede código fica fora da comparação. O certo é fechar a mensagem e, se quiser conferir a promoção, ir por conta própria ao canal oficial da loja e chamar um adulto de confiança. Depois, a conta. Comparar bem é comparar o mesmo produto, nas mesmas condições: o preço com o frete, menos só o desconto confirmado e válido, aplicado uma vez. Vale olhar também o prazo, a devolução e se a loja é identificável. Uma contagem regressiva ou uma mensagem apressada não substituem nenhum desses dados.\n\n[curious] Com os dados confirmados das duas lojas, antes de fazer a conta, um palpite: qual total é menor?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a14-p01",
+        "aula": 14,
+        "duracaoEstimadaS": 100,
+        "elenco": [
+          "helena",
+          "debinha-arquiteto"
+        ],
+        "cenario": "quarto-loja-online",
+        "objetos": [
+          "notebook",
+          "pagina-loja-a",
+          "pagina-loja-b",
+          "cartao-frete",
+          "cartao-cupom-oficial",
+          "mensagem-codigo",
+          "cadeado-conta",
+          "figurante-adulto",
+          "lista-conferir",
+          "quadro-total"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha está procurando uma mochila para a viagem de formatura",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "A loja A cobra duzentos e cinquenta reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "chega uma mensagem",
+            "plano": "médio"
+          },
+          {
+            "ancora": "Código e senha não se mandam para ninguém",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "chamar um adulto de confiança",
+            "plano": "médio"
+          },
+          {
+            "ancora": "o preço com o frete, menos só o desconto confirmado e válido, aplicado uma vez",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Vale olhar também o prazo, a devolução e se a loja é identificável",
+            "plano": "detalhe",
+            "alvo": "lista"
+          },
+          {
+            "ancora": "qual total é menor?",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha está procurando uma mochila para a viagem de formatura",
+            "alvo": "notebook",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto de Debinha: duas páginas de loja desenhadas, sem marca nem botão de compra, com a mesma mochila."
+          },
+          {
+            "ancora": "Debinha está procurando uma mochila para a viagem de formatura",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "A loja A cobra duzentos e cinquenta reais",
+            "alvo": "cartao-cupom-oficial",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Os cartões de A: preço 250, frete 24 e cupom oficial 30, este com um selo do próprio site; o cartão de B: 249 com entrega."
+          },
+          {
+            "ancora": "A loja A cobra duzentos e cinquenta reais",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "chega uma mensagem",
+            "alvo": "mensagem-codigo",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma notificação desenhada pisca, sem marca nem link legível: mande o código e ganhe mais 40."
+          },
+          {
+            "ancora": "Desconto em troca de código está com cara de golpe.",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, afastando a mão do celular; a notificação continua parada."
+          },
+          {
+            "ancora": "Desconto em troca de código está com cara de golpe.",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando",
+            "tom": "[thoughtful]"
+          },
+          {
+            "ancora": "Código e senha não se mandam para ninguém",
+            "alvo": "cadeado-conta",
+            "mecanismo": "troca de estado",
+            "detalhe": "O código vira uma chave que abre um cadeado da conta; a mensagem é afastada para fora do quadro da comparação."
+          },
+          {
+            "ancora": "Código e senha não se mandam para ninguém",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "chamar um adulto de confiança",
+            "alvo": "figurante-adulto",
+            "mecanismo": "aparecer",
+            "detalhe": "Debinha fecha a mensagem e mostra a tela a um adulto da família, figurante; os dois abrem o site oficial da loja."
+          },
+          {
+            "ancora": "chamar um adulto de confiança",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "o preço com o frete, menos só o desconto confirmado e válido, aplicado uma vez",
+            "alvo": "quadro-total",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O quadro do total de A ganha três lugares vazios, preço, frete e desconto oficial, cada um com um sinal; nenhum valor entra."
+          },
+          {
+            "ancora": "o preço com o frete, menos só o desconto confirmado e válido, aplicado uma vez",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Vale olhar também o prazo, a devolução e se a loja é identificável",
+            "alvo": "lista-conferir",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma lista curta de conferir aparece ao lado: prazo, devolução e loja identificável."
+          },
+          {
+            "ancora": "Vale olhar também o prazo, a devolução e se a loja é identificável",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "qual total é menor?",
+            "alvo": "quadro-total",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O quadro de A com os três lugares vazios e o cartão de B ao lado; a mensagem fica fora do quadro. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual total é menor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "O quadro do total de A com preço, frete e desconto oficial vazios, ao lado do cartão de B; a mensagem fica fora."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Numa prova, às vezes a gente erra uma questão que sabia resolver só porque respondeu outra pergunta. Olha este caso: a assinatura de música de Dedé custa vinte e um reais por mês, e a questão pergunta quanto ele gasta no semestre. As alternativas trazem vinte e um, cento e vinte e seis e duzentos e cinquenta e dois. Vinte e um, que é o preço da assinatura! Calma, Zappy: todas parecem contas certas. Qual delas responde a esta pergunta?\n\n[engaging, energetic, conversational voice] Um jeito seguro é reescrever a pergunta com a unidade da resposta: quero reais, por semestre. Semestre são seis meses, então seis vezes vinte e um, cento e vinte e seis. Vinte e um é a conta certa de um mês, e duzentos e cinquenta e dois, a de um ano: contas certas na unidade errada. Por isso, vale seguir quatro passos: ler a pergunta com calma, achar a palavra que decide e a unidade, separar só os dados que ela pede e, no fim, conferir por outro caminho. Aqui, por exemplo, dá para conferir ao contrário: cento e vinte e seis dividido por seis volta aos vinte e um de cada mês.\n\n[engaging, energetic, conversational voice] Na vitrine da loja do bairro, vejo trinta e seis reais. Antes de decidir, abro o carrinho para saber se ainda entra frete. Toda a compra aqui é fictícia.\n\n[curious] Agora uma questão de prova: uma equipe recebeu setecentos e cinquenta reais emprestados e devolveu oitocentos e quarenta, num pagamento único, quatro meses depois, em juros simples e sem outras cobranças. A questão pede a taxa total do período. Antes de calcular, estime: essa taxa passa de dez por cento?\n\n[upbeat, encouraging voice] Primeiro, confira quanto cada loja cobra nas condições da oferta. Depois, volte à questão e destaque o período pedido antes de calcular a taxa. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a14-p02",
+        "aula": 14,
+        "duracaoEstimadaS": 141,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "zappy"
+        ],
+        "cenario": "mesa-prova",
+        "objetos": [
+          "cartao-questao",
+          "cartoes-alternativas",
+          "cartao-unidade",
+          "calendario-seis-meses",
+          "quatro-passos",
+          "seta-conferir",
+          "cartao-questao-prova",
+          "computador-aq-1-14-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Numa prova, às vezes a gente erra uma questão que sabia resolver",
+            "plano": "médio"
+          },
+          {
+            "ancora": "a assinatura de música de Dedé custa vinte e um reais por mês",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "quero reais, por semestre",
+            "plano": "detalhe",
+            "alvo": "cartão"
+          },
+          {
+            "ancora": "Semestre são seis meses",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "dá para conferir ao contrário",
+            "plano": "detalhe",
+            "alvo": "seta"
+          },
+          {
+            "ancora": "Na vitrine da loja do bairro, vejo trinta e seis reais",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-14-3"
+          },
+          {
+            "ancora": "Agora uma questão de prova",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Numa prova, às vezes a gente erra uma questão que sabia resolver",
+            "alvo": "cartao-questao",
+            "mecanismo": "aparecer",
+            "detalhe": "Mesa de estudo: Dedé com a folha de prova e o lápis parado."
+          },
+          {
+            "ancora": "Numa prova, às vezes a gente erra uma questão que sabia resolver",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "a assinatura de música de Dedé custa vinte e um reais por mês",
+            "alvo": "cartoes-alternativas",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "O cartão da questão: 21 por mês, pergunta no semestre; três alternativas, 21, 126 e 252, lado a lado."
+          },
+          {
+            "ancora": "a assinatura de música de Dedé custa vinte e um reais por mês",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Vinte e um, que é o preço da assinatura!",
+            "alvo": "cartoes-alternativas",
+            "mecanismo": "aparecer",
+            "detalhe": "O Zappy pousa no cartão do vinte e um, longe dos outros dois, e fala."
+          },
+          {
+            "ancora": "Vinte e um, que é o preço da assinatura!",
+            "alvo": "zappy",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Qual delas responde a esta pergunta?",
+            "alvo": "cartoes-alternativas",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As três alternativas paradas, nenhuma marcada. Pausa de 3 s."
+          },
+          {
+            "ancora": "Qual delas responde a esta pergunta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "quero reais, por semestre",
+            "alvo": "cartao-unidade",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A palavra semestre ganha contorno no cartão; um cartão de unidade, reais por semestre, se prende a ele."
+          },
+          {
+            "ancora": "quero reais, por semestre",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Semestre são seis meses",
+            "alvo": "calendario-seis-meses",
+            "mecanismo": "contar",
+            "detalhe": "Seis meses num calendário, cada um com 21; somam 126, e a alternativa 126 ganha um visto."
+          },
+          {
+            "ancora": "Semestre são seis meses",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "contas certas na unidade errada",
+            "alvo": "cartoes-alternativas",
+            "mecanismo": "troca de estado",
+            "detalhe": "As alternativas 21 e 252 ganham etiquetas: por mês e por ano."
+          },
+          {
+            "ancora": "contas certas na unidade errada",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "vale seguir quatro passos",
+            "alvo": "quatro-passos",
+            "mecanismo": "aparecer",
+            "detalhe": "Quatro cartões em fila, sem relógio nem nota: ler com calma, palavra e unidade, só os dados pedidos, conferir por outro caminho."
+          },
+          {
+            "ancora": "vale seguir quatro passos",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "dá para conferir ao contrário",
+            "alvo": "seta-conferir",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta volta de 126, dividido por 6, até 21."
+          },
+          {
+            "ancora": "dá para conferir ao contrário",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Na vitrine da loja do bairro, vejo trinta e seis reais",
+            "alvo": "computador-aq-1-14-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Mercado na mesa do Arquiteto. Mostrar O custo que aparece depois. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Abra a vitrine da Superoferta. Use Testar. Confira a Superoferta no carrinho. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora uma questão de prova",
+            "alvo": "cartao-questao-prova",
+            "mecanismo": "aparecer",
+            "detalhe": "O cartão da questão nova: 750 emprestados, 840 devolvidos, quatro meses, juros simples, taxa total do período; a resposta e a unidade ficam vazias."
+          },
+          {
+            "ancora": "essa taxa passa de dez por cento?",
+            "alvo": "cartao-questao-prova",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O cartão da questão parado, com a palavra que decide ainda sem contorno e a resposta vazia. Pausa de 4 s."
+          },
+          {
+            "ancora": "essa taxa passa de dez por cento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Primeiro, confira quanto cada loja cobra nas condições da oferta",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Primeiro, confira quanto cada loja cobra nas condições da oferta",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-12-proporcao",
+  "title": "Razões, proporcionalidade e situações que não são proporcionais",
+  "blocks": [
+    {
+      "key": "video-12-ideia",
+      "plannedVideo": "Título: A escala é uma razão\n\nFala integral e direção visual no roteiro 12-proporcao.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-12-ideia-1",
+      "plannedVideo": "Título: O atalho e a fórmula\n\nFala integral e direção visual no roteiro 12-proporcao.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNum mapa com dois quadrados por dois, cada quadrado de um metro de lado representa um metro quadrado. Vou trocar só a escala, mantendo o desenho.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nCom equipes iguais e trabalho divisível, duplico as equipes e comparo o tempo. Vou conferir se o produto continua igual."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: como cem centímetros fazem um metro, divida por cem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escala 1 : 2500. Leve a régua até o começo do segmento, ou toque nela.",
+                "hints": [
+                  "Ponha o 0 da régua no começo do segmento.",
+                  "Cada cm do mapa vale 2500 cm de verdade. E 100 cm = 1 m."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 1,
+                  "escala": 2500,
+                  "cm": 3,
+                  "cartas": [2, 3, 4],
+                  "lacunas": [4, 4],
+                  "plano": ["Medir no mapa", "Cada cm vale 2500", "Passar a metros"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "3 cm no mapa, em 1 : 2500: na rua dá mais ou menos que 100 m?",
+                    "opcoes": ["Mais de 100 m", "Menos de 100 m"]
+                  },
+                  "revisao": {
+                    "titulo": "Uma solução para 3 cm em 1 : 2500",
+                    "linhas": [
+                      "Na escala 1 : 2500, 1 cm vale 2500 cm.",
+                      "3 cm valem 3 × 2500 = 7500 cm.",
+                      "1 m tem 1000 cm: 7500 ÷ 1000 = 7,5 m.",
+                      "Resposta: 7,5 m."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "Tirar um zero: 7500 cm = 750 m.",
+                      "1 m tem 100 cm: 7500 ÷ 100 = 75 m.",
+                      "Deixar em cm: a resposta é 7500."
+                    ]
+                  },
+                  "apoio": {
+                    "estrategias": [
+                      "Para um trabalho fixo, três equipes em quatro horas consomem doze horas de equipe. Seis equipes iguais precisam de quanto tempo?"
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 3,
+                    "erros": [
+                      {
+                        "valor": 2,
+                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 4,
+                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 7500,
+                      "outro": "Olhe o contador: três cm de 2500 cm cada."
+                    },
+                    {
+                      "certo": 75,
+                      "erros": [
+                        {
+                          "valor": 7500,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 750,
+                          "fala": "1 m tem 100 cm, não 10."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Divida os centímetros por 100."
+                    }
+                  ],
+                  "falas": [
+                    "Escala 1 : 2500. Leve a régua até o começo do segmento, ou toque nela.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 3 cm. Cada cm do mapa vale 2500 cm de verdade. Toque em cada cm.",
+                    "Três cm: complete o registro. Quantos cm de verdade?",
+                    "Isso: 7500 cm. Agora passe para metros: 100 cm = 1 m."
+                  ],
+                  "explanation": "Isso! 3 × 2500 cm = 7500 cm, que são 75 m.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: é o que a escala diz.",
+                      "Esta está certa: cada um dos 3 cm vale 2500 cm.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Tirar um zero divide por 10. Para metros, divida por 100.",
+                      "Isso! 3 × 2500 cm = 7500 cm, que são 75 m.",
+                      "7500 está em centímetros. A pergunta pede metros."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o atalho só vale se o segmento for o mesmo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a escala é 1 : 3500. Meça o segmento com a régua.",
+                "hints": [
+                  "Meça antes de calcular: o segmento deste mapa é outro.",
+                  "Com 1 : 3500, cada cm do mapa vale 3500 cm de verdade. E 100 cm = 1 m."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 2,
+                  "escala": 3500,
+                  "cm": 2,
+                  "cartas": [1, 2, 3],
+                  "lacunas": [4],
+                  "plano": ["Medir no mapa", "Cada cm vale 3500", "Passar a metros"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "A escala passou de 1 : 2500 para 1 : 3500. A distância vai passar dos 75 m de antes?",
+                    "opcoes": ["Passa", "Fica igual", "Fica abaixo"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 1 : 3500",
+                    "linhas": [
+                      "Na escala 1 : 3500, 1 cm vale 3500 cm.",
+                      "O segmento é o mesmo de antes: 3 cm.",
+                      "3 × 3500 = 10500 cm = 105 m.",
+                      "Resposta: 105 m."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "O segmento mudou: a régua mede 2 cm. São 2 × 3500 = 7000 cm, 70 m.",
+                      "Nada: o segmento de um mapa nunca muda.",
+                      "O segmento tem 3 cm, mas cada cm vale 2500."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 2,
+                    "erros": [
+                      {
+                        "valor": 1,
+                        "fala": "O segmento passa do 1. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 3,
+                        "fala": "O segmento termina antes do 3. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 70,
+                      "erros": [
+                        {
+                          "valor": 7000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 700,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        },
+                        {
+                          "valor": 105,
+                          "fala": "Esse segmento tem 3 cm? Confira a medida na régua."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Divida os centímetros por 100."
+                    }
+                  ],
+                  "falas": [
+                    "Agora a escala é 1 : 3500. Meça o segmento com a régua.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 2 cm. Cada cm do mapa vale 3500 cm de verdade. Toque em cada cm.",
+                    "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
+                  ],
+                  "explanation": "Isso! 2 × 3500 cm = 7000 cm, que são 70 m: a escala cresceu, mas o segmento encolheu.",
+                  "previsao": 2,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: é o que a escala diz.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 2 × 3500 cm = 7000 cm, que são 70 m: a escala cresceu, mas o segmento encolheu.",
+                      "Mapa novo, segmento novo: a medida vem da régua, não do caso de antes.",
+                      "Com 1 : 3500, cada cm vale 3500 cm."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Se o lado dobra, a área dobra?",
+              "rever": "Observe as duas dimensões em metros e multiplique uma pela outra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Use largura 3, altura 5 e um metro por quadrado. Compare os testes antes de concluir.",
+                "hints": ["Observe as duas dimensões em metros e multiplique uma pela outra."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-12-3",
+                  "band": "arquiteto",
+                  "title": "Se o lado dobra, a área dobra?",
+                  "goal": "Use largura 3, altura 5 e um metro por quadrado. Compare os testes antes de concluir.",
+                  "help": "Observe as duas dimensões em metros e multiplique uma pela outra.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Ao triplicar a escala linear, o que acontece com a área representada?",
+                      "choices": ["Fica três vezes maior", "Fica nove vezes maior"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Laboratório",
+                      "say": "Use largura 3, altura 5 e um metro por quadrado. Use Testar.",
+                      "tip": "Observe as duas dimensões em metros e multiplique uma pela outra.",
+                      "done": [
+                        {
+                          "key": "ensaio:3,5,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Laboratório",
+                      "say": "Mantenha largura e altura e use dois metros por quadrado. Use Testar.",
+                      "tip": "Observe as duas dimensões em metros e multiplique uma pela outra.",
+                      "done": [
+                        {
+                          "key": "ensaio:3,5,2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Laboratório",
+                      "say": "Conserve o desenho e passe para três metros por quadrado. Use Testar.",
+                      "tip": "Observe as duas dimensões em metros e multiplique uma pela outra.",
+                      "done": [
+                        {
+                          "key": "ensaio:3,5,3"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Observe as duas dimensões em metros e multiplique uma pela outra.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "treinoLivre": "escala 1:100",
+                  "workshop": "escala"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-12-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:3,5,1",
+                      "accept": ["sim"],
+                      "hint": "Use largura 3, altura 5 e um metro por quadrado."
+                    },
+                    {
+                      "key": "ensaio:3,5,2",
+                      "accept": ["sim"],
+                      "hint": "Mantenha largura e altura e use dois metros por quadrado."
+                    },
+                    {
+                      "key": "ensaio:3,5,3",
+                      "accept": ["sim"],
+                      "hint": "Conserve o desenho e passe para três metros por quadrado."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Fica nove vezes maior"],
+                      "hint": "Observe as duas dimensões em metros e multiplique uma pela outra."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "3,5,1"],
+                    ["ensaiar", "3,5,2"],
+                    ["ensaiar", "3,5,3"],
+                    ["campo:fim", "Fica nove vezes maior"]
+                  ],
+                  "explanation": "Largura e altura triplicam. O produto passa de 15 para 135 metros quadrados."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Mais equipes, menos horas?",
+              "rever": "Compare equipes vezes horas, admitindo ritmos iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mantenha o trabalho total. Registre duas quantidades diferentes de equipes e compare as horas.",
+                "hints": ["Compare equipes vezes horas, admitindo ritmos iguais."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-12-4",
+                  "band": "arquiteto",
+                  "title": "Mais equipes, menos horas?",
+                  "goal": "Mantenha o trabalho total. Registre duas quantidades diferentes de equipes e compare as horas.",
+                  "help": "Compare equipes vezes horas, admitindo ritmos iguais.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que fica constante?",
+                      "choices": ["O produto das grandezas", "A diferença entre elas"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Mantenha o trabalho total. Registre duas quantidades diferentes de equipes e compare as horas.",
+                      "tip": "Compare equipes vezes horas, admitindo ritmos iguais.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Mantenha o trabalho total. Registre duas quantidades diferentes de equipes e compare as horas.",
+                      "tip": "Compare equipes vezes horas, admitindo ritmos iguais.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "Compare equipes vezes horas, admitindo ritmos iguais.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "Compare equipes vezes horas, admitindo ritmos iguais.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "inversa"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-12-4",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "Compare equipes vezes horas, admitindo ritmos iguais."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O produto das grandezas"],
+                      "hint": "Compare equipes vezes horas, admitindo ritmos iguais."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[2,24]"],
+                    ["investigar", "[4,24]"],
+                    ["revisarLab", "V1 → V2 · O produto das grandezas"],
+                    ["campo:fim", "O produto das grandezas"]
+                  ],
+                  "explanation": "O produto das grandezas. Compare equipes vezes horas, admitindo ritmos iguais."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-12-conferir",
+      "plannedVideo": "Título: Revisão com critério: a unidade da planta\n\nFala integral e direção visual no roteiro 12-proporcao.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A escala é uma razão",
+      "objective": "Ler a escala como razão (um centímetro no mapa para tantos centímetros reais), achar a distância real e passar para metros, e decidir antes de usar um atalho proporcional quais grandezas mudaram: a escala, o segmento ou as duas.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O atalho e a fórmula",
+      "objective": "Ler a escala como razão (um centímetro no mapa para tantos centímetros reais), achar a distância real e passar para metros, e decidir antes de usar um atalho proporcional quais grandezas mudaram: a escala, o segmento ou as duas.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler a escala como razão (um centímetro no mapa para tantos centímetros reais), achar a distância real e passar para metros, e decidir antes de usar um atalho proporcional quais grandezas mudaram: a escala, o segmento ou as duas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: a unidade da planta",
+      "objective": "Ler a escala como razão (um centímetro no mapa para tantos centímetros reais), achar a distância real e passar para metros, e decidir antes de usar um atalho proporcional quais grandezas mudaram: a escala, o segmento ou as duas.",
+      "intent": "explanation",
+      "blockKeys": ["video-12-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-12-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-12-ideia-2",
+    "video-12-ideia-3",
+    "video-12-ideia-4",
+    "video-12-ideia-5"
+  ]
+}

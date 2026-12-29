@@ -1,0 +1,304 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-arquiteto",
+  "lessonSlug": "educacao-financeira-arquiteto-aula-11",
+  "title": "Emissores e proteções",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quem recebe o empréstimo?\n\nSeguir o dinheiro até o emissor de cada papel e distinguir quem é credor, num título de dívida, de quem é sócio, numa ação.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer que o FGC cobre alguns produtos até um limite por pessoa em cada instituição ou grupo e aplicar esse limite a depósitos de um mesmo grupo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a11-p02\n\nAntes do Faça você, mostre Investimentos no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNo painel, a quebra de um emissor e uma queda de preço são eventos diferentes. Vou conferir o que acontece com uma cota de fundo quando o preço cai."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Quatro papéis aparecem no mesmo aplicativo, mas cada um vem de um emissor. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada aplicação a quem fica devendo. Uma peça sobra.",
+                "hints": [
+                  "Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.",
+                  "Depois da troca, a debênture ainda existe? O que entrou no lugar dela?",
+                  "Pergunte o que o titular recebe em troca do dinheiro em cada instrumento."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "depois": "O que separa a ação dos outros papéis?",
+                  "titulo": "Quem deve a quem?",
+                  "consulta": "Um banco emite LCI. Uma cooperativa capta via RDC. Uma empresa emite debêntures e ações. Os quatro papéis aparecem no mesmo aplicativo.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["Ação", "Debênture", "LCI", "RDC"],
+                    "alvos": ["Banco", "Cooperativa", "Dívida da empresa"]
+                  },
+                  "respostas": [
+                    "A tela de compra é única.",
+                    "A ação representa participação no capital.",
+                    "O preço de uma ação é sempre maior."
+                  ],
+                  "leituras": [
+                    "Um banco emite LCI. Uma cooperativa capta via RDC. Uma empresa emite debêntures e ações. Os quatro papéis aparecem no mesmo aplicativo. Destinos. Banco, Cooperativa, Dívida da empresa. Peças. Ação, Debênture, LCI, RDC.",
+                    "Opção 1. A tela de compra é única. Opção 2. A ação representa participação no capital. Opção 3. O preço de uma ação é sempre maior."
+                  ],
+                  "previsao": {
+                    "pergunta": "Em quantos papéis o titular é credor do emissor?",
+                    "opcoes": ["Dois", "Três", "Quatro"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a empresa substituir a debênture por outra classe de ação? Quantos dos quatro papéis representam crédito?",
+                    "opcoes": ["Um", "Três", "Dois"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "inicio": [[2, 3, 1]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Depois da troca, a debênture ainda existe? O que entrou no lugar dela?",
+                  "ajuste": "Confira o quadro. Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.",
+                  "tente": "Pergunte o que o titular recebe em troca do dinheiro em cada instrumento.",
+                  "explanation": "LCI e RDC continuam ligados a obrigações do banco e da cooperativa. As duas classes de ação são participações, com direitos que podem variar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma pessoa tem dois depósitos em bancos do mesmo grupo e confere a garantia. Toque numa peça e depois no espaço dela. Para soltar, toque no espaço de novo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some os depósitos e separe o que fica dentro e acima do limite.",
+                "hints": [
+                  "Veja se os dois bancos são do mesmo grupo antes de aplicar o limite.",
+                  "Em grupos diferentes, cada depósito tem o seu limite? Compare.",
+                  "Separe a instituição que vende o produto da regra que garante o depósito."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "depois": "O que impede concluir que todo investimento tem garantia?",
+                  "titulo": "Um titular, dois bancos",
+                  "consulta": "CDB de R$ 185 mil e RDB de R$ 95 mil, com juros, em bancos do mesmo conglomerado. Use só o limite ordinário do FGC de R$ 250 mil por titular e grupo. Considere os dois depósitos elegíveis.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 250 mil", "R$ 30 mil", "R$ 280 mil", "R$ 185 mil"],
+                    "alvos": ["Créditos somados", "Dentro do limite", "Excedente"]
+                  },
+                  "respostas": [
+                    "Produto, emissor e limites precisam ser verificados.",
+                    "Usar dois bancos cobre qualquer produto.",
+                    "Toda ação é um depósito elegível."
+                  ],
+                  "leituras": [
+                    "CDB de R$ 185 mil e RDB de R$ 95 mil, com juros, em bancos do mesmo conglomerado. Use só o limite ordinário do FGC de R$ 250 mil por titular e grupo. Considere os dois depósitos elegíveis. Destinos. Créditos somados, Dentro do limite, Excedente. Peças. R$ 250 mil, R$ 30 mil, R$ 280 mil, R$ 185 mil.",
+                    "Opção 1. Produto, emissor e limites precisam ser verificados. Opção 2. Usar dois bancos cobre qualquer produto. Opção 3. Toda ação é um depósito elegível."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto passa do limite do FGC?",
+                    "opcoes": ["R$ 30 mil", "R$ 95 mil", "Nada"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se fossem grupos independentes e o limite global estivesse disponível? Quanto excederia o limite por grupo?",
+                    "opcoes": ["R$ 30 mil", "Nada", "R$ 95 mil"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Em grupos diferentes, cada depósito tem o seu limite? Compare.",
+                  "ajuste": "Confira o quadro. Veja se os dois bancos são do mesmo grupo antes de aplicar o limite.",
+                  "tente": "Separe a instituição que vende o produto da regra que garante o depósito.",
+                  "explanation": "No primeiro caso, R$ 280 mil superam o limite em R$ 30 mil. No segundo, cada valor fica abaixo dele. Há outros critérios e limite global. Cooperativas têm regras próprias do FGCoop."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Qual risco está coberto?",
+              "rever": "Separe o tipo de produto do tipo de perda. Mude um deles por vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Selecione CDB elegível e Preço cai. Compare os testes antes de concluir.",
+                "hints": ["Separe o tipo de produto do tipo de perda. Mude um deles por vez."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-1-11-3",
+                  "band": "arquiteto",
+                  "title": "Qual risco está coberto?",
+                  "goal": "Selecione CDB elegível e Preço cai. Compare os testes antes de concluir.",
+                  "help": "Separe o tipo de produto do tipo de perda. Mude um deles por vez.",
+                  "apps": ["Investimentos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Quando o painel indica possível cobertura pelo FGC?",
+                      "choices": [
+                        "Em toda queda de preço de um título",
+                        "Na quebra do emissor do CDB elegível"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Investimentos",
+                      "say": "Selecione CDB elegível e Preço cai. Use Testar.",
+                      "tip": "Separe o tipo de produto do tipo de perda. Mude um deles por vez.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,1"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Investimentos",
+                      "say": "Mantenha o CDB elegível e escolha Emissor quebra. Use Testar.",
+                      "tip": "Separe o tipo de produto do tipo de perda. Mude um deles por vez.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 3",
+                      "app": "Investimentos",
+                      "say": "Mantenha o evento e selecione Tesouro Direto. Use Testar.",
+                      "tip": "Separe o tipo de produto do tipo de perda. Mude um deles por vez.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "Separe o tipo de produto do tipo de perda. Mude um deles por vez.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "garantia"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-1-11-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,1",
+                      "accept": ["sim"],
+                      "hint": "Selecione CDB elegível e Preço cai."
+                    },
+                    {
+                      "key": "ensaio:0,0",
+                      "accept": ["sim"],
+                      "hint": "Mantenha o CDB elegível e escolha Emissor quebra."
+                    },
+                    {
+                      "key": "ensaio:1,0",
+                      "accept": ["sim"],
+                      "hint": "Mantenha o evento e selecione Tesouro Direto."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Na quebra do emissor do CDB elegível"],
+                      "hint": "Separe o tipo de produto do tipo de perda. Mude um deles por vez."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,1"],
+                    ["ensaiar", "0,0"],
+                    ["ensaiar", "1,0"],
+                    ["campo:fim", "Na quebra do emissor do CDB elegível"]
+                  ],
+                  "explanation": "O modelo distingue risco de crédito e oscilação de preço. A cobertura depende do produto, do evento e dos limites aplicáveis."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quem recebe o empréstimo?",
+      "objective": "Seguir o dinheiro até o emissor de cada papel e distinguir quem é credor, num título de dívida, de quem é sócio, numa ação.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Proteção tem cobertura e limite",
+      "objective": "Reconhecer que o FGC cobre alguns produtos até um limite por pessoa em cada instituição ou grupo e aplicar esse limite a depósitos de um mesmo grupo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identificar o emissor de cada instrumento e testar o efeito de agrupamentos na garantia.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

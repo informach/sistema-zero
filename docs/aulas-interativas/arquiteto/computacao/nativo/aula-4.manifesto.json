@@ -26,7 +26,10 @@
         "kind": "studio",
         "purpose": "experiment",
         "level": "avancado-2d",
-        "allowedModes": ["blocks", "bridge"],
+        "allowedModes": [
+          "blocks",
+          "bridge"
+        ],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_css_body_background",
@@ -150,7 +153,10 @@
                 {
                   "type": "funcDecl",
                   "name": "visitante",
-                  "params": ["oficina", "som"],
+                  "params": [
+                    "oficina",
+                    "som"
+                  ],
                   "body": [
                     {
                       "type": "if",
@@ -850,29 +856,51 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "arvore",
-                  "historia": "O atendimento automático do jogo do Dedé primeiro pergunta se o problema é com pagamento. Se é, manda para uma pessoa da equipe. Se não é, faz outra pergunta: o jogo trava? Se trava, mostra a página de atualização; se não trava, manda para o fórum. Desenhado, isso parece uma árvore de cabeça para baixo: a primeira pergunta é a raiz, cada resposta abre um ramo, e cada ponta é um destino. Por isso se chama árvore de decisão. “E se for pagamento e o jogo também travar?” Boa, Zappy. O Dedé perdeu uma skin, não pagou nada e o jogo não trava. Para onde ele vai? Aponte. Para o fórum, depois de duas perguntas. E o caso do Zappy: por que ele nunca vê a segunda pergunta? O que isso diz sobre a ordem das perguntas? Guarde essa ideia, porque daqui a pouco é você quem vai programar o totem da feira.",
+                  "historia": "O atendimento automático do jogo do Dedé primeiro pergunta se o problema é com pagamento. Se é, manda para uma pessoa da equipe. Se não é, faz outra pergunta: o jogo trava? Se trava, mostra a página de atualização; se não trava, manda para o fórum. Desenhado, isso parece uma árvore de cabeça para baixo: a primeira pergunta é a raiz, cada resposta abre um ramo, e cada ponta é um destino. Por isso se chama árvore de decisão. “E se for pagamento e o jogo também travar?” Boa, Zappy. O Dedé perdeu uma skin, não pagou nada e o jogo não trava. Para onde ele vai? Aponte. Para o fórum, depois de duas perguntas.",
                   "titulo": "Perguntas que abrem ramos",
                   "quadro": "Pátio • exposições abertas. Estúdio • sala com isolamento acústico. Bancada • mesas de montagem, sem isolamento.",
                   "grupos": [
                     {
                       "nome": "Sem oficina",
-                      "opcoes": ["Pátio", "Estúdio", "Bancada"]
+                      "opcoes": [
+                        "Pátio",
+                        "Estúdio",
+                        "Bancada"
+                      ]
                     },
                     {
                       "nome": "Com oficina e som",
-                      "opcoes": ["Bancada", "Estúdio", "Pátio"]
+                      "opcoes": [
+                        "Bancada",
+                        "Estúdio",
+                        "Pátio"
+                      ]
                     },
                     {
                       "nome": "Com oficina sem som",
-                      "opcoes": ["Estúdio", "Pátio", "Bancada"]
+                      "opcoes": [
+                        "Estúdio",
+                        "Pátio",
+                        "Bancada"
+                      ]
                     }
                   ],
-                  "exemplo": [1, 0, 0]
+                  "exemplo": [
+                    1,
+                    0,
+                    0
+                  ]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "arvore",
-                  "planos": [[0, 1, 2]],
+                  "planos": [
+                    [
+                      0,
+                      1,
+                      2
+                    ]
+                  ],
                   "ajuste": "Uma pessoa sem oficina foi encaminhada a uma atividade.",
                   "tente": "Quem veio passear está no lugar certo. Siga o ramo de quem tem oficina: o lugar escolhido combina com som ou sem som?",
                   "explanation": "Os três perfis chegaram a seus destinos. A segunda pergunta só foi necessária em duas rotas."
@@ -894,29 +922,53 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "grafo",
-                  "historia": "A Debinha quer ir de casa até o cinema e abriu o mapa do bairro. Ela desenhou cada lugar como um ponto e cada rua como uma linha: da casa saem linhas para o terminal, para a praça e para a padaria, e o terminal e a praça também se ligam ao cinema. Uma rua vale nos dois sentidos, e dá para passar duas vezes pelo mesmo lugar. Um desenho de pontos e ligações assim se chama grafo. Na árvore, cada resposta só leva adiante; no grafo, pode haver mais de um caminho. Quantos lugares estão a um trecho da casa? Mostre com os dedos. Três: terminal, praça e padaria. Se a rua entre a praça e o cinema fechar, ela ainda chega em dois trechos? Por onde, e por que a padaria não ajuda? Agora é a sua vez: programe o totem para três visitantes e, depois, ligue a entrada da feira ao palco.",
+                  "historia": "A Debinha quer ir de casa até o cinema e abriu o mapa do bairro. Ela desenhou cada lugar como um ponto e cada rua como uma linha: da casa saem linhas para o terminal, para a praça e para a padaria, e o terminal e a praça também se ligam ao cinema. Uma rua vale nos dois sentidos, e dá para passar duas vezes pelo mesmo lugar. Um desenho de pontos e ligações assim se chama grafo. Na árvore, cada resposta só leva adiante; no grafo, pode haver mais de um caminho. Quantos lugares estão a um trecho da casa? Mostre com os dedos. Três: terminal, praça e padaria.",
                   "titulo": "Pontos e ligações",
                   "quadro": "Entrada e Palco ligam-se ao Jardim e à Praça. O Café só se liga ao Jardim.",
                   "grupos": [
                     {
                       "nome": "Primeiro trecho",
-                      "opcoes": ["Jardim", "Café", "Praça"]
+                      "opcoes": [
+                        "Jardim",
+                        "Café",
+                        "Praça"
+                      ]
                     },
                     {
                       "nome": "Segundo trecho",
-                      "opcoes": ["Café", "Palco", "Entrada"]
+                      "opcoes": [
+                        "Café",
+                        "Palco",
+                        "Entrada"
+                      ]
                     }
                   ],
-                  "exemplo": [1, 2],
+                  "exemplo": [
+                    1,
+                    2
+                  ],
                   "previsao": {
                     "nome": "Quantas rotas de dois trechos atendem?",
-                    "opcoes": ["1", "2", "3"]
+                    "opcoes": [
+                      "1",
+                      "2",
+                      "3"
+                    ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "grafo",
-                  "planos": [[0, 1], [2, 1]],
+                  "planos": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ],
                   "ajuste": "O Café não tem ligação direta com a Entrada.",
                   "tente": "O primeiro trecho está certo. Agora confira onde o segundo trecho termina.",
                   "explanation": "A rota tem dois trechos. Troque Jardim por Praça, ou o contrário, para testar outro caminho."
@@ -934,13 +986,17 @@
       "title": "Perguntas que abrem ramos",
       "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
       "intent": "explanation",
-      "blockKeys": ["video-1"],
+      "blockKeys": [
+        "video-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": [
+          "video-1"
+        ]
       }
     },
     {
@@ -948,13 +1004,19 @@
       "title": "Pontos e ligações",
       "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
       "intent": "explanation",
-      "blockKeys": ["fala-crie", "video-2", "crie"],
+      "blockKeys": [
+        "fala-crie",
+        "video-2",
+        "crie"
+      ],
       "workspaceKey": "crie",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-2"],
+        "blockIds": [
+          "video-2"
+        ],
         "projectChecks": [
           {
             "id": "arquiteto-crie-1",
@@ -965,11 +1027,17 @@
               "name": "visitante",
               "cases": [
                 {
-                  "args": ["não", "não"],
+                  "args": [
+                    "não",
+                    "não"
+                  ],
                   "expected": "Pátio"
                 },
                 {
-                  "args": ["não", "sim"],
+                  "args": [
+                    "não",
+                    "sim"
+                  ],
                   "expected": "Pátio"
                 }
               ]
@@ -985,7 +1053,10 @@
               "name": "visitante",
               "cases": [
                 {
-                  "args": ["sim", "sim"],
+                  "args": [
+                    "sim",
+                    "sim"
+                  ],
                   "expected": "Estúdio"
                 }
               ]
@@ -1001,7 +1072,10 @@
               "name": "visitante",
               "cases": [
                 {
-                  "args": ["sim", "não"],
+                  "args": [
+                    "sim",
+                    "não"
+                  ],
                   "expected": "Bancada"
                 }
               ]
@@ -1016,13 +1090,17 @@
       "title": "Faça você",
       "objective": "Modelar decisões com uma árvore e deslocamentos com um grafo, comparando caminhos possíveis.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": [
+        "faca-voce"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce"]
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     }
   ]

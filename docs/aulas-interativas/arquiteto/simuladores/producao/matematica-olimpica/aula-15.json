@@ -1,0 +1,524 @@
+{
+  "aula": 15,
+  "titulo": "Mesma forma, medidas que mudam por fatores",
+  "manifesto": "cursos/matematica-olimpica/15-semelhanca.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha desenhou o logotipo do grêmio, um triângulo. Para o banner da festa junina, ele vai ser ampliado, com cada lado três vezes maior. [thoughtful] O Dedé, que vai pintar, fez a conta da tinta em três linhas. [confident, clear, unhurried voice] Lado três vezes maior, então três latas de tinta resolvem. [curious] Qual linha você questionaria? [short pause] [confident, clear, unhurried voice] Primeiro, ligue cada lado do pequeno ao lado correspondente do grande, mesmo girado: correspondentes são os que estão na mesma razão. Essa razão é o fator k, aqui igual a três. [interested, animated voice] Agora cubra o grande com cópias do pequeno. Em cada lado cabem três cópias em fila, e o grande inteiro precisa de nove. [pleased, lively voice] A linha dois é a falha: tinta cobre área, e não lado. O comprimento vai vezes k; a área vai vezes k vezes k, porque cresce nas duas direções. São nove latas, e não três. [thoughtful] Um limite: somar o mesmo número aos lados não mantém a forma. Um retângulo de dois por quatro e outro de três por cinco não são semelhantes: as razões não são iguais. [upbeat, encouraging voice] Diga em voz alta por que a tinta não triplica. [short pause] Triplicar os dois lados multiplica a área por nove.",
+      "cena": {
+        "clipe": "video-15-ideia",
+        "aula": 15,
+        "titulo": "O lado triplica, e a tinta?",
+        "duracaoEstimadaS": 86,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "logotipo",
+          "banner",
+          "lata-de-tinta",
+          "solucao-em-linhas",
+          "copias-do-triangulo"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha desenhou o logotipo do grêmio, um triângulo.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé, que vai pintar, fez a conta da tinta em três linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Um limite: somar o mesmo número aos lados não mantém a forma.",
+            "plano": "medio",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Diga em voz alta por que a tinta não triplica.",
+            "plano": "conjunto",
+            "alvo": "copias-do-triangulo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha desenhou o logotipo do grêmio, um triângulo.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; na mesa, o logotipo triangular em papel; na parede, o rascunho do banner com o mesmo triângulo, maior e girado. Dedé segura uma lata de tinta. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha desenhou o logotipo do grêmio, um triângulo.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha desenhou o logotipo do grêmio, um triângulo.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha desenhou o logotipo do grêmio, um triângulo.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé, que vai pintar, fez a conta da tinta em três linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé em linhas numeradas: 1. “Banner: cada lado × 3.” 2. “A tinta cresce como o lado.” 3. “Tinta × 3: 3 latas no lugar de 1.”"
+          },
+          {
+            "ancora": "Lado três vezes maior, então três latas de tinta resolvem.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Lado três vezes maior, então três latas de tinta resolvem.",
+            "alvo": "helena",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Lado três vezes maior, então três latas de tinta resolvem.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Qual linha você questionaria?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; as três linhas paradas."
+          },
+          {
+            "ancora": "Qual linha você questionaria?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha você questionaria?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual linha você questionaria?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Primeiro, ligue cada lado do pequeno ao lado correspondente do grande, mesmo girado: correspondentes são os que estão na mesma razão.",
+            "alvo": "lados-correspondentes",
+            "mecanismo": "contorno",
+            "detalhe": "Os lados do triângulo pequeno ganham uma, duas e três marcas; as mesmas marcas aparecem nos lados correspondentes do grande, girado; embaixo, “k = lado do maior ÷ lado correspondente do menor = 3”."
+          },
+          {
+            "ancora": "Agora cubra o grande com cópias do pequeno.",
+            "alvo": "copias-do-triangulo",
+            "mecanismo": "copiar",
+            "detalhe": "Cópias do triângulo pequeno entram no grande, uma de cada vez, algumas giradas, até cobrir tudo: 9 cópias."
+          },
+          {
+            "ancora": "A linha dois é a falha: tinta cobre área, e não lado.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 ganha contorno e vira “A tinta cresce como a área”; embaixo, “comprimento × k” e “área × k × k = 3 × 3 = 9”."
+          },
+          {
+            "ancora": "Um limite: somar o mesmo número aos lados não mantém a forma.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena de frente; ao lado, um retângulo 2 × 4 e outro 3 × 5, com 3 ÷ 2 e 5 ÷ 4 diferentes e um x."
+          },
+          {
+            "ancora": "Um limite: somar o mesmo número aos lados não mantém a forma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Diga em voz alta por que a tinta não triplica.",
+            "alvo": "copias-do-triangulo",
+            "mecanismo": "contorno",
+            "detalhe": "O triângulo grande coberto pelas 9 cópias, parado."
+          },
+          {
+            "ancora": "Diga em voz alta por que a tinta não triplica.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Diga em voz alta por que a tinta não triplica.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Diga em voz alta por que a tinta não triplica.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o triângulo grande coberto pelas nove cópias, com os lados ligados aos correspondentes, parado, enquanto quem assiste explica por que a tinta não triplica"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé vai imprimir o adesivo do canal em dois tamanhos. O pequeno é um triângulo de base seis centímetros e altura cinco, e no grande cada medida é três vezes maior. [engaging, energetic, conversational voice] A Debinha recalculou o grande: base dezoito, altura quinze, e dezoito vezes quinze dividido por dois dá cento e trinta e cinco centímetros quadrados. O Dedé usou o fator: o pequeno tem área quinze, e a área vai vezes três vezes três, nove. Quinze vezes nove, cento e trinta e cinco. [curious] Os dois chegaram ao mesmo número. Quando o jeito do Dedé ajuda mais? [short pause] [pleased, lively voice] A conta da Debinha precisa da base e da altura do grande. O fator k vezes k vale para qualquer figura semelhante, mesmo sem base nem altura, como a borda curva do logotipo do canal, desde que todas as medidas mudem pelo mesmo k.\n\n[engaging, energetic, conversational voice] Arrastar uma figura para a direita desloca todos os pontos juntos. No ampliador, vou comparar as distâncias entre os vértices para separar tamanho e posição. Agora vamos testar uma segunda ideia. O quarto vértice acompanha os outros três para manter os lados opostos paralelos. Vou dividir a figura por uma diagonal e observar os triângulos.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: ligar os lados, cobrir com cópias e achar a área do maior. [engaging, energetic, conversational voice] O menor tem lados três, quatro e cinco, e o maior é ele ampliado e girado. [curious] Antes de ligar, aposte: o lado dobra. Quantas cópias do menor cobrem o maior? [short pause] [upbeat, encouraging voice] Compare sua previsão com o resultado. No desafio de Geometria, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-15-ideia-1",
+        "aula": 15,
+        "titulo": "Recalcular ou usar o fator",
+        "duracaoEstimadaS": 117,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "notebook",
+          "adesivo-do-canal",
+          "folha-de-contas",
+          "fator",
+          "cartao-do-plano",
+          "triangulos-do-jogo",
+          "computador-aq-2-15-3",
+          "computador-aq-2-15-4"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé vai imprimir o adesivo do canal em dois tamanhos.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha recalculou o grande: base dezoito, altura quinze, e dezoito vezes quinze dividido por dois dá cento e trinta e cinco centímetros quadrados.",
+            "plano": "comparacao",
+            "alvo": "contas-da-debinha"
+          },
+          {
+            "ancora": "Arrastar uma figura para a direita desloca todos os pontos juntos",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-15-3"
+          },
+          {
+            "ancora": "O quarto vértice acompanha os outros três para manter os lados opostos paralelos",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-15-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O menor tem lados três, quatro e cinco, e o maior é ele ampliado e girado.",
+            "plano": "conjunto",
+            "alvo": "triangulos-do-jogo"
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé vai imprimir o adesivo do canal em dois tamanhos.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no notebook, o adesivo triangular em dois tamanhos, com “base 6 cm, altura 5 cm” no pequeno e “× 3” no grande. Debinha ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé vai imprimir o adesivo do canal em dois tamanhos.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé vai imprimir o adesivo do canal em dois tamanhos.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé vai imprimir o adesivo do canal em dois tamanhos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha recalculou o grande: base dezoito, altura quinze, e dezoito vezes quinze dividido por dois dá cento e trinta e cinco centímetros quadrados.",
+            "alvo": "contas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as contas da Debinha: base 18, altura 15, 18 × 15 ÷ 2 = 135 cm²."
+          },
+          {
+            "ancora": "O Dedé usou o fator: o pequeno tem área quinze, e a área vai vezes três vezes três, nove.",
+            "alvo": "fator-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura: área do pequeno 6 × 5 ÷ 2 = 15; “× k × k = × 9”; 15 × 9 = 135 cm²."
+          },
+          {
+            "ancora": "Os dois chegaram ao mesmo número.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Os dois chegaram ao mesmo número.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Os dois chegaram ao mesmo número.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A conta da Debinha precisa da base e da altura do grande.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das contas, “precisa de base e altura”; embaixo do fator, “qualquer figura semelhante”; o logotipo do canal, de borda curva, aparece em dois tamanhos com “× 9” na área."
+          },
+          {
+            "ancora": "Arrastar uma figura para a direita desloca todos os pontos juntos",
+            "alvo": "computador-aq-2-15-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Forma, posição e tamanho. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Sem primeiro movimento nem deslocamento, use escala 1. Use Testar. Mantenha a posição dos controles e use escala 2. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "O quarto vértice acompanha os outros três para manter os lados opostos paralelos",
+            "alvo": "computador-aq-2-15-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Geometria na mesa do Arquiteto. Mostrar O que resiste ao arraste?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Registre um paralelogramo. Mova C e registre uma segunda figura. Compare os lados opostos. Registre um paralelogramo. Mova C e registre uma segunda figura. Compare os lados opostos. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 15; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Ligar os lados”, “Cobrir com cópias”, “Área do maior”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O menor tem lados três, quatro e cinco, e o maior é ele ampliado e girado.",
+            "alvo": "triangulos-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o triângulo menor de lados 3, 4 e 5 e o maior girado, sem nenhum lado ligado e sem cópias."
+          },
+          {
+            "ancora": "O menor tem lados três, quatro e cinco, e o maior é ele ampliado e girado.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de ligar, aposte: o lado dobra.",
+            "alvo": "triangulos-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum lado ligado."
+          },
+          {
+            "ancora": "Antes de ligar, aposte: o lado dobra.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No desafio de Geometria, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] A Debinha vai ampliar a foto do time de vôlei para o mural da escola. A foto é um quadrado de vinte centímetros de lado, e a ampliada vai ter quarenta. [engaging, energetic, conversational voice] Para comprar a moldura e o vidro, ela escreveu quatro linhas. [curious] Qual linha tem a falha? [short pause] [reassuring, encouraging voice] A linha três. A moldura é um comprimento, o perímetro, e dobra mesmo. O vidro é área, e área não cresce como a moldura. [confident, clear, unhurried voice] O critério é cobrir: no quadrado de quarenta cabem quatro cópias da foto de vinte, duas em cada direção. O fator das áreas é dois vezes dois. [pleased, lively voice] A Debinha corrigiu: o vidro tem quatro vezes quatrocentos, mil e seiscentos centímetros quadrados. E conferiu: quarenta vezes quarenta dá o mesmo. [upbeat, encouraging voice] Explique em voz alta por que a moldura dobra e o vidro não. [short pause] A moldura acompanha o comprimento. O vidro cobre uma área quatro vezes maior.",
+      "cena": {
+        "clipe": "video-15-conferir",
+        "aula": 15,
+        "titulo": "Revisão com critério: a moldura e o vidro",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "debinha-arquiteto",
+          "dede-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-arquiteto": "debinha-arquiteto-escola",
+          "dede-arquiteto": "dede-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "mural",
+          "foto-do-time",
+          "moldura",
+          "solucao-em-linhas",
+          "copias-do-quadrado"
+        ],
+        "planos": [
+          {
+            "ancora": "A Debinha vai ampliar a foto do time de vôlei para o mural da escola.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Para comprar a moldura e o vidro, ela escreveu quatro linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "A Debinha corrigiu: o vidro tem quatro vezes quatrocentos, mil e seiscentos centímetros quadrados.",
+            "plano": "conjunto",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Explique em voz alta por que a moldura dobra e o vidro não.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A Debinha vai ampliar a foto do time de vôlei para o mural da escola.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; no mural, a foto do time num quadrado de 20 cm e o contorno tracejado da ampliada, de 40 cm. Debinha com a fita métrica; Dedé segura uma moldura. Helena à esquerda."
+          },
+          {
+            "ancora": "A Debinha vai ampliar a foto do time de vôlei para o mural da escola.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A Debinha vai ampliar a foto do time de vôlei para o mural da escola.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha vai ampliar a foto do time de vôlei para o mural da escola.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para comprar a moldura e o vidro, ela escreveu quatro linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução da Debinha em linhas numeradas: 1. “Lado: 20 → 40 cm (× 2).” 2. “Moldura: 80 → 160 cm (× 2).” 3. “O vidro cresce como a moldura: × 2.” 4. “Vidro: 400 × 2 = 800 cm².”"
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe."
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Qual linha tem a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A linha três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A moldura ganha a etiqueta “comprimento” e o vidro, “área”; a linha 3 ganha contorno."
+          },
+          {
+            "ancora": "O critério é cobrir: no quadrado de quarenta cabem quatro cópias da foto de vinte, duas em cada direção.",
+            "alvo": "copias-do-quadrado",
+            "mecanismo": "copiar",
+            "detalhe": "Quatro cópias da foto de 20 cm cobrem o quadrado de 40 cm, duas por lado; “× 2 × 2 = × 4”."
+          },
+          {
+            "ancora": "A Debinha corrigiu: o vidro tem quatro vezes quatrocentos, mil e seiscentos centímetros quadrados.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "A Debinha troca a linha 3 por “O vidro é área: × 2 × 2 = × 4” e a linha 4 por “Vidro: 400 × 4 = 1600 cm²”; embaixo, 40 × 40 = 1600 com visto."
+          },
+          {
+            "ancora": "A Debinha corrigiu: o vidro tem quatro vezes quatrocentos, mil e seiscentos centímetros quadrados.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha corrigiu: o vidro tem quatro vezes quatrocentos, mil e seiscentos centímetros quadrados.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A Debinha corrigiu: o vidro tem quatro vezes quatrocentos, mil e seiscentos centímetros quadrados.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que a moldura dobra e o vidro não.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A solução corrigida parada, com as quatro cópias."
+          },
+          {
+            "ancora": "Explique em voz alta por que a moldura dobra e o vidro não.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta por que a moldura dobra e o vidro não.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta por que a moldura dobra e o vidro não.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução corrigida da Debinha, com as quatro cópias da foto cobrindo a ampliada, parada, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

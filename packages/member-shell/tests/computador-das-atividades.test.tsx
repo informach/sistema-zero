@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import type { FaiscaGameConfig } from '@sistemazero/core/activity-games'
 import {
   type Command,
+  eixos,
   FAIXAS_DO_COMPUTADOR,
   type Machine,
   reproduzir,
@@ -79,7 +80,15 @@ test('cada rodada abre no começo, no meio e no fim, e o caminho certo passa na 
     const { example } = solution
     for (const n of new Set([0, 1, Math.ceil(example.length / 2), example.length])) {
       const html = mesa(config, example.slice(0, n) as Command[])
-      expect(html, `${onde}, ação ${n}`).toContain('kz-computador')
+      const direta =
+        config.apps.length === 1 && (config.typing || typeof config.workshop === 'object')
+      expect(html, `${onde}, ação ${n}`).toContain(
+        direta
+          ? n === example.length
+            ? 'Rodada concluída!'
+            : 'kz-pratica-direta'
+          : 'kz-computador',
+      )
       expect(html, `${onde}, ação ${n}`).not.toMatch(/NaN|undefined|\[object/)
     }
     const conferir = (steps: Command[]) =>
@@ -112,7 +121,13 @@ test('toda figura pedida pelas missões tem desenho', () => {
 })
 
 test('as telas usam só as peças do design system: nenhuma classe solta, nenhuma sem visual', () => {
-  const css = ['computador/moldura.css', 'computador/programas.css', 'pecas.css']
+  const css = [
+    'computador/moldura.css',
+    'computador/programas.css',
+    'computador/oficina.css',
+    'computador/laboratorios.css',
+    'pecas.css',
+  ]
     .map((a) => readFileSync(join(PECAS, a), 'utf8'))
     .join('\n')
   const achados: string[] = []
@@ -308,6 +323,31 @@ test('a atividade abre a rodada de digitação pedida, sem trocar de missão', (
   expect(retomada).not.toContain('data-ampliado="true"')
   expect(retomada).toContain('Digitação')
   expect(mesa({ ...c, typing: undefined }, [])).toContain('Missões')
+})
+
+test('as combinações dos controles do Inventor produzem medidas e desenhos finitos', async () => {
+  const { FiguraOficina } = await import('../src/components/simulador/figuras-oficina')
+  const { observar } = await import('../src/components/simulador/observacoes')
+  const tipos = new Set(rodadas().map((r) => r.config.workshop))
+  let total = 0
+  for (const tipo of tipos) {
+    if (typeof tipo !== 'string') continue
+    const todos = eixos(tipo).reduce<number[][]>(
+      (lista, [, valores]) =>
+        lista.flatMap((atual) => Object.keys(valores).map((v) => [...atual, Number(v)])),
+      [[]],
+    )
+    for (const valores of todos) {
+      const resultado = observar(tipo, valores)
+      const svg = renderToStaticMarkup(<FiguraOficina tipo={tipo} valores={valores} />)
+      expect(resultado.length).toBeGreaterThan(0)
+      expect(resultado + svg, `${tipo} ${valores.join(',')}`).not.toMatch(
+        /NaN|Infinity|undefined|\[object/,
+      )
+      total++
+    }
+  }
+  expect(total).toBeGreaterThan(1000)
 })
 
 test('a Oficina abre sem mesa, menu ou controles de janela. No computador mantém o X', () => {

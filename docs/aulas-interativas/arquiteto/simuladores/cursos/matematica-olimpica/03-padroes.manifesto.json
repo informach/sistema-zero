@@ -1,0 +1,502 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-03-padroes",
+  "title": "Do desenho à generalização",
+  "blocks": [
+    {
+      "key": "video-3-ideia",
+      "plannedVideo": "Título: Do desenho à regra: n igual a quatro q mais r\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-3-ideia-1",
+      "plannedVideo": "Título: Resto zero: o fim do bloco\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nVou numerar as posições de um ciclo a partir de um. Se ele tem três passos, a posição três fecha o ciclo. É justamente aí que o resto é zero.\n\nAntes do Faça você, mostre Fluxograma no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nPara desenhar uma escada começo com uma peça. Cada degrau novo dobra o total e acrescenta uma peça. Vou reaplicar a regra ao que acabou de sair."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o q conta os blocos inteiros, e o r diz o lugar dentro do bloco seguinte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual símbolo fica na posição 38? Primeiro toque no bloco que se repete.",
+                "hints": [
+                  "Pule de bloco em bloco sem passar do 38. Depois veja quantas posições sobram."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 38,
+                  "marcado": false,
+                  "lacunas": [1],
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "A posição 38 cai no começo, no meio ou no fim de um bloco?",
+                    "opcoes": ["Começo", "Meio", "Fim"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para a posição 38",
+                    "linhas": [
+                      "O bloco é estrela, círculo, quadrado: 3 símbolos.",
+                      "12 blocos de 3 chegam ao 36. De 36 a 38 sobram 2.",
+                      "Conto o 36 como estrela, então o 38 é quadrado.",
+                      "Resposta: quadrado."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Devia contar 2 depois do 38: 39 e 40.",
+                      "O 36 fecha o 12º bloco: é quadrado. O 37 é estrela e o 38, círculo.",
+                      "Desenhar até o 9 e ver o símbolo que mais aparece."
+                    ]
+                  },
+                  "apoio": {
+                    "estrategias": [
+                      "Se o primeiro termo é 3 e o próximo é sempre o dobro menos 1, escreva 3, 5, 9, 17 e aplique a regra mais uma vez.",
+                      "Em um encontro de quatro pessoas, conte cada par só uma vez. Registre 3 + 2 + 1 no rascunho. Como muda com mais uma pessoa?"
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "circulo",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 39, depois do 38."
+                        }
+                      ],
+                      "outro": "Do fim do último bloco inteiro até o 38, quantas posições sobram?"
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "A estrela abre o bloco: seria sobra 1. Confira a sobra do registro.",
+                      "marca": "sobra"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco: seria sobra zero. Confira a sobra do registro.",
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 38 = 3 × 12 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: o bloco que se repete tem 3 símbolos.",
+                      "Esta está certa: 12 × 3 = 36, e de 36 até 38 faltam 2.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "A pergunta é a posição 38. Passar dela muda a pergunta.",
+                      "Isso! 38 = 3 × 12 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                      "Contar o que mais aparece não diz quem está no 38. O resto por 3 diz."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: resto zero quer dizer que a posição fecha um bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora o bloco começa no círculo. Qual símbolo fica na posição 42?",
+                "hints": [
+                  "Pule blocos sem passar do 42 e veja o que sobra. Se não sobrar nada, onde a posição cai no bloco?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": ["circulo", "quadrado", "estrela"],
+                  "mostra": 9,
+                  "posicao": 42,
+                  "marcado": true,
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "O bloco agora começa no círculo. Na posição 42, o resto por 3 vai ser zero?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para a posição 42",
+                    "linhas": [
+                      "42 ÷ 3 = 14 blocos, e não sobra nada.",
+                      "Sem sobra, o 42 abre um bloco novo: círculo.",
+                      "Resposta: círculo."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Sem sobra, o 42 fica no meio: quadrado.",
+                      "Sem sobra, o 42 fecha o 14º bloco: é o último, a estrela.",
+                      "A posição 14 tem o quadrado, então a 42 também tem."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "estrela",
+                  "porques": [
+                    {
+                      "figura": "circulo",
+                      "text": "O círculo abre o bloco. Veja se sobra alguma posição depois dos blocos inteiros.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fica no meio do bloco. Veja onde termina o último bloco inteiro.",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Estrela! 42 = 3 × 14 + 0: o 42 fecha o 14º bloco, e este bloco termina na estrela.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: 14 blocos de 3 chegam ao 42, sem sobra.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Meio é sobra 2. Sobra zero não é o meio.",
+                      "Estrela! 42 = 3 × 14 + 0: o 42 fecha o 14º bloco, e este bloco termina na estrela.",
+                      "O 14 conta os blocos, não é uma posição do caso. E o 14 deixa sobra 2; o 42, sobra 0."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Onde o padrão recomeça?",
+              "rever": "Experimente o último elemento de um ciclo e o primeiro do ciclo seguinte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em um ciclo de quatro posições, devolva a posição dentro do ciclo, de um a quatro. Use uma decisão para tratar o resto zero.",
+                "hints": [
+                  "Experimente o último elemento de um ciclo e o primeiro do ciclo seguinte."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-3-3",
+                  "band": "arquiteto",
+                  "title": "Onde o padrão recomeça?",
+                  "goal": "Em um ciclo de quatro posições, devolva a posição dentro do ciclo, de um a quatro. Use uma decisão para tratar o resto zero.",
+                  "help": "Experimente o último elemento de um ciclo e o primeiro do ciclo seguinte.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "Em um ciclo de quatro posições, devolva a posição dentro do ciclo, de um a quatro. Use uma decisão para tratar o resto zero.",
+                      "tip": "Experimente o último elemento de um ciclo e o primeiro do ciclo seguinte.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "Experimente o último elemento de um ciclo e o primeiro do ciclo seguinte.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        },
+                        {
+                          "key": "resultado:4"
+                        },
+                        {
+                          "key": "resultado:5"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [1, 3, 4, 5, 12, 42],
+                    "inicial": []
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-3-3",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 1, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["3"],
+                      "hint": "Com a entrada 3, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["4"],
+                      "hint": "Com a entrada 4, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["1"],
+                      "hint": "Com a entrada 5, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:4",
+                      "accept": ["4"],
+                      "hint": "Com a entrada 12, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:5",
+                      "accept": ["2"],
+                      "hint": "Com a entrada 42, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "caminhos",
+                      "accept": ["sim"],
+                      "hint": "Use uma pergunta para separar os dois caminhos."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"resto\",4,2,0],[\"igual\",0,3,0],[\"definir\",4,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"],
+                    ["rodar", "4"],
+                    ["rodar", "5"]
+                  ],
+                  "explanation": "Os múltiplos de quatro fecham o ciclo. As outras posições coincidem com o resto."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "O termo seguinte",
+              "rever": "O valor de entrada é o termo anterior. A ordem das operações importa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Transforme cada termo no dobro mais um. Confira os primeiros e teste um termo distante.",
+                "hints": ["O valor de entrada é o termo anterior. A ordem das operações importa."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-3-4",
+                  "band": "arquiteto",
+                  "title": "O termo seguinte",
+                  "goal": "Transforme cada termo no dobro mais um. Confira os primeiros e teste um termo distante.",
+                  "help": "O valor de entrada é o termo anterior. A ordem das operações importa.",
+                  "apps": ["Fluxograma"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [],
+                  "steps": [
+                    {
+                      "title": "Programar",
+                      "app": "Fluxograma",
+                      "say": "Transforme cada termo no dobro mais um. Confira os primeiros e teste um termo distante.",
+                      "tip": "O valor de entrada é o termo anterior. A ordem das operações importa.",
+                      "done": [
+                        {
+                          "key": "fluxo"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Testar as entradas",
+                      "app": "Fluxograma",
+                      "say": "Selecione cada entrada e use Rodar. Ao editar, repita os testes.",
+                      "tip": "O valor de entrada é o termo anterior. A ordem das operações importa.",
+                      "done": [
+                        {
+                          "key": "resultado:0"
+                        },
+                        {
+                          "key": "resultado:1"
+                        },
+                        {
+                          "key": "resultado:2"
+                        },
+                        {
+                          "key": "resultado:3"
+                        },
+                        {
+                          "key": "resultado:4"
+                        }
+                      ]
+                    }
+                  ],
+                  "flow": {
+                    "entradas": [1, 3, 7, 15, 63],
+                    "inicial": []
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-3-4",
+                  "rules": [
+                    {
+                      "key": "resultado:0",
+                      "accept": ["3"],
+                      "hint": "Com a entrada 1, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:1",
+                      "accept": ["7"],
+                      "hint": "Com a entrada 3, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:2",
+                      "accept": ["15"],
+                      "hint": "Com a entrada 7, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:3",
+                      "accept": ["31"],
+                      "hint": "Com a entrada 15, use Um passo e confira onde a regra mudou."
+                    },
+                    {
+                      "key": "resultado:4",
+                      "accept": ["127"],
+                      "hint": "Com a entrada 63, use Um passo e confira onde a regra mudou."
+                    }
+                  ],
+                  "example": [
+                    ["fluxo", "[[\"multiplicar\",2,2,0],[\"somar\",1,0,0]]"],
+                    ["rodar", "0"],
+                    ["rodar", "1"],
+                    ["rodar", "2"],
+                    ["rodar", "3"],
+                    ["rodar", "4"]
+                  ],
+                  "explanation": "A regra recursiva calcula um termo a partir do anterior."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-3-conferir",
+      "plannedVideo": "Título: Revisão com critério: onde termina o bloco\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Do desenho à regra: n igual a quatro q mais r",
+      "objective": "Achar o símbolo de uma posição distante escrevendo a posição como o tamanho do bloco vezes q mais r, dizer o que q e r contam e explicar por que o resto zero indica o último símbolo do bloco, seja qual for a ordem.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Resto zero: o fim do bloco",
+      "objective": "Achar o símbolo de uma posição distante escrevendo a posição como o tamanho do bloco vezes q mais r, dizer o que q e r contam e explicar por que o resto zero indica o último símbolo do bloco, seja qual for a ordem.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Achar o símbolo de uma posição distante escrevendo a posição como o tamanho do bloco vezes q mais r, dizer o que q e r contam e explicar por que o resto zero indica o último símbolo do bloco, seja qual for a ordem.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: onde termina o bloco",
+      "objective": "Achar o símbolo de uma posição distante escrevendo a posição como o tamanho do bloco vezes q mais r, dizer o que q e r contam e explicar por que o resto zero indica o último símbolo do bloco, seja qual for a ordem.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["video-3-ideia-2", "video-3-ideia-3", "video-3-ideia-4", "video-3-ideia-5"]
+}

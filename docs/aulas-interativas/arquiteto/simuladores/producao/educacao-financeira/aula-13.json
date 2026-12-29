@@ -1,0 +1,344 @@
+{
+  "aula": 13,
+  "titulo": "Resultados e datas",
+  "manifesto": "cursos/educacao-financeira/aula-13.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[curious] Debinha deixou duzentos reais aplicados por um ano, o dinheiro que ganhou cuidando dos primos. O extrato mostrou duzentos e trinta: esse é o saldo bruto, antes dos custos. Descontados seis reais de taxas, ficaram duzentos e vinte e quatro, o saldo líquido, que é dela de verdade. Mas ela não guardou dinheiro por guardar: queria um fone que, um ano antes, custava exatamente duzentos. E o fone, agora, custa duzentos e dezesseis. Com duzentos e vinte e quatro, o fone novo é meu! Ela ganhou ou não ganhou?\n\n[confident, clear, unhurried voice] Depende do que a gente mede. Em reais, o saldo líquido cresceu doze por cento, e o preço do fone subiu oito. Para saber se ela ganhou poder de compra, a pergunta é quantos fones o dinheiro compra agora. Antes, comprava exatamente um. Agora, duzentos e vinte e quatro divididos por duzentos e dezesseis dá um pouco mais que um: um fone inteiro e uns três vírgula sete por cento de outro. Esse é o ganho real. Repare que ele não é doze menos oito, quatro: subtrair as taxas dá só uma aproximação, porque o preço novo também mudou a base da comparação.\n\n[curious] Agora quinhentos reais viraram quinhentos e sessenta antes de dez reais de custos. No mesmo período, uma cesta que custava quinhentos passou a custar quinhentos e vinte e cinco. Antes de calcular, um palpite: o ganho líquido supera a alta da cesta?",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a13-p01",
+        "aula": 13,
+        "duracaoEstimadaS": 109,
+        "elenco": [
+          "helena",
+          "debinha-arquiteto"
+        ],
+        "cenario": "quarto-debinha-fone",
+        "objetos": [
+          "extrato-bruto-liquido",
+          "vitrine-fone",
+          "etiqueta-fone-antes",
+          "etiqueta-fone-agora",
+          "barra-bruto",
+          "barra-liquido",
+          "fones-inteiros",
+          "cartao-aproximacao",
+          "cartoes-cesta"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha deixou duzentos reais aplicados por um ano",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "esse é o saldo bruto, antes dos custos",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Esse é o ganho real",
+            "plano": "detalhe",
+            "alvo": "pontinha"
+          },
+          {
+            "ancora": "subtrair as taxas dá só uma aproximação",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "Agora quinhentos reais viraram quinhentos e sessenta antes de dez reais de custos",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha deixou duzentos reais aplicados por um ano",
+            "alvo": "extrato-bruto-liquido",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto de Debinha: o extrato aberto no notebook e, na parede, a foto de um fone."
+          },
+          {
+            "ancora": "Debinha deixou duzentos reais aplicados por um ano",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "esse é o saldo bruto, antes dos custos",
+            "alvo": "barra-liquido",
+            "mecanismo": "separar e juntar",
+            "detalhe": "Uma barra de 230 com o rótulo bruto; um pedaço de 6 se separa com o rótulo taxas, e fica a barra de 224 com o rótulo líquido."
+          },
+          {
+            "ancora": "esse é o saldo bruto, antes dos custos",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "queria um fone que, um ano antes, custava exatamente duzentos",
+            "alvo": "etiqueta-fone-agora",
+            "mecanismo": "troca de estado",
+            "detalhe": "Na vitrine, a etiqueta do fone troca de 200 para 216, com a data de cada uma."
+          },
+          {
+            "ancora": "Com duzentos e vinte e quatro, o fone novo é meu!",
+            "alvo": "debinha-arquiteto",
+            "mecanismo": "troca de estado",
+            "detalhe": "Debinha fala, com o extrato numa mão e a vitrine do fone ao lado."
+          },
+          {
+            "ancora": "Com duzentos e vinte e quatro, o fone novo é meu!",
+            "alvo": "debinha-arquiteto",
+            "pose": "falando"
+          },
+          {
+            "ancora": "Ela ganhou ou não ganhou?",
+            "alvo": "barra-liquido",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A barra de 224 ao lado da etiqueta de 216, paradas. Pausa de 3 s."
+          },
+          {
+            "ancora": "Ela ganhou ou não ganhou?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "a pergunta é quantos fones o dinheiro compra agora",
+            "alvo": "fones-inteiros",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "Fones desenhados em fila: antes, a barra de 200 cobre exatamente um fone; agora, a barra de 224 cobre um fone inteiro e uma pontinha de outro."
+          },
+          {
+            "ancora": "a pergunta é quantos fones o dinheiro compra agora",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Esse é o ganho real",
+            "alvo": "fones-inteiros",
+            "mecanismo": "contorno progressivo",
+            "detalhe": "A pontinha do segundo fone ganha contorno e o rótulo ganho real."
+          },
+          {
+            "ancora": "Esse é o ganho real",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "subtrair as taxas dá só uma aproximação",
+            "alvo": "cartao-aproximacao",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "O cartão 12 − 8 = 4 aparece com o selo aproximação, ao lado da pontinha, que é um pouco menor."
+          },
+          {
+            "ancora": "subtrair as taxas dá só uma aproximação",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Agora quinhentos reais viraram quinhentos e sessenta antes de dez reais de custos",
+            "alvo": "cartoes-cesta",
+            "mecanismo": "aparecer",
+            "detalhe": "Cartões do caso: 500 para 560, custos 10, cesta de 500 para 525; a barra do saldo líquido e a fila de cestas ficam vazias."
+          },
+          {
+            "ancora": "o ganho líquido supera a alta da cesta?",
+            "alvo": "cartoes-cesta",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os cartões do caso parados, a barra e a fila de cestas vazias pulsando. Pausa de 4 s."
+          },
+          {
+            "ancora": "o ganho líquido supera a alta da cesta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "Os cartões do caso de 500, com a barra do saldo líquido e a fila de cestas vazias."
+      }
+    },
+    {
+      "voz": "[curious] A dona da padaria fez uma proposta a Dedé: pelas edições de vídeo do mês, ele pode receber cem reais agora ou cento e oito daqui a um ano. Cento e oito é mais que cem, então a resposta parece fácil. E se os cem de hoje ficarem aplicados até lá? Boa, Zappy: dinheiro em datas diferentes não se compara direto, porque o dinheiro de hoje pode render até lá.\n\n[confident, clear, unhurried voice] Por isso, primeiro escolha uma data comum. Imagine que Dedé consiga aplicar o dinheiro a quatro por cento ao ano, sem custos nem risco, só para a conta. Levando os cem de hoje para o fim do ano, quatro por cento de cem são quatro, e eles viram cento e quatro. Na mesma data, cento e oito ganha de cento e quatro, então, nesse modelo, esperar vale mais. Dá para fazer a conta ao contrário também: trazer os cento e oito para hoje, dividindo por um vírgula zero quatro, o que dá cerca de cento e três e oitenta e cinco, ainda mais que cem. Avançar no tempo é multiplicar pelo fator; voltar é dividir por ele.\n\n[engaging, energetic, conversational voice] Para comparar dois pagamentos, levo o de hoje até a data do outro. Na linha do tempo vou seguir a coluna de juros simples, mês por mês.\n\n[curious] Agora a escolha é entre receber quatrocentos reais agora ou quatrocentos e cinquenta daqui a um ano, podendo aplicar a dez por cento ao ano, sem risco, custos ou tributos. Antes de calcular, um palpite: qual recebimento vale mais no fim do ano?\n\n[upbeat, encouraging voice] Comece comparando o ganho líquido com a mudança no preço da cesta. Depois, leve as duas propostas à mesma data antes de escolher. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "olitef-arquiteto-fundamentos-a13-p02",
+        "aula": 13,
+        "duracaoEstimadaS": 131,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "zappy"
+        ],
+        "cenario": "padaria",
+        "objetos": [
+          "figurante-padeira",
+          "cartao-agora",
+          "cartao-um-ano",
+          "linha-tempo-ano",
+          "seta-avancar",
+          "seta-voltar",
+          "cartao-fator",
+          "linha-tempo-nova",
+          "computador-aq-1-13-3"
+        ],
+        "planos": [
+          {
+            "ancora": "A dona da padaria fez uma proposta a Dedé",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "E se os cem de hoje ficarem aplicados até lá?",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "primeiro escolha uma data comum",
+            "plano": "detalhe",
+            "alvo": "bandeirinha"
+          },
+          {
+            "ancora": "Levando os cem de hoje para o fim do ano",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Avançar no tempo é multiplicar pelo fator",
+            "plano": "detalhe",
+            "alvo": "cartões"
+          },
+          {
+            "ancora": "Para comparar dois pagamentos, levo o de hoje até a data do outro",
+            "plano": "detalhe",
+            "alvo": "computador-aq-1-13-3"
+          },
+          {
+            "ancora": "Agora a escolha é entre receber quatrocentos reais agora",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "A dona da padaria fez uma proposta a Dedé",
+            "alvo": "cartao-agora",
+            "mecanismo": "aparecer",
+            "detalhe": "Balcão da padaria: a dona, figurante, estende dois cartões a Dedé, 100 agora e 108 daqui a um ano."
+          },
+          {
+            "ancora": "A dona da padaria fez uma proposta a Dedé",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "E se os cem de hoje ficarem aplicados até lá?",
+            "alvo": "zappy",
+            "mecanismo": "mover",
+            "detalhe": "O Zappy pousa ao lado do cartão de 100, longe do de 108, e fala."
+          },
+          {
+            "ancora": "E se os cem de hoje ficarem aplicados até lá?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "dinheiro em datas diferentes não se compara direto",
+            "alvo": "linha-tempo-ano",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma linha do tempo de um ano; o cartão de 100 fica no começo e o de 108 no fim, longe um do outro."
+          },
+          {
+            "ancora": "dinheiro em datas diferentes não se compara direto",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "primeiro escolha uma data comum",
+            "alvo": "linha-tempo-ano",
+            "mecanismo": "aparecer",
+            "detalhe": "O fim do ano ganha uma bandeirinha com o rótulo data comum."
+          },
+          {
+            "ancora": "primeiro escolha uma data comum",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Levando os cem de hoje para o fim do ano",
+            "alvo": "seta-avancar",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta de avançar leva o 100 até a bandeirinha; no caminho, ele cresce para 104, ao lado do 108."
+          },
+          {
+            "ancora": "esperar vale mais",
+            "alvo": "cartao-um-ano",
+            "mecanismo": "comparar lado a lado",
+            "detalhe": "O 104 e o 108 alinhados na mesma data, na mesma escala."
+          },
+          {
+            "ancora": "trazer os cento e oito para hoje",
+            "alvo": "seta-voltar",
+            "mecanismo": "trajeto",
+            "detalhe": "Uma seta de voltar leva o 108 ao começo da linha; ele encolhe para cerca de 103,85, ao lado do 100."
+          },
+          {
+            "ancora": "trazer os cento e oito para hoje",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Avançar no tempo é multiplicar pelo fator",
+            "alvo": "cartao-fator",
+            "mecanismo": "aparecer",
+            "detalhe": "Dois cartões: seta para a direita com vezes o fator e seta para a esquerda com dividido pelo fator."
+          },
+          {
+            "ancora": "Avançar no tempo é multiplicar pelo fator",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Para comparar dois pagamentos, levo o de hoje até a data do outro",
+            "alvo": "computador-aq-1-13-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Receitas na mesma data. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — A taxa simples é de dez por cento ao ano. Registre hoje e depois o mês doze. Compare o saldo final com uma oferta de mesmo valor que o capital inicial, paga só no final. A taxa simples é de dez por cento ao ano. Registre hoje e depois o mês doze. Compare o saldo final com uma oferta de mesmo valor que o capital inicial, paga só no final. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora a escolha é entre receber quatrocentos reais agora",
+            "alvo": "linha-tempo-nova",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma linha do tempo nova: 400 no começo, 450 no fim e o cartão 10% ao ano; as setas e os valores levados ficam vazios."
+          },
+          {
+            "ancora": "qual recebimento vale mais no fim do ano?",
+            "alvo": "linha-tempo-nova",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "A linha nova parada com a bandeirinha da data comum e os lugares vazios pulsando. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual recebimento vale mais no fim do ano?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Comece comparando o ganho líquido com a mudança no preço da cesta",
+            "alvo": "ordem-dos-casos",
+            "mecanismo": "aparecer",
+            "detalhe": "Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas."
+          },
+          {
+            "ancora": "Comece comparando o ganho líquido com a mudança no preço da cesta",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "aula": 32,
+  "titulo": "Escolher e conferir as quatro operações",
+  "manifesto": "cursos/matematica-olimpica/32-operacoes.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No grêmio, a Debinha e o Dedé organizam a viagem de formatura do nono ano: cinquenta e dois alunos, em vans de quinze lugares. [engaging, energetic, conversational voice] A Debinha escreveu a solução em linhas: cinquenta e dois dividido por quinze dá três vírgula quatro e pouco, que arredonda para três. Então, três vans. [curious] O critério é simples: todo mundo viaja? Confira a linha três. [short pause] [reassuring, encouraging voice] Três vans levam três vezes quinze, quarenta e cinco alunos. Sete ficam sem lugar. Arredondar não é o critério: o que decide é o que sobra. [confident, clear, unhurried voice] O Dedé escreveu o total como lugares vezes vans cheias, mais o resto: cinquenta e dois é quinze vezes três, mais sete. Em geral, a é igual a b vezes q, mais r, com r maior ou igual a zero e menor que b. O a é o total, o b é o tamanho de cada van, o q conta as vans cheias e o r é quem sobrou. [thoughtful] O quociente conta só as vans cheias. Quando o resto não é zero, quem sobrou também precisa de lugar: são quatro vans. Se a pergunta fosse quantas vans ficam cheias, a resposta seria o próprio quociente. [upbeat, encouraging voice] Explique em voz alta: por que o resto tem de ser menor que quinze? [short pause] Com mais quinze unidades já caberia outro grupo.",
+      "cena": {
+        "clipe": "video-32-ideia",
+        "aula": 32,
+        "titulo": "Quem fica sem van",
+        "duracaoEstimadaS": 95,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "lista-da-excursao",
+          "quadro-de-investigacao",
+          "solucao-em-linhas",
+          "van",
+          "formula-com-legenda"
+        ],
+        "planos": [
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé organizam a viagem de formatura do nono ano: cinquenta e dois alunos, em vans de quinze lugares.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha escreveu a solução em linhas: cinquenta e dois dividido por quinze dá três vírgula quatro e pouco, que arredonda para três.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Explique em voz alta: por que o resto tem de ser menor que quinze?",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé organizam a viagem de formatura do nono ano: cinquenta e dois alunos, em vans de quinze lugares.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; na mesa, a lista da excursão com 52 nomes e o folheto de uma van de 15 lugares. Debinha com a calculadora, Dedé com a lista. Helena à esquerda."
+          },
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé organizam a viagem de formatura do nono ano: cinquenta e dois alunos, em vans de quinze lugares.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé organizam a viagem de formatura do nono ano: cinquenta e dois alunos, em vans de quinze lugares.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "No grêmio, a Debinha e o Dedé organizam a viagem de formatura do nono ano: cinquenta e dois alunos, em vans de quinze lugares.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "A Debinha escreveu a solução em linhas: cinquenta e dois dividido por quinze dá três vírgula quatro e pouco, que arredonda para três.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de investigação, área Hipótese: a solução da Debinha em linhas numeradas: 1. 52 alunos, vans de 15. 2. 52 ÷ 15 ≈ 3,47. 3. Arredondo: 3 vans."
+          },
+          {
+            "ancora": "A Debinha escreveu a solução em linhas: cinquenta e dois dividido por quinze dá três vírgula quatro e pouco, que arredonda para três.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O critério é simples: todo mundo viaja?",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a linha 3 pulsa."
+          },
+          {
+            "ancora": "O critério é simples: todo mundo viaja?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O critério é simples: todo mundo viaja?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O critério é simples: todo mundo viaja?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Três vans levam três vezes quinze, quarenta e cinco alunos.",
+            "alvo": "teste",
+            "mecanismo": "contorno",
+            "detalhe": "Área Teste: três vans cheias de bonequinhos, 3 × 15 = 45; sete bonequinhos ficam na calçada, com contorno laranja; a linha 3 fica riscada."
+          },
+          {
+            "ancora": "Três vans levam três vezes quinze, quarenta e cinco alunos.",
+            "alvo": "debinha-arquiteto",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "O Dedé escreveu o total como lugares vezes vans cheias, mais o resto: cinquenta e dois é quinze vezes três, mais sete.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo: 52 = 15 × 3 + 7 e, abaixo, a = b × q + r, 0 ≤ r < b; sob cada letra, a legenda: a = total; b = lugares por van; q = vans cheias; r = quem sobrou."
+          },
+          {
+            "ancora": "O Dedé escreveu o total como lugares vezes vans cheias, mais o resto: cinquenta e dois é quinze vezes três, mais sete.",
+            "alvo": "dede-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "O quociente conta só as vans cheias.",
+            "alvo": "teste",
+            "mecanismo": "troca-estado",
+            "detalhe": "Uma quarta van chega e leva os sete; ao lado, duas perguntas em cartões: “Quantas vans levam todos?” → q + 1; “Quantas vans ficam cheias?” → q."
+          },
+          {
+            "ancora": "Explique em voz alta: por que o resto tem de ser menor que quinze?",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Explique em voz alta: por que o resto tem de ser menor que quinze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta: por que o resto tem de ser menor que quinze?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta: por que o resto tem de ser menor que quinze?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com as quatro vans e a igualdade com a legenda, parados, enquanto quem assiste explica o que o resto significa"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Para a festa do grêmio, a Debinha e o Dedé embalam trinta e oito brigadeiros em caixinhas de quatro. [engaging, energetic, conversational voice] A Debinha encheu caixinha por caixinha, contando de quatro em quatro: nove caixinhas cheias, e dois brigadeiros sobraram na forma. [confident, clear, unhurried voice] O Dedé escreveu uma igualdade. O total é o tamanho da caixinha vezes as caixinhas cheias, mais o resto. Trinta e oito é quatro vezes nove, mais dois. [curious] Os dois chegaram a dez caixinhas. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] As caixinhas da Debinha mostram cada grupo e a sobra na mão. A igualdade do Dedé serve para qualquer quantidade, até trezentos e oitenta brigadeiros, e o resto diz na hora se falta mais uma caixinha. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, encher caixas; depois, ver a sobra; e, por fim, contar as caixas. [engaging, energetic, conversational voice] São quarenta e cinco peças, e cabem seis em cada caixa. [curious] Faça a sua aposta: quarenta e cinco dividido por seis tem quociente sete. O número de caixas é o quociente? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano.",
+      "cena": {
+        "clipe": "video-32-aplicar",
+        "aula": 32,
+        "titulo": "Caixinha por caixinha ou a igualdade",
+        "duracaoEstimadaS": 80,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "cozinha-de-casa",
+        "objetos": [
+          "brigadeiro",
+          "caixinha",
+          "formula-com-legenda",
+          "cartao-do-plano",
+          "cartao-do-jogo"
+        ],
+        "planos": [
+          {
+            "ancora": "Para a festa do grêmio, a Debinha e o Dedé embalam trinta e oito brigadeiros em caixinhas de quatro.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha encheu caixinha por caixinha, contando de quatro em quatro: nove caixinhas cheias, e dois brigadeiros sobraram na forma.",
+            "plano": "comparacao",
+            "alvo": "estrategia-da-debinha"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São quarenta e cinco peças, e cabem seis em cada caixa.",
+            "plano": "conjunto",
+            "alvo": "montinho-e-caixas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Para a festa do grêmio, a Debinha e o Dedé embalam trinta e oito brigadeiros em caixinhas de quatro.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Cozinha; na bancada, uma forma com 38 brigadeiros e uma pilha de caixinhas de 4 lugares. Debinha e Dedé de avental; Helena à esquerda."
+          },
+          {
+            "ancora": "Para a festa do grêmio, a Debinha e o Dedé embalam trinta e oito brigadeiros em caixinhas de quatro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Para a festa do grêmio, a Debinha e o Dedé embalam trinta e oito brigadeiros em caixinhas de quatro.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para a festa do grêmio, a Debinha e o Dedé embalam trinta e oito brigadeiros em caixinhas de quatro.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha encheu caixinha por caixinha, contando de quatro em quatro: nove caixinhas cheias, e dois brigadeiros sobraram na forma.",
+            "alvo": "estrategia-da-debinha",
+            "mecanismo": "contar",
+            "detalhe": "Metade esquerda: as caixinhas se enchem uma de cada vez, com o contador 4, 8, 12… até 36; dois brigadeiros ficam na forma, com contorno."
+          },
+          {
+            "ancora": "O Dedé escreveu uma igualdade.",
+            "alvo": "estrategia-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade direita, mesma altura: 38 = 4 × 9 + 2, com a legenda: 4 = cabe em cada; 9 = cheias; 2 = resto."
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "As caixinhas da Debinha mostram cada grupo e a sobra na mão.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da Debinha, o rótulo “Mostra cada caixinha”; embaixo do Dedé, “Vale para qualquer total”; uma linha nova: 380 = 4 × 95 + 0."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 32; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Encher caixas”, “Ver a sobra”, “Contar caixas”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São quarenta e cinco peças, e cabem seis em cada caixa.",
+            "alvo": "montinho-e-caixas",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o montinho de 45 peças à esquerda e nove caixas vazias à direita, com “cabem 6” em cada uma."
+          },
+          {
+            "ancora": "São quarenta e cinco peças, e cabem seis em cada caixa.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: quarenta e cinco dividido por seis tem quociente sete.",
+            "alvo": "montinho-e-caixas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma caixa se enche."
+          },
+          {
+            "ancora": "Faça a sua aposta: quarenta e cinco dividido por seis tem quociente sete.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as quarenta e cinco peças no montinho, as nove caixas vazias e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    }
+  ]
+}

@@ -26,7 +26,7 @@ Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `sala-avo-app`; objetos `figurante-avo`, `celular-banco`, `cartoes-siglas`, `seta-emissor`, `predio-banco`, `fabrica-bicicletas`, `cartao-credor`, `meme-pizza`, `cartao-socio`, `cartoes-quatro-papeis`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a11-p02 · Proteção tem cobertura e limite
-Duração estimada: 102 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: painel do escudo do FGC com os grupos de bancos
+Duração estimada: 111 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zappy · Cenário: painel do escudo do FGC com os grupos de bancos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,11 +40,12 @@ Duração estimada: 102 s (pela fala, com 4 s de pausas) · Elenco: Helena, Zapp
 | 8 | “Se o Brisa fosse de outro grupo” | comparação | A faixa se abre e o Brisa sai dela; cada prédio ganha a sua própria régua. | Helena volta, `apresentar` | barra | outra condição |
 | 9 | “Agora um titular com um CDB de cento e oitenta e cinco mil reais” | comparação | Dois prédios novos dentro da mesma faixa, com os cartões CDB 185 mil e RDB 95 mil; a régua do escudo ao lado, sem barra montada. | Helena sai do quadro; câmera parada | Aurora e Brisa pequenos no canto | nova situação |
 | 10 | “quanto passa desse limite?” | comparação | Os dois cartões parados ao lado da régua, sem soma. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 11 | “Identifique antes quem deve o dinheiro em cada aplicação” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Zappy:** “Eu também acho, o banco devolve tudo!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os prédios do mesmo grupo com o CDB de 185 mil e o RDB de 95 mil ao lado da régua do escudo, sem soma.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `zappy`; cenário `painel-escudo`; objetos `escudo-fgc`, `regua-limite`, `cartoes-cobertos`, `cartoes-fora`, `faixa-grupo`, `predios-aurora-brisa`, `barra-grupo`, `predios-mesmo-grupo`. O que ainda falta desenhar está no [README](README.md).

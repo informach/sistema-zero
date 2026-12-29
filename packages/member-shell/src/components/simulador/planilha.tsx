@@ -1,4 +1,5 @@
 import {
+  estatistico,
   type MachineFile,
   type PainelDe,
   painelDoTipo,
@@ -25,11 +26,13 @@ import { useMemo, useState } from 'react'
 import { BotaoDeDesenho, desde } from '../kids'
 import { abertoEm, escrito, Janela, type Tela, useAtalhos } from './comum'
 import { Figura, Figuras } from './figura'
+import { Pesquisa } from './pesquisa'
 
 const NUMERO = /^-?\d{0,6}([.,]\d{0,2})?$/
 const valorDe = (t: string | undefined) => Number((t ?? '').replace(',', '.')) || 0
 
 export function Planilha(tela: Tela) {
+  if (tela.c.lab && estatistico(tela.c.lab)) return <Pesquisa {...tela} />
   const p = painelDoTipo(tela.c, 'tabela')
   const aberta = abertoEm(tela.s, 'aberto:Planilha')
   if (!p) return aberta ? <Aberta tela={tela} f={aberta} /> : <Rascunho {...tela} />
@@ -308,10 +311,20 @@ function Aberta({ tela, f }: { tela: Tela; f: MachineFile }) {
 /** Uma folha para somar, quando a missão não traz uma tabela. */
 function Rascunho(tela: Tela) {
   const [celulas, mudar] = useState(['', '', '', ''])
+  const [pesquisa, abrir] = useState(false)
+  if (pesquisa) return <Pesquisa {...tela} voltar={() => abrir(false)} rascunho={celulas} />
   return (
     <Janela tela={tela} titulo="Planilha, rascunho">
       <div className="kz-bancada-do-pc">
         <div>
+          <button
+            type="button"
+            className="kz-resposta-do-pc"
+            disabled={tela.bloqueada}
+            onClick={() => abrir(true)}
+          >
+            Pesquisa e estatística
+          </button>
           <div className="kz-planilha-do-pc">
             <table>
               <thead>

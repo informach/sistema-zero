@@ -1,0 +1,423 @@
+{
+  "aula": 4,
+  "titulo": "Uma regra, vários casos",
+  "manifesto": "cursos/computacao/aula-4.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] No lanche do laboratório, cada pessoa ganha 3 pães de queijo. O Dedé fez uma regra rápida: pedir 12. Para a equipe dele, de 4 pessoas, deu certo. [interested, animated voice] Só que a equipe da Debinha tem 5 pessoas, e uma ficou olhando os outros comerem. A regra de sempre 12 só acertou por coincidência. [curious] O jeito é separar o que muda do que fica igual. Muda o tamanho da equipe; fica igual a conta, 3 por pessoa. Quando a regra recebe o valor que muda, esse valor se chama parâmetro, e a regra serve para qualquer equipe. [curious] Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta. [short pause] [pleased, lively voice] São 15, cinco vezes três. [thoughtful] Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra? [short pause] [upbeat, encouraging voice] Com duas pessoas, seriam seis pães. Teste a regra dos painéis mudando a entrada.",
+      "cena": {
+        "clipe": "computacao-inventor-a04-p01",
+        "aula": 4,
+        "titulo": "Pão de queijo para a equipe",
+        "duracaoEstimadaS": 67,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "cenario": "laboratorio-de-projetos",
+        "objetos": [
+          "bancada-tres-areas",
+          "bandeja-de-pao-de-queijo",
+          "regra-sempre-doze",
+          "equipe-de-quatro",
+          "equipe-de-cinco",
+          "caixa-do-parametro",
+          "pao-de-queijo",
+          "painel-de-energia"
+        ],
+        "planos": [
+          {
+            "ancora": "No lanche do laboratório,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "Para a equipe dele, de 4 pessoas, deu certo.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "uma ficou olhando os outros comerem.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "separar o que muda do que fica igual.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "esse valor se chama parâmetro,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "São 15, cinco vezes três.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Com duas pessoas, seriam seis pães.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No lanche do laboratório,",
+            "alvo": "bandeja-de-pao-de-queijo",
+            "mecanismo": "aparecer",
+            "detalhe": "A bancada com uma bandeja de pães de queijo; o Dedé escreve a regra no painel de estado: pedir 12"
+          },
+          {
+            "ancora": "No lanche do laboratório,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No lanche do laboratório,",
+            "alvo": "dede-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Para a equipe dele, de 4 pessoas, deu certo.",
+            "alvo": "equipe-de-quatro",
+            "mecanismo": "contar",
+            "detalhe": "Vista de cima da mesa: quatro pratos, e três pães de queijo pousam em cada um, contados; a bandeja fica vazia"
+          },
+          {
+            "ancora": "Para a equipe dele, de 4 pessoas, deu certo.",
+            "alvo": "dede-inventor",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "uma ficou olhando os outros comerem.",
+            "alvo": "equipe-de-cinco",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A mesma regra na mesa da Debinha: cinco pratos, doze pães, e o quinto prato fica vazio"
+          },
+          {
+            "ancora": "uma ficou olhando os outros comerem.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "separar o que muda do que fica igual.",
+            "alvo": "equipe-de-cinco",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "As duas mesas lado a lado, com a mesma escala; o número de pratos pisca nas duas, e os três pães de cada prato ficam parados"
+          },
+          {
+            "ancora": "separar o que muda do que fica igual.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "esse valor se chama parâmetro,",
+            "alvo": "caixa-do-parametro",
+            "mecanismo": "aparecer",
+            "detalhe": "No quadro de hipótese, a regra nova: uma caixa vazia para o tamanho da equipe, vezes 3; a caixa vazia tem a etiqueta parâmetro"
+          },
+          {
+            "ancora": "esse valor se chama parâmetro,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Para a equipe de 5, quantos pães de queijo a regra pede? Diga em voz alta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "São 15, cinco vezes três.",
+            "alvo": "pao-de-queijo",
+            "mecanismo": "contar",
+            "detalhe": "Na mesa da Debinha, três pães pousam no quinto prato; o resultado 15 aparece ao lado da regra"
+          },
+          {
+            "ancora": "São 15, cinco vezes três.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "São 15, cinco vezes três.",
+            "alvo": "debinha-inventor",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra?",
+            "alvo": "caixa-do-parametro",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Ao lado das duas mesas, o contorno de uma terceira mesa sem pratos, pulsando; a caixa do parâmetro vazia"
+          },
+          {
+            "ancora": "Que terceiro tamanho de equipe você testaria para ter certeza de que não sobrou número fixo na regra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Com duas pessoas, seriam seis pães.",
+            "alvo": "painel-de-energia",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, um painel solar de laboratório apoiado na bancada"
+          },
+          {
+            "ancora": "Com duas pessoas, seriam seis pães.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "a terceira mesa ainda vazia ao lado da regra com a caixa do parâmetro; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] O cartão de ônibus da Debinha começa a semana com 20 reais, e cada passagem custa 4. Quanto sobra depende de quantas viagens ela faz: esse é o parâmetro. [pleased, lively voice] Minha regra é simples: o saldo é 20 menos 4. [engaging, energetic, conversational voice] Com uma viagem, a regra do Dedé acertou. Com três, continuava dizendo 16, como se as outras viagens fossem de graça. [interested, animated voice] O gasto da semana inteira é o número de viagens vezes o preço de uma. E o saldo é o que tinha menos esse gasto, porque gastar faz o saldo diminuir. [curious] Com duas viagens, quanto sobra no cartão? Diga em voz alta. [short pause] [pleased, lively voice] Sobram 12, porque o gasto foi 8. [thoughtful] Agora pense: por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem? [short pause] [interested, animated voice] Porque, com uma viagem, o gasto é mesmo 4. Com duas, a regra dele esquece a segunda passagem.\n\n[engaging, energetic, conversational voice] No Fluxograma, uso Adicionar bloco e escolho Multiplicar. Para representar um gasto de dois por trecho, multiplico por menos dois. Com três trechos, são seis a menos. Adiciono outro bloco para somar o saldo inicial de dez. A seta Seguir liga as duas contas. Sobram quatro! Vou testar até uma viagem de zero trechos.\n\n[upbeat, encouraging voice] Agora é a sua vez: produza a energia dos painéis em qualquer estação e, depois, calcule quanto sobra numa viagem de vários trechos. Depois, monte o cálculo no fluxograma e teste mais de uma rota.",
+      "cena": {
+        "clipe": "computacao-inventor-a04-p02",
+        "aula": 4,
+        "titulo": "Quanto sobra no cartão",
+        "duracaoEstimadaS": 103,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "cenario": "ponto-de-onibus",
+        "objetos": [
+          "ponto-de-onibus",
+          "cartao-de-onibus",
+          "barra-do-saldo",
+          "passagem",
+          "regra-do-dede",
+          "regra-da-viagem",
+          "barra-do-gasto",
+          "trajeto-lunar",
+          "computador-iv-0-4-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O cartão de ônibus da Debinha",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "começa a semana com 20 reais,",
+            "plano": "detalhe",
+            "alvo": "barra-do-saldo"
+          },
+          {
+            "ancora": "Minha regra é simples: o saldo é 20 menos 4.",
+            "plano": "detalhe",
+            "alvo": "regra-do-dede"
+          },
+          {
+            "ancora": "Com três, continuava dizendo 16,",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "O gasto da semana inteira é o número de viagens vezes o preço de uma.",
+            "plano": "detalhe",
+            "alvo": "barra-do-gasto"
+          },
+          {
+            "ancora": "menos esse gasto,",
+            "plano": "detalhe",
+            "alvo": "barra-do-saldo"
+          },
+          {
+            "ancora": "Com duas viagens, quanto sobra no cartão? Diga em voz alta.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Sobram 12,",
+            "plano": "detalhe",
+            "alvo": "barra-do-saldo"
+          },
+          {
+            "ancora": "por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Porque, com uma viagem, o gasto é mesmo 4. Com duas, a regra dele esquece a segunda passagem.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "No Fluxograma, uso Adicionar bloco e escolho Multiplicar",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-4-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O cartão de ônibus da Debinha",
+            "alvo": "ponto-de-onibus",
+            "mecanismo": "aparecer",
+            "detalhe": "Ponto de ônibus em frente à escola; a Debinha com o cartão na mão e o Dedé ao lado, olhando o celular"
+          },
+          {
+            "ancora": "O cartão de ônibus da Debinha",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O cartão de ônibus da Debinha",
+            "alvo": "debinha-inventor",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O cartão de ônibus da Debinha",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "começa a semana com 20 reais,",
+            "alvo": "barra-do-saldo",
+            "mecanismo": "barra-em-escala-fixa",
+            "detalhe": "Uma barra em escala fixa com o saldo de 20, dividida em cinco pedaços iguais de 4"
+          },
+          {
+            "ancora": "começa a semana com 20 reais,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Minha regra é simples: o saldo é 20 menos 4.",
+            "alvo": "regra-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "No painel de estado, a regra do Dedé: 20 menos 4"
+          },
+          {
+            "ancora": "Minha regra é simples: o saldo é 20 menos 4.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "expressao": "satisfeita",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Com três, continuava dizendo 16,",
+            "alvo": "barra-do-saldo",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "À esquerda, a barra depois de três viagens, com três pedaços tracejados; à direita, a regra do Dedé ainda mostrando 16. A escala é a mesma nas duas"
+          },
+          {
+            "ancora": "Com três, continuava dizendo 16,",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "O gasto da semana inteira é o número de viagens vezes o preço de uma.",
+            "alvo": "barra-do-gasto",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "Os pedaços de 4 se juntam numa barra de gasto, um para cada viagem, sem mudar de tamanho"
+          },
+          {
+            "ancora": "O gasto da semana inteira é o número de viagens vezes o preço de uma.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "menos esse gasto,",
+            "alvo": "barra-do-saldo",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "A barra de gasto sai de cima da barra de saldo, e o que sobra fica com contorno"
+          },
+          {
+            "ancora": "menos esse gasto,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Com duas viagens, quanto sobra no cartão? Diga em voz alta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Sobram 12,",
+            "alvo": "barra-do-saldo",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Os dois pedaços tracejados saem, e o 12 aparece no que sobrou; o 8 aparece na barra de gasto"
+          },
+          {
+            "ancora": "Sobram 12,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Sobram 12,",
+            "alvo": "debinha-inventor",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "por que a regra de tirar 4 uma vez só acertou justamente no teste com uma viagem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Porque, com uma viagem, o gasto é mesmo 4. Com duas, a regra dele esquece a segunda passagem.",
+            "alvo": "regra-do-dede",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Nas duas regras, uma viagem deixa 16. Com duas, uma ainda mostra 16 e a outra cai para 12"
+          },
+          {
+            "ancora": "Porque, com uma viagem, o gasto é mesmo 4. Com duas, a regra dele esquece a segunda passagem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "No Fluxograma, uso Adicionar bloco e escolho Multiplicar",
+            "alvo": "computador-iv-0-4-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Fluxograma na mesa do Inventor. Mostrar Regra para qualquer rota. Demonstrar com outros dados. No Fluxograma, uso Adicionar bloco e escolho Multiplicar. Para representar um gasto de dois por trecho, multiplico por menos dois. Com três trechos, são seis a menos. Adiciono outro bloco para somar o saldo inicial de dez. A seta Seguir liga as duas contas. Sobram quatro! Vou testar até uma viagem de zero trechos. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "trajeto-lunar",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, painéis solares de duas estações lunares e um trajeto em trechos, sem nenhum número de energia"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os painéis das duas estações e o trajeto em trechos, sem números de energia; Helena em escuta"
+      }
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+  "aula": 5,
+  "titulo": "Garantir exige olhar o pior caso",
+  "manifesto": "cursos/matematica-olimpica/05-gavetas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] Na sala do grêmio, a Debinha prepara a gincana: numa caixa fechada há pulseiras de três cores, muitas de cada. [engaging, energetic, conversational voice] Cada equipe tira pulseiras sem olhar. Quantas é preciso tirar para garantir quatro da mesma cor? [confident, clear, unhurried voice] Quatro bastam, é só virem todas azuis. [curious] Quatro pulseiras garantem quatro da mesma cor? [short pause] [thoughtful] Não garantem. Garantir quer dizer que acontece em qualquer sorteio, até no mais azarado. E o mais azarado espalha: três azuis, três verdes e três laranja, sem nenhuma cor com quatro. [confident, clear, unhurried voice] São três cores vezes três pulseiras: nove, e ainda nenhuma cor com quatro. A pulseira seguinte cai numa coluna que já tem três. [pleased, lively voice] Quem garante não conta com a sorte. Monta o pior caso e põe mais um. Em geral, com c cores e a meta m: o pior caso tem m menos um de cada cor, c vezes, e a garantia vem com mais um. [thoughtful] E o pior caso também mostra que não dá para gastar menos: com uma pulseira a menos, ainda existe o sorteio de três em cada. [upbeat, encouraging voice] Agora mude a meta: com as mesmas três cores, quantas pulseiras garantem duas iguais? Diga em voz alta qual é o pior caso. [short pause] Três cores diferentes ainda cabem. A quarta pulseira força uma repetição.",
+      "cena": {
+        "clipe": "video-5-ideia",
+        "aula": 5,
+        "titulo": "Sorte não é garantia",
+        "duracaoEstimadaS": 92,
+        "elenco": [
+          "helena",
+          "debinha-arquiteto",
+          "dede-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "debinha-arquiteto": "debinha-arquiteto-escola",
+          "dede-arquiteto": "dede-arquiteto-escola"
+        },
+        "cenario": "sala-do-gremio",
+        "objetos": [
+          "caixa-de-pulseiras",
+          "pulseira",
+          "quadro-de-investigacao",
+          "colunas-de-cores",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Na sala do grêmio, a Debinha prepara a gincana: numa caixa fechada há pulseiras de três cores, muitas de cada.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Cada equipe tira pulseiras sem olhar.",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Quatro pulseiras garantem quatro da mesma cor?",
+            "plano": "conjunto",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Não garantem.",
+            "plano": "detalhe",
+            "alvo": "teste"
+          },
+          {
+            "ancora": "Agora mude a meta: com as mesmas três cores, quantas pulseiras garantem duas iguais?",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na sala do grêmio, a Debinha prepara a gincana: numa caixa fechada há pulseiras de três cores, muitas de cada.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do grêmio; Debinha de uniforme segura uma caixa fechada com um furo na tampa; na mesa, três pulseiras de amostra: azul, verde e laranja. Dedé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "Na sala do grêmio, a Debinha prepara a gincana: numa caixa fechada há pulseiras de três cores, muitas de cada.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na sala do grêmio, a Debinha prepara a gincana: numa caixa fechada há pulseiras de três cores, muitas de cada.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na sala do grêmio, a Debinha prepara a gincana: numa caixa fechada há pulseiras de três cores, muitas de cada.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Cada equipe tira pulseiras sem olhar.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação aparece ao lado da caixa com as três áreas fixas: Problema, Hipótese e Teste; na área Problema, “garantir 4 da mesma cor” e as três cores."
+          },
+          {
+            "ancora": "Quatro bastam, é só virem todas azuis.",
+            "alvo": "dede-arquiteto",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, apontando a caixa; na área Hipótese aparecem “4 bastam?” e quatro pulseiras azuis em fila."
+          },
+          {
+            "ancora": "Quatro bastam, é só virem todas azuis.",
+            "alvo": "dede-arquiteto",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Quatro bastam, é só virem todas azuis.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quatro pulseiras garantem quatro da mesma cor?",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; um ponto de interrogação aparece sobre a área Hipótese."
+          },
+          {
+            "ancora": "Quatro pulseiras garantem quatro da mesma cor?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quatro pulseiras garantem quatro da mesma cor?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quatro pulseiras garantem quatro da mesma cor?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Não garantem.",
+            "alvo": "teste",
+            "mecanismo": "mover",
+            "detalhe": "Na área Teste, as pulseiras saem da caixa uma de cada vez e formam três colunas por cor, até ficarem três em cada; uma faixa marca o 3 como o teto de cada coluna."
+          },
+          {
+            "ancora": "São três cores vezes três pulseiras: nove, e ainda nenhuma cor com quatro.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das colunas aparece 3 × 3 + 1; sob o primeiro 3, “cores”; sob o segundo, “o máximo sem chegar a 4”; sob o + 1, “a pulseira seguinte”. Uma pulseira a mais entra na coluna azul, que acende."
+          },
+          {
+            "ancora": "Quem garante não conta com a sorte.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo de 3 × 3 + 1 aparece c × (m − 1) + 1, com “c: as cores” e “m: a meta” escritos sob as letras."
+          },
+          {
+            "ancora": "E o pior caso também mostra que não dá para gastar menos: com uma pulseira a menos, ainda existe o sorteio de três em cada.",
+            "alvo": "teste",
+            "mecanismo": "troca-estado",
+            "detalhe": "A última pulseira sai; as três colunas de três ganham um contorno com o rótulo “ainda possível”."
+          },
+          {
+            "ancora": "Agora mude a meta: com as mesmas três cores, quantas pulseiras garantem duas iguais?",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Agora mude a meta: com as mesmas três cores, quantas pulseiras garantem duas iguais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Agora mude a meta: com as mesmas três cores, quantas pulseiras garantem duas iguais?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora mude a meta: com as mesmas três cores, quantas pulseiras garantem duas iguais?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com as três colunas de três pulseiras e a conta três vezes três mais um, parados, enquanto quem assiste responde sobre duas pulseiras iguais"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] No jogo que o Dedé desenvolve no Estúdio, um baú solta gemas de seis tipos, ao acaso. Ele quer saber quantas gemas garantem duas do mesmo tipo. [engaging, energetic, conversational voice] O Dedé programou uma simulação e abriu o baú cem vezes. A repetição quase sempre veio cedo, e a espera mais longa foi de seis gemas. Conclusão dele: seis garantem. A Debinha não sorteou nada. Ela montou o caso mais azarado: uma gema de cada tipo, seis gemas, todas diferentes. [curious] E a sétima gema? [short pause] [confident, clear, unhurried voice] Ela escreveu em três linhas. Um: sem repetir, cabe no máximo uma de cada tipo. Dois: com seis tipos, são seis gemas sem repetição. Três: a sétima repete um tipo. Confira a linha dois por um critério: esse pior caso existe? Existe, e a fila mostra. [curious] E se eu rodar a simulação mil vezes, aí garante? [pleased, lively voice] Nem com mil, Zappy. Testar muitas vezes mostra o que é comum, não o que é garantido. A simulação diz o que costuma acontecer; o pior caso diz o que sempre acontece, e continua valendo com mais tipos e outras metas.\n\n[engaging, energetic, conversational voice] Para adiar a quarta peça numa caixa, posso pôr três em cada uma. Com duas caixas, seis ainda cabem desse jeito. Vou procurar o limite com mais caixas.\n\n[upbeat, encouraging voice] Agora é a sua vez, com caixas. O plano tem três passos: o pior caso, quatro em cada; mais uma peça; e contar. [engaging, energetic, conversational voice] São duas caixas e um montinho de dez peças. A meta é cinco numa caixa. [curious] Antes de pôr as peças, aposte: com duas caixas, garantir cinco numa pede dez peças, cinco em cada? [short pause] [upbeat, encouraging voice] Experimente e revise seu plano. No último desafio, varie os controles no simulador e compare os testes.",
+      "cena": {
+        "clipe": "video-5-ideia-1",
+        "aula": 5,
+        "titulo": "Cem sorteios ou um pior caso",
+        "duracaoEstimadaS": 123,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "notebook",
+          "bau-de-gemas",
+          "gema",
+          "grafico-da-simulacao",
+          "solucao-em-linhas",
+          "cartao-do-plano",
+          "caixas-do-jogo",
+          "montinho-de-pecas",
+          "computador-aq-2-5-3"
+        ],
+        "planos": [
+          {
+            "ancora": "No jogo que o Dedé desenvolve no Estúdio, um baú solta gemas de seis tipos, ao acaso.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé programou uma simulação e abriu o baú cem vezes.",
+            "plano": "comparacao",
+            "alvo": "simulacao-do-dede"
+          },
+          {
+            "ancora": "Ela escreveu em três linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
+            "plano": "comparacao",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Para adiar a quarta peça numa caixa, posso pôr três em cada uma",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-5-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com caixas.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "São duas caixas e um montinho de dez peças.",
+            "plano": "conjunto",
+            "alvo": "caixas-do-jogo"
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No jogo que o Dedé desenvolve no Estúdio, um baú solta gemas de seis tipos, ao acaso.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; ele à escrivaninha; no notebook, um baú aberto soltando gemas de seis cores. Debinha de pé ao lado. Helena à esquerda."
+          },
+          {
+            "ancora": "No jogo que o Dedé desenvolve no Estúdio, um baú solta gemas de seis tipos, ao acaso.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No jogo que o Dedé desenvolve no Estúdio, um baú solta gemas de seis tipos, ao acaso.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No jogo que o Dedé desenvolve no Estúdio, um baú solta gemas de seis tipos, ao acaso.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O Dedé programou uma simulação e abriu o baú cem vezes.",
+            "alvo": "simulacao-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, o gráfico da simulação do Dedé: “100 sorteios” e uma barra para cada espera; as barras vão até 6, e a barra do 6 é baixinha."
+          },
+          {
+            "ancora": "A Debinha não sorteou nada.",
+            "alvo": "pior-caso-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade direita, na mesma altura, seis gemas de cores diferentes em fila, cada uma numa caixinha com o nome do tipo."
+          },
+          {
+            "ancora": "E a sétima gema?",
+            "alvo": "pior-caso-da-debinha",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; uma sétima caixinha vazia pulsa no fim da fila."
+          },
+          {
+            "ancora": "E a sétima gema?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "E a sétima gema?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E a sétima gema?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ela escreveu em três linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A solução da Debinha em linhas numeradas: “1. Sem repetir: no máximo 1 de cada tipo.” “2. 6 tipos: 6 gemas sem repetição.” “3. A 7ª repete.” A linha 2 ganha contorno, e a fila de seis gemas diferentes acende ao lado."
+          },
+          {
+            "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "E se eu rodar a simulação mil vezes, aí garante?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Nem com mil, Zappy.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo da simulação, o rótulo “O que é comum”; embaixo do pior caso, “O que é garantido”."
+          },
+          {
+            "ancora": "Nem com mil, Zappy.",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "Nem com mil, Zappy.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Nem com mil, Zappy.",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Para adiar a quarta peça numa caixa, posso pôr três em cada uma",
+            "alvo": "computador-aq-2-5-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar Quando a quinta é inevitável?. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Distribua doze peças em três caixas. Use Testar. Mantenha as três caixas e acrescente uma peça. Use Testar. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez, com caixas.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 5; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Pior caso: 4 em cada”, “Mais uma”, “Contar”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com caixas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "São duas caixas e um montinho de dez peças.",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: duas caixas abertas e vazias e o montinho de 10 peças embaixo."
+          },
+          {
+            "ancora": "São duas caixas e um montinho de dez peças.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de pôr as peças, aposte: com duas caixas, garantir cinco numa pede dez peças, cinco em cada?",
+            "alvo": "caixas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma peça entra nas caixas."
+          },
+          {
+            "ancora": "Antes de pôr as peças, aposte: com duas caixas, garantir cinco numa pede dez peças, cinco em cada?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No último desafio, varie os controles no simulador e compare os testes.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O grêmio abriu inscrições para o torneio de xadrez, e as quatro turmas do nono ano podem participar. O Dedé quis saber quantas inscrições garantem três alunos de uma mesma turma. [engaging, energetic, conversational voice] Ele escreveu a solução em linhas. Um: quero três inscritos da mesma turma. Dois: se os três primeiros forem do nono A, pronto. Três: então três inscrições bastam. [curious] Em que linha está a falha? [short pause] [reassuring, encouraging voice] Na linha dois. O Dedé escolheu a ordem das inscrições, e escolheu a mais favorável. Só que quem garante não escolhe: precisa dar certo em qualquer ordem. [confident, clear, unhurried voice] O critério que pega essa falha é montar o pior caso. Sem três da mesma turma, cada turma tem no máximo dois inscritos: quatro turmas vezes dois, oito inscrições, e ainda nenhuma turma com três. [pleased, lively voice] O Dedé reescreveu a linha dois: no pior caso ficam dois em cada turma, e só a nona inscrição garante três de uma turma. [upbeat, encouraging voice] Agora justifique em voz alta, como se fosse para o Dedé, por que oito inscrições ainda não garantem. [short pause] Duas inscrições de cada turma já somam oito, sem nenhuma turma com três.",
+      "cena": {
+        "clipe": "video-5-conferir",
+        "aula": 5,
+        "titulo": "Revisão com critério: quem garante não escolhe",
+        "duracaoEstimadaS": 82,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "cartaz-do-torneio",
+          "solucao-em-linhas",
+          "colunas-de-turmas",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O grêmio abriu inscrições para o torneio de xadrez, e as quatro turmas do nono ano podem participar.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu a solução em linhas.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "Agora justifique em voz alta, como se fosse para o Dedé, por que oito inscrições ainda não garantem.",
+            "plano": "medio",
+            "alvo": "solucao-em-linhas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O grêmio abriu inscrições para o torneio de xadrez, e as quatro turmas do nono ano podem participar.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; no quadro branco, o cartaz do torneio de xadrez e as quatro turmas: 9º A, B, C e D. Dedé de pé com uma ficha. Debinha sentada. Helena à esquerda."
+          },
+          {
+            "ancora": "O grêmio abriu inscrições para o torneio de xadrez, e as quatro turmas do nono ano podem participar.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O grêmio abriu inscrições para o torneio de xadrez, e as quatro turmas do nono ano podem participar.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O grêmio abriu inscrições para o torneio de xadrez, e as quatro turmas do nono ano podem participar.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Ele escreveu a solução em linhas.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "A solução do Dedé no quadro, em linhas numeradas: “1. Quero 3 da mesma turma.” “2. Se os 3 primeiros forem do 9º A, pronto.” “3. Então 3 inscrições bastam.”"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Em que linha está a falha?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Na linha dois.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "A linha 2 ganha contorno e fica riscada; ao lado, “Quem garante não escolhe”."
+          },
+          {
+            "ancora": "O critério que pega essa falha é montar o pior caso.",
+            "alvo": "colunas-de-turmas",
+            "mecanismo": "contar",
+            "detalhe": "Quatro colunas, uma por turma, recebem dois inscritos cada; embaixo, 4 × 2 = 8, com “turmas” e “o máximo sem chegar a 3” sob os números."
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha dois: no pior caso ficam dois em cada turma, e só a nona inscrição garante três de uma turma.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "troca-estado",
+            "detalhe": "A linha 2 é reescrita: “2. No pior caso, 2 em cada turma: 8. A 9ª garante.”; a linha 3 passa a “Então 9 inscrições garantem.”"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha dois: no pior caso ficam dois em cada turma, e só a nona inscrição garante três de uma turma.",
+            "alvo": "dede-arquiteto",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé reescreveu a linha dois: no pior caso ficam dois em cada turma, e só a nona inscrição garante três de uma turma.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora justifique em voz alta, como se fosse para o Dedé, por que oito inscrições ainda não garantem.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Agora justifique em voz alta, como se fosse para o Dedé, por que oito inscrições ainda não garantem.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora justifique em voz alta, como se fosse para o Dedé, por que oito inscrições ainda não garantem.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "a solução do Dedé corrigida, ao lado das quatro colunas de dois inscritos, parada, enquanto quem assiste justifica em voz alta"
+      }
+    }
+  ]
+}

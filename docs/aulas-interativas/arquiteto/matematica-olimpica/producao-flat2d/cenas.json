@@ -8,7 +8,7 @@
       "clipe": "video-1-ideia",
       "aula": 1,
       "titulo": "A regra que o robô precisa seguir",
-      "duracaoEstimadaS": 134,
+      "duracaoEstimadaS": 138,
       "elenco": ["helena", "dede-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -176,7 +176,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Escreva o número como cem vezes a mais dez vezes b mais c: o a é o algarismo da centena, o b, o da dezena, e o c, o da unidade.",
+          "ancora": "Veja o número escrito como cem vezes a mais dez vezes b mais c: o a é o algarismo da centena, o b, o da dezena, e o c, o da unidade.",
           "alvo": "notacao",
           "mecanismo": "aparecer",
           "detalhe": "Embaixo do 831 aparece 100a + 10b + c; sob cada letra, o nome escrito: “centena”, “dezena”, “unidade”."
@@ -422,7 +422,7 @@
       "clipe": "video-1-conferir",
       "aula": 1,
       "titulo": "Revisão com critério: o zero não guarda a casa",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -563,7 +563,7 @@
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "Um terço de quê?",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 98,
       "elenco": ["helena", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -708,7 +708,7 @@
       "clipe": "video-2-ideia-1",
       "aula": 2,
       "titulo": "Se a verba muda",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 103,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -872,7 +872,7 @@
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Revisão com critério: de qual inteiro é o quinto?",
-      "duracaoEstimadaS": 87,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -1030,7 +1030,7 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "Do desenho à regra: n igual a quatro q mais r",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -1062,7 +1062,7 @@
           "alvo": "contraexemplo"
         },
         {
-          "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e escreva a conta com q e r.",
+          "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto.",
           "plano": "detalhe",
           "alvo": "quadro-de-investigacao"
         }
@@ -1151,20 +1151,20 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e escreva a conta com q e r.",
+          "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto.",
           "alvo": "quadro-de-investigacao",
           "mecanismo": "contorno",
           "detalhe": "Volta ao quadro com a fila e a notação, parados."
         },
         {
-          "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e escreva a conta com q e r.",
+          "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e escreva a conta com q e r.",
+          "ancora": "Diga em voz alta qual golpe cai na posição quarenta e um e explique a conta com quociente e resto.",
           "alvo": "dede-arquiteto",
           "pose": "repouso"
         }
@@ -1366,7 +1366,7 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Revisão com critério: onde termina o bloco",
-      "duracaoEstimadaS": 85,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -1392,7 +1392,7 @@
           "alvo": "solucao-em-linhas"
         },
         {
-          "ancora": "Diga em voz alta qual é o exercício do dia trinta e dois e mostre a conta com q e r.",
+          "ancora": "Qual é o exercício do dia trinta e dois?",
           "plano": "medio",
           "alvo": "solucao-em-linhas"
         }
@@ -1495,19 +1495,19 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta qual é o exercício do dia trinta e dois e mostre a conta com q e r.",
+          "ancora": "Qual é o exercício do dia trinta e dois?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Diga em voz alta qual é o exercício do dia trinta e dois e mostre a conta com q e r.",
+          "ancora": "Qual é o exercício do dia trinta e dois?",
           "alvo": "dede-arquiteto",
           "pose": "repouso"
         },
         {
-          "ancora": "Diga em voz alta qual é o exercício do dia trinta e dois e mostre a conta com q e r.",
+          "ancora": "Qual é o exercício do dia trinta e dois?",
           "alvo": "debinha-arquiteto",
           "pose": "repouso"
         }
@@ -1518,7 +1518,7 @@
       "clipe": "video-4-ideia",
       "aula": 4,
       "titulo": "A camiseta da formatura",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 91,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -1894,7 +1894,7 @@
       "clipe": "video-4-conferir",
       "aula": 4,
       "titulo": "Revisão com critério: tirar o proibido, e só ele",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -2023,7 +2023,7 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Sorte não é garantia",
-      "duracaoEstimadaS": 89,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -2389,7 +2389,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Revisão com critério: quem garante não escolhe",
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -2514,7 +2514,7 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "O produto é um encontro, mas é o primeiro?",
-      "duracaoEstimadaS": 85,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -2858,7 +2858,7 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Revisão com critério: o maior é múltiplo do menor?",
-      "duracaoEstimadaS": 87,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -2989,7 +2989,7 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "O resto é menor que o divisor",
-      "duracaoEstimadaS": 78,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -3025,7 +3025,7 @@
           "alvo": "teste"
         },
         {
-          "ancora": "Agora escreva em voz alta cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+          "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
           "plano": "conjunto",
           "alvo": "quadro-de-investigacao"
         }
@@ -3112,25 +3112,25 @@
           "detalhe": "Ao lado, 53 = 8 × 5 + 13 aparece riscado, com o 13 em contorno e o rótulo “13 > 8”."
         },
         {
-          "ancora": "Agora escreva em voz alta cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+          "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
           "alvo": "quadro-de-investigacao",
           "mecanismo": "contorno",
           "detalhe": "Volta ao quadro de investigação completo, parado."
         },
         {
-          "ancora": "Agora escreva em voz alta cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+          "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Agora escreva em voz alta cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+          "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
           "alvo": "dede-arquiteto",
           "pose": "repouso"
         },
         {
-          "ancora": "Agora escreva em voz alta cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
+          "ancora": "Agora explique cinquenta dividido por sete na forma n igual a d vezes q mais r, e diga o que cada letra conta.",
           "alvo": "debinha-arquiteto",
           "pose": "repouso"
         }
@@ -3302,7 +3302,7 @@
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Revisão com critério: a sobra maior que o grupo",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -3427,7 +3427,7 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "Duas sozinhas formam um par",
-      "duracaoEstimadaS": 77,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -3787,7 +3787,7 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Revisão com critério: conte as sozinhas",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -3912,7 +3912,7 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "A barra vira equação",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 98,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -4024,7 +4024,7 @@
           "detalhe": "Na área Teste, 36 + 26 = 62 com o 62 riscado ao lado do 52."
         },
         {
-          "ancora": "Desenhe duas barras.",
+          "ancora": "Acompanhe as duas barras na tela.",
           "alvo": "notacao",
           "mecanismo": "barra",
           "detalhe": "Duas barras: a rosa com o rótulo y; a azul com y e um pedaço de 10 na ponta; uma chave junta as duas com 52; embaixo, y + (y + 10) = 52, com “y: votos da rosa” sob a letra."
@@ -4231,7 +4231,7 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Revisão com critério: as duas barras não são o maior",
-      "duracaoEstimadaS": 95,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -4356,7 +4356,7 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "Somar as condições",
-      "duracaoEstimadaS": 97,
+      "duracaoEstimadaS": 99,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -4456,7 +4456,7 @@
           "detalhe": "Na área Teste: 13 + 5 = 18 com um visto; 13 − 5 = 8 com um x e “≠ 4”."
         },
         {
-          "ancora": "Para não chutar, escreva as duas condições.",
+          "ancora": "Para testar, veja as duas condições no quadro.",
           "alvo": "equacoes",
           "mecanismo": "aparecer",
           "detalhe": "Duas equações, uma embaixo da outra: x + y = 18 e x − y = 4; embaixo de x, “camisetas médias”; embaixo de y, “camisetas grandes”."
@@ -4739,7 +4739,7 @@
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Revisão com critério: a resposta que não voltou ao enunciado",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -4893,7 +4893,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Por cento de quê?",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -5211,7 +5211,7 @@
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Revisão com critério: a base do segundo mês",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -5364,7 +5364,7 @@
       "clipe": "video-12-ideia",
       "aula": 12,
       "titulo": "A escala é uma razão",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -5657,7 +5657,7 @@
       "clipe": "video-12-conferir",
       "aula": 12,
       "titulo": "Revisão com critério: a unidade da planta",
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -5805,7 +5805,7 @@
       "clipe": "video-13-ideia",
       "aula": 13,
       "titulo": "Dois planos, um empate",
-      "duracaoEstimadaS": 104,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -5838,7 +5838,7 @@
           "alvo": "hipotese"
         },
         {
-          "ancora": "Escreva cada plano como uma regra de entrada e saída.",
+          "ancora": "Veja os planos como regras de entrada e saída.",
           "plano": "detalhe",
           "alvo": "regras"
         },
@@ -5918,7 +5918,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "Escreva cada plano como uma regra de entrada e saída.",
+          "ancora": "Veja os planos como regras de entrada e saída.",
           "alvo": "regras",
           "mecanismo": "aparecer",
           "detalhe": "f(x) = 2x + 10 e g(x) = x + 16; embaixo de x, “gigas: a entrada”; embaixo de f(x), “preço do plano do Dedé: a saída”; embaixo de 2x, “2 reais por giga”."
@@ -6151,7 +6151,7 @@
       "clipe": "video-13-conferir",
       "aula": 13,
       "titulo": "Revisão com critério: quilômetros ou reais?",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -6299,7 +6299,7 @@
       "clipe": "video-14-ideia",
       "aula": 14,
       "titulo": "O endereço e a distância",
-      "duracaoEstimadaS": 96,
+      "duracaoEstimadaS": 97,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -6627,7 +6627,7 @@
       "clipe": "video-14-conferir",
       "aula": 14,
       "titulo": "Revisão com critério: o fator da rampa",
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 74,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -6775,7 +6775,7 @@
       "clipe": "video-15-ideia",
       "aula": 15,
       "titulo": "O lado triplica, e a tinta?",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -7082,7 +7082,7 @@
       "clipe": "video-15-conferir",
       "aula": 15,
       "titulo": "Revisão com critério: a moldura e o vidro",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 67,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -7230,7 +7230,7 @@
       "clipe": "video-16-ideia",
       "aula": 16,
       "titulo": "O varal de luzes",
-      "duracaoEstimadaS": 107,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "debinha-arquiteto", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -7553,7 +7553,7 @@
       "clipe": "video-16-conferir",
       "aula": 16,
       "titulo": "Revisão com critério: o maior lado da tirolesa",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -7739,7 +7739,7 @@
       "clipe": "video-17-ideia",
       "aula": 17,
       "titulo": "Um triângulo por lado?",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 108,
       "elenco": ["helena", "dede-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -8057,7 +8057,7 @@
       "clipe": "video-17-conferir",
       "aula": 17,
       "titulo": "Revisão com critério: a volta do centro",
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -8186,7 +8186,7 @@
       "clipe": "video-18-ideia",
       "aula": 18,
       "titulo": "A pirâmide de degraus",
-      "duracaoEstimadaS": 92,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8538,7 +8538,7 @@
       "clipe": "video-18-conferir",
       "aula": 18,
       "titulo": "Revisão com critério: área ou volume?",
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -8662,7 +8662,7 @@
       "clipe": "video-19-ideia",
       "aula": 19,
       "titulo": "Bolas iguais, turmas com nome",
-      "duracaoEstimadaS": 106,
+      "duracaoEstimadaS": 111,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -8999,7 +8999,7 @@
       "clipe": "video-19-conferir",
       "aula": 19,
       "titulo": "Revisão com critério: o que o problema proíbe",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -9123,7 +9123,7 @@
       "clipe": "video-20-ideia",
       "aula": 20,
       "titulo": "Dois anos, metade de chance?",
-      "duracaoEstimadaS": 89,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -9291,7 +9291,7 @@
       "clipe": "video-20-ideia-1",
       "aula": 20,
       "titulo": "A tabela de pares ou a árvore",
-      "duracaoEstimadaS": 110,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -9449,7 +9449,7 @@
       "clipe": "video-20-conferir",
       "aula": 20,
       "titulo": "Revisão com critério: a urna que sobrou",
-      "duracaoEstimadaS": 86,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -9573,7 +9573,7 @@
       "clipe": "video-21-ideia",
       "aula": 21,
       "titulo": "O regulamento do interclasse",
-      "duracaoEstimadaS": 75,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -9919,7 +9919,7 @@
       "clipe": "video-21-conferir",
       "aula": 21,
       "titulo": "Revisão com critério: a palavra que manda",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -10043,7 +10043,7 @@
       "clipe": "video-22-ideia",
       "aula": 22,
       "titulo": "Moedas de duas em duas",
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -10356,7 +10356,7 @@
       "clipe": "video-22-conferir",
       "aula": 22,
       "titulo": "Revisão com critério: só jogadas permitidas",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -10480,7 +10480,7 @@
       "clipe": "video-23-ideia",
       "aula": 23,
       "titulo": "O lado do mapa quadrado",
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -10855,7 +10855,7 @@
       "clipe": "video-24-ideia",
       "aula": 24,
       "titulo": "A balança e a equação",
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -11170,7 +11170,7 @@
       "clipe": "video-25-ideia",
       "aula": 25,
       "titulo": "O jogo típico do time",
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 78,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -11207,7 +11207,7 @@
           "alvo": "hipotese"
         },
         {
-          "ancora": "Explique em voz alta por que pôr em ordem muda a mediana e não muda a média.",
+          "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
           "plano": "conjunto",
           "alvo": "barras"
         }
@@ -11290,25 +11290,25 @@
           "detalhe": "A barra de 30 pulsa e a linha tracejada da média sobe um pouco; a barra do meio continua parada."
         },
         {
-          "ancora": "Explique em voz alta por que pôr em ordem muda a mediana e não muda a média.",
+          "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
           "alvo": "barras",
           "mecanismo": "contorno",
           "detalhe": "Volta às três barras em ordem, com a mediana e a média marcadas, paradas."
         },
         {
-          "ancora": "Explique em voz alta por que pôr em ordem muda a mediana e não muda a média.",
+          "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
           "pausaS": 3
         },
         {
-          "ancora": "Explique em voz alta por que pôr em ordem muda a mediana e não muda a média.",
+          "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
           "alvo": "dede-arquiteto",
           "pose": "repouso"
         },
         {
-          "ancora": "Explique em voz alta por que pôr em ordem muda a mediana e não muda a média.",
+          "ancora": "Explique em voz alta por que é preciso pôr os valores em ordem para achar a mediana, mas não para calcular a média.",
           "alvo": "debinha-arquiteto",
           "pose": "repouso"
         }
@@ -11517,7 +11517,7 @@
       "clipe": "video-26-ideia",
       "aula": 26,
       "titulo": "Duas condições, duas equações",
-      "duracaoEstimadaS": 84,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -11832,7 +11832,7 @@
       "clipe": "video-27-ideia",
       "aula": 27,
       "titulo": "Praia ou serra",
-      "duracaoEstimadaS": 74,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -12141,7 +12141,7 @@
       "clipe": "video-28-ideia",
       "aula": 28,
       "titulo": "Suco e pão de queijo",
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -12453,7 +12453,7 @@
       "clipe": "video-29-ideia",
       "aula": 29,
       "titulo": "Do fim para o começo",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -12779,7 +12779,7 @@
       "clipe": "video-30-ideia",
       "aula": 30,
       "titulo": "A soma que cada linha precisa ter",
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -13124,7 +13124,7 @@
       "clipe": "video-31-ideia",
       "aula": 31,
       "titulo": "Triângulos que não se sobrepõem",
-      "duracaoEstimadaS": 108,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -13459,7 +13459,7 @@
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "Quem fica sem van",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -13606,7 +13606,7 @@
       "clipe": "video-32-aplicar",
       "aula": 32,
       "titulo": "Caixinha por caixinha ou a igualdade",
-      "duracaoEstimadaS": 81,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -13746,7 +13746,7 @@
       "clipe": "video-33-ideia",
       "aula": 33,
       "titulo": "Dois litros e mil trezentos e cinquenta",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -14050,7 +14050,7 @@
       "clipe": "video-34-ideia",
       "aula": 34,
       "titulo": "O minuto do relógio não é o que falta",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 97,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -14332,7 +14332,7 @@
       "clipe": "video-35-ideia",
       "aula": 35,
       "titulo": "A cerca do canteiro",
-      "duracaoEstimadaS": 102,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -14502,7 +14502,7 @@
       "clipe": "video-35-aplicar",
       "aula": 35,
       "titulo": "Até onde testar",
-      "duracaoEstimadaS": 94,
+      "duracaoEstimadaS": 93,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -14678,7 +14678,7 @@
       "clipe": "video-36-ideia",
       "aula": 36,
       "titulo": "A troca que desce em cadeia",
-      "duracaoEstimadaS": 107,
+      "duracaoEstimadaS": 109,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -15001,7 +15001,7 @@
       "clipe": "video-37-ideia",
       "aula": 37,
       "titulo": "Os dois pedaços que sumiram",
-      "duracaoEstimadaS": 103,
+      "duracaoEstimadaS": 105,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -15324,7 +15324,7 @@
       "clipe": "video-38-ideia",
       "aula": 38,
       "titulo": "O zero do quociente",
-      "duracaoEstimadaS": 88,
+      "duracaoEstimadaS": 92,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",
@@ -15465,7 +15465,7 @@
       "clipe": "video-38-aplicar",
       "aula": 38,
       "titulo": "O que a calculadora esconde",
-      "duracaoEstimadaS": 97,
+      "duracaoEstimadaS": 96,
       "elenco": ["helena", "dede-arquiteto", "debinha-arquiteto"],
       "figurino": {
         "helena": "helena-aula",

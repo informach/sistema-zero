@@ -1,0 +1,453 @@
+{
+  "aula": 8,
+  "titulo": "Pacotes em trânsito",
+  "manifesto": "cursos/computacao/aula-8.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[engaging, energetic, conversational voice] Na última prova da gincana, a Debinha tinha de mandar ao Dedé a frase secreta da equipe: cachorro come pizza. Cada colega levava um cartão só, então ela escreveu uma palavra em cada cartão, e três colegas saíram por corredores diferentes. [interested, animated voice] O Dedé leu na ordem de chegada: pizza come cachorro. Coitado do cachorro. [curious] Ainda bem que os cartões tinham número. Na internet, a mensagem não vai de uma vez? [engaging, energetic, conversational voice] Não vai, Zappy: ela sai dividida em pedaços numerados, os pacotes, que podem passar por caminhos diferentes. Quem recebe monta tudo pelo número, não pela chegada. [curious] Que cartão vem primeiro na frase? Aponte. [short pause] [pleased, lively voice] O número um, cachorro. [thoughtful] Por que cada pedaço precisa levar o número, se quem mandou já sabia a ordem? [short pause] [upbeat, encouraging voice] Quem recebe pode ver outra ordem. O número guia a montagem do recado lunar.",
+      "cena": {
+        "clipe": "computacao-inventor-a08-p01",
+        "aula": 8,
+        "titulo": "Cachorro come pizza",
+        "duracaoEstimadaS": 66,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor",
+          "zappy"
+        ],
+        "cenario": "corredor-da-escola",
+        "objetos": [
+          "cartao-cachorro",
+          "cartao-come",
+          "cartao-pizza",
+          "tres-corredores",
+          "colegas-mensageiros",
+          "frase-trocada",
+          "rede-de-equipamentos",
+          "recado-da-base"
+        ],
+        "planos": [
+          {
+            "ancora": "Na última prova da gincana,",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "ela escreveu uma palavra em cada cartão,",
+            "plano": "detalhe",
+            "alvo": "cartao-come"
+          },
+          {
+            "ancora": "três colegas saíram por corredores diferentes.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "pizza come cachorro.",
+            "plano": "detalhe",
+            "alvo": "frase-trocada"
+          },
+          {
+            "ancora": "Na internet, a mensagem não vai de uma vez?",
+            "plano": "proximo",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "os pacotes,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Quem recebe monta tudo pelo número,",
+            "plano": "superior"
+          },
+          {
+            "ancora": "Que cartão vem primeiro na frase? Aponte.",
+            "plano": "detalhe",
+            "alvo": "frase-trocada"
+          },
+          {
+            "ancora": "O número um, cachorro.",
+            "plano": "detalhe",
+            "alvo": "cartao-cachorro"
+          },
+          {
+            "ancora": "Por que cada pedaço precisa levar o número, se quem mandou já sabia a ordem?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Quem recebe pode ver outra ordem.",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na última prova da gincana,",
+            "alvo": "cartao-cachorro",
+            "mecanismo": "aparecer",
+            "detalhe": "Corredor da escola; a Debinha escreve três cartões numa mesa, e o Dedé espera na outra ponta"
+          },
+          {
+            "ancora": "Na última prova da gincana,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Na última prova da gincana,",
+            "alvo": "debinha-inventor",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Na última prova da gincana,",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "ela escreveu uma palavra em cada cartão,",
+            "alvo": "cartao-come",
+            "mecanismo": "separar-e-juntar",
+            "detalhe": "A frase se separa em três cartões, cada um com uma palavra e um número no canto: 1, 2 e 3"
+          },
+          {
+            "ancora": "ela escreveu uma palavra em cada cartão,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "três colegas saíram por corredores diferentes.",
+            "alvo": "tres-corredores",
+            "mecanismo": "trajeto",
+            "detalhe": "Vista de cima do andar: três colegas em silhueta levam os cartões por três corredores de tamanhos diferentes"
+          },
+          {
+            "ancora": "três colegas saíram por corredores diferentes.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "pizza come cachorro.",
+            "alvo": "frase-trocada",
+            "mecanismo": "mover",
+            "detalhe": "Os cartões chegam na mão do Dedé na ordem 3, 2 e 1, e formam a frase trocada; um desenho de pizza com dentes aparece sobre a frase"
+          },
+          {
+            "ancora": "pizza come cachorro.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "Na internet, a mensagem não vai de uma vez?",
+            "alvo": "zappy",
+            "pose": "falando",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "os pacotes,",
+            "alvo": "rede-de-equipamentos",
+            "mecanismo": "trajeto",
+            "detalhe": "A cena vira um esquema: três pacotes numerados saem de um computador, passam por equipamentos de rede diferentes e chegam fora de ordem a outro computador"
+          },
+          {
+            "ancora": "os pacotes,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Quem recebe monta tudo pelo número,",
+            "alvo": "rede-de-equipamentos",
+            "mecanismo": "mover",
+            "detalhe": "No computador de destino, os pacotes trocam de lugar até ficarem em 1, 2 e 3"
+          },
+          {
+            "ancora": "Quem recebe monta tudo pelo número,",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "Que cartão vem primeiro na frase? Aponte.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Que cartão vem primeiro na frase? Aponte.",
+            "alvo": "dede-inventor",
+            "pose": "pensar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O número um, cachorro.",
+            "alvo": "cartao-cachorro",
+            "mecanismo": "mover",
+            "detalhe": "O cartão 1 vai para o começo, e os outros dois se arrumam atrás dele: cachorro come pizza"
+          },
+          {
+            "ancora": "O número um, cachorro.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O número um, cachorro.",
+            "alvo": "dede-inventor",
+            "pose": "comemorar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Por que cada pedaço precisa levar o número, se quem mandou já sabia a ordem?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 5
+          },
+          {
+            "ancora": "Quem recebe pode ver outra ordem.",
+            "alvo": "recado-da-base",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, uma tela de rádio da base lunar com espaços vazios para um recado"
+          },
+          {
+            "ancora": "Quem recebe pode ver outra ordem.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "os cartões arrumados pelo número e a tela de rádio da base com o recado vazio; Helena em escuta"
+      }
+    },
+    {
+      "voz": "[curious] O Dedé vai remontar a frase. Dos três cartões chegaram estes: o dois, outra cópia do dois e o três. Um colega achou que o cartão dois tinha se perdido e levou de novo, e o um ficou pelo caminho. [engaging, energetic, conversational voice] O acordo era este: cada cartão leva um número, quem recebe confere os números e pede de volta o que faltar. Um acordo assim, seguido igual por quem manda e por quem recebe, se chama protocolo, e a internet funciona com eles. [curious] Pelo acordo, que número o Dedé precisa pedir de novo? Mostre com os dedos. [short pause] [pleased, lively voice] O um, que nunca chegou. [thoughtful] Agora pense: se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê? [short pause] [interested, animated voice] A Debinha poderia nem entender o pedido. Os dois precisam combinar o que significa cada número.\n\n[engaging, energetic, conversational voice] Uma mensagem pode chegar em pedaços. Cada pacote traz sua posição para o destino descobrir qual falta e qual veio duas vezes.\n\n[upbeat, encouraging voice] Agora é a sua vez: remonte o recado pelos números e, depois, recupere a mensagem que chegou com falta e repetição. Por fim, teste outra entrega de pacotes no simulador.",
+      "cena": {
+        "clipe": "computacao-inventor-a08-p02",
+        "aula": 8,
+        "titulo": "O cartão repetido",
+        "duracaoEstimadaS": 85,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "cenario": "corredor-da-escola",
+        "objetos": [
+          "cartoes-recebidos",
+          "cartao-repetido",
+          "lugar-do-um",
+          "acordo-da-dupla",
+          "debinha-sem-acordo",
+          "recado-da-base",
+          "computador-iv-0-8-3"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé vai remontar a frase.",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "o dois, outra cópia do dois e o três.",
+            "plano": "detalhe",
+            "alvo": "cartao-repetido"
+          },
+          {
+            "ancora": "e o um ficou pelo caminho.",
+            "plano": "superior"
+          },
+          {
+            "ancora": "cada cartão leva um número, quem recebe confere os números e pede de volta o que faltar.",
+            "plano": "detalhe",
+            "alvo": "acordo-da-dupla"
+          },
+          {
+            "ancora": "se chama protocolo,",
+            "plano": "medio-da-professora"
+          },
+          {
+            "ancora": "que número o Dedé precisa pedir de novo? Mostre com os dedos.",
+            "plano": "detalhe",
+            "alvo": "cartoes-recebidos"
+          },
+          {
+            "ancora": "O um, que nunca chegou.",
+            "plano": "detalhe",
+            "alvo": "lugar-do-um"
+          },
+          {
+            "ancora": "se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê?",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "A Debinha poderia nem entender o pedido. Os dois precisam combinar o que significa cada número.",
+            "plano": "comparacao"
+          },
+          {
+            "ancora": "Uma mensagem pode chegar em pedaços",
+            "plano": "detalhe",
+            "alvo": "computador-iv-0-8-3"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "plano": "medio-da-professora"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé vai remontar a frase.",
+            "alvo": "cartoes-recebidos",
+            "mecanismo": "aparecer",
+            "detalhe": "O Dedé na ponta do corredor recebe os cartões de três colegas em silhueta; a Debinha na outra ponta"
+          },
+          {
+            "ancora": "O Dedé vai remontar a frase.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé vai remontar a frase.",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O Dedé vai remontar a frase.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "o dois, outra cópia do dois e o três.",
+            "alvo": "cartao-repetido",
+            "mecanismo": "contar",
+            "detalhe": "Os três cartões pousam na mesa do Dedé, um a um, com os números 2, 2 e 3 à vista"
+          },
+          {
+            "ancora": "o dois, outra cópia do dois e o três.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "e o um ficou pelo caminho.",
+            "alvo": "lugar-do-um",
+            "mecanismo": "lugar-vazio-pulsando",
+            "detalhe": "Na mesa, o lugar do cartão 1 fica vazio e pulsa de leve"
+          },
+          {
+            "ancora": "e o um ficou pelo caminho.",
+            "alvo": "dede-inventor",
+            "pose": "pensar",
+            "expressao": "duvida"
+          },
+          {
+            "ancora": "cada cartão leva um número, quem recebe confere os números e pede de volta o que faltar.",
+            "alvo": "acordo-da-dupla",
+            "mecanismo": "contorno-progressivo",
+            "detalhe": "Um papel de acordo, assinado pela dupla, com três ícones que acendem um a um: número, lupa e seta de volta"
+          },
+          {
+            "ancora": "cada cartão leva um número, quem recebe confere os números e pede de volta o que faltar.",
+            "alvo": "helena",
+            "pose": "contar-dedos",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "se chama protocolo,",
+            "alvo": "acordo-da-dupla",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena ao lado do papel do acordo, que fica entre as duas pontas do corredor"
+          },
+          {
+            "ancora": "se chama protocolo,",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "descoberta"
+          },
+          {
+            "ancora": "que número o Dedé precisa pedir de novo? Mostre com os dedos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "que número o Dedé precisa pedir de novo? Mostre com os dedos.",
+            "alvo": "dede-inventor",
+            "pose": "repouso",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O um, que nunca chegou.",
+            "alvo": "lugar-do-um",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "Um ponto de interrogação com o número 1 sai do Dedé em direção à Debinha"
+          },
+          {
+            "ancora": "O um, que nunca chegou.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O um, que nunca chegou.",
+            "alvo": "dede-inventor",
+            "pose": "apontar-d",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê?",
+            "alvo": "debinha-sem-acordo",
+            "mecanismo": "comparar-lado-a-lado",
+            "detalhe": "O papel do acordo aparece só do lado do Dedé; do lado da Debinha, um espaço vazio onde estaria o papel. O pedido do 1 fica parado no meio do corredor"
+          },
+          {
+            "ancora": "se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 6
+          },
+          {
+            "ancora": "A Debinha poderia nem entender o pedido. Os dois precisam combinar o que significa cada número.",
+            "alvo": "debinha-sem-acordo",
+            "mecanismo": "troca-de-estado",
+            "detalhe": "O pedido de número 1 fica sem resposta até o acordo chegar ao lado da Debinha. Ela localiza e reenvia o cartão 1"
+          },
+          {
+            "ancora": "A Debinha poderia nem entender o pedido. Os dois precisam combinar o que significa cada número.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "Uma mensagem pode chegar em pedaços",
+            "alvo": "computador-iv-0-8-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Chegou fora de ordem. Demonstrar com outros dados. Uma mensagem pode chegar em pedaços. Cada pacote traz sua posição para o destino descobrir qual falta e qual veio duas vezes. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "recado-da-base",
+            "mecanismo": "aparecer",
+            "detalhe": "Helena volta ao primeiro plano; ao fundo, a tela de rádio da base lunar com pacotes numerados soltos e nenhum confirmado"
+          },
+          {
+            "ancora": "Agora é a sua vez:",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          }
+        ],
+        "terminaEm": "o pedido do cartão 1 parado no corredor e a tela da base com pacotes soltos; Helena em escuta"
+      }
+    }
+  ]
+}

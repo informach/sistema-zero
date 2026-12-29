@@ -1126,14 +1126,14 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.angulos.basic.1",
-      "contentVersion": 2,
+      "contentVersion": 3,
       "content": {
         "title": "Faltou medir o terceiro ângulo",
-        "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
+        "description": "Determinar o terceiro ângulo pela soma dos ângulos internos do triângulo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
+            "observableResult": "Determinar o terceiro ângulo pela soma dos ângulos internos do triângulo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1151,16 +1151,9 @@
         "curricularReferences": [
           {
             "framework": "BNCC",
-            "code": "EF09MA10",
+            "code": "EF07MA24",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-            "practice": "playing"
-          },
-          {
-            "framework": "BNCC",
-            "code": "EF09MA15",
-            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-            "practice": "playing"
-          }
+            "practice": "playing"}
         ],
         "startingInstructions": "Mapa do Arquiteto · 23 · Ângulos e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],

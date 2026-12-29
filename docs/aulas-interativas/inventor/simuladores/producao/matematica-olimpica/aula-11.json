@@ -1,0 +1,519 @@
+{
+  "aula": 11,
+  "titulo": "A soma dos ângulos de um polígono",
+  "manifesto": "cursos/matematica-olimpica/11-geometria-plana.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes. [curious] Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta. [short pause] [engaging, energetic, conversational voice] O Dedé mediu cada canto com o transferidor e somou. [confident, clear, unhurried voice] Medi canto por canto: deu trezentos e sessenta e dois graus. Só que todo transferidor tem um errinho de leitura. Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos. A soma dos três ângulos de um triângulo é sempre cento e oitenta graus, meia volta. Dá para ver recortando os três cantos e juntando: eles formam uma linha reta. Os cantos dos dois triângulos, juntos, formam exatamente os quatro cantos do escudo. Por isso a soma é duas vezes cento e oitenta, trezentos e sessenta graus. [pleased, lively voice] A medida do Dedé chegou perto, e a diagonal mostra o valor exato. Medir parece, mas não prova. [upbeat, encouraging voice] Desenhe no ar um quadrilátero qualquer e mostre a diagonal que o divide em dois triângulos. [short pause] Uma diagonal divide a figura em dois triângulos.",
+      "cena": {
+        "clipe": "video-11-ideia",
+        "aula": 11,
+        "titulo": "Medir ou provar",
+        "duracaoEstimadaS": 82,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "quarto-da-debinha-inventor",
+        "objetos": [
+          "notebook",
+          "escudo-do-time",
+          "transferidor",
+          "diagonal",
+          "arco-de-angulo",
+          "quadro-de-investigacao"
+        ],
+        "planos": [
+          {
+            "ancora": "O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé mediu cada canto com o transferidor e somou.",
+            "plano": "detalhe",
+            "alvo": "medidas"
+          },
+          {
+            "ancora": "Medi canto por canto: deu trezentos e sessenta e dois graus.",
+            "plano": "medio",
+            "alvo": "dede-inventor"
+          },
+          {
+            "ancora": "Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos.",
+            "plano": "detalhe",
+            "alvo": "diagonal"
+          },
+          {
+            "ancora": "A medida do Dedé chegou perto, e a diagonal mostra o valor exato.",
+            "plano": "medio",
+            "alvo": "hipotese"
+          },
+          {
+            "ancora": "Desenhe no ar um quadrilátero qualquer e mostre a diagonal que o divide em dois triângulos.",
+            "plano": "detalhe",
+            "alvo": "diagonal"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto da Debinha; no notebook, um escudo de quatro lados tortos; Debinha à escrivaninha e Dedé ao lado com um transferidor de plástico. Helena à esquerda."
+          },
+          {
+            "ancora": "O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes.",
+            "alvo": "debinha-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O time de vôlei da Debinha vai ter um escudo novo, de quatro lados, com os quatro cantos diferentes.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta.",
+            "alvo": "hipotese",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; a área Hipótese do quadro de investigação, ao lado, pulsa."
+          },
+          {
+            "ancora": "Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quanto dá a soma dos quatro ângulos do escudo? Faça a sua aposta.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O Dedé mediu cada canto com o transferidor e somou.",
+            "alvo": "medidas",
+            "mecanismo": "aparecer",
+            "detalhe": "O transferidor passa pelos quatro cantos do escudo, que ganham 88°, 97°, 71° e 106°."
+          },
+          {
+            "ancora": "Medi canto por canto: deu trezentos e sessenta e dois graus.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, segurando o transferidor; a soma 362° vai para a área Teste; nada mais se mexe."
+          },
+          {
+            "ancora": "Medi canto por canto: deu trezentos e sessenta e dois graus.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Medi canto por canto: deu trezentos e sessenta e dois graus.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Para ter certeza, a Debinha traçou uma diagonal, de um canto até o canto oposto, e o escudo virou dois triângulos.",
+            "alvo": "diagonal",
+            "mecanismo": "aparecer",
+            "detalhe": "Uma diagonal corta o escudo; um triângulo fica azul e o outro, rosa."
+          },
+          {
+            "ancora": "A soma dos três ângulos de um triângulo é sempre cento e oitenta graus, meia volta.",
+            "alvo": "meia-volta",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Os três cantos do triângulo azul se destacam e se encostam, formando uma linha reta com um arco de meia volta em cima."
+          },
+          {
+            "ancora": "Os cantos dos dois triângulos, juntos, formam exatamente os quatro cantos do escudo.",
+            "alvo": "notacao",
+            "mecanismo": "contorno",
+            "detalhe": "Os cantos dos dois triângulos voltam aos lugares e preenchem os quatro cantos do escudo; embaixo, 2 × 180° = 360°."
+          },
+          {
+            "ancora": "A medida do Dedé chegou perto, e a diagonal mostra o valor exato.",
+            "alvo": "hipotese",
+            "mecanismo": "troca-estado",
+            "detalhe": "Helena de volta; atrás dela, o quadro com 362° riscado e 360° na área Teste; Dedé faz sinal de positivo."
+          },
+          {
+            "ancora": "A medida do Dedé chegou perto, e a diagonal mostra o valor exato.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A medida do Dedé chegou perto, e a diagonal mostra o valor exato.",
+            "alvo": "dede-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "A medida do Dedé chegou perto, e a diagonal mostra o valor exato.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Desenhe no ar um quadrilátero qualquer e mostre a diagonal que o divide em dois triângulos.",
+            "alvo": "diagonal",
+            "mecanismo": "contorno",
+            "detalhe": "O escudo dividido pela diagonal, parado."
+          },
+          {
+            "ancora": "Desenhe no ar um quadrilátero qualquer e mostre a diagonal que o divide em dois triângulos.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o escudo dividido pela diagonal, com os cantos dos dois triângulos formando duas meias voltas e a escrita 2 × 180° = 360°, enquanto quem assiste desenha um quadrilátero no ar"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na maquete da feira de ciências, o Dedé e a Debinha querem a soma dos ângulos da placa de pare, que tem oito lados. [engaging, energetic, conversational voice] A Debinha traçou diagonais de todos os cantos: virou um emaranhado de triângulos que se cruzam, e ela perdeu a conta. O Dedé escolheu um canto só e traçou as diagonais dele até os cantos que não são vizinhos. A placa virou seis triângulos, um ao lado do outro. [curious] Por que os triângulos de um canto só são seguros para somar, e os do emaranhado não? [short pause] [pleased, lively voice] De um canto só, as diagonais cortam a figura em triângulos que não se sobrepõem, e os cantos deles formam exatamente os cantos da placa. No emaranhado, muitos ângulos ficam no meio da placa, onde não existe canto. [confident, clear, unhurried voice] Então são seis triângulos de cento e oitenta graus: mil e oitenta graus. Conte os triângulos e multiplique por cento e oitenta.\n\n[engaging, energetic, conversational voice] Alinho o centro ao vértice e começo pelo zero do lado da base. Se eu trocar de base, muda a leitura mesmo sem mexer no raio. Uma avenida cruza duas ruas paralelas. Sigo o mesmo lado da avenida até a outra esquina e comparo a abertura.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: as diagonais de um canto, contar os triângulos e lembrar que cada um tem cento e oitenta graus. [engaging, energetic, conversational voice] A figura é um pentágono, com o canto amarelo marcado. [curious] Antes de traçar, aposte: do canto amarelo saem cinco triângulos, um por lado, ou menos que isso? [short pause] [upbeat, encouraging voice] Trace as diagonais a partir do canto amarelo.",
+      "cena": {
+        "clipe": "video-11-ideia-1",
+        "aula": 11,
+        "titulo": "De um canto só",
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "laboratorio-maker",
+        "objetos": [
+          "maquete-de-transito",
+          "placa-de-pare",
+          "diagonal",
+          "triangulo-colorido",
+          "cartao-do-plano",
+          "poligono-do-jogo",
+          "computador-iv-2-11-3",
+          "computador-iv-2-11-4"
+        ],
+        "planos": [
+          {
+            "ancora": "Na maquete da feira de ciências, o Dedé e a Debinha querem a soma dos ângulos da placa de pare, que tem oito lados.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha traçou diagonais de todos os cantos: virou um emaranhado de triângulos que se cruzam, e ela perdeu a conta.",
+            "plano": "comparacao",
+            "alvo": "octogono-da-debinha"
+          },
+          {
+            "ancora": "Alinho o centro ao vértice e começo pelo zero do lado da base",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-11-3"
+          },
+          {
+            "ancora": "Uma avenida cruza duas ruas paralelas",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-11-4"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "A figura é um pentágono, com o canto amarelo marcado.",
+            "plano": "conjunto",
+            "alvo": "poligono-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na maquete da feira de ciências, o Dedé e a Debinha querem a soma dos ângulos da placa de pare, que tem oito lados.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Laboratório maker; na bancada, uma maquete de rua com uma placa de pare grande de oito lados; Dedé e Debinha diante dela. Helena à esquerda."
+          },
+          {
+            "ancora": "Na maquete da feira de ciências, o Dedé e a Debinha querem a soma dos ângulos da placa de pare, que tem oito lados.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na maquete da feira de ciências, o Dedé e a Debinha querem a soma dos ângulos da placa de pare, que tem oito lados.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na maquete da feira de ciências, o Dedé e a Debinha querem a soma dos ângulos da placa de pare, que tem oito lados.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha traçou diagonais de todos os cantos: virou um emaranhado de triângulos que se cruzam, e ela perdeu a conta.",
+            "alvo": "octogono-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, um octógono com diagonais saindo de todos os cantos, cruzando-se num emaranhado."
+          },
+          {
+            "ancora": "O Dedé escolheu um canto só e traçou as diagonais dele até os cantos que não são vizinhos.",
+            "alvo": "octogono-do-dede",
+            "mecanismo": "contar",
+            "detalhe": "Na metade direita, na mesma escala, o mesmo octógono com as diagonais de um canto só; os seis triângulos se colorem, um de cada vez."
+          },
+          {
+            "ancora": "Por que os triângulos de um canto só são seguros para somar, e os do emaranhado não?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "De um canto só, as diagonais cortam a figura em triângulos que não se sobrepõem, e os cantos deles formam exatamente os cantos da placa.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "No octógono do Dedé, os cantos dos triângulos acendem só na borda; no da Debinha, pontinhos acendem nos cruzamentos do meio."
+          },
+          {
+            "ancora": "Então são seis triângulos de cento e oitenta graus: mil e oitenta graus.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo do octógono do Dedé, 6 × 180° = 1080°."
+          },
+          {
+            "ancora": "Alinho o centro ao vértice e começo pelo zero do lado da base",
+            "alvo": "computador-iv-2-11-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar A escala do transferidor. Demonstrar com outros dados. Alinho o centro ao vértice e começo pelo zero do lado da base. Se eu trocar de base, muda a leitura mesmo sem mexer no raio. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Uma avenida cruza duas ruas paralelas",
+            "alvo": "computador-iv-2-11-4",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar A avenida que atravessa. Demonstrar com outros dados. Uma avenida cruza duas ruas paralelas. Sigo o mesmo lado da avenida até a outra esquina e comparo a abertura. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 11; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Diagonais de um canto”, “Contar triângulos”, “180 cada”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "A figura é um pentágono, com o canto amarelo marcado.",
+            "alvo": "poligono-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o pentágono com o canto amarelo, sem nenhuma diagonal."
+          },
+          {
+            "ancora": "A figura é um pentágono, com o canto amarelo marcado.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Antes de traçar, aposte: do canto amarelo saem cinco triângulos, um por lado, ou menos que isso?",
+            "alvo": "canto-amarelo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhuma diagonal aparece; o canto amarelo pulsa."
+          },
+          {
+            "ancora": "Antes de traçar, aposte: do canto amarelo saem cinco triângulos, um por lado, ou menos que isso?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "o pentágono do jogo com o canto amarelo marcado, sem nenhuma diagonal, e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] O coreto da praça tem dez lados, e o Dedé quis saber a soma dos ângulos dos dez cantos do piso. [thoughtful] Ele traçou linhas do centro até cada canto, contou dez triângulos e fez dez vezes cento e oitenta: mil e oitocentos graus. [curious] Onde a conta do Dedé passou do ponto? [short pause] [reassuring, encouraging voice] Os dez triângulos têm um canto no centro do coreto, e o centro não é canto do piso. Esses dez ângulos do meio formam uma volta inteira, trezentos e sessenta graus, que entraram na conta sem fazer parte da figura. [confident, clear, unhurried voice] Tirando a volta do meio, sobram mil quatrocentos e quarenta graus. E de um canto só sai o mesmo resultado: oito triângulos, sem nenhum ângulo sobrando no meio. [pleased, lively voice] O caminho do centro também funciona, desde que você desconte a volta do meio. [upbeat, encouraging voice] Como você explicaria ao Dedé de onde vieram os trezentos e sessenta graus a mais? [short pause] Confira quantos triângulos você contou.",
+      "cena": {
+        "clipe": "video-11-conferir",
+        "aula": 11,
+        "titulo": "Olho no raciocínio: a volta do meio",
+        "duracaoEstimadaS": 70,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "praca-do-coreto",
+        "objetos": [
+          "coreto",
+          "piso-de-dez-lados",
+          "balao-de-pensamento",
+          "arco-de-angulo",
+          "diagonal",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "O coreto da praça tem dez lados, e o Dedé quis saber a soma dos ângulos dos dez cantos do piso.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele traçou linhas do centro até cada canto, contou dez triângulos e fez dez vezes cento e oitenta: mil e oitocentos graus.",
+            "plano": "superior",
+            "alvo": "balao"
+          },
+          {
+            "ancora": "Tirando a volta do meio, sobram mil quatrocentos e quarenta graus.",
+            "plano": "comparacao",
+            "alvo": "duas-contas"
+          },
+          {
+            "ancora": "O caminho do centro também funciona, desde que você desconte a volta do meio.",
+            "plano": "medio",
+            "alvo": "balao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O coreto da praça tem dez lados, e o Dedé quis saber a soma dos ângulos dos dez cantos do piso.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Praça com o coreto; Dedé e Debinha nos degraus; ao lado, a vista de cima do piso de dez lados. Helena à esquerda."
+          },
+          {
+            "ancora": "O coreto da praça tem dez lados, e o Dedé quis saber a soma dos ângulos dos dez cantos do piso.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O coreto da praça tem dez lados, e o Dedé quis saber a soma dos ângulos dos dez cantos do piso.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O coreto da praça tem dez lados, e o Dedé quis saber a soma dos ângulos dos dez cantos do piso.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele traçou linhas do centro até cada canto, contou dez triângulos e fez dez vezes cento e oitenta: mil e oitocentos graus.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "O piso visto de cima com dez linhas do centro aos cantos e dez triângulos; um balão de pensamento sobre o Dedé com 10 × 180° = 1800°."
+          },
+          {
+            "ancora": "Ele traçou linhas do centro até cada canto, contou dez triângulos e fez dez vezes cento e oitenta: mil e oitocentos graus.",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Ele traçou linhas do centro até cada canto, contou dez triângulos e fez dez vezes cento e oitenta: mil e oitocentos graus.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde a conta do Dedé passou do ponto?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Onde a conta do Dedé passou do ponto?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Onde a conta do Dedé passou do ponto?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Os dez triângulos têm um canto no centro do coreto, e o centro não é canto do piso.",
+            "alvo": "centro",
+            "mecanismo": "contorno",
+            "detalhe": "Os dez ângulos do centro acendem juntos e formam um círculo completo, com 360° ao lado."
+          },
+          {
+            "ancora": "Tirando a volta do meio, sobram mil quatrocentos e quarenta graus.",
+            "alvo": "duas-contas",
+            "mecanismo": "comparar",
+            "detalhe": "Lado a lado: 1800° − 360° = 1440° e o piso com as diagonais de um canto só, oito triângulos, com 8 × 180° = 1440°."
+          },
+          {
+            "ancora": "O caminho do centro também funciona, desde que você desconte a volta do meio.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão do Dedé some; ele faz cara de descoberta; Debinha aponta o centro do piso."
+          },
+          {
+            "ancora": "O caminho do centro também funciona, desde que você desconte a volta do meio.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "O caminho do centro também funciona, desde que você desconte a volta do meio.",
+            "alvo": "dede-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "O caminho do centro também funciona, desde que você desconte a volta do meio.",
+            "alvo": "debinha-inventor",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé de onde vieram os trezentos e sessenta graus a mais?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé de onde vieram os trezentos e sessenta graus a mais?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria ao Dedé de onde vieram os trezentos e sessenta graus a mais?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o piso do coreto com os dez ângulos do centro formando uma volta inteira, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

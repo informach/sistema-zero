@@ -1,0 +1,303 @@
+{
+  "aula": 8,
+  "titulo": "Poupar com uma finalidade",
+  "manifesto": "cursos/educacao-financeira/aula-8.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "Debinha está juntando dinheiro para a viagem da turma e abriu o aplicativo: a conta passou de cento e cinquenta para cento e oitenta e um reais. Uau, rendeu trinta e um em um mês? Antes de comemorar, vale abrir o extrato, porque nem todo aumento é rendimento.\n\nNo extrato aparecem quatro linhas: um depósito de quarenta, que ela mesma fez e que se chama aporte, um saque de quinze, que ela tirou para um ingresso, um rendimento, que é o que a aplicação acrescentou pelas regras dela, e um bônus de vinte que o banco anunciou, mas ainda não pagou. O bônus fica fora da conta de hoje, porque dinheiro prometido não é dinheiro que entrou. E o aporte e o saque são dinheiro dela entrando e saindo; só o rendimento veio da aplicação.\n\nEntão, antes de separar o que veio da própria Debinha, dá um palpite: o saldo cresceu mais ou menos do que o rendimento?",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a08-p01",
+        "aula": 8,
+        "duracaoEstimadaS": 76,
+        "elenco": [
+          "helena",
+          "debinha-inventor"
+        ],
+        "cenario": "extrato-viagem",
+        "objetos": [
+          "celular",
+          "barra-saldo",
+          "extrato-quatro-linhas",
+          "bloco-aporte",
+          "bloco-saque",
+          "linha-rendimento",
+          "etiqueta-bonus",
+          "calendario"
+        ],
+        "planos": [
+          {
+            "ancora": "Debinha está juntando dinheiro para a viagem da turma",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "a conta passou de cento e cinquenta para cento e oitenta e um reais",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "No extrato aparecem quatro linhas",
+            "plano": "superior",
+            "alvo": "extrato"
+          },
+          {
+            "ancora": "O bônus fica fora da conta de hoje",
+            "plano": "comparação"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Debinha está juntando dinheiro para a viagem da turma",
+            "alvo": "celular",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto de Debinha com um cartaz da viagem na parede; ela abre o aplicativo desenhado no celular."
+          },
+          {
+            "ancora": "Debinha está juntando dinheiro para a viagem da turma",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "a conta passou de cento e cinquenta para cento e oitenta e um reais",
+            "alvo": "barra-saldo",
+            "mecanismo": "barra em escala fixa",
+            "detalhe": "Duas barras em escala fixa, 150 e 181, alinhadas pela esquerda."
+          },
+          {
+            "ancora": "rendeu trinta e um em um mês?",
+            "alvo": "barra-saldo",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "O trecho de 31 entre as barras pontilhado, sem rótulo. Pausa de 3 s."
+          },
+          {
+            "ancora": "rendeu trinta e um em um mês?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "No extrato aparecem quatro linhas",
+            "alvo": "extrato-quatro-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "O extrato desenhado abre com quatro linhas: depósito de 40, saque de 15, rendimento coberto por um cartão e bônus de 20 tracejado."
+          },
+          {
+            "ancora": "No extrato aparecem quatro linhas",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "um bônus de vinte que o banco anunciou",
+            "alvo": "etiqueta-bonus",
+            "mecanismo": "troca de estado",
+            "detalhe": "A linha do bônus fica tracejada e ganha um reloginho de ainda não."
+          },
+          {
+            "ancora": "O bônus fica fora da conta de hoje",
+            "alvo": "etiqueta-bonus",
+            "mecanismo": "mover",
+            "detalhe": "A etiqueta do bônus vai para fora das barras, presa ao calendário do mês que vem."
+          },
+          {
+            "ancora": "O bônus fica fora da conta de hoje",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "só o rendimento veio da aplicação",
+            "alvo": "linha-rendimento",
+            "mecanismo": "troca de estado",
+            "detalhe": "O depósito e o saque ganham a cor de Debinha; a linha do rendimento ganha outra cor e continua coberta, sem número."
+          },
+          {
+            "ancora": "só o rendimento veio da aplicação",
+            "alvo": "helena",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "o saldo cresceu mais ou menos do que o rendimento?",
+            "alvo": "linha-rendimento",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "As duas barras e as linhas coloridas paradas; o rendimento coberto. Pausa de 4 s."
+          },
+          {
+            "ancora": "o saldo cresceu mais ou menos do que o rendimento?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          }
+        ],
+        "terminaEm": "As barras de 150 e 181, o depósito e o saque na cor de Debinha, o rendimento coberto e o bônus fora, no mês que vem."
+      }
+    },
+    {
+      "voz": "Dedé precisa de cem reais para o ingresso do festival, no sábado, e pensa onde deixar esse dinheiro até lá. Um amigo promete devolver com cinco a mais, só que esse amigo é famoso por esquecer. Outra ideia é comprar figurinhas raras e revender na sexta, se o preço não cair. E tem uma caixinha que rende um pouco, mas só abre no fim do mês. Aposto nas figurinhas raras, figurinha rara sempre valoriza! Qual dessas ideias te deixa mais tranquilo?\n\nCada ideia esconde uma pergunta. A caixinha: o dinheiro chega a tempo? Conseguir usar o dinheiro na hora em que precisa, sem perder valor, se chama liquidez. As figurinhas: e se o preço cair justo quando ele precisar vender? Isso é risco de mercado. O amigo: e se quem deve não pagar? Isso é risco de crédito. Render mais não adianta nada se o dinheiro só chega depois do festival.\n\nCarência é o tempo em que o contrato impede o resgate. Vencimento é a data final. Vou comparar as duas com o dia em que o dinheiro será usado.\n\nAgora o clube precisa pagar o ônibus no dia doze. A opção A libera o dinheiro no dia onze. A opção B promete render mais, mas só libera no dia quinze. A opção C pode ser vendida antes, por um preço que ninguém sabe. Qual pergunta pesa mais aqui, e qual opção responde a ela?\n\nConfira o extrato da conta. Depois, compare os riscos no caso do ônibus.",
+      "cena": {
+        "clipe": "olitef-inventor-fundamentos-a08-p02",
+        "aula": 8,
+        "duracaoEstimadaS": 115,
+        "elenco": [
+          "helena",
+          "dede-inventor"
+        ],
+        "cenario": "calendario-festival",
+        "objetos": [
+          "primeiro-desafio-08",
+          "calendario-semana",
+          "ingresso",
+          "cartao-amigo",
+          "cartao-figurinhas",
+          "cartao-caixinha",
+          "tres-perguntas",
+          "calendario-mes",
+          "cartoes-abc",
+          "figurante-amigo",
+          "computador-iv-1-8-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Dedé precisa de cem reais para o ingresso do festival",
+            "plano": "conjunto"
+          },
+          {
+            "ancora": "se chama liquidez",
+            "plano": "comparação"
+          },
+          {
+            "ancora": "Carência é o tempo em que o contrato impede o resgate",
+            "plano": "detalhe",
+            "alvo": "computador-iv-1-8-3"
+          },
+          {
+            "ancora": "Confira o extrato da conta.",
+            "plano": "médio"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Dedé precisa de cem reais para o ingresso do festival",
+            "alvo": "calendario-semana",
+            "mecanismo": "aparecer",
+            "detalhe": "Bancada com um calendário da semana; o sábado marcado com um ingresso desenhado. Dedé segura cem reais."
+          },
+          {
+            "ancora": "Dedé precisa de cem reais para o ingresso do festival",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "Um amigo promete devolver com cinco a mais",
+            "alvo": "cartao-amigo",
+            "mecanismo": "aparecer",
+            "detalhe": "Um cartão com o amigo, figurante, que faz joinha; em volta dele, bilhetinhos de esqueci."
+          },
+          {
+            "ancora": "comprar figurinhas raras e revender na sexta",
+            "alvo": "cartao-figurinhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Um segundo cartão com figurinhas raras e uma etiqueta de preço que balança."
+          },
+          {
+            "ancora": "tem uma caixinha que rende um pouco",
+            "alvo": "cartao-caixinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Um terceiro cartão com uma caixinha trancada e um calendário do fim do mês pendurado."
+          },
+          {
+            "ancora": "Aposto nas figurinhas raras, figurinha rara sempre valoriza!",
+            "alvo": "dede-inventor",
+            "mecanismo": "troca de estado",
+            "detalhe": "Dedé fala, segurando o cartão das figurinhas; os três cartões continuam lado a lado."
+          },
+          {
+            "ancora": "Aposto nas figurinhas raras, figurinha rara sempre valoriza!",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Qual dessas ideias te deixa mais tranquilo?",
+            "alvo": "cartao-caixinha",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os três cartões parados. Pausa de 3 s."
+          },
+          {
+            "ancora": "Qual dessas ideias te deixa mais tranquilo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "se chama liquidez",
+            "alvo": "cartao-caixinha",
+            "mecanismo": "troca de estado",
+            "detalhe": "Uma linha vertical no sábado atravessa o calendário: a caixinha ainda está trancada nela. A caixinha ganha a pergunta chega a tempo? e o rótulo liquidez."
+          },
+          {
+            "ancora": "se chama liquidez",
+            "alvo": "helena",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "Isso é risco de mercado",
+            "alvo": "cartao-figurinhas",
+            "mecanismo": "troca de estado",
+            "detalhe": "A etiqueta das figurinhas desce um pouco; o cartão ganha a pergunta o preço pode cair? e o rótulo risco de mercado."
+          },
+          {
+            "ancora": "Isso é risco de mercado",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Isso é risco de crédito",
+            "alvo": "cartao-amigo",
+            "mecanismo": "troca de estado",
+            "detalhe": "O cartão do amigo ganha a pergunta quem deve vai pagar? e o rótulo risco de crédito."
+          },
+          {
+            "ancora": "Isso é risco de crédito",
+            "alvo": "helena",
+            "pose": "contar-dedos"
+          },
+          {
+            "ancora": "Carência é o tempo em que o contrato impede o resgate",
+            "alvo": "computador-iv-1-8-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Investimentos na mesa do Inventor. Mostrar A data do passeio. Demonstrar com outros dados. Carência é o tempo em que o contrato impede o resgate. Vencimento é a data final. Vou comparar as duas com o dia em que o dinheiro será usado. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora o clube precisa pagar o ônibus no dia doze",
+            "alvo": "cartoes-abc",
+            "mecanismo": "aparecer",
+            "detalhe": "Um calendário do mês com o dia 12 marcado por um ônibus; três cartões, A, B e C, com os dias 11 e 15 e um preço com ponto de interrogação, sem ligação com as perguntas."
+          },
+          {
+            "ancora": "qual opção responde a ela?",
+            "alvo": "cartoes-abc",
+            "mecanismo": "lugar vazio pulsando",
+            "detalhe": "Os cartões A, B e C parados e as três perguntas sem nenhuma ligação. Pausa de 4 s."
+          },
+          {
+            "ancora": "qual opção responde a ela?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 4
+          },
+          {
+            "ancora": "Confira o extrato da conta.",
+            "alvo": "primeiro-desafio-08",
+            "mecanismo": "aparecer",
+            "detalhe": "Na bancada, mostrar o saldo de abertura e os lançamentos sem marcações. Destacar o primeiro pedido com o cursor. Manter as escolhas abertas, sem indicar a solução."
+          },
+          {
+            "ancora": "Confira o extrato da conta.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "O primeiro pedido da atividade com o saldo de abertura e os lançamentos sem marcações, sem resposta marcada."
+      }
+    }
+  ]
+}

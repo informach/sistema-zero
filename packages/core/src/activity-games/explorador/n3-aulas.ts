@@ -100,7 +100,7 @@ export const N3_AULAS: AulasFaiscaDoGrupo = {
           pergunta: 'Por que não dá?',
           itens: [
             'Toda jogada conserva a soma 12, e 5 + 8 = 13.',
-            'Tentei 5 jogadas e não cheguei.',
+            'Fiz 3 jogadas e não cheguei.',
             'Porque 8 é par.',
           ],
         },
@@ -152,7 +152,7 @@ export const N3_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Somar todos', 'Repartir em 3', 'Completar'],
         tema: TEMA_G,
         previsao: {
-          pergunta: 'A soma de cada linha passa de 10?',
+          pergunta: 'De 1 a 9, sem repetir, em três linhas de mesma soma. Cada linha passa de 10?',
           opcoes: ['Passa', 'Não passa'],
         },
         porque: {
@@ -273,7 +273,8 @@ export const N3_AULAS: AulasFaiscaDoGrupo = {
         plano: ['Desfazer o último', 'Desfazer o primeiro', 'Conferir'],
         tema: TEMA_G,
         previsao: {
-          pergunta: 'Para achar a entrada, você desfaz primeiro qual passo?',
+          pergunta:
+            'A máquina dobra e depois soma 5. Para achar a entrada, o que você desfaz primeiro?',
           opcoes: ['O × 2', 'O + 5'],
         },
         porque: {

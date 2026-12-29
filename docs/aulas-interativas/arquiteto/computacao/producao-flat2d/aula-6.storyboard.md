@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-6.md). V
 
 ## Clipe computacao-arquiteto-a06-p01 · Dividir o trabalho
 
-Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-projetos`
+Duração estimada: 75 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,8 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 7 | “Como dividir as seis urnas para terminar mais rápido,” | comparação | As seis urnas soltas na bancada e as duas barras vazias na mesma escala; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | equilibrar |
 | 8 | “Três urnas para cada um, em três minutos.” | comparação | Três urnas vão para cada lado, e as duas barras crescem juntas até 3. | Helena `apresentar`; Debinha `comemorar`; Dedé `comemorar` | escala | confirmar o aquecimento |
 | 9 | “E se uma mesma urna fosse contada pelos dois,” | detalhe | Uma urna aparece duplicada, uma cópia em cada lado, com os dois cartões de subtotal parados ao lado; nenhuma soma acontece. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | cada item uma vez |
-| 10 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, os dois balcões da feira com caixas de kits fechadas entre eles. | Helena `apresentar` | balcões | passar a vez |
+| 10 | “A mesma urna entraria duas vezes na soma.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: A mesma urna entraria duas vezes na soma. Dividir o trabalho exige conferir também se as partes se sobrepõem. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Na Estação Aberta, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, os dois balcões da feira com caixas de kits fechadas entre eles. | Helena `apresentar` | balcões | passar a vez |
 
 **Voz do Dedé:** “Deixa que eu conto quatro, sou mais rápido.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -29,7 +30,7 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 
 ## Clipe computacao-arquiteto-a06-p02 · A última gravação
 
-Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-projetos`
+Duração estimada: 77 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha Arquiteto · Cenário: `sala-de-projetos`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,7 +43,8 @@ Duração estimada: 69 s (pela fala) · Elenco: Helena, Dedé Arquiteto, Debinha
 | 7 | “Quanto o placar deveria mostrar?” | detalhe | A célula com 15 e, ao lado, os cartões dos pontos, mais 3 e mais 5; câmera parada. **Pausa de 4 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | calcular o certo |
 | 8 | “18: 10, mais 3, mais 5.” | detalhe | Ao lado da célula com 15, um cartão tracejado com 18; a célula não muda. | Helena `apresentar` | planilha | confirmar o aquecimento |
 | 9 | “Por que a planilha não percebeu nada,” | comparação | Lado a lado: a linha do tempo das quatro marcas e a célula com 15, sem nenhum alerta; nada se move. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | justificar a perda |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, os dois balcões da feira e, entre eles, um painel com o saldo de kits escondido. | Helena `apresentar` | balcões | passar a vez |
+| 10 | “Os dois partiram do mesmo dez.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Os dois partiram do mesmo dez. A segunda gravação substituiu a primeira em vez de somar ao placar atualizado. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, os dois balcões da feira e, entre eles, um painel com o saldo de kits escondido. | Helena `apresentar` | balcões | passar a vez |
 
 **Termina em:** a linha do tempo das quatro operações ao lado da célula com 15, e os balcões da feira ao fundo; Helena em escuta.
 

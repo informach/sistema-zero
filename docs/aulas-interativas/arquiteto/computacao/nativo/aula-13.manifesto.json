@@ -38,33 +38,56 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "bairro",
-                  "historia": "A escola conseguiu alguns notebooks para emprestar e precisa decidir por qual turma começar. No oitavo A, 10 de 40 estudantes não têm computador em casa; no oitavo B, 9 de 20. Pelo número de pessoas, o A parece precisar mais: 10 contra 9. Mas cada turma tem um total diferente. Dentro do A, 10 em 40 é um em cada quatro, 25%. Dentro do B, 9 em 20 é quase metade, 45%. Número absoluto e proporção respondem perguntas diferentes, e o critério escolhido muda quem vem primeiro. Em número de pessoas, qual turma tem mais estudantes sem computador? Aponte. O oitavo A, com 10. Se a pergunta é onde a falta pesa mais, que número você usaria? E quem ficaria para depois olhando só o total? Guarde essa ideia, porque daqui a pouco é você quem vai decidir onde a feira testa primeiro um transporte de apoio.",
+                  "historia": "A escola conseguiu alguns notebooks para emprestar e precisa decidir por qual turma começar. No oitavo A, 10 de 40 estudantes não têm computador em casa; no oitavo B, 9 de 20. Pelo número de pessoas, o A parece precisar mais: 10 contra 9. Mas cada turma tem um total diferente. Dentro do A, 10 em 40 é um em cada quatro, 25%. Dentro do B, 9 em 20 é quase metade, 45%. Número absoluto e proporção respondem perguntas diferentes, e o critério escolhido muda quem vem primeiro. Em número de pessoas, qual turma tem mais estudantes sem computador? Aponte. O oitavo A, com 10.",
                   "titulo": "Número ou proporção?",
                   "quadro": "Sem transporte • Centro, 20 de 100 pessoas. Vale, 12 de 30. A prioridade é do bairro em que a parcela sem transporte é maior.",
                   "grupos": [
                     {
                       "nome": "Centro",
-                      "opcoes": ["20%", "40%"]
+                      "opcoes": [
+                        "20%",
+                        "40%"
+                      ]
                     },
                     {
                       "nome": "Vale",
-                      "opcoes": ["12%", "20%", "40%"]
+                      "opcoes": [
+                        "12%",
+                        "20%",
+                        "40%"
+                      ]
                     },
                     {
                       "nome": "Primeiro teste",
-                      "opcoes": ["Centro", "Vale"]
+                      "opcoes": [
+                        "Centro",
+                        "Vale"
+                      ]
                     }
                   ],
-                  "exemplo": [1, 0, 0],
+                  "exemplo": [
+                    1,
+                    0,
+                    0
+                  ],
                   "previsao": {
                     "nome": "Qual bairro tem mais pessoas sem transporte em números absolutos?",
-                    "opcoes": ["Centro", "Vale"]
+                    "opcoes": [
+                      "Centro",
+                      "Vale"
+                    ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "bairro",
-                  "planos": [[0, 2, 1]],
+                  "planos": [
+                    [
+                      0,
+                      2,
+                      1
+                    ]
+                  ],
                   "ajuste": "O Centro já tem base de cem pessoas.",
                   "tente": "A parcela do Centro está certa. Agora o Vale: quantos de cada cem precisam de transporte?",
                   "explanation": "O Vale tem quarenta por cento contra vinte do Centro. O critério escolhido muda a prioridade."
@@ -86,25 +109,39 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "acesso",
-                  "historia": "O campeonato de jogos da escola abriu inscrição só por vídeo: dois minutos de apresentação, pelo aplicativo. Com wi-fi em casa, é fácil. Mas a prima da Debinha divide um celular com a família e tem um plano de dados que acaba no meio do mês. O vídeo pesa mais que o plano inteiro dela. Ou seja, uma decisão técnica, o formato da inscrição, escolheu quem participa antes de qualquer partida. Isso também acontece entre bairros, cidades e países com acesso desigual à internet. Quem fica de fora dessa inscrição? Aponte. Quem não tem conexão nem dados suficientes. Por que só gravar um vídeo parece fácil para quem decide as regras? Que pergunta faltou fazer antes? Agora é a sua vez: compare as proporções de dois bairros e, depois, monte uma inscrição para a feira que não deixe ninguém de fora.",
+                  "historia": "O campeonato de jogos da escola abriu inscrição só por vídeo: dois minutos de apresentação, pelo aplicativo. Com wi-fi em casa, é fácil. Mas a prima da Debinha divide um celular com a família e tem um plano de dados que acaba no meio do mês. O vídeo pesa mais que o plano inteiro dela. Ou seja, uma decisão técnica, o formato da inscrição, escolheu quem participa antes de qualquer partida. Isso também acontece entre bairros, cidades e países com acesso desigual à internet. Quem fica de fora dessa inscrição? Aponte. Quem não tem conexão nem dados suficientes.",
                   "titulo": "Quem consegue se inscrever?",
                   "quadro": "Perfis • rede estável, plano de 2 MB e sem internet. Vídeo obrigatório consome 30 MB. Texto consome 1 MB.",
                   "grupos": [
                     {
                       "nome": "Versão digital",
-                      "opcoes": ["Vídeo obrigatório", "Texto acessível"]
+                      "opcoes": [
+                        "Vídeo obrigatório",
+                        "Texto acessível"
+                      ]
                     },
                     {
                       "nome": "Sem conexão",
-                      "opcoes": ["Só formulário online", "Balcão presencial"]
+                      "opcoes": [
+                        "Só formulário online",
+                        "Balcão presencial"
+                      ]
                     }
                   ],
-                  "exemplo": [0, 0]
+                  "exemplo": [
+                    0,
+                    0
+                  ]
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "acesso",
-                  "planos": [[1, 1]],
+                  "planos": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
                   "ajuste": "Trinta megabytes ultrapassam o plano disponível.",
                   "tente": "A versão digital cabe no plano. Agora: como se inscreve quem está sem internet nenhuma?",
                   "explanation": "Texto leve e atendimento presencial cobrem os três perfis simulados. A turma ainda precisa ouvir quem usa cada opção."
@@ -122,13 +159,17 @@
       "title": "Número ou proporção?",
       "objective": "Analisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.",
       "intent": "explanation",
-      "blockKeys": ["video-1"],
+      "blockKeys": [
+        "video-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": [
+          "video-1"
+        ]
       }
     },
     {
@@ -136,13 +177,17 @@
       "title": "Quem consegue se inscrever?",
       "objective": "Analisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.",
       "intent": "explanation",
-      "blockKeys": ["video-2"],
+      "blockKeys": [
+        "video-2"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-2"]
+        "blockIds": [
+          "video-2"
+        ]
       }
     },
     {
@@ -150,13 +195,17 @@
       "title": "Faça você",
       "objective": "Analisar dados simulados de mobilidade e conectividade, identificando quem é excluído por uma decisão.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": [
+        "faca-voce"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce"]
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     }
   ]

@@ -35,19 +35,28 @@ export function Digitacao({
       ativo={!!janela.emUso && !bloqueada}
       missions={treinos[faixa]}
       tarefa={
-        c.typing && {
-          ...c.typing,
-          ...(c.typing.phrase
-            ? {
-                titulo: c.title,
-                dica: c.help,
-                pista: c.steps?.[0]?.app === 'Digitação' ? c.steps[0].title : undefined,
-              }
-            : {}),
-          concluir: (frase) => {
-            if (s.values.digitou === 'sim' || act('digitar', frase)) janela.onFechar?.()
-          },
-        }
+        c.treinoLivre
+          ? {
+              level: 1,
+              round: 1,
+              phrase: c.treinoLivre,
+              titulo: 'Digitação opcional',
+              dica: 'Pratique a expressão no seu ritmo. Feche a janela para voltar ao desafio.',
+              concluir: () => janela.onFechar?.(),
+            }
+          : c.typing && {
+              ...c.typing,
+              ...(c.typing.phrase
+                ? {
+                    titulo: c.title,
+                    dica: c.help,
+                    pista: c.steps?.[0]?.app === 'Digitação' ? c.steps[0].title : undefined,
+                  }
+                : {}),
+              concluir: (frase) => {
+                if (s.values.digitou === 'sim' || act('digitar', frase)) janela.onFechar?.()
+              },
+            }
       }
       imagens={ZAPPY_SRC}
       sound={(f) => tocarNotas([{ f, em: 0, dura: 0.1, vol: 0.035, tipo: 'sine' }])}

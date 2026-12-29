@@ -6,7 +6,7 @@ Fala, Na tela, Faça você e pistas: [roteiro da aula](../roteiros/aula-12.md). 
 
 ## Clipe computacao-arquiteto-a12-p01 · Antes de repassar
 
-Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `corredor-da-escola`
+Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `corredor-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,8 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 6 | “O que falta no print para alguém confiar nele?” | detalhe | O print com a faixa rasgada; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | autoria e data |
 | 7 | “A data e quem escreveu.” | detalhe | O espaço da faixa rasgada pulsa, com dois ícones apagados: calendário e pessoa. | Helena `apontar-d` | print | confirmar o aquecimento |
 | 8 | “Se o print era falso, por que repassar por garantia piora a situação?” | superior | O leque de cópias parado, com o grupo da turma no centro; nenhuma correção aparece. **Pausa de 6 s.** | Helena `escuta`, boca em repouso | tudo | onde corrigir |
-| 9 | “Guarde essa ideia,” | médio da professora | Helena volta ao primeiro plano; ao fundo, um recorte de aviso sobre a feira, sem data, num celular. | Helena `apresentar` | aviso | passar a vez |
+| 9 | “Cada envio espalha o boato.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: Cada envio espalha o boato. Leve o aviso confirmado ao mesmo grupo que recebeu a informação errada. | Helena `apresentar` | tela | conferir a hipótese |
+| 10 | “Na Estação Aberta, você vai” | médio da professora | Helena volta ao primeiro plano; ao fundo, um recorte de aviso sobre a feira, sem data, num celular. | Helena `apresentar` | aviso | passar a vez |
 
 **Voz do Dedé:** “Vou mandar no grupo da família, só por garantia.” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -28,7 +29,7 @@ Duração estimada: 62 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 
 ## Clipe computacao-arquiteto-a12-p02 · Autorização e crédito
 
-Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `quadra-da-escola`
+Duração estimada: 76 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cenário: `quadra-da-escola`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,7 +42,8 @@ Duração estimada: 67 s (pela fala) · Elenco: Helena, Dedé Arquiteto · Cená
 | 7 | “Pôr o nome do goleiro embaixo da foto libera o perfil aberto?” | detalhe | A foto com o nome embaixo e o círculo pequeno em volta; câmera parada. **Pausa de 3 s.** | Helena `escuta`; Dedé `pensar`, boca em repouso | tudo | crédito não amplia |
 | 8 | “Não libera.” | detalhe | A foto continua dentro do círculo pequeno; um ícone de pedido de autorização aparece ao lado. | Helena `apresentar` e `joinha-baixo` | círculos | confirmar o aquecimento |
 | 9 | “Por que a licença do ilustrador pede o crédito,” | detalhe | O desenho da bola com uma ficha de crédito vazia pulsando embaixo. **Pausa de 5 s.** | Helena `escuta`, boca em repouso | tudo | justificar o crédito |
-| 10 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a página pública da feira com um espaço de imagem vazio e um campo de crédito vazio. | Helena `apresentar` | página | passar a vez |
+| 10 | “A licença permite o uso com uma condição.” | detalhe | Retomar a comparação e destacar a evidência da conclusão de Helena: A licença permite o uso com uma condição. Ao indicar a autoria, você cumpre essa condição e mostra de onde veio a arte. | Helena `apresentar` | tela | conferir a hipótese |
+| 11 | “Agora é a sua vez:” | médio da professora | Helena volta ao primeiro plano; ao fundo, a página pública da feira com um espaço de imagem vazio e um campo de crédito vazio. | Helena `apresentar` | página | passar a vez |
 
 **Termina em:** a ficha de crédito vazia embaixo do desenho e a página pública da feira com a imagem vazia ao fundo; Helena em escuta.
 

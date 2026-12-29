@@ -1,0 +1,377 @@
+{
+  "aula": 37,
+  "titulo": "Multiplicação pela decomposição dos fatores",
+  "manifesto": "cursos/matematica-olimpica/37-multiplicar-decompor.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] O Dedé está montando no Estúdio o mapa de um jogo: quarenta e três blocos de largura por doze de altura. Quantos blocos ao todo? [engaging, energetic, conversational voice] Ele escreveu em linhas: quarenta e três é quarenta mais três, doze é dez mais dois; quarenta vezes dez, quatrocentos, e três vezes dois, seis; total, quatrocentos e seis. [curious] Confira por uma estimativa: quarenta e três vezes doze é mais que quarenta vezes doze. Qual linha não passa? [short pause] [reassuring, encouraging voice] Quarenta vezes doze já dá quatrocentos e oitenta, então quatrocentos e seis é pouco. A linha dois esqueceu dois pedaços do mapa. [confident, clear, unhurried voice] A Debinha pintou os quatro: quatrocentos, oitenta, trinta e seis. Cada parte de um lado multiplica cada parte do outro lado. Em letras: a mais b, vezes c mais d, é a vezes c, mais a vezes d, mais b vezes c, mais b vezes d. O a e o b são as partes de um fator, o c e o d as do outro, e cada produto é a área de um pedaço. [curious] E se o mapa fosse quadrado, tipo treze por treze? [thoughtful] Boa pergunta, Zappy! Quando os dois fatores são iguais, os dois pedaços do meio ficam iguais: treze vezes treze é cem, mais trinta, mais trinta, mais nove. É o começo dos produtos notáveis. [upbeat, encouraging voice] Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram. [short pause] Cada parte de um lado multiplica as duas partes do outro.",
+      "cena": {
+        "clipe": "video-37-ideia",
+        "aula": 37,
+        "titulo": "Os dois pedaços que sumiram",
+        "duracaoEstimadaS": 105,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto",
+          "zappy"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto",
+          "debinha-arquiteto": "debinha-arquiteto"
+        },
+        "cenario": "quarto-do-dede-arquiteto",
+        "objetos": [
+          "notebook",
+          "mapa-de-blocos",
+          "quadro-de-investigacao",
+          "solucao-em-linhas",
+          "retangulo-em-quatro-partes",
+          "formula-com-legenda"
+        ],
+        "planos": [
+          {
+            "ancora": "O Dedé está montando no Estúdio o mapa de um jogo: quarenta e três blocos de largura por doze de altura.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Ele escreveu em linhas: quarenta e três é quarenta mais três, doze é dez mais dois; quarenta vezes dez, quatrocentos, e três vezes dois, seis; total, quatrocentos e seis.",
+            "plano": "detalhe",
+            "alvo": "solucao-em-linhas"
+          },
+          {
+            "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+            "plano": "medio",
+            "alvo": "zappy"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "plano": "detalhe",
+            "alvo": "notacao"
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram.",
+            "plano": "conjunto",
+            "alvo": "quadro-de-investigacao"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "O Dedé está montando no Estúdio o mapa de um jogo: quarenta e três blocos de largura por doze de altura.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Quarto do Dedé; no monitor, o mapa de blocos com as medidas 43 e 12 nas bordas. Dedé à escrivaninha, Debinha ao lado; Helena à esquerda."
+          },
+          {
+            "ancora": "O Dedé está montando no Estúdio o mapa de um jogo: quarenta e três blocos de largura por doze de altura.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O Dedé está montando no Estúdio o mapa de um jogo: quarenta e três blocos de largura por doze de altura.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé está montando no Estúdio o mapa de um jogo: quarenta e três blocos de largura por doze de altura.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Ele escreveu em linhas: quarenta e três é quarenta mais três, doze é dez mais dois; quarenta vezes dez, quatrocentos, e três vezes dois, seis; total, quatrocentos e seis.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "aparecer",
+            "detalhe": "Quadro de investigação, área Hipótese: a solução do Dedé em linhas numeradas: 1. 43 = 40 + 3 e 12 = 10 + 2. 2. 40 × 10 = 400 e 3 × 2 = 6. 3. 400 + 6 = 406."
+          },
+          {
+            "ancora": "Ele escreveu em linhas: quarenta e três é quarenta mais três, doze é dez mais dois; quarenta vezes dez, quatrocentos, e três vezes dois, seis; total, quatrocentos e seis.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Confira por uma estimativa: quarenta e três vezes doze é mais que quarenta vezes doze.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nada se mexe; ao lado, 40 × 12 = 480 com um sinal de maior."
+          },
+          {
+            "ancora": "Confira por uma estimativa: quarenta e três vezes doze é mais que quarenta vezes doze.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Confira por uma estimativa: quarenta e três vezes doze é mais que quarenta vezes doze.",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Confira por uma estimativa: quarenta e três vezes doze é mais que quarenta vezes doze.",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Quarenta vezes doze já dá quatrocentos e oitenta, então quatrocentos e seis é pouco.",
+            "alvo": "solucao-em-linhas",
+            "mecanismo": "contorno",
+            "detalhe": "O retângulo do mapa cortado em 40 | 3 e 10 | 2: só os cantos 40 × 10 e 3 × 2 estão pintados; os dois pedaços do meio piscam em laranja; a linha 2 fica riscada."
+          },
+          {
+            "ancora": "Quarenta vezes doze já dá quatrocentos e oitenta, então quatrocentos e seis é pouco.",
+            "alvo": "dede-arquiteto",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A Debinha pintou os quatro: quatrocentos, oitenta, trinta e seis.",
+            "alvo": "teste",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Área Teste: os quatro pedaços com as áreas 400, 80, 30 e 6, somando 516; embaixo, (a + b)(c + d) = ac + ad + bc + bd, com cada termo ligado ao seu pedaço por uma linha."
+          },
+          {
+            "ancora": "A Debinha pintou os quatro: quatrocentos, oitenta, trinta e seis.",
+            "alvo": "debinha-arquiteto",
+            "pose": "apontar-d"
+          },
+          {
+            "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+            "alvo": "zappy",
+            "pose": "falando"
+          },
+          {
+            "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "E se o mapa fosse quadrado, tipo treze por treze?",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um quadrado de 10 + 3 por 10 + 3: os pedaços 100, 30, 30 e 9; os dois de 30 ganham a mesma cor; embaixo, (a + b)² = a² + 2ab + b²."
+          },
+          {
+            "ancora": "Boa pergunta, Zappy!",
+            "alvo": "zappy",
+            "pose": "pensando"
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram.",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "contorno",
+            "detalhe": "Volta ao quadro de investigação completo, parado."
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram.",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram.",
+            "alvo": "dede-arquiteto",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Explique em voz alta, para o Dedé, de onde vêm os dois pedaços que faltaram.",
+            "alvo": "debinha-arquiteto",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "o quadro de investigação com o retângulo em quatro partes e a fórmula com a legenda, parados, enquanto quem assiste explica de onde vêm os dois pedaços do meio"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na aula, a conta era quarenta e cinco vezes trinta e dois. [engaging, energetic, conversational voice] O Dedé armou a conta: quarenta e cinco vezes dois, noventa. Na linha de baixo, o três é de três dezenas, então ele fez quarenta e cinco vezes trinta, mil trezentos e cinquenta. Somou: mil quatrocentos e quarenta. [confident, clear, unhurried voice] A Debinha desenhou o retângulo de quarenta mais cinco por trinta mais dois e somou as quatro áreas: mil e duzentos, cento e cinquenta, oitenta e dez. [curious] Os dois chegaram ao mesmo produto. O que cada estratégia mostra que a outra não mostra? [short pause] [pleased, lively voice] A conta do Dedé é compacta, e cada linha dela junta dois pedaços do retângulo. A dezena do segundo fator vale dez vezes o algarismo e multiplica o primeiro fator inteiro: sem o zero da dezena, a conta erra muito. O retângulo da Debinha mostra os quatro pedaços e vira álgebra: serve também para a mais b, vezes c mais d.\n\n[engaging, energetic, conversational voice] Um retângulo perde uma faixa em cada direção. A área que sobra é o produto dos comprimentos restantes. Vou expandir e fatorar para conferir as duas formas.\n\n[upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: primeiro, cortar os lados; depois, as quatro áreas; e, por fim, somar. [engaging, energetic, conversational voice] O retângulo mede trinta e dois por catorze, sobre uma malha. [curious] Faça a sua aposta: trinta e dois vezes catorze passa de quatrocentos e cinquenta? [short pause] [upbeat, encouraging voice] Teste seu palpite nos dois casos. Depois da previsão, você pode resolver o desafio de entrada diretamente ou praticar por etapas no quadro. Nos dois caminhos, confira a solução do colega. No desafio de Laboratório, registre duas versões e explique o que mudou.",
+      "cena": {
+        "clipe": "video-37-aplicar",
+        "aula": 37,
+        "titulo": "A conta armada e as quatro áreas",
+        "duracaoEstimadaS": 120,
+        "elenco": [
+          "helena",
+          "dede-arquiteto",
+          "debinha-arquiteto"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-arquiteto": "dede-arquiteto-escola",
+          "debinha-arquiteto": "debinha-arquiteto-escola"
+        },
+        "cenario": "sala-de-aula-9-ano",
+        "objetos": [
+          "conta-armada",
+          "retangulo-em-quatro-partes",
+          "cartao-do-plano",
+          "cartao-do-jogo",
+          "computador-aq-2-37-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Na aula, a conta era quarenta e cinco vezes trinta e dois.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "O Dedé armou a conta: quarenta e cinco vezes dois, noventa.",
+            "plano": "comparacao",
+            "alvo": "estrategia-do-dede"
+          },
+          {
+            "ancora": "Um retângulo perde uma faixa em cada direção",
+            "plano": "detalhe",
+            "alvo": "computador-aq-2-37-3"
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O retângulo mede trinta e dois por catorze, sobre uma malha.",
+            "plano": "conjunto",
+            "alvo": "retangulo-do-jogo"
+          },
+          {
+            "ancora": "Depois da previsão, você pode resolver o desafio de entrada diretamente ou praticar por etapas no quadro. Nos dois caminhos, confira a solução do colega.",
+            "plano": "detalhe"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "plano": "conjunto"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na aula, a conta era quarenta e cinco vezes trinta e dois.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala do 9º ano; no quadro branco, 45 × 32. Dedé e Debinha de uniforme nas carteiras; Helena à esquerda."
+          },
+          {
+            "ancora": "Na aula, a conta era quarenta e cinco vezes trinta e dois.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na aula, a conta era quarenta e cinco vezes trinta e dois.",
+            "alvo": "dede-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "Na aula, a conta era quarenta e cinco vezes trinta e dois.",
+            "alvo": "debinha-arquiteto",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "O Dedé armou a conta: quarenta e cinco vezes dois, noventa.",
+            "alvo": "estrategia-do-dede",
+            "mecanismo": "aparecer",
+            "detalhe": "Metade esquerda: a conta armada 45 × 32; a primeira linha 90; a segunda linha 1350, com o 0 da dezena escrito em outra cor; a soma 1440."
+          },
+          {
+            "ancora": "A Debinha desenhou o retângulo de quarenta mais cinco por trinta mais dois e somou as quatro áreas: mil e duzentos, cento e cinquenta, oitenta e dez.",
+            "alvo": "estrategia-da-debinha",
+            "mecanismo": "separar-juntar",
+            "detalhe": "Metade direita, mesma altura: o retângulo cortado em 40 | 5 e 30 | 2, com as áreas 1200, 150, 80 e 10; a soma 1440."
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "dede-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "O que cada estratégia mostra que a outra não mostra?",
+            "alvo": "debinha-arquiteto",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A conta do Dedé é compacta, e cada linha dela junta dois pedaços do retângulo.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Uma chave liga a linha 90 aos pedaços 80 e 10, e a linha 1350 aos pedaços 1200 e 150; embaixo do Dedé, “Compacta”; embaixo da Debinha, “Mostra as partes e vira álgebra”."
+          },
+          {
+            "ancora": "Um retângulo perde uma faixa em cada direção",
+            "alvo": "computador-aq-2-37-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Arquiteto. Mostrar As medidas possíveis do terreno. Enquadrar o controle da demonstração e executar um exemplo diferente da tarefa. Referência de operação para a equipe, sem narrar o gabarito — Escolha duas raízes diferentes. Registre um x que zera a expressão e depois o outro, mantendo as mesmas raízes. Escolha duas raízes diferentes. Registre um x que zera a expressão e depois o outro, mantendo as mesmas raízes. Registrar a versão, mudar um parâmetro e mostrar os resultados lado a lado em Minhas versões. Manter o efeito visível até terminar antes de mudar a cena."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 37; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Cortar os lados”, “Quatro áreas”, “Somar”."
+          },
+          {
+            "ancora": "Agora é a sua vez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O retângulo mede trinta e dois por catorze, sobre uma malha.",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "aparecer",
+            "detalhe": "Visual do jogo: o retângulo 32 × 14 com a malha fraca e os botões de corte de cada lado, ainda sem toque."
+          },
+          {
+            "ancora": "O retângulo mede trinta e dois por catorze, sobre uma malha.",
+            "alvo": "helena",
+            "pose": "apontar-d",
+            "expressao": "atencao"
+          },
+          {
+            "ancora": "Faça a sua aposta: trinta e dois vezes catorze passa de quatrocentos e cinquenta?",
+            "alvo": "retangulo-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Nenhum corte aparece."
+          },
+          {
+            "ancora": "Faça a sua aposta: trinta e dois vezes catorze passa de quatrocentos e cinquenta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Depois da previsão, você pode resolver o desafio de entrada diretamente ou praticar por etapas no quadro. Nos dois caminhos, confira a solução do colega.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          },
+          {
+            "ancora": "No desafio de Laboratório, registre duas versões e explique o que mudou.",
+            "alvo": "helena",
+            "pose": "apresentar"
+          }
+        ],
+        "terminaEm": "Casos na ordem de execução, com a primeira tarefa em destaque. O computador fica por último."
+      }
+    }
+  ]
+}

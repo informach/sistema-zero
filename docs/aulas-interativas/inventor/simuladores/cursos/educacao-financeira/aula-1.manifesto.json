@@ -1,0 +1,397 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-inventor",
+  "lessonSlug": "educacao-financeira-inventor-aula-1",
+  "title": "Dinheiro, reserva e saldo",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Para que existe dinheiro?\n\nReconhecer o dinheiro como uma medida comum para comparar e somar preços, proteger a reserva antes de escolher e somar valores com centavos.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O que já está na conta hoje?\n\nAcompanhar um Pix como dinheiro que muda de conta, calcular o saldo do dia e separar dele o limite, que é crédito, e o que está agendado.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a01-p02\n\nAntes do Faça você, mostre Banco no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nUma saída agendada aparece no extrato antes de mexer no saldo. Vou avançar o dia mantendo a reserva separada.\n\nAntes do Faça você, mostre Banco no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nNa feira, quem oferecia frutas queria um livro, mas quem tinha livro queria tinta. O dinheiro ajudou a separar a venda da compra. No banco fictício, o Pix transfere o valor entre contas. Confira o destinatário e o comprovante."
+    },
+    {
+      "key": "consulta",
+      "content": {
+        "kind": "materials",
+        "title": "Apostila do curso",
+        "items": [],
+        "bookPreview": true
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma tarefa de cada vez. No computador, siga os passos no alto. Use a dica se precisar.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O clube quer imprimir o fanzine com R$ 120 sem mexer na reserva. Toque num lançamento para incluir. Toque de novo para tirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque papel, tinta e uma encadernação. Deixe a reserva no caixa e não inclua extras.",
+                "hints": [
+                  "Olhe a lista do que o clube precisa. Depois veja quanto sobra.",
+                  "Troque só a encadernação e compare as duas sobras."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "depois": "O que ajuda a comparar o plano com espiral e o plano com grampo?",
+                  "titulo": "A primeira tiragem",
+                  "consulta": "O clube tem R$ 120. Precisa de papel, tinta e uma encadernação. Papel custa R$ 38,50 e tinta R$ 36,50. Espiral custa R$ 18, grampo R$ 12. A reserva mínima é R$ 25.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 12000,
+                    "itens": ["Papel", "Tinta", "Espiral", "Grampo", "Capa extra"],
+                    "valores": [-3850, -3650, -1800, -1200, -1500]
+                  },
+                  "respostas": [
+                    "As duas sobras serão iguais.",
+                    "Toda troca exige uma nota.",
+                    "Uma unidade comum revela a diferença de R$ 6."
+                  ],
+                  "leituras": [
+                    "O clube tem R$ 120. Precisa de papel, tinta e uma encadernação. Papel custa 38 reais e 50 centavos e tinta 36 reais e 50 centavos. Espiral custa R$ 18, grampo R$ 12. A reserva mínima é R$ 25. Valor inicial, 120 reais. Papel, menos 38 reais e 50 centavos. Tinta, menos 36 reais e 50 centavos. Espiral, menos 18 reais. Grampo, menos 12 reais. Capa extra, menos 15 reais.",
+                    "Opção 1. As duas sobras serão iguais. Opção 2. Toda troca exige uma nota. Opção 3. Uma unidade comum revela a diferença de R$ 6."
+                  ],
+                  "previsao": {
+                    "pergunta": "As duas encadernações cabem no orçamento, uma de cada vez?",
+                    "opcoes": ["Só grampo", "As duas", "Nenhuma"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "inicio": [[0, 1, 2], [0, 1, 3]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Olhe a lista do que o clube precisa. Depois veja quanto sobra.",
+                  "tente": "Teste a explicação. Troque só a encadernação e compare as duas sobras.",
+                  "explanation": "Com espiral sobram R$ 27. Com grampo sobram R$ 33. Os dois planos funcionam. Usar a mesma unidade torna visível a diferença de R$ 6."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O clube confere o extrato para saber quanto tem hoje. Toque num lançamento para incluir. Toque de novo para tirar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Selecione só os movimentos que mudaram o saldo do clube hoje.",
+                "hints": [
+                  "Pergunte de cada linha: já aconteceu hoje? O dinheiro é mesmo do clube?",
+                  "Parta do saldo de hoje. O que muda amanhã? O limite é dinheiro do clube?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "depois": "Sem outras operações, o que acontece com o saldo amanhã?",
+                  "titulo": "Extrato do clube",
+                  "consulta": "Saldo inicial de R$ 50. Entrou um Pix de R$ 90 e saiu um débito de R$ 65. Amanhã vence uma cobrança de R$ 20. O limite do cartão é R$ 100.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 5000,
+                    "itens": ["Limite", "Débito pago", "Pix recebido", "Vencimento amanhã"],
+                    "valores": [10000, -6500, 9000, -2000]
+                  },
+                  "respostas": [
+                    "Se a cobrança for paga, restarão R$ 55.",
+                    "O Pix é uma dívida do clube.",
+                    "O limite aumenta o saldo."
+                  ],
+                  "leituras": [
+                    "Saldo inicial de R$ 50. Entrou um Pix de R$ 90 e saiu um débito de R$ 65. Amanhã vence uma cobrança de R$ 20. O limite do cartão é R$ 100. Valor inicial, 50 reais. Limite, mais 100 reais. Débito pago, menos 65 reais. Pix recebido, mais 90 reais. Vencimento amanhã, menos 20 reais.",
+                    "Opção 1. Se a cobrança for paga, restarão R$ 55. Opção 2. O Pix é uma dívida do clube. Opção 3. O limite aumenta o saldo."
+                  ],
+                  "previsao": {
+                    "pergunta": "O saldo de hoje passa de R$ 100?",
+                    "opcoes": ["Não", "Sim"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "inicio": [[1, 2]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Pergunte de cada linha: já aconteceu hoje? O dinheiro é mesmo do clube?",
+                  "tente": "Teste a explicação. Parta do saldo de hoje. O que muda amanhã? O limite é dinheiro do clube?",
+                  "explanation": "Hoje há R$ 75. Pagando a conta, sobram R$ 55. O limite é crédito oferecido pelo banco e não dinheiro recebido."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "Saldo do clube",
+              "rever": "O clube tem R$ 70. Amanhã saem R$ 25. A reserva continua separada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Hoje há R$ 70 e amanhã saem R$ 25. Separe R$ 20 e confira quanto está livre hoje. Compare os testes antes de concluir.",
+                "hints": ["O clube tem R$ 70. Amanhã saem R$ 25. A reserva continua separada."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-1-3",
+                  "band": "inventor",
+                  "title": "Saldo do clube",
+                  "goal": "Hoje há R$ 70 e amanhã saem R$ 25. Separe R$ 20 e confira quanto está livre hoje. Compare os testes antes de concluir.",
+                  "help": "O clube tem R$ 70. Amanhã saem R$ 25. A reserva continua separada.",
+                  "apps": ["Banco"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Quando o débito mudou o saldo?",
+                      "choices": ["Quando apareceu como agendado", "Na data do pagamento"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Teste 1",
+                      "app": "Banco",
+                      "say": "Hoje há R$ 70 e amanhã saem R$ 25. Separe R$ 20 e confira quanto está livre hoje. Use Testar.",
+                      "tip": "O clube tem R$ 70. Amanhã saem R$ 25. A reserva continua separada.",
+                      "done": [
+                        {
+                          "key": "ensaio:0,2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Teste 2",
+                      "app": "Banco",
+                      "say": "Avance para amanhã com a mesma reserva. Use Testar.",
+                      "tip": "O clube tem R$ 70. Amanhã saem R$ 25. A reserva continua separada.",
+                      "done": [
+                        {
+                          "key": "ensaio:1,2"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Explicar",
+                      "say": "Abra Comparar testes e responda à pergunta abaixo.",
+                      "tip": "O clube tem R$ 70. Amanhã saem R$ 25. A reserva continua separada.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "workshop": "extrato"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-1-3",
+                  "rules": [
+                    {
+                      "key": "ensaio:0,2",
+                      "accept": ["sim"],
+                      "hint": "Hoje há R$ 70 e amanhã saem R$ 25. Separe R$ 20 e confira quanto está livre hoje."
+                    },
+                    {
+                      "key": "ensaio:1,2",
+                      "accept": ["sim"],
+                      "hint": "Avance para amanhã com a mesma reserva."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Na data do pagamento"],
+                      "hint": "O clube tem R$ 70. Amanhã saem R$ 25. A reserva continua separada."
+                    }
+                  ],
+                  "example": [
+                    ["prever", "Ainda vou descobrir"],
+                    ["ensaiar", "0,2"],
+                    ["ensaiar", "1,2"],
+                    ["campo:fim", "Na data do pagamento"]
+                  ],
+                  "explanation": "A agenda ajuda a planejar. O lançamento muda o saldo na data efetiva."
+                }
+              }
+            },
+            {
+              "key": "laboratorio-4",
+              "title": "Feira de trocas do clube",
+              "rever": "É dinheiro de treino. Na vida real, confira nome e valor antes de confirmar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "No Banco, pague R$ 15 à Feira Solar pela tinta. Confira o comprovante. A reserva do clube é de R$ 20.",
+                "hints": [
+                  "É dinheiro de treino. Na vida real, confira nome e valor antes de confirmar."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "iv-1-1-4",
+                  "band": "inventor",
+                  "title": "Feira de trocas do clube",
+                  "goal": "No Banco, pague R$ 15 à Feira Solar pela tinta. Confira o comprovante. A reserva do clube é de R$ 20.",
+                  "help": "É dinheiro de treino. Na vida real, confira nome e valor antes de confirmar.",
+                  "apps": ["Banco", "Calculadora"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Depois do pagamento, a reserva de vinte reais está protegida?",
+                      "choices": [
+                        "Sim, o saldo ainda cobre a reserva",
+                        "Não, a reserva já foi toda usada"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Escolher quem e quanto",
+                      "app": "Banco",
+                      "say": "Escolha Feira Solar e digite o preço da tinta, R$ 15.",
+                      "tip": "Leia o nome todo antes de continuar.",
+                      "done": [
+                        {
+                          "key": "contato"
+                        },
+                        {
+                          "key": "pago"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Conferir e pagar",
+                      "app": "Banco",
+                      "say": "Confira para quem vai e quanto é. Se estiver certo, pague.",
+                      "tip": "O comprovante mostra o saldo antes e o saldo agora.",
+                      "done": [
+                        {
+                          "key": "pix"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Leia o comprovante e responda embaixo.",
+                      "tip": "Compare o saldo final com a reserva.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "panel": {
+                    "tipo": "pix",
+                    "saldo": 50,
+                    "contatos": [
+                      {
+                        "nome": "Feira Lunar"
+                      },
+                      {
+                        "nome": "Feira Solar"
+                      }
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "iv-1-1-4",
+                  "rules": [
+                    {
+                      "key": "contato",
+                      "accept": ["1"],
+                      "hint": "Compare o nome da feira com o pedido da tinta."
+                    },
+                    {
+                      "key": "pix",
+                      "accept": ["15"],
+                      "hint": "Confira o valor pedido pela tinta.",
+                      "when": []
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Sim, o saldo ainda cobre a reserva"],
+                      "hint": "Compare o saldo final com a reserva."
+                    }
+                  ],
+                  "example": [
+                    ["contato", "1"],
+                    ["pago", "15"],
+                    ["pix", "15"],
+                    ["campo:fim", "Sim, o saldo ainda cobre a reserva"]
+                  ],
+                  "explanation": "O banco registra a movimentação. Pagar por Pix usa o saldo disponível na conta."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Para que existe dinheiro?",
+      "objective": "Reconhecer o dinheiro como uma medida comum para comparar e somar preços, proteger a reserva antes de escolher e somar valores com centavos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "consulta"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O que já está na conta hoje?",
+      "objective": "Acompanhar um Pix como dinheiro que muda de conta, calcular o saldo do dia e separar dele o limite, que é crédito, e o que está agendado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar preço, custo completo e saldo disponível em uma produção de fanzines.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
+}

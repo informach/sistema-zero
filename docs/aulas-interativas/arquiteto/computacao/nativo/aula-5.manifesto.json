@@ -38,29 +38,47 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "porta",
-                  "historia": "No jogo que a Debinha está programando, o guarda do castelo faz só duas coisas: ou patrulha, ou persegue. Cada situação é um estado. O que faz trocar de estado é um evento: se ele vê o jogador, passa a perseguir; se perde o jogador de vista, volta a patrulhar. No desenho, os estados viram caixas e os eventos viram setas entre elas. Um sistema assim se chama máquina de estados, ou autômato. Na versão antiga, quando o jogador pulava, o guarda saía correndo atrás dele. Começando em patrulha, o guarda vê o jogador, e o jogador pula. Em que estado o guarda termina? Aponte. Perseguindo: o pulo não tem seta. Então que seta a mais fazia o pulo mudar o guarda? Por que ela não deveria existir? Guarde essa ideia, porque daqui a pouco é você quem vai programar a catraca da feira.",
+                  "historia": "No jogo que a Debinha está programando, o guarda do castelo faz só duas coisas: ou patrulha, ou persegue. Cada situação é um estado. O que faz trocar de estado é um evento: se ele vê o jogador, passa a perseguir; se perde o jogador de vista, volta a patrulhar. No desenho, os estados viram caixas e os eventos viram setas entre elas. Um sistema assim se chama máquina de estados, ou autômato. Na versão antiga, quando o jogador pulava, o guarda saía correndo atrás dele. Começando em patrulha, o guarda vê o jogador, e o jogador pula. Em que estado o guarda termina? Aponte. Perseguindo: o pulo não tem seta.",
                   "titulo": "Estados e eventos",
                   "quadro": "Começo • fechada. Teste • ingresso válido, passagem, nova passagem.",
                   "grupos": [
                     {
                       "nome": "Fechada + ingresso",
-                      "opcoes": ["Manter fechada", "Abrir"]
+                      "opcoes": [
+                        "Manter fechada",
+                        "Abrir"
+                      ]
                     },
                     {
                       "nome": "Aberta + passagem",
-                      "opcoes": ["Fechar", "Manter aberta"]
+                      "opcoes": [
+                        "Fechar",
+                        "Manter aberta"
+                      ]
                     }
                   ],
-                  "exemplo": [0, 1],
+                  "exemplo": [
+                    0,
+                    1
+                  ],
                   "previsao": {
                     "nome": "Quantas pessoas passam?",
-                    "opcoes": ["0", "1", "2"]
+                    "opcoes": [
+                      "0",
+                      "1",
+                      "2"
+                    ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "porta",
-                  "planos": [[1, 0]],
+                  "planos": [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
                   "ajuste": "O ingresso válido deveria mudar o primeiro estado.",
                   "tente": "O ingresso já abre a catraca. Mas o segundo visitante passou sem ingresso: o que acontece depois da passagem?",
                   "explanation": "Um ingresso liberou uma única passagem. O último evento foi ignorado com a catraca fechada."
@@ -82,29 +100,46 @@
                 "config": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "evento",
-                  "historia": "O celular do Dedé tem dois estados: bloqueado e desbloqueado. A digital desbloqueia, e o botão do lado bloqueia. Só que ele tirou o bloqueio por tempo e deixou o celular na mesa do intervalo. “Quem colocou a careta da Debinha no meu papel de parede?” Faltava uma transição: o evento tempo sem uso, saindo de desbloqueado. Para achar uma falha assim, primeiro reproduza a sequência; depois mude só a seta que faltou e teste de novo. Depois da digital e de cinco minutos sem uso, o celular do Dedé continua desbloqueado? Responda com o polegar. Continua, e qualquer pessoa mexe. Por que acrescentar só a seta do tempo, sem mexer na digital? E que teste mostra que a digital ainda funciona? Agora é a sua vez: programe a catraca e, depois, corrija a falha de quem valida o ingresso e desiste.",
+                  "historia": "O celular do Dedé tem dois estados: bloqueado e desbloqueado. A digital desbloqueia, e o botão do lado bloqueia. Só que ele tirou o bloqueio por tempo e deixou o celular na mesa do intervalo. “Quem colocou a careta da Debinha no meu papel de parede?” Faltava uma transição: o evento tempo sem uso, saindo de desbloqueado. Para achar uma falha assim, primeiro reproduza a sequência; depois mude só a seta que faltou e teste de novo. Depois da digital e de cinco minutos sem uso, o celular do Dedé continua desbloqueado? Responda com o polegar. Continua, e qualquer pessoa mexe.",
                   "titulo": "A seta que faltava",
                   "quadro": "Relato da feira • alguém validou o ingresso e desistiu; depois do prazo, outra pessoa passou sem ingresso.",
                   "grupos": [
                     {
                       "nome": "Fechada + ingresso",
-                      "opcoes": ["Manter fechada", "Abrir"]
+                      "opcoes": [
+                        "Manter fechada",
+                        "Abrir"
+                      ]
                     },
                     {
                       "nome": "Aberta + fim do prazo",
-                      "opcoes": ["Fechar", "Manter aberta"]
+                      "opcoes": [
+                        "Fechar",
+                        "Manter aberta"
+                      ]
                     }
                   ],
-                  "exemplo": [0, 1],
+                  "exemplo": [
+                    0,
+                    1
+                  ],
                   "previsao": {
                     "nome": "Na versão inicial, alguém passa após o prazo?",
-                    "opcoes": ["Sim", "Não"]
+                    "opcoes": [
+                      "Sim",
+                      "Não"
+                    ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_aq_computacao",
                   "cena": "evento",
-                  "planos": [[1, 0]],
+                  "planos": [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
                   "ajuste": "A regra de entrada estava correta. Preserve a abertura com ingresso.",
                   "tente": "A entrada com ingresso continua certa. Agora o fim do prazo: em que estado a catraca fica?",
                   "explanation": "O ingresso abriu a catraca e o prazo a fechou. A última passagem foi bloqueada."
@@ -122,13 +157,17 @@
       "title": "Estados e eventos",
       "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
       "intent": "explanation",
-      "blockKeys": ["video-1"],
+      "blockKeys": [
+        "video-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": [
+          "video-1"
+        ]
       }
     },
     {
@@ -136,13 +175,17 @@
       "title": "A seta que faltava",
       "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
       "intent": "explanation",
-      "blockKeys": ["video-2"],
+      "blockKeys": [
+        "video-2"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-2"]
+        "blockIds": [
+          "video-2"
+        ]
       }
     },
     {
@@ -150,13 +193,17 @@
       "title": "Faça você",
       "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
       "intent": "application",
-      "blockKeys": ["faca-voce"],
+      "blockKeys": [
+        "faca-voce"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce"]
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     }
   ]

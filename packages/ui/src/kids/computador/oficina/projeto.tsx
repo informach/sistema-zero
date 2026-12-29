@@ -157,7 +157,7 @@ export function Projeto({
           {aceito ? (
             <p className="sucesso">
               <CircleCheck />
-              {teste ? opiniao(dia) : perfil.aceite}
+              {teste ? opiniao(dia % 3) : perfil.aceite}
             </p>
           ) : testou && relatorio ? (
             <p className="rever">

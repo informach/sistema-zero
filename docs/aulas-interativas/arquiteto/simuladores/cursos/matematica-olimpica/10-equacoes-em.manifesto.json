@@ -1,0 +1,391 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-10-equacoes-em",
+  "title": "Equações, restrições e soluções que precisam voltar ao início",
+  "blocks": [
+    {
+      "key": "video-10-ideia",
+      "plannedVideo": "Título: Somar as condições\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-10-ideia-1",
+      "plannedVideo": "Título: Somar ou substituir\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 2.\n\nAntes do Faça você, mostre Laboratório no computador da aula. Destaque o controle usado no exemplo, faça uma previsão e acompanhe o resultado até o fim. Reserve os dados do desafio para a tentativa individual.\nO coeficiente multiplica a entrada. Vou deixar o termo fixo quieto e comparar a saída quando avanço uma unidade."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo. Por fim, abra o computador e siga as etapas da missão.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: some as duas equações, lado com lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estes pares somam 8. Toque num par para testar a diferença.",
+                "hints": ["Toque nos pares da tabela e olhe a diferença de cada um."],
+                "config": {
+                  "mechanic": "aula_arq_candidatos",
+                  "momento": 1,
+                  "soma": 8,
+                  "diferenca": 6,
+                  "plano": ["Testar os pares", "Voltar ao enunciado", "Só um par?"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Quantos pares somam 8 e têm diferença 6?",
+                    "opcoes": ["Nenhum", "Um só", "Vários"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para soma 8 e diferença 6",
+                    "linhas": [
+                      "Os números somam 8; a diferença é 6.",
+                      "Tiro a diferença: 8 − 6 = 2.",
+                      "Então o maior é 2.",
+                      "Resposta: o maior é 2."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "Então o maior é 2 + 6 = 8.",
+                      "O 2 são dois menores iguais: menor 1, maior 1 + 6 = 7.",
+                      "Então o maior é 2 ÷ 2 = 1."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_candidatos",
+                  "maior": 7,
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 é a diferença. Aqui é a soma: o maior mais o menor."
+                        }
+                      ],
+                      "outro": "Some os dois números da linha marcada."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma. A diferença é o maior menos o menor."
+                        }
+                      ],
+                      "outro": "Tire o menor do maior, na linha marcada."
+                    },
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "8 − 6 tira a diferença: dá menor + menor. Aqui é maior + maior."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "Esse é um maior só. Aqui são dois: maior + maior."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é só a soma. Junte também a outra condição, a diferença."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "Junte as condições somando, não multiplicando."
+                        }
+                      ],
+                      "outro": "Some as duas condições: a soma e a diferença."
+                    }
+                  ],
+                  "explanation": "Isso! Maior + maior = 14, então o maior é 7. Só o par 7 e 1 serve.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do enunciado.",
+                      "Esta está certa: sem a diferença, sobram dois números iguais.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Com maior 8, o menor é 0: a diferença daria 8, não 6.",
+                      "Isso! Maior + maior = 14, então o maior é 7. Só o par 7 e 1 serve.",
+                      "1 é o menor: cada parte igual. O maior tem 6 a mais."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: um par que cumpre uma condição só ainda não é solução.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora os pares somam 6 e a diferença é 4. Teste os pares.",
+                "hints": ["Procure o par com diferença 4: o ponto cai na linha tracejada."],
+                "config": {
+                  "mechanic": "aula_arq_candidatos",
+                  "momento": 2,
+                  "soma": 6,
+                  "diferenca": 4,
+                  "plano": ["Testar os pares", "O maior"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Soma 6 e diferença 4. O menor dos dois vai ser…",
+                    "opcoes": ["Menos que 2", "Exatamente 2", "Mais que 2"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para soma 6 e diferença 4",
+                    "linhas": [
+                      "Os números somam 6; a diferença é 4.",
+                      "Testei 4 e 2: 4 + 2 = 6. Serve.",
+                      "O maior desse par é 4.",
+                      "Resposta: 4."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "A conta: 4 + 2 não dá 6.",
+                      "Faltou testar 3 e 3 também.",
+                      "Esqueceu a diferença: 4 − 2 = 2, não 4. Só 5 e 1 cumpre as duas."
+                    ]
+                  },
+                  "semAntecipar": true
+                },
+                "solution": {
+                  "mechanic": "aula_arq_candidatos",
+                  "maior": 5,
+                  "registro": [
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 é a soma dos dois. O maior é um número só."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é a diferença. O maior é um dos números do par."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Esse é o menor do par. A pergunta pede o maior."
+                        }
+                      ],
+                      "outro": "Leia o maior na linha em que as duas condições batem."
+                    }
+                  ],
+                  "explanation": "O maior é 5: só 5 e 1 somam 6 com diferença 4.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do enunciado.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "4 + 2 = 6 está certo. O problema é outro.",
+                      "3 − 3 = 0, não 4. Somar 6 não basta: falta a diferença.",
+                      "O maior é 5: só 5 e 1 somam 6 com diferença 4."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "laboratorio-3",
+              "title": "A reta e o ponto de partida",
+              "rever": "A diferença entre as duas saídas dá a variação por unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha um coeficiente diferente de zero e um termo fixo. Registre um x e seu vizinho à direita, sem mudar a regra.",
+                "hints": ["A diferença entre as duas saídas dá a variação por unidade."],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "aq-2-10-3",
+                  "band": "arquiteto",
+                  "title": "A reta e o ponto de partida",
+                  "goal": "Escolha um coeficiente diferente de zero e um termo fixo. Registre um x e seu vizinho à direita, sem mudar a regra.",
+                  "help": "A diferença entre as duas saídas dá a variação por unidade.",
+                  "apps": ["Laboratório"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Onde a reta cruza o eixo vertical?",
+                      "choices": ["Sempre na origem", "No termo fixo"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registrar a primeira versão",
+                      "app": "Laboratório",
+                      "say": "Escolha um coeficiente diferente de zero e um termo fixo. Registre um x e seu vizinho à direita, sem mudar a regra.",
+                      "tip": "A diferença entre as duas saídas dá a variação por unidade.",
+                      "done": [
+                        {
+                          "key": "laboratorio"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Comparar versões",
+                      "app": "Laboratório",
+                      "say": "Escolha um coeficiente diferente de zero e um termo fixo. Registre um x e seu vizinho à direita, sem mudar a regra.",
+                      "tip": "A diferença entre as duas saídas dá a variação por unidade.",
+                      "done": [
+                        {
+                          "key": "comparou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Justificar",
+                      "app": "Laboratório",
+                      "say": "Abra Minhas versões. Selecione sua explicação ou escreva o que mudou. Salve a explicação.",
+                      "tip": "A diferença entre as duas saídas dá a variação por unidade.",
+                      "done": [
+                        {
+                          "key": "explicou"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Concluir",
+                      "say": "Use os dados das versões para responder à pergunta abaixo.",
+                      "tip": "A diferença entre as duas saídas dá a variação por unidade.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "lab": "inclinar"
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "aq-2-10-3",
+                  "rules": [
+                    {
+                      "key": "comparou",
+                      "accept": ["sim"],
+                      "hint": "A diferença entre as duas saídas dá a variação por unidade."
+                    },
+                    {
+                      "key": "explicou",
+                      "accept": ["sim"],
+                      "hint": "Abra Minhas versões e salve sua justificativa."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["No termo fixo"],
+                      "hint": "A diferença entre as duas saídas dá a variação por unidade."
+                    }
+                  ],
+                  "example": [
+                    ["investigar", "[2,3,0]"],
+                    ["investigar", "[2,3,1]"],
+                    ["revisarLab", "V1 → V2 · No termo fixo"],
+                    ["campo:fim", "No termo fixo"]
+                  ],
+                  "explanation": "No termo fixo. A diferença entre as duas saídas dá a variação por unidade."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "video-10-conferir",
+      "plannedVideo": "Título: Revisão com critério: a resposta que não voltou ao enunciado\n\nFala integral e direção visual no roteiro 10-equacoes-em.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Somar as condições",
+      "objective": "Escrever as duas condições de um problema como equações, achar o par pela soma das equações e conferir a resposta nas duas condições do enunciado, explicando por que um par que cumpre uma condição só não é solução.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Somar ou substituir",
+      "objective": "Escrever as duas condições de um problema como equações, achar o par pela soma das equações e conferir a resposta nas duas condições do enunciado, explicando por que um par que cumpre uma condição só não é solução.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia-1"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escrever as duas condições de um problema como equações, achar o par pela soma das equações e conferir a resposta nas duas condições do enunciado, explicando por que um par que cumpre uma condição só não é solução.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Revisão com critério: a resposta que não voltou ao enunciado",
+      "objective": "Escrever as duas condições de um problema como equações, achar o par pela soma das equações e conferir a resposta nas duas condições do enunciado, explicando por que um par que cumpre uma condição só não é solução.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-conferir"]
+      }
+    }
+  ],
+  "retireBlockKeys": [
+    "verificacao",
+    "video-10-ideia-2",
+    "video-10-ideia-3",
+    "video-10-ideia-4",
+    "video-10-ideia-5"
+  ]
+}

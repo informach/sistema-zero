@@ -1,0 +1,480 @@
+{
+  "aula": 7,
+  "titulo": "Quando dois ritmos se encontram",
+  "manifesto": "cursos/matematica-olimpica/07-estruturas-numericas.manifesto.json",
+  "pausaEntrePartesS": 3,
+  "praticarDepoisDaParte": 2,
+  "partes": [
+    {
+      "voz": "[upbeat, welcoming voice] No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez. No começo do trecho, os dois soam juntos. [curious] Depois de quantos segundos eles voltam a soar juntos? [short pause] [confident, clear, unhurried voice] Aposto em seis vezes dez: sessenta segundos. Para testar, a Debinha fez as duas listas. O prato soa aos seis, doze, dezoito, vinte e quatro e trinta segundos. O gongo, aos dez, vinte e trinta. [pleased, lively voice] Os dois aparecem juntos no trinta, antes do sessenta. O primeiro encontro é o menor número que está nas duas listas. [confident, clear, unhurried voice] Esse número tem nome: mínimo múltiplo comum. Múltiplo, porque está na lista de cada um; comum, porque está nas duas; e mínimo, porque é o primeiro. [upbeat, encouraging voice] Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo? [short pause] No sexto tempo, as duas luzes acendem juntas.",
+      "cena": {
+        "clipe": "video-7-ideia",
+        "aula": 7,
+        "titulo": "O primeiro número das duas listas",
+        "duracaoEstimadaS": 70,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-banda",
+          "debinha-inventor": "debinha-inventor-banda"
+        },
+        "cenario": "sala-de-musica",
+        "objetos": [
+          "prato-de-bateria",
+          "gongo",
+          "quadro-de-investigacao",
+          "faixa-do-tempo",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Depois de quantos segundos eles voltam a soar juntos?",
+            "plano": "detalhe",
+            "alvo": "quadro-de-investigacao"
+          },
+          {
+            "ancora": "Aposto em seis vezes dez: sessenta segundos.",
+            "plano": "conjunto",
+            "alvo": "dede-inventor"
+          },
+          {
+            "ancora": "Para testar, a Debinha fez as duas listas.",
+            "plano": "detalhe",
+            "alvo": "faixas"
+          },
+          {
+            "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
+            "plano": "medio",
+            "alvo": "faixas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Sala de música; Dedé atrás da bateria com as baquetas, Debinha ao lado do gongo. Helena à esquerda."
+          },
+          {
+            "ancora": "No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez.",
+            "alvo": "dede-inventor",
+            "pose": "sentado"
+          },
+          {
+            "ancora": "No ensaio da banda da escola, há um trecho em que o prato do Dedé soa a cada seis segundos e o gongo da Debinha, a cada dez.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Depois de quantos segundos eles voltam a soar juntos?",
+            "alvo": "quadro-de-investigacao",
+            "mecanismo": "aparecer",
+            "detalhe": "O quadro de investigação; na área Problema, um prato com “a cada 6 s” e um gongo com “a cada 10 s”."
+          },
+          {
+            "ancora": "Depois de quantos segundos eles voltam a soar juntos?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Depois de quantos segundos eles voltam a soar juntos?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Depois de quantos segundos eles voltam a soar juntos?",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Aposto em seis vezes dez: sessenta segundos.",
+            "alvo": "dede-inventor",
+            "mecanismo": "aparecer",
+            "detalhe": "Dedé fala, atrás da bateria, girando uma baqueta; ao lado, na área Hipótese, aparece 6 × 10 = 60?; nada mais se mexe."
+          },
+          {
+            "ancora": "Aposto em seis vezes dez: sessenta segundos.",
+            "alvo": "dede-inventor",
+            "pose": "falando",
+            "tom": "[confident, clear, unhurried voice]"
+          },
+          {
+            "ancora": "Aposto em seis vezes dez: sessenta segundos.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Para testar, a Debinha fez as duas listas.",
+            "alvo": "faixas",
+            "mecanismo": "contar",
+            "detalhe": "Na área Teste, duas faixas do tempo na mesma escala, uma sobre a outra: as marcas do prato acendem em 6, 12, 18, 24 e 30; as do gongo, em 10, 20 e 30."
+          },
+          {
+            "ancora": "Os dois aparecem juntos no trinta, antes do sessenta.",
+            "alvo": "faixas",
+            "mecanismo": "contorno",
+            "detalhe": "A marca 30 acende nas duas faixas, e uma linha vertical une as duas; a hipótese do Dedé ganha um ponto de interrogação."
+          },
+          {
+            "ancora": "Esse número tem nome: mínimo múltiplo comum.",
+            "alvo": "notacao",
+            "mecanismo": "aparecer",
+            "detalhe": "Embaixo das faixas, MMC(6, 10) = 30; cada palavra ganha um rótulo quando é falada: mínimo, múltiplo, comum."
+          },
+          {
+            "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
+            "alvo": "faixas",
+            "mecanismo": "contorno",
+            "detalhe": "Duas faixas numeradas de 1 a 6. Um pulso azul marca os pares, outro laranja os múltiplos de três. Só depois da pausa, acender ambos no sexto tempo."
+          },
+          {
+            "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Agora uma luz pisca a cada dois tempos e outra a cada três. Quando vão piscar juntas de novo?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as duas faixas do tempo com o trinta aceso nas duas e a notação do mínimo múltiplo comum, paradas, com um teste de dois e três tempos na tela"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Duas linhas de ônibus saem juntas do terminal às sete da manhã: a azul passa a cada quinze minutos, e a amarela, a cada vinte. [engaging, energetic, conversational voice] A Debinha escreveu as duas listas: quinze, trinta, quarenta e cinco, sessenta; e vinte, quarenta, sessenta. O Dedé andou só pela lista da amarela, a de intervalo maior, e em cada número perguntou se cabia um número exato de intervalos de quinze. Vinte, não; quarenta, não; sessenta, sim. [curious] As duas estratégias acharam sessenta minutos. Qual dá menos trabalho quando os números crescem, e por quê? [short pause] [pleased, lively voice] A do Dedé: a lista do maior pula mais rápido, e basta conferir um número de cada vez. A da Debinha mostra tudo, mas fica comprida. Os ônibus voltam a sair juntos às oito. [thoughtful] E quinze vezes vinte? Dá trezentos minutos, cinco horas depois. O produto também é um encontro, mas nem sempre é o primeiro.\n\n[engaging, energetic, conversational voice] Para achar o maior kit comum, procuro um tamanho que divida os dois estoques sem deixar peças de fora.\n\n[upbeat, encouraging voice] Agora é a sua vez, com dois sinais. O plano tem três passos: os toques de A, os toques de B e o primeiro encontro. [curious] O sino A toca a cada doze segundos, e o apito B, a cada dezoito. Antes de marcar, aposte: eles voltam a tocar juntos antes de um minuto? [short pause] [upbeat, encouraging voice] Marque os toques e procure o primeiro encontro.",
+      "cena": {
+        "clipe": "video-7-ideia-1",
+        "aula": 7,
+        "titulo": "As duas listas ou só a do maior",
+        "duracaoEstimadaS": 100,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor",
+          "debinha-inventor": "debinha-inventor"
+        },
+        "cenario": "terminal-de-onibus",
+        "objetos": [
+          "painel-de-horarios",
+          "onibus-azul",
+          "onibus-amarelo",
+          "lista-de-multiplos",
+          "cartao-do-plano",
+          "trilhas-do-jogo",
+          "computador-iv-2-7-3"
+        ],
+        "planos": [
+          {
+            "ancora": "Duas linhas de ônibus saem juntas do terminal às sete da manhã: a azul passa a cada quinze minutos, e a amarela, a cada vinte.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "A Debinha escreveu as duas listas: quinze, trinta, quarenta e cinco, sessenta; e vinte, quarenta, sessenta.",
+            "plano": "comparacao",
+            "alvo": "listas-da-debinha"
+          },
+          {
+            "ancora": "E quinze vezes vinte?",
+            "plano": "detalhe",
+            "alvo": "listas"
+          },
+          {
+            "ancora": "Para achar o maior kit comum, procuro um tamanho que divida os dois estoques sem deixar peças de fora",
+            "plano": "detalhe",
+            "alvo": "computador-iv-2-7-3"
+          },
+          {
+            "ancora": "Agora é a sua vez, com dois sinais.",
+            "plano": "medio",
+            "alvo": "palco-do-jogo",
+            "transicao": "fusao"
+          },
+          {
+            "ancora": "O sino A toca a cada doze segundos, e o apito B, a cada dezoito. Antes de marcar, aposte: eles voltam a tocar juntos antes de um minuto?",
+            "plano": "conjunto",
+            "alvo": "trilhas-do-jogo"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Duas linhas de ônibus saem juntas do terminal às sete da manhã: a azul passa a cada quinze minutos, e a amarela, a cada vinte.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Terminal de ônibus; o ônibus azul e o amarelo lado a lado; Dedé e Debinha com mochila diante do painel de horários. Helena à esquerda."
+          },
+          {
+            "ancora": "Duas linhas de ônibus saem juntas do terminal às sete da manhã: a azul passa a cada quinze minutos, e a amarela, a cada vinte.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Duas linhas de ônibus saem juntas do terminal às sete da manhã: a azul passa a cada quinze minutos, e a amarela, a cada vinte.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Duas linhas de ônibus saem juntas do terminal às sete da manhã: a azul passa a cada quinze minutos, e a amarela, a cada vinte.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha escreveu as duas listas: quinze, trinta, quarenta e cinco, sessenta; e vinte, quarenta, sessenta.",
+            "alvo": "listas-da-debinha",
+            "mecanismo": "aparecer",
+            "detalhe": "Na metade esquerda, as duas listas da Debinha, uma linha de cada vez; o 60 aparece nas duas."
+          },
+          {
+            "ancora": "O Dedé andou só pela lista da amarela, a de intervalo maior, e em cada número perguntou se cabia um número exato de intervalos de quinze.",
+            "alvo": "lista-do-dede",
+            "mecanismo": "contorno",
+            "detalhe": "Na metade direita, na mesma altura, a lista 20, 40, 60 do Dedé; o 20 e o 40 ganham um x, o 60 ganha um visto."
+          },
+          {
+            "ancora": "As duas estratégias acharam sessenta minutos. Qual dá menos trabalho quando os números crescem, e por quê?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "pausaS": 3
+          },
+          {
+            "ancora": "A do Dedé: a lista do maior pula mais rápido, e basta conferir um número de cada vez.",
+            "alvo": "duas-estrategias",
+            "mecanismo": "comparar",
+            "detalhe": "Embaixo das listas da Debinha, o rótulo “Mostra tudo”; embaixo da lista do Dedé, “Menos passos”; o painel de horários marca 8h nos dois ônibus."
+          },
+          {
+            "ancora": "E quinze vezes vinte?",
+            "alvo": "listas",
+            "mecanismo": "contorno",
+            "detalhe": "As duas listas se estendem até 300, que também acende, bem depois do 60."
+          },
+          {
+            "ancora": "Para achar o maior kit comum, procuro um tamanho que divida os dois estoques sem deixar peças de fora",
+            "alvo": "computador-iv-2-7-3",
+            "mecanismo": "aparecer",
+            "detalhe": "Abrir Laboratório na mesa do Inventor. Mostrar Kits sem sobra. Demonstrar com outros dados. Para achar o maior kit comum, procuro um tamanho que divida os dois estoques sem deixar peças de fora. Deixar o efeito visível antes de voltar ao primeiro desafio."
+          },
+          {
+            "ancora": "Agora é a sua vez, com dois sinais.",
+            "alvo": "palco-do-jogo",
+            "mecanismo": "troca-estado",
+            "detalhe": "Fusão para o palco do jogo da aula 7; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Toques de A”, “Toques de B”, “O primeiro encontro”."
+          },
+          {
+            "ancora": "Agora é a sua vez, com dois sinais.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "O sino A toca a cada doze segundos, e o apito B, a cada dezoito. Antes de marcar, aposte: eles voltam a tocar juntos antes de um minuto?",
+            "alvo": "trilhas-do-jogo",
+            "mecanismo": "lugar-vazio",
+            "detalhe": "Visual do jogo: as duas trilhas de toques vazias, com o sino A e o apito B no começo; nenhum toque marcado."
+          },
+          {
+            "ancora": "O sino A toca a cada doze segundos, e o apito B, a cada dezoito. Antes de marcar, aposte: eles voltam a tocar juntos antes de um minuto?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          }
+        ],
+        "terminaEm": "as duas trilhas de toques do jogo vazias, com o sino A e o apito B no começo e o cartão do plano ao lado: a aposta fica com quem assiste"
+      }
+    },
+    {
+      "voz": "[upbeat, welcoming voice] Na pista de atletismo, a Debinha completa uma volta a cada quatro minutos, e o Dedé, a cada seis. Os dois largam juntos. [thoughtful] A Debinha calculou: quatro mais seis, então os dois vão passar juntos pela largada daqui a dez minutos. [curious] O que há de errado nessa conta? [short pause] [reassuring, encouraging voice] Somar os intervalos não dá um encontro. Aos dez minutos, a Debinha está no meio da terceira volta, porque dez não está na lista dos múltiplos de quatro. [confident, clear, unhurried voice] Pelas listas: a Debinha passa pela largada aos quatro, oito e doze minutos; o Dedé, aos seis e doze. Os dois se encontram na largada aos doze. [pleased, lively voice] A soma parecia uma boa ideia, mas o encontro precisa estar nas duas listas. [upbeat, encouraging voice] Como você explicaria à Debinha por que o encontro precisa estar nas duas listas? [short pause] O primeiro encontro é o que importa aqui.",
+      "cena": {
+        "clipe": "video-7-conferir",
+        "aula": 7,
+        "titulo": "Olho no raciocínio: somar os intervalos",
+        "duracaoEstimadaS": 64,
+        "elenco": [
+          "helena",
+          "dede-inventor",
+          "debinha-inventor"
+        ],
+        "figurino": {
+          "helena": "helena-aula",
+          "dede-inventor": "dede-inventor-esporte",
+          "debinha-inventor": "debinha-inventor-esporte"
+        },
+        "cenario": "pista-de-atletismo",
+        "objetos": [
+          "cronometro",
+          "balao-de-pensamento",
+          "lista-de-multiplos",
+          "marcador-na-pista",
+          "numeral-grande"
+        ],
+        "planos": [
+          {
+            "ancora": "Na pista de atletismo, a Debinha completa uma volta a cada quatro minutos, e o Dedé, a cada seis.",
+            "plano": "conjunto",
+            "alvo": "cena"
+          },
+          {
+            "ancora": "Somar os intervalos não dá um encontro.",
+            "plano": "superior",
+            "alvo": "pista"
+          },
+          {
+            "ancora": "Pelas listas: a Debinha passa pela largada aos quatro, oito e doze minutos; o Dedé, aos seis e doze.",
+            "plano": "detalhe",
+            "alvo": "listas"
+          },
+          {
+            "ancora": "A soma parecia uma boa ideia, mas o encontro precisa estar nas duas listas.",
+            "plano": "conjunto",
+            "alvo": "balao"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o encontro precisa estar nas duas listas?",
+            "plano": "medio",
+            "alvo": "listas"
+          }
+        ],
+        "eventos": [
+          {
+            "ancora": "Na pista de atletismo, a Debinha completa uma volta a cada quatro minutos, e o Dedé, a cada seis.",
+            "alvo": "cena",
+            "mecanismo": "aparecer",
+            "detalhe": "Pista de atletismo; Debinha e Dedé de camiseta de time na linha de largada; o cronômetro grande no poste marca 0. Helena à esquerda."
+          },
+          {
+            "ancora": "Na pista de atletismo, a Debinha completa uma volta a cada quatro minutos, e o Dedé, a cada seis.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "curiosa"
+          },
+          {
+            "ancora": "Na pista de atletismo, a Debinha completa uma volta a cada quatro minutos, e o Dedé, a cada seis.",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Na pista de atletismo, a Debinha completa uma volta a cada quatro minutos, e o Dedé, a cada seis.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "A Debinha calculou: quatro mais seis, então os dois vão passar juntos pela largada daqui a dez minutos.",
+            "alvo": "balao",
+            "mecanismo": "aparecer",
+            "detalhe": "Um balão de pensamento sobre a Debinha: 4 + 6 = 10 min."
+          },
+          {
+            "ancora": "A Debinha calculou: quatro mais seis, então os dois vão passar juntos pela largada daqui a dez minutos.",
+            "alvo": "debinha-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "A Debinha calculou: quatro mais seis, então os dois vão passar juntos pela largada daqui a dez minutos.",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que há de errado nessa conta?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "curiosa",
+            "pausaS": 3
+          },
+          {
+            "ancora": "O que há de errado nessa conta?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "O que há de errado nessa conta?",
+            "alvo": "dede-inventor",
+            "pose": "pensar"
+          },
+          {
+            "ancora": "Somar os intervalos não dá um encontro.",
+            "alvo": "pista",
+            "mecanismo": "trajeto",
+            "detalhe": "Vista de cima da pista: o marcador da Debinha para no meio do lado oposto à largada, com 10 min ao lado."
+          },
+          {
+            "ancora": "Pelas listas: a Debinha passa pela largada aos quatro, oito e doze minutos; o Dedé, aos seis e doze.",
+            "alvo": "listas",
+            "mecanismo": "contar",
+            "detalhe": "Duas listas, uma sobre a outra: 4, 8, 12 e 6, 12; o 12 acende nas duas."
+          },
+          {
+            "ancora": "A soma parecia uma boa ideia, mas o encontro precisa estar nas duas listas.",
+            "alvo": "balao",
+            "mecanismo": "troca-estado",
+            "detalhe": "O balão da Debinha some; ela sorri e mostra o cronômetro; Dedé ri."
+          },
+          {
+            "ancora": "A soma parecia uma boa ideia, mas o encontro precisa estar nas duas listas.",
+            "alvo": "helena",
+            "pose": "apresentar",
+            "expressao": "satisfeita"
+          },
+          {
+            "ancora": "A soma parecia uma boa ideia, mas o encontro precisa estar nas duas listas.",
+            "alvo": "debinha-inventor",
+            "pose": "surpresa"
+          },
+          {
+            "ancora": "A soma parecia uma boa ideia, mas o encontro precisa estar nas duas listas.",
+            "alvo": "dede-inventor",
+            "pose": "comemorar"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o encontro precisa estar nas duas listas?",
+            "alvo": "helena",
+            "pose": "escuta",
+            "expressao": "atencao",
+            "pausaS": 3
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o encontro precisa estar nas duas listas?",
+            "alvo": "debinha-inventor",
+            "pose": "repouso"
+          },
+          {
+            "ancora": "Como você explicaria à Debinha por que o encontro precisa estar nas duas listas?",
+            "alvo": "dede-inventor",
+            "pose": "repouso"
+          }
+        ],
+        "terminaEm": "as duas listas de voltas com o doze aceso nas duas, enquanto quem assiste explica em voz alta"
+      }
+    }
+  ]
+}

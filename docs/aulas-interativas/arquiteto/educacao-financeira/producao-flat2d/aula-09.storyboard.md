@@ -26,7 +26,7 @@ Duração estimada: 103 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debi
 **Acervo usado:** elenco `helena`, `debinha-arquiteto`; cenário `simulador-contratos`; objetos `notebook`, `cartao-renda-fixa`, `cartao-emissor`, `legenda-lateral`, `cadeado`, `ponteiro`, `contratos-exemplo`, `cartoes-contrato`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-arquiteto-fundamentos-a09-p02 · Por cento de uma taxa
-Duração estimada: 94 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: anúncio desenhado e a escala de taxas na bancada
+Duração estimada: 103 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé Arquiteto · Cenário: anúncio desenhado e a escala de taxas na bancada
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,11 +38,12 @@ Duração estimada: 94 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 | 6 | “Essa conta proporcional é uma estimativa para comparar” | detalhe | Um selo estimativa se prende à barra de 6. | Helena `pensar` | barras | limite da conta |
 | 7 | “Agora dois contratos para o mesmo período” | comparação | Dois cartões novos: A, 90% do CDI, e B, 10% prefixados; ao lado, o cartão CDI 12%. As barras de A e B ficam vazias. | Helena sai do quadro; câmera parada | escala | nova situação |
 | 8 | “qual dos dois rende mais nessa estimativa?” | comparação | As duas barras vazias pulsando na escala. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | passar a vez |
+| 9 | “Comece identificando a regra de cada contrato” | comparação | Recuperar os dois objetos dos desafios, lado a lado. Destacar primeiro o caso da parte um e depois o da parte dois, sem respostas. | Helena indica cada objeto no momento da fala | os dois exemplos | passar a vez |
 
 **Voz do Dedé:** “Com cento e vinte por cento, vou ficar milionário!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas a imagem fica parada, Helena fica em escuta com a boca em repouso e nada se revela antes do fim.
 
-**Último quadro:** Os cartões A e B, o cartão do CDI de 12% e as duas barras vazias na escala de taxas.
+**Último quadro:** Os dois casos na ordem da atividade, com o primeiro em destaque.
 
 **Acervo usado:** elenco `helena`, `dede-arquiteto`; cenário `anuncio-cdi`; objetos `anuncio-cdi`, `meme-dinheiro-dobrando`, `escala-taxas`, `cartao-cdi`, `barra-cinco-mais-um-quinto`, `cartao-prefixado`, `cartao-estimativa`, `cartoes-a-b`. O que ainda falta desenhar está no [README](README.md).
