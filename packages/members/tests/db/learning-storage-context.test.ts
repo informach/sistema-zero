@@ -114,6 +114,7 @@ import {
 } from '../../src/domain/learning/learning.errors'
 import {
   LearningIdentityUnavailableError,
+  LearningNavigationConfirmationExpiredError,
   LearningProgressConfirmationExpiredError,
 } from '../../src/domain/learning/learning-identity.errors'
 import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
@@ -12957,7 +12958,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toHaveLength(0)
   })
 
-  test('rascunho: sinal de confirmação tardia só depois do COMMIT, nunca em rollback', async () => {
+  test.each([
+    'rascunho',
+    'navegação',
+  ] as const)('%s: sinal de confirmação tardia só depois do COMMIT, nunca em rollback', async (operacao) => {
     for (const confirmado of [false, true]) {
       const { scope } = child()
       const fixture = await activityFixture()
@@ -12982,18 +12986,29 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       })
       const repo = new DrizzleLearningActivityRepository(atrasado, () => new Date(agora))
       const error = await rejected(() =>
-        repo.save(
-          scope,
-          { lessonId: fixture.lessonId, progress: fixture.progress },
-          fixture.publication,
-        ),
+        operacao === 'navegação'
+          ? repo.navigate(scope, fixture.lessonId, fixture.sectionId, false, fixture.publication)
+          : repo.save(
+              scope,
+              { lessonId: fixture.lessonId, progress: fixture.progress },
+              fixture.publication,
+            ),
       )
       expect(error).toBeInstanceOf(LearningIdentityUnavailableError)
-      expect(error instanceof LearningProgressConfirmationExpiredError).toBe(confirmado)
+      expect(error instanceof LearningProgressConfirmationExpiredError).toBe(
+        confirmado && operacao === 'rascunho',
+      )
+      expect(error instanceof LearningNavigationConfirmationExpiredError).toBe(
+        confirmado && operacao === 'navegação',
+      )
       const salvo = await new DrizzleLearningActivityRepository(db, clock).read(
         scope,
         fixture.lessonId,
       )
+      if (operacao === 'navegação') {
+        expect(salvo.sectionId).toBe(confirmado ? fixture.sectionId : null)
+        continue
+      }
       expect(salvo.blocks.some((b) => b.blockId === fixture.videoId)).toBe(confirmado)
       if (confirmado)
         expect(salvo.blocks.find((b) => b.blockId === fixture.videoId)?.updatedAt).toBe(
