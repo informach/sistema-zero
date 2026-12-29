@@ -124,6 +124,31 @@ const marcas = (
 const daquiAUmMes = '2027-01-18T10:00:00.000Z'
 
 describe('a galeria em cada faixa', () => {
+  for (const faixa of ['faisca', 'explorador'] as const) {
+    test(`${faixa}: três capas separadas no cartão de histórias e prancha inteira no Explorador`, async () => {
+      const galleryArt = {
+        blank: '/vazio.svg',
+        faisca: ['/foguete.svg', '/gato.svg', '/sapo.svg'],
+        explorador: ['/sapo.svg', '/foguete.svg', '/cao.svg'],
+      } as const
+      montar(faixa, { galleryArt, quadros: [] })
+      const pronta = await botao(
+        faixa === 'faisca' ? /^Começar de uma história/ : /^Mudar uma pronta/,
+      )
+      expect(
+        Array.from(pronta.querySelectorAll('.kz-comeco__arte > img'), (img) =>
+          img.getAttribute('src'),
+        ),
+      ).toEqual([...galleryArt[faixa]])
+      if (faixa === 'explorador') {
+        const comeco = await botao(/^Do começo/)
+        expect(comeco.querySelector('.kz-comeco__arte > img')?.getAttribute('src')).toBe(
+          galleryArt.blank,
+        )
+      }
+    })
+  }
+
   test('Faísca: a mais nova primeiro, os dois começos e quanto da história está pronto', async () => {
     montar('faisca', {
       quadros: [

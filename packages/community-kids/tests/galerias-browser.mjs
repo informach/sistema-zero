@@ -23,6 +23,22 @@ const FAIXAS = [
 const DESDE_CONSTRUTOR = FAIXAS.slice(2)
 const botao = (nome) => (p) => p.getByRole('button', { name: nome, exact: true }).first().click()
 
+async function conferirModelos(page) {
+  if (new URL(page.url()).searchParams.get('faixa') !== 'faisca') return
+  const fotos = page.locator('.kz-comeco--claro .kz-comeco__arte > img')
+  await fotos.first().waitFor()
+  const caixas = await fotos.evaluateAll((imgs) =>
+    imgs.map((img) => img.getBoundingClientRect().toJSON()),
+  )
+  assert.equal(caixas.length, 3)
+  if (page.viewportSize().width !== 1440) return
+  for (const [i, caixa] of caixas.entries()) {
+    assert.equal(caixa.width, 150)
+    assert.equal(caixa.height, 112)
+    if (i) assert.equal(caixa.left - caixas[i - 1].right, 16)
+  }
+}
+
 /** [ferramenta, cena, nome da foto, faixas, toques] */
 async function conferirCapa(page) {
   const faixa = new URL(page.url()).searchParams.get('faixa')
@@ -60,7 +76,7 @@ async function conferirGaleriaVazia(page) {
 }
 
 const TELAS = [
-  ['estudio', 'cheia', 'GalEstudio', FAIXAS],
+  ['estudio', 'cheia', 'GalEstudio', FAIXAS, conferirModelos],
   ['pinta', 'cheia', 'GalPinta', FAIXAS, conferirCapa],
   ['molda', 'cheia', 'GalMolda', FAIXAS],
   ['pensa', 'cheia', 'GalPensa', FAIXAS],

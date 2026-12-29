@@ -4995,11 +4995,21 @@
         }
         &.kz-comeco--claro .kz-comeco__arte {
           width: 100%;
-          height: 8.5rem;
-          flex: none;
+          flex: 1;
+          align-items: center;
+          justify-content: center;
           margin-top: 0;
-          padding: 1.75rem 1.5rem 0;
-          gap: 0.75rem;
+          padding: 1.375rem 1.5rem 0;
+          gap: 1rem;
+          /* Três capas de 150 × 112 no desktop. Encolhem juntas antes do tablet. */
+          > * {
+            flex: 0 1 9.375rem;
+            width: 9.375rem;
+            min-width: 0;
+            height: auto;
+            aspect-ratio: 150 / 112;
+            border-radius: 1.375rem;
+          }
         }
         .kz-comeco__pe {
           padding: 0.875rem 1.5rem 1.5rem;
