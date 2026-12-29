@@ -121,13 +121,14 @@ function SecaoDosCreditos({
           Crédito de curso
         </h2>
         <p className="text-[0.85rem] text-muted-foreground">
-          Se decidir assinar, o valor de um curso avulso pode virar desconto na primeira cobrança,
-          conforme o prazo e o limite do crédito. Confira o desconto antes de concluir a assinatura.
+          A compra de um curso avulso pode dar desconto na primeira cobrança da assinatura. O valor
+          depende do prazo e do limite do crédito e aparece antes da confirmação da compra. O
+          desconto não se aplica às renovações.
         </p>
         {view.otherAdult ? (
           <p className="text-[0.9rem]">
-            Se outro adulto da família for assinar, você pode autorizar o uso do crédito. Essa
-            escolha não muda seu acesso ao curso.
+            Você escolhe se o outro adulto da família pode usar o crédito. Seu acesso ao curso
+            continua o mesmo.
           </p>
         ) : null}
       </div>
@@ -206,9 +207,10 @@ function SecaoDosCreditos({
           }
         >
           <p className="text-muted-foreground">
-            O outro adulto da família poderá usar o valor de “{confirming.name}” para abater a
-            primeira cobrança da assinatura. Você pode retirar a autorização para pedidos futuros.
-            Pedidos já aceitos mantêm o desconto.
+            Você autoriza o outro adulto da família a usar o crédito disponível de “
+            {confirming.name}” na primeira cobrança da assinatura. Seu acesso ao curso continua o
+            mesmo. Você pode retirar a autorização para pedidos futuros. Pedidos já aceitos mantêm o
+            desconto.
           </p>
         </Dialog>
       ) : null}
