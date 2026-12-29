@@ -1864,8 +1864,14 @@
       .kz-programa__dentro {
         --fx-vao: 0.875rem;
       }
-      .kz-programa .kz-balao > .kz-figura {
-        --kz-vezes: 0.55;
+      &:is([data-band="faisca"], [data-band="explorador"]) .kz-balao > .kz-figura {
+        --kz-vezes: 0.6;
+      }
+      .kz-programa__comandos {
+        padding-block: 4px;
+      }
+      .kz-pe-no-programa {
+        padding-block: 0.375rem;
       }
       .kz-programa .kz-balao__caixa {
         padding-block: 0.35em;

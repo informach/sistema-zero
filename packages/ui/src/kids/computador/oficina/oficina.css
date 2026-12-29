@@ -59,16 +59,16 @@
   .kz-missao-na-aula:not([data-cheia]) .kz-ofi {
     --ofi-janela: 4.5rem;
     &[data-faixa="faisca"] {
-      --ofi-janela: 9.5rem;
+      --ofi-janela: 10.5rem;
     }
     &[data-faixa="explorador"] {
-      --ofi-janela: 7.5rem;
+      --ofi-janela: 8rem;
     }
     &[data-faixa="construtor"] {
-      --ofi-janela: 2.75rem;
+      --ofi-janela: 5.25rem;
     }
     &[data-faixa="visionario"] {
-      --ofi-janela: 7rem;
+      --ofi-janela: 8.5rem;
     }
   }
   /* Em tela baixa, o que é de ler aperta; o que é de tocar continua do mesmo tamanho. */
@@ -93,13 +93,22 @@
         }
       }
     }
-    .kz-missao-na-aula:not([data-cheia]):has(.kz-ofi) .kz-balao > .kz-figura {
+    .kz-missao-na-aula:not([data-cheia]) .kz-ofi {
+      --fx-vao: 1rem;
+      --ofi-ideia: 0.72;
+    }
+    .kz-missao-na-aula:not([data-cheia]):is([data-band="faisca"], [data-band="explorador"]):has(
+        .kz-ofi
+      )
+      .kz-balao
+      > .kz-figura {
       --kz-vezes: 0.75;
     }
     /* O Meu Computador afina a moldura dele: sobra mais para a barraca. */
     @container kz-janela (width >= 50rem) {
       .kz-pc-livre:not([data-ampliado]) .kz-ofi {
         --ofi-janela: 4.5rem;
+        --ofi-ideia: 0.62;
         &[data-faixa="faisca"] {
           --ofi-janela: -2.5rem;
         }
@@ -111,14 +120,6 @@
           --ofi-cena-baixa: 12rem;
         }
       }
-    }
-  }
-  /* Os botões ficam à vista também na janela do tablet, enquanto a rodada rola. */
-  @container kz-janela (width >= 32rem) {
-    .kz-programa__dentro:has(.kz-ofi) > .kz-pe-no-programa {
-      position: sticky;
-      z-index: 2;
-      bottom: calc(var(--fx-vao) * -0.55);
     }
   }
   /* O palco dos jogos não aparece em volta: a rodada já tem os próprios cartões. */
@@ -686,30 +687,33 @@
   }
   .kz-ofi-ideia {
     display: grid;
-    grid-template-columns: repeat(2, 6.5rem);
-    gap: 3.5rem 3rem;
+    /* `--ofi-ideia`: em tela baixa, o desenho inteiro encolhe junto. */
+    --lado: calc(6.5rem * var(--ofi-ideia, 1));
+    --braco: calc(3.5rem * var(--ofi-ideia, 1));
+    grid-template-columns: repeat(2, var(--lado));
+    gap: var(--braco) 3rem;
     place-items: center;
     position: relative;
     > span,
     > b {
       display: grid;
       place-items: center;
-      border-radius: 1.75rem;
+      border-radius: calc(1.75rem * var(--ofi-ideia, 1));
       background: #fff;
     }
     /* Os dois braços que ligam cada escolha ao objeto. */
     > span::after {
       position: absolute;
-      top: 6.5rem;
+      top: var(--lado);
       width: 0.75rem;
-      height: 4.25rem;
+      height: calc(var(--braco) + 0.75rem);
       background: color-mix(in oklab, var(--kz-cor) 45%, #fff);
       content: "";
     }
     > span {
       z-index: 1;
-      width: 6.5rem;
-      height: 6.5rem;
+      width: var(--lado);
+      height: var(--lado);
       box-shadow: 0 0 0 4px var(--kz-cor);
       color: var(--kz-cor);
     }
@@ -721,17 +725,17 @@
       z-index: 1;
       grid-column: 1 / -1;
       width: 100%;
-      height: 7.5rem;
+      height: calc(7.5rem * var(--ofi-ideia, 1));
       background: var(--kz-cor);
       color: var(--kz-tinta, #fff);
     }
     svg {
-      width: 3.75rem;
-      height: 3.75rem;
+      width: calc(3.75rem * var(--ofi-ideia, 1));
+      height: calc(3.75rem * var(--ofi-ideia, 1));
     }
     > b > svg {
-      width: 5rem;
-      height: 5rem;
+      width: calc(5rem * var(--ofi-ideia, 1));
+      height: calc(5rem * var(--ofi-ideia, 1));
     }
   }
 
@@ -983,7 +987,7 @@
 
   /* ── As rodadas, no pé da janela ── */
   /* Na janela do tablet, as estrelas já contam a rodada: o nome dela fica para o leitor de tela. */
-  @container kz-janela (32rem <= width < 43rem) {
+  @container kz-janela (32rem <= width < 45rem) {
     .kz-ofi-rodadas > span:first-child {
       position: absolute;
       width: 1px;
