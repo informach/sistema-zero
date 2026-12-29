@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testin
 import { LibraryActivities } from '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
 import { adiantar, oQueJaFez, pedir } from '../../src/components/kids/bibliotecas/adiantado'
 import { BibliotecaComMapa } from '../../src/components/kids/bibliotecas/biblioteca-com-mapa'
+import { lerDesenho } from '../../src/components/kids/bibliotecas/desenho'
 import { useEdicaoDoMapa } from '../../src/components/kids/bibliotecas/edicao-do-mapa'
 import { useEstrelas } from '../../src/components/kids/bibliotecas/estrelas'
 import { Laboratorios } from '../../src/components/kids/bibliotecas/ilha-do-laboratorio'
@@ -78,14 +79,13 @@ test('a espera do quadro não gasta a leitura da ilha antes de receber os jogos'
     return Response.json([])
   })
   const sair = adiantar(LIB, Promise.resolve(Response.json([])))
+  const mapa = { faixa: 'faisca', materia: 'computacao', nivel: 'intermediario' } as const
   try {
     const espera = render(
       <Laboratorios.Provider value={missoes}>
         <BibliotecaComMapa
           libraryId={LIB}
-          faixa="faisca"
-          materia="computacao"
-          nivel="intermediario"
+          {...mapa}
           jogos={null}
           voltar={{ href: '/bibliotecas', label: 'Voltar' }}
           abrir={() => ({ onClick() {} })}
@@ -94,6 +94,9 @@ test('a espera do quadro não gasta a leitura da ilha antes de receber os jogos'
       { wrapper: naFaixa('faisca') },
     )
     espera.unmount()
+    // A arte carrega mesmo após desmontar. Aguarde a promessa compartilhada antes que
+    // o próximo teste substitua o fetch do SVG pelo do acervo.
+    await lerDesenho(mapa).catch(() => undefined)
     await pedir(oQueJaFez.daIlha(LIB))
     expect(chamadas.filter((url) => url.includes('/tentativas'))).toHaveLength(0)
   } finally {
