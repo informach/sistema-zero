@@ -35,6 +35,7 @@ export const nomeDoMapa = (materia: Materia, faixa: AgeBand, nivel: NivelDoMapa)
  */
 export function BibliotecaComMapa({
   libraryId,
+  niveisDaTrilha,
   jogos,
   ultimo = null,
   terminou,
@@ -42,6 +43,7 @@ export function BibliotecaComMapa({
   ...resto
 }: Omit<PropsDoMapaDasBibliotecas, 'titulo' | 'desenho' | 'cena' | 'niveis' | 'jogos'> & {
   libraryId: string
+  niveisDaTrilha?: PropsDoMapaDasBibliotecas['niveis']
   jogos: PropsDoMapaDasBibliotecas['jogos'] | null
 }) {
   const { faixa, materia, nivel, voltar, final } = resto
@@ -50,7 +52,7 @@ export function BibliotecaComMapa({
   // O quadro pode desmontar a espera antes de enviar os jogos. Só a montagem
   // com paradas deve consumir a cópia do histórico reservada para a ilha.
   const bibliotecaPronta = jogos ? libraryId : null
-  const vizinhas = useVizinhas(bibliotecaPronta)
+  const vizinhas = useVizinhas(niveisDaTrilha ? null : bibliotecaPronta)
   const missoes = useContext(Laboratorios)
   const doLaboratorio = useEstrelas(
     missoes.length ? bibliotecaPronta : null,
@@ -105,7 +107,7 @@ export function BibliotecaComMapa({
         const missao = missoes[jogo - quantos - 1]
         return missao ? { como: Link, prefetch: false, href: missao.href } : abrir(jogo)
       }}
-      niveis={vizinhas.niveis}
+      niveis={niveisDaTrilha ?? vizinhas.niveis}
       final={
         final ??
         (materia === 'digitacao' && vizinhas.final

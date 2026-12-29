@@ -8,6 +8,7 @@ import socket
 import struct
 import sys
 import tempfile
+import time
 import unittest
 import uuid
 from pathlib import Path
@@ -15,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from apoio import PASTA, SalaDeEnsaio, chave, conectar, esperar, servidor_da_sala  # noqa: E402
 
-from sistemazero_multiplayer import protocolo  # noqa: E402
+from sistemazero_multiplayer import cliente, protocolo  # noqa: E402
 from sistemazero_multiplayer.cliente import Conexao, RecusaDaConexao  # noqa: E402
 from sistemazero_multiplayer.jogo import ErroDoJogo, carregar_jogo  # noqa: E402
 from sistemazero_multiplayer.kernel import ErroDoKernel, Kernel  # noqa: E402
@@ -130,6 +131,74 @@ class ServidorDaSala(unittest.TestCase):
         esperar(lambda: segunda.conectada, mensagem='a conexão de volta')
         self.assertEqual(segunda.vaga, vaga)
         self.assertEqual(self.sala.ler(lambda s: sorted(s.lugares)), [1, 2, 3, 4])
+
+    def entradas_da_vaga(self, vaga):
+        return sum(m.startswith(f'Jogador {vaga} na sala (') for m in self.sala.mensagens)
+
+    def test_a_rede_que_some_sem_fechar_e_percebida_pelo_silencio_e_ele_volta_pela_chave(self):
+        # Ensaio da rede de casa (28/12): o Wi-Fi que cai não fecha a conexão; o computador só
+        # percebia quando a rede voltava e o TCP retransmitia (52 s para voltar de 30 s sem rede).
+        # Aqui a sala segue "mandando" para a conexão antiga, mas nada chega: como a rede que sumiu.
+        self.entrar_quatro()
+        self.comecar()
+        terceira = self.conexoes[2]
+        vaga = terceira.vaga
+
+        def calar(servidor):
+            escritor = servidor.lugares[vaga].escritor
+            escritor.write = lambda dados: None
+        self.sala.ler(calar)
+        calada = time.monotonic()
+        esperar(lambda: self.entradas_da_vaga(vaga) >= 2, tempo=cliente.SILENCIO_MAXIMO + 5,
+                mensagem='a volta pela chave depois do silêncio')
+        self.assertGreaterEqual(time.monotonic() - calada, cliente.SILENCIO_MAXIMO)
+        esperar(lambda: terceira.conectada, mensagem='a conexão de volta')
+        self.assertEqual(terceira.vaga, vaga)
+        self.assertEqual(self.sala.ler(lambda s: sorted(s.lugares)), [1, 2, 3, 4])
+        # Os estados voltam a chegar pela conexão nova.
+        tick = ultimo(terceira, self.guardados)['publicState']['tick']
+        esperar(lambda: ultimo(terceira, self.guardados)['publicState']['tick'] > tick + 10,
+                mensagem='os estados depois da volta')
+
+    def test_no_saguao_e_na_pausa_a_sala_calada_nao_derruba_ninguem(self):
+        # Controle do vigia: sem rodada correndo, a sala não manda estados e ninguém caiu.
+        self.entrar_quatro()
+        time.sleep(cliente.SILENCIO_MAXIMO + 1)
+        self.comecar()
+        self.sala.comando('p')
+        self.assertEqual(self.sala.ler(lambda s: s.sala.status), 'paused')
+        time.sleep(cliente.SILENCIO_MAXIMO + 1)
+        for conexao in self.conexoes:
+            self.assertTrue(conexao.conectada)
+            self.assertEqual(self.entradas_da_vaga(conexao.vaga), 1)
+        self.sala.comando('')
+        tick = ultimo(self.conexoes[0], self.guardados)['publicState']['tick']
+        esperar(lambda: ultimo(self.conexoes[0], self.guardados)['publicState']['tick'] > tick + 10,
+                mensagem='a partida de volta depois da pausa')
+
+    def test_a_volta_acha_a_sala_em_ate_um_segundo_depois_que_a_rede_volta(self):
+        # Antes, as esperas dobravam até 8 s: com a rede fora por 8 s, a volta só vinha 7,75 s depois
+        # de a rede voltar. Agora, até o prazo da sala, uma tentativa a cada segundo.
+        self.entrar_quatro()
+        self.comecar()
+        primeira = self.conexoes[0]
+        vaga = primeira.vaga
+        sem_rede_ate = [float('inf')]
+        conectar_de_verdade = primeira._conectar
+
+        def conectar_pela_rede(endereco, timeout):
+            if time.monotonic() < sem_rede_ate[0]:
+                raise OSError('a rede deste computador está fora')
+            return conectar_de_verdade(endereco, timeout=timeout)
+        primeira._conectar = conectar_pela_rede
+        primeira._sock.shutdown(socket.SHUT_RDWR)
+        esperar(lambda: not primeira.conectada, mensagem='a queda')
+        sem_rede_ate[0] = time.monotonic() + 8
+        esperar(lambda: time.monotonic() >= sem_rede_ate[0], tempo=10, mensagem='a rede de volta')
+        esperar(lambda: primeira.conectada, tempo=2.5,
+                mensagem='a volta logo depois de a rede voltar')
+        self.assertEqual(primeira.vaga, vaga)
+        self.assertEqual(self.entradas_da_vaga(vaga), 2)
 
     def test_quem_caiu_e_nao_voltou_libera_o_lugar_depois_do_prazo(self):
         prazo = servidor_da_sala.PRAZO_PARA_VOLTAR

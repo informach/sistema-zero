@@ -224,6 +224,7 @@
     "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts",
     "./multiplayer": "./src/multiplayer/index.ts",
     "./multiplayer/limits": "./src/multiplayer/limits.ts",
+    "./multiplayer/output-projection": "./src/multiplayer/output-projection.ts",
     "./multiplayer/packed-heightfield": "./src/multiplayer/packed-heightfield.ts",
     "./multiplayer/packed-trimesh": "./src/multiplayer/packed-trimesh.ts",
     "./multiplayer/composition": "./src/multiplayer/composition.ts",

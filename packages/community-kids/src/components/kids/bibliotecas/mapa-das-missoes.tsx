@@ -17,7 +17,7 @@ import { desenhoDasMissoes } from './etapa-com-mapa'
 /** O que toda biblioteca passa ao mapa, sem mexer. */
 export type DaBiblioteca = Pick<
   ComponentProps<typeof BibliotecaComMapa>,
-  'libraryId' | 'voltar' | 'final' | 'avaliacoes'
+  'libraryId' | 'voltar' | 'final' | 'avaliacoes' | 'niveisDaTrilha'
 >
 
 const ACOMPANHAR = [

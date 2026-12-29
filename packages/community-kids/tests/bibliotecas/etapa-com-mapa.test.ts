@@ -14,6 +14,7 @@ import {
   desenhoDoDocumento,
   etapaTemMapa,
   mapaDaEtapa,
+  niveisDaDigitacao,
   provaDaEtapa,
   separarLaboratorios,
 } from '../../src/components/kids/bibliotecas/etapa-com-mapa'
@@ -135,4 +136,20 @@ test('as missões do computador seguem o número do título, em qualquer ordem q
     'Procure no mural',
     'Dois cartazes',
   ])
+})
+
+test('trocar o nível da Digitação preserva a trilha e não inclui outra faixa, curso ou desafio', () => {
+  const items = [
+    curso,
+    biblioteca('base', ['Ache a vogal', 'O eco da letra', 'Troca de tecla']),
+    biblioteca('outra', ['Mãos na base', 'Folha por folha', 'Canteiros separados']),
+    biblioteca('meio', ['Três batidas', 'Dois sons', 'Um toque por vez']),
+    biblioteca('prova', ['Desafio final']),
+  ]
+  expect(niveisDaDigitacao({ id: 't', items }, 'faisca').map(({ id, href }) => [id, href])).toEqual(
+    [
+      ['basico', '/trilhas/t/biblioteca/base'],
+      ['intermediario', '/trilhas/t/biblioteca/meio'],
+    ],
+  )
 })

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { resolve } from 'node:path'
 
 // HappyDOM só no processo filho, como na mesa de peças: o resto da suíte mantém fetch nativo.
-test('o palco da biblioteca: a pergunta fixa, a segunda parte e a mesma resposta de novo, num DOM isolado', async () => {
+test('o palco da biblioteca e a Digitação na aula em um DOM isolado', async () => {
   const child = Bun.spawn(
     [
       process.execPath,
@@ -21,7 +21,7 @@ test('o palco da biblioteca: a pergunta fixa, a segunda parte e a mesma resposta
     ])
     const output = `${out}${err}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b3 pass\b/)
+    expect(output).toMatch(/\b4 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(timer)
