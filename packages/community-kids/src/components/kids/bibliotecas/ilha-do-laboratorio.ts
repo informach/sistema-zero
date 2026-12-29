@@ -12,6 +12,7 @@ import {
   FileText,
   Folder,
   Grid3x3,
+  Keyboard,
   type LucideIcon,
   Monitor,
   Pencil,
@@ -43,6 +44,13 @@ interface Ilha {
 
 /** A ilha que o computador das atividades põe no mapa de cada matéria. */
 export const ILHA_DO_LABORATORIO: Readonly<Record<Materia, Ilha>> = {
+  digitacao: {
+    nome: 'No teclado',
+    marco: 'cabine',
+    icones: [Keyboard, Pencil, FileText],
+    daFaisca: [Keyboard, Pencil, FileText],
+    treina: ['Encontrar as teclas', 'Digitar em sequência', 'Revisar o que escreveu'],
+  },
   computacao: {
     nome: 'O computador',
     marco: 'cabine',

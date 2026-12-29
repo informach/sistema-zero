@@ -93,6 +93,7 @@ export function SemJogos({ mostrar }: { mostrar: Mostrar }) {
   return (
     <Recado
       daPagina
+      className="kz-mural-vazio"
       titulo={titulo}
       figura={<Familia arte="brincar" faixa={faixa} />}
       ouvir={[titulo, ...(frase ? [frase] : [])]}

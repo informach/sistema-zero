@@ -95,13 +95,7 @@ export function TrilhaDeAgora({ faixa, track }: { faixa: AgeBand; track: Learner
         <p>Todas as etapas estão abertas para rever.</p>
       )}
       {track.total === 0 ? null : jovem ? (
-        <Progresso
-          feito={track.done}
-          total={track.total}
-          rotulo="Etapas da trilha"
-          conta={conta}
-          className="max-w-md"
-        />
+        <Progresso feito={track.done} total={track.total} rotulo="Etapas da trilha" conta={conta} />
       ) : (
         <div>
           <Bolinhas feitas={track.done} total={track.total} rotulo={conta} />

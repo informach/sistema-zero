@@ -5,6 +5,10 @@
   "title": "Perímetro",
   "blocks": [
     {
+      "key": "video-1",
+      "plannedVideo": "Título: Perímetro. Manter os pares de parênteses e a ordem dos sinais. Mostre o bloco Faça você. Observe onde a soma termina. Feche o parêntese antes de continuar a expressão. Demonstre “(3 + 4)” no teclado e mostre como concluir a rodada e conferir."
+    },
+    {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
@@ -16,8 +20,8 @@
       "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Faça você",
-        "instructions": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+        "title": "Digitação",
+        "instructions": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -30,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
                 ],
@@ -90,7 +94,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
                 ],
@@ -150,7 +154,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Copie o modelo e toque em Voltar à atividade. Depois, confira.",
+                "prompt": "Copie o modelo, toque em Concluir rodada e depois em Conferir.",
                 "hints": [
                   "Observe onde a soma termina. Feche o parêntese antes de continuar a expressão."
                 ],
@@ -211,10 +215,10 @@
   "sections": [
     {
       "key": "faca-voce",
-      "title": "Faça você",
+      "title": "Digitação",
       "objective": "Manter os pares de parênteses e a ordem dos sinais.",
       "intent": "application",
-      "blockKeys": ["orientacao", "faca-voce"],
+      "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

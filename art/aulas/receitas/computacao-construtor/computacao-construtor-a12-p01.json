@@ -122,10 +122,7 @@
       "ate": "a caixa de ovos passou certinho pelo leitor.",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }

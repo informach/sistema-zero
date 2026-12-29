@@ -19,6 +19,7 @@ import MesaVirtual from '../src/components/simulador'
 import { desenhoDoComputador } from '../src/components/simulador/desenhos'
 import { chaveLivre, exemploLivre, naMesa, restaurar } from '../src/components/simulador/livre'
 import { ambienteLivre } from '../src/components/simulador/meu-computador'
+import { MissaoNaAula } from '../src/components/simulador/na-aula'
 import { convitePara } from '../src/components/simulador/programas'
 import { comMaisUma, pedidoDoPasso, semAUltima } from '../src/components/simulador/registro'
 
@@ -366,4 +367,44 @@ test('o arquivo salvo pode ser reaberto, com registro por perfil e faixa', () =>
   expect(chaveLivre('a', 'construtor')).not.toBe(chaveLivre('b', 'construtor'))
   expect(chaveLivre('a', 'construtor')).not.toBe(chaveLivre('a', 'faisca'))
   expect(() => restaurar(c, '[["oficina","sim"]]')).toThrow()
+})
+
+test('na aula, as práticas ficam no cartão, sem mesa nem diálogo de tela cheia', () => {
+  for (const band of FAIXAS_DO_COMPUTADOR) {
+    for (const app of ['Oficina de Ideias', 'Digitação'] as const) {
+      const config: SimConfig = {
+        ...ambienteLivre(band).config,
+        title: app,
+        apps: [app],
+        panel: undefined,
+        ...(app === 'Digitação' ? { typing: { level: 1, round: 1 } } : { workshop: { round: 1 } }),
+      }
+      const tela = renderToStaticMarkup(
+        <MissaoNaAula
+          faixa={band}
+          programa={app}
+          fala={{ pose: 'thinking', children: 'Faça você.', ouvir: ['Faça você.'] }}
+          comandos={null}
+          acao={null}
+        >
+          <MesaVirtual
+            config={config}
+            play={{ mechanic: 'simulador', id: config.id, steps: [] }}
+            disabled={false}
+            marks={new Set()}
+            onPlay={() => {}}
+            onSay={() => {}}
+          />
+        </MissaoNaAula>,
+      )
+      expect(tela).not.toContain('Meu Computador')
+      expect(tela).toContain('Expandir')
+      expect(tela).toContain('kz-pratica-na-aula')
+      expect(tela).not.toContain('kz-computador')
+      expect(tela).toContain(app)
+      expect(tela).not.toContain('kz-pratica-direta')
+      expect(tela).not.toContain('data-ampliado="true"')
+      expect(tela).not.toContain('aria-label="Fechar"')
+    }
+  }
 })

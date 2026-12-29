@@ -30,6 +30,7 @@ export function Oficina({
       tarefa={
         c.workshop && {
           ...c.workshop,
+          naAula: direta === 'aula',
           titulo: c.title,
           concluir: (valor) => {
             if (s.values.oficina === 'sim' || act('oficina', valor)) janela.onFechar?.()

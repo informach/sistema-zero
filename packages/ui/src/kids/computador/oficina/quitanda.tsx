@@ -151,7 +151,13 @@ export function Quitanda({ dados, faixa, atualiza, bip, ouvir, imagens, proximo,
         </p>
         {acertou ? (
           <Avancar acao={proximo}>
-            {tarefa ? 'Voltar à atividade' : dia === 2 ? 'Terminar' : 'Próximo pedido'}
+            {tarefa
+              ? tarefa.naAula
+                ? 'Concluir rodada'
+                : 'Voltar à atividade'
+              : dia === 2
+                ? 'Terminar'
+                : 'Próximo pedido'}
           </Avancar>
         ) : (
           <Botao

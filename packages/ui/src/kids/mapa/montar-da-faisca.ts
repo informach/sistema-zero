@@ -43,7 +43,7 @@ interface Comprida {
   enfeite: string
 }
 /** A ilha comprida de cada matéria. A primeira parada é a mais perto de onde o caminho vem. */
-const COMPRIDA: Record<Materia, Comprida> = {
+const COMPRIDA: Record<Exclude<Materia, 'digitacao'>, Comprida> = {
   computacao: {
     altura: 960,
     desde: 660,
@@ -261,7 +261,7 @@ function deitado(pedido: PedidoDoMapa): MapaMontado {
     }),
   )
   const ilha = daIlhaComprida(lugares)
-  const nova = ilha < 0 ? null : COMPRIDA[materia]
+  const nova = ilha < 0 || materia === 'digitacao' ? null : COMPRIDA[materia]
   const inteira = nova?.altura ?? jeito.altura
   const altura = Math.round(inteira * f)
   const terraNova = nova

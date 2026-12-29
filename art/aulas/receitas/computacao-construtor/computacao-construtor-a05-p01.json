@@ -212,10 +212,7 @@
       "ate": "Se a luz está fraca, troca as pilhas;",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -233,10 +230,7 @@
       "ate": "O que a Debinha faz com ela? Pense na resposta.",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }

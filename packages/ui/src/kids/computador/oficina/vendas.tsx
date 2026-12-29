@@ -143,7 +143,9 @@ export function Negocio({
         ) : (
           <Avancar acao={proximo}>
             {tarefa
-              ? 'Voltar à atividade'
+              ? tarefa.naAula
+                ? 'Concluir rodada'
+                : 'Voltar à atividade'
               : dia === 2
                 ? 'Ver resultado final'
                 : v

@@ -12,7 +12,15 @@ import {
   type VirtualFile,
 } from '@sistemazero/core/activity-games/simulador'
 import { BarraDoComputador, Computador, ProgramasDaMesa } from '@sistemazero/ui/kids/computador'
-import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  type ComponentType,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { usePedidoDaVez } from '../activity-library/games/explorador/pedido-da-vez'
 import type { ExploradorGameProps } from '../activity-library/games/explorador/tipos'
 import { Botao, desde, Passos, Voltar } from '../kids'
@@ -25,11 +33,19 @@ import { Banco, Investimentos, Jornal, Mercado } from './dinheiro'
 import { Desenho, Slides, Texto } from './editores'
 import { Laboratorio } from './laboratorios'
 import { chaveLivre, exemploLivre, naMesa, type Paineis, restaurar } from './livre'
+import { DentroDoBloco } from './na-aula'
 import { Navegador } from './navegador'
 import { Oficina } from './oficina'
 import { PerguntasDaMissao } from './perguntas'
 import { Planilha } from './planilha'
-import { convitePara, OFICINA, pratica, programaDe, programasDoMenu } from './programas'
+import {
+  convitePara,
+  OFICINA,
+  pratica,
+  praticaDireta,
+  programaDe,
+  programasDoMenu,
+} from './programas'
 import { cabe, comMaisUma, type JogadaDoComputador, pedidoDoPasso, semAUltima } from './registro'
 
 const PROGRAMAS: Record<AppDoComputador, ComponentType<Tela>> = {
@@ -79,7 +95,7 @@ type Props = Pick<
 /** O computador das atividades: os programas da missão, com as peças do design system. */
 export default function MesaVirtual(props: Props) {
   const c = props.config
-  const direta = c.apps.length === 1 && (c.typing ? 'Digitação' : c.workshop ? OFICINA : null)
+  const direta = praticaDireta(c)
   if (direta) return <AtividadeDireta key={c.id} {...props} app={direta} />
   return <Mesa {...props} />
 }
@@ -92,15 +108,16 @@ function AtividadeDireta({
   disabled,
   app,
 }: Props & { app: 'Digitação' | typeof OFICINA }) {
+  const naAula = useContext(DentroDoBloco) !== null
   const [saiu, sair] = useState(false)
   const s = useMemo(() => reproduzir(c, play.steps), [c, play.steps])
   const feita = s?.values[app === OFICINA ? 'oficina' : 'digitou'] === 'sim'
   const Pratica = app === OFICINA ? Oficina : Digitacao
   return (
-    <div data-band={c.band}>
+    <div data-band={c.band} className={naAula && !feita ? 'kz-pratica-embutida' : undefined}>
       {s && !disabled && !saiu && !feita ? (
         <Pratica
-          direta
+          direta={naAula ? 'aula' : true}
           c={c}
           s={s}
           faixa={c.band}
@@ -152,7 +169,8 @@ function Mesa({
   const faixa = c.band
   const programas = useMemo(() => c.apps.map((app) => programaDe(faixa, app)), [c.apps, faixa])
   // A prática fica sempre no menu. Os ícones da mesa e a abertura automática seguem a missão.
-  const menuProgramas = livre ? programas : programasDoMenu(faixa, programas)
+  const naAula = useContext(DentroDoBloco) !== null
+  const menuProgramas = livre || naAula ? programas : programasDoMenu(faixa, programas)
   // Uma prática guiada já registrada volta à mesa para conferir.
   const iniciarAberto = (): AppDoComputador[] => {
     if (c.workshop && (!c.steps?.[0]?.app || c.steps[0].app === OFICINA)) {
@@ -290,7 +308,7 @@ function Mesa({
         faixa={faixa}
         rotulo={livre ? c.title : undefined}
         className={livre ? 'kz-pc-livre' : undefined}
-        ampliado={!!livre || ampliado || emPratica}
+        ampliado={!naAula && (!!livre || ampliado || emPratica)}
         onReduzir={livre || emPratica ? undefined : reduzir}
         pedido={
           emPratica ? undefined : livre ? (
@@ -336,7 +354,7 @@ function Mesa({
             hora={duasJanelas ? hora : undefined}
             ampliado={ampliado || emPratica}
             onAmpliar={
-              livre && !emPratica
+              naAula || (livre && !emPratica)
                 ? undefined
                 : () => {
                     if (emPratica && emUso) {

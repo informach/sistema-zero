@@ -216,16 +216,35 @@ export function KidsSpaceViewClient({
     setReloadNonce((n) => n + 1)
   }, [])
 
+  // A lista do Hub traz as novidades da faixa ativa. Uma nova leitura dessa lista
+  // ganha objetos próprios, mesmo se o canal reaparecer com o mesmo id.
+  const leituras = useRef(new WeakSet<HubChannelView>())
+  const marcarLido = useCallback(async (canal: HubChannelView) => {
+    if (!canal.hasUnread || leituras.current.has(canal)) return
+    leituras.current.add(canal)
+    try {
+      await apiSend(`/api/hub/channels/${enc(canal.id)}/seen`, 'POST', {})
+      setChannels((lista) =>
+        lista.map((item) =>
+          item === canal ? { ...item, hasUnread: false, unreadCount: 0 } : item,
+        ),
+      )
+    } catch {
+      // Manter o aviso. Uma nova abertura pode confirmar, sem repetir a escrita em segundo plano.
+      leituras.current.delete(canal)
+    }
+  }, [])
+
   // `isCurrent` evita a corrida de troca de canal: clicar A→B deixa os dois fetches
   // em voo; sem a guarda, se A resolve por último, as threads de A renderizam sob B.
   const loadThreads = useCallback(
-    async (channelId: string, isCurrent?: () => boolean) => {
+    async (canal: HubChannelView, isCurrent?: () => boolean) => {
       const turn = restartThreads()
       setFeedState('loading')
       const stale = () => (isCurrent ? !isCurrent() : false) || !isTurn(turn)
       try {
         const page = await apiGet<HubPage<HubThreadView>>(
-          `/api/hub/channels/${enc(channelId)}/threads${firstPageQuery}`,
+          `/api/hub/channels/${enc(canal.id)}/threads${firstPageQuery}`,
         )
         if (stale()) return
         if (page.audienceBand !== space?.audienceBand) {
@@ -234,17 +253,21 @@ export function KidsSpaceViewClient({
         }
         showFirstPage(page)
         setFeedState('ready')
-        // Marca como visto só depois de uma carga bem-sucedida.
-        apiSend(`/api/hub/channels/${enc(channelId)}/seen`, 'POST', {}).catch(() => {})
-        setChannels((prev) =>
-          prev.map((c) => (c.id === channelId ? { ...c, hasUnread: false } : c)),
-        )
+        void marcarLido(canal)
       } catch (_err) {
         if (stale()) return
         setFeedState('unavailable')
       }
     },
-    [firstPageQuery, restartThreads, isTurn, showFirstPage, space?.audienceBand, audienceChanged],
+    [
+      firstPageQuery,
+      restartThreads,
+      isTurn,
+      showFirstPage,
+      space?.audienceBand,
+      audienceChanged,
+      marcarLido,
+    ],
   )
 
   // Busca DEDICADA da prateleira do Desafio: `?challenge=<key>` faz o hub devolver SÓ
@@ -276,7 +299,7 @@ export function KidsSpaceViewClient({
     if (!channel) return
     setChallengeThreads([])
     let alive = true
-    void loadThreads(channel.id, () => alive)
+    void loadThreads(channel, () => alive)
     void loadChallengeShelf(channel.id, () => alive)
     return () => {
       alive = false
@@ -422,7 +445,7 @@ export function KidsSpaceViewClient({
     feed: {
       state: feedState,
       onRetry: () => {
-        if (channel) void loadThreads(channel.id)
+        if (channel) void loadThreads(channel)
       },
       threads,
       challengeThreads,

@@ -450,7 +450,28 @@ export function ValorDoPc({
   )
 }
 
-/** A prática na biblioteca e no curso ocupa a tela sem montar a mesa ou a barra do computador. */
+// A atividade de aula usa a barra do próprio bloco Faça você, sem abrir um diálogo.
+export function PraticaNaAula({
+  programa,
+  className,
+  onTecla,
+  onSoltarTecla,
+  children,
+}: ComponentProps<typeof Programa>) {
+  return (
+    <section
+      className={clsx('kz-pratica-na-aula', className)}
+      style={tinta(programa.cor)}
+      aria-label={programa.nome}
+      onKeyDownCapture={onTecla}
+      onKeyUpCapture={onSoltarTecla}
+    >
+      <div className="kz-programa__dentro">{children}</div>
+    </section>
+  )
+}
+
+/** A prática na biblioteca ocupa a tela e tem a sua própria saída. */
 export function PraticaDireta({
   programa,
   titulo,

@@ -25,14 +25,14 @@ const FOOTER =
 export function familySubscriptionNoticeTemplates(
   blocks: EmailBlocks,
 ): Array<Omit<CreateTemplateInput, 'id' | 'now'>> {
-  const pausedTitle = 'A assinatura da família foi pausada'
-  const canceledTitle = 'A renovação da assinatura da família foi cancelada'
+  const pausedTitle = 'Recebemos o pedido de pausa da assinatura'
+  const canceledTitle = 'Recebemos o pedido de cancelamento da renovação'
   return [
     {
       key: 'family-subscription-paused',
       channel: 'email',
       name: 'Pausa da assinatura familiar (aviso aos adultos)',
-      subject: 'A assinatura da família foi pausada',
+      subject: 'Recebemos o pedido de pausa da assinatura',
       variables: ['nome', 'quem', 'data', 'dias', 'link'],
       body: blocks.emailLayout({
         preheader: pausedTitle,
@@ -40,16 +40,18 @@ export function familySubscriptionNoticeTemplates(
         footerNote: FOOTER,
         content: [
           blocks.p(
-            'Olá, {{nome}}. <strong>{{quem}}</strong> pausou a assinatura da família no Sistema Zero.',
+            'Olá, {{nome}}. <strong>{{quem}}</strong> pediu uma pausa na assinatura da família.',
           ),
           blocks.p(
-            'O que muda: a próxima renovação não será cobrada. O acesso das crianças continua até <strong>{{data}}</strong>, e o histórico, os projetos e as conquistas ficam guardados.',
+            'Com a confirmação da operadora, as renovações param. O período pago é preservado. <strong>Fim do período pago</strong> · {{data}}.',
           ),
           blocks.p(
-            'Daqui a {{dias}} dias enviamos um lembrete. Nada volta a ser cobrado sem uma nova contratação.',
+            'Se a família ainda não tiver voltado, o lembrete vai para o e-mail de quem paga. Os <strong>{{dias}} dias</strong> contam do fim do período pago ou da data do pedido, se o período já terminou. A assinatura não volta sozinha.',
           ),
-          blocks.p('Se não foi combinado na família, abra a conta para conferir.'),
-          blocks.ctaButton('Abrir a conta da família', '{{link}}'),
+          blocks.p(
+            'Os projetos e as conquistas ficam guardados. Confira o andamento do pedido e a data do lembrete em Compras.',
+          ),
+          blocks.ctaButton('Conferir em Compras', '{{link}}'),
           blocks.fallbackLink('{{link}}'),
         ].join('\n'),
       }),
@@ -58,7 +60,7 @@ export function familySubscriptionNoticeTemplates(
       key: 'family-subscription-canceled',
       channel: 'email',
       name: 'Cancelamento da renovação familiar (aviso aos adultos)',
-      subject: 'A renovação da assinatura da família foi cancelada',
+      subject: 'Recebemos o pedido de cancelamento da renovação',
       variables: ['nome', 'quem', 'data', 'link'],
       body: blocks.emailLayout({
         preheader: canceledTitle,
@@ -66,15 +68,15 @@ export function familySubscriptionNoticeTemplates(
         footerNote: FOOTER,
         content: [
           blocks.p(
-            'Olá, {{nome}}. <strong>{{quem}}</strong> cancelou a renovação da assinatura da família no Sistema Zero.',
+            'Olá, {{nome}}. <strong>{{quem}}</strong> pediu para cancelar a renovação da assinatura da família.',
           ),
           blocks.p(
-            'O que muda: nenhuma nova cobrança acontece. O acesso das crianças continua até <strong>{{data}}</strong>, e o histórico, os projetos e as conquistas ficam guardados.',
+            'Com a confirmação da operadora, as renovações param. <strong>Fim do período pago</strong> · {{data}}. Os cursos comprados separadamente mantêm seus próprios prazos.',
           ),
           blocks.p(
-            'Para voltar depois, basta contratar de novo pela conta. Se não foi combinado na família, abra a conta para conferir.',
+            'Para voltar depois, basta contratar de novo pela conta. Os projetos e as conquistas ficam guardados. Confira o andamento do pedido e a data do lembrete em Compras.',
           ),
-          blocks.ctaButton('Abrir a conta da família', '{{link}}'),
+          blocks.ctaButton('Conferir em Compras', '{{link}}'),
           blocks.fallbackLink('{{link}}'),
         ].join('\n'),
       }),

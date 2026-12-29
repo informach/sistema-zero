@@ -157,11 +157,7 @@
       "ate": "na imagem tudo vira uma camada só,",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -178,11 +174,7 @@
       "de": "Desenhe a seta da placa, salve o projeto e exporte a imagem.",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }

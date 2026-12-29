@@ -113,11 +113,7 @@
       "ate": "aponte as quatro paradas na ordem da viagem.",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }

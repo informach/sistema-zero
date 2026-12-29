@@ -282,8 +282,13 @@ export function myRoutes(deps: MyRoutesDeps) {
           const { email, accountId: actorId } = recentBuyer(headers, PAUSE_REAUTH_MESSAGE)
           const pauseSubscription = deps.pauseSubscription
           if (!pauseSubscription) throw new SubscriptionNotFoundError(params.id)
-          const pause = () =>
-            pauseSubscription.executeForEmail(email, params.id, actorId, body.reminderDays)
+          const pause = (chosenDays?: number | null) =>
+            pauseSubscription.executeForEmail(
+              email,
+              params.id,
+              actorId,
+              chosenDays ?? body.reminderDays,
+            )
           return deps.familyBilling
             ? deps.familyBilling.guardMyAction(
                 {

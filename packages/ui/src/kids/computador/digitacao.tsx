@@ -33,7 +33,7 @@ import { Botao } from '../botao'
 import { Ladrilho } from '../ladrilho'
 import { HortaDoPc, MaoDoPc } from './arte-teclado'
 import { carregar, type Historico, type Resultado, registrar, ritmo } from './historico-digitacao'
-import { PraticaDireta, Programa } from './programa'
+import { PraticaDireta, PraticaNaAula, Programa } from './programa'
 import { marks, nextKey, nomeTecla, TecladoDoPc, virtualKey } from './teclado'
 import { coresDaMissao, icones, niveis } from './treinos'
 
@@ -97,7 +97,7 @@ function Stars({ n }: { n: number }) {
   )
 }
 type Props = {
-  direta?: boolean
+  direta?: boolean | 'aula'
   janela: Omit<ComponentProps<typeof Programa>, 'children'>
   faixa: AgeBand
   missions: readonly Missao[]
@@ -217,7 +217,7 @@ export function DigitacaoDoPc({
     const visibilidade = () => {
       if (document.hidden) blur()
     }
-    const programa = foco.current?.closest('.kz-programa, .kz-pratica-direta')
+    const programa = foco.current?.closest('.kz-programa, .kz-pratica-direta, .kz-pratica-na-aula')
     programa?.addEventListener('pointerdown', porToque)
     window.addEventListener('blur', blur)
     document.addEventListener('visibilitychange', visibilidade)
@@ -319,6 +319,7 @@ export function DigitacaoDoPc({
     )
       return
     if (e.key === 'Escape') {
+      if (direta === 'aula' && e.currentTarget.closest('.kz-missao-na-aula[data-cheia]')) return
       e.preventDefault()
       show('pause')
       return
@@ -398,7 +399,7 @@ export function DigitacaoDoPc({
           : `Use o ${fingers[finger]} ${finger < 5 ? 'esquerdo' : 'direito'}`
   const result = modal === 'finish',
     end = round === 2 && !tarefa
-  const Moldura = direta ? PraticaDireta : Programa
+  const Moldura = direta === 'aula' ? PraticaNaAula : direta ? PraticaDireta : Programa
   return (
     <Moldura
       {...janela}
@@ -417,7 +418,12 @@ export function DigitacaoDoPc({
     >
       {nav && <div className="kz-dt-mobileNav">{nav}</div>}
       {tab === 0 ? (
-        <div className="kz-dt-train" ref={foco} tabIndex={-1}>
+        <div
+          className="kz-dt-train"
+          data-treino-da-aula={direta === 'aula' || undefined}
+          ref={foco}
+          tabIndex={-1}
+        >
           <div className="kz-dt-top">
             <div className="kz-dt-mission">
               <Ladrilho icone={icones[lesson.icon]} cor={coresDaMissao[mission]} />
@@ -649,7 +655,13 @@ export function DigitacaoDoPc({
                   papel={tarefa || end ? 'terminar' : 'seguir'}
                   onClick={() => (tarefa || end ? dismiss() : begin(mission, round + 1))}
                 >
-                  {tarefa ? 'Voltar à atividade' : end ? 'Ver missões' : 'Próxima rodada'}
+                  {direta === 'aula'
+                    ? 'Concluir rodada'
+                    : tarefa
+                      ? 'Voltar à atividade'
+                      : end
+                        ? 'Ver missões'
+                        : 'Próxima rodada'}
                 </Botao>
               </>
             ) : modal === 'pause' ? (

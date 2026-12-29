@@ -167,7 +167,13 @@ export function Projeto({
         </div>
         {aceito ? (
           <Avancar acao={proximo}>
-            {tarefa ? 'Voltar à atividade' : dia === 2 ? 'Ver resultado final' : perfil.proxima}
+            {tarefa
+              ? tarefa.naAula
+                ? 'Concluir rodada'
+                : 'Voltar à atividade'
+              : dia === 2
+                ? 'Ver resultado final'
+                : perfil.proxima}
           </Avancar>
         ) : (
           <Botao cheio grande papel="seguir" icone={Play} onClick={verificar} disabled={!pronto}>

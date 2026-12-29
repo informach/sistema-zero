@@ -126,11 +126,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -186,23 +182,6 @@
   },
   "tratamentoVoz": {
     "sha256": "1859d2400fa58b8b498ceaccdfae18d0ffbac73b268a6bc33e7ac5497f1346f4",
-    "tempos": [
-      [
-        47,
-        47
-      ],
-      [
-        47.37,
-        47.38
-      ],
-      [
-        47.43,
-        47.7
-      ],
-      [
-        48.12,
-        48.12
-      ]
-    ]
+    "tempos": [[47, 47], [47.37, 47.38], [47.43, 47.7], [48.12, 48.12]]
   }
 }
