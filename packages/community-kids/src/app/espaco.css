@@ -1958,3 +1958,11 @@
     line-height: 1.08;
   }
 }
+
+/* Com o palco acima da lista, só uma peça em prova pede ações presas à janela. */
+@container kz-montar (width < 56rem) {
+  [data-montando="personagem"] .kz-montar__pe:not([data-preso]) {
+    position: static;
+    padding-block: 0;
+  }
+}

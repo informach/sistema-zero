@@ -186,6 +186,18 @@ async function conferirMesaDoPersonagem(page) {
   const { width, height } = page.viewportSize()
   if ((width === 390 && height === 844) || (width === 834 && height === 1112)) {
     if (new URL(page.url()).searchParams.get('faixa') === 'faisca') return
+    const pe = page.locator('[data-montando="personagem"] .kz-montar__pe')
+    const medidas = await pe.evaluate((barra) => {
+      const botoes = [...barra.querySelectorAll('button')].map((b) => b.getBoundingClientRect())
+      const caixa = barra.getBoundingClientRect()
+      return {
+        posicao: getComputedStyle(barra).position,
+        antes: botoes[0].top - caixa.top,
+        depois: caixa.bottom - botoes.at(-1).bottom,
+        ladoALado: botoes[0].top === botoes[1].top,
+      }
+    })
+    assert.deepEqual(medidas, { posicao: 'static', antes: 0, depois: 0, ladoALado: width === 834 })
     const palco = await page.locator('[data-montando="personagem"] .kz-montar__palco').boundingBox()
     assert.equal(palco.height, width === 390 ? 340 : 520)
     const botoes = page.locator('.kz-partes-do-personagem button')
