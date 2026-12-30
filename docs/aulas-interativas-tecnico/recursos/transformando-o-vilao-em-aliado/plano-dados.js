@@ -1,0 +1,342 @@
+// Os índices persistidos são estáveis. Acrescente opções no fim, sem reordenar.
+const apelidos = ['Estrela', 'Avião', 'Bola', 'Barco', 'Farol', 'Robô', 'Árvore', 'Cavalo']
+const avatares = ['estrela', 'aviao', 'bola', 'barco', 'farol', 'robo', 'arvore', 'cavalo']
+const usos = ['Assistir', 'Jogar', 'Criar', 'Se comunicar', 'Pesquisar']
+const campos = ['ver', 'jogar', 'criar', 'falar', 'buscar']
+const simbolos = ['filme', 'jogar', 'desenho', 'fala', 'busca']
+const passos = [
+  '',
+  'Interesses e rotina',
+  'Habilidades',
+  'Sua participação',
+  'Vídeos',
+  'Jogos',
+  'Conversas',
+  'Pesquisas',
+  'Criações',
+  'Criar jogos',
+  'A primeira tentativa',
+]
+const perguntas = {
+  idade: [
+    'Qual é a idade do seu filho?',
+    ['Até 4 anos', '5 ou 6 anos', '7 a 9 anos', '10 a 12 anos', '13 a 17 anos'],
+    'coracao',
+    'A faixa de idade ajuda a adaptar as ideias do plano ao seu filho.',
+  ],
+  usos: [
+    'O que ele costuma fazer nas telas?',
+    [
+      ...usos,
+      'Ver vídeos curtos',
+      'Ouvir música ou histórias',
+      'Ler ou estudar',
+      'Ainda vou observar',
+    ],
+    [...simbolos, 'fone', 'musica', 'livro', 'mapa'],
+    'Marque o que acontece aí em casa.',
+  ],
+  foco: [
+    'Em que situação seu filho precisa de ajuda?',
+    [
+      'Esquece uma parte do que combinou',
+      'Se distrai e eu preciso repetir',
+      'Age antes de ouvir até o fim',
+      'Desiste quando algo dá errado',
+      'Se perde na ordem das coisas',
+      'Se irrita quando muda o plano',
+      'Tem uma ideia e se enrola pra contar',
+      'Me chama antes de tentar resolver',
+    ],
+    ['mochila', 'busca', 'vento', 'volta', 'blocos', 'mapa', 'fala', 'chave'],
+    'Marque uma ou duas situações que aconteceram esta semana. Se ele sabia o que precisava entregar na escola, mas não sabia por onde começar, por exemplo, marque “Se perde na ordem das coisas”.',
+  ],
+  apoio: [
+    'O que cabe melhor na sua rotina hoje?',
+    [
+      'Ficar junto e conversar',
+      'Dar uma pista e voltar depois',
+      'Escolher algo que já orienta a criança',
+      'Depende do dia',
+    ],
+    ['coracao', 'chave', 'mapa', 'relogio'],
+    'Você pode usar os três jeitos, até na mesma brincadeira. Marque o que cabe hoje ou escolha “Depende do dia”.',
+  ],
+  tempo: [
+    'Quanto tempo você consegue participar?',
+    [
+      'Só um minutinho',
+      'De 2 a 5 minutos',
+      'De 5 a 10 minutos',
+      'Mais de 10 minutos',
+      'Varia muito',
+    ],
+    'relogio',
+    'É o seu tempo, dentro do que vocês já fazem.',
+  ],
+  ver: [
+    'Quando ele assiste, o que mais prende a atenção?',
+    [
+      'Desenhos e séries',
+      'Como se faz alguma coisa',
+      'Curiosidades e bichos',
+      'Partidas e jogadas',
+      'Humor ou vídeos curtos',
+      'Música e dança',
+      'Não costuma assistir',
+      'Ainda vou reparar',
+    ],
+    ['filme', 'blocos', 'gato', 'bola', 'fone', 'musica', 'volta', 'busca'],
+  ],
+  jogar: [
+    'E na hora de jogar, o que ele mais escolhe?',
+    [
+      'Quebra-cabeça e lógica',
+      'Construção',
+      'Corrida ou esporte',
+      'Fases e aventura',
+      'Partidas com outras pessoas',
+      'Jogos educativos',
+      'Não costuma jogar',
+      'Ainda vou reparar',
+    ],
+    ['chave', 'blocos', 'tenis', 'mapa', 'fala', 'livro', 'volta', 'busca'],
+  ],
+  falar: [
+    'Como ele costuma conversar pela tela?',
+    [
+      'Chamada com a família',
+      'Áudio',
+      'Mensagem escrita',
+      'Figurinhas ou fotos',
+      'Conversa em jogos',
+      'Mostra algo na tela pra alguém de casa',
+      'Não costuma usar assim',
+      'Ainda vou reparar',
+    ],
+    ['chamada', 'fone', 'folha', 'quadrinhos', 'jogar', 'casa', 'volta', 'busca'],
+  ],
+  buscar: [
+    'Quando tem uma dúvida, o que ele costuma fazer?',
+    [
+      'Vê um vídeo',
+      'Procura num site',
+      'Pergunta a alguém',
+      'Usa uma assistente ou IA',
+      'Compara duas explicações',
+      'Procura um passo a passo',
+      'Não pesquisa na tela',
+      'Ainda vou reparar',
+    ],
+    ['filme', 'busca', 'fala', 'robo', 'livro', 'blocos', 'volta', 'busca'],
+  ],
+  criar: [
+    'O que dá vontade de fazer na tela?',
+    [
+      'Desenhar',
+      'Inventar histórias',
+      'Editar vídeo ou foto',
+      'Fazer música',
+      'Montar um modelo',
+      'Criar jogos ou programar',
+      'Não quer criar na tela',
+      'Ainda vou reparar',
+    ],
+    ['desenho', 'livro', 'filme', 'musica', 'blocos', 'jogar', 'volta', 'busca'],
+  ],
+  jogo: [
+    'E a ideia de inventar um jogo?',
+    [
+      'Meu filho tem curiosidade',
+      'Quero preparar um jogo pra ele',
+      'Nós dois queremos experimentar',
+      'Agora não',
+    ],
+    ['jogar', 'folha', 'coracao', 'volta'],
+    'Se já tem outra ideia pra criar, pode seguir com ela.',
+  ],
+  exp: [
+    'Quem vai preparar o jogo já tentou antes?',
+    ['Nunca tentou', 'Já fez no papel', 'Já montou um jogo digital', 'Já programa'],
+    ['estrela', 'folha', 'tablet', 'robo'],
+  ],
+  hora: [
+    'Quando seria mais fácil tentar?',
+    [
+      'Depois da escola',
+      'Enquanto organizo o jantar',
+      'No fim de semana',
+      'Quando ele me chama pra ver algo',
+      'A gente vai decidir na hora',
+    ],
+    ['mochila', 'panela', 'casa', 'fala', 'relogio'],
+    'Pense em um momento em que a tela já faz parte da rotina.',
+  ],
+  cuidar: [
+    'O que mais pesa nessa hora?',
+    [
+      'Estou resolvendo outras coisas',
+      'Ele não gosta de interrupção',
+      'Fica difícil encerrar',
+      'Nada disso por enquanto',
+    ],
+    ['relogio', 'fone', 'volta', 'estrela'],
+  ],
+  inicio: [
+    'Por onde vocês querem começar?',
+    [...usos, 'Pode sugerir pra mim'],
+    [...simbolos, 'estrela'],
+    'Vamos usar o que você marcou. Dá pra mudar depois.',
+  ],
+}
+const etapas = [
+  [],
+  ['idade', 'temas', 'usos'],
+  ['foco'],
+  ['apoio', 'tempo'],
+  ['ver'],
+  ['jogar'],
+  ['falar'],
+  ['buscar'],
+  ['criar'],
+  ['jogo', 'exp'],
+  ['hora', 'cuidar', 'inicio'],
+]
+const habilidades = [
+  [
+    'Memória de trabalho',
+    'guardar uma informação e usar essa pista logo depois',
+    'Que detalhe você precisa guardar pra continuar?',
+    'Ele recupera uma pista e usa na próxima escolha.',
+    'Deixe só uma pista à vista. Se precisar, pode olhar de novo.',
+  ],
+  [
+    'Atenção',
+    'escolher onde prestar atenção mesmo com tanta coisa acontecendo',
+    'O que você viu que eu não vi?',
+    'Ele aponta um detalhe que importa e volta a ele.',
+    'Tire o som ou esconda parte da imagem. Olhem só um pedacinho.',
+  ],
+  [
+    'Controle do impulso',
+    'dar uma pausa antes de agir',
+    'Antes de apertar, o que você acha que vai acontecer?',
+    'Ele espera um instante e faz uma previsão antes de agir.',
+    'Escolha uma pausa natural e faça a primeira previsão você.',
+  ],
+  [
+    'Persistência',
+    'voltar a um problema e testar outra saída',
+    'O que dá pra mudar pra tentar de novo?',
+    'Ele altera uma coisa e tenta outra vez, mesmo que ainda não dê certo.',
+    'Ofereça uma pausa. Na volta, vale experimentar uma mudança bem pequena.',
+  ],
+  [
+    'Planejamento',
+    'decidir o que precisa vir primeiro pra chegar a um resultado',
+    'Por onde você quer começar? E depois?',
+    'Ele escolhe o primeiro passo e antecipa o próximo.',
+    'Ofereça dois começos possíveis e deixe a escolha com ele.',
+  ],
+  [
+    'Flexibilidade',
+    'mudar de ideia quando o primeiro plano não funciona',
+    'E se fosse de outro jeito, como você faria?',
+    'Ele considera outra saída ou explica por que prefere a primeira.',
+    'Mostre como você mudaria de ideia e dê tempo pra ele decidir.',
+  ],
+  [
+    'Organização do pensamento',
+    'ligar as ideias pra outra pessoa conseguir acompanhar',
+    'Se eu não tivesse visto, como você me contava?',
+    'Ele ordena duas ideias ou completa uma informação que faltava.',
+    'Ele pode apontar, desenhar ou mostrar duas cenas em ordem.',
+  ],
+  [
+    'Raciocínio e resolução de problemas',
+    'escolher uma pista, levantar uma hipótese e conferir',
+    'O que te faz pensar isso? Como dá pra conferir?',
+    'Ele liga a resposta a uma pista e pensa num jeito de conferir.',
+    'Mostre duas pistas e deixe que ele escolha qual ajuda mais.',
+  ],
+]
+const formatos = [
+  [
+    'Escolham uma cena em que alguém precisa decidir algo.',
+    'Use só o começo de uma etapa do tutorial.',
+    'Voltem ao detalhe que mais chamou a atenção.',
+    'Use uma jogada gravada, antes do lance decisivo.',
+    'Escolham um único trecho conhecido e saiam da sequência automática.',
+    'Usem uma mudança no ritmo ou num passo.',
+  ],
+  [
+    'Separe um movimento que dá pra desfazer.',
+    'Olhem uma parte da construção que ainda pode mudar.',
+    'Aproveite a repetição de uma jogada ou curva.',
+    'Escolha um ponto salvo antes de um obstáculo.',
+    'Espere o intervalo entre partidas. Evite interromper a equipe.',
+    'Procure uma rodada que deixe testar outra resposta e mostre por quê.',
+  ],
+  [
+    'Use um desenho no aplicativo que ele já conhece.',
+    'Comece com uma história de duas cenas.',
+    'Trabalhe com imagens de objetos, sem rostos ou dados pessoais.',
+    'Use dois sons do próprio aplicativo.',
+    'Monte um modelo simples com duas peças.',
+    'Use uma regra que dê pra mudar e testar.',
+  ],
+  [
+    'Combine uma chamada curta com uma pessoa conhecida.',
+    'Gravem um áudio de teste e escutem antes de decidir se vão enviar.',
+    'Use um rascunho de mensagem.',
+    'Escolham um desenho ou uma figurinha sem informações pessoais.',
+    'Façam de conta que vão explicar uma partida a um amigo, fora do chat.',
+    'Ele pode mostrar um trecho na própria tela, lado a lado.',
+  ],
+  [
+    'Escolha um vídeo identificado e procure quem explica.',
+    'Comece num site de museu, biblioteca ou instituição conhecida.',
+    'Usem a resposta da pessoa como ponto de partida pra conferir juntos.',
+    'Use uma resposta sem dados pessoais e confira em uma fonte conhecida antes de confiar.',
+    'Deixe duas explicações abertas e olhem em que elas concordam.',
+    'Procurem o passo que faz diferença no resultado.',
+  ],
+]
+const guias = [
+  [
+    'um vídeo que faz uma pergunta, espera e depois mostra a cena que ajuda a responder',
+    'Use a pausa do próprio vídeo. Deixe que ele dê o palpite antes da explicação.',
+  ],
+  [
+    'uma fase com objetivo claro, nova tentativa e uma pista que explica o que mudou',
+    'Experimente uma rodada. Vale a que permite mudar de estratégia depois do erro.',
+  ],
+  [
+    'um editor com um modelo, uma prévia e um jeito simples de desfazer',
+    'Deixe uma parte do modelo pra ele decidir. Ver a prévia ajuda a escolher o que mudar.',
+  ],
+  [
+    'o gravador do aparelho, com um roteiro bem curto e a opção de ouvir de novo',
+    'Deixe duas perguntas gravadas. “O que aconteceu? E depois?” Ele pode ouvir a própria resposta e regravar. Nada precisa ser enviado.',
+  ],
+  [
+    'um material infantil de uma instituição conhecida com pergunta, pistas e resposta comentada',
+    'Abra o conteúdo antes. Deixe a explicação pro fim, pra ele comparar com a ideia que teve.',
+  ],
+]
+const tentativas = [
+  'Funcionou bem',
+  'Precisou de mais ajuda',
+  'Não quis agora',
+  'Faltou tempo',
+  'Ficou fácil demais',
+  'Ainda não deu pra tentar',
+]
+const ajuste = [
+  'Repita num outro dia e deixe seu filho escolher o exemplo.',
+  'Reduza o desafio. Uma escolha só já basta.',
+  'Respeite a recusa. Espere que ele traga o assunto, sem insistir.',
+  'Na próxima oportunidade, faça só o convite e combine quando vai voltar.',
+  'Troquem de papel. Peça que ele monte um desafio pra você.',
+  'Espere o próximo momento que já faz parte da rotina.',
+]

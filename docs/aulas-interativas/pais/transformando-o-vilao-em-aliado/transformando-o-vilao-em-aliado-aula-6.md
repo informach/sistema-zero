@@ -1,23 +1,27 @@
-# Aula 6. Uma ideia que é dele
+# Aula 6. Quando a conversa acontece pela tela
 
-Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade.
+Dar espaço para seu filho contar, ouvir e perceber o que a outra pessoa ainda não entendeu.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#6)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Um assunto, três vontades | Perceber se o filho prefere desenhar, montar, explicar ou contar histórias antes de oferecer uma ferramenta. |
-| 2. Um recado que dá pra testar | Ajudar a criança a planejar para outra pessoa, experimentar uma solução e melhorar a clareza. |
-| 3. Um truque com o celular | Planejar uma sequência curta, rever o resultado e manter a experiência privada. |
+| 1. Quem é o Pedro? | Ajudar o filho a perceber o que o outro ainda não sabe, sem contar por ele. |
+| 2. Ouvir também faz parte | Perceber quando esperar, retomar um detalhe e deixar espaço para a resposta do outro. |
+| 3. Um recado do jeito dele | Experimentar uma conversa por áudio e respeitar a vontade de participar. |
 
-Apostila para baixar na aula 1. Pág. 10 • Do interesse à primeira ideia • Pág. 11 • O sumiço do gato • Pág. 12 • A mesma ajuda na escola
+Apostila para baixar na aula 1. Pág. 10 • Quem tá do outro lado?
 
-### Ateliê de ideias
+### Quem tá do outro lado?
 
-Monte uma proposta a partir de um interesse e de uma ação favorita. Experimente desenhar um recado que outra pessoa consiga entender.
+Experimente duas maneiras de ajudar na chamada. Depois, pense em alguém conhecido com quem seu filho gosta de conversar.
 
-Pense no que ele gosta de fazer com o assunto preferido dele. Ofereça uma escolha pequena e deixe a ideia nas mãos dele.
+Escutem um áudio sem ver o gesto. Uma pista possível é “Ouve como se você fosse a tia”. Também dá pra brincar de adivinhar um desenho só pela descrição.
 
 [Experimentar a prática](index.html#6) · [Roteiro](transformando-o-vilao-em-aliado-aula-6.roteiro.md) · [Apostila](apostila.pdf)
 
 Para concluir, assista aos vídeos. A prática é opcional.
+
+[Registrar minha resposta da aula 6](index.html#plano-6)
+
+Lembre de uma conversa que aconteceu pela tela.

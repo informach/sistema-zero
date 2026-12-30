@@ -4,119 +4,120 @@
 
 Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-1.storyboard.md).
 
-## Parte 1. Um dia sem telas?
+## Parte 1. A tela como ferramenta
 
-**Clipe:** `video-a1-cozinha`
+**Clipe:** `video-a1-possibilidades`
 
-**Na tela:** No "Pai, posso assistir um pouquinho?", [na edição: Faixa “Antes do jantar” (1.8 s). Abrir direto com Dedé na entrada da sala, longe do fogão. Ao fundo, Júlio termina o jantar. Dedé só pega o celular depois da resposta. Sem fone.] No "Pode, filho. Quando o jantar ficar pronto, eu te chamo.", [na edição: Júlio responde com naturalidade, continua junto à panela azul, cabo virado para dentro. Dedé se senta no sofá. Sem relógio nem reação de culpa.] No "Oi, eu sou a Helena.", [na edição: Cortar para Helena em plano médio. Identificação com nome e formação só na imagem por cinco segundos. A faixa da cena entra depois. Após a identificação, faixa “A tela aí na sua casa” (2.2 s).] No "Você já ouviu dizer que as telas são as grandes vilãs da infância?", [na edição: Helena fala sem dramatizar. Nenhuma expressão de reprovação.] No "Ou talvez você tenha olhado pro Júlio e pensado Ué, lá em casa é assim também.", [na edição: Recuperar a mesma cozinha sem interromper o preparo. Nada de alerta, sinal de certo ou errado ou contagem de minutos.] No "De qualquer jeito, faz uma experiência comigo.", [na edição: Voltar à Helena. Abrir espaço para o responsável pensar.] No "Como seria um dia inteiro do seu filho sem nenhuma tela?", [na edição: Manter Helena. Não antecipar a escola ou o telefone durante a pausa. Pausa de 4 s após a fala.] No "Amanhã, o celular fica guardado.", [na edição: Transição “Um dia sem telas?” (2.0 s). Entrar num dia imaginado. Luz de manhã. Guardar o aparelho em casa.] No "Na aula de História, a professora passa um trecho de um documentário.", [na edição: Enquadrar primeiro a projeção e depois o tablet na carteira. Sem cronômetro.] No "No recreio, ele pede um lanche naquela tela grandona da lanchonete.", [na edição: Cortar para o totem, sem marcas. O filho escolhe o lanche.] No "Chega em casa, tem uma atividade na plataforma da escola.", [na edição: Atividade no computador. Depois mostrar Dedé já em casa com o telefone apoiado para a chamada. Aguardar a resposta dele.] No "Parabéns, vó! Deixa eu ver o bolo!", [na edição: Dedé sorri para a avó em videochamada. Aparece o bolo ao lado dela. Usar a voz dele, sem narração por cima.] No "E olha que ele nem pediu pra jogar!", [na edição: Fechar a chamada. Helena volta ao quadro. Encerrar o dia imaginado.]
+**Na tela:** No "Pai, posso assistir mais um pouquinho?", [na edição: Dedé à porta da cozinha, celular na mão. Sem fone. Júlio no fogão, panela azul no queimador.] No "Pode, filho. Quando o jantar ficar pronto, eu te chamo.", [na edição: Júlio olha para o filho e volta a mexer a panela. Sem celular junto à chama.] No "Oi, eu sou a Helena.", [na edição: Cortar para Helena. Identificação de engenheira de software e educadora apenas na entrada dela.] No "Você já ouviu dizer que as telas são as grandes vilãs da infância e da adolescência?", [na edição: Helena dirige a pergunta ao adulto. Sem relógio ou alerta.] No "Agora, se as telas são mesmo as vilãs dessa história, será que dá pra tirar as telas de vez da vida dos nossos filhos?", [na edição: Anunciar a experiência. Manter as telas da escola fora do quadro.] No "Imagina que amanhã o celular do seu filho fica guardado, a TV fica desligada e nada de videogame. Seu filho sai pra escola. Quanto tempo você acha que vai levar até aparecer a primeira tela?", [na edição: Guardar o telefone, desligar TV e videogame. Parar na porta da escola. Pausa de 4 s após a fala.] No "Na aula de História, a professora passa um trecho de um documentário.", [na edição: Cortes em sequência. Projeção do documentário, tablet com um problema, totem da cantina. Sem som de fundo.] No "Chega em casa, tem uma atividade na plataforma da escola.", [na edição: Atividade encerrada no computador da família. A chamada da avó entra no celular do Júlio.] No "Parabéns, vó! Deixa eu ver o bolo!", [na edição: Dedé acena para a câmera. Bolo na imagem da chamada. Sem cantoria ou música.] No "Reparou? A gente guardou o celular dele, desligou a televisão, deixou o videogame de lado...", [na edição: Retomar os três momentos da escola e a chamada, sem somar os minutos.] No "A verdade é que, no mundo de hoje, não dá pra tirar as telas da vida dos nossos filhos.", [na edição: Helena fecha a experiência. Passar da escola ao cotidiano adulto.] No "E aí, talvez você esteja pensando Poxa, Helena, se não dá pra tirar as telas da vida dos nossos filhos, então o jeito é aprender a conviver com essa vilã?", [na edição: Manter Helena olhando para o adulto. Sem resposta escrita. Pausa de 2 s após a fala.] No "Não. A gente não precisa aprender a conviver com uma vilã.", [na edição: Breve silêncio depois de “Não”. Retirar a interrogação.] No "Ela é uma ferramenta.", [na edição: Destacar “Uma ferramenta poderosa” só após a fala.] No "Quer ver? Vamos voltar lá pra cozinha do Júlio.", [na edição: Voltar à mesma cozinha da abertura.] No "Repara no que ele tá usando pra fazer o jantar. O fogo. Me conta uma coisa. O fogo é bom ou é ruim?", [na edição: Detalhe da mesma panela azul. Chama baixa, apenas Júlio junto ao fogão. Pausa de 4 s após a fala.] No "O fogo pode causar queimaduras.", [na edição: Pictograma de risco, depois água fervendo sob supervisão. Sem encenar acidente.] No "E aí, vilão ou aliado?", [na edição: Colocar lado a lado a chama protegida e o símbolo de risco.] No "Com a tecnologia acontece algo parecido.", [na edição: No mesmo aparelho, encadear dois vídeos. Cortar para a chamada de aniversário.] No "Percebe que, nos dois casos, o celular é só o meio?", [na edição: Manter o bolo e o gesto de tchau em lados opostos da chamada.] No "Quando a gente entende os diferentes usos dessa ferramenta, consegue aproveitar o que cada um deles oferece pra ajudar no desenvolvimento dos nossos filhos.", [na edição: Helena volta ao centro. Deixar a imagem da chamada sair.] No "Então, a partir de agora, eu quero te convidar a trocar uma pergunta. Em vez de pensar Como é que eu tiro meu filho dessa tela?, começa a se perguntar Como é que eu posso usar as telas pra ajudar meu filho a se desenvolver?", [na edição: Substituir a primeira pergunta pela segunda. Só ela fica na pausa. Pausa de 4 s após a fala.] No "É sobre isso que a gente vai conversar aqui.", [na edição: Mostrar cada uso na ordem em que é dito, um por vez.] No "E dá pra fazer isso sem precisar entender de jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.", [na edição: Voltar ao adulto sentado ao lado do filho. Sem lista de tarefas.] No "E por que eu disse que a gente tem uma ferramenta tão poderosa nas mãos?", [na edição: Helena anuncia dois motivos. Um gesto por motivo.] No "O primeiro é o interesse da criança pela tela.", [na edição: Retomar o pedido inicial do Dedé, sem repetir a fala.] No "O segundo é o tanto de coisa que a tecnologia permite fazer.", [na edição: Câmera lenta, repetição de uma tentativa e desenho que ganha movimento. Uma janela por vez.] No "Agora junta essas duas coisas.", [na edição: Unir o interesse e as possibilidades da ferramenta no mesmo quadro.] No "É por isso que, onde tanta gente enxerga uma vilã, eu vejo uma ferramenta poderosíssima pra ajudar no desenvolvimento dos nossos filhos.", [na edição: Voltar a Helena, plano limpo. Fechar em “a nosso favor”.]
 
 **Fala para ElevenLabs:**
 ```text
-[curious] Pai, posso assistir um pouquinho?
+[curious] Pai, posso assistir mais um pouquinho?
 
 [warmly] Pode, filho. Quando o jantar ficar pronto, eu te chamo.
 
 [upbeat, welcoming voice] Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o Vilão em Aliado.
 
-[warmly] Você já ouviu dizer que as telas são as grandes vilãs da infância? Talvez você mesmo já tenha pensado Será que meu filho tá ficando tempo demais no celular?
+[warmly] Você já ouviu dizer que as telas são as grandes vilãs da infância e da adolescência? Talvez você mesmo já tenha pensado Será que meu filho tá ficando tempo demais no celular?
 
-[warmly] Ou talvez você tenha olhado pro Júlio e pensado Ué, lá em casa é assim também. E tá tudo bem.
+[interested, animated voice] Agora, se as telas são mesmo as vilãs dessa história, será que dá pra tirar as telas de vez da vida dos nossos filhos? Vamos fazer uma experiência.
 
-[thoughtful] De qualquer jeito, faz uma experiência comigo.
+[curious] Imagina que amanhã o celular do seu filho fica guardado, a TV fica desligada e nada de videogame. Seu filho sai pra escola. Quanto tempo você acha que vai levar até aparecer a primeira tela? [short pause]
 
-[curious] Como seria um dia inteiro do seu filho sem nenhuma tela? [short pause]
+[warmly] Na aula de História, a professora passa um trecho de um documentário. Na de Matemática, a turma usa o tablet pra resolver um problema. No recreio, ele pede o lanche naquela tela grandona da lanchonete.
 
-[interested, animated voice] Amanhã, o celular fica guardado. Nada de TV, nada de videogame. Seu filho vai pra escola.
-
-[interested, animated voice] Na aula de História, a professora passa um trecho de um documentário. Na de Matemática, a turma usa o tablet pra resolver um problema.
-
-[warmly] No recreio, ele pede um lanche naquela tela grandona da lanchonete.
-
-[interested, animated voice] Chega em casa, tem uma atividade na plataforma da escola. E hoje é aniversário da avó, que mora longe. Como é que ele vai dar os parabéns pra ela?
+[warmly] Chega em casa, tem uma atividade na plataforma da escola. E hoje é aniversário da avó, que mora longe. Como é que ele vai dar os parabéns pra ela?
 
 [thoughtful] Parabéns, vó! Deixa eu ver o bolo!
 
-[pleased, lively voice] E olha que ele nem pediu pra jogar! A tecnologia tá na escola, no trabalho, até no jeito que a gente mata a saudade.
+[warmly] Reparou? A gente guardou o celular dele, desligou a televisão, deixou o videogame de lado... E olha quantas vezes a tela apareceu no dia do Dedé.
+
+[warmly] A verdade é que, no mundo de hoje, não dá pra tirar as telas da vida dos nossos filhos. E, se a gente pensar no futuro deles, menos ainda. A tecnologia vai continuar presente na hora de estudar, de trabalhar, de conversar com as pessoas.
+
+[curious] E aí, talvez você esteja pensando Poxa, Helena, se não dá pra tirar as telas da vida dos nossos filhos, então o jeito é aprender a conviver com essa vilã? [short pause]
+
+[confident, clear, unhurried voice] Não. A gente não precisa aprender a conviver com uma vilã. A gente precisa entender que a tela, por si só, não é a vilã dessa história.
+
+[confident, clear, unhurried voice] Ela é uma ferramenta. E uma ferramenta muito poderosa. Dependendo do uso que a gente faz dela, o resultado pode ser bom ou ruim.
+
+[interested, animated voice] Quer ver? Vamos voltar lá pra cozinha do Júlio.
+
+[curious] Repara no que ele tá usando pra fazer o jantar. O fogo. Me conta uma coisa. O fogo é bom ou é ruim? [short pause]
+
+[warmly] O fogo pode causar queimaduras. Um incêndio pode destruir uma casa, até uma floresta inteira. E é com o fogo que o Júlio tá fazendo o jantar. É com ele que a gente ferve a água, faz o café, assa um bolo...
+
+[warmly] E aí, vilão ou aliado? Depende do uso que a gente faz e dos cuidados que a gente toma, né?
+
+[warmly] Com a tecnologia acontece algo parecido. Um aplicativo pode emendar um vídeo no outro sem o Dedé nem escolher. E, com esse mesmo celular, o Dedé pode cantar parabéns pra avó que mora longe.
+
+[warmly] Percebe que, nos dois casos, o celular é só o meio? Na hora dos parabéns, o que o Dedé queria era participar do aniversário da avó. E foi a tela que permitiu que ele fizesse isso, mesmo de longe.
+
+[confident, clear, unhurried voice] Quando a gente entende os diferentes usos dessa ferramenta, consegue aproveitar o que cada um deles oferece pra ajudar no desenvolvimento dos nossos filhos. É aí que a tela pode se tornar uma grande aliada.
+
+[curious] Então, a partir de agora, eu quero te convidar a trocar uma pergunta. Em vez de pensar Como é que eu tiro meu filho dessa tela?, começa a se perguntar Como é que eu posso usar as telas pra ajudar meu filho a se desenvolver? [short pause]
+
+[warmly] É sobre isso que a gente vai conversar aqui. Seu filho pode usar a tela pra assistir, jogar, se comunicar, pesquisar e criar. Em cada um desses momentos, a gente vai descobrir maneiras de ajudar seu filho a exercitar a atenção, a memória, o raciocínio e a criatividade.
+
+[warmly] E dá pra fazer isso sem precisar entender de jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.
+
+[interested, animated voice] E por que eu disse que a gente tem uma ferramenta tão poderosa nas mãos? Por dois motivos.
+
+[warmly] O primeiro é o interesse da criança pela tela. Lembra de como a nossa aula começou? O Júlio precisou convencer o Dedé a assistir? Foi o próprio Dedé que pediu pra assistir mais um pouquinho. Muitas vezes, a vontade de estar ali já existe.
+
+[warmly] O segundo é o tanto de coisa que a tecnologia permite fazer. Dá pra ver em câmera lenta uma coisa que aconteceu num piscar de olhos. Dá pra testar uma ideia, ver na hora o que aconteceu, mudar alguma coisa e tentar de novo. Dá até pra dar vida a uma história que antes só existia na imaginação do seu filho.
+
+[warmly] Agora junta essas duas coisas. De um lado, a motivação que seu filho já tem. Do outro, todas essas possibilidades que a tecnologia oferece.
+
+[confident, clear, unhurried voice] É por isso que, onde tanta gente enxerga uma vilã, eu vejo uma ferramenta poderosíssima pra ajudar no desenvolvimento dos nossos filhos. A gente só precisa aprender a usar essa ferramenta a nosso favor. E é isso que a gente vai fazer aqui.
 ```
 
-## Parte 2. Um mal necessário?
+## Parte 2. Os interesses do seu filho
 
-**Clipe:** `video-a1-fogo`
+**Clipe:** `video-a1-interesses`
 
-**Na tela:** No "Então, se a tela é essa vilã toda e vai continuar fazendo parte da vida dos nossos filhos, a gente vai ter que se conformar?", [na edição: Transição “Um mal necessário?” (2.0 s). Helena faz a pergunta como quem escuta uma dúvida. Não rotular a criança nem a família.] No "Será que a tela é um mal necessário?", [na edição: Pausa com Helena em quadro. Sem resposta escrita. Pausa de 4 s após a fala.] No "Vamos voltar lá pra cozinha do Júlio.", [na edição: Retomar a primeira noite. Mesma roupa, mesma posição, panela azul na mesma boca do fogão.] No "Repara no que ele tá usando pra cozinhar.", [na edição: Faixa “Na cozinha do Júlio” (2.1 s). Aproximar da chama sob a panela. Júlio presente, crianças fora da cozinha.] No "O fogo é bom ou é ruim?", [na edição: Ficar na chama. Não mostrar as duas situações ainda. Pausa de 4 s após a fala.] No "O fogo pode causar queimaduras.", [na edição: Ilustração simbólica de fogo fora de controle. Sem feridos, criança, alarme ou dramatização.] No "E é com o fogo que o Júlio tá fazendo o jantar da família.", [na edição: Voltar à panela sobre a chama controlada. Em seguida, colocar os dois usos lado a lado, sem demonstrar contato.] No "E aí, vilão ou aliado?", [na edição: Voltar à Helena após a comparação. Não atribuir intenção ao fogo.] No "Com a tecnologia acontece algo parecido.", [na edição: Faixa “Pra que a gente usa?” (2.2 s). Mostrar o mesmo modelo de celular. Primeiro a sequência automática. Depois a chamada com o bolo. Uma imagem por vez.] No "A gente continua de olho no tempo, no conteúdo e em quem pode falar com o nosso filho.", [na edição: Referência visual discreta à SBP. Sem tabela de horários, convite para download ou interrupção da fala.] No "Olha o que aconteceu quando o Júlio terminou o jantar e ouviu o Dedé rindo na sala.", [na edição: Júlio desliga o fogão, põe a colher no descanso e só então vai até a entrada da sala. Deixar o aparelho com Dedé.] No "Pai, olha onde esse gato foi dormir!", [na edição: Dedé vira o celular para o pai. O gato está dentro de um tênis, com a cama ao lado.] No "Dentro do tênis? Com aquela caminha boa ali do lado?", [na edição: Júlio e Dedé riem juntos. O vídeo termina. O pai chama o filho para jantar e os dois guardam o telefone antes de sentar.] No "Um vídeo de gato virou assunto entre os dois.", [na edição: Voltar à Helena, sem transformar a risada em tarefa. Recuperar o tênis na aula 8.]
+**Na tela:** No "O primeiro passo pra gente usar as telas a nosso favor é descobrir o que mais interessa ao nosso filho.", [na edição: Helena abre a segunda parte. Reservar a imagem do mapa para o convite final.] No "Se eu te perguntar do que seu filho gosta, talvez você me diga Ah, ele adora ficar no celular! Mas, quando ele pega o celular, o que é que ele vai procurar?", [na edição: Dar tempo pra lembrar de uma cena de casa. Pausa de 4 s após a fala.] No "Tem criança que adora jogar.", [na edição: Mostrar um interesse por vez. Primeiro o jogo, depois o gato e, por último, o avião.] No "E se você tá pensando Helena, mas eu não entendo nada de avião, olha só o que aconteceu quando o Dedé chamou o Júlio pra ver uma foto no celular.", [na edição: Na sala, o Dedé inclina o celular na direção do pai. Ainda não mostrar a diferença.] No "Pai, olha! Esse avião é bem diferente daquele que eu te mostrei ontem!", [na edição: A foto de hoje ocupa a tela do celular do Dedé. O avião está de lado, com oito janelas. Sem a foto de ontem por enquanto. O pai se inclina sem pegar o celular.] No "É mesmo, filho? Nossa, pra mim eles parecem todos iguais! Como é que você sabe? Me mostra!", [na edição: Júlio olha para a imagem, curioso. Ainda sem destaque.] No "Olha aqui, pai! Tá vendo essas janelinhas? O outro quase não tinha!", [na edição: Dedé desliza as duas fotos no celular. Só agora comparar os perfis na tela dividida. Ontem, duas janelas na lateral. Hoje, uma fileira. Cabines iguais. Dedo do Dedé abaixo das janelas.] No "Ah, agora eu vi! Eu nem tinha reparado nisso!", [na edição: Júlio acompanha o gesto. Retomar a expressão do filho. Sem legenda técnica.] No "Quem ensinou quem nessa história?", [na edição: Voltar ao gesto do filho. Os dois ainda olham a mesma foto.] No "Pra explicar a diferença, o Dedé teve que perceber o que o pai ainda não tinha visto, organizar o que queria dizer e mostrar onde olhar.", [na edição: Repetir a comparação das duas fotos, na ordem em que o menino mostrou.] No "E sabe o que eu acho mais gostoso?", [na edição: Guardar o celular. Passar para o reencontro em casa pela fala da Helena.] No "Sabe que hoje passou um avião lá perto do meu trabalho? Adivinha a primeira coisa que eu fui olhar!", [na edição: Júlio volta ao detalhe que aprendeu. Sem tela nova.] No "As janelinhas, pai? Conseguiu ver?", [na edição: Dedé se volta para o pai. Agora é ele quem pergunta.] No "Que nada! Tava tão alto que eu mal vi a asa!", [na edição: Os dois riem. Voltar a Helena.] No "Imagina como é gostoso pro Dedé saber que o pai lá no trabalho lembrou do que ele tinha ensinado!", [na edição: Júlio e Dedé juntos, sem celular. A lembrança das janelas aproxima os dois.] No "É um jeito de entrar um pouquinho no mundo do seu filho.", [na edição: Helena fala com o responsável.] No "E tem outra vantagem.", [na edição: Retomar as janelinhas que o Dedé indicou, sem acrescentar outra tarefa.] No "E aí na sua casa, o que mais interessa ao seu filho? Se você não souber responder de bate-pronto, lembra da última vez que ele falou Vem cá, olha isso! O que ele queria te mostrar?", [na edição: Helena dá tempo para o adulto lembrar. Sem sugerir uma resposta. Pausa de 4 s após a fala.] No "Se ainda estiver na dúvida, repara no que ele procura por conta própria ou naquele assunto que sempre volta nas brincadeiras.", [na edição: Um olhar do filho para o pai. Evitar sugerir que o adulto deva procurar no histórico da criança.] No "Se você tem mais de um filho, escolha um deles pra começar.", [na edição: Helena explica para que servem os registros. Voltar ao mapa sem exibir a interface.] No "Agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.", [na edição: Encerrar a fala aqui. Em seguida, a atividade da aula. Sem recapitulação, chamada para outro material ou prévia da próxima aula.]
 
 **Fala para ElevenLabs:**
 ```text
-[thoughtful] Então, se a tela é essa vilã toda e vai continuar fazendo parte da vida dos nossos filhos, a gente vai ter que se conformar?
+[warmly] O primeiro passo pra gente usar as telas a nosso favor é descobrir o que mais interessa ao nosso filho.
 
-[curious] Será que a tela é um mal necessário? [short pause]
+[curious] Se eu te perguntar do que seu filho gosta, talvez você me diga Ah, ele adora ficar no celular! Mas, quando ele pega o celular, o que é que ele vai procurar? [short pause]
 
-[warmly] Vamos voltar lá pra cozinha do Júlio.
+[warmly] Tem criança que adora jogar. Tem criança que quer ver vídeo de bicho. O Dedé, por exemplo, adora avião.
 
-[interested, animated voice] Repara no que ele tá usando pra cozinhar. O fogo.
+[interested, animated voice] E se você tá pensando Helena, mas eu não entendo nada de avião, olha só o que aconteceu quando o Dedé chamou o Júlio pra ver uma foto no celular.
 
-[curious] O fogo é bom ou é ruim? [short pause]
+[thoughtful] Pai, olha! Esse avião é bem diferente daquele que eu te mostrei ontem!
 
-[thoughtful] O fogo pode causar queimaduras. Um incêndio pode destruir uma casa, até uma floresta inteira.
+[warmly] É mesmo, filho? Nossa, pra mim eles parecem todos iguais! Como é que você sabe? Me mostra!
 
-[warmly] E é com o fogo que o Júlio tá fazendo o jantar da família. É com ele que a gente ferve a água, faz o café, assa um bolo...
+[thoughtful] Olha aqui, pai! Tá vendo essas janelinhas? O outro quase não tinha!
 
-[pleased, lively voice] E aí, vilão ou aliado? Depende do uso que a gente faz e dos cuidados que a gente toma, né?
+[warmly] Ah, agora eu vi! Eu nem tinha reparado nisso!
 
-[confident, clear, unhurried voice] Com a tecnologia acontece algo parecido. O celular é uma ferramenta. Um aplicativo pode emendar um vídeo no outro sem o Dedé nem escolher. E, com esse mesmo celular, o Dedé pode cantar parabéns pra avó que mora longe.
+[pleased, lively voice] Quem ensinou quem nessa história? O Júlio não precisou saber o nome de um avião sequer.
 
-[warmly] A gente continua de olho no tempo, no conteúdo e em quem pode falar com o nosso filho. E tem uma escolha que a gente pode fazer junto com ele. Pra que vamos usar essa ferramenta?
+[warmly] Pra explicar a diferença, o Dedé teve que perceber o que o pai ainda não tinha visto, organizar o que queria dizer e mostrar onde olhar. Nessa conversa curtinha, ele já tá exercitando a comunicação.
 
-[interested, animated voice] Olha o que aconteceu quando o Júlio terminou o jantar e ouviu o Dedé rindo na sala.
+[warmly] E sabe o que eu acho mais gostoso? No dia seguinte, quando o Dedé chegou da escola, foi o Júlio que puxou o assunto.
 
-[thoughtful] Pai, olha onde esse gato foi dormir!
+[warmly] Sabe que hoje passou um avião lá perto do meu trabalho? Adivinha a primeira coisa que eu fui olhar!
 
-[curious] Dentro do tênis? Com aquela caminha boa ali do lado?
+[curious] As janelinhas, pai? Conseguiu ver?
 
-[pleased, lively voice] Um vídeo de gato virou assunto entre os dois. E tem dia que é só pra rir junto mesmo.
-```
+[warmly] Que nada! Tava tão alto que eu mal vi a asa!
 
-## Parte 3. O que desperta a curiosidade dele?
+[pleased, lively voice] Imagina como é gostoso pro Dedé saber que o pai lá no trabalho lembrou do que ele tinha ensinado! Agora os dois têm um assunto em comum.
 
-**Clipe:** `video-a1-curiosidade`
+[warmly] É um jeito de entrar um pouquinho no mundo do seu filho. E, se naquele dia ele só quiser te mostrar uma coisa e voltar pro que tava fazendo, tudo bem.
 
-**Na tela:** No "Sabe quando você pensa Ele vai adorar essa atividade?", [na edição: Transição “O que ele adora?” (1.9 s). Mostrar Júlio em outra tarde com materiais de desenho sobre a mesa. Dedé está entretido com outra coisa.] No "Ah, pai, agora não.", [na edição: Dedé responde sem deboche. Júlio deixa o material na mesa e respeita a resposta.] No "Agora, quando aparece um vídeo daquele assunto que ele adora, quem é que chama quem?", [na edição: Voltar à Helena com um sorriso. Sem sugerir que toda criança prefere telas.] No "Aí na sua casa, qual é o assunto que faz seu filho vir correndo te contar uma novidade?", [na edição: Deixar tempo para pensar antes de mostrar qualquer tema. Pausa de 5 s após a fala.] No "Pode ser dinossauro, música, futebol...", [na edição: Ilustrar um interesse por vez. Encerrar com um livro de animais.] No "Olha que oportunidade! A gente se desdobra pra despertar o interesse do filho.", [na edição: Helena volta ao quadro. Destacar apenas “O interesse já existe” depois da frase.] No "Por exemplo, o que o Dedé achou tão divertido?", [na edição: Recuperar o gato no tênis e uma caixa vazia. Não apontar uma resposta nem mostrar a mochila da aula 8.] No "A gente ouve muito a pergunta Como é que eu tiro meu filho dessa tela?", [na edição: Transição “Uma pergunta pra levar” (2.3 s). Helena deixa a primeira pergunta no ar. A pergunta seguinte só aparece quando for dita.] No "Como eu posso usar o que meu filho já gosta de fazer na tela pra ajudar no desenvolvimento dele?", [na edição: Exibir só a pergunta em uma tela de leitura, em blocos sucessivos. Deixar a última frase respirar. Voltar à Helena.] No "É isso que eu vou te ensinar.", [na edição: Três imagens sucessivas. Vídeo, partida, desenho. Não antecipar soluções, ensinar ferramentas ou mencionar outro produto.] No "São oportunidades de exercitar a atenção, a memória, a criatividade.", [na edição: Voltar à Helena. Sobrepor uma pista de cada vez, sem listar termos técnicos.] No "Dá pra fazer isso sem entender do jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.", [na edição: Sem aparelho extra ou registro obrigatório.] No "Pra começar, abre a prática Mapa de interesses do meu filho.", [na edição: Faixa “O mapa do seu filho” (2.1 s). Mostrar a primeira escolha e o mapa ilustrado. Não preencher no lugar da família.] No "E se você pensou Eu só chego perto pra mandar desligar, tudo bem.", [na edição: Deixar visível a opção de observar primeiro. Mostrar o pai ouvindo sem interromper.] No "Quer guardar esse mapa pra usar nas próximas aulas?", [na edição: Apoio 2. Mostrar exemplo preenchido e o botão da apostila pela primeira vez.] No "Na página três, anota uma cena da sua casa.", [na edição: Apoio 3. Mostrar os dois espaços do mapa, sem nomes nem dados pessoais.] No "Quando eu descubro o que deixa meu filho curioso, fica muito mais fácil aproveitar aquela tela a favor dele.", [na edição: Faixa “E como ele aprende?” (2.1 s). Helena encerra em plano médio. Retirar o mapa antes da pergunta.] No "Mas como é que uma criança aprende a prestar atenção, lembrar de uma coisa e mudar de plano?", [na edição: Manter Helena até a última palavra. Mostrar mochila fechada só no fim.]
+[confident, clear, unhurried voice] E tem outra vantagem. Quando você quiser propor alguma coisa diferente na tela, já sabe por onde começar. Se a ideia tem a ver com o que deixou seu filho curioso, ele já tem um motivo pra querer experimentar.
 
-**Fala para ElevenLabs:**
-```text
-[warmly] Sabe quando você pensa Ele vai adorar essa atividade? Aí você separa tudo com o maior carinho, chama seu filho e escuta...
+[curious] E aí na sua casa, o que mais interessa ao seu filho? Se você não souber responder de bate-pronto, lembra da última vez que ele falou Vem cá, olha isso! O que ele queria te mostrar? [short pause]
 
-[thoughtful] Ah, pai, agora não.
+[warmly] Se ainda estiver na dúvida, repara no que ele procura por conta própria ou naquele assunto que sempre volta nas brincadeiras.
 
-[interested, animated voice] Agora, quando aparece um vídeo daquele assunto que ele adora, quem é que chama quem?
+[confident, clear, unhurried voice] Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. Na última aula, a gente vai usar as respostas que você der ao longo do curso pra montar o Plano Telas Aliadas da sua família.
 
-[curious] Aí na sua casa, qual é o assunto que faz seu filho vir correndo te contar uma novidade? [short pause]
-
-[pleased, lively voice] Pode ser dinossauro, música, futebol... Tem criança que nem liga pra jogo, mas sabe o nome de tudo quanto é bicho.
-
-[engaging, energetic, conversational voice] Olha que oportunidade! A gente se desdobra pra despertar o interesse do filho. E, às vezes, o interesse já existe.
-
-[warmly] Por exemplo, o que o Dedé achou tão divertido? Será que ele adora gatos? Ou será que a graça é tentar adivinhar onde o gato vai se esconder da próxima vez? Dá vontade de perguntar pra ele, né?
-
-[thoughtful] A gente ouve muito a pergunta Como é que eu tiro meu filho dessa tela? Hoje eu quero te propor outra.
-
-[engaging, energetic, conversational voice] Como eu posso usar o que meu filho já gosta de fazer na tela pra ajudar no desenvolvimento dele?
-
-[warmly] É isso que eu vou te ensinar. Quando vocês assistem a um vídeo, o que ele percebeu que passou batido pra você? Quando ele joga e uma ideia dá errado, o que ele tenta depois? E quando ele cria um desenho, que escolhas ele faz?
-
-[confident, clear, unhurried voice] São oportunidades de exercitar a atenção, a memória, a criatividade. E você vai descobrir como dar uma força sem resolver tudo por ele.
-
-[warmly] Dá pra fazer isso sem entender do jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.
-
-[interested, animated voice] Pra começar, abre a prática Mapa de interesses do meu filho. Pensa no que ele adora ver, no que te chama pra mostrar e no que gosta de fazer longe da tela.
-
-[warmly] E se você pensou Eu só chego perto pra mandar desligar, tudo bem. Da próxima vez, chega perto só pra ver o que chamou a atenção dele.
-
-[interested, animated voice] Quer guardar esse mapa pra usar nas próximas aulas? Baixa a apostila aqui mesmo. Na página dois eu deixei um exemplo.
-
-[warmly] Na página três, anota uma cena da sua casa. Vale até uma coisa que ele apontou. Se preferir, só guarde na memória. No fim do curso a gente volta a essa cena.
-
-[engaging, energetic, conversational voice] Quando eu descubro o que deixa meu filho curioso, fica muito mais fácil aproveitar aquela tela a favor dele. É aí que ela pode virar uma aliada.
-
-[warmly] Mas como é que uma criança aprende a prestar atenção, lembrar de uma coisa e mudar de plano? Na próxima aula, eu vou te mostrar o que uma toalha molhada tem a ver com isso.
+[pleased, lively voice] Agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.
 ```

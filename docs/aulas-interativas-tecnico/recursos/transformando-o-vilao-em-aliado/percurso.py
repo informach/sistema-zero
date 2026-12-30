@@ -31,23 +31,25 @@ footer{margin:25px 0;padding:20px;border-radius:22px;background:#fff3d4}footer a
        '''<h1>Transformando <em>o vilão em aliado</em></h1><p>O que desperta a curiosidade do seu filho? Descubra como aproveitar esse interesse pra ajudar ele a pensar, fazer escolhas e mostrar as próprias ideias.</p>
        <nav><a href="ensaio.html#1">Começar pela aula 1</a><a href="../leitura.html">Ler o curso</a><a href="../index.html">Praticar</a></nav></header>
        <h2>Como uma ideia leva à outra</h2><p>Abra cada passo na fala da Helena. Se precisar parar, salve a página da cena nos favoritos. Nas práticas, experimente “E se a situação mudar?” para testar outra decisão.</p><ol>''']
-    for i,(label,alvo,t) in enumerate([('A tela é mesmo a vilã?','1','Na cozinha do Júlio'),('Um mal necessário?','1-3','Um dia sem telas'),('A tela como ferramenta','1-5','O fogo e os cuidados com o uso'),('Como a criança aprende?','2','O que ela precisa decidir'),('Cada uso na família','3','Assistir, jogar e criar')],1):
+    for i,(label,alvo,t) in enumerate([('A tela é mesmo a vilã?','1','Na cozinha do Júlio'),('Dá pra tirar as telas?','1-3','Um dia sem telas'),('A tela como ferramenta','1-5','O fogo e os cuidados com o uso'),('Como a criança aprende?','2','O que ela precisa decidir'),('Cada uso na família','3','Assistir, jogar, comunicar, pesquisar e criar')],1):
         h.append(f'<li><a href="ensaio.html#{alvo}">{i}. {label}<span>{t}</span></a></li>')
-    h.append('</ol><h2>Oito aulas pra experimentar em casa</h2><section>')
+    h.append('</ol><h2>Dez aulas pra experimentar em casa</h2><section>')
     casos=[
-     ('panela','Júlio prepara o jantar enquanto Dedé assiste a um vídeo. O que a chama do fogão ajuda a entender sobre o celular?','Descubra uma pista do que interessa ao seu filho e leve o mapa para as próximas aulas.'),
-     ('mochila','A toalha já está na mochila. O pai dá uma pista e ouve “não sei”. O que ele pode mudar na ajuda?','Experimente outra pista e veja quando esperar, mostrar ou deixar que a criança tente sem ajuda.'),
-     ('volta','Na mesma curva, quem assiste pode prever o que vai acontecer. Quem dirige escolhe quando desacelerar. E quem desenha a pista?','Encaixe a peça indicada. Depois tente sem a marca. Em que momento você precisou planejar o caminho?'),
+     ('panela','Júlio prepara o jantar enquanto Dedé assiste a um vídeo. O que a chama do fogão ajuda a entender sobre o celular?','Veja o que o Dedé mostrou ao pai. Registre no mapa os interesses do seu filho e o que ele costuma fazer nas telas.'),
+     ('mochila','O que o seu filho precisa lembrar enquanto resolve outro problema? E como o celular ajudou a Debinha a descobrir por que a cabana caiu?','Guarde dois itens na cabeça. Descubra o que acontece quando um imprevisto pede sua atenção.'),
+     ('jogar','Seu filho quer levar o carro até a bandeira. Como ajudar sem tomar o controle?','Experimente fazer junto, dar uma pista ou escolher um jogo que ajude seu filho a testar o caminho.'),
      ('aviao','Pra Júlio, os dois aviões parecem iguais. Dedé mostra onde olhar. Outra hora, Debinha quer ouvir a história em paz.','Se ele nunca chama pra assistir, experimente uma aproximação. Confira também uma promessa de um anúncio.'),
      ('jogar','Num dia, Dedé fica bravo depois de perder. No outro, ele já chega triste e pede pra jogar.','Compare duas tentativas na curva. Escolha quando conversar e quando proteger seu filho.'),
+     ('chamada','A avó ouviu o fim da história. Quem conta a parte que faltou?','Experimente ajudar seu filho a contar uma novidade e ouvir a resposta sem tomar a frente.'),
+     ('dobras','Qual avião de papel vai mais longe? Um vídeo mostra só um deles.','Compare duas fontes, confira um palpite e descubra o que ainda falta saber.'),
      ('desenho','O dinossauro ganhou asas. Uma seta ficou entre dois portões. Um gato de pelúcia precisa sumir.','Teste uma ideia no mapa. Veja qual portão alguém escolheria só de olhar a seta.'),
      ('dino','Debinha sabe o esconderijo, mas duas cartas servem. Dá pra acertar por sorte mesmo com uma pista ruim.','Invente duas pistas. Quantas cartas vão sobrar? Veja em que passo cada carta saiu e mude uma pista.'),
-     ('coracao','Depois de andar de bicicleta, Júlio pede pra ver outro vídeo do gato. Na próxima vez, pode ser que a criança não queira companhia.','Monte um cartão com a sua frase. Veja como ajustar o plano se o dia apertar ou seu filho mudar de ideia.')]
+     ('coracao','Depois de andar de bicicleta, Júlio pede pra ver outro vídeo do gato. Na próxima vez, pode ser que a criança não queira companhia.','Abra o Plano Telas Aliadas, escolha uma ideia pra casa e volte pra ajustar depois de experimentar.')]
     for n,(a,(fig,hist,acao)) in enumerate(zip(aulas,casos,strict=True),1):
         s=sum(x['duracaoEstimadaS'] for x in clips if x['aula']==n)
         h.append(f'''<article id="a{n}"><div class="k">{icone(fig)} Aula {n} · cerca de {round(s/60)} min</div>
         <h3>{escape(a['titulo'])}</h3><p>{hist}</p><p><strong>{escape(a['pratica'])}</strong><br>{acao}</p>
-        <nav><a href="ensaio.html#{n}">Ver cenas</a><a href="../leitura.html#a{n}">Ler aula</a><a href="../index.html#{n}">Praticar</a></nav></article>''')
+        <nav><a href="ensaio.html#{n}">Ver cenas</a><a href="../leitura.html#a{n}">Ler aula</a><a href="../index.html#{n if n<10 else 'plano'}">{"Praticar" if n<10 else "Meu plano"}</a></nav></article>''')
     h.append('''</section><footer><h3>Na hora em que você precisar</h3><p>O guia ajuda a escolher uma fala. A apostila serve pra anotar o que funcionou. Se a criança só quer descansar, o convite pode ficar pra depois.</p>
     <nav><a href="../guia.html">Guia por idade</a><a href="../apostila.html">Apostila digital</a><a href="../apostila.pdf">PDF preenchível</a><a href="../certificado-modelo.pdf">Certificado modelo</a><a href="../pesquisa.html">Pesquisa</a><a href="#inicio">Início</a></nav></footer></main></html>''')
     put(prod/'percurso.html',''.join(h))
@@ -56,6 +58,6 @@ footer{margin:25px 0;padding:20px;border-radius:22px;background:#fff3d4}footer a
     if fonte.exists():
         import markdown
         body=markdown.markdown(fonte.read_text(encoding='utf8'))
-        for n in range(1,8):
+        for n in range(1,11):
             body=body.replace(f'<h3>Aula {n}.',f'<h3 id="fonte{n}">Aula {n}.')
         put(prod.parent/'pesquisa.html',topo.replace('Percurso','Pesquisa')+'<style>'+css+'main{max-width:820px}h1{color:#092c66}main ol{display:block;list-style:decimal;padding-left:1.4em}main ol li{margin:0 0 1em}main h3{scroll-margin-top:1em}main p a,main li a{display:inline;padding:0;background:none;text-decoration:underline}</style><main><a href="producao-flat2d/percurso.html">Voltar ao curso</a>'+body+'</main></html>')

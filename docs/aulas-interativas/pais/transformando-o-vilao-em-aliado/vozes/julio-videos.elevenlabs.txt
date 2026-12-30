@@ -2,11 +2,23 @@
 
 [long pause]
 
-[curious] Dentro do tênis? Com aquela caminha boa ali do lado?
+[warmly] É mesmo, filho? Nossa, pra mim eles parecem todos iguais! Como é que você sabe? Me mostra!
 
 [long pause]
 
-[warmly] Filha, põe a toalha e os chinelos na mochila, por favor.
+[warmly] Ah, agora eu vi! Eu nem tinha reparado nisso!
+
+[long pause]
+
+[warmly] Sabe que hoje passou um avião lá perto do meu trabalho? Adivinha a primeira coisa que eu fui olhar!
+
+[long pause]
+
+[warmly] Que nada! Tava tão alto que eu mal vi a asa!
+
+[long pause]
+
+[warmly] Já, filha. Põe a toalha e os chinelos na mochila, por favor.
 
 [long pause]
 
@@ -14,15 +26,7 @@
 
 [long pause]
 
-[curious] Filha, eram duas coisas. A toalha já foi. Lembra da outra?
-
-[long pause]
-
-[curious] E quando você sai da água, o que você põe no pé?
-
-[long pause]
-
-[warmly] Só um pouquinho, filha. A vó tá terminando de contar uma coisa.
+[warmly] Eu quero saber, filha. Só um pouquinho que a vó tá terminando de falar.
 
 [long pause]
 
@@ -30,15 +34,55 @@
 
 [long pause]
 
-[curious] Eu também. Quer que eu fique aqui com você um pouco?
+[curious] Eu também, filha. Quer que eu fique aqui com você um pouco?
 
 [long pause]
 
-[curious] E você, filho? Faz essa curva como?
+[curious] Ué, filha, e se você levar essa mesmo?
 
 [long pause]
 
-[curious] Ficou mesmo! E essa outra aí do lado?
+[warmly] É mesmo! Tem uma seca na gaveta de baixo.
+
+[long pause]
+
+[warmly] Pronto, filha. Tô filmando!
+
+[long pause]
+
+[curious] Ué, o que será que aconteceu?
+
+[long pause]
+
+[curious] Filha, eu filmei a hora que caiu! Quer ver antes de apagar?
+
+[long pause]
+
+[curious] E aí? Deu pra ver se a cadeira mexeu?
+
+[long pause]
+
+[curious] E agora, como é que a gente faz?
+
+[long pause]
+
+[curious] Deixa eu ver. Ah, tem que chegar lá na bandeirinha?
+
+[long pause]
+
+[warmly] Vamos fazer assim? Eu venho com o dedo daqui do carro e você vem de lá da bandeira. Vamos ver onde a gente se encontra.
+
+[long pause]
+
+[warmly] Filho, começa lá na bandeirinha e vem voltando com o dedo. Vê onde a estrada acaba.
+
+[long pause]
+
+[curious] Filha, eram duas coisas. A toalha já foi. Lembra da outra?
+
+[long pause]
+
+[curious] Quando você sai da água, o que você põe no pé?
 
 [long pause]
 
@@ -114,6 +158,30 @@
 
 [long pause]
 
+[warmly] É que lá na escola dele teve um...
+
+[long pause]
+
+[curious] Conta, filho. A vó sabe o que teve hoje na escola?
+
+[long pause]
+
+[warmly] Opa, voltou. Acho que a vó tava no meio da história, filho.
+
+[long pause]
+
+[curious] Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?
+
+[long pause]
+
+[curious] Foi longe mesmo! E o de asa larga foi até onde?
+
+[long pause]
+
+[warmly] Vamos fazer três lançamentos com cada um? Eu marco onde caiu e você lança.
+
+[long pause]
+
 [curious] E com essa asa aí ele consegue voar?
 
 [long pause]
@@ -142,7 +210,7 @@
 
 [long pause]
 
-[curious] E aí, filho? Da outra vez ele entrou no tênis. E hoje?
+[curious] E aí, filho? Onde foi que ele se escondeu hoje?
 
 [long pause]
 

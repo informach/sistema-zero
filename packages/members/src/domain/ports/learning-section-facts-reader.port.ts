@@ -1,3 +1,4 @@
+import type { FamilyInterestMap } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { LessonWithContent } from '../course/course'
 import type { LearningLessonPublication } from '../learning/lesson-publication'
@@ -15,6 +16,7 @@ export type LearningSectionFacts = Omit<
    * aula tem o bloco; não entra no cálculo da progressão (o bloco nunca trava).
    */
   conhecaFeitos?: readonly string[]
+  familyInterests?: FamilyInterestMap
 }
 
 export interface LearningSectionFactsReader {

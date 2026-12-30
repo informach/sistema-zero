@@ -16,8 +16,12 @@ Apostila para baixar na aula 1. Pág. 6 • Assistir junto, sem interrogatório 
 
 Escolha um vídeo, uma história ou uma propaganda. Se seu filho quase nunca chama, comece por “Sem convite”.
 
-Veja o que ele quer mostrar. Comente uma coisa que chamou sua atenção e escute. Se ele quiser ouvir o vídeo, espere.
+No vídeo, olhem juntos o detalhe que ele viu. Se precisar sair, deixe um palpite pra ele conferir. Ao escolher uma história, veja se há tempo pra imaginar o que vem antes da resposta.
 
 [Experimentar a prática](index.html#4) · [Roteiro](transformando-o-vilao-em-aliado-aula-4.roteiro.md) · [Apostila](apostila.pdf)
 
 Para concluir, assista aos vídeos. A prática é opcional.
+
+[Registrar minha resposta da aula 4](index.html#plano-4)
+
+Qual tipo de vídeo prende a atenção do seu filho?

@@ -1,20 +1,20 @@
 [
   {
     "id": "limites",
-    "title": "Uma pista no jantar",
+    "title": "Uma ferramenta, muitos usos",
     "n": 1,
     "icon": "panela",
     "lead": "O fogo prepara o jantar. O celular pode render uma boa conversa. Pra que a sua família quer usar essa ferramenta?",
     "items": [
       [
-        "tenis",
-        "O que o pai percebeu",
-        "Dedé virou a tela pra mostrar um gato dormindo num tênis. Júlio achou que o filho gostava de gatos. Mas e se a graça fosse adivinhar onde o bicho ia se esconder?"
+        "chamada",
+        "O que mudou?",
+        "Um vídeo emenda no outro. No mesmo celular, Dedé participa do aniversário da avó. O que a tela tornou possível na sua casa?"
       ],
       [
-        "fala",
-        "Uma maneira de descobrir",
-        "“Me mostra outro desses?” Júlio pode ouvir o que o filho conta ou só rir com ele. Se a brincadeira voltar longe da tela, aí está mais uma pista."
+        "janelas",
+        "O que chamou a atenção dele?",
+        "Dedé adora aviões. Quando o pai chega mais perto, descobre um detalhe que tinha passado batido."
       ],
       [
         "relogio",
@@ -29,91 +29,104 @@
     "title": "Mapa de interesses do meu filho",
     "n": 1,
     "icon": "mapa",
-    "lead": "Lembre de uma cena. Pode ser a última vez que seu filho disse “Vem ver!” ou só apontou uma coisa. Se ainda não sabe, observe na próxima oportunidade.",
+    "lead": "Guarde o mapa com um símbolo para seu filho. Na aula 10, suas respostas vão orientar o Plano Telas Aliadas. O que seu filho queria mostrar?",
     "items": [
       [
-        "filme",
-        "O que ele escolhe na tela?",
-        "Um vídeo, uma partida, uma conversa, um desenho? Que assunto volta a aparecer?"
+        "fala",
+        "Dê a vez a ele",
+        "“Ué, filho, pra mim são iguais. O que você viu?” Espere. Vale explicar, apontar as janelinhas ou só olhar junto."
       ],
       [
         "coracao",
-        "O que ele divide com você?",
-        "Que detalhe ele quer mostrar? O que ele adora contar, perguntar ou repetir? Se prefere ficar quieto, respeite."
+        "Puxe o assunto outro dia",
+        "“Vi um avião hoje e lembrei de você. Fui logo olhar as janelinhas!” É um jeito de mostrar que você ouviu."
       ],
       [
-        "agua",
-        "E longe da tela?",
-        "Repare nas brincadeiras, no que ele observa na rua ou procura nos livros. O assunto pode ser outro."
+        "busca",
+        "Se nada vier à cabeça",
+        "Lembre do último “Vem cá, olha isso!” O que ele queria mostrar? Repare também no que escolhe nas brincadeiras."
       ],
       [
-        "livro",
-        "Como usar o mapa",
-        "Nas aulas 4 a 7, troque o tema dos exemplos por um interesse do seu filho. Na aula 8, releia a cena antes de escolher o que experimentar."
+        "mapa",
+        "Registre no mapa",
+        "Marque os assuntos de que ele gosta e o que costuma fazer nas telas. Você pode rever essas escolhas mais pra frente."
       ]
     ],
     "fields": [
-      "Minha cena. O que meu filho fez ou disse? E eu, como participei?",
-      "O que parece interessar a ele? O que eu gostaria de descobrir?"
+      "Que assunto apareceu? O que meu filho fez ou disse?",
+      "O que meu filho costuma fazer nas telas?"
     ]
   },
   {
     "id": "a2",
-    "title": "O pensamento aparece nos detalhes",
+    "title": "O que entrou em ação?",
     "n": 2,
     "icon": "mochila",
-    "lead": "Dê tempo pra ele tentar. Se a primeira pista não ajudar, mude a pista. Se ainda faltar ajuda, mostre. Na próxima vez, veja o que ele já consegue fazer.",
+    "lead": "Quando seu filho mais precisa de ajuda? Registre isso na aula 2.",
     "items": [
       [
-        "meias",
+        "chinelos",
         "Memória de trabalho",
-        "Ela buscou a toalha e esqueceu os chinelos. “Eram duas coisas, lembra?” Se ela disser “não sei”, experimente outra pista. “Quando sai da água, o que você põe no pé?”"
+        "Lembrar dos chinelos enquanto procura uma toalha. Na escola, manter a pergunta em mente enquanto lê."
       ],
       [
         "fala",
         "Controle inibitório",
-        "A criança ia falar e esperou a avó terminar. “Quero ouvir você também. Só um minutinho.” Depois, volte a dar a palavra a ela. Na corrida, esse freio ajuda a segurar a vontade de acelerar."
+        "Segurar a vontade de interromper a avó. Mais tarde, pode ser parar e reler uma mensagem antes de enviar."
       ],
       [
         "chuva",
-        "Flexibilidade cognitiva",
-        "Choveu, a piscina fechou. Depois da decepção, as toalhas viraram uma cabana. No jogo, mudar a hora de soltar o botão é outro exemplo de tentar uma saída diferente."
+        "Emoção, flexibilidade e criatividade",
+        "Debinha se acalmou, mudou de plano e inventou um uso pra toalha. Agora ela é o teto da cabana."
       ],
       [
         "livro",
-        "Na tarefa de amanhã",
-        "Deixe a pergunta da pesquisa no caderno. Antes de lembrar de novo, espere. Se ele voltou ao enunciado sozinho, a pista já está ali."
+        "Planejamento e organização",
+        "Pra apresentar na sexta, quando marcar a entrevista? É preciso prever os passos, dividir as tarefas e conferir o que falta."
+      ],
+      [
+        "revercabana",
+        "Raciocínio e solução de problemas",
+        "Foi a cadeira? No vídeo, só a toalha escorregou. Debinha comparou os lados, ajustou as pontas e testou."
       ]
     ],
     "fields": [
-      "O que a criança tentou? O que eu fiz em seguida?",
-      "Qual decisão ainda ficou com ela?"
+      "Que habilidade meu filho usou hoje? Em que situação?",
+      "O que a tela permitiu observar ou testar?"
     ]
   },
   {
     "id": "a3",
-    "title": "A mesma tela, perguntas diferentes",
+    "title": "Três jeitos de participar",
     "n": 3,
     "icon": "busca",
-    "lead": "Pra escolher uma atividade, pense no que seu filho quer fazer e no que ele já consegue decidir. Compare as duas pistas. Na segunda, qual peça você escolheria?",
+    "lead": "Na estrada do Dedé, quem escolheu a peça? Sua ajuda pode mudar até na mesma brincadeira. O que cabe hoje?",
     "items": [
       [
-        "filme",
-        "Assistindo, ele pode prever",
-        "Dedé grita “Freia!” antes de o carro sair da pista. O vídeo segue igual. Ele pode conferir o palpite."
+        "fala",
+        "Fazer junto",
+        "“Eu sigo daqui do carro e você vem da bandeira.” Os dois investigam e a criança escolhe a peça."
+      ],
+      [
+        "busca",
+        "Dar uma pista",
+        "“Tenta começar pela bandeira.” Espere. Se ainda estiver difícil, mude a pista ou façam juntos."
       ],
       [
         "jogar",
-        "Jogando, ele escolhe e vê o resultado",
-        "A marca ajuda a aprender os comandos. Sem a marca, ele precisa olhar onde o carro está e pra onde quer ir."
+        "Escolher uma atividade que oriente",
+        "A marca ajuda a aprender os comandos. Pra exercitar o planejamento, procure uma fase que deixe escolher, conferir onde parou e tentar de novo."
       ],
       [
-        "desenho",
-        "Criando, ele decide o que vai existir",
-        "Copiar a curva ajudou Debinha a aprender o traço. Inventar um túnel trouxe outra escolha. Onde a estrada vai aparecer de novo?"
+        "coracao",
+        "O que cabe hoje?",
+        "Você pode combinar os três jeitos. Acompanhe de perto conforme a idade, a segurança e a ajuda que seu filho precisa."
       ]
     ],
-    "fields": ["Eu vi meu filho...", "O que ele decidiu? O que eu só imaginei?"]
+    "fields": [
+      "O que meu filho quer conseguir fazer?",
+      "Como vou participar? Que parte posso deixar com ele?"
+    ]
   },
   {
     "id": "a4",
@@ -125,7 +138,7 @@
       [
         "aviao2",
         "Antes de assistir",
-        "Escolha um trecho adequado e um final. Guarde seu celular. “Qual era o vídeo que você queria me mostrar?”"
+        "Escolha um vídeo adequado, com final claro. A história deixa uma pista e dá tempo de imaginar o que vem depois? Com os pequenos, acompanhe."
       ],
       [
         "gato",
@@ -138,12 +151,15 @@
         "“É outro avião? Onde você tá olhando?” Se perguntou o nome e ouviu “sei lá”, volte ao que ele quis mostrar. “Também não sei o nome. Me mostra de novo?”"
       ],
       [
-        "coracao",
-        "Depois, até em outro dia",
-        "“Hoje reparei nos motores!” Se seu filho te mandou um vídeo por mensagem, responda com um detalhe que você notou."
+        "meias",
+        "Uma pista pra conferir depois",
+        "“Acho que foi o cachorro, hein? Depois me conta se acertei.” Em outro dia, retome um detalhe que ele te mostrou."
       ]
     ],
-    "fields": ["Que detalhe eu quero lembrar?", "Uma frase que eu diria com as minhas palavras"]
+    "fields": [
+      "Que detalhe eu quero lembrar?",
+      "Uma frase que eu diria com as minhas palavras"
+    ]
   },
   {
     "id": "propaganda",
@@ -178,7 +194,7 @@
     "title": "Uma rodada do lado dele",
     "n": 5,
     "icon": "jogar",
-    "lead": "Ele já chegou chateado ou se irritou depois de perder? A resposta muda o jeito de participar.",
+    "lead": "Dá pra escolher um jogo que ele já conhece, um desafio pronto ou montar uma partida pra ele. O que a criança consegue testar?",
     "items": [
       [
         "coracao",
@@ -192,16 +208,19 @@
       ],
       [
         "volta",
-        "Durante",
-        "Ele saiu da pista nas duas vezes. “Dessa vez você soltou antes da placa. Olha até onde foi!” Se ele estiver irritado, ofereça uma pausa. Pode parar sem ganhar."
+        "Na curva",
+        "Juntos, comparem duas voltas. Uma pista pode bastar. “Onde você soltou o botão dessa vez?” Alguns jogos deixam rever a jogada."
       ],
       [
-        "fala",
-        "Depois",
-        "“Como vocês se dividiram pra conseguir?” Se ele pedir ajuda, pergunte se prefere uma pista ou um exemplo. Se quer só companhia, deixe o controle com ele."
+        "quadrodez",
+        "Se quiser criar um jogo",
+        "Em Criar um jogo, escolha as figuras e o total. Com sete estrelas, quantas faltam pra dez? Deixe que ele tente. Se escolher quatro, onde coube a última?"
       ]
     ],
-    "fields": ["O que ele decidiu e o que aconteceu?", "Qual seria um bom momento pra participar?"]
+    "fields": [
+      "O que ele decidiu e o que aconteceu?",
+      "Qual seria um bom momento pra participar?"
+    ]
   },
   {
     "id": "seguranca",
@@ -235,15 +254,81 @@
   },
   {
     "id": "a6",
-    "title": "Do interesse à primeira ideia",
+    "title": "Quem tá do outro lado?",
+    "icon": "chamada",
     "n": 6,
+    "lead": "O que a outra pessoa precisa saber pra entender? Numa brincadeira de pistas, se os dois gatos são amarelos, que detalhe conta qual dos dois você escolheu?",
+    "items": [
+      [
+        "fala",
+        "Antes de explicar por ele",
+        "“Vó, eu tirei o Pedro!” Espere. Se seu filho olhar pra você, experimente “A vó sabe o que teve hoje na escola?” Deixe que ele escolha como contar."
+      ],
+      [
+        "fone",
+        "Pra quem só vai ouvir",
+        "Escutem um recado de olhos fechados. Dá pra entender o “aqui, ó” sem ver o gesto? Vocês também podem brincar de costas um pro outro."
+      ],
+      [
+        "coracao",
+        "Deixar espaço",
+        "Combinem com quem conversar. Se o recado chegou quando você estava ocupado, retome depois um detalhe do que seu filho contou."
+      ],
+      [
+        "escudo",
+        "Antes de enviar",
+        "Escolham alguém conhecido. Combinem o que pode ser mostrado. Confira o destinatário e proteja os dados da família."
+      ]
+    ],
+    "fields": [
+      "Que assunto meu filho gostaria de retomar com alguém?",
+      "Que detalhe ele contou, mostrou ou quis ouvir?"
+    ]
+  },
+  {
+    "id": "a7",
+    "title": "Dá pra concluir isso?",
+    "icon": "busca",
+    "n": 7,
+    "lead": "Comparem juntos ou separe duas fontes e pergunte “Qual delas mostra os dois voos?”. Uma pesquisa guiada também pode convidar a prever, rever os pousos e conferir as medidas.",
+    "items": [
+      [
+        "filme",
+        "Fonte 1 · O vídeo do vendedor",
+        "O amarelo atravessa a sala. E o azul? Ficou na mesa. O vídeo mostra que o amarelo voa, mas falta comparar."
+      ],
+      [
+        "dobras",
+        "Fonte 2 · O teste de uma turma",
+        "Da mesma linha, amarelo 4 m e azul 3 m. O amarelo foi mais longe nessa tentativa. Será que isso se repete? São exemplos inventados para comparar."
+      ],
+      [
+        "folha",
+        "Teste em casa",
+        "Em local livre, lancem os dois da mesma linha, um de cada vez. Marquem onde caíram. Repitam. Qual parte do palpite se confirmou?"
+      ],
+      [
+        "robo",
+        "Se a resposta veio de uma IA",
+        "Com um adulto, abram a fonte. Quem escreveu? Onde está a pista? Se não der pra conferir, deixem a pergunta em aberto."
+      ]
+    ],
+    "fields": [
+      "O que queremos saber e qual é nosso palpite?",
+      "Onde conferimos? O que já dá pra dizer? E o que ainda falta?"
+    ]
+  },
+  {
+    "id": "a8",
+    "title": "Do interesse à primeira ideia",
+    "n": 8,
     "icon": "desenho",
-    "lead": "Ele já desenhou no papel e quer testar outra cor? Fotografe só o desenho e pinte a cópia. Se preferir o papel, pode seguir por ali. A ideia continua sendo dele.",
+    "lead": "A técnica pode vir de uma aula de desenho. A ideia pode vir do seu filho. Se a aula ensina a desenhar asas, deixe que ele invente o bicho e decida pra que as asas servem.",
     "items": [
       [
         "desenho",
         "Se gosta de desenhar",
-        "Quer ajuda com a asa? Segure o papel ou mostre numa cópia. A criança decide como vai ficar o desenho dela."
+        "Guarde o original e ofereça uma cópia pra testar outra asa. Combine de olhar depois. Deixe a escolha da versão com a criança."
       ],
       [
         "modelo",
@@ -269,7 +354,7 @@
   {
     "id": "truque",
     "title": "O sumiço do gato",
-    "n": 6,
+    "n": 8,
     "icon": "gato",
     "lead": "Um objeto, uma almofada e uma câmera parada. Se preferirem, façam dois desenhos no mesmo papel dobrado.",
     "items": [
@@ -289,12 +374,15 @@
         "Alternem as fotos. Se a almofada pulou, o que se mexeu? Mudem só isso na próxima tentativa. Vocês podem ver juntos e apagar os registros."
       ]
     ],
-    "fields": ["Qual foi a ordem que ele escolheu?", "O que percebeu depois que viu o resultado?"]
+    "fields": [
+      "Qual foi a ordem que ele escolheu?",
+      "O que percebeu depois que viu o resultado?"
+    ]
   },
   {
     "id": "escola",
     "title": "A mesma ajuda na escola",
-    "n": 6,
+    "n": 8,
     "icon": "livro",
     "lead": "Qual é a tarefa? Onde a tela pode ajudar? Quando já dá pra guardar? Vale usar um livro, o aparelho de um adulto ou só o caderno. Deixe a criança explicar com as próprias palavras.",
     "items": [
@@ -322,11 +410,11 @@
     "fields": []
   },
   {
-    "id": "a7",
+    "id": "a9",
     "title": "O esconderijo do filhote",
-    "n": 7,
+    "n": 9,
     "icon": "dino",
-    "lead": "A ideia é descobrir onde está o filhote sem chutar. Desenhe ou recorte os quatro lugares. Um de vocês inventa as pistas. O outro tenta descobrir.",
+    "lead": "Pra criar um jogo, é preciso planejar as pistas, esperar o outro jogar e rever a ideia. Desenhe ou recorte os quatro lugares. Deixe o jogador explicar a escolha.",
     "items": [
       [
         "dino",
@@ -344,12 +432,14 @@
         "“Me mostra por que você achou que serviam os dois.” Se a ideia era um jogo de sorte, duas respostas podem até ser divertidas. A regra depende do que a criança quis inventar."
       ]
     ],
-    "fields": ["O que o jogador entendeu? O que quero mudar?"]
+    "fields": [
+      "O que o jogador entendeu? O que quero mudar?"
+    ]
   },
   {
     "id": "conversa",
     "title": "Um detalhe pra amanhã",
-    "n": 8,
+    "n": 10,
     "icon": "fala",
     "lead": "Se a conversa costuma começar com “já tá na hora de desligar”, experimente chegar antes. E se o filho preferir ficar na dele, deixe o convite de pé.",
     "items": [
@@ -369,14 +459,17 @@
         "Se ouvir “aqui, ó”, olhe pra onde ele apontou. Se for um adolescente, peça licença antes de entrar no assunto. Um convite recusado pode continuar aberto."
       ]
     ],
-    "fields": ["O que ele quis compartilhar?", "Quando seria uma boa hora pra retomar?"]
+    "fields": [
+      "O que ele quis compartilhar?",
+      "Quando seria uma boa hora pra retomar?"
+    ]
   },
   {
     "id": "plano",
     "title": "Meu combinado da semana",
-    "n": 8,
+    "n": 10,
     "icon": "convite",
-    "lead": "Monte o cartão na prática da aula 8 ou anote aqui. “Depois do lanche, vou ver com ele o vídeo que separou. Quando acabar, a gente desce pra brincar.”",
+    "lead": "Abra o Plano Telas Aliadas na aula 10. Escolha só uma ideia pra testar dentro da rotina que vocês já têm. Com os pequenos, fiquem juntos.",
     "items": [
       [
         "relogio",
@@ -385,13 +478,13 @@
       ],
       [
         "coracao",
-        "O que fica com ele?",
-        "Se ele apontar a asa, acompanho o dedo. Se quiser mostrar a diferença, espero que ele explique. Se só quiser assistir, fico ao lado."
+        "Qual é a minha parte?",
+        "Posso fazer junto, dar uma pista ou escolher uma atividade que já mostre como começar e dê espaço pra ele testar. Se precisar de mim, fico por perto."
       ],
       [
         "busca",
         "Pra observar",
-        "Que detalhe ele mostrou? O que mudou na jogada? O que inventou? Escolha só uma pergunta pra pensar depois."
+        "Se escolhi uma atividade guiada, o que ficou pro meu filho decidir? Se eu só puder ver uma tentativa, vou combinar quando ele pode me mostrar."
       ]
     ],
     "fields": [
@@ -403,9 +496,9 @@
   {
     "id": "revisao",
     "title": "O que aconteceu na nossa casa?",
-    "n": 8,
+    "n": 10,
     "icon": "coracao",
-    "lead": "Releia a cena da página 3 ou lembre o que pensou na primeira aula. O que mudou na sua maneira de participar?",
+    "lead": "Depois da tentativa, escolha “Contar como foi” no plano da aula 10 e veja o que dá pra ajustar. O que mudou desde a primeira aula?",
     "items": [
       [
         "fala",
@@ -415,7 +508,7 @@
       [
         "convite",
         "Ajuste a ajuda",
-        "Ele pediu uma dica? Mostre só uma parte. Já achou uma saída? Dê espaço. Se ele não quiser, aceite. Na prática da aula 8, escolha como foi e veja uma sugestão pra próxima vez."
+        "Ele pediu uma dica? Mostre só uma parte. Se já achou uma saída, dê espaço. Quer tentar outro dia? No Banco de ideias da aula 10, procure um assunto que ele adora."
       ]
     ],
     "fields": [

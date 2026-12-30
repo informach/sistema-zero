@@ -21,13 +21,13 @@ clips=load(here/'cenas.json')['clipes']
 direction=load(root/'art/aulas/direcao'/f'{slug}.json')
 assert direction['papel']=='pais' and direction['curso']==slug
 lookup={c['clipe']:c for c in direction['clipes']}
-assert len(lookup)==len(clips)==24
+assert len(lookup)==len(clips)==28
 assert list(lookup)==[c['clipe'] for c in clips]
 assert sum('zappy' in c['elenco'] for c in clips)==0
 for filename,body in lotes(clips).items():
     assert read(course/'vozes'/filename)==body
 assert len(list((course/'vozes').glob('*.txt')))==3
-for n in range(1,9):
+for n in range(1,11):
     name=f'{slug}-aula-{n}'
     script=read(course/(name+'.roteiro.md'))
     m=load(course/(name+'.manifesto.json'))
@@ -39,10 +39,12 @@ for n in range(1,9):
     assert edition['direcaoDeVoz']=='producao-flat2d/cenas.json'
     assert edition['clipes']==[c['clipe'] for c in cs]
     assert edition['pausaEntrePartes']['alvoDeEdicaoSegundos']==3
-    marks=[m for c in cs for m in c['transicoes']]
-    assert len(marks)==[10,8,8,9,8,8,9,8][n-1] and marks[-1]['funcao']=='Fechamento'
-    assert all(mark['texto'] in story and mark['tipo'] in ('faixa','tela') for mark in marks)
-    assert len(cs)==3
+    marks=[m for c in cs for m in c['marcos']]
+    assert not any(c['transicoes'] for c in cs)
+    assert len(marks)==[13,14,11,9,9,8,7,8,9,8][n-1] and marks[-1]['funcao']=='Fechamento'
+    assert all(mark['texto'] and 'segundos' not in mark and 'tipo' not in mark for mark in marks)
+    assert not re.search('(?:Transição|Faixa) “',story+script)
+    assert len(cs)==(2 if n<=2 else 3)
     assert any(e.get('pose')=='falando' and e['alvo']=='julio' for c in cs for e in c['eventos'])
     assert not re.search(r'cadê todo mundo|sete dias|resgatar|ativar|assinatura|comprar o curso',script,re.I)
     blocks={b['key']:b for b in m['blocks']}
@@ -55,7 +57,7 @@ for n in range(1,9):
     texts=[]
     for c,section,p in zip(cs,sections,parts,strict=True):
         cid=c['clipe']
-        final=cid=='video-a8-semana'
+        final=cid=='video-a10-semana'
         assert section['completion']['blockIds']==[cid]+(['certificado'] if final else [])
         assert c['titulo']==section['title'] and cid in section['blockKeys'] and cid in story
         assert '**Clipe:** `'+cid+'`' in p and blocks[cid]['plannedVideo'].startswith('Título: '+c['titulo']+'\n')
@@ -71,12 +73,13 @@ for n in range(1,9):
             atuacao=[(e['alvo'],e['ancora']) for e in c['eventos'] if e.get('pose')=='falando']
             assert [(d['ator'],d['fala']) for d in receita['dialogos']]==atuacao,cid
         if n==1:
-            assert not re.search(r'cri(ar|ação)|funções executivas|programar|tutorial|blocos|ponte|pênalti|goleiro',speech,re.I)
-        if cid in ('video-a2-mochila','video-a2-mudanca'):
+            assert not re.search(r'cri(ar|ação de) (um )?jogo|funções executivas|programar|tutorial|blocos|ponte|pênalti|goleiro',speech,re.I)
+        if n==2:
+            assert 'apostila' not in speech.lower()
             assert not re.search(r'cri(ar|ação de) (o |um |seu )?jogo',speech,re.I)
         assert raw.count('[short pause]')==sum('pausaS' in e for e in c['eventos'])>0
-        assert lookup[cid]['transicoes']==c['transicoes']
-        for group in ['eventos','planos','transicoes']:
+        assert lookup[cid]['transicoes']==[] and lookup[cid]['marcos']==c['marcos']
+        for group in ['eventos','planos','marcos']:
             pos=-1
             for ev in c[group]:
                 a=ev['ancora']
@@ -88,43 +91,113 @@ for n in range(1,9):
                     assert a+' [short pause]' in raw
     assert read(course/(name+'.elevenlabs.txt')).strip()=='\n\n[long pause]\n\n'.join(texts)
     fala=' '.join(texts).casefold()
-    assert fala.count('kids')==int(n==7),n
+    # A locução apresenta o propósito e chama para a prática. Os controles ficam na própria atividade.
+    assert not any(rotulo in fala for rotulo in ('guardar na ficha','toque em','escolha a idade','e se a situação mudar?', 'abra a cena','passe o aparelho','na sua ficha,','na ficha, você'))
+    assert fala.count('kids')==int(n==9),n
     assert not re.search(r'\b(assine|cadastre|compre|mensalidade|clique aqui|assinante|desconto|cupom)\b',fala),n
-    assert 'E se a situação mudar?' in practice['activity']['html']
+    if n!=1: assert 'E se a situação mudar?' in practice['activity']['html']
     if n==1:
+        assert not any(x in fala for x in ['ver situações','ainda vou descobrir','até três','toque em'])
+        dialogo=[(e['alvo'],e['ancora']) for e in cs[1]['eventos'] if e.get('pose')=='falando' and e['alvo'] in ('julio','dede-inventor')]
+        assert [pessoa for pessoa,_ in dialogo]==['dede-inventor' if v=='d' else 'julio' for v in 'djdjjdj']
+        assert 'as grandes vilãs da infância e da adolescência?' in texts[0]
+        assert 'a gente vai conversar' in texts[0] and not re.search(r'vou te (ensinar|mostrar)',fala)
+        assert texts[0].rstrip().endswith('A gente só precisa aprender a usar essa ferramenta a nosso favor. E é isso que a gente vai fazer aqui.')
+        parte=texts[1].casefold().strip()
+        assert not any(x in parte for x in ['vídeo de dinossauros','pesquisar','quer desenhar','próxima aula','hoje a gente viu','pra te ajudar a perceber'])
+        assert parte.endswith('agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.')
+        assert sections[1]['blockKeys'][:2]==[cs[1]['clipe'],'pratica-a1']
         assert 'sociedade brasileira de pediatria' not in fala
         assert 'apostila' not in ' '.join(texts[:2]).lower() and 'lápis' not in fala
-        assert fala.count('apostila')==1
+        assert fala.count('apostila')==0
         assert all('30 min' not in text for text in texts)
         assert [e['alvo'] for e in cs[0]['eventos'] if e.get('pose')=='falando'][:2]==['dede-inventor','julio']
         assert lookup[cs[0]['clipe']]['identificacaoVisual']['ancora'].startswith('Oi, eu sou a Helena')
-        assert all(t in texts[2] for t in ['página dois','página três'])
-        assert all(x in practice['activity']['html'] for x in ['Mapa de interesses do meu filho','Ainda vou descobrir','Ver meu mapa','Outro assunto','Antes de ligar'])
+        assert all(t in practice['activity']['html'] for t in ['Assistir','Jogar','Comunicar','Pesquisar','Criar'])
+        mapa=practice['activity']['html']
+        assert all(x in mapa for x in ['Mapa de interesses do meu filho','Ainda vou descobrir','Outro assunto','Buscar nos','Do que seu filho gosta','Volte ao assunto outro dia','Escolha um interesse','Rever minhas escolhas'])
+        assert not any(x in mapa for x in ['Ver meu guia','Guardar meu guia','Ver exemplo com','O que ele voltou a procurar', 'E na vez anterior', 'RETRATO DE AGORA','Ver cartão pra guardar','Antes de ligar','Ver situações','No site de um museu','E se a situação mudar?'])
         assert m['title']=='A tela é mesmo a vilã?'
+    if n==2:
+        inicio,fim=(t.casefold().strip() for t in texts)
+        assert all(x in inicio for x in ['ferramenta poderosa','muito importante','volta à aula um','preenche o mapa de interesses'])
+        assert 'tudo bem' not in inicio and 'no fim desta aula' not in inicio
+        assert inicio.endswith('faça a atividade o que entrou em ação?')
+        assert 'uma pista de cada vez' not in fala and 'que pista você daria' not in fala
+        assert 'restaurarRotina' in practice['activity']['html']
+        assert sections[0]['blockKeys']==[cs[0]['clipe'],'pratica-a2']
+        assert sections[1]['blockKeys']==[cs[1]['clipe'],'plano-a2','resumo-a2']
+        assert list(blocks)==[k for section in sections for k in section['blockKeys']]
+        assert 'lembra da debinha' in fim[:75] and 'toalha seca' in fim[:300]
+        assert not any(x in fim for x in ['na primeira aula','na aula passada','mapa de interesses','ficou com uma pergunta','levar esse mesmo raciocínio pra tela'])
+        fechamento=fim[fim.index(cs[1]['marcos'][-1]['ancora'].casefold()):]
+        assert not re.search('jogando|assistir|próximo uso|abra o mapa|faça a atividade',fechamento)
+        assert fechamento.endswith('pense no seu filho e registre em que situação do dia a dia ele mais precisa da sua ajuda.')
+        assert not re.search('tubarão|habitat|tênis|dedé|mochila da escola',fim)
+        assert all(x in fim for x in ['hipótese','a cadeira nem se mexeu','flexibilidade','o que aconteceu lá dentro','teto fica no lugar'])
+        assert 'dede-inventor' not in cs[1]['elenco']
+        didatica=read(here/'aula-2.didatica.md')
+        assert didatica.index('[Prática · O que entrou em ação?]')<didatica.index('Parte 2 ·')
+    if n==3:
+        assert all(x in practice['activity']['html'] for x in ('perguntasDaFamilia','Uma pista de cada vez','duasPistas','Quero uma pista','Jogo orientado'))
+        assert [s['title'] for s in sections]==['Fazer junto','Dar uma pista e esperar','Escolher uma atividade que orienta']
+        assert all('bandeir' in t.casefold() for t in texts)
+        assert 'cabana' not in texts[0].casefold() and 'debinha' not in texts[0].casefold()
+        assert all(x in texts[0].casefold() for x in ['as crianças e os adolescentes','da escola e da vida','habilidades precisam de treino','a gente vai conversar','rotina de vocês'])
+        assert 'não precisa escolher um só' in texts[0] and 'até no meio da brincadeira' in texts[2]
+        for texto,jeito in zip(texts, ['o primeiro jeito é fazer junto','o segundo jeito é dar uma pista e esperar','o terceiro jeito é escolher uma atividade que já oriente'],strict=True):
+            assert jeito in texto.casefold()
+        assert 'o segundo jeito' not in texts[0].lower() and 'o terceiro jeito' not in texts[1].lower()
+        assert texts[2].strip().endswith('Agora, faça a atividade Três jeitos de participar.')
+        assert 'o que você põe no pé' in texts[1].lower() and 'essa mesma ideia funciona fora da tela' in texts[1].lower()
+    if 3 <= n <= 9:
+        assert fala.rstrip('.').endswith('faça a atividade '+practice['title'].casefold().rstrip('.')),n
+    if n==5:
+        assert all(x in practice['activity']['html'] for x in ['Criar um jogo','Tentar de cabeça','Quero ver o quadro'])
+    if n==10:
+        assert 'Quanto consigo acompanhar' in practice['activity']['html']
+    if n==7:
+        assert 'lembra do tubarão' not in fala
+        assert 'tubarão-azul' in practice['activity']['html']
     objetivos=[
-      ['posso assistir','quando o jantar','oi, eu sou a helena','e tá tudo bem','um dia inteiro','documentário','tablet','lanchonete','avó','mal necessário','cozinha','fogo','ferramenta','gato','interesse já existe','desenvolvimento','assistem','joga','desenho','mapa de interesses','apostila','página três','aliada','toalha molhada'],
-      ['toalha','memória de trabalho','controle inibitório','flexibilidade cognitiva','funções executivas','tubarão','uma pista de cada vez'],
-      ['corrida gravada','acelerador','montanha','unesco','adolescente','quem decidiu','duas pistas','peça vem marcada','rir do gato'],
-      ['avião','motores','meia','quero ouvir','dezessete estudos','até seis anos','pequena vantagem','ainda falta um tempão','sem convite','guia de bolso','parceria paga','assiste comigo'],
-      ['partida','dá pra parar','outra','placa','estratégia','uma rodada do seu lado','meu número','denúncia','falava pouco'],
-      ['dinossauro','ateliê de ideias','portão','seta','seymour papert','idit harel','página doze','pelúcia','página onze'],
-      ['jogos','seta','filhote','água','fileira de cima','página treze','programando','o esconderijo do filhote','plataforma kids','passarinho','nas cartas'],
-      ['primeira aula','vamos descer','partida ao vivo','hoje não','depois você me chama','meu combinado da semana','dezesseis','e se a situação mudar','certificado']
+      ['posso assistir','quando o jantar','oi, eu sou a helena','tempo demais','vamos fazer uma experiência','documentário','tablet','lanchonete','avó','conviver com essa vilã','ferramenta muito poderosa','cozinha','fogo','parabéns','desenvolvimento','assistir, jogar, se comunicar, pesquisar e criar','por dois motivos','interessa ao nosso filho','vídeo de bicho','bem diferente','todos iguais','janelinhas','exercitando a comunicação','as janelinhas','assunto em comum','o que deixou seu filho curioso','o que ele queria te mostrar','mapa de interesses','ficar guardado','abre o mapa'],
+      ['toalha','memória de trabalho','na escola','controle inibitório','regulação emocional','flexibilidade cognitiva','criatividade','funções executivas','planejamento','o que entrou em ação','primeira parte desta aula','toalha certa','organizar o pensamento','cabana','filma','apaga','empurrei a cadeira','quer ver antes de apagar','pontinha','dos dois lados','deu certo','hipótese','lógica','fez o teste','celular','o que mudou foi o uso','funções executivas e o raciocínio','vida inteira','precisam ser exercitadas','planejar','resolver problemas','aliada','interesses do seu filho','recursos da tecnologia','na próxima aula'],
+      ['três jeitos','mesmo jogo','fazer junto','grama','bandeirinha','com o dedo','escolheu a peça','planejamento','dar uma pista','um minutinho','qual dessas','bandeirinha','chinelos','a primeira pista','unesco','duas versões','peça certa já vem marcada','o próprio jogo','uma rodada','autonomia','página cinco','assistindo, jogando, se comunicando, pesquisando ou criando','três jeitos de participar'],
+      ['avião','motores','meia','quero ouvir','dezessete estudos','até seis anos','pequena vantagem','ainda falta um tempão','sem convite','guia de bolso','parceria paga','escolha do vídeo','assiste comigo'],
+      ['partida','dá pra parar','completar dez','criar um jogo','outra','placa','estratégia','meu número','denúncia','falava pouco','uma rodada do seu lado'],
+      ['avó','pedro','amigo secreto','memória de trabalho','áudio','página dez','quem tá do outro lado'],
+      ['avião','palpite','vende o molde','comparação','nessa tentativa','inteligência artificial','página onze'],
+      ['dinossauro','ateliê de ideias','portão','seta','seymour papert','idit harel','página catorze','pelúcia','página treze'],
+      ['jogos','seta','filhote','água','fileira de cima','página quinze','programando','plataforma kids','passarinho','uma dica','nas cartas','o esconderijo do filhote'],
+      ['primeira aula','vamos descer','partida ao vivo','hoje não','depois você me chama','plano telas aliadas','dezessete','dezoito','meu combinado da semana','certificado','abra o plano telas aliadas']
     ][n-1]
     pos=-1
     for acao in objetivos:
         pos=fala.find(acao,pos+1)
         assert pos>=0,(n,acao)
-    assert ('certificado' in blocks)==(n==8)
+    plano=blocks[f'plano-a{n}']['content']
+    assert not plano['required'] and plano['title']=='Plano Telas Aliadas'
+    assert f'<main data-plano-telas="1" data-etapa="{n}">' in plano['activity']['html']
+    assert len(plano['activity']['html']) < 500000
+    assert ('banco-de-ideias' in blocks)==(n==10)
+    if n==10:
+        banco=blocks['banco-de-ideias']['content']
+        assert not banco['required'] and banco['activity']['html'] in read(course/'banco-de-ideias.html')
+        assert 'Ver situações' in banco['activity']['html']
+    assert ('certificado' in blocks)==(n==10)
     assert ('apostila' in blocks)==(n==1)
-    assert 'Guia de bolso por idade' in practice['activity']['html']
+    assert ('Guia de bolso por idade' in practice['activity']['html'])==(n!=1)
     assert '““' not in fala and '””' not in fala
     assert not re.search(r'\b(de da|da de|de de|uma uma|o o|ele ele)\b',fala)
 recursos=root/'docs/aulas-interativas-tecnico/recursos'/slug
 paginas=load(recursos/'caderno-conteudo.json')
-assert len(paginas)==15 and sum(len(p['fields']) for p in paginas)==24
-assert [p['id'] for p in paginas]==['limites','a1','a2','a3','a4','propaganda','a5','seguranca','a6','truque','escola','a7','conversa','plano','revisao']
+assert len(paginas)==17 and sum(len(p['fields']) for p in paginas)==28
+assert [p['id'] for p in paginas]==['limites','a1','a2','a3','a4','propaganda','a5','seguranca','a6','a7','a8','truque','escola','a9','conversa','plano','revisao']
 for p in paginas:
     assert 'id="'+p['id']+'"' in read(course/'apostila.html'),p['id']
-assert not re.search('[–—]',read(course/'leitura.md'))
-print('8 aulas, 24 clipes e 8 práticas opcionais. Fala, âncoras, direção, lotes, critérios e certificado conferidos.')
+leitura=read(course/'leitura.md')
+assert not re.search('[–—]',leitura)
+assert 'Guardar na ficha' not in leitura
+for n in range(3,10):
+    assert f'](index.html#{n})' in leitura and f'](index.html#plano-{n})' in leitura
+print('10 aulas, 28 clipes, 10 práticas opcionais e 10 registros do plano. Fala, âncoras, direção, lotes, critérios e certificado conferidos.')

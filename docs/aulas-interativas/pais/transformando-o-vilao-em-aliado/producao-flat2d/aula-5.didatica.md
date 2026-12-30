@@ -1,12 +1,12 @@
 # Aula 5 · Como acompanhar sem pegar o controle?
 
-Acompanhar uma tentativa, acolher a frustração e proteger o filho dentro e fora da partida.
+Escolher um jogo, reconhecer o que seu filho testa e decidir quando ajudar. Se quiser, montar uma partida pra ele.
 
 [Ensaiar a aula](ensaio.html#5)
 
 ## 1. Só uma partida?
 
-Parte 1 · Situação · tela de 1.8 s · [Ensaiar](ensaio.html#5-1)
+Parte 1 · Situação · [Ensaiar](ensaio.html#5-1)
 
 **Dedé**
 
@@ -32,7 +32,7 @@ Esperar 4 segundos em silêncio.
 
 ## 2. Dá pra sair no meio?
 
-Parte 1 · Resposta · faixa de 2.2 s · [Ensaiar](ensaio.html#5-2)
+Parte 1 · Resposta · [Ensaiar](ensaio.html#5-2)
 
 **Júlio**
 
@@ -50,13 +50,41 @@ Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.
 
 Aqui eles já conheciam o jogo. Se você não conhece, veja primeiro com quem seu filho joga, feche o contato com desconhecidos e proteja as compras com autorização de adulto. Se não dá pra conferir agora, deixe o jogo novo pra outra hora.
 
-## 3. De novo nessa curva
+**Helena**
 
-Parte 2 · Situação · tela de 2.1 s · [Ensaiar](ensaio.html#5-3)
+E se você quer aproveitar um jogo pra exercitar o planejamento? Olha uma rodada. O que seu filho decide? Dá pra perceber o que aconteceu por causa daquela decisão e tentar de outro jeito?
+
+**Helena**
+
+Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito. Mas, pra aprender a decidir quando desacelerar, ele precisa ter como fazer isso e ver onde o carro vai parar.
+
+## 3. Um jogo feito por você
+
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#5-3)
+
+**Helena**
+
+Pode ser um jogo que seu filho já adora. Pode ser um jogo educativo que você escolheu. E, se você gosta de inventar brincadeiras, dá até pra montar um jogo pra ele.
+
+**Helena**
+
+Imagina que seu filho tá aprendendo a completar dez. Na tela tem dez espaços, sete com estrelas. Quantas faltam? Ele pode contar os espaços vazios ou pensar “Sete e mais quanto dá dez?”
+
+**Helena**
+
+Se ele disser quatro, olha o que acontece. Opa, sobrou uma estrela! Aí ele pode tentar de novo. E você não precisa inventar uma conta nova a cada rodada.
+
+**Helena**
+
+Se o seu filho ainda precisa contar os espaços, deixe o quadro à vista. Quando ele quiser tentar de cabeça, o quadro pode servir de pista. Agora, experimente a atividade “Criar um jogo”.
+
+## 4. De novo nessa curva
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#5-4)
 
 **Helena narra**
 
-O Dedé escolheu jogar sozinho. A pista é outra. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
+Em outra tarde, o Dedé escolheu jogar sozinho. No celular, ele abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
 
 **Dedé**
 
@@ -84,9 +112,9 @@ O que você vai olhar pra descobrir se ele tentou de outro jeito?
 
 Esperar 4 segundos em silêncio.
 
-## 4. Dessa vez foi antes
+## 5. Dessa vez foi antes
 
-Parte 2 · Resposta · faixa de 2.1 s · [Ensaiar](ensaio.html#5-4)
+Parte 2 · Resposta · [Ensaiar](ensaio.html#5-5)
 
 **Helena narra**
 
@@ -104,9 +132,17 @@ Antes ele soltava o acelerador depois da placa. Agora soltou um pouquinho antes.
 
 Se você pensa “Eu nem sei jogar isso aí”, olha o que o Júlio conseguiu fazer só de assistir. Percebeu que o filho mudou de estratégia e contou o que viu. Lembra da flexibilidade? O Dedé tentou de outro jeito. E já teve uma ideia pra próxima.
 
-## 5. Foi antes ou depois do jogo?
+**Helena**
 
-Parte 2 · Aplicação · faixa de 2.8 s · [Ensaiar](ensaio.html#5-5)
+E se, em outra rodada, ele pedir aquela dica? “Filho, repara na placa azul. Onde você tava quando soltou o botão?” Aí espera. Ele pode usar a placa como referência e decidir se quer soltar antes ou depois.
+
+**Helena**
+
+Tem jogo que guarda a volta anterior e mostra as duas na mesma pista. Aí é o próprio jogo que ajuda a comparar. Se a ideia é testar uma estratégia, vale procurar um recurso assim. Foi o que o Júlio e o Dedé acabaram de fazer juntos.
+
+## 6. Foi antes ou depois do jogo?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#5-6)
 
 **Helena**
 
@@ -114,7 +150,7 @@ E se ele já estiver chorando de raiva? Eu guardaria a dica da curva pra depois.
 
 **Helena**
 
-Agora lembra daquele filho que largou a mochila e pediu o celular? E se ele já chegou chateado? Antes de falar do jogo, eu tentaria descobrir o que aconteceu.
+E se ele já estava chateado antes de jogar? Imagina que o Dedé chega da escola, larga a mochila e pede o celular. Antes de falar do jogo, eu tentaria descobrir o que aconteceu.
 
 **Dedé**
 
@@ -130,11 +166,11 @@ Pode ser que ele prefira ficar quieto. Dá pra ficar do lado dele assim mesmo. V
 
 **Helena**
 
-Na prática Uma rodada do seu lado, compare as duas tentativas e faça a sua. Depois abra a cena da mochila. Na página oito, escolha uma hora boa pra participar.
+Na página oito da apostila, tem espaço pra pensar numa boa hora pra participar. Em que momento seu filho quer uma dica e quando ele só precisa de companhia?
 
-## 6. Uma mensagem no jogo
+## 7. Uma mensagem no jogo
 
-Parte 3 · Impasse · tela de 2.2 s · [Ensaiar](ensaio.html#5-6)
+Parte 3 · Impasse · [Ensaiar](ensaio.html#5-7)
 
 **Helena narra**
 
@@ -154,9 +190,9 @@ Qual seria a primeira coisa que você diria?
 
 Esperar 5 segundos em silêncio.
 
-## 7. Obrigado por me contar
+## 8. Obrigado por me contar
 
-Parte 3 · Resposta · faixa de 2.3 s · [Ensaiar](ensaio.html#5-7)
+Parte 3 · Resposta · [Ensaiar](ensaio.html#5-8)
 
 **Júlio**
 
@@ -170,9 +206,9 @@ Interrompa o contato. Sem enviar dados, abrir links ou migrar pra outra conversa
 
 Na página nove da apostila eu deixei um roteiro de segurança e canais de ajuda. Dá uma olhada antes de precisar usar.
 
-## 8. Um assunto nosso
+## 9. Um assunto nosso
 
-Parte 3 · Fechamento · faixa de 1.9 s · [Ensaiar](ensaio.html#5-8)
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#5-9)
 
 **Helena**
 
@@ -184,6 +220,8 @@ Tem uma coisa que eu vivi com o meu filho, o André, o nosso Dedé. Ele falava p
 
 **Helena**
 
-Se você só lembrar de uma coisa que ele contou e perguntar como ficou, já tem um começo. E se o assunto favorito dele for desenhar, filmar ou montar coisas? Na próxima aula a escolha vai ser dele.
+Aqui em casa, o jogo deu assunto pra gente conversar. E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade “Uma rodada do seu lado”.
 
 [Prática · Uma rodada do seu lado](../index.html#5)
+
+[Plano Telas Aliadas](../index.html#plano-5)

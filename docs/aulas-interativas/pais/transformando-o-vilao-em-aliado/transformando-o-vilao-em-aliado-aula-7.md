@@ -1,23 +1,27 @@
-# Aula 7. O que a criança descobre quando alguém joga?
+# Aula 7. Como descobrir se a resposta faz sentido?
 
-Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas.
+Ajudar a transformar uma curiosidade em pergunta, conferir uma fonte e reconhecer o que falta saber.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#7)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. A ideia nasceu de um interesse | Reconhecer por que alguém pode gostar de criar um jogo mesmo sem experiência técnica. |
-| 2. Mudar uma coisa e conferir | Contrastar acertar uma vez com testar se as pistas distinguem uma resposta. |
-| 3. O que a tela acrescenta? | Entender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar. |
+| 1. Qual vai mais longe? | Trocar uma pergunta vaga por outra que dê para investigar. |
+| 2. Quem mostrou e como sabe? | Comparar uma afirmação e um registro, identificando o que cada um sustenta. |
+| 3. Hora de conferir | Usar o que encontrou para testar uma hipótese e explicar a conclusão com as próprias palavras. |
 
-Apostila para baixar na aula 1. Pág. 13 • O esconderijo do filhote
+Apostila para baixar na aula 1. Pág. 11 • Dá pra concluir isso?
 
-### O esconderijo do filhote
+### Dá pra concluir isso?
 
-Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu.
+Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine um jeito de conferir em casa.
 
-Escolha um esconderijo e teste duas pistas. Ouça por que o outro jogador escolheu aquela carta antes de mudar a regra.
+Comparem duas fontes juntos, peça que seu filho mostre onde encontrou a resposta ou escolha uma pesquisa guiada em que ele possa conferir o palpite.
 
 [Experimentar a prática](index.html#7) · [Roteiro](transformando-o-vilao-em-aliado-aula-7.roteiro.md) · [Apostila](apostila.pdf)
 
 Para concluir, assista aos vídeos. A prática é opcional.
+
+[Registrar minha resposta da aula 7](index.html#plano-7)
+
+Quando surge uma pergunta, por onde ele começa?

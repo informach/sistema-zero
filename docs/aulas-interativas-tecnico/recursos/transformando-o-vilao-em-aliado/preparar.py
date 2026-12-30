@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from html import escape
 
-from ilustracoes import icone, trilhas, D, CSS
+from ilustracoes import retratos, icone, trilhas, D, CSS
 from materiais import montar_caderno
 
 HERE = Path(__file__).resolve().parent
@@ -37,6 +37,8 @@ def estilo_familia(n):
     # A prática também abre como documento independente, sem herdar o CSS do player.
     estilo=(HERE/'pratica-familia.css').read_text(encoding='utf8')
     estilo+='\n'+(HERE/'familia.css').read_text(encoding='utf8')
+    if n in (2,3): estilo+='\n'+(HERE/'rotas.css').read_text(encoding='utf8')
+    if n in (3,5,10): estilo+='\n'+(HERE/'participacao.css').read_text(encoding='utf8')
     if n==1: estilo+='\n'+(HERE/'mapa-interesses.css').read_text(encoding='utf8')
     paleta=(ROOT/'packages/ui/src/styles/palettes/community.css').read_text(encoding='utf8')
     base=paleta.split('[data-sz-palette="blue"]',1)[0]
@@ -44,28 +46,34 @@ def estilo_familia(n):
     usados=sorted(set(re.findall(r'var\((--sz-[\w-]+)\)',estilo)))
     tema=':root{'+''.join(token+':'+valores[token]+';' for token in usados)+'}'
     return tema+'\n'+estilo
-CAST=['helena','debinha-crianca','dede-inventor','dede-inventor','julio','debinha-crianca','helena','helena']
+CAST=['helena','debinha-crianca','dede-inventor','dede-inventor','julio','dede-inventor','julio','debinha-crianca','helena','helena']
 # As chaves novas impedem que o editor ligue uma tomada antiga a um roteiro diferente.
-KEYS=['cozinha fogo curiosidade','mochila mudanca ajuda','curva desenho escolha',
-      'avioes historia conferir','antes rodada vinculo','interesse recado truque',
+KEYS=['possibilidades interesses','organizacao raciocinio','curva explicar escolhas',
+      'avioes historia conferir','antes rodada vinculo','sorteio escuta audio','palpite fontes testar','interesse recado truque',
       'filhote pistas instrucoes','rotina convite semana']
 RETIRED = ['video-a1-tres-usos para-casa-a1 quiz-a1 video-a1-passeio video-a1-cuidados video-a1-ferramenta video-a1-mercado video-a1-lapis video-a1-aviao', 'video-a2-por-dentro video-a2-autoria para-casa-a2 quiz-a2',
            'video-a3-rotina video-a3-caminho video-a3-erro para-casa-a3 quiz-a3',
            'video-a4-interesse video-a4-escola para-casa-a4 quiz-a4', 'video-a5-suporte para-casa-a5 quiz-a5',
            'video-a6-conversa video-a6-primeiro-passo perguntas-a6 presente certificado quiz-a6', '']
+# Blocos de versões anteriores da preparação com outra distribuição de partes.
+for i, nomes in enumerate(['cozinha fogo curiosidade','mochila mudanca ajuda','desenho escolha','','','interesse recado truque','filhote pistas instrucoes','rotina convite semana'],1):
+    if i>len(RETIRED): RETIRED.append('certificado')
+    RETIRED[i-1]=' '.join([RETIRED[i-1],*(f'video-a{i}-{nome}' for nome in nomes.split())]).strip()
 TAGS = {'o':'upbeat, welcoming voice','e':'engaging, energetic, conversational voice',
         'p':'pleased, lively voice','c':'confident, clear, unhurried voice','w':'warmly',
         't':'thoughtful','i':'interested, animated voice','?':'curious','j':'warmly','b':'excited','d':'thoughtful','z':'curious'}
 GUEST = {'j':'julio','b':'debinha-crianca','d':'dede-inventor','z':'zappy'}
 REMIND = [
-    'Guarde uma cena da sua casa. O que o seu filho quis mostrar, contar ou repetir? Se ainda não sabe, só observe na próxima vez que estiverem juntos.',
-    'Dê uma pista que deixe uma decisão com seu filho. Espere e observe se ele quer mais ajuda.',
-    'Complete “Eu vi meu filho...” com um detalhe que você viu ou ouviu, sem adivinhar a intenção.',
-    'Veja o que ele quer mostrar. Comente uma coisa que chamou sua atenção e escute. Se ele quiser ouvir o vídeo, espere.',
-    'Confira idade, contato e compras. Combinem a saída antes da partida. Depois, se ele quiser, ouça o que tentou.',
-    'Pense no que ele gosta de fazer com o assunto preferido dele. Ofereça uma escolha pequena e deixe a ideia nas mãos dele.',
+    'Se não souber o que marcar, lembre do último “Vem cá, olha isso!” do seu filho. Você pode voltar ao mapa e completar as respostas depois.',
+    'Planejar, decidir e resolver problemas são habilidades que seu filho usa na escola e na vida. Ele precisa de oportunidades pra praticar. Ao rever o vídeo, a Debinha percebeu por que a cabana caiu e pôde testar uma ideia dela.',
+    'Se ele precisa de companhia, façam juntos. Se travou num detalhe, dê uma pista e espere. Se já consegue seguir por conta própria, escolha uma atividade que oriente e deixe espaço pra ele decidir. Vocês podem combinar os três jeitos.',
+    'No vídeo, olhem juntos o detalhe que ele viu. Se precisar sair, deixe um palpite pra ele conferir. Ao escolher uma história, veja se há tempo pra imaginar o que vem antes da resposta.',
+    'Confira idade, contatos e compras. Comparem duas jogadas, ofereça uma referência como a placa da curva ou escolha um jogo que permita rever as tentativas. Você também pode montar uma partida em Criar um jogo.',
+    'Escutem um áudio sem ver o gesto. Uma pista possível é “Ouve como se você fosse a tia”. Também dá pra brincar de adivinhar um desenho só pela descrição.',
+    'Comparem duas fontes juntos, peça que seu filho mostre onde encontrou a resposta ou escolha uma pesquisa guiada em que ele possa conferir o palpite.',
+    'Pense no que ele gosta de fazer. Você pode participar como o primeiro a testar, dar uma pista sobre o que ficou confuso ou escolher uma aula que ensine a técnica e deixe a criação com ele.',
     'Escolha um esconderijo e teste duas pistas. Ouça por que o outro jogador escolheu aquela carta antes de mudar a regra.',
-    'Volte a uma cena real. Escolha um ajuste, dê espaço para a resposta e decida o que manter, mudar ou deixar para outro dia.',
+    'Participar pode ser fazer junto, dar uma pista ou escolher uma experiência que já oriente a criança. Ajuste o apoio à idade, à situação e ao que cabe na sua rotina.',
 ]
 def put(path, content):
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -74,16 +82,15 @@ def put(path, content):
     path.write_text(content.rstrip()+'\n', encoding='utf8', newline='\n')
 
 def trechos(lines):
-    """A tela pertence à fala seguinte. Uma faixa mantém a ação em andamento."""
+    """Marcos de navegação do roteiro. Nunca criam quadros ou texto sobre a cena."""
     pending=None
     for line in lines:
         if line.startswith('>'):
             assert pending is None,line
-            role,style,title,asset,focus=line[1:].split('|')
+            role,title,asset,focus=line[1:].split('|')
             assert focus in ('Dedé','Debinha','Helena')
-            assert style in ('tela','faixa') and len(title.split())<=6,title
-            pending=dict(funcao=role,tipo=style,texto=title,arte=asset,foco=focus,
-                         segundos=round(max(1.8,min(3.1,0.75+len(title)/14)),1))
+            assert title and asset
+            pending=dict(funcao=role,texto=title,arte=asset,foco=focus)
         else:
             yield pending,line
             pending=None
@@ -133,12 +140,6 @@ def scene(n, j, cid, part):
             role=card['funcao']
             card.update(ancora=anchor,linha=ix+1)
             cards.append(card)
-            label='Transição' if card['tipo']=='tela' else 'Faixa'
-            label+=f" “{card['texto']}” ({card['segundos']} s)"
-            if n==1 and key=='o':
-                img+=' Após a identificação, '+label.lower()[:1]+label[1:]+'.'
-            else:
-                img=label+'. '+img
         direto=plan=='medio-da-professora' or cards[-1]['foco']=='Helena'
         if not direto and not actor:
             for who in ('julio',{'Dedé':'dede-inventor','Debinha':'debinha-crianca'}[cards[-1]['foco']]):
@@ -162,7 +163,7 @@ def scene(n, j, cid, part):
     speech=re.sub(r'\s+',' ',re.sub(r'\[.*?\]','',raw)).strip()
     d=round(len(speech)/13.5+sum(ev.get('pausaS',0) for ev in events))
     clip=dict(clipe=cid,aula=n,titulo=title,duracaoEstimadaS=d,elenco=cast,cenario=place,
-              objetos=[obj],planos=camera,eventos=events,terminaEm=lines[-1][1].split('|')[1],transicoes=cards)
+              objetos=[obj],planos=camera,eventos=events,terminaEm=lines[-1][1].split('|')[1],transicoes=[],marcos=cards)
     errors=conferir_criancas(clip,speech)+conferir_zappy(clip,speech)
     assert not errors,(cid,errors)
     assert all(speech.count(ev['ancora'])==1 for ev in events),(cid,[ev['ancora'] for ev in events if speech.count(ev['ancora'])!=1])
@@ -176,7 +177,7 @@ def scene(n, j, cid, part):
     return clip,script,story,goal,speech
 
 FICHAS={n:{'pagina':n,'id':pg['id'],'titulo':pg['title']} for n,pg in enumerate(json.loads((HERE/'caderno-conteudo.json').read_text(encoding='utf8')),2)}
-MATERIAIS=[[2,3],[4],[5],[6,7],[8,9],[10,11,12],[13],[14,15,16]]
+MATERIAIS=[[2,3],[4],[5],[6,7],[8,9],[10],[11],[12,13,14],[15],[16,17,18]]
 def material(numero):
     refs=[str(k) for k in MATERIAIS[numero-1]]
     return ('Apostila para baixar na aula 1. '+ ' • '.join('Pág. '+str(k)+' • '+FICHAS[int(k)]['titulo'] for k in refs))
@@ -187,20 +188,21 @@ def generate():
     src='\n'.join(x.read_text(encoding='utf8').strip() for x in sorted(HERE.glob('aulas-*.txt')))
     montar_caderno(OUT,FONT,put)
     course=re.split('^# ',src,flags=re.M)[1:]
-    assert len(course)==8
+    assert len(course)==10
     recursos={}
     chamadas=set()
     catalog=[f'# {TITLE}',f'**Título do curso:** {TITLE}',
-        '**Descrição curta:** Entenda os riscos e descubra como apoiar o pensamento do seu filho quando ele assiste, joga ou cria.',
-        '**Descrição longa:** Seu filho está na tela. O que ele está fazendo ali? Em oito aulas, Helena mostra como conversar sobre um vídeo, acompanhar uma partida e apoiar ideias da criança. Experimente na hora e escolha o que funciona na sua família.',
+        '**Descrição curta:** Entenda os riscos e descubra como apoiar o pensamento do seu filho quando ele assiste, joga, se comunica, pesquisa e cria.',
+        '**Descrição longa:** Seu filho está na tela. O que ele está fazendo ali? Em dez aulas, Helena mostra como conversar sobre um vídeo, acompanhar uma partida, dar espaço ao filho numa conversa, conferir fontes e apoiar ideias da criança. Experimente na hora e escolha o que funciona na sua família.',
         '## Módulo 1 · As telas na nossa rotina',
-        '**Resumo:** Descubra o que interessa ao seu filho, observe como ele pensa e experimente formas de participar. As práticas e a apostila acompanham o curso.']
+        '**Resumo:** Descubra o que interessa ao seu filho, entenda o que ele precisa exercitar e experimente três formas de participar. As práticas e a apostila acompanham o curso.']
     clips=[]; index=[]; reading=['# '+TITLE,'Versão de leitura. As perguntas são convites para pensar. Para testar cada ideia, abra as [práticas](index.html) ou use a [apostila](apostila.pdf).']
     ensaios=[]
     for n,lesson in enumerate(course,1):
         meta,*parts=re.split('^## ',lesson.strip(),flags=re.M)
         title,goal,name,instructions=meta.strip().split('|')
-        ensaio=dict(titulo=title,objetivo=goal,pratica=name,cenas=[])
+        parte_pratica=1 if n==2 else len(parts)
+        ensaio=dict(titulo=title,objetivo=goal,pratica=name,praticaAposParte=parte_pratica,cenas=[])
         ensaios.append(ensaio)
         slug=f'{SLUG}-aula-{n}'
         desc=[f'# Aula {n}. {title}',goal,f'[Percorrer as cenas](producao-flat2d/ensaio.html#{n})','| Parte | O que você vai experimentar |\n|---|---|']
@@ -216,7 +218,7 @@ def generate():
             clips.append(clip);script+=ss;story+=sc
             t=clip['titulo']
             reading.append('### '+t)
-            cards=iter(clip['transicoes'])
+            cards=iter(clip['marcos'])
             for mark,line in trechos(part.strip().splitlines()[1:]):
                 if mark:
                     card=next(cards)
@@ -237,57 +239,126 @@ def generate():
                     recursos[len(reading)]=acesso(FICHAS[numero])
                 elif 'guia de bolso' in sentence:
                     recursos[len(reading)]='<a href="guia.html">Abrir o guia ilustrado</a>'
-                if any(x in sentence for x in ('A gente continua de olho no tempo','na escola é pra guardar','UNESCO','dezessete estudos','daquele filho que largou','Seymour Papert','você tá programando')):
-                    rotulo={1:'Cuidados com as telas e escolhas da família',2:'O que a pesquisa nas escolas mostrou',3:'O relatório da UNESCO',4:'O que os estudos mostram',5:'O que já vinha acontecendo antes do jogo?',6:'A ideia de Papert e Harel',7:'O que sabemos sobre aprender a programar'}[n]
+                if n==5 and '“Criar um jogo”' in sentence:
+                    recursos[len(reading)]='<a href="index.html#5-jogo">Criar um jogo</a>'
+                if n==3 and 'O que seu filho precisa descobrir?' in sentence:
+                    recursos[len(reading)]='<a href="index.html#3-perguntas">Cinco perguntas</a>'
+                if any(x in sentence for x in ('Ela é uma ferramenta.','três das mais importantes','Quando seu filho conta uma coisa','se a resposta vier de uma inteligência artificial','UNESCO','dezessete estudos','chateado antes de jogar','Seymour Papert','você tá programando')):
+                    rotulo={1:'Cuidados com as telas e escolhas da família',2:'Organização, flexibilidade e raciocínio',3:'O relatório da UNESCO',4:'O que os estudos mostram',5:'O que já vinha acontecendo antes do jogo?',6:'Conversa em família',7:'Como conferir uma resposta',8:'A ideia de Papert e Harel',9:'O que sabemos sobre aprender a programar'}[n]
                     recursos[len(reading)]=f'<div class="referencia"><a href="pesquisa.html#fonte{n}" target="_blank" rel="noopener">{rotulo}</a></div>'
                 reading.append(f'{character} pergunta “{sentence}”' if character and sentence.endswith('?') else f'{character} diz “{sentence}”' if character else sentence)
+                if n==2 and j==1 and 'Mapa de Interesses do Meu Filho' in sentence:
+                    beat['falas'][-1]['retomarMapa']=True
+                    reading.append('[Voltar ao mapa da aula 1](index.html#1)')
+            if j==parte_pratica and j<len(parts):
+                beat['falas'][-1]['praticar']=True
+                reading.append(f'[Fazer a atividade {name}](index.html#{n})')
             desc[-1]+=f'\n| {j}. {t} | {obj} |'
             blocks.append(dict(key=cid,plannedVideo=f'Título: {t}\n\n{obj} Nova gravação flat 2D. Ver {slug}.roteiro.md, parte {j}.'))
-            section=dict(key=key,title=t,objective=obj,intent='delivery' if n==8 and j==3 else 'explanation',
+            section=dict(key=key,title=t,objective=obj,intent='delivery' if n==10 and j==3 else 'explanation',
                          blockKeys=[cid],workspaceKey=None,externalTool=None,pendingMedia=[],completion=dict(version=1,blockIds=[cid]))
             manifest['sections'].append(section)
-        def add(key,**content):
-            blocks.append(dict(key=key,content=content))
-            section['blockKeys'].append(key)
+        def add(key, *, apos=len(parts), **content):
+            destino=manifest['sections'][apos-1]
+            pos=sum(len(s['blockKeys']) for s in manifest['sections'][:apos])
+            blocks.insert(pos,dict(key=key,content=content))
+            destino['blockKeys'].append(key)
         practice=(HERE/'pratica.html').read_text('utf8')
         from abertura import ICONES
-        imagens={k:icone(k) for k in D if n==1 or k not in ICONES}
-        comuns=['antes.js'] if n==1 else ['variacoes.js','antes.js']
-        modulos=['mapa-interesses.js'] if n==1 else ['demonstracoes.js','semana.js',*(['duas-pistas.js'] if n==3 else [])]
-        modulos=['componentes.js',*modulos] if n==1 else [*modulos,'componentes.js','familia.js']
-        codigo='\n'.join((HERE/nome).read_text('utf8').rstrip('\n') if nome=='componentes.js' else (HERE/nome).read_text('utf8') for nome in comuns+modulos)
+        imagens={k:icone(k) for k in D if n==1 or k not in ICONES or k=='chamada'}
+        if n==2: imagens.update({k:icone(k) for k in ['chinelos','garrafa','telefone']})
+        catalogo=None
+        if n==1:
+            from mapa_artes import recursos as catalogar
+            grupos,temas,artes=catalogar()
+            from plano import montar as montar_plano, CONVITES
+            plano=montar_plano(FONT,temas,artes,icone)
+            imagens.update(artes)
+            imagens['retratoDede']=svg('art/aulas/flat-2d/edisvg/dede-inventor-preview.svg')
+            catalogo=json.dumps([grupos,temas],ensure_ascii=False)
+            pistas={}
+            for linha in (HERE/'pistas-familia.txt').read_text('utf8').splitlines():
+                chave,*falas=linha.split('|')
+                assert chave not in pistas and len(falas)==5 and all(falas)
+                pistas[chave]=falas
+            assert set(pistas)==set(artes)
         from guia_familia import bolso,casos
-        valores={'BOLSO':bolso(n),'FICHAS':json.dumps([x.split('|') for x in casos.splitlines()],ensure_ascii=False),'NUM':str(n),'TITLE':escape(name),'OBJETOS':json.dumps(imagens,ensure_ascii=False),
-                 'ATOR':svg('art/aulas/flat-2d/edisvg/'+CAST[n-1]+'-preview.svg'),
-                 'FONT':FONT,'FAMILIA':estilo_familia(n),'ATIVIDADE':codigo}
-        for token, value in valores.items():
-            placeholder = f'__{token}__'
-            if token in ('FONT', 'FAMILIA'):
-                placeholder = f'/*{placeholder}*/'
-            practice = practice.replace(placeholder, value)
-        assert len(practice)<500000 and not re.search(r"__[A-Z_]+__",practice)
+        def montar_atividade(banco=False):
+            if n==1:
+                modulos=['componentes.js','seletor-interesses.js',*(['antes.js','mapa-interesses.js'] if banco else ['conversa-interesses.js','retrato.js'])]
+            else:
+                modulos=['variacoes.js','antes.js','demonstracoes.js','semana.js',*({2:['reconhecer.js'],3:['duas-pistas.js','cinco-perguntas.js','tres-formas.js'],5:['jogo-em-casa.js']}.get(n,[])),'componentes.js','familia.js']
+            codigo='\n'.join((HERE/nome).read_text('utf8').rstrip('\n') if nome=='componentes.js' else (HERE/nome).read_text('utf8') for nome in modulos)
+            resumo=n==1 and not banco
+            titulo='Banco de ideias da família' if banco else name
+            if n==1:
+                # A prática de abertura nem recebe as propostas do fim do curso.
+                dados=json.dumps([grupos,[t[:4]+pistas[t[1]] for t in temas]],ensure_ascii=False) if resumo else catalogo
+                codigo=codigo.replace('__CATALOGO__',dados)
+                if resumo:
+                    familia={k:v for k,v in retratos().items() if k in ('pai','filho')}
+                    codigo=codigo.replace('__FAMILIA__',json.dumps(familia))
+            estilo=estilo_familia(n)
+            if resumo: estilo+='\n'+(HERE/'retrato.css').read_text(encoding='utf8')
+            valores={'BOLSO':'' if resumo else bolso(n),'FICHAS':'[]' if resumo else json.dumps([x.split('|') for x in casos.splitlines()],ensure_ascii=False),
+                'NUM':str(n),'TITLE':escape(titulo),'OBJETOS':json.dumps(imagens,ensure_ascii=False),
+                'ATOR':svg('art/aulas/flat-2d/edisvg/'+CAST[n-1]+'-preview.svg'),
+                'FONT':FONT,'FAMILIA':estilo,'ATIVIDADE':codigo}
+            html=practice
+            if resumo: html=html.replace('<button type="button" class="reset"', '<button hidden type="button" class="reset"')
+            if banco: html=html.replace('<main>','<main data-mapa-interesses="7">').replace('EM FAMÍLIA · __NUM__ / 10','EM FAMÍLIA · AULA 10')
+            for token, value in valores.items():
+                placeholder=f'__{token}__'
+                if token in ('FONT','FAMILIA'): placeholder=f'/*{placeholder}*/'
+                html=html.replace(placeholder,value)
+            assert len(html)<500000 and not re.search(r"__[A-Z_]+__",html)
+            return html
+        if n==1:
+            banco_html=montar_atividade(True)
+            put(OUT/'banco-de-ideias.html',frame(banco_html).replace('<body>','<title>Banco de ideias da família</title><body>'))
+        practice=montar_atividade()
         index.append((name,practice))
-        add('pratica-a'+str(n),kind='interactive',title=name,instructions=instructions+(' Com o mapa pronto, abra “E se a situação mudar?” para pensar num imprevisto.' if n==1 else ' Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso.')+' Prática opcional, sem nota. '+material(n),hints=[],required=False,activity=dict(type='html',html=practice))
-        add('resumo-a'+str(n),kind='rich_text',markdown='## Para experimentar em casa\n\n'+REMIND[n-1]+'\n\n**'+material(n)+'**')
+        def incluir_plano():
+            atividade=plano.replace('data-etapa="10"',f'data-etapa="{n}"',1)
+            add('plano-a'+str(n),kind='interactive',title='Plano Telas Aliadas',
+                instructions=CONVITES[n-1]+' Registro opcional, sem nota. As escolhas ficam no progresso do responsável.',
+                hints=[],required=False,activity=dict(type='html',html=atividade))
+        if n==10: incluir_plano()
+        add('pratica-a'+str(n),apos=parte_pratica,kind='interactive',title=name,instructions=instructions+('' if n==1 else ' Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso.')+' Prática opcional, sem nota. '+material(n),hints=[],required=False,activity=dict(type='html',html=practice))
+        if n!=10: incluir_plano()
+        add('resumo-a'+str(n),kind='rich_text',markdown=('## O que fica desta aula\n\n' if n==2 else '## Para experimentar em casa\n\n')+REMIND[n-1]+'\n\n**'+material(n)+'**')
         if n==1: add('apostila',kind='materials',title='Apostila do curso: '+TITLE,bookPreview=True,items=[])
-        if n==8:
+        if n==10:
+            add('banco-de-ideias',kind='interactive',title='Banco de ideias da família',
+                instructions='Se quiser outro exemplo para o seu combinado, busque o assunto do seu filho e escolha só uma das ideias.',hints=[],required=False,activity=dict(type='html',html=banco_html))
             receipt=json.loads((ROOT/'docs/qa/certificados-2026-11-30/vilao-producao.json').read_text(encoding='utf8'))
             assert receipt['slug']==SLUG and receipt['workloadHours']==2
             official=receipt['configuration']
             add('certificado',kind='certificate',title='Certificado de conclusão',introLine='Certificamos que',coursePhrase='concluiu o curso '+TITLE,
                 signatures=official['signatures'],accentColor=official['accentColor'],baseImageUrl=official['baseImageUrl'],
-                bodyText='Explorou limites e formas de apoiar o desenvolvimento ao assistir, jogar e criar.')
+                bodyText='Explorou como apoiar o filho ao assistir, jogar, se comunicar, pesquisar e criar.')
             section['completion']['blockIds'].append('certificado')
         end=['### '+name,instructions,REMIND[n-1]]
+        if parte_pratica<len(parts): end[0]+=f' · Após a parte {parte_pratica}'
         desc.append(material(n))
         desc+=end+['[Experimentar a prática](index.html#'+str(n)+') · [Roteiro](%s.roteiro.md) · [Apostila](apostila.pdf)'%slug,
-            'Para concluir, assista aos vídeos'+(' e emita seu certificado' if n==8 else '')+'. A prática é opcional.']
-        reading+=end
+            'Para concluir, assista aos vídeos'+(' e emita seu certificado' if n==10 else '')+'. A prática é opcional.']
+        if n==10: desc.append('[Banco de ideias da família](banco-de-ideias.html)')
+        if n==1:
+            reading.append('[Abrir o mapa](index.html#1)')
+        elif parte_pratica==len(parts) and n!=10:
+            reading.append(f'[Fazer a atividade {name}](index.html#{n})')
+        plano_url='index.html#plano'+('-'+str(n) if n<10 else '')
+        rotulo='Guardar meu mapa' if n==1 else 'Abrir meu Plano Telas Aliadas' if n==10 else 'Registrar minha resposta da aula '+str(n)
+        plano_link=f'[{rotulo}]({plano_url})'
+        desc.extend([plano_link,CONVITES[n-1]])
+        reading.append(plano_link)
+        if n==10: reading.append(f'[{name}](index.html#10)')
         catalog.extend([f'### Aula {n}. {title}',goal+f' [Abrir aula]({slug}.md)'])
         for suffix,lines in [('.md',desc),('.roteiro.md',script)]: put(OUT/(slug+suffix),'\n\n'.join(lines))
         put(PROD/f'aula-{n}.storyboard.md','\n\n'.join(story))
         put(OUT/(slug+'.manifesto.json'),manifest)
-    assert chamadas==set(range(2,17)),chamadas
+    assert chamadas==set(range(5,19)),chamadas
     from ensaio_didatica import publicar
     publicar(ensaios,PROD,FONT,put)
     put(OUT/'modulos.md','\n\n'.join(catalog))
@@ -298,7 +369,8 @@ def generate():
     # Cada prática fica em seu próprio iframe, com as restrições do player.
     frames=''.join(f'<iframe title="{escape(name)}" id="a{i}" sandbox="allow-scripts" hidden srcdoc="{escape(frame(code))}"></iframe>' for i,(name,code) in enumerate(index,1))
     logo=svg('packages/familia/public/marca/sistema-zero-familia-horizontal-fundo-escuro.svg')
-    put(OUT/'index.html',(HERE/'previa.html').read_text(encoding='utf8').replace('__LINKS__',links).replace('__FRAMES__',frames).replace('/*__FONT__*/',FONT).replace('__LOGO__',logo).replace('__FICHAS__',json.dumps(FICHAS,ensure_ascii=False)).replace('__PAGINAS__',json.dumps(MATERIAIS)))
+    retomada=next(i for i,c in enumerate(ensaios[1]['cenas'],1) if c['parte']==2)
+    put(OUT/'index.html',(HERE/'previa.html').read_text(encoding='utf8').replace('__RETOMADA_A2__',str(retomada)).replace('__LINKS__',links).replace('__FRAMES__',frames).replace('__PLANO__',escape(frame(plano))).replace('/*__FONT__*/',FONT).replace('__LOGO__',logo).replace('__FICHAS__',json.dumps(FICHAS,ensure_ascii=False)).replace('__PAGINAS__',json.dumps(MATERIAIS)))
     chunks=['<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+TITLE+'</title><style>'+FONT+
        'body{font:600 1.1rem/1.65 Nunito,sans-serif;color:#0f1a33;margin:auto;padding:5%;max-width:64ch;overflow-wrap:anywhere}h1,h2,h3{color:#012c73;font:800 1.6rem/1.15 "Baloo 2",sans-serif}h1{font-size:2.1rem}h2{border-top:2px solid #c3cedf;padding-top:1em}h3{font-size:1.3rem;color:#0062d6}a{color:#0062d6;display:block;padding:10px 0;min-height:24px}p{margin:.85rem 0}strong{font-weight:800;color:#012c73}nav{background:#eef3fa;padding:12px 20px;border-radius:16px}</style><main id="inicio"><a href="index.html">Voltar às práticas</a>']
     k=0
@@ -314,19 +386,22 @@ def generate():
             chunks.append('<h4>'+escape(line[5:])+'</h4>')
         elif line.startswith('### '):
             chunks.append('<h3>'+escape(line[4:])+'</h3>')
+        elif link:=re.fullmatch(r'\[([^\]]+)\]\((index\.html#(?:\d+|plano(?:-\d+)?))\)',line):
+            chunks.append(f'<a href="{link[2]}">{escape(link[1])}</a>')
+            if link[2].startswith('index.html#plano'):
+                chunks.append('<a href="#inicio">Voltar ao índice</a>')
         elif line.startswith('Versão de leitura.'):
             chunks.append('<p>Faça as pausas no seu ritmo. Se quiser, use a <a href="apostila.html">apostila no celular</a></p>')
         else:
             html=re.sub(r'“([^”]+)”',r'<strong>“\1”</strong>',escape(line))
             chunks.append('<p>'+html+'</p>')
             if num in recursos: chunks.append(recursos[num])
-            if line in REMIND: chunks.append(f'<a href="index.html#{k}">Experimentar a prática {k}</a><a href="#inicio">Voltar ao índice</a>')
     put(OUT/'leitura.html','\n'.join(chunks+['</main></html>']))
     from percurso import montar
     montar(PROD,ensaios,clips,FONT,logo,svg('art/aulas/flat-2d/edisvg/dede-inventor-preview.svg'),put)
     print('Preparação local:',len(clips),'clipes,',sum(c['duracaoEstimadaS'] for c in clips),'s estimados.')
 
 def frame(code):
-    return """<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';font-src data:;img-src data:"><body><script>window.learning={save(){},resize(h){parent.postMessage({h},'*')}}</script>"""+code+'</body></html>'
+    return """<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';font-src data:;img-src data:"><body><script>window.learning={save(state){if(parent!==window)parent.postMessage({state},'*')},resize(h){parent.postMessage({h},'*')}};addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='repor-mapa'){dispatchEvent(new CustomEvent('learning:restore',{detail:e.data.state}));if(e.data.familyInterests)dispatchEvent(new CustomEvent('learning:family-interests',{detail:e.data.familyInterests}))}})</script>"""+code+'</body></html>'
 
 if __name__=='__main__': generate()

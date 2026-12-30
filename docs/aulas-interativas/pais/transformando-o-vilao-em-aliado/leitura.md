@@ -4,321 +4,495 @@ Versão de leitura. As perguntas são convites para pensar. Para testar cada ide
 
 ## 1. A tela é mesmo a vilã?
 
-Descobrir como um interesse do seu filho pode virar uma oportunidade de conversar, pensar e experimentar com a ajuda da tecnologia.
+Entender como a tela pode ajudar no desenvolvimento do seu filho e registrar os interesses dele pra usar ao longo do curso.
 
-### Um dia sem telas?
+### A tela como ferramenta
 
-#### Antes do jantar
+#### Enquanto o jantar fica pronto
 
-Dedé pergunta “Pai, posso assistir um pouquinho?”
+Dedé pergunta “Pai, posso assistir mais um pouquinho?”
 
 Júlio diz “Pode, filho. Quando o jantar ficar pronto, eu te chamo.”
 
-#### A tela aí na sua casa
+#### A tela é mesmo a vilã?
 
 Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o Vilão em Aliado.
 
-Você já ouviu dizer que as telas são as grandes vilãs da infância? Talvez você mesmo já tenha pensado “Será que meu filho tá ficando tempo demais no celular?”
+Você já ouviu dizer que as telas são as grandes vilãs da infância e da adolescência? Talvez você mesmo já tenha pensado “Será que meu filho tá ficando tempo demais no celular?”
 
-Ou talvez você tenha olhado pro Júlio e pensado “Ué, lá em casa é assim também. E tá tudo bem”.
+#### Um dia sem telas
 
-De qualquer jeito, faz uma experiência comigo.
+Agora, se as telas são mesmo as vilãs dessa história, será que dá pra tirar as telas de vez da vida dos nossos filhos? Vamos fazer uma experiência.
 
-Como seria um dia inteiro do seu filho sem nenhuma tela?
+Imagina que amanhã o celular do seu filho fica guardado, a TV fica desligada e nada de videogame. Seu filho sai pra escola. Quanto tempo você acha que vai levar até aparecer a primeira tela?
 
-#### Um dia sem telas?
-
-Amanhã, o celular fica guardado. Nada de TV, nada de videogame. Seu filho vai pra escola.
-
-Na aula de História, a professora passa um trecho de um documentário. Na de Matemática, a turma usa o tablet pra resolver um problema.
-
-No recreio, ele pede um lanche naquela tela grandona da lanchonete.
+Na aula de História, a professora passa um trecho de um documentário. Na de Matemática, a turma usa o tablet pra resolver um problema. No recreio, ele pede o lanche naquela tela grandona da lanchonete.
 
 Chega em casa, tem uma atividade na plataforma da escola. E hoje é aniversário da avó, que mora longe. Como é que ele vai dar os parabéns pra ela?
 
 Dedé diz “Parabéns, vó! Deixa eu ver o bolo!”
 
-E olha que ele nem pediu pra jogar! A tecnologia tá na escola, no trabalho, até no jeito que a gente mata a saudade.
+Reparou? A gente guardou o celular dele, desligou a televisão, deixou o videogame de lado... E olha quantas vezes a tela apareceu no dia do Dedé.
 
-### Um mal necessário?
+A verdade é que, no mundo de hoje, não dá pra tirar as telas da vida dos nossos filhos. E, se a gente pensar no futuro deles, menos ainda. A tecnologia vai continuar presente na hora de estudar, de trabalhar, de conversar com as pessoas.
 
-#### Um mal necessário?
+#### Conviver com uma vilã?
 
-Então, se a tela é essa vilã toda e vai continuar fazendo parte da vida dos nossos filhos, a gente vai ter que se conformar?
+E aí, talvez você esteja pensando “Poxa, Helena, se não dá pra tirar as telas da vida dos nossos filhos, então o jeito é aprender a conviver com essa vilã?”
 
-Será que a tela é um mal necessário?
+Não. A gente não precisa aprender a conviver com uma vilã. A gente precisa entender que a tela, por si só, não é a vilã dessa história.
 
-Vamos voltar lá pra cozinha do Júlio.
+Ela é uma ferramenta. E uma ferramenta muito poderosa. Dependendo do uso que a gente faz dela, o resultado pode ser bom ou ruim.
 
-#### Na cozinha do Júlio
+Quer ver? Vamos voltar lá pra cozinha do Júlio.
 
-Repara no que ele tá usando pra cozinhar. O fogo.
+#### De volta à cozinha do Júlio
 
-O fogo é bom ou é ruim?
+Repara no que ele tá usando pra fazer o jantar. O fogo. Me conta uma coisa. O fogo é bom ou é ruim?
 
-O fogo pode causar queimaduras. Um incêndio pode destruir uma casa, até uma floresta inteira.
-
-E é com o fogo que o Júlio tá fazendo o jantar da família. É com ele que a gente ferve a água, faz o café, assa um bolo...
+O fogo pode causar queimaduras. Um incêndio pode destruir uma casa, até uma floresta inteira. E é com o fogo que o Júlio tá fazendo o jantar. É com ele que a gente ferve a água, faz o café, assa um bolo...
 
 E aí, vilão ou aliado? Depende do uso que a gente faz e dos cuidados que a gente toma, né?
 
-#### Pra que a gente usa?
+#### O mesmo celular
 
-Com a tecnologia acontece algo parecido. O celular é uma ferramenta. Um aplicativo pode emendar um vídeo no outro sem o Dedé nem escolher. E, com esse mesmo celular, o Dedé pode cantar parabéns pra avó que mora longe.
+Com a tecnologia acontece algo parecido. Um aplicativo pode emendar um vídeo no outro sem o Dedé nem escolher. E, com esse mesmo celular, o Dedé pode cantar parabéns pra avó que mora longe.
 
-A gente continua de olho no tempo, no conteúdo e em quem pode falar com o nosso filho. E tem uma escolha que a gente pode fazer junto com ele. Pra que vamos usar essa ferramenta?
+Percebe que, nos dois casos, o celular é só o meio? Na hora dos parabéns, o que o Dedé queria era participar do aniversário da avó. E foi a tela que permitiu que ele fizesse isso, mesmo de longe.
 
-Olha o que aconteceu quando o Júlio terminou o jantar e ouviu o Dedé rindo na sala.
+Quando a gente entende os diferentes usos dessa ferramenta, consegue aproveitar o que cada um deles oferece pra ajudar no desenvolvimento dos nossos filhos. É aí que a tela pode se tornar uma grande aliada.
 
-Dedé diz “Pai, olha onde esse gato foi dormir!”
+Então, a partir de agora, eu quero te convidar a trocar uma pergunta. Em vez de pensar “Como é que eu tiro meu filho dessa tela?”, começa a se perguntar “Como é que eu posso usar as telas pra ajudar meu filho a se desenvolver?”
 
-Júlio pergunta “Dentro do tênis? Com aquela caminha boa ali do lado?”
+É sobre isso que a gente vai conversar aqui. Seu filho pode usar a tela pra assistir, jogar, se comunicar, pesquisar e criar. Em cada um desses momentos, a gente vai descobrir maneiras de ajudar seu filho a exercitar a atenção, a memória, o raciocínio e a criatividade.
 
-Um vídeo de gato virou assunto entre os dois. E tem dia que é só pra rir junto mesmo.
+E dá pra fazer isso sem precisar entender de jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.
 
-### O que desperta a curiosidade dele?
+#### Por que tão poderosa?
 
-#### O que ele adora?
+E por que eu disse que a gente tem uma ferramenta tão poderosa nas mãos? Por dois motivos.
 
-Sabe quando você pensa “Ele vai adorar essa atividade”? Aí você separa tudo com o maior carinho, chama seu filho e escuta...
+O primeiro é o interesse da criança pela tela. Lembra de como a nossa aula começou? O Júlio precisou convencer o Dedé a assistir? Foi o próprio Dedé que pediu pra assistir mais um pouquinho. Muitas vezes, a vontade de estar ali já existe.
 
-Dedé diz “Ah, pai, agora não.”
+O segundo é o tanto de coisa que a tecnologia permite fazer. Dá pra ver em câmera lenta uma coisa que aconteceu num piscar de olhos. Dá pra testar uma ideia, ver na hora o que aconteceu, mudar alguma coisa e tentar de novo. Dá até pra dar vida a uma história que antes só existia na imaginação do seu filho.
 
-Agora, quando aparece um vídeo daquele assunto que ele adora, quem é que chama quem?
+Agora junta essas duas coisas. De um lado, a motivação que seu filho já tem. Do outro, todas essas possibilidades que a tecnologia oferece.
 
-Aí na sua casa, qual é o assunto que faz seu filho vir correndo te contar uma novidade?
+É por isso que, onde tanta gente enxerga uma vilã, eu vejo uma ferramenta poderosíssima pra ajudar no desenvolvimento dos nossos filhos. A gente só precisa aprender a usar essa ferramenta a nosso favor. E é isso que a gente vai fazer aqui.
 
-Pode ser dinossauro, música, futebol... Tem criança que nem liga pra jogo, mas sabe o nome de tudo quanto é bicho.
+### Os interesses do seu filho
 
-Olha que oportunidade! A gente se desdobra pra despertar o interesse do filho. E, às vezes, o interesse já existe.
+#### O que interessa ao seu filho?
 
-Por exemplo, o que o Dedé achou tão divertido? Será que ele adora gatos? Ou será que a graça é tentar adivinhar onde o gato vai se esconder da próxima vez? Dá vontade de perguntar pra ele, né?
+O primeiro passo pra gente usar as telas a nosso favor é descobrir o que mais interessa ao nosso filho.
 
-#### Uma pergunta pra levar
+Se eu te perguntar do que seu filho gosta, talvez você me diga “Ah, ele adora ficar no celular!” Mas, quando ele pega o celular, o que é que ele vai procurar?
 
-A gente ouve muito a pergunta “Como é que eu tiro meu filho dessa tela?” Hoje eu quero te propor outra.
+Tem criança que adora jogar. Tem criança que quer ver vídeo de bicho. O Dedé, por exemplo, adora avião.
 
-Como eu posso usar o que meu filho já gosta de fazer na tela pra ajudar no desenvolvimento dele?
+E se você tá pensando “Helena, mas eu não entendo nada de avião”, olha só o que aconteceu quando o Dedé chamou o Júlio pra ver uma foto no celular.
 
-É isso que eu vou te ensinar. Quando vocês assistem a um vídeo, o que ele percebeu que passou batido pra você? Quando ele joga e uma ideia dá errado, o que ele tenta depois? E quando ele cria um desenho, que escolhas ele faz?
+#### O que o Dedé viu?
 
-São oportunidades de exercitar a atenção, a memória, a criatividade. E você vai descobrir como dar uma força sem resolver tudo por ele.
+Dedé diz “Pai, olha! Esse avião é bem diferente daquele que eu te mostrei ontem!”
 
-Dá pra fazer isso sem entender do jogo, sem aumentar o tempo de tela e sem transformar toda brincadeira em aula.
+Júlio diz “É mesmo, filho? Nossa, pra mim eles parecem todos iguais! Como é que você sabe? Me mostra!”
 
-#### O mapa do seu filho
+Dedé diz “Olha aqui, pai! Tá vendo essas janelinhas? O outro quase não tinha!”
 
-Pra começar, abre a prática “Mapa de interesses do meu filho”. Pensa no que ele adora ver, no que te chama pra mostrar e no que gosta de fazer longe da tela.
+Júlio diz “Ah, agora eu vi! Eu nem tinha reparado nisso!”
 
-E se você pensou “Eu só chego perto pra mandar desligar”, tudo bem. Da próxima vez, chega perto só pra ver o que chamou a atenção dele.
+#### Dessa vez, quem ensinou?
 
-Quer guardar esse mapa pra usar nas próximas aulas? Baixa a apostila aqui mesmo. Na página dois eu deixei um exemplo.
+Quem ensinou quem nessa história? O Júlio não precisou saber o nome de um avião sequer.
 
-Na página três, anota uma cena da sua casa. Vale até uma coisa que ele apontou. Se preferir, só guarde na memória. No fim do curso a gente volta a essa cena.
+Pra explicar a diferença, o Dedé teve que perceber o que o pai ainda não tinha visto, organizar o que queria dizer e mostrar onde olhar. Nessa conversa curtinha, ele já tá exercitando a comunicação.
 
-#### E como ele aprende?
+E sabe o que eu acho mais gostoso? No dia seguinte, quando o Dedé chegou da escola, foi o Júlio que puxou o assunto.
 
-Quando eu descubro o que deixa meu filho curioso, fica muito mais fácil aproveitar aquela tela a favor dele. É aí que ela pode virar uma aliada.
+#### Na volta da escola
 
-Mas como é que uma criança aprende a prestar atenção, lembrar de uma coisa e mudar de plano? Na próxima aula, eu vou te mostrar o que uma toalha molhada tem a ver com isso.
+Júlio diz “Sabe que hoje passou um avião lá perto do meu trabalho? Adivinha a primeira coisa que eu fui olhar!”
 
-### Mapa de interesses do meu filho
+Dedé pergunta “As janelinhas, pai? Conseguiu ver?”
 
-Pense em algo que seu filho gosta de fazer, na tela e fora dela. Monte seu mapa e escolha uma ideia que combine com ele.
+Júlio diz “Que nada! Tava tão alto que eu mal vi a asa!”
 
-Guarde uma cena da sua casa. O que o seu filho quis mostrar, contar ou repetir? Se ainda não sabe, só observe na próxima vez que estiverem juntos.
+#### Um assunto de vocês
 
-## 2. O que é que ele precisa pensar?
+Imagina como é gostoso pro Dedé saber que o pai lá no trabalho lembrou do que ele tinha ensinado! Agora os dois têm um assunto em comum.
 
-Reconhecer memória de trabalho, controle inibitório e flexibilidade nas decisões do cotidiano, sem atribuir rótulos à criança.
+É um jeito de entrar um pouquinho no mundo do seu filho. E, se naquele dia ele só quiser te mostrar uma coisa e voltar pro que tava fazendo, tudo bem.
 
-### A mochila da piscina
+E tem outra vantagem. Quando você quiser propor alguma coisa diferente na tela, já sabe por onde começar. Se a ideia tem a ver com o que deixou seu filho curioso, ele já tem um motivo pra querer experimentar.
 
-#### Antes de sair
+#### Mapa de interesses do meu filho
 
-Sabe quando a gente fala “Eu acabei de te pedir isso, filho”? Vamos dar uma olhada no que cabe nesse intervalo entre pedir e ele conseguir fazer.
+E aí na sua casa, o que mais interessa ao seu filho? Se você não souber responder de bate-pronto, lembra da última vez que ele falou “Vem cá, olha isso!” O que ele queria te mostrar?
 
-Júlio diz “Filha, põe a toalha e os chinelos na mochila, por favor.”
+Se ainda estiver na dúvida, repara no que ele procura por conta própria ou naquele assunto que sempre volta nas brincadeiras.
+
+Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. Na última aula, a gente vai usar as respostas que você der ao longo do curso pra montar o Plano Telas Aliadas da sua família.
+
+Agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.
+
+[Abrir o mapa](index.html#1)
+
+[Guardar meu mapa](index.html#plano-1)
+
+## 2. O que meu filho precisa desenvolver?
+
+Reconheça as habilidades que seu filho usa para se organizar, pensar e resolver problemas. Entenda por que ele precisa exercitá-las e o que a tecnologia pode oferecer.
+
+### As funções executivas
+
+#### O que a criança precisa desenvolver?
+
+Na aula passada, a gente viu que a tela é uma ferramenta poderosa. E que, pra aproveitar bem essa ferramenta, o primeiro passo é conhecer os interesses do nosso filho.
+
+Você já registrou os interesses do seu filho? É muito importante fazer isso. Nas próximas aulas, você vai usar o que marcou pra adaptar os exemplos ao que ele gosta de fazer.
+
+Se ainda não registrou, pausa aqui, volta à aula um e preenche o Mapa de Interesses do Meu Filho. Depois, volta pra cá.
+
+[Voltar ao mapa da aula 1](index.html#1)
+
+Agora, pensa comigo. Quando a gente fala em aproveitar esse interesse pra ajudar no desenvolvimento do nosso filho, de que habilidades a gente tá falando?
+
+A gente quer que ele consiga prestar atenção, lembrar do que precisa fazer, pensar antes de agir, encontrar uma saída quando alguma coisa dá errado... E quer que ele aprenda a pensar por conta própria, a chegar às próprias conclusões.
+
+Pra você conseguir perceber as oportunidades de exercitar tudo isso na tela, primeiro eu quero te mostrar como essas habilidades aparecem no dia a dia. Vamos começar com uma coisa simples. Arrumar uma mochila.
+
+#### A mochila da piscina
+
+A Debinha adora ir à piscina. Hoje o Júlio vai com ela. E quem vai conferir se tá tudo na mochila é você. Presta atenção no que ele vai pedir.
+
+Debinha pergunta “Pai, já dá pra ir?”
+
+Júlio diz “Já, filha. Põe a toalha e os chinelos na mochila, por favor.”
 
 Debinha diz “Pai, a minha toalha tá molhada!”
 
 Júlio diz “Tem uma seca na gaveta de baixo.”
 
-Ela vai até a gaveta, procura a toalha, encontra uma bem grande, dobra pra caber e fecha a mochila.
+Ela vai até a gaveta, acha uma toalha enorme, dobra uma vez, dobra de novo, faz caber e fecha a mochila. E aí, dá pra ir? O que ficou faltando?
 
-Você lembra o que ainda falta pôr lá dentro?
+#### O que ficou faltando?
 
-#### Faltaram os chinelos
+Os chinelos! Você lembrou? Ou ficou tão preocupado com a toalha que esqueceu dos chinelos também?
 
-Os chinelos! Se você se distraiu com a história da toalha, olha quanta coisa aconteceu entre o pedido e a hora de fechar a mochila. Pra lembrar dos chinelos enquanto resolve o problema da toalha, a Debinha usa a memória de trabalho.
+Pra resolver o problema da toalha sem esquecer dos chinelos, ela precisava manter na cabeça a outra parte do pedido. Essa capacidade de guardar uma informação por um tempinho e usar essa informação enquanto faz outra coisa é a memória de trabalho.
 
-Se a gente tá com pressa, eu falo logo “Pega os chinelos, filha”. Agora imagina que hoje dá pra esperar um pouquinho.
+É aquela hora em que a gente pensa “Mas eu acabei de te pedir isso, filha!” Só que olha quanta coisa aconteceu entre o pedido e a hora de fechar a mochila.
 
-Júlio pergunta “Filha, eram duas coisas. A toalha já foi. Lembra da outra?”
+Debinha diz “Peraí, pai! A toalha tá aqui... Ih, esqueci os chinelos!”
 
-Debinha pergunta “Não sei, pai. O que era mesmo?”
+Agora imagina seu filho na escola. A professora fala “Abre o livro na página vinte, lê o primeiro parágrafo e responde às duas primeiras perguntas”.
 
-Júlio pergunta “E quando você sai da água, o que você põe no pé?”
+Enquanto procura a página, ele precisa lembrar do que vai fazer quando chegar lá. E, na hora de responder, precisa usar o que acabou de ler. Olha a memória de trabalho aparecendo de novo!
 
-Debinha diz “Ah! Eu ia levar os chinelos!”
+#### Quando é a minha vez?
 
-Se a primeira pista não ajudou, dá pra dar outra. E se ela continuar sem lembrar, a gente mostra. O que eu quero evitar é ficar repetindo “Pensa, filha, pensa” quando ela já pensou e ainda precisa de mim.
-
-### Esperar a vez e mudar o plano
-
-#### Pai, já sei!
-
-Os chinelos já estão na mochila. O Júlio tá no telefone com a avó, e a Debinha quer contar que aprendeu a mergulhar.
+A mochila tá pronta. Enquanto o Júlio termina de falar com a avó no telefone, a Debinha se lembra de uma novidade.
 
 Debinha diz “Pai, pai! Eu aprendi a...”
 
-Júlio diz “Só um pouquinho, filha. A vó tá terminando de contar uma coisa.”
+Júlio diz “Eu quero saber, filha. Só um pouquinho que a vó tá terminando de falar.”
 
-O Júlio põe a mão no ombro dela. Assim que a avó termina, ele volta pra ouvir a novidade.
+Ele põe a mão no ombro dela. E, assim que a avó termina...
 
 Júlio pergunta “Pronto, filha. O que você ia me contar?”
 
 Debinha diz “Eu já consigo mergulhar sem tampar o nariz!”
 
-Ela teve que segurar a vontade de falar por um instante. A gente chama esse freio de controle inibitório. E olha como o pai ajudou. Ele mostrou que tinha ouvido e depois deu a vez pra ela.
+Na hora de arrumar a mochila, a Debinha precisava lembrar de uma coisa. Aqui ela sabia direitinho o que queria dizer. O esforço foi outro. Ela precisou segurar a vontade de falar naquele instante.
 
-#### E agora, choveu
+Sabe esse freio que a gente usa pra conseguir esperar a vez? A gente chama isso de controle inibitório.
 
-Quando eles vão sair, cai uma chuva daquelas. A piscina do prédio fecha. Agora é outro problema.
+E esse freio faz falta até na hora de responder uma mensagem. Sabe quando você fica bravo, escreve um monte de coisa e, na hora de mandar, pensa “Opa, melhor ler isso de novo”?
 
-O que muda pra Debinha quando ela descobre que hoje não vai ter piscina?
+#### E agora que choveu?
 
-#### Um plano pra sala
+Agora sim, tudo pronto pra sair. Só que cai uma chuva daquelas. A piscina do prédio fechou.
 
 Debinha diz “Ah, pai… Eu queria tanto ir!”
 
-Júlio pergunta “Eu também. Quer que eu fique aqui com você um pouco?”
+Júlio pergunta “Eu também, filha. Quer que eu fique aqui com você um pouco?”
 
-Debinha pergunta “E se a gente fizer uma cabana com as toalhas?”
+Passa um tempo. Aí a Debinha olha pra toalha que deu tanto trabalho pra guardar.
 
-Demorou um pouco. Ela ficou chateada e depois encontrou outro jeito de aproveitar a tarde. Mudar o plano quando alguma coisa muda é um exemplo de flexibilidade cognitiva. Ela pode precisar de ajuda pra isso também.
+Debinha pergunta “Pai, e se a gente fizer uma cabana com as toalhas?”
 
-### Quanto da solução ficou com ele?
+A Debinha ficou triste. Aos poucos, com o pai ali do lado, foi se acalmando. Conseguir lidar com o que a gente sente, mesmo precisando de ajuda, faz parte da regulação emocional.
 
-#### Na hora da tarefa
+Agora repara na mudança de plano. A piscina fechou. O que mais dá pra fazer? Essa capacidade de mudar de caminho quando a situação muda é a flexibilidade cognitiva.
 
-Lembrar do pedido, segurar uma vontade e mudar de plano. Essas três habilidades fazem parte das funções executivas. São alguns dos recursos que a gente usa pra conseguir fazer o que tinha em mente, mesmo quando aparece uma distração.
+E a criatividade? Tá na ideia de usar como teto a mesma toalha que ia servir pra se secar. Uma coisa é aceitar mudar de plano. Outra é inventar uma possibilidade que ninguém ali tinha pensado ainda.
 
-E tem uma dúvida que pode aparecer na hora da tarefa. “Ué, na escola é pra guardar o celular e agora tem pesquisa pra fazer em casa?” Imagina que a professora pediu pra escolher um bicho e escrever uma frase sobre onde ele vive.
+#### Como um plano sai do papel?
 
-O celular pode ficar guardado na aula e ajudar a consultar uma fonte aqui em casa. O que a professora pediu foi a frase. Se o livro já traz a informação, ele serve também.
+Pra dar conta de uma tarefa do começo ao fim, a gente usa um conjunto de habilidades que chamamos de funções executivas. A memória de trabalho, o controle inibitório e a flexibilidade cognitiva são três das mais importantes.
 
-Seu filho escolheu o tubarão. Vocês abrem um vídeo. Aparece aquela boca enorme e agora ele quer saber quantos dentes tem.
+Agora pensa num trabalho de escola em grupo. A apresentação é na sexta. Se o seu filho deixar pra quinta à noite e só aí descobrir que precisava entrevistar alguém, complicou, né?
 
-Como você ajudaria ele a lembrar o que foi procurar, sem fazer a pesquisa por ele?
+Nesse caso, fazer um planejamento é olhar pra sexta e pensar de trás pra frente. “Pra apresentar, eu preciso montar os slides. Pra montar os slides, preciso ter a entrevista. Então, quando é que eu tenho que falar com essa pessoa?”
 
-#### Voltar ao pedido
+E pra se organizar ele precisa combinar quem vai fazer o quê, separar o material e ir conferindo o que falta. Se a pessoa só puder na quarta, lá vai ele rever o plano. Percebe como essas habilidades trabalham juntas?
 
-Eu diria “Nossa, também quero saber dos dentes. Vamos anotar pra depois? O que mesmo você ia procurar?” Se ele não lembrar, a gente relê a tarefa. Eu deixaria o caderno aberto ali do lado.
+#### O que entrou em ação?
 
-Lembra dos chinelos? Aqui também ele precisa guardar uma coisa na cabeça enquanto faz outra. A pergunta no caderno dá uma ajuda pra memória de trabalho. Achou onde o tubarão vive? Dá pra fechar o vídeo e deixar que ele escreva do jeito dele.
+Na correria a gente costuma ver o resultado. “Esqueceu de novo.” “Me interrompeu de novo.” Hoje a gente olhou pra tudo que uma criança precisa fazer pra conseguir lembrar, esperar e se organizar. E um esquecimento, sozinho, diz bem pouco sobre o que ela já consegue fazer.
 
-Na prática Uma pista de cada vez, compare o que sobra pro filho resolver depois de cada ajuda. Na página quatro da apostila tem os três exemplos pra você reconhecer essas habilidades sem ter de decorar os nomes.
+Agora é a sua vez. Faça a atividade “O que entrou em ação?”
 
-#### Olhe para a tentativa
+[Fazer a atividade O que entrou em ação?](index.html#2)
 
-Na próxima pesquisa, espera um pouquinho antes de apontar a pergunta. Ele voltou sozinho ao caderno? Então, dessa vez você já pode ajudar um pouco menos. Se ainda se perdeu, vocês leem juntos. É assim que ele ganha outras chances de praticar.
+### Lógica e raciocínio
 
-E será que dá pra perceber essas tentativas quando seu filho tá se divertindo na tela? Vamos olhar pra três cenas quase iguais por fora.
+#### Como ela chegou à resposta?
 
-### Uma pista de cada vez
+Lembra da Debinha arrumando a mochila pra ir à piscina, na primeira parte desta aula? Como é que a gente sabe se ela entendeu por que aquela era a toalha certa pra levar?
 
-Experimente diferentes ajudas. Compare o que a criança ainda precisa decidir depois de cada uma.
+Será que ela sabia por que precisava de uma toalha seca ou só pegou a que o pai indicou?
 
-Dê uma pista que deixe uma decisão com seu filho. Espere e observe se ele quer mais ajuda.
+Só de olhar pra mochila, a gente não sabe. Vamos voltar àquela hora em que ela encontrou a toalha molhada e ouvir o que ela tinha pensado.
 
-## 3. Assistir, jogar ou criar?
+#### Qual toalha levar?
 
-Descobrir o que a criança decide, que ajuda recebe e como escolher uma atividade para o que ela quer fazer.
+Imagina a mesma cena com um pedacinho a mais da conversa.
 
-### A mesma curva
+Debinha diz “Pai, a minha toalha tá molhada!”
 
-#### Na última curva
+Júlio pergunta “Ué, filha, e se você levar essa mesmo?”
 
-Se você passar pela sala e vir esse carro amarelo chegando na curva, dá pra saber o que o Dedé tá fazendo? Escuta só.
+Debinha pergunta “Mas, pai, como eu vou me secar com ela molhada?”
 
-Dedé diz “Freia, freia! Ih, passou direto de novo.”
+Júlio diz “É mesmo! Tem uma seca na gaveta de baixo.”
 
-O Dedé tá assistindo a uma corrida gravada. Ele viu que o carro tava chegando rápido demais e antecipou o que ia acontecer. Quem estava dirigindo na gravação fez outra escolha.
+Agora deu pra entender. Ela sabe que vai sair da piscina molhada. Pra se secar, precisa de uma toalha que absorva a água. Por isso foi procurar uma seca.
 
-#### Dessa vez ele dirige
+Pra explicar isso, a Debinha precisou organizar o pensamento. Conseguiu ligar o que ia acontecer com o que precisava levar. E quando acontece uma coisa que ela não sabe explicar? Como é que ela vai descobrir?
 
-Acabou o vídeo. Agora ele abriu o jogo e escolheu a mesma pista. Dessa vez é o Dedé que tá dirigindo o carro amarelo.
+#### A cabana da Debinha
 
-Júlio pergunta “E você, filho? Faz essa curva como?”
+Lembra que choveu e a piscina fechou? A Debinha e o Júlio pegaram aquela toalha grandona e fizeram uma cabana com duas cadeiras.
 
-Dedé diz “Vou tentar por dentro, pai. Olha só.”
+Debinha pergunta “Pai, filma pra eu mostrar a minha cabana pra vó?”
 
-O vermelho tá passando. Dá vontade de acelerar pra alcançar. Só que a curva tá bem ali.
+Júlio diz “Pronto, filha. Tô filmando!”
 
-Se o controle estivesse na sua mão, o que você faria?
+Debinha diz “Oi, vó! Olha a minha ca...”
 
-#### Hora de frear
+Debinha diz “Ah, pai! Apaga! Caiu tudo!”
 
-O Dedé tirou o dedo do acelerador. Perdeu um pouquinho de velocidade e conseguiu fazer a curva. Lembra daquele freio que ajuda a segurar uma vontade? Aqui ele segurou a de sair acelerando.
+Júlio pergunta “Ué, o que será que aconteceu?”
 
-Assistindo, ele podia gritar “freia” que o carro ia continuar do mesmo jeito. Jogando, bastou tirar o dedo do botão e a velocidade mudou. Na primeira cena ele previu. Na segunda, ele decidiu e viu o resultado.
+Debinha diz “Acho que eu empurrei a cadeira.”
 
-### O desenho da pista
+O que a gente precisaria ver pra saber se foi isso mesmo?
 
-#### Quem escolheu a curva?
+#### Dá pra ver o que aconteceu?
 
-Agora, em outra tarde, é a Debinha que tá desenhando uma pista na tela. Olha só o capricho. A curva ficou igualzinha à do desenho que ela tá seguindo.
+Se foi a cadeira que saiu do lugar, será que dá pra ver a hora em que ela se mexeu? Olha o que ficou gravado.
 
-Debinha diz “Pai, consegui fazer igual!”
+Júlio pergunta “Filha, eu filmei a hora que caiu! Quer ver antes de apagar?”
 
-Júlio pergunta “Ficou mesmo! E essa outra aí do lado?”
+Debinha diz “Quero! Deixa eu ver!”
 
-Debinha diz “É que eu queria fazer uma que passasse dentro da montanha.”
+Júlio pergunta “E aí? Deu pra ver se a cadeira mexeu?”
 
-Nos dois desenhos ela precisou controlar o traço. Em um, tinha uma decisão a mais pra tomar.
+Debinha diz “Não, ela nem mexeu. Peraí, pai! Volta um pouquinho.”
 
-Em qual deles ela teve que inventar por onde a pista ia passar?
+Debinha diz “Ó, tá escorregando! Desse lado só tinha uma pontinha!”
 
-#### Por dentro da montanha
+Júlio pergunta “E agora, como é que a gente faz?”
 
-No da montanha. Foi ela que teve essa ideia. E agora tem um problema interessante pra resolver. Como mostrar que a estrada continua lá dentro, mesmo quando a gente não consegue ver?
+Debinha diz “Puxa pra cá, pai! Se sobrar dos dois lados, acho que fica!”
 
-Debinha diz “Vou fazer um pedacinho saindo do outro lado!”
+Eles ajeitam a toalha e a Debinha entra de novo. Dessa vez, o teto fica no lugar.
 
-Viu como uma curva rendeu três situações diferentes? No vídeo, o Dedé previu o que ia acontecer. Jogando, ele decidiu quando tirar o dedo do botão. E a Debinha, quando foi criar, inventou um caminho por dentro da montanha. Ela aprendeu a fazer o traço copiando e usou isso numa ideia dela.
+Debinha diz “Deu certo! Pai, agora filma!”
 
-### Que pensamento apareceu?
+#### O que ela fez pra descobrir?
 
-#### Só de olhar, dá pra saber?
+Reparou que a primeira ideia da Debinha foi que ela tinha empurrado a cadeira? Isso é uma hipótese. Uma explicação que ela ainda precisava conferir.
 
-Agora vem uma pergunta que eu faria antes de escolher uma atividade. Pra que eu quero usar essa tela hoje? Mesmo quando você sabe que seu filho tá assistindo, ainda falta descobrir uma coisa.
+Quando ela viu que a cadeira nem se mexeu, precisou mudar de ideia. Lembra da flexibilidade que a gente viu na primeira parte?
 
-A UNESCO recomenda começar pelo que a pessoa precisa aprender na hora de escolher uma tecnologia pra educação. E em casa? Olha como faz diferença saber o que seu filho quer.
+Olha a lógica da Debinha. Ela comparou os dois lados. Bem do lado que caiu, tinha só uma pontinha de toalha. Se foi por isso que escorregou, o que deve acontecer se sobrar mais pano ali?
 
-Imagina um adolescente com um violão no colo. Ele volta no mesmo pedacinho de um vídeo pela terceira vez.
+Ela dividiu melhor a toalha entre as duas cadeiras e fez o teste. Dessa vez, funcionou. Ela saiu de um palpite, procurou uma explicação, pensou numa solução e conferiu se dava certo. É assim que o raciocínio ajuda a resolver um problema.
 
-O que você olharia pra saber se ele tá tentando aprender a tocar essa parte?
+Pensa numa conta de matemática que deu um resultado estranho. “Será que eu somei errado? Ou será que usei o preço de um produto no lugar do outro?” Pra descobrir, seu filho precisa voltar ao que fez e conferir onde a conta deixou de fazer sentido.
 
-#### O que ele tentou?
+#### O que o celular tornou possível?
 
-Eu olharia pra mão dele. Mudou um dedo de lugar, tocou de novo e ouviu se o som ficou mais parecido? Aí dá pra ver uma tentativa de aprender. E se ele voltou três vezes só porque adorou o refrão? Também descobri alguma coisa sobre ele.
+E sabe qual foi o vídeo que mais ajudou a Debinha? Justamente aquele que ela queria apagar!
 
-Experimente a prática Quem decidiu? Abra as duas pistas. Nas duas você vai encaixar um pedaço da estrada. Numa, a peça vem marcada. Na outra, a chegada muda de lugar e a marca some. Em qual delas você teve que planejar o caminho?
+Lá de dentro da cabana, ela não conseguia ver as duas pontas da toalha. Com o celular, ela pôde ver de fora o que aconteceu lá dentro. E voltar bem no instante em que a toalha escorregou.
 
-Se eu tô aprendendo a usar os botões, a marca pode ajudar. Se eu já sei usar e quero descobrir o caminho, eu prefiro tentar sem a marca. Quando você vir a palavra “educativo”, vale conferir isso. O que a atividade deixa pro meu filho pensar?
+O celular ia servir pra mostrar a cabana pra avó. Acabou virando uma ferramenta pra investigar por que ela caiu. O que mudou foi o uso.
 
-Na página cinco, complete “Eu vi meu filho...” Vale um detalhe como “mudou um dedo de lugar e tocou de novo”. Isso dá bem mais assunto do que dizer que ele passou dez minutos num vídeo.
+#### Pra que ela vai usar isso na vida?
 
-#### Dá pra só curtir?
+Pensa em quantas vezes seu filho vai precisar fazer um plano, segurar uma vontade, tomar uma decisão ou resolver um problema que nunca viu antes. Na escola, nas amizades, mais tarde no trabalho...
 
-E se ele só quis rir do gato? Pode rir junto. Todo mundo precisa de um tempo pra descansar. Daqui pra frente, vamos entrar em cada um desses usos. Pra começar, o que dá pra fazer quando ele quer te mostrar um vídeo e você entende bem pouco do assunto?
+As funções executivas e o raciocínio são importantes a vida inteira. Essas habilidades se desenvolvem aos poucos e precisam ser exercitadas.
 
-### Quem decidiu?
+Pra aprender a decidir, ele precisa ter a chance de decidir. Pra aprender a planejar, precisa ter alguma coisa pra planejar. E pra aprender a resolver problemas, precisa poder testar uma ideia, ver o que aconteceu e tentar de novo.
 
-Experimente as duas pistas. Depois escolha uma cena e compare o que você viu com o que ainda está tentando descobrir.
+E é aí que a tela pode virar uma grande aliada. Lembra dos interesses do seu filho? Numa coisa que ele já adora fazer, dá pra aproveitar os recursos da tecnologia pra ele comparar, experimentar e conferir uma ideia. Foi o que aconteceu com o vídeo da cabana.
 
-Complete “Eu vi meu filho...” com um detalhe que você viu ou ouviu, sem adivinhar a intenção.
+E pra ajudar seu filho a praticar, será que você precisa ficar o tempo todo do lado dele? Na próxima aula, a gente vai conversar sobre isso.
+
+Agora, pense no seu filho e registre em que situação do dia a dia ele mais precisa da sua ajuda.
+
+[Registrar minha resposta da aula 2](index.html#plano-2)
+
+## 3. Como ajudar meu filho a desenvolver essas habilidades?
+
+Conheça três jeitos de participar e veja como alternar entre eles conforme a rotina da família e a ajuda de que seu filho precisa em cada momento.
+
+### Fazer junto
+
+#### Como ajudar meu filho a praticar?
+
+Na aula passada, a gente viu que as crianças e os adolescentes precisam desenvolver várias habilidades pra lidar com os desafios da escola e da vida. Planejar, tomar decisões, resolver problemas...
+
+E essas habilidades precisam de treino. Pensa num trabalho da escola. Se a gente sempre diz o que fazer primeiro, o que fazer depois, quando é que o filho vai ter a chance de aprender a planejar?
+
+Hoje a gente vai conversar sobre três jeitos de usar as telas como aliadas pra ajudar seu filho a praticar essas habilidades.
+
+Cada família tem a sua rotina. Tem dia que dá pra sentar junto. Tem dia que você tá fazendo o jantar e só tem um minutinho. E tem hora que o próprio filho diz “Deixa que eu tento sozinho”.
+
+Por isso vale a pena conhecer os três jeitos. Você não precisa escolher um só. A cada vez, dá pra ver o que cabe na rotina de vocês e de que ajuda seu filho precisa naquele momento.
+
+Vamos comparar? No mesmo jogo, com o mesmo desafio, olha como o Júlio pode ajudar o Dedé de três jeitos diferentes.
+
+O primeiro jeito é fazer junto. Você entra na brincadeira, escuta o que seu filho já tentou e vocês pensam juntos numa saída. Olha como o Júlio faz isso com o Dedé.
+
+#### O pedaço que falta
+
+Dedé diz “Pai, vem cá. Eu ponho a estrada e o carro vai parar na grama!”
+
+Júlio pergunta “Deixa eu ver. Ah, tem que chegar lá na bandeirinha?”
+
+Dedé diz “É. Só posso trocar essa do meio, ó.”
+
+O carro vem da esquerda. A bandeira tá lá embaixo. Tem três peças pra escolher.
+
+Se vocês estivessem jogando juntos, como é que você entraria nessa brincadeira?
+
+#### Cada um segue uma ponta
+
+Júlio diz “Vamos fazer assim? Eu venho com o dedo daqui do carro e você vem de lá da bandeira. Vamos ver onde a gente se encontra.”
+
+Dedé diz “O meu parou aqui embaixo. O seu tá do lado... Já sei, pai!”
+
+Dedé diz “Tem que virar pra cá! Olha, chegou!”
+
+#### O que cada um fez?
+
+Repara no que o Júlio fez. Ele seguiu o caminho do carro e o Dedé veio da bandeira. Quando os dedos pararam, o Dedé conseguiu imaginar a curva que ligava as duas pontas. E foi ele que escolheu a peça.
+
+Se o Júlio dissesse “Põe essa aqui, filho”, o carro também ia chegar. Só que, fazendo junto, o Dedé teve a chance de pensar no caminho antes de testar. Foi aí que ele exercitou o planejamento.
+
+E com um filho adolescente? Imagina que ele tá preparando uma apresentação no computador e pede sua opinião. Você pode dizer “Me conta o que você quer explicar. Se eu ficar com alguma dúvida, eu te falo”. Aí ele decide se vale mudar a ordem dos slides. Ele também tá exercitando o planejamento.
+
+Fazer junto é uma boa escolha quando seu filho quer companhia ou ainda precisa de ajuda pra começar. Vocês dividem o trabalho e ele participa das decisões.
+
+### Dar uma pista e esperar
+
+#### Só um minutinho
+
+O segundo jeito é dar uma pista e esperar. Sabe quando seu filho já consegue fazer quase tudo sozinho, mas empaca num detalhe? Você chama a atenção dele pra uma coisa que ele ainda não percebeu e dá tempo pra ele tentar.
+
+Vamos voltar ao momento em que o carro foi parar na grama. Agora imagina que o Júlio tá terminando de fazer o almoço e só tem um minutinho.
+
+Dedé diz “Pai, qual dessas eu ponho? Eu já tentei essa aqui e não deu.”
+
+O Dedé já sabe encaixar as peças. Mas repara como ele tá olhando só pro carro.
+
+Que pista você daria pra ele poder escolher?
+
+#### Uma pista pra começar
+
+Júlio diz “Filho, começa lá na bandeirinha e vem voltando com o dedo. Vê onde a estrada acaba.”
+
+Dedé diz “Tá. Pode ir, pai. Deixa eu tentar.”
+
+O Dedé experimenta uma curva. Opa! Essa vai pra cima. Ele troca pela outra e o carro chega na bandeira.
+
+Dedé diz “Pai, deu certo! Eu tava olhando só pro carro!”
+
+#### Uma pista de cada vez
+
+Dessa vez, o Júlio só deu o ponto de partida. O Dedé escolheu a peça e testou. E quando a primeira curva não funcionou, quem percebeu o erro e mudou de ideia foi o Dedé. É assim que ele pratica a flexibilidade.
+
+Lembra dos chinelos da Debinha? Imagina que o Júlio percebeu que ela ia fechar a mochila sem eles. Olha como essa mesma ideia funciona fora da tela.
+
+Júlio pergunta “Filha, eram duas coisas. A toalha já foi. Lembra da outra?”
+
+Debinha pergunta “Não sei, pai. O que era mesmo?”
+
+Júlio pergunta “Quando você sai da água, o que você põe no pé?”
+
+Debinha diz “Ah! Os chinelos!”
+
+A primeira pista não bastou. Com a segunda, ela conseguiu lembrar sozinha. Se o seu filho continuar sem saber o que fazer, você pode dar outra pista ou fazer junto. E, se vocês já estão atrasados, pode falar “Filha, pega os chinelos”. Vai ter outra oportunidade.
+
+Uma pista boa dá ao seu filho uma ideia do que tentar. Depois de dar a pista, espera um pouco. Às vezes, a gente faz a pergunta e, antes que o filho tenha tempo de pensar, a gente mesmo responde, né?
+
+### Escolher uma atividade que orienta
+
+#### O que a atividade ensina?
+
+O terceiro jeito é escolher uma atividade que já oriente seu filho. Ela explica o desafio, oferece pistas e dá a ele a chance de tentar de novo. Assim, ele consegue avançar sem ter que chamar você a cada passo.
+
+Mas como é que você descobre se a atividade faz isso? Imagina que você abriu um jogo e tá escrito lá “educativo”. O que vale a pena olhar antes de escolher?
+
+A UNESCO sugere começar pelo que a gente quer que o aluno aprenda. No caso do Dedé, a gente quer que ele pratique o planejamento, que pense no caminho antes de escolher a peça.
+
+Vamos comparar duas versões do mesmo jogo. Nas duas, o carro precisa chegar à bandeirinha. Na primeira, a peça certa já vem marcada. Na segunda, o Dedé escolhe a peça e vê até onde o carro consegue ir.
+
+Se o Dedé já sabe encaixar as peças e quer descobrir o caminho, qual dessas versões dá mais oportunidade pra ele pensar?
+
+#### O que acontece depois do erro?
+
+Na segunda. A marca pode ser uma boa ajuda pra quem ainda tá aprendendo a mexer no jogo. Agora que o Dedé já sabe, olha o que acontece quando ele escolhe a reta.
+
+Dedé diz “Ih, parou de novo! Peraí, tem uma dica aqui.”
+
+O Dedé pede uma dica. Olha o trecho de estrada que o jogo iluminou, da bandeirinha até a beirada da peça.
+
+Dedé diz “Ah, tá faltando ligar aqui embaixo. Vou testar essa curva!”
+
+Dessa vez, quem deu a pista foi o próprio jogo. O Dedé viu onde a estrada acabava e escolheu a curva. Agora olha só. A bandeira mudou de lugar. Se ele repetir a mesma curva, será que o carro chega lá?
+
+Dedé diz “Opa! Agora eu tenho que virar pra cima!”
+
+#### O que fica por conta do filho?
+
+Percebeu? Ele planejou o caminho antes de testar. Quando você for escolher uma atividade, experimente uma rodada. O que seu filho precisa descobrir? Se ele errar, dá pra entender o que aconteceu e tentar de novo?
+
+E isso vale até pra uma aula de desenho. A professora ensina a desenhar o rosto e pergunta “Como você faria uma cara de susto?” Seu filho pode mexer na sobrancelha, mudar a boca e olhar o resultado. A professora orienta e ele testa as ideias dele.
+
+É isso que dá mais autonomia pro seu filho. Escolha uma atividade adequada pra idade dele e fique por perto se ele precisar de ajuda. Com os pequenos, fique junto. Se ele já consegue seguir sozinho, combine de voltar pra ver como foi.
+
+Na página cinco da apostila, tem duas perguntas que ajudam nessa escolha. O que meu filho quer conseguir fazer? E que parte eu posso deixar com ele?
+
+#### Como isso cabe na minha casa?
+
+Então, como escolher? Se ele precisa de companhia pra começar, vocês podem fazer junto. Se travou num detalhe, dê uma pista e espere. Se a atividade já dá as pistas de que ele precisa, dá pra deixar ele experimentar com mais autonomia.
+
+E dá pra mudar até no meio da brincadeira. Você começa junto. Daí seu filho fala “Agora deixa comigo”. Você dá um tempo. Se ele pedir ajuda de novo, pode ser que uma pista já resolva. E quem escolhe a peça e testa a ideia continua sendo ele.
+
+Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos quando seu filho tá assistindo, jogando, se comunicando, pesquisando ou criando. Vamos começar pelos vídeos.
+
+Agora, faça a atividade “Três jeitos de participar”.
+
+[Fazer a atividade Três jeitos de participar](index.html#3)
+
+[Registrar minha resposta da aula 3](index.html#plano-3)
 
 ## 4. Quando ele diz “vem ver esse vídeo”
 
@@ -328,7 +502,7 @@ Acompanhar o que a criança viu, encontrar uma abertura mesmo sem convite e perc
 
 #### Parecem iguais
 
-Você tá fazendo o jantar e ouve lá da sala...
+Na última aula, o Júlio e o Dedé pensaram juntos num caminho pro carro. Mas como participar quando seu filho tá só assistindo? Imagina que você tá fazendo o jantar e ouve lá da sala...
 
 Dedé diz “Pai, vem ver esse avião pousando!”
 
@@ -357,6 +531,8 @@ Dedé diz “Aqui, ó. Esse tem dois motores desse lado. O outro só tinha um.�
 Júlio diz “Ah, agora eu vi! Eu tava olhando pro bico.”
 
 O Júlio voltou, como prometeu. E o Dedé lembrou do outro avião, comparou e mostrou onde tava a diferença. Mesmo que ele só apontasse, o pai já ia ter uma pista do que chamou a atenção dele.
+
+Aqui os dois fizeram juntos. O pai entrou na conversa porque queria mesmo enxergar o que o filho tava vendo. E o Dedé precisou prestar atenção num detalhe, comparar e achar um jeito de mostrar pro pai.
 
 E se eu perguntei o nome do avião e ouvi um “sei lá”? Ainda dá pra voltar pro que ele queria mostrar.
 
@@ -398,21 +574,23 @@ Agora o Júlio já sabe do que ela precisa. Silêncio pra ouvir a história. E s
 
 Uma revisão que reuniu dezessete estudos com crianças de até seis anos encontrou uma pequena vantagem na aprendizagem, em média, quando um adulto usava a tela junto. Eu gosto de lembrar dessa cena. Às vezes minha parte é guardar meu celular e prestar atenção no que meu filho quis me mostrar.
 
+Agora imagina que o Júlio só viu o comecinho e precisa voltar pra cozinha. Pode dizer “Eu acho que foi o cachorro, hein? Depois me conta se eu acertei”. Pronto. Ele deu uma pista. Quem vai acompanhar a história e conferir o palpite é ela.
+
 #### E se ele nunca me chama?
 
-Agora, pode ser que você esteja pensando “Aqui em casa ninguém me chama pra ver nada”. Lembra daquela frase da primeira aula? “Eu só chego perto pra mandar desligar.” Agora imagina o Júlio chegando um pouco antes, só pra fazer companhia.
+Agora, pode ser que você esteja pensando “Aqui em casa ninguém me chama pra ver nada”. Se eu só chego perto pra mandar desligar, o que será que meu filho pensa quando me vê chegando? Olha o que acontece quando o Júlio se aproxima só pra fazer companhia.
 
 Dedé diz “Ah, pai, ainda falta um tempão!”
 
 Júlio pergunta “Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?”
 
-Dedé diz “Peraí, vou voltar um pouquinho. Olha onde ele entrou!”
+Dedé diz “Peraí, vou voltar. Olha o gato entrando no tênis!”
 
 Ele podia ter dito que não. E aí tudo bem. O que faz diferença é seu filho poder contar com você também quando ainda tem tempo de sobra.
 
-Na página seis tem um exemplo pra quem quase nunca recebe esse convite. Na prática, escolha “Sem convite” e experimente o que você diria.
+E se seu filho quase nunca te chama pra assistir? Na página seis da apostila tem um exemplo de como puxar assunto mesmo sem convite.
 
-No fim de cada prática tem um guia de bolso. Escolha a idade do seu filho pra ver como essa conversa pode mudar.
+No guia de bolso, tem exemplos de como essa conversa pode mudar com a idade do seu filho.
 
 ### Quem ganha com essa indicação?
 
@@ -432,23 +610,27 @@ O que vocês ainda precisam descobrir antes de acreditar que é o melhor?
 
 Eu começaria por uma coisa que interessa a vocês. Se a dúvida é se o microfone funciona bem com barulho, procurem alguém que mostre o teste numa sala barulhenta. Vejam se a pessoa também recebe pra divulgar. Uma indicação sozinha não resolve a dúvida.
 
+E quando você não consegue assistir a tudo com seu filho? Às vezes, a sua ajuda começa na escolha do vídeo. Lembra da meia que sumiu? Se a história mostra uma pista e dá um tempinho antes de revelar o esconderijo, a criança pode dar o próprio palpite.
+
+Tem história em que o próprio narrador pergunta “Você viu o que o cachorro levou?” e espera um pouco. Depois mostra a cena de novo. Se a Debinha quiser conferir o palpite dela, o vídeo já deu essa oportunidade.
+
 Com os menores, quem escolhe o conteúdo é você. Dá pra ver um trecho antes, conferir pra que idade ele serve e escolher um episódio que termine. Se o vídeo seguinte começa sozinho, procure a opção de desligar isso. Se não der, decidam onde encerrar e acompanhe a saída.
 
-Quer testar? Abra a cena do anúncio em Assiste comigo? Na página sete da apostila, você encontra um jeito de conferir uma promessa do vídeo. Serve também pra pesquisa da escola.
+Na página sete da apostila tem um jeito de conferir uma promessa do vídeo. Serve também pra pesquisa da escola.
 
 #### Vou lembrar disso
 
-Se amanhã passar um avião e você olhar pra asa, já tem assunto com seu filho. “Olhei pro motor dessa vez, hein?” Ele vai saber que você prestou atenção. Na próxima aula, o que fazer quando ele tá com o controle na mão e qualquer conversa atrapalha a jogada?
+Se amanhã passar um avião e você disser “Olhei pro motor dessa vez, hein?”, seu filho vai saber que você prestou atenção. Às vezes a conversa continua bem depois que o vídeo acaba.
 
-### Assiste comigo?
+Agora é a sua vez. Faça a atividade “Assiste comigo?”
 
-Escolha um vídeo, uma história ou uma propaganda. Se seu filho quase nunca chama, comece por “Sem convite”.
+[Fazer a atividade Assiste comigo?](index.html#4)
 
-Veja o que ele quer mostrar. Comente uma coisa que chamou sua atenção e escute. Se ele quiser ouvir o vídeo, espere.
+[Registrar minha resposta da aula 4](index.html#plano-4)
 
 ## 5. Como acompanhar sem pegar o controle?
 
-Acompanhar uma tentativa, acolher a frustração e proteger o filho dentro e fora da partida.
+Escolher um jogo, reconhecer o que seu filho testa e decidir quando ajudar. Se quiser, montar uma partida pra ele.
 
 ### Antes de entrar na partida
 
@@ -474,11 +656,25 @@ Júlio diz “Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e cal�
 
 Aqui eles já conheciam o jogo. Se você não conhece, veja primeiro com quem seu filho joga, feche o contato com desconhecidos e proteja as compras com autorização de adulto. Se não dá pra conferir agora, deixe o jogo novo pra outra hora.
 
+E se você quer aproveitar um jogo pra exercitar o planejamento? Olha uma rodada. O que seu filho decide? Dá pra perceber o que aconteceu por causa daquela decisão e tentar de outro jeito?
+
+Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito. Mas, pra aprender a decidir quando desacelerar, ele precisa ter como fazer isso e ver onde o carro vai parar.
+
+#### Um jogo feito por você
+
+Pode ser um jogo que seu filho já adora. Pode ser um jogo educativo que você escolheu. E, se você gosta de inventar brincadeiras, dá até pra montar um jogo pra ele.
+
+Imagina que seu filho tá aprendendo a completar dez. Na tela tem dez espaços, sete com estrelas. Quantas faltam? Ele pode contar os espaços vazios ou pensar “Sete e mais quanto dá dez?”
+
+Se ele disser quatro, olha o que acontece. Opa, sobrou uma estrela! Aí ele pode tentar de novo. E você não precisa inventar uma conta nova a cada rodada.
+
+Se o seu filho ainda precisa contar os espaços, deixe o quadro à vista. Quando ele quiser tentar de cabeça, o quadro pode servir de pista. Agora, experimente a atividade “Criar um jogo”.
+
 ### O que mudou de uma tentativa pra outra?
 
 #### De novo nessa curva
 
-O Dedé escolheu jogar sozinho. A pista é outra. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
+Em outra tarde, o Dedé escolheu jogar sozinho. No celular, ele abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
 
 Dedé diz “Ah, não! Pai, agora não fala!”
 
@@ -502,11 +698,15 @@ Dedé diz “É! Se eu soltar um pouquinho antes ainda, acho que dá.”
 
 Se você pensa “Eu nem sei jogar isso aí”, olha o que o Júlio conseguiu fazer só de assistir. Percebeu que o filho mudou de estratégia e contou o que viu. Lembra da flexibilidade? O Dedé tentou de outro jeito. E já teve uma ideia pra próxima.
 
+E se, em outra rodada, ele pedir aquela dica? “Filho, repara na placa azul. Onde você tava quando soltou o botão?” Aí espera. Ele pode usar a placa como referência e decidir se quer soltar antes ou depois.
+
+Tem jogo que guarda a volta anterior e mostra as duas na mesma pista. Aí é o próprio jogo que ajuda a comparar. Se a ideia é testar uma estratégia, vale procurar um recurso assim. Foi o que o Júlio e o Dedé acabaram de fazer juntos.
+
 #### Foi antes ou depois do jogo?
 
 E se ele já estiver chorando de raiva? Eu guardaria a dica da curva pra depois. “Poxa, filho. Você queria muito conseguir, né? Vem cá.” Se acabou o tempo, dá pra acolher e encerrar. Ele pode parar sem vencer.
 
-Agora lembra daquele filho que largou a mochila e pediu o celular? E se ele já chegou chateado? Antes de falar do jogo, eu tentaria descobrir o que aconteceu.
+E se ele já estava chateado antes de jogar? Imagina que o Dedé chega da escola, larga a mochila e pede o celular. Antes de falar do jogo, eu tentaria descobrir o que aconteceu.
 
 Dedé diz “Pai, posso jogar? Hoje nem me escolheram pro time.”
 
@@ -514,7 +714,7 @@ Júlio diz “Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.�
 
 Pode ser que ele prefira ficar quieto. Dá pra ficar do lado dele assim mesmo. Viu como mudou a nossa ajuda? Na pista, a dica podia esperar. Aqui, antes de decidir sobre o jogo, eu queria que ele soubesse que pode contar comigo.
 
-Na prática Uma rodada do seu lado, compare as duas tentativas e faça a sua. Depois abra a cena da mochila. Na página oito, escolha uma hora boa pra participar.
+Na página oito da apostila, tem espaço pra pensar numa boa hora pra participar. Em que momento seu filho quer uma dica e quando ele só precisa de companhia?
 
 ### Quando o jogo vira assunto
 
@@ -542,15 +742,181 @@ E como é que a gente vira alguém que o filho procura quando acontece uma coisa
 
 Tem uma coisa que eu vivi com o meu filho, o André, o nosso Dedé. Ele falava pouco. Quando o assunto era jogo, a conversa rendia. No dia seguinte eu queria saber “e aí, você conseguiu passar daquela parte?” Hoje a gente conversa sobre um monte de coisa. Lá em casa, foram os jogos que abriram essa porta.
 
-Se você só lembrar de uma coisa que ele contou e perguntar como ficou, já tem um começo. E se o assunto favorito dele for desenhar, filmar ou montar coisas? Na próxima aula a escolha vai ser dele.
+Aqui em casa, o jogo deu assunto pra gente conversar. E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade “Uma rodada do seu lado”.
 
-### Uma rodada do seu lado
+[Fazer a atividade Uma rodada do seu lado](index.html#5)
 
-Compare as duas tentativas na curva. Depois teste a sua. Veja também a mochila, o horário de saída e o pedido de contato.
+[Registrar minha resposta da aula 5](index.html#plano-5)
 
-Confira idade, contato e compras. Combinem a saída antes da partida. Depois, se ele quiser, ouça o que tentou.
+## 6. Quando a conversa acontece pela tela
 
-## 6. Uma ideia que é dele
+Dar espaço para seu filho contar, ouvir e perceber o que a outra pessoa ainda não entendeu.
+
+### Quem é o Pedro?
+
+#### Depois dos parabéns
+
+Lembra do aniversário da avó do Dedé? O Júlio já ia desligar quando o Dedé lembrou de uma coisa que queria contar pra ela.
+
+Dedé diz “Vó, sabe quem eu tirei? O Pedro!”
+
+A avó olhou pra ele com aquela cara de quem não entendeu nada e perguntou “Quem é o Pedro?”
+
+Se fosse o seu filho, o que você faria nessa hora?
+
+#### Quem vai contar?
+
+Júlio diz “É que lá na escola dele teve um...”
+
+Dedé diz “Deixa, pai! Eu conto!”
+
+Júlio pergunta “Conta, filho. A vó sabe o que teve hoje na escola?”
+
+Dedé diz “Teve amigo secreto na escola, vó! E eu tirei meu melhor amigo, o Pedro!”
+
+#### A parte que faltava
+
+Agora até eu fiquei curiosa pra saber que presente ele vai escolher. Você percebeu o que faltava? O Dedé começou a história pelo pedaço que mais animou ele. A avó nem sabia que tinha tido um sorteio.
+
+Quando seu filho conta uma coisa, ele precisa escolher por onde começar, lembrar do que aconteceu e imaginar o que a outra pessoa já sabe. O Júlio ajudou com uma pergunta e deixou a história nas mãos de quem viveu aquilo.
+
+### Ouvir também faz parte
+
+#### E o que a avó contou?
+
+A avó começa a contar que também tirou uma amiga num sorteio. O Dedé já quer falar do presente dele. Só que a imagem congela.
+
+Dedé pergunta “Vó? Vó, tá me ouvindo?”
+
+Júlio diz “Opa, voltou. Acho que a vó tava no meio da história, filho.”
+
+Dedé diz “Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.”
+
+#### Até onde eu ouvi?
+
+Ele lembrou do último pedaço que ouviu, esperou e pediu pra avó continuar dali. Lembra da memória de trabalho e daquele freio que ajuda a esperar a vez? Aqui dá pra ver os dois em ação.
+
+E se, na sua casa, toda vez que alguém liga e pergunta “Como foi a escola?”, a resposta é sempre “Foi boa”?
+
+Às vezes eu conto primeiro uma coisa minha. “Hoje molhei o pé inteiro numa poça na saída. Você viu o tamanho daquela poça?” Pode vir uma história, uma risada ou só um “vi”. E a gente pode deixar por aí.
+
+### Um recado do jeito dele
+
+#### Quando a pessoa não vê
+
+E se a família costuma mandar áudio? Seu filho quer chamar a tia pra assistir à apresentação da escola. Ele grava “Tia, você vem amanhã? É aqui, ó!” e aponta pro convite.
+
+Antes de mandar, o que vocês poderiam fazer pra descobrir se a tia vai entender?
+
+Ouçam juntos, sem olhar pro papel. “Filho, será que a tia vai saber onde é?” Deixa ele decidir o que quer acrescentar. Vocês podem até brincar de fazer isso na sala, um de costas pro outro, sem gravar nada.
+
+Se ele já consegue gravar e ouvir o próprio áudio, uma pista pode bastar. “Filho, ouve aí como se você fosse a tia.” Às vezes ele mesmo percebe que apontou pro papel e esqueceu de dizer o lugar.
+
+E dá pra escolher uma brincadeira que já oriente essa conversa. Imagina uma atividade com dois desenhos. Seu filho vê um, grava uma pista e outra pessoa tenta descobrir qual é, só de ouvir.
+
+Se ele disser “É o gato amarelo” e os dois forem amarelos, como é que você vai saber? Quando vê que as duas respostas servem, ele pode ouvir de novo e completar “É o que tá dentro da caixa!” Olha o tanto que ele precisou pensar em quem ia ouvir.
+
+E tem dia em que vocês nem estão livres na mesma hora. Se o seu filho já consegue mandar um recado pra você com segurança, dá pra ouvir quando sair do trabalho e perguntar “Filho, e aí? Deu certo o ensaio?” A conversa continua porque você guardou um detalhe que ele contou.
+
+#### A conversa é dele
+
+Com os pequenos, você escolhe com quem falar, acompanha e cuida do que pode ser compartilhado. Se ele só quiser dar tchau, tudo bem. Com os maiores, pergunte se querem ajuda antes de entrar na conversa.
+
+Na página dez da apostila dá pra guardar um assunto que seu filho queira retomar com alguém.
+
+#### Uma dúvida de verdade
+
+Agora você já viu como a tela pode aproximar duas pessoas. E quando o filho faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse “não sei” pra pesquisar com ele.
+
+Agora, faça a atividade “Quem tá do outro lado?”
+
+[Fazer a atividade Quem tá do outro lado?](index.html#6)
+
+[Registrar minha resposta da aula 6](index.html#plano-6)
+
+## 7. Como descobrir se a resposta faz sentido?
+
+Ajudar a transformar uma curiosidade em pergunta, conferir uma fonte e reconhecer o que falta saber.
+
+### Qual vai mais longe?
+
+#### Dois aviões de papel
+
+O Dedé gosta de avião de verdade e de avião de papel também. Hoje ele e o Júlio fizeram dois com folhas iguais. Um ficou com o bico fino. O outro, com a asa bem larga.
+
+Dedé pergunta “Pai, qual desses dois é melhor?”
+
+Júlio pergunta “Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?”
+
+Dedé pergunta “Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?”
+
+#### Melhor pra quê?
+
+Repara como a pergunta mudou. Se eu digitar “melhor avião de papel”, posso encontrar até um que faz pirueta. O Dedé quer saber qual vai mais longe. E já tem um palpite.
+
+O que você procuraria num vídeo pra saber se o palpite dele faz sentido?
+
+Eu ia querer ver os dois modelos voando e até onde cada um chegou. Com uma criança pequena, eu mesma procuro e escolho o que abrir. Com uma maior, dá pra pensar juntos nas palavras da busca. “Avião de papel, asa larga, bico fino, distância.”
+
+### Quem mostrou e como sabe?
+
+#### O campeão do vídeo
+
+Imagina que vocês acharam dois resultados. No primeiro, a pessoa que vende o molde diz que aquele avião é imbatível. Ela lança o de bico fino e ele atravessa a sala.
+
+Dedé diz “Viu, pai? Falei que era o fininho!”
+
+Júlio pergunta “Foi longe mesmo! E o de asa larga foi até onde?”
+
+Dedé diz “Ih, esse ele nem jogou.”
+
+#### E o outro avião?
+
+O vídeo mostra que o avião de bico fino foi longe. Mas será que foi mais longe do que o de asa larga? Quem fez esse vídeo tá vendendo o molde. Isso, sozinho, não diz se ele tem razão. O que faltou aqui foi a comparação.
+
+Agora olha o segundo resultado. Uma turma mostrou as dobras dos dois modelos e marcou no chão onde cada avião pousou. A mesma pessoa lançou os dois da mesma linha. O amarelo chegou a quatro metros e o azul, a três. Foi uma tentativa de cada.
+
+Agora dá pra dizer que o de bico fino sempre vai mais longe?
+
+Dá pra dizer que, nessa tentativa, o amarelo foi mais longe. E se um deles pegou mais impulso? E se as dobras dos nossos forem diferentes? Pra descobrir o que acontece com os nossos, a gente pode testar.
+
+### Hora de conferir
+
+#### E com os nossos?
+
+Júlio diz “Vamos fazer três lançamentos com cada um? Eu marco onde caiu e você lança.”
+
+Dedé diz “Pai, o amarelo ganhou a primeira. Nas outras duas foi o azul!”
+
+Olha que legal. O Dedé foi procurar uma resposta na tela e voltou pro corredor com uma ideia de como conferir. Agora, se alguém perguntar, ele tem uma história pra contar.
+
+Se fosse seu filho, como você ajudaria ele a explicar o que descobriu?
+
+Eu começaria com “Você achava que o amarelo ia ganhar. E aí, o que aconteceu?” Se ele disser “O azul é o melhor”, dá pra perguntar “Foi em todas?” e olhar as marcas com ele. Mudar de ideia quando aparece uma pista nova também faz parte de pensar.
+
+No começo, dá pra fazer essa comparação juntos. Depois, em outra pesquisa, você pode separar dois materiais adequados pra idade dele. “Filho, quando você descobrir, me mostra onde achou?”
+
+Outra opção é procurar uma pesquisa guiada. No caso dos aviões, imagina uma atividade que mostra os dois modelos, pede um palpite e deixa seu filho voltar ao ponto em que cada avião caiu. Depois ele confere as distâncias na régua. É a atividade que organiza a investigação. Tirar a conclusão fica com ele.
+
+Se ele já consegue conferir por conta própria, deixa ele te mostrar o caminho que fez. Com os menores, você continua junto. A criança pode apontar, por exemplo, qual vídeo mostrou os dois aviões.
+
+#### Onde dá pra conferir?
+
+E se a resposta vier de uma inteligência artificial? Ela pode escrever com toda a segurança e errar. Antes de usar a resposta, abra com seu filho a fonte indicada. Quem escreveu? Onde diz isso? Se o link nem abre, vocês ainda precisam conferir em outro lugar.
+
+Na página onze da apostila, use uma pergunta do seu filho. Pode ser sobre qualquer coisa que ele adore. Guardem o que descobriram e o que ainda ficou em aberto.
+
+#### Quando a ideia é dele
+
+Às vezes a curiosidade termina numa boa resposta. Outras vezes, a criança olha pro que encontrou e diz “Eu faria de outro jeito”. É aí que começa a próxima aula. Como dar espaço pra ela criar uma coisa do jeito dela?
+
+Agora, faça a atividade “Dá pra concluir isso?”
+
+[Fazer a atividade Dá pra concluir isso?](index.html#7)
+
+[Registrar minha resposta da aula 7](index.html#plano-7)
+
+## 8. Uma ideia que é dele
 
 Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade.
 
@@ -576,7 +942,13 @@ Se ela desenha no papel, você pode oferecer uma foto do desenho pra ela testar 
 
 Agora, se a Debinha tá feliz pintando no papel, deixa pintar. Se bater a dúvida, aí sim eu posso oferecer. “Quer ver como fica com a asa azul antes de mexer nesse aqui?” E ela pode escolher ficar com a cor que já tinha.
 
-No Ateliê de ideias, comece pelo assunto que ele adora. Depois, escolha uma coisa que ele já gosta de fazer. Se não souber, observe na próxima brincadeira. Na página dez tem sugestões pra experimentar até com papel e lápis.
+Tem aplicativo em que a criança só toca e a asa já vem pronta. Em outro, dá pra experimentar, desfazer e comparar duas versões. Se ela quer inventar uma asa, qual deles deixa mais espaço pra ideia dela?
+
+Você pode ajudar a salvar o primeiro desenho e combinar “Quando você escolher qual ficou mais assustadora, me mostra!” Aí, quando ela te chamar, dá pra perguntar o que ela mudou. A decisão ficou com ela.
+
+E se ela quiser aprender a desenhar uma asa que pareça aberta? Dá pra escolher uma aula que mostre como fazer a dobra da asa e depois convide a criança a inventar outro jeito de abrir. A aula ensina uma técnica. Pra que serve a asa e que bicho vai usar, quem decide é ela.
+
+Na página doze da apostila, tem ideias pra experimentar até com papel e lápis. Aqui no curso, você também pode explorar o Ateliê de ideias.
 
 ### Um recado que dá pra testar
 
@@ -606,11 +978,11 @@ O Dedé sabia qual era o portão. Pra ele, a seta tava ótima. Mas, quando a irm
 
 Dois pesquisadores, Seymour Papert e Idit Harel, explicaram como a gente aprende fazendo algo que outra pessoa também pode experimentar. Aqui, a ideia do Dedé virou um desenho. E foi olhando a irmã usar o desenho que ele descobriu o que precisava mudar.
 
-Experimenta isso no Ateliê de ideias, na parte do mapa. Coloque a seta e, se tiver alguém por perto, passe o aparelho pra pessoa. Resista à vontade de explicar. Veja qual portão ela escolhe. Se estiver sozinho, dá pra testar também.
+Aqui o Júlio trouxe o problema e o Dedé teve uma ideia. Pra dar uma pista, bastou a irmã mostrar por onde entraria. É um jeito de participar que cabe em poucos segundos. Quem criou e revisou o mapa foi o Dedé.
 
 #### E na escola?
 
-Se seu filho escreveu uma instrução pra um trabalho, experimente fazer o que você entendeu. Se achou que era pra recortar quando era pra dobrar, conte isso pra ele. Deixe que ele escolha qual palavra ou desenho quer mudar. Na página doze tem exemplos com texto, conta e pesquisa.
+Se seu filho escreveu uma instrução pra um trabalho, experimente fazer o que você entendeu. Se achou que era pra recortar quando era pra dobrar, conte isso pra ele. Deixe que ele escolha qual palavra ou desenho quer mudar. Na página catorze tem exemplos com texto, conta e pesquisa.
 
 ### Um truque com o celular
 
@@ -638,17 +1010,15 @@ Agora o pai avisa, o Dedé tira o gato e só então o pai volta a gravar. Pronto
 
 #### Só pra vocês
 
-Na página onze, tem o truque desenhado. Antes de usar a câmera, confiram se não aparece ninguém, nem nome, uniforme, endereço ou reflexo. Dá pra assistir juntos e apagar depois. A graça pode ficar ali mesmo no sofá.
+Na página treze, tem o truque desenhado. Antes de usar a câmera, confiram se não aparece ninguém, nem nome, uniforme, endereço ou reflexo. Dá pra assistir juntos e apagar depois. A graça pode ficar ali mesmo no sofá.
 
-Desenhar, montar uma coisa em três dimensões ou gravar um truque já são projetos inteiros. Na próxima aula eu quero te mostrar uma criação que eu adoro ensinar. O que acontece quando quem inventou precisa esperar outra pessoa jogar?
+Desenhar, montar uma coisa em três dimensões ou gravar um truque já são projetos inteiros. Na próxima aula, a gente vai conversar sobre o que acontece quando seu filho inventa um jogo e outra pessoa vai jogar. Agora, faça a atividade “Ateliê de ideias”.
 
-### Ateliê de ideias
+[Fazer a atividade Ateliê de ideias](index.html#8)
 
-Monte uma proposta a partir de um interesse e de uma ação favorita. Experimente desenhar um recado que outra pessoa consiga entender.
+[Registrar minha resposta da aula 8](index.html#plano-8)
 
-Pense no que ele gosta de fazer com o assunto preferido dele. Ofereça uma escolha pequena e deixe a ideia nas mãos dele.
-
-## 7. O que a criança descobre quando alguém joga?
+## 9. O que a criança descobre quando alguém joga?
 
 Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas.
 
@@ -696,9 +1066,13 @@ A fileira de cima tem os mesmos dois lugares perto da água. Essa pista repete o
 
 Por isso eu gosto tanto de ensinar a criar jogos. Quem inventou sabe a resposta. Agora precisa imaginar o que o outro vai entender, esperar a jogada e, às vezes, mudar de ideia. Lembra da piscina que fechou? É a flexibilidade aparecendo de novo, agora na hora de rever uma regra.
 
+Agora pensa em quanta coisa coube nesse jogo de quatro cartas. Pra planejar as pistas, a Debinha teve que manter o esconderijo na cabeça. Pra saber se a regra funcionava, precisou segurar a vontade de dar a resposta e esperar o pai jogar.
+
+E quando sobraram duas respostas? Ela precisou comparar, entender por que as duas serviam e inventar uma pista melhor. Memória de trabalho, controle inibitório, raciocínio e criatividade. Dá pra enxergar cada um deles numa decisão que ela tomou.
+
 #### O teste no papel
 
-Na página treze da apostila estão as quatro cartas. Escolha um esconderijo sem contar, invente uma pista e deixe a outra pessoa mostrar todos os lugares possíveis. Se ela apontar dois, antes de ajudar, tente entender por que os dois servem.
+Na página quinze da apostila estão as quatro cartas. Escolha um esconderijo sem contar, invente uma pista e deixe a outra pessoa mostrar todos os lugares possíveis. Se ela apontar dois, antes de ajudar, tente entender por que os dois servem.
 
 ### O que a tela acrescenta?
 
@@ -714,23 +1088,27 @@ Se eu pedir uma carta com árvore e com pedra ao mesmo tempo, quantas vão servi
 
 Nenhuma! Olha o que aconteceu. A primeira pista deixou as duas árvores. A segunda pediu uma pedra. Nenhuma das duas tem pedra. Qual pista você mudaria pra salvar a rodada?
 
-Na prática O esconderijo do filhote, tem um desafio pra quem inventa as pistas. Antes de passar a vez, diga quantas cartas você acha que vão sobrar. Se deu diferente, olha em que pista a carta saiu. É ali que você pode mexer e testar outra vez.
+Nas cartas, a gente já viu como uma pista pode deixar duas respostas. Agora imagina que seu filho queira inventar um jogo no computador. “Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso pra ele?”
 
 #### Quem decide o próximo teste?
 
-Numa aula da nossa plataforma Kids, por exemplo, a criança faz um passarinho sumir e aparecer. Se ele volta rápido demais, você pode dizer “Ué, eu nem vi ele sumir”.
+Tem atividades em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.
 
-Se eu falar “Aumenta o tempo”, eu já dei uma solução. Se digo “Nem vi ele sumir”, quem fez o jogo ainda pode pensar no que mudar. Nas cartas, é a mesma coisa. “Olha, eu ainda posso ir pra dois lugares.” Agora é a vez de quem inventou.
+Primeiro, ela faz o passarinho sumir. Se ele aparecer na mesma hora, quem tá jogando nem percebe que ele se escondeu. Então eu mostro como colocar uma espera entre o sumir e o aparecer. Aí é a vez dela.
 
-Se ele quiser só jogar, jogue. Se preferir a conversa sobre aviões, você já sabe o quanto dá pra aproveitar ali. Agora vamos escolher uma coisa que caiba na sua semana.
+Ela monta, roda o jogo e vê o que aconteceu. Se precisar, pode conferir o projeto e ver uma dica do que faltou. Agora, quanto tempo o passarinho vai ficar escondido? Isso ela pode escolher, testar e mudar.
 
-### O esconderijo do filhote
+E você pode entrar na hora em que ela te chama. “Pai, vem jogar!” Se você disser “Ué, eu nem vi ele sumir”, já deu uma informação preciosa pra quem fez o jogo. O que ela vai fazer com essa informação? Aí é com ela.
 
-Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu.
+Nas cartas foi a mesma coisa. Você mostrou que ainda tinha dois esconderijos possíveis. Dá pra participar como jogador, sem ter que preparar a aula ou saber programar. E o quanto você vai ficar junto depende da idade e da ajuda de que seu filho precisa.
 
-Escolha um esconderijo e teste duas pistas. Ouça por que o outro jogador escolheu aquela carta antes de mudar a regra.
+Agora, faça a atividade “O esconderijo do filhote”.
 
-## 8. E na minha casa, por onde eu começo?
+[Fazer a atividade O esconderijo do filhote](index.html#9)
+
+[Registrar minha resposta da aula 9](index.html#plano-9)
+
+## 10. E na minha casa, por onde eu começo?
 
 Montar um plano possível, ajustar a ajuda à idade e voltar a uma cena real para decidir o que manter.
 
@@ -738,7 +1116,7 @@ Montar um plano possível, ajustar a ajuda à idade e voltar a uma cena real par
 
 #### Volte àquela tarde
 
-Na primeira aula eu te pedi pra guardar uma cena. Se você anotou, volte à página três. Se não, pode lembrar agora. O que você costuma fazer quando seu filho tá na tela? Tem alguma coisa que você já faria diferente?
+Lembra da conversa que a gente propôs na primeira aula? Se você anotou o que seu filho fez ou disse, dá uma olhada na página três. Se não, lembra de uma situação que aconteceu aí na sua casa. O que você percebe hoje que talvez tivesse passado despercebido naquele dia? E o que você faria diferente agora?
 
 Se fosse experimentar uma única mudança nessa semana, qual você escolheria?
 
@@ -750,13 +1128,13 @@ Dedé diz “Tá. É o do gato que eu salvei pra te mostrar.”
 
 Na volta do passeio, o Júlio guarda o capacete. Dessa vez é o pai que lembra do vídeo e chama o filho.
 
-Júlio pergunta “E aí, filho? Da outra vez ele entrou no tênis. E hoje?”
+Júlio pergunta “E aí, filho? Onde foi que ele se escondeu hoje?”
 
 Dedé diz “Dentro da mochila, pai! Olha a orelha dele saindo!”
 
-Lembra do “Eu só chego perto pra mandar desligar”? O passeio aconteceu e o pai também voltou pra ver o que o filho queria mostrar. Agora, será que a bicicleta precisa vir primeiro todo dia?
+Repara que o pai também se aproximou pra ouvir. O passeio aconteceu e o pai também voltou pra ver o que o filho queria mostrar. Agora, será que a bicicleta precisa vir primeiro todo dia?
 
-Na prática da primeira aula tinha um imprevisto. Imagina que amanhã o Dedé combinou de assistir a uma partida ao vivo com o avô, bem na hora de sair de bicicleta.
+Agora, e se a gente mudar um detalhe? Imagina que amanhã o Dedé combinou de assistir a uma partida ao vivo com o avô, bem na hora de sair de bicicleta.
 
 O que você manteria do combinado e o que mudaria dessa vez?
 
@@ -784,7 +1162,7 @@ Dedé diz “Pai, o Léo finalmente passou daquela parte!”
 
 Júlio pergunta “Daquela que vocês ficaram tentando ontem? Como é que ele fez?”
 
-O pai guardou um detalhe. Na página catorze da apostila você pode guardar um também. Com os menores, um gesto já pode ser um convite. Se a criança apontar, acompanhe o dedo. Se quiser brincar junto, ofereça duas opções que você pode cumprir.
+O pai guardou um detalhe. Na página dezesseis da apostila você pode guardar um também. Com os menores, um gesto já pode ser um convite. Se a criança apontar, acompanhe o dedo. Se quiser brincar junto, ofereça duas opções que você pode cumprir.
 
 #### Faz pra mim?
 
@@ -796,34 +1174,38 @@ Debinha diz “Segura aqui que eu vou tentar.”
 
 Ela sabia o que queria desenhar. O papel é que tava escorregando. Antes de explicar um monte de coisa, descubra de que ajuda seu filho precisa. Pode ser um apoio, um exemplo, uma pausa ou só companhia.
 
+A gente também pode escolher como participar. Lembra da estrada do Dedé? A mesma criança, no mesmo desafio, podia precisar de companhia, de uma pista ou só de uma atividade que ajudasse a testar a ideia. O que o seu filho já consegue fazer e em que parte ele ainda precisa de você?
+
+E tem outra coisa que faz diferença. Quanto tempo você tem hoje? Tem dia em que dá pra sentar junto e fazer uma coisa do começo ao fim. Em outros, dá pra ajudar a começar e voltar depois pra ver o que ele tentou.
+
+Você também pode escolher um desafio que mostre como começar, deixe seu filho decidir e dê uma pista se ele precisar. Com os pequenos, vocês continuam juntos. Se ele ainda precisa de você e hoje não dá, vale guardar a ideia pra outra hora.
+
 ### Um teste que cabe na semana
 
 #### O próximo encontro
 
-Na prática Meu combinado da semana, escolha uma situação e o que você quer proteger. Aí vem a parte que faz diferença. O que você vai fazer? Se eu digo “quero conversar mais com o meu filho”, ainda não sei quando nem por onde começar.
+Lembra do que você marcou sobre o seu filho? No Plano Telas Aliadas, a gente juntou essas respostas. Vamos supor que ele adore aviões, assista a vídeos e você tenha só um minutinho. Como dá pra aproveitar esse minuto?
 
-Na página quinze, eu escreveria assim. “Amanhã, depois do lanche, vou guardar meu celular e ver o vídeo que ele separou.” Ele me mostra onde olhar e eu espero pra ver se quer contar mais alguma coisa. Se eu estiver trabalhando, posso ver mais tarde e responder com um detalhe.
+Se a ideia é exercitar a atenção, eu posso dizer “Filho, quando terminar, me mostra como você sabe qual é qual? Pra mim esses aviões são iguaizinhos”. Eu posso voltar mais tarde. O importante é voltar. Na página dezessete, dá pra anotar quando vai ser.
 
 Pense na primeira frase que você diria pro seu filho. Ela tem a sua cara?
 
 #### O que aconteceu de verdade?
 
-Depois de tentar, volte à página dezesseis. Eu queria ouvir mais. O que aconteceu? “Ele me mostrou a diferença entre os motores.” Ou “eu perguntei no meio da partida e ele ficou bravo”. Nesse caso, o que eu posso mudar? Esperar o intervalo e ver se ele quer conversar.
+Depois, o que eu quero saber é o que ele fez. “Ele me mostrou a diferença entre os motores.” Olha aí, ele encontrou um detalhe que ajuda a comparar. E se eu perguntar bem na hora do pouso e ele pedir silêncio? Da próxima vez, eu espero o vídeo terminar. Na página dezoito tem espaço pra anotar o que aconteceu.
 
-Se quiser, guarde uma captura do seu cartão. Antes de experimentar em casa, toque em “E se a situação mudar?” Você pode ensaiar como responder a um imprevisto. Depois que tentar de verdade, volte e conte como foi, escolhendo uma opção.
+Depois de experimentar em casa, vale voltar ao plano e pensar no que você quer mudar. Se quiser ensaiar antes, faça a atividade “Meu combinado da semana”.
 
 E se a melhor escolha da semana foi deixar a tela desligada? “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Às vezes era desse tempo que vocês precisavam. Se o uso continuar atrapalhando o sono, a escola ou a convivência, converse com o pediatra.
 
 #### Uma aliada na sua casa
 
-Sabe o que eu levaria dessas histórias? Quando o Dedé quis mostrar o avião, o Júlio deixou o filho ensinar. Na corrida, percebeu o que ele tentou mudar. No mapa, a Debinha mostrou o que entendeu e o Dedé pôde corrigir a seta.
+Sabe o que eu levaria dessas histórias? Quando o Dedé quis mostrar o avião, o Júlio deixou o filho ensinar. Na corrida, percebeu o que ele tentou mudar. Na ligação, deu tempo pro filho explicar. Na pesquisa, os dois foram conferir uma ideia. No mapa, a Debinha mostrou o que entendeu e o Dedé pôde corrigir a seta.
 
-E é assim que a tela pode virar aliada. Dentro do tempo que vocês já combinaram, tem espaço pra ele comparar, fazer escolhas e testar uma ideia. Quando a tela desliga, o assunto continua. Quem sabe, da próxima vez que passar um avião, é você que chama seu filho pra ver?
+Você não precisa fazer tudo isso toda vez que seu filho pegar o celular. Às vezes vai participar, às vezes vai dar uma pista. Outras vezes, seu papel vai ser escolher uma boa atividade e deixar espaço pra ele pensar. A tela pode ser uma aliada nos três casos.
 
-Eu espero que, da próxima vez que seu filho disser “vem ver”, você já saiba por onde começar. Às vezes vai ser só sentar do lado e dizer “deixa eu ver”. Obrigada por me acompanhar até aqui. As práticas ficam pra você voltar quando quiser. Ao concluir as aulas, você já pode emitir o seu certificado.
+Quando ele vier te mostrar o que conseguiu fazer, aproveita. “Filho, me mostra como você fez isso?” Quem sabe é aí que começa uma daquelas conversas que a gente adora ter com os filhos. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, abra o Plano Telas Aliadas e escolha uma ideia pra experimentar com seu filho.
 
-### Meu combinado da semana
+[Abrir meu Plano Telas Aliadas](index.html#plano)
 
-Escolha uma situação, um limite e uma forma de participar. Adapte o convite e faça uma revisão depois de experimentar.
-
-Volte a uma cena real. Escolha um ajuste, dê espaço para a resposta e decida o que manter, mudar ou deixar para outro dia.
+[Meu combinado da semana](index.html#10)

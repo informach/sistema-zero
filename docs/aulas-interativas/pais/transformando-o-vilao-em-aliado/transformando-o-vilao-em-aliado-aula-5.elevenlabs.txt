@@ -16,9 +16,21 @@
 
 [confident, clear, unhurried voice] Aqui eles já conheciam o jogo. Se você não conhece, veja primeiro com quem seu filho joga, feche o contato com desconhecidos e proteja as compras com autorização de adulto. Se não dá pra conferir agora, deixe o jogo novo pra outra hora.
 
+[interested, animated voice] E se você quer aproveitar um jogo pra exercitar o planejamento? Olha uma rodada. O que seu filho decide? Dá pra perceber o que aconteceu por causa daquela decisão e tentar de outro jeito?
+
+[warmly] Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito. Mas, pra aprender a decidir quando desacelerar, ele precisa ter como fazer isso e ver onde o carro vai parar.
+
+[pleased, lively voice] Pode ser um jogo que seu filho já adora. Pode ser um jogo educativo que você escolheu. E, se você gosta de inventar brincadeiras, dá até pra montar um jogo pra ele.
+
+[warmly] Imagina que seu filho tá aprendendo a completar dez. Na tela tem dez espaços, sete com estrelas. Quantas faltam? Ele pode contar os espaços vazios ou pensar Sete e mais quanto dá dez?
+
+[interested, animated voice] Se ele disser quatro, olha o que acontece. Opa, sobrou uma estrela! Aí ele pode tentar de novo. E você não precisa inventar uma conta nova a cada rodada.
+
+[pleased, lively voice] Se o seu filho ainda precisa contar os espaços, deixe o quadro à vista. Quando ele quiser tentar de cabeça, o quadro pode servir de pista. Agora, experimente a atividade Criar um jogo.
+
 [long pause]
 
-[engaging, energetic, conversational voice] O Dedé escolheu jogar sozinho. A pista é outra. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
+[engaging, energetic, conversational voice] Em outra tarde, o Dedé escolheu jogar sozinho. No celular, ele abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
 
 [thoughtful] Ah, não! Pai, agora não fala!
 
@@ -40,9 +52,13 @@
 
 [warmly] Se você pensa Eu nem sei jogar isso aí, olha o que o Júlio conseguiu fazer só de assistir. Percebeu que o filho mudou de estratégia e contou o que viu. Lembra da flexibilidade? O Dedé tentou de outro jeito. E já teve uma ideia pra próxima.
 
+[interested, animated voice] E se, em outra rodada, ele pedir aquela dica? Filho, repara na placa azul. Onde você tava quando soltou o botão? Aí espera. Ele pode usar a placa como referência e decidir se quer soltar antes ou depois.
+
+[pleased, lively voice] Tem jogo que guarda a volta anterior e mostra as duas na mesma pista. Aí é o próprio jogo que ajuda a comparar. Se a ideia é testar uma estratégia, vale procurar um recurso assim. Foi o que o Júlio e o Dedé acabaram de fazer juntos.
+
 [thoughtful] E se ele já estiver chorando de raiva? Eu guardaria a dica da curva pra depois. Poxa, filho. Você queria muito conseguir, né? Vem cá. Se acabou o tempo, dá pra acolher e encerrar. Ele pode parar sem vencer.
 
-[warmly] Agora lembra daquele filho que largou a mochila e pediu o celular? E se ele já chegou chateado? Antes de falar do jogo, eu tentaria descobrir o que aconteceu.
+[warmly] E se ele já estava chateado antes de jogar? Imagina que o Dedé chega da escola, larga a mochila e pede o celular. Antes de falar do jogo, eu tentaria descobrir o que aconteceu.
 
 [thoughtful] Pai, posso jogar? Hoje nem me escolheram pro time.
 
@@ -50,7 +66,7 @@
 
 [confident, clear, unhurried voice] Pode ser que ele prefira ficar quieto. Dá pra ficar do lado dele assim mesmo. Viu como mudou a nossa ajuda? Na pista, a dica podia esperar. Aqui, antes de decidir sobre o jogo, eu queria que ele soubesse que pode contar comigo.
 
-[interested, animated voice] Na prática Uma rodada do seu lado, compare as duas tentativas e faça a sua. Depois abra a cena da mochila. Na página oito, escolha uma hora boa pra participar.
+[interested, animated voice] Na página oito da apostila, tem espaço pra pensar numa boa hora pra participar. Em que momento seu filho quer uma dica e quando ele só precisa de companhia?
 
 [long pause]
 
@@ -72,4 +88,4 @@
 
 [warmly] Tem uma coisa que eu vivi com o meu filho, o André, o nosso Dedé. Ele falava pouco. Quando o assunto era jogo, a conversa rendia. No dia seguinte eu queria saber e aí, você conseguiu passar daquela parte? Hoje a gente conversa sobre um monte de coisa. Lá em casa, foram os jogos que abriram essa porta.
 
-[engaging, energetic, conversational voice] Se você só lembrar de uma coisa que ele contou e perguntar como ficou, já tem um começo. E se o assunto favorito dele for desenhar, filmar ou montar coisas? Na próxima aula a escolha vai ser dele.
+[engaging, energetic, conversational voice] Aqui em casa, o jogo deu assunto pra gente conversar. E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade Uma rodada do seu lado.

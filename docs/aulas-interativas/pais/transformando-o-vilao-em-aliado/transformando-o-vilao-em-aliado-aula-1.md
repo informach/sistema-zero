@@ -1,23 +1,26 @@
 # Aula 1. A tela é mesmo a vilã?
 
-Descobrir como um interesse do seu filho pode virar uma oportunidade de conversar, pensar e experimentar com a ajuda da tecnologia.
+Entender como a tela pode ajudar no desenvolvimento do seu filho e registrar os interesses dele pra usar ao longo do curso.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#1)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Um dia sem telas? | Reconhecer diferentes experiências das famílias e perceber quantas funções a tecnologia já tem no dia a dia. |
-| 2. Um mal necessário? | Usar o exemplo do fogo para perceber como a finalidade e os cuidados mudam o que acontece com uma ferramenta. |
-| 3. O que desperta a curiosidade dele? | Partir de um interesse da criança, reconhecer uma oportunidade e guardar uma cena da família para retomar ao longo do curso. |
+| 1. A tela como ferramenta | Distinguir o meio daquilo que a criança faz com ele e imaginar como participar. |
+| 2. Os interesses do seu filho | Identificar o que desperta a curiosidade do seu filho, dar espaço pra ele explicar e registrar esses interesses. |
 
-Apostila para baixar na aula 1. Pág. 2 • Uma pista no jantar • Pág. 3 • Mapa de interesses do meu filho
+Apostila para baixar na aula 1. Pág. 2 • Uma ferramenta, muitos usos • Pág. 3 • Mapa de interesses do meu filho
 
 ### Mapa de interesses do meu filho
 
-Pense em algo que seu filho gosta de fazer, na tela e fora dela. Monte seu mapa e escolha uma ideia que combine com ele.
+Marque os assuntos de que seu filho gosta e o que ele costuma fazer nas telas. Se ainda estiver em dúvida, vale observar e voltar ao mapa depois.
 
-Guarde uma cena da sua casa. O que o seu filho quis mostrar, contar ou repetir? Se ainda não sabe, só observe na próxima vez que estiverem juntos.
+Se não souber o que marcar, lembre do último “Vem cá, olha isso!” do seu filho. Você pode voltar ao mapa e completar as respostas depois.
 
 [Experimentar a prática](index.html#1) · [Roteiro](transformando-o-vilao-em-aliado-aula-1.roteiro.md) · [Apostila](apostila.pdf)
 
 Para concluir, assista aos vídeos. A prática é opcional.
+
+[Guardar meu mapa](index.html#plano-1)
+
+Guarde o mapa com um símbolo e a faixa de idade do seu filho. Na aula 10, suas respostas vão orientar o plano da família.

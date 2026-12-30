@@ -6,32 +6,34 @@
 
 Reconhecer uma situação concreta em casa, decidir se o momento pede proteção, descanso ou participação, experimentar uma ajuda pequena e observar a resposta do filho. Um pai que saiu sabendo usar o vídeo de aviões sem propor nenhuma criação atingiu um objetivo legítimo do curso.
 
-A aula 1 começa com uma situação que pode ser tranquila ou gerar dúvidas. O dia imaginado prepara a pergunta sobre o mal necessário. Na cozinha, a analogia do fogo introduz a ideia de ferramenta. A conversa sobre o gato faz a passagem para o que a criança já gosta de fazer.
+O pedido do Dedé abre espaço para quem se preocupa com a tela e para quem a vê como parte da rotina. Imaginar um dia sem telas permite perguntar se é preciso conviver com uma vilã. A cozinha dá concretude à resposta. O mesmo celular pode emendar vídeos ou aproximar avó e neto. O interesse que a criança já tem, junto com os recursos da tecnologia, sugere por onde começar.
 
 | Passo | Pergunta do responsável | Demonstração e passagem |
 | --- | --- | --- |
-| [1. Reconhecer diferentes experiências](ensaio.html#1) | “Pai, posso assistir um pouquinho?” | O pedido de Dedé e a resposta tranquila de Júlio abrem espaço para diferentes reações, sem presumir culpa. |
-| [2. Entender o contexto](ensaio.html#1-3) | “Como seria um dia sem telas?” | Escola, lanche e videochamada têm finalidades distintas. A pergunta sobre o mal necessário leva à cozinha. |
-| [3. Enxergar a ferramenta](ensaio.html#1-5) | “O fogo é bom ou é ruim?” | A finalidade e os cuidados importam. A escolha da família também inclui como participar. O vídeo do gato vira assunto entre os dois. |
-| [4. Entender como pode se desenvolver](ensaio.html#2) | “O que eu ajudo meu filho a fazer e o que fica com ele?” | Primeiro a mochila, a vez de falar e a piscina. Depois, uma pesquisa e uma corrida. A diferença que interessa é a decisão que cabe à criança. |
-| [5. Aproveitar cada uso na família](ensaio.html#3) | “Como eu entro nessa história sem atrapalhar?” | A aula 3 mostra as diferenças. As aulas 4 a 7 ensaiam formas de participar. A 8 devolve a escolha à família, inclusive a de cuidar apenas da rotina por enquanto. |
+| [1. Reconhecer diferentes experiências](ensaio.html#1) | “Pai, posso assistir mais um pouquinho?” | O pedido de Dedé e a resposta tranquila de Júlio abrem espaço para diferentes reações, sem presumir culpa. |
+| [2. Entender o contexto](ensaio.html#1-3) | “Como seria um dia sem telas?” | Escola, lanche e videochamada têm finalidades distintas. A ideia de ter que conviver com uma vilã leva à cozinha. |
+| [3. Enxergar a ferramenta](ensaio.html#1-5) | “O fogo é bom ou é ruim?” | A finalidade e os cuidados importam. A escolha da família também inclui como participar. Dedé participa de uma festa à distância. |
+| [4. O que meu filho precisa desenvolver?](ensaio.html#2) | “Como ele usa essas habilidades na vida?” | Na mochila, na escola e na cabana, localizar o esforço. Rever a queda permite conferir um palpite e testar uma solução. |
+| [5. Como posso participar?](ensaio.html#3) | “Preciso estar do lado o tempo todo?” | A mesma estrada mostra três formas de apoio. Nas aulas 4 a 8 cada uso ganha exemplos próprios. A 9 reúne as habilidades na criação de jogos e a 10 devolve a escolha à família. |
 
 ## Como o perfil Realizador orienta esta edição
 
 Referência consultada no Guia de Perfis Pedagógicos do Sistema Zero de 6 de dezembro de 2026, seção Realizador, a partir da página 206. O adulto é o aprendiz. A idade dos filhos serve para adaptar a conversa em casa. Há diferenças de experiência com cuidado, estudo, leitura e tecnologia mesmo entre pessoas de idade parecida.
 
-A primeira e a última aula se encontram nas páginas 3 e 16 da apostila. O adulto parte de uma necessidade, decide, recebe ajuda, revê o resultado e aplica o fundamento a uma situação diferente. As práticas dão retorno sobre a decisão e admitem nova tentativa. Não há nota por rapidez nem exigência de explicar o vocabulário técnico.
+A primeira e a última aula se encontram nas páginas 3 e 18 da apostila. O adulto parte de uma necessidade, decide, recebe ajuda, revê o resultado e aplica o fundamento a uma situação diferente. As práticas dão retorno sobre a decisão e admitem nova tentativa. Não há nota por rapidez nem exigência de explicar o vocabulário técnico.
 
 | Aula | Primeira tentativa | O que muda em “E se a situação mudar?” | Como reconhecer a aprendizagem do adulto |
 | --- | --- | --- | --- |
-| 1 | Reconhecer um interesse em uma cena real | A partida ao vivo envolve o avô | Levanta uma hipótese sobre o interesse e sabe como observar ou perguntar sem impor uma resposta. |
-| 2 | Lembrar os chinelos | Uma notificação encobre o bilhete com dois pedidos | Muda o apoio sem tirar da criança a ação de conferir. |
-| 3 | Prever, dirigir ou inventar a pista | A criança vê uma receita e desenha três bolos | Distingue o que viu da conclusão que ainda precisa conferir. |
+| 1 | Reconhecer um interesse em uma cena real | A diferença nas janelas vira assunto entre pai e filho no dia seguinte. | Registra no mapa o que já sabe sobre os interesses e os usos da tela. Pode completar depois. |
+| 2 | Manter um pedido em mente diante de um imprevisto | Uma notificação encobre o bilhete com dois pedidos | Percebe que foi preciso lembrar de algo enquanto a atenção se voltava a outra tarefa. |
+| 3 | Experimentar a mesma estrada com três apoios diferentes | A criança vê uma receita e desenha três bolos | Reconhece o que a criança decidiu e que parte da atividade ou da conversa orientou a tentativa. |
 | 4 | Ver um avião ao lado do filho | O vídeo de skate chegou quando o adulto estava ocupado | Retoma um detalhe sem exigir uma explicação. |
 | 5 | Perceber uma mudança na curva | A partida seguinte é em equipe e já não cabe no horário | Combina uma saída sem abandonar a equipe. |
-| 6 | Ver como outra pessoa lê o mapa | A porta da casinha parece grande só de frente | Oferece outro ângulo ou suporte e deixa a escolha de ajuste com o autor. |
-| 7 | Conferir se as pistas bastam | A pessoa acerta por sorte entre duas caixas azuis | Explica a ambiguidade e deixa quem criou rever a pista. |
-| 8 | Planejar uma experiência em casa | O caso varia conforme o plano escolhido. Há atraso, cansaço, pedido de privacidade ou pausa no projeto. | Identifica o que mantém, o que altera e por quê. |
+| 6 | Dar vez ao filho na chamada | Ele pede ajuda para contar | Oferece uma pista e deixa o filho escolher quanto contar. |
+| 7 | Conferir uma comparação | O resultado do amigo foi diferente | Distingue o que viu em uma tentativa de uma regra para todas. |
+| 8 | Ver como outra pessoa lê o mapa | A porta da casinha parece grande só de frente | Oferece outro ângulo ou suporte e deixa a escolha de ajuste com o autor. |
+| 9 | Conferir se as pistas bastam | A pessoa acerta por sorte entre duas caixas azuis | Explica a ambiguidade e deixa quem criou rever a pista. |
+| 10 | Planejar uma experiência em casa | O caso varia conforme o plano escolhido. Há atraso, cansaço, pedido de privacidade ou pausa no projeto. | Identifica o que mantém, o que altera e por quê. |
 
 O responsável pode comparar oralmente, escrever ou demonstrar. Se outra pessoa operar o aparelho, a decisão continua sendo de quem aprende. No ensaio, a posição da fala está no endereço. O registro para o player usa índices. A frase livre do plano permanece na sessão local da prática. O caderno permite exportação voluntária.
 
@@ -39,19 +41,27 @@ O responsável pode comparar oralmente, escrever ou demonstrar. Se outra pessoa 
 
 ### Aula 1. A tela é mesmo a vilã?
 
-O mapa parte da experiência da família. O responsável escolhe uma cena, um assunto, o que a criança mostra, o que costuma contar e algo que aprecia fora das telas. Pode começar sem ter certeza e rever as respostas. O resultado propõe um convite ou uma pista de observação, com exemplos para assistir, jogar e criar. Nas aulas 4 a 7, a adaptação é feita pela própria família com o mapa em mãos. A página 3 preserva a cena para a aula 8. A consulta opcional sobre cuidados continua disponível após o mapa.
+Dedé vê uma diferença. Júlio pede que o filho mostre e deixa que ele explique. No outro dia, o pai conta que lembrou das janelinhas no trabalho. O menino pergunta se ele conseguiu ver. O interesse da criança virou um assunto dos dois.
 
-### Aula 2. Ajudar na medida
+Assim como o interesse ajudou Júlio a puxar conversa, ele pode dar à criança um motivo para aceitar uma proposta diferente na tela. A aula termina com uma única tarefa. Se a resposta não vier logo, vale lembrar do último “Vem cá, olha isso!” ou observar o que volta nas brincadeiras.
 
-Os chinelos esquecidos ajudam a mostrar o que significa manter uma informação na cabeça. Júlio oferece uma primeira pista. Diante do “não sei”, pode repetir, dar uma pista diferente ou dizer o que falta. A prática mostra por que a escolha depende do momento e de como a criança reage. Se a família precisa sair agora, o adulto pode resolver. Numa próxima oportunidade, pode esperar um pouco antes de lembrar. A avó ao telefone dá sentido a segurar uma vontade. A chuva exige pensar em outra saída depois de acolher a tristeza. Só então Helena nomeia as funções executivas. A prática permite dar a resposta, lembrar uma parte ou usar suporte visual. Quem precisa de mais ajuda pode recebê-la. Uma pista útil hoje pode deixar de ser necessária na próxima vez.
+A família seleciona até três interesses e marca uma ou mais atividades habituais na tela. Pode escrever outro tema ou deixar a descoberta em aberto. Ao tocar em cada interesse, a família vê como ouvir a criança e voltar ao assunto em outro momento. Os hábitos ajudam a escolher quando conversar. Não se presume que todos os assuntos apareçam em todas as atividades.
 
-O caso do tubarão distingue as regras da escola do objetivo da tarefa. A frase é o destino da consulta. O adulto pode tirar uma distração ou deixar o enunciado visível, conferir se a criança consegue retomar e reduzir o apoio na próxima ocasião.
+Na aula 2, explicar por que o registro dos interesses é importante. Quem ainda não o fez deve pausar, voltar ao mapa da aula 1, registrar e então retomar a aula. Na aula 3, distinguir o que ela fez na tela. Nas aulas 4 a 9, escolher um exemplo que faça sentido pra família. Na aula 10, comparar com a primeira pista e ajustar uma tentativa. O Banco de ideias fica como consulta opcional nessa última aula.
 
-### Aula 3. Perceber o que está nas mãos de quem
+### Aula 2. Entender as habilidades e sua importância para a vida
 
-Conservar a curva e trocar quem decide permite separar previsão e ação. Com Debinha, comparar copiar um desenho e inventar a saída de um túnel torna a autoria visível. Na prática, o mesmo aplicativo oferece duas ajudas diferentes. Um filho pode seguir um tutorial, criar uma variação ou só se divertir. Nenhuma das três situações exige subir de nível.
+A criança é o foco da observação. O pai reconhece o que foi preciso manter na memória, esperar, reorganizar ou inventar. Acolher a tristeza e encontrar outro plano são momentos distintos. Na escola, o pedido da professora e o planejamento da entrevista mostram a utilidade dessas habilidades. A primeira parte termina no desafio “O que entrou em ação?”. O adulto guarda um pedido enquanto resolve um imprevisto. Não há nota nem interpretação de um esquecimento isolado.
 
-Assistir, jogar e criar são ações. Aprender pode ser a finalidade de qualquer uma. No tutorial, os dois finais deixam o adulto comparar a escuta por prazer com o ajuste da posição dos dedos. É preciso ver a tentativa antes de atribuir aprendizagem.
+A segunda parte volta à mochila para ouvir como a Debinha escolheu a toalha. A chuva muda o destino dessa toalha. Na cabana, a menina quer mostrar a brincadeira à avó e pede ao pai que filme. Só depois que o teto cai aparece uma razão para rever a gravação. De dentro da cabana, ela não via as duas pontas. De fora, pode verificar se a cadeira se moveu, comparar as pontas e testar como distribuir a toalha. O pai ajuda a executar a solução que a filha propôs. No fim, ligar o que ela fez às decisões que precisará tomar na vida, à necessidade de praticar e às possibilidades da tecnologia quando o assunto interessa à criança. A pergunta sobre a disponibilidade do responsável prepara os três exemplos da aula 3. Helena encerra convidando o adulto a registrar em que situação o filho precisa de ajuda. O exemplo de preenchimento fica na própria atividade.
+
+### Aula 3. Como posso participar?
+
+A abertura retoma por que as crianças e os adolescentes precisam exercitar essas habilidades para a escola e para a vida. A situação da família orienta a escolha. Cada parte começa nomeando e explicando um jeito de participar antes da cena que o ilustra. Fazer junto, dar uma pista ou escolher uma experiência que oriente sem decidir pela criança. A escolha depende da necessidade do filho e da disponibilidade de quem cuida. Em Cinco perguntas, o responsável olha uma atividade real e encontra uma sugestão para pensar, decidir, tentar de novo, conferir ou inventar. Não somar pontos nem classificar a criança. A experiência da pista mostra que a mesma indicação pode ajudar a aprender os comandos e, depois, deixar pouca escolha para quem já sabe usá-los.
+
+Em cada parte, voltar ao mesmo impasse. Primeiro, Júlio e Dedé seguem as duas pontas e o filho escolhe o encaixe. Depois Júlio indica um ponto de partida e espera. Reencontrar a mochila em “Uma pista de cada vez” permite transferir essa forma de ajudar para outra situação. Por fim, o próprio jogo orienta. O carro para, há uma pista opcional, o menino pode testar outra peça e a chegada muda. A criança pode precisar de mais apoio em outro momento. As três formas se combinam.
+
+Assistir, jogar, comunicar, pesquisar e criar são ações. Estudo e trabalho podem combinar essas ações. Cada uma tem valor próprio e elas podem se sobrepor. O exemplo da apresentação mostra como participar com um adolescente deixando a decisão sobre os slides com ele. Observar o que a criança fez antes de supor o que aprendeu.
 
 Na atividade Duas pistas, o objetivo é ligar o carro à bandeira. Primeiro o adulto segue uma peça indicada. Depois a bandeira muda de posição e a indicação some. O adulto pode antecipar o encaixe, experimentar e corrigir. A mesma ajuda que ensina a usar os comandos pode retirar a decisão que se queria praticar. O responsável escolhe entre mostrar a peça e chamar a atenção para a posição da bandeira. Ao voltar ao jogo que o filho já usa, pode perguntar a si mesmo o que ele teve que decidir ali.
 
@@ -65,17 +75,29 @@ A cena Sem convite dá uma segunda oportunidade a quem costuma se aproximar só 
 
 ### Aula 5. Antes e durante a partida
 
+Oferecer três opções sem ordem de preferência. Observar um jogo que o filho já conhece, escolher um pronto pelo tipo de decisão ou adaptar uma partida de matemática. Em Criar um jogo, a família define figura, total e apoio inicial. Mesmo no modo de cálculo mental, a criança pode abrir o quadro e observar as peças. As três rodadas deixam a criança escolher como completar o quadro, receber uma pista pelo que sobra ou falta e tentar de novo. O objetivo é praticar a composição de uma quantidade. Acertar uma rodada não mede desenvolvimento geral.
+
 O pai descobre antes se cabe uma partida. Na mesma curva, as duas tentativas de Dedé terminam fora da pista. Na segunda ele chegou mais longe. A prática distingue a terceira tentativa, feita pelo adulto, daquilo que o menino realizou. O filho ainda não ganhou, mas mudou o momento de soltar. O pai ganha algo específico para comentar. A situação de contato indevido muda a prioridade para proteger. O relato de Helena sobre os jogos e André mostra como um assunto de interesse genuíno abriu espaço para outros assuntos. É um relato da família, sem generalizar a experiência.
 
 A mochila é a pista de que se trata de outra tarde. A frase “nem me escolheram pro time” antecede o jogo. Acolher vem antes de instruir. Sentar perto pode bastar quando o filho prefere o silêncio. O relato do André continua identificado como experiência da família.
 
-### Aula 6. Dar uma escolha de verdade
+### Aula 6. Quem vai contar?
+
+O interesse da família pelo jogo abriu espaço para o Dedé conversar. A ligação com a avó tem outra função. É a tela que permite a troca entre os dois. O adulto experimenta quando esperar, oferecer o começo ou ceder a vez. Testar um áudio sem o gesto torna visível a necessidade de pensar em quem ouve. A criança pode recusar.
+
+### Aula 7. O que falta conferir?
+
+O tubarão-azul fica na opção “Pesquisa da escola” da prática. Na aula, a turma testou ambos os modelos e o vendedor mostrou apenas um. O pai ajuda o filho a perguntar qual comparação sustenta a resposta. Em casa, repetir o teste pode contrariar o palpite. Há também caminhos para a pesquisa escolar e para uma resposta de IA sem fonte verificável. Os exemplos de distância são fictícios.
+
+### Aula 8. Dar uma escolha de verdade
 
 O assunto preferido é apenas o começo. A prática cruza quatro temas e quatro ações, incluindo a possibilidade de usar outro interesse. Um filho pode desenhar as asas, modelar o abrigo, fotografar uma sequência ou explicar uma ideia. A seta do mapa é um teste de comunicação. A tela do visitante esconde o destino e aceita inclusive “Fiquei em dúvida”. No teste individual há uma leitura possível. Se outra pessoa participar, o retorno reflete o que ela escolheu. A escolha do convidado não é gravada no progresso. O truque do gato é um teste de planejamento. Na escola, o responsável pode ler uma instrução e relatar onde se confundiu. Ele deixa a decisão de corrigir com a criança.
 
 A tela entra quando resolve um problema concreto, como comparar duas cores sem perder a primeira versão em papel. A criança pode preferir continuar no papel.
 
-### Aula 7. O que inventar um jogo acrescenta
+### Aula 9. O que inventar um jogo acrescenta
+
+Na aula 5 o adulto monta uma brincadeira para o filho. Aqui a autoria é da criança. Em Cadê o pássaro?, a aula orienta a sequência de blocos e o projeto dá retorno. A criança escolhe e testa o tempo de espera. O adulto pode ser jogador. O curso continua inteiramente praticável com as cartas e a atividade que já acompanham a aula.
 
 A seta ambígua já mostrou que a intenção de quem desenha pode ser diferente da leitura de outra pessoa. Quem inventa as regras lida com a mesma questão. Antes de passar a vez, quem cria pode antecipar quantas respostas a regra aceita. O jogo esconde essa previsão e o lugar escolhido, recebe o palpite de quem joga e só então revela as cartas compatíveis. Mudar a regra limpa a previsão anterior.
 
@@ -87,9 +109,9 @@ Aqui a autora escolheu uma brincadeira de dedução. Se a intenção fosse um jo
 
 O computador aplica duas condições à mesma carta. O resultado marca em qual das duas verificações cada carta saiu. Essa informação permite rever só a pista que afastou o esconderijo. A criança escolhe as condições, prevê, espera o teste e pode mudar uma delas. É uma primeira experiência de criação de jogos que funciona com o curso aberto ou com os quatro desenhos da apostila. A brincadeira é uma possibilidade completa e opcional.
 
-### Aula 8. Voltar à própria família
+### Aula 10. Voltar à própria família
 
-Na primeira aula, o gato dormiu no tênis. Em outra tarde, a bicicleta veio primeiro e o pai retomou o assunto. No vídeo novo, a orelha do gato aparece na mochila. O que ele guardou da conversa é um começo de assunto longe da tela. Em outra, talvez a decisão certa seja só garantir a hora do banho. A prática devolve a cena da página 3 à memória do responsável. Ele escolhe a situação, a ocasião, um limite e a forma de participar, edita uma frase e revisa a tentativa. Cada combinação de atividade, momento, cuidado e ajuda produz um cartão. O adulto pode adaptar o que vai dizer e observar como a criança respondeu. Quando volta ao plano, escolhe um de seis desfechos. O exemplo de ajuda depende da situação. Se precisar de uma pista na corrida, deixe o controle na mão do jogador. Se quiser apoio ao desenhar, descubra se segurar a folha já resolve. A página 16 aceita como resultado “ele não quis”, “não coube” ou “ficamos sem tela”. O plano tem utilidade mesmo se a criança não quiser jogar ou criar.
+Na aula 4, o gato entrou no tênis. Em outra tarde, a bicicleta veio primeiro e o pai retomou o assunto. No vídeo novo, a orelha do gato aparece na mochila. O que ele guardou da conversa é um começo de assunto longe da tela. Em outra, talvez a decisão certa seja só garantir a hora do banho. A prática devolve a cena da página 3 à memória do responsável. Ele escolhe a situação, a ocasião, um limite, a forma de participar e quanto consegue acompanhar, edita uma frase e revisa a tentativa. Cada combinação produz um cartão. A sugestão considera o tipo de atividade e uma de cinco disponibilidades do responsável. Um horário apertado não significa que a criança já pode ficar sozinha. O adulto pode adaptar o que vai dizer e observar como a criança respondeu. Quando volta ao plano, escolhe um de seis desfechos. O exemplo de ajuda depende da situação. Se precisar de uma pista na corrida, deixe o controle na mão do jogador. Se quiser apoio ao desenhar, descubra se segurar a folha já resolve. A página 18 aceita como resultado “ele não quis”, “não coube” ou “ficamos sem tela”. O plano tem utilidade mesmo se a criança não quiser jogar ou criar.
 
 ## Como adaptar sem transformar a conversa em prova
 
@@ -98,3 +120,13 @@ Uma criança pequena pode apontar, escolher entre duas imagens ou pedir que o ad
 ## Delimitação da proposta
 
 A explicação das funções executivas fica ligada a tarefas de casa e da escola. O aprofundamento em estratégias de estudo pode continuar em outro curso. Aqui cada exemplo se resolve integralmente. As práticas são opcionais, sem procura de aplicativo externo, tarefa pública ou convite comercial. A medida de utilidade é a capacidade de fazer e ajustar uma escolha em casa.
+
+## Convites para as atividades
+
+Na gravação, encerrar com uma chamada breve. A fala pode identificar a prática e seu objetivo. Deixar as alternativas, quantidades, botões e instruções de preenchimento na própria atividade. Assim, a interface pode mudar sem exigir nova gravação. Manter as situações pedagógicas da família na aula.
+
+## Como chegar ao plano da família
+
+Helena pede que o adulto pense em um filho por vez. Ao guardar o mapa, o responsável escolhe um símbolo e a faixa de idade. Esses dados e os interesses identificam o filho nos registros seguintes. Na parte 2 da aula 2, a família liga uma situação de casa a uma habilidade. Na aula 3, a ajuda muda até na mesma brincadeira. A resposta sobre a rotina serve como ponto de partida para as sugestões. Só então entram os formatos de cada uso e o interesse por inventar um jogo. A aula 10 fecha com a escolha de uma estratégia, a oportunidade de observar o filho e a revisão.
+
+As práticas simuladas continuam disponíveis. O responsável registra as próprias escolhas em Respostas da família. As decisões tomadas no lugar do Júlio servem para ensaiar. Não há pontuação nem bloqueio do certificado. O plano funciona sem matrícula da criança no Kids. [Fundamentação e teste com famílias](../pesquisa.md).

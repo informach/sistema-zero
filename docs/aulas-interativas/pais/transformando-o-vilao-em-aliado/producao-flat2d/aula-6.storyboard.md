@@ -1,100 +1,98 @@
-# Aula 6 · Uma ideia que é dele
+# Aula 6 · Quando a conversa acontece pela tela
 
-Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade.
+Dar espaço para seu filho contar, ouvir e perceber o que a outra pessoa ainda não entendeu.
 
 [Fala integral](../transformando-o-vilao-em-aliado-aula-6.roteiro.md) · [Direção e continuidade](README.md) · [Alinhamento](ALINHAMENTO.md)
 
-## video-a6-interesse · Um assunto, três vontades
+## video-a6-sorteio · Quem é o Pedro?
 
-Perceber se o filho prefere desenhar, montar, explicar ou contar histórias antes de oferecer uma ferramenta. Cerca de 99 s com as pausas. Cenário `sala`. Grupo de objetos `desenho`. Elenco helena, julio, debinha-crianca.
+Ajudar o filho a perceber o que o outro ainda não sabe, sem contar por ele. Cerca de 71 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Helena, meu filho só assiste.” | medio-da-professora | Transição “Dinossauro de novo?” (2.1 s). Debinha na mesa com papel e lápis. A tela ainda não entrou. Mostrar primeiro o desenho com asas, sem revelar para que servem. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 2 | “Pai, olha! Esse aqui eu inventei. Ele tem asa de borboleta.” | proximo | Debinha mostra o desenho dela. Contorno irregular, seis manchas nas asas. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 3 | “E com essa asa aí ele consegue voar?” | proximo | Júlio olha o desenho na altura da filha. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 4 | “Não. Ele abre pra assustar os grandões!” | proximo | Ela abre os braços. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 5 | “Uma outra criança talvez quisesse construir uma caverna pro boneco caber.” | medio-da-professora | Mostrar cada possibilidade em separado, sem trocar o desenho original. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 6 | “Quando seu filho se interessa muito por um assunto, o que ele gosta de fazer com aquilo?” | medio-da-professora | Voltar a Helena. Não exibir lista de respostas. Pausa de 5 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Situação |
-| 7 | “Se ela desenha no papel, você pode oferecer uma foto do desenho pra ela testar outra cor na tela, sem perder o original.” | medio-da-professora | Faixa “Olhe o que ele faz” (2.0 s). Manter as asas originais no papel e colorir só a cópia digital. Trocar os exemplos em sequência, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 8 | “Agora, se a Debinha tá feliz pintando no papel, deixa pintar.” | medio-da-professora | Dois desenhos com o mesmo contorno e cores distintas. A menina decide se quer testar. Não exigir passagem para o digital. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 9 | “No Ateliê de ideias, comece pelo assunto que ele adora.” | medio-da-professora | Apoio 10. Mostrar uma das combinações, sem exigir conta. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Resposta |
+| 1 | “Lembra do aniversário da avó do Dedé?” | conjunto | Voltar ao mesmo bolo da primeira aula. Celular apoiado. Pai ao lado. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 2 | “Vó, sabe quem eu tirei? O Pedro!” | proximo | Dedé se aproxima animado. A câmera permanece fixa no aparelho do Júlio. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 3 | “A avó olhou pra ele com aquela cara de quem não entendeu nada e perguntou Quem é o Pedro?” | medio-da-professora | Helena reproduz a pergunta da avó. Sem nova atriz. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
+| 4 | “Se fosse o seu filho, o que você faria nessa hora?” | medio-da-professora | Dar tempo ao adulto. Sem legenda explicativa. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Situação |
+| 5 | “É que lá na escola dele teve um...” | proximo | Pai começa a responder e para ao ver o filho levantar a mão. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
+| 6 | “Deixa, pai! Eu conto!” | proximo | Dedé chama o pai com um gesto. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
+| 7 | “Conta, filho. A vó sabe o que teve hoje na escola?” | proximo | Pai tira a mão do telefone e espera. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
+| 8 | “Teve amigo secreto na escola, vó! E eu tirei meu melhor amigo, o Pedro!” | proximo | Dedé olha de volta para a chamada. Não mostrar escola ou colega. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
+| 9 | “Agora até eu fiquei curiosa pra saber que presente ele vai escolher.” | medio-da-professora | Primeiro o resultado, depois recuperar o começo que faltava. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
+| 10 | “Quando seu filho conta uma coisa, ele precisa escolher por onde começar, lembrar do que aconteceu e imaginar o que a outra pessoa já sabe.” | medio-da-professora | Desenho de um bilhete dobrado, depois dois amigos. Voltar a Helena. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 1. “Helena, meu filho só assiste. Ele nunca chega dizendo que quer criar alguma coisa.”
-- Linha 8. “Quer ver como fica com a asa azul antes de mexer nesse aqui?”
+- Linha 3. “Quem é o Pedro?”
 
-**Debinha** “Pai, olha! Esse aqui eu inventei. Ele tem asa de borboleta.”
+**Dedé** “Vó, sabe quem eu tirei? O Pedro!”
 
-**Júlio** “E com essa asa aí ele consegue voar?”
+**Júlio** “É que lá na escola dele teve um...”
 
-**Debinha** “Não. Ele abre pra assustar os grandões!”
+**Dedé** “Deixa, pai! Eu conto!”
 
-**Último quadro.** Apoio 10. Mostrar uma das combinações, sem exigir conta.
+**Júlio** “Conta, filho. A vó sabe o que teve hoje na escola?”
 
-## video-a6-recado · Um recado que dá pra testar
+**Dedé** “Teve amigo secreto na escola, vó! E eu tirei meu melhor amigo, o Pedro!”
 
-Ajudar a criança a planejar para outra pessoa, experimentar uma solução e melhorar a clareza. Cerca de 113 s com as pausas. Cenário `sala`. Grupo de objetos `mapa`. Elenco helena, julio, dede-inventor, debinha-crianca.
+**Último quadro.** Desenho de um bilhete dobrado, depois dois amigos. Voltar a Helena.
 
-| Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
-|---|---|---|---|---|---|---|
-| 1 | “Ih, o pessoal entrou pelos fundos de novo. E eu mandei o mapa!” | proximo | Transição “Cadê a entrada?” (1.8 s). Júlio segura o celular. Usar mapa fictício de dois portões, sem endereços. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 2 | “Deixa eu ver, pai. Ah, você nem falou qual é o portão.” | proximo | Dedé vê o desenho simplificado sem localização ou endereço. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 3 | “É o azul. Dá pra entender isso aí?” | proximo | Mostrar os dois portões sem seta. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 4 | “O portão certo é o azul, do lado da árvore.” | conjunto | Portão laranja à esquerda, azul à direita perto da árvore. Não desenhar seta antes da resposta. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
-| 5 | “Se você pudesse acrescentar uma coisa nesse desenho, o que colocaria?” | conjunto | Nenhum portão selecionado. Pausa de 5 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Situação |
-| 6 | “Vou pôr uma seta aqui. Ô, Debinha, por onde você entrava?” | proximo | Faixa “Testar com outra pessoa” (2.4 s). Dedé desenha uma seta entre os dois portões. Sem indicar a cor à irmã. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 7 | “É o laranja?” | proximo | Debinha aponta para o portão laranja à esquerda. A seta permanece no meio. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 8 | “Ih, ficou no meio. Peraí, vou puxar mais pra cá.” | proximo | Ele move a ponta sobre o portão azul. A irmã acompanha. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 9 | “Ah, o do lado da árvore!” | proximo | Árvore junto ao azul desde o início. Ela indica o azul. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 10 | “O Dedé sabia qual era o portão.” | medio-da-professora | Mostrar a primeira posição ambígua e depois a corrigida. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 11 | “Dois pesquisadores, Seymour Papert e Idit Harel, explicaram como a gente aprende fazendo algo que outra pessoa também pode experimentar.” | medio-da-professora | Crédito discreto. Seymour Papert e Idit Harel, 1991. Manter o mapa. Não exibir retratos, marcas ou citação literal. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 12 | “Experimenta isso no Ateliê de ideias, na parte do mapa.” | medio-da-professora | Exibir o botão para passar o aparelho e a opção de ensaiar sem outra pessoa. A tela do convidado omite destino e resposta. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Resposta |
-| 13 | “Se seu filho escreveu uma instrução pra um trabalho, experimente fazer o que você entendeu.” | medio-da-professora | Faixa “E na escola?” (1.8 s). Apoio 12. Um papel inteiro e uma dobra, sem tesoura em movimento. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Aplicação |
+## video-a6-escuta · Ouvir também faz parte
 
-**Júlio** “Ih, o pessoal entrou pelos fundos de novo. E eu mandei o mapa!”
-
-**Dedé** “Deixa eu ver, pai. Ah, você nem falou qual é o portão.”
-
-**Júlio** “É o azul. Dá pra entender isso aí?”
-
-**Dedé** “Vou pôr uma seta aqui. Ô, Debinha, por onde você entrava?”
-
-**Debinha** “É o laranja?”
-
-**Dedé** “Ih, ficou no meio. Peraí, vou puxar mais pra cá.”
-
-**Debinha** “Ah, o do lado da árvore!”
-
-**Último quadro.** Apoio 12. Um papel inteiro e uma dobra, sem tesoura em movimento.
-
-## video-a6-truque · Um truque com o celular
-
-Planejar uma sequência curta, rever o resultado e manter a experiência privada. Cerca de 93 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor.
+Perceber quando esperar, retomar um detalhe e deixar espaço para a resposta do outro. Cerca de 60 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, dede-inventor, julio.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Lembra daquele vídeo do gato dentro do tênis?” | medio-da-professora | Transição “O gato desapareceu” (2.0 s). Exibir só um gato de pelúcia no sofá e depois o mesmo sofá vazio. Sem pessoa no quadro. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 2 | “Pai, segura o celular? Quero fazer o gato sumir.” | proximo | Gato com gravata azul, celular apoiado em livros. Júlio segura o apoio. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 3 | “Tá bom. O que eu faço primeiro?” | proximo | Câmera parada, enquadrar só a almofada e a pelúcia. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 4 | “Os dois querem gravar um truque sem mexer na câmera.” | conjunto | Manter o gato no sofá. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
-| 5 | “Como você faria o gato sumir sem aparecer a mão de ninguém?” | conjunto | Sustentar a espera no mesmo plano, sem revelar o truque. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Situação |
-| 6 | “Grava um pouquinho. Agora para que eu vou tirar ele.” | proximo | Faixa “Na primeira tentativa” (2.2 s). Júlio pausa tarde. Um pedaço da mão aparece. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 7 | “Olha o cantinho aqui.” | proximo | Reprodução curta. Congelar quando a mão aparece. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 8 | “Ah, eu tirei antes! Me avisa quando parar.” | proximo | Dedé recoloca o gato no mesmo lugar. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 9 | “Agora o pai avisa, o Dedé tira o gato e só então o pai volta a gravar.” | conjunto | Comparar a ordem. Manter enquadramento, iluminação e almofada. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Resposta |
-| 10 | “Na página onze, tem o truque desenhado.” | medio-da-professora | Faixa “Só pra vocês” (1.8 s). Apoio 11. Mostrar dois quadros em sequência e legenda de privacidade. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 11 | “Desenhar, montar uma coisa em três dimensões ou gravar um truque já são projetos inteiros.” | medio-da-professora | Helena encerra com o desenho, o modelo e a foto no mesmo tamanho. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 1 | “A avó começa a contar que também tirou uma amiga num sorteio.” | conjunto | Segurar o quadro dentro do aparelho, sem encerrar a chamada. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 2 | “Vó? Vó, tá me ouvindo?” | proximo | Dedé se aproxima do celular. Conexão volta. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 3 | “Opa, voltou. Acho que a vó tava no meio da história, filho.” | proximo | Pai aponta a tela e espera. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 4 | “Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.” | proximo | Reabrir a chamada. Dedé espera pela avó. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 5 | “Ele lembrou do último pedaço que ouviu, esperou e pediu pra avó continuar dali.” | medio-da-professora | Repetir apenas o trecho lembrado. Evitar dois rótulos simultâneos. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 6 | “E se, na sua casa, toda vez que alguém liga e pergunta Como foi a escola?, a resposta é sempre Foi boa?” | medio-da-professora | Helena deixa a frase no ar. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Explicação |
+| 7 | “Às vezes eu conto primeiro uma coisa minha.” | medio-da-professora | Um sapato molhado perto da porta. Sem insistir em perguntas. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
 
-**Dedé** “Pai, segura o celular? Quero fazer o gato sumir.”
+**Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-**Júlio** “Tá bom. O que eu faço primeiro?”
+- Linha 6. “Como foi a escola?”
+- Linha 6. “Foi boa”
+- Linha 7. “Hoje molhei o pé inteiro numa poça na saída. Você viu o tamanho daquela poça?”
+- Linha 7. “vi”
 
-**Dedé** “Grava um pouquinho. Agora para que eu vou tirar ele.”
+**Dedé** “Vó? Vó, tá me ouvindo?”
 
-**Júlio** “Olha o cantinho aqui.”
+**Júlio** “Opa, voltou. Acho que a vó tava no meio da história, filho.”
 
-**Dedé** “Ah, eu tirei antes! Me avisa quando parar.”
+**Dedé** “Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.”
 
-**Último quadro.** Helena encerra com o desenho, o modelo e a foto no mesmo tamanho.
+**Último quadro.** Um sapato molhado perto da porta. Sem insistir em perguntas.
+
+## video-a6-audio · Um recado do jeito dele
+
+Experimentar uma conversa por áudio e respeitar a vontade de participar. Cerca de 145 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena.
+
+| Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
+|---|---|---|---|---|---|---|
+| 1 | “E se a família costuma mandar áudio?” | medio-da-professora | Mostrar o rascunho pausado. Convite sem dados reais. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 2 | “Antes de mandar, o que vocês poderiam fazer pra descobrir se a tia vai entender?” | medio-da-professora | Manter o convite virado para baixo. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Aplicação |
+| 3 | “Ouçam juntos, sem olhar pro papel.” | medio-da-professora | Virar de costas e escutar. Não simular envio. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 4 | “Se ele já consegue gravar e ouvir o próprio áudio, uma pista pode bastar.” | medio-da-professora | O filho escuta o rascunho. Celular sem contatos ou endereços reais. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 5 | “E dá pra escolher uma brincadeira que já oriente essa conversa.” | medio-da-professora | Mostrar dois gatos amarelos. Só um está dentro de uma caixa. A criança escolhe esse em segredo. Simular uma atividade local, sem envio. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 6 | “Se ele disser É o gato amarelo e os dois forem amarelos, como é que você vai saber?” | medio-da-professora | Mostrar as duas opções e depois a diferença. Ouvir, revisar e testar sem revelar a escolha antes da resposta. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
+| 7 | “E tem dia em que vocês nem estão livres na mesma hora.” | medio-da-professora | Recado privado para o responsável, sem dados reais. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
+| 8 | “Com os pequenos, você escolhe com quem falar, acompanha e cuida do que pode ser compartilhado.” | medio-da-professora | Contato familiar conhecido. Sem mostrar conversa privada ou dados da escola. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Prática |
+| 9 | “Na página dez da apostila dá pra guardar um assunto que seu filho queira retomar com alguém.” | medio-da-professora | Apoio 10. Registro sem nomes. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Prática |
+| 10 | “Agora você já viu como a tela pode aproximar duas pessoas.” | medio-da-professora | Um avião de papel pousa ao lado do telefone desligado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 11 | “Agora, faça a atividade Quem tá do outro lado?” | medio-da-professora | Encerrar na prática da conversa. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+
+**Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
+
+- Linha 1. “Tia, você vem amanhã? É aqui, ó!”
+- Linha 3. “Filho, será que a tia vai saber onde é?”
+- Linha 4. “Filho, ouve aí como se você fosse a tia.”
+- Linha 6. “É o gato amarelo”
+- Linha 6. “É o que tá dentro da caixa!”
+- Linha 7. “Filho, e aí? Deu certo o ensaio?”
+- Linha 10. “não sei”
+- Linha 11. “Quem tá do outro lado?”
+
+**Último quadro.** Encerrar na prática da conversa.

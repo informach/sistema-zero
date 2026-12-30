@@ -1,6 +1,6 @@
 # Como transformar a tela em aliada do desenvolvimento
 
-Revisão de preparação de 28/12/2026. Leitura para a equipe e para famílias interessadas no fundamento das escolhas. [Abrir as oito aulas](producao-flat2d/percurso.html).
+Revisão de preparação de 29/12/2026. Leitura para a equipe e para famílias interessadas no fundamento das escolhas. [Abrir as dez aulas](producao-flat2d/percurso.html).
 
 ## A pergunta que organiza o curso
 
@@ -26,17 +26,23 @@ A [orientação de 2026 da Academia Americana de Pediatria](https://doi.org/10.1
 
 O [capítulo sobre contextos do guia federal de 2025](https://www.gov.br/secom/pt-br/assuntos/uso-de-telas-por-criancas-e-adolescentes/guia/capitulos/contextos-de-uso-de-telas-e-dispositivos-digitais-por-criancas-e-adolescentes) reproduz as faixas gerais da SBP. Aos seis anos há sobreposição com a orientação específica de primeira infância citada mais abaixo. Por isso a apostila indica qual referência adotou. Usar o aparelho da família com acompanhamento é diferente de ter telefone próprio.
 
-### Aula 2. Por que guardar o celular e depois fazer uma pesquisa?
+### Aula 2. Como a criança se organiza e chega a uma conclusão?
+
+A aula publicada apresentava planejamento, organização, controle dos impulsos e mudança de estratégia. Na versão para famílias, a toalha e os chinelos mostram essas ações antes dos nomes. A [revisão de Adele Diamond](https://pmc.ncbi.nlm.nih.gov/articles/PMC4084861/) distingue três funções centrais e processos de ordem superior, entre eles planejamento e raciocínio. Acolher a decepção ajuda a tratar a regulação emocional no contexto da cena. Não propomos uma lista fechada nem usamos a mochila para avaliar a criança.
+
+Uma pergunta do pai permite ouvir como a menina relaciona a condição da toalha com a finalidade de se secar. Depois, ao rever a queda da cabana, a Debinha confere um palpite, compara o que sobrou de tecido em cada lado e testa uma mudança. A gravação permite observar a cena de outro ângulo e voltar ao momento da queda. A família pode oferecer essa oportunidade sem exigir que a criança se deixe filmar. Trata-se de um exemplo didático. O acerto na segunda tentativa não demonstra um ganho geral de raciocínio.
+
+#### O contexto escolar
 
 No [comunicado oficial sobre o levantamento do MEC e do Inep de 2 de dezembro de 2026](https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/12/pesquisa-aponta-impactos-positivos-da-restricao-do-uso-de-celulares-nas-escolas), foram 4.076 respostas válidas de docentes de 2.231 escolas. Entre os respondentes, 96% perceberam ganhos de participação e socialização e 94% perceberam maior concentração. Para 86%, o uso de plataformas educacionais ficou igual ou aumentou. Isso não significa crescimento de 86%. São percepções docentes. O levantamento não mediu o efeito de uma intervenção familiar nem a aprendizagem causada por um produto.
 
 A [Lei nº 15.100/2025, arts. 2º e 3º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15100.htm) trata dos aparelhos portáteis pessoais dos estudantes na educação básica, inclusive nos recreios e intervalos. Prevê uso estritamente pedagógico ou didático em aula sob orientação dos profissionais e resguarda, entre outras situações, acessibilidade, inclusão, saúde e direitos. O [guia curricular do MEC](https://www.gov.br/mec/pt-br/escolas-conectadas/documentos/guia_eddigital_versofinaloficial.pdf) tem a escola como destinatária. Essas normas escolares não fixam o tempo em casa.
 
-O exemplo do tubarão responde a uma dúvida concreta. A tarefa é escrever onde o animal vive. A família pode consultar uma fonte, guardar o aparelho assim que tiver a informação e deixar a criança formular a frase. A pergunta escrita serve de apoio à memória. Se o livro resolver, dá para fazer tudo no papel.
+### Aula 3. Que tipo de ajuda faz sentido agora?
 
-### Aula 3. O que ele está tentando aprender?
+Fazer junto, dar uma pista e selecionar uma atividade que orienta são três possibilidades práticas para a família. Essa organização é uma escolha do curso. As formas podem ser combinadas conforme a situação. Uma orientação que favorece a tentativa de uma criança pode entregar toda a resposta a outra. Por isso, a comparação usa o mesmo problema e muda o apoio disponível.
 
-Assistir, jogar e criar descrevem ações. Aprender, divertir-se e estar com alguém são finalidades que podem atravessar as três. Um adolescente pode ouvir o refrão pelo prazer da música e, no dia seguinte, voltar ao mesmo trecho para testar uma posição dos dedos. Chamar uma atividade de educativa diz pouco sobre a tentativa da criança. Essa distinção é uma escolha didática da equipe.
+Assistir, jogar, comunicar, pesquisar e criar são cinco ações frequentes que escolhemos para este curso. Uma pode fazer parte de outra. Estudar e trabalhar são contextos em que várias delas cabem. O [DigComp 3.0 da Comissão Europeia](https://joint-research-centre.ec.europa.eu/scientific-activities-key-competences-lifelong-learning/digital-competence-framework-digcomp/digcomp-30_en) ajuda a distinguir informação, comunicação e criação. A seleção e a ordem das cinco ações são decisões didáticas nossas. Um adolescente pode ouvir o refrão pelo prazer da música e, no dia seguinte, voltar ao mesmo trecho para testar uma posição dos dedos. Chamar uma atividade de educativa diz pouco sobre a tentativa da criança. Essa distinção é uma escolha didática da equipe.
 
 Nas [recomendações do Relatório de Monitoramento Global da Educação de 2023](https://gem-report-2023.unesco.org/recommendations/), a UNESCO orienta olhar para as necessidades de quem aprende e os resultados da aprendizagem. Também propõe usar tecnologia para complementar a interação humana. O relatório trata de educação e políticas públicas. A aplicação em família é nossa. Ver um adolescente voltar ao mesmo trecho de um tutorial de violão ganha outro sentido quando ele realmente experimenta uma posição diferente dos dedos e confere o som. A UNESCO não avaliou essa cena nem estipulou aqui uma duração saudável de uso doméstico.
 
@@ -52,13 +58,27 @@ Na [síntese de Vasconcellos e colegas, Psychological Bulletin, 2025](https://do
 
 Ao perder a curva, Dedé pode precisar de uma pausa. No dia em que ficou de fora do time, a tristeza já estava ali. Júlio pode escutar ou sentar em silêncio. O limite combinado vale nos dois dias. A família ganha outras formas de acolher. Não se deduz dependência de um pedido para jogar.
 
-### Aula 6. O que se aprende fazendo?
+### Aula 6. Como ajudar sem contar a história por ele?
+
+A aula em produção sobre a aproximação da família preserva o relato de Helena sobre o Dedé. Na aula 5, o jogo dá assunto. Na 6, a tela permite que duas pessoas distantes conversem. A oportunidade consiste em perceber o que o interlocutor sabe, acrescentar o que faltou, escutar e responder. Em outros usos também cabe conversar com o filho.
+
+As [trocas responsivas descritas pelo centro de desenvolvimento infantil de Harvard](https://developingchild.harvard.edu/key-concept/serve-and-return/) inspiram a orientação de acompanhar a iniciativa da criança pequena e aguardar a resposta. Uma interação pode ser um gesto. As cenas da ligação e do recado são aplicações pedagógicas, sem atribuir efeitos cognitivos à videochamada isolada.
+
+### Aula 7. O que dá para afirmar com essa pista?
+
+O [material da UNESCO sobre erros de IA e educação midiática](https://www.unesco.org/en/articles/ai-can-make-mistakes-why-media-literacy-matters-more-ever) e o DigComp orientam a discussão sobre comparar, verificar e julgar uma informação. A prática funciona sem conta, busca aberta ou uso de IA pela criança. O adulto pode selecionar fontes adequadas para a idade.
+
+A demonstração de um vendedor e a tabela da turma são exemplos fictícios. Os quatro e três metros servem para distinguir um resultado pontual de uma conclusão sobre todos os voos. Repetir os lançamentos permite observar variação. O teste em casa não isola o efeito de uma única característica do avião.
+
+Na atividade “Pesquisa da escola”, a foto de um tubarão nadando deixa em aberto se a água é de rio ou de mar. Uma fonte sobre a espécie permite conferir a resposta. O [guia de identificação da NOAA, ficha do tubarão-azul](https://media.fisheries.noaa.gov/dam-migration/sharkfinid_guide.pdf#page=42) descreve o habitat em mar aberto. A família pode manter a pergunta sobre o habitat à vista, guardar a curiosidade sobre os dentes para depois e deixar a criança formular a resposta com as próprias palavras.
+
+### Aula 8. O que se aprende fazendo?
 
 No capítulo [Situating Constructionism, 1991](https://web.eecs.umich.edu/~mjguz/csl/home.cc.gatech.edu/allison/uploads/4/papert91.html), Seymour Papert e Idit Harel explicam o construcionismo. Uma ideia ganha uma forma que pode ser examinada e compartilhada. A pessoa pode aprender ao construir algo que tenha sentido para ela. Compartilhar pode ser tão simples quanto mostrar um desenho à irmã em casa.
 
 Dedé já sabia onde ficava a entrada. Quando a irmã apontou o outro portão, ele descobriu algo sobre o próprio desenho e moveu a seta. Dizer “eu entraria por aqui” dá ao autor uma informação para revisar. O capítulo apresenta uma perspectiva pedagógica. Não mede benefícios do tempo de tela, nem compara a eficácia de plataformas.
 
-### Aula 7. O que o adulto pode dizer quando testa um jogo?
+### Aula 9. O que o adulto pode dizer quando testa um jogo?
 
 A [meta-análise de Wu e colaboradores, 2026](https://doi.org/10.1016/j.edurev.2026.100854) reuniu 48 estudos experimentais e quase-experimentais na educação básica. Houve efeito médio positivo moderado sobre pensamento computacional. Entre os cinco fatores comparados, só o método de ensino teve diferenças estatisticamente significativas entre grupos. Isso não torna ferramentas equivalentes nem permite prever a nota escolar de uma criança.
 
@@ -66,7 +86,11 @@ Duas revisões sobre blocos, [uma com 29 estudos independentes](https://eric.ed.
 
 Na prática, o computador já está programado. O responsável escolhe o esconderijo, formula condições, prevê o resultado e verifica em que pista cada carta saiu. Por exemplo, pedir água e depois a fileira superior mantém exatamente as mesmas opções. Trocar a segunda pista por árvore resolve a ambiguidade. O pai pode ver uma regra em ação sem instalar nada. Isso ilustra raciocínio sobre condições, sem equivaler a ter feito um curso de programação.
 
-O exemplo do passarinho vem de uma atividade de criação. É uma ilustração do que o responsável pode observar. Se o pássaro volta tão depressa que parece não ter saído, quem joga pode contar isso e esperar o autor decidir o que alterar. A mesma ajuda cabe no jogo das quatro cartas da página 13. Nenhuma das fontes citadas avalia ou endossa um produto do Sistema Zero.
+O exemplo do passarinho vem de uma atividade de criação. É uma ilustração do que o responsável pode observar. Se o pássaro volta tão depressa que parece não ter saído, quem joga pode contar isso e esperar o autor decidir o que alterar. A mesma ajuda cabe no jogo das quatro cartas da página 15. Nenhuma das fontes citadas avalia ou endossa um produto do Sistema Zero.
+
+### Aula 10. Como escolher o que experimentar?
+
+O plano é um ensaio de uma intervenção pequena. O responsável escolhe uma das cinco ações ou protege uma rotina e volta para observar o que aconteceu. O resultado da atividade registra uma tentativa, sem dar pontuação ao filho nem medir seu desenvolvimento.
 
 ## 1. O que é comum e o que é apenas um exemplo
 
@@ -80,13 +104,36 @@ A [Sociedade Brasileira de Pediatria, recomendações gerais e classificação i
 
 A [orientação para famílias da Academia Americana de Pediatria](https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx) considera características da criança, conteúdo, uso para se acalmar, espaço que outras atividades perdem e comunicação. O [guia brasileiro de mediação familiar](https://www.gov.br/secom/pt-br/assuntos/uso-de-telas-por-criancas-e-adolescentes/guia/destaques-do-guia/dicas-para-o-exercicio-de-mediacao-familiar) reforça participação, exemplo do adulto e diálogo.
 
-**O que muda na aula 1.** A montagem de um dia comum ilustra diferentes usos da tela. Evitamos pressupor culpa, calcular o tempo da escola ou somar o uso de um totem a uma recomendação diária. A referência da página 2 fica disponível para consulta. Os cuidados ocupam uma fala curta. O convite à apostila ocorre quando a família já tem um interesse para registrar.
+**O que muda na aula 1.** A montagem de um dia comum ilustra diferentes usos da tela. Evitamos pressupor culpa, calcular o tempo da escola ou somar o uso de um totem a uma recomendação diária. A referência da página 2 fica disponível para consulta. Os cuidados estão na consulta opcional e no material da aula. As aulas 1 e 2 seguem sem chamada falada para a apostila.
 
 ## 3. O que se pode observar a partir de um interesse
 
 A [revisão de 102 meta-análises publicada na Nature Human Behaviour](https://www.nature.com/articles/s41562-023-01712-8) reuniu resultados heterogêneos. As associações encontradas tendem a ser pequenas ou moderadas. A associação geral com alfabetização foi negativa em uma síntese e positiva nas análises de uso acompanhado. Os grupos e as condições variam. Comparar essas associações não mede o efeito causal de um pai sentar ao lado do filho.
 
-Dedé mostra um gato dormindo no tênis. Pode ser que ele goste de gatos, de cenas engraçadas ou de adivinhar onde o gato vai se esconder. O mapa convida o responsável a observar, conversar e rever a hipótese. As sugestões de assistir, jogar ou criar são exemplos pedagógicos. O mapa não é um teste, não classifica a criança nem mede ganhos de desenvolvimento.
+Na [explicação de Harvard sobre trocas responsivas](https://developingchild.harvard.edu/key-concept/serve-and-return/), o adulto percebe um gesto, som ou olhar da criança e responde, dando espaço para outra participação. O material trata da primeira infância. Com o Dedé, mostramos a ideia em uma conversa de família. Ele aponta, o pai acompanha, comenta o que entendeu e, em outro dia, retoma o assunto. Com adolescentes, pode fazer mais sentido ouvir uma música indicada por eles e depois contar qual trecho chamou atenção. Vale respeitar quando querem privacidade.
+
+A [revisão sobre interesse e motivação para aprender](https://pmc.ncbi.nlm.nih.gov/articles/PMC6191053/) discute situações de aprendizagem em que o assunto ganha relevância para o aluno. É uma razão para experimentar um convite relacionado ao que o filho já quis mostrar. Foi o Dedé quem quis comparar as janelas dos aviões. Outro filho pode gostar de aviões por um motivo diferente. Vale esperar pra ouvir o que ele quis mostrar.
+
+A [TIC Kids Online Brasil 2025](https://cetic.br/media/docs/publicacoes/2/pt-br/20260317181039/tic_kids_online_2025_livro_eletronico.pdf#page=85) descreve atividades de pessoas de 9 a 17 anos, entre elas assistir a séries, vídeos de criadores, tutoriais e partidas de jogos. Ampliamos os exemplos com temas que aparecem também fora da tela. Os 84 interesses, os doze grupos e as adaptações por idade são escolhas editoriais. A pesquisa não estabelece um ranking desses temas nem mede a cobertura do mapa.
+
+Imagine que uma criança mostra um gato dormindo num tênis. Pode ser que ela goste de gatos, de cenas engraçadas ou de adivinhar onde o gato vai se esconder. O responsável registra no mapa os interesses que reconhece e pode rever as escolhas depois. As sugestões de assistir, jogar, comunicar, pesquisar e criar são exemplos pedagógicos. O mapa não é um teste, não classifica a criança nem mede ganhos de desenvolvimento.
+
+### Como o mapa ajuda a família entre uma aula e outra
+
+Nas aulas 3 e 6 da edição em produção, a criança tem ocasião de explicar algo de que gosta e a família retoma o assunto em outros dias. O relato sobre o Dedé vale como exemplo pessoal. Na primeira prática, o responsável registra os interesses que já conhece e os usos habituais das telas. A dica de observação vem antes da atividade. Os exemplos de conversa partem das escolhas da família e não permitem deduzir do que uma criança gosta.
+
+A comparação abaixo foi feita com documentação pública, exemplos de atividades e guias para famílias. Não houve acesso às contas das famílias, avaliação clínica nem teste de eficácia dos produtos.
+
+* [Vroom](https://toolkit.vroom.org/module-2/what-makes-a-vroom-tip) liga uma ação simples da rotina a uma explicação do que a criança pode exercitar. No mapa, o adulto recebe um detalhe a observar. A aula 2 retoma esse detalhe para explicar o pensamento envolvido.
+* [Bebbo, do UNICEF](https://www.unicef.org/eca/Bebbo-parenting-app) oferece atividades e acompanhamento do desenvolvimento em espaços próprios. Aqui o mapa registra as escolhas e o acervo de ideias pode ser consultado depois. Vroom e Bebbo atendem à primeira infância. A comparação é sobre organização das orientações. Seria inadequado transportar marcos etários desses materiais para adolescentes.
+* O [planejador da Common Sense Media para 9 a 12 anos](https://www.commonsensemedia.org/sites/default/files/featured-content/files/ftp-en-9-12-common-sense-media.pdf#page=1) convida a conversar em família. As [perguntas da AAP para a idade escolar](https://www.healthychildren.org/English/family-life/Media/Pages/Kids-and-Screen-Time-5-Cs-Questions-for-School-Age-Children.aspx) ajudam a considerar a criança e o contexto. O mapa pergunta o que ela escolheu, inclui a possibilidade de não saber e deixa espaço para que ela só mostre algo ou prefira privacidade.
+* O [padrão de páginas de perguntas do GOV.UK](https://design-system.service.gov.uk/patterns/question-pages/) favorece uma decisão por etapa. Por isso a prática começa pelo interesse. A pergunta seguinte aceita mais de um uso. No fim, o adulto pode escolher qual conversa quer ver tocando no interesse correspondente.
+
+**O que muda com cada resposta?** A primeira escolha define exemplos de conversa. Quem escolhe música recebe um exemplo sobre a parte preferida da canção. Quem escolhe instrumentos pode tentar descobrir de onde vem um som. A segunda pergunta ajuda a sugerir um momento para conversar. Uma criança pode adorar aviões e jogar futebol no celular. A orientação não pressupõe que ela jogue um simulador de voo. A [síntese da EEF sobre estilos de aprendizagem](https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/learning-styles/) discute outro contexto e recomenda cautela com rótulos. Ela não valida o nosso questionário. Nenhum resultado limita as aulas ou prevê o que a criança consegue fazer.
+
+**Por que sair das cartelas?** A [síntese sobre sinalização em materiais multimídia](https://www.cambridge.org/core/books/abs/cambridge-handbook-of-multimedia-learning/signaling-or-cueing-principle-in-multimedia-learning/E1DB12F23DEC7C6BABF198FB991523F4) discute como indicar ao aluno o que merece atenção. A decisão editorial aqui é usar a voz da Helena, o retorno ao mesmo ponto do vídeo e o gesto do Dedé. A pergunta de reflexão continua com tempo para pensar. O ensaio precisa mostrar se a família entendeu que as duas propostas são alternativas.
+
+**O que observar no piloto.** Ver se o adulto reconhece o assunto específico do filho, marca mais de um uso sem ajuda e escolhe uma fala que usaria de verdade. Pedir um exemplo do que levaria à aula 2. Ao retomar o guia, verificar se consegue localizar a aula ligada à sua rotina e descrever algo que o filho fez. A participação, a quantidade de escolhas e o download da imagem não demonstram aprendizagem.
 
 ## 4. Que tipo de pensamento o adulto pode apoiar
 
@@ -96,7 +143,7 @@ O [guia de atividades do Center on the Developing Child, Harvard](https://develo
 * **Controle inibitório.** A vontade de contar a novidade aparece enquanto a avó fala. O adulto reconhece a vontade e ajuda a esperar uma pausa. Cansaço, urgência e contexto importam.
 * **Flexibilidade cognitiva.** Com a chuva, a piscina fica pra outro dia. A menina pode precisar de acolhimento antes de ver outra possibilidade para as toalhas. Mudar de plano e esconder tristeza são coisas diferentes.
 
-A [meta-análise sobre transferência entre componentes das funções executivas](https://pubmed.ncbi.nlm.nih.gov/30652908/) encontrou efeito no componente treinado. Não sustenta generalizar qualquer treino para todas as habilidades. As aulas 2 e 6 incluem tarefas reais de escola. Ao pesquisar o tubarão, recuperar a pergunta sobre o habitat depois de ver os dentes. Em Matemática, conferir se a quantia atende ao pedido. Ao escrever uma instrução, testar se outra pessoa recorta ou dobra. Em cada caso a família observa a ação naquela tarefa. Notas e melhora global estão fora do que se pode concluir.
+A [meta-análise sobre transferência entre componentes das funções executivas](https://pubmed.ncbi.nlm.nih.gov/30652908/) encontrou efeito no componente treinado. Não sustenta generalizar qualquer treino para todas as habilidades. A aula 2 mostra um teste na brincadeira. As aulas 7 e 8 e a ficha de escola trazem exemplos de tarefas escolares. Ao pesquisar o tubarão, recuperar a pergunta sobre o habitat depois de ver os dentes. Em Matemática, conferir se a quantia atende ao pedido. Ao escrever uma instrução, testar se outra pessoa recorta ou dobra. Em cada caso a família observa a ação naquela tarefa. Notas e melhora global estão fora do que se pode concluir.
 
 ## 5. Como aproveitar cada uso
 
@@ -114,11 +161,19 @@ Na aula 5, antes de abrir, confira faixa etária, conversas, compras, possibilid
 
 Se pedirem segredo, foto, contato ou dinheiro, interromper, acolher, proteger informações e procurar ajuda. As orientações de [segurança do UNICEF Brasil](https://www.unicef.org/brazil/como-garantir-seguranca-do-seu-filho-online) e os [canais públicos de denúncia e atendimento](https://www.gov.br/cnca/pt-br/para-o-cidadao/denunciar-nas-redes) fundamentam a página 9. No Brasil, risco imediato pede 190. Para comunicar violações de direitos, Disque 100 e Conselho Tutelar são caminhos. Evite copiar ou compartilhar imagens íntimas.
 
+### Comunicar e perceber o que o outro precisa saber
+
+Na chamada, espere o filho completar a história. Num áudio, ouçam juntos o que ficou compreensível sem o gesto. Descobrir que a avó ainda não sabe do sorteio é uma pista concreta de perspectiva.
+
+### Pesquisar e decidir o que falta conferir
+
+Registre a pergunta em palavras da criança. Uma foto pode mostrar o animal e deixar dúvida sobre o habitat. Um vídeo pode demonstrar um voo e deixar de fora o outro. Procurar a informação que falta ajuda mais que simplesmente aumentar a quantidade de resultados.
+
 ### Criar e perceber o que a outra pessoa entendeu
 
-Uma [revisão sobre estratégias de aprendizagem por faixa etária](https://link.springer.com/article/10.1007/s10648-020-09571-9) mostra que desenhar para explicar um conceito estudado pode exigir bastante orientação de alunos menores. Não é uma avaliação de desenho livre ou de talento artístico. Por isso, no mapa da aula 6, o adulto pode fornecer a base com dois portões. A criança escolhe o que alterar e observa por onde outra pessoa entraria. Criatividade aparece quando decide uma função para a asa inventada. Planejamento aparece na ordem das fotos. O apoio deve retirar uma dificuldade acessória, como segurar o papel, e preservar a decisão que importa.
+Uma [revisão sobre estratégias de aprendizagem por faixa etária](https://link.springer.com/article/10.1007/s10648-020-09571-9) mostra que desenhar para explicar um conceito estudado pode exigir bastante orientação de alunos menores. Não é uma avaliação de desenho livre ou de talento artístico. Por isso, no mapa da aula 8, o adulto pode fornecer a base com dois portões. A criança escolhe o que alterar e observa por onde outra pessoa entraria. Criatividade aparece quando decide uma função para a asa inventada. Planejamento aparece na ordem das fotos. O apoio deve retirar uma dificuldade acessória, como segurar o papel, e preservar a decisão que importa.
 
-A [revisão de Kafai e Burke sobre autoria de jogos](https://pmc.ncbi.nlm.nih.gov/articles/PMC4784508/) sintetiza 55 estudos, muitos voltados a programação e conteúdos escolares. Ela não classifica criar jogos como a forma mais eficiente de desenvolver qualquer criança. A aula 7 apresenta uma razão concreta para essa preferência pedagógica de Helena. Quem inventa pode ver outra pessoa cumprir a regra e ainda chegar a uma resposta inesperada. Fazer esse teste une planejar, lembrar pistas, esperar, conferir e rever a ideia. É possível fazê-lo com quatro cartas ou na prática incluída.
+A [revisão de Kafai e Burke sobre autoria de jogos](https://pmc.ncbi.nlm.nih.gov/articles/PMC4784508/) sintetiza 55 estudos, muitos voltados a programação e conteúdos escolares. Ela não classifica criar jogos como a forma mais eficiente de desenvolver qualquer criança. A aula 9 apresenta uma razão concreta para essa preferência pedagógica de Helena. Quem inventa pode ver outra pessoa cumprir a regra e ainda chegar a uma resposta inesperada. Fazer esse teste une planejar, lembrar pistas, esperar, conferir e rever a ideia. É possível fazê-lo com quatro cartas ou na prática incluída.
 
 ## 6. O que ficou fora da narração e por quê
 
@@ -143,3 +198,36 @@ O próximo teste recomendado é observar responsáveis usando o material sem rec
 6. Propor duas situações com o mesmo pedido para jogar. Numa, a criança está bem e a partida cabe no horário. Na outra, acabou de ficar de fora do time. O adulto percebe o que muda antes de decidir? Se a criança quiser companhia em silêncio, ele aceita? O que faria se o jogo fosse inadequado à idade em ambos os casos?
 
 O resultado principal é uma escolha que o responsável conseguiu explicar, experimentar e ajustar em casa. A conclusão do curso, o tempo conectado e uma eventual compra medem coisas diferentes disso.
+
+## 8. Como transformar as respostas em uma experiência em casa
+
+**Decisão central.** A pergunta final do curso é “O que vou tentar com meu filho na próxima oportunidade?”. Para responder, a família precisa reconhecer uma situação, ter uma fala possível, saber que decisão vai deixar para o filho e ter algo concreto para observar. O plano só tem utilidade se mudar essas escolhas.
+
+### O que aprendemos ao comparar propostas para famílias
+
+O [Family Media Plan da Academia Americana de Pediatria](https://sleep.healthychildren.org/English/fmp/Pages/MediaPlan.aspx?form=HealthyChildren) organiza escolhas da família e permite revisitá-las. Aproveitamos a ideia da revisão. Aqui o foco é uma tentativa com uma atividade que já acontece. O adulto pode preferir uma pista no meio da semana e ter tempo para ficar junto no sábado.
+
+O [Vroom](https://www.vroom.org/mobile) encaixa ideias curtas em rotinas comuns e explica o que está em jogo. O [Bebbo, do UNICEF](https://www.unicef.org/eca/Bebbo-parenting-app), diferencia conteúdos e atividades pelas fases da primeira infância. Ambas as referências são voltadas a crianças pequenas. O que trouxemos foi a forma de apresentar uma sugestão. Para adolescentes, o [guia de Harvard](https://developingchild.harvard.edu/wp-content/uploads/2024/10/Activities-for-Adolescents.pdf) fundamenta a importância de dar espaço à escolha, ao planejamento e à reflexão do jovem. Uma alternativa ao pedido de ver o celular é perguntar se ele quer mostrar como resolveu uma parte difícil.
+
+A [meta-análise de 642 testes sobre planos de ação](https://doi.org/10.1080/10463283.2024.2334563) encontrou resultados mais fortes quando a intenção ligava uma ocasião a uma ação e quando havia ensaio. A pesquisa cobre diversos objetivos. Aqui a aplicação é uma hipótese de design. “Quando ele me chamar pra ver o vídeo do avião, vou deixar que ele me mostre a diferença antes de eu dar meu palpite.” O combinado da semana permite ensaiar uma mudança de planos. Depois a família registra separadamente o que aconteceu de verdade.
+
+O [guia de atividades por idade de Harvard](https://developingchild.harvard.edu/resources/handouts-tools/activities-guide-enhancing-and-practicing-executive-function-skills/) orienta a oferta de oportunidades para praticar. As revisões sobre [funções executivas](https://pubmed.ncbi.nlm.nih.gov/30652908/) e [memória de trabalho](https://pubmed.ncbi.nlm.nih.gov/31939109/) recomendam cautela ao extrapolar para outras tarefas. Uma criança que usou as janelas para distinguir dois aviões mostrou como comparou detalhes naquela ocasião. Seria precipitado dizer que a atenção dela melhorou de modo geral ou que a nota na escola vai subir.
+
+As [orientações brasileiras para famílias](https://www.gov.br/secom/pt-br/assuntos/uso-de-telas-por-criancas-e-adolescentes/guia/recomendacoes/familias-tutores-e-responsaveis) ajudam a preservar sono, brincadeira e convivência. Os minutos do plano estimam a participação do adulto. Quando não há tempo para acompanhar uma criança que precisa de companhia, vale adiar. A pergunta da [UNESCO sobre usos adequados da tecnologia](https://www.unesco.org/gem-report/en/articles/what-are-appropriate-uses-technology-education) orienta a escolha de uma proposta pelo objetivo pedagógico e pelas condições de uso. Se o aplicativo der a resposta antes da tentativa, procure uma atividade em que ainda caiba uma decisão da criança.
+
+### O que muda com cada resposta
+
+1. **O mapa e a idade.** Os interesses e os usos são escolhas independentes. Um filho que gosta de aviões e joga pode nunca ter jogado um jogo sobre aviões. A combinação é um convite para testar. Na dúvida, peça para ele escolher o exemplo. Para a faixa até quatro anos, que reúne idades bem diferentes, adotamos uma opção conservadora de brincadeira fora da tela. Aos cinco e seis, um adulto participa junto.
+2. **As situações de casa.** Esquecer uma parte de um pedido pode ter muitas explicações, inclusive cansaço ou uma instrução longa demais. A resposta sugere uma oportunidade para segurar uma informação e usá-la. Não mede memória, desenvolvimento, déficit ou prontidão escolar. Planejamento, persistência, raciocínio e organização da fala são objetivos práticos. A lista não é uma nova classificação das funções executivas.
+3. **A participação.** Com tempo, o adulto experimenta junto. Com pouco tempo, combina o que gostaria de ver quando voltar. Numa atividade orientada, ele confere antes se há objetivo, escolha, pista e chance de tentar de outro jeito. A disponibilidade nunca substitui cuidados de segurança.
+4. **As cinco práticas.** A forma do vídeo, jogo, conversa, busca ou criação muda o momento da participação. Numa partida ao vivo faz sentido esperar o intervalo. Numa mensagem, dá para revisar um rascunho sem enviá-lo. Respostas negativas retiram aquele uso. O tema aparece na sugestão e no exemplo. As escolhas feitas no papel de Júlio durante o ensaio ficam de fora.
+5. **Inventar jogos.** Quem quer preparar um desafio para o filho pode começar com material simples. A experiência de quem vai criar muda a proposta. A família pode seguir com desenho, história, modelo ou outra ideia. O curso não exige acesso ao Kids.
+6. **O plano.** A família pode escolher por onde começar e indicar uma dificuldade da rotina. As três sugestões são alternativas. Basta experimentar uma. A resposta da criança pode levar a simplificar, esperar outra oportunidade ou oferecer mais liberdade. Quem quiser só ouvir ou descansar também pode fazer essa escolha.
+
+### Como avaliar antes de publicar
+
+Convidar responsáveis por crianças de diferentes idades e por adolescentes. Incluir quem dispõe de um minuto, quem divide o aparelho, quem cuida de dois filhos e quem prefere imprimir. Observar se conseguem retomar a ficha correta e explicar, sem ajuda, o que vão experimentar e qual escolha continua com o filho. Separar o teste de leitura da aplicação em casa.
+
+Depois de alguns dias, perguntar quando surgiu a oportunidade, se houve uma tentativa, o que o filho fez ou disse e o que o adulto mudaria. Registrar também desconforto, recusa e ausência de oportunidade. Comparar uma sugestão escolhida no banco com a selecionada pelo plano, alternando a ordem. Verificar qual é mais fácil de entender, mais viável e mais respeitosa. Acompanhamento voluntário, sem coletar fotos, conversas ou histórico da criança.
+
+O curso ainda precisa dessa validação com famílias. Um clique, a emissão do certificado ou uma compra não comprovam desenvolvimento cognitivo.

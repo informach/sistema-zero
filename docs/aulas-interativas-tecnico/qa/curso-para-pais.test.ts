@@ -158,9 +158,9 @@ describe.each(cursos)('curso para pais %s', (curso) => {
   })
 })
 
-describe('Aula 8 do Vilão encerra a aprendizagem em família', () => {
+describe('Aula 10 do Vilão encerra a aprendizagem em família', () => {
   const pasta = resolve(PASTA_PAIS, 'transformando-o-vilao-em-aliado')
-  const base = 'transformando-o-vilao-em-aliado-aula-8'
+  const base = 'transformando-o-vilao-em-aliado-aula-10'
   const manifesto = JSON.parse(
     readFileSync(resolve(pasta, `${base}.manifesto.json`), 'utf8'),
   ) as Manifesto
@@ -177,7 +177,7 @@ describe('Aula 8 do Vilão encerra a aprendizagem em família', () => {
 
   test('a criação cabe no papel e antecede o plano da família', () => {
     const jogo = readFileSync(
-      resolve(pasta, 'transformando-o-vilao-em-aliado-aula-7.elevenlabs.txt'),
+      resolve(pasta, 'transformando-o-vilao-em-aliado-aula-9.elevenlabs.txt'),
       'utf8',
     )
     expect(jogo).toContain('quatro cartas')

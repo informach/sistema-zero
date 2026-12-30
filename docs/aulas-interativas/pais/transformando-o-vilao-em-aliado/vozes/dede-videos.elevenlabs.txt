@@ -1,4 +1,4 @@
-[curious] Pai, posso assistir um pouquinho?
+[curious] Pai, posso assistir mais um pouquinho?
 
 [long pause]
 
@@ -6,19 +6,55 @@
 
 [long pause]
 
-[thoughtful] Pai, olha onde esse gato foi dormir!
+[thoughtful] Pai, olha! Esse avião é bem diferente daquele que eu te mostrei ontem!
 
 [long pause]
 
-[thoughtful] Ah, pai, agora não.
+[thoughtful] Olha aqui, pai! Tá vendo essas janelinhas? O outro quase não tinha!
 
 [long pause]
 
-[thoughtful] Freia, freia! Ih, passou direto de novo.
+[curious] As janelinhas, pai? Conseguiu ver?
 
 [long pause]
 
-[thoughtful] Vou tentar por dentro, pai. Olha só.
+[thoughtful] Pai, vem cá. Eu ponho a estrada e o carro vai parar na grama!
+
+[long pause]
+
+[thoughtful] É. Só posso trocar essa do meio, ó.
+
+[long pause]
+
+[thoughtful] O meu parou aqui embaixo. O seu tá do lado... Já sei, pai!
+
+[long pause]
+
+[thoughtful] Tem que virar pra cá! Olha, chegou!
+
+[long pause]
+
+[thoughtful] Pai, qual dessas eu ponho? Eu já tentei essa aqui e não deu.
+
+[long pause]
+
+[thoughtful] Tá. Pode ir, pai. Deixa eu tentar.
+
+[long pause]
+
+[thoughtful] Pai, deu certo! Eu tava olhando só pro carro!
+
+[long pause]
+
+[thoughtful] Ih, parou de novo! Peraí, tem uma dica aqui.
+
+[long pause]
+
+[thoughtful] Ah, tá faltando ligar aqui embaixo. Vou testar essa curva!
+
+[long pause]
+
+[thoughtful] Opa! Agora eu tenho que virar pra cima!
 
 [long pause]
 
@@ -42,7 +78,7 @@
 
 [long pause]
 
-[thoughtful] Peraí, vou voltar um pouquinho. Olha onde ele entrou!
+[thoughtful] Peraí, vou voltar. Olha o gato entrando no tênis!
 
 [long pause]
 
@@ -83,6 +119,46 @@
 [long pause]
 
 [thoughtful] Pai, um cara lá pediu meu número. Falou que vai me dar uma coisa.
+
+[long pause]
+
+[thoughtful] Vó, sabe quem eu tirei? O Pedro!
+
+[long pause]
+
+[thoughtful] Deixa, pai! Eu conto!
+
+[long pause]
+
+[thoughtful] Teve amigo secreto na escola, vó! E eu tirei meu melhor amigo, o Pedro!
+
+[long pause]
+
+[curious] Vó? Vó, tá me ouvindo?
+
+[long pause]
+
+[thoughtful] Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.
+
+[long pause]
+
+[curious] Pai, qual desses dois é melhor?
+
+[long pause]
+
+[curious] Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?
+
+[long pause]
+
+[thoughtful] Viu, pai? Falei que era o fininho!
+
+[long pause]
+
+[thoughtful] Ih, esse ele nem jogou.
+
+[long pause]
+
+[thoughtful] Pai, o amarelo ganhou a primeira. Nas outras duas foi o azul!
 
 [long pause]
 

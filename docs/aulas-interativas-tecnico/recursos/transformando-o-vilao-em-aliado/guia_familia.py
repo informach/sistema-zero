@@ -13,14 +13,20 @@ fone|Mandou um vídeo de indicação|Assista primeiro. Se houver uma recomendaç
 jogar|Pede que você passe a fase|“Quer que eu te mostre na minha vez ou quer tentar comigo do lado?” Se for um problema de alcance, ajude a posicionar o aparelho.|A criança escolhe quando tentar. Evite pedir uma demonstração se ela cansou.
 volta|Saiu da pista de novo|Se houver abertura, comente a tentativa. “Dessa vez você soltou antes da placa. Viu até onde foi?” Se ele já estava triste antes de jogar, abra espaço pra isso primeiro.|“Quer conversar um pouco?” Se a raiva veio depois da curva, ofereça uma pausa. O horário de parar continua valendo.
 escudo|Não quer plateia no jogo|“Beleza, depois você me conta se quiser.” Em outro momento, conversem sobre os recursos de contato, denúncias, compras e a saída da partida.|Respeitar a privacidade e garantir a segurança são tarefas compatíveis. Se houver ameaça, procure ajuda.
+chamada|Só acenou pra avó|Deixe ele dar tchau. Se quiser voltar, pode mostrar um brinquedo conhecido. Você cuida da ligação.|Um gesto também é uma resposta.
+fala|Começou pelo fim|“A vó sabe o que aconteceu antes?” Se precisar, ofereça o começo da história e espere.|Quem viveu a história pode escolher como contar.
+fone|Quer resolver por mensagem|“Quer que eu escute ou quer ajuda pra escrever?” Respeite a privacidade e combine como pedir apoio.|Não é preciso ler a conversa inteira pra ajudar.
+busca|Perguntou sobre um animal|Escolha duas imagens com ele num livro ou site de um museu. O que dá pra ver? O que falta descobrir?|Apontar já é uma maneira de mostrar o que descobriu.
+dobras|O vídeo mostrou só um teste|“Se a gente tentar de novo, será que vai dar igual?” Marquem onde cada avião caiu.|Mudem uma coisa por vez.
+robo|A resposta veio pronta|“Vamos abrir a fonte?” Procurem juntos autor, data e o trecho que confirma a resposta. Se não acharem, busquem outra fonte.|Repetir a pergunta à mesma ferramenta não confirma a informação.
 desenho|Desenha criaturas|“Pra que serve essa asa?” Se ela quiser testar uma cor, use outro papel ou pinte uma cópia digital com ela. Se faltar firmeza, segure a folha e deixe o traço com ela.|Deixe a explicação vir de quem desenhou. Evite consertar o que parece estranho.
 modelo|Monta casas e abrigos|Ofereça um boneco para testar a entrada da caverna. No papel, contorne o boneco. Em três dimensões, olhe de lado e por cima.|Pergunte o que ficou pequeno. Deixe a criança decidir se muda a entrada ou o boneco.
 filme|Edita vídeos|“Quer que eu assista uma vez e te diga em que parte eu entendi o truque?” Assista até o fim sem narrar ajustes.|Revisem o enquadramento antes de guardar ou compartilhar. Uma versão privada já vale como projeto."""
-tipos=['Rotina','Pensamento','Assistir','Jogar','Criar']
+tipos=['Rotina','Pensamento','Assistir','Jogar','Comunicar','Pesquisar','Criar']
 idades=['5 a 7','8 a 11','12 a 17']
 
 def bolso(n):
-    grupo=[0,1,1,2,3,4,4,0][n-1]
+    grupo=[0,1,1,2,3,4,5,6,6,0][n-1]
     def opcoes(lista,idx):
         return ''.join(f'<option value="{i}"'+(' selected' if i==idx else '')+f'>{x}</option>' for i,x in enumerate(lista))
     return f'''<details id="bolso"><summary>Guia de bolso por idade</summary>

@@ -60,139 +60,10 @@ function tarde() {
   }
   return h
 }
+function faixaDeCenas(opcoes,titulo) {
+  return escolha('aba',titulo,opcoes.map(v=>v[0]),opcoes.map(v=>v[1]),'rotas-familia')
+}
 const cenas = {
-  2: [
-    [
-      'O que faltou?',
-      'mochila',
-      'A toalha já tá na mochila. A menina esqueceu os chinelos e pergunta “Tá tudo aí?”',
-      [
-        '“Pega os chinelos.”',
-        '“Eram duas coisas. Já foi a toalha.”',
-        '“Quer olhar os desenhos da lista?”',
-      ],
-      [
-        [
-          '“Tá bom!”',
-          'Resolve rápido quando é preciso sair. Você lembrou por ela. Numa hora tranquila, vale devolver parte da lembrança.',
-        ],
-        ['“Não sei, pai. O que era mesmo?”', 'A primeira pista não bastou.'],
-        [
-          'Ela aponta os chinelos.',
-          'A imagem apoia a memória. Ela ainda compara o que está na mochila com a lista.',
-        ],
-      ],
-      [
-        '“Pensa mais um pouquinho.”',
-        '“E quando sai da água, põe o que no pé?”',
-        '“Faltam os chinelos. Pega ali, por favor?”',
-      ],
-      [
-        '“Mas eu já pensei!” Se a pergunta não ajuda, mude a pista ou mostre.',
-        '“Ah, os chinelos!” Você deu uma pista diferente. Na próxima vez, espere pra ver se ela lembra.',
-        'Ela pega o par e termina de arrumar. Se estão com pressa, resolver agora e tentar de novo em outro dia também vale.',
-      ],
-      'Ela ainda não lembrou. E agora?',
-    ],
-    [
-      'Na chamada',
-      'fala',
-      'Enquanto a avó fala, a criança tenta contar uma novidade.',
-      ['“Só um pouquinho. Quero ouvir você também.”', '“Deixa que eu conto pra vó.”'],
-      [
-        [
-          'Ela espera e depois conta.',
-          'Avise quando chegar a vez dela. Segurar a vontade e lembrar do que queria falar pode ser difícil.',
-        ],
-        [
-          'A avó já sabe.',
-          'Se ela queria contar, dê a palavra de volta. “Quer contar pra vó como foi?”',
-        ],
-      ],
-    ],
-    [
-      'Choveu',
-      'chuva',
-      'Ela queria piscina e ficou muito chateada quando choveu.',
-      ['“Vamos fazer uma cabana agora?”', '“Poxa, você queria muito ir.”'],
-      [
-        [
-          '“Não quero!”',
-          'Uma alternativa pode ajudar depois. Dê tempo pra ela ficar triste antes de esperar uma mudança de plano.',
-        ],
-        [
-          '“Eu queria tanto mergulhar...”',
-          'Acolher já ajuda a conversa. Quando ela estiver pronta, deixe que sugira o que fazer ou ofereça duas possibilidades.',
-        ],
-      ],
-    ],
-  ],
-  3: [
-    [
-      'Na torcida',
-      'filme',
-      'Antes da curva, Dedé grita “Freia!” num vídeo de uma corrida.',
-      ['Ele antecipou um risco.', 'Ele escolheu a hora de frear.'],
-      [
-        [
-          'Uma pista na fala',
-          'Ele viu a aproximação da curva e previu que o carro poderia sair. A gravação segue igual.',
-        ],
-        [
-          'Olhe de novo',
-          'Dedé estava vendo uma gravação. Ele podia prever a saída da pista, mas o motorista já tinha feito a curva.',
-        ],
-      ],
-    ],
-    [
-      'Ao volante',
-      'jogar',
-      'Na partida, ele tira o dedo do acelerador quando o outro carro passa.',
-      ['Mudou a pista.', 'Escolheu a hora de desacelerar.'],
-      [
-        ['Quem desenhou a pista?', 'A curva já estava lá. Ele definiu quando agir.'],
-        ['A escolha virou ação', 'Ele decidiu quando soltar o botão e viu até onde o carro foi.'],
-      ],
-    ],
-    [
-      'Desenhando',
-      'desenho',
-      'Ela fez a curva igual ao modelo. Depois resolveu que o caminho ia atravessar uma montanha.',
-      ['A montanha foi ideia dela.', 'Todo o caminho veio do manual.'],
-      [
-        ['Uma decisão nova', 'Ela pode pensar onde fazer a saída e se o desenho ficou claro.'],
-        [
-          'Procure a diferença',
-          'O traço já tinha um modelo. A passagem por dentro da montanha veio da menina.',
-        ],
-      ],
-    ],
-    [
-      'No tutorial',
-      'livro',
-      'Ele voltou três vezes ao mesmo trecho da aula de violão. Está tentando acertar a posição dos dedos?',
-      ['Se repetiu, é porque já aprendeu.', 'Vou olhar o que ele faz quando volta o vídeo.'],
-      [
-        [
-          'Ainda falta uma pista',
-          'Ele pode estar tentando acompanhar ou só ouvindo porque gostou. Repetir, por si só, não mostra o que aprendeu.',
-        ],
-        [
-          'Vale olhar de perto',
-          'Se ele mexeu um dedo, tocou e escutou de novo, houve uma tentativa. Você percebeu o que ele estava comparando.',
-        ],
-      ],
-      [
-        '“Adoro essa parte.” Ele deixa o violão de lado.',
-        '“Agora soou melhor?” Ele mudou um dedo e tocou de novo.',
-      ],
-      [
-        'O vídeo serviu pra curtir a música. “Também gostei dessa parte.” Pode ficar por aí.',
-        'Ele está comparando o som. “Ah, agora eu ouvi a diferença. Era isso?” Deixe que ele escolha se quer tentar outra vez.',
-      ],
-      'É o mesmo vídeo. Escolha um final e depois compare com o outro.',
-    ],
-  ],
   4: [
     [
       'Aviões',
@@ -365,34 +236,88 @@ const cenas = {
       ],
     ],
   ],
+  6: [
+    [
+      'Na chamada', 'chamada',
+      'Seu filho diz “Vó, eu tirei o Pedro!” Ela pergunta quem é. Seu filho olha pra você.',
+      ['“Mãe, foi no amigo secreto da escola.”','“Filho, conta pra vó o que teve hoje na escola.”','Esperar um pouco.'],
+      [
+        ['“Deixa eu contar!”','Você resolveu a dúvida. Ainda dá pra devolver a vez. “Conta você, filho. Como foi?”'],
+        ['“A gente sorteou os nomes. O Pedro é meu melhor amigo!”','A pista trouxe o começo da história. Ele decidiu o que contar sobre o amigo.'],
+        ['Ele olha de novo pra você.','Talvez queira uma ajuda. “Quer começar ou quer que eu dê uma pista?”'],
+      ],
+      ['“Peraí. A vó tava falando, né?”','“E o presente? Conta logo!”'],
+      ['Ele ouve o que ela tem pra contar e pode responder. Esperar a vez também se aprende vendo você esperar.','Talvez ele nem tenha decidido o presente. Dê tempo pra ouvir o que a avó disse.'],
+      'A avó começa a contar uma história. Seu filho quer falar junto. E aí?',
+    ],
+    [
+      'Só por áudio','fala','Ele escuta o próprio áudio. “É aqui, ó!” Quando gravou, estava apontando pro convite.',
+      ['“Vamos ouvir de olhos fechados?”','“Vou gravar outro pra você.”'],
+      [
+        ['“Ih! Ela não tá vendo!”','Dá pra dizer o que faltou ou pedir ajuda. O adulto confere o contato e cuida dos dados antes de enviar.'],
+        ['Você ganhou tempo.','Se ele quiser participar, ofereça a última parte do recado pra ele completar.'],
+      ],
+    ],
+    [
+      'Sem vontade','coracao','Na chamada, ele esconde o rosto. A tia pede um beijo.',
+      ['“Dá só um beijinho pra ela.”','“Tudo bem, filho. Se quiser, dá tchau daqui.”'],
+      [['Ele vira de costas.','Ele já indicou o que quer. Você pode se despedir sem insistir.'],['Ele acena e sai.','Um gesto também comunica. Em casa, permita que ele escolha se e como participa.']],
+    ],
+  ],
+  7: [
+    [
+      'Duas fontes','dobras','Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.',
+      ['O vídeo do vendedor prova que o amarelo ganha.','Na tentativa da turma, o amarelo foi mais longe.','O amarelo sempre ganha.'],
+      [
+        ['Faltou ver o outro avião.','Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.'],
+        ['Você delimitou o resultado.','A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.'],
+        ['Uma vez é suficiente?','Naquela rodada, sim. Pra falar das outras, ainda falta testar.'],
+      ],
+      ['Mudar as dobras e a linha de partida de uma vez.','Repetir da mesma linha com a mesma pessoa lançando.'],
+      ['Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.','Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.'],
+      'Como vocês poderiam conferir em casa?',
+    ],
+    [
+      'Resposta da IA','robo','A resposta parece ótima, mas o link que veio junto não abre. Seu filho quer usar a frase no trabalho.',
+      ['“Quem mais explica isso? Vamos olhar juntos?”','“Pergunta de novo. Se repetir, tá certo.”'],
+      [['Uma fonte que dá pra conferir','Abra uma página de quem estuda o assunto. Procurem a passagem que sustenta a frase. Se não acharem, a dúvida continua.'],['A mesma origem pode repetir o erro.','Busquem outra fonte com autoria identificada. Com os menores, o adulto conduz a busca.']],
+    ],
+    [
+      'Pesquisa da escola','livro','A pergunta é onde vive o tubarão-azul. Um trecho mostra o animal na água. O outro identifica a espécie e descreve seu habitat.',
+      ['Mostrar a foto do tubarão na água.','Ler a descrição e conferir quem publicou.'],
+      [['Mar ou rio?','Os dois têm água. O que ainda falta descobrir?'],['“Como você contaria isso pra mim?”','Deixe a criança explicar com as próprias palavras e guardar a fonte que consultou.']],
+    ],
+  ],
+}
+function abrirPainel() {
+  return '<div class="acesso-painel">'+btn('especial',1,n===3?'Cinco perguntas':'Criar um jogo',false)+'</div>'
 }
 function conversar() {
-  if (n === 3 && s.montar === 1) return duasPistas()
-  const lista = cenas[n],
-    q = lista[s.aba ?? 0]
-  let h =
-    (n === 3
-      ? '<div class="botoes abrir-pistas">' +
-        btn('montar', 1, 'Experimentar as duas pistas') +
-        '</div>'
-      : '') +
-    abas(lista.map((x) => x[0])) +
-    quadro(q[1], q[0], q[2])
+  if (n === 2) return reconhecer()
+  if (n === 3) return participar()
+  const lista = cenas[n], q = lista[s.aba ?? 0]
+  let h = (n === 5 ? abrirPainel() : '') + abas(lista.map((x) => x[0])) + quadro(q[1],q[0],q[2])
+  if (n === 7 && !s.aba)
+    h += '<figure style="margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff" aria-label="Registro da turma. Um lançamento de cada avião.">' +
+      '<figcaption>Registro da turma · uma tentativa</figcaption>' +
+      [['#ffcf49','Bico fino',4],['#83d7fa','Asa larga',3]].map(([cor,nome,m]) =>
+        '<div><b>' + nome + '</b><span style="display:block;width:' + m*25 + '%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:'+cor+'">' + m + ' m</span></div>'
+      ).join('') + '</figure>'
   if (n === 4 && !s.aba) h += par('aviao2', 'aviao', 'e')
   if (n === 5 && !s.aba) h += testeCurva()
   h += escolha(
     'resposta',
     n === 5 && !s.aba
       ? 'O que dizer ao Dedé sobre a segunda jogada?'
-      : n === 3
-        ? 'Que decisão você percebeu?'
-        : 'O que você faria?',
+        : n === 7 && !s.aba ? 'O que dá pra afirmar?' : 'O que você faria?',
     q[3],
   )
   if (mostrar('resposta')) {
     const [fala, efeito] = q[4][s.resposta]
     h += nota(fala, efeito)
-    if (q[5] && (n !== 2 || s.resposta === 1)) {
+    if (n === 6) h += ajuda('Na próxima conversa em família, repare se seu filho quer tempo, uma pista ou só companhia.')
+    if (n === 7) h += ajuda('Experimente com uma dúvida do seu filho. “Onde você viu isso? Me mostra?”')
+    if (q[5]) {
       const refazer = n === 4 && !s.aba && s.resposta === 1
       const reparar = n === 4 && s.aba === 3 && s.resposta === 1
       const opcoes = reparar
@@ -419,19 +344,12 @@ function conversar() {
           : q[6]
       h += escolha('depois', q[7] || 'E a conversa, como continua?', opcoes)
       if (mostrar('depois'))
-        h += nota(n === 3 ? 'O que mudou?' : 'Observe a reação', efeitos[s.depois], 'fala')
+        h += nota(n === 7 ? 'Como conferir' : 'Observe a reação', efeitos[s.depois], 'fala')
     }
     if (n === 5 && !s.aba) return h + ajuda('Se ele pedir silêncio, espere o intervalo.')
   }
   return (
-    h +
-    ajuda(
-      n === 3
-        ? s.aba === 3
-          ? 'A finalidade pode mudar mesmo quando o vídeo é o mesmo.'
-          : 'Compare também a cena do tutorial.'
-        : 'Experimente outra fala ou outra cena.',
-    )
+    h + ajuda('Experimente outra fala ou outra cena.')
   )
 }
 const assuntos = ['Dinossauros', 'Aviões', 'Animais', 'Outro interesse']
@@ -622,8 +540,8 @@ function filhote() {
 const roteiro = [
   [
     'Por onde quero começar?',
-    ['Proteger um horário', 'Assistir junto', 'Acompanhar um jogo', 'Apoiar uma criação'],
-    ['relogio', 'filme', 'jogar', 'desenho'],
+    ['Proteger um horário', 'Assistir junto', 'Acompanhar um jogo', 'Conversar pela tela', 'Pesquisar juntos', 'Apoiar uma criação'],
+    ['relogio', 'filme', 'jogar', 'chamada', 'busca', 'desenho'],
   ],
   [
     'Qual momento cabe na rotina?',
@@ -633,7 +551,10 @@ const roteiro = [
     'O que quero preservar?',
     ['O horário de dormir', 'O tempo de brincar', 'Um momento em família'],
   ],
-  ['Como vou participar?', ['Só acompanhar', 'Fazer um comentário', 'Oferecer uma escolha']],
+  ['Como vou participar?', ['Só acompanhar', 'Fazer um comentário', 'Oferecer uma escolha'],['coracao','fala','chave']],
+  ['Quanto consigo acompanhar nesta semana?',
+    ['Posso fazer quase tudo junto','Consigo reservar alguns momentos','Consigo ajudar no começo ou no fim','Depende do dia','Tenho pouquíssimo tempo'],
+    ['coracao','relogio','volta','mapa','convite']],
 ]
 const falas = [
   [
@@ -651,6 +572,8 @@ const falas = [
     '“Vi que dessa vez você fez diferente.”',
     '“Quer uma pista ou prefere tentar de novo?”',
   ],
+  ['“Tô aqui se quiser ajuda.”','“Acho que a vó não viu essa parte.”','“Você quer contar ou quer que eu comece?”'],
+  ['“Vamos procurar juntos?”','“Esse aqui só mostrou um avião.”','“A gente procura outra fonte ou testa aqui?”'],
   [
     '“Quando quiser me mostrar, eu quero ver.”',
     '“Olhando daqui, eu entendi que é por ali. Era isso?”',
@@ -663,16 +586,16 @@ function plano() {
     '<div aria-hidden="true" class="progresso">' +
     roteiro.map((_, i) => '<i class="' + (passo >= i ? 'feito' : '') + '"></i>').join('') +
     '</div>'
-  if (passo < 4) {
+  if (passo < roteiro.length) {
     const [pergunta, lista, art] = roteiro[passo]
     return (
       barra +
-      ajuda('Passo ' + (passo + 1) + ' de 4 · Pense na cena que guardou na primeira aula.') +
+      ajuda('Passo ' + (passo + 1) + ' de ' + roteiro.length + (passo===4?' · Pense numa semana comum.':' · Pense na cena que guardou na primeira aula.')) +
       escolha('s' + passo, pergunta, lista, art) +
       '<div class="botoes">' +
       (passo ? btn('passo', passo - 1, 'Voltar', false) : '') +
       (mostrar('s' + passo)
-        ? btn('passo', passo + 1, passo === 3 ? 'Ver meu plano' : 'Continuar')
+        ? btn('passo', passo + 1, passo === roteiro.length-1 ? 'Ver meu plano' : 'Continuar')
         : '') +
       '</div>'
     )
@@ -684,11 +607,14 @@ function render(focus) {
   const aberta = extra && s.variar === 1
   if (recebendo) area.innerHTML = testarMapa()
   else if (consulta) area.innerHTML = consultar()
+  else if (s.especial===1) area.innerHTML = painelDaFamilia()
   else if (aberta) area.innerHTML = outraSituacao()
   else {
     area.innerHTML = [
       null,
       tarde,
+      conversar,
+      conversar,
       conversar,
       conversar,
       conversar,
@@ -725,15 +651,51 @@ function salvar(focus, participou) {
     area.querySelector('legend') ||
     area.querySelector('.pintura')
   document.getElementById('atualizacao').textContent = msg?.innerText || ''
-  window.learning?.save({ ed: 2, ...s })
+  window.learning?.save({ ed: n===2||n===3 ? 5 : n === 10 ? 4 : n >= 6 ? 3 : 2, ...s })
   if (participou) window.learning?.participated?.()
 }
+if (n===3 || n===5) addEventListener('message',e=>{
+  if (e.source!==parent || e.data!=='abrir-recurso' || s.especial===1) return
+  if(n===3){s.aba=2;delete s.variar;delete s.resposta}
+  agirNoPainel('especial',1)
+  render()
+})
 area.addEventListener('click', (e) => {
   const el = e.target.closest('button')
   if (!el) return
-  const k = el.dataset.k,
+  const k = el.dataset.k==='irCena'?'aba':el.dataset.k,
     i = +el.dataset.i
+  if(n===2 && k==='pedido'){
+    s={pedido:i}
+    salvar('button',false)
+    area.scrollIntoView({block:'nearest'})
+    return
+  }
+  if(n===2 && k==='troca') {
+    s.troca=i
+    salvar(id('resposta',0),false)
+    return
+  }
+  if(n===3 && k==='emCasa') {
+    s.emCasa=i
+    salvar(i?id('pistaCasa',0):id('resposta',0),false)
+    area.scrollIntoView({block:'nearest'})
+    return
+  }
+  if(n===3 && k==='pistaCasa')delete s.outraPista
   if (mudarConsulta(k, i) || vezNoMapa(k, i)) return
+  if ((n===3 || n===5) && (k==='especial'||s.especial===1)) {
+    const participou=agirNoPainel(k,i)
+    const alvo=s.especial!==1 ? id('especial',1)
+      : k==='tenteCasa' ? '#devolutiva' : k==='foco' ? id(k,i)
+      : k.startsWith('olhar')||k==='figuraCasa'||k==='metaCasa'||k==='apoioCasa' ? id(k,i) : '#painel'
+    salvar(alvo,participou)
+    const msg=area.querySelector(k==='foco'?'#ideia':'#devolutiva')
+    if(msg)document.getElementById('atualizacao').textContent=msg.innerText
+    if(k==='especial'||k==='pergunta'||k==='jogando'||k==='vezCasa'||k==='novaCasa')
+      area.querySelector(alvo)?.scrollIntoView({block:'nearest'})
+    return
+  }
   if (k === 'copiar') {
     const r = document.createRange()
     r.selectNodeContents(document.getElementById('bilhete'))
@@ -744,11 +706,17 @@ area.addEventListener('click', (e) => {
       'Cartão selecionado. Use Copiar para guardar.'
     return
   }
-  if (k === 'aba' && i !== (s.aba ?? 0) && n !== 6) s = {}
+  if (k === 'aba' && i !== (s.aba ?? 0) && n !== 8) {
+    if(n===3||n===5) {
+      if(n===3)delete s.emCasa
+      for(const key of ['resposta','depois','frear','variar','adaptar'])delete s[key]
+    }else s={}
+  }
   if (n === 3) {
     if (k === 'rodada') {
       if (!i) delete s.pecaA
       delete s.pecaB
+      delete s.dicaJogo
       delete s.apoioPista
     }
     if (k === 'pecaB' && i !== s.pecaB) delete s.apoioPista
@@ -759,17 +727,23 @@ area.addEventListener('click', (e) => {
   if (['p1', 'p2', 'carta'].includes(k) && s[k] !== i) delete s.previsao
   if (k === 'fase' && i !== 2) delete s.palpite
   if ((k === 's0' || k === 's3') && s[k] !== i) editado = null
-  if (k === 'passo' && i < 4) delete s.rever
+  if (k === 'passo' && i < roteiro.length) delete s.rever
   s[k] = i
   const acabou =
     k === 'adaptar' ||
+    (n===3 && ['outraPista','pistaCasa'].includes(k)) ||
     (n === 3 && ((k === 'pecaB' && i === 2) || k === 'apoioPista')) ||
     (k !== 'variar' &&
       ((n === 1 && mostrar('meta') && mostrar('cena')) ||
-        (n >= 2 && n <= 5 && ['resposta', 'depois', 'frear'].includes(k)) ||
-        (n === 6 && (k === 'ver' || (mostrar('tema') && mostrar('fazer')))) ||
-        (n === 7 && s.fase === 2) ||
-        (n === 8 && s.passo === 4)))
+        (n >= 2 && n <= 7 && ['resposta', 'depois', 'frear'].includes(k)) ||
+        (n === 8 && (k === 'ver' || (mostrar('tema') && mostrar('fazer')))) ||
+        (n === 9 && s.fase === 2) ||
+        (n === 10 && s.passo === roteiro.length)))
+  if (el.dataset.k==='irCena'){
+    salvar(id('aba',i),false)
+    area.scrollIntoView({block:'nearest'})
+    return
+  }
   if (k === 'montar' || k === 'rodada') {
     const alvo = s.montar === 1 ? '#rodada' : id('montar', 1)
     salvar(alvo, false)
@@ -805,7 +779,7 @@ addEventListener('learning:restore', (event) => {
   consulta = null
   s = {}
   editado = null
-  if (r.ed === 2) {
+  if (r.ed === (n >= 6 ? 3 : 2) || (n===10 && r.ed===4) || ((n===2||n===3) && r.ed===5)) {
     const ler = (key, max) => {
       if (Number.isInteger(r[key]) && r[key] >= 0 && r[key] < max) s[key] = r[key]
     }
@@ -813,22 +787,28 @@ addEventListener('learning:restore', (event) => {
       ler('cena', 4)
       ler('meta', 4)
     }
-    if (n >= 2 && n <= 5) {
+    // As perguntas antigas eram diferentes. Conservar os jogos e reflexões já preenchidos.
+    if (n===2 && r.ed===5) restaurarRotina(ler)
+    if (n===3) restaurarFormas(ler,r.ed!==5)
+    if (n >= 4 && n <= 7) {
       ler('aba', cenas[n].length)
       const caso = cenas[n][s.aba ?? 0]
       ler('resposta', caso[3].length)
       if (mostrar('resposta') && caso[5]) ler('depois', caso[5].length)
-      if (n === 3) lerPista(ler)
+      if (n===5) {
+        ler('especial',2)
+        restaurarPainel(ler)
+      }
       if (n === 5 && !s.aba) ler('frear', 3)
     }
-    if (n === 6) {
+    if (n === 8) {
       ler('aba', 2)
       ler('tema', 4)
       ler('fazer', 4)
       ler('seta', 3)
       ler('ver', 2)
     }
-    if (n === 7) {
+    if (n === 9) {
       ler('carta', 4)
       ler('p1', 5)
       ler('p2', 5)
@@ -837,13 +817,17 @@ addEventListener('learning:restore', (event) => {
       if (mostrar('carta') && mostrar('p1') && mostrar('p2'))
         ler('fase', mostrar('palpite') ? 3 : 2)
     }
-    if (n === 8) {
+    if (n === 10) {
       roteiro.forEach((v, i) => {
         ler('s' + i, v[1].length)
       })
-      ler('passo', 5)
+      ler('passo', roteiro.length+1)
       ler('rever', desfechos.length)
-      for (let i = 0; i < s.passo; i++) if (!mostrar('s' + i)) s.passo = i
+      // Quem já fez a edição de quatro passos conserva o cartão, sem presumir disponibilidade.
+      if (r.ed===3 && s.passo===4) s.passo=roteiro.length
+      for (let i=0;i<s.passo;i++) {
+        if (!mostrar('s'+i) && !(i===4 && s.passo===roteiro.length)) s.passo=i
+      }
     }
     if (temTentativa()) {
       ler('variar', 2)

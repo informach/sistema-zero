@@ -47,7 +47,7 @@ main:has(#bolso[open]) :is(#area,#reset){display:none}
 .pintura[aria-hidden] i svg{width:100%;height:auto}
 </style>
 <main>
-<header><div><small>EM FAMÍLIA · __NUM__ / 8</small><h2>__TITLE__</h2></div>
+<header><div><small>EM FAMÍLIA · __NUM__ / 10</small><h2>__TITLE__</h2></div>
 <div class="ator"><img src="__ATOR__" alt=""></div></header>
 <div id="area"></div><div id="atualizacao" role="status" aria-atomic="true" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
 <button type="button" class="reset" id="reset">Recomeçar esta prática</button>
@@ -65,12 +65,14 @@ function guia(){
  const [ico,t,a,b]=fichas[+assunto.value*3+(+idade.value)]
  document.getElementById('exemplo').innerHTML=quadro(ico,t,a)+ajuda(b)
 }
+if(idade && assunto){
 idade.onchange=assunto.onchange=guia
 document.getElementById('bolso').ontoggle=e=>{
  const item=e.target.open?e.target:document.getElementById('area')
  requestAnimationFrame(()=>item.scrollIntoView({block:'nearest'}))
 }
 guia()
+}
 let resizeId=0,lastHeight=0
 function resize(){
  if(resizeId)return

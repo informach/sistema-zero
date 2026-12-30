@@ -3,6 +3,7 @@ import type { StudioSealedReceipt } from '@sistemazero/core/creations/studio-sea
 import type {
   CenaVivaPredictionScene,
   CenaVivaPredictionStage,
+  FamilyInterestMap,
   JeitoPredictionScene,
   LessonLearningProgress,
   LessonRequirement,
@@ -1792,6 +1793,7 @@ export interface LessonBlockView {
   certificateState?: { issued: boolean } | null
   /** Só no Conheça a aula: a criança já fez este tema em alguma aula (vem do members). */
   conhecaJaFeito?: boolean
+  familyInterests?: FamilyInterestMap
 }
 
 /**

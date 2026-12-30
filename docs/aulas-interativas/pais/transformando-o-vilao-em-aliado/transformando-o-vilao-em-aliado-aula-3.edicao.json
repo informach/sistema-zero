@@ -8,6 +8,6 @@
     "alvoDeEdicaoSegundos": 3,
     "duracaoGarantidaPelaTag": false
   },
-  "clipes": ["video-a3-curva", "video-a3-desenho", "video-a3-escolha"],
+  "clipes": ["video-a3-curva", "video-a3-explicar", "video-a3-escolhas"],
   "intervencoes": []
 }

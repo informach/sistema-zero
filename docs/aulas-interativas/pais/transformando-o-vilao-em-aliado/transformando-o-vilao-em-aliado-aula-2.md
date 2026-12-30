@@ -1,23 +1,26 @@
-# Aula 2. O que é que ele precisa pensar?
+# Aula 2. O que meu filho precisa desenvolver?
 
-Reconhecer memória de trabalho, controle inibitório e flexibilidade nas decisões do cotidiano, sem atribuir rótulos à criança.
+Reconheça as habilidades que seu filho usa para se organizar, pensar e resolver problemas. Entenda por que ele precisa exercitá-las e o que a tecnologia pode oferecer.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#2)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. A mochila da piscina | Perceber quando é preciso manter duas informações na cabeça ao mesmo tempo. |
-| 2. Esperar a vez e mudar o plano | Distinguir segurar uma reação de buscar outra saída quando a situação muda. |
-| 3. Quanto da solução ficou com ele? | Experimentar uma ajuda que devolve a próxima decisão e reconhecer o mesmo esforço na escola. |
+| 1. As funções executivas | Entender como a criança mantém um objetivo em mente, segura um impulso, muda de plano e organiza os próprios passos. |
+| 2. Lógica e raciocínio | Entender como a criança compara, explica, investiga uma causa e testa uma ideia. Descobrir o que o celular acrescentou à investigação. |
 
-Apostila para baixar na aula 1. Pág. 4 • O pensamento aparece nos detalhes
+Apostila para baixar na aula 1. Pág. 4 • O que entrou em ação?
 
-### Uma pista de cada vez
+### O que entrou em ação? · Após a parte 1
 
-Experimente diferentes ajudas. Compare o que a criança ainda precisa decidir depois de cada uma.
+Experimente lembrar de um pedido enquanto resolve outra coisa. Depois, observe o que muda quando a criança precisa esperar, mudar de plano ou organizar uma tarefa.
 
-Dê uma pista que deixe uma decisão com seu filho. Espere e observe se ele quer mais ajuda.
+Planejar, decidir e resolver problemas são habilidades que seu filho usa na escola e na vida. Ele precisa de oportunidades pra praticar. Ao rever o vídeo, a Debinha percebeu por que a cabana caiu e pôde testar uma ideia dela.
 
 [Experimentar a prática](index.html#2) · [Roteiro](transformando-o-vilao-em-aliado-aula-2.roteiro.md) · [Apostila](apostila.pdf)
 
 Para concluir, assista aos vídeos. A prática é opcional.
+
+[Registrar minha resposta da aula 2](index.html#plano-2)
+
+Pense no mesmo filho do mapa. Registre uma ou duas situações em que ele precisa de ajuda.

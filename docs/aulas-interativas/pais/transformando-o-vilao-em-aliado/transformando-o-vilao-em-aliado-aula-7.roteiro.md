@@ -4,77 +4,83 @@
 
 Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-7.storyboard.md).
 
-## Parte 1. A ideia nasceu de um interesse
+## Parte 1. Qual vai mais longe?
 
-**Clipe:** `video-a7-filhote`
+**Clipe:** `video-a7-palpite`
 
-**Na tela:** No "Quando o André era pequeno, gostava muito de jogar.", [na edição: Transição “A vez de inventar” (2.0 s). Helena conta a lembrança em primeira pessoa. Retomar uma experiência de autoria sem projetar resultados profissionais.] No "Lembra da seta que o Dedé desenhou?", [na edição: Helena vira as quatro cartas para baixo.] No "Pai, acha o filhote pela pista. Não vale chutar!", [na edição: Faixa “Quatro lugares pra procurar” (2.7 s). Debinha convida Júlio para uma brincadeira de esconder, situação ilustrativa distinta do relato de Helena.] No "Vamos jogar do jeito que a Debinha inventou?", [na edição: Grade fixa. Árvore e pedra na primeira linha, ambas com água. Mesma ordem embaixo, sem água. Filhote oculto.] No "Tá perto da água!", [na edição: Ela dá a pista sem apontar.] No "Agora é a sua vez de olhar as quatro cartas.", [na edição: Voltar à grade completa.] No "Com essa pista, dá pra saber com certeza onde ele tá?", [na edição: Segurar a grade completa, sem destaque, ao lado da menina. Pausa de 5 s após a fala.] No "Eu posso ir na pedra ou na árvore. As duas tão perto da água.", [na edição: Faixa “Duas respostas servem” (2.2 s). Marcar toda a linha de cima.] No "Ah, eu esqueci! Ele tá atrás de uma árvore!", [na edição: Cruzar as cartas das árvores com as da água. Abrir só a de cima à esquerda.] No "Você precisou guardar a primeira pista enquanto usava a segunda.", [na edição: Helena ao lado do resultado, sem trocar cartas.]
+**Na tela:** No "O Dedé gosta de avião de verdade e de avião de papel também.", [na edição: Modelo amarelo de bico fino e azul de asa larga. Folhas de mesmo tamanho.] No "Pai, qual desses dois é melhor?", [na edição: Dedé segura os aviões um ao lado do outro.] No "Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?", [na edição: Pai olha a área livre, sem pessoas no trajeto.] No "Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?", [na edição: Dedé escolhe o amarelo. Mostrar que ainda é um palpite.] No "Repara como a pergunta mudou.", [na edição: Trocar a busca genérica por uma pergunta de distância.] No "O que você procuraria num vídeo pra saber se o palpite dele faz sentido?", [na edição: Sem mostrar os resultados. Pausa de 4 s após a fala.] No "Eu ia querer ver os dois modelos voando e até onde cada um chegou.", [na edição: Adulto pesquisa. Sem navegação real, conta ou dados da criança.]
 
 **Fala para ElevenLabs:**
 ```text
-[warmly] Quando o André era pequeno, gostava muito de jogar. Um dia, o Júlio e eu resolvemos ensinar ele a fazer os próprios jogos. O que eu mais lembro daquele primeiro jogo é a alegria dele de mostrar pra gente.
+[warmly] O Dedé gosta de avião de verdade e de avião de papel também. Hoje ele e o Júlio fizeram dois com folhas iguais. Um ficou com o bico fino. O outro, com a asa bem larga.
 
-[interested, animated voice] Lembra da seta que o Dedé desenhou? Pra ele tava claro onde era a entrada. Foi a Debinha que mostrou que dava pra entender de outro jeito. Inventar um jogo dá essa mesma oportunidade. Só que agora a criança também decide as regras. Olha a brincadeira que a Debinha inventou.
+[curious] Pai, qual desses dois é melhor?
 
-[excited] Pai, acha o filhote pela pista. Não vale chutar!
+[curious] Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?
 
-[engaging, energetic, conversational voice] Vamos jogar do jeito que a Debinha inventou? Tem quatro lugares. Uma árvore junto da água, outra longe da água, uma pedra junto da água e outra longe da água. O filhote tá escondido em um deles.
+[curious] Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?
 
-[excited] Tá perto da água!
+[interested, animated voice] Repara como a pergunta mudou. Se eu digitar melhor avião de papel, posso encontrar até um que faz pirueta. O Dedé quer saber qual vai mais longe. E já tem um palpite.
 
-[interested, animated voice] Agora é a sua vez de olhar as quatro cartas.
+[curious] O que você procuraria num vídeo pra saber se o palpite dele faz sentido? [short pause]
 
-[curious] Com essa pista, dá pra saber com certeza onde ele tá? [short pause]
-
-[warmly] Eu posso ir na pedra ou na árvore. As duas tão perto da água.
-
-[excited] Ah, eu esqueci! Ele tá atrás de uma árvore!
-
-[pleased, lively voice] Você precisou guardar a primeira pista enquanto usava a segunda. É a memória de trabalho de novo. Chegou a uma resposta só. Agora olha a diferença entre o que você fez e o que a Debinha fez.
+[pleased, lively voice] Eu ia querer ver os dois modelos voando e até onde cada um chegou. Com uma criança pequena, eu mesma procuro e escolho o que abrir. Com uma maior, dá pra pensar juntos nas palavras da busca. Avião de papel, asa larga, bico fino, distância.
 ```
 
-## Parte 2. Mudar uma coisa e conferir
+## Parte 2. Quem mostrou e como sabe?
 
-**Clipe:** `video-a7-pistas`
+**Clipe:** `video-a7-fontes`
 
-**Na tela:** No "Se a brincadeira fosse adivinhar, duas respostas possíveis até podiam deixar o jogo mais divertido.", [na edição: Transição “Ele acertou por sorte?” (2.3 s). Mostrar por um instante as duas cartas válidas. A escolha da regra continua com a autora. Voltar à grade completa.] No "Agora você vai escolher uma pista.", [na edição: Exibir na visão de autor uma estrela discreta na árvore de cima e manter a grade.] No "O que você acrescenta? Na fileira de cima ou atrás de uma árvore?", [na edição: Mostrar as duas opções equivalentes. Não antecipar a eliminação. Pausa de 6 s após a fala.] No "A fileira de cima tem os mesmos dois lugares perto da água.", [na edição: Faixa “O que a pista muda?” (2.1 s). Mostrar os dois testes em sequência. Apagar a seleção anterior antes de cada teste.] No "Por isso eu gosto tanto de ensinar a criar jogos.", [na edição: Alternar planejar, esperar, rever. Um verbo por ação.] No "Na página treze da apostila estão as quatro cartas.", [na edição: Faixa “O teste no papel” (1.9 s). Apoio 13. Separar visão de autor da visão de jogador.]
+**Na tela:** No "Imagina que vocês acharam dois resultados.", [na edição: Exemplo fictício. Marcar molde à venda. Apenas o amarelo voa.] No "Viu, pai? Falei que era o fininho!", [na edição: Dedé aponta a chegada.] No "Foi longe mesmo! E o de asa larga foi até onde?", [na edição: Júlio aguarda sem corrigir.] No "Ih, esse ele nem jogou.", [na edição: Voltar à mesa. Azul continua parado.] No "O vídeo mostra que o avião de bico fino foi longe.", [na edição: Manter separados autor, interesse e demonstração.] No "Agora olha o segundo resultado.", [na edição: Exemplo didático. Uma linha comum, régua de zero a quatro, amarelo no quatro e azul no três.] No "Agora dá pra dizer que o de bico fino sempre vai mais longe?", [na edição: Repetir o registro sem marcar resposta. Pausa de 5 s após a fala.] No "Dá pra dizer que, nessa tentativa, o amarelo foi mais longe.", [na edição: Enquadrar a expressão nessa tentativa. Voltar às duas folhas da casa.]
 
 **Fala para ElevenLabs:**
 ```text
-[thoughtful] Se a brincadeira fosse adivinhar, duas respostas possíveis até podiam deixar o jogo mais divertido. Só que a Debinha quer que dê pra descobrir o esconderijo pelas pistas. Se o pai acerta de primeira por sorte, como é que ela vai perceber que faltou uma informação?
+[interested, animated voice] Imagina que vocês acharam dois resultados. No primeiro, a pessoa que vende o molde diz que aquele avião é imbatível. Ela lança o de bico fino e ele atravessa a sala.
 
-[interested, animated voice] Agora você vai escolher uma pista. A primeira continua sendo perto da água. O filhote continua atrás da árvore lá de cima. Você quer que sobre um lugar só.
+[thoughtful] Viu, pai? Falei que era o fininho!
 
-[curious] O que você acrescenta? Na fileira de cima ou atrás de uma árvore? [short pause]
+[curious] Foi longe mesmo! E o de asa larga foi até onde?
 
-[confident, clear, unhurried voice] A fileira de cima tem os mesmos dois lugares perto da água. Essa pista repete o que eu já sei. Atrás de uma árvore elimina a pedra. Sobra só um lugar. Dá pra conferir cobrindo com a mão as cartas que não combinam.
+[thoughtful] Ih, esse ele nem jogou.
 
-[engaging, energetic, conversational voice] Por isso eu gosto tanto de ensinar a criar jogos. Quem inventou sabe a resposta. Agora precisa imaginar o que o outro vai entender, esperar a jogada e, às vezes, mudar de ideia. Lembra da piscina que fechou? É a flexibilidade aparecendo de novo, agora na hora de rever uma regra.
+[warmly] O vídeo mostra que o avião de bico fino foi longe. Mas será que foi mais longe do que o de asa larga? Quem fez esse vídeo tá vendendo o molde. Isso, sozinho, não diz se ele tem razão. O que faltou aqui foi a comparação.
 
-[interested, animated voice] Na página treze da apostila estão as quatro cartas. Escolha um esconderijo sem contar, invente uma pista e deixe a outra pessoa mostrar todos os lugares possíveis. Se ela apontar dois, antes de ajudar, tente entender por que os dois servem.
+[interested, animated voice] Agora olha o segundo resultado. Uma turma mostrou as dobras dos dois modelos e marcou no chão onde cada avião pousou. A mesma pessoa lançou os dois da mesma linha. O amarelo chegou a quatro metros e o azul, a três. Foi uma tentativa de cada.
+
+[curious] Agora dá pra dizer que o de bico fino sempre vai mais longe? [short pause]
+
+[pleased, lively voice] Dá pra dizer que, nessa tentativa, o amarelo foi mais longe. E se um deles pegou mais impulso? E se as dobras dos nossos forem diferentes? Pra descobrir o que acontece com os nossos, a gente pode testar.
 ```
 
-## Parte 3. O que a tela acrescenta?
+## Parte 3. Hora de conferir
 
-**Clipe:** `video-a7-instrucoes`
+**Clipe:** `video-a7-testar`
 
-**Na tela:** No "Na mesa, dá pra cobrir as cartas com a mão.", [na edição: Transição “Uma regra na tela” (2.0 s). Mostrar a mesma grade de quatro cartas. No bloco da água sobram as duas de cima. No bloco da árvore sobra a da esquerda em cima. Manter as posições e marcar o que saiu.] No "Quando você escreve as instruções que o computador vai seguir, você tá programando.", [na edição: Apontar os dois espaços para pistas. Restaurar todas as cartas antes de trocar as condições. Não mostrar a resposta.] No "Se eu pedir uma carta com árvore e com pedra ao mesmo tempo, quantas vão servir?", [na edição: Manter a grade, sem resultado. Pausa de 4 s após a fala.] No "Nenhuma! Olha o que aconteceu.", [na edição: Faixa “Nenhuma também ensina” (2.2 s). As duas árvores recebem uma marca, seguida das duas exclusões. Nenhuma carta muda de posição. Voltar aos campos editáveis.] No "Na prática O esconderijo do filhote, tem um desafio pra quem inventa as pistas.", [na edição: A previsão de quem inventa fica oculta enquanto o outro joga. Mostrar apenas a comparação com o resultado depois do palpite.] No "Numa aula da nossa plataforma Kids, por exemplo, a criança faz um passarinho sumir e aparecer.", [na edição: Faixa “Quem decide o próximo teste?” (2.8 s). Helena em quadro. O passarinho é só um exemplo oral. Sem logotipo, interface comercial ou convite. Crédito de autoria apenas na ficha interna.] No "Se eu falar Aumenta o tempo, eu já dei uma solução.", [na edição: Voltar às duas cartas com água. Quem inventou escolhe se quer revisar.] No "Se ele quiser só jogar, jogue.", [na edição: Helena fecha com possibilidades de mesmo peso.]
+**Na tela:** No "Vamos fazer três lançamentos com cada um? Eu marco onde caiu e você lança.", [na edição: Área livre, longe do rosto. Pai marca o chão, sem medir a criança.] No "Pai, o amarelo ganhou a primeira. Nas outras duas foi o azul!", [na edição: Três pares de marcas com formas diferentes. Amarelo à frente uma vez, azul duas.] No "Olha que legal. O Dedé foi procurar uma resposta na tela e voltou pro corredor com uma ideia de como conferir.", [na edição: Rever o palpite e o resultado lado a lado.] No "Se fosse seu filho, como você ajudaria ele a explicar o que descobriu?", [na edição: Helena espera, sem completar a frase. Pausa de 4 s após a fala.] No "Eu começaria com Você achava que o amarelo ia ganhar.", [na edição: Mostrar as três marcas. Manter a que contraria a primeira conclusão.] No "No começo, dá pra fazer essa comparação juntos.", [na edição: O adulto seleciona as fontes e mantém a pergunta visível.] No "Outra opção é procurar uma pesquisa guiada.", [na edição: A mesma linha de lançamento e o mesmo registro da turma. Ocultar as medidas até o palpite. Revelar quatro e três metros, sem afirmar qual é melhor.] No "Se ele já consegue conferir por conta própria, deixa ele te mostrar o caminho que fez.", [na edição: Separar a escolha das fontes da interpretação. Sem busca aberta para os pequenos.] No "E se a resposta vier de uma inteligência artificial?", [na edição: Adulto conduz. Exemplo inventado, sem inserir dados pessoais ou exigir conta.] No "Na página onze da apostila, use uma pergunta do seu filho.", [na edição: Apoio 11. Mostrar pergunta, pista e dúvida.] No "Às vezes a curiosidade termina numa boa resposta.", [na edição: Apagar o registro. Um dinossauro desenhado no papel abre a próxima aula.] No "Agora, faça a atividade Dá pra concluir isso?", [na edição: Fechar na prática. Não revelar o resultado.]
 
 **Fala para ElevenLabs:**
 ```text
-[confident, clear, unhurried voice] Na mesa, dá pra cobrir as cartas com a mão. Na tela, o computador pode fazer isso pra gente. Olha a regra que eu dei pra ele. A carta tem água? Se tem, ainda falta conferir uma coisa. Tem árvore também? Só fica à vista a carta que tem as duas.
+[warmly] Vamos fazer três lançamentos com cada um? Eu marco onde caiu e você lança.
 
-[thoughtful] Quando você escreve as instruções que o computador vai seguir, você tá programando. Eu já deixei as instruções prontas pra você trocar as pistas. Vamos fazer uma previsão antes de ver o resultado?
+[thoughtful] Pai, o amarelo ganhou a primeira. Nas outras duas foi o azul!
 
-[curious] Se eu pedir uma carta com árvore e com pedra ao mesmo tempo, quantas vão servir? [short pause]
+[interested, animated voice] Olha que legal. O Dedé foi procurar uma resposta na tela e voltou pro corredor com uma ideia de como conferir. Agora, se alguém perguntar, ele tem uma história pra contar.
 
-[pleased, lively voice] Nenhuma! Olha o que aconteceu. A primeira pista deixou as duas árvores. A segunda pediu uma pedra. Nenhuma das duas tem pedra. Qual pista você mudaria pra salvar a rodada?
+[curious] Se fosse seu filho, como você ajudaria ele a explicar o que descobriu? [short pause]
 
-[warmly] Na prática O esconderijo do filhote, tem um desafio pra quem inventa as pistas. Antes de passar a vez, diga quantas cartas você acha que vão sobrar. Se deu diferente, olha em que pista a carta saiu. É ali que você pode mexer e testar outra vez.
+[warmly] Eu começaria com Você achava que o amarelo ia ganhar. E aí, o que aconteceu? Se ele disser O azul é o melhor, dá pra perguntar Foi em todas? e olhar as marcas com ele. Mudar de ideia quando aparece uma pista nova também faz parte de pensar.
 
-[interested, animated voice] Numa aula da nossa plataforma Kids, por exemplo, a criança faz um passarinho sumir e aparecer. Se ele volta rápido demais, você pode dizer Ué, eu nem vi ele sumir.
+[warmly] No começo, dá pra fazer essa comparação juntos. Depois, em outra pesquisa, você pode separar dois materiais adequados pra idade dele. Filho, quando você descobrir, me mostra onde achou?
 
-[pleased, lively voice] Se eu falar Aumenta o tempo, eu já dei uma solução. Se digo Nem vi ele sumir, quem fez o jogo ainda pode pensar no que mudar. Nas cartas, é a mesma coisa. Olha, eu ainda posso ir pra dois lugares. Agora é a vez de quem inventou.
+[interested, animated voice] Outra opção é procurar uma pesquisa guiada. No caso dos aviões, imagina uma atividade que mostra os dois modelos, pede um palpite e deixa seu filho voltar ao ponto em que cada avião caiu. Depois ele confere as distâncias na régua. É a atividade que organiza a investigação. Tirar a conclusão fica com ele.
 
-[warmly] Se ele quiser só jogar, jogue. Se preferir a conversa sobre aviões, você já sabe o quanto dá pra aproveitar ali. Agora vamos escolher uma coisa que caiba na sua semana.
+[pleased, lively voice] Se ele já consegue conferir por conta própria, deixa ele te mostrar o caminho que fez. Com os menores, você continua junto. A criança pode apontar, por exemplo, qual vídeo mostrou os dois aviões.
+
+[confident, clear, unhurried voice] E se a resposta vier de uma inteligência artificial? Ela pode escrever com toda a segurança e errar. Antes de usar a resposta, abra com seu filho a fonte indicada. Quem escreveu? Onde diz isso? Se o link nem abre, vocês ainda precisam conferir em outro lugar.
+
+[warmly] Na página onze da apostila, use uma pergunta do seu filho. Pode ser sobre qualquer coisa que ele adore. Guardem o que descobriram e o que ainda ficou em aberto.
+
+[pleased, lively voice] Às vezes a curiosidade termina numa boa resposta. Outras vezes, a criança olha pro que encontrou e diz Eu faria de outro jeito. É aí que começa a próxima aula. Como dar espaço pra ela criar uma coisa do jeito dela?
+
+[interested, animated voice] Agora, faça a atividade Dá pra concluir isso?
 ```

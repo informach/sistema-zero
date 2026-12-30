@@ -52,9 +52,118 @@ D.update({
 })
 from abertura import ICONES
 D.update(ICONES)
+D['dobras']=(
+    '<path fill="#ffd451" d="M4 12L101 5L28 44L25 28Z"/>'
+    '<path fill="#ffa83d" d="M25 28L101 5L34 33L28 44Z"/>'
+    '<path fill="#fff1ab" d="M101 5L47 42L34 33Z"/>'
+    '<path fill="#8cddff" d="M14 60L79 36L103 44L59 84L42 67Z"/>'
+    '<path fill="#518bdc" d="M42 67L103 44L57 72L59 84Z"/>'
+    '<path stroke-width="3" d="M6 37L13 34M4 79L21 73"/>'
+)
 
-def icone(nome):
-    return f'<svg aria-hidden="true" viewBox="0 0 108 88" class="vinheta"><g stroke="{INK}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round">{D[nome]}</g></svg>'
+# Vinhetas do ensaio e do caderno. Não se incorporam ao HTML das práticas salvas.
+def cabana(estado, celular=False):
+    # A câmera e os encostos ficam no mesmo lugar. Só muda a posição da toalha.
+    cadeiras = '''
+      <ellipse cx="54" cy="73" rx="52" ry="10" fill="#abdfe8" stroke="none"/>
+      <g fill="#5192e4" stroke-width="3">
+        <path d="M9 47L7 73H12L15 47M24 47L27 73H32L30 47M78 47L76 73H81L84 47M93 47L96 73H101L99 47"/>
+        <rect x="25" y="16" width="6" height="33" rx="3"/><rect x="77" y="16" width="6" height="33" rx="3"/>
+        <rect x="4" y="43" width="28" height="8" rx="3" fill="#5bd2c8"/>
+        <rect x="76" y="43" width="28" height="8" rx="3" fill="#5bd2c8"/>
+      </g>'''
+    if estado=='caiu':
+        tecido = '''<path d="M32 74Q30 61 43 62L57 56Q67 54 78 66L85 72Q81 77 67 75Z" fill="#ffc245"/>
+          <path d="M46 69L55 64M66 62L72 68" stroke="#d77724"/>'''
+    else:
+        # A soma das sobras é constante nos dois arranjos.
+        esq,dir=(30,30) if estado=='firme' else (19,41)
+        tecido = f'''<path d="M20 {esq}L21 15Q22 8 31 11Q54 19 77 11Q86 8 87 15L88 {dir}H76L75 19Q54 27 33 19L32 {esq}Z" fill="#ffcb52" stroke-width="3"/>
+          <path d="M26 16Q29 15 35 17Q54 23 73 17" stroke="#fff4be" stroke-width="3"/>'''
+        if estado=='ponta':
+            tecido += '''<circle cx="27" cy="17" r="13" stroke="#d22d52" stroke-width="4"/>
+               <path d="M11 6L15 9M6 16H11M9 27L14 24" stroke="#d22d52"/>'''
+    if not celular:
+        return cadeiras+tecido
+    return '''<rect x="2" y="6" width="104" height="76" rx="10" fill="#163663"/>
+        <rect x="8" y="11" width="92" height="57" rx="6" fill="#fef4df" stroke="none"/>
+        <path d="M15 75H93" stroke="#ebf4ff"/><path d="M15 75H51" stroke="#ffca42"/>
+        <circle cx="51" cy="75" r="3.7" fill="#ffca42" stroke="none"/>
+        <g transform="translate(19 12) scale(.65)">'''+cadeiras+tecido+'</g>'
+
+AULA_DOIS = {
+    'cabana': cabana('inicio'),
+    'cabanacaiu': cabana('caiu'),
+    'revercabana': cabana('inicio', True),
+    'pontacabana': cabana('ponta', True),
+    'cabanafirme': cabana('firme'),
+    'chinelos': '''
+      <g transform="rotate(-9 32 44)">
+        <path d="M17 38C10 7 48 1 48 27L45 66Q40 85 22 75Q15 71 18 56Z" fill="#51cfc4"/>
+        <path d="M18 47Q27 42 33 24Q35 37 46 46" stroke="#1255ae" stroke-width="6"/>
+        <circle cx="33" cy="24" r="4" fill="#ffe587"/>
+      </g>
+      <g transform="rotate(9 76 44)">
+        <path d="M91 38C98 7 60 1 60 27L63 66Q68 85 86 75Q93 71 90 56Z" fill="#51cfc4"/>
+        <path d="M90 47Q81 42 75 24Q73 37 62 46" stroke="#1255ae" stroke-width="6"/>
+        <circle cx="75" cy="24" r="4" fill="#ffe587"/>
+      </g>''',
+    'molhada': '''
+      <path d="M6 17H102"/>
+      <rect x="25" y="16" width="58" height="47" rx="4" fill="#60c9ee"/>
+      <path d="M28 27H80M28 41H80M28 54H80" stroke="#fff" stroke-width="6"/>
+      <path d="M34 9V21M74 9V21" stroke="#e18234" stroke-width="7"/>
+      <path d="M36 68q-10 13 0 13t0-13M71 68q-10 13 0 13t0-13" fill="#449fee" stroke="#1763bc" stroke-width="2"/>''',
+    'seca': '''
+      <path d="M9 36L32 17H95V60L75 74H9Z" fill="#e18530"/>
+      <path d="M30 19L10 36H75L95 19Z" fill="#ffc245"/>
+      <rect x="9" y="35" width="69" height="19" rx="8" fill="#ffe185"/>
+      <rect x="9" y="53" width="69" height="19" rx="8" fill="#ffcb52"/>
+      <path d="M19 45H67M19 63H67" stroke="#e18530"/>''',
+}
+
+def quadro_dez(tentativa=False):
+    estrelas='<path d="M0 -7 2 -2 7 -2 3 2 4 7 0 4 -4 7 -3 2 -7 -2 -2 -2Z" fill="#ffcd46" stroke-width="1.35"/>'
+    tabuleiro='<rect x="2" y="11" width="104" height="47" rx="8" fill="#173e87"/>'
+    for i in range(10):
+        x,y=16+i%5*19,24+i//5*21
+        cor='#fff' if i<7 else '#b8f3dd' if tentativa else '#3769b0'
+        tabuleiro+=f'<g transform="translate({x} {y})"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="{cor}" stroke="white" stroke-width="1.2"/>'
+        tabuleiro+=(estrelas if i<7 or tentativa else '')+'</g>'
+    if tentativa:
+        tabuleiro+='<g transform="translate(54 71) scale(1.3)">'+estrelas+'</g>'
+    return tabuleiro
+
+APOIOS = {
+    'telefone':'''<rect x="29" y="4" width="50" height="80" rx="9" fill="#4676de"/><rect x="34" y="13" width="40" height="58" rx="4" fill="#cdf3ff"/>
+        <path d="M42 36L55 23M42 49L64 27" stroke="#fff" stroke-width="5"/><path d="M50 77H58"/>''',
+    'gatoFora':'''<ellipse fill="#ade6da" cx="55" cy="76" rx="45" ry="6"/>
+        <path d="M65 69Q88 64 88 49T99 32" fill="none" stroke="#142d53" stroke-width="13"/>
+        <path d="M65 69Q88 64 88 49T99 32" fill="none" stroke="#ffae59" stroke-width="7"/>
+        <rect x="29" y="41" width="45" height="35" rx="14" fill="#ffae59"/>
+        <path fill="#ffae59" d="M18 42l3-27 13 9q13-5 24 0l14-9 3 27q0 20-28 20T18 42"/>
+        <path d="M28 38q5 6 10 0m16 0q5 6 10 0M44 45h4l-2 2ZM40 24v6m9-6v6"/>
+        <ellipse fill="white" cx="38" cy="74" rx="8" ry="5"/><ellipse fill="white" cx="63" cy="74" rx="8" ry="5"/>''',
+    'garrafa':'''<rect x="39" y="4" width="30" height="11" rx="3" fill="#1b5cf3"/>
+        <path d="M41 15H67V23Q79 29 79 38V74Q79 83 68 83H40Q29 83 29 74V38Q29 29 41 23Z" fill="#b2e8fe"/>
+        <path d="M30 42Q40 35 54 42T78 42V73Q78 82 69 82H39Q30 82 30 73Z" fill="#4ebdd5"/>
+        <path d="M39 36V60" stroke="#fff" stroke-width="5"/>
+        <path d="M56 51Q37 72 56 74Q75 72 56 51Z" fill="#fff"/>''',
+    'quadrodez':quadro_dez(),
+    'sobrou':quadro_dez(True),
+    'esconde':'''<rect x="5" y="6" width="98" height="76" rx="10" fill="#d4f6ff"/>
+        <path d="M6 60Q34 36 58 56Q83 38 102 51V71Q102 81 91 81H16Q6 81 6 71Z" fill="#8eddb8"/>
+        <path d="M31 40L14 33 24 47 18 52Q46 70 67 52Q86 44 77 24Q62 9 47 27L41 38Z" fill="#ffca4a"/>
+        <path d="M79 29L91 34 78 39Z" fill="#f49340"/><circle cx="66" cy="28" r="3" fill="#132f60"/>
+        <path d="M54 40Q41 32 27 47Q49 56 54 40Z" fill="#ef8b3e"/>
+        <circle cx="80" cy="61" r="15" fill="#fff"/><path d="M80 52V61L88 64"/>''',
+}
+def icone(nome, galeria=D):
+    if nome in APOIOS:
+        galeria=APOIOS
+    if nome in AULA_DOIS:
+        galeria=AULA_DOIS
+    return f'<svg aria-hidden="true" viewBox="0 0 108 88" class="vinheta"><g stroke="{INK}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round">{galeria[nome]}</g></svg>'
 
 def retratos():
     nomes={'pai':'julio','irma':'debinha-crianca','filho':'dede-inventor','mae':'helena'}
@@ -65,10 +174,12 @@ def tira(esq,meio,dir,descricao):
 
 TRILHAS=[
  ('panela','chama','coracao','O jantar, o fogo e o interesse da criança.'),
- ('mochila','meias','chuva','O que lembrar e quando mudar de plano.'),
- ('filme','jogar','desenho','Assistir, jogar e criar.'),
+ ('mochila','revercabana','cabanafirme','Da mochila da piscina ao vídeo da cabana. Debinha revê a queda da toalha e testa uma solução.'),
+ ('fala','busca','jogar','Fazer junto, dar uma pista e escolher um jogo que oriente.'),
  ('aviao2','aviao','fala','Compare os motores e conte o que viu.'),
  ('escudo','jogar','coracao','Segurança e companhia na partida.'),
+ ('chamada','fala','coracao','Um assunto que aproxima a família.'),
+ ('dobras','busca','folha','Investigar, comparar e conferir um palpite.'),
  ('desenho','modelo','gato','Desenhar, montar ou gravar.'),
  ('dino','agua','busca','As pistas e o esconderijo.'),
  ('relogio','convite','fala','Limite, convite e revisão.')]

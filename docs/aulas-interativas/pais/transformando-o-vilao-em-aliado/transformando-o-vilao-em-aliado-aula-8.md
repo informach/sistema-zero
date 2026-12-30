@@ -1,23 +1,27 @@
-# Aula 8. E na minha casa, por onde eu começo?
+# Aula 8. Uma ideia que é dele
 
-Montar um plano possível, ajustar a ajuda à idade e voltar a uma cena real para decidir o que manter.
+Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#8)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Voltar à cena que você escolheu | Escolher entre proteger uma rotina, assistir junto, acompanhar uma partida e oferecer uma criação. |
-| 2. Se a resposta for não | Ajustar a presença do adulto à idade, à disponibilidade e ao desejo de ajuda. |
-| 3. Um teste que cabe na semana | Preparar o convite e revisar uma experiência por uma evidência pequena, com alternativa para quem não puder participar. |
+| 1. Um assunto, três vontades | Perceber se o filho prefere desenhar, montar, explicar ou contar histórias antes de oferecer uma ferramenta. |
+| 2. Um recado que dá pra testar | Ajudar a criança a planejar para outra pessoa, experimentar uma solução e melhorar a clareza. |
+| 3. Um truque com o celular | Planejar uma sequência curta, rever o resultado e manter a experiência privada. |
 
-Apostila para baixar na aula 1. Pág. 14 • Um detalhe pra amanhã • Pág. 15 • Meu combinado da semana • Pág. 16 • O que aconteceu na nossa casa?
+Apostila para baixar na aula 1. Pág. 12 • Do interesse à primeira ideia • Pág. 13 • O sumiço do gato • Pág. 14 • A mesma ajuda na escola
 
-### Meu combinado da semana
+### Ateliê de ideias
 
-Escolha uma situação, um limite e uma forma de participar. Adapte o convite e faça uma revisão depois de experimentar.
+Monte uma proposta a partir de um interesse e de uma ação favorita. Experimente desenhar um recado que outra pessoa consiga entender.
 
-Volte a uma cena real. Escolha um ajuste, dê espaço para a resposta e decida o que manter, mudar ou deixar para outro dia.
+Pense no que ele gosta de fazer. Você pode participar como o primeiro a testar, dar uma pista sobre o que ficou confuso ou escolher uma aula que ensine a técnica e deixe a criação com ele.
 
 [Experimentar a prática](index.html#8) · [Roteiro](transformando-o-vilao-em-aliado-aula-8.roteiro.md) · [Apostila](apostila.pdf)
 
-Para concluir, assista aos vídeos e emita seu certificado. A prática é opcional.
+Para concluir, assista aos vídeos. A prática é opcional.
+
+[Registrar minha resposta da aula 8](index.html#plano-8)
+
+Que tipo de criação combina com ele?

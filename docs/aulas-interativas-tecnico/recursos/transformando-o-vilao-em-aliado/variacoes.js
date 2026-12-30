@@ -16,14 +16,14 @@ const variacoes = [
   [
     'livro',
     'O bilhete da escola',
-    'Ele precisa separar uma caixa e uma revista. Já pegou a caixa. O pedido está no seu celular. Chegou uma mensagem por cima do bilhete e ele se distraiu.',
-    'Que ajuda faria sentido agora?',
-    ['Silenciar os avisos e mostrar o pedido.', 'Anotar os dois itens num papel.'],
+    'Ele leu “traga uma caixa e uma revista”. Quando foi pegar a caixa, chegou uma mensagem por cima do bilhete. Ao voltar, lembrou do segundo item.',
+    'O que ele precisou manter na cabeça?',
+    ['O que ainda faltava separar.','Quem mandou a mensagem.'],
     [
-      'Ele confere a lista e localiza o que falta. Se ainda não lê, você pode ler com ele ou fazer dois desenhos.',
-      'A lista continua à vista e o celular pode sair de cena. Veja se ele encontra o segundo item.',
+      'Ele guardou uma parte do pedido enquanto fazia outra coisa. É a memória de trabalho entrando em ação.',
+      'O aviso chamou a atenção. Pra terminar de separar o material, ele ainda precisava se lembrar da revista.',
     ],
-    'Que sinal faria você oferecer mais ajuda? E que sinal faria você esperar?',
+    'Na sua rotina, quando seu filho precisa se lembrar de uma coisa enquanto faz outra?',
   ],
   [
     'desenho',
@@ -63,6 +63,18 @@ const variacoes = [
       'O aviso cuida do horário, mas a rodada ficaria pela metade. Vale usar o intervalo de agora pra se despedir.',
     ],
     'O que você combinaria antes de começar na próxima vez?',
+  ],
+  [
+    'fala','Ele pediu ajuda','Na chamada, ele para e sussurra “Pai, me ajuda a contar?”',
+    'Como entrar na história?', ['Contar tudo de uma vez.','Oferecer o começo e combinar quem continua.'],
+    ['A história chegou à avó. Pergunte se ele quer acrescentar alguma coisa.','“Eu conto onde foi e você conta o que aconteceu, pode ser?” Ele pode preferir que você conte tudo.'],
+    'Que sinal seu filho usa quando quer que você participe?',
+  ],
+  [
+    'busca','Dois resultados diferentes','O amigo testou em casa e o outro avião foi mais longe.',
+    'O que comparar primeiro?', ['A quantidade de curtidas de cada vídeo.','As dobras, a largada e quantas tentativas fizeram.'],
+    ['Popularidade não explica o resultado. Olhem como cada teste foi feito.','Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.'],
+    'Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?',
   ],
   [
     'modelo',
@@ -133,6 +145,18 @@ const imprevistos = [
     'Como você pode respeitar o espaço dele e continuar cuidando da segurança?',
   ],
   [
+    'fala','A ligação caiu','Seu filho estava contando uma novidade. A chamada caiu e ninguém conseguiu voltar.',
+    'O que cabe agora?', ['Sugerir um áudio curto.','Esperar outra oportunidade.'],
+    ['Deixe ele decidir se quer gravar. Confira junto o contato antes de enviar.','Se ele preferir, guardem uma pista do que queria contar.'],
+    'Como saber se ele quer continuar?',
+  ],
+  [
+    'busca','A resposta ficou pra depois','A busca acabou em propaganda. Está na hora de sair.',
+    'Como fechar?', ['Anotar a dúvida e combinar quando voltar.','Usar a primeira resposta porque está tarde.'],
+    ['Uma pergunta em aberto também é um resultado honesto.','A pressa é uma boa razão pra parar. Marquem o que ainda precisa ser conferido.'],
+    'Que outra fonte vocês poderiam consultar fora da tela?',
+  ],
+  [
     'mapa',
     'O projeto ficou pra amanhã',
     'Você esperou pra ver o desenho pronto. A criança cansou no meio e o tempo combinado acabou.',
@@ -147,15 +171,16 @@ const imprevistos = [
 ]
 function temTentativa() {
   if (n === 1) return mostrar('cena') && mostrar('meta')
+  if(n===3 && s.aba===1 && s.emCasa) return mostrar('pistaCasa')
   if (n === 3 && s.montar === 1) return s.pecaB === 2
-  if (n < 6) return mostrar('resposta') || (n === 5 && mostrar('frear'))
-  if (n === 6) return s.aba === 1 ? mostrar('ver') : mostrar('tema') && mostrar('fazer')
-  if (n === 7) return s.fase === 2
-  return s.passo === 4
+  if (n < 8) return mostrar('resposta') || (n === 5 && mostrar('frear'))
+  if (n === 8) return s.aba === 1 ? mostrar('ver') : mostrar('tema') && mostrar('fazer')
+  if (n === 9) return s.fase === 2
+  return s.passo === roteiro.length
 }
 function outraSituacao() {
   const [fig, t, caso, pergunta, opcoes, retorno, reflexao] =
-    n === 8 ? imprevistos[s.s0] : variacoes[n]
+    n === 10 ? imprevistos[s.s0] : variacoes[n]
   const feita = mostrar('adaptar')
   return (
     '<section class="transferir" aria-label="Aplicação em outra situação">' +
@@ -165,7 +190,7 @@ function outraSituacao() {
     (feita
       ? nota('O que muda', retorno[s.adaptar]) + nota('Pra levar pra casa', reflexao, 'fala')
       : ajuda('Experimente uma resposta. Depois, se quiser, compare com a outra.')) +
-    acao('variar', n === 8 ? 'Voltar ao meu plano' : 'Voltar à primeira situação', 0) +
+    acao('variar', n === 10 ? 'Voltar ao meu plano' : 'Voltar à primeira situação', 0) +
     '</section>'
   )
 }

@@ -2,7 +2,14 @@
 export function cenaDaCapa(retratos: Record<string, string>) {
   const pessoa = (nome: string, x: number, y: number, largura: number, giro: number) =>
     `<image href="${retratos[nome]}" x="${x - largura / 2}" y="${y}" width="${largura}" height="${(largura * 760) / 480}" transform="rotate(${giro} ${x} ${y + largura * 0.76})"/>`
-  const cena = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 690" role="img" aria-label="Dedé mostra a Júlio e Helena três possibilidades na tela.">
+  const usos = [
+    ['assistir', 12, 12, 161],
+    ['jogar', 181, 12, 137],
+    ['comunicar', 326, 12, 194],
+    ['pesquisar', 12, 116, 274],
+    ['criar', 294, 116, 226],
+  ] as const
+  const cena = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 690" role="img" aria-label="Dedé mostra a Júlio e Helena cinco possibilidades na tela.">
     <defs>
       <path id="brilho" d="M0 -21Q3 -3 17 0Q3 3 0 21Q-3 3 -17 0Q-3 -3 0 -21Z"/>
       <path id="pista" d="M-8 120H205C280 120 229 44 329 44S369 120 462 120H540M205 120H462M39 120C88 120 76 184 137 184S169 120 205 120"/>
@@ -32,12 +39,12 @@ export function cenaDaCapa(retratos: Record<string, string>) {
       <circle cx="266" cy="-11" r="4" fill="#98b7e7"/>
       <g clip-path="url(#visor)">
         <rect width="532" height="223" fill="#dcf0ff"/>
-        ${['assistir', 'jogar', 'criar']
+        ${usos
           .map(
-            (nome, i) => `<g transform="translate(${12 + i * 172} 18)">
-         <rect width="164" height="187" rx="19" fill="#fffeff"/>
-         <g transform="translate(12 21) scale(1.3)" stroke="#142d53" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${retratos[nome]}</g>
-         <text x="82" y="162" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="26" fill="#10254c">${nome}</text></g>`,
+            ([nome, x, y, largura]) => `<g transform="translate(${x} ${y})">
+         <rect width="${largura}" height="95" rx="19" fill="#fffeff"/>
+         <g transform="translate(${y === 12 ? 6 : 20} ${y === 12 ? 18 : 12}) scale(${y === 12 ? 0.62 : 0.81})" stroke="#142d53" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${retratos[nome]}</g>
+         <text x="${y === 12 ? 74 : 120}" y="55" text-anchor="start" font-family="Nunito,sans-serif" font-weight="800" font-size="${y === 12 ? 21 : 24}" fill="#10254c">${nome}</text></g>`,
           )
           .join('')}
       </g>

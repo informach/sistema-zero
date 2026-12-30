@@ -11,7 +11,7 @@ const { renderCertificatePdf } = await import(
 )
 const slug = 'transformando-o-vilao-em-aliado'
 const dir = resolve(import.meta.dir, '../../../aulas-interativas/pais', slug)
-const { blocks } = await Bun.file(resolve(dir, `${slug}-aula-8.manifesto.json`)).json()
+const { blocks } = await Bun.file(resolve(dir, `${slug}-aula-10.manifesto.json`)).json()
 const config = blocks.find((b: { key: string }) => b.key === 'certificado').content
 const image = await Bun.file(resolve(import.meta.dir, 'certificado.png')).bytes()
 const local = 'https://cdn.sistemazero.test/certificado.png'

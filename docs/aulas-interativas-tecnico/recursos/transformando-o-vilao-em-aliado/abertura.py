@@ -1,7 +1,19 @@
 """Artes originais para a abertura, a comparação do fogo e o mapa de interesses."""
 from base64 import b64encode
 
+def aviao_lateral(quantidade):
+    # O que varia é a fileira lateral. Manter cabine, asa e pintura nas duas imagens.
+    return (
+        '<path d="M13 40L5 14H17L37 36H80Q92 36 102 50Q105 58 86 58H22Q13 58 9 49L5 40Z" fill="#f8fcff"/>'
+        '<path d="M13 40L5 14H17L37 36Z" fill="#559cff"/><path d="M16 53H100" stroke="#4880cb"/>'
+        '<path d="M46 52H68L38 77H25Z" fill="#ffce59"/><path d="M85 41H93L98 47H85Z" fill="#78e1ea"/>'
+        + ''.join(f'<circle cx="{23+i*8}" cy="45" r="2.2" stroke="none" fill="#112c53"/>' for i in range(quantidade))
+    )
+
 ICONES = {
+    'poucas':aviao_lateral(2),
+    'casainteira': '<path fill="#ffefbc" d="M18 34L54 10L90 34V78H18Z"/><path fill="#ff8f75" d="M6 35L54 4L102 35L95 45L54 18L13 45Z"/><path fill="#91d7ff" d="M28 43H46V60H28Z"/><path d="M37 43V60M28 51H46"/><path fill="#6b9df7" d="M58 78V42H79V78"/><circle cx="64" cy="61" r="2" fill="#ffce59" stroke="none"/><path d="M9 78H99"/>',
+    'janelas':aviao_lateral(8),
     'tenis': '<path fill="#ffb358" d="M17 55L12 9L29 21Q43 17 49 21L66 10L62 45Q55 58 17 55Z"/><path d="M23 32L30 34M49 34L55 32M34 40H43L39 44Z"/><path fill="#659bf3" d="M6 45Q24 52 40 45L60 34L76 54Q99 54 103 67V78H6Z"/><path fill="#fff" d="M6 68H103V79H6Z"/><path d="M48 53L60 44M57 59L68 51" stroke="#fff"/><path d="M17 43Q23 37 30 44V50H17ZM38 44Q44 36 51 41V48H38Z" fill="#ffb358"/>',
     'aulas': '<rect x="6" y="6" width="96" height="55" rx="7" fill="#91d7ff"/><path fill="#fff1bd" d="M7 51L32 29L48 42L62 23L101 51V55Q101 61 96 61H11Q7 61 7 55Z"/><path d="M54 62V82M31 83H77"/><circle cx="54" cy="33" r="18" fill="white"/><path fill="#ffc150" d="M50 24L63 33L50 42Z"/>',
     'tablet': '<rect x="5" y="9" width="98" height="70" rx="9" fill="#476cca"/><rect x="13" y="17" width="82" height="54" rx="5" fill="white"/><circle fill="#ffd253" cx="37" cy="44" r="16"/><path d="M37 28V60M21 44H53M64 39H82M64 48H82"/><path d="M37 28A16 16 0 0 1 53 44H37Z" fill="#4ccdb2"/>',
@@ -83,6 +95,23 @@ def cozinha():
 """ + panela() + """
     </g></svg>"""
 
+def celular(modo,icone):
+    """O mesmo aparelho. As ações mudam sem cartelas de texto."""
+    def figura(nome,x,y,w):
+        return f'<g transform="translate({x} {y}) scale({w/108})">'+icone(nome).split('>',1)[1].rsplit('</svg>',1)[0]+'</g>'
+    base = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">'
+      '<rect width="800" height="450" fill="#deefff"/>'
+      '<rect x="46" y="25" width="708" height="400" rx="52" fill="#03295f"/>'
+      '<rect x="64" y="43" width="672" height="364" rx="36" fill="#f6fbff"/>'
+      '<circle cx="82" cy="225" r="8" fill="#365688"/>')
+    if modo=='album':
+        conteudo=figura('janelas',192,52,407)
+    elif modo=='comparar':
+        conteudo=figura('poucas',96,95,295)+figura('janelas',414,95,295)+'<path stroke="#9db6d9" stroke-width="4" d="M400 90V360"/>'
+    else:
+        raise ValueError(modo)
+    return base+conteudo+'</svg>'
+
 def paineis(artes,cenas,icone):
     def uri(svg):
         return 'data:image/svg+xml;base64,'+b64encode(svg.encode()).decode()
@@ -90,30 +119,92 @@ def paineis(artes,cenas,icone):
     artes['cozinha']=uri(COZINHA)
     artes['balcao']=uri(BALCAO)
     artes['tenis']=uri(icone('tenis').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
-    # As cartelas do ensaio acompanham a fala. A comparação só aparece depois da pausa.
-    grupos={
-        'panela':['cozinha','cozinha'],
-        'busca':[None,None,'cozinha'],
-        'mochila': [None,['aulas','tablet'],['totem'],['folha','chamada'],['chamada'],None],
-        'chama':['fogao','fogao',['risco'],['risco','panela'],None],
-        'chamada':[['filme','chamada'],None,None,None,None,None],
-        'coracao':[['desenho','folha'],None,None,None,['dino','musica','bola'],None,['tenis','caixa']],
-        'fala':[None,['filme','coracao'],['filme','jogar','desenho'],None,None],
-        'mapa':[['tenis','fala','agua'],None,None,None],
-    }
-    for cena in cenas:
-        if cena['funcao']=='Fechamento':
-            continue
-        if cena['arte'] in grupos:
-            for fala,painel in zip(cena['falas'],grupos.pop(cena['arte']),strict=True):
-                if painel:
-                    fala['painel']=painel
-                    if isinstance(painel,list):
-                        for key in painel:
-                            artes[key]=uri(icone(key).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
-        if cena['arte']=='chamada':
-            for fala in cena['falas'][3:5]:
-                fala['objeto']='tenis'
-        if cena['arte']=='coracao':
-            cena['falas'][1]['objeto']='desenho'
-    assert not grupos
+    for modo in ('album','comparar'):
+        artes['app-'+modo]=uri(celular(modo,icone))
+    grupos=[
+      [
+        "cozinha",
+        "cozinha"
+      ],
+      [
+        None,
+        None
+      ],
+      [
+        None,
+        None,
+        [
+          "aulas",
+          "tablet",
+          "totem"
+        ],
+        [
+          "folha",
+          "chamada"
+        ],
+        [
+          "chamada"
+        ],
+        None,
+        None
+      ],
+      [
+        None,
+        None,
+        None,
+        "cozinha"
+      ],
+      [
+        "fogao",
+        [
+          "risco",
+          "panela"
+        ],
+        None
+      ],
+      [
+        [
+          "filme",
+          "chamada"
+        ],
+        [
+          "chamada"
+        ],
+        None,
+        None,
+        [
+          "filme",
+          "jogar",
+          "fala",
+          "busca",
+          "desenho"
+        ],
+        None
+      ],
+      [
+        None,
+        "cozinha",
+        [
+          "filme",
+          "desenho"
+        ],
+        [
+          "coracao",
+          "tablet"
+        ],
+        None
+      ],
+      [None,None,['jogar','gato','aviao'],None],
+      ['app-album',None,'app-comparar',None],
+      ['app-album','app-comparar',None],
+      [None,None,None],
+      [['janelas','coracao'],None,'app-comparar'],
+      [None,None,['mapa'],None],
+    ]
+    for cena,grupo in zip(cenas,grupos,strict=True):
+        for fala,painel in zip(cena['falas'],grupo,strict=True):
+            if painel:
+                fala['painel']=painel
+                if isinstance(painel,list):
+                    for key in painel:
+                        artes[key]=uri(icone(key).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))

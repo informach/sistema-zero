@@ -18,6 +18,8 @@ with sync_playwright() as pw:
     page.evaluate("document.fonts.ready")
     capa=page.locator('.capa-familia')
     assert capa.locator('image').count()==3 and capa.evaluate("e=>e.scrollHeight<=e.clientHeight+1")
+    assert capa.locator('text').all_text_contents()==['assistir','jogar','comunicar','pesquisar','criar']
+    assert capa.locator('text').evaluate_all("ns=>ns.every(n=>n.getBBox().x+n.getBBox().width<n.parentElement.querySelector('rect').getBBox().width)")
     capa.screenshot(path=str(Path(__file__).with_name('capa-apostila.png')))
     layout=page.locator('.page').evaluate_all(r"""pages=>pages.map(p=>{
       const rect=p.getBoundingClientRect()
@@ -63,7 +65,7 @@ def field_name(widget):
 widgets=[field_name(a.get_object()) for p in reader.pages for a in p.get('/Annots',[]) if a.get_object().get('/Subtype')=='/Widget']
 assert set(reader.get_fields())==set(names)==set(widgets)
 print('Verificação',len(names),len(widgets),len(doc),len(doc[1].get_links()))
-assert len(names)==len(widgets)==24 and len(doc)==16 and len(doc[1].get_links())==len(doc)-2
+assert len(names)==len(widgets)==28 and len(doc)==18 and len(doc[1].get_links())==len(doc)-2
 target.write_bytes(raw)
 print(len(doc),'páginas,',len(names),'campos e',len(doc[1].get_links()),'links no índice.')
 doc.close()

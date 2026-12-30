@@ -114,7 +114,7 @@ function testarMapa() {
   )
 }
 function vezNoMapa(k, i) {
-  if (n !== 6 || s.aba !== 1) return false
+  if (n !== 8 || s.aba !== 1) return false
   if (k === 'convidar') {
     recebendo = true
     render('#visitante')

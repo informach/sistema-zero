@@ -18,6 +18,7 @@ aside{padding:12px}aside label{display:block;color:#46536e;margin:6px 10px 12px}
 nav a{padding:10px;min-height:48px;display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;font-weight:800;border-radius:12px;line-height:1.25}
 nav a:hover{background:#eef3fa}nav a[aria-current]{background:#e6f0ff;color:#012c73}span{font-weight:800;font-size:.9rem;width:32px;height:32px;display:grid;place-items:center;flex:none;background:#eef3fa;border-radius:50%;color:#46536e}
 nav a[aria-current] span{background:#0062d6;color:white}
+#esquecer{font:inherit;color:inherit;text-decoration:underline;cursor:pointer;border:none;background:transparent;padding:10px}
 iframe{width:100%;display:block;min-height:240px}
 [hidden],select{display:none}footer{color:#46536e;font-size:.94rem;margin:14px}
 :focus-visible{outline:3px solid #b45b00;outline-offset:3px}
@@ -34,32 +35,135 @@ header .baixar{background:#ffdb75;color:#10284a;padding:8px 14px;border-radius:1
 </style>
 <header><div><img src="__LOGO__" alt="Sistema Zero Família"><b>Escola de Pais</b></div>
 <h1>Transformando o vilão em aliado</h1>
-<p>Escolha uma situação para experimentar a sós ou em família. Tente quantas vezes quiser.</p>
-<a href="apostila.pdf" download target="_blank" rel="noopener" class="baixar">Baixar apostila em PDF</a><a href="producao-flat2d/percurso.html">Percurso</a><a href="guia.html" target="_blank" rel="noopener">Guia ilustrado</a><a href="apostila.html" target="_blank" rel="noopener">Caderno no celular</a><a href="leitura.html" target="_blank" rel="noopener">Ler as aulas</a></header>
+<p>Experimente a cena da aula. Depois, responda pensando no seu filho. Na aula 10, suas respostas viram um plano pra sua família.</p>
+<a href="#plano">Aula 10 · Plano Telas Aliadas</a><a href="apostila.pdf" download target="_blank" rel="noopener" class="baixar">Baixar apostila em PDF</a><a href="producao-flat2d/percurso.html">Percurso</a><a href="guia.html" target="_blank" rel="noopener">Guia ilustrado</a><a href="apostila.html" target="_blank" rel="noopener">Caderno no celular</a><a href="leitura.html" target="_blank" rel="noopener">Ler as aulas</a></header>
 <article><aside><label for="trocar">Práticas do curso</label><select id="trocar" aria-label="Escolha uma prática"></select><nav aria-label="Práticas">__LINKS__</nav></aside>
-<div><div id="materiais"></div>__FRAMES__<div class="atalhos"><a id="ler" target="_blank" rel="noopener">Ler esta aula</a><a id="folha" target="_blank" rel="noopener">Abrir ficha da aula</a><a id="proxima">Próxima prática</a></div><footer>Prévia local. As escolhas ficam nesta página enquanto ela estiver aberta. O certificado é emitido na plataforma.</footer></div></article>
+<div><div id="materiais"></div><template id="planoModelo">__PLANO__</template>__FRAMES__<div class="atalhos"><a id="ler" target="_blank" rel="noopener">Ler esta aula</a><a id="folha" target="_blank" rel="noopener">Ver na apostila</a><a id="proxima">Próxima prática</a></div><footer>Prévia local. <span id="memoria">As escolhas ficam nesta página enquanto ela estiver aberta.</span> <button type="button" hidden id="esquecer">Apagar mapa deste navegador</button></footer></div></article>
 <script>
 const frames=[...document.querySelectorAll('iframe')],links=[...document.querySelectorAll('nav a')],selector=document.querySelector('select')
 links.forEach((a,i)=>{selector.add(new Option((i+1)+'. '+a.lastChild.textContent,i))})
 selector.onchange=()=>location.hash=Number(selector.value)+1
-addEventListener('message',e=>{const f=frames.find(x=>x.contentWindow===e.source);if(f&&Number.isFinite(e.data?.h)){const height=Math.min(1600,Math.max(240,e.data.h+5));if(Number(f.height)!==height)f.height=height}})
+addEventListener('message',e=>{const f=[...document.querySelectorAll('iframe')].find(x=>x.contentWindow===e.source);if(f&&Number.isFinite(e.data?.h)){const height=Math.min(f.id==='plano'?4500:1600,Math.max(240,e.data.h+5));if(Number(f.height)!==height)f.height=height}})
+let mapaConfirmado
+function memorizar(state){
+ const mapa=state?.passo===2?state:state?.mapa
+ mapaConfirmado=mapa?.passo===2?{topics:[mapa.tema,mapa.segundo,mapa.terceiro].filter(Number.isInteger),uses:mapa.usos}:undefined
+}
+// Só na prévia local. No curso, a plataforma salva o progresso na conta do responsável.
+if(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)){
+ const chave='sz:vilao:mapa:v7:'+location.pathname
+ const aviso=document.getElementById('memoria'),apagar=document.getElementById('esquecer')
+ const repor=state=>frames[0].contentWindow.postMessage({type:'repor-mapa',state},'*')
+ const campos=({passo,tema,segundo,terceiro,usos}={})=>Object.fromEntries(
+   Object.entries({passo,tema,segundo,terceiro,usos}).filter(([,v])=>Number.isInteger(v)))
+ function indicar(salvo){
+   aviso.textContent=salvo?'As opções do mapa ficam neste navegador. Os textos digitados ficam só na página.':'As escolhas ficam nesta página enquanto ela estiver aberta.'
+   apagar.hidden=!salvo
+ }
+ try{
+   const salvo=JSON.parse(localStorage.getItem(chave))
+   if(salvo?.ed===7){
+     memorizar(salvo)
+     indicar(true)
+     addEventListener('load',()=>repor(salvo),{once:true})
+   }
+ }catch{indicar(false)}
+ addEventListener('message',e=>{
+   if(e.source!==frames[0].contentWindow||e.data?.state?.ed!==7)return
+   const {state}=e.data
+   const opcoes={ed:7,...campos(state)}
+   if(state.mapa?.passo===2)opcoes.mapa=campos(state.mapa)
+   memorizar(opcoes)
+   if(mapaConfirmado&&['#1',''].includes(location.hash))atalhoPlano(0)
+   try{localStorage.setItem(chave,JSON.stringify(opcoes));indicar(true)}catch{indicar(false)}
+ })
+ apagar.onclick=()=>{
+   try{localStorage.removeItem(chave);indicar(false);repor(null);memorizar(null);document.getElementById('banco')?.remove();show()}catch{aviso.textContent='Não foi possível apagar o mapa neste navegador.'}
+ }
+}
+const chavePlano='sz:vilao:plano:v1:'+location.pathname
+let planoSalvo,volatil=!(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname))
+function lerPlano(){
+ if(volatil)return
+ try{
+  const salvo=JSON.parse(localStorage.getItem(chavePlano))
+  if(salvo?.telas===1&&(!planoSalvo||salvo.seq>=planoSalvo.seq))planoSalvo=salvo
+ }catch{volatil=true}
+}
+function situacao(f){f.contentWindow.postMessage({type:'situacao-plano',volatil},'*')}
+addEventListener('message',e=>{
+ const f=document.getElementById('plano')
+ if(!f||e.source!==f.contentWindow||e.data?.state?.telas!==1)return
+ planoSalvo=e.data.state
+ if(!volatil)try{localStorage.setItem(chavePlano,JSON.stringify(planoSalvo))}catch{volatil=true}
+ situacao(f)
+})
+function abrirPlano(n){
+ lerPlano()
+ const f=document.createElement('iframe')
+ f.id='plano'
+ f.title=n===9?'Plano Telas Aliadas':'Respostas da família · Aula '+(n+1)
+ f.setAttribute('sandbox','allow-scripts allow-modals allow-downloads')
+ f.onload=()=>{
+  f.contentWindow.postMessage({type:'repor-mapa',state:planoSalvo||{},familyInterests:mapaConfirmado},'*')
+  situacao(f)
+ }
+ f.srcdoc=document.getElementById('planoModelo').content.textContent.replace('data-etapa="10"','data-etapa="'+(n+1)+'"')
+ frames[9].after(f)
+ requestAnimationFrame(()=>f.scrollIntoView({block:'start'}))
+}
 const fichas=__FICHAS__,porAula=__PAGINAS__
+function atalhoPlano(n){
+ const next=document.getElementById('proxima')
+ next.href='#plano-'+(n+1)
+ next.textContent=n===0?'Guardar meu mapa →':'Registrar minha resposta →'
+ next.target='_self';next.onclick=null
+}
 function show(){
- const n=/^#[1-8]$/.test(location.hash)?Number(location.hash.slice(1))-1:0
- frames.forEach((f,i)=>{f.hidden=i!==n;links[i].removeAttribute('aria-current')})
+ document.getElementById('plano')?.remove()
+ const planejando=/^#plano(?:-([1-9]))?$/.exec(location.hash)
+ const banco=location.hash==='#banco'
+ const extra=location.hash==='#5-jogo'?4:location.hash==='#3-perguntas'?2:null
+ const n=planejando?Number(planejando[1]||10)-1:extra!==null?extra:banco?9:/^#(?:[1-9]|10)$/.test(location.hash)?Number(location.hash.slice(1))-1:0
+ frames.forEach((f,i)=>{f.hidden=!!planejando||banco||i!==n;links[i].removeAttribute('aria-current')})
  links[n].setAttribute('aria-current','page')
  selector.value=n
  document.getElementById('ler').href='leitura.html#a'+(n+1)
  document.getElementById('folha').href='apostila.html#'+fichas[porAula[n][0]].id
  const material=document.getElementById('materiais')
  material.innerHTML='<b>Apostila</b>'+porAula[n].map(p=>'<a target="_blank" rel="noopener" href="apostila.html#'+fichas[p].id+'">Pág. '+p+' • '+fichas[p].titulo+'</a>').join('')
+ if(n===0)material.insertAdjacentHTML('beforeend','<a href="mapa-de-interesses.pdf" target="_blank" rel="noopener">Ver os 84 interesses para imprimir</a>')
+ if(!planejando&&!banco&&n===9)material.insertAdjacentHTML('afterbegin','<a href="#plano">Abrir meu plano</a>')
+ if(planejando)material.innerHTML='<a href="#'+(n+1)+'">Voltar à prática da aula '+(n+1)+'</a>'+(n<9?'<b>Respostas da família · Aula '+(n+1)+'</b>':'<a href="#banco">Banco de ideias da família</a>')
+ let acervo=document.getElementById('banco')
+ if(n===9&&!planejando)material.insertAdjacentHTML('beforeend',banco?'<a href="#10">Voltar à prática da aula 10</a>':'<a href="#banco">Banco de ideias da família</a>')
+ if(banco&&!acervo){
+   acervo=document.createElement('iframe')
+   acervo.id='banco'
+   acervo.title='Banco de ideias da família'
+   acervo.setAttribute('sandbox','allow-scripts')
+   acervo.onload=()=>acervo.contentWindow.postMessage({type:'repor-mapa',state:{},familyInterests:mapaConfirmado},'*')
+   acervo.src='banco-de-ideias.html'
+   frames[9].after(acervo)
+ }
+ if(acervo)acervo.hidden=!banco
  const next=document.getElementById('proxima')
- next.href=n===7?'apostila.html#plano':'#'+(n+2)
- next.textContent=n===7?'Anotar meu combinado':'Próxima prática →'
- next.target=n===7?'_blank':'_self'
+ if(extra!==null) frames[n].contentWindow.postMessage('abrir-recurso','*')
+ const seguirAula=[1,2,3,4,6,7,9].includes(n+1)
+ next.href=seguirAula?'producao-flat2d/ensaio.html#'+(n===1?'2-__RETOMADA_A2__':n+2):n===frames.length-1?'apostila.html#plano':'#'+(n+2)
+ next.textContent=seguirAula?(n===1?'Continuar a aula 2 · Parte 2 →':'Ver a aula '+(n+2)+' →'):n===frames.length-1?'Anotar meu combinado':'Próxima prática →'
+ next.target=n===frames.length-1?'_blank':'_self'
  next.rel='noopener'
- next.onclick=()=>{if(n<7)requestAnimationFrame(()=>{frames[n+1].scrollIntoView({block:'start'});frames[n+1].focus({preventScroll:true})})}
- requestAnimationFrame(()=>frames[n].contentWindow.postMessage('medir-pratica','*'))
+ next.onclick=()=>{if(!seguirAula&&n<frames.length-1)requestAnimationFrame(()=>{frames[n+1].scrollIntoView({block:'start'});frames[n+1].focus({preventScroll:true})})}
+ if(planejando){
+  next.onclick=null;next.target='_self'
+  next.href=n===9?'#10':'producao-flat2d/ensaio.html#'+(n+2)
+  next.textContent=n===9?'Meu combinado da semana':'Ver a aula '+(n+2)+' →'
+  abrirPlano(n)
+  return
+ }
+ if(!banco&&extra===null&&(n===0&&mapaConfirmado||[2,3,4,5,6,7,8].includes(n)))atalhoPlano(n)
+ requestAnimationFrame(()=>(banco?acervo:frames[n]).contentWindow.postMessage('medir-pratica','*'))
 }
 addEventListener('load',show);addEventListener('hashchange',show);show()
 </script></html>

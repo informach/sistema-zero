@@ -1,0 +1,13 @@
+.rotas-familia{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rotas-familia:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.rotas-familia button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px 3px;font-size:.94rem;border:2px solid #cbd9ef;color:#012c73}
+.rotas-familia button[aria-pressed=true]{background:#e6f0ff;color:#012c73;border-color:#1b5cf3;box-shadow:inset 0 -3px #1b5cf3}
+.rotas-familia button[aria-pressed=true]::before{content:none}
+.rotas-familia .cena{display:block;width:46px;line-height:0}
+.rotas-familia svg{width:100%}
+.pedido-figuras{display:flex;justify-content:center;gap:7%;background:#f2f7ff;border-radius:16px;padding:12px;margin-bottom:12px}
+.pedido-figuras svg{width:31%;max-width:110px}
+.pista-familia{margin:0 auto 16px;max-width:380px}
+.pista-familia figcaption{margin:6px 2px;line-height:1.3;font-weight:700;color:#123b70;text-align:center}
+@media(max-width:360px){.rotas-familia button{font-size:.87rem}}
+@media(min-width:490px){.rotas-familia:has(button:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}.rotas-familia button{font-size:1rem}}

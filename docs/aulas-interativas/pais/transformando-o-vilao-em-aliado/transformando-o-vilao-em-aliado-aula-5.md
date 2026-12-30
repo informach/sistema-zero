@@ -1,6 +1,6 @@
 # Aula 5. Como acompanhar sem pegar o controle?
 
-Acompanhar uma tentativa, acolher a frustração e proteger o filho dentro e fora da partida.
+Escolher um jogo, reconhecer o que seu filho testa e decidir quando ajudar. Se quiser, montar uma partida pra ele.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#5)
 
@@ -14,10 +14,14 @@ Apostila para baixar na aula 1. Pág. 8 • Uma rodada do lado dele • Pág. 9 
 
 ### Uma rodada do seu lado
 
-Compare as duas tentativas na curva. Depois teste a sua. Veja também a mochila, o horário de saída e o pedido de contato.
+Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo.
 
-Confira idade, contato e compras. Combinem a saída antes da partida. Depois, se ele quiser, ouça o que tentou.
+Confira idade, contatos e compras. Comparem duas jogadas, ofereça uma referência como a placa da curva ou escolha um jogo que permita rever as tentativas. Você também pode montar uma partida em Criar um jogo.
 
 [Experimentar a prática](index.html#5) · [Roteiro](transformando-o-vilao-em-aliado-aula-5.roteiro.md) · [Apostila](apostila.pdf)
 
 Para concluir, assista aos vídeos. A prática é opcional.
+
+[Registrar minha resposta da aula 5](index.html#plano-5)
+
+Que jogo ele costuma escolher? Você também pode marcar que ele não joga.

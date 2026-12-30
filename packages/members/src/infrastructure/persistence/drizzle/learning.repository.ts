@@ -24,6 +24,7 @@ import type { Database } from './db'
 import {
   attemptView,
   readConhecaTemasFeitos,
+  readFamilyInterests,
   readLearningAttempts,
   readLearningProgress,
   writeLearningAttempt,
@@ -146,6 +147,9 @@ export class DrizzleLearningRepository implements LearningRepository {
   }
   async getProgress(owner: LearningOwner, lessonId: string) {
     return readLearningProgress(this.db, owner, lessonId)
+  }
+  async getFamilyInterests(owner: LearningOwner, courseId: string) {
+    return readFamilyInterests(this.db, owner, courseId)
   }
   async listConhecaTemasFeitos(owner: LearningOwner) {
     return readConhecaTemasFeitos(this.db, owner)

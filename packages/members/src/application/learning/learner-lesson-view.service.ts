@@ -61,6 +61,7 @@ export class LearnerLessonViewService {
     const structure = {
       ...facts.structure,
       conhecaFeitos: facts.conhecaFeitos ?? [],
+      ...(facts.familyInterests ? { familyInterests: facts.familyInterests } : {}),
       progress: {
         sectionId: facts.structure.sections.some(
           (section) => section.id === facts.learning.sectionId,

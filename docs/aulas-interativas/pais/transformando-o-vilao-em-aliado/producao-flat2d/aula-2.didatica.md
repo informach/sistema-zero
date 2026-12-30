@@ -1,20 +1,54 @@
-# Aula 2 · O que é que ele precisa pensar?
+# Aula 2 · O que meu filho precisa desenvolver?
 
-Reconhecer memória de trabalho, controle inibitório e flexibilidade nas decisões do cotidiano, sem atribuir rótulos à criança.
+Reconheça as habilidades que seu filho usa para se organizar, pensar e resolver problemas. Entenda por que ele precisa exercitá-las e o que a tecnologia pode oferecer.
 
 [Ensaiar a aula](ensaio.html#2)
 
-## 1. Antes de sair
+## 1. O que a criança precisa desenvolver?
 
-Parte 1 · Situação · tela de 1.8 s · [Ensaiar](ensaio.html#2-1)
+Parte 1 · Pergunta · [Ensaiar](ensaio.html#2-1)
 
 **Helena**
 
-Sabe quando a gente fala “Eu acabei de te pedir isso, filho”? Vamos dar uma olhada no que cabe nesse intervalo entre pedir e ele conseguir fazer.
+Na aula passada, a gente viu que a tela é uma ferramenta poderosa. E que, pra aproveitar bem essa ferramenta, o primeiro passo é conhecer os interesses do nosso filho.
+
+**Helena**
+
+Você já registrou os interesses do seu filho? É muito importante fazer isso. Nas próximas aulas, você vai usar o que marcou pra adaptar os exemplos ao que ele gosta de fazer.
+
+**Helena**
+
+Se ainda não registrou, pausa aqui, volta à aula um e preenche o Mapa de Interesses do Meu Filho. Depois, volta pra cá.
+
+[Voltar ao mapa da aula 1](../index.html#1)
+
+**Helena**
+
+Agora, pensa comigo. Quando a gente fala em aproveitar esse interesse pra ajudar no desenvolvimento do nosso filho, de que habilidades a gente tá falando?
+
+**Helena**
+
+A gente quer que ele consiga prestar atenção, lembrar do que precisa fazer, pensar antes de agir, encontrar uma saída quando alguma coisa dá errado... E quer que ele aprenda a pensar por conta própria, a chegar às próprias conclusões.
+
+**Helena**
+
+Pra você conseguir perceber as oportunidades de exercitar tudo isso na tela, primeiro eu quero te mostrar como essas habilidades aparecem no dia a dia. Vamos começar com uma coisa simples. Arrumar uma mochila.
+
+## 2. A mochila da piscina
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#2-2)
+
+**Helena narra**
+
+A Debinha adora ir à piscina. Hoje o Júlio vai com ela. E quem vai conferir se tá tudo na mochila é você. Presta atenção no que ele vai pedir.
+
+**Debinha**
+
+Pai, já dá pra ir?
 
 **Júlio**
 
-Filha, põe a toalha e os chinelos na mochila, por favor.
+Já, filha. Põe a toalha e os chinelos na mochila, por favor.
 
 **Debinha**
 
@@ -26,53 +60,45 @@ Tem uma seca na gaveta de baixo.
 
 **Helena narra**
 
-Ela vai até a gaveta, procura a toalha, encontra uma bem grande, dobra pra caber e fecha a mochila.
-
-**Helena narra**
-
-Você lembra o que ainda falta pôr lá dentro?
+Ela vai até a gaveta, acha uma toalha enorme, dobra uma vez, dobra de novo, faz caber e fecha a mochila. E aí, dá pra ir? O que ficou faltando?
 
 Esperar 4 segundos em silêncio.
 
-## 2. Faltaram os chinelos
+## 3. O que ficou faltando?
 
-Parte 1 · Resposta · faixa de 2.2 s · [Ensaiar](ensaio.html#2-2)
-
-**Helena**
-
-Os chinelos! Se você se distraiu com a história da toalha, olha quanta coisa aconteceu entre o pedido e a hora de fechar a mochila. Pra lembrar dos chinelos enquanto resolve o problema da toalha, a Debinha usa a memória de trabalho.
-
-**Helena**
-
-Se a gente tá com pressa, eu falo logo “Pega os chinelos, filha”. Agora imagina que hoje dá pra esperar um pouquinho.
-
-**Júlio**
-
-Filha, eram duas coisas. A toalha já foi. Lembra da outra?
-
-**Debinha**
-
-Não sei, pai. O que era mesmo?
-
-**Júlio**
-
-E quando você sai da água, o que você põe no pé?
-
-**Debinha**
-
-Ah! Eu ia levar os chinelos!
-
-**Helena**
-
-Se a primeira pista não ajudou, dá pra dar outra. E se ela continuar sem lembrar, a gente mostra. O que eu quero evitar é ficar repetindo “Pensa, filha, pensa” quando ela já pensou e ainda precisa de mim.
-
-## 3. Pai, já sei!
-
-Parte 2 · Situação · tela de 1.8 s · [Ensaiar](ensaio.html#2-3)
+Parte 1 · Explicação · [Ensaiar](ensaio.html#2-3)
 
 **Helena narra**
 
-Os chinelos já estão na mochila. O Júlio tá no telefone com a avó, e a Debinha quer contar que aprendeu a mergulhar.
+Os chinelos! Você lembrou? Ou ficou tão preocupado com a toalha que esqueceu dos chinelos também?
+
+**Helena narra**
+
+Pra resolver o problema da toalha sem esquecer dos chinelos, ela precisava manter na cabeça a outra parte do pedido. Essa capacidade de guardar uma informação por um tempinho e usar essa informação enquanto faz outra coisa é a memória de trabalho.
+
+**Helena**
+
+É aquela hora em que a gente pensa “Mas eu acabei de te pedir isso, filha!” Só que olha quanta coisa aconteceu entre o pedido e a hora de fechar a mochila.
+
+**Debinha**
+
+Peraí, pai! A toalha tá aqui... Ih, esqueci os chinelos!
+
+**Helena**
+
+Agora imagina seu filho na escola. A professora fala “Abre o livro na página vinte, lê o primeiro parágrafo e responde às duas primeiras perguntas”.
+
+**Helena**
+
+Enquanto procura a página, ele precisa lembrar do que vai fazer quando chegar lá. E, na hora de responder, precisa usar o que acabou de ler. Olha a memória de trabalho aparecendo de novo!
+
+## 4. Quando é a minha vez?
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#2-4)
+
+**Helena narra**
+
+A mochila tá pronta. Enquanto o Júlio termina de falar com a avó no telefone, a Debinha se lembra de uma novidade.
 
 **Debinha**
 
@@ -80,11 +106,11 @@ Pai, pai! Eu aprendi a...
 
 **Júlio**
 
-Só um pouquinho, filha. A vó tá terminando de contar uma coisa.
+Eu quero saber, filha. Só um pouquinho que a vó tá terminando de falar.
 
-**Helena narra**
+**Helena**
 
-O Júlio põe a mão no ombro dela. Assim que a avó termina, ele volta pra ouvir a novidade.
+Ele põe a mão no ombro dela. E, assim que a avó termina...
 
 **Júlio**
 
@@ -94,27 +120,25 @@ Pronto, filha. O que você ia me contar?
 
 Eu já consigo mergulhar sem tampar o nariz!
 
+**Helena narra**
+
+Na hora de arrumar a mochila, a Debinha precisava lembrar de uma coisa. Aqui ela sabia direitinho o que queria dizer. O esforço foi outro. Ela precisou segurar a vontade de falar naquele instante.
+
 **Helena**
 
-Ela teve que segurar a vontade de falar por um instante. A gente chama esse freio de controle inibitório. E olha como o pai ajudou. Ele mostrou que tinha ouvido e depois deu a vez pra ela.
+Sabe esse freio que a gente usa pra conseguir esperar a vez? A gente chama isso de controle inibitório.
 
-## 4. E agora, choveu
+**Helena**
 
-Parte 2 · Impasse · faixa de 1.8 s · [Ensaiar](ensaio.html#2-4)
+E esse freio faz falta até na hora de responder uma mensagem. Sabe quando você fica bravo, escreve um monte de coisa e, na hora de mandar, pensa “Opa, melhor ler isso de novo”?
+
+## 5. E agora que choveu?
+
+Parte 1 · Impasse · [Ensaiar](ensaio.html#2-5)
 
 **Helena narra**
 
-Quando eles vão sair, cai uma chuva daquelas. A piscina do prédio fecha. Agora é outro problema.
-
-**Helena narra**
-
-O que muda pra Debinha quando ela descobre que hoje não vai ter piscina?
-
-Esperar 4 segundos em silêncio.
-
-## 5. Um plano pra sala
-
-Parte 2 · Resposta · faixa de 2.0 s · [Ensaiar](ensaio.html#2-5)
+Agora sim, tudo pronto pra sair. Só que cai uma chuva daquelas. A piscina do prédio fechou.
 
 **Debinha**
 
@@ -122,68 +146,260 @@ Ah, pai… Eu queria tanto ir!
 
 **Júlio**
 
-Eu também. Quer que eu fique aqui com você um pouco?
+Eu também, filha. Quer que eu fique aqui com você um pouco?
+
+**Helena**
+
+Passa um tempo. Aí a Debinha olha pra toalha que deu tanto trabalho pra guardar.
 
 **Debinha**
 
-E se a gente fizer uma cabana com as toalhas?
+Pai, e se a gente fizer uma cabana com as toalhas?
 
 **Helena**
 
-Demorou um pouco. Ela ficou chateada e depois encontrou outro jeito de aproveitar a tarde. Mudar o plano quando alguma coisa muda é um exemplo de flexibilidade cognitiva. Ela pode precisar de ajuda pra isso também.
+A Debinha ficou triste. Aos poucos, com o pai ali do lado, foi se acalmando. Conseguir lidar com o que a gente sente, mesmo precisando de ajuda, faz parte da regulação emocional.
 
-## 6. Na hora da tarefa
+**Helena narra**
 
-Parte 3 · Explicação · tela de 2.0 s · [Ensaiar](ensaio.html#2-6)
-
-**Helena**
-
-Lembrar do pedido, segurar uma vontade e mudar de plano. Essas três habilidades fazem parte das funções executivas. São alguns dos recursos que a gente usa pra conseguir fazer o que tinha em mente, mesmo quando aparece uma distração.
+Agora repara na mudança de plano. A piscina fechou. O que mais dá pra fazer? Essa capacidade de mudar de caminho quando a situação muda é a flexibilidade cognitiva.
 
 **Helena**
 
-E tem uma dúvida que pode aparecer na hora da tarefa. “Ué, na escola é pra guardar o celular e agora tem pesquisa pra fazer em casa?” Imagina que a professora pediu pra escolher um bicho e escrever uma frase sobre onde ele vive.
+E a criatividade? Tá na ideia de usar como teto a mesma toalha que ia servir pra se secar. Uma coisa é aceitar mudar de plano. Outra é inventar uma possibilidade que ninguém ali tinha pensado ainda.
+
+## 6. Como um plano sai do papel?
+
+Parte 1 · Explicação · [Ensaiar](ensaio.html#2-6)
 
 **Helena**
 
-O celular pode ficar guardado na aula e ajudar a consultar uma fonte aqui em casa. O que a professora pediu foi a frase. Se o livro já traz a informação, ele serve também.
+Pra dar conta de uma tarefa do começo ao fim, a gente usa um conjunto de habilidades que chamamos de funções executivas. A memória de trabalho, o controle inibitório e a flexibilidade cognitiva são três das mais importantes.
 
 **Helena**
 
-Seu filho escolheu o tubarão. Vocês abrem um vídeo. Aparece aquela boca enorme e agora ele quer saber quantos dentes tem.
+Agora pensa num trabalho de escola em grupo. A apresentação é na sexta. Se o seu filho deixar pra quinta à noite e só aí descobrir que precisava entrevistar alguém, complicou, né?
 
 **Helena**
 
-Como você ajudaria ele a lembrar o que foi procurar, sem fazer a pesquisa por ele?
-
-Esperar 5 segundos em silêncio.
-
-## 7. Voltar ao pedido
-
-Parte 3 · Aplicação · faixa de 1.9 s · [Ensaiar](ensaio.html#2-7)
+Nesse caso, fazer um planejamento é olhar pra sexta e pensar de trás pra frente. “Pra apresentar, eu preciso montar os slides. Pra montar os slides, preciso ter a entrevista. Então, quando é que eu tenho que falar com essa pessoa?”
 
 **Helena**
 
-Eu diria “Nossa, também quero saber dos dentes. Vamos anotar pra depois? O que mesmo você ia procurar?” Se ele não lembrar, a gente relê a tarefa. Eu deixaria o caderno aberto ali do lado.
+E pra se organizar ele precisa combinar quem vai fazer o quê, separar o material e ir conferindo o que falta. Se a pessoa só puder na quarta, lá vai ele rever o plano. Percebe como essas habilidades trabalham juntas?
+
+## 7. O que entrou em ação?
+
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#2-7)
 
 **Helena**
 
-Lembra dos chinelos? Aqui também ele precisa guardar uma coisa na cabeça enquanto faz outra. A pergunta no caderno dá uma ajuda pra memória de trabalho. Achou onde o tubarão vive? Dá pra fechar o vídeo e deixar que ele escreva do jeito dele.
+Na correria a gente costuma ver o resultado. “Esqueceu de novo.” “Me interrompeu de novo.” Hoje a gente olhou pra tudo que uma criança precisa fazer pra conseguir lembrar, esperar e se organizar. E um esquecimento, sozinho, diz bem pouco sobre o que ela já consegue fazer.
 
 **Helena**
 
-Na prática Uma pista de cada vez, compare o que sobra pro filho resolver depois de cada ajuda. Na página quatro da apostila tem os três exemplos pra você reconhecer essas habilidades sem ter de decorar os nomes.
+Agora é a sua vez. Faça a atividade “O que entrou em ação?”
 
-## 8. Olhe para a tentativa
+[Prática · O que entrou em ação?](../index.html#2)
 
-Parte 3 · Fechamento · faixa de 2.2 s · [Ensaiar](ensaio.html#2-8)
+## 8. Como ela chegou à resposta?
 
-**Helena**
-
-Na próxima pesquisa, espera um pouquinho antes de apontar a pergunta. Ele voltou sozinho ao caderno? Então, dessa vez você já pode ajudar um pouco menos. Se ainda se perdeu, vocês leem juntos. É assim que ele ganha outras chances de praticar.
+Parte 2 · Pergunta · [Ensaiar](ensaio.html#2-8)
 
 **Helena**
 
-E será que dá pra perceber essas tentativas quando seu filho tá se divertindo na tela? Vamos olhar pra três cenas quase iguais por fora.
+Lembra da Debinha arrumando a mochila pra ir à piscina, na primeira parte desta aula? Como é que a gente sabe se ela entendeu por que aquela era a toalha certa pra levar?
 
-[Prática · Uma pista de cada vez](../index.html#2)
+**Helena**
+
+Será que ela sabia por que precisava de uma toalha seca ou só pegou a que o pai indicou?
+
+Esperar 3 segundos em silêncio.
+
+**Helena**
+
+Só de olhar pra mochila, a gente não sabe. Vamos voltar àquela hora em que ela encontrou a toalha molhada e ouvir o que ela tinha pensado.
+
+## 9. Qual toalha levar?
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#2-9)
+
+**Helena narra**
+
+Imagina a mesma cena com um pedacinho a mais da conversa.
+
+**Debinha**
+
+Pai, a minha toalha tá molhada!
+
+**Júlio**
+
+Ué, filha, e se você levar essa mesmo?
+
+**Debinha**
+
+Mas, pai, como eu vou me secar com ela molhada?
+
+**Júlio**
+
+É mesmo! Tem uma seca na gaveta de baixo.
+
+**Helena narra**
+
+Agora deu pra entender. Ela sabe que vai sair da piscina molhada. Pra se secar, precisa de uma toalha que absorva a água. Por isso foi procurar uma seca.
+
+**Helena**
+
+Pra explicar isso, a Debinha precisou organizar o pensamento. Conseguiu ligar o que ia acontecer com o que precisava levar. E quando acontece uma coisa que ela não sabe explicar? Como é que ela vai descobrir?
+
+## 10. A cabana da Debinha
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#2-10)
+
+**Helena narra**
+
+Lembra que choveu e a piscina fechou? A Debinha e o Júlio pegaram aquela toalha grandona e fizeram uma cabana com duas cadeiras.
+
+**Debinha**
+
+Pai, filma pra eu mostrar a minha cabana pra vó?
+
+**Júlio**
+
+Pronto, filha. Tô filmando!
+
+**Debinha**
+
+Oi, vó! Olha a minha ca...
+
+**Debinha**
+
+Ah, pai! Apaga! Caiu tudo!
+
+**Júlio**
+
+Ué, o que será que aconteceu?
+
+**Debinha**
+
+Acho que eu empurrei a cadeira.
+
+**Helena narra**
+
+O que a gente precisaria ver pra saber se foi isso mesmo?
+
+Esperar 4 segundos em silêncio.
+
+## 11. Dá pra ver o que aconteceu?
+
+Parte 2 · Investigação · [Ensaiar](ensaio.html#2-11)
+
+**Helena**
+
+Se foi a cadeira que saiu do lugar, será que dá pra ver a hora em que ela se mexeu? Olha o que ficou gravado.
+
+**Júlio**
+
+Filha, eu filmei a hora que caiu! Quer ver antes de apagar?
+
+**Debinha**
+
+Quero! Deixa eu ver!
+
+**Júlio**
+
+E aí? Deu pra ver se a cadeira mexeu?
+
+**Debinha**
+
+Não, ela nem mexeu. Peraí, pai! Volta um pouquinho.
+
+**Debinha**
+
+Ó, tá escorregando! Desse lado só tinha uma pontinha!
+
+**Júlio**
+
+E agora, como é que a gente faz?
+
+**Debinha**
+
+Puxa pra cá, pai! Se sobrar dos dois lados, acho que fica!
+
+**Helena narra**
+
+Eles ajeitam a toalha e a Debinha entra de novo. Dessa vez, o teto fica no lugar.
+
+**Debinha**
+
+Deu certo! Pai, agora filma!
+
+## 12. O que ela fez pra descobrir?
+
+Parte 2 · Explicação · [Ensaiar](ensaio.html#2-12)
+
+**Helena**
+
+Reparou que a primeira ideia da Debinha foi que ela tinha empurrado a cadeira? Isso é uma hipótese. Uma explicação que ela ainda precisava conferir.
+
+**Helena**
+
+Quando ela viu que a cadeira nem se mexeu, precisou mudar de ideia. Lembra da flexibilidade que a gente viu na primeira parte?
+
+**Helena**
+
+Olha a lógica da Debinha. Ela comparou os dois lados. Bem do lado que caiu, tinha só uma pontinha de toalha. Se foi por isso que escorregou, o que deve acontecer se sobrar mais pano ali?
+
+**Helena**
+
+Ela dividiu melhor a toalha entre as duas cadeiras e fez o teste. Dessa vez, funcionou. Ela saiu de um palpite, procurou uma explicação, pensou numa solução e conferiu se dava certo. É assim que o raciocínio ajuda a resolver um problema.
+
+**Helena**
+
+Pensa numa conta de matemática que deu um resultado estranho. “Será que eu somei errado? Ou será que usei o preço de um produto no lugar do outro?” Pra descobrir, seu filho precisa voltar ao que fez e conferir onde a conta deixou de fazer sentido.
+
+## 13. O que o celular tornou possível?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#2-13)
+
+**Helena**
+
+E sabe qual foi o vídeo que mais ajudou a Debinha? Justamente aquele que ela queria apagar!
+
+**Helena**
+
+Lá de dentro da cabana, ela não conseguia ver as duas pontas da toalha. Com o celular, ela pôde ver de fora o que aconteceu lá dentro. E voltar bem no instante em que a toalha escorregou.
+
+**Helena**
+
+O celular ia servir pra mostrar a cabana pra avó. Acabou virando uma ferramenta pra investigar por que ela caiu. O que mudou foi o uso.
+
+## 14. Pra que ela vai usar isso na vida?
+
+Parte 2 · Fechamento · [Ensaiar](ensaio.html#2-14)
+
+**Helena**
+
+Pensa em quantas vezes seu filho vai precisar fazer um plano, segurar uma vontade, tomar uma decisão ou resolver um problema que nunca viu antes. Na escola, nas amizades, mais tarde no trabalho...
+
+**Helena**
+
+As funções executivas e o raciocínio são importantes a vida inteira. Essas habilidades se desenvolvem aos poucos e precisam ser exercitadas.
+
+**Helena**
+
+Pra aprender a decidir, ele precisa ter a chance de decidir. Pra aprender a planejar, precisa ter alguma coisa pra planejar. E pra aprender a resolver problemas, precisa poder testar uma ideia, ver o que aconteceu e tentar de novo.
+
+**Helena**
+
+E é aí que a tela pode virar uma grande aliada. Lembra dos interesses do seu filho? Numa coisa que ele já adora fazer, dá pra aproveitar os recursos da tecnologia pra ele comparar, experimentar e conferir uma ideia. Foi o que aconteceu com o vídeo da cabana.
+
+**Helena**
+
+E pra ajudar seu filho a praticar, será que você precisa ficar o tempo todo do lado dele? Na próxima aula, a gente vai conversar sobre isso.
+
+**Helena**
+
+Agora, pense no seu filho e registre em que situação do dia a dia ele mais precisa da sua ajuda.
+
+[Plano Telas Aliadas](../index.html#plano-2)

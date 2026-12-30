@@ -1,77 +1,89 @@
-# Aula 7 · O que a criança descobre quando alguém joga?
+# Aula 7 · Como descobrir se a resposta faz sentido?
 
-Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas.
+Ajudar a transformar uma curiosidade em pergunta, conferir uma fonte e reconhecer o que falta saber.
 
 [Fala integral](../transformando-o-vilao-em-aliado-aula-7.roteiro.md) · [Direção e continuidade](README.md) · [Alinhamento](ALINHAMENTO.md)
 
-## video-a7-filhote · A ideia nasceu de um interesse
+## video-a7-palpite · Qual vai mais longe?
 
-Reconhecer por que alguém pode gostar de criar um jogo mesmo sem experiência técnica. Cerca de 89 s com as pausas. Cenário `sala`. Grupo de objetos `caderno`. Elenco helena, julio, dede-inventor, debinha-crianca.
-
-| Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
-|---|---|---|---|---|---|---|
-| 1 | “Quando o André era pequeno, gostava muito de jogar.” | medio-da-professora | Transição “A vez de inventar” (2.0 s). Helena conta a lembrança em primeira pessoa. Retomar uma experiência de autoria sem projetar resultados profissionais. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 2 | “Lembra da seta que o Dedé desenhou?” | medio-da-professora | Helena vira as quatro cartas para baixo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 3 | “Pai, acha o filhote pela pista. Não vale chutar!” | proximo | Faixa “Quatro lugares pra procurar” (2.7 s). Debinha convida Júlio para uma brincadeira de esconder, situação ilustrativa distinta do relato de Helena. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 4 | “Vamos jogar do jeito que a Debinha inventou?” | superior | Grade fixa. Árvore e pedra na primeira linha, ambas com água. Mesma ordem embaixo, sem água. Filhote oculto. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
-| 5 | “Tá perto da água!” | proximo | Ela dá a pista sem apontar. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 6 | “Agora é a sua vez de olhar as quatro cartas.” | superior | Voltar à grade completa. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
-| 7 | “Com essa pista, dá pra saber com certeza onde ele tá?” | superior | Segurar a grade completa, sem destaque, ao lado da menina. Pausa de 5 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Situação |
-| 8 | “Eu posso ir na pedra ou na árvore. As duas tão perto da água.” | proximo | Faixa “Duas respostas servem” (2.2 s). Marcar toda a linha de cima. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 9 | “Ah, eu esqueci! Ele tá atrás de uma árvore!” | proximo | Cruzar as cartas das árvores com as da água. Abrir só a de cima à esquerda. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 10 | “Você precisou guardar a primeira pista enquanto usava a segunda.” | medio-da-professora | Helena ao lado do resultado, sem trocar cartas. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Resposta |
-
-**Debinha** “Pai, acha o filhote pela pista. Não vale chutar!”
-
-**Debinha** “Tá perto da água!”
-
-**Júlio** “Eu posso ir na pedra ou na árvore. As duas tão perto da água.”
-
-**Debinha** “Ah, eu esqueci! Ele tá atrás de uma árvore!”
-
-**Último quadro.** Helena ao lado do resultado, sem trocar cartas.
-
-## video-a7-pistas · Mudar uma coisa e conferir
-
-Contrastar acertar uma vez com testar se as pistas distinguem uma resposta. Cerca de 96 s com as pausas. Cenário `sala`. Grupo de objetos `caderno`. Elenco helena, debinha-crianca.
+Trocar uma pergunta vaga por outra que dê para investigar. Cerca de 64 s com as pausas. Cenário `sala`. Grupo de objetos `caderno`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Se a brincadeira fosse adivinhar, duas respostas possíveis até podiam deixar o jogo mais divertido.” | medio-da-professora | Transição “Ele acertou por sorte?” (2.3 s). Mostrar por um instante as duas cartas válidas. A escolha da regra continua com a autora. Voltar à grade completa. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Impasse |
-| 2 | “Agora você vai escolher uma pista.” | superior | Exibir na visão de autor uma estrela discreta na árvore de cima e manter a grade. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
-| 3 | “O que você acrescenta? Na fileira de cima ou atrás de uma árvore?” | superior | Mostrar as duas opções equivalentes. Não antecipar a eliminação. Pausa de 6 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Impasse |
-| 4 | “A fileira de cima tem os mesmos dois lugares perto da água.” | superior | Faixa “O que a pista muda?” (2.1 s). Mostrar os dois testes em sequência. Apagar a seleção anterior antes de cada teste. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Resposta |
-| 5 | “Por isso eu gosto tanto de ensinar a criar jogos.” | medio-da-professora | Alternar planejar, esperar, rever. Um verbo por ação. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 6 | “Na página treze da apostila estão as quatro cartas.” | medio-da-professora | Faixa “O teste no papel” (1.9 s). Apoio 13. Separar visão de autor da visão de jogador. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 1 | “O Dedé gosta de avião de verdade e de avião de papel também.” | conjunto | Modelo amarelo de bico fino e azul de asa larga. Folhas de mesmo tamanho. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 2 | “Pai, qual desses dois é melhor?” | proximo | Dedé segura os aviões um ao lado do outro. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 3 | “Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?” | proximo | Pai olha a área livre, sem pessoas no trajeto. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 4 | “Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?” | proximo | Dedé escolhe o amarelo. Mostrar que ainda é um palpite. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 5 | “Repara como a pergunta mudou.” | medio-da-professora | Trocar a busca genérica por uma pergunta de distância. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 6 | “O que você procuraria num vídeo pra saber se o palpite dele faz sentido?” | medio-da-professora | Sem mostrar os resultados. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Explicação |
+| 7 | “Eu ia querer ver os dois modelos voando e até onde cada um chegou.” | medio-da-professora | Adulto pesquisa. Sem navegação real, conta ou dados da criança. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 2. “perto da água”
-- Linha 3. “Na fileira de cima”
-- Linha 3. “atrás de uma árvore”
+- Linha 5. “melhor avião de papel”
+- Linha 7. “Avião de papel, asa larga, bico fino, distância.”
 
-**Último quadro.** Apoio 13. Separar visão de autor da visão de jogador.
+**Dedé** “Pai, qual desses dois é melhor?”
 
-## video-a7-instrucoes · O que a tela acrescenta?
+**Júlio** “Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?”
 
-Entender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar. Cerca de 115 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena.
+**Dedé** “Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?”
+
+**Último quadro.** Adulto pesquisa. Sem navegação real, conta ou dados da criança.
+
+## video-a7-fontes · Quem mostrou e como sabe?
+
+Comparar uma afirmação e um registro, identificando o que cada um sustenta. Cerca de 79 s com as pausas. Cenário `sala`. Grupo de objetos `tablet`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Na mesa, dá pra cobrir as cartas com a mão.” | medio-da-professora | Transição “Uma regra na tela” (2.0 s). Mostrar a mesma grade de quatro cartas. No bloco da água sobram as duas de cima. No bloco da árvore sobra a da esquerda em cima. Manter as posições e marcar o que saiu. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 2 | “Quando você escreve as instruções que o computador vai seguir, você tá programando.” | medio-da-professora | Apontar os dois espaços para pistas. Restaurar todas as cartas antes de trocar as condições. Não mostrar a resposta. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 3 | “Se eu pedir uma carta com árvore e com pedra ao mesmo tempo, quantas vão servir?” | medio-da-professora | Manter a grade, sem resultado. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Explicação |
-| 4 | “Nenhuma! Olha o que aconteceu.” | medio-da-professora | Faixa “Nenhuma também ensina” (2.2 s). As duas árvores recebem uma marca, seguida das duas exclusões. Nenhuma carta muda de posição. Voltar aos campos editáveis. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Resposta |
-| 5 | “Na prática O esconderijo do filhote, tem um desafio pra quem inventa as pistas.” | medio-da-professora | A previsão de quem inventa fica oculta enquanto o outro joga. Mostrar apenas a comparação com o resultado depois do palpite. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 6 | “Numa aula da nossa plataforma Kids, por exemplo, a criança faz um passarinho sumir e aparecer.” | medio-da-professora | Faixa “Quem decide o próximo teste?” (2.8 s). Helena em quadro. O passarinho é só um exemplo oral. Sem logotipo, interface comercial ou convite. Crédito de autoria apenas na ficha interna. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 7 | “Se eu falar Aumenta o tempo, eu já dei uma solução.” | medio-da-professora | Voltar às duas cartas com água. Quem inventou escolhe se quer revisar. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 8 | “Se ele quiser só jogar, jogue.” | medio-da-professora | Helena fecha com possibilidades de mesmo peso. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 1 | “Imagina que vocês acharam dois resultados.” | conjunto | Exemplo fictício. Marcar molde à venda. Apenas o amarelo voa. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 2 | “Viu, pai? Falei que era o fininho!” | proximo | Dedé aponta a chegada. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 3 | “Foi longe mesmo! E o de asa larga foi até onde?” | proximo | Júlio aguarda sem corrigir. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 4 | “Ih, esse ele nem jogou.” | proximo | Voltar à mesa. Azul continua parado. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 5 | “O vídeo mostra que o avião de bico fino foi longe.” | medio-da-professora | Manter separados autor, interesse e demonstração. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 6 | “Agora olha o segundo resultado.” | medio-da-professora | Exemplo didático. Uma linha comum, régua de zero a quatro, amarelo no quatro e azul no três. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 7 | “Agora dá pra dizer que o de bico fino sempre vai mais longe?” | medio-da-professora | Repetir o registro sem marcar resposta. Pausa de 5 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Comparação |
+| 8 | “Dá pra dizer que, nessa tentativa, o amarelo foi mais longe.” | medio-da-professora | Enquadrar a expressão nessa tentativa. Voltar às duas folhas da casa. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Comparação |
+
+**Dedé** “Viu, pai? Falei que era o fininho!”
+
+**Júlio** “Foi longe mesmo! E o de asa larga foi até onde?”
+
+**Dedé** “Ih, esse ele nem jogou.”
+
+**Último quadro.** Enquadrar a expressão nessa tentativa. Voltar às duas folhas da casa.
+
+## video-a7-testar · Hora de conferir
+
+Usar o que encontrou para testar uma hipótese e explicar a conclusão com as próprias palavras. Cerca de 151 s com as pausas. Cenário `sala`. Grupo de objetos `caderno`. Elenco helena, dede-inventor, julio.
+
+| Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
+|---|---|---|---|---|---|---|
+| 1 | “Vamos fazer três lançamentos com cada um? Eu marco onde caiu e você lança.” | proximo | Área livre, longe do rosto. Pai marca o chão, sem medir a criança. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 2 | “Pai, o amarelo ganhou a primeira. Nas outras duas foi o azul!” | proximo | Três pares de marcas com formas diferentes. Amarelo à frente uma vez, azul duas. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 3 | “Olha que legal. O Dedé foi procurar uma resposta na tela e voltou pro corredor com uma ideia de como conferir.” | medio-da-professora | Rever o palpite e o resultado lado a lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 4 | “Se fosse seu filho, como você ajudaria ele a explicar o que descobriu?” | medio-da-professora | Helena espera, sem completar a frase. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Aplicação |
+| 5 | “Eu começaria com Você achava que o amarelo ia ganhar.” | medio-da-professora | Mostrar as três marcas. Manter a que contraria a primeira conclusão. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 6 | “No começo, dá pra fazer essa comparação juntos.” | medio-da-professora | O adulto seleciona as fontes e mantém a pergunta visível. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 7 | “Outra opção é procurar uma pesquisa guiada.” | medio-da-professora | A mesma linha de lançamento e o mesmo registro da turma. Ocultar as medidas até o palpite. Revelar quatro e três metros, sem afirmar qual é melhor. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 8 | “Se ele já consegue conferir por conta própria, deixa ele te mostrar o caminho que fez.” | medio-da-professora | Separar a escolha das fontes da interpretação. Sem busca aberta para os pequenos. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
+| 9 | “E se a resposta vier de uma inteligência artificial?” | medio-da-professora | Adulto conduz. Exemplo inventado, sem inserir dados pessoais ou exigir conta. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Prática |
+| 10 | “Na página onze da apostila, use uma pergunta do seu filho.” | medio-da-professora | Apoio 11. Mostrar pergunta, pista e dúvida. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Prática |
+| 11 | “Às vezes a curiosidade termina numa boa resposta.” | medio-da-professora | Apagar o registro. Um dinossauro desenhado no papel abre a próxima aula. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 12 | “Agora, faça a atividade Dá pra concluir isso?” | medio-da-professora | Fechar na prática. Não revelar o resultado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 6. “Ué, eu nem vi ele sumir”
-- Linha 7. “Aumenta o tempo”
-- Linha 7. “Nem vi ele sumir”
-- Linha 7. “Olha, eu ainda posso ir pra dois lugares.”
+- Linha 5. “Você achava que o amarelo ia ganhar. E aí, o que aconteceu?”
+- Linha 5. “O azul é o melhor”
+- Linha 5. “Foi em todas?”
+- Linha 6. “Filho, quando você descobrir, me mostra onde achou?”
+- Linha 11. “Eu faria de outro jeito”
+- Linha 12. “Dá pra concluir isso?”
 
-**Último quadro.** Helena fecha com possibilidades de mesmo peso.
+**Júlio** “Vamos fazer três lançamentos com cada um? Eu marco onde caiu e você lança.”
+
+**Dedé** “Pai, o amarelo ganhou a primeira. Nas outras duas foi o azul!”
+
+**Último quadro.** Fechar na prática. Não revelar o resultado.

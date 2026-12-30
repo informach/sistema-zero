@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "modeloDeProducao": "ElevenLabs v4",
+  "master": "O texto integral orienta a montagem. Helena narra. Cada personagem grava suas falas. Confira os turnos no storyboard e os lotes em vozes/.",
+  "direcaoDeVoz": "producao-flat2d/cenas.json",
+  "pausaEntrePartes": {
+    "tag": "[long pause]",
+    "alvoDeEdicaoSegundos": 3,
+    "duracaoGarantidaPelaTag": false
+  },
+  "clipes": ["video-a10-rotina", "video-a10-convite", "video-a10-semana"],
+  "intervencoes": []
+}

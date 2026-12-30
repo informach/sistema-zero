@@ -1,12 +1,12 @@
+[curious] Pai, já dá pra ir?
+
+[long pause]
+
 [excited] Pai, a minha toalha tá molhada!
 
 [long pause]
 
-[curious] Não sei, pai. O que era mesmo?
-
-[long pause]
-
-[excited] Ah! Eu ia levar os chinelos!
+[excited] Peraí, pai! A toalha tá aqui... Ih, esqueci os chinelos!
 
 [long pause]
 
@@ -22,19 +22,59 @@
 
 [long pause]
 
-[curious] E se a gente fizer uma cabana com as toalhas?
+[curious] Pai, e se a gente fizer uma cabana com as toalhas?
 
 [long pause]
 
-[excited] Pai, consegui fazer igual!
+[excited] Pai, a minha toalha tá molhada!
 
 [long pause]
 
-[excited] É que eu queria fazer uma que passasse dentro da montanha.
+[curious] Mas, pai, como eu vou me secar com ela molhada?
 
 [long pause]
 
-[excited] Vou fazer um pedacinho saindo do outro lado!
+[curious] Pai, filma pra eu mostrar a minha cabana pra vó?
+
+[long pause]
+
+[excited] Oi, vó! Olha a minha ca...
+
+[long pause]
+
+[excited] Ah, pai! Apaga! Caiu tudo!
+
+[long pause]
+
+[excited] Acho que eu empurrei a cadeira.
+
+[long pause]
+
+[excited] Quero! Deixa eu ver!
+
+[long pause]
+
+[excited] Não, ela nem mexeu. Peraí, pai! Volta um pouquinho.
+
+[long pause]
+
+[excited] Ó, tá escorregando! Desse lado só tinha uma pontinha!
+
+[long pause]
+
+[excited] Puxa pra cá, pai! Se sobrar dos dois lados, acho que fica!
+
+[long pause]
+
+[excited] Deu certo! Pai, agora filma!
+
+[long pause]
+
+[curious] Não sei, pai. O que era mesmo?
+
+[long pause]
+
+[excited] Ah! Os chinelos!
 
 [long pause]
 

@@ -1,84 +1,138 @@
-# Aula 3 · Assistir, jogar ou criar?
+# Aula 3 · Como ajudar meu filho a desenvolver essas habilidades?
 
-Descobrir o que a criança decide, que ajuda recebe e como escolher uma atividade para o que ela quer fazer.
+Conheça três jeitos de participar e veja como alternar entre eles conforme a rotina da família e a ajuda de que seu filho precisa em cada momento.
 
 [Fala integral](../transformando-o-vilao-em-aliado-aula-3.roteiro.md) · [Direção e continuidade](README.md) · [Alinhamento](ALINHAMENTO.md)
 
-## video-a3-curva · A mesma curva
+## video-a3-curva · Fazer junto
 
-Comparar observar uma decisão e escolher a própria jogada. Cerca de 83 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
+Dividir o desafio com o filho e deixar que ele tome uma decisão. Cerca de 192 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Se você passar pela sala e vir esse carro amarelo chegando na curva, dá pra saber o que o Dedé tá fazendo?” | medio-da-professora | Transição “Na última curva” (1.8 s). Mostrar apenas a tela. Amarelo perto da curva e vermelho na frente. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 2 | “Freia, freia! Ih, passou direto de novo.” | proximo | Amarelo sai na curva. Abrir o quadro e revelar a barra de um vídeo. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 3 | “O Dedé tá assistindo a uma corrida gravada.” | conjunto | Repetir o instante anterior à curva na barra do vídeo. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
-| 4 | “Acabou o vídeo. Agora ele abriu o jogo e escolheu a mesma pista.” | conjunto | Faixa “Dessa vez ele dirige” (2.2 s). Fechar o vídeo e só depois mostrar o controle na mão. Mesma curva e orientação. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Impasse |
-| 5 | “E você, filho? Faz essa curva como?” | proximo | Júlio se senta ao lado. Dedé já está com o controle. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
-| 6 | “Vou tentar por dentro, pai. Olha só.” | proximo | Dedé olha para a curva e mantém o dedo no botão. Não revelar o desfecho antes da pausa. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
-| 7 | “O vermelho tá passando.” | comparacao | Congelar os dois carros antes da curva. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Impasse |
-| 8 | “Se o controle estivesse na sua mão, o que você faria?” | comparacao | Nenhum caminho realçado. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Impasse |
-| 9 | “O Dedé tirou o dedo do acelerador.” | conjunto | Faixa “Hora de frear” (1.8 s). Dedo relaxa antes da curva. Mostrar a trajetória inteira. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Resposta |
-| 10 | “Assistindo, ele podia gritar freia que o carro ia continuar do mesmo jeito.” | medio-da-professora | Comparar antecipar e agir, sem pódio. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
+| 1 | “Na aula passada, a gente viu que as crianças e os adolescentes precisam desenvolver várias habilidades pra lidar com os desafios da escola e da vida.” | medio-da-professora | Helena abre a aula. Mostrar um trabalho escolar e a organização das tarefas do dia, sem repetir a cena da cabana. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
+| 2 | “E essas habilidades precisam de treino.” | medio-da-professora | Uma sequência de tarefas no aparelho muda de ordem por iniciativa do filho. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Pergunta |
+| 3 | “Hoje a gente vai conversar sobre três jeitos de usar as telas como aliadas pra ajudar seu filho a praticar essas habilidades.” | medio-da-professora | Helena olha para quem assiste. Voltar à sala sem cartela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
+| 4 | “Cada família tem a sua rotina.” | medio-da-professora | Helena apresenta situações possíveis. A fala citada é um exemplo, sem introduzir outro personagem. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
+| 5 | “Por isso vale a pena conhecer os três jeitos.” | medio-da-professora | Helena fala com o responsável. Mostrar o relógio e o celular. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Pergunta |
+| 6 | “Vamos comparar? No mesmo jogo, com o mesmo desafio, olha como o Júlio pode ajudar o Dedé de três jeitos diferentes.” | medio-da-professora | Apresentar o celular de Dedé com o carro parado. Guardar a posição inicial para as três versões. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
+| 7 | “O primeiro jeito é fazer junto.” | medio-da-professora | Abrir o plano da sala. Júlio senta à direita do filho. Celular na horizontal nas mãos de Dedé. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Pergunta |
+| 8 | “Pai, vem cá. Eu ponho a estrada e o carro vai parar na grama!” | proximo | Dedé mostra o celular na horizontal. O carro amarelo sai da esquerda. Bandeira embaixo. A peça reta acaba na grama à direita. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 9 | “Deixa eu ver. Ah, tem que chegar lá na bandeirinha?” | proximo | Júlio se inclina. O filho continua com o celular. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 10 | “É. Só posso trocar essa do meio, ó.” | proximo | Dedé retira a peça. Mostrar o espaço vazio e as opções de curva para cima, reta e curva para baixo, nessa ordem. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 11 | “O carro vem da esquerda.” | detalhe | Mostrar o tabuleiro de frente sem destaque nas opções. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 12 | “Se vocês estivessem jogando juntos, como é que você entraria nessa brincadeira?” | detalhe | Esperar com a peça ainda fora do tabuleiro. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Situação |
+| 13 | “Vamos fazer assim? Eu venho com o dedo daqui do carro e você vem de lá da bandeira. Vamos ver onde a gente se encontra.” | proximo | Pai segue o trecho da esquerda e para na borda do espaço vazio. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 14 | “O meu parou aqui embaixo. O seu tá do lado... Já sei, pai!” | proximo | Dedé vem da bandeira e toca na borda inferior do espaço vazio. Retirar os dois dedos antes da seleção. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 15 | “Tem que virar pra cá! Olha, chegou!” | proximo | Encaixar a curva para baixo. Só depois o carro chega à bandeira. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 16 | “Repara no que o Júlio fez.” | medio-da-professora | Rever a posição dos dedos e só depois a curva. Não atribuir a decisão ao pai. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
+| 17 | “Se o Júlio dissesse Põe essa aqui, filho, o carro também ia chegar.” | medio-da-professora | Deixar o carro na chegada. Helena comenta a alternativa sem encenar uma segunda partida. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 18 | “E com um filho adolescente?” | medio-da-professora | Mostrar duas páginas de uma apresentação. O filho move uma delas depois de ouvir a opinião. Manter Helena como narradora, sem atribuir a Dedé a idade do exemplo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 19 | “Fazer junto é uma boa escolha quando seu filho quer companhia ou ainda precisa de ajuda pra começar.” | medio-da-professora | Fechar na dupla junto ao celular e na curva escolhida por Dedé. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 10. “freia”
+- Linha 4. “Deixa que eu tento sozinho”
+- Linha 17. “Põe essa aqui, filho”
+- Linha 18. “Me conta o que você quer explicar. Se eu ficar com alguma dúvida, eu te falo”
 
-**Dedé** “Freia, freia! Ih, passou direto de novo.”
+**Dedé** “Pai, vem cá. Eu ponho a estrada e o carro vai parar na grama!”
 
-**Júlio** “E você, filho? Faz essa curva como?”
+**Júlio** “Deixa eu ver. Ah, tem que chegar lá na bandeirinha?”
 
-**Dedé** “Vou tentar por dentro, pai. Olha só.”
+**Dedé** “É. Só posso trocar essa do meio, ó.”
 
-**Último quadro.** Comparar antecipar e agir, sem pódio.
+**Júlio** “Vamos fazer assim? Eu venho com o dedo daqui do carro e você vem de lá da bandeira. Vamos ver onde a gente se encontra.”
 
-## video-a3-desenho · O desenho da pista
+**Dedé** “O meu parou aqui embaixo. O seu tá do lado... Já sei, pai!”
 
-Distinguir seguir um modelo de fazer uma escolha própria e aplicar a comparação a um tema de interesse. Cerca de 74 s com as pausas. Cenário `sala`. Grupo de objetos `desenho`. Elenco helena, dede-inventor, debinha-crianca, julio.
+**Dedé** “Tem que virar pra cá! Olha, chegou!”
 
-| Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
-|---|---|---|---|---|---|---|
-| 1 | “Agora, em outra tarde, é a Debinha que tá desenhando uma pista na tela.” | conjunto | Transição “Quem escolheu a curva?” (2.3 s). Modelo visível à esquerda. Cópia fiel à direita. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
-| 2 | “Pai, consegui fazer igual!” | proximo | Ela mostra as duas janelas. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 3 | “Ficou mesmo! E essa outra aí do lado?” | proximo | Pai olha para um segundo desenho da filha. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 4 | “É que eu queria fazer uma que passasse dentro da montanha.” | proximo | Montanha interrompe o traçado da segunda pista. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 5 | “Nos dois desenhos ela precisou controlar o traço.” | comparacao | Mostrar os desenhos lado a lado. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
-| 6 | “Em qual deles ela teve que inventar por onde a pista ia passar?” | comparacao | Não completar o traçado. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Situação |
-| 7 | “No da montanha. Foi ela que teve essa ideia.” | medio-da-professora | Faixa “Por dentro da montanha” (2.3 s). Retomar a montanha. Deixar a solução com Debinha. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Resposta |
-| 8 | “Vou fazer um pedacinho saindo do outro lado!” | proximo | A menina desenha a saída alinhada à entrada. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 9 | “Viu como uma curva rendeu três situações diferentes?” | medio-da-professora | Fechar a comparação com três miniaturas da mesma curva. Vídeo, controle e desenho. Destacar uma por vez com as palavras prever, decidir e inventar. Sem hierarquia. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Resposta |
+**Último quadro.** Fechar na dupla junto ao celular e na curva escolhida por Dedé.
 
-**Debinha** “Pai, consegui fazer igual!”
+## video-a3-explicar · Dar uma pista e esperar
 
-**Júlio** “Ficou mesmo! E essa outra aí do lado?”
-
-**Debinha** “É que eu queria fazer uma que passasse dentro da montanha.”
-
-**Debinha** “Vou fazer um pedacinho saindo do outro lado!”
-
-**Último quadro.** Fechar a comparação com três miniaturas da mesma curva. Vídeo, controle e desenho. Destacar uma por vez com as palavras prever, decidir e inventar. Sem hierarquia.
-
-## video-a3-escolha · Que pensamento apareceu?
-
-Aprender a descrever uma ação observável e identificar quando deixar o lazer em paz. Cerca de 130 s com as pausas. Cenário `sala`. Grupo de objetos `caderno`. Elenco helena.
+Identificar o impasse, oferecer uma pista útil e deixar a criança testar. Reconhecer quando ela precisa de mais apoio. Cerca de 137 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Agora vem uma pergunta que eu faria antes de escolher uma atividade.” | medio-da-professora | Transição “Só de olhar, dá pra saber?” (2.6 s). Reaproveitar a mesma imagem do violão em duas miniaturas idênticas. Sem novo aplicativo ou rótulo de qualidade. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 2 | “A UNESCO recomenda começar pelo que a pessoa precisa aprender na hora de escolher uma tecnologia pra educação.” | medio-da-professora | Helena à câmera. Crédito discreto ao relatório de 2023. Manter a mesma imagem do violão para a próxima pergunta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 3 | “Imagina um adolescente com um violão no colo.” | medio-da-professora | Uma cena apenas. Imagem do violão sem áudio. Não mostrar a mão corrigida antes da pergunta. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 4 | “O que você olharia pra saber se ele tá tentando aprender a tocar essa parte?” | medio-da-professora | Helena espera. Preservar a posição da mão sobre o instrumento. Pausa de 5 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Explicação |
-| 5 | “Eu olharia pra mão dele.” | medio-da-professora | Faixa “O que ele tentou?” (2.0 s). Mostrar o dedo mudar de posição somente depois da espera. Sem trecho musical. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 6 | “Experimente a prática Quem decidiu?” | medio-da-professora | Mostrar o botão Experimentar as duas pistas, o carro amarelo, a bandeira e o espaço vazio. Não encaixar a peça nem mostrar a segunda solução. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 7 | “Se eu tô aprendendo a usar os botões, a marca pode ajudar.” | medio-da-professora | Helena em quadro. Retomar o espaço da peça, sem classificar as experiências por pontos ou por nível. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 8 | “Na página cinco, complete Eu vi meu filho...” | medio-da-professora | Apoio 5. Mostrar a ficha com a observação. Sem executar música. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
-| 9 | “E se ele só quis rir do gato?” | medio-da-professora | Faixa “Dá pra só curtir?” (2.0 s). Retomar o gato. Fechar em Helena. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 1 | “O segundo jeito é dar uma pista e esperar.” | medio-da-professora | Helena explica o segundo jeito. Não revelar a curva nem o ponto de partida da pista. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Situação |
+| 2 | “Vamos voltar ao momento em que o carro foi parar na grama.” | medio-da-professora | Mesma pista, mesma bandeira embaixo e peça reta. Júlio em pé ao lado do filho. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
+| 3 | “Pai, qual dessas eu ponho? Eu já tentei essa aqui e não deu.” | proximo | Dedé retira a reta. Exibir as três peças na ordem original. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 4 | “O Dedé já sabe encaixar as peças.” | medio-da-professora | Manter o espaço vazio. Mostrar o olhar de Dedé voltado para o carro, sem marcar a solução. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Situação |
+| 5 | “Que pista você daria pra ele poder escolher?” | medio-da-professora | Pausa com as três peças disponíveis. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Situação |
+| 6 | “Filho, começa lá na bandeirinha e vem voltando com o dedo. Vê onde a estrada acaba.” | proximo | Júlio olha para a bandeira. Não indicar a curva. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 7 | “Tá. Pode ir, pai. Deixa eu tentar.” | proximo | O filho traça sozinho o trecho de baixo pra cima. Adulto se afasta. O celular fica nas mãos do menino. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 8 | “O Dedé experimenta uma curva.” | conjunto | Encaixar a curva para cima, mostrar a saída sem ligação. Substituir pela curva para baixo. Preservar a direção do carro. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Resposta |
+| 9 | “Pai, deu certo! Eu tava olhando só pro carro!” | proximo | Dedé mostra o resultado a Júlio quando ele volta da cozinha. Não encenar uma nova partida. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 10 | “Dessa vez, o Júlio só deu o ponto de partida.” | medio-da-professora | Comparar o ponto de partida do dedo com o trecho de chegada. Não sugerir que Júlio escolheu a curva. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 11 | “Lembra dos chinelos da Debinha?” | medio-da-professora | Voltar à mochila com a toalha lisa. Ainda não mostrar os chinelos. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 12 | “Filha, eram duas coisas. A toalha já foi. Lembra da outra?” | proximo | Pai mostra dois dedos. A mão da filha ainda no zíper. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 13 | “Não sei, pai. O que era mesmo?” | proximo | Ela olha para a mochila. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 14 | “Quando você sai da água, o que você põe no pé?” | proximo | Esperar a resposta com os chinelos fora de quadro. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 15 | “Ah! Os chinelos!” | proximo | Debinha encontra o par ao lado da porta e o guarda. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 16 | “A primeira pista não bastou.” | medio-da-professora | Destacar o intervalo entre as duas pistas. Sem marcar uma fala como proibida. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 17 | “Uma pista boa dá ao seu filho uma ideia do que tentar.” | medio-da-professora | Voltar a Dedé seguindo com o dedo a partir da bandeira. Júlio espera em silêncio e deixa o filho escolher. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 7. “educativo”
-- Linha 8. “Eu vi meu filho...”
-- Linha 8. “mudou um dedo de lugar e tocou de novo”
+- Linha 16. “Filha, pega os chinelos”
 
-**Último quadro.** Retomar o gato. Fechar em Helena.
+**Dedé** “Pai, qual dessas eu ponho? Eu já tentei essa aqui e não deu.”
+
+**Júlio** “Filho, começa lá na bandeirinha e vem voltando com o dedo. Vê onde a estrada acaba.”
+
+**Dedé** “Tá. Pode ir, pai. Deixa eu tentar.”
+
+**Dedé** “Pai, deu certo! Eu tava olhando só pro carro!”
+
+**Júlio** “Filha, eram duas coisas. A toalha já foi. Lembra da outra?”
+
+**Debinha** “Não sei, pai. O que era mesmo?”
+
+**Júlio** “Quando você sai da água, o que você põe no pé?”
+
+**Debinha** “Ah! Os chinelos!”
+
+**Último quadro.** Voltar a Dedé seguindo com o dedo a partir da bandeira. Júlio espera em silêncio e deixa o filho escolher.
+
+## video-a3-escolhas · Escolher uma atividade que orienta
+
+Comparar uma indicação pronta e um desafio com pistas, retorno e novas tentativas. Escolher o apoio adequado à criança. Cerca de 229 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
+
+| Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
+|---|---|---|---|---|---|---|
+| 1 | “O terceiro jeito é escolher uma atividade que já oriente seu filho.” | medio-da-professora | Helena apresenta o papel da atividade. Mostrar o objetivo e a opção de dica do jogo, sem indicar a resposta. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Pergunta |
+| 2 | “Mas como é que você descobre se a atividade faz isso?” | medio-da-professora | Retomar o jogo da estrada sem anúncio de loja ou marca. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Pergunta |
+| 3 | “A UNESCO sugere começar pelo que a gente quer que o aluno aprenda.” | medio-da-professora | Helena em quadro. Usar a referência no material de leitura. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
+| 4 | “Vamos comparar duas versões do mesmo jogo.” | medio-da-professora | Mesma bandeira embaixo nas duas versões. Mostrar a primeira com a curva indicada, a segunda sem marca. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Pergunta |
+| 5 | “Se o Dedé já sabe encaixar as peças e quer descobrir o caminho, qual dessas versões dá mais oportunidade pra ele pensar?” | medio-da-professora | Não revelar a trajetória antes da resposta. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Pergunta |
+| 6 | “Na segunda. A marca pode ser uma boa ajuda pra quem ainda tá aprendendo a mexer no jogo.” | medio-da-professora | Manter só a versão sem marca. A reta liga a esquerda à grama. Bandeira embaixo. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Comparação |
+| 7 | “Ih, parou de novo! Peraí, tem uma dica aqui.” | proximo | O carro para no fim da reta. Mostrar a opção de pedir uma pista, sem apontar a curva. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Comparação |
+| 8 | “O Dedé pede uma dica.” | detalhe | Percorrer o trecho inferior da bandeira até a borda da peça. Não trocar a peça nem destacar a resposta. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Comparação |
+| 9 | “Ah, tá faltando ligar aqui embaixo. Vou testar essa curva!” | proximo | Dedé escolhe a curva para baixo. O carro completa o percurso. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Comparação |
+| 10 | “Dessa vez, quem deu a pista foi o próprio jogo.” | medio-da-professora | Só depois do acerto mostrar outro desafio com a chegada em cima. Não antecipar a peça. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Comparação |
+| 11 | “Opa! Agora eu tenho que virar pra cima!” | proximo | Dedé observa a nova chegada e aponta para cima antes de escolher a peça. Não alterar a orientação da tela. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Comparação |
+| 12 | “Percebeu? Ele planejou o caminho antes de testar.” | medio-da-professora | Voltar à decisão do filho antes do encaixe. Mostrar o destino e a possibilidade de nova tentativa, sem pontuação. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 13 | “E isso vale até pra uma aula de desenho.” | medio-da-professora | Na tela do celular, mostrar o contorno de um rosto e a escolha da expressão. Nunca revelar um desenho pronto antes da escolha. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 14 | “É isso que dá mais autonomia pro seu filho.” | medio-da-professora | Júlio ouve a explicação do filho com atenção. Não mostrar criança pequena desacompanhada. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 15 | “Na página cinco da apostila, tem duas perguntas que ajudam nessa escolha.” | medio-da-professora | Apoio 5. Mostrar as duas perguntas e as três formas de participação. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
+| 16 | “Então, como escolher? Se ele precisa de companhia pra começar, vocês podem fazer junto.” | medio-da-professora | Rever em sequência os dois dedos, a pista falada e a trilha destacada pelo jogo. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 17 | “E dá pra mudar até no meio da brincadeira.” | medio-da-professora | Mostrar Júlio recuando a mão. Dedé escolhe e testa a peça no celular. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 18 | “Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos quando seu filho tá assistindo, jogando, se comunicando, pesquisando ou criando.” | medio-da-professora | Mostrar um uso de cada vez, sem cartela de texto. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 19 | “Agora, faça a atividade Três jeitos de participar.” | medio-da-professora | Encerrar no convite à prática da aula três. Sem demonstrar a interface. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+
+**Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
+
+- Linha 2. “educativo”
+- Linha 13. “Como você faria uma cara de susto?”
+- Linha 17. “Agora deixa comigo”
+- Linha 19. “Três jeitos de participar”
+
+**Dedé** “Ih, parou de novo! Peraí, tem uma dica aqui.”
+
+**Dedé** “Ah, tá faltando ligar aqui embaixo. Vou testar essa curva!”
+
+**Dedé** “Opa! Agora eu tenho que virar pra cima!”
+
+**Último quadro.** Encerrar no convite à prática da aula três. Sem demonstrar a interface.

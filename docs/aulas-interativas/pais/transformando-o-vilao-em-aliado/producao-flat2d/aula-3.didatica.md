@@ -1,157 +1,279 @@
-# Aula 3 · Assistir, jogar ou criar?
+# Aula 3 · Como ajudar meu filho a desenvolver essas habilidades?
 
-Descobrir o que a criança decide, que ajuda recebe e como escolher uma atividade para o que ela quer fazer.
+Conheça três jeitos de participar e veja como alternar entre eles conforme a rotina da família e a ajuda de que seu filho precisa em cada momento.
 
 [Ensaiar a aula](ensaio.html#3)
 
-## 1. Na última curva
+## 1. Como ajudar meu filho a praticar?
 
-Parte 1 · Situação · tela de 1.8 s · [Ensaiar](ensaio.html#3-1)
+Parte 1 · Pergunta · [Ensaiar](ensaio.html#3-1)
 
 **Helena**
 
-Se você passar pela sala e vir esse carro amarelo chegando na curva, dá pra saber o que o Dedé tá fazendo? Escuta só.
+Na aula passada, a gente viu que as crianças e os adolescentes precisam desenvolver várias habilidades pra lidar com os desafios da escola e da vida. Planejar, tomar decisões, resolver problemas...
+
+**Helena**
+
+E essas habilidades precisam de treino. Pensa num trabalho da escola. Se a gente sempre diz o que fazer primeiro, o que fazer depois, quando é que o filho vai ter a chance de aprender a planejar?
+
+**Helena**
+
+Hoje a gente vai conversar sobre três jeitos de usar as telas como aliadas pra ajudar seu filho a praticar essas habilidades.
+
+**Helena**
+
+Cada família tem a sua rotina. Tem dia que dá pra sentar junto. Tem dia que você tá fazendo o jantar e só tem um minutinho. E tem hora que o próprio filho diz “Deixa que eu tento sozinho”.
+
+**Helena**
+
+Por isso vale a pena conhecer os três jeitos. Você não precisa escolher um só. A cada vez, dá pra ver o que cabe na rotina de vocês e de que ajuda seu filho precisa naquele momento.
+
+**Helena**
+
+Vamos comparar? No mesmo jogo, com o mesmo desafio, olha como o Júlio pode ajudar o Dedé de três jeitos diferentes.
+
+**Helena**
+
+O primeiro jeito é fazer junto. Você entra na brincadeira, escuta o que seu filho já tentou e vocês pensam juntos numa saída. Olha como o Júlio faz isso com o Dedé.
+
+## 2. O pedaço que falta
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#3-2)
 
 **Dedé**
 
-Freia, freia! Ih, passou direto de novo.
-
-**Helena narra**
-
-O Dedé tá assistindo a uma corrida gravada. Ele viu que o carro tava chegando rápido demais e antecipou o que ia acontecer. Quem estava dirigindo na gravação fez outra escolha.
-
-## 2. Dessa vez ele dirige
-
-Parte 1 · Impasse · faixa de 2.2 s · [Ensaiar](ensaio.html#3-2)
-
-**Helena narra**
-
-Acabou o vídeo. Agora ele abriu o jogo e escolheu a mesma pista. Dessa vez é o Dedé que tá dirigindo o carro amarelo.
+Pai, vem cá. Eu ponho a estrada e o carro vai parar na grama!
 
 **Júlio**
 
-E você, filho? Faz essa curva como?
+Deixa eu ver. Ah, tem que chegar lá na bandeirinha?
 
 **Dedé**
 
-Vou tentar por dentro, pai. Olha só.
+É. Só posso trocar essa do meio, ó.
 
 **Helena narra**
 
-O vermelho tá passando. Dá vontade de acelerar pra alcançar. Só que a curva tá bem ali.
+O carro vem da esquerda. A bandeira tá lá embaixo. Tem três peças pra escolher.
 
 **Helena narra**
 
-Se o controle estivesse na sua mão, o que você faria?
+Se vocês estivessem jogando juntos, como é que você entraria nessa brincadeira?
 
 Esperar 4 segundos em silêncio.
 
-## 3. Hora de frear
+## 3. Cada um segue uma ponta
 
-Parte 1 · Resposta · faixa de 1.8 s · [Ensaiar](ensaio.html#3-3)
-
-**Helena narra**
-
-O Dedé tirou o dedo do acelerador. Perdeu um pouquinho de velocidade e conseguiu fazer a curva. Lembra daquele freio que ajuda a segurar uma vontade? Aqui ele segurou a de sair acelerando.
-
-**Helena**
-
-Assistindo, ele podia gritar “freia” que o carro ia continuar do mesmo jeito. Jogando, bastou tirar o dedo do botão e a velocidade mudou. Na primeira cena ele previu. Na segunda, ele decidiu e viu o resultado.
-
-## 4. Quem escolheu a curva?
-
-Parte 2 · Situação · tela de 2.3 s · [Ensaiar](ensaio.html#3-4)
-
-**Helena narra**
-
-Agora, em outra tarde, é a Debinha que tá desenhando uma pista na tela. Olha só o capricho. A curva ficou igualzinha à do desenho que ela tá seguindo.
-
-**Debinha**
-
-Pai, consegui fazer igual!
+Parte 1 · Resposta · [Ensaiar](ensaio.html#3-3)
 
 **Júlio**
 
-Ficou mesmo! E essa outra aí do lado?
+Vamos fazer assim? Eu venho com o dedo daqui do carro e você vem de lá da bandeira. Vamos ver onde a gente se encontra.
 
-**Debinha**
+**Dedé**
 
-É que eu queria fazer uma que passasse dentro da montanha.
+O meu parou aqui embaixo. O seu tá do lado... Já sei, pai!
 
-**Helena narra**
+**Dedé**
 
-Nos dois desenhos ela precisou controlar o traço. Em um, tinha uma decisão a mais pra tomar.
+Tem que virar pra cá! Olha, chegou!
 
-**Helena narra**
+## 4. O que cada um fez?
 
-Em qual deles ela teve que inventar por onde a pista ia passar?
+Parte 1 · Explicação · [Ensaiar](ensaio.html#3-4)
+
+**Helena**
+
+Repara no que o Júlio fez. Ele seguiu o caminho do carro e o Dedé veio da bandeira. Quando os dedos pararam, o Dedé conseguiu imaginar a curva que ligava as duas pontas. E foi ele que escolheu a peça.
+
+**Helena**
+
+Se o Júlio dissesse “Põe essa aqui, filho”, o carro também ia chegar. Só que, fazendo junto, o Dedé teve a chance de pensar no caminho antes de testar. Foi aí que ele exercitou o planejamento.
+
+**Helena**
+
+E com um filho adolescente? Imagina que ele tá preparando uma apresentação no computador e pede sua opinião. Você pode dizer “Me conta o que você quer explicar. Se eu ficar com alguma dúvida, eu te falo”. Aí ele decide se vale mudar a ordem dos slides. Ele também tá exercitando o planejamento.
+
+**Helena**
+
+Fazer junto é uma boa escolha quando seu filho quer companhia ou ainda precisa de ajuda pra começar. Vocês dividem o trabalho e ele participa das decisões.
+
+## 5. Só um minutinho
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#3-5)
+
+**Helena**
+
+O segundo jeito é dar uma pista e esperar. Sabe quando seu filho já consegue fazer quase tudo sozinho, mas empaca num detalhe? Você chama a atenção dele pra uma coisa que ele ainda não percebeu e dá tempo pra ele tentar.
+
+**Helena**
+
+Vamos voltar ao momento em que o carro foi parar na grama. Agora imagina que o Júlio tá terminando de fazer o almoço e só tem um minutinho.
+
+**Dedé**
+
+Pai, qual dessas eu ponho? Eu já tentei essa aqui e não deu.
+
+**Helena**
+
+O Dedé já sabe encaixar as peças. Mas repara como ele tá olhando só pro carro.
+
+**Helena**
+
+Que pista você daria pra ele poder escolher?
 
 Esperar 4 segundos em silêncio.
 
-## 5. Por dentro da montanha
+## 6. Uma pista pra começar
 
-Parte 2 · Resposta · faixa de 2.3 s · [Ensaiar](ensaio.html#3-5)
+Parte 2 · Resposta · [Ensaiar](ensaio.html#3-6)
+
+**Júlio**
+
+Filho, começa lá na bandeirinha e vem voltando com o dedo. Vê onde a estrada acaba.
+
+**Dedé**
+
+Tá. Pode ir, pai. Deixa eu tentar.
+
+**Helena narra**
+
+O Dedé experimenta uma curva. Opa! Essa vai pra cima. Ele troca pela outra e o carro chega na bandeira.
+
+**Dedé**
+
+Pai, deu certo! Eu tava olhando só pro carro!
+
+## 7. Uma pista de cada vez
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#3-7)
 
 **Helena**
 
-No da montanha. Foi ela que teve essa ideia. E agora tem um problema interessante pra resolver. Como mostrar que a estrada continua lá dentro, mesmo quando a gente não consegue ver?
+Dessa vez, o Júlio só deu o ponto de partida. O Dedé escolheu a peça e testou. E quando a primeira curva não funcionou, quem percebeu o erro e mudou de ideia foi o Dedé. É assim que ele pratica a flexibilidade.
+
+**Helena**
+
+Lembra dos chinelos da Debinha? Imagina que o Júlio percebeu que ela ia fechar a mochila sem eles. Olha como essa mesma ideia funciona fora da tela.
+
+**Júlio**
+
+Filha, eram duas coisas. A toalha já foi. Lembra da outra?
 
 **Debinha**
 
-Vou fazer um pedacinho saindo do outro lado!
+Não sei, pai. O que era mesmo?
+
+**Júlio**
+
+Quando você sai da água, o que você põe no pé?
+
+**Debinha**
+
+Ah! Os chinelos!
 
 **Helena**
 
-Viu como uma curva rendeu três situações diferentes? No vídeo, o Dedé previu o que ia acontecer. Jogando, ele decidiu quando tirar o dedo do botão. E a Debinha, quando foi criar, inventou um caminho por dentro da montanha. Ela aprendeu a fazer o traço copiando e usou isso numa ideia dela.
-
-## 6. Só de olhar, dá pra saber?
-
-Parte 3 · Explicação · tela de 2.6 s · [Ensaiar](ensaio.html#3-6)
+A primeira pista não bastou. Com a segunda, ela conseguiu lembrar sozinha. Se o seu filho continuar sem saber o que fazer, você pode dar outra pista ou fazer junto. E, se vocês já estão atrasados, pode falar “Filha, pega os chinelos”. Vai ter outra oportunidade.
 
 **Helena**
 
-Agora vem uma pergunta que eu faria antes de escolher uma atividade. Pra que eu quero usar essa tela hoje? Mesmo quando você sabe que seu filho tá assistindo, ainda falta descobrir uma coisa.
+Uma pista boa dá ao seu filho uma ideia do que tentar. Depois de dar a pista, espera um pouco. Às vezes, a gente faz a pergunta e, antes que o filho tenha tempo de pensar, a gente mesmo responde, né?
+
+## 8. O que a atividade ensina?
+
+Parte 3 · Pergunta · [Ensaiar](ensaio.html#3-8)
 
 **Helena**
 
-A UNESCO recomenda começar pelo que a pessoa precisa aprender na hora de escolher uma tecnologia pra educação. E em casa? Olha como faz diferença saber o que seu filho quer.
+O terceiro jeito é escolher uma atividade que já oriente seu filho. Ela explica o desafio, oferece pistas e dá a ele a chance de tentar de novo. Assim, ele consegue avançar sem ter que chamar você a cada passo.
 
 **Helena**
 
-Imagina um adolescente com um violão no colo. Ele volta no mesmo pedacinho de um vídeo pela terceira vez.
+Mas como é que você descobre se a atividade faz isso? Imagina que você abriu um jogo e tá escrito lá “educativo”. O que vale a pena olhar antes de escolher?
 
 **Helena**
 
-O que você olharia pra saber se ele tá tentando aprender a tocar essa parte?
-
-Esperar 5 segundos em silêncio.
-
-## 7. O que ele tentou?
-
-Parte 3 · Aplicação · faixa de 2.0 s · [Ensaiar](ensaio.html#3-7)
+A UNESCO sugere começar pelo que a gente quer que o aluno aprenda. No caso do Dedé, a gente quer que ele pratique o planejamento, que pense no caminho antes de escolher a peça.
 
 **Helena**
 
-Eu olharia pra mão dele. Mudou um dedo de lugar, tocou de novo e ouviu se o som ficou mais parecido? Aí dá pra ver uma tentativa de aprender. E se ele voltou três vezes só porque adorou o refrão? Também descobri alguma coisa sobre ele.
+Vamos comparar duas versões do mesmo jogo. Nas duas, o carro precisa chegar à bandeirinha. Na primeira, a peça certa já vem marcada. Na segunda, o Dedé escolhe a peça e vê até onde o carro consegue ir.
 
 **Helena**
 
-Experimente a prática Quem decidiu? Abra as duas pistas. Nas duas você vai encaixar um pedaço da estrada. Numa, a peça vem marcada. Na outra, a chegada muda de lugar e a marca some. Em qual delas você teve que planejar o caminho?
+Se o Dedé já sabe encaixar as peças e quer descobrir o caminho, qual dessas versões dá mais oportunidade pra ele pensar?
+
+Esperar 4 segundos em silêncio.
+
+## 9. O que acontece depois do erro?
+
+Parte 3 · Comparação · [Ensaiar](ensaio.html#3-9)
 
 **Helena**
 
-Se eu tô aprendendo a usar os botões, a marca pode ajudar. Se eu já sei usar e quero descobrir o caminho, eu prefiro tentar sem a marca. Quando você vir a palavra “educativo”, vale conferir isso. O que a atividade deixa pro meu filho pensar?
+Na segunda. A marca pode ser uma boa ajuda pra quem ainda tá aprendendo a mexer no jogo. Agora que o Dedé já sabe, olha o que acontece quando ele escolhe a reta.
+
+**Dedé**
+
+Ih, parou de novo! Peraí, tem uma dica aqui.
+
+**Helena narra**
+
+O Dedé pede uma dica. Olha o trecho de estrada que o jogo iluminou, da bandeirinha até a beirada da peça.
+
+**Dedé**
+
+Ah, tá faltando ligar aqui embaixo. Vou testar essa curva!
 
 **Helena**
 
-Na página cinco, complete “Eu vi meu filho...” Vale um detalhe como “mudou um dedo de lugar e tocou de novo”. Isso dá bem mais assunto do que dizer que ele passou dez minutos num vídeo.
+Dessa vez, quem deu a pista foi o próprio jogo. O Dedé viu onde a estrada acabava e escolheu a curva. Agora olha só. A bandeira mudou de lugar. Se ele repetir a mesma curva, será que o carro chega lá?
 
-## 8. Dá pra só curtir?
+**Dedé**
 
-Parte 3 · Fechamento · faixa de 2.0 s · [Ensaiar](ensaio.html#3-8)
+Opa! Agora eu tenho que virar pra cima!
+
+## 10. O que fica por conta do filho?
+
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#3-10)
 
 **Helena**
 
-E se ele só quis rir do gato? Pode rir junto. Todo mundo precisa de um tempo pra descansar. Daqui pra frente, vamos entrar em cada um desses usos. Pra começar, o que dá pra fazer quando ele quer te mostrar um vídeo e você entende bem pouco do assunto?
+Percebeu? Ele planejou o caminho antes de testar. Quando você for escolher uma atividade, experimente uma rodada. O que seu filho precisa descobrir? Se ele errar, dá pra entender o que aconteceu e tentar de novo?
 
-[Prática · Quem decidiu?](../index.html#3)
+**Helena**
+
+E isso vale até pra uma aula de desenho. A professora ensina a desenhar o rosto e pergunta “Como você faria uma cara de susto?” Seu filho pode mexer na sobrancelha, mudar a boca e olhar o resultado. A professora orienta e ele testa as ideias dele.
+
+**Helena**
+
+É isso que dá mais autonomia pro seu filho. Escolha uma atividade adequada pra idade dele e fique por perto se ele precisar de ajuda. Com os pequenos, fique junto. Se ele já consegue seguir sozinho, combine de voltar pra ver como foi.
+
+**Helena**
+
+Na página cinco da apostila, tem duas perguntas que ajudam nessa escolha. O que meu filho quer conseguir fazer? E que parte eu posso deixar com ele?
+
+## 11. Como isso cabe na minha casa?
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#3-11)
+
+**Helena**
+
+Então, como escolher? Se ele precisa de companhia pra começar, vocês podem fazer junto. Se travou num detalhe, dê uma pista e espere. Se a atividade já dá as pistas de que ele precisa, dá pra deixar ele experimentar com mais autonomia.
+
+**Helena**
+
+E dá pra mudar até no meio da brincadeira. Você começa junto. Daí seu filho fala “Agora deixa comigo”. Você dá um tempo. Se ele pedir ajuda de novo, pode ser que uma pista já resolva. E quem escolhe a peça e testa a ideia continua sendo ele.
+
+**Helena**
+
+Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos quando seu filho tá assistindo, jogando, se comunicando, pesquisando ou criando. Vamos começar pelos vídeos.
+
+**Helena**
+
+Agora, faça a atividade “Três jeitos de participar”.
+
+[Prática · Três jeitos de participar](../index.html#3)
+
+[Plano Telas Aliadas](../index.html#plano-3)

@@ -1,4 +1,5 @@
 import {
+  type FamilyInterestMap,
   type LessonLearningProgress,
   lessonCompletionRequirements,
   readVideoCoverage,
@@ -8,6 +9,7 @@ import {
 import type { Course, LessonWithContent } from '../../domain/course/course'
 import { hasComingSoonBlock, isSubmissionBlockKind } from '../../domain/course/lesson-block'
 import { computeRetryAvailableAt, type QuizAttemptSummary } from '../../domain/course/quiz'
+import { scopedFamilyContext } from '../../domain/learning/family-interest-map'
 import type { SectionProgressStructure } from '../../domain/learning/section-progress-calculation'
 import type { StudioSubmissionState } from '../../domain/ports/studio-submission-repository.port'
 import {
@@ -94,6 +96,7 @@ export function decorateLessonDetailView(input: {
     progress: LessonLearningProgress
     /** Os temas do Conheça a aula já feitos em qualquer aula (ver `LearningService.read`). */
     conhecaFeitos?: readonly string[]
+    familyInterests?: FamilyInterestMap
   }
   sectionProgress: SectionProgressView | undefined
   accessible: ReadonlySet<string> | null
@@ -130,9 +133,14 @@ export function decorateLessonDetailView(input: {
         )
       : blocks
   const conhecaFeitos = new Set(structure.conhecaFeitos ?? [])
-  const withConhecaState = (blocks: LessonDetailView['blocks']) =>
-    conhecaFeitos.size
+  const { familyInterests } = structure
+  const withLearnerContext = (blocks: LessonDetailView['blocks']) =>
+    conhecaFeitos.size || familyInterests
       ? blocks.map((block) => {
+          if (familyInterests && block.kind === 'interactive') {
+            const context = scopedFamilyContext(block.content, familyInterests)
+            if (context) return { ...block, familyInterests: context }
+          }
           const tema = (block.content as { tema?: unknown } | null)?.tema
           return block.kind === 'conheca' && typeof tema === 'string' && conhecaFeitos.has(tema)
             ? { ...block, conhecaJaFeito: true }
@@ -172,7 +180,7 @@ export function decorateLessonDetailView(input: {
   return {
     ...view,
     ...(sectionProgress ? { sectionProgress } : {}),
-    blocks: withConhecaState(
+    blocks: withLearnerContext(
       withCertificateState(
         accessible ? view.blocks.filter((b) => accessible.has(b.id)) : view.blocks,
       ),
