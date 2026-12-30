@@ -50,6 +50,8 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
   }
   const session = sessionFromGateway(headers, (account ?? id).toLowerCase())
   const school = schoolFromGateway(headers, account)
+  // MP-45: o nome da conta, só para o primeiro nome do adulto (fora do `edge` do Members).
+  const accountName = headers.get('x-auth-user-name')?.slice(0, 512)
   return {
     subjectId: id.toLowerCase(),
     accountId: (account ?? id).toLowerCase(),
@@ -58,6 +60,7 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
     edge: edge as HostingEdgeIdentity,
     ...(session ? { session } : {}),
     ...(school ? { school } : {}),
+    ...(accountName ? { accountName } : {}),
   }
 }
 
