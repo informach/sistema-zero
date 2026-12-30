@@ -44,7 +44,7 @@ export function navegacao({ agua, land, dry, mix }) {
       })
     )
   }
-  function nearestDry(x, z, list, r = 7, permitido = () => true) {
+  function nearestDry(x, z, list, r = 7, permitido = Number.isFinite) {
     if (permitido(z) && openAt(x, z, list)) return { x, z }
     for (let j = 0.4; j <= r; j += 0.4)
       for (let k = 0; k < TAU; k += 0.32 / j) {
