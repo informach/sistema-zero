@@ -39,6 +39,7 @@ import { EditorScreen } from './editor/EditorScreen'
 import { FocalEditorScreen } from './editor/FocalEditorScreen'
 import { resyncStudioCopies } from './editor/useStudioResync'
 import { GalleryScreen } from './gallery/GalleryScreen'
+import { usePintaHostChrome } from './hostChrome'
 import { TaskBriefPanel } from './TaskBriefPanel'
 import { erroParaCrianca, withSaveBeforeTaskActions } from './taskSessionSave'
 import { ToastProvider, useToast } from './ui/Toast'
@@ -565,6 +566,7 @@ export function PintaApp({
           <PintaAppProvider value={context}>
             <ToastProvider>
               <OpenFailureToast failure={openFailure} />
+              {view.screen !== 'gallery' && <EditorNotice />}
               <InitialCanvasOpener canvas={initialCanvas} onOpen={openFitted} />
               <InitialAssetOpener
                 onMissing={(id) => {
@@ -607,5 +609,16 @@ export function PintaApp({
         </CreatorPresentationActionsProvider>
       </CreatorPresentationProvider>
     </div>
+  )
+}
+
+/** O host já anuncia o texto. Aqui ele fica legível também sem passar o mouse sobre o selo. */
+function EditorNotice() {
+  const status = usePintaHostChrome()?.status
+  if (status?.tone !== 'warn' || status.icon !== 'alert') return null
+  return (
+    <p className="shrink-0 border-b border-pin-border bg-pin-surface px-4 py-2 text-center text-sm font-bold text-pin-text">
+      {status.text}
+    </p>
   )
 }

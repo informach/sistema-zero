@@ -8,7 +8,8 @@ export function pintaCausalRetryDelay(error: unknown, attempt: number): number |
   if (
     !(error instanceof PintaCausalRequestError) ||
     error.reason === PINTA_CAUSAL_SOURCE_MIGRATING ||
-    ![429, 500, 502, 503, 504].includes(error.status) ||
+    (![429, 500, 502, 503, 504].includes(error.status) &&
+      !(error.status === 409 && error.reason === 'operation-conflict' && error.itemId)) ||
     !Number.isSafeInteger(attempt) ||
     attempt < 1
   )

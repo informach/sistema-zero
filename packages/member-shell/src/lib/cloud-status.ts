@@ -30,6 +30,10 @@ export const CLOUD_STATUS_COPY = {
     label: 'Sem internet agora',
     text: 'Sem internet agora. Vou guardar na sua conta quando voltar.',
   },
+  conflict: {
+    label: 'Duas versões',
+    text: 'Este desenho mudou em outro aparelho. Sua versão está aqui. Volte à galeria para separar as duas versões.',
+  },
   error: { label: 'Não consegui guardar', text: 'Não consegui guardar na sua conta.' },
   // Virada, lote V6: a pausa da virada. Curto e calmo: o trabalho está neste aparelho.
   migrating: {
@@ -70,6 +74,8 @@ export function cloudStatusView(
   if (state.status === 'offline') {
     return { tone: 'warn', icon: 'offline', ...CLOUD_STATUS_COPY.offline, announce: true }
   }
+  if (state.status === 'error' && state.pintaConflict)
+    return { tone: 'warn', icon: 'alert', ...CLOUD_STATUS_COPY.conflict, announce: true }
   if (state.status === 'error') {
     return {
       tone: 'danger',
