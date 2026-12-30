@@ -838,3 +838,37 @@ export function createR2ObjectStore(client: S3Client, bucket: string) {
     },
   }
 }
+
+/** O conteúdo e a versão vêm do mesmo GET. Um HEAD separado deixaria uma janela
+ * para substituir um disco diferente daquele que o cliente recebeu. */
+export async function lerDiscoUgc(key: string, anterior: string | null, limite: number) {
+  const cfg = requireUgcR2Config()
+  try {
+    const r = await getClient(cfg).send(
+      new GetObjectCommand({
+        Bucket: cfg.bucket,
+        Key: normalizeKey(key),
+        IfNoneMatch: anterior && anterior !== 'novo' ? anterior : undefined,
+      }),
+    )
+    if (!r.Body || !r.ETag) throw Error('Disco incompleto')
+    return {
+      versao: r.ETag,
+      bytes: await bufferFromStream(
+        r.Body.transformToWebStream() as ReadableStream<Uint8Array>,
+        limite,
+      ),
+    }
+  } catch (e) {
+    const status = (e as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode
+    if (status === 304) return null
+    if (storageErrorName(e) === 'NoSuchKey')
+      return anterior === 'novo' ? null : { versao: 'novo', bytes: null }
+    throw e
+  }
+}
+export function gravarDiscoUgc(input: R2PutObjectInput, versao: string) {
+  if (versao === 'novo') return r2CreateObjectUgc(input)
+  if (!/^"[a-f0-9-]+"$/i.test(versao)) throw Error('Versão inválida')
+  return putRestrictedObject(requireUgcR2Config(), input, false, versao, undefined, 'ugc')
+}

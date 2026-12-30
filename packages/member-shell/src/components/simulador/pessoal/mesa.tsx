@@ -21,8 +21,8 @@ import { programaDe } from '../programas'
 import { Arquivos } from './arquivos'
 import { Calculadora } from './calculadora'
 import { type App, atalhos, catalogo, nivel, nome } from './catalogo'
+import { iguais, vazio } from './conciliar'
 import { Desenho } from './desenho'
-import { discoLocal, importar } from './disco'
 import { Slides, Texto } from './editores'
 import { Matematica } from './matematica'
 import {
@@ -35,9 +35,9 @@ import {
   rotulo,
 } from './modelo'
 import { Planilha } from './planilha'
+import { sincronizador } from './sincronizar'
 import { Treinar } from './treinar'
 
-const vazio: Disco = { arquivos: [], pastas: [] }
 export function MesaPessoal({
   config: c,
   perfil,
@@ -47,8 +47,10 @@ export function MesaPessoal({
   const faixa = c.band,
     n = nivel[faixa]
   const chave = chaveLivre(perfil, faixa)
-  const repositorio = useMemo(() => discoLocal(chave), [chave])
-  const [disco, registrar] = useState(vazio)
+  const atualizador = useRef<ReturnType<typeof sincronizador> | null>(null)
+  const [disco, exibir] = useState(vazio)
+  const local = useRef(vazio)
+  const [situacao, status] = useState('Abrindo seus arquivos…')
   const [pronto, iniciarMesa] = useState(false)
   const [erro, falhou] = useState('')
   const [aviso, avisar] = useState('')
@@ -68,42 +70,42 @@ export function MesaPessoal({
     nome: nome(faixa, app),
     ...(app === 'Arquivos' && !n ? { icone: Images } : {}),
   })
-  const falha = 'Não foi possível salvar neste navegador. Exporte uma cópia antes de sair.'
-  const ultimo = useRef(vazio)
   useEffect(() => {
-    let vivo = true
-    const antigo = () => importar(c, localStorage.getItem(chave))
-    async function ler() {
-      try {
-        const guardado = await repositorio.ler()
-        if (!vivo) return
-        const valor = guardado ?? antigo()
-        ultimo.current = valor
-        registrar(valor)
-      } catch {
-        if (!vivo) return
-        try {
-          registrar(antigo())
-          falhou(falha)
-        } catch {
-          falhou(
-            'Não foi possível abrir o arquivo antigo. Ele foi preservado. Exporte antes de sair.',
-          )
+    const sync = sincronizador(
+      c,
+      perfil,
+      chave,
+      (d, conflitos) => {
+        if (!iguais(local.current, d)) {
+          local.current = d
+          exibir(d)
         }
-      }
-      if (vivo) iniciarMesa(true)
-    }
-    void ler()
+        if (conflitos.size) {
+          ativar((ids) =>
+            Object.fromEntries(
+              Object.entries(ids).map(([app, id]) => [app, conflitos.get(id) ?? id]),
+            ),
+          )
+          avisar('Duas edições encontradas. Guardamos as duas em Arquivos.')
+        }
+        iniciarMesa(true)
+      },
+      status,
+      falhou,
+    )
+    atualizador.current = sync
     return () => {
-      vivo = false
-      repositorio.fechar()
+      atualizador.current = null
+      sync.fechar()
     }
-  }, [repositorio, c, chave])
-  useEffect(() => {
-    if (!pronto || erro || disco === ultimo.current) return
-    ultimo.current = disco
-    void repositorio.gravar(disco).catch(() => falhou(falha))
-  }, [pronto, disco, repositorio, erro])
+  }, [c, perfil, chave])
+  function registrar(atualizar: Disco | ((d: Disco) => Disco)) {
+    const antes = local.current
+    const novo = typeof atualizar === 'function' ? atualizar(antes) : atualizar
+    local.current = novo
+    exibir(novo)
+    atualizador.current?.editar(antes, novo)
+  }
   useEffect(() => {
     if (!menu && atual)
       area.current?.querySelector<HTMLElement>('[data-em-uso=true]')?.focus({ preventScroll: true })
@@ -187,7 +189,15 @@ export function MesaPessoal({
     return (
       <Programa key={app} programa={programa} {...janela}>
         {app === 'Arquivos' ? (
-          <Arquivos n={n} disco={disco} registrar={registrar} abrir={ir} avisar={avisar} />
+          <Arquivos
+            n={n}
+            situacao={situacao}
+            sincronizar={() => atualizador.current?.atualizar()}
+            disco={disco}
+            registrar={registrar}
+            abrir={ir}
+            avisar={avisar}
+          />
         ) : app === 'Calculadora' ? (
           <Calculadora n={n} ativo={emUso && !menu} />
         ) : arquivo && !arquivo.lixo ? (
@@ -202,6 +212,7 @@ export function MesaPessoal({
             avisar={avisar}
             galeria={() => abrir('Arquivos')}
             erro={erro}
+            situacao={situacao}
           />
         ) : (
           <Comando icone={FolderOpen} onClick={() => abrir('Arquivos')}>
@@ -283,11 +294,13 @@ function EditorPessoal({
   galeria,
   avisar,
   erro,
+  situacao,
 }: Omit<Ferramenta, 'mudar'> & {
   gravar: (f: Arquivo) => void
   tela: Tela
   galeria: () => void
   erro: string
+  situacao: string
 }) {
   const [salvo, marcar] = useState(false)
   const pilha = useRef<Dados[]>([])
@@ -315,7 +328,7 @@ function EditorPessoal({
       versoes: [{ dados: f.dados, data }, ...f.versoes].slice(0, 12),
     })
     marcar(true)
-    avisar(erro || 'Versão guardada neste navegador.')
+    avisar(erro || 'Versão criada em Arquivos.')
   }
   useEffect(() => {
     if (!tela.janela.emUso || tela.bloqueada) return
@@ -398,8 +411,8 @@ function EditorPessoal({
         <Matematica {...props} tela={tela} />
       )}
       <small className="kz-apoio">
-        {erro ||
-          'Salvamento automático neste navegador. Guardar uma versão permite voltar a ela em Arquivos.'}
+        <span role="status">{situacao}</span>{' '}
+        {erro || 'Salvamento automático. Recupere versões em Arquivos.'}
       </small>
     </div>
   )

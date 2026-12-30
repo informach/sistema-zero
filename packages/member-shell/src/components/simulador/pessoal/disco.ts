@@ -64,6 +64,7 @@ export function importar(c: SimConfig, registro: string | null): Disco {
   return { arquivos, pastas: [] }
 }
 
+export type Registro = Disco & { conta?: Disco }
 export function discoLocal(chave: string) {
   let banco: Promise<IDBDatabase> | undefined
   function conectar() {
@@ -76,21 +77,27 @@ export function discoLocal(chave: string) {
     return banco
   }
   return {
-    async ler(): Promise<Disco | undefined> {
+    /** A transação serializa inclusive abas e janelas distintas no mesmo aparelho. */
+    async atualizar(aplicar: (anterior: Registro | undefined) => Registro): Promise<Registro> {
       const db = await conectar()
       return new Promise((ok, erro) => {
-        const r = db.transaction('perfis').objectStore('perfis').get(chave)
-        r.onsuccess = () => ok(r.result)
-        r.onerror = () => erro(r.error)
-      })
-    },
-    async gravar(valor: Disco) {
-      const db = await conectar()
-      return new Promise<void>((ok, erro) => {
         const t = db.transaction('perfis', 'readwrite')
-        t.oncomplete = () => ok()
+        const perfis = t.objectStore('perfis')
+        const leitura = perfis.get(chave)
+        let valor: Registro
+        t.oncomplete = () => ok(valor)
         t.onabort = () => erro(t.error)
-        t.objectStore('perfis').put(valor, chave)
+        leitura.onsuccess = () => {
+          try {
+            const antes: Registro | undefined = leitura.result
+            valor = aplicar(antes)
+            if (antes && !antes.conta) perfis.put(antes, chave + ':antes-da-nuvem')
+            if (valor !== antes) perfis.put(valor, chave)
+          } catch (e) {
+            t.abort()
+            erro(e)
+          }
+        }
       })
     },
     fechar() {

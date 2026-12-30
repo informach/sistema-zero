@@ -18,12 +18,16 @@ import { baixar } from './saida'
 export function Arquivos({
   n,
   disco,
+  situacao,
+  sincronizar,
   registrar,
   abrir,
   avisar,
 }: {
   n: number
   disco: Disco
+  situacao: string
+  sincronizar: () => void
   registrar: Dispatch<SetStateAction<Disco>>
   abrir: (f: Arquivo) => void
   avisar: (s: string) => void
@@ -268,7 +272,12 @@ export function Arquivos({
           )
         })}
       </div>
-      <small>Arquivos deste perfil e desta faixa, salvos só neste navegador.</small>
+      <div className="kz-pc-linha">
+        <small role="status">{situacao}</small>
+        <Comando icone={RotateCcw} onClick={sincronizar}>
+          Sincronizar agora
+        </Comando>
+      </div>
     </div>
   )
 }
