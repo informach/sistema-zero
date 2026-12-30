@@ -25,14 +25,13 @@ import { enterKidsCode } from './fixtures/kids-code-entry'
  *    ele joga com o primeiro nome, reações prontas e sem chat.
  *
  * As contas do ensaio são fixas e os casos mudam as salas delas: cada navegador roda com o seu
- * ensaio (`--project`), e os dois casos correm na ordem, um depois do outro.
+ * ensaio (`--project`), e os dois casos correm na ordem (um só worker). Cada caso arruma as chaves
+ * de que precisa: a falha de um não esconde o outro.
  */
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 const stack = `http://127.0.0.1:${process.env.MP_ONLINE_STACK_PORT ?? 5414}`
 const logs: string[] = []
 let project = ''
-
-test.describe.configure({ mode: 'serial' })
 
 test.beforeAll(() => {
   project = execFileSync(
