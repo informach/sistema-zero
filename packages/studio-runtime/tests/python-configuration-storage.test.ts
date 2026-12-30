@@ -119,7 +119,12 @@ test('uma leitura de outro pedido que nunca termina não prende nem envenena os 
     },
   }
   const load = createPythonRuntimeConfigurationLoader()
-  void load(bucket, f.descriptor.sha256, context())
+  // O prazo de 10 s da leitura abandonada a encerra depois do teste: a recusa é esperada aqui, e não
+  // pode cair como rejeição solta no teste que estiver rodando nessa hora.
+  const owner = new AbortController()
+  const first = load(bucket, f.descriptor.sha256, context(owner.signal)).catch(
+    (error: unknown) => error,
+  )
   await abandoned.promise
   const stuck = Symbol('preso')
   const within = <T>(promise: Promise<T>) =>
@@ -131,6 +136,8 @@ test('uma leitura de outro pedido que nunca termina não prende nem envenena os 
   const third = await within(load(bucket, f.descriptor.sha256, context()))
   expect(third).toBe(second)
   expect(reads).toBe(2)
+  owner.abort(new Error('pedido encerrado'))
+  expect(await first).toBe(owner.signal.reason)
 })
 
 test('transient storage failures and missing catalogs do not poison the digest cache', async () => {
