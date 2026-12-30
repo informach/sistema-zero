@@ -562,11 +562,15 @@ afterEach(async () => {
   for (const room of rooms.splice(0)) await room.dispose()
 })
 
-async function openRoom(stages: unknown[], start: string | null = null) {
+async function openRoom(
+  stages: unknown[],
+  start: string | null = null,
+  slots: readonly PlayerSlot[] = [1, 2, 3, 4],
+) {
   const { rules, layout } = await compileOk(stages, start)
   const room = await createLocalRoom(await roomConfig(rules))
   rooms.push(room)
-  for (const slot of [1, 2, 3, 4] as const) await room.join(slot)
+  for (const slot of slots) await room.join(slot)
   await room.start()
   return { room, rules, layout }
 }
@@ -723,6 +727,40 @@ describe('a aventura na partida, no kernel qualificado', () => {
       campaignNotice('checkpoint', 128 + 2),
       campaignNotice('fim', 1),
     ])
+  }, 120_000)
+
+  test('com duas pessoas na sala (vagas 3 e 4 vazias), os espinhos machucam e a saída leva à fase seguinte (MP-35, fim)', async () => {
+    // O kernel só cria o herói de quem entra: as regras não podem ler nem mover o herói de uma
+    // vaga vazia (a regra inteira era recusada naquele tick: ninguém se machucava e a saída não
+    // trocava de fase; achado do ensaio online, run 52842654842).
+    const { room, layout } = await openRoom(
+      [stage('campo-1', { nextStage: 'campo-2' }), stage('campo-2')],
+      null,
+      [1, 2],
+    )
+    await room.step(15)
+    // Espinhos: o herói 2 anda para a esquerda, encosta e volta ao começo dele.
+    const start2 = heroOf(room, 2).position[0]
+    await walk(room, 2, -1, () => heroOf(room, 2).position[0] < start2 - 0.5)
+    let respawned = false
+    for (let tick = 0; tick < 90 && !respawned; tick++) {
+      room.view(2).sendInput(move(-1))
+      await room.step()
+      respawned = Math.abs(heroOf(room, 2).position[0] - start2) < 0.05
+    }
+    expect(respawned).toBe(true)
+    room.view(2).sendInput(move(0))
+    // A saída: o herói 1 pula o buraco e leva os dois à fase 2, cada um na sua vaga.
+    await walk(
+      room,
+      1,
+      1,
+      () => state(room).phaseId === campaignPhaseId(1),
+      900,
+      () => tileX(room, layout, 1) > 18.6 && tileX(room, layout, 1) < 19.2,
+    )
+    const second = layout.stages[1]!
+    expect(Math.abs(heroOf(room, 2).position[0] - second.spawns[1]![0])).toBeLessThan(0.5)
   }, 120_000)
 
   test('a partida começa na fase de startCampaign', async () => {
