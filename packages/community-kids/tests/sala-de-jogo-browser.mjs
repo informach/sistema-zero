@@ -121,5 +121,26 @@ await runKidsComponentBrowser(
         }
       }
     }
+
+    await page.goto(origin + '/?pedido=convite')
+    const convite = page.getByRole('region', { name: 'Convite' })
+    await convite.waitFor()
+    for (const [width, height] of [
+      [320, 568],
+      [568, 320],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await page.mouse.move(width / 2, height / 2)
+      await page.mouse.wheel(0, 1200)
+      await page.waitForFunction(() => window.scrollY > 0, undefined, { timeout: 2000 })
+      assert.ok(await convite.evaluate((el) => el.scrollHeight <= el.clientHeight + 1))
+      await page.waitForFunction(
+        () =>
+          document.querySelector('a[href="#voltar"]').getBoundingClientRect().bottom <= innerHeight,
+        undefined,
+        { timeout: 2000 },
+      )
+    }
   },
 )

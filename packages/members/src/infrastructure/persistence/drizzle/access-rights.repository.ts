@@ -56,6 +56,7 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
     private readonly db: Database,
     logger?: Logger,
     pool?: PgClient,
+    observeWait?: () => (() => void) | undefined,
   ) {
     this.audit = new DecisionAuditWriter(async (rows) => {
       // Só a composição dona do pool prepara o INSERT recorrente. Quem recebeu
@@ -66,7 +67,9 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
       }
       // Os valores são parâmetros. O adaptador do Drizzle entrega JSON e datas
       // como texto ao postgres.js. O mesmo formato vale para cada linha do lote.
-      await pool`insert into members.access_decision_audit
+      const stop = observeWait?.()
+      try {
+        await pool`insert into members.access_decision_audit
         (id, actor_user_id, profile_id, resource, action, decision, decided_at)
         values ${pool(
           rows.map((r) => [
@@ -79,6 +82,9 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
             r.decidedAt.toISOString(),
           ]),
         )}`
+      } finally {
+        stop?.()
+      }
     }, logger)
   }
 
