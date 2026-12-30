@@ -667,9 +667,9 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
       expect(list.filter(([name]) => name === 'guardiao')).toHaveLength(1)
     }
     await shown('o guardião sumiu das duas telas', BOSS, false)
-    // Quem abriu, antes da saída, anda para a direita: sem o guardião, ela leva as duas pessoas
+    // A outra pessoa volta para a esquerda até a saída: sem o guardião, ela leva as duas pessoas
     // à fase seguinte.
-    await pressing(a.page, 'ArrowRight', () =>
+    await pressing(b.page, 'ArrowLeft', () =>
       both('a fase nova', has('fase', { stageId: 'pisada', reason: 'next' })),
     )
     await shown('o terrestre nas duas telas', WALKER, true)

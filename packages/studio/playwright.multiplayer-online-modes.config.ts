@@ -1,5 +1,4 @@
 import { defineConfig, devices } from '@playwright/test'
-import { WEBKIT_WINDOW_TRACE } from './playwright.webkit-window'
 
 /**
  * A sala online dos cinco motores JavaScript em turnos e em ação, com a queda da borda e o fim do
@@ -60,8 +59,6 @@ export default defineConfig({
         ...devices['Desktop Safari'],
         viewport: { width: 1440, height: 1000 },
         headless: process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
-        // Só a linha do tempo no trace: o teclado do Playwright passa pela interface do WebKit.
-        trace: WEBKIT_WINDOW_TRACE,
       },
     },
   ],

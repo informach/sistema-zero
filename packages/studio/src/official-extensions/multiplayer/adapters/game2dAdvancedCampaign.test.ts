@@ -917,6 +917,41 @@ describe('a aventura na partida, no kernel qualificado', () => {
     expect(nearEffects.notices()).toContain(campaignNotice('fase', 1 * 4 + 1))
   }, 120_000)
 
+  test('quem a saída do guardião pôs antes dela passa por ela depois que ele sai (MP-35, fim)', async () => {
+    // A saída que pede o guardião põe quem encosta do lado esquerdo dela, venha de onde vier
+    // (`hero.x = Math.min(hero.x, saida.x - hero.w)`). O herói 1 chega pela direita, fica antes
+    // dela, pega a estrela, derrota o guardião encostando nele e volta: agora ela o leva adiante.
+    const walled = [...Array.from({ length: 7 }, () => `#${row(39)}`), row(40, '#')]
+    const { room, layout } = await openRoom([
+      stage('campo-1', {
+        tiles: walled,
+        nextStage: 'campo-2',
+        entities: [
+          { kind: 'hero', id: 'inicio', x: 16, y: 6 },
+          { kind: 'exit', id: 'saida', x: 10, y: 6, props: { requiresBoss: true } },
+          { kind: 'powerup', id: 'estrela', x: 7, y: 6, variant: 'invencivel' },
+          { kind: 'boss', id: 'chefe', x: 3, y: 7 - 22 / PX, props: { health: 3 } },
+        ],
+      }),
+      stage('campo-2', { tiles: walled }),
+    ])
+    const heard = listenEffects(room)
+    const boss = () =>
+      state(room).entities.find((e) => e.definitionId === CAMPAIGN_ENEMY_DEFINITIONS.boss)
+    await room.step(10)
+    // Pela direita até a saída: ela avisa e põe o herói do lado esquerdo dela.
+    await walk(room, 1, -1, () => heard.notices().includes(campaignNotice('saida-bloqueada', 0)))
+    room.view(1).sendInput(move(0))
+    await room.step(3)
+    expect(tileX(room, layout, 1)).toBeLessThan(10)
+    // A estrela e o guardião, à esquerda: encostar com a estrela o derrota.
+    await walk(room, 1, -1, () => boss() === undefined, 900)
+    expect(state(room).phaseId).toBe(campaignPhaseId(0))
+    // De volta para a direita: sem o guardião, a saída leva todos à fase seguinte.
+    await walk(room, 1, 1, () => state(room).phaseId === campaignPhaseId(1), 900)
+    expect(heard.notices()).toContain(campaignNotice('fase', 1 * 4 + 1))
+  }, 120_000)
+
   test('a cabeçada no bloco de prêmio dá a moeda; o poder deixa forte, quebra o tijolo e protege dos espinhos', async () => {
     const pieces = stage('campo-1', {
       tiles: [

@@ -1166,6 +1166,16 @@ confere SHA, execução, tentativa e porta, e exige o index gerado. Não há fal
 artefato de outra execução. `E2E_PREBUILT=1` escolhe a fase de preview; a prontidão continua
 com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo comando.
 
+**WebKit com janela (xvfb, `PLAYWRIGHT_WEBGL_WINDOW=1`) e o trace (MP-35, 30/12/2026):** o teclado
+e o mouse do Playwright passam pelo processo da interface do WebKit (`MiniBrowser`). Com telas de
+jogo animadas, gravar as imagens da tela e as fotos do DOM no trace ocupa esse processo e cada
+`keyboard.down/up` chega à página 0,3 a 0,8 s atrasado (a "soltura da seta atrasada" das quatro
+telas Pygame Zero). As configurações dos exemplos de referência (as quatro telas animadas numa
+página) usam `WEBKIT_WINDOW_TRACE` (`playwright.webkit-window.ts`: só a linha do tempo, a rede e o
+console); `tests/multiplayer/webkit-window-trace.test.ts` confere. As salas online (uma tela por
+janela) seguem com o trace inteiro: lá as imagens mantêm a janela de trás pintando, e os e2e que
+esperam com `polling: 'raf'` nela dependem disso. Recibo: `docs/qa/multiplayer/MP-35-FIM-20261230.md`.
+
 ## Versões nomeadas dentro do projeto de blocos (Explorador e Construtor, 11/12/2026)
 
 - `blockVersions` no documento (`@sistemazero/core/studio/block-versions`, só no clássico em
