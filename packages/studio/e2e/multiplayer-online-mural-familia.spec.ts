@@ -133,6 +133,10 @@ async function conviteDo(painel: ReturnType<typeof painelDaSala>): Promise<strin
   return convite
 }
 
+/** A página do convite do Família, com ou sem o `#` (a página o tira do endereço ao ler). */
+const conviteDoFamilia = (origin: string) =>
+  new RegExp(`^${origin.replaceAll('.', '\\.')}/sala(#.*)?$`)
+
 interface SalaNoBanco {
   readonly id: string
   readonly author_profile_id: string
@@ -276,7 +280,7 @@ test('MP-45: o adulto entra na sala de outra pessoa pelo convite do Família, co
   const marcos = await abrir(browser, 'Marcos')
   await marcos.goto(`${kids}/sala#${convite}`)
   await marcos.getByRole('link', { name: 'Entrar pelo Sistema Zero Família' }).click()
-  await marcos.waitForURL(`${adulto.origin}/sala`, { timeout: 30_000 })
+  await marcos.waitForURL(conviteDoFamilia(adulto.origin), { timeout: 30_000 })
   await expect(
     marcos.getByRole('heading', { name: 'Você recebeu um convite para jogar' }),
   ).toBeVisible({ timeout: 30_000 })
@@ -291,7 +295,7 @@ test('MP-45: o adulto entra na sala de outra pessoa pelo convite do Família, co
   await marcos.locator('#email').fill(adulto.email)
   await marcos.locator('#password').fill(adulto.password)
   await marcos.getByRole('button', { name: 'Entrar', exact: true }).click()
-  await marcos.waitForURL(`${adulto.origin}/sala`, { timeout: 60_000 })
+  await marcos.waitForURL(conviteDoFamilia(adulto.origin), { timeout: 60_000 })
   await expect(marcos.getByText('Quem joga com você vê só o seu primeiro nome.')).toBeVisible({
     timeout: 30_000,
   })
@@ -318,7 +322,7 @@ test('MP-45: o adulto entra na sala de outra pessoa pelo convite do Família, co
   // Com o Theo na sala, o Marcos abre o convite de novo e pede: espera quem abriu a sala.
   await marcos.goto(`${kids}/sala#${convite}`)
   await marcos.getByRole('link', { name: 'Entrar pelo Sistema Zero Família' }).click()
-  await marcos.waitForURL(`${adulto.origin}/sala`, { timeout: 30_000 })
+  await marcos.waitForURL(conviteDoFamilia(adulto.origin), { timeout: 30_000 })
   await expect(marcos.getByRole('button', { name: 'Pedir para entrar' })).toBeEnabled({
     timeout: 30_000,
   })
