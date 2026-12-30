@@ -59,7 +59,7 @@ export default defineConfig({
         ...devices['Desktop Safari'],
         viewport: { width: 1440, height: 1900 },
         headless: !janela,
-        // Sem as imagens da tela no trace (o teclado do Playwright passa pela interface do WebKit).
+        // Só a linha do tempo no trace: o teclado do Playwright passa pela interface do WebKit.
         trace: WEBKIT_WINDOW_TRACE,
       },
     },
