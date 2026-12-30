@@ -5,6 +5,7 @@ import { sites } from '../ilhas/geografia'
 import { animais as animal, ponteAberta } from '../jornada'
 import { menuDoLivro } from '../livro'
 import { atracoes } from '../passeios'
+import { atualizarTrecho } from './conteudo'
 export function mostrarDialogo({
   b,
   ico,
@@ -269,13 +270,15 @@ export function mostrarDialogo({
   }
   dlg.setAttribute('aria-label', title)
   dlg.className = id === 'map' ? 'map' : ''
-  dlg.innerHTML =
+  atualizarTrecho(
+    dlg,
     '<div class="row"><h2>' +
-    title +
-    '</h2>' +
-    b('close', '', 'x', 'square', 'aria-label="Fechar"') +
-    '</div>' +
-    html
+      title +
+      '</h2>' +
+      b('close', '', 'x', 'square', 'aria-label="Fechar"') +
+      '</div>' +
+      html,
+  )
   if (!dlg.open) {
     dlg.showModal()
     dlg.scrollTop = 0

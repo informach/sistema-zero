@@ -19,7 +19,7 @@ import { enquadrar } from './apresentacao/camera'
 import { instancias } from './apresentacao/instancias'
 import { poseDoAvatar } from './apresentacao/pose'
 import { controleResolucao } from './apresentacao/resolucao'
-import { vestirAvatar } from './avatar'
+import { vestirAvatar, vestirReserva } from './avatar'
 import { construirParque } from './brinquedos'
 import { invadeLote } from './cameraDoLote'
 import { criarCanoa } from './canoa'
@@ -45,7 +45,8 @@ import { montarIlha } from './ilhas/montagem'
 import { sorteio } from './ilhas/sementes'
 import { inspecao } from './inspecao'
 import { modoAventura, modos, proximaFracao } from './interacoes'
-import { acaoLocal } from './interface/acoes'
+import { acaoLocal, encaminhar } from './interface/acoes'
+import { atualizarTrecho } from './interface/conteudo'
 import { mostrarDialogo } from './interface/dialogos'
 import { acionarBotao, interpretar } from './interface/entrada'
 import { desenharAtlas } from './interface/mapa'
@@ -280,7 +281,7 @@ export async function montarIlhas(el, perfil) {
     circular = false,
   ) {
     const hit = world.criarObstaculo(x, z, w, d, ang, home, base, height, circular)
-    const dados = { x, z, w, d, ang, hit, base, height, circular }
+    const dados = { x, z, w, d, ang, c: cos(ang), s: sin(ang), hit, base, height, circular }
     hit.funcao = home ? 'morada' : 'sólido'
     hit.moverPara = (pos) => {
       navegante.mover(dados, pos.x, pos.z)
@@ -1870,9 +1871,9 @@ export async function montarIlhas(el, perfil) {
       animais: animal.length,
       pistas: lugares.length,
     })
-    if (!acao) return
-    const { id } = acao
-    const v = acao.tipo === 'destino' ? String(acao.indice) : acao.valor
+    if (acao) return encaminhar(acao, executarAcao)
+  }
+  function executarAcao(id, v) {
     if (editor.visitandoObra) {
       if (id === 'voltarObra' || id === 'pause') editor.visitarObra(false)
       if (id === 'jump') mov.tapJump = true
@@ -1880,7 +1881,19 @@ export async function montarIlhas(el, perfil) {
     }
     if (
       dlg.open &&
-      !['incluirPlanta', 'simbolo', 'pista', 'chamar', 'ajudaFila', 'desenho', 'tinta'].includes(id)
+      ![
+        'qualidade',
+        'efeitos',
+        'reduce',
+        'mapTab',
+        'incluirPlanta',
+        'simbolo',
+        'pista',
+        'chamar',
+        'ajudaFila',
+        'desenho',
+        'tinta',
+      ].includes(id)
     )
       dlg.close()
     camDirty = true
@@ -2073,15 +2086,17 @@ export async function montarIlhas(el, perfil) {
     if (id === 'animal' && fotos[v]) {
       dlg.className = ''
       dlg.setAttribute('aria-label', animal[v])
-      dlg.innerHTML =
+      atualizarTrecho(
+        dlg,
         '<div class="row"><h2>' +
-        animal[v] +
-        '</h2>' +
-        b('close', '', 'x', 'square', 'aria-label="Fechar"') +
-        '</div><img style="width:100%;border-radius:14px" src="' +
-        fotos[v] +
-        '">' +
-        go('book', 'Meu diário', 'book-open')
+          animal[v] +
+          '</h2>' +
+          b('close', '', 'x', 'square', 'aria-label="Fechar"') +
+          '</div><img style="width:100%;border-radius:14px" src="' +
+          fotos[v] +
+          '">' +
+          go('book', 'Meu diário', 'book-open'),
+      )
       dlg.showModal()
       return
     }
@@ -2597,6 +2612,7 @@ export async function montarIlhas(el, perfil) {
     })
     initExtra()
     projetos = abrirSegundoMapa({
+      navegante,
       lumi,
       perfil,
       parque,
@@ -3099,6 +3115,8 @@ export async function montarIlhas(el, perfil) {
       shadow.visible = false
       hero.position.set(x, y, z)
       hero.rotation.y = a + (jeito === 'comer' ? PI : 0)
+      if (jeito === 'sentar' && !uso.livre && uso.id !== 'parasol')
+        personalizado?.sentarNaSuperficie()
       const lado =
         a + (jeito === 'deitar' ? 0.7 : jeito === 'comer' ? 1.23 : uso.id === 'bear' ? -0.95 : 0.24)
       const recuo = innerWidth < 500 ? 3.8 : 2.85
@@ -3232,6 +3250,7 @@ export async function montarIlhas(el, perfil) {
   vestirAvatar(perfil.avatar, signal)
     .then((avatar) => {
       if (signal.aborted) return
+      personalizado?.soltar()
       personalizado = avatar
       if (!hero) return
       hero.removeFromParent()
@@ -3248,7 +3267,18 @@ export async function montarIlhas(el, perfil) {
   const [lumi, , carga] = await Promise.all([
     carregarLumis(signal),
     rapier,
-    carregarAcervo(files, signal, island(g.pos?.[1]), url(pacote), () => personalizado !== null),
+    carregarAcervo(
+      files,
+      signal,
+      island(g.pos?.[1]),
+      url(pacote),
+      () => personalizado !== null,
+      async (dados) => {
+        const reserva = await vestirReserva(dados, signal)
+        if (personalizado || signal.aborted) reserva.soltar()
+        else personalizado = reserva
+      },
+    ),
   ])
   if (!signal.aborted) init(carga)
 }

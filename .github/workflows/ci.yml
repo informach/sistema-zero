@@ -1064,6 +1064,13 @@ jobs:
         env:
           ROTA: repetir
           LIST: construtor
+      - name: Destinos, foco, editor e giro completo nas duas orientações
+        id: destinos
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: destinos
+          LIST: explorador
       - name: Relatório de engenharia da aventura
         if: always()
         working-directory: packages/arquipelago
@@ -1073,6 +1080,7 @@ jobs:
           CONTROLES: ${{ steps.controles.outcome }}
           PARQUE: ${{ steps.parque.outcome }}
           REPETICAO: ${{ steps.repeticao.outcome }}
+          DESTINOS: ${{ steps.destinos.outcome }}
       - name: Recuperação de tempo no navegador
         working-directory: packages/arquipelago
         run: bun run test:tempo-browser

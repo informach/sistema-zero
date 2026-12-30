@@ -13,6 +13,7 @@ export function poseDoAvatar({
   molhado,
   velocity,
 }) {
+  if (uso?.jeito === 'sentar' && (uso.livre || uso.id === 'parasol')) return 'sentado_no_barco'
   if (uso)
     return { deitar: 'deitado', sentar: 'sentado', brincar: 'dancar', comer: 'comemorar' }[
       uso.jeito
