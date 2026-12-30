@@ -43,7 +43,7 @@ test('a prévia do login não reflete o endereço recebido nem identifica um cur
 })
 
 test('a oferta, o catálogo e a aula usam o mesmo título sem alterar a matrícula ou a autoria', () => {
-  const slug = 'educacao-financeira-realizador-responsaveis'
+  const slug = 'transformando-o-vilao-em-aliado'
   const card = {
     courseSlug: slug,
     title: 'Título editorial',
@@ -56,7 +56,7 @@ test('a oferta, o catálogo e a aula usam o mesmo título sem alterar a matrícu
     coverImageUrl: '/capa.png',
     progress: { completedLessons: 2 },
   }
-  const title = 'Educação financeira em família'
+  const title = 'Transformando o vilão em aliado'
   expect(presentFamilyCourse(card)).toEqual({
     ...card,
     title,
@@ -83,5 +83,10 @@ test('só as duas ofertas de lançamento têm preço e prévia comercial', () =>
     'tecnologia-para-aprender-a-vida-toda',
   ]) {
     expect(publicCourseCover(slug)).toBeNull()
+    const enrolled = { slug, title: 'Nome da aula', coverImageUrl: '/privada.jpg', hasAccess: true }
+    expect(presentFamilyCourse(enrolled)).toBe(enrolled)
+    const meta = loginMetadata(`/cursos/${slug}`, origin)
+    expect(meta.openGraph?.title).toBe('Sistema Zero Família')
+    expect(JSON.stringify(meta)).not.toContain(slug)
   }
 })
