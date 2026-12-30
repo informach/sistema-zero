@@ -455,42 +455,110 @@ async function abrirExtensoes(page: Page) {
   return janela
 }
 
+/** O Worker de staging naquele instante: status, CORS e tempo de cada arquivo que o editor pede. */
+async function sondarWorker(kids: string) {
+  const sha = ESCOLA.manifestSha256
+  const saida: Json = {}
+  for (const [nome, caminho, origem] of [
+    ['implantacao', `/v1/runtime-deployments/${sha}`, kids],
+    ['frame.html', `/v1/runtimes/${sha}/frame.html`, kids],
+    ['frame.mjs', `/v1/runtimes/${sha}/frame.mjs`, 'null'],
+    ['analysis-frame.mjs', `/v1/runtimes/${sha}/analysis-frame.mjs`, 'null'],
+  ] as const) {
+    const inicio = performance.now()
+    try {
+      const r = await fetch(`${WORKER}${caminho}`, {
+        headers: { origin: origem },
+        signal: AbortSignal.timeout(20_000),
+      })
+      await r.arrayBuffer()
+      saida[nome] = {
+        status: r.status,
+        cors: r.headers.get('access-control-allow-origin'),
+        ms: ms(inicio),
+      }
+    } catch (erro) {
+      saida[nome] = { erro: String(erro).slice(0, 120), ms: ms(inicio) }
+    }
+  }
+  return saida
+}
+
 /**
- * Espera a Ponte terminar "Atualizando os blocos a partir do código…" (enquanto isso a caixa de
- * blocos fica inerte). Se não terminar em 90 s, recarrega a página uma vez, como a criança faria,
- * e registra o que o navegador disse.
+ * Espera o editor Python ficar pronto para a caixa de blocos: sem "Atualizando os blocos a partir
+ * do código…" e sem "O analisador demorou demais para iniciar." (enquanto isso a caixa fica
+ * inerte). No analisador que demorou, aperta "Tentar de novo" como a criança faria (até duas
+ * vezes); na Ponte que não termina, recarrega e reabre o projeto uma vez. Cada vez fica no registro,
+ * com a sonda do Worker naquele instante.
  */
 async function blocosProntos(pessoa: Pessoa) {
   const { page } = pessoa
-  const atualizando = page.getByText('Atualizando os blocos a partir do código…')
-  const sumiu = () =>
-    atualizando
+  const kids = new URL(page.url()).origin
+  const atualizando = page.getByText('Atualizando os blocos a partir do código…').first()
+  const demorou = page.getByText('O analisador demorou demais para iniciar.').first()
+  const pronto = () =>
+    page
+      .locator('button.sz-more-blocks')
       .first()
-      .waitFor({ state: 'hidden', timeout: 90_000 })
-      .then(() => true)
+      .evaluate((el) => !el.closest('[inert]'))
       .catch(() => false)
-  if (await sumiu()) return
-  registrar('blocos-presos', {
-    quem: pessoa.quem,
-    bloqueios: bloqueiosVistos.slice(-6).map((b) => `${b.quem}: ${b.texto}`),
-    erros: pessoa.erros.slice(-8).map(limpar),
-  })
-  await page.reload()
-  const nome = projetoAberto.get(page)
-  const naGaleria = nome ? page.getByRole('button', { name: `Abrir: ${nome}` }).first() : null
-  await expect(naGaleria ? editorAberto(page).or(naGaleria) : editorAberto(page)).toBeVisible({
-    timeout: 90_000,
-  })
-  if (
-    naGaleria &&
-    !(await editorAberto(page)
-      .isVisible()
-      .catch(() => false))
+  let tentativas = 0
+  let recarregou = false
+  const inicio = performance.now()
+  while (performance.now() - inicio < 240_000) {
+    if (
+      (await pronto()) &&
+      !(await atualizando.isVisible().catch(() => false)) &&
+      !(await demorou.isVisible().catch(() => false))
+    )
+      return
+    if ((await demorou.isVisible().catch(() => false)) && tentativas < 2) {
+      tentativas++
+      registrar('analisador-demorou', {
+        quem: pessoa.quem,
+        tentativa: tentativas,
+        worker: await sondarWorker(kids),
+        erros: pessoa.erros.slice(-6).map(limpar),
+      })
+      await page.getByRole('button', { name: 'Tentar de novo' }).first().click()
+      await page.waitForTimeout(3_000)
+      continue
+    }
+    if (!recarregou && performance.now() - inicio > 90_000) {
+      recarregou = true
+      registrar('blocos-presos', {
+        quem: pessoa.quem,
+        worker: await sondarWorker(kids),
+        bloqueios: bloqueiosVistos.slice(-6).map((b) => `${b.quem}: ${b.texto}`),
+        erros: pessoa.erros.slice(-8).map(limpar),
+      })
+      await page.reload()
+      const nome = projetoAberto.get(page)
+      const naGaleria = nome ? page.getByRole('button', { name: `Abrir: ${nome}` }).first() : null
+      await expect(naGaleria ? editorAberto(page).or(naGaleria) : editorAberto(page)).toBeVisible({
+        timeout: 90_000,
+      })
+      if (
+        naGaleria &&
+        !(await editorAberto(page)
+          .isVisible()
+          .catch(() => false))
+      )
+        await naGaleria.click()
+      await expect(editorAberto(page)).toBeVisible({ timeout: 90_000 })
+      continue
+    }
+    await page.waitForTimeout(1_000)
+  }
+  const tela = (
+    await page
+      .locator('body')
+      .innerText()
+      .catch(() => '')
+  ).replace(/\s+/g, ' ')
+  throw new Error(
+    `O editor Python não ficou pronto em 4 min (analisador ${tentativas} vez(es) de novo, recarregou: ${recarregou}): ${limpar(tela).slice(0, 300)}`,
   )
-    await naGaleria.click()
-  await expect(editorAberto(page)).toBeVisible({ timeout: 90_000 })
-  if (!(await sumiu()))
-    throw new Error('A Ponte ficou em "Atualizando os blocos a partir do código…" por 3 minutos.')
 }
 
 /** Instala uma extensão pela janela (o botão "Instalar <nome>" ou "Trocar para <nome>"). */
@@ -681,6 +749,35 @@ async function abrirMensagens(page: Page) {
 
 /** "Rodar" e a prova da execução: o texto do `print` nas mensagens e as cores no quadro. */
 async function rodarEConferir(
+  pessoa: Pessoa,
+  marcador: string,
+  cores: { rgb: [number, number, number]; minimo: number }[],
+) {
+  const { page } = pessoa
+  // "Rodar" e a conferência; se o ambiente Python não subir, a criança aperta "Rodar de novo" uma
+  // vez (fica no registro, com a sonda do Worker naquele instante).
+  try {
+    return await rodarUmaVez(pessoa, marcador, cores)
+  } catch (erro) {
+    registrar('rodar-de-novo', {
+      quem: pessoa.quem,
+      marcador,
+      erro: limpar(String(erro)).slice(0, 300),
+      tela: limpar(
+        (
+          (await page
+            .locator('body')
+            .innerText()
+            .catch(() => '')) ?? ''
+        ).replace(/\s+/g, ' '),
+      ).slice(0, 400),
+      worker: await sondarWorker(new URL(page.url()).origin),
+    })
+    return { ...(await rodarUmaVez(pessoa, marcador, cores)), segundaVez: true }
+  }
+}
+
+async function rodarUmaVez(
   pessoa: Pessoa,
   marcador: string,
   cores: { rgb: [number, number, number]; minimo: number }[],
@@ -1604,7 +1701,7 @@ close_window()
 test('2. Python no editor: "Novo projeto" > Python e os cinco motores abrem e rodam', async ({
   browser,
 }) => {
-  test.setTimeout(20 * 60_000)
+  test.setTimeout(25 * 60_000)
   const { contas } = await entrar()
   const motores: Json = {}
   await caso('2-python-no-editor', { motores }, async () => {
