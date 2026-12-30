@@ -385,7 +385,7 @@ export async function montarIlhas(el, perfil) {
         sphere.center.set(a.x, a.y + a.h * 0.5, a.z)
         sphere.radius = max(a.w, a.h, a.d) * 0.8 + 1.9
         if (d > 380 && !view.intersectsSphere(sphere)) continue
-        if (!editing && !mission && d < 1300) {
+        if (projetos?.aerea < 0 && !editing && !mission && d < 1300) {
           const dx = cam.position.x - user.x,
             dz = cam.position.z - user.z,
             t = ((a.x - user.x) * dx + (a.z - user.z) * dz) / (dx * dx + dz * dz)
@@ -5778,8 +5778,8 @@ export async function montarIlhas(el, perfil) {
     for (const casa of buildings)
       for (const [o, dir] of casa.giram)
         o.rotation.y = (dir * PI) / 2 + (opts.reduce || editing ? 0 : sin(time * 1.6) * 0.68)
-    recantos.mostrar(user.x, user.z)
-    cenario.mostrar(user, time, opts.reduce)
+    recantos.mostrar(user.x, user.z, projetos.aerea)
+    cenario.mostrar(user, time, opts.reduce, projetos.aerea)
     walkMission()
     if (ponteAberta(g) && time - started < 10) {
       const phase = A.estadoDaPonte(true, started, time)
@@ -5835,7 +5835,11 @@ export async function montarIlhas(el, perfil) {
     }
     if (beacon) beacon.visible = !!goal && !mission && !ride && !editing
     const dentroCastelo = !ride && u.x > 96 && u.x < 128 && u.z < -87 && u.z > -117
-    parque.mostrar(projetos.visitanteCastelo ?? u, naTorre || ride?.type === 'escada')
+    parque.mostrar(
+      projetos.visitanteCastelo ?? u,
+      naTorre || ride?.type === 'escada',
+      projetos.aerea,
+    )
     const dst =
         (dentroCastelo ? (naTorre ? 10 : 12.8) : inHome ? 6.5 : zoom) *
         (cam.aspect < 0.88 ? 1.19 : 1),
@@ -5890,19 +5894,22 @@ export async function montarIlhas(el, perfil) {
       }
       for (let j = 0; j < 2; j++) {
         const building = buildings[j]
-        building.upper.visible = !(j === i && cut)
+        building.upper.visible = projetos.aerea >= 0 || !(j === i && cut)
         for (const tree of building.tall) {
           const x = tree.position.x + lotX - u.x,
             z = tree.position.z + lotZ(j) - u.z
           const dx = cam.position.x - u.x,
             dz = cam.position.z - u.z,
             f = (dx * x + dz * z) / (dx * dx + dz * dz)
-          tree.visible = !(
-            f > 0.01 &&
-            f < 1.25 &&
-            hypot(x - f * dx, z - f * dz) < 2.05 &&
-            building.group.position.y + furniture[tree.name][0] > mix(u.y + 0.9, cam.position.y, f)
-          )
+          tree.visible =
+            projetos.aerea >= 0 ||
+            !(
+              f > 0.01 &&
+              f < 1.25 &&
+              hypot(x - f * dx, z - f * dz) < 2.05 &&
+              building.group.position.y + furniture[tree.name][0] >
+                mix(u.y + 0.9, cam.position.y, f)
+            )
         }
       }
     }
