@@ -109,6 +109,8 @@ async function entrar() {
   return acesso
 }
 const nomesDosPerfis: string[] = []
+/** As recusas de CSP e de CORS que o navegador escreveu no console (sem a consulta do endereço). */
+const bloqueiosVistos: { t: number; quem: string; texto: string }[] = []
 const codigosDaRodada: string[] = []
 
 /** Tira da evidência o que identifica perfil, convite ou sala. */
@@ -177,6 +179,19 @@ function vigiarRede(pessoa: Pessoa) {
       return
     }
     if (!/\/api\/(multiplayer|studio|escola\/salas)\//.test(url)) return
+    // A última sala criada por esta página (para encerrar se a tela falhar depois de entrar).
+    if (/\/api\/multiplayer\/salas$/.test(new URL(url).pathname) && r.status() === 201)
+      void r
+        .json()
+        .then((corpo: Json) => {
+          const room = objeto(corpo?.room) ? corpo.room : null
+          if (room?.roomId)
+            ultimaSala.set(pessoa.page, {
+              roomId: String(room.roomId),
+              generation: Number(room.generation),
+            })
+        })
+        .catch(() => undefined)
     const base = { quem: pessoa.quem, metodo: r.request().method(), caminho: caminho(url) }
     if (r.status() < 400) {
       if (/\/api\/multiplayer\//.test(url)) registrar('rede', { ...base, status: r.status() })
@@ -195,6 +210,13 @@ function vigiarRede(pessoa: Pessoa) {
         })
       })
       .catch(() => registrar('rede', { ...base, status: r.status(), codigo: null }))
+  })
+  pessoa.page.on('console', (m) => {
+    const texto = m.text()
+    if (!/Content Security Policy|CORS policy/.test(texto)) return
+    const limpo = limpar(texto.replace(/\?[^'"\s]*/g, '?…')).slice(0, 600)
+    bloqueiosVistos.push({ t: Date.now(), quem: pessoa.quem, texto: limpo })
+    registrar('bloqueio', { quem: pessoa.quem, texto: limpo })
   })
   pessoa.page.on('websocket', (ws) => {
     const inicio = Date.now()
@@ -311,6 +333,28 @@ async function abrirEstudio(page: Page, kids: string) {
   return ms(inicio)
 }
 const relogar = new WeakMap<Page, () => Promise<void>>()
+const ultimaSala = new WeakMap<Page, { roomId: string; generation: number }>()
+
+/** "Encerrar a sala" pelo BFF (o mesmo pedido do botão) para a última sala que a página criou. */
+async function encerrarUltimaSala(page: Page) {
+  const sala = ultimaSala.get(page)
+  if (!sala) return null
+  ultimaSala.delete(page)
+  return page.evaluate(async ({ roomId, generation }) => {
+    const sessao = document.querySelector('meta[name="sz-session"]')?.getAttribute('content') ?? ''
+    const r = await fetch(`/api/multiplayer/salas/${roomId}/fim`, {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'idempotency-key': `aceite-${crypto.randomUUID()}`,
+        ...(sessao ? { 'x-sz-session': sessao } : {}),
+      },
+      body: JSON.stringify({ generation }),
+    })
+    return r.status
+  }, sala)
+}
 
 const editorAberto = (page: Page) => page.locator('.monaco-editor, .blocklySvg').first()
 
@@ -408,10 +452,36 @@ async function abrirExtensoes(page: Page) {
   return janela
 }
 
+/**
+ * Espera a Ponte terminar "Atualizando os blocos a partir do código…" (enquanto isso a caixa de
+ * blocos fica inerte). Se não terminar em 90 s, recarrega a página uma vez, como a criança faria,
+ * e registra o que o navegador disse.
+ */
+async function blocosProntos(pessoa: Pessoa) {
+  const { page } = pessoa
+  const atualizando = page.getByText('Atualizando os blocos a partir do código…')
+  const sumiu = () =>
+    atualizando
+      .first()
+      .waitFor({ state: 'hidden', timeout: 90_000 })
+      .then(() => true)
+      .catch(() => false)
+  if (await sumiu()) return
+  registrar('blocos-presos', {
+    quem: pessoa.quem,
+    bloqueios: bloqueiosVistos.slice(-6).map((b) => `${b.quem}: ${b.texto}`),
+  })
+  await page.reload()
+  await expect(editorAberto(page)).toBeVisible({ timeout: 90_000 })
+  if (!(await sumiu()))
+    throw new Error('A Ponte ficou em "Atualizando os blocos a partir do código…" por 3 minutos.')
+}
+
 /** Instala uma extensão pela janela (o botão "Instalar <nome>" ou "Trocar para <nome>"). */
 async function instalar(pessoa: Pessoa, nome: string) {
   const { page } = pessoa
   return passo(pessoa, `instalar ${nome}`, async () => {
+    await blocosProntos(pessoa)
     const janela = await abrirExtensoes(page)
     const remover = janela.getByRole('button', { name: `Remover ${nome}`, exact: true })
     if (await remover.isVisible().catch(() => false)) return 0
@@ -745,6 +815,70 @@ async function lugarDaCrianca(page: Page) {
 }
 
 /**
+ * "Abrir as quatro telas" de um projeto Python: as quatro vagas jogam no próprio computador, cada
+ * tela num quadro protegido do executor. Cada tela mostra o personagem da sua vaga (a cor dela), e
+ * a seta na tela do Jogador 1 move o personagem dele na tela do Jogador 2.
+ */
+async function quatroTelasPython(pessoa: Pessoa, nome: string) {
+  const { page } = pessoa
+  return passo(pessoa, `quatro telas ${nome}`, async () => {
+    await abrirQuatroJogadores(pessoa)
+    const inicio = performance.now()
+    await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+    const janela = page.getByRole('dialog', { name: 'Testar com quatro jogadores' })
+    await expect(janela).toBeVisible({ timeout: 30_000 })
+    const fase = janela.locator('[role="status"][data-phase]')
+    await expect(fase).toHaveAttribute('data-phase', /playing|failed/, { timeout: 240_000 })
+    if ((await fase.getAttribute('data-phase')) !== 'playing')
+      throw new Error(`O laboratório parou: ${limpar((await janela.textContent()) ?? '')}`)
+    const ateJogando = ms(inicio)
+    await expect(janela.locator('iframe[data-player]')).toHaveCount(4)
+    const tela = (vaga: number) => page.locator(`iframe[data-player="${vaga}"]`)
+    const vistas: Record<number, boolean> = {}
+    await expect
+      .poll(
+        async () => {
+          for (const vaga of [1, 2, 3, 4]) {
+            if (vistas[vaga]) continue
+            const cor = CORES_DAS_VAGAS[vaga]
+            if (cor) vistas[vaga] = Boolean(await ondeEstaACor(await quadrosDe(tela(vaga)), cor))
+          }
+          return [1, 2, 3, 4].filter((v) => vistas[v])
+        },
+        { timeout: 180_000, intervals: [1_000, 2_000, 3_000] },
+      )
+      .toEqual([1, 2, 3, 4])
+    const ateQuatroPersonagens = ms(inicio)
+    const cor1 = CORES_DAS_VAGAS[1] ?? VERMELHO
+    const antes = await ondeEstaACor(await quadrosDe(tela(2)), cor1)
+    let teclaAteOutraTela: number | null = null
+    if (antes) {
+      await tela(1).click({ position: { x: 6, y: 6 } })
+      const t0 = performance.now()
+      await page.keyboard.down('ArrowRight')
+      try {
+        await expect
+          .poll(
+            async () =>
+              Math.abs(
+                ((await pixelsNoQuadro(antes.quadro, [cor1], 3))[0]?.x ?? antes.x) - antes.x,
+              ),
+            { timeout: 30_000, intervals: [200, 300, 500] },
+          )
+          .toBeGreaterThan(4)
+        teclaAteOutraTela = ms(t0)
+      } finally {
+        await page.keyboard.up('ArrowRight')
+      }
+    } else throw new Error('A tela do Jogador 2 não mostra o personagem do Jogador 1.')
+    await foto(page, `quatro-telas-${slug(nome)}`)
+    await janela.getByRole('button', { name: 'Encerrar' }).click()
+    await expect(page.locator('iframe[data-player]')).toHaveCount(0, { timeout: 30_000 })
+    return { ateJogando, ateQuatroPersonagens, teclaAteOutraTela }
+  })
+}
+
+/**
  * O caso inteiro de uma sala Python pela tela: a equipe cria o projeto, instala o motor e o
  * Multiplayer, escreve o programa do laboratório, abre a sala na aba "Quatro jogadores" e gera o
  * convite; a convidada (outra família) abre o link do convite no app Kids, pede, o responsável dela
@@ -806,243 +940,300 @@ async function salaPython(
       await expect(editorAberto(equipe.page)).toBeVisible({ timeout: 90_000 })
       return ateGuardado
     })
-    await abrirQuatroJogadores(equipe)
-    const painel = salaDaEquipe(equipe.page)
-    await expect(painel).toBeVisible({ timeout: 30_000 })
-
-    const inicioDaSala = performance.now()
-    evidencia.tentativasDeAbrir = await passo(equipe, 'abrir a sala online', () =>
-      abrirSalaDaEquipe(equipe.page),
-    )
-    aberta = true
-    tempos.abrirAteSala = ms(inicioDaSala)
-    evidencia.abertaUtc = new Date().toISOString()
-    const codigoDaSala = (await painel.locator('[data-online-code]').textContent())?.trim() ?? ''
-    if (codigoDaSala) {
-      mascarar(codigoDaSala)
-      codigosDaRodada.push(codigoDaSala)
-    }
-    await painel.getByRole('button', { name: 'Gerar o convite' }).click()
-    const campoDoConvite = painel.locator('[data-online-invitation-code]')
-    await expect(campoDoConvite).toHaveText(/\S{20,}/, { timeout: 30_000 })
-    const convite = ((await campoDoConvite.textContent()) ?? '').trim()
-    mascarar(convite)
-    codigosDaRodada.push(convite)
-
-    // A convidada abre o link do convite já com a sessão dela.
-    const inicioDoPedido = performance.now()
-    const pedido = await passo(convidada, 'pedir para entrar', async () => {
-      await convidada.page.goto(`${contas.kids}/sala#${convite}`)
-      await expect(
-        convidada.page.getByRole('heading', { name: 'Você recebeu um convite para jogar' }),
-      ).toBeVisible({ timeout: 60_000 })
-      const pedir = convidada.page.getByRole('button', { name: 'Pedir para entrar' })
-      await expect(pedir).toBeEnabled({ timeout: 60_000 })
-      const resposta = convidada.page.waitForResponse(
-        (r) =>
-          r.url().endsWith('/api/multiplayer/convites/pedido') && r.request().method() === 'POST',
-        { timeout: 60_000 },
-      )
-      await pedir.click()
-      const r = await resposta
-      const corpo = (await r.json().catch(() => null)) as Json | null
-      const request = objeto(corpo?.request) ? corpo.request : {}
-      return { http: r.status(), id: String(request.id ?? ''), status: request.status ?? null }
-    })
-    if (pedido.id) {
-      mascarar(pedido.id)
-      codigosDaRodada.push(pedido.id)
-    }
-    evidencia.pedido = { http: pedido.http, status: pedido.status }
-    if (pedido.http !== 201 && pedido.http !== 200)
-      throw new Error(`O pedido para entrar respondeu ${pedido.http}.`)
-    if (pedido.status === 'guardian_pending') {
-      const aprovou = await fetch(
-        `${contas.gateway}/multiplayer/v1/guardian/admissions/${pedido.id}/approve`,
-        {
-          method: 'POST',
-          headers: { authorization: `Bearer ${familia}`, 'content-type': 'application/json' },
-          body: '{}',
-        },
-      )
-      evidencia.responsavel = { http: aprovou.status }
-      if (!aprovou.ok) throw new Error(`O responsável não conseguiu deixar: ${aprovou.status}.`)
-    }
-    await passo(equipe, 'aprovar o pedido', async () => {
-      const pedidos = painel.locator('[data-online-requests]')
-      await expect(pedidos.getByRole('button', { name: 'Aprovar' })).toHaveCount(1, {
-        timeout: 60_000,
-      })
-      await pedidos.getByRole('button', { name: 'Aprovar' }).click()
-    })
-    await passo(convidada, 'entrar na sala', async () => {
-      await convidada.page.waitForURL(/\/sala\/[0-9a-f-]{36}\?g=\d+$/, { timeout: 60_000 })
-      await expect(convidada.page.getByRole('heading', { name: 'Você está na sala' })).toBeVisible({
-        timeout: 60_000,
-      })
-    })
-    tempos.pedidoAteNaSala = ms(inicioDoPedido)
-    await expect(estadoDaSala(equipe.page)).toContainText('Na sala: 2 de 4', { timeout: 60_000 })
-
-    // Prontas e a partida.
-    const inicioDaPartida = performance.now()
-    await passo(convidada, 'estou pronta', () =>
-      convidada.page.getByRole('button', { name: 'Estou pronto' }).click(),
-    )
-    await painel.getByRole('button', { name: 'Estou pronto' }).click()
-    await expect(estadoDaSala(equipe.page)).toContainText('Prontos: 2', { timeout: 60_000 })
-    await painel.getByRole('button', { name: 'Começar a partida' }).click()
-    await passo(equipe, 'partida começa', () => esperarFase(equipe.page, 'playing', 300_000))
-    tempos.comecarAteJogando = ms(inicioDaPartida)
-
-    // As duas telas mostram as duas peças: a da equipe (Jogador 1) e a da convidada.
-    const vaga = await lugarDaCrianca(convidada.page)
-    evidencia.vagaDaConvidada = vaga
-    const telaDaCrianca = convidada.page
-      .getByRole('region', { name: 'Jogo' })
-      .locator('iframe[data-online-screen]')
-    const telaDaEquipe = painel.locator('iframe[data-online-screen]')
-    const corDaEquipe = CORES_DAS_VAGAS[1]!
-    const corDaCrianca = CORES_DAS_VAGAS[vaga]!
-    const inicioDasPecas = performance.now()
-    await passo(convidada, 'as duas peças na tela da convidada', async () => {
-      await expect(telaDaCrianca).toHaveCount(1, { timeout: 180_000 })
-      await expect
-        .poll(
-          async () => {
-            const qs = await quadrosDe(telaDaCrianca)
-            return [
-              Boolean(await ondeEstaACor(qs, corDaEquipe)),
-              Boolean(await ondeEstaACor(qs, corDaCrianca)),
-            ]
-          },
-          { timeout: 240_000, intervals: [1_000, 2_000, 3_000] },
-        )
-        .toEqual([true, true])
-    })
-    await passo(equipe, 'as duas peças na tela da equipe', async () => {
-      await expect(telaDaEquipe).toHaveCount(1, { timeout: 120_000 })
-      await expect
-        .poll(
-          async () => {
-            const qs = await quadrosDe(telaDaEquipe)
-            return [
-              Boolean(await ondeEstaACor(qs, corDaEquipe)),
-              Boolean(await ondeEstaACor(qs, corDaCrianca)),
-            ]
-          },
-          { timeout: 240_000, intervals: [1_000, 2_000, 3_000] },
-        )
-        .toEqual([true, true])
-    })
-    tempos.jogandoAteAsDuasPecas = ms(inicioDasPecas)
-    await foto(equipe.page, `sala-${slug(motor.nome)}-equipe`)
-    await foto(convidada.page, `sala-${slug(motor.nome)}-convidada`)
-
-    // O teclado da convidada move a peça dela na tela da equipe (o servidor confirma).
-    const moverNaTelaDaEquipe = async (
-      quem: Pessoa,
-      tela: Locator,
-      cor: [number, number, number],
-    ) => {
-      const antes = await ondeEstaACor(await quadrosDe(telaDaEquipe), cor)
-      if (!antes) throw new Error('A peça sumiu da tela da equipe.')
-      await tela.click({ position: { x: 6, y: 6 } })
-      const inicio = performance.now()
-      await quem.page.keyboard.down('ArrowRight')
+    const partes: Record<string, { estado: Estado; erro?: string }> = {}
+    evidencia.partes = partes
+    const parte = async (nome: string, corpo: () => Promise<unknown>) => {
       try {
+        evidencia[nome] = (await corpo()) ?? true
+        partes[nome] = { estado: 'passou' }
+      } catch (erro) {
+        partes[nome] = { estado: 'falhou', erro: limpar(String(erro)).slice(0, 800) }
+        const medida = (erro as { medida?: unknown }).medida
+        if (medida) evidencia[nome] = medida
+      }
+    }
+    const desde = Date.now()
+    const projetoId = await idGuardado(equipe.page, nome)
+    if (projetoId) mascarar(projetoId)
+
+    // 1. As quatro telas do laboratório, no próprio computador (sem rede).
+    await parte('quatroTelas', () => quatroTelasPython(equipe, motor.nome))
+
+    // 2. A sala online pela tela: a equipe abre na aba "Quatro jogadores" e a convidada entra
+    // pelo link do convite no app Kids.
+    await parte('salaPelaTela', async () => {
+      await abrirQuatroJogadores(equipe)
+      const painel = salaDaEquipe(equipe.page)
+      await expect(painel).toBeVisible({ timeout: 30_000 })
+
+      const inicioDaSala = performance.now()
+      evidencia.tentativasDeAbrir = await passo(equipe, 'abrir a sala online', () =>
+        abrirSalaDaEquipe(equipe.page),
+      )
+      aberta = true
+      tempos.abrirAteSala = ms(inicioDaSala)
+      evidencia.abertaUtc = new Date().toISOString()
+      const codigoDaSala = (await painel.locator('[data-online-code]').textContent())?.trim() ?? ''
+      if (codigoDaSala) {
+        mascarar(codigoDaSala)
+        codigosDaRodada.push(codigoDaSala)
+      }
+      await painel.getByRole('button', { name: 'Gerar o convite' }).click()
+      const campoDoConvite = painel.locator('[data-online-invitation-code]')
+      await expect(campoDoConvite).toHaveText(/\S{20,}/, { timeout: 30_000 })
+      const convite = ((await campoDoConvite.textContent()) ?? '').trim()
+      mascarar(convite)
+      codigosDaRodada.push(convite)
+
+      // A convidada abre o link do convite já com a sessão dela.
+      const inicioDoPedido = performance.now()
+      const pedido = await passo(convidada, 'pedir para entrar', async () => {
+        await convidada.page.goto(`${contas.kids}/sala#${convite}`)
+        await expect(
+          convidada.page.getByRole('heading', { name: 'Você recebeu um convite para jogar' }),
+        ).toBeVisible({ timeout: 60_000 })
+        const pedir = convidada.page.getByRole('button', { name: 'Pedir para entrar' })
+        await expect(pedir).toBeEnabled({ timeout: 60_000 })
+        const resposta = convidada.page.waitForResponse(
+          (r) =>
+            r.url().endsWith('/api/multiplayer/convites/pedido') && r.request().method() === 'POST',
+          { timeout: 60_000 },
+        )
+        await pedir.click()
+        const r = await resposta
+        const corpo = (await r.json().catch(() => null)) as Json | null
+        const request = objeto(corpo?.request) ? corpo.request : {}
+        return { http: r.status(), id: String(request.id ?? ''), status: request.status ?? null }
+      })
+      if (pedido.id) {
+        mascarar(pedido.id)
+        codigosDaRodada.push(pedido.id)
+      }
+      evidencia.pedido = { http: pedido.http, status: pedido.status }
+      if (pedido.http !== 201 && pedido.http !== 200)
+        throw new Error(`O pedido para entrar respondeu ${pedido.http}.`)
+      if (pedido.status === 'guardian_pending') {
+        const aprovou = await fetch(
+          `${contas.gateway}/multiplayer/v1/guardian/admissions/${pedido.id}/approve`,
+          {
+            method: 'POST',
+            headers: { authorization: `Bearer ${familia}`, 'content-type': 'application/json' },
+            body: '{}',
+          },
+        )
+        evidencia.responsavel = { http: aprovou.status }
+        if (!aprovou.ok) throw new Error(`O responsável não conseguiu deixar: ${aprovou.status}.`)
+      }
+      await passo(equipe, 'aprovar o pedido', async () => {
+        const pedidos = painel.locator('[data-online-requests]')
+        await expect(pedidos.getByRole('button', { name: 'Aprovar' })).toHaveCount(1, {
+          timeout: 60_000,
+        })
+        await pedidos.getByRole('button', { name: 'Aprovar' }).click()
+      })
+      await passo(convidada, 'entrar na sala', async () => {
+        await convidada.page.waitForURL(/\/sala\/[0-9a-f-]{36}\?g=\d+$/, { timeout: 60_000 })
+        await expect(
+          convidada.page.getByRole('heading', { name: 'Você está na sala' }),
+        ).toBeVisible({
+          timeout: 60_000,
+        })
+      })
+      tempos.pedidoAteNaSala = ms(inicioDoPedido)
+      await expect(estadoDaSala(equipe.page)).toContainText('Na sala: 2 de 4', { timeout: 60_000 })
+
+      // Prontas e a partida.
+      const inicioDaPartida = performance.now()
+      await passo(convidada, 'estou pronta', () =>
+        convidada.page.getByRole('button', { name: 'Estou pronto' }).click(),
+      )
+      await painel.getByRole('button', { name: 'Estou pronto' }).click()
+      await expect(estadoDaSala(equipe.page)).toContainText('Prontos: 2', { timeout: 60_000 })
+      await painel.getByRole('button', { name: 'Começar a partida' }).click()
+      await passo(equipe, 'partida começa', () => esperarFase(equipe.page, 'playing', 300_000))
+      tempos.comecarAteJogando = ms(inicioDaPartida)
+
+      // As duas telas mostram as duas peças: a da equipe (Jogador 1) e a da convidada.
+      const vaga = await lugarDaCrianca(convidada.page)
+      evidencia.vagaDaConvidada = vaga
+      const telaDaCrianca = convidada.page
+        .getByRole('region', { name: 'Jogo' })
+        .locator('iframe[data-online-screen]')
+      const telaDaEquipe = painel.locator('iframe[data-online-screen]')
+      const corDaEquipe = CORES_DAS_VAGAS[1]!
+      const corDaCrianca = CORES_DAS_VAGAS[vaga]!
+      const inicioDasPecas = performance.now()
+      await passo(convidada, 'as duas peças na tela da convidada', async () => {
+        await expect(telaDaCrianca).toHaveCount(1, { timeout: 180_000 })
         await expect
           .poll(
-            async () =>
-              Math.abs(((await pixelsNoQuadro(antes.quadro, [cor], 3))[0]?.x ?? antes.x) - antes.x),
-            { timeout: 30_000, intervals: [200, 300, 500] },
+            async () => {
+              const qs = await quadrosDe(telaDaCrianca)
+              return [
+                Boolean(await ondeEstaACor(qs, corDaEquipe)),
+                Boolean(await ondeEstaACor(qs, corDaCrianca)),
+              ]
+            },
+            { timeout: 240_000, intervals: [1_000, 2_000, 3_000] },
           )
-          .toBeGreaterThan(4)
-      } finally {
-        await quem.page.keyboard.up('ArrowRight')
-      }
-      return ms(inicio)
-    }
-    tempos.teclaDaConvidadaAteTelaDaEquipe = await passo(convidada, 'a convidada move a peça', () =>
-      moverNaTelaDaEquipe(convidada, telaDaCrianca, corDaCrianca),
-    )
+          .toEqual([true, true])
+      })
+      await passo(equipe, 'as duas peças na tela da equipe', async () => {
+        await expect(telaDaEquipe).toHaveCount(1, { timeout: 120_000 })
+        await expect
+          .poll(
+            async () => {
+              const qs = await quadrosDe(telaDaEquipe)
+              return [
+                Boolean(await ondeEstaACor(qs, corDaEquipe)),
+                Boolean(await ondeEstaACor(qs, corDaCrianca)),
+              ]
+            },
+            { timeout: 240_000, intervals: [1_000, 2_000, 3_000] },
+          )
+          .toEqual([true, true])
+      })
+      tempos.jogandoAteAsDuasPecas = ms(inicioDasPecas)
+      await foto(equipe.page, `sala-${slug(motor.nome)}-equipe`)
+      await foto(convidada.page, `sala-${slug(motor.nome)}-convidada`)
 
-    // Jogam por alguns minutos: as duas apertam teclas, e a cada 2 s a tela diz como está a sala.
-    const quedas = { equipe: 0, convidada: 0 }
-    const amostras: Json[] = []
-    const fimDoJogo = performance.now() + minutos * 60_000
-    let rodada = 0
-    let ultimaEquipe = ''
-    let ultimaConvidada = ''
-    while (performance.now() < fimDoJogo) {
-      const frase = (
-        (await estadoDaSala(equipe.page)
-          .textContent()
-          .catch(() => '')) ?? ''
-      ).trim()
-      const fraseDaCrianca =
-        (
-          await convidada.page
-            .getByRole('status')
-            .filter({ hasText: /Na sala|Jogando|conexão|Voltando/ })
-            .first()
-            .textContent({ timeout: 1_000 })
-            .catch(() => '')
-        )?.trim() ?? ''
-      if (/caiu|Voltando/.test(frase) && !/caiu|Voltando/.test(ultimaEquipe)) quedas.equipe++
-      if (/caiu|Voltando/.test(fraseDaCrianca) && !/caiu|Voltando/.test(ultimaConvidada))
-        quedas.convidada++
-      ultimaEquipe = frase
-      ultimaConvidada = fraseDaCrianca
-      if (rodada % 15 === 0)
-        amostras.push({
-          t: new Date().toISOString(),
-          fase: await faseDaSala(equipe.page),
-          equipe: limpar(frase),
-          convidada: limpar(fraseDaCrianca),
-        })
-      if (rodada % 5 === 0) {
-        const quem = rodada % 10 === 0 ? convidada : equipe
-        const tela = quem === convidada ? telaDaCrianca : telaDaEquipe
-        await tela.click({ position: { x: 6, y: 6 } }).catch(() => undefined)
-        const tecla = rodada % 20 < 10 ? 'ArrowLeft' : 'ArrowRight'
-        await quem.page.keyboard.down(tecla)
-        await quem.page.waitForTimeout(400)
-        await quem.page.keyboard.up(tecla)
+      // O teclado da convidada move a peça dela na tela da equipe (o servidor confirma).
+      const moverNaTelaDaEquipe = async (
+        quem: Pessoa,
+        tela: Locator,
+        cor: [number, number, number],
+      ) => {
+        const antes = await ondeEstaACor(await quadrosDe(telaDaEquipe), cor)
+        if (!antes) throw new Error('A peça sumiu da tela da equipe.')
+        await tela.click({ position: { x: 6, y: 6 } })
+        const inicio = performance.now()
+        await quem.page.keyboard.down('ArrowRight')
+        try {
+          await expect
+            .poll(
+              async () =>
+                Math.abs(
+                  ((await pixelsNoQuadro(antes.quadro, [cor], 3))[0]?.x ?? antes.x) - antes.x,
+                ),
+              { timeout: 30_000, intervals: [200, 300, 500] },
+            )
+            .toBeGreaterThan(4)
+        } finally {
+          await quem.page.keyboard.up('ArrowRight')
+        }
+        return ms(inicio)
       }
-      rodada++
-      await equipe.page.waitForTimeout(2_000)
-    }
-    evidencia.partida = { minutos, quedas, amostras }
-    if ((await faseDaSala(equipe.page)) !== 'playing')
-      throw new Error(`A partida não seguiu até o fim: fase ${await faseDaSala(equipe.page)}.`)
-    // Depois de minutos de jogo, as duas peças continuam nas duas telas.
-    for (const [tela, quem] of [
-      [telaDaEquipe, 'equipe'],
-      [telaDaCrianca, 'convidada'],
-    ] as const) {
-      const qs = await quadrosDe(tela)
-      const pecas = [
-        Boolean(await ondeEstaACor(qs, corDaEquipe)),
-        Boolean(await ondeEstaACor(qs, corDaCrianca)),
-      ]
-      if (!pecas.every(Boolean))
-        throw new Error(`No fim, a tela da ${quem} não mostra as duas peças: ${pecas}.`)
-    }
-    tempos.teclaDaConvidadaNoFim = await moverNaTelaDaEquipe(convidada, telaDaCrianca, corDaCrianca)
+      tempos.teclaDaConvidadaAteTelaDaEquipe = await passo(
+        convidada,
+        'a convidada move a peça',
+        () => moverNaTelaDaEquipe(convidada, telaDaCrianca, corDaCrianca),
+      )
 
-    // A equipe encerra; a página da convidada diz que a sala fechou.
-    await passo(equipe, 'encerrar a sala', async () => {
-      await painel.getByRole('button', { name: 'Encerrar a sala' }).click()
-      await esperarFase(equipe.page, 'closed', 60_000)
+      // Jogam por alguns minutos: as duas apertam teclas, e a cada 2 s a tela diz como está a sala.
+      const quedas = { equipe: 0, convidada: 0 }
+      const amostras: Json[] = []
+      const fimDoJogo = performance.now() + minutos * 60_000
+      let rodada = 0
+      let ultimaEquipe = ''
+      let ultimaConvidada = ''
+      while (performance.now() < fimDoJogo) {
+        const frase = (
+          (await estadoDaSala(equipe.page)
+            .textContent()
+            .catch(() => '')) ?? ''
+        ).trim()
+        const fraseDaCrianca =
+          (
+            await convidada.page
+              .getByRole('status')
+              .filter({ hasText: /Na sala|Jogando|conexão|Voltando/ })
+              .first()
+              .textContent({ timeout: 1_000 })
+              .catch(() => '')
+          )?.trim() ?? ''
+        if (/caiu|Voltando/.test(frase) && !/caiu|Voltando/.test(ultimaEquipe)) quedas.equipe++
+        if (/caiu|Voltando/.test(fraseDaCrianca) && !/caiu|Voltando/.test(ultimaConvidada))
+          quedas.convidada++
+        ultimaEquipe = frase
+        ultimaConvidada = fraseDaCrianca
+        if (rodada % 15 === 0)
+          amostras.push({
+            t: new Date().toISOString(),
+            fase: await faseDaSala(equipe.page),
+            equipe: limpar(frase),
+            convidada: limpar(fraseDaCrianca),
+          })
+        if (rodada % 5 === 0) {
+          const quem = rodada % 10 === 0 ? convidada : equipe
+          const tela = quem === convidada ? telaDaCrianca : telaDaEquipe
+          await tela.click({ position: { x: 6, y: 6 } }).catch(() => undefined)
+          const tecla = rodada % 20 < 10 ? 'ArrowLeft' : 'ArrowRight'
+          await quem.page.keyboard.down(tecla)
+          await quem.page.waitForTimeout(400)
+          await quem.page.keyboard.up(tecla)
+        }
+        rodada++
+        await equipe.page.waitForTimeout(2_000)
+      }
+      evidencia.partida = { minutos, quedas, amostras }
+      if ((await faseDaSala(equipe.page)) !== 'playing')
+        throw new Error(`A partida não seguiu até o fim: fase ${await faseDaSala(equipe.page)}.`)
+      // Depois de minutos de jogo, as duas peças continuam nas duas telas.
+      for (const [tela, quem] of [
+        [telaDaEquipe, 'equipe'],
+        [telaDaCrianca, 'convidada'],
+      ] as const) {
+        const qs = await quadrosDe(tela)
+        const pecas = [
+          Boolean(await ondeEstaACor(qs, corDaEquipe)),
+          Boolean(await ondeEstaACor(qs, corDaCrianca)),
+        ]
+        if (!pecas.every(Boolean))
+          throw new Error(`No fim, a tela da ${quem} não mostra as duas peças: ${pecas}.`)
+      }
+      tempos.teclaDaConvidadaNoFim = await moverNaTelaDaEquipe(
+        convidada,
+        telaDaCrianca,
+        corDaCrianca,
+      )
+
+      // A equipe encerra; a página da convidada diz que a sala fechou.
+      await passo(equipe, 'encerrar a sala', async () => {
+        await painel.getByRole('button', { name: 'Encerrar a sala' }).click()
+        await esperarFase(equipe.page, 'closed', 60_000)
+      })
+      aberta = false
+      evidencia.fechadaUtc = new Date().toISOString()
+      await passo(convidada, 'a sala fechou', () =>
+        expect(convidada.page.getByRole('heading', { name: 'A sala fechou' })).toBeVisible({
+          timeout: 60_000,
+        }),
+      )
     })
-    aberta = false
-    evidencia.fechadaUtc = new Date().toISOString()
-    await passo(convidada, 'a sala fechou', () =>
-      expect(convidada.page.getByRole('heading', { name: 'A sala fechou' })).toBeVisible({
-        timeout: 60_000,
-      }),
-    )
+    evidencia.bloqueios = [
+      ...new Set(bloqueiosVistos.filter((b) => b.t >= desde).map((b) => `${b.quem}: ${b.texto}`)),
+    ].slice(0, 10)
+    // A sala que ficou aberta pela tela fecha antes da prova pela borda (uma sala por anfitrião).
+    if (aberta) {
+      await salaDaEquipe(equipe.page)
+        .getByRole('button', { name: 'Encerrar a sala' })
+        .click({ timeout: 10_000 })
+        .catch(() => undefined)
+      aberta = false
+      await equipe.page.waitForTimeout(5_000)
+    }
+    if (partes.salaPelaTela?.estado === 'falhou')
+      evidencia.encerrarDepoisDaFalha = await encerrarUltimaSala(equipe.page).catch((e) =>
+        limpar(String(e)).slice(0, 200),
+      )
+
+    // 3. A mesma sala pela borda pública com o host oficial do navegador (a prova de sala da
+    // staging): duas pessoas, a equipe e a convidada, jogando pelos minutos pedidos.
+    await parte('salaPelaBorda', async () => {
+      if (!projetoId) throw new Error('O id do projeto guardado não foi achado na galeria.')
+      await abrirEstudio(equipe.page, contas.kids)
+      return provaDeSala(equipe, convidada, projetoId, minutos, `sala-${slug(motor.nome)}.jsonl`)
+    })
     evidencia.errosDasPaginas = {
       equipe: equipe.erros.slice(-10).map(limpar),
       convidada: convidada.erros.slice(-10).map(limpar),
@@ -1419,21 +1610,50 @@ test('2. Python no editor: "Novo projeto" > Python e os cinco motores abrem e ro
 for (const [indice, motor, minutos] of [
   ['3', { chave: 'main.py', nome: 'Turtle' }, SALA_PYTHON_MINUTOS],
   ['4', { chave: 'raylib2d', nome: 'Raylib 2D', extensao: 'Raylib 2D' }, SALA_PYTHON_MINUTOS],
-  ['5', { chave: 'raylib3d', nome: 'Raylib 3D', extensao: 'Raylib 3D' }, 1],
+  ['5', { chave: 'raylib3d', nome: 'Raylib 3D', extensao: 'Raylib 3D' }, 2],
 ] as const)
-  test(`${indice}. sala online do ${motor.nome} pela tela: a equipe abre, a convidada entra e as duas jogam`, async ({
+  test(`${indice}. ${motor.nome} com o Multiplayer: as quatro telas, a sala pela tela e a sala de duas pessoas`, async ({
     browser,
   }) => {
-    test.setTimeout(12 * 60_000)
-    const item = `${indice}-sala-${slug(motor.nome)}`
+    test.setTimeout(14 * 60_000)
+    const base = `${indice}-${slug(motor.nome)}`
+    let evidencia: Json
     try {
-      const evidencia = await salaPython(browser, motor, minutos)
-      resultado(item, 'passou', evidencia)
+      evidencia = await salaPython(browser, motor, minutos)
     } catch (erro) {
-      const evidencia = (erro as { evidencia?: Json }).evidencia ?? {}
-      resultado(item, 'falhou', { ...evidencia, erro: limpar(String(erro)).slice(0, 2_000) })
+      // O projeto nem chegou à aba "Quatro jogadores": as três partes falham pelo mesmo motivo.
+      const antes = (erro as { evidencia?: Json }).evidencia ?? {}
+      const motivo = limpar(String(erro)).slice(0, 2_000)
+      for (const parte of ['quatro-telas', 'sala-pela-tela', 'sala-duas-pessoas-pela-borda'])
+        resultado(`${base}-${parte}`, 'falhou', { ...antes, erro: motivo })
       throw erro
     }
+    const partes = (evidencia.partes ?? {}) as Record<string, { estado: Estado; erro?: string }>
+    const comum = { motor: motor.nome, tempos: evidencia.tempos, colagem: evidencia.colagem }
+    for (const [chave, parte] of [
+      ['quatroTelas', 'quatro-telas'],
+      ['salaPelaTela', 'sala-pela-tela'],
+      ['salaPelaBorda', 'sala-duas-pessoas-pela-borda'],
+    ] as const) {
+      const p = partes[chave] ?? { estado: 'falhou' as const, erro: 'não rodou' }
+      resultado(`${base}-${parte}`, p.estado, {
+        ...comum,
+        medida: evidencia[chave] ?? null,
+        ...(chave === 'salaPelaTela'
+          ? {
+              pedido: evidencia.pedido ?? null,
+              responsavel: evidencia.responsavel ?? null,
+              partida: evidencia.partida ?? null,
+              abertaUtc: evidencia.abertaUtc ?? null,
+              fechadaUtc: evidencia.fechadaUtc ?? null,
+              bloqueios: evidencia.bloqueios ?? null,
+            }
+          : {}),
+        ...(p.erro ? { erro: p.erro } : {}),
+      })
+    }
+    const falhas = Object.entries(partes).filter(([, p]) => p.estado !== 'passou')
+    expect(falhas.map(([n, p]) => `${n}: ${p.erro ?? ''}`)).toEqual([])
   })
 
 /** Traz um projeto do laboratório pela galeria ("Trazer um arquivo") e abre no editor. */
@@ -1990,9 +2210,95 @@ async function idGuardado(page: Page, nome: string) {
   }, nome)
 }
 
+/**
+ * A prova de sala da staging (`scripts/multiplayer/prova-staging-sala.ts`, MP-20/24) com as sessões
+ * destas duas janelas: a equipe abre a sala do projeto guardado e convida, o responsável da
+ * convidada deixa, a equipe aprova, as duas entram com o host oficial do navegador pela borda e
+ * jogam (um `move` a cada 2 s, uma reação a cada 10 s) pelos minutos pedidos.
+ */
+async function provaDeSala(
+  equipe: Pessoa,
+  convidada: Pessoa,
+  projetoId: string,
+  minutos: number,
+  arquivo: string,
+) {
+  const { contas, familia } = await entrar()
+  const pasta = join(process.env.RUNNER_TEMP ?? tmpdir(), 'aceite-sessoes')
+  const estadoEquipe = join(pasta, 'equipe.json')
+  const estadoConvidada = join(pasta, 'convidada.json')
+  await equipe.contexto.storageState({ path: estadoEquipe })
+  await convidada.contexto.storageState({ path: estadoConvidada })
+  const saida = join(RAIZ, arquivo)
+  rmSync(saida, { force: true })
+  let codigo: number | null
+  try {
+    codigo = await new Promise<number | null>((resolver) => {
+      const filho = spawn(
+        'bun',
+        [
+          '--no-env-file',
+          'scripts/multiplayer/prova-staging-sala.ts',
+          '--kids',
+          contas.kids,
+          '--borda',
+          contas.gateway,
+          '--anfitria',
+          estadoEquipe,
+          '--convidada',
+          estadoConvidada,
+          '--projeto',
+          projetoId,
+          '--minutos',
+          String(minutos),
+          '--saida',
+          saida,
+        ],
+        {
+          cwd: RAIZ_DO_REPO,
+          env: { ...process.env, MP_PROVA_RESPONSAVEL_TOKEN: familia },
+          stdio: ['ignore', 'inherit', 'inherit'],
+        },
+      )
+      filho.on('exit', (code) => resolver(code))
+    })
+  } finally {
+    rmSync(pasta, { recursive: true, force: true })
+  }
+  const linhas = readFileSync(saida, 'utf8')
+    .trim()
+    .split('\n')
+    .filter(Boolean)
+    .map((l) => JSON.parse(l) as Json)
+  const evento = (nome: string) => linhas.filter((l) => l.event === nome)
+  const criada = evento('sala-criada')[0]
+  const encerrada = evento('sala-encerrada')[0]
+  const resumos = evento('resumo')
+  const conectadas = evento('conectada')
+  const entre = (de: unknown, ate: unknown) =>
+    typeof de === 'string' && typeof ate === 'string' ? Date.parse(ate) - Date.parse(de) : null
+  const medida = {
+    minutos,
+    saida: codigo,
+    abertaUtc: criada?.t ?? null,
+    fechadaUtc: encerrada?.t ?? null,
+    salaAteEquipeConectada: entre(criada?.t, conectadas[0]?.t),
+    salaAteConvidadaConectada: entre(criada?.t, conectadas[1]?.t),
+    recusas: evento('recusa').concat(evento('erro')).slice(0, 5),
+    resumos,
+  }
+  if (codigo !== 0)
+    throw Object.assign(new Error(`A prova de sala saiu com ${codigo}.`), { medida })
+  if (resumos.length !== 2) throw new Error(`A prova de sala trouxe ${resumos.length} resumo(s).`)
+  for (const r of resumos)
+    if (!(Number(r.tickFinal) > 0 && Number(r.estadosConfirmados) > 100))
+      throw new Error(`A partida não andou para ${String(r.who)}.`)
+  return medida
+}
+
 test('8. sala de duas pessoas do Jogo 2D (prova de sala da staging)', async ({ browser }) => {
   test.setTimeout(15 * 60_000)
-  const { contas, familia } = await entrar()
+  const { contas } = await entrar()
   const evidencia: Json = { minutos: SALA_MINUTOS }
   await caso('8-sala-jogo-2d-duas-pessoas', evidencia, async () => {
     const equipe = await equipeNoKids(browser)
@@ -2016,69 +2322,10 @@ test('8. sala de duas pessoas do Jogo 2D (prova de sala da staging)', async ({ b
       if (!projetoId) throw new Error('O endereço do editor não traz o projeto aberto.')
       mascarar(projetoId)
       await abrirEstudio(equipe.page, contas.kids)
-      const pasta = join(process.env.RUNNER_TEMP ?? tmpdir(), 'aceite-sessoes')
-      const estadoEquipe = join(pasta, 'equipe.json')
-      const estadoConvidada = join(pasta, 'convidada.json')
-      await equipe.contexto.storageState({ path: estadoEquipe })
-      await convidada.contexto.storageState({ path: estadoConvidada })
-      const saida = join(RAIZ, 'sala.jsonl')
-      rmSync(saida, { force: true })
-      const codigo = await new Promise<number | null>((resolver) => {
-        const filho = spawn(
-          'bun',
-          [
-            '--no-env-file',
-            'scripts/multiplayer/prova-staging-sala.ts',
-            '--kids',
-            contas.kids,
-            '--borda',
-            contas.gateway,
-            '--anfitria',
-            estadoEquipe,
-            '--convidada',
-            estadoConvidada,
-            '--projeto',
-            projetoId,
-            '--minutos',
-            String(SALA_MINUTOS),
-            '--saida',
-            saida,
-          ],
-          {
-            cwd: RAIZ_DO_REPO,
-            env: { ...process.env, MP_PROVA_RESPONSAVEL_TOKEN: familia },
-            stdio: ['ignore', 'inherit', 'inherit'],
-          },
-        )
-        filho.on('exit', (code) => resolver(code))
-      })
-      rmSync(pasta, { recursive: true, force: true })
-      const linhas = readFileSync(saida, 'utf8')
-        .trim()
-        .split('\n')
-        .filter(Boolean)
-        .map((l) => JSON.parse(l) as Json)
-      const evento = (nome: string) => linhas.filter((l) => l.event === nome)
-      const criada = evento('sala-criada')[0]
-      const encerrada = evento('sala-encerrada')[0]
-      const resumos = evento('resumo')
-      const conectadas = evento('conectada')
-      const entre = (de: unknown, ate: unknown) =>
-        typeof de === 'string' && typeof ate === 'string' ? Date.parse(ate) - Date.parse(de) : null
-      Object.assign(evidencia, {
-        saida: codigo,
-        abertaUtc: criada?.t ?? null,
-        fechadaUtc: encerrada?.t ?? null,
-        salaAteEquipeConectada: entre(criada?.t, conectadas[0]?.t),
-        salaAteConvidadaConectada: entre(criada?.t, conectadas[1]?.t),
-        resumos,
-      })
-      expect(codigo, 'a prova de sala terminou bem').toBe(0)
-      expect(resumos).toHaveLength(2)
-      for (const r of resumos) {
-        expect(Number(r.tickFinal)).toBeGreaterThan(0)
-        expect(Number(r.estadosConfirmados)).toBeGreaterThan(100)
-      }
+      Object.assign(
+        evidencia,
+        await provaDeSala(equipe, convidada, projetoId, SALA_MINUTOS, 'sala.jsonl'),
+      )
     } finally {
       await equipe.contexto.close()
       await convidada.contexto.close()
