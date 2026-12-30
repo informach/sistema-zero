@@ -27,6 +27,7 @@ import {
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import clipes from './apresentacao/clipes.json'
+import { maosDaCanoa } from './apresentacao/remada'
 import { medirSola } from './apresentacao/sola'
 
 /** Montagem fora do Canvas React. Usa o mesmo catálogo, esqueleto, textura e peças do perfil.
@@ -164,6 +165,7 @@ function animarCorpo(
   if (!(altura > 0)) throw Error('Avatar indisponível')
   const grupo = new Group()
   grupo.add(corpo)
+  const maos = maosDaCanoa(rig.ossos, grupo)
   // Guarda somente vértices próximos à sola na pose de referência. Medir a caixa
   // inteira em todos os quadros incluiria mochila, cabelo e acessórios.
   const amostra = new Vector3()
@@ -191,6 +193,7 @@ function animarCorpo(
   return {
     soltar,
     grupo,
+    maos,
     subirDegraus(passos: number, sentido: 1 | -1, aproximacao: number) {
       // Um ciclo completo do clipe alterna os dois pés. A pausa para
       // recuperar energia também segura os pés no mesmo degrau.
@@ -237,6 +240,7 @@ function animarCorpo(
       return Math.min(0.94, 0.94 * peso('boiar') + 0.82 * peso('nadar'))
     },
     animar(movendo: boolean, correndo: boolean, noAr: boolean, dt: number, pose?: string) {
+      maos.restaurar()
       const proxima =
         acoes.get(
           pose ??

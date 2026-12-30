@@ -145,6 +145,8 @@ bun test tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/ap
 bun run build
 node node_modules/playwright-core/cli.js install chromium
 ROTA=parque bun run test:aventura
+ROTA=canoa bun run test:aventura
+ROTA=canoa ANIMAR=1 bun run test:aventura
 ROTA=projetos MOBILE=1 bun run test:aventura
 ROTA=controles bun run test:aventura
 ROTA=viagens VIS=1 LIST=construtor bun run test:aventura
@@ -194,3 +196,7 @@ Para regenerar a reserva, execute `node scripts/gerar-reserva.mjs <pasta>` com a
 - Execute `bun run build` e instale o Chromium do Playwright. Em `ROTA=destinos bun run test:aventura`, mantenha a lista de faixas completa para percorrer 217 chegadas. O teste compara cada desembarque com o arquivo de referência, verifica o foco usando Enter, mede os alvos de toque e simula o controle analógico em duas orientações. A rotação cobre os dois lotes, as duas margens da ponte, o castelo e setores do Bosque. Alterar os destinos requer revisar a referência.
 - Use `VIS=1 ANIMAR=1 ROTA=poses LIST=construtor PICS=<pasta> bun run test:aventura` com e sem `AVATAR_QA_DIR`. As respostas 404 do catálogo são deliberadas na segunda execução. O modo de diagnóstico com `?depurarIlhas=1&poses` registra frente, perfil e costas do mesmo instante. A ação de captura faz desenhos adicionais. Exclua esses quadros das medições de desempenho.
 - A verificação com dados de ensaio prepara a ponte aberta para alcançar o Bosque. Os resultados de navegador não atestam fluidez de GPU física, conforto ou compreensão por uma criança.
+
+### Remada
+
+O casco calcula o movimento e a câmera. O módulo `apresentacao/remada.ts` orienta a pá e posiciona os braços nos encaixes da haste usando os comprimentos reais do esqueleto. A correção é visual e é retirada antes de cada atualização da animação. O modo de movimento reduzido mantém a pegada em repouso. Se a arte do remo mudar, rever o eixo, o centro, a folga no casco e os alcances em `tests/remada.test.ts`. O ensaio `ROTA=canoa` mede a mudança da posição do avatar no modo manual e na retomada do passeio guiado nos três pontos de embarque.
