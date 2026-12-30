@@ -2477,9 +2477,17 @@ async function provaDeSala(
   if (codigo !== 0)
     throw Object.assign(new Error(`A prova de sala saiu com ${codigo}.`), { medida })
   if (resumos.length !== 2) throw new Error(`A prova de sala trouxe ${resumos.length} resumo(s).`)
-  for (const r of resumos)
+  for (const r of resumos) {
     if (!(Number(r.tickFinal) > 0 && Number(r.estadosConfirmados) > 100))
       throw new Error(`A partida não andou para ${String(r.who)}.`)
+    // A pessoa precisa estar na sala no fim dos minutos (uma sessão fechada no meio, por protocolo
+    // ou pela sala, não é partida jogada até o fim).
+    if (r.statusFinal !== 'connected')
+      throw Object.assign(
+        new Error(`${String(r.who)} terminou fora da sala (${String(r.statusFinal)}).`),
+        { medida },
+      )
+  }
   return medida
 }
 
