@@ -383,7 +383,7 @@ export function CasasGame({
             {...drag.bind(`item${index}`, disabled)}
             onClick={drag.tap(() => setPicked(picked === index ? null : index))}
             className={cn(
-              'fg-pop flex min-h-20 min-w-20 touch-none flex-col items-center justify-end gap-1 rounded-2xl border-4 border-white bg-white p-2 shadow-[0_5px_0_#e2e8f0]',
+              'fg-pop flex min-h-20 min-w-20 touch-none flex-col items-center justify-end gap-1 rounded-2xl border-4 border-white bg-white p-2 shadow-[0_5px_0_var(--sz-card-step)]',
               picked === index && 'ring-4 ring-sky-400',
             )}
           >

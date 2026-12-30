@@ -78,7 +78,7 @@ function RespostaArte({ value, item }: Readonly<{ value: ChanceAnswer; item: Cha
     <span className="relative flex size-20 items-center justify-center" aria-hidden="true">
       <ChanceIcon item={item} className={cn('size-16', value === 'impossivel' && 'opacity-60')} />
       {value === 'impossivel' ? (
-        <Ban className="absolute size-20 text-[#d43c5a]" strokeWidth={2.4} />
+        <Ban className="absolute size-20 text-[var(--kz-vermelho)]" strokeWidth={2.4} />
       ) : (
         <span
           className="absolute -right-1 -bottom-1 flex size-9 items-center justify-center rounded-full border-4 border-white font-black text-white text-xl"
@@ -115,7 +115,7 @@ export function PerguntaDoSaquinho({
       aria-label={`Vai sair ${nome}?`}
       className="fg-pop flex flex-col items-center gap-4"
     >
-      <p className="m-0 flex items-center gap-3 rounded-3xl bg-white px-5 py-2 font-black text-2xl text-[#16213f] shadow-[0_4px_0_#dfe6f0]">
+      <p className="m-0 flex items-center gap-3 rounded-3xl bg-white px-5 py-2 font-black text-2xl text-[var(--sz-ink)] shadow-[0_4px_0_var(--sz-card-step)]">
         <ChanceIcon item={item} className="size-12" />
         Vai sair {nome}?
       </p>
@@ -129,7 +129,7 @@ export function PerguntaDoSaquinho({
               aria-label={resposta.label}
               onClick={() => onPick(resposta.value)}
               className={cn(
-                'flex w-36 flex-col items-center gap-1 rounded-3xl border-4 border-white px-2 py-3 font-black text-[#16213f] text-lg leading-tight',
+                'flex w-36 flex-col items-center gap-1 rounded-3xl border-4 border-white px-2 py-3 font-black text-[var(--sz-ink)] text-lg leading-tight',
                 escolhida === resposta.value &&
                   (errada ? 'fg-wrong ring-4 ring-rose-400' : 'ring-4 ring-amber-400'),
               )}
@@ -142,7 +142,7 @@ export function PerguntaDoSaquinho({
               type="button"
               aria-label={`Ouvir: ${resposta.label}`}
               onClick={() => onSay(resposta.fala(nome))}
-              className="flex size-12 items-center justify-center rounded-full bg-white text-[#2f6fd6] shadow-[0_3px_0_#dfe6f0]"
+              className="flex size-12 items-center justify-center rounded-full bg-white text-[var(--sz-action)] shadow-[0_3px_0_var(--sz-card-step)]"
             >
               <Volume2 className="size-6" aria-hidden="true" />
             </button>

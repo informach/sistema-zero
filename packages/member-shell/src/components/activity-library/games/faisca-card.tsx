@@ -10,6 +10,7 @@ import {
   faiscaCardReading,
   isExploradorGame,
 } from '@sistemazero/core/activity-games'
+import { Cartao } from '@sistemazero/ui/kids'
 import type { CSSProperties } from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
@@ -64,7 +65,9 @@ export function FaiscaCardOptions({
           const letter = FAISCA_CARD_LETTERS[index] ?? ''
           const chosen = choice === index
           return (
-            <button
+            <Cartao
+              como="button"
+              solto
               // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a letra da alternativa
               key={index}
               type="button"
@@ -73,26 +76,16 @@ export function FaiscaCardOptions({
               data-fg-option={index}
               onClick={() => onChoose(index)}
               className={cn(
-                'fg-card relative flex min-h-28 min-w-0 flex-col items-center justify-center gap-2 rounded-3xl border-4 bg-white p-1.5 pt-9 shadow-[0_5px_0_#c7d2fe] transition sm:min-h-36 sm:p-3 sm:pt-10',
-                chosen
-                  ? 'border-[var(--sz-action,#1b5cf3)] bg-[var(--kz-acao-suave,#e1ebff)]'
-                  : 'border-[var(--sz-line,#d6deea)]',
-                chosen && marks.has(`opcao-${index}`) && 'fg-wrong border-rose-400',
+                'fg-card kz-escolha relative min-h-28 flex-col justify-center gap-2 p-1.5 pt-9 sm:min-h-36 sm:p-3 sm:pt-10',
+                chosen && marks.has(`opcao-${index}`) && 'fg-wrong',
               )}
+              data-resposta={chosen && marks.has(`opcao-${index}`) ? 'quase' : undefined}
             >
-              <span
-                className={cn(
-                  'absolute top-1.5 left-1.5 flex size-8 items-center sm:top-2 sm:left-2 sm:size-9 justify-center rounded-full text-lg font-black',
-                  chosen
-                    ? 'bg-[var(--sz-action,#1b5cf3)] text-white'
-                    : 'bg-[var(--sz-ground,#e9eef6)] text-[var(--sz-ink,#0f1a33)]',
-                )}
-                aria-hidden="true"
-              >
+              <span className="kz-alternativa__letra absolute top-1.5 left-1.5" aria-hidden="true">
                 {letter}
               </span>
               <OptionDrawing config={config} option={option} letter={letter} />
-            </button>
+            </Cartao>
           )
         })}
       </div>

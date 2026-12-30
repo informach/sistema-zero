@@ -12,8 +12,15 @@ export function lerDesenho({ faixa, materia, nivel }: DesenhoDaEtapa): Promise<D
   const atual = desenhos.get(chave)
   if (atual) return atual
   const carregar = MAPAS[faixa][materia]
-  const modulo = materia === 'computacao' ? moduloDeComputacao(faixa, carregar) : carregar()
-  const pedido = modulo.then(({ default: niveis }) => ({ desenho: niveis[nivel] }))
+  const abrir = () => (materia === 'computacao' ? moduloDeComputacao(faixa, carregar) : carregar())
+  // Uma interrupção ao baixar a arte não deve tirar a criança do mapa. A antecipação
+  // e a tela compartilham uma única repetição. Nenhum pedido de progresso é repetido.
+  const pedido = abrir()
+    .catch(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      return abrir()
+    })
+    .then(({ default: niveis }) => ({ desenho: niveis[nivel] }))
   desenhos.set(chave, pedido)
   // Uma falha antecipada não pode impedir uma nova leitura no mapa ou em "Tentar de novo".
   void pedido.catch(() => desenhos.delete(chave))
