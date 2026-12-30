@@ -464,6 +464,7 @@ for (const [faixa, lista] of Object.entries(ROTEIROS)) {
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/convivio-browser.tsx',
+    cacheEstatico: true,
     artifacts: 'convivio',
     sessionId: '00000000-0000-4000-8000-0000000000aa',
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),

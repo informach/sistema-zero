@@ -75,3 +75,26 @@ Subir primeiro o Members e depois o Kids. Com o indicador presente, conferir no 
 ### Entrada em Aprender
 
 Em 29/12 às 00h44 UTC, a rota de Aprender devolveu o documento com HTTP 200 e mostrou a tela de erro durante a renderização. O Gateway registrou o cancelamento da consulta de trilhas com HTTP 499 após 1.471 ms. O resumo opcional do Início mantém 1.500 ms. Nas páginas Aprender e Desafios, que dependem da lista, o limite passa a cinco segundos para o mesmo GET. Nenhuma leitura extra é disparada por essa mudança. Validar o conteúdo renderizado, a ausência do aviso de erro e a disponibilidade das trilhas na sessão de teste.
+
+### Primeiras paradas e auditoria em 30/12, UTC
+
+Em Computação, o documento pode antecipar os nomes das paradas do nível atual. O servidor reutiliza somente os roteiros públicos dos 21 mapas. A edição do catálogo, o histórico e a sessão continuam sendo conferidos a cada abertura. Na ausência do roteiro, com outra ordem de jogos, com rascunhos ou no atalho de treino, conferir a montagem pelo quadro original. O progresso privado não entra no cache de roteiros.
+
+Para reproduzir, reter a resposta de `moldura-faisca.json`, inclusive a reserva, em um navegador de teste. Conferir as seis paradas de jogo e as três missões de laboratório em cada nível. Liberar o arquivo e comparar os nomes acessíveis. Em staging, os três níveis passaram com o primeiro botão acionável antes da resposta. Para verificar o toque antecipado sem criar uma tentativa, usar o cenário local de `explorador-bibliotecas-browser.mjs` com o transporte simulado. Comparar também as estrelas e as rodadas dos 21 níveis em `tests/bibliotecas/primeiras-paradas.test.ts`.
+
+No Members, a primeira leitura de mapa segue imediatamente ao banco. Quando o mesmo ator e perfil fazem outras leituras de mapa durante uma gravação, o lote seguinte sai na primeira confirmação ou falha, ao atingir quatro decisões ou ao terminar a janela de 2 ms. O contador `mapInserts` registra os INSERTs confirmados. Cada decisão conserva a própria linha. Uma falha não reenvia o lote e uma espera não estende a validade da autorização. As listagens e os outros perfis usam filas separadas.
+
+Na prova local com PostgreSQL e três conexões, uma rajada de nove leituras simultâneas do mesmo perfil passou de nove para três INSERTs. Conferiram-se os nove identificadores. Em 12 amostras por versão, com 25 ms de espera induzida por transação, a mediana da rajada caiu de 92,2 para 31,9 ms. Sem a espera, passou de 4,02 para 2,76 ms e o máximo de 8,73 para 10,37 ms. Uma leitura isolada continua sujeita ao tempo do disco.
+
+#### Medição em staging
+
+Com o Kids `fab9c059520` e o Members `29b04446c7e`, abriram-se os três níveis da Faísca em Chromium nas larguras de 390 e 1.440 px. Mediu-se da navegação até dois quadros de renderização depois de aparecer um botão ou link nas paradas. A coluna com cache corresponde à segunda navegação, para outro nível no mesmo contexto. Cada endereço foi aberto diretamente, inclusive o da trilha. As duas séries finais somam 36 aberturas, nove em cada combinação. Nenhuma iniciou partida, apresentou erro HTTP ou carregou um pacote de Computação de outra faixa.
+
+| Endereço | Mediana inicial | Máximo inicial | Mediana com cache | Máximo com cache |
+| --- | ---: | ---: | ---: | ---: |
+| Biblioteca | 2.579 ms | 3.246 ms | 1.305 ms | 1.623 ms |
+| Etapa da trilha | 2.392 ms | 2.601 ms | 1.332 ms | 2.237 ms |
+
+Em `e3b22a9b552`, na série de referência de 18 aberturas, as medianas iniciais foram 2.372 ms na biblioteca e 2.473 ms na etapa da trilha. Com cache, foram 1.561 e 1.468 ms. As amostras são pequenas e a fila de scripts variou. O benefício observado com o arquivo do jogo retido não garante redução da mediana de uma abertura sem cache.
+
+Às 00h37 UTC, com o mesmo Members e o Kids intermediário `1e858b865ee`, uma leitura isolada aguardou 5.016 ms pelo INSERT. A autorização venceu e o navegador recuperou o acervo. O mapa levou 8.786 ms. Na janela de auditoria encerrada às 00h41min39s, 23 leituras de mapa corresponderam a 23 INSERTs e o pico foi 927 ms. Para repetir a análise, correlacionar as janelas de `access.audit.writes` e `access.decision.expired_before_delivery` com as respostas do documento, do acervo e dos níveis vizinhos, que podem se sobrepor.

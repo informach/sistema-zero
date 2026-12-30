@@ -76,12 +76,19 @@ await runKidsComponentBrowser(
       return medida
     }
     // Na retomada, o rodapé desativado não deve tapar a leitura nem as saídas da falha.
-    const conferirRodape = async () => {
-      const conteudo = page.locator('.kz-retomada > :nth-child(2)')
-      const barra = page.locator('.kz-retomada .sz-lesson-nav-immersive')
-      const caixa = await conteudo.boundingBox()
-      const pe = await barra.boundingBox()
-      assert.ok(pe.y >= caixa.y + caixa.height - 0.5, 'A barra cobre a retomada da aula')
+    const conferirRodape = async (faixa, estado) => {
+      // Na rotação o texto pode mudar de linha entre duas chamadas ao navegador.
+      // Compare as bordas na mesma leitura de layout, com os apoios ainda ativos.
+      const espaco = await page.locator('.kz-retomada').evaluate((tela) => {
+        const conteudo = tela.querySelector(':scope > :nth-child(2)')
+        const barra = tela.querySelector('.sz-lesson-nav-immersive')
+        return barra.getBoundingClientRect().top - conteudo.getBoundingClientRect().bottom
+      })
+      const { width, height } = page.viewportSize()
+      assert.ok(
+        espaco >= -0.5,
+        `${faixa}/${estado}/${width}x${height}: a barra cobre a retomada da aula`,
+      )
     }
     // O navegador da prova pede menos movimento: nenhuma animação é desenhada.
     assert.equal((await abrir('explorador', 'retomar', 1280)).mexendo, 0)
@@ -99,7 +106,7 @@ await runKidsComponentBrowser(
             [667, 375],
           ]) {
             await page.setViewportSize({ width, height })
-            await conferirRodape()
+            await conferirRodape(faixa, estado)
           }
         })
       }
