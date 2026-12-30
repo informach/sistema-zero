@@ -23,6 +23,9 @@ import {
  *   apertada e o personagem andando, e as duas telas mostram a mesma vez.
  * - A aventura do Jogo 2D Avançado (MP-35, peças da campanha): a cabeçada no bloco de prêmio, a
  *   escada e a água, com as teclas da campanha, contam as moedas nas duas telas.
+ * - A aventura com inimigos (MP-35, fim): o guardião e o terrestre nas duas telas, a saída que pede
+ *   o guardião, a estrela que o derrota, a pisada no terrestre, e os avisos da campanha ao projeto
+ *   (`onCampaignEvent`) chegando às duas telas.
  */
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 const stack = `http://127.0.0.1:${process.env.MP_ONLINE_STACK_PORT ?? 5412}`
@@ -525,6 +528,148 @@ test('2D Avançado: a aventura na sala online tem a cabeçada, a escada e a águ
     await expect
       .poll(async () => (await coins(screenA)) === (await coins(screenB)), { timeout: 10_000 })
       .toBe(true)
+    await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
+    await expectPhase(a, 'closed')
+    closed = true
+  } finally {
+    if (!closed)
+      await online(a.page)
+        .getByRole('button', { name: 'Encerrar a sala' })
+        .click({ timeout: 5_000 })
+        .catch(() => {})
+  }
+})
+
+/**
+ * A aventura com inimigos na sala online (MP-35, fim): o kernel do servidor anda o guardião e o
+ * terrestre, resolve a saída que pede o guardião, a estrela que derrota quem encosta e a pisada; as
+ * duas telas mostram os inimigos e os perdem juntas, e o projeto de cada tela ouve os avisos da
+ * campanha (`onCampaignEvent`): a saída bloqueada, a coleta, o ponto de retorno, o guardião, a fase
+ * nova, o gatilho e o fim.
+ */
+test('2D Avançado: a aventura com inimigos na sala online, com os avisos da campanha nas duas telas', async ({
+  browser,
+  browserName,
+}) => {
+  test.setTimeout(480_000)
+  const adventure: Engine = {
+    name: 'Aventura com inimigos',
+    fixture: 'multiplayer-editor-lab-adventure-enemies',
+    webgl: false,
+    heroX: () => 0,
+  }
+  const { a, b, screenA, screenB } = await startRoom(
+    browser,
+    adventure,
+    'competitive-action',
+    pairOf(ENGINES.length, 1, browserName),
+  )
+  type Aviso = [string, Record<string, unknown>]
+  const avisos = (frame: Frame) =>
+    frame.evaluate(() => (window as unknown as { __avisos: Aviso[] }).__avisos.slice())
+  const both = async (what: string, heard: (list: Aviso[]) => boolean, timeout = 30_000) => {
+    for (const [name, frame] of [
+      ['quem abriu', screenA],
+      ['quem entrou', screenB],
+    ] as const)
+      await expect
+        .poll(async () => heard(await avisos(frame)), {
+          timeout,
+          intervals: [100],
+          message: `${what} (${name})`,
+        })
+        .toBe(true)
+  }
+  const has =
+    (event: string, data: Record<string, unknown> = {}) =>
+    (list: Aviso[]) =>
+      list.some(
+        ([name, payload]) =>
+          name === event && Object.entries(data).every(([key, value]) => payload[key] === value),
+      )
+  /** Quantos pixels do jogo têm a cor (o desenho das réplicas na tela de cada pessoa). */
+  const pixels = (frame: Frame, color: readonly [number, number, number]) =>
+    frame.evaluate((rgb) => {
+      let count = 0
+      for (const canvas of document.querySelectorAll('canvas')) {
+        const context = canvas.getContext('2d')
+        if (!context || !canvas.width || !canvas.height) continue
+        const data = context.getImageData(0, 0, canvas.width, canvas.height).data
+        for (let index = 0; index < data.length; index += 4)
+          if (data[index] === rgb[0] && data[index + 1] === rgb[1] && data[index + 2] === rgb[2])
+            count++
+      }
+      return count
+    }, color)
+  const shown = async (
+    what: string,
+    color: readonly [number, number, number],
+    present: boolean,
+  ) => {
+    for (const frame of [screenA, screenB])
+      await expect
+        .poll(async () => (await pixels(frame, color)) > 50, { timeout: 30_000, message: what })
+        .toBe(present)
+  }
+  // As cores da campanha (`CAMPAIGN_APPEARANCE`): o guardião e o terrestre.
+  const BOSS = [0x8e, 0x3b, 0x9c] as const
+  const WALKER = [0x7a, 0x4c, 0x2a] as const
+  const pressing = async (page: Page, key: string, until: () => Promise<void>) => {
+    await page.keyboard.down(key)
+    try {
+      await until()
+    } finally {
+      await page.keyboard.up(key)
+    }
+  }
+  let closed = false
+  try {
+    await online(a.page).locator('iframe[data-online-screen]').click()
+    await shown('o guardião nas duas telas', BOSS, true)
+    // Para a esquerda, até a saída que pede o guardião: ela empurra de volta e avisa.
+    await pressing(a.page, 'ArrowLeft', () =>
+      both('a saída bloqueada', has('saida-bloqueada', { boss: true })),
+    )
+    // Para a direita: a moeda, a estrela, o ponto de retorno e, na parede, o guardião que passa.
+    await pressing(a.page, 'ArrowRight', () =>
+      both('o guardião derrotado', has('guardiao', { id: 'chefe' })),
+    )
+    for (const frame of [screenA, screenB]) {
+      const list = await avisos(frame)
+      const at = (event: string, data: Record<string, unknown>) =>
+        list.findIndex((entry) => has(event, data)([entry]))
+      // Na ordem do caminho, cada um uma vez.
+      expect(at('coleta', { kind: 'coin', id: 'moeda' })).toBeGreaterThan(-1)
+      expect(at('coleta', { kind: 'powerup', id: 'estrela' })).toBeGreaterThan(
+        at('coleta', { kind: 'coin', id: 'moeda' }),
+      )
+      expect(at('checkpoint', { id: 'bandeira' })).toBeGreaterThan(
+        at('coleta', { kind: 'powerup', id: 'estrela' }),
+      )
+      expect(at('guardiao', { id: 'chefe' })).toBeGreaterThan(at('checkpoint', { id: 'bandeira' }))
+      expect(list.filter(([name]) => name === 'checkpoint')).toHaveLength(1)
+      expect(list.filter(([name]) => name === 'guardiao')).toHaveLength(1)
+    }
+    await shown('o guardião sumiu das duas telas', BOSS, false)
+    // De volta à saída, sem guardião: ela leva as duas pessoas à fase seguinte.
+    await pressing(a.page, 'ArrowLeft', () =>
+      both('a fase nova', has('fase', { stageId: 'pisada', reason: 'next' })),
+    )
+    await shown('o terrestre nas duas telas', WALKER, true)
+    // Para a direita: cai no buraco em cima do terrestre e o pisa; o fundo do buraco fica livre.
+    await pressing(a.page, 'ArrowRight', () => both('o fundo do buraco', has('fundo')))
+    await shown('o terrestre sumiu das duas telas', WALKER, false)
+    // A outra pessoa anda até a última saída: a jornada completa, nas duas telas.
+    await online(b.page).locator('iframe[data-online-screen]').click()
+    await pressing(b.page, 'ArrowLeft', () =>
+      both('o fim', has('fim', { complete: true, journey: 2 })),
+    )
+    // As duas telas ouviram os mesmos avisos, na mesma ordem.
+    const collapsed = (list: Aviso[]) =>
+      list
+        .map((entry) => JSON.stringify(entry))
+        .filter((entry, index, all) => index === 0 || entry !== all[index - 1])
+    expect(collapsed(await avisos(screenB))).toEqual(collapsed(await avisos(screenA)))
     await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
     await expectPhase(a, 'closed')
     closed = true

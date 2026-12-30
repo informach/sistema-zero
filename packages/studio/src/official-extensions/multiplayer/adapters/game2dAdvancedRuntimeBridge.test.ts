@@ -557,4 +557,92 @@ describe('ponte do Jogo 2D Avançado na aventura (MP-35, peças da campanha)', (
     expect(emitted).toEqual([3, 2])
     bridge.dispose()
   })
+
+  test('os avisos da campanha e o guardião derrotado vão ao projeto pela porta (MP-35)', async () => {
+    const window = createGameKitWindow()
+    const notified: number[] = []
+    const emitted: number[] = []
+    // O guardião com o número do aviso dele (`field.aviso`), como na aparência da aventura.
+    const appearance: Game2dAdvancedReplicaAppearance[] = [
+      ...APPEARANCE,
+      { w: 24, h: 22, color: '#8e3b9c', defeatNotice: 'field.aviso' },
+    ]
+    const stages = [
+      { id: 'campo-1', width: 40, height: 8 },
+      { id: 'campo-2', width: 40, height: 8 },
+    ]
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(campaignRules),
+      campaign: {
+        stages: () => stages,
+        show: (index) => index >= 0 && index < stages.length,
+        emit: (number) => {
+          emitted.push(number)
+          return true
+        },
+        notify: (number) => {
+          notified.push(number)
+          return true
+        },
+      },
+    })
+    await window.run(bridge.projectFactory)
+    let serial = 0
+    const effect = (
+      kind: 'shared-value' | 'despawn',
+      subjectId: string | null,
+      entityId: number | null,
+      value: unknown,
+    ) =>
+      ({
+        effectId: `e-${serial++}`,
+        tick: serial,
+        seatEpoch: null,
+        recipient: null,
+        kind,
+        subjectId,
+        entityId,
+        entityGeneration: entityId === null ? null : 1,
+        value,
+      }) as Parameters<typeof bridge.presentEffect>[0]
+    // O valor dos avisos vai à porta; o dos gatilhos, como antes; um campo de entidade, não.
+    bridge.campaignPhase('aventura-fase-1')
+    bridge.presentEffect(effect('shared-value', 'aventura-avisos', null, 9))
+    bridge.presentEffect(effect('shared-value', 'aventura-gatilhos', null, 1))
+    bridge.presentEffect(effect('shared-value', 'aventura-avisos', 7, 15))
+    expect(notified).toEqual([9])
+    expect(emitted).toEqual([1])
+    const boss = (entityId: number, x: number, notice: number) =>
+      bridge.createReplica(
+        view(entityId, {
+          ownerSlot: null,
+          position: [x, 3, 0],
+          presentation: { kind: 3, 'field.aviso': notice },
+        }),
+      )
+    // Derrotado na fase mostrada: a réplica sai e o kernel confirma o `despawn`.
+    bridge.removeReplica(boss(40, 30, 6 + 8 * 2))
+    bridge.presentEffect(effect('despawn', null, 40, null))
+    expect(notified).toEqual([9, 6 + 8 * 2])
+    // Só uma vez: o mesmo `despawn` repetido não avisa de novo.
+    bridge.presentEffect(effect('despawn', null, 40, null))
+    expect(notified).toEqual([9, 6 + 8 * 2])
+    // A troca de fase tira os inimigos da fase que fica (a tela já mostra a nova): não avisa.
+    const old = boss(41, 30, 6 + 8 * 2)
+    bridge.campaignPhase('aventura-fase-2')
+    bridge.removeReplica(old)
+    bridge.presentEffect(effect('despawn', null, 41, null))
+    // A réplica que sai sem o `despawn` do kernel (recomeço da tela) também não avisa.
+    bridge.removeReplica(boss(42, 600 + 30, 6 + 8 * (128 + 2)))
+    bridge.restart()
+    bridge.presentEffect(effect('despawn', null, 42, null))
+    // Um `despawn` de outra entidade, sem aviso.
+    bridge.presentEffect(effect('despawn', null, 43, null))
+    expect(notified).toEqual([9, 6 + 8 * 2])
+    bridge.dispose()
+  })
 })
