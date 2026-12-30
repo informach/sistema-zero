@@ -86,3 +86,18 @@ test('o avatar permanece preso ao apoio da roda, balanço, balões e seis selas 
     }
   }
 })
+
+test('escada alcança o patamar e a descida acompanha a face superior do escorregador', async () => {
+  const { percorrerEscorregador, rampa } = await import('../src/aventura/escorregador')
+  for (let i = 1; i < 12; i++) {
+    const [, y, z] = percorrerEscorregador((i * 0.42) / 12)
+    expect(y).toBeCloseTo((i * 4.125) / 12)
+    expect(Math.abs(z + 0.27 - (19.86 + i * 0.105))).toBeLessThan(0.2)
+  }
+  for (let i = 0; i <= 100; i++) {
+    const [, y, z] = percorrerEscorregador(0.58 + (i * 0.42) / 100)
+    const h = rampa((z - 23) / 9)[1]
+    expect(y - h).toBeGreaterThan(0)
+    expect(y - h).toBeLessThan(0.071)
+  }
+})

@@ -100,6 +100,7 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
           'pulo_fim',
           'cair',
           'sentado',
+          'montado_largo',
           'deitado',
           'dancar',
           'comemorar',
@@ -139,12 +140,42 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
       }
       if (indices.length) solas.push([o, indices])
     })
+    const quadril = rig.ossos.get('Hips'),
+      pescoco = rig.ossos.get('Neck')
+    const esquerdo = rig.ossos.get('LeftFoot'),
+      direito = rig.ossos.get('RightFoot')
+    const origem = new Vector3(),
+      eixo = new Vector3()
     corpo.position.y = -caixa.min.y
     grupo.scale.setScalar(1.62 / altura)
     liberar.push(() => mixer.stopAllAction())
     signal.addEventListener('abort', soltar, { once: true })
     return {
       grupo,
+      subirDegraus(passos: number, sentido: 1 | -1, aproximacao: number) {
+        // Um ciclo completo do clipe alterna os dois pés. A pausa para
+        // recuperar energia também segura os pés no mesmo degrau.
+        if (atual.getClip().name === 'subir_escada') {
+          atual.time = ((passos * 0.5) % 1) * atual.getClip().duration
+          mixer.update(0)
+        }
+        if (quadril && pescoco) {
+          grupo.updateMatrixWorld(true)
+          eixo
+            .setFromMatrixPosition(pescoco.matrixWorld)
+            .sub(origem.setFromMatrixPosition(quadril.matrixWorld))
+          const angulo = Math.atan2(sentido * eixo.z, eixo.y)
+          // Corrigir no eixo local do corpo. A torre e o escorregador ficam de frente para lados opostos.
+          grupo.rotateX(Math.min(0.65, Math.max(-0.65, 0.145 - angulo)))
+        }
+        grupo.position.y -= this.alturaDaSola()
+        if (esquerdo && direito) {
+          const a = origem.setFromMatrixPosition(esquerdo.matrixWorld)
+          const b = eixo.setFromMatrixPosition(direito.matrixWorld)
+          const apoio = Math.max(0, Math.min(1, 0.5 + (a.y - b.y) * 4))
+          grupo.position.z += grupo.position.z - (a.z + (b.z - a.z) * apoio) + sentido * aproximacao
+        }
+      },
       alturaDaSola() {
         grupo.updateMatrixWorld(true)
         let minimo = Infinity

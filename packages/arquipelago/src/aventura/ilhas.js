@@ -3897,6 +3897,7 @@ export async function montarIlhas(el, perfil) {
     if (!ride?.tipoParque) return
     if (ride.type === 'escada') return 'subir_escada'
     if (ride.type === 'baloes' || ride.type === 'mirante') return 'parado_relaxado'
+    if (ride.type === 'carrossel') return 'montado_largo'
     if (ride.type === 'pulo') return saltoNaLona(ride.fracao).pose
     if (ride.type === 'toboga') return poseEscorregador(ride.fracao)
     return 'sentado'
@@ -3909,6 +3910,13 @@ export async function montarIlhas(el, perfil) {
         return true
       }
       parque.animar(ride.type, ride.fracao, ride.indice, hero, cam, opts.reduce, time, ride.lento)
+      if (ride.type === 'toboga') {
+        stepAnim(hero, false)
+        if (ride.fracao < 0.42) {
+          const progresso = ride.fracao / 0.42
+          personalizado?.subirDegraus(progresso * 12, 1, 0.27)
+        }
+      }
       if (ride.type === 'pulo') {
         stepAnim(hero, false)
         if (personalizado) hero.position.y -= personalizado.alturaDaSola()
@@ -3928,6 +3936,7 @@ export async function montarIlhas(el, perfil) {
       const f = opts.reduce ? 1 : min(1, (duracao - pausa) / 3.3)
       hero.position.set(122, parque.piso + f * 9.1, -104.5)
       hero.rotation.y = PI
+      personalizado?.subirDegraus(f * 21, -1, 0.15)
       cam.position.set(118, parque.piso + 7, -96)
       cam.lookAt(122, parque.piso + 5, -105)
       if (f === 1) {
@@ -6064,7 +6073,7 @@ export async function montarIlhas(el, perfil) {
         smooth(min(u.x - 97, 127 - u.x, -89 - u.z, u.z + 115) * 3) *
         (0.09 + 0.07 * smooth((2.55 - abs(u.x - 112)) * 3))
     }
-    if (ride?.type !== 'cross' && ride?.type !== 'pulo')
+    if (ride?.type !== 'cross' && ride?.type !== 'pulo' && ride?.type !== 'toboga')
       stepAnim(hero, !ride && !uso && !editing && !mission && deslocando)
     // Corrige a altura dos ombros sem deslocar a cápsula que colide com o leito.
     if (personalizado && !ride && !editing && !mission) hero.position.y += personalizado.flutuacao()
