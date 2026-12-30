@@ -50,40 +50,14 @@ test('a antecipação respeita a faixa e o nível da biblioteca escolhida', () =
   }
 })
 
-test('o clique e a montagem compartilham apenas a arte pública e falha permite tentar de novo', async () => {
-  const anterior = globalThis.fetch
-  const chamadas: string[] = []
+test('o clique e a montagem compartilham o desenho sem depender de um fundo fixo', async () => {
   const alvo = { faixa: 'faisca', materia: 'computacao', nivel: 'basico' } as const
-  try {
-    globalThis.fetch = Object.assign(
-      async (input: RequestInfo | URL) => {
-        chamadas.push(String(input))
-        return new Response('<svg/>', { status: chamadas.length === 1 ? 503 : 200 })
-      },
-      { preconnect: anterior.preconnect },
-    )
-    const primeira = lerDesenho(alvo)
-    expect(lerDesenho(alvo)).toBe(primeira)
-    expect(
-      await primeira.then(
-        () => false,
-        () => true,
-      ),
-    ).toBe(true)
-    const segunda = lerDesenho(alvo)
-    expect(segunda).not.toBe(primeira)
-    expect((await segunda).cena).toBe('<svg/>')
-    expect(lerDesenho(alvo)).toBe(segunda)
-    expect((await lerDesenho({ ...alvo, nivel: 'avancado' })).cena).toBe('<svg/>')
-    await lerDesenho({ ...alvo, materia: 'matematica' })
-    expect(chamadas).toEqual([
-      '/mapas/computacao-faisca-basico.svg',
-      '/mapas/computacao-faisca-basico.svg',
-      '/mapas/computacao-faisca-avancado.svg',
-    ])
-  } finally {
-    globalThis.fetch = anterior
-  }
+  const leitura = lerDesenho(alvo)
+  expect(lerDesenho(alvo)).toBe(leitura)
+  expect((await leitura).desenho.lugares.map((l) => l.marco)).toEqual(['farol', 'cabana', 'tenda'])
+  expect(lerDesenho(alvo)).toBe(leitura)
+  const avancado = await lerDesenho({ ...alvo, nivel: 'avancado' })
+  expect(avancado.desenho).not.toBe((await leitura).desenho)
 })
 
 test('antes da confirmação a janela antecipa só a arte da etapa, sem jogo ou consulta privada', async () => {
@@ -100,7 +74,7 @@ test('antes da confirmação a janela antecipa só a arte da etapa, sem jogo ou 
     prepararEtapa(atividades(intermediario), 'janela')
     await lerDesenho({ faixa: 'faisca', materia: 'computacao', nivel: 'intermediario' })
     await import('../../src/components/kids/computacao/mapa')
-    expect(chamadas).toEqual(['/mapas/computacao-faisca-intermediario.svg'])
+    expect(chamadas).toEqual([])
   } finally {
     globalThis.fetch = anterior
   }

@@ -73,11 +73,17 @@ export function oficina(e, contexto) {
           : id <= 11 || id === 22
             ? cena(estado)
             : campo(estado)
-  if (id >= 12 && id <= 17) observar(estado)
+  if (id >= 12 && id <= 17) {
+    if (e.campo) {
+      linhas.length = 0
+      acoes.clear()
+    }
+    observar(estado)
+  }
   if (id === 10) festa(estado)
   return { linhas, acoes, convite, ajuda }
 }
-function luz({ e, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
+function luz({ e, rioGuardado, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
   if (id === 0) {
     const avancado = n >= 4
     const marca = (k, i) => {
@@ -224,6 +230,35 @@ function luz({ e, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
     ]
   }
   if (id === 1) {
+    if (rioGuardado && (e.concluido || e.revendo)) {
+      const alvo = rioGuardado.curva
+      const nomes = ['Esquerda', 'Centro', 'Direita']
+      linha(
+        nomes.map((nome, i) =>
+          botao(
+            'dobra' + i,
+            nome,
+            () => {
+              e.rodar = true
+              e.tempo = 0
+              if (i !== alvo) {
+                e.recado =
+                  n < 2
+                    ? 'Olhe a estrela. Escolha ' + nomes[alvo] + '.'
+                    : 'A dobra não encaixou. Compare a curva do barco com a sombra na margem.'
+                return
+              }
+              d.tracoIris = i + 1
+              e.concluido = true
+              e.recado =
+                'Os dois desenhos de Íris se encaixaram! Estreie para levar as pegadas do lago até a festa.'
+            },
+            d.tracoIris === i + 1,
+            'star',
+          ),
+        ),
+      )
+    }
     const seco = !!d.chuva
     const alvo = seco ? 5 : n === 0 ? 2 : n === 1 ? 3 : 6
     linha(bits('folhas', ['Folha do cais', 'Folha da pedra', 'Folha do lago']))
@@ -272,7 +307,16 @@ function luz({ e, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
           return
         }
         if (n >= 5) e.mono = true
-        animar(e, 'O sapo passou pela sombra. Uma pegada apareceu na margem.', true)
+        animar(
+          e,
+          rioGuardado
+            ? 'Onde está a estrela da curva do barco? Una os desenhos de Íris.' +
+                (n < 2
+                  ? ' Escolha ' + ['Esquerda', 'Centro', 'Direita'][rioGuardado.curva] + '.'
+                  : '')
+            : 'O sapo passou pela sombra. Uma pegada apareceu na margem.',
+          true,
+        )
       }),
     )
     return [
@@ -925,13 +969,16 @@ function cena({
     [0, 1, 2].map((i) =>
       botao(
         'quadro' + i,
-        d.ensaio & (1 << i) ? locais[d['quadro' + i]].nome : 'Quadro ' + (i + 1),
+        d.ensaio & (1 << i)
+          ? locais[d['quadro' + i]].nome + (tem(d.versoes, i) ? ' · Estreia' : ' · Atual')
+          : 'Quadro ' + (i + 1),
         () => {
           e.selecionado = i
+          e.exposicao = null
           e.recado = ''
         },
         e.selecionado === i,
-        'image',
+        'palette',
       ),
     ),
   )
@@ -942,6 +989,8 @@ function cena({
         locais[p.id].nome,
         () => {
           mudar('quadro' + e.selecionado, p.id)
+          d.versoes &= ~(1 << e.selecionado)
+          e.exposicao = null
           d.ensaio |= 1 << e.selecionado
           e.selecionado = (e.selecionado + 1) % 3
         },
@@ -952,6 +1001,15 @@ function cena({
   )
   const atual = d['quadro' + e.selecionado]
   linha(
+    tem(d.ensaio, e.selecionado) &&
+      obras.some((p) => p.id === atual && p.primeira) &&
+      botao(
+        'versaoParede',
+        tem(d.versoes, e.selecionado) ? 'Pendurar atual' : 'Pendurar estreia',
+        () => mudar('versoes', d.versoes ^ (1 << e.selecionado)),
+        tem(d.versoes, e.selecionado),
+        'palette',
+      ),
     obras.length < 3 &&
       !e.visitante &&
       botao(
@@ -978,10 +1036,16 @@ function cena({
       const ids = [d.quadro0, d.quadro1, d.quadro2]
       if (
         d.ensaio !== 7 ||
-        new Set(ids).size !== 3 ||
+        new Set(
+          ids.map((v, i) => {
+            const p = obras.find((p) => p.id === v)
+            const k = tem(d.versoes, i) ? 'primeira' : 'atual'
+            return v + JSON.stringify(p?.desenhos?.[k] ?? p?.[k])
+          }),
+        ).size !== 3 ||
         !ids.every((i) => obras.some((p) => p.id === i))
       ) {
-        e.recado = 'Escolha três obras diferentes do seu acervo.'
+        e.recado = 'Escolha três obras ou versões diferentes do seu acervo.'
         return
       }
       e.bandeira = 0
@@ -989,7 +1053,7 @@ function cena({
     }),
   )
   return [
-    'Pendure três obras suas. Compare o que mudou desde a estreia.',
+    'Pendure três obras. Para expor duas versões, escolha a mesma obra em dois quadros e mude um para a estreia.',
     'Escolha um quadro e depois uma obra. Você pode guardar o museu incompleto.',
   ]
 }

@@ -51,8 +51,8 @@ export function prepararRecantos(i, put, safe) {
     put('mesaBosque', 58, 135, 4.1, 0.42, 0.79)
     put('setas', 63, 137, 2.5, 0.37, 0.24)
     for (const lado of [-1, 1]) {
-      put('gancho', 70 + lado * 7, 140, 4, lado > 0 ? Math.PI : 0, 0.4)
-      put('sakura', 70 + lado * 11, 140, 8.5, lado, 0.12)
+      put('gancho', 70 + lado * 7, 134, 4, lado > 0 ? Math.PI : 0, 0.4)
+      put('sakura', 70 + lado * 11, 130, 8.5, lado, 0.12)
       for (let j = 0; j < 6; j++)
         put(j % 2 ? 'pink' : 'daisy', 70 + lado * (7 + j * 0.9), 141 + Math.sin(j), 0.83, j)
     }
@@ -61,6 +61,7 @@ export function prepararRecantos(i, put, safe) {
     put('setas', -92, -35, 2.7, 0.4, 0.36)
     put('setas', -133, -132, 2.7, 0.4, 0.36)
     for (let j = 0; j < 6; j++) {
+      if (j === 3 || j === 4) continue
       put('mush', -27 + j * 7, -132, 1.6, 0)
       put('lampiao', -26 + j * 7, -132, 0.78, 0, 0.52)
     }
@@ -216,13 +217,13 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
         o.visible = atual?.etapa === 2 && plantas[i] === atual.planta
     }
   }
-  function mostrar(x, z) {
-    horta.visible = Math.hypot(x + 79, z - 6) < 82
-    festa.visible = livro.piquenique && Math.hypot(x - 70, z + 566) < 90
+  function mostrar(x, z, aerea = -1) {
+    horta.visible = aerea === 0 || Math.hypot(x + 79, z - 6) < 82
+    festa.visible = livro.piquenique && (aerea === 1 || Math.hypot(x - 70, z + 566) < 90)
     for (const { id, o, luz, x: a, z: b } of livros)
       o.visible = luz.visible = !livro.paginas.includes(id) && Math.hypot(a - x, b - z) < 43
     for (const [i, { grupo, p }] of pistas.entries())
-      grupo.visible = Math.hypot(x - p.x, z + 700 * i - p.z) < 123
+      grupo.visible = aerea === i || Math.hypot(x - p.x, z + 700 * i - p.z) < 123
   }
   atualizar()
   return { atualizar, mostrar, pistas }

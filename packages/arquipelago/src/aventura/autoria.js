@@ -60,6 +60,7 @@ export function desenho(id, faixa, p, salvo) {
       break
     case 1:
       d = {
+        tracoIris: 0,
         folhas: p ? 1 << b : 0,
         ordem: n === 3 ? 1 : 0,
         luas: p ? a : 2,
@@ -147,7 +148,7 @@ export function desenho(id, faixa, p, salvo) {
       }
       break
     case 11:
-      d = { quadro0: 0, quadro1: 1, quadro2: 2, parede: 0, ensaio: 0 }
+      d = { versoes: 0, quadro0: 0, quadro1: 1, quadro2: 2, parede: 0, ensaio: 0 }
       break
     case 12:
       d = { visor: a, juncos: 0, filhotes: 0 }
@@ -172,7 +173,15 @@ export function desenho(id, faixa, p, salvo) {
       d = { banco: 0, angulo: 0, lua: 0 }
       break
   }
-  if (id >= 12 && id <= 17) Object.assign(d, { rotina: 0, abrigo: 1, visitasCampo: 0 })
+  if (id >= 12 && id <= 17)
+    Object.assign(d, {
+      rotina: 0,
+      abrigo: 1,
+      visitasCampo: 0,
+      manejo: 0,
+      testesCampo: 0,
+      protecao: 0,
+    })
   // Dados de uma versão futura não controlam índices de cenas antigas.
   for (const k of Object.keys(d))
     if (Number.isInteger(salvo?.[k]) && salvo[k] >= 0 && salvo[k] <= limite(k)) d[k] = salvo[k]
@@ -196,13 +205,15 @@ function limite(k) {
       'fontes',
       'telhado',
       'tabuas',
+      'versoes',
       'visitasCampo',
+      'testesCampo',
       'cesta',
     ].includes(k)
   )
     return 7
   if (k === 'etapa') return 4
-  if (['espera', 'petalas', 'molhado'].includes(k)) return 3
+  if (['tracoIris', 'espera', 'petalas', 'molhado'].includes(k)) return 3
   return 2
 }
 // Os marcadores de mundo e as versões legadas continuam usando a assinatura antiga.

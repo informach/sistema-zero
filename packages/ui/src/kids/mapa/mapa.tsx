@@ -41,6 +41,7 @@ export function MapaDaBiblioteca({
   return (
     <div
       className="kz-mapa"
+      data-band={medida ? 'faisca' : undefined}
       data-materia={materia}
       style={{
         width: `${montado.largura}px`,

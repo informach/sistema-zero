@@ -41,6 +41,7 @@ import {
   X,
 } from 'lucide-react'
 import { type FormEvent, type ReactNode, useState } from 'react'
+import { usePedidoDaVez } from '../activity-library/games/explorador/pedido-da-vez'
 import { Botao, Campo, desde, Janela as JanelaDeAviso, Ladrilho } from '../kids'
 import {
   imagemDe,
@@ -863,6 +864,19 @@ function CaixaDeDesenhos(tela: Tela) {
   const soltos = s.files.filter((f) => f.kind !== 'pasta' && f.folder === 'pc')
   const um = soltos.find((f) => f.id === escolhido)
   const caixa = caixas.find((f) => f.id === dentro)
+  const ouvir =
+    caixa && tela.c.steps?.some((p) => p.done.some(({ key }) => key === 'saida'))
+      ? s.files.find((f) => f.folder === caixa.id && f.kind === 'som' && f.art === 'passaro')
+      : null
+  usePedidoDaVez(
+    !tela.janela.emUso || tela.bloqueada
+      ? null
+      : um
+        ? `${um.name}. Agora toque na caixa onde quer guardar.`
+        : ouvir && !s.values[`abriu:${ouvir.origin}`]
+          ? 'Toque no passarinho para ouvir o canto dele.'
+          : null,
+  )
   if (caixa) {
     const guardados = s.files.filter((f) => f.folder === caixa.id)
     const visto = guardados.find((f) => s.values.aberto === f.id)
@@ -875,7 +889,7 @@ function CaixaDeDesenhos(tela: Tela) {
             <Comando icone={ArrowLeft} onClick={() => entrar('')}>
               Fechar a caixa
             </Comando>
-            {visto ? (
+            {visto && !ouvir ? (
               <Comando
                 icone={PackageOpen}
                 onClick={() => {
@@ -916,10 +930,10 @@ function CaixaDeDesenhos(tela: Tela) {
           <ArquivosEmFiguras
             rotulo="Desenhos na mesa"
             arquivos={soltos.map((f) => ({ ...naTela(tela, f, [escolhido]), novo: false }))}
-            onEscolher={escolher}
+            onEscolher={(id) => escolher(id === escolhido ? '' : id)}
           />
         ) : null}
-        <div className="kz-caixas-do-pc" data-esperando={!!um || undefined}>
+        <div className="kz-caixas-do-pc">
           {caixas.map((f, i) => {
             const [frente, fundo, borda] = CORES_DA_CAIXA[i % 3] ?? CORES_DA_CAIXA[0]
             const nela = s.files.filter((x) => x.folder === f.id)

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { centroDoRio } from './aguas'
 import { rotaRio, tem } from './autoria'
+import { moldura } from './cartoes'
 import { locais } from './expedicoes'
 
 // O destino continua com sua interação original. O vínculo acrescenta a
@@ -51,6 +52,43 @@ export function comporCaminhos(i, put) {
     }
   }
   if (i === 0) {
+    // Orlas assimétricas deixam livre o eixo a pé e a vista de quem chega do Farol.
+    for (const [x, z, cor] of [
+      [5, 29, 'tulip'],
+      [21, 29, 'daisy'],
+      [32, 24, 'sunflower'],
+      [43, 36, 'tulip'],
+    ]) {
+      put('lampiao', x, z, 1.5, 0.32, 0.32, 0, 74)
+      for (let j = 0; j < 9; j++)
+        put(
+          j % 3 ? cor : 'grass',
+          x + Math.cos(j * 2.4) * (1 + j * 0.11),
+          z - 1 + Math.sin(j * 2.4) * 0.98,
+          0.45 + (j % 4) * 0.12,
+          j,
+          0,
+          0,
+          42,
+        )
+    }
+    for (const [x, z] of [
+      [-167, -72],
+      [-163, -45],
+      [-155, 23],
+      [-139, 58],
+      [-118, 113],
+    ]) {
+      put('girassois', x, z, 1.44, 0.22, 0, 0, 64)
+      put('pipa', x - 1.8, z - 1.4, 2.52, -0.42, 0, 1.68, 95)
+    }
+    for (let j = 0; j < 4; j++) {
+      const x = 107 - j * 9,
+        z = -47 + j * 10
+      put('bush', x, z, 1.47, 0.43, 0, 0, 73)
+      put('daisy', x + 1.55, z + 1, 0.87, 0.12, 0, 0, 52)
+      put('sunflower', x - 1.4, z - 0.2, 1.77, -0.32, 0, 0, 63)
+    }
     trilha(
       [
         [120, 131],
@@ -104,6 +142,90 @@ export function comporCaminhos(i, put) {
     ])
       put('rodaVento', x, z, 1.8, 0.34)
   } else {
+    // Duas voltas lentas entre os marcos. A mesma folha indica a via das copas e a de chão.
+    trilha(
+      [
+        [121, -35],
+        [137, -18],
+        [153, -11],
+        [172, 8],
+        [198, 11],
+        [213, 3],
+      ],
+      'leaf',
+      0.39,
+      3.75,
+    )
+    trilha(
+      [
+        [119, -29],
+        [133, 7],
+        [141, 39],
+        [151, 67],
+      ],
+      'daisy',
+      0.55,
+      3.95,
+    )
+    trilha(
+      [
+        [-113, 45],
+        [-128, 25],
+        [-147, -19],
+        [-161, -44],
+        [-162, -88],
+        [-149, -117],
+      ],
+      'mush',
+      0.56,
+      4.7,
+    )
+    for (const [x, z] of [
+      [146, -21],
+      [175, -3],
+      [196, 21],
+      [165, 49],
+      [-134, 26],
+      [-158, -17],
+      [-169, -82],
+      [-157, -116],
+    ]) {
+      const l = x > 0 ? 1 : -1
+      put(l > 0 ? 'oak' : 'pine2', x, z, 10.8, l, 0.13, -0.16, 128)
+      put(
+        l > 0 ? 'cipo' : 'lanterna',
+        x + 1.61 * l,
+        z + 1.55,
+        l > 0 ? 4.33 : 2.28,
+        l,
+        0,
+        l > 0 ? 1.37 : 0,
+        85,
+      )
+      put('bichoPedra', x - 2.65 * l, z + 1.15, 1.98, l * 0.7, 0.6, 0, 77)
+      for (let j = 0; j < 8; j++) {
+        const a = j * 2.39
+        put(
+          j % 3 === 0 ? 'mush' : l > 0 ? 'leaf' : 'grass',
+          x + Math.cos(a) * 3.1,
+          z + Math.sin(a) * 2.6,
+          0.68 + (j % 3) * 0.28,
+          j,
+          0,
+          0,
+          54,
+        )
+      }
+    }
+    for (const [x, z] of [
+      [-115, 32],
+      [-165, -62],
+      [151, 18],
+      [196, 6],
+    ]) {
+      put('bench', x, z, 1.52, x < 0 ? 0.81 : -0.69, 0.74, 0, 82)
+      put('lampiao', x + 2.12, z - 0.3, 1.11, 0.26, 0.44, 0, 60)
+    }
     trilha(
       [
         [-128, -58],
@@ -171,7 +293,9 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
   for (const [x, z] of [
     [-16, 62],
     [10, -13],
-    [17, 32],
+    [22, 25],
+    [-86, -737],
+    [-143, -833],
   ]) {
     preparar(x, z, (o) => {
       const pontos = Array.from({ length: 13 }, () => luz(o, 0, 0, 0, 0.15))
@@ -187,34 +311,166 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
       }
     })
   }
-  preparar(-137, 75, (o) => {
-    const fita = [0x175bfa, 0xffbf24, 0xf35685].map((c) => cube(o, 0, 4, 2, 3.7, 0.6, 0.12, c))
-    return (t) => {
-      const d = p(3)?.desenhos?.atual
-      fita.forEach((m, i) => {
-        m.visible = d?.pano === i
-        if (d) {
-          m.rotation.z = 0.21 * (d.vento - 1) + Math.sin(t) * 0.09
-          m.position.x = 1.9 * (d.vento - 1)
+  // A fita escolhida na oficina atravessa as quatro vistas, do mirante ao salto.
+  for (const [x, z] of [
+    [-137, 75],
+    [-151, -119],
+    [-175, -30],
+    [-114, 146],
+  ])
+    preparar(x, z, (o) => {
+      const poste = cube(o, 0, 2, 2, 0.14, 4, 0.14, 0x7b3d25)
+      const fita = [0x175bfa, 0xffbf24, 0xf35685].map((c) => cube(o, 0, 4, 2, 3.7, 0.6, 0.12, c))
+      return (t) => {
+        const d = p(3)?.desenhos?.atual
+        poste.visible = !!d
+        fita.forEach((m, i) => {
+          m.visible = d?.pano === i
+          if (d) {
+            m.rotation.z = 0.21 * (d.vento - 1) + Math.sin(t) * 0.09
+            m.position.x = d.vento === 0 ? -1.8 : 1.8
+            m.scale.x = 1 + d.cauda * 0.2
+          }
+        })
+      }
+    })
+  for (const [x, z] of [
+    [-13, 60],
+    [-13, -630],
+  ]) {
+    preparar(x, z, (o) => {
+      const molduras = [-1, 0, 1].map((i) => {
+        const grupo = new T.Group()
+        o.add(grupo)
+        const a = i * 3.82
+        cube(grupo, a, 3.16, 0, 3.71, 2.38, 0.17, 0x954b23)
+        cube(grupo, a, 3.16, 0.11, 3.54, 2.19, 0.1, 0xffedc8)
+        cube(grupo, a, 1, 0, 0.22, 2.08, 0.21, 0x8d542c)
+        const atualizar = moldura(grupo, a, 3.16, 0.18, 3.38)
+        return (pg, k) => {
+          grupo.visible = !!pg?.[k]
+          atualizar(pg, k)
         }
       })
-    }
-  })
+      return (_, ativo) => {
+        const d = ativo?.id === 11 ? ativo.d : p(11)?.desenhos?.atual
+        molduras.forEach(
+          (f, j) =>
+            void f(
+              d && tem(d.ensaio, j) ? p(d['quadro' + j]) : null,
+              d && tem(d.versoes, j) ? 'primeira' : 'atual',
+            ),
+        )
+      }
+    })
+  }
   preparar(-8, -639, (o) => {
+    const cabana = moldura(o, 0, 2, 0, 3.12)
+    const placa = cube(o, 0, 2, -0.11, 3.4, 2, 0.17, 0x82441b)
+    const pe = cube(o, 0, 0.6, -0.12, 0.15, 1.2, 0.15, 0x82441b)
     const rastro = Array.from({ length: 6 }, (_, i) =>
       emblema(o, (i - 3) * 0.84, 1.72, 0, i % 2 ? 0 : 2, 0.36),
     )
     return () => {
-      for (const m of rastro) m.visible = !!p(18)?.atual
+      cabana(p(18))
+      placa.visible = pe.visible = !!p(18)?.atual
+      for (const m of rastro) {
+        m.visible = !!p(18)?.atual
+        m.position.y = 3.6
+      }
     }
   })
   preparar(-10, -831, (o) => {
-    const cobertura = [-1, 1].map((k) => shape('leaf', k * 1.36, 2.3, 0, 2.65, k * 0.73, o))
+    const cobertura = [-1, 0, 1].map((k) => shape('leaf', k * 1.87, 2.3, 0, 1.85, k * 0.73, o))
+    const brotos = [-1, 1].map((k) => shape('tulip', k * 1.9, 0.05, 0.57, 1.05, k, o))
     return () => {
-      for (const m of cobertura) m.visible = !!p(20)?.atual
+      const plano = p(20)?.desenhos?.atual
+      cobertura.forEach((m, i) => {
+        m.visible = !!plano && tem(plano.telhado, i)
+      })
+      for (const b of brotos) b.visible = !!plano
     }
   })
-  preparar(18, 34, (o) => {
+  // A trilha de sombra usa a mesma curva da carta molhada e as folhas da criança.
+  for (let j = 0; j < 7; j++) {
+    const f = j / 6,
+      x = -72 - 18 * f + Math.sin(f * Math.PI * 2) * 7,
+      z = -660 - 75 * f
+    preparar(x, z, (o) => {
+      const sombra = shape('leaf', 0, 2.46, 0, 1.65, 0.6, o)
+      const marcas = [-1, 1].map((k) => shape('leaf', k * 0.21, 0.07, k * 0.45, 0.35, k * 0.72, o))
+      const sapo = j === 6 ? shape('sapo', 0, 0, 0, 0.69, 0, o) : null
+      return (t) => {
+        const vale = p(1)?.desenhos?.atual
+        const caminho = (vale?.tracoIris ?? 0) > 0
+        sombra.visible = caminho && tem(vale.folhas, j % 3)
+        if (!caminho) {
+          for (const o of marcas) o.visible = false
+          if (sapo) sapo.visible = false
+          return
+        }
+        const dx = (vale.tracoIris - 2) * Math.sin(f * Math.PI) * 3.2
+        sombra.position.x = dx
+        sombra.position.y = land(x + dx, z) - o.position.y + 2.46
+        marcas.forEach((m, i) => {
+          m.visible = true
+          m.position.x = dx + (i ? -0.24 : 0.24)
+          m.position.y = land(x + m.position.x, z + m.position.z) - o.position.y + 0.07
+        })
+        if (sapo) {
+          sapo.visible = true
+          const sx = Math.sin(t * 0.8) * 1.6
+          sapo.position.set(
+            sx,
+            land(x + sx, z) - o.position.y + 0.32 * Math.abs(Math.sin(t * 3.2)),
+            0,
+          )
+          sapo.rotation.y = Math.cos(t * 0.8) * 1.31
+        }
+      }
+    })
+  }
+  for (const [x, z] of [
+    [185, 24],
+    [153, -5],
+    [131, -46],
+    [113, -71],
+    [112, -99],
+    [68, 25],
+  ]) {
+    preparar(x, z, (o) => {
+      const sinal = [0, 1, 2].map((k) =>
+        emblema(o, 0, z === -99 ? 17 : 3, z === -99 ? 3 : 0, k, 1.07),
+      )
+      const reflexo = luz(o, 0, 4.34, 0, 0.32)
+      return (t) => {
+        const sol = p(9)?.desenhos?.atual
+        reflexo.visible = !!(sol || p(10)?.atual)
+        sinal.forEach((m, j) => {
+          m.visible = sol?.molde === j
+        })
+        reflexo.scale.setScalar(1 + 0.22 * Math.sin(t * 2))
+      }
+    })
+  }
+  // A arquibancada é atravessável. Cada bicho chega após o registro do seu habitat.
+  preparar(13, 38, (o) => {
+    const bichos = ['duck', 'squirrel', 'bunny', 'deer', 'panda', 'sheep'].map((k, i) =>
+      shape(k, (i - 2.5) * 1.74, 0, 0, i === 3 ? 1.55 : 1.03, Math.PI, o),
+    )
+    return (t) =>
+      bichos.forEach((m, i) => {
+        m.visible = !!p(12 + i)?.desenhos?.atual?.protecao
+        const a = i + t * 1.5
+        m.position.z = 1.2 - 0.17 * Math.cos(a)
+        m.position.y =
+          land(13 + m.position.x, 38 + m.position.z) -
+          o.position.y +
+          (i === 2 ? 0.28 * Math.max(0, Math.sin(a)) : 0)
+        m.rotation.y = Math.PI + 0.15 * Math.sin(a)
+      })
+  })
+  preparar(24, 34, (o) => {
     const convidados = ['sapo', 'bunny', 'sheep'].map((v) => shape(v, 0, 0.03, 0, 1, 0, o))
     const luzes = Array.from({ length: 6 }, (_, i) =>
       luz(o, ((i % 3) - 1) * 3, i < 3 ? 1 : 3, i < 3 ? 1 : -1, 0.29),
@@ -234,8 +490,12 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
   })
   return (u, t, ativo) => {
     for (const a of areas) {
-      a.obj.visible = !ativo && (a.x - u.x) ** 2 + (a.z - u.z) ** 2 < 70 ** 2
-      if (a.obj.visible) a.atualizar(t)
+      a.obj.visible = ativo
+        ? ativo.programa
+          ? a.x === 13 && a.z === 38
+          : ativo.id === 11 && !!ativo.bandeira
+        : (a.x - u.x) ** 2 + (a.z - u.z) ** 2 < 70 ** 2
+      if (a.obj.visible) a.atualizar(t, ativo)
     }
   }
 }

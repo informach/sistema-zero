@@ -8322,6 +8322,15 @@
   .kz-mapa {
     position: relative;
   }
+  .kz-mapa .kz-parada__nome,
+  .kz-mapa .kz-placa-do-lugar > .kz-nome {
+    overflow-wrap: anywhere;
+  }
+  .kz-mapa .kz-parada__rodadas {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .kz-mapa__arte {
     position: absolute;
     inset: 0;

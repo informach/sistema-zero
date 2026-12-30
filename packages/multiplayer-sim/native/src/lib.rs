@@ -14,6 +14,8 @@ mod mp07_tests;
 pub mod prediction;
 pub mod program;
 pub mod projection;
+#[cfg(test)]
+mod release_tests;
 pub mod rewind;
 pub mod rng;
 pub mod rules;

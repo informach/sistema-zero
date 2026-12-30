@@ -1,6 +1,12 @@
 import * as T from 'three'
 import { navegavel, nivel, onda, passeio } from './aguas'
 
+export function trajetoLivre(u, x, z, i, land) {
+  const n = Math.max(1, Math.ceil(Math.hypot(x - u.x, z - u.z) / 0.16))
+  for (let j = 1; j <= n; j++)
+    if (!navegavel(u.x + ((x - u.x) * j) / n, u.z + ((z - u.z) * j) / n, i, land)) return false
+  return true
+}
 export function criarCanoa({ scene, shape, land, enquadrar }) {
   const casco = new T.Group()
   scene.add(casco)
@@ -96,7 +102,7 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
       const nx = u.x + Math.sin(ride.rumo) * ride.vel * dt,
         nz = u.z + Math.cos(ride.rumo) * ride.vel * dt
       if (ride.vel < 0.001) ride.vel = 0
-      else if (navegavel(nx, nz, i, land)) {
+      else if (trajetoLivre(u, nx, nz, i, land)) {
         u.x = nx
         u.z = nz
         ride.bloqueado = false
@@ -109,14 +115,21 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
     const tempo = reduzir ? 0 : t
     u.y = nivel(u.x, u.z) + onda(u.x, u.z, tempo, i === 1)
     u.angle = ride.rumo
-    const a = tempo * 2.42
+    const dx = Math.sin(ride.rumo),
+      dz = Math.cos(ride.rumo)
+    const altura = (f, l) => onda(u.x + dx * f + dz * l, u.z + dz * f - dx * l, tempo, i === 1)
+    const proa = altura(1.85, 0),
+      popa = altura(-1.85, 0),
+      direita = altura(0, 0.55),
+      esquerda = altura(0, -0.55)
+
     casco.visible = true
-    casco.position.set(u.x, u.y - 0.07 + 0.026 * Math.sin(a), u.z)
+    casco.position.set(u.x, nivel(u.x, u.z) + (proa + popa + direita + esquerda) / 4 - 0.07, u.z)
     const curva = Math.sin(ride.rumo - anterior)
     casco.rotation.set(
-      reduzir ? 0 : Math.cos(a) * 0.021,
+      reduzir ? 0 : Math.atan2(proa - popa, 3.7),
       ride.rumo + Math.PI,
-      reduzir ? 0 : 0.04 * Math.sin(a) - 0.11 * curva,
+      reduzir ? 0 : Math.atan2(esquerda - direita, 1.1) - 0.11 * curva,
       'YXZ',
     )
     remo.rotation.x = ride.vel > 0.15 ? -0.69 + Math.sin(tempo * 4) * 0.55 : 0

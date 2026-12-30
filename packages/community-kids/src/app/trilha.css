@@ -3,6 +3,19 @@
    O desenho é o mesmo nas sete faixas; o tamanho vem da régua (`--fx-selo`, `--fx-selo-agora`, `--fx-trilha`).
    ============================================================ */
 @layer components {
+  /* O computador ocupa a telinha. A ação central acompanha o tamanho do toque de cada faixa. */
+  .kz-abertura__mostra:has([data-exemplo-laboratorio]) > .kz-abertura__acao {
+    width: min(100%, 24rem);
+    align-self: center;
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-abertura:has([data-exemplo-laboratorio]) .kz-abertura__convite > .kz-folha {
+      display: none;
+    }
+    [data-band="faisca"] .kz-abertura [data-exemplo-laboratorio] .kz-telinha__palco {
+      min-height: clamp(9rem, 28dvh, 16rem);
+    }
+  }
   [data-band="faisca"] [aria-labelledby="aprender-outras"] .kz-carta--cor {
     border-radius: var(--kz-raio-bloco);
   }

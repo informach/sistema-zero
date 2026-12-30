@@ -281,10 +281,6 @@
     width: 100%;
     height: auto;
   }
-  .kz-caixas-do-pc[data-esperando] > .kz-objeto-do-pc {
-    background: var(--kz-acao-suave);
-    box-shadow: 0 0 0 4px var(--sz-action);
-  }
   .kz-objeto-do-pc > [data-chegou] {
     --pc-peca: 44%;
     position: absolute;
@@ -358,8 +354,24 @@
   }
   .kz-palavras-em-figura {
     --pc-peca: 4.5rem;
+    align-items: center;
     padding-bottom: 1rem;
     border-bottom: 2px solid var(--sz-line);
+  }
+  .kz-palavras-em-figura > svg {
+    width: calc(var(--fx-toque) * 0.62);
+    height: auto;
+    color: var(--sz-action);
+  }
+  .kz-palavras-em-figura[data-vez],
+  .kz-achados[data-vez] {
+    border-radius: var(--fx-raio);
+    background: var(--kz-acao-suave);
+  }
+  .kz-nova-busca > svg {
+    width: var(--fx-toque);
+    height: auto;
+    color: var(--sz-action);
   }
   .kz-achados {
     --pc-peca: min(10rem, 26cqi);

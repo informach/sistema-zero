@@ -21,6 +21,7 @@ import {
   SkinnedMesh,
   SRGBColorSpace,
   TextureLoader,
+  Vector3,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
@@ -95,7 +96,11 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
           'andar_frente',
           'correr_frente',
           'pulo_no_ar',
+          'pulo_inicio',
+          'pulo_fim',
+          'cair',
           'sentado',
+          'montado_largo',
           'deitado',
           'dancar',
           'comemorar',
@@ -114,18 +119,75 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
     const repouso = acoes.get('parado_relaxado')
     if (!repouso) throw Error('Pose inicial ausente')
     let atual = repouso.play()
+    const pesos = new Map([[atual, 1]])
     mixer.update(0)
     const caixa = measureCharacter(corpo, new Box3())
     const altura = caixa.max.y - caixa.min.y
     if (!(altura > 0)) throw Error('Avatar indisponível')
     const grupo = new Group()
     grupo.add(corpo)
+    // Guarda somente vértices próximos à sola na pose de referência. Medir a caixa
+    // inteira em todos os quadros incluiria mochila, cabelo e acessórios.
+    const amostra = new Vector3()
+    const solas: Array<[SkinnedMesh, number[]]> = []
+    corpo.traverse((o) => {
+      if (!(o instanceof SkinnedMesh)) return
+      const indices: number[] = []
+      const pos = o.geometry.getAttribute('position')
+      for (let j = 0; j < pos.count; j++) {
+        const y = o.getVertexPosition(j, amostra).applyMatrix4(o.matrixWorld).y
+        if (y <= caixa.min.y + altura * 0.085) indices.push(j)
+      }
+      if (indices.length) solas.push([o, indices])
+    })
+    const quadril = rig.ossos.get('Hips'),
+      pescoco = rig.ossos.get('Neck')
+    const esquerdo = rig.ossos.get('LeftFoot'),
+      direito = rig.ossos.get('RightFoot')
+    const origem = new Vector3(),
+      eixo = new Vector3()
     corpo.position.y = -caixa.min.y
     grupo.scale.setScalar(1.62 / altura)
     liberar.push(() => mixer.stopAllAction())
     signal.addEventListener('abort', soltar, { once: true })
     return {
       grupo,
+      subirDegraus(passos: number, sentido: 1 | -1, aproximacao: number) {
+        // Um ciclo completo do clipe alterna os dois pés. A pausa para
+        // recuperar energia também segura os pés no mesmo degrau.
+        if (atual.getClip().name === 'subir_escada') {
+          atual.time = ((passos * 0.5) % 1) * atual.getClip().duration
+          mixer.update(0)
+        }
+        if (quadril && pescoco) {
+          grupo.updateMatrixWorld(true)
+          eixo
+            .setFromMatrixPosition(pescoco.matrixWorld)
+            .sub(origem.setFromMatrixPosition(quadril.matrixWorld))
+          const angulo = Math.atan2(sentido * eixo.z, eixo.y)
+          // Corrigir no eixo local do corpo. A torre e o escorregador ficam de frente para lados opostos.
+          grupo.rotateX(Math.min(0.65, Math.max(-0.65, 0.145 - angulo)))
+        }
+        grupo.position.y -= this.alturaDaSola()
+        if (esquerdo && direito) {
+          const a = origem.setFromMatrixPosition(esquerdo.matrixWorld)
+          const b = eixo.setFromMatrixPosition(direito.matrixWorld)
+          const apoio = Math.max(0, Math.min(1, 0.5 + (a.y - b.y) * 4))
+          grupo.position.z += grupo.position.z - (a.z + (b.z - a.z) * apoio) + sentido * aproximacao
+        }
+      },
+      alturaDaSola() {
+        grupo.updateMatrixWorld(true)
+        let minimo = Infinity
+        for (const [malha, indices] of solas)
+          for (const j of indices) {
+            minimo = Math.min(
+              minimo,
+              malha.getVertexPosition(j, amostra).applyMatrix4(malha.matrixWorld).y,
+            )
+          }
+        return Number.isFinite(minimo) ? minimo - grupo.position.y : 0
+      },
       flutuacao() {
         const peso = (nome: string) => {
           const acao = acoes.get(nome)
@@ -146,9 +208,28 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
                   : 'parado_relaxado'),
           ) ?? repouso
         if (proxima !== atual) {
-          atual.fadeOut(0.12)
-          atual = proxima.reset().fadeIn(0.12).play()
+          atual = proxima
+          if (!pesos.has(atual)) {
+            pesos.set(atual, 0)
+            atual.reset().setEffectiveWeight(0).play()
+          }
         }
+        const peso = 1 - Math.exp(-27 * dt)
+        let resto = 1
+        for (const [acao, valor] of pesos) {
+          if (acao === atual) continue
+          const v = valor * (1 - peso)
+          if (v < 0.004) {
+            acao.stop()
+            pesos.delete(acao)
+          } else {
+            acao.setEffectiveWeight(v)
+            pesos.set(acao, v)
+            resto -= v
+          }
+        }
+        atual.setEffectiveWeight(resto)
+        pesos.set(atual, resto)
         mixer.update(dt)
       },
     }

@@ -2,6 +2,7 @@ import * as T from 'three'
 import { desenho } from './autoria'
 import { marcas, trilhasSecretas } from './bilhetes'
 import { comporCaminhos, ecos } from './caminhosIris'
+import { montarEstreia } from './estreia'
 import { locais } from './expedicoes'
 import { palco } from './palcos'
 import { criarRotina } from './vida'
@@ -10,10 +11,16 @@ const { PI, sin, cos } = Math
 const tinta = [0x175bfa, 0xffbf24, 0xf35685]
 const trilha = [4, 21]
 export function prepararPracas(i, flats, land) {
-  for (const id of [3, 4, 5, 9, 18, 19, 21]) {
+  for (const id of [3, 4, 5, 9, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
     const l = locais[id]
     if (l.ilha !== i) continue
-    flats.push({ i, x: l.x, z: l.z + i * 700, r: trilha.includes(id) ? 21 : 12, h: land(l.x, l.z) })
+    flats.push({
+      i,
+      x: l.x,
+      z: l.z + i * 700,
+      r: trilha.includes(id) ? 21 : [11, 13, 14, 15, 16, 17, 20].includes(id) ? 7 : 12,
+      h: land(l.x, l.z),
+    })
   }
 }
 export function matizesDaIlha(i, q) {
@@ -41,13 +48,13 @@ export function matizesDaIlha(i, q) {
     q.fillStyle = tinta
     q.fillRect(x - r, z - r, r * 2, r * 2)
   }
-  for (const id of [3, 4, 5, 6, 7, 9, 18, 19, 21]) {
+  for (const id of [3, 4, 5, 6, 7, 9, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
     const l = locais[id]
     if (l.ilha !== i) continue
     const z = l.z + 700 * i
     q.beginPath()
     q.ellipse(l.x, z, trilha.includes(id) ? 13 : 9, trilha.includes(id) ? 18 : 7, 0, 0, PI * 2)
-    q.fillStyle = i ? '#dbebb6' : '#ffe7a4'
+    q.fillStyle = id === 16 ? '#f7c5cb' : i ? '#dbebb6' : '#ffe7a4'
     q.fill()
     q.lineWidth = 1.25
     q.strokeStyle = i ? '#72b879' : '#fff1b5'
@@ -109,6 +116,41 @@ export function decorarPracas(i, safe, put, solid, land) {
         solid(x, z - 4.2 + 3 * k, 19.9, 0.19, 0, false, land(x, z - 4.2), 2.8)
       add('comporta', -5, 3, 1.3, 0.2, 0.84)
     }
+    if (id >= 12 && id <= 17) {
+      safe.push([x, v, 9])
+      // Abertura central para o visor e para a passagem a pé.
+      for (const lado of [-1, 1]) {
+        if (id !== 12)
+          add(
+            id === 16 ? 'sakura' : id === 13 ? 'oak' : 'pine2',
+            lado * 7,
+            -4.7,
+            id === 13 ? 13 : 8.4,
+            lado * 0.42,
+            0.13,
+          )
+        for (let j = 0; j < 4; j++) {
+          add(
+            id === 12 ? 'grass' : id === 16 ? 'pink' : id === 14 ? 'mush' : 'bush',
+            lado * (5.7 + Math.sin(j)),
+            j * 1.36 - 3,
+            0.75 + j * 0.14,
+            j * 0.8,
+          )
+          if (id !== 12)
+            add(
+              id === 15 ? 'daisy' : 'leaf',
+              lado * (5 + 0.4 * Math.cos(j)),
+              j * 1.4 - 2,
+              0.52,
+              0.5 * j,
+            )
+        }
+      }
+      if (id === 17)
+        for (const lado of [-1, 1])
+          for (let j = 0; j < 3; j++) add('bush', lado * (j + 1.9), -5, 1.23, j)
+    }
     if (id === 8 || id === 7) {
       safe.push([x, v, 5])
       add('feirinha', 0, -1, 3.7, 0, 0.78)
@@ -117,7 +159,7 @@ export function decorarPracas(i, safe, put, solid, land) {
 }
 
 // As construções têm coordenadas do mundo, inclusive quando o visitante se aproxima a pé.
-export function montarPracas({ scene, land, shape, cube, solid, world, g, parque, livro }) {
+export function montarPracas({ scene, land, shape, cube, solid, world, g, parque, livro, lumi }) {
   const vistas = [],
     painel = new T.Group()
   scene.add(painel)
@@ -288,21 +330,25 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
       }
       marca.visible = !a && !pg?.atual && ![9, 10, 22].includes(id)
       if (a) a.reduzir = reduzir
+      rotina?.restaurar()
       andar(a?.d ?? versao, t, a)
       rotina?.(a?.d ?? versao, t, a, !!pg?.atual, reduzir)
     }
     if (trilha.includes(id) || id === 5 || id === 13) ver(0, null, false)
     vistas.push({ grupo, ver })
   }
+  const apresentar = montarEstreia({ scene, land, cube, luz, emblema, lumi, solid, shape })
   const encontros = trilhasSecretas({ g, painel, land, shape, emblema })
   const efeitos = ecos({ scene, land, porId, emblema, shape, cube, luz })
   const recordacoes = []
   // A mesma lembrança acompanha o jogador em lugares que já conhece.
   for (const [j, x, z, h] of [
     [0, 27, 201, 3],
+    [0, -86, -737, 4],
+    [0, -143, -833, 4],
     [3, -137, 75, 5],
     [9, 110, -78, 6],
-    [10, 18, 31, 4],
+    [10, 25, 31, 4],
     [14, -4, -824, 4],
     [11, -15, 54, 3],
     [11, -15, -636, 3],
@@ -313,7 +359,8 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
     recordacoes.push({ id: j, x, z, opcoes })
   }
   return {
-    atualizar(u, t, ativo, longe, reduzir) {
+    atualizar(u, t, ativo, longe, reduzir, lista) {
+      apresentar(u, lista, ativo?.programa, t, reduzir, ativo)
       indexar()
       efeitos(u, t, ativo)
       encontros(u, t, longe)

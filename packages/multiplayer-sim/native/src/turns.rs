@@ -2,7 +2,7 @@
 use super::{
     bindings_generated as b,
     error::{ensure, Error, Result},
-    model::{Atom, Data, EventKind, TileInput},
+    model::{Atom, Data, Entity, EventKind, TileInput},
     program::{nullable, Program},
 };
 /// Fixed reactions do not play a turn, mutate game fields or consume a random stream.
@@ -20,40 +20,55 @@ pub fn revision(data: &mut Data) -> Result<()> {
     }
     Ok(())
 }
+/// Solta o controle de uma entidade: a mesma entrada neutra que a soltura da seta mandaria (eixos
+/// zero, sem pulo). O andar para e o que é da física (a queda, o pulo no ar) continua. Só age no que
+/// a entrada `control` move (`controllers::takes_control`).
+fn release_entity(program: &Program, entity: &mut Entity) -> Result<()> {
+    let definition = program.definition(&entity.definition)?;
+    if !super::controllers::takes_control(definition.controller) {
+        return Ok(());
+    }
+    // O corpo de peças guarda o controle: a soltura é o controle neutro (sem andar, sem cima ou
+    // baixo e com o pulo solto, que corta a subida como na campanha).
+    if definition.controller == b::EntityDefinitionController::TilePlatformer {
+        entity.tile_input = Some(TileInput::default());
+        return Ok(());
+    }
+    let motion = super::controllers::motion(
+        *program.rules.dimension,
+        definition.controller,
+        &definition.physics,
+        [0.0; 3],
+        false,
+        false,
+        entity.velocity,
+    )?;
+    entity.velocity = motion.velocity;
+    Ok(())
+}
 /// Quem perde a vez solta o controle (lote C2 do passo 3, 26/12/2026). Fora da vez a entrada é
 /// recusada, INCLUSIVE a soltura da seta; sem isto a velocidade que o controle gravou ficava e o
-/// personagem seguia andando a vez inteira do outro. O kernel aplica nas entidades da vaga, com o
-/// controle delas, a mesma entrada neutra que a soltura mandaria (eixos zero, sem pulo): o andar
-/// para e o que é da física (a queda, o pulo no ar) continua.
+/// personagem seguia andando a vez inteira do outro. O kernel aplica nas entidades da vaga a mesma
+/// entrada neutra que a soltura mandaria.
 pub fn release(program: &Program, data: &mut Data, player: u8) -> Result<()> {
-    let dimension = *program.rules.dimension;
-    for slot in &mut data.slots {
-        let Some(entity) = slot.entity.as_mut() else {
-            continue;
-        };
-        if entity.owner != Some(player) {
-            continue;
-        }
-        let definition = program.definition(&entity.definition)?;
-        if definition.controller == b::EntityDefinitionController::None {
-            continue;
-        }
-        // O corpo de peças guarda o controle: a soltura é o controle neutro (sem andar, sem cima
-        // ou baixo e com o pulo solto, que corta a subida como na campanha).
-        if definition.controller == b::EntityDefinitionController::TilePlatformer {
-            entity.tile_input = Some(TileInput::default());
-            continue;
-        }
-        let motion = super::controllers::motion(
-            dimension,
-            definition.controller,
-            &definition.physics,
-            [0.0; 3],
-            false,
-            false,
-            entity.velocity,
-        )?;
-        entity.velocity = motion.velocity;
+    for entity in data
+        .slots
+        .iter_mut()
+        .filter_map(|slot| slot.entity.as_mut())
+        .filter(|entity| entity.owner == Some(player))
+    {
+        release_entity(program, entity)?;
+    }
+    Ok(())
+}
+/// O fim da rodada solta o controle de tudo o que a entrada `control` move (29/12/2026). Depois do
+/// fim, o kernel recusa o efeito `control` (da entrada e das regras), inclusive a soltura da seta;
+/// sem isto a velocidade do último controle ficava e o personagem seguia andando para sempre na
+/// mesma direção (a corrida do Turtle no e2e da MP-51). Vale para as entidades de todas as vagas e
+/// para as do mundo que uma regra controlava; o inimigo da campanha anda sozinho e continua.
+pub fn release_all(program: &Program, data: &mut Data) -> Result<()> {
+    for entity in data.slots.iter_mut().filter_map(|slot| slot.entity.as_mut()) {
+        release_entity(program, entity)?;
     }
     Ok(())
 }

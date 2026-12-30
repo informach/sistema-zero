@@ -42,7 +42,7 @@ export function BibliotecaComMapa({
   terminou,
   abrir,
   ...resto
-}: Omit<PropsDoMapaDasBibliotecas, 'titulo' | 'desenho' | 'cena' | 'niveis' | 'jogos'> & {
+}: Omit<PropsDoMapaDasBibliotecas, 'titulo' | 'desenho' | 'niveis' | 'jogos'> & {
   libraryId: string
   niveisDaTrilha?: PropsDoMapaDasBibliotecas['niveis']
   jogos: PropsDoMapaDasBibliotecas['jogos'] | null

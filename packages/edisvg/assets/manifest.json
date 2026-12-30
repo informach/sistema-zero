@@ -9,9 +9,9 @@
       "sha256": "6960dd92f981b8c2c05f5078729e82a06c1044e60f47bc6e2cecc9b97ee90ab7",
       "bytes": 17508
     },
-    "celebrating.c140905e2063.edi-animation.json": {
-      "sha256": "c140905e206310626d3361d30aff132a62199e283844572df4692182be847575",
-      "bytes": 68813
+    "celebrating.9d520e9b6a99.edi-animation.json": {
+      "sha256": "9d520e9b6a99502be76c7a8214186c3d476dee47aafcb77b7f504517b5c7e0e6",
+      "bytes": 85611
     },
     "celebrating.8d9847e81192.webp": {
       "sha256": "8d9847e8119281cd8eac77e25ed4df03e26558cac8f01a8964810b50a409508a",
@@ -65,8 +65,8 @@
       "poster": 17508
     },
     "celebrating": {
-      "original": 122957,
-      "runtime": 68813,
+      "original": 139755,
+      "runtime": 85611,
       "poster": 17258
     },
     "thinking": {
