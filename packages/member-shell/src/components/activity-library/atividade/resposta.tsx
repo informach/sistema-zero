@@ -6,10 +6,12 @@ import {
   type ActivityInteractionState,
   type LearnerActivityInteraction,
 } from '@sistemazero/core/activity-interactions'
-import { Alternativas } from '@sistemazero/ui/kids/jogo'
+import { Alternativas, Folhas } from '@sistemazero/ui/kids/jogo'
 import { Campo } from '../../kids'
 import { ActivityInteractionFields } from '../activity-interaction-fields'
 import { ActivityInteractionFigureView } from '../activity-interaction-figure'
+import { CartasDaHistoria } from './cartas-da-historia'
+import { cartoesDaSituacao, desenhoDaCarta, SequenciaIlustrada } from './cartoes-da-situacao'
 
 const FORMAS = [
   ['integer', 'número inteiro, como 12'],
@@ -39,27 +41,60 @@ export function RespostaDaAtividade({
   const figura = interaction.figure ? (
     <ActivityInteractionFigureView figure={interaction.figure} />
   ) : null
-  if (interaction.kind === 'choice' && state.kind === 'choice')
-    return (
-      <>
-        {figura}
-        <Alternativas
-          rotulo="Escolha uma resposta"
-          desligada={disabled}
-          itens={interaction.config.choices.map(({ id: choiceId, label }, i) => {
-            const letra = String.fromCharCode(65 + i)
-            return {
-              id: choiceId,
-              letra,
-              rotulo: `${letra}: ${label}`,
-              conteudo: <span className="whitespace-pre-line">{label}</span>,
-              escolhida: state.choiceId === choiceId,
-            }
-          })}
-          onEscolher={(choiceId) => onChange({ kind: 'choice', choiceId })}
-        />
-      </>
+  if (interaction.kind === 'choice' && state.kind === 'choice') {
+    const itens = cartoesDaSituacao(interaction.figure)
+    const { choices } = interaction.config
+    if (
+      itens &&
+      interaction.figure &&
+      choices.length === 3 &&
+      choices.every(({ label }) => desenhoDaCarta(label))
+    ) {
+      return (
+        <div className="kz-historia">
+          <SequenciaIlustrada itens={itens} descricao={interaction.figure.description} />
+          <CartasDaHistoria
+            cartas={choices.map(({ id, label }) => ({
+              id,
+              fala: label,
+              desenho: desenhoDaCarta(label),
+              escolhida: state.choiceId === id,
+            }))}
+            disabled={disabled}
+            onEscolher={(i) => {
+              const escolha = choices[i]
+              if (escolha) onChange({ kind: 'choice', choiceId: escolha.id })
+            }}
+          />
+        </div>
+      )
+    }
+    const alternativas = (
+      <Alternativas
+        rotulo="Escolha uma resposta"
+        desligada={disabled}
+        itens={interaction.config.choices.map(({ id: choiceId, label }, i) => {
+          const letra = String.fromCharCode(65 + i)
+          return {
+            id: choiceId,
+            letra,
+            rotulo: `${letra}: ${label}`,
+            conteudo: <span className="whitespace-pre-line">{label}</span>,
+            escolhida: state.choiceId === choiceId,
+          }
+        })}
+        onEscolher={(choiceId) => onChange({ kind: 'choice', choiceId })}
+      />
     )
+    return figura ? (
+      <Folhas divisao="abertura">
+        {figura}
+        {alternativas}
+      </Folhas>
+    ) : (
+      alternativas
+    )
+  }
   if (interaction.kind === 'numeric' && state.kind === 'numeric') {
     const { acceptedForms, answerLabel, unit } = interaction.config
     const formas = FORMAS.filter(([forma]) => acceptedForms.includes(forma)).map(([, nome]) => nome)

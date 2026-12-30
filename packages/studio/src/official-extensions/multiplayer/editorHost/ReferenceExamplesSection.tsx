@@ -2,7 +2,8 @@
  * Os projetos de referência do Multiplayer (MP-51) na aba "Quatro jogadores" da equipe: os
  * exemplos do motor do projeto, na ordem do percurso (cooperação, turnos, ação e o híbrido), com
  * o que cada um ensina e o passo a passo. "Usar este exemplo" troca o código do projeto aberto
- * pelo do exemplo, depois de confirmar (como "Carregar exemplo" do painel de Extensões).
+ * pelo do exemplo, depois de confirmar (como "Carregar exemplo" do painel de Extensões); no
+ * Python, acrescenta antes as imagens que o programa usa e o projeto ainda não tem.
  *
  * Só para a equipe, como toda a galeria de exemplos: o painel já é do laboratório
  * (`multiplayerLab`), e a seção ainda pede os exemplos liberados pelo host. O catálogo é baixado
@@ -53,6 +54,18 @@ async function applyExample(
   const python = 'programmingLanguage' in project && project.programmingLanguage === 'python'
   if (example.language === 'python') {
     if (!python) return 'Este exemplo é de um projeto Python.'
+    // Primeiro as imagens que o programa usa e o projeto ainda não tem (o desenho `jogador` do
+    // Actor do Pygame Zero), pelo mesmo caminho dos materiais do jogo; depois o código.
+    for (const asset of example.assets ?? []) {
+      if (store.getState().project?.assets?.some((current) => current.name === asset.name)) continue
+      const problem = store.getState().addAsset({
+        name: asset.name,
+        dataUrl: asset.dataUrl,
+        kind: asset.kind,
+        ...(asset.license ? { license: asset.license } : {}),
+      })
+      if (problem) return problem
+    }
     return store.getState().setPythonFile('main.py', example.mainPy ?? '')
   }
   if (python) return 'Este exemplo é de um projeto JavaScript.'

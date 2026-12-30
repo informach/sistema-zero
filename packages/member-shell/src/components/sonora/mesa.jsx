@@ -14,6 +14,7 @@ import { Dizer, JanelaDoNome } from '@sistemazero/ui/kids/galeria'
 import {
   CircleHelp,
   Download,
+  Headphones,
   History,
   Minus,
   Pause,
@@ -40,8 +41,21 @@ import {
   TirarParte,
 } from './janelas'
 import { CenaDoZappy, DicaDoZappy, dicaDoCanal, Partes, Sons } from './lateral'
-import { canais, efeitos, novoCompasso, tempos, tipos, wav } from './motor.js'
-import { Brinquedo, Grade, ICONES, Mixagem, TECLAS, Trilho } from './pistas'
+import {
+  canais,
+  copiarPista,
+  duracao,
+  efeitos,
+  emPistas,
+  mudarDuracao,
+  novoCompasso,
+  preparar,
+  segundos,
+  tempos,
+  tipos,
+  wav,
+} from './motor.js'
+import { Brinquedo, Detalhe, Grade, ICONES, Mixagem, TECLAS, Trilho } from './pistas'
 import { useControleDeTempo, VOLUME } from './tempo'
 
 /** Abaixo disto, dezesseis passos não cabem com casas do tamanho do dedo: vão de oito em oito. */
@@ -53,12 +67,12 @@ const MAX_BPM = 200
 const NAO_GUARDOU = ['A música não foi guardada.', 'Não feche esta tela. Tente de novo.']
 const entre = (v, a, b) => Math.max(a, Math.min(b, v))
 
-function baixarArquivo(p, n) {
-  const bytes = wav(p, n === undefined ? null : [2, n])
+function baixarArquivo(p, n, pista) {
+  const bytes = wav(p, n === undefined ? null : [2, n], false, pista)
   const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }))
   const a = document.createElement('a')
   a.href = url
-  a.download = `${(n === undefined ? p.nome : efeitos[n]).replace(/[\\/:*?"<>|]/g, '-')}.wav`
+  a.download = `${(n === undefined ? p.nome + (pista === undefined ? '' : ` - ${canais[pista]}`) : efeitos[n]).replace(/[\\/:*?"<>|]/g, '-')}.wav`
   document.body.append(a)
   a.click()
   a.remove()
@@ -159,8 +173,11 @@ function Andamento({ p, editar }) {
 function surpresa(q, canal, parte) {
   const rand = (n) => Math.floor(Math.random() * n)
   const { sequencia } = SONORA[q.band]
+  const b = sequencia ? preparar(q) : q.partes[parte]
+  copiarPista(novoCompasso(), b, canal)
   if (sequencia) {
-    q.seq = Array.from({ length: sequencia }, () => [canal, rand(canal ? 6 : 8)])
+    b[tipos[canal]] = Array.from({ length: sequencia }, (_, t) => 8 * t + rand(canal ? 6 : 8))
+    if (!canal) b.duracoes = b.mel.map((x) => [0, x, 1])
     return
   }
   const base = [0, 2, 3, 4, 5, 7]
@@ -181,7 +198,9 @@ function surpresa(q, canal, parte) {
 export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMudar, livre }) {
   const [caixa, largura] = useLargura()
   const apoios = useContext(ApoiosDaGaleriaContexto)
-  const [canal, escolher] = useState(0)
+  const [canal, escolher] = useState(p.partes.length > 1 ? 4 : 0)
+  const [escolha, selecionar] = useState(null)
+  const [solo, setSolo] = useState(-1)
   const [fx, setFx] = useState(0)
   const [aberta, setParte] = useState(0)
   const [pagina, pag] = useState(0)
@@ -197,7 +216,14 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
   const compacto = largura < OITO_PASSOS
   const jovem = desde(faixa, 'construtor')
   const ativo = temSom(p)
-  const play = useControleDeTempo(audio, p, repetir, (i) => {
+  const tocandoParte = useRef(0)
+  const play = useControleDeTempo(audio, solo < 0 ? p : { ...p, solo }, repetir, (i) => {
+    if (sequencia) {
+      pag(i)
+      return
+    }
+    if (Math.floor(i / 16) !== tocandoParte.current) selecionar(null)
+    tocandoParte.current = Math.floor(i / 16)
     setParte(Math.floor(i / 16))
     pag(Math.floor((i % 16) / 8))
   })
@@ -235,32 +261,107 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
       : [passado.current, futuro.current]
     if (!de.length) return
     play.parar()
+    selecionar(null)
     para.push(atual.current)
     projetar({ ...de.pop(), id: atual.current.id, band: atual.current.band })
   }
   const ouvir = (c, n) => audio.nota(atual.current, c, n)
+  const b = sequencia ? emPistas(p) : p.partes[parte]
+  const livres = sequencia
+    ? Array.from({ length: sequencia }, (_, t) => t).filter(
+        (t) => !b[tipos[canal]].some((x) => x >> 3 === t),
+      )
+    : []
+  const alvo = escolha ?? livres[0]
+  const casa =
+    escolha === null || canal === 4
+      ? undefined
+      : sequencia
+        ? b[tipos[canal]].find((x) => x >> 3 === escolha)
+        : b[tipos[canal]].find((x) => x === escolha)
+  function trocar(c) {
+    selecionar(null)
+    escolher(c)
+    if (!mixagem) setSolo(-1)
+    if (sequencia) {
+      play.parar()
+      pag(0)
+    }
+  }
+  function visitar(c, t) {
+    play.parar()
+    if (c !== canal) trocar(c)
+    const soltar = c === canal && t === escolha
+    selecionar(soltar ? null : t)
+    const x = b[tipos[c]].find((y) => y >> 3 === t)
+    if (!soltar && x !== undefined) audio.nota(p, c, x % 8, undefined, segundos(p, b, c, x))
+    if (!soltar && largura < AO_LADO)
+      requestAnimationFrame(() => {
+        const palco = caixa.current?.querySelector('.son-barras')
+        if (palco && palco.getBoundingClientRect().top < 0) palco.scrollIntoView({ block: 'start' })
+      })
+    pag(t)
+  }
   function adicionar(c, n) {
     play.parar()
-    ouvir(c, n)
-    if (atual.current.seq.length >= sequencia) {
-      contar('A sequência está cheia. Toque num som dela para tirar.')
+    if (alvo === undefined) {
+      ouvir(c, n)
+      contar('Escolha uma casa para trocar o som.')
       return
     }
-    editar((q) => q.seq.push([c, n]))
+    const x = alvo * 8 + n
+    const d = casa === undefined ? 1 : duracao(b, c, casa)
+    editar((q) => {
+      const parte = preparar(q)
+      const k = tipos[c]
+      parte[k] = parte[k].filter((y) => y >> 3 !== alvo)
+      parte[k].push(x)
+      if (c === 0) {
+        if (casa !== undefined) mudarDuracao(parte, c, casa)
+        mudarDuracao(parte, c, x, d)
+      }
+      audio.nota(q, c, n, undefined, segundos(q, parte, c, x))
+    })
+    pag(escolha ?? livres[1] ?? alvo)
   }
   function limpar() {
     play.parar()
-    if (sequencia ? !p.seq.length : !p.partes[parte][tipos[canal]].length) return
-    editar((q) => {
-      if (sequencia) q.seq = []
-      else q.partes[parte][tipos[canal]] = []
-    })
-    contar('Tudo limpo. Para trazer de volta, toque em Desfazer.')
+    if (!b[tipos[canal]].length) return
+    selecionar(null)
+    pag(0)
+    setSolo(-1)
+    editar((q) => copiarPista(novoCompasso(), sequencia ? preparar(q) : q.partes[parte], canal))
+    contar('Pista limpa. Para trazer de volta, toque em Desfazer.')
   }
-  function baixar(n) {
+  function ajustarNota(d) {
+    play.parar()
+    editar((q) => {
+      const compasso = sequencia ? preparar(q) : q.partes[parte]
+      mudarDuracao(compasso, canal, casa, d)
+      if (!d) {
+        const k = tipos[canal]
+        compasso[k] = compasso[k].filter((x) => x !== casa)
+      } else audio.nota(q, canal, casa % 8, undefined, segundos(q, compasso, canal, casa))
+    })
+    if (!d && !sequencia) selecionar(null)
+  }
+  const detalhe =
+    casa === undefined ? null : (
+      <Detalhe
+        {...{ p, canal, b, casa, ajustarNota }}
+        ouvir={() => audio.nota(p, canal, casa % 8, undefined, segundos(p, b, canal, casa))}
+      />
+    )
+  function baixar(n, pista) {
     try {
-      baixarArquivo(p, n)
-      contar(n === undefined ? 'A música foi baixada.' : `O efeito ${efeitos[n]} foi baixado.`)
+      baixarArquivo(p, n, pista)
+      contar(
+        pista !== undefined
+          ? 'Pista baixada.'
+          : n === undefined
+            ? 'A música foi baixada.'
+            : `O efeito ${efeitos[n]} foi baixado.`,
+      )
     } catch (erro) {
       contar(erro.message)
     }
@@ -277,6 +378,8 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
   }
   function irParte(i) {
     play.parar()
+    selecionar(null)
+    tocandoParte.current = i
     setParte(i)
     pag(0)
   }
@@ -326,8 +429,12 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
 
   const desfazer = { pode: passado.current.length > 0, onClick: () => voltar() }
   const refazer = { pode: futuro.current.length > 0, onClick: () => voltar(true) }
-  const pistas = mixagem ? [0, 1, 3, 2, 4] : baixo ? [0, 1, 3, 2] : [0, 1, 2]
-  const dica = dicaDoCanal(sequencia > 0, canal)
+  const pistas = sequencia ? [0, 1, 2] : baixo ? [0, 1, 3, 2, 4] : [0, 1, 2, 4]
+  const resumo = mixagem ? 'Mixagem' : partes === 1 ? 'Juntar' : 'Arranjo'
+  const dica =
+    canal === 4 && !mixagem
+      ? 'Use o fone para ouvir só uma pista. Toque em uma parte para editar.'
+      : dicaDoCanal(sequencia > 0, canal)
   const janelas = {
     ajuda: () => <ComoUsar p={p} dica={dica} completa aoFechar={fechar} />,
     dica: () => <ComoUsar p={p} dica={dica} completa={false} aoFechar={fechar} />,
@@ -336,9 +443,7 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
         faixa={faixa}
         aoFechar={fechar}
         aoBaixar={() => {
-          if (faixa !== 'faisca') return abrir('baixar')
-          fechar()
-          baixar()
+          abrir('baixar')
         }}
       />
     ),
@@ -524,15 +629,19 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
       <div className="son-mesa">
         <div className="son-lado">
           <Sons
-            {...{ p, faixa, canal, editar, ouvir, fx, audio }}
+            {...{ p, faixa, canal, editar, ouvir, fx, audio, resumo }}
             baixarEfeito={() => baixar(fx)}
           />
+          {largura >= AO_LADO && detalhe}
           {sequencia ? (
-            <DicaDoZappy emCima={largura >= AO_LADO}>{dica}</DicaDoZappy>
+            !detalhe && <DicaDoZappy emCima={largura >= AO_LADO}>{dica}</DicaDoZappy>
           ) : partes > 1 ? (
-            <Partes {...{ p, parte, irParte, duplicar }} remover={() => mostrar('parte')} />
+            <Partes
+              {...{ p, parte, irParte, duplicar, canal, editar }}
+              remover={() => mostrar('parte')}
+            />
           ) : (
-            <CenaDoZappy tocando={play.tocando} aoAbrir={() => mostrar('dica')} />
+            !detalhe && <CenaDoZappy tocando={play.tocando} aoAbrir={() => mostrar('dica')} />
           )}
         </div>
         <section className="kz-carta son-trabalho" aria-label="Sua música">
@@ -542,14 +651,22 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
               className="son-pistas"
               abas={pistas.map((i) => ({
                 id: String(i),
-                nome: canais[i] ?? 'Mixagem',
+                nome: canais[i] ?? resumo,
                 icone: ICONES[i],
               }))}
               aberta={String(canal)}
-              onAbrir={(id) => escolher(Number(id))}
+              onAbrir={(id) => trocar(Number(id))}
             />
             {canal === 4 ? null : (
               <div className="son-acoes">
+                {sequencia > 0 && (
+                  <BotaoDeDesenho
+                    icone={Headphones}
+                    rotulo={`Ouvir só ${canais[canal]}`}
+                    aria-pressed={solo === canal}
+                    onClick={() => setSolo(solo === canal ? -1 : canal)}
+                  />
+                )}
                 {compacto && !sequencia ? (
                   <EmLinha
                     nome="Passos"
@@ -567,6 +684,8 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
                     rotulo="Surpresa"
                     onClick={() => {
                       play.parar()
+                      selecionar(null)
+                      pag(0)
                       editar((q) => surpresa(q, canal, parte))
                     }}
                   />
@@ -576,30 +695,63 @@ export function Mesa({ p, atual, faixa, audio, volume, ajustar, bloqueado, aoMud
                     icone={Shuffle}
                     onClick={() => {
                       play.parar()
+                      selecionar(null)
+                      pag(0)
                       editar((q) => surpresa(q, canal, parte))
                     }}
                   >
                     Surpresa
                   </Botao>
                 )}
-                <BotaoDeDesenho
-                  icone={Trash2}
-                  rotulo={sequencia ? 'Limpar a sequência' : 'Limpar esta pista'}
-                  onClick={limpar}
-                />
+                <BotaoDeDesenho icone={Trash2} rotulo="Limpar esta pista" onClick={limpar} />
               </div>
             )}
           </div>
           {sequencia ? (
-            <Brinquedo {...{ p, canal, editar, play, adicionar }} />
+            <Brinquedo
+              {...{
+                p,
+                canal,
+                play,
+                adicionar,
+                b,
+                visitar,
+                alvo,
+                escolha,
+
+                pagina,
+                pag,
+                trocar,
+                detalhe: largura < AO_LADO && detalhe,
+              }}
+            />
           ) : canal === 4 ? (
-            <Mixagem p={p} editar={editar} ir={escolher} />
+            <Mixagem
+              {...{ p, editar, parte, solo, setSolo, play }}
+              ir={(c, i) => {
+                trocar(c)
+                irParte(i)
+              }}
+            />
           ) : (
             <Grade
-              {...{ p, canal, parte, play, editar, ouvir, fx, pagina, compacto }}
+              {...{
+                p,
+                canal,
+                parte,
+                play,
+                editar,
+                ouvir,
+                fx,
+                pagina,
+                compacto,
+                casa,
+                escolher: selecionar,
+              }}
               selecionar={setFx}
             />
           )}
+          {!sequencia && largura < AO_LADO && detalhe}
           <div className="son-transporte">
             <div className="son-tocar">
               <Botao

@@ -348,7 +348,7 @@ export function DominosAv({
                 : '0 0 0 3px #d6deea, 0 7px 0 3px #b9c6d9',
             }}
           >
-            <span className="sz-display absolute top-2.5 left-2.5 grid size-[34px] place-items-center rounded-full bg-[#0f1a33] text-xl font-extrabold text-white">
+            <span className="sz-display absolute top-2.5 left-2.5 grid size-[34px] place-items-center rounded-full bg-[var(--sz-ink)] text-xl font-extrabold text-white">
               {letra}
             </span>
             {item.cells.map(([x, y]) => (
@@ -411,7 +411,7 @@ export function DominosAv({
             onClick={naoDa}
             className="h-[84px] rounded-[28px] pr-[26px] pl-4 text-[30px]"
           >
-            <span className="grid size-[50px] place-items-center rounded-2xl bg-[#cf3f36]">
+            <span className="grid size-[50px] place-items-center rounded-2xl bg-[var(--kz-vermelho)]">
               <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M6 6l12 12M18 6L6 18"

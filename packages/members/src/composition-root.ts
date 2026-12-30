@@ -1302,8 +1302,15 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     tool: 'molda',
   })
-  // As músicas do Sonora (29/12/2026): só o lado da criança, na mesma tabela.
+  // A família lê o inventário e pede a troca. A música continua sob a autoria da criança.
   const sonoraSongMarks = new DrizzleStudioGameMarksRepository(db, clock, 'sonora')
+  const guardianSonoraSongs = new GuardianStudioGamesService({
+    authority: guardianAuthority,
+    creations: guardianCreationsReader,
+    marks: sonoraSongMarks,
+    clock,
+    tool: 'sonora',
+  })
   const pensaIdeaMarks = new DrizzleStudioGameMarksRepository(db, clock, 'pensa')
   const pensaIdeasReader = new DrizzlePensaIdeasGuardianReader(db)
   const guardianPensaIdeas = new GuardianStudioGamesService({
@@ -1403,7 +1410,11 @@ export async function createApplication(env: Env): Promise<Application> {
       multiplayerNotice({ accountId, profileIds: [], reason: 'access_ended' })
   })
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
-  const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)
+  const usageTime = new UsageTimeService(
+    new DrizzleUsageTimeRepository(db, clock),
+    parentControls,
+    clock,
+  )
   // "Guardado na sua conta" (índice das criações do Estúdio Completo/Pinta; blob no R2 via BFF).
   // Nasce aqui porque o "envio em dia" das seções lê os rascunhos da fase.
   const creationsRepo = new DrizzleCreationsRepository(db)
@@ -2353,6 +2364,7 @@ export async function createApplication(env: Env): Promise<Application> {
       studioGames: guardianStudioGames,
       pintaDrawings: guardianPintaDrawings,
       moldaModels: guardianMoldaModels,
+      sonoraSongs: guardianSonoraSongs,
       pensaIdeas: guardianPensaIdeas,
       pensaIdeaDownload: guardianPensaIdeaDownload,
       internalToken: env.INTERNAL_API_TOKEN,

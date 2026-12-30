@@ -33,6 +33,15 @@ export function voltaDaAtividade(libraryId: string, from: string | undefined): C
     : activityBackTarget(libraryId, from)
 }
 
+/** Na espera da ficha ainda não há dados do servidor. Só aceitamos os IDs que o mapa envia. */
+export function voltaDuranteAbertura(busca: Pick<URLSearchParams, 'get'>): CourseBackTarget | null {
+  const biblioteca = busca.get('biblioteca')
+  const origem = origemDaAtividade(busca.get('de') ?? undefined)
+  if (!origem || !biblioteca || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(biblioteca))
+    return null
+  return voltaDaAtividade(biblioteca, origem)
+}
+
 /** A saída de quem veio de Aprender quando a biblioteca ainda não é conhecida; `null` sem origem. */
 export function voltaDeAprender(from: string | undefined): CourseBackTarget | null {
   const trilha = trilhaDoMapa(from)

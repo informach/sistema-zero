@@ -106,8 +106,6 @@ export interface PropsDoMapaDasBibliotecas {
   /** O nome da biblioteca para quem aprende: "Oficina dos Quebra-Cabeças". */
   titulo: string
   desenho: MapaDesenhado
-  /** O mar já pronto, quando o desenho tem o seu (`cena`). */
-  cena?: string
   jogos: readonly ParadaDoJogo[]
   /** O último jogo aberto: o convite continua dele. */
   ultimo?: number | null
@@ -134,7 +132,6 @@ export function MapaDasBibliotecas({
   nivel,
   titulo,
   desenho,
-  cena,
   jogos,
   ultimo = null,
   voltar,
@@ -244,7 +241,6 @@ export function MapaDasBibliotecas({
             ? 'fim'
             : null,
         abertos,
-        cena,
         medidas: medidasDoMapa(faixa === 'faisca' ? faixa : (daTela ?? faixa)),
       })
     : null

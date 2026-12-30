@@ -52,6 +52,28 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const ILHA = /^[a-z][a-z-]{0,39}$/
 /** Até os cabeçalhos chegarem; o corpo (o jogo tem MB) segue sem prazo total. */
 const ESPERA_DOS_CABECALHOS_MS = 15_000
+// Comprimir somente mediante preferência explícita, inclusive quando houver
+// outros formatos. Em caso de valores ambíguos manter a representação original.
+function aceitaGzip(valor: string | null) {
+  if (!valor || valor.length > 8192) return false
+  let gzip = 0
+  let identidade = 0
+  for (const item of valor.split(',')) {
+    const parte = item.trim()
+    if (!/^(?:gzip|identity)\b/i.test(parte)) continue
+    const escolha = /^(gzip|identity)(?:\s*;\s*q\s*=\s*(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i.exec(
+      parte,
+    )
+    if (!escolha) return false
+    const peso = Number(escolha[2] ?? 1)
+    if (escolha[1]?.toLowerCase() === 'gzip') {
+      if (peso === 0) return false
+      gzip = peso
+    } else identidade = peso
+  }
+  return gzip > 0 && gzip >= identidade
+}
+
 const CABECALHOS_DO_CLIENTE = ['content-type', 'cache-control', 'x-content-type-options', 'etag']
 
 function repasse(r: GatewayResponse) {
@@ -651,7 +673,7 @@ export function createArquipelagoRoutes(deps: {
       },
     },
     arquipelagoCliente: {
-      async GET(_req: Request, ctx: { params: Promise<{ arquivo: string }> }) {
+      async GET(req: Request, ctx: { params: Promise<{ arquivo: string }> }) {
         const { arquivo } = await ctx.params
         if (!tipoDoArquivoDoCliente(arquivo)) {
           return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
@@ -675,6 +697,23 @@ export function createArquipelagoRoutes(deps: {
         for (const nome of CABECALHOS_DO_CLIENTE) {
           const valor = resposta.headers.get(nome)
           if (valor) headers.set(nome, valor)
+        }
+        // O fetch entrega o corpo decodificado. Negociar de novo na última etapa,
+        // sem acumular o pacote de vários MB nem comprimir imagens e áudio.
+        if (
+          resposta.status === 200 &&
+          resposta.body &&
+          arquivo !== 'manifesto.json' &&
+          /\.(?:js|json|wasm)$/.test(arquivo)
+        ) {
+          headers.append('vary', 'Accept-Encoding')
+          if (aceitaGzip(req.headers.get('accept-encoding'))) {
+            headers.set('content-encoding', 'gzip')
+            headers.delete('etag')
+            return new Response(resposta.body.pipeThrough(new CompressionStream('gzip')), {
+              headers,
+            })
+          }
         }
         return new Response(resposta.body, { status: resposta.status, headers })
       },

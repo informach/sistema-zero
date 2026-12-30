@@ -1,5 +1,6 @@
 'use client'
 
+import { Botao } from '@sistemazero/ui/kids'
 import { Check, X } from 'lucide-react'
 import { cn } from '../../../../lib/cn'
 
@@ -69,29 +70,31 @@ export function PlacaConferir({
         />
       </span>
       <p className="sz-display min-w-0 flex-1 text-lg leading-tight sm:text-2xl">
-        <b style={{ color: 'var(--fg-ilha-escura, #0a2a7a)' }}>{foto.diz}</b> {placa.texto}
+        <b style={{ color: 'var(--fg-ilha-escura, var(--sz-ink))' }}>{foto.diz}</b> {placa.texto}
       </p>
       <div className={cn('flex w-full gap-2 sm:w-auto sm:shrink-0', ALVO)}>
-        <button
-          type="button"
+        <Botao
+          papel="outro"
           disabled={disabled}
           aria-label={placa.sim ?? 'Está certo'}
           onClick={() => onResponder('certo')}
-          className="sz-display flex min-h-[var(--fg-alvo-placa)] flex-1 items-center justify-center gap-2 rounded-[1.25rem] bg-white px-4 text-xl text-slate-900 sm:whitespace-nowrap shadow-[0_0_0_3px_#d6deea,0_5px_0_3px_#b9c6d9] transition active:translate-y-1 disabled:opacity-50"
+          className="min-h-[var(--fg-alvo-placa)] flex-1"
+          icone={Check}
+          emPeNoCelular
         >
-          <Check className="size-6 shrink-0" strokeWidth={3} aria-hidden="true" />
           {placa.sim ?? 'Está certo'}
-        </button>
-        <button
-          type="button"
+        </Botao>
+        <Botao
+          papel="outro"
           disabled={disabled}
           aria-label={placa.nao ?? 'Não está'}
           onClick={() => onResponder('errado')}
-          className="sz-display flex min-h-[var(--fg-alvo-placa)] flex-1 items-center justify-center gap-2 rounded-[1.25rem] bg-white px-4 text-xl text-slate-900 sm:whitespace-nowrap shadow-[0_0_0_3px_#d6deea,0_5px_0_3px_#b9c6d9] transition active:translate-y-1 disabled:opacity-50"
+          className="min-h-[var(--fg-alvo-placa)] flex-1"
+          icone={X}
+          emPeNoCelular
         >
-          <X className="size-6 shrink-0" strokeWidth={3} aria-hidden="true" />
           {placa.nao ?? 'Não está'}
-        </button>
+        </Botao>
       </div>
     </div>
   )

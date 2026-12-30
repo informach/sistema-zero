@@ -115,9 +115,14 @@ export interface Game2dAdvancedControls {
   /**
    * A ação de andar e pular: `(x: -1..1, jump: boolean)`. Na aventura (`campaign`), as teclas da
    * campanha: `(x: -1..1, y: -1..1, correr: 0..1, segurando: boolean, pulo: boolean)`, com cima e
-   * baixo, correr, o pulo segurado e o aperto do pulo (MP-35, peças da campanha).
+   * baixo, correr, o pulo segurado e o aperto do pulo (MP-35, peças da campanha). Visto de cima
+   * (`topDown`), como o "mover com as setas" do motor: `(x: -1..1, y: -1..1)`, sem pulo (MP-51).
    */
-  readonly movement: { readonly action: string; readonly campaign?: boolean } | null
+  readonly movement: {
+    readonly action: string
+    readonly campaign?: boolean
+    readonly topDown?: boolean
+  } | null
   /** Ações de entrada sem argumento (ex.: passar a vez). */
   readonly buttons: readonly string[]
 }
@@ -150,6 +155,7 @@ export function game2dAdvancedControls(rules: unknown): Game2dAdvancedControls {
     })
     const signature = kinds.join('')
     if (!movement && signature === 'ab') movement = { action: action.id }
+    else if (!movement && signature === 'aa') movement = { action: action.id, topDown: true }
     else if (!movement && signature === 'aaubb') movement = { action: action.id, campaign: true }
     else if (args.length === 0) buttons.push(action.id)
   }
@@ -335,6 +341,8 @@ export function createGame2dAdvancedRuntimeBridge(
 
   /** Na aventura, as teclas da campanha: cima/baixo, correr e o pulo segurado. */
   const campaignKeys = controls.movement?.campaign === true
+  /** Visto de cima: as setas e WASD andam nos dois eixos, e não há pulo. */
+  const topDownKeys = controls.movement?.topDown === true
   let lastCampaign = ''
   function vertical(): number {
     if (stopped) return 0
@@ -348,6 +356,7 @@ export function createGame2dAdvancedRuntimeBridge(
   /** Os valores da ação de andar: na aventura, `[x, y, correr, segurando, pulo]`. */
   function movementValues(jump: boolean): number[] {
     const x = horizontal()
+    if (topDownKeys) return [x, vertical()]
     if (!campaignKeys) return [x, jump ? 1 : 0]
     // No toque, a seta de cima sobe a escada, nada para cima e pula, como na campanha.
     const jumpHeld = holding(CAMPAIGN_JUMP_KEYS) || (!stopped && heldControls.has('up'))
@@ -361,7 +370,7 @@ export function createGame2dAdvancedRuntimeBridge(
   function emitMovement(jump: boolean) {
     if (!controls.movement) return
     const values = movementValues(jump)
-    if (campaignKeys) {
+    if (campaignKeys || topDownKeys) {
       const key = values.slice(0, 4).join(',')
       if (key === lastCampaign && !jump) return
       lastCampaign = key
@@ -391,12 +400,12 @@ export function createGame2dAdvancedRuntimeBridge(
         emitMovement(first && event.repeat !== true)
         return
       }
-    } else if (key in MOVE_KEYS) {
+    } else if (key in MOVE_KEYS || (topDownKeys && key in CAMPAIGN_VERTICAL_KEYS)) {
       held.add(key)
       emitMovement(false)
       return
     }
-    if (JUMP_KEYS.has(key)) {
+    if (!topDownKeys && JUMP_KEYS.has(key)) {
       if (event.repeat !== true) emitMovement(true)
       return
     }
@@ -422,6 +431,8 @@ export function createGame2dAdvancedRuntimeBridge(
       if (pressed && !previous && action) emitInput(action, [])
     } else if (campaignKeys) {
       emitMovement(control === 'up' && pressed && !previous)
+    } else if (topDownKeys) {
+      emitMovement(false)
     } else if (control === 'up') {
       if (pressed && !previous) emitMovement(true)
     } else if (control !== 'down') emitMovement(false)

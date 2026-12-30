@@ -65,7 +65,20 @@ test('deployment metadata exposes only an approved complete distribution and rec
   expect((await read()).status).toBe(404)
   f.status('active')
   f.objects.delete(`${f.prefix}complete.json`)
-  expect((await read()).status).toBe(404)
+  const missing = await read()
+  expect(missing.status).toBe(404)
+  // A recusa também é legível pelo editor e pelo quadro (origem `null`): sem o CORS, o navegador só
+  // diz "CORS" e esconde o 404 (staging, 30/12/2026, FALHAS-STAGING-20261230).
+  expect(missing.headers.get('access-control-allow-origin')).toBe('*')
+  expect(missing.headers.get('cross-origin-resource-policy')).toBe('cross-origin')
+  const frameScript = await f.serve(
+    new Request(
+      `https://runtime.example${studioPythonRuntimeRoute(f.deployment.release.manifestSha256)}frame.mjs`,
+    ),
+    f.bucket,
+  )
+  expect(frameScript.status).toBe(404)
+  expect(frameScript.headers.get('access-control-allow-origin')).toBe('*')
 })
 
 test('distribution closure and hash match the approved release, including defensive capture', async () => {

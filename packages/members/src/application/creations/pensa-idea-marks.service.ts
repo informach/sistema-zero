@@ -28,7 +28,10 @@ export class PensaIdeaMarksService {
 
   constructor(
     private readonly deps: {
-      marks: Pick<StudioGameMarksRepository, 'openForChild' | 'removeForChild' | 'resolveForChild'>
+      marks: Pick<
+        StudioGameMarksRepository,
+        'claimRenameForChild' | 'openForChild' | 'removeForChild' | 'resolveForChild'
+      >
       boards: Pick<PensaBoardService, 'delete'>
       clock: () => Date
       newId?: () => string
@@ -62,6 +65,10 @@ export class PensaIdeaMarksService {
 
   remove(context: LearningStorageContext, input: unknown) {
     return this.marks.remove(context, input)
+  }
+
+  claimRename(context: LearningStorageContext, markId: string) {
+    return this.marks.claimRename(context, markId)
   }
 
   resolve(context: LearningStorageContext, markId: string, input: unknown) {

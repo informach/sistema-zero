@@ -91,6 +91,7 @@ export interface CloudSyncState {
   /** Recado na linguagem da criança (nunca a mensagem crua do servidor). */
   lastError: string | null
   deviceOnly?: true
+  pintaConflict?: true
   /**
    * Virada, lote V6: a fonte das criações está em pausa para a virada. O trabalho fica neste
    * aparelho e a fila tenta de novo sozinha; o selo diz isso com calma (`CLOUD_MESSAGES.migrating`).
@@ -196,7 +197,7 @@ export interface CreationsCloud {
   readonly pintaCausal?: PintaCausalCloud
   reportPintaQueue?(
     ids: readonly string[],
-    status: 'saving' | 'offline' | 'error' | 'saved' | 'device-only',
+    status: 'saving' | 'offline' | 'error' | 'saved' | 'device-only' | 'conflict',
     error?: string,
   ): void
   /** A nuvem funciona neste navegador? (`CompressionStream`; sem ele, tudo vira no-op). */
@@ -717,7 +718,7 @@ export function createCreationsCloud(options: {
       }
   const pending = new Map<string, Job>()
   let pintaPending = new Set<string>()
-  let pintaQueueStatus: Pick<CloudSyncState, 'status' | 'lastError'> = {
+  let pintaQueueStatus: Pick<CloudSyncState, 'status' | 'lastError' | 'pintaConflict'> = {
     status: 'idle',
     lastError: null,
   }
@@ -822,6 +823,7 @@ export function createCreationsCloud(options: {
       next.status === state.status &&
       next.pending === state.pending &&
       next.deviceOnly === state.deviceOnly &&
+      next.pintaConflict === state.pintaConflict &&
       next.lastError === state.lastError &&
       next.lastSavedAt === state.lastSavedAt &&
       next.migrating === state.migrating
@@ -1704,6 +1706,12 @@ export function createCreationsCloud(options: {
       // Partes: o BFF/members não acharam no R2 uma parte que subiu (corrida com o GC, R2 com
       // soluço) ou a dança do "preciso dos bytes" não fechou — reservar de novo resolve.
       const retriable =
+        // Outra reserva pode substituir o arquivo numerado entre o PUT e a confirmação.
+        // Refazer a reserva com a MESMA base permite detectar a edição concorrente.
+        // Não reaproveitar o arquivo recusado nem dar baixa sem confirmação.
+        (job.kind === 'upload' &&
+          err.status === 409 &&
+          err.code === 'NATIVE_NUMBERED_FILE_INVALID') ||
         (err.status === 409 && err.code === 'CREATION_REVISION_MISMATCH') ||
         (err.status === 409 && err.code === 'CREATION_PART_MISSING') ||
         (err.status === 409 && err.code === 'CREATION_PARTS_NEED_BYTES') ||
@@ -1932,7 +1940,7 @@ export function createCreationsCloud(options: {
           pintaCausal,
           reportPintaQueue(
             ids: readonly string[],
-            status: 'saving' | 'offline' | 'error' | 'saved' | 'device-only',
+            status: 'saving' | 'offline' | 'error' | 'saved' | 'device-only' | 'conflict',
             error?: string,
           ) {
             if (
@@ -1942,7 +1950,8 @@ export function createCreationsCloud(options: {
               return
             pintaPending = new Set(ids)
             pintaQueueStatus = {
-              status: status === 'device-only' ? 'idle' : status,
+              status: status === 'device-only' ? 'idle' : status === 'conflict' ? 'error' : status,
+              pintaConflict: status === 'conflict' ? true : undefined,
               lastError: error ?? null,
             }
             for (const id of ids) seen.add(id)

@@ -138,6 +138,40 @@ test('the actual Kids Pro host still refuses JavaScript when only Python eligibi
   expect(requests).toEqual(['/api/studio/free-options'])
 })
 
+// Numa função: a atribuição direta no corpo do teste estreitaria o tipo de `captured` para `undefined`.
+function esquecerEditor() {
+  captured = undefined
+}
+
+// MP-44 (defeito 2 do aceite MP-22): o Pro repassa o Multiplayer ao editor como o Clássico. A página
+// decide no servidor (`estudio-pro-multiplayer.test.ts`); sem as props, o editor não recebe nada.
+test('o Pro do Kids repassa o laboratório e as salas do Multiplayer ao StudioEditor', async () => {
+  globalThis.fetch = Object.assign(async () => Response.json(freeOptions), {
+    preconnect: originalFetch.preconnect,
+  })
+  const view = render(<StudioProClient viewerId={null} projectId={project.id} />)
+  await waitFor(() => expect(captured).toBeDefined())
+  expect(captured?.multiplayerLab).toBe(false)
+  expect(captured?.multiplayerRooms).toBeUndefined()
+  expect(captured?.multiplayerOnline).toBeUndefined()
+  view.unmount()
+  esquecerEditor()
+
+  const equipe = render(<StudioProClient viewerId={null} projectId={project.id} multiplayerLab />)
+  await waitFor(() => expect(captured).toBeDefined())
+  expect(captured?.multiplayerLab).toBe(true)
+  expect(captured?.multiplayerRooms).toBeUndefined()
+  expect(captured?.multiplayerOnline?.createRoom).toBeFunction()
+  equipe.unmount()
+  esquecerEditor()
+
+  render(<StudioProClient viewerId={null} projectId={project.id} multiplayerRooms="child" />)
+  await waitFor(() => expect(captured).toBeDefined())
+  expect(captured?.multiplayerLab).toBe(false)
+  expect(captured?.multiplayerRooms).toBe('child')
+  expect(captured?.multiplayerOnline?.createRoom).toBeFunction()
+})
+
 test('the shared tutor supplies authorized narration and voice input in either host', () => {
   const hook = renderHook(() =>
     useKidsStudioTutor({

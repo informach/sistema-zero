@@ -10,8 +10,9 @@ import {
   getGamificationReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
+import { childMayOpenRooms } from '@/server/multiplayer-kids'
 import { getSession } from '@/server/session'
-import { studioToolsForSession } from '@/server/studio-preview'
+import { studioGalleryOptions, studioToolsForSession } from '@/server/studio-preview'
 import { resolveStudioProAccess } from '@/server/studio-pro-access'
 import { prepareStudioServices } from '@/server/studio-services'
 
@@ -60,12 +61,13 @@ export default async function EstudioProPage({
   const learner = learnerToolsForSession(gam.body, session)
   if (!learner) return NAO_ABRIU
   const tools = await studioToolsForSession(learner, session)
+  const blocks = unlocks?.status === 200 && unlocks.body ? unlocks.body.blocks : null
   const access = resolveStudioProAccess({
     language: 'any',
     session,
     studioAccess: res.body?.access?.['estudio-completo'] === true,
     tools,
-    blocks: unlocks?.status === 200 && unlocks.body ? unlocks.body.blocks : null,
+    blocks,
   })
   if (
     !access.allowed &&
@@ -84,6 +86,10 @@ export default async function EstudioProPage({
   // A página é protegida pelo proxy, mas mantém o redirect defensivo para URL direta.
   if (!access.allowed) redirect('/estudio')
   const services = await readServices(session, learner, gam.body)
+  // MP-44: o Multiplayer do Pro pelo MESMO portão do `/estudio` clássico. O laboratório ("Quatro
+  // jogadores" e a sala online) só com a prévia da equipe (`studioGalleryOptions`); a criança comum
+  // não recebe nada. A prévia e os exemplos da galeria não valem aqui: o Pro não tem galeria.
+  const { multiplayerLab } = studioGalleryOptions(tools, session?.role, blocks ?? [])
 
   return (
     <StudioProClient
@@ -97,6 +103,10 @@ export default async function EstudioProPage({
       // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
       creationSource={res.body?.creationSource}
       moldaOwned={res.body?.access?.molda === true}
+      multiplayerLab={multiplayerLab}
+      // MP-45: a aba "Jogar junto" da criança, com a mesma chave do Clássico. O servidor das salas
+      // decide de novo a cada sala.
+      multiplayerRooms={childMayOpenRooms(session, gam.body) ? 'child' : undefined}
       // A mesma view canônica já lida para Pro fornece a capacidade de IA,
       // separada das ferramentas e do currículo.
       {...services}

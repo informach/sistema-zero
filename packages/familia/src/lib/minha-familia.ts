@@ -190,7 +190,7 @@ export function ladrilhosDaCrianca(
   ).length
   const apoio: Record<ChildTab, string> = {
     semana: 'Atividades e descobertas',
-    criacoes: 'Desenhos, modelos e jogos',
+    criacoes: 'Desenhos, jogos, ideias, modelos e músicas',
     limites: 'Gerencie os aparelhos',
     autorizacoes:
       decisoes.state !== 'ok' || !mudaram

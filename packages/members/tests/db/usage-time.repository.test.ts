@@ -10,6 +10,18 @@ import { prepareTestDatabase } from './test-database'
  * o teto de 86400 por dia e o CHECK de segundos.
  */
 const url = await prepareTestDatabase()
+
+// Esta bateria usa apenas o schema do relógio. A primeira gravação com a identidade real
+// e duas réplicas é coberta em usage-time-identity.test.ts, com todas as migrations.
+async function prepareClock(
+  conn: ReturnType<typeof createDbConnection>,
+  id: string,
+  account: string,
+) {
+  await conn.sql`insert into members.usage_time_clocks(user_id, account_id, updated_at)
+    values (${id}, ${account}, now())`
+}
+
 test.skipIf(!url)('usage_time: soma por dia, um relógio por perfil e o teto do dia', async () => {
   if (!url) throw new Error('Test database unavailable')
   const conn = createDbConnection(url)
@@ -27,6 +39,7 @@ test.skipIf(!url)('usage_time: soma por dia, um relógio por perfil e o teto do 
       await conn.sql.unsafe(ddl.replaceAll('--> statement-breakpoint', ''))
     }
     const repo = new DrizzleUsageTimeRepository(conn.db)
+    await prepareClock(conn, profile, account)
     const base = new Date('2026-11-29T02:59:40.000Z') // 23:59:40 do dia 28 em São Paulo
 
     expect(
@@ -146,6 +159,7 @@ test.skipIf(!url)(
       return row?.rev
     }
     try {
+      await prepareClock(conn, userId, accountId)
       expect(
         await Promise.all([
           beat(0, 'beat'),
@@ -191,6 +205,8 @@ test.skipIf(!url)(
         now: new Date(Date.parse('2026-11-29T02:59:57Z') + 1000 * s),
       })
     try {
+      await prepareClock(conn, userId, accountId)
+      await prepareClock(conn, other, accountId)
       const responses = [
         beat(0, 'beat', 'a'),
         beat(1, 'beat', 'b'),

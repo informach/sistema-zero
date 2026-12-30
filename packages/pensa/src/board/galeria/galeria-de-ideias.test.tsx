@@ -366,6 +366,33 @@ describe('cada ideia', () => {
     await waitFor(() => expect(resolvidas).toEqual([['m1', 'restored']]))
   })
 
+  test('um pedido reservado por outro aparelho não grava nem confirma o quadro', async () => {
+    const { ideaMarks, resolvidas } = marcas([], [{ id: 'm3', itemId: CASTELO, name: 'Vila' }])
+    let chamadas = 0
+    ideaMarks.claimRename = async () => {
+      chamadas++
+      return false
+    }
+    const { gravados } = montar('faisca', { ideaMarks })
+    await waitFor(() => expect(chamadas).toBe(1))
+    expect(gravados).toEqual([])
+    expect(resolvidas).toEqual([])
+  })
+
+  test('enquanto falta o recibo do nome a marca continua aberta', async () => {
+    const { ideaMarks, resolvidas } = marcas([], [{ id: 'm4', itemId: CASTELO, name: 'Vila' }])
+    let conferido = false
+    ideaMarks.claimRename = async () => true
+    ideaMarks.renameSaved = async (id, nome) => {
+      conferido = id === CASTELO && nome === 'Vila'
+      return false
+    }
+    const { gravados } = montar('explorador', { ideaMarks })
+    await waitFor(() => expect(conferido).toBe(true))
+    expect(gravados).toHaveLength(1)
+    expect(resolvidas).toEqual([])
+  })
+
   test('o nome novo do responsável é gravado e confirmado', async () => {
     const { ideaMarks, resolvidas } = marcas(
       [],

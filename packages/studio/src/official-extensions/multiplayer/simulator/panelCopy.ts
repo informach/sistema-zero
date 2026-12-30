@@ -67,6 +67,11 @@ const ptBR = {
   'lab.restarting': 'Recomeçando a partida…',
   'lab.stopped': 'Partida encerrada.',
   'lab.details': 'Detalhes',
+  'lab.room.title': 'O que a sala confirmou',
+  'lab.room.intro': 'O estado que a sala mandou para cada tela, para a equipe conferir a partida.',
+  'lab.room.values': 'valores: {list}',
+  'lab.room.teams': 'equipes: {list}',
+  'lab.room.goals': 'metas: {list}',
   // MP-58: o laboratório roda, mas a sala online recusaria (a mesma conta do servidor).
   'lab.notice.output':
     'Aqui no teste o jogo roda, mas a sala online não abre: tem coisas demais se mexendo ao mesmo tempo. Tire algumas (a que mais pesa: {modelo}) e teste de novo.',
@@ -325,6 +330,11 @@ const en: Record<SimulatorCopyKey, string> = {
   'lab.restarting': 'Restarting the match…',
   'lab.stopped': 'Match closed.',
   'lab.details': 'Details',
+  'lab.room.title': 'What the room confirmed',
+  'lab.room.intro': 'The state the room sent to each screen, so the team can check the match.',
+  'lab.room.values': 'values: {list}',
+  'lab.room.teams': 'teams: {list}',
+  'lab.room.goals': 'goals: {list}',
   'lab.notice.output':
     'The game runs here in the test, but the online room will not open: too many things move at the same time. Remove some (the heaviest: {modelo}) and test again.',
   'lab.screen': 'Player {n} screen',

@@ -56,15 +56,13 @@ test('catalog storage is canonical, native checksum/create-only and conflicting 
   expect(existing.bytes[0]).not.toBe('{'.charCodeAt(0))
 })
 
-test('concurrent loads share one bounded read and memoize only the exact bucket and digest', async () => {
+test('concurrent loads read on their own and memoize only the ready catalog of the exact bucket and digest', async () => {
   const f = await fixture()
-  const entered = gate(),
-    release = gate()
+  const release = gate()
   let reads = 0
   const bucket = {
     async get(key: string) {
       reads++
-      entered.resolve()
       await release.promise
       return f.bucket.get(key)
     },
@@ -72,14 +70,15 @@ test('concurrent loads share one bounded read and memoize only the exact bucket 
   const load = createPythonRuntimeConfigurationLoader()
   const first = load(bucket, f.descriptor.sha256, context())
   const second = load(bucket, f.descriptor.sha256, context())
-  await entered.promise
-  expect(reads).toBe(1)
+  await new Promise((done) => setTimeout(done, 0))
+  // Cada pedido lê com o seu contexto de I/O: nenhum espera a leitura do outro.
+  expect(reads).toBe(2)
   release.resolve()
   const registry = await first
   expect(await second).toBe(registry)
   expect(registry.resolve(f.selection)?.release).toEqual(f.deployment.release)
   expect(await load(bucket, f.descriptor.sha256, context())).toBe(registry)
-  expect(reads).toBe(1)
+  expect(reads).toBe(2)
   let otherReads = 0
   const other = {
     async get() {
@@ -97,8 +96,48 @@ test('concurrent loads share one bounded read and memoize only the exact bucket 
     },
   })
   expect((await load(bucket, revoked.sha256, context())).resolve(f.selection)).toBeUndefined()
-  expect(reads).toBe(2)
+  expect(reads).toBe(3)
   expect((await load(bucket, f.descriptor.sha256, context())).resolve(f.selection)).toBeDefined()
+})
+
+// Staging, 30/12/2026 (FALHAS-STAGING-20261230): num Worker, a leitura do R2 pertence ao contexto de
+// I/O do pedido que a começou. Quando esse pedido acaba (o navegador cancelou), as continuações dele
+// são descartadas (`handle_cross_request_promise_resolution`): a leitura nunca termina para os outros
+// e a limpeza do cache nunca roda. Aqui o pedido que começou fica sem resposta para sempre, como lá.
+test('uma leitura de outro pedido que nunca termina não prende nem envenena os pedidos seguintes', async () => {
+  const f = await fixture()
+  const abandoned = gate()
+  let reads = 0
+  const bucket = {
+    async get(key: string) {
+      reads++
+      if (reads === 1) {
+        abandoned.resolve()
+        return new Promise<never>(() => {})
+      }
+      return f.bucket.get(key)
+    },
+  }
+  const load = createPythonRuntimeConfigurationLoader()
+  // O prazo de 10 s da leitura abandonada a encerra depois do teste: a recusa é esperada aqui, e não
+  // pode cair como rejeição solta no teste que estiver rodando nessa hora.
+  const owner = new AbortController()
+  const first = load(bucket, f.descriptor.sha256, context(owner.signal)).catch(
+    (error: unknown) => error,
+  )
+  await abandoned.promise
+  const stuck = Symbol('preso')
+  const within = <T>(promise: Promise<T>) =>
+    Promise.race([promise, new Promise<typeof stuck>((done) => setTimeout(() => done(stuck), 500))])
+  const second = await within(load(bucket, f.descriptor.sha256, context()))
+  expect(second === stuck).toBe(false)
+  if (second === stuck) return
+  expect(second.resolve(f.selection)?.release).toEqual(f.deployment.release)
+  const third = await within(load(bucket, f.descriptor.sha256, context()))
+  expect(third).toBe(second)
+  expect(reads).toBe(2)
+  owner.abort(new Error('pedido encerrado'))
+  expect(await first).toBe(owner.signal.reason)
 })
 
 test('transient storage failures and missing catalogs do not poison the digest cache', async () => {
@@ -119,7 +158,7 @@ test('transient storage failures and missing catalogs do not poison the digest c
   expect(reads).toBe(3)
 })
 
-test('one cancelled caller does not retire another waiter sharing the same immutable read', async () => {
+test('one cancelled caller does not retire the read of another caller', async () => {
   const f = await fixture()
   const entered = gate(),
     release = gate(),

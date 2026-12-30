@@ -9,7 +9,10 @@ import {
   type UsageStatus,
   usageStatus,
 } from '@sistemazero/core/usage-time'
-import type { UsageTimeRepository } from '../../domain/ports/usage-time-repository.port'
+import type {
+  FirstClockAuthority,
+  UsageTimeRepository,
+} from '../../domain/ports/usage-time-repository.port'
 import type { ParentControlsService } from '../parent-controls/parent-controls.service'
 
 /** Quem manda o batimento. Só a criança na própria sessão conta; equipe e suporte, não. */
@@ -35,9 +38,14 @@ export class UsageTimeService {
     private readonly clock: () => Date,
   ) {}
 
-  async heartbeat(actor: UsageActor, action: UsageBeatAction, tabId: string): Promise<UsageStatus> {
+  async heartbeat(
+    actor: UsageActor & { firstClock: FirstClockAuthority },
+    action: UsageBeatAction,
+    tabId: string,
+  ): Promise<UsageStatus> {
     if (!actor.counted) return NOT_COUNTED
     const seconds = await this.repository.beat({
+      firstClock: actor.firstClock,
       userId: actor.userId,
       accountId: actor.accountId,
       now: this.clock(),

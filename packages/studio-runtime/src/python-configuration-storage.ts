@@ -91,16 +91,19 @@ export async function readPythonRuntimeConfiguration(
   return StudioPythonRuntimeConfigurationSchema.parse(JSON.parse(text))
 }
 
-interface CachedConfiguration {
-  promise: Promise<PythonDistributionRegistry>
-  controller: AbortController
-  waiting: number
-  settled: boolean
-}
-
-/** One isolate/owner shares in-flight reads only for the exact bucket identity and pinned digest. */
+/**
+ * Só o catálogo PRONTO passa de um pedido para outro (por bucket e digest exatos); cada pedido sem
+ * ele lê o R2 por conta própria, com o seu sinal e o prazo da leitura.
+ *
+ * Nunca compartilhar a leitura em andamento: num Worker, ela pertence ao contexto de I/O do pedido
+ * que a começou. Quando esse pedido acaba (o navegador cancelou o frame ou o fetch), as continuações
+ * dele são descartadas (`handle_cross_request_promise_resolution`, padrão desde 2024-10-14): a
+ * leitura nunca termina para quem esperava junto, e a limpeza do cache também não roda. Na staging
+ * (30/12/2026) isso deixou isolados respondendo 404 sem CORS ao runtime Python até serem reciclados
+ * (`docs/qa/multiplayer/FALHAS-STAGING-20261230.md`). O registro pronto é só dado e funções puras.
+ */
 export function createPythonRuntimeConfigurationLoader() {
-  const buckets = new WeakMap<ConfigurationBucket, Map<string, CachedConfiguration>>()
+  const buckets = new WeakMap<ConfigurationBucket, Map<string, PythonDistributionRegistry>>()
   return async (
     bucket: ConfigurationBucket,
     digest: string,
@@ -112,59 +115,23 @@ export function createPythonRuntimeConfigurationLoader() {
     }
     check()
     pythonRuntimeConfigurationKey(digest)
+    const ready = buckets.get(bucket)?.get(digest)
+    if (ready) return ready
+    const signal = AbortSignal.any([context.signal, AbortSignal.timeout(LOAD_TIMEOUT_MS)])
+    const configuration = await readPythonRuntimeConfiguration(bucket, digest, signal)
+    const registry = await createConfiguredPythonRuntime(canonicalJson(configuration))
+    signal.throwIfAborted()
+    check()
     let cache = buckets.get(bucket)
     if (!cache) {
       cache = new Map()
       buckets.set(bucket, cache)
     }
-    let entry = cache.get(digest)
-    if (!entry) {
-      if (cache.size >= MAX_CACHED_CONFIGURATIONS) {
-        const oldest = [...cache].find(([, value]) => value.settled)
-        if (!oldest) throw new Error('Há leituras demais de catálogos Python em andamento.')
-        cache.delete(oldest[0])
-      }
-      const controller = new AbortController()
-      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(LOAD_TIMEOUT_MS)])
-      const pending: CachedConfiguration = {
-        controller,
-        waiting: 0,
-        settled: false,
-        promise: Promise.resolve().then(async () => {
-          const configuration = await readPythonRuntimeConfiguration(bucket, digest, signal)
-          const registry = await createConfiguredPythonRuntime(canonicalJson(configuration))
-          signal.throwIfAborted()
-          return registry
-        }),
-      }
-      const capturedCache = cache
-      pending.promise = pending.promise.then(
-        (registry) => {
-          pending.settled = true
-          return registry
-        },
-        (error) => {
-          pending.settled = true
-          if (capturedCache.get(digest) === pending) capturedCache.delete(digest)
-          throw error
-        },
-      )
-      void pending.promise.catch(() => {})
-      cache.set(digest, pending)
-      entry = pending
-    }
-    entry.waiting++
-    const selected = entry
-    try {
-      const registry = await awaitWithSignal(() => selected.promise, context.signal)
-      check()
-      return registry
-    } finally {
-      entry.waiting--
-      if (!entry.waiting && !entry.settled) {
-        if (cache.get(digest) === entry) cache.delete(digest)
-        entry.controller.abort(new Error('A leitura do catálogo Python perdeu seus solicitantes.'))
-      }
-    }
+    // Duas leituras simultâneas do mesmo catálogo: fica a primeira que terminou.
+    const winner = cache.get(digest)
+    if (winner) return winner
+    if (cache.size >= MAX_CACHED_CONFIGURATIONS) cache.delete(cache.keys().next().value!)
+    cache.set(digest, registry)
+    return registry
   }
 }

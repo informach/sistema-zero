@@ -292,3 +292,50 @@ for (const map of [true, false]) {
     expect(writes.slice(-2).map((r) => r.length)).toEqual(map ? [1, 4] : [4, 4])
   })
 }
+
+for (const map of [true, false]) {
+  test(`decisões espaçadas de ${map ? 'mapas' : 'páginas'} compartilham a janela só sob pressão`, async () => {
+    const wait = Promise.withResolvers<void>()
+    const writes: string[][] = []
+    const writer = new DecisionAuditWriter(async (rows) => {
+      writes.push(rows.map((r) => r.id))
+      if (writes.length <= 2) await wait.promise
+    })
+    const append = () => writer.append(map ? mapRead() : row(), map ? 'map_read' : undefined)
+    const pending = Array.from({ length: map ? 5 : 8 }, append)
+    expect(writes).toHaveLength(2)
+    const a = append()
+    await Bun.sleep(5)
+    const b = append()
+    // Um commit libera o lote, sem esperar o temporizador vencer.
+    wait.resolve()
+    await Promise.all(pending)
+    expect(writes[2]).toHaveLength(2)
+    await Promise.all([a, b])
+    expect(writes).toHaveLength(3)
+  })
+}
+
+test('três gravações lentas concentram a fila do perfil, sem bloquear outra criança', async () => {
+  const wait = Promise.withResolvers<void>()
+  const batches: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    batches.push(rows.map((r) => r.id))
+    if (batches.length <= 3) await wait.promise
+  })
+  // Primeiro mapa isolado, lote normal de quatro e lote de dezesseis sob pressão.
+  const pending = Array.from({ length: 21 }, () => writer.append(mapRead(), 'map_read'))
+  expect(batches.map((b) => b.length)).toEqual([1, 4, 16])
+  await Bun.sleep(65)
+  const a = mapRead(),
+    b = mapRead(),
+    other = mapRead(actorUserId, randomUUID())
+  const one = writer.append(a, 'map_read')
+  await writer.append(other, 'map_read')
+  await Bun.sleep(28)
+  const two = writer.append(b, 'map_read')
+  expect(batches.slice(3)).toEqual([[other.id]])
+  wait.resolve()
+  await Promise.all([...pending, one, two])
+  expect(batches.slice(4)).toEqual([[a.id, b.id]])
+})

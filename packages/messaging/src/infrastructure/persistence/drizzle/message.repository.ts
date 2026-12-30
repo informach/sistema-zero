@@ -426,23 +426,34 @@ export class DrizzleMessageRepository
     })
   }
 
+  private dueWhatsApp(now: Date) {
+    return and(
+      eq(messages.channel, 'whatsapp'),
+      // Filtrar antes do claim preserva status, tentativas e prioridade dos outros destinos.
+      this.whatsappTestRecipient === undefined
+        ? undefined
+        : eq(messages.recipientPhone, this.whatsappTestRecipient),
+      inArray(messages.status, ['QUEUED', 'SCHEDULED', 'SENDING']),
+      lte(messages.scheduledAt, now),
+      lte(messages.nextAttemptAt, now),
+    )
+  }
+
+  async hasDueWhatsApp(now: Date): Promise<boolean> {
+    const rows = await this.db
+      .select({ id: messages.id })
+      .from(messages)
+      .where(this.dueWhatsApp(now))
+      .limit(1)
+    return rows.length > 0
+  }
+
   async claimNextWhatsApp(now: Date, leaseMs: number): Promise<Message | null> {
     return this.db.transaction(async (tx) => {
       const [row] = await tx
         .select()
         .from(messages)
-        .where(
-          and(
-            eq(messages.channel, 'whatsapp'),
-            // Filtrar antes do claim preserva status, tentativas e prioridade dos outros destinos.
-            this.whatsappTestRecipient === undefined
-              ? undefined
-              : eq(messages.recipientPhone, this.whatsappTestRecipient),
-            inArray(messages.status, ['QUEUED', 'SCHEDULED', 'SENDING']),
-            lte(messages.scheduledAt, now),
-            lte(messages.nextAttemptAt, now),
-          ),
-        )
+        .where(this.dueWhatsApp(now))
         .orderBy(desc(messages.priority), asc(messages.scheduledAt))
         .limit(1)
         .for('update', { skipLocked: true })

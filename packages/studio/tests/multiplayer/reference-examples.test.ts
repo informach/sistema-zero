@@ -11,12 +11,18 @@ import { resolve } from 'node:path'
 import { MULTIPLAYER_EXAMPLES_EDITOR_DATA } from '../../src/examples/multiplayer/__gen_editorData'
 import {
   buildMultiplayerExample,
+  exampleRules,
   hybridReferenceExamples,
   MULTIPLAYER_EXAMPLE_DEFINITIONS,
   multiplayerExamples,
   referenceExamples,
 } from '../../src/examples/multiplayer/catalog'
+import { SPACE_SENDS_FIRST_BUTTON } from '../../src/examples/multiplayer/programs'
+import { BOLHAS_QUE_SE_DIVIDEM_MEDIA } from '../../src/examples/python/bolhasQueSeDividem.media.generated'
 import { MULTIPLAYER_REFERENCE_INDEX } from '../../src/examples/serverExamples'
+import { GAME_2D_BUTTON_KEYS } from '../../src/official-extensions/multiplayer/adapters/game2dRuntimeBridge'
+import { LAB_PYTHON_ACTION_KEYS } from '../../src/official-extensions/multiplayer/editorHost/labPython'
+import { simulatorControls } from '../../src/official-extensions/multiplayer/simulator/rulesControls'
 import { type ReferenceRun, runReferenceExample } from './reference-examples'
 
 const failures = (run: ReferenceRun) =>
@@ -95,6 +101,35 @@ describe('o executor reprova exemplos quebrados', () => {
     expect(failed(run)).toEqual(['abre-no-editor'])
   }, 120_000)
 
+  test('um exemplo Python que não liga o personagem de cada jogador reprova a abertura', async () => {
+    // Sem `bind_player` e `use_player_controls`, a tela do Python (execução protegida) e o pacote
+    // local não mandam as setas para a sala: o personagem não anda (achado do e2e da MP-51).
+    const example = buildMultiplayerExample(definition('multiplayer:python-pygame:cooperacao'))
+    const main = example.project.files['main.py'] ?? ''
+    const start = main.indexOf('CORES = ')
+    const end = main.indexOf('@sz.when_started()')
+    expect(start).toBeGreaterThan(0)
+    expect(end).toBeGreaterThan(start)
+    const broken = (main.slice(0, start) + main.slice(end))
+      .replace('    ligar_personagens()\n', '')
+      .replace(
+        '    for personagem in personagens.values():\n        tela.blit(personagem.image, personagem.rect)\n',
+        '',
+      )
+    // Sem os personagens da tela (a regra `andar` continua igual).
+    expect(broken.includes('personagens')).toBe(false)
+    expect(broken.includes('sz.bind_player(')).toBe(false)
+    const run = await runReferenceExample(
+      {
+        ...example,
+        project: { ...example.project, files: { ...example.project.files, 'main.py': broken } },
+      },
+      { targets: false },
+    )
+    expect(failed(run)).toEqual(['abre-no-editor'])
+    expect(failures(run)).toContain('sz_py_multiplayer_use_player_controls')
+  }, 120_000)
+
   test('uma bandeira ao lado de quem começa reprova o "longe é recusado"', async () => {
     const base = definition('multiplayer:game-3d-advanced:acao')
     if (base.blueprint.kind !== 'action' || base.blueprint.theme.kind !== 'flag') throw new Error()
@@ -140,6 +175,35 @@ describe('o catálogo', () => {
     }
   })
 
+  test('o Espaço que já é botão do controle não pede a mesma ação de novo no programa', () => {
+    // Com `usePlayerControls`, o Espaço já manda a primeira ação sem valores das regras no Jogo 2D
+    // e nos motores Python (no editor e no pacote local). Se o programa também pedisse a ação no
+    // Espaço, cada aperto sairia como dois pedidos (achado do e2e da MP-51: uma marca virava duas).
+    const spaceButton = (engineId: string) =>
+      engineId.startsWith('python-')
+        ? LAB_PYTHON_ACTION_KEYS.indexOf(' ')
+        : engineId === 'game-2d'
+          ? GAME_2D_BUTTON_KEYS.indexOf(' ')
+          : -1
+    const engines = new Set(multiplayerExamples.map((example) => example.engineId))
+    expect([...engines].filter((engineId) => spaceButton(engineId) >= 0).sort()).toEqual(
+      [...SPACE_SENDS_FIRST_BUTTON].sort(),
+    )
+    let checked = 0
+    for (const example of multiplayerExamples) {
+      const index = spaceButton(example.engineId)
+      const rules = exampleRules(example.space, example.blueprint)
+      const action = index < 0 ? undefined : simulatorControls(rules).buttons[index]
+      if (!action) continue
+      checked++
+      const source = Object.values(example.project.files).join('\n')
+      expect(source.includes(`request_action("${action}"`), example.id).toBe(false)
+      expect(source.includes(`requestAction('${action}'`), example.id).toBe(false)
+    }
+    // O desenho do Turtle, as bandeiras do Jogo 2D, do Pygame Zero e do Raylib 3D.
+    expect(checked).toBe(4)
+  })
+
   test('o Turtle desenha e se move: sem tiro em nenhum motor', () => {
     const turtle = multiplayerExamples.filter((e) => e.engineId === 'python-turtle')
     expect(turtle.map((e) => e.blueprint.kind)).toEqual(['drawing', 'turns', 'action'])
@@ -182,10 +246,18 @@ describe('o catálogo', () => {
   })
 
   test('arte só do motor: nenhuma imagem, modelo ou som novo', () => {
+    const jogador = BOLHAS_QUE_SE_DIVIDEM_MEDIA['images/jogador.svg']
+    if (!jogador) throw new Error('A galeria do Pygame Zero não tem images/jogador.svg.')
     for (const example of multiplayerExamples) {
       const source = Object.values(example.project.files).join('\n')
-      expect(source).not.toMatch(
+      // O Pygame Zero só cria o personagem (Actor) de uma imagem do projeto: o desenho `jogador`
+      // que a galeria já tem (Bolhas que se Dividem), e nenhum outro.
+      const pgzero = example.engineId === 'python-pgzero'
+      expect(pgzero ? source.replaceAll('Actor("jogador")', '') : source).not.toMatch(
         /data:image|\.png|\.glb|\.gltf|\.wav|\.mp3|Actor\(|image\.load|load_texture|load_model/,
+      )
+      expect(example.project.assets.map((asset) => [asset.name, asset.dataUrl])).toEqual(
+        pgzero ? [['jogador', jogador]] : [],
       )
     }
   })

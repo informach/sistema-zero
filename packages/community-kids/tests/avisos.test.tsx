@@ -186,8 +186,11 @@ describe('sem internet', () => {
     abrir('faisca')
     expect(screen.getByRole('heading', { name: 'A internet sumiu' })).toBeTruthy()
     expect(screen.getByText('o que já estava aberto').hidden).toBe(true)
-    cleanup()
-    caminho = '/estudio/abc'
+  })
+
+  test.each(['/estudio/abc', '/meu-computador'])('Faísca pode continuar em %s sem rede', (rota) => {
+    rede(false)
+    caminho = rota
     abrir('faisca')
     expect(screen.getByText('o que já estava aberto').hidden).toBe(false)
     expect(screen.getByRole('status').textContent).toContain('Sem internet agora')

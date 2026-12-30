@@ -37,3 +37,89 @@ test('Família usa Realizador, isolado de outras pessoas, faixas e do Kids, e fo
     else Reflect.deleteProperty(globalThis, 'localStorage')
   }
 })
+
+import { cabeNaFaixa, documentoSonora } from '@sistemazero/core/activity-games/sonora'
+import {
+  copiarPista,
+  criar,
+  duracaoMaxima,
+  emPistas,
+  eventos,
+  mudarDuracao,
+  novoCompasso,
+  onda,
+  preparar,
+  segundos,
+  wav,
+} from '../src/components/sonora/motor'
+
+test('sequência antiga preservada até a edição, com camadas na mesma casa e pausas', () => {
+  const p = criar('faisca', 'Casa')
+  p.seq.push([0, 2], [1, 3])
+  const antiga = structuredClone(p)
+  expect(emPistas(p).mel).toEqual([2])
+  expect(p).toEqual(antiga)
+  const b = preparar(p)
+  b.bat.push(0)
+  b.fx.push(4)
+  mudarDuracao(b, 0, 2, 3)
+  expect(eventos(p, 0)).toEqual([
+    [0, 2],
+    [1, 0],
+    [2, 4],
+  ])
+  expect(eventos(p, 1)).toEqual([[1, 3]])
+  expect(eventos(p, 2)).toEqual([])
+  expect(
+    documentoSonora.safeParse({ v: 1, musica: p, versoes: [{ data: 1, p: antiga }] }).success,
+  ).toBe(true)
+  expect(segundos({ ...p, band: 'explorador' }, b, 0, 2)).toBe(segundos(p, b, 0, 2))
+  b.mel.push(3)
+  expect(cabeNaFaixa(p.band, p)).toBe(false)
+  b.mel.pop()
+  b.bat.push(64)
+  expect(cabeNaFaixa(p.band, p)).toBe(false)
+  b.bat.pop()
+  p.seq.push([1, 0])
+  expect(cabeNaFaixa(p.band, p)).toBe(false)
+})
+test('a duração termina na próxima nota da mesma altura ou no fim da parte', () => {
+  const p = criar('realizador', 'Duração')
+  const b = p.partes[0]!
+  b.mel.push(0, 9, 24)
+  b.bass.push(120)
+  expect(duracaoMaxima(b, 0, 0)).toBe(3)
+  expect(duracaoMaxima(b, 3, 120)).toBe(1)
+  mudarDuracao(b, 0, 0, 4)
+  expect(cabeNaFaixa(p.band, p)).toBe(false)
+  mudarDuracao(b, 0, 0, 3)
+  expect(cabeNaFaixa(p.band, p)).toBe(true)
+  const outra = novoCompasso()
+  outra.fx.push(4)
+  copiarPista(b, outra, 0)
+  expect(outra.fx).toEqual([4])
+  expect(outra.duracoes).toEqual([[0, 0, 3]])
+  mudarDuracao(b, 0, 0, 1)
+  expect(outra.duracoes).toEqual([[0, 0, 3]])
+  outra.mel = []
+  p.partes.push(outra)
+  expect(cabeNaFaixa(p.band, p)).toBe(false)
+})
+test('WAVs de pistas têm o mesmo início, fim e ganho da soma, inclusive com balanço e eco', () => {
+  const p = criar('visionario', 'Soma')
+  const b = p.partes[0]!
+  p.swing = 32
+  b.mel.push(10)
+  mudarDuracao(b, 0, 10, 3)
+  b.fx.push(124)
+  p.fx[4]!.eco = 50
+  const som = new Int16Array(wav(p), 44)
+  const mel = new Int16Array(wav(p, null, false, 0), 44)
+  const fx = new Int16Array(wav(p, null, false, 2), 44)
+  expect(mel.length).toBe(som.length)
+  expect(fx.length).toBe(som.length)
+  expect(mel.slice(0, 5000).some(Boolean)).toBe(false)
+  expect(mel.some(Boolean) && fx.some(Boolean)).toBe(true)
+  expect(som.every((x, i) => Math.abs(x - mel[i]! - fx[i]!) <= 1)).toBe(true)
+  expect(onda(p)[0].length * 2).toBe(som.length)
+})

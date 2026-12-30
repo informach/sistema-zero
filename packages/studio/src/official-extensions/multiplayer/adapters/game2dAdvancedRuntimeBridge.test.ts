@@ -26,13 +26,16 @@ const APPEARANCE: Game2dAdvancedReplicaAppearance[] = [
   { w: 10, h: 10, color: '#fbbf24', hiddenWhen: 'field.taken' },
 ]
 
-async function setup(window: GameKitWindow = createGameKitWindow()) {
+async function setup(
+  window: GameKitWindow = createGameKitWindow(),
+  controls = game2dAdvancedControls(advancedRules('competitive-action')),
+) {
   const bridge = createGame2dAdvancedRuntimeBridge({
     api: window.api,
     events: window.events,
     appearance: APPEARANCE,
     descriptor: GAME_2D_ADVANCED_PRESENTATION,
-    controls: game2dAdvancedControls(advancedRules('competitive-action')),
+    controls,
   })
   await window.run(bridge.projectFactory)
   return { window, bridge }
@@ -191,6 +194,44 @@ describe('ponte de apresentação do Jogo 2D Avançado', () => {
     window.frame()
     expect(window.drawnCharacters().filter((item) => item.color === '#facc15')).toHaveLength(1)
     expect(window.drawnCharacters().some((item) => item === window.global('cenario'))).toBe(true)
+  })
+
+  test('visto de cima (andar em x e y, sem pulo), as quatro setas andam e soltar para', async () => {
+    // O "mover com as setas" do motor é de cima (WASD e setas, sem gravidade); as regras com
+    // andar `(x: -1..1, y: -1..1)` também andam para cima e para baixo na partida (achado do e2e
+    // da MP-51: os exemplos do Jogo 2D Avançado não andavam).
+    const axis = { kind: 'number', minimum: -1, maximum: 1 }
+    const controls = game2dAdvancedControls({
+      actions: [
+        {
+          id: 'andar',
+          trigger: 'input',
+          arguments: [
+            { id: 'x', valueType: axis },
+            { id: 'y', valueType: axis },
+          ],
+        },
+      ],
+    })
+    expect(controls).toEqual({ movement: { action: 'andar', topDown: true }, buttons: [] })
+    const { bridge, window } = await setup(createGameKitWindow(), controls)
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    window.key('ArrowUp', 'keydown')
+    window.key('ArrowRight', 'keydown')
+    window.key('ArrowUp', 'keyup')
+    window.key(' ', 'keydown')
+    window.key('ArrowRight', 'keyup')
+    window.key('s', 'keydown')
+    window.fire('blur')
+    expect(inputs.map(({ action, values }) => [action, values])).toEqual([
+      ['andar', [0, 1]],
+      ['andar', [1, 1]],
+      ['andar', [1, 0]],
+      ['andar', [0, 0]],
+      ['andar', [0, -1]],
+      ['andar', [0, 0]],
+    ])
   })
 
   test('um adaptador novo recebe a tecla que já estava segurada', async () => {

@@ -4,6 +4,7 @@ import type { accessDecisionAudit } from './schema'
 type Row = typeof accessDecisionAudit.$inferInsert
 type Pending = {
   limit: number
+  busy: boolean
   rows: Row[]
   done: {
     promise: Promise<void>
@@ -17,9 +18,13 @@ type Pending = {
 const LIMIT = 4
 const WINDOW_MS = 2
 // Quando o banco ainda está ocupado, não multiplicar commits de quatro
-// linhas na mesma rajada. Não aumentar a espera de 2 ms nem juntar perfis.
+// linhas na mesma rajada. Manter cada perfil em uma fila independente.
 const BUSY_MS = 25
 const BUSY_LIMIT = 16
+// Só aumentar a janela se três commits do perfil estiverem concorrendo e
+// nenhum tiver terminado no último intervalo. Uma confirmação antecipa o envio.
+const BACKLOG_MS = 55
+const BACKLOG_WINDOW_MS = 60
 // Na listagem e nos clientes que pedem leitura e início em paralelo, as conferências
 // podem terminar alguns milissegundos à parte. O mapa combinado não tem esse par.
 const LIBRARY_WINDOW_MS = 20
@@ -77,15 +82,22 @@ export class DecisionAuditWriter {
     if (!batch) {
       // Uma rajada pode ocupar o pool inteiro antes do limiar de 25 ms.
       // Depois de dois envios em voo, concentrar os próximos desde já.
-      const busy = writing && (writing.count >= 2 || performance.now() - writing.since >= BUSY_MS)
+      const elapsed = writing ? performance.now() - writing.since : 0
+      const busy = !!writing && (writing.count >= 2 || elapsed >= BUSY_MS)
+      const backlog = writing && writing.count >= 3 && elapsed >= BACKLOG_MS
+      // Com o banco ocupado, as decisões da página podem chegar em ondas.
+      // Reusar a janela curta das bibliotecas e liberá-la se um INSERT terminar.
+      const wait = backlog
+        ? BACKLOG_WINDOW_MS
+        : busy || (!map && row.resource.kind === 'activity_library')
+          ? LIBRARY_WINDOW_MS
+          : WINDOW_MS
       batch = {
+        busy,
         limit: busy ? BUSY_LIMIT : LIMIT,
         rows: [],
         done: Promise.withResolvers<void>(),
-        timer: setTimeout(
-          () => this.flush(key, map),
-          !map && !busy && row.resource.kind === 'activity_library' ? LIBRARY_WINDOW_MS : WINDOW_MS,
-        ),
+        timer: setTimeout(() => this.flush(key, map), wait),
       }
       this.pending.set(key, batch)
     }
@@ -103,8 +115,9 @@ export class DecisionAuditWriter {
     } finally {
       active.count--
       if (!active.count) this.writing.delete(key)
+      else active.since = performance.now()
       // Cada lote é independente. Mesmo um erro libera o próximo, sem reenvio.
-      if (map) this.flush(key, true)
+      if (map || this.pending.get(key)?.busy) this.flush(key, map)
     }
   }
 

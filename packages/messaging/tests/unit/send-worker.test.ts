@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'bun:test'
+import { beforeEach, describe, expect, it, spyOn } from 'bun:test'
 import { WhatsAppInstance } from '../../src/domain/lane/whatsapp-instance.aggregate'
 import { Message } from '../../src/domain/message/message.aggregate'
 import type { AttachmentFetcher } from '../../src/domain/ports/attachment-fetcher.port'
@@ -382,6 +382,29 @@ describe('SendWorker — anexos por URL (e-mail)', () => {
 })
 
 describe('SendWorker — WhatsApp (rotação + ritmo anti-ban)', () => {
+  it('não reserva número com a fila vazia nem após a última mensagem do lote', async () => {
+    const h = harness()
+    await h.instances.create(connectedLane('a'))
+    await h.instances.create(connectedLane('b'))
+    const reserve = spyOn(h.instances, 'reserveAvailableLane')
+    await h.worker.tick()
+    expect(reserve).not.toHaveBeenCalled()
+    await h.messages.create(whatsappMessage())
+    await h.worker.tick()
+    expect(h.whatsapp.sent).toHaveLength(1)
+    expect(reserve).toHaveBeenCalledTimes(1)
+  })
+
+  it('libera o número se outra réplica levou a mensagem entre a consulta e o claim', async () => {
+    const h = harness()
+    await h.instances.create(connectedLane('a'))
+    spyOn(h.messages, 'hasDueWhatsApp').mockResolvedValueOnce(true)
+    const release = spyOn(h.instances, 'delayLane')
+    await h.worker.tick()
+    expect(release).toHaveBeenCalledWith('lane-a', NOW)
+    expect(h.whatsapp.sent).toHaveLength(0)
+  })
+
   it('serializa por número: 1 lane só envia 1 por tick (sem rajada)', async () => {
     const h = harness()
     await h.instances.create(connectedLane('a'))

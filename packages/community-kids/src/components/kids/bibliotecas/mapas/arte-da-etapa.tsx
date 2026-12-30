@@ -6,16 +6,16 @@ import type { Nivel } from '../../computacao/catalogo'
 import { moduloDeComputacao } from './modulo-de-computacao'
 import type { MapasDaMateria, NivelDoMapa } from './tipos'
 
-type Etapa = { nivel: NivelDoMapa; tela: Nivel }
+type Etapa = { nivel: NivelDoMapa; tela: Nivel; comRoteiro?: boolean }
 
 // O Next inclui no HTML a referência do módulo selecionado. Os links são da arte
 // pública do nível, antes da hidratação. A tela, as estrelas e os acessos continuam
 // dependendo do catálogo atual. O desenho também é usado na navegação interna.
-export function recursosDaEtapa({ default: desenhos }: { default: MapasDaMateria }) {
-  return function Recursos({ nivel, tela }: Etapa) {
-    const cena = desenhos[nivel].cena
-    const arquivos = process.env.NODE_ENV === 'production' ? Object.values(pacotesDaTela(tela)) : []
-    if (cena) arquivos.push(`/mapas/${cena}.svg`)
+export function recursosDaEtapa() {
+  return function Recursos({ tela, comRoteiro }: Etapa) {
+    // A terra e as paradas são montadas juntas. Não há imagem de fundo para baixar.
+    const arquivos =
+      !comRoteiro && process.env.NODE_ENV === 'production' ? Object.values(pacotesDaTela(tela)) : []
     return (
       <>
         {arquivos.map((href) => (
@@ -23,7 +23,7 @@ export function recursosDaEtapa({ default: desenhos }: { default: MapasDaMateria
             key={href}
             rel="preload"
             as="fetch"
-            fetchPriority={href.endsWith('.svg') ? 'high' : 'low'}
+            fetchPriority="low"
             crossOrigin="anonymous"
             href={href}
           />

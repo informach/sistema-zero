@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AudioSonora, eventos, hora, tamanho } from './motor.js'
+import { AudioSonora, eventos, hora, segundos, tamanho } from './motor.js'
 
 /** O volume de quem ainda não escolheu. */
 export const VOLUME = 0.54
@@ -83,7 +83,8 @@ export function useControleDeTempo(audio, p, repetir, aoPasso) {
           s = 0
         }
         const part = Math.floor(s / 16)
-        for (const [c, n] of eventos(obj, s % 16, part)) audio.nota(obj, c, n, next)
+        for (const [c, n] of eventos(obj, s % 16, part))
+          audio.nota(obj, c, n, next, segundos(obj, obj.partes[part], c, (s % 16) * 8 + n))
         fila.push([s, next])
         next += hora(obj, s + 1) - hora(obj, s)
         s++

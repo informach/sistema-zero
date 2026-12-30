@@ -84,6 +84,7 @@ import {
   parentMuralPedidos,
   parentPensaIdeas,
   parentPintaDrawings,
+  parentSonoraSongs,
   parentStudioGames,
 } from '@/server/guardian-management'
 import { listChildAvatarsReadonly } from '@/server/members'
@@ -102,6 +103,7 @@ const MARCAS_DA_FERRAMENTA = {
   pinta: { pasta: 'pinta-drawings', rotas: parentPintaDrawings },
   molda: { pasta: 'molda-models', rotas: parentMoldaModels },
   pensa: { pasta: 'pensa-ideas', rotas: parentPensaIdeas },
+  sonora: { pasta: 'sonora-songs', rotas: parentSonoraSongs },
 } as const
 
 /**
@@ -487,6 +489,7 @@ async function lerCriacoes(
     pintaGaleria,
     moldaGaleria,
     pensaGaleria,
+    sonoraGaleria,
     enviosPinta,
     enviosMolda,
     controles,
@@ -497,6 +500,7 @@ async function lerCriacoes(
     jogos('pinta'),
     jogos('molda'),
     jogos('pensa'),
+    jogos('sonora'),
     decide ? envios('pinta') : null,
     decide ? envios('molda') : null,
     decide ? lerControles(request, routes, id) : null,
@@ -508,6 +512,7 @@ async function lerCriacoes(
     pintaGaleria,
     moldaGaleria,
     pensaGaleria,
+    sonoraGaleria,
     envios: enviosPinta && enviosMolda ? { pinta: enviosPinta, molda: enviosMolda } : null,
     folha:
       controles === null || controles.state === 'ausente'

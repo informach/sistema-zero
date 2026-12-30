@@ -53,7 +53,7 @@ export function RodaGame({
         data-fg-wheel={zappy}
       >
         <legend className="sr-only">Roda dos dias da semana</legend>
-        <div className="relative aspect-square w-full rounded-full bg-violet-50 shadow-[inset_0_0_0_3px_#ddd6fe]">
+        <div className="relative aspect-square w-full rounded-full bg-violet-50 shadow-[inset_0_0_0_3px_var(--sz-line)]">
           <span
             aria-hidden="true"
             className="absolute inset-[12%] rounded-full border-[1.6rem] border-violet-100"

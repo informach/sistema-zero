@@ -312,7 +312,7 @@ export function CombinacoesGame({
                 setRepeat(null)
               }}
               className={cn(
-                'flex min-h-16 min-w-16 items-center justify-center rounded-2xl border-4 border-white bg-white p-1 shadow-[0_5px_0_#e2e8f0] transition',
+                'flex min-h-16 min-w-16 items-center justify-center rounded-2xl border-4 border-white bg-white p-1 shadow-[0_5px_0_var(--sz-card-step)] transition',
                 chosen === index && 'border-sky-400 bg-sky-50',
               )}
             >

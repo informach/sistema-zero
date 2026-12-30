@@ -359,6 +359,289 @@ export const ObraDaCasaSchema = ObraSchema.extend({
 export const ObraDaCabanaSchema = ObraSchema.extend({
   moveis: z.array(MovelNaObraSchema).max(0),
 })
+
+/** A primeira aventura tem seus próprios lotes. A Morada, o quarto e o progresso anterior
+ * continuam intactos. O álbum registra os animais, sem gravar imagens no JSON da conta. */
+const itemDaIlha = z.enum([
+  'bed',
+  'desk',
+  'sofa',
+  'chair',
+  'bear',
+  'stool',
+  'floorlamp',
+  'pot',
+  'flowers',
+  'bush',
+  'bench',
+  'sakura',
+  'orchard',
+  'post',
+  'parasol',
+  'tent',
+  'mush',
+  'rodaVento',
+])
+const casaDaIlha = z.strictObject({
+  obra: ObraDaCasaSchema,
+  decor: z
+    .array(
+      z.tuple([
+        itemDaIlha,
+        z.number().min(-16).max(16),
+        z.number().min(-16).max(12),
+        z.number().min(0).max(3),
+      ]),
+    )
+    .max(120),
+  baseFloor: z.enum(['tabua', 'azulejo', 'ladrilho']).optional(),
+  roof: z.int().min(0).max(3),
+})
+const marcaDaIlha = (n: number) => z.int().min(0).max(n)
+const colecaoDaIlha = (n: number) =>
+  z
+    .array(marcaDaIlha(n - 1))
+    .max(n)
+    .refine((a) => new Set(a).size === a.length)
+const direcaoDaTrilha = z.int().min(-1).max(1)
+const faixaDaAventura = z.enum([
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+])
+const canteiro = z
+  .strictObject({
+    planta: z.enum(['cenoura', 'tomate', 'couve']),
+    etapa: z.int().min(1).max(2),
+  })
+  .nullable()
+const caminhoDaCapi = z.tuple([direcaoDaTrilha, direcaoDaTrilha])
+const quantidadeDoSinal = z.int().min(1).max(3)
+const sinalDasIlhas = z
+  .strictObject({
+    valores: z.tuple([quantidadeDoSinal, quantidadeDoSinal, quantidadeDoSinal]),
+    variacao: marcaDaIlha(2),
+    faixa: faixaDaAventura,
+  })
+  .nullable()
+const livroDasIlhas = z.strictObject({
+  sinais: z
+    .strictObject({
+      lugares: z.tuple([sinalDasIlhas, sinalDasIlhas, sinalDasIlhas, sinalDasIlhas]),
+      acesos: colecaoDaIlha(4),
+      lembrancas: colecaoDaIlha(4),
+      bandeira: z.strictObject({ simbolo: marcaDaIlha(3), cor: marcaDaIlha(3) }).optional(),
+    })
+    .optional(),
+  primeiraRota: caminhoDaCapi.optional(),
+  rotaFinal: caminhoDaCapi.optional(),
+  ponte: z.literal(true).optional(),
+  canteiros: z.tuple([canteiro, canteiro, canteiro]),
+  colheitas: z.tuple([marcaDaIlha(99), marcaDaIlha(99), marcaDaIlha(99)]),
+  paginas: colecaoDaIlha(6),
+  saltos: z.tuple([marcaDaIlha(6), marcaDaIlha(6)]),
+  piquenique: z.boolean(),
+  convidados: z.strictObject({ faixa: faixaDaAventura, ordem: colecaoDaIlha(6) }).optional(),
+})
+// IDs estáveis das páginas do segundo mapa. As três posições guardam alternativas
+// do catálogo local. Não há URLs, fotos ou texto livre de jogadores.
+const composicao = z.tuple([marcaDaIlha(2), marcaDaIlha(2), marcaDaIlha(2)])
+// Projetos interativos. A assinatura curta é mantida para ler as estreias
+// anteriores. Só os parâmetros locais do desenho são sincronizados.
+const planoDaIlha = z
+  .partialRecord(
+    z.enum([
+      'nivelA',
+      'nivelB',
+      'passoA',
+      'passoB',
+      'bancaA',
+      'bancaB',
+      'bancaC',
+      'pedidos',
+      'fila',
+      'turno',
+      'guia',
+      'plateia',
+      'intervalo',
+      'finale',
+      'achados',
+      'rotina',
+      'abrigo',
+      'visitasCampo',
+      'manejo',
+      'testesCampo',
+      'protecao',
+      'tracoIris',
+      'versoes',
+      'sinal',
+      'cais',
+      'curva',
+      'final',
+      'luz',
+      'ordem',
+      'contraste',
+      'marcas',
+      'desvio',
+      'ensaio',
+      'folhas',
+      'luas',
+      'pegadas',
+      'chuva',
+      'baixo',
+      'alto',
+      'ambiente',
+      'cauda',
+      'vento',
+      'pano',
+      'linha',
+      'altura',
+      'p0',
+      'p1',
+      'p2',
+      'p3',
+      'p4',
+      'p5',
+      'p6',
+      'obstaculo',
+      'passarela',
+      'cipo',
+      'tabuas',
+      'ninho',
+      'semente',
+      'calha',
+      'fluxo',
+      'agua',
+      'cesta',
+      'destino',
+      'entrada',
+      'saida',
+      'festa',
+      'mesa',
+      'tema',
+      'angulo',
+      'molde',
+      'torre',
+      'janela',
+      'etapa',
+      'ceu',
+      'ritmo',
+      'fim',
+      'dia',
+      'pulso',
+      'fontes',
+      'efeito',
+      'quadro0',
+      'quadro1',
+      'quadro2',
+      'parede',
+      'visor',
+      'juncos',
+      'filhotes',
+      'telhado',
+      'seco',
+      'posto',
+      'espera',
+      'gesto',
+      'sombra',
+      'petalas',
+      'tronco',
+      'volta',
+      'molhado',
+      'rastro',
+      'pegada',
+      'banco',
+      'lua',
+    ]),
+    marcaDaIlha(255),
+  )
+  .refine((d) => Object.keys(d).length <= 18)
+const arteDaFesta = z
+  .string()
+  .regex(/^[a-zA-Z0-9_-]{1,80}$/)
+  .optional()
+const paginaDoMapa = z.strictObject({
+  obras: z
+    .strictObject({
+      primeira: arteDaFesta,
+      anterior: arteDaFesta,
+      atual: arteDaFesta,
+      rascunho: arteDaFesta,
+    })
+    .optional(),
+  desenhos: z
+    .strictObject({
+      primeira: planoDaIlha.optional(),
+      anterior: planoDaIlha.optional(),
+      atual: planoDaIlha.optional(),
+      rascunho: planoDaIlha.optional(),
+    })
+    .optional(),
+  id: marcaDaIlha(22),
+  primeira: composicao.optional(),
+  atual: composicao.optional(),
+  anterior: composicao.optional(),
+  rascunho: z
+    .strictObject({ pecas: composicao, faixa: faixaDaAventura, desvio: z.boolean() })
+    .optional(),
+  visitas: marcaDaIlha(7).optional(),
+  recorde: z.int().positive().max(3600000).optional(),
+})
+const vasosDaCasa = z.array(marcaDaIlha(30).refine((v) => (v & 7) !== 7)).max(120)
+const segundoMapa = z.strictObject({
+  praca: z
+    .array(
+      z.strictObject({
+        id: marcaDaIlha(22),
+        versao: marcaDaIlha(2),
+        pecas: composicao,
+        plano: planoDaIlha,
+      }),
+    )
+    .max(3)
+    .optional(),
+  vasos: z.tuple([vasosDaCasa, vasosDaCasa]).optional(),
+  bilhetes: marcaDaIlha(63).optional(),
+  paginas: z
+    .array(paginaDoMapa)
+    .max(23)
+    .refine((p) => new Set(p.map((v) => v.id)).size === p.length),
+  ultima: marcaDaIlha(22).optional(),
+  primeiras: z.tuple([casaDaIlha.nullable(), casaDaIlha.nullable()]).optional(),
+  anteriores: z.tuple([casaDaIlha.nullable(), casaDaIlha.nullable()]).optional(),
+})
+export const AventuraDasIlhasSchema = z.strictObject({
+  phase: marcaDaIlha(6),
+  houses: z.tuple([casaDaIlha, casaDaIlha]),
+  mapa: segundoMapa.optional(),
+  pos: z
+    .tuple([z.number().min(-320).max(320), z.number().min(-1020).max(320), z.number()])
+    .nullable(),
+  found: colecaoDaIlha(20),
+  pets: colecaoDaIlha(6),
+  farm: marcaDaIlha(2),
+  livro: livroDasIlhas.optional(),
+  fruit: marcaDaIlha(6),
+  rides: z.int().nonnegative(),
+  brinquedos: colecaoDaIlha(9).optional(),
+  castelo: marcaDaIlha(2).optional(),
+  dirs: z.tuple([direcaoDaTrilha, direcaoDaTrilha]),
+  weather: z.boolean(),
+  mark: marcaDaIlha(2),
+  mode: z.enum(['', 'sign', 'gray', 'mute']),
+  signal: z.boolean(),
+  free: z.boolean().optional(),
+  reduce: z.boolean().optional(),
+  fast: z.boolean().optional(),
+  etapa: marcaDaIlha(2).optional(),
+  faixaDaTrilha: faixaDaAventura.optional(),
+  enigma: z.strictObject({ faixa: faixaDaAventura, acertos: z.int().min(1).max(6) }).optional(),
+})
+export type AventuraDasIlhas = z.infer<typeof AventuraDasIlhasSchema>
 export type Obra = z.infer<typeof ObraDaCasaSchema>
 
 /** Uma obra das versões até a 19 com a lista de móveis vazia. */
@@ -1153,6 +1436,7 @@ export const SalvamentoV23Schema = z
   .strictObject({
     ...SalvamentoV22Schema.shape,
     versao: z.literal(23),
+    aventura: AventuraDasIlhasSchema.optional(),
     bichos: z
       .strictObject({
         achados: z
