@@ -27,6 +27,7 @@ import { decorarPracas, matizesDaIlha, prepararPracas } from './cenariosMapa'
 import { jardins, montarSinais } from './cenariosSinais'
 import { cuidar, folego, lanche, menuCuidados, motivos, moveis } from './cuidados'
 import css from './estilos.css' with { type: 'text' }
+import { distribuir, montarVasos, painelEstufa, reordenar } from './estufaCasa'
 import { avaliarRota, propostas } from './faixas'
 import feliz from './happy.webp'
 import { historia } from './historia'
@@ -986,7 +987,10 @@ export async function montarIlhas(el, perfil) {
     consolidate(lower)
     consolidate(upper)
     upper.visible = !editing
+    const vasos = montarVasos(design.decor, group, shape, cube)
+    vasos.atualizar(ordenarCulturas(i, design))
     buildings[i] = {
+      vasos,
       group,
       upper,
       plan,
@@ -1128,6 +1132,56 @@ export async function montarIlhas(el, perfil) {
     !salto &&
     emPista < 0
   const correr = () => opts.fast && (!livre() || !onGround || (cuidados.fome > 20 && !ritmo.pausa))
+  let referencias = [],
+    originais = new WeakMap()
+  function ordenarCulturas(i, design) {
+    const codigos = g.mapa?.vasos?.[i] ?? []
+    return editing && design === temp
+      ? reordenar(
+          referencias,
+          codigos,
+          design.decor.filter((v) => v[0] === 'pot').map((v) => originais.get(v) ?? v),
+        )
+      : codigos
+  }
+  function cultivarEmCasa(id, v) {
+    const i = island(),
+      casa = buildings[i].vasos,
+      n = casa.locais.length
+    if (id === 'vaso-sair') return click('levantar')
+    const sel = id === 'vaso-anterior' ? -1 : id === 'vaso-proximo' ? 1 : 0
+    if (sel) {
+      casa.animar(time, null, true)
+      usarMovel(casa.locais[(uso.vaso + n + sel) % n].idx)
+    } else {
+      const antes = g.mapa,
+        antiga = livro.colheitas,
+        lotes = structuredClone(antes?.vasos ?? [[], []])
+      const r = distribuir(lotes[i], uso.vaso, id.slice(5), +v, n, antiga, cuidados.diversao > 20)
+      if (!r) return
+      lotes[i] = r.vasos
+      g.mapa = { paginas: [], ...antes, vasos: lotes }
+      livro.colheitas = r.cesta
+      if (!save()) {
+        g.mapa = antes
+        livro.colheitas = antiga
+        return
+      }
+      casa.atualizar(r.vasos)
+      uso.texto = r.texto
+      uso.molhados = r.molhados
+      uso.fim = time + 2
+      if (id === 'vaso-colher') void perfil.confirmar()
+      renderHUD()
+    }
+    const painel = $('#dial')
+    ;(
+      painel.querySelector('[data-id="' + id + '"]') ??
+      painel.querySelector(
+        '[data-id="vaso-regar"],[data-id="vaso-colher"],[data-id^="vaso-semear"]',
+      )
+    )?.focus({ preventScroll: true })
+  }
   function usarMovel(indice) {
     const i = island(),
       decor = g.houses[i].decor[indice]
@@ -1149,6 +1203,7 @@ export async function montarIlhas(el, perfil) {
       y: buildings[i].group.position.y + 0.08 + h,
       z: lotZ(i) + z + cos(a) * frente,
     }
+    if (id === 'pot') uso.vaso = buildings[i].vasos.locais.findIndex((o) => o.idx === indice)
     if (jeito === 'comer') {
       cuidados = lanche(cuidados, true)
       if (id === 'desk') {
@@ -2167,6 +2222,8 @@ export async function montarIlhas(el, perfil) {
     picked = -1
     editing = true
     temp = structuredClone(g.houses[editI])
+    referencias = temp.decor.filter((v) => v[0] === 'pot')
+    originais = new WeakMap()
     history = []
     redo = []
     tab = 0
@@ -2230,6 +2287,11 @@ export async function montarIlhas(el, perfil) {
             semCopia = true
           }
         }
+      }
+      if (mudou && mapaAntes?.vasos) {
+        const lista = structuredClone(mapaAntes.vasos)
+        lista[editI] = ordenarCulturas(editI, temp)
+        g.mapa = { ...g.mapa, vasos: lista }
       }
       if (!save()) {
         g.mapa = mapaAntes
@@ -2708,6 +2770,7 @@ export async function montarIlhas(el, perfil) {
     const decor = temp.decor.slice()
     if (picked < 0) decor.push(item)
     else {
+      if (item[0] === 'pot') originais.set(item, originais.get(decor[picked]) ?? decor[picked])
       decor[picked] = item
       if (!rotate) {
         picked = -1
@@ -4330,6 +4393,20 @@ export async function montarIlhas(el, perfil) {
       a += b('nadar', 'Nadar', 'waves')
     }
     container.classList.toggle('usando', !!uso)
+    if (uso?.id === 'pot') {
+      const painel = $('#dial')
+      painel.className = 'cultivo'
+      painel.innerHTML = painelEstufa(
+        uso,
+        g.mapa?.vasos?.[u] ?? [],
+        livro.colheitas,
+        buildings[u].vasos.locais.length,
+        faixa,
+        b,
+        go,
+      )
+      return
+    }
     if (uso) {
       h = {
         deitar: 'Dormindo',
@@ -4738,7 +4815,9 @@ export async function montarIlhas(el, perfil) {
       return
     }
     if (uso) {
+      if (uso.id === 'pot' && id.startsWith('vaso-')) return cultivarEmCasa(id, v)
       if (['levantar', 'pause', 'help'].includes(id)) {
+        if (uso.id === 'pot') buildings[island()].vasos.animar(time, null, true)
         uso = null
         if (frutaNaMesa) frutaNaMesa.visible = false
         save()
@@ -5940,6 +6019,12 @@ export async function montarIlhas(el, perfil) {
       const recuo = innerWidth < 500 ? 3.8 : 2.85
       cam.position.set(x + sin(lado) * recuo, y + 3.55, z + cos(lado) * recuo)
       cam.lookAt(x, y + 0.37, z)
+      if (uso.id === 'pot') {
+        hero.visible = false
+        buildings[i].vasos.animar(time, uso, opts.reduce)
+        cam.position.set(x + sin(a) * 2.3, y + 4.2, z + cos(a) * 2.3)
+        cam.lookAt(x, y + 0.04, z)
+      }
     }
     const vistaProjeto = projetos.camera(innerWidth, alturaDaCena)
     if (vistaProjeto) {

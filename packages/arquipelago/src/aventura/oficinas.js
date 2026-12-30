@@ -925,13 +925,16 @@ function cena({
     [0, 1, 2].map((i) =>
       botao(
         'quadro' + i,
-        d.ensaio & (1 << i) ? locais[d['quadro' + i]].nome : 'Quadro ' + (i + 1),
+        d.ensaio & (1 << i)
+          ? locais[d['quadro' + i]].nome + (tem(d.versoes, i) ? ' · Estreia' : ' · Atual')
+          : 'Quadro ' + (i + 1),
         () => {
           e.selecionado = i
+          e.exposicao = null
           e.recado = ''
         },
         e.selecionado === i,
-        'image',
+        'palette',
       ),
     ),
   )
@@ -942,6 +945,8 @@ function cena({
         locais[p.id].nome,
         () => {
           mudar('quadro' + e.selecionado, p.id)
+          d.versoes &= ~(1 << e.selecionado)
+          e.exposicao = null
           d.ensaio |= 1 << e.selecionado
           e.selecionado = (e.selecionado + 1) % 3
         },
@@ -952,6 +957,15 @@ function cena({
   )
   const atual = d['quadro' + e.selecionado]
   linha(
+    tem(d.ensaio, e.selecionado) &&
+      obras.some((p) => p.id === atual && p.primeira) &&
+      botao(
+        'versaoParede',
+        tem(d.versoes, e.selecionado) ? 'Pendurar atual' : 'Pendurar estreia',
+        () => mudar('versoes', d.versoes ^ (1 << e.selecionado)),
+        tem(d.versoes, e.selecionado),
+        'palette',
+      ),
     obras.length < 3 &&
       !e.visitante &&
       botao(
@@ -978,10 +992,16 @@ function cena({
       const ids = [d.quadro0, d.quadro1, d.quadro2]
       if (
         d.ensaio !== 7 ||
-        new Set(ids).size !== 3 ||
+        new Set(
+          ids.map((v, i) => {
+            const p = obras.find((p) => p.id === v)
+            const k = tem(d.versoes, i) ? 'primeira' : 'atual'
+            return v + JSON.stringify(p?.desenhos?.[k] ?? p?.[k])
+          }),
+        ).size !== 3 ||
         !ids.every((i) => obras.some((p) => p.id === i))
       ) {
-        e.recado = 'Escolha três obras diferentes do seu acervo.'
+        e.recado = 'Escolha três obras ou versões diferentes do seu acervo.'
         return
       }
       e.bandeira = 0
@@ -989,7 +1009,7 @@ function cena({
     }),
   )
   return [
-    'Pendure três obras suas. Compare o que mudou desde a estreia.',
+    'Pendure três obras. Para expor duas versões, escolha a mesma obra em dois quadros e mude um para a estreia.',
     'Escolha um quadro e depois uma obra. Você pode guardar o museu incompleto.',
   ]
 }
