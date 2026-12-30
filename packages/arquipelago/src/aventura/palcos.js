@@ -265,7 +265,11 @@ export function palco(c) {
         hit.forEach((o, j) => {
           const m = pisos[j]
           o.setEnabled(m.visible)
-          o.setTranslation({ x: x + m.position.x, y: y + m.position.y + (j < 2 ? 0.07 : 0), z })
+          ;(o.moverPara ?? o.setTranslation.bind(o))({
+            x: x + m.position.x,
+            y: y + m.position.y + (j < 2 ? 0.07 : 0),
+            z,
+          })
         })
         c.world.step()
       }
@@ -443,7 +447,7 @@ function montarPista({ id, x, y, z, bloco, obj, solid, land, world, grupo, mater
       p.fita.scale.x = dir === 0 ? 0.32 : 1.17
       p.lateral.position.set(7 + dx * 0.45, land(x + 7 + dx * 0.45, b) - y + 0.07, dz)
       if (p.tronco) p.tronco.position.set(dx, dy - 0.7, dz)
-      p.hit.setTranslation({ x: a, y: topo - 0.13, z: b })
+      ;(p.hit.moverPara ?? p.hit.setTranslation.bind(p.hit))({ x: a, y: topo - 0.13, z: b })
     })
     catavento.position.z = pontos[6].z - z
     catavento.position.x = pontos[6].x - x + 2.6
@@ -451,7 +455,7 @@ function montarPista({ id, x, y, z, bloco, obj, solid, land, world, grupo, mater
     world.step()
   }
 }
-function natureza({ id, bloco, obj, luz, grupo }, ponto, marca) {
+function natureza({ id, bloco, obj, luz, grupo, x, y, z, solid }, ponto, marca) {
   if (id === 12) {
     const pata = obj('duck', 0, 0.08, -2, 1.26)
     const patinhos = [-1, 1].map((v) => obj('duck', v, 0.08, -1.5, 0.62))
@@ -516,6 +520,18 @@ function natureza({ id, bloco, obj, luz, grupo }, ponto, marca) {
     const orelhas = [-1, 1].map((v) => bloco(v * 0.3, 2.2, -0.8, 0.22, 0.53, 0.2, 0xc08b46))
     obj('bench', -4, 0, 2, 1.35, 0.81)
     obj('rock', 4, 0, 2, 2.33)
+    solid(x - 4, z + 2, 2.48, 0.87, 0.81, false, y, 0.77)
+    solid(
+      x - 4 - 0.39 * sin(0.81),
+      z + 2 - 0.39 * cos(0.81),
+      2.48,
+      0.16,
+      0.81,
+      false,
+      y + 0.64,
+      0.78,
+    )
+    solid(x + 4, z + 2, 2.2, 1.88, 0.31, false, y, 2.03)
     const visor = obj('visor', 0, 0, 2, 1)
     return (d) => {
       visor.position.x = [0, -4, 4][d.posto]
@@ -532,6 +548,7 @@ function natureza({ id, bloco, obj, luz, grupo }, ponto, marca) {
     const toldo = obj('parasol', 0, 0, -1, 3.45)
     const lua = marca(0, 1, -1.47, 2, 0.64)
     bloco(0, 1, -1.9, 1.35, 3, 0.62, 0x985933)
+    solid(x, z - 1.9, 1.35, 0.62, 0, false, y, 2.58)
     const petalas = lista(9, (i) => ponto(-4 + i * 0.48, 0.13, 3 - i * 0.38, 0.25, 0xff6292))
     return (d, _t, a) => {
       toldo.visible = !d.protecao && !a?.campo

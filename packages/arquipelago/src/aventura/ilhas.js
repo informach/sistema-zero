@@ -25,6 +25,15 @@ import { criarCanoa } from './canoa'
 import celebrando from './celebrating.webp'
 import { decorarPracas, matizesDaIlha, prepararPracas } from './cenariosMapa'
 import { jardins, montarSinais } from './cenariosSinais'
+import {
+  acessoMovel,
+  apoioMovel,
+  bracoCamera,
+  camada,
+  grupo as grupos,
+  moverCapsula,
+  noChao,
+} from './contato'
 import { cuidar, folego, lanche, menuCuidados, motivos, moveis } from './cuidados'
 import css from './estilos.css' with { type: 'text' }
 import { distribuir, montarVasos, painelEstufa, reordenar } from './estufaCasa'
@@ -32,6 +41,7 @@ import { avaliarRota, propostas } from './faixas'
 import feliz from './happy.webp'
 import { historia } from './historia'
 import glyphs from './icones.json'
+import { inspecao } from './inspecao'
 import {
   abrirLivro,
   animais as animal,
@@ -60,7 +70,9 @@ import {
   visitas,
 } from './passeios'
 import { montarRecantos, prepararRecantos } from './recantos'
+import { efeitosLocais, liberarCena } from './recursosDaCena'
 import { abrirSegundoMapa } from './segundoMapa'
+import { controleAnalogico, poseVisual, relogio } from './simulacao'
 import { abrirSinais, lugares } from './sinais'
 import { montarAgua } from './superficie'
 import tela from './tela.html' with { type: 'text' }
@@ -130,6 +142,42 @@ export async function montarIlhas(el, perfil) {
     bz = bridge.origem.z,
     ez = bridge.destino.z,
     geo = A.ARQUIPELAGO.slice(0, 2)
+  const apoio = apoioMovel(),
+    efeitos = efeitosLocais(signal)
+  const sim = relogio(),
+    pose = poseVisual(),
+    controle = controleAnalogico()
+  let braco,
+    deslocando = false
+  function sincronizar() {
+    sim.pausar()
+    pose.reset()
+    braco?.reset()
+    apoio.reset()
+    deslocando = false
+  }
+  function integrar(dt) {
+    pose.antes(user)
+    const x = user.x,
+      z = user.z
+    const inicio = painel ? performance.now() : 0,
+      pulo = tapJump
+    const antes = molhado
+    physics(dt)
+    efeitos.tocar(hypot(user.x - x, user.z - z), onGround, molhado, antes !== molhado)
+    painel?.passo(
+      inicio,
+      user,
+      velocity,
+      io,
+      [joy[0] + controle.x, joy[1] + controle.z],
+      pulo,
+      yaw,
+      onGround,
+    )
+    pose.depois(user)
+    deslocando = hypot(user.x - x, user.z - z) / dt > (deslocando ? 0.055 : 0.14)
+  }
   let user = { x: -5.65, y: 0, z: 47, angle: 0.27, vy: 0 },
     yaw = -0.22,
     pitch = 0.39,
@@ -141,7 +189,7 @@ export async function montarIlhas(el, perfil) {
     velocity = { x: 0, z: 0 },
     jump = A.criarPulo(),
     onGround = true,
-    accum = 0
+    alpha = 0
   const island = (z = user.z) => (z < -323 ? 1 : 0),
     offset = (i) => (i ? -700 : 0),
     lotX = -11,
@@ -197,6 +245,15 @@ export async function montarIlhas(el, perfil) {
               ? new Uint32Array(bytes(buf.i).buffer)
               : new Uint16Array(bytes(buf.i).buffer)
         if (signal.aborted) return
+        if (
+          d.length !== 3 ||
+          d.some((v) => !Number.isFinite(v) || v < 0) ||
+          !(d[1] > 0) ||
+          !buf.v.length ||
+          index.length % 3 ||
+          index.some((i) => i >= rgb.length / 3)
+        )
+          throw Error('Modelo 3D inválido • ' + id)
         const frames = buf.v.map((v, j) => {
           const a = Float32Array.from(
               new Int16Array(bytes(v).buffer),
@@ -204,6 +261,8 @@ export async function montarIlhas(el, perfil) {
             ),
             b = Float32Array.from(new Int8Array(bytes(buf.n[j]).buffer), (q) => q / 127),
             geom = new T.BufferGeometry()
+          if (a.length !== rgb.length || a.length !== b.length || a.length % 3)
+            throw Error('Geometria incompatível • ' + id)
           geom.setAttribute('position', new T.BufferAttribute(a, 3))
           geom.setAttribute('color', new T.BufferAttribute(rgb, 3))
           geom.setAttribute('normal', new T.BufferAttribute(b, 3))
@@ -267,8 +326,19 @@ export async function montarIlhas(el, perfil) {
     const c = R.ColliderDesc.cuboid(w / 2, height / 2, d / 2)
       .setTranslation(x, base + height / 2 - 0.08, z)
       .setRotation({ x: 0, y: sin(ang / 2), z: 0, w: cos(ang / 2) })
+    c.setCollisionGroups(grupos(home ? camada.casa : camada.mundo))
     const hit = world.createCollider(c)
-    ;(home ? homeSolids : solids).push({ x, z, w, d, ang, hit })
+    const dados = { x, z, w, d, ang, hit, base, height }
+    hit.funcao = home ? 'morada' : 'sólido'
+    hit.moverPara = (pos) => {
+      dados.x = pos.x
+      dados.z = pos.z
+      dados.base = pos.y - height / 2 + 0.08
+      hit.funcao = 'apoio'
+      hit.setTranslation(pos)
+      hit.setCollisionGroups(grupos(camada.apoio))
+    }
+    ;(home ? homeSolids : solids).push(dados)
     return hit
   }
   const mtx = new T.Object3D()
@@ -290,6 +360,7 @@ export async function montarIlhas(el, perfil) {
       h,
       w,
       d,
+      copa: ['tree', 'oak', 'pine', 'pine2', 'palm', 'sakura', 'orchard', 'bush'].includes(id),
       m: mtx.matrix.clone(),
       dist: idist || clamp(max(h, w) * 8, 12, 136),
       visible: true,
@@ -317,7 +388,23 @@ export async function montarIlhas(el, perfil) {
       invadeLote(x - lotX, lz, w, d, a, 0.16)
     )
       return item
-    if (!block && ['post', 'seat', 'stone', 'flag2', 'umb', 'parasol'].includes(id))
+    if (!block && h > 0.45) {
+      block =
+        {
+          tree: 0.14,
+          oak: 0.14,
+          pine: 0.17,
+          pine2: 0.17,
+          palm: 0.12,
+          sakura: 0.13,
+          orchard: 0.14,
+          bench: 0.72,
+          lamp: 0.13,
+          rock: 0.52,
+          fence: 0.82,
+        }[id] ?? 0
+    }
+    if (!block && h > 0.24 && ['post', 'seat', 'stone', 'flag2', 'umb', 'parasol'].includes(id))
       block = id === 'seat' ? 0.76 : id === 'stone' ? 0.53 : 0.16
     if (block)
       item.collider = solid(
@@ -330,6 +417,7 @@ export async function montarIlhas(el, perfil) {
         y,
         max(0.42, h),
       )
+    item.funcao = item.collider ? 'sólido' : 'decoração'
     batch[id] ??= { items: [] }
     batch[id].items.push(item)
     if (h > 1.6 && y > 0) shadows.push([x, z, min(w, d) * 0.56])
@@ -344,11 +432,38 @@ export async function montarIlhas(el, perfil) {
       m.castShadow = m.receiveShadow = true
       m.instanceMatrix.setUsage(T.DynamicDrawUsage)
       scene.add(m)
+      // Apenas a copa cede à câmera. Reutiliza os vértices originais do tronco.
+      if (b.items.some((a) => a.copa && a.collider)) {
+        const g = m.geometry,
+          idx = g.index.array,
+          baixo = []
+        for (let j = 0; j < idx.length; j += 3) {
+          if (
+            Math.min(
+              g.attributes.position.getY(idx[j]),
+              g.attributes.position.getY(idx[j + 1]),
+              g.attributes.position.getY(idx[j + 2]),
+            ) <
+            files[id].d[1] * 0.24
+          )
+            baixo.push(idx[j], idx[j + 1], idx[j + 2])
+        }
+        const tronco = new T.BufferGeometry()
+        for (const [chave, valor] of Object.entries(g.attributes)) tronco.setAttribute(chave, valor)
+        tronco.setIndex(baixo)
+        b.troncos = new T.InstancedMesh(tronco, common, b.items.length)
+        b.troncos.frustumCulled = false
+        b.troncos.count = 0
+        scene.add(b.troncos)
+      }
     }
   }
   let lastX = 9e5,
     lastZ = 9e5,
     lastAngle = 0
+  const view = new T.Frustum(),
+    projecao = new T.Matrix4(),
+    sphere = new T.Sphere()
   let ultimoEnquadramento = ''
   function updateBatches(cam) {
     const enquadramento =
@@ -369,11 +484,12 @@ export async function montarIlhas(el, perfil) {
     lastZ = user.z
     lastAngle = yaw
     camDirty = false
-    const view = new T.Frustum().setFromProjectionMatrix(
-        new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
-      ),
-      sphere = new T.Sphere()
+    cam.updateMatrixWorld()
+    view.setFromProjectionMatrix(
+      projecao.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
+    )
     for (const [id, b] of Object.entries(batch)) {
+      if (b.troncos) b.troncos.count = 0
       let m = b.mesh,
         n = 0,
         nearest = 99999
@@ -384,13 +500,11 @@ export async function montarIlhas(el, perfil) {
         )
           continue
         const d = (a.x - user.x) ** 2 + (a.z - user.z) ** 2
+        const alcance = a.dist * (a.collider || a.h > 1.6 ? 1 : perfis[qualidade].detalhe)
+        a.distante = d > (alcance + (a.distante ? 0 : 2)) ** 2
         if (projetos?.aerea >= 0) {
           if (island(a.z) !== projetos.aerea || a.h < 1.05) continue
-        } else if (
-          (!mission && d > a.dist * a.dist) ||
-          (editing && d > 2300) ||
-          (mission && d > 3900)
-        )
+        } else if ((!mission && a.distante) || (editing && d > 2300) || (mission && d > 3900))
           continue
         sphere.center.set(a.x, a.y + a.h * 0.5, a.z)
         sphere.radius = max(a.w, a.h, a.d) * 0.8 + 1.9
@@ -411,20 +525,29 @@ export async function montarIlhas(el, perfil) {
             dz = cam.position.z - user.z,
             t = ((a.x - user.x) * dx + (a.z - user.z) * dz) / (dx * dx + dz * dz)
           if (
+            !a.collider &&
             hypot(cam.position.x - a.x, cam.position.z - a.z) < max(a.w, a.d) * 0.58 + 0.3 &&
             cam.position.y < a.y + a.h + 0.3
           )
             continue
-          if (
+          a.oculta =
+            a.copa &&
             t > 0.02 &&
             t < 1.32 &&
-            hypot(a.x - user.x - dx * t, a.z - user.z - dz * t) < max(0.85, min(a.w, a.d) * 0.51) &&
-            a.y + a.h > mix(user.y + 0.85, cam.position.y, t) - 0.15
-          )
+            hypot(a.x - user.x - dx * t, a.z - user.z - dz * t) <
+              max(0.85, min(a.w, a.d) * 0.51) + (a.oculta ? 0.38 : 0) &&
+            a.y + a.h > mix(user.y + 0.85, cam.position.y, t) - (a.oculta ? 0.43 : 0.15)
+          if (a.oculta) {
+            if (a.collider && b.troncos) b.troncos.setMatrixAt(b.troncos.count++, a.m)
             continue
+          }
         }
         nearest = min(nearest, d)
         m.setMatrixAt(n++, a.m)
+      }
+      if (b.troncos) {
+        b.troncos.visible = b.troncos.count > 0
+        if (b.troncos.visible) b.troncos.instanceMatrix.needsUpdate = true
       }
       m.castShadow = nearest < 940
       m.count = n
@@ -432,6 +555,19 @@ export async function montarIlhas(el, perfil) {
       m.instanceMatrix.needsUpdate = true
     }
   }
+  let painel,
+    perdido = false,
+    qualidade = 1
+  const perfis = [
+    { nome: 'Econômico', dpr: 1, movel: 0.95, sombra: 500, detalhe: 0.81, gotas: 12 },
+    { nome: 'Equilibrado', dpr: 1.6, movel: 1.25, sombra: 180, detalhe: 1, gotas: 22 },
+    { nome: 'Alto', dpr: 2, movel: 1.6, sombra: 85, detalhe: 1.22, gotas: 28 },
+  ]
+  const limite = () =>
+    min(
+      matchMedia('(pointer: coarse)').matches ? perfis[qualidade].movel : perfis[qualidade].dpr,
+      devicePixelRatio,
+    )
   const ambiente = new T.HemisphereLight(0xfffbf9, 0xffe7de, 1.54)
   function setup() {
     renderer = new T.WebGLRenderer({
@@ -439,9 +575,7 @@ export async function montarIlhas(el, perfil) {
       canvas: $('#view'),
       powerPreference: 'high-performance',
     })
-    renderer.setPixelRatio(
-      min(matchMedia('(pointer: coarse)').matches ? 1.25 : 1.6, devicePixelRatio),
-    )
+    renderer.setPixelRatio(limite())
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = T.PCFShadowMap
     renderer.shadowMap.autoUpdate = false
@@ -508,7 +642,12 @@ export async function montarIlhas(el, perfil) {
     controller.setMaxSlopeClimbAngle((A.MUNDO.sobeAte * PI) / 180)
     controller.enableAutostep(A.MUNDO.degrau, 0.16, false)
     controller.enableSnapToGround(0.26)
-    body = world.createCollider(R.ColliderDesc.capsule(A.CORPO.meiaAltura, A.CORPO.raio))
+    body = world.createCollider(
+      R.ColliderDesc.capsule(A.CORPO.meiaAltura, A.CORPO.raio).setCollisionGroups(
+        grupos(camada.corpo),
+      ),
+    )
+    braco = bracoCamera(R, world, body)
     const texture = document.createElement('canvas')
     texture.width = texture.height = 128
     const pen = texture.getContext('2d'),
@@ -572,7 +711,9 @@ export async function montarIlhas(el, perfil) {
           (!caminhada || a.hit !== aguas.piso) &&
           abs(x - a.x) < r + a.w + a.d &&
           abs(z - a.z) < r + a.d + a.w &&
-          a.hit.isEnabled(),
+          a.hit.isEnabled() &&
+          (!caminhada ||
+            (a.base < land(a.x, a.z) + 1.64 && a.base + a.height > land(a.x, a.z) + 0.22)),
       )
       .map((a) => ({ ...a, s: sin(a.ang), c: cos(a.ang) }))
   }
@@ -1331,7 +1472,7 @@ export async function montarIlhas(el, perfil) {
     onGround = true
     naTorre = false
     jump = A.criarPulo()
-    accum = 0
+    sincronizar()
     user.x = x
     user.z = z
     user.y = terrain(x, z) + 0.12
@@ -4618,6 +4759,14 @@ export async function montarIlhas(el, perfil) {
           'footprints',
           opts.reduce,
         ) +
+        row(
+          'efeitos',
+          'Sons de passos e água',
+          efeitos.ativo ? 'Ativados' : 'Desativados',
+          'footprints',
+          efeitos.ativo,
+        ) +
+        row('qualidade', 'Qualidade da imagem', perfis[qualidade].nome, 'locate-fixed') +
         row('hint', 'Dica da missão', '', 'lightbulb') +
         row('center', 'Centralizar câmera', '', 'locate-fixed') +
         (!ride && !mission
@@ -4840,7 +4989,9 @@ export async function montarIlhas(el, perfil) {
       if (uso.id === 'pot' && id.startsWith('vaso-')) return cultivarEmCasa(id, v)
       if (['levantar', 'pause', 'help'].includes(id)) {
         if (uso.id === 'pot') buildings[island()].vasos.animar(time, null, true)
+        const casa = uso.id != null
         uso = null
+        if (casa && !naTorre && !molhado) safeLanding()
         if (frutaNaMesa) frutaNaMesa.visible = false
         save()
         proximity(true)
@@ -4939,6 +5090,19 @@ export async function montarIlhas(el, perfil) {
     }
     if (['help', 'hint', 'pause', 'map', 'book', 'reset'].includes(id)) {
       modal(id)
+      return
+    }
+    if (id === 'efeitos') {
+      if (!efeitos.alternar()) toast('Áudio indisponível neste navegador.')
+      modal('help')
+      return
+    }
+    if (id === 'qualidade') {
+      qualidade = (qualidade + 1) % perfis.length
+      renderer.setPixelRatio(limite())
+      quadrosLentos = quadrosRapidos = 0
+      resize()
+      modal('help')
       return
     }
     if (id === 'reduce') {
@@ -5305,7 +5469,11 @@ export async function montarIlhas(el, perfil) {
           .intersectObject(casa.group, true)
           .find((h) => h.object.visible && (casa.upper.visible || h.object.parent !== casa.upper))
         const j = toque?.object.userData.decorIndex
-        if (j != null && moveis[g.houses[island()].decor[j][0]]) return usarMovel(j)
+        if (j != null && moveis[g.houses[island()].decor[j][0]]) {
+          if (!acessoMovel(R, world, body, user, toque.point))
+            return toast('Chegue mais perto do móvel pelo lado livre.')
+          return usarMovel(j)
+        }
       }
       pointWalk()
     }
@@ -5387,9 +5555,27 @@ export async function montarIlhas(el, perfil) {
       joypad.onlostpointercapture()
       camDirty = true
     }
+    ouvir(renderer.domElement, 'webglcontextlost', (e) => {
+      e.preventDefault()
+      perdido = true
+      soltar()
+      sincronizar()
+      toast('A imagem foi pausada. Recuperando a cena…')
+    })
+    ouvir(renderer.domElement, 'webglcontextrestored', () => {
+      perdido = false
+      painel?.restaurar()
+      sincronizar()
+      renderer.shadowMap.enabled = true
+      renderer.shadowMap.type = T.PCFShadowMap
+      renderer.shadowMap.autoUpdate = false
+      renderer.shadowMap.needsUpdate = true
+      resize()
+      toast('Cena recuperada.')
+    })
     ouvir(window, 'blur', soltar)
     ouvir(document, 'visibilitychange', () => {
-      t0 = 0
+      sincronizar()
       if (document.hidden) {
         soltar()
         remember()
@@ -5421,9 +5607,9 @@ export async function montarIlhas(el, perfil) {
     return innerHeight <= 520 && innerWidth >= 560
   }
   function physics(dt) {
-    const x = joy[0] + (io.d || io.arrowright || 0) - (io.a || io.arrowleft || 0),
-      z = joy[1] + (io.s || io.arrowdown || 0) - (io.w || io.arrowup || 0)
-    yaw += dt * ((io.q || 0) - (io.r || 0)) * 2
+    const x = controle.x + joy[0] + (io.d || io.arrowright || 0) - (io.a || io.arrowleft || 0),
+      z = controle.z + joy[1] + (io.s || io.arrowdown || 0) - (io.w || io.arrowup || 0)
+    yaw += dt * (controle.giro + (io.q || 0) - (io.r || 0)) * 2
     let vx = x * cos(yaw) + z * sin(yaw),
       vz = z * cos(yaw) - x * sin(yaw)
     if (salto) goal = null
@@ -5463,8 +5649,10 @@ export async function montarIlhas(el, perfil) {
       dt,
     )
     if (naTorre) {
-      user.x = clamp(user.x + velocity.x * dt, 100.6, 123.4)
-      user.z = clamp(user.z + velocity.z * dt, -109.88, -106.12)
+      user.vy = 0
+      const movimento = moverCapsula(controller, body, user, velocity, dt, A.CORPO.doCentroAoPe)
+      user.x = clamp(user.x + movimento.x, 100.6, 123.4)
+      user.z = clamp(user.z + movimento.z, -109.88, -106.12)
       user.y = parque.piso + 9.06
       if (hypot(vx, vz) > 0.07) user.angle = atan2(vx, vz)
       tapJump = false
@@ -5480,13 +5668,7 @@ export async function montarIlhas(el, perfil) {
       user.vy = salto?.impulso ?? A.MUNDO.pulo
     tapJump = false
     user.vy -= A.MUNDO.gravidade * dt
-    body.setTranslation({ x: user.x, y: user.y + A.CORPO.doCentroAoPe, z: user.z })
-    controller.computeColliderMovement(body, {
-      x: velocity.x * dt,
-      y: user.vy * dt,
-      z: velocity.z * dt,
-    })
-    let delta = controller.computedMovement(),
+    let delta = moverCapsula(controller, body, user, velocity, dt, A.CORPO.doCentroAoPe, apoio),
       nx = user.x + delta.x,
       nz = user.z + delta.z
     if (ponteAberta(g) && nz < bz && nz > ez && abs(user.x) <= 2.18) nx = clamp(nx, -2.17, 2.17)
@@ -5548,7 +5730,7 @@ export async function montarIlhas(el, perfil) {
       nadando = fundo
       mudouAgua = true
     }
-    onGround = controller.computedGrounded() || user.y < piso + 0.04
+    onGround = noChao(controller, user, piso, onGround)
     if (salto && ((onGround && salto.tempo > 0.18) || salto.tempo > 2)) {
       salto = null
       velocity = { x: 0, z: 0 }
@@ -5682,6 +5864,7 @@ export async function montarIlhas(el, perfil) {
     input()
     loadProfile()
     resize()
+    painel = inspecao({ scene, world, renderer, container, signal, controller, body, sim, faixa })
     loaded = true
     $('#load').remove()
     frame = requestAnimationFrame(tick)
@@ -5697,28 +5880,57 @@ export async function montarIlhas(el, perfil) {
     camDirty = true
     container.style.setProperty('--dh', $('#dial').offsetHeight + 'px')
   }
-  let t0 = 0,
-    lastShadow = 0,
+  let lastShadow = 0,
     lastPaint = 0,
     quadrosLentos = 0,
     quadrosRapidos = 0,
     snapshot = null
   function tick(t) {
     frame = requestAnimationFrame(tick)
+    if (perdido || painel?.parado) return
     if (perfil.pausa()) {
       if (dlg.open) dlg.close()
       io = {}
       goal = null
       joy = [0, 0]
       tapJump = false
-      t0 = t
+      sincronizar()
       return
     }
     if (dlg.open || document.hidden) {
-      t0 = t
+      io = {}
+      tapJump = false
+      joy = [0, 0]
+      sincronizar()
       return
     }
+    const intervalo = sim.quadro(t),
+      dt = painel ? painel.tempo(intervalo) : intervalo
+    painel?.iniciar()
+    let pad
+    if (
+      document.hasFocus() &&
+      !editing &&
+      !mission &&
+      !uso &&
+      (!projetos.ocupado || projetos.correndo)
+    ) {
+      try {
+        pad = navigator.getGamepads?.()[0]
+      } catch {}
+    }
+    controle.atualizar(pad)
+    if (controle.acao) {
+      if (ride) click('exitride')
+      else $('#dial button:not(:disabled)')?.click()
+      return
+    }
+    if (controle.pulo && !naTorre && !salto && !molhado && !ride) tapJump = true
+    if (controle.x || controle.z) goal = null
     const moving =
+      controle.x ||
+      controle.z ||
+      controle.giro ||
       goal ||
       salto ||
       Object.keys(io).length ||
@@ -5729,6 +5941,7 @@ export async function montarIlhas(el, perfil) {
       joy[0] ||
       joy[1]
     const redraw =
+      painel ||
       camDirty ||
       uso ||
       moving ||
@@ -5739,10 +5952,8 @@ export async function montarIlhas(el, perfil) {
       (g.phase === 5 && time - started < 9) ||
       snapshot
 
-    const dt = min(0.125, (t - t0) / 1000)
-    if (t0 && !perfil.somenteLeitura) atualizarCuidados(Math.max(0, Math.min(0.5, (t - t0) / 1000)))
-    time += t0 ? min(0.48, (t - t0) / 1000) : 0
-    t0 = t
+    if (dt && !perfil.somenteLeitura) atualizarCuidados(dt)
+    time += dt
     const animar =
       !opts.reduce &&
       !editing &&
@@ -5759,11 +5970,11 @@ export async function montarIlhas(el, perfil) {
       !challenge
     )
       return
-    if (moving && !editing && !snapshot && t0) {
+    if (moving && !editing && !snapshot && dt) {
       quadrosLentos = dt > 0.049 ? quadrosLentos + 1 : max(0, quadrosLentos - 1)
       quadrosRapidos = dt < 0.023 ? quadrosRapidos + 1 : 0
       if (quadrosLentos >= 42 || quadrosRapidos >= 240) {
-        const teto = min(matchMedia('(pointer: coarse)').matches ? 1.25 : 1.6, devicePixelRatio)
+        const teto = limite()
         const escala = min(
           teto,
           max(0.85, renderer.getPixelRatio() + (quadrosLentos >= 42 ? -0.15 : 0.1)),
@@ -5777,11 +5988,7 @@ export async function montarIlhas(el, perfil) {
     }
     lastPaint = t
     if (!uso && !editing && !mission && !ride && (!projetos.ocupado || projetos.correndo)) {
-      accum += dt
-      while (accum >= 1 / 60) {
-        physics(1 / 60)
-        accum -= 1 / 60
-      }
+      alpha = sim.avancar(dt, integrar)
       if (!visitandoObra && !projetos?.ocupado) proximity()
       if (time - updated > 1) {
         if (time - ultimaPosicao > 6) {
@@ -5790,6 +5997,9 @@ export async function montarIlhas(el, perfil) {
         }
         updated = time
       }
+    } else {
+      pose.reset()
+      apoio.reset()
     }
     projetos.proximidade(
       user,
@@ -5811,15 +6021,17 @@ export async function montarIlhas(el, perfil) {
         o.visible = opts.reduce || phase === 'aberta' || j < (spans.length * (time - started)) / 8
       })
     }
-    let u = user,
+    let u = ride || editing || mission || uso || projetos.ocupado ? user : pose.ler(user, alpha),
       visibleCam = cam
     hero.visible = !editing
     hero.position.set(u.x, u.y, u.z)
     hero.rotation.set(0, u.angle, 0, 'YXZ')
     if (!ride && !naTorre && u.x > 97 && u.x < 127 && u.z < -89 && u.z > -115) {
-      hero.position.y += abs(u.x - 112) < 2.35 ? 0.16 : 0.09
+      hero.position.y +=
+        smooth(min(u.x - 97, 127 - u.x, -89 - u.z, u.z + 115) * 3) *
+        (0.09 + 0.07 * smooth((2.55 - abs(u.x - 112)) * 3))
     }
-    stepAnim(hero, !editing && !mission && hypot(velocity.x, velocity.z) > 0.14)
+    if (ride?.type !== 'cross') stepAnim(hero, !ride && !uso && !editing && !mission && deslocando)
     // Corrige a altura dos ombros sem deslocar a cápsula que colide com o leito.
     if (personalizado && !ride && !editing && !mission) hero.position.y += personalizado.flutuacao()
     shadow.position.set(
@@ -5903,6 +6115,9 @@ export async function montarIlhas(el, perfil) {
         )
       }
     }
+    if (!editing && !mission && !ride && !projetos.ocupado && !uso && !inHome)
+      braco.ajustar(cam, u, high, dt)
+    else braco.reset()
     if (!editing) {
       let cut = inHome
       if (!cut && !ride && abs(u.x - lotX) < 40 && abs(u.z - lotZ(i)) < 40) {
@@ -5918,7 +6133,9 @@ export async function montarIlhas(el, perfil) {
       }
       for (let j = 0; j < 2; j++) {
         const building = buildings[j]
-        building.upper.visible = projetos.aerea >= 0 || !(j === i && cut)
+        if (cut && j === i) building.ocultarAte = time + 0.16
+        building.upper.visible =
+          projetos.aerea >= 0 || j !== i || (!cut && time >= (building.ocultarAte ?? 0))
         for (const tree of building.tall) {
           const x = tree.position.x + lotX - u.x,
             z = tree.position.z + lotZ(j) - u.z
@@ -5930,7 +6147,7 @@ export async function montarIlhas(el, perfil) {
             !(
               f > 0.01 &&
               f < 1.25 &&
-              hypot(x - f * dx, z - f * dz) < 2.05 &&
+              hypot(x - f * dx, z - f * dz) < (tree.visible ? 2.05 : 2.4) &&
               building.group.position.y + furniture[tree.name][0] >
                 mix(u.y + 0.9, cam.position.y, f)
             )
@@ -5996,7 +6213,7 @@ export async function montarIlhas(el, perfil) {
           dt,
           reduzir: opts.reduce,
           io,
-          joy,
+          joy: [joy[0] + controle.x, joy[1] + controle.z],
           aviso: toast,
         })
       if (ride?.type === 'night') {
@@ -6024,6 +6241,7 @@ export async function montarIlhas(el, perfil) {
     ambiente.intensity = mix(1.54, 0.8, intensidade)
     aguas.animar({
       aerea: projetos.aerea,
+      gotas: perfis[qualidade].gotas,
       u,
       t: time,
       reduzir: opts.reduce,
@@ -6123,15 +6341,36 @@ export async function montarIlhas(el, perfil) {
     if (
       camDirty ||
       abs(user.x - lastX) + abs(user.z - lastZ) > 1.6 ||
-      ((moving || ride?.tipoParque) && t - lastShadow > 450)
+      ((moving || ride?.tipoParque) && t - lastShadow > perfis[qualidade].sombra)
     ) {
-      sun.position.set(u.x + 23, u.y + 37, u.z + 18)
-      sun.target.position.set(u.x, u.y, u.z)
+      const texel = 52 / sun.shadow.mapSize.x
+      const sx = Math.round(u.x / texel) * texel,
+        sz = Math.round(u.z / texel) * texel
+      const sy = Math.round(u.y * 4) / 4
+      sun.position.set(sx + 23, sy + 37, sz + 18)
+      sun.target.position.set(sx, sy, sz)
       renderer.shadowMap.needsUpdate = true
       lastShadow = t
     }
     updateBatches(visibleCam)
+    painel?.antes(
+      hero,
+      visibleCam,
+      ride?.type ??
+        (editing
+          ? 'construir'
+          : mission
+            ? 'missão'
+            : uso
+              ? 'móvel'
+              : nadando
+                ? 'nadar'
+                : projetos.ocupado
+                  ? 'oficina'
+                  : 'livre'),
+    )
     renderer.render(scene, visibleCam)
+    painel?.fim(sim.intervalo)
     if (snapshot) {
       snapshot()
       snapshot = null
@@ -6149,17 +6388,7 @@ export async function montarIlhas(el, perfil) {
       cancelAnimationFrame(frame)
       clearTimeout(timer)
       if (dlg.open) dlg.close()
-      const descartar = new Set()
-      scene.traverse((obj) => {
-        if (obj.geometry) descartar.add(obj.geometry)
-        if (obj.material && !obj.isSkinnedMesh) {
-          descartar.add(obj.material)
-          if (obj.material.map) descartar.add(obj.material.map)
-        }
-        if (obj.isInstancedMesh) obj.dispose()
-      })
-      for (const f of Object.values(files)) for (const geom of f.frames) descartar.add(geom)
-      for (const recurso of descartar) recurso.dispose()
+      liberarCena(scene, files)
       sun?.shadow.dispose()
       aguas?.soltar()
       renderer?.dispose()
