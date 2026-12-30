@@ -31,6 +31,11 @@ import { redactPensaText } from '../server/pensa/privacy'
 import { validatePythonAnalysisDecision } from '../server/python-analysis-decision'
 import type { SessionModule } from '../server/session'
 import { createStudioAiTransport } from '../server/studio-ai-transport'
+import {
+  studioTeamLab,
+  studioTeamPreviewTools,
+  unreleasedExtensionsRefused,
+} from '../server/studio-team-preview'
 import { studioTierFromTools } from '../server/studio-unlocks'
 import { getStudioZappyAccessForRequest, isStudioZappyAllowed } from '../server/zappy-access'
 import {
@@ -313,8 +318,13 @@ export function createStudioZappyRoutes(deps: {
   members: MembersClient
   session: SessionModule
   audience?: 'kids' | 'adult'
+  /**
+   * As extensões em construção (padrão: `STUDIO_UNRELEASED_EXTENSION_IDS` do core). Só os testes
+   * passam outra lista, para provar o lançamento sem mexer na lista de verdade.
+   */
+  unreleasedExtensionIds?: readonly string[]
 }) {
-  const { members, session: sessions, audience = 'kids' } = deps
+  const { members, session: sessions, audience = 'kids', unreleasedExtensionIds } = deps
   const allowed = (user: NonNullable<Awaited<ReturnType<SessionModule['getSession']>>>) =>
     audience === 'adult'
       ? hasAdultCapability(members, user, 'ai').then((yes) =>
@@ -512,8 +522,15 @@ export function createStudioZappyRoutes(deps: {
       // Capabilities and curriculum come from Members, never from client rank/role claims.
       if (gamification.status !== 200) return error('ZAPPY_UNAVAILABLE', 503)
       // As ferramentas da faixa (Trilhas por faixa, T8), iguais para a criança e o adulto.
-      const tools = learnerToolsForSession(gamification.body, user)
-      if (!tools) return error('ZAPPY_UNAVAILABLE', 503)
+      const learner = learnerToolsForSession(gamification.body, user)
+      if (!learner) return error('ZAPPY_UNAVAILABLE', 503)
+      // MP-52: o Zappy vê o Estúdio que a página do Kids abre. A pré-visualização da equipe (o
+      // catálogo inteiro, o laboratório do Multiplayer) é a mesma regra (`studioTeamPreviewTools`);
+      // a leitura no Members só acontece para a equipe num perfil, na staging.
+      const tools =
+        audience === 'kids'
+          ? await studioTeamPreviewTools(learner, user, async () => members.studioFreeOptions())
+          : learner
       if (
         audience === 'adult'
           ? !learnerIdentity(user, 'adult') || !hasTool(tools, 'ai')
@@ -539,6 +556,20 @@ export function createStudioZappyRoutes(deps: {
       if (!python && context.kind !== 'pro' && !tier.allowedModes.includes(context.mode))
         return error('FORBIDDEN_MODE', 403)
       if (!python && context.kind === 'pro' && !tier.pro) return error('FORBIDDEN_MODE', 403)
+      // MP-52: a extensão em construção (o Multiplayer) só para quem a usa pelo laboratório da
+      // equipe, a MESMA regra que a liga no editor (`studioTeamLab`), no Clássico, no Pro e no
+      // Python. Quando o id sair da lista do core, nada é recusado aqui e vale a regra abaixo.
+      const installedExtensionIds = python
+        ? (context.environment?.extensions ?? []).map((extension) => extension.id)
+        : context.installedExtensions
+      if (
+        unreleasedExtensionsRefused(
+          installedExtensionIds,
+          studioTeamLab(tools, user.role),
+          unreleasedExtensionIds,
+        ).length > 0
+      )
+        return error('FORBIDDEN_EXTENSION', 403)
       // Pro still has its own capability; installed extensions retain their existing policy.
       if (
         !python &&
