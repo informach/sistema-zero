@@ -90,6 +90,7 @@ describe.skipIf(!url)('minijogos no serviço e Postgres local descartável', () 
       publicacoes: [{ desafioId, revisao: 1, conteudo: c, blocosExigidos: [], vista: [] }],
     })
     const membros = membrosDeMentira({
+      lerJogador: async () => ({ posicao: 2, total: 8, blocos: [], cursosBase: [] }),
       verificarObjetivos: async () => ({
         passou: passar,
         resultados: [{ id: 'correr', passou: passar }],

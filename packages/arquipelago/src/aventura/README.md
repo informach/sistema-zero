@@ -11,3 +11,7 @@ O host Kids informa a faixa efetiva do perfil ao montar o cliente. O jogo usa o 
 ## Conferência
 
 Execute os testes do pacote e de arquipelago-contracts e compile o cliente. Em /arquipelago, confira a faixa indicada na barra, abra o livro e teste um erro antes de concluir a rota. Acenda o Farol, atravesse, abra Construir, altere o telhado da cabana e salve. Reabra o mesmo perfil e verifique a cabana, a Morada da Ilha Faísca e o diário. A interface deve continuar permitindo voltar à plataforma e respeitando o limite de tempo.
+
+## Conferência do carregamento
+
+Na primeira visita de um perfil Kids com faixa, confira no painel de rede se a aventura carregou o JSON dos modelos e apenas as peças do avatar usado. A entrada não deve antecipar os oito modelos GLB da cena clássica. Abra o mundo anterior pelo menu e confira se os modelos passam a carregar e se o personagem continua animado. Repita com um perfil sem faixa, que começa no mundo clássico.
