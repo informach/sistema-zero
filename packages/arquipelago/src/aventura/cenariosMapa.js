@@ -109,6 +109,41 @@ export function decorarPracas(i, safe, put, solid, land) {
         solid(x, z - 4.2 + 3 * k, 19.9, 0.19, 0, false, land(x, z - 4.2), 2.8)
       add('comporta', -5, 3, 1.3, 0.2, 0.84)
     }
+    if (id >= 12 && id <= 17) {
+      safe.push([x, v, 9])
+      // Abertura central para o visor e para a passagem a pé.
+      for (const lado of [-1, 1]) {
+        if (id !== 12)
+          add(
+            id === 16 ? 'sakura' : id === 13 ? 'oak' : 'pine2',
+            lado * 7,
+            -4.7,
+            id === 13 ? 13 : 8.4,
+            lado * 0.42,
+            0.13,
+          )
+        for (let j = 0; j < 4; j++) {
+          add(
+            id === 12 ? 'grass' : id === 16 ? 'flowers' : id === 14 ? 'mush' : 'bush',
+            lado * (5.7 + Math.sin(j)),
+            j * 1.36 - 3,
+            0.75 + j * 0.14,
+            j * 0.8,
+          )
+          if (id !== 12)
+            add(
+              id === 15 ? 'daisy' : 'leaf',
+              lado * (5 + 0.4 * Math.cos(j)),
+              j * 1.4 - 2,
+              0.52,
+              0.5 * j,
+            )
+        }
+      }
+      if (id === 17)
+        for (const lado of [-1, 1])
+          for (let j = 0; j < 3; j++) add('bush', lado * (j + 1.9), -5, 1.23, j)
+    }
     if (id === 8 || id === 7) {
       safe.push([x, v, 5])
       add('feirinha', 0, -1, 3.7, 0, 0.78)
@@ -288,6 +323,7 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
       }
       marca.visible = !a && !pg?.atual && ![9, 10, 22].includes(id)
       if (a) a.reduzir = reduzir
+      rotina?.restaurar()
       andar(a?.d ?? versao, t, a)
       rotina?.(a?.d ?? versao, t, a, !!pg?.atual, reduzir)
     }

@@ -2,6 +2,7 @@ import { descansar } from '../sistemas/descanso'
 import { comer, passarTempo } from '../sistemas/necessidades'
 
 export const moveis = {
+  pot: ['Cultivar', 'plantar', 0, 0],
   bed: ['Dormir', 'deitar', 0.88, 0],
   sofa: ['Sentar', 'sentar', 0.63, 0.38],
   chair: ['Sentar', 'sentar', 0.59, 0.3],
@@ -17,7 +18,7 @@ export const moveis = {
 export function cuidar(n, dt, jeito, correndo, brincando) {
   if (jeito === 'deitar' || jeito === 'sentar') return descansar(n, jeito, dt)
   const prox = passarTempo(n, dt, correndo)
-  if (brincando || jeito === 'brincar')
+  if (jeito === 'plantar' || brincando || jeito === 'brincar')
     prox.diversao = Math.min(100, prox.diversao + dt * (jeito === 'brincar' ? 2 : 0.22))
   return prox
 }
@@ -55,7 +56,8 @@ export function menuCuidados(row, n, decor, catalogo, perto) {
       if (!moveis[id]) continue
       html += row(
         'usarMovel:' + j,
-        catalogo[id][1],
+        catalogo[id][1] +
+          (id === 'pot' ? ' ' + decor.slice(0, j + 1).filter((v) => v[0] === 'pot').length : ''),
         moveis[id][0],
         id === 'bed' ? 'bed' : id === 'desk' ? 'table' : 'heart',
       )

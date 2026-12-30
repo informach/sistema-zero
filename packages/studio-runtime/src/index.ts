@@ -86,7 +86,7 @@ import {
   servePublishedArtifact,
 } from './publications'
 import { createPythonRuntimeConfigurationLoader } from './python-configuration-storage'
-import type { PythonDistributionServer } from './python-distributions'
+import { type PythonDistributionServer, unavailablePythonRuntime } from './python-distributions'
 import type { PythonInputGcBucket } from './python-input-gc'
 import { collectStoredPythonInputGarbage } from './python-input-maintenance'
 import { type PythonInputBucket, PythonInputError } from './python-inputs'
@@ -303,7 +303,7 @@ export function createStudioRuntimeHandler(
         if (pythonDistributions) return pythonDistributions(request, env.PRO_ARTIFACTS)
         const configuration = env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256
         const runtimeBucket = env.PRO_ARTIFACTS
-        if (!configuration) return unavailableArtifact()
+        if (!configuration) return unavailablePythonRuntime()
         const assertCurrent = () => {
           request.signal.throwIfAborted()
           if (
@@ -323,11 +323,11 @@ export function createStudioRuntimeHandler(
             assertCurrent()
           } catch {
             await response.body?.cancel()
-            return unavailableArtifact()
+            return unavailablePythonRuntime()
           }
           return response
         } catch {
-          return unavailableArtifact()
+          return unavailablePythonRuntime()
         }
       }
       if (isPythonInternalPath(url.pathname)) {

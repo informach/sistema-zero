@@ -147,7 +147,7 @@ export function desenho(id, faixa, p, salvo) {
       }
       break
     case 11:
-      d = { quadro0: 0, quadro1: 1, quadro2: 2, parede: 0, ensaio: 0 }
+      d = { versoes: 0, quadro0: 0, quadro1: 1, quadro2: 2, parede: 0, ensaio: 0 }
       break
     case 12:
       d = { visor: a, juncos: 0, filhotes: 0 }
@@ -196,6 +196,7 @@ function limite(k) {
       'fontes',
       'telhado',
       'tabuas',
+      'versoes',
       'visitasCampo',
       'cesta',
     ].includes(k)

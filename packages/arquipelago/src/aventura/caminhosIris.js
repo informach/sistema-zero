@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { centroDoRio } from './aguas'
 import { rotaRio, tem } from './autoria'
+import { moldura } from './cartoes'
 import { locais } from './expedicoes'
 
 // O destino continua com sua interação original. O vínculo acrescenta a
@@ -200,12 +201,50 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
       })
     }
   })
+  for (const [x, z] of [
+    [-13, 60],
+    [-13, -630],
+  ]) {
+    preparar(x, z, (o) => {
+      const molduras = [-1, 0, 1].map((i) => {
+        const grupo = new T.Group()
+        o.add(grupo)
+        const a = i * 3.82
+        cube(grupo, a, 3.16, 0, 3.71, 2.38, 0.17, 0x954b23)
+        cube(grupo, a, 3.16, 0.11, 3.54, 2.19, 0.1, 0xffedc8)
+        cube(grupo, a, 1, 0, 0.22, 2.08, 0.21, 0x8d542c)
+        const atualizar = moldura(grupo, a, 3.16, 0.18, 3.38)
+        return (pg, k) => {
+          grupo.visible = !!pg?.[k]
+          atualizar(pg, k)
+        }
+      })
+      return (_, ativo) => {
+        const d = ativo?.id === 11 ? ativo.d : p(11)?.desenhos?.atual
+        molduras.forEach(
+          (f, j) =>
+            void f(
+              d && tem(d.ensaio, j) ? p(d['quadro' + j]) : null,
+              d && tem(d.versoes, j) ? 'primeira' : 'atual',
+            ),
+        )
+      }
+    })
+  }
   preparar(-8, -639, (o) => {
+    const cabana = moldura(o, 0, 2, 0, 3.12)
+    const placa = cube(o, 0, 2, -0.11, 3.4, 2, 0.17, 0x82441b)
+    const pe = cube(o, 0, 0.6, -0.12, 0.15, 1.2, 0.15, 0x82441b)
     const rastro = Array.from({ length: 6 }, (_, i) =>
       emblema(o, (i - 3) * 0.84, 1.72, 0, i % 2 ? 0 : 2, 0.36),
     )
     return () => {
-      for (const m of rastro) m.visible = !!p(18)?.atual
+      cabana(p(18))
+      placa.visible = pe.visible = !!p(18)?.atual
+      for (const m of rastro) {
+        m.visible = !!p(18)?.atual
+        m.position.y = 3.6
+      }
     }
   })
   preparar(-10, -831, (o) => {
@@ -234,8 +273,10 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
   })
   return (u, t, ativo) => {
     for (const a of areas) {
-      a.obj.visible = !ativo && (a.x - u.x) ** 2 + (a.z - u.z) ** 2 < 70 ** 2
-      if (a.obj.visible) a.atualizar(t)
+      a.obj.visible = ativo
+        ? ativo.id === 11 && !!ativo.bandeira
+        : (a.x - u.x) ** 2 + (a.z - u.z) ** 2 < 70 ** 2
+      if (a.obj.visible) a.atualizar(t, ativo)
     }
   }
 }
