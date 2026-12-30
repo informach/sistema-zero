@@ -2,7 +2,6 @@ import { type MapasDaMateria, traco } from './tipos'
 
 export default {
   basico: {
-    cena: 'computacao-faisca-basico',
     lugares: [
       {
         nome: 'Ilha dos passos',
@@ -57,7 +56,6 @@ export default {
     ],
   },
   intermediario: {
-    cena: 'computacao-faisca-intermediario',
     lugares: [
       {
         nome: 'Ilha do ritmo',
@@ -117,7 +115,6 @@ export default {
     ],
   },
   avancado: {
-    cena: 'computacao-faisca-avancado',
     lugares: [
       {
         nome: 'Ilha dos caminhos',

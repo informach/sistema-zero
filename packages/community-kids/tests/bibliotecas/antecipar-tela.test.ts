@@ -77,8 +77,6 @@ test('os retratos e a celebração são lidos uma vez por nível, com ou sem ant
       for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
         const chave = nivelDeComputacao(faixa, nivel)
         if (!chave) throw new Error('Mapa sem chave.')
-        const { default: niveis } = await MAPAS[faixa].computacao()
-        const cena = niveis[nivel].cena
         caminhos.length = 0
         const sair = new AbortController()
         const leitura = carregarTela(sair.signal, chave)
@@ -94,17 +92,16 @@ test('os retratos e a celebração são lidos uma vez por nível, com ou sem ant
           expect(caminhos.filter((c) => c.includes('rosto-helena'))).toHaveLength(1)
         }
         expect(caminhos).toHaveLength(new Set(caminhos).size)
-        const Recursos = recursosDaEtapa({ default: niveis })
+        const Recursos = recursosDaEtapa()
         const html = renderToStaticMarkup(createElement(Recursos, { nivel, tela: chave }))
         const comRoteiro = renderToStaticMarkup(
           createElement(Recursos, { nivel, tela: chave, comRoteiro: true }),
         )
         expect(comRoteiro).not.toContain('/computacao-mapas/')
-        if (cena) expect(comRoteiro).toContain(`/mapas/${cena}.svg`)
+        expect(comRoteiro).not.toContain('/mapas/')
         const links = Array.from(html.matchAll(/href="([^"]+)"/g), (m) => m[1])
         expect(links).toEqual([
           ...(process.env.NODE_ENV === 'production' ? Object.values(pacotesDaTela(chave)) : []),
-          ...(cena ? [`/mapas/${cena}.svg`] : []),
         ])
       }
     }
