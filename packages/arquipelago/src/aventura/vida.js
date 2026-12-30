@@ -203,6 +203,12 @@ export function criarRotina(id, grupo, obj) {
           z += 1.25 * volta
         }
       }
+      // Recalcula o desvio após a mudança do habitat, também no trajeto de volta.
+      if (id === 15) {
+        const margem = Math.min(Math.abs(x - 4), Math.abs(x + 4))
+        if (margem < 2.5) z = Math.min(z, 0.18 + 0.25 * margem * margem)
+      }
+      if (id === 16 && Math.abs(x) < 1.45) z = Math.max(z, -0.76 - 0.28 * x * x)
       if (id === 12) flutuar(o, x, z, reduzir ? 0 : tempo)
       else o.position.set(x, y, z)
       const giro = noite

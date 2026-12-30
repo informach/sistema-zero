@@ -70,13 +70,14 @@ export function construirParque({ scene, solid, land, baloes }) {
     for (const s of [-1, 1])
       haste(parque, [a.x + s * 0.53, 0.13, a.z + 0.25], [a.x, 0.13, a.z - 0.32], 0.1, neve)
   }
-  function bloquear(x, z, w, d) {
-    solid(x, z, w, d, 0, false, solo, 8)
+  function bloquear(x, z, w, d, h = 5) {
+    const hit = solid(x, z, w, d, 0, false, solo, h)
+    if (hit) hit.funcao = 'atração'
   }
   // Roda vertical. A rotação oposta de cada cabine mantém o piso horizontal.
   const base = grupo(parque, 57, 0, 4),
     roda = grupo(base, 0, 12)
-  bloquear(57, 4, 23, 6)
+  bloquear(57, 4, 23, 6, 22)
   disco(base, 0, 0.15, 0, 4, 0.3, azul)
   for (const s of [-1, 1]) {
     for (const k of [-1, 1])
@@ -207,11 +208,21 @@ export function construirParque({ scene, solid, land, baloes }) {
       true,
     )
     const n = trem ? 170 : 82
+    // O eixo de avanço do modelo é +Z. Trilho, laterais e banco usam o mesmo
+    // referencial local, mesmo quando o parque inteiro gira ou muda de altura.
+    const base = new T.Matrix4(),
+      origem = new V(),
+      vertical = new V(0, 1, 0)
+    const tangente = new V(),
+      banco = new V(),
+      orientacao = new T.Quaternion()
+    const comprimento = curva.getLength()
     const amostra = (t, l = 0) => {
       const u = (t + 1) % 1,
         v = curva.getPointAt(u),
         d = curva.getTangentAt(u)
-      return [v.x + l * d.z, v.y, v.z - l * d.x]
+      const largura = l / Math.max(1e-6, Math.hypot(d.x, d.z))
+      return [v.x + largura * d.z, v.y, v.z - largura * d.x]
     }
     for (let i = 0; i < n; i++) {
       for (const k of [-0.68, 0.68])
@@ -238,6 +249,7 @@ export function construirParque({ scene, solid, land, baloes }) {
     const carros = Array.from({ length: trem ? 4 : 2 }, (_, i) => {
       const p = grupo(parque),
         c = cores[i]
+      p.name = (trem ? 'trem' : 'montanha') + '-carro-' + i
       caixa(p, 0, 0.36, 0, 1.96, 0.5, 2.78, c)
       for (const k of [-1, 1]) {
         caixa(p, k * 0.91, 0.8, 0, 0.17, 0.6, 2.7, c)
@@ -256,25 +268,35 @@ export function construirParque({ scene, solid, land, baloes }) {
       }
       return p
     })
+    // Durante o passeio não há cápsula livre. O desembarque sempre repõe estes vagões na estação.
+    if (trem)
+      for (let j = 0; j < carros.length; j++) {
+        const t = T.MathUtils.euclideanModulo(((1 - j) * 3.22) / comprimento, 1)
+        const p = curva.getPointAt(t)
+        const dir = curva.getTangentAt(t)
+        solid(p.x, p.z, 2, 2.78, Math.atan2(dir.x, dir.z), false, solo, j === 0 ? 2.82 : 1.5)
+      }
     function frente(p, c) {
       caixa(p, 0, 0.89, 1.27, 1.82, 0.84, 0.29, c)
       caixa(p, 0, 1.25, 0.51, 1.86, 0.12, 0.12, mar)
     }
+    const lugar = trem ? 1 : 0
+    const encaixe = grupo(carros[lugar], 0, 0.8, -0.23)
+    encaixe.name = 'encaixe-passageiro'
     return (f) => {
-      const lugar = trem ? 1 : 0
       carros.forEach((o, i) => {
-        const t = (f + ((lugar - i) * 3.22) / curva.getLength() + 1) % 1
-        o.position.copy(curva.getPointAt(t))
-        o.lookAt(o.position.clone().add(curva.getTangentAt(t)))
+        const t = T.MathUtils.euclideanModulo(f + ((lugar - i) * 3.22) / comprimento, 1)
+        curva.getPointAt(t, o.position)
+        curva.getTangentAt(t, tangente)
+        o.quaternion.setFromRotationMatrix(base.lookAt(tangente, origem, vertical))
       })
-      const p = new V(0, 0.8, -0.23)
-        .applyQuaternion(carros[lugar].quaternion)
-        .add(carros[lugar].position)
-      const d = curva.getTangentAt(f)
-      return [p.x, p.y, p.z, Math.atan2(d.x, d.z), -Math.asin(d.y)]
+      encaixe.getWorldPosition(banco)
+      encaixe.getWorldQuaternion(orientacao)
+      tangente.set(0, 0, 1).applyQuaternion(orientacao)
+      return [banco.x, banco.y - solo, banco.z, Math.atan2(tangente.x, tangente.z), 0, orientacao]
     }
   }
-  bloquear(89, -4, 26, 18)
+  bloquear(89, -4, 26, 18, 11)
   pontos.montanha = trilho(
     [
       [89, 0.48, 4],
@@ -556,9 +578,10 @@ export function construirParque({ scene, solid, land, baloes }) {
       alas.visible = !torre
     },
     animar(id, f, indice, hero, cam, fixa) {
-      const [x, y, z, a, inclinacao = 0] = pontos[id](f, indice)
+      const [x, y, z, a, inclinacao = 0, orientacao] = pontos[id](f, indice)
       hero.position.set(x, solo + y, z)
-      hero.rotation.set(inclinacao, a, 0, 'YXZ')
+      if (orientacao) hero.quaternion.copy(orientacao)
+      else hero.rotation.set(inclinacao, a, 0, 'YXZ')
       cobertura.visible = !(fixa && id === 'carrossel')
       // Na vista fixa, a distância precisa acomodar os dois eixos do trajeto.
       // A margem vertical mantém o passageiro entre a barra superior e os controles.

@@ -114,6 +114,7 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
     const repouso = acoes.get('parado_relaxado')
     if (!repouso) throw Error('Pose inicial ausente')
     let atual = repouso.play()
+    const pesos = new Map([[atual, 1]])
     mixer.update(0)
     const caixa = measureCharacter(corpo, new Box3())
     const altura = caixa.max.y - caixa.min.y
@@ -146,9 +147,28 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
                   : 'parado_relaxado'),
           ) ?? repouso
         if (proxima !== atual) {
-          atual.fadeOut(0.12)
-          atual = proxima.reset().fadeIn(0.12).play()
+          atual = proxima
+          if (!pesos.has(atual)) {
+            pesos.set(atual, 0)
+            atual.reset().setEffectiveWeight(0).play()
+          }
         }
+        const peso = 1 - Math.exp(-27 * dt)
+        let resto = 1
+        for (const [acao, valor] of pesos) {
+          if (acao === atual) continue
+          const v = valor * (1 - peso)
+          if (v < 0.004) {
+            acao.stop()
+            pesos.delete(acao)
+          } else {
+            acao.setEffectiveWeight(v)
+            pesos.set(acao, v)
+            resto -= v
+          }
+        }
+        atual.setEffectiveWeight(resto)
+        pesos.set(atual, resto)
         mixer.update(dt)
       },
     }
