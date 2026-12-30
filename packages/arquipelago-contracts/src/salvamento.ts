@@ -412,6 +412,24 @@ const faixaDaAventura = z.enum([
   'visionario',
   'realizador',
 ])
+const canteiro = z
+  .strictObject({
+    planta: z.enum(['cenoura', 'tomate', 'couve']),
+    etapa: z.int().min(1).max(2),
+  })
+  .nullable()
+const caminhoDaCapi = z.tuple([direcaoDaTrilha, direcaoDaTrilha])
+const livroDasIlhas = z.strictObject({
+  primeiraRota: caminhoDaCapi.optional(),
+  rotaFinal: caminhoDaCapi.optional(),
+  ponte: z.literal(true).optional(),
+  canteiros: z.tuple([canteiro, canteiro, canteiro]),
+  colheitas: z.tuple([marcaDaIlha(99), marcaDaIlha(99), marcaDaIlha(99)]),
+  paginas: colecaoDaIlha(6),
+  saltos: z.tuple([marcaDaIlha(6), marcaDaIlha(6)]),
+  piquenique: z.boolean(),
+  convidados: z.strictObject({ faixa: faixaDaAventura, ordem: colecaoDaIlha(6) }).optional(),
+})
 export const AventuraDasIlhasSchema = z.strictObject({
   phase: marcaDaIlha(6),
   houses: z.tuple([casaDaIlha, casaDaIlha]),
@@ -421,6 +439,7 @@ export const AventuraDasIlhasSchema = z.strictObject({
   found: colecaoDaIlha(20),
   pets: colecaoDaIlha(6),
   farm: marcaDaIlha(2),
+  livro: livroDasIlhas.optional(),
   fruit: marcaDaIlha(6),
   rides: z.int().nonnegative(),
   brinquedos: colecaoDaIlha(9).optional(),
