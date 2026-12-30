@@ -156,9 +156,9 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   ⚠️ Na sessão regular do adulto a borda NÃO injeta `x-auth-profile-name` (só na sessão de perfil e
   na do convidado): o nome vem de `x-auth-user-name` (`actor.accountName`, lido em
   `interfaces/http/identity.ts`, fora do `edge` do Members). Antes de 30/12/2026 o serviço só lia o
-  primeiro, e todo pedido de adulto de outra família era recusado por falta de nome; o ensaio no
-  navegador do Família achou (`tests/unit/http-api.test.ts`). Teste com ator montado à mão precisa
-  dos cabeçalhos que a borda manda de verdade.
+  primeiro, e todo pedido de adulto de outra família era recusado por falta de nome (visto ao
+  montar o ensaio do Família; `tests/unit/http-api.test.ts`, e o ensaio passa com o conserto). Teste
+  com ator montado à mão precisa dos cabeçalhos que a borda manda de verdade.
 - **Supervisão do responsável (MP-47, `application/supervision/guardian-rooms.service.ts`).** As
   rotas `/v1/guardian/children/:id/rooms[/:roomId/close|remove]` moram em
   `interfaces/http/supervision-api.ts` (montada antes do `createHttpApi`) e entram no roteador do

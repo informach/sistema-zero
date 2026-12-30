@@ -95,8 +95,8 @@ describe('identidade da borda', () => {
   test('MP-45: o primeiro nome do adulto vem do nome da conta que a borda injeta', () => {
     // Na sessão regular do adulto a borda não põe `x-auth-profile-name` (só na sessão de perfil e
     // na do convidado): o nome dele chega em `x-auth-user-name` (`firstName lastName`, que a borda
-    // codifica quando tem acento). O ensaio no navegador do Família achou o pedido recusado por
-    // falta de nome (`public_nickname_required`).
+    // codifica quando tem acento). Lendo só o primeiro, todo pedido do adulto de outra família era
+    // recusado por falta de nome (`public_nickname_required`); visto ao montar o ensaio do Família.
     const sid = '7a6b5c4d-3e2f-4a1b-8c9d-0e1f2a3b4c5d'
     const adult = (name: string) =>
       actorFromGateway(gateway({ 'x-auth-regular-session-id': sid, 'x-auth-user-name': name }))
