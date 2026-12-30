@@ -6,6 +6,7 @@ import {
   PaginaNaoAbriu,
   VersaoNova,
 } from '@/components/kids/moldura/estados-do-app'
+import { recuperarMapa } from '@/lib/recuperar-mapa'
 import { reportClientError } from '@/lib/report-error'
 
 // A proteção da sessão já aparece no HTML do Kids. Entregar as duas barreiras
@@ -30,6 +31,7 @@ export default function AppError({
     // de PII). `console.error` segue p/ o devtools.
     console.error(error)
     reportClientError(error)
+    recuperarMapa(window)
   }, [error])
   return (
     <>
