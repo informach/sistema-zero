@@ -1,5 +1,26 @@
 # @sistemazero/studio
 
+## A análise Python e o "Atualizando os blocos…" da Ponte (30/12/2026)
+
+Recibo: `docs/qa/multiplayer/PONTE-E-PUBLICACOES-20261230.md`. O que não pode regredir:
+
+- **`AbortError` do `createPythonAnalysisController` quer dizer "o SEU pedido não vale mais"**
+  (pedido mais novo, `current()` falso, troca do dono, `dispose`). Quem pede ignora esse erro: o
+  `refresh` do `PythonBlocklyEditor` fica em "Atualizando os blocos a partir do código…" até a
+  análise nova, a gravação dos blocos fica em "Aplicando…". Nunca repasse um `AbortError` que veio
+  de FORA com o pedido ainda valendo.
+- **O ambiente contextual descarta a autorização mais velha com `AbortError`** ("O contexto do
+  projeto mudou.", `runtime/contextEnvironmentCore.ts`) quando outra mais nova do mesmo ambiente (a
+  execução da prévia, outra análise) chega antes. O controlador refaz o pedido com o mesmo dono
+  (até 3 vezes; depois recusa com o motivo). O ambiente encerrado (`signal` abortado) recusa com o
+  motivo dele ou "O ambiente Python deste editor foi encerrado. Reabra o Estúdio para continuar.".
+- Na troca do dono (projeto, manifesto, ambiente, vez de escrever) quem pede é REMONTADO: o efeito
+  do `PythonBlocklyEditor` depende do ambiente e da vez de escrever, e o `PythonClassicMode`
+  desmonta o editor quando o `runtime` ou as extensões mudam. Mudou essa dependência, confira.
+- Testes: `python/language/controller.cancellation.test.ts` (a Ponte simulada, com o ambiente de
+  aula de verdade). O happy-dom não monta o Blockly (`FocusManager` do Blockly 12 quebra no
+  `addEventListener`): a prova no editor é o e2e `e2e-python-editor/extension-removal.spec.ts`.
+
 ## MP-38 e MP-44: o cenário do Molda no Mundo 3D e o Mundo 3D do Pro (29/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-38-44-MUNDO-MOLDA-PRO-20261229.md`. O que não pode regredir:
