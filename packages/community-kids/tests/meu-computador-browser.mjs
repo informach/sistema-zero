@@ -80,6 +80,23 @@ async function treinarDigitacao(page) {
   await conferirGuia(page)
 }
 
+async function avancarComEnter(page) {
+  await abrirDigitacao(page)
+  const frase = page.locator('.kz-dig-frase')
+  const texto = await frase.getAttribute('aria-label')
+  await page.keyboard.type(texto)
+  const proxima = page.locator('.kz-pe-no-programa [data-avanco-digitacao]:focus')
+  await proxima.waitFor({ timeout: 4000 })
+  assert.match(await proxima.evaluate((b) => getComputedStyle(b, '::after').content), /Enter/)
+  assert.ok(await proxima.evaluate((b) => b.scrollWidth <= b.clientWidth + 1))
+  await page.keyboard.press('Enter')
+  await page.locator('.kz-dig:not([data-fim])').waitFor({ timeout: 4000 })
+  const seguinte = await frase.getAttribute('aria-label')
+  assert.notEqual(seguinte, texto)
+  await page.keyboard.type(seguinte[0])
+  assert.equal(await page.locator('.kz-dig-letra[data-estado="feita"]').count(), 1)
+}
+
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/meu-computador-browser.tsx',
@@ -103,6 +120,12 @@ await runKidsComponentBrowser(
           endereco: `faixa=${faixa}`,
           toques: abrirDigitacao,
           larguras: [1440, 390],
+        },
+        {
+          nome: `PcEnter-${faixa}`,
+          endereco: `faixa=${faixa}`,
+          toques: avancarComEnter,
+          larguras: [1366, 390, '320x568'],
         },
         {
           nome: `PcTeclado-${faixa}`,

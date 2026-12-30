@@ -904,6 +904,30 @@
     }
   }
 
+  /* O atalho acompanha o foco real, inclusive se a criança voltar com Tab. */
+  .kz-botao[data-avanco-digitacao]:focus {
+    flex-wrap: wrap;
+    gap: 0.35em;
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 4px;
+    scroll-margin-block: 0.75rem;
+    &::after {
+      content: "Enter ↵" / "";
+      flex: none;
+      padding: 0.18em 0.4em;
+      border: 1px solid currentColor;
+      border-bottom-width: 3px;
+      border-radius: 0.45em;
+      font-size: max(0.8125rem, 0.68em);
+      white-space: nowrap;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-botao[data-avanco-digitacao]:focus > svg {
+      display: none;
+    }
+  }
+
   /* ── No Meu Computador ── */
   .kz-abas-do-programa {
     flex: 1;

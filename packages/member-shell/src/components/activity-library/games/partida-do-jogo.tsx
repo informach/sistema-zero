@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfig } from '@sistemazero/core/activity-games'
+import { avancoDaDigitacao } from '@sistemazero/ui/kids/computador/avanco'
 import { TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowRight, Info, Play, Star } from 'lucide-react'
 import { type ComponentProps, useEffect, useRef, useState } from 'react'
@@ -79,6 +80,7 @@ export function PartidaDoJogo({
   const [novidadeVista, setNovidadeVista] = useState(false)
   /** A partida já foi pausada para sair: a tela espera o mapa sem dizer que o jogo descansa. */
   const [saindo, setSaindo] = useState(false)
+  const terminando = useRef(false)
   const restart = useRef<{ key: string; operationId: string } | null>(null)
   const doneBefore = useRef(new Set(view.steps.filter((s) => s.done).map((s) => s.stepId)))
   const naFaisca = game.faixa === 'faisca'
@@ -106,6 +108,7 @@ export function PartidaDoJogo({
 
   if (attempt.state === 'completed')
     return game.finish(view, {
+      acabouDeJogar: terminando.current,
       busy,
       error: message?.tone === 'error' ? message.text : null,
       playAgain: async () => {
@@ -116,7 +119,10 @@ export function PartidaDoJogo({
           restart.current = { key, operationId: crypto.randomUUID() }
         const { operationId } = restart.current
         const next = await run(() => api.restart(attempt.id, attempt.version, operationId))
-        if (next) onRestarted?.(next.attempt.id)
+        if (next) {
+          terminando.current = false
+          onRestarted?.(next.attempt.id)
+        }
       },
     })
   if (step?.workspace.kind !== 'interactive') return null
@@ -143,6 +149,7 @@ export function PartidaDoJogo({
     else setSaindo(false)
   }
   const concluir = async () => {
+    terminando.current = true
     await run(() => api.complete(attempt.id, attempt.version))
     setWin(null)
   }
@@ -150,9 +157,13 @@ export function PartidaDoJogo({
     setWin(null)
     if (nextRound) setCurrent(nextRound.item.id)
   }
+  const config =
+    step.workspace.interaction.kind === 'faisca_game' ? step.workspace.interaction.config : null
+  const digitando = config?.mechanic === 'simulador' && config.apps.length === 1 && !!config.typing
   const adiante =
     !open || !rounds[agora - 1]?.done || (!allDone && !nextRound) ? undefined : (
       <Botao
+        {...(digitando && !busy ? avancoDaDigitacao : {})}
         papel={naFaisca ? 'seguir' : 'terminar'}
         icone={allDone ? Star : ArrowRight}
         iconeNoFim={!allDone}
