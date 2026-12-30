@@ -139,9 +139,17 @@ export function JanelaDaSala({
         {miolo}
       </div>
     )
+  // O convite é a própria página. Se o cartão também rolar, o gesto para nele
+  // e as últimas ações podem ficar abaixo da dobra mesmo no fim da rolagem.
   if (!modal)
     return (
-      <div ref={ref} tabIndex={-1} role="region" aria-labelledby={tituloId} className={classe}>
+      <div
+        ref={ref}
+        tabIndex={-1}
+        role="region"
+        aria-labelledby={tituloId}
+        className={cn(classe, 'max-h-none overscroll-auto')}
+      >
         {miolo}
       </div>
     )

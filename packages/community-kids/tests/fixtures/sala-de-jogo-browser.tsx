@@ -4,6 +4,12 @@ import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 import { SalaDeJogo } from '../../src/components/kids/multiplayer/sala-de-jogo'
 
+import {
+  JanelaDaSala,
+  TelaDaSala,
+  TopoEstudio,
+} from '../../src/components/kids/multiplayer/sala-pecas'
+
 // Um nome sem espaços precisa caber tanto na lista de lugares como ao lado da reação.
 const nome = 'PinguimDaFloresta'
 const roomId = 'a0000000-0000-4000-8000-0000000000bb'
@@ -66,7 +72,16 @@ if (!root) throw new Error('Raiz ausente')
 const pedido = new URLSearchParams(location.search).get('pedido')
 createRoot(root).render(
   <PecasDoKids>
-    {pedido === 'esperando-responsavel' || pedido === 'esperando-sala' || pedido === 'nao-deu' ? (
+    {pedido === 'convite' ? (
+      <TelaDaSala topo={<TopoEstudio titulo="Convite" />}>
+        <JanelaDaSala modal={false} titulo="Convite" icone={null}>
+          <div className="h-[35rem]">Conteúdo alto</div>
+          <a href="#voltar">Agora não</a>
+        </JanelaDaSala>
+      </TelaDaSala>
+    ) : pedido === 'esperando-responsavel' ||
+      pedido === 'esperando-sala' ||
+      pedido === 'nao-deu' ? (
       <JanelaDoPedidoDeJogo
         janela={pedido}
         onBotao={() => {
