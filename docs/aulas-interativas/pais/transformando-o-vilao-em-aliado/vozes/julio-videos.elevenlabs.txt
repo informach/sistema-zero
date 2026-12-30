@@ -122,11 +122,23 @@
 
 [long pause]
 
-[curious] Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?
+[curious] Filho, me explica uma coisa. Como é que o polvo muda de cor?
 
 [long pause]
 
-[curious] Peraí, volta um pouquinho. O que tá escrito ali em cima?
+[curious] Saquinhos? E como é que a cor aparece?
+
+[long pause]
+
+[curious] E depois, como é que a cor some?
+
+[long pause]
+
+[curious] Eu também não sei. Vamos procurar essa parte no vídeo?
+
+[long pause]
+
+[warmly] Então me explica tudo, do começo.
 
 [long pause]
 

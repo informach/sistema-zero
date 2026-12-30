@@ -98,7 +98,7 @@ Regras da fala, pedidas em 30/12/2026:
 
 | Aula | Vídeo 1 | Vídeo 2 | Vídeo 3 |
 | --- | --- | --- | --- |
-| 4 | Assistir junto. O filho para, volta e mostra o que viu | Deixar uma pista em dez segundos, sair e depois ouvir o que ele descobriu | Quem escolhe o vídeo. Informação, opinião e propaganda |
+| 4 | Assistir junto. O filho para, volta e mostra o que viu | Deixar uma pista em dez segundos, sair e depois ouvir o que ele descobriu | Escolher um vídeo que ensina e pedir pro filho explicar o que entendeu |
 | 5 | O que o jogo pede. Três perguntas para qualquer jogo | O que ele mudou de uma tentativa pra outra | O jogo vira assunto, e ele sabe que pode contar |
 | 6 | Contar uma história pra quem não tava lá | Ouvir e se interessar pelo que o outro disse | Ler o recado com os olhos de quem vai receber |
 | 7 | A pesquisa começa na pergunta | Quem disse, o que mostrou e o que falta | Testar a resposta e contar com as próprias palavras |
@@ -110,7 +110,7 @@ Os três jeitos da aula 3 voltam com o mesmo nome. Quando a atividade orienta, v
 
 ### Aula 4. A conversa que nasce do interesse
 
-Júlio realmente não distinguiu os aviões. Dedé volta o vídeo e aponta os motores. Se o filho quase nunca chama, o adulto entra contando uma coisa que viu, sem cobrar resposta. Na história da meia, o pai não se senta. Ele para na porta, diz “Fica de olho nele e depois me conta” e volta pra panela. A Debinha descobre sozinha e vai à cozinha explicar como descobriu. Não encenar o Júlio assistindo ao desenho nessa parte: assistir junto é o primeiro jeito, e fica todo no vídeo 1. Na terceira parte, escolher um vídeo para mostrar ao pai já faz o filho lembrar e comparar. O anúncio do fone junta três coisas no mesmo vídeo.
+Júlio realmente não distinguiu os aviões. Dedé volta o vídeo e aponta os motores. Se o filho quase nunca chama, o adulto entra contando uma coisa que viu, sem cobrar resposta. Na história da meia, o pai não se senta. Ele para na porta, diz “Fica de olho nele e depois me conta” e volta pra panela. A Debinha descobre sozinha e vai à cozinha explicar como descobriu. Não encenar o Júlio assistindo ao desenho nessa parte: assistir junto é o primeiro jeito, e fica todo no vídeo 1. Na terceira parte, o pai escolhe um vídeo que ensina e o filho assiste sozinho. À noite, o Júlio pede a explicação do polvo. O Dedé descobre que falta um pedaço, volta o vídeo e explica tudo. A explicação dá mais certo quando o pai quer mesmo saber. A propaganda saiu das falas desta aula: quem ensina a desconfiar de quem vende é a aula 7, e a apostila guarda a página “Foi mostrado ou foi prometido?”.
 
 ### Aula 5. O que o jogo pede
 

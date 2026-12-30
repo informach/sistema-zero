@@ -160,73 +160,87 @@ Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com
 [warmly] E sabe como você percebe que deu certo? Quando ele vem atrás de você e fala Você não vai acreditar no que aconteceu!
 ```
 
-## Parte 3. Quem escolheu esse vídeo?
+## Parte 3. Agora me explica
 
 **Clipe:** `video-a4-conferir`
 
-**Na tela:** No "Até aqui, a gente viu o que seu filho pode fazer com um vídeo.", [na edição: Três vídeos fictícios. Um escolhido pelo dedo, um que entra sozinho, um com selo de propaganda.] No "Escolher e desconfiar também se aprende.", [na edição: Helena em quadro.] No "Sabe aqueles vídeos curtinhos, um atrás do outro?", [na edição: Quatro vídeos fictícios passam na tela do Dedé, sem marca de aplicativo. Júlio na poltrona ao lado.] No "Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?", [na edição: Júlio pergunta com interesse. O aparelho continua com o filho.] No "Hum... Teve um de skate que era muito bom. Deixa eu achar!", [na edição: Dedé para de passar. Olha pra cima, tentando lembrar. Depois volta a tela.] No "Reparou que ele parou?", [na edição: A sequência automática para. O dedo do Dedé volta até o vídeo do skate.] No "Com um filho adolescente, dá pra fazer isso à distância.", [na edição: Mensagem fictícia no celular da Helena. Um vídeo sem marca chega na resposta.] No "E quando quem escolheu foi alguém que quer vender?", [na edição: Passagem clara de dia pela camiseta. Dedé com o celular na mão.] No "Pai, olha esse fone! O cara falou que é o melhor que tem.", [na edição: Vídeo fictício sem marca. Texto legível “Parceria paga” e um cupom. O fone aparece apoiado na mesa.] No "Peraí, volta um pouquinho. O que tá escrito ali em cima?", [na edição: Dedé volta a tela. Pai continua ao lado.] No "Parceria paga. Ih, pai! Pagaram pra ele falar isso?", [na edição: Dedé lê o selo e olha pro pai. Manter o selo.] No "Pode até ser um ótimo fone.", [na edição: Helena com o selo em tamanho legível.] No "O que vocês ainda precisam descobrir antes de acreditar que é o melhor?", [na edição: Helena com o selo em tamanho legível. Não exibir comparação durante a pausa. Pausa de 5 s após a fala.] No "Num vídeo só, podem caber três coisas.", [na edição: Revelar as três partes na ordem da fala, uma por vez, no mesmo vídeo.] No "Quando seu filho consegue separar essas três coisas, ele pensa antes de acreditar.", [na edição: Os três recortes ficam lado a lado. Uma mensagem fictícia entra depois.] No "Repara também no que o Júlio não fez.", [na edição: Voltar ao dedo do Dedé no selo. O pai ao lado, em silêncio.] No "Aí na sua casa, cabe em três perguntas.", [na edição: Uma pergunta por vez, apontando para o mesmo vídeo do fone.] No "E conferir também é com ele.", [na edição: Separar opinião, relação comercial e teste. Nenhuma compra.] No "Agora, nem sempre dá pra assistir com ele.", [na edição: Júlio na cozinha, de costas. Na sala, o aparelho ainda sem vídeo.] No "E o que faz um vídeo ser bom pra isso?", [na edição: Rever o pano amarelo. Depois, um episódio que termina. Por fim, uma criança que sai do vídeo para fazer.] No "E existem aulas em vídeo feitas desse jeito.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "O vídeo é curto e mostra uma parte só.", [na edição: Tela real da aula. O vídeo à esquerda e o espaço de criar à direita.] No "Já sei! Agora é a minha vez!", [na edição: Debinha sai do vídeo e começa a montar os comandos do cachorro.] No "Ela assiste, experimenta e, se esqueceu alguma coisa, volta o vídeo e vê de novo.", [na edição: Tela real. O vídeo volta um pedaço e a criança continua a montagem.] No "E vale o que a gente combinou na aula passada.", [na edição: Adulto ao lado na primeira vez. Depois, o filho mostra a criação pronta.] No "Com os menores, vê um trecho antes, olha a idade indicada e desliga aquela opção que já emenda um vídeo no outro.", [na edição: Adulto escolhe um episódio. Quando acaba, a última cena fica parada e a criança conta para o adulto.] No "Então, guarda assim. Escolher o vídeo é não deixar o aplicativo decidir tudo por vocês.", [na edição: A sequência automática para. O dedo do filho escolhe.] No "A sua parte é separar o que vale a pena e perguntar Quem ganha com isso?", [na edição: O pai pergunta. O filho mostra o selo.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. O selo de parceria paga na tela.] No "Olha quanta coisa coube em vídeos que eles já iam assistir.", [na edição: Rever motor, meia, gato, skate e selo, um por vez.] No "E, se amanhã passar um avião e você disser Olhei pro motor dessa vez, hein?, seu filho vai saber que você prestou atenção.", [na edição: Pai e filho olham o avião.] No "Agora é a sua vez.", [na edição: Encerrar no acesso à prática.]
+**Na tela:** No "E quando não dá pra assistir junto nem pra passar ali e deixar uma pista?", [na edição: Júlio trabalhando na mesa. Na sala, o aparelho ainda sem vídeo.] No "Só que tem uma coisa que acontece muito.", [na edição: Um vídeo termina. O filho abre a boca pra contar e trava.] No "Por isso, o grande pulo do gato vem depois que o vídeo acaba.", [na edição: Helena em primeiro plano.] No "Vamos começar pela escolha.", [na edição: Três vídeos fictícios, um por vez. Uma nuvem, uma pizza dividida e um cadarço.] No "E aproveita o que ele já gosta.", [na edição: O vídeo do polvo aparece parado, com o polvo ainda de uma cor só.] No "O Júlio escolheu um vídeo curtinho sobre o polvo e deixou pro Dedé ver enquanto trabalhava.", [na edição: Dedé assiste sozinho na sala. Corte pra noite, os dois na cozinha. O aparelho fica na bancada.] No "Filho, me explica uma coisa. Como é que o polvo muda de cor?", [na edição: Júlio pergunta com curiosidade de verdade. Prato na mão.] No "Ele tem um monte de saquinhos de cor na pele!", [na edição: Dedé mostra na própria mão. Um pedacinho da pele do polvo aparece ao lado.] No "Saquinhos? E como é que a cor aparece?", [na edição: Júlio para o que tá fazendo pra ouvir.] No "Ele estica o saquinho e a cor fica grandona!", [na edição: Dedé abre os dedos. O pontinho de cor cresce.] No "E depois, como é que a cor some?", [na edição: Júlio continua curioso.] No "Ih, pai... Essa parte eu não sei.", [na edição: Dedé pensa e percebe que falta um pedaço.] No "E agora? O que você faria no lugar do Júlio?", [na edição: O rosto do Dedé pensando. Júlio em silêncio ao lado. Não mostrar a resposta. Pausa de 4 s após a fala.] No "Eu também não sei. Vamos procurar essa parte no vídeo?", [na edição: Júlio enxuga as mãos e se aproxima. O aparelho fica com o filho.] No "Peraí que eu acho. Aqui, ó! O saquinho encolhe de novo!", [na edição: Dedé volta o vídeo e para no lugar certo. O ponto de cor diminui.] No "Então me explica tudo, do começo.", [na edição: Júlio encosta na bancada pra ouvir.] No "Esticou o saquinho, a cor aparece. Encolheu, ela some!", [na edição: Dedé explica com as mãos, sem olhar pra tela.] No "Reparou no que aconteceu?", [na edição: O polvo com um pedaço da explicação faltando. O pedaço entra no lugar.] No "Pra explicar, a gente precisa lembrar, colocar as ideias em ordem e achar as próprias palavras.", [na edição: Uma criança apresenta um cartaz sem texto legível. Voltar ao Dedé na cozinha.] No "E a tela fez a parte dela.", [na edição: A pele do polvo ampliada. O vídeo volta e para.] No "Agora repara no jeito de pedir.", [na edição: Dois balões. Um com a pergunta de prova, outro com o polvo.] No "E você não precisa saber a resposta, viu?", [na edição: Helena sorri. O filho explica e o adulto escuta.] No "Na sua casa, fica assim.", [na edição: O adulto escolhe um vídeo e confere. Quando acaba, a última cena fica parada.] No "Depois, pede a explicação no horário que der.", [na edição: Três momentos do dia. O filho conta em cada um.] No "E, se faltar uma parte, vocês voltam no vídeo e procuram juntos.", [na edição: O filho volta o vídeo. O adulto acompanha.] No "Com os menores, fica por perto enquanto eles assistem.", [na edição: Uma criança pequena estica os braços e depois se encolhe. Manter Helena como narradora.] No "Com um filho adolescente, pede ajuda de verdade.", [na edição: Adulto e filho mais velho à mesa. O filho explica com as mãos. Sem atribuir a Dedé a idade do exemplo.] No "E no dia em que você não consegue perguntar?", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "O vídeo é curtinho.", [na edição: Trecho real do vídeo da aula, com o quadrado girado e os quatro lados contados.] No "E, logo em seguida, vem a atividade sobre o que ela acabou de ver.", [na edição: Tela real da atividade. O triângulo virado e as opções dois, três e quatro.] No "Três! Ele só virou de lado!", [na edição: Debinha toca no três.] No "Olha que legal. Repetir o vídeo não resolve, porque a figura mudou.", [na edição: Tela real. Ao lado, o quadrado do vídeo e o triângulo da atividade.] No "E vale o que a gente combinou na aula passada.", [na edição: Adulto ao lado na primeira vez. Depois, o filho explica com o aparelho guardado.] No "Então, guarda assim. Escolher um bom vídeo é a primeira metade.", [na edição: Rever o vídeo do polvo e o Dedé explicando na cozinha.] No "A sua parte é escolher e querer entender.", [na edição: Júlio escuta. Dedé explica.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. Dedé volta o vídeo.] No "Agora olha os três jeitos juntos.", [na edição: Rever a asa, a meia e o polvo, um por vez.] No "E, se amanhã passar um avião e você disser Olhei pro motor dessa vez, hein?, seu filho vai saber que você prestou atenção.", [na edição: Pai e filho olham o avião.] No "Agora é a sua vez.", [na edição: Encerrar no acesso à prática.]
 
 **Fala para ElevenLabs:**
 ```text
-[confident, clear, unhurried voice] Até aqui, a gente viu o que seu filho pode fazer com um vídeo. Só que tem uma pergunta que vem antes. Quem foi que escolheu esse vídeo? Às vezes foi ele. Às vezes foi o aplicativo, que emenda um no outro. E às vezes foi alguém que quer vender alguma coisa.
+[warmly] E quando não dá pra assistir junto nem pra passar ali e deixar uma pista? Aí entra o terceiro jeito. Você escolhe bem o que seu filho vai ver, e ele assiste sozinho.
 
-[warmly] Escolher e desconfiar também se aprende. E dá pra treinar as duas coisas com os vídeos que ele já vê.
+[confident, clear, unhurried voice] Só que tem uma coisa que acontece muito. Ele vê o vídeo inteirinho, você pergunta o que ele aprendeu e ele não sabe dizer. E não é falta de atenção. Assistir é uma coisa. Entender a ponto de explicar é outra.
 
-[interested, animated voice] Sabe aqueles vídeos curtinhos, um atrás do outro? Em cinco minutos já passou de tudo. Um cachorro, uma receita, um gol, uma dança. Experimenta fazer o que o Júlio fez.
+[pleased, lively voice] Por isso, o grande pulo do gato vem depois que o vídeo acaba. É quando você pede Agora me explica?
 
-[curious] Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?
+[interested, animated voice] Vamos começar pela escolha. Procura um vídeo que ensina alguma coisa. Pode ser uma curiosidade do mundo, como de onde vem a chuva. Pode ser um assunto da escola, como fração. Ou uma coisa útil pro dia a dia, como dar um nó que não solta.
 
-[thoughtful] Hum... Teve um de skate que era muito bom. Deixa eu achar!
+[confident, clear, unhurried voice] E aproveita o que ele já gosta. Quem adora bicho vai querer saber como o polvo muda de cor. Olha o que o Júlio fez com o Dedé.
 
-[pleased, lively voice] Reparou que ele parou? Pra responder, ele precisou lembrar do que tinha visto, comparar e escolher um. Até ali, quem escolhia o próximo vídeo era o aplicativo. Agora foi ele.
+[interested, animated voice] O Júlio escolheu um vídeo curtinho sobre o polvo e deixou pro Dedé ver enquanto trabalhava. Mais tarde, na hora do jantar, ele puxou o assunto.
 
-[warmly] Com um filho adolescente, dá pra fazer isso à distância. Me manda o melhor vídeo que você viu hoje. Ele vai ter que escolher. E, quando você responder o que achou, a conversa já começou.
+[curious] Filho, me explica uma coisa. Como é que o polvo muda de cor?
 
-[interested, animated voice] E quando quem escolheu foi alguém que quer vender? Olha o que o Dedé achou no outro dia.
+[thoughtful] Ele tem um monte de saquinhos de cor na pele!
 
-[thoughtful] Pai, olha esse fone! O cara falou que é o melhor que tem.
+[curious] Saquinhos? E como é que a cor aparece?
 
-[curious] Peraí, volta um pouquinho. O que tá escrito ali em cima?
+[thoughtful] Ele estica o saquinho e a cor fica grandona!
 
-[curious] Parceria paga. Ih, pai! Pagaram pra ele falar isso?
+[curious] E depois, como é que a cor some?
 
-[warmly] Pode até ser um ótimo fone.
+[thoughtful] Ih, pai... Essa parte eu não sei.
 
-[curious] O que vocês ainda precisam descobrir antes de acreditar que é o melhor? [short pause]
+[curious] E agora? O que você faria no lugar do Júlio? [short pause]
 
-[confident, clear, unhurried voice] Num vídeo só, podem caber três coisas. Esse fone tem microfone. Isso é informação, dá pra conferir. É o melhor que tem. Isso é a opinião de quem falou. E o selo de parceria paga avisa que alguém pagou por aquele vídeo. É propaganda.
+[curious] Eu também não sei. Vamos procurar essa parte no vídeo?
 
-[warmly] Quando seu filho consegue separar essas três coisas, ele pensa antes de acreditar. Isso é pensamento crítico. E vai servir pra fone, pra notícia, pra corrente que chega no grupo da família.
+[thoughtful] Peraí que eu acho. Aqui, ó! O saquinho encolhe de novo!
 
-[thoughtful] Repara também no que o Júlio não fez. Ele não disse Isso é propaganda, não acredita. Se ele fala isso, o Dedé aprende que o pai desconfia. Quando é o Dedé que lê o selo, quem aprende a desconfiar é ele.
+[warmly] Então me explica tudo, do começo.
 
-[interested, animated voice] Aí na sua casa, cabe em três perguntas. O que dá pra conferir? O que é só opinião de quem falou? E alguém tá ganhando com esse vídeo?
+[thoughtful] Esticou o saquinho, a cor aparece. Encolheu, ela some!
 
-[interested, animated voice] E conferir também é com ele. Se a dúvida é o microfone, ele procura alguém que mostre um teste numa sala barulhenta. E olha se essa pessoa também não recebeu pra falar bem.
+[confident, clear, unhurried voice] Reparou no que aconteceu? Enquanto assistia, o Dedé achou que tinha entendido tudo. Foi na hora de explicar que ele percebeu que faltava um pedaço. Aí ele voltou pro vídeo já sabendo o que procurar.
 
-[warmly] Agora, nem sempre dá pra assistir com ele. É aí que entra o terceiro jeito. Escolher bem o que ele vai ver.
+[warmly] Pra explicar, a gente precisa lembrar, colocar as ideias em ordem e achar as próprias palavras. Isso exercita o raciocínio e ajuda a guardar o que aprendeu. É o que seu filho faz na escola quando apresenta um trabalho ou responde com as suas palavras.
 
-[interested, animated voice] E o que faz um vídeo ser bom pra isso? Olha três coisas. Tem história que dá um tempinho pra pensar antes de contar o segredo, como a da meia. Tem episódio que acaba de verdade, em vez de emendar no próximo. E tem vídeo que convida a criança a fazer alguma coisa depois.
+[interested, animated voice] E a tela fez a parte dela. Mostrou a pele do polvo de pertinho, que ele não ia ver em casa, e deixou voltar bem no pedaço que faltava.
 
-[engaging, energetic, conversational voice] E existem aulas em vídeo feitas desse jeito. Olha essa aqui, por exemplo.
+[thoughtful] Agora repara no jeito de pedir. Se você fala O que você aprendeu hoje?, parece prova. Aí ele responde Nada. O Júlio perguntou do polvo, porque ele queria saber mesmo.
 
-[interested, animated voice] O vídeo é curto e mostra uma parte só. Do lado, já fica o lugar em que a criança faz. Aqui, a criança tá montando um joguinho. Essa parte ensina a fazer o cachorro soltar um som quando alguém toca nele.
+[warmly] E você não precisa saber a resposta, viu? Se você não sabe, fica até melhor. Quem ensina é o seu filho.
 
-[excited] Já sei! Agora é a minha vez!
+[interested, animated voice] Na sua casa, fica assim. Primeiro, escolhe um vídeo curto, que ensina uma coisa só. Dá uma olhada antes e desliga aquela opção que já emenda um vídeo no outro. Assim sobra um tempinho pra ele pensar no que viu.
 
-[confident, clear, unhurried voice] Ela assiste, experimenta e, se esqueceu alguma coisa, volta o vídeo e vê de novo. O vídeo ajuda ela a fazer, em vez de só passar.
+[interested, animated voice] Depois, pede a explicação no horário que der. No jantar, no carro, antes de dormir. Me explica como é que isso funciona? Se ele travar, pergunta de um pedacinho. E como é que a cor some?
 
-[warmly] E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te mostrar o que fez.
+[interested, animated voice] E, se faltar uma parte, vocês voltam no vídeo e procuram juntos. Se ele não quiser explicar naquele dia, tudo bem. Você pergunta de outra coisa, em outro dia.
 
-[confident, clear, unhurried voice] Com os menores, vê um trecho antes, olha a idade indicada e desliga aquela opção que já emenda um vídeo no outro. Assim sobra um tempinho pra ele contar o que acabou de ver.
+[interested, animated voice] Com os menores, fica por perto enquanto eles assistem. E a explicação pode vir do jeito deles, com desenho, com massinha, com o corpo. Faz pra mim como é que o polvo faz?
 
-[pleased, lively voice] Então, guarda assim. Escolher o vídeo é não deixar o aplicativo decidir tudo por vocês.
+[warmly] Com um filho adolescente, pede ajuda de verdade. Eu nunca entendi direito o que é inflação. Você me explica? Ensinar alguma coisa pro pai ou pra mãe costuma dar um orgulho danado.
 
-[confident, clear, unhurried voice] A sua parte é separar o que vale a pena e perguntar Quem ganha com isso? A parte dele é escolher, conferir e contar por que gostou.
+[engaging, energetic, conversational voice] E no dia em que você não consegue perguntar? Existem plataformas que já fazem essa parte com a criança. Olha essa aula aqui.
 
-[warmly] E sabe como você percebe que deu certo? Quando ele para no meio e fala Ah, isso aqui é propaganda!
+[interested, animated voice] O vídeo é curtinho. Ele mostra um quadrado de papel que vai virar pipa. Quando o papel gira, parece outra forma. Aí a criança conta os lados e vê que continua sendo um quadrado.
 
-[warmly] Olha quanta coisa coube em vídeos que eles já iam assistir. Reparar, lembrar, descobrir, provar, escolher, desconfiar. E foi a tela que deixou voltar, parar e olhar de novo.
+[interested, animated voice] E, logo em seguida, vem a atividade sobre o que ela acabou de ver. Só que agora com um triângulo. Ele gira, e a tela pergunta quantos lados ainda tem.
+
+[excited] Três! Ele só virou de lado!
+
+[confident, clear, unhurried voice] Olha que legal. Repetir o vídeo não resolve, porque a figura mudou. Ela precisa usar o que entendeu. É como se a atividade fizesse o Agora me explica no seu lugar.
+
+[warmly] E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te explicar uma coisa da aula. Por que o quadrado virou e continuou quadrado?
+
+[pleased, lively voice] Então, guarda assim. Escolher um bom vídeo é a primeira metade. A outra metade é pedir pro seu filho explicar o que entendeu.
+
+[confident, clear, unhurried voice] A sua parte é escolher e querer entender. A parte dele é assistir, lembrar e explicar com as palavras dele.
+
+[warmly] E sabe como você percebe que deu certo? Quando ele para no meio da explicação e fala Peraí, deixa eu ver essa parte de novo!
+
+[warmly] Agora olha os três jeitos juntos. No vídeo do avião, o Júlio assistiu junto. No da meia, ele deixou uma pista e saiu. No do polvo, ele escolheu o vídeo e depois pediu a explicação. Nos três, quem pensou e explicou foi o filho.
 
 [pleased, lively voice] E, se amanhã passar um avião e você disser Olhei pro motor dessa vez, hein?, seu filho vai saber que você prestou atenção. Às vezes a melhor parte do vídeo é a conversa que sobra depois que ele acaba.
 

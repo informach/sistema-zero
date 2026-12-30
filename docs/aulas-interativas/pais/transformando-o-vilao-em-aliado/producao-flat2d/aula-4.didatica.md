@@ -1,6 +1,6 @@
 # Aula 4 · Quando ele diz “vem ver esse vídeo”
 
-Usar um vídeo que seu filho já assiste pra ele observar, comparar, prever e desconfiar. Entrar na conversa mesmo sem convite.
+Usar um vídeo pra seu filho observar, comparar, descobrir e explicar o que entendeu. Entrar na conversa mesmo sem convite.
 
 [Ensaiar a aula](ensaio.html#4)
 
@@ -360,163 +360,199 @@ A sua parte é deixar a pista e perguntar depois. A parte dele é descobrir e te
 
 E sabe como você percebe que deu certo? Quando ele vem atrás de você e fala “Você não vai acreditar no que aconteceu!”
 
-## 20. Quem escolhe o próximo?
+## 20. O que fica depois do vídeo?
 
 Parte 3 · Explicação · [Ensaiar](ensaio.html#4-20)
 
 **Helena**
 
-Até aqui, a gente viu o que seu filho pode fazer com um vídeo. Só que tem uma pergunta que vem antes. Quem foi que escolheu esse vídeo? Às vezes foi ele. Às vezes foi o aplicativo, que emenda um no outro. E às vezes foi alguém que quer vender alguma coisa.
+E quando não dá pra assistir junto nem pra passar ali e deixar uma pista? Aí entra o terceiro jeito. Você escolhe bem o que seu filho vai ver, e ele assiste sozinho.
 
 **Helena**
 
-Escolher e desconfiar também se aprende. E dá pra treinar as duas coisas com os vídeos que ele já vê.
-
-## 21. Um atrás do outro
-
-Parte 3 · Situação · [Ensaiar](ensaio.html#4-21)
+Só que tem uma coisa que acontece muito. Ele vê o vídeo inteirinho, você pergunta o que ele aprendeu e ele não sabe dizer. E não é falta de atenção. Assistir é uma coisa. Entender a ponto de explicar é outra.
 
 **Helena**
 
-Sabe aqueles vídeos curtinhos, um atrás do outro? Em cinco minutos já passou de tudo. Um cachorro, uma receita, um gol, uma dança. Experimenta fazer o que o Júlio fez.
+Por isso, o grande pulo do gato vem depois que o vídeo acaba. É quando você pede “Agora me explica?”
 
-**Júlio**
+## 21. Que vídeo vale a pena?
 
-Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?
-
-**Dedé**
-
-Hum... Teve um de skate que era muito bom. Deixa eu achar!
+Parte 3 · Explicação · [Ensaiar](ensaio.html#4-21)
 
 **Helena**
 
-Reparou que ele parou? Pra responder, ele precisou lembrar do que tinha visto, comparar e escolher um. Até ali, quem escolhia o próximo vídeo era o aplicativo. Agora foi ele.
+Vamos começar pela escolha. Procura um vídeo que ensina alguma coisa. Pode ser uma curiosidade do mundo, como de onde vem a chuva. Pode ser um assunto da escola, como fração. Ou uma coisa útil pro dia a dia, como dar um nó que não solta.
 
 **Helena**
 
-Com um filho adolescente, dá pra fazer isso à distância. “Me manda o melhor vídeo que você viu hoje.” Ele vai ter que escolher. E, quando você responder o que achou, a conversa já começou.
+E aproveita o que ele já gosta. Quem adora bicho vai querer saber como o polvo muda de cor. Olha o que o Júlio fez com o Dedé.
 
-## 22. Esse fone é o melhor?
+## 22. Como é que o polvo muda de cor?
 
-Parte 3 · Impasse · [Ensaiar](ensaio.html#4-22)
-
-**Helena**
-
-E quando quem escolheu foi alguém que quer vender? Olha o que o Dedé achou no outro dia.
-
-**Dedé**
-
-Pai, olha esse fone! O cara falou que é o melhor que tem.
-
-**Júlio**
-
-Peraí, volta um pouquinho. O que tá escrito ali em cima?
-
-**Dedé**
-
-Parceria paga. Ih, pai! Pagaram pra ele falar isso?
-
-**Helena**
-
-Pode até ser um ótimo fone.
-
-**Helena**
-
-O que vocês ainda precisam descobrir antes de acreditar que é o melhor?
-
-Esperar 5 segundos em silêncio.
-
-## 23. Três coisas no mesmo vídeo
-
-Parte 3 · Explicação · [Ensaiar](ensaio.html#4-23)
-
-**Helena**
-
-Num vídeo só, podem caber três coisas. “Esse fone tem microfone.” Isso é informação, dá pra conferir. “É o melhor que tem.” Isso é a opinião de quem falou. E o selo de parceria paga avisa que alguém pagou por aquele vídeo. É propaganda.
-
-**Helena**
-
-Quando seu filho consegue separar essas três coisas, ele pensa antes de acreditar. Isso é pensamento crítico. E vai servir pra fone, pra notícia, pra corrente que chega no grupo da família.
-
-**Helena**
-
-Repara também no que o Júlio não fez. Ele não disse “Isso é propaganda, não acredita”. Se ele fala isso, o Dedé aprende que o pai desconfia. Quando é o Dedé que lê o selo, quem aprende a desconfiar é ele.
-
-## 24. Como conferir junto?
-
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#4-24)
-
-**Helena**
-
-Aí na sua casa, cabe em três perguntas. O que dá pra conferir? O que é só opinião de quem falou? E alguém tá ganhando com esse vídeo?
-
-**Helena**
-
-E conferir também é com ele. Se a dúvida é o microfone, ele procura alguém que mostre um teste numa sala barulhenta. E olha se essa pessoa também não recebeu pra falar bem.
-
-## 25. Quando você escolhe
-
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#4-25)
-
-**Helena**
-
-Agora, nem sempre dá pra assistir com ele. É aí que entra o terceiro jeito. Escolher bem o que ele vai ver.
-
-**Helena**
-
-E o que faz um vídeo ser bom pra isso? Olha três coisas. Tem história que dá um tempinho pra pensar antes de contar o segredo, como a da meia. Tem episódio que acaba de verdade, em vez de emendar no próximo. E tem vídeo que convida a criança a fazer alguma coisa depois.
-
-## 26. Uma aula que para na hora certa
-
-Parte 3 · Exemplo · [Ensaiar](ensaio.html#4-26)
-
-**Helena**
-
-E existem aulas em vídeo feitas desse jeito. Olha essa aqui, por exemplo.
+Parte 3 · Situação · [Ensaiar](ensaio.html#4-22)
 
 **Helena narra**
 
-O vídeo é curto e mostra uma parte só. Do lado, já fica o lugar em que a criança faz. Aqui, a criança tá montando um joguinho. Essa parte ensina a fazer o cachorro soltar um som quando alguém toca nele.
+O Júlio escolheu um vídeo curtinho sobre o polvo e deixou pro Dedé ver enquanto trabalhava. Mais tarde, na hora do jantar, ele puxou o assunto.
+
+**Júlio**
+
+Filho, me explica uma coisa. Como é que o polvo muda de cor?
+
+**Dedé**
+
+Ele tem um monte de saquinhos de cor na pele!
+
+**Júlio**
+
+Saquinhos? E como é que a cor aparece?
+
+**Dedé**
+
+Ele estica o saquinho e a cor fica grandona!
+
+**Júlio**
+
+E depois, como é que a cor some?
+
+**Dedé**
+
+Ih, pai... Essa parte eu não sei.
+
+**Helena narra**
+
+E agora? O que você faria no lugar do Júlio?
+
+Esperar 4 segundos em silêncio.
+
+## 23. Vamos procurar essa parte?
+
+Parte 3 · Resposta · [Ensaiar](ensaio.html#4-23)
+
+**Júlio**
+
+Eu também não sei. Vamos procurar essa parte no vídeo?
+
+**Dedé**
+
+Peraí que eu acho. Aqui, ó! O saquinho encolhe de novo!
+
+**Júlio**
+
+Então me explica tudo, do começo.
+
+**Dedé**
+
+Esticou o saquinho, a cor aparece. Encolheu, ela some!
+
+## 24. Por que explicar ajuda tanto?
+
+Parte 3 · Explicação · [Ensaiar](ensaio.html#4-24)
+
+**Helena**
+
+Reparou no que aconteceu? Enquanto assistia, o Dedé achou que tinha entendido tudo. Foi na hora de explicar que ele percebeu que faltava um pedaço. Aí ele voltou pro vídeo já sabendo o que procurar.
+
+**Helena**
+
+Pra explicar, a gente precisa lembrar, colocar as ideias em ordem e achar as próprias palavras. Isso exercita o raciocínio e ajuda a guardar o que aprendeu. É o que seu filho faz na escola quando apresenta um trabalho ou responde “com as suas palavras”.
+
+**Helena**
+
+E a tela fez a parte dela. Mostrou a pele do polvo de pertinho, que ele não ia ver em casa, e deixou voltar bem no pedaço que faltava.
+
+## 25. Pergunta de prova ou curiosidade?
+
+Parte 3 · Comparação · [Ensaiar](ensaio.html#4-25)
+
+**Helena**
+
+Agora repara no jeito de pedir. Se você fala “O que você aprendeu hoje?”, parece prova. Aí ele responde “Nada”. O Júlio perguntou do polvo, porque ele queria saber mesmo.
+
+**Helena**
+
+E você não precisa saber a resposta, viu? Se você não sabe, fica até melhor. Quem ensina é o seu filho.
+
+## 26. Como pedir na sua casa?
+
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#4-26)
+
+**Helena**
+
+Na sua casa, fica assim. Primeiro, escolhe um vídeo curto, que ensina uma coisa só. Dá uma olhada antes e desliga aquela opção que já emenda um vídeo no outro. Assim sobra um tempinho pra ele pensar no que viu.
+
+**Helena**
+
+Depois, pede a explicação no horário que der. No jantar, no carro, antes de dormir. “Me explica como é que isso funciona?” Se ele travar, pergunta de um pedacinho. “E como é que a cor some?”
+
+**Helena**
+
+E, se faltar uma parte, vocês voltam no vídeo e procuram juntos. Se ele não quiser explicar naquele dia, tudo bem. Você pergunta de outra coisa, em outro dia.
+
+## 27. E com os menores? E com o adolescente?
+
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#4-27)
+
+**Helena**
+
+Com os menores, fica por perto enquanto eles assistem. E a explicação pode vir do jeito deles, com desenho, com massinha, com o corpo. “Faz pra mim como é que o polvo faz?”
+
+**Helena**
+
+Com um filho adolescente, pede ajuda de verdade. “Eu nunca entendi direito o que é inflação. Você me explica?” Ensinar alguma coisa pro pai ou pra mãe costuma dar um orgulho danado.
+
+## 28. A pergunta logo depois do vídeo
+
+Parte 3 · Exemplo · [Ensaiar](ensaio.html#4-28)
+
+**Helena**
+
+E no dia em que você não consegue perguntar? Existem plataformas que já fazem essa parte com a criança. Olha essa aula aqui.
+
+**Helena narra**
+
+O vídeo é curtinho. Ele mostra um quadrado de papel que vai virar pipa. Quando o papel gira, parece outra forma. Aí a criança conta os lados e vê que continua sendo um quadrado.
+
+**Helena narra**
+
+E, logo em seguida, vem a atividade sobre o que ela acabou de ver. Só que agora com um triângulo. Ele gira, e a tela pergunta quantos lados ainda tem.
 
 **Debinha**
 
-Já sei! Agora é a minha vez!
+Três! Ele só virou de lado!
 
 **Helena narra**
 
-Ela assiste, experimenta e, se esqueceu alguma coisa, volta o vídeo e vê de novo. O vídeo ajuda ela a fazer, em vez de só passar.
+Olha que legal. Repetir o vídeo não resolve, porque a figura mudou. Ela precisa usar o que entendeu. É como se a atividade fizesse o “Agora me explica” no seu lugar.
 
 **Helena**
 
-E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te mostrar o que fez.
+E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te explicar uma coisa da aula. “Por que o quadrado virou e continuou quadrado?”
+
+## 29. Pedir a explicação, em poucas palavras
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#4-29)
 
 **Helena**
 
-Com os menores, vê um trecho antes, olha a idade indicada e desliga aquela opção que já emenda um vídeo no outro. Assim sobra um tempinho pra ele contar o que acabou de ver.
-
-## 27. Escolher o vídeo, em poucas palavras
-
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#4-27)
+Então, guarda assim. Escolher um bom vídeo é a primeira metade. A outra metade é pedir pro seu filho explicar o que entendeu.
 
 **Helena**
 
-Então, guarda assim. Escolher o vídeo é não deixar o aplicativo decidir tudo por vocês.
+A sua parte é escolher e querer entender. A parte dele é assistir, lembrar e explicar com as palavras dele.
 
 **Helena**
 
-A sua parte é separar o que vale a pena e perguntar “Quem ganha com isso?” A parte dele é escolher, conferir e contar por que gostou.
+E sabe como você percebe que deu certo? Quando ele para no meio da explicação e fala “Peraí, deixa eu ver essa parte de novo!”
+
+## 30. Os três jeitos num vídeo
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#4-30)
 
 **Helena**
 
-E sabe como você percebe que deu certo? Quando ele para no meio e fala “Ah, isso aqui é propaganda!”
-
-## 28. Vou lembrar disso
-
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#4-28)
-
-**Helena**
-
-Olha quanta coisa coube em vídeos que eles já iam assistir. Reparar, lembrar, descobrir, provar, escolher, desconfiar. E foi a tela que deixou voltar, parar e olhar de novo.
+Agora olha os três jeitos juntos. No vídeo do avião, o Júlio assistiu junto. No da meia, ele deixou uma pista e saiu. No do polvo, ele escolheu o vídeo e depois pediu a explicação. Nos três, quem pensou e explicou foi o filho.
 
 **Helena**
 

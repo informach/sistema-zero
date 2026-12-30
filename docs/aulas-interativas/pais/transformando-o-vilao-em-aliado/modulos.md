@@ -24,7 +24,7 @@ Conheça três jeitos de usar as telas como aliadas pra ajudar seu filho a trein
 
 ### Aula 4. Quando ele diz “vem ver esse vídeo”
 
-Usar um vídeo que seu filho já assiste pra ele observar, comparar, prever e desconfiar. Entrar na conversa mesmo sem convite. [Abrir aula](transformando-o-vilao-em-aliado-aula-4.md)
+Usar um vídeo pra seu filho observar, comparar, descobrir e explicar o que entendeu. Entrar na conversa mesmo sem convite. [Abrir aula](transformando-o-vilao-em-aliado-aula-4.md)
 
 ### Aula 5. Como acompanhar sem pegar o controle?
 

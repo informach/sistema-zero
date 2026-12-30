@@ -66,7 +66,22 @@ def _avo(extra='',boca='M46 47q8 7 16 0'):
 <path d="M26 75Q28 57 54 57T82 75Z" fill="#c884d8"/><circle cx="54" cy="20" r="8" fill="#e4e8ef"/><path d="M33 40Q30 19 54 19T75 40Q76 52 70 50H38Q32 52 33 40Z" fill="#e4e8ef"/>
 <path d="M38 38Q38 27 54 27T70 38Q70 57 54 57T38 38Z" fill="#f4c9a2"/><circle cx="46" cy="39" r="5.500" fill="#fff" stroke-width="2.200"/><circle cx="62" cy="39" r="5.500" fill="#fff" stroke-width="2.200"/><path d="M51.500 39h5" stroke-width="2.200"/><circle cx="46" cy="39" r="1.300" fill="#142d53"/><circle cx="62" cy="39" r="1.300" fill="#142d53"/><path d="{boca}" stroke-width="2.600"/>{extra}'''
 
+def _polvo(cor,manchas=''):
+    bracos='M42 54Q38 74 23 72Q13 70 16 61M50 57Q49 79 37 81M58 57Q59 79 71 81M66 54Q70 74 85 72Q95 70 92 61'
+    return f'''<path d="{bracos}" stroke-width="14"/><path d="{bracos}" stroke="{cor}" stroke-width="8.500"/>
+<path d="M33 42Q29 7 54 7T75 42Q75 53 69 60Q54 67 39 60Q33 53 33 42Z" fill="{cor}"/>{manchas}<circle cx="46" cy="38" r="5.500" fill="#fff" stroke-width="2.200"/><circle cx="62" cy="38" r="5.500" fill="#fff" stroke-width="2.200"/>
+<circle cx="46" cy="38.500" r="2" fill="#142d53"/><circle cx="62" cy="38.500" r="2" fill="#142d53"/><path d="M48 49q6 5 12 0" stroke-width="2.600"/>'''
+
+def _pele(x,raios):
+    """Um pedacinho da pele do polvo, visto de perto. Os mesmos saquinhos de cor, encolhidos ou esticados."""
+    pontos=zip([(-9,-12),(8,-13),(-14,4),(3,2),(13,8),(-4,15)],raios)
+    return f'<circle cx="{x}" cy="44" r="24.500" fill="#f8e3c4"/>'+''.join(f'<circle cx="{x+a}" cy="{44+b}" r="{q}" fill="#ff7b52" stroke-width="1.800"/>' for (a,b),q in pontos)
+
 CAPITULOS={
+ # O polvo antes e depois de esticar os saquinhos de cor. A pele de perto mostra o mesmo saquinho encolhido e esticado.
+ 'polvo':_polvo('#f3dcb8'),
+ 'polvocor':_polvo('#ff8f63','<g fill="#d9482b" stroke="none"><circle cx="43" cy="21" r="4"/><circle cx="58" cy="16" r="3.200"/><circle cx="66" cy="26" r="3.800"/><circle cx="54" cy="27" r="2.600"/></g>'),
+ 'saquinhos':_pele(27,[2,2.4,2.2,2.6,2,2.4])+_pele(81,[6.8,7.4,6.4,7.2,5.6,6.2]),
  # Só uma pontinha amarela aparece na boca: a meia inteira é a descoberta da Debinha.
  'caopano':CAO+'<path d="M42 55Q49 60 57 54L60 68Q55 77 48 70Q43 73 40 66Z" fill="#ffca45"/><path d="M46 60L47 67" stroke="#fff7d1" stroke-width="2.500"/>',
  'caocama':'<path d="M6 58Q6 40 54 40T102 58V70Q102 82 54 82T6 70Z" fill="#e36f5a"/><ellipse cx="54" cy="57" rx="38" ry="12" fill="#ffd9c9"/><g transform="translate(52 30) rotate(28)">'+MEIA+'</g>',

@@ -1751,7 +1751,7 @@
       "vai": [
         "O que seu filho exercita quando assiste prestando atenção",
         "Como entrar na conversa, com ou sem convite",
-        "Como escolher um vídeo e desconfiar de uma propaganda"
+        "Como escolher um vídeo que ensina e pedir pra ele explicar"
       ]
     },
     "fields": []
@@ -1806,7 +1806,7 @@
           ],
           [
             "#estrela Escolher uma atividade que orienta",
-            "Achar um vídeo que dá tempo de pensar, que acaba de verdade ou que convida a fazer."
+            "Separar um vídeo que ensina e depois pedir “Agora me explica?”"
           ]
         ]
       },
@@ -2213,21 +2213,25 @@
   {
     "id": "c4-escolher",
     "n": 4,
-    "title": "Quem escolheu esse vídeo?",
-    "lead": "Escolher também se aprende. E dá pra treinar com os vídeos que ele já vê.",
+    "title": "Agora me explica",
+    "lead": "Escolha um bom vídeo. Depois que ele assistir, peça a explicação.",
     "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Que vídeo vale a pena?"
+      },
       {
         "t": "cartoes",
         "colunas": "tres",
         "itens": [
-          ["estrela", "Seu filho", "Procurou o assunto de que ele gosta."],
-          ["fila", "O aplicativo", "Emendou um vídeo no outro, sem perguntar."],
-          ["parceria", "Quem quer vender", "Pagou pra aparecer ali."]
+          ["polvo", "Uma curiosidade do mundo", "Como o polvo muda de cor?"],
+          ["livro", "Um assunto da escola", "O que é uma fração?"],
+          ["chave", "Uma coisa útil", "Como dar um nó que não solta?"]
         ]
       },
       {
         "t": "titulo",
-        "texto": "Um atrás do outro"
+        "texto": "Olha como funciona"
       },
       {
         "t": "quadrinhos",
@@ -2235,57 +2239,118 @@
         "quadros": [
           {
             "fundo": "casa",
-            "bonecos": [["dede-pensa", 1, 34], ["julio-fala", 48, 54]],
-            "falas": [
-              [
-                "Júlio",
-                "Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?",
-                "d"
-              ]
-            ]
+            "bonecos": [["dede-feliz", 1, 34], ["julio-fala", 48, 54]],
+            "falas": [["Júlio", "Me explica uma coisa. Como é que o polvo muda de cor?", "d"]],
+            "objeto": ["polvo", 45, 30],
+            "legenda": "À noite, o Júlio puxa o assunto."
           },
           {
             "fundo": "casa",
-            "bonecos": [["dede-chama", 8, 38]],
-            "falas": [["Dedé", "Teve um de skate que era muito bom. Deixa eu achar!", "e"]],
+            "bonecos": [["dede-mostra", 4, 44]],
+            "falas": [["Dedé", "Ele estica uns saquinhos de cor na pele!", "e"]],
+            "objeto": ["saquinhos", 70, 36]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-pensa", 1, 34], ["julio-ouve", 57, 44]],
+            "falas": [["Dedé", "E pra cor sumir... Ih, pai, essa parte eu não sei.", "e"]],
+            "objeto": ["polvocor", 45, 30]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-festa", 4, 44]],
+            "falas": [["Dedé", "Achei! O saquinho encolhe e a cor some!", "e"]],
             "objeto": ["voltavideo", 70, 36]
           }
         ]
       },
       {
-        "t": "texto",
-        "p": [
-          "Pra responder, ele parou, lembrou, comparou e escolheu. Com um adolescente, dá pra fazer por mensagem. “Me manda o melhor vídeo que você viu hoje.”"
+        "t": "dica",
+        "titulo": "Por que explicar ajuda tanto?",
+        "texto": "Ele lembra, organiza as ideias e descobre o pedaço que faltou entender.",
+        "icone": "fala"
+      }
+    ],
+    "fields": [],
+    "letra": 14.6
+  },
+  {
+    "id": "c4-explica-casa",
+    "n": 4,
+    "title": "Pedir a explicação na sua casa",
+    "lead": "No horário que der. No jantar, no carro ou antes de dormir.",
+    "blocos": [
+      {
+        "t": "passos",
+        "itens": [
+          [
+            "filme",
+            "Escolha um vídeo curto",
+            "Um que ensina uma coisa só. Dê uma olhada antes e desligue o próximo vídeo automático."
+          ],
+          [
+            "fala",
+            "Peça a explicação",
+            "“Me explica como é que isso funciona?” Se ele travar, pergunte de um pedacinho."
+          ],
+          [
+            "voltavideo",
+            "Faltou uma parte? Voltem no vídeo",
+            "“Eu também não sei. Vamos procurar?”"
+          ]
         ]
       },
       {
         "t": "titulo",
-        "texto": "Um bom vídeo pra quando você não pode ficar"
+        "texto": "Pergunta de prova ou curiosidade?"
       },
       {
-        "t": "cartoes",
-        "colunas": "tres",
-        "itens": [
-          ["pausavideo", "Dá tempo de pensar", "Mostra uma pista antes de contar o segredo."],
-          ["relogio", "Acaba de verdade", "Termina, em vez de emendar no próximo."],
-          ["desenho", "Convida a fazer", "Depois dele, a criança experimenta."]
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "Pergunta de prova",
+            "texto": "“O que você aprendeu hoje?” Ele responde “Nada”."
+          },
+          {
+            "selo": "Curiosidade de verdade",
+            "texto": "“Como é que o polvo muda de cor?” Aí ele explica.",
+            "bom": true
+          }
         ]
       },
       {
-        "t": "dica",
-        "titulo": "Antes de deixar sozinho",
-        "texto": "Veja um trecho, confira a idade e desligue o próximo vídeo automático. Com os menores, fique junto.",
-        "icone": "escudo"
+        "t": "titulo",
+        "texto": "Exemplos pra cada idade"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Idade", "O vídeo", "O que pedir"],
+        "linhas": [
+          ["Até 6 anos", "Um bicho curioso. Fique por perto.", "“Faz pra mim como é que ele faz?”"],
+          ["7 a 10 anos", "Uma curiosidade ou a matéria da escola", "“Me explica do seu jeito?”"],
+          [
+            "11 anos ou mais",
+            "Um assunto que você não domina",
+            "“Eu nunca entendi isso. Você me explica?”"
+          ]
+        ]
+      },
+      {
+        "t": "guarda",
+        "texto": "Escolher um bom vídeo é a primeira metade. A outra é pedir pro seu filho explicar o que entendeu.",
+        "sua": "Escolher e querer entender.",
+        "dele": "Assistir, lembrar e explicar com as palavras dele.",
+        "sinal": "Deu certo quando ele fala “Peraí, deixa eu ver essa parte de novo!”"
       }
     ],
     "fields": [],
-    "letra": 16.8
+    "letra": 14.8
   },
   {
     "id": "c4-exemplo",
     "n": 4,
-    "title": "Uma aula que para na hora certa",
-    "lead": "Existem aulas em vídeo feitas pra criança sair do vídeo e fazer.",
+    "title": "A pergunta logo depois do vídeo",
+    "lead": "Existem plataformas em que a atividade vem logo em seguida e faz a criança usar o que entendeu.",
     "blocos": [
       {
         "t": "marca"
@@ -2295,15 +2360,28 @@
         "colunas": "dois",
         "itens": [
           [
-            "aula-video",
-            "Ela assiste e já faz",
-            "O vídeo é curto e mostra uma parte só. Do lado, fica o lugar de criar. Se ela esqueceu alguma coisa, volta e vê de novo."
+            "video-pipa",
+            "Primeiro, o vídeo",
+            "O papel da pipa gira e parece outra forma. A criança conta os lados e vê que continua sendo um quadrado."
           ],
           [
-            "passaro-voltou",
-            "No fim, ela tem um jogo",
-            "Cada parte junta um pedacinho. Quem tocar no passarinho vai ver ele pular."
+            "atividade-triangulo",
+            "Logo depois, a atividade",
+            "Agora é um triângulo que vira. Quantos lados ele ainda tem? Repetir o vídeo não resolve. Ela precisa usar o que entendeu."
           ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "O que procurar numa aula em vídeo"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          ["relogio", "É curta", "Ensina uma coisa de cada vez."],
+          ["busca", "Pergunta depois", "Tem uma atividade sobre o que a criança viu."],
+          ["estrela", "Muda o exemplo", "Ela precisa pensar, e não só repetir."]
         ]
       },
       {
@@ -2315,42 +2393,25 @@
         "itens": [
           "Assista com ele, pra ele entender como funciona.",
           "É pequeno ou não dá conta? Continue junto.",
-          "Deixe seguir. No fim do dia, peça “Me mostra o que você fez?”"
+          "Deixe seguir. No fim do dia, pergunte “Por que ele virou e continuou quadrado?”"
         ],
         "rotulos": ["Na primeira vez", "Se ele ainda precisa", "Quando já consegue"]
       },
       {
-        "t": "titulo",
-        "texto": "O que escolher pra cada idade"
-      },
-      {
-        "t": "tabela",
-        "cab": ["Idade", "Procure"],
-        "linhas": [
-          ["Até 6 anos", "Histórias curtas, que têm final. Vejam juntos."],
-          ["7 a 10 anos", "Vídeos que ensinam a fazer uma coisa. Depois, ele te mostra."],
-          [
-            "11 anos ou mais",
-            "Um canal do assunto que ele adora. “Qual deles você indicaria pra mim?”"
-          ]
-        ]
-      },
-      {
-        "t": "guarda",
-        "texto": "Escolher o vídeo é não deixar o aplicativo decidir tudo por vocês.",
-        "sua": "Separar o que vale a pena e perguntar “Quem ganha com isso?”",
-        "dele": "Escolher, conferir e contar por que gostou.",
-        "sinal": "Deu certo quando ele para no meio e fala “Ah, isso aqui é propaganda!”"
+        "t": "dica",
+        "titulo": "Nem todo vídeo precisa disso",
+        "texto": "Vídeo só pra rir também vale. Deixe a explicação pra quando ele quiser saber mais de alguma coisa.",
+        "icone": "coracao"
       }
     ],
     "fields": [],
-    "letra": 14.8
+    "letra": 17.2
   },
   {
     "id": "propaganda",
     "n": 4,
     "title": "Foi mostrado ou foi prometido?",
-    "lead": "Num vídeo só, podem caber três coisas. Dá pra separar uma da outra com ele.",
+    "lead": "Às vezes, o vídeo quer vender alguma coisa. Dá pra separar com ele o que é informação, opinião e propaganda.",
     "blocos": [
       {
         "t": "cartoes",
@@ -2392,7 +2453,7 @@
       "O que a pessoa disse? O que mostrou de verdade?",
       "O que faltou conferir e com quem?"
     ],
-    "letra": 17.8
+    "letra": 17
   },
   {
     "id": "cap5",

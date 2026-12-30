@@ -1,6 +1,6 @@
 # Aula 4. Quando ele diz “vem ver esse vídeo”
 
-Usar um vídeo que seu filho já assiste pra ele observar, comparar, prever e desconfiar. Entrar na conversa mesmo sem convite.
+Usar um vídeo pra seu filho observar, comparar, descobrir e explicar o que entendeu. Entrar na conversa mesmo sem convite.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#4)
 
@@ -8,7 +8,7 @@ Usar um vídeo que seu filho já assiste pra ele observar, comparar, prever e de
 |---|---|
 | 1. Olha o motor, pai | Entender o que é assistir junto, reconhecer o que o filho exercita ao comparar e explicar e saber como entrar na conversa, com ou sem convite. |
 | 2. Fica de olho e me conta | Dar uma pista rápida enquanto o filho assiste, voltar pro que estava fazendo e depois ouvir o que ele descobriu. |
-| 3. Quem escolheu esse vídeo? | Perceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e saber escolher um vídeo que faz a criança participar. |
+| 3. Agora me explica | Escolher um vídeo que ensina, pedir pro filho explicar o que entendeu e reconhecer uma aula que já faz isso com a criança. |
 
 ### Assiste comigo?
 

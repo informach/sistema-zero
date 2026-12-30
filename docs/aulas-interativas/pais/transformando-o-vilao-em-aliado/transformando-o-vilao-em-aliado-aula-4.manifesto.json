@@ -14,7 +14,7 @@
     },
     {
       "key": "video-a4-conferir",
-      "plannedVideo": "Título: Quem escolheu esse vídeo?\n\nPerceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e saber escolher um vídeo que faz a criança participar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 3."
+      "plannedVideo": "Título: Agora me explica\n\nEscolher um vídeo que ensina, pedir pro filho explicar o que entendeu e reconhecer uma aula que já faz isso com a criança. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a4",
@@ -83,8 +83,8 @@
     },
     {
       "key": "conferir",
-      "title": "Quem escolheu esse vídeo?",
-      "objective": "Perceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e saber escolher um vídeo que faz a criança participar.",
+      "title": "Agora me explica",
+      "objective": "Escolher um vídeo que ensina, pedir pro filho explicar o que entendeu e reconhecer uma aula que já faz isso com a criança.",
       "intent": "explanation",
       "blockKeys": ["video-a4-conferir", "pratica-a4", "plano-a4", "resumo-a4"],
       "workspaceKey": null,

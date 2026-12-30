@@ -4960,61 +4960,86 @@
     {
       "clipe": "video-a4-conferir",
       "aula": 4,
-      "titulo": "Quem escolheu esse vídeo?",
-      "duracaoEstimadaS": 321,
+      "titulo": "Agora me explica",
+      "duracaoEstimadaS": 375,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["celular"],
       "planos": [
         {
-          "ancora": "Até aqui, a gente viu o que seu filho pode fazer com um vídeo.",
+          "ancora": "E quando não dá pra assistir junto nem pra passar ali e deixar uma pista?",
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?",
+          "ancora": "O Júlio escolheu um vídeo curtinho sobre o polvo e deixou pro Dedé ver enquanto trabalhava.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Filho, me explica uma coisa. Como é que o polvo muda de cor?",
           "plano": "proximo",
           "alvo": "julio"
         },
         {
-          "ancora": "Hum... Teve um de skate que era muito bom. Deixa eu achar!",
+          "ancora": "Ele tem um monte de saquinhos de cor na pele!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Reparou que ele parou?",
-          "plano": "medio-da-professora"
-        },
-        {
-          "ancora": "Pai, olha esse fone! O cara falou que é o melhor que tem.",
-          "plano": "proximo",
-          "alvo": "dede-inventor"
-        },
-        {
-          "ancora": "Peraí, volta um pouquinho. O que tá escrito ali em cima?",
+          "ancora": "Saquinhos? E como é que a cor aparece?",
           "plano": "proximo",
           "alvo": "julio"
         },
         {
-          "ancora": "Parceria paga. Ih, pai! Pagaram pra ele falar isso?",
+          "ancora": "Ele estica o saquinho e a cor fica grandona!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Pode até ser um ótimo fone.",
+          "ancora": "E depois, como é que a cor some?",
+          "plano": "proximo",
+          "alvo": "julio"
+        },
+        {
+          "ancora": "Ih, pai... Essa parte eu não sei.",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Eu também não sei. Vamos procurar essa parte no vídeo?",
+          "plano": "proximo",
+          "alvo": "julio"
+        },
+        {
+          "ancora": "Peraí que eu acho. Aqui, ó! O saquinho encolhe de novo!",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Então me explica tudo, do começo.",
+          "plano": "proximo",
+          "alvo": "julio"
+        },
+        {
+          "ancora": "Esticou o saquinho, a cor aparece. Encolheu, ela some!",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Reparou no que aconteceu?",
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "O vídeo é curto e mostra uma parte só.",
+          "ancora": "O vídeo é curtinho.",
           "plano": "detalhe",
           "alvo": "celular"
         },
         {
-          "ancora": "Já sei! Agora é a minha vez!",
+          "ancora": "Três! Ele só virou de lado!",
           "plano": "proximo",
           "alvo": "debinha-crianca"
         },
         {
-          "ancora": "Ela assiste, experimenta e, se esqueceu alguma coisa, volta o vídeo e vê de novo.",
+          "ancora": "Olha que legal. Repetir o vídeo não resolve, porque a figura mudou.",
           "plano": "detalhe",
           "alvo": "celular"
         },
@@ -5025,287 +5050,383 @@
       ],
       "eventos": [
         {
-          "ancora": "Até aqui, a gente viu o que seu filho pode fazer com um vídeo.",
+          "ancora": "E quando não dá pra assistir junto nem pra passar ali e deixar uma pista?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E quando não dá pra assistir junto nem pra passar ali e deixar uma pista?",
+          "alvo": "celular",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio trabalhando na mesa. Na sala, o aparelho ainda sem vídeo."
+        },
+        {
+          "ancora": "Só que tem uma coisa que acontece muito.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Até aqui, a gente viu o que seu filho pode fazer com um vídeo.",
-          "alvo": "celular",
-          "mecanismo": "aparecer",
-          "detalhe": "Três vídeos fictícios. Um escolhido pelo dedo, um que entra sozinho, um com selo de propaganda."
-        },
-        {
-          "ancora": "Escolher e desconfiar também se aprende.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Escolher e desconfiar também se aprende.",
+          "ancora": "Só que tem uma coisa que acontece muito.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena em quadro."
+          "detalhe": "Um vídeo termina. O filho abre a boca pra contar e trava."
         },
         {
-          "ancora": "Sabe aqueles vídeos curtinhos, um atrás do outro?",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Sabe aqueles vídeos curtinhos, um atrás do outro?",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Quatro vídeos fictícios passam na tela do Dedé, sem marca de aplicativo. Júlio na poltrona ao lado."
-        },
-        {
-          "ancora": "Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[curious]"
-        },
-        {
-          "ancora": "Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio pergunta com interesse. O aparelho continua com o filho."
-        },
-        {
-          "ancora": "Hum... Teve um de skate que era muito bom. Deixa eu achar!",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "Hum... Teve um de skate que era muito bom. Deixa eu achar!",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé para de passar. Olha pra cima, tentando lembrar. Depois volta a tela."
-        },
-        {
-          "ancora": "Reparou que ele parou?",
+          "ancora": "Por isso, o grande pulo do gato vem depois que o vídeo acaba.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Reparou que ele parou?",
+          "ancora": "Por isso, o grande pulo do gato vem depois que o vídeo acaba.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A sequência automática para. O dedo do Dedé volta até o vídeo do skate."
+          "detalhe": "Helena em primeiro plano."
         },
         {
-          "ancora": "Com um filho adolescente, dá pra fazer isso à distância.",
+          "ancora": "Vamos começar pela escolha.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Com um filho adolescente, dá pra fazer isso à distância.",
+          "ancora": "Vamos começar pela escolha.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Mensagem fictícia no celular da Helena. Um vídeo sem marca chega na resposta."
+          "detalhe": "Três vídeos fictícios, um por vez. Uma nuvem, uma pizza dividida e um cadarço."
         },
         {
-          "ancora": "E quando quem escolheu foi alguém que quer vender?",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "E quando quem escolheu foi alguém que quer vender?",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Passagem clara de dia pela camiseta. Dedé com o celular na mão."
-        },
-        {
-          "ancora": "Pai, olha esse fone! O cara falou que é o melhor que tem.",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "Pai, olha esse fone! O cara falou que é o melhor que tem.",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Vídeo fictício sem marca. Texto legível “Parceria paga” e um cupom. O fone aparece apoiado na mesa."
-        },
-        {
-          "ancora": "Peraí, volta um pouquinho. O que tá escrito ali em cima?",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[curious]"
-        },
-        {
-          "ancora": "Peraí, volta um pouquinho. O que tá escrito ali em cima?",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé volta a tela. Pai continua ao lado."
-        },
-        {
-          "ancora": "Parceria paga. Ih, pai! Pagaram pra ele falar isso?",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[curious]"
-        },
-        {
-          "ancora": "Parceria paga. Ih, pai! Pagaram pra ele falar isso?",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé lê o selo e olha pro pai. Manter o selo."
-        },
-        {
-          "ancora": "Pode até ser um ótimo fone.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Pode até ser um ótimo fone.",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Helena com o selo em tamanho legível."
-        },
-        {
-          "ancora": "O que vocês ainda precisam descobrir antes de acreditar que é o melhor?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa",
-          "pausaS": 5
-        },
-        {
-          "ancora": "Num vídeo só, podem caber três coisas.",
+          "ancora": "E aproveita o que ele já gosta.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Num vídeo só, podem caber três coisas.",
+          "ancora": "E aproveita o que ele já gosta.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Revelar as três partes na ordem da fala, uma por vez, no mesmo vídeo."
+          "detalhe": "O vídeo do polvo aparece parado, com o polvo ainda de uma cor só."
         },
         {
-          "ancora": "Quando seu filho consegue separar essas três coisas, ele pensa antes de acreditar.",
+          "ancora": "O Júlio escolheu um vídeo curtinho sobre o polvo e deixou pro Dedé ver enquanto trabalhava.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Quando seu filho consegue separar essas três coisas, ele pensa antes de acreditar.",
+          "ancora": "O Júlio escolheu um vídeo curtinho sobre o polvo e deixou pro Dedé ver enquanto trabalhava.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Os três recortes ficam lado a lado. Uma mensagem fictícia entra depois."
+          "detalhe": "Dedé assiste sozinho na sala. Corte pra noite, os dois na cozinha. O aparelho fica na bancada."
         },
         {
-          "ancora": "Repara também no que o Júlio não fez.",
+          "ancora": "Filho, me explica uma coisa. Como é que o polvo muda de cor?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Filho, me explica uma coisa. Como é que o polvo muda de cor?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio pergunta com curiosidade de verdade. Prato na mão."
+        },
+        {
+          "ancora": "Ele tem um monte de saquinhos de cor na pele!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Ele tem um monte de saquinhos de cor na pele!",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé mostra na própria mão. Um pedacinho da pele do polvo aparece ao lado."
+        },
+        {
+          "ancora": "Saquinhos? E como é que a cor aparece?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Saquinhos? E como é que a cor aparece?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio para o que tá fazendo pra ouvir."
+        },
+        {
+          "ancora": "Ele estica o saquinho e a cor fica grandona!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Ele estica o saquinho e a cor fica grandona!",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé abre os dedos. O pontinho de cor cresce."
+        },
+        {
+          "ancora": "E depois, como é que a cor some?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "E depois, como é que a cor some?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio continua curioso."
+        },
+        {
+          "ancora": "Ih, pai... Essa parte eu não sei.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Ih, pai... Essa parte eu não sei.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé pensa e percebe que falta um pedaço."
+        },
+        {
+          "ancora": "E agora? O que você faria no lugar do Júlio?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4
+        },
+        {
+          "ancora": "Eu também não sei. Vamos procurar essa parte no vídeo?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Eu também não sei. Vamos procurar essa parte no vídeo?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio enxuga as mãos e se aproxima. O aparelho fica com o filho."
+        },
+        {
+          "ancora": "Peraí que eu acho. Aqui, ó! O saquinho encolhe de novo!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Peraí que eu acho. Aqui, ó! O saquinho encolhe de novo!",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé volta o vídeo e para no lugar certo. O ponto de cor diminui."
+        },
+        {
+          "ancora": "Então me explica tudo, do começo.",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[warmly]"
+        },
+        {
+          "ancora": "Então me explica tudo, do começo.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio encosta na bancada pra ouvir."
+        },
+        {
+          "ancora": "Esticou o saquinho, a cor aparece. Encolheu, ela some!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Esticou o saquinho, a cor aparece. Encolheu, ela some!",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé explica com as mãos, sem olhar pra tela."
+        },
+        {
+          "ancora": "Reparou no que aconteceu?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Reparou no que aconteceu?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O polvo com um pedaço da explicação faltando. O pedaço entra no lugar."
+        },
+        {
+          "ancora": "Pra explicar, a gente precisa lembrar, colocar as ideias em ordem e achar as próprias palavras.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Pra explicar, a gente precisa lembrar, colocar as ideias em ordem e achar as próprias palavras.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma criança apresenta um cartaz sem texto legível. Voltar ao Dedé na cozinha."
+        },
+        {
+          "ancora": "E a tela fez a parte dela.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E a tela fez a parte dela.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A pele do polvo ampliada. O vídeo volta e para."
+        },
+        {
+          "ancora": "Agora repara no jeito de pedir.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Repara também no que o Júlio não fez.",
+          "ancora": "Agora repara no jeito de pedir.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Voltar ao dedo do Dedé no selo. O pai ao lado, em silêncio."
+          "detalhe": "Dois balões. Um com a pergunta de prova, outro com o polvo."
         },
         {
-          "ancora": "Aí na sua casa, cabe em três perguntas.",
+          "ancora": "E você não precisa saber a resposta, viu?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Aí na sua casa, cabe em três perguntas.",
+          "ancora": "E você não precisa saber a resposta, viu?",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Uma pergunta por vez, apontando para o mesmo vídeo do fone."
+          "detalhe": "Helena sorri. O filho explica e o adulto escuta."
         },
         {
-          "ancora": "E conferir também é com ele.",
+          "ancora": "Na sua casa, fica assim.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E conferir também é com ele.",
+          "ancora": "Na sua casa, fica assim.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Separar opinião, relação comercial e teste. Nenhuma compra."
+          "detalhe": "O adulto escolhe um vídeo e confere. Quando acaba, a última cena fica parada."
         },
         {
-          "ancora": "Agora, nem sempre dá pra assistir com ele.",
+          "ancora": "Depois, pede a explicação no horário que der.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Agora, nem sempre dá pra assistir com ele.",
+          "ancora": "Depois, pede a explicação no horário que der.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio na cozinha, de costas. Na sala, o aparelho ainda sem vídeo."
+          "detalhe": "Três momentos do dia. O filho conta em cada um."
         },
         {
-          "ancora": "E o que faz um vídeo ser bom pra isso?",
+          "ancora": "E, se faltar uma parte, vocês voltam no vídeo e procuram juntos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E o que faz um vídeo ser bom pra isso?",
+          "ancora": "E, se faltar uma parte, vocês voltam no vídeo e procuram juntos.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Rever o pano amarelo. Depois, um episódio que termina. Por fim, uma criança que sai do vídeo para fazer."
+          "detalhe": "O filho volta o vídeo. O adulto acompanha."
         },
         {
-          "ancora": "E existem aulas em vídeo feitas desse jeito.",
+          "ancora": "Com os menores, fica por perto enquanto eles assistem.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E existem aulas em vídeo feitas desse jeito.",
+          "ancora": "Com os menores, fica por perto enquanto eles assistem.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma criança pequena estica os braços e depois se encolhe. Manter Helena como narradora."
+        },
+        {
+          "ancora": "Com um filho adolescente, pede ajuda de verdade.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com um filho adolescente, pede ajuda de verdade.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Adulto e filho mais velho à mesa. O filho explica com as mãos. Sem atribuir a Dedé a idade do exemplo."
+        },
+        {
+          "ancora": "E no dia em que você não consegue perguntar?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E no dia em que você não consegue perguntar?",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
           "detalhe": "Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração."
         },
         {
-          "ancora": "O vídeo é curto e mostra uma parte só.",
+          "ancora": "O vídeo é curtinho.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "O vídeo é curto e mostra uma parte só.",
+          "ancora": "O vídeo é curtinho.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da aula. O vídeo à esquerda e o espaço de criar à direita."
+          "detalhe": "Trecho real do vídeo da aula, com o quadrado girado e os quatro lados contados."
         },
         {
-          "ancora": "Já sei! Agora é a minha vez!",
+          "ancora": "E, logo em seguida, vem a atividade sobre o que ela acabou de ver.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E, logo em seguida, vem a atividade sobre o que ela acabou de ver.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Tela real da atividade. O triângulo virado e as opções dois, três e quatro."
+        },
+        {
+          "ancora": "Três! Ele só virou de lado!",
           "alvo": "debinha-crianca",
           "pose": "falando",
           "tom": "[excited]"
         },
         {
-          "ancora": "Já sei! Agora é a minha vez!",
+          "ancora": "Três! Ele só virou de lado!",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha sai do vídeo e começa a montar os comandos do cachorro."
+          "detalhe": "Debinha toca no três."
         },
         {
-          "ancora": "Ela assiste, experimenta e, se esqueceu alguma coisa, volta o vídeo e vê de novo.",
+          "ancora": "Olha que legal. Repetir o vídeo não resolve, porque a figura mudou.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Ela assiste, experimenta e, se esqueceu alguma coisa, volta o vídeo e vê de novo.",
+          "ancora": "Olha que legal. Repetir o vídeo não resolve, porque a figura mudou.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. O vídeo volta um pedaço e a criança continua a montagem."
+          "detalhe": "Tela real. Ao lado, o quadrado do vídeo e o triângulo da atividade."
         },
         {
           "ancora": "E vale o que a gente combinou na aula passada.",
@@ -5317,43 +5438,31 @@
           "ancora": "E vale o que a gente combinou na aula passada.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Adulto ao lado na primeira vez. Depois, o filho mostra a criação pronta."
+          "detalhe": "Adulto ao lado na primeira vez. Depois, o filho explica com o aparelho guardado."
         },
         {
-          "ancora": "Com os menores, vê um trecho antes, olha a idade indicada e desliga aquela opção que já emenda um vídeo no outro.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Com os menores, vê um trecho antes, olha a idade indicada e desliga aquela opção que já emenda um vídeo no outro.",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Adulto escolhe um episódio. Quando acaba, a última cena fica parada e a criança conta para o adulto."
-        },
-        {
-          "ancora": "Então, guarda assim. Escolher o vídeo é não deixar o aplicativo decidir tudo por vocês.",
+          "ancora": "Então, guarda assim. Escolher um bom vídeo é a primeira metade.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Então, guarda assim. Escolher o vídeo é não deixar o aplicativo decidir tudo por vocês.",
+          "ancora": "Então, guarda assim. Escolher um bom vídeo é a primeira metade.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A sequência automática para. O dedo do filho escolhe."
+          "detalhe": "Rever o vídeo do polvo e o Dedé explicando na cozinha."
         },
         {
-          "ancora": "A sua parte é separar o que vale a pena e perguntar Quem ganha com isso?",
+          "ancora": "A sua parte é escolher e querer entender.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "A sua parte é separar o que vale a pena e perguntar Quem ganha com isso?",
+          "ancora": "A sua parte é escolher e querer entender.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O pai pergunta. O filho mostra o selo."
+          "detalhe": "Júlio escuta. Dedé explica."
         },
         {
           "ancora": "E sabe como você percebe que deu certo?",
@@ -5365,19 +5474,19 @@
           "ancora": "E sabe como você percebe que deu certo?",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena sorri. O selo de parceria paga na tela."
+          "detalhe": "Helena sorri. Dedé volta o vídeo."
         },
         {
-          "ancora": "Olha quanta coisa coube em vídeos que eles já iam assistir.",
+          "ancora": "Agora olha os três jeitos juntos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Olha quanta coisa coube em vídeos que eles já iam assistir.",
+          "ancora": "Agora olha os três jeitos juntos.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Rever motor, meia, gato, skate e selo, um por vez."
+          "detalhe": "Rever a asa, a meia e o polvo, um por vez."
         },
         {
           "ancora": "E, se amanhã passar um avião e você disser Olhei pro motor dessa vez, hein?, seu filho vai saber que você prestou atenção.",
@@ -5409,75 +5518,91 @@
       "marcos": [
         {
           "funcao": "Explicação",
-          "texto": "Quem escolhe o próximo?",
+          "texto": "O que fica depois do vídeo?",
           "arte": "filme",
           "foco": "Helena",
-          "ancora": "Até aqui, a gente viu o que seu filho pode fazer com um vídeo.",
+          "ancora": "E quando não dá pra assistir junto nem pra passar ali e deixar uma pista?",
           "linha": 1
         },
         {
-          "funcao": "Situação",
-          "texto": "Um atrás do outro",
-          "arte": "filme",
-          "foco": "Dedé",
-          "ancora": "Sabe aqueles vídeos curtinhos, um atrás do outro?",
-          "linha": 3
-        },
-        {
-          "funcao": "Impasse",
-          "texto": "Esse fone é o melhor?",
-          "arte": "fone",
-          "foco": "Dedé",
-          "ancora": "E quando quem escolheu foi alguém que quer vender?",
-          "linha": 8
-        },
-        {
           "funcao": "Explicação",
-          "texto": "Três coisas no mesmo vídeo",
+          "texto": "Que vídeo vale a pena?",
           "arte": "busca",
           "foco": "Helena",
-          "ancora": "Num vídeo só, podem caber três coisas.",
+          "ancora": "Vamos começar pela escolha.",
+          "linha": 4
+        },
+        {
+          "funcao": "Situação",
+          "texto": "Como é que o polvo muda de cor?",
+          "arte": "polvo",
+          "foco": "Dedé",
+          "ancora": "O Júlio escolheu um vídeo curtinho sobre o polvo e deixou pro Dedé ver enquanto trabalhava.",
+          "linha": 6
+        },
+        {
+          "funcao": "Resposta",
+          "texto": "Vamos procurar essa parte?",
+          "arte": "voltavideo",
+          "foco": "Dedé",
+          "ancora": "Eu também não sei. Vamos procurar essa parte no vídeo?",
           "linha": 14
         },
         {
-          "funcao": "Passo a passo",
-          "texto": "Como conferir junto?",
-          "arte": "busca",
+          "funcao": "Explicação",
+          "texto": "Por que explicar ajuda tanto?",
+          "arte": "fala",
           "foco": "Helena",
-          "ancora": "Aí na sua casa, cabe em três perguntas.",
-          "linha": 17
+          "ancora": "Reparou no que aconteceu?",
+          "linha": 18
         },
         {
-          "funcao": "Aplicação",
-          "texto": "Quando você escolhe",
-          "arte": "volta",
+          "funcao": "Comparação",
+          "texto": "Pergunta de prova ou curiosidade?",
+          "arte": "fala",
           "foco": "Helena",
-          "ancora": "Agora, nem sempre dá pra assistir com ele.",
-          "linha": 19
-        },
-        {
-          "funcao": "Exemplo",
-          "texto": "Uma aula que para na hora certa",
-          "arte": "kids-logo",
-          "foco": "Debinha",
-          "ancora": "E existem aulas em vídeo feitas desse jeito.",
+          "ancora": "Agora repara no jeito de pedir.",
           "linha": 21
         },
         {
-          "funcao": "Fechamento",
-          "texto": "Escolher o vídeo, em poucas palavras",
-          "arte": "filme",
+          "funcao": "Passo a passo",
+          "texto": "Como pedir na sua casa?",
+          "arte": "convite",
           "foco": "Helena",
-          "ancora": "Então, guarda assim. Escolher o vídeo é não deixar o aplicativo decidir tudo por vocês.",
-          "linha": 27
+          "ancora": "Na sua casa, fica assim.",
+          "linha": 23
+        },
+        {
+          "funcao": "Aplicação",
+          "texto": "E com os menores? E com o adolescente?",
+          "arte": "desenho",
+          "foco": "Helena",
+          "ancora": "Com os menores, fica por perto enquanto eles assistem.",
+          "linha": 26
+        },
+        {
+          "funcao": "Exemplo",
+          "texto": "A pergunta logo depois do vídeo",
+          "arte": "kids-logo",
+          "foco": "Debinha",
+          "ancora": "E no dia em que você não consegue perguntar?",
+          "linha": 28
         },
         {
           "funcao": "Fechamento",
-          "texto": "Vou lembrar disso",
+          "texto": "Pedir a explicação, em poucas palavras",
+          "arte": "polvo",
+          "foco": "Helena",
+          "ancora": "Então, guarda assim. Escolher um bom vídeo é a primeira metade.",
+          "linha": 34
+        },
+        {
+          "funcao": "Fechamento",
+          "texto": "Os três jeitos num vídeo",
           "arte": "coracao",
           "foco": "Helena",
-          "ancora": "Olha quanta coisa coube em vídeos que eles já iam assistir.",
-          "linha": 30
+          "ancora": "Agora olha os três jeitos juntos.",
+          "linha": 37
         }
       ]
     },

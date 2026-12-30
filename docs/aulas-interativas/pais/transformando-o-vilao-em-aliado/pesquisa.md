@@ -151,7 +151,7 @@ A [meta-análise sobre transferência entre componentes das funções executivas
 
 A [revisão de Taylor e colaboradores](https://www.sciencedirect.com/science/article/pii/S1747938X2400023X) reuniu 100 estimativas de efeito e 1.288 participantes. A associação média com aprendizagem foi pequena, g de 0,198, com intervalo de confiança de 95% de 0,059 a 0,337. Há limitações de tamanho de amostra e variedade dos estudos. É inadequado transportar esse número para adolescentes ou dizer que cada pergunta melhora a aprendizagem. A [orientação da AAP sobre assistir em companhia](https://www.healthychildren.org/English/family-life/Media/Pages/why-co-viewing-is-important-tips-to-share-screen-time-with-your-kids.aspx) dá exemplos de conversa contextual.
 
-Na aula 4, Júlio volta porque prometeu voltar. O filho aponta o motor. Pode bastar dizer “Ah, eu tava olhando pro bico!”. Comparar exige olhar para o mesmo detalhe nos dois aviões. Na história da meia, juntar pistas permite prever. Na indicação de um fone, a pergunta muda para quem ganha com a recomendação e como conferir o que foi dito. Quando Debinha quer ouvir, o pai para. Esse limite faz parte da atividade.
+Na aula 4, Júlio volta porque prometeu voltar. O filho aponta o motor. Pode bastar dizer “Ah, eu tava olhando pro bico!”. Comparar exige olhar para o mesmo detalhe nos dois aviões. Na história da meia, juntar pistas permite prever. No vídeo do polvo, explicar ao pai faz o filho lembrar, organizar e perceber o que ainda não entendeu. Os saquinhos de cor são os cromatóforos: o músculo em volta estica o saquinho e a cor aparece, e a cor some quando ele encolhe. Na página sobre propaganda, a pergunta muda para quem ganha com a recomendação e como conferir o que foi dito.
 
 ### Jogar e perceber a tentativa
 

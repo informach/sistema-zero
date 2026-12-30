@@ -27,7 +27,7 @@ As falas das aulas 1 e 2 ficaram como foram aprovadas. A aula 3 foi aprovada com
 * Quem não consegue assistir junto tem uma saída na própria aula, sem culpa: um palpite antes de sair, uma pergunta no jantar, uma atividade que orienta.
 * A atividade recebe só o convite, com o nome dela. Como funciona fica na tela da atividade, que pode mudar sem regravar o vídeo.
 * Os exemplos do aplicativo aparecem pela marca e pelas telas reais. A fala não diz de quem é o aplicativo.
-* Aula 4. Assistir junto, deixar uma pista rápida e ouvir depois, escolher o vídeo.
+* Aula 4. Assistir junto, deixar uma pista rápida e ouvir depois, escolher um vídeo que ensina e pedir a explicação.
 * Aula 5. Três perguntas pra olhar um jogo, ajudar entre as rodadas e fazer do jogo um assunto. Entrou a conversa com um estranho.
 * Aula 6. Contar pra quem não viu, ouvir e ler o recado no lugar do outro.
 * Aula 7. Começar pela pergunta, conferir quem mostrou e usar a inteligência artificial sem entregar a parte de pensar.
@@ -65,7 +65,7 @@ Uma pessoa sozinha consegue testar o mapa pela leitura simulada. No modo com con
 
 ## Conferência local
 
-As verificações desta edição cobrem dez roteiros, 28 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 102 páginas, 30 campos e 99 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
+As verificações desta edição cobrem dez roteiros, 28 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 103 páginas, 30 campos e 100 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
 
 ## Dois resultados a verificar com as famílias
 
@@ -73,6 +73,6 @@ Depois da aula 3, peça ao responsável que escolha uma atividade real e diga qu
 
 ## O que ainda precisa de validação
 
-A previsão de cerca de 73 minutos de fala com pausas para pensar é calculada a partir do texto. A duração do certificado permanece a cadastrada de duas horas, considerando a proposta de prática e aplicação. Não houve gravação, validação do ritmo com vozes, arte animada final, teste em celular físico, pesquisa de campo ou teste de aprendizagem com famílias. A leitura guiada é um ensaio visual. Não representa um vídeo pronto.
+A previsão de cerca de 125 minutos de fala com pausas para pensar é calculada a partir do texto. A duração do certificado permanece a cadastrada de duas horas, considerando a proposta de prática e aplicação. Não houve gravação, validação do ritmo com vozes, arte animada final, teste em celular físico, pesquisa de campo ou teste de aprendizagem com famílias. A leitura guiada é um ensaio visual. Não representa um vídeo pronto.
 
 Nada foi publicado. Antes de trocar de edição no ambiente de homologação, conferir a correspondência entre aulas antigas e novas, o deslocamento do certificado, anexos, progresso de famílias existentes, acesso avulso e por assinatura. Os MP4, receitas e relatórios de validação antigos são referências históricas. Para a nova edição, usar apenas os 28 identificadores do arquivo cenas.json.

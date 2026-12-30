@@ -82,15 +82,23 @@
 
 [long pause]
 
-[thoughtful] Hum... Teve um de skate que era muito bom. Deixa eu achar!
+[thoughtful] Ele tem um monte de saquinhos de cor na pele!
 
 [long pause]
 
-[thoughtful] Pai, olha esse fone! O cara falou que é o melhor que tem.
+[thoughtful] Ele estica o saquinho e a cor fica grandona!
 
 [long pause]
 
-[curious] Parceria paga. Ih, pai! Pagaram pra ele falar isso?
+[thoughtful] Ih, pai... Essa parte eu não sei.
+
+[long pause]
+
+[thoughtful] Peraí que eu acho. Aqui, ó! O saquinho encolhe de novo!
+
+[long pause]
+
+[thoughtful] Esticou o saquinho, a cor aparece. Encolheu, ela some!
 
 [long pause]
 

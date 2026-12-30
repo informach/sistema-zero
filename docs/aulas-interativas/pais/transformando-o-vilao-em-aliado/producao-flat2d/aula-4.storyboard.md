@@ -1,6 +1,6 @@
 # Aula 4 · Quando ele diz “vem ver esse vídeo”
 
-Usar um vídeo que seu filho já assiste pra ele observar, comparar, prever e desconfiar. Entrar na conversa mesmo sem convite.
+Usar um vídeo pra seu filho observar, comparar, descobrir e explicar o que entendeu. Entrar na conversa mesmo sem convite.
 
 [Fala integral](../transformando-o-vilao-em-aliado-aula-4.roteiro.md) · [Direção e continuidade](README.md) · [Alinhamento](ALINHAMENTO.md)
 
@@ -157,66 +157,88 @@ Dar uma pista rápida enquanto o filho assiste, voltar pro que estava fazendo e 
 
 **Último quadro.** Helena sorri. Debinha chega correndo à cozinha.
 
-## video-a4-conferir · Quem escolheu esse vídeo?
+## video-a4-conferir · Agora me explica
 
-Perceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e saber escolher um vídeo que faz a criança participar. Cerca de 321 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Escolher um vídeo que ensina, pedir pro filho explicar o que entendeu e reconhecer uma aula que já faz isso com a criança. Cerca de 375 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Até aqui, a gente viu o que seu filho pode fazer com um vídeo.” | medio-da-professora | Três vídeos fictícios. Um escolhido pelo dedo, um que entra sozinho, um com selo de propaganda. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 2 | “Escolher e desconfiar também se aprende.” | medio-da-professora | Helena em quadro. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 3 | “Sabe aqueles vídeos curtinhos, um atrás do outro?” | medio-da-professora | Quatro vídeos fictícios passam na tela do Dedé, sem marca de aplicativo. Júlio na poltrona ao lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 4 | “Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?” | proximo | Júlio pergunta com interesse. O aparelho continua com o filho. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 5 | “Hum... Teve um de skate que era muito bom. Deixa eu achar!” | proximo | Dedé para de passar. Olha pra cima, tentando lembrar. Depois volta a tela. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 6 | “Reparou que ele parou?” | medio-da-professora | A sequência automática para. O dedo do Dedé volta até o vídeo do skate. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Situação |
-| 7 | “Com um filho adolescente, dá pra fazer isso à distância.” | medio-da-professora | Mensagem fictícia no celular da Helena. Um vídeo sem marca chega na resposta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 8 | “E quando quem escolheu foi alguém que quer vender?” | medio-da-professora | Passagem clara de dia pela camiseta. Dedé com o celular na mão. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
-| 9 | “Pai, olha esse fone! O cara falou que é o melhor que tem.” | proximo | Vídeo fictício sem marca. Texto legível “Parceria paga” e um cupom. O fone aparece apoiado na mesa. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
-| 10 | “Peraí, volta um pouquinho. O que tá escrito ali em cima?” | proximo | Dedé volta a tela. Pai continua ao lado. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
-| 11 | “Parceria paga. Ih, pai! Pagaram pra ele falar isso?” | proximo | Dedé lê o selo e olha pro pai. Manter o selo. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
-| 12 | “Pode até ser um ótimo fone.” | medio-da-professora | Helena com o selo em tamanho legível. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
-| 13 | “O que vocês ainda precisam descobrir antes de acreditar que é o melhor?” | medio-da-professora | Helena com o selo em tamanho legível. Não exibir comparação durante a pausa. Pausa de 5 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Impasse |
-| 14 | “Num vídeo só, podem caber três coisas.” | medio-da-professora | Revelar as três partes na ordem da fala, uma por vez, no mesmo vídeo. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 15 | “Quando seu filho consegue separar essas três coisas, ele pensa antes de acreditar.” | medio-da-professora | Os três recortes ficam lado a lado. Uma mensagem fictícia entra depois. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 16 | “Repara também no que o Júlio não fez.” | medio-da-professora | Voltar ao dedo do Dedé no selo. O pai ao lado, em silêncio. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 17 | “Aí na sua casa, cabe em três perguntas.” | medio-da-professora | Uma pergunta por vez, apontando para o mesmo vídeo do fone. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 18 | “E conferir também é com ele.” | medio-da-professora | Separar opinião, relação comercial e teste. Nenhuma compra. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 19 | “Agora, nem sempre dá pra assistir com ele.” | medio-da-professora | Júlio na cozinha, de costas. Na sala, o aparelho ainda sem vídeo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 20 | “E o que faz um vídeo ser bom pra isso?” | medio-da-professora | Rever o pano amarelo. Depois, um episódio que termina. Por fim, uma criança que sai do vídeo para fazer. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 21 | “E existem aulas em vídeo feitas desse jeito.” | medio-da-professora | Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
-| 22 | “O vídeo é curto e mostra uma parte só.” | detalhe | Tela real da aula. O vídeo à esquerda e o espaço de criar à direita. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 23 | “Já sei! Agora é a minha vez!” | proximo | Debinha sai do vídeo e começa a montar os comandos do cachorro. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
-| 24 | “Ela assiste, experimenta e, se esqueceu alguma coisa, volta o vídeo e vê de novo.” | detalhe | Tela real. O vídeo volta um pedaço e a criança continua a montagem. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 25 | “E vale o que a gente combinou na aula passada.” | medio-da-professora | Adulto ao lado na primeira vez. Depois, o filho mostra a criação pronta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
-| 26 | “Com os menores, vê um trecho antes, olha a idade indicada e desliga aquela opção que já emenda um vídeo no outro.” | medio-da-professora | Adulto escolhe um episódio. Quando acaba, a última cena fica parada e a criança conta para o adulto. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Exemplo |
-| 27 | “Então, guarda assim. Escolher o vídeo é não deixar o aplicativo decidir tudo por vocês.” | medio-da-professora | A sequência automática para. O dedo do filho escolhe. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 28 | “A sua parte é separar o que vale a pena e perguntar Quem ganha com isso?” | medio-da-professora | O pai pergunta. O filho mostra o selo. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 29 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. O selo de parceria paga na tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 30 | “Olha quanta coisa coube em vídeos que eles já iam assistir.” | medio-da-professora | Rever motor, meia, gato, skate e selo, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 31 | “E, se amanhã passar um avião e você disser Olhei pro motor dessa vez, hein?, seu filho vai saber que você prestou atenção.” | medio-da-professora | Pai e filho olham o avião. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 32 | “Agora é a sua vez.” | medio-da-professora | Encerrar no acesso à prática. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 1 | “E quando não dá pra assistir junto nem pra passar ali e deixar uma pista?” | medio-da-professora | Júlio trabalhando na mesa. Na sala, o aparelho ainda sem vídeo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 2 | “Só que tem uma coisa que acontece muito.” | medio-da-professora | Um vídeo termina. O filho abre a boca pra contar e trava. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 3 | “Por isso, o grande pulo do gato vem depois que o vídeo acaba.” | medio-da-professora | Helena em primeiro plano. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
+| 4 | “Vamos começar pela escolha.” | medio-da-professora | Três vídeos fictícios, um por vez. Uma nuvem, uma pizza dividida e um cadarço. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 5 | “E aproveita o que ele já gosta.” | medio-da-professora | O vídeo do polvo aparece parado, com o polvo ainda de uma cor só. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 6 | “O Júlio escolheu um vídeo curtinho sobre o polvo e deixou pro Dedé ver enquanto trabalhava.” | conjunto | Dedé assiste sozinho na sala. Corte pra noite, os dois na cozinha. O aparelho fica na bancada. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 7 | “Filho, me explica uma coisa. Como é que o polvo muda de cor?” | proximo | Júlio pergunta com curiosidade de verdade. Prato na mão. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 8 | “Ele tem um monte de saquinhos de cor na pele!” | proximo | Dedé mostra na própria mão. Um pedacinho da pele do polvo aparece ao lado. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 9 | “Saquinhos? E como é que a cor aparece?” | proximo | Júlio para o que tá fazendo pra ouvir. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 10 | “Ele estica o saquinho e a cor fica grandona!” | proximo | Dedé abre os dedos. O pontinho de cor cresce. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 11 | “E depois, como é que a cor some?” | proximo | Júlio continua curioso. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 12 | “Ih, pai... Essa parte eu não sei.” | proximo | Dedé pensa e percebe que falta um pedaço. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 13 | “E agora? O que você faria no lugar do Júlio?” | proximo | O rosto do Dedé pensando. Júlio em silêncio ao lado. Não mostrar a resposta. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Situação |
+| 14 | “Eu também não sei. Vamos procurar essa parte no vídeo?” | proximo | Júlio enxuga as mãos e se aproxima. O aparelho fica com o filho. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 15 | “Peraí que eu acho. Aqui, ó! O saquinho encolhe de novo!” | proximo | Dedé volta o vídeo e para no lugar certo. O ponto de cor diminui. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 16 | “Então me explica tudo, do começo.” | proximo | Júlio encosta na bancada pra ouvir. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 17 | “Esticou o saquinho, a cor aparece. Encolheu, ela some!” | proximo | Dedé explica com as mãos, sem olhar pra tela. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 18 | “Reparou no que aconteceu?” | medio-da-professora | O polvo com um pedaço da explicação faltando. O pedaço entra no lugar. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 19 | “Pra explicar, a gente precisa lembrar, colocar as ideias em ordem e achar as próprias palavras.” | medio-da-professora | Uma criança apresenta um cartaz sem texto legível. Voltar ao Dedé na cozinha. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 20 | “E a tela fez a parte dela.” | medio-da-professora | A pele do polvo ampliada. O vídeo volta e para. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 21 | “Agora repara no jeito de pedir.” | medio-da-professora | Dois balões. Um com a pergunta de prova, outro com o polvo. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 22 | “E você não precisa saber a resposta, viu?” | medio-da-professora | Helena sorri. O filho explica e o adulto escuta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 23 | “Na sua casa, fica assim.” | medio-da-professora | O adulto escolhe um vídeo e confere. Quando acaba, a última cena fica parada. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 24 | “Depois, pede a explicação no horário que der.” | medio-da-professora | Três momentos do dia. O filho conta em cada um. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 25 | “E, se faltar uma parte, vocês voltam no vídeo e procuram juntos.” | medio-da-professora | O filho volta o vídeo. O adulto acompanha. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 26 | “Com os menores, fica por perto enquanto eles assistem.” | medio-da-professora | Uma criança pequena estica os braços e depois se encolhe. Manter Helena como narradora. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 27 | “Com um filho adolescente, pede ajuda de verdade.” | medio-da-professora | Adulto e filho mais velho à mesa. O filho explica com as mãos. Sem atribuir a Dedé a idade do exemplo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 28 | “E no dia em que você não consegue perguntar?” | medio-da-professora | Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da aula. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
+| 29 | “O vídeo é curtinho.” | detalhe | Trecho real do vídeo da aula, com o quadrado girado e os quatro lados contados. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 30 | “E, logo em seguida, vem a atividade sobre o que ela acabou de ver.” | detalhe | Tela real da atividade. O triângulo virado e as opções dois, três e quatro. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 31 | “Três! Ele só virou de lado!” | proximo | Debinha toca no três. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 32 | “Olha que legal. Repetir o vídeo não resolve, porque a figura mudou.” | detalhe | Tela real. Ao lado, o quadrado do vídeo e o triângulo da atividade. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 33 | “E vale o que a gente combinou na aula passada.” | medio-da-professora | Adulto ao lado na primeira vez. Depois, o filho explica com o aparelho guardado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
+| 34 | “Então, guarda assim. Escolher um bom vídeo é a primeira metade.” | medio-da-professora | Rever o vídeo do polvo e o Dedé explicando na cozinha. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 35 | “A sua parte é escolher e querer entender.” | medio-da-professora | Júlio escuta. Dedé explica. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 36 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. Dedé volta o vídeo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 37 | “Agora olha os três jeitos juntos.” | medio-da-professora | Rever a asa, a meia e o polvo, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 38 | “E, se amanhã passar um avião e você disser Olhei pro motor dessa vez, hein?, seu filho vai saber que você prestou atenção.” | medio-da-professora | Pai e filho olham o avião. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 39 | “Agora é a sua vez.” | medio-da-professora | Encerrar no acesso à prática. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 7. “Me manda o melhor vídeo que você viu hoje.”
-- Linha 14. “Esse fone tem microfone.”
-- Linha 14. “É o melhor que tem.”
-- Linha 16. “Isso é propaganda, não acredita”
-- Linha 28. “Quem ganha com isso?”
-- Linha 29. “Ah, isso aqui é propaganda!”
-- Linha 31. “Olhei pro motor dessa vez, hein?”
-- Linha 32. “Assiste comigo?”
+- Linha 3. “Agora me explica?”
+- Linha 19. “com as suas palavras”
+- Linha 21. “O que você aprendeu hoje?”
+- Linha 21. “Nada”
+- Linha 24. “Me explica como é que isso funciona?”
+- Linha 24. “E como é que a cor some?”
+- Linha 26. “Faz pra mim como é que o polvo faz?”
+- Linha 27. “Eu nunca entendi direito o que é inflação. Você me explica?”
+- Linha 32. “Agora me explica”
+- Linha 33. “Por que o quadrado virou e continuou quadrado?”
+- Linha 36. “Peraí, deixa eu ver essa parte de novo!”
+- Linha 38. “Olhei pro motor dessa vez, hein?”
+- Linha 39. “Assiste comigo?”
 
-**Júlio** “Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?”
+**Júlio** “Filho, me explica uma coisa. Como é que o polvo muda de cor?”
 
-**Dedé** “Hum... Teve um de skate que era muito bom. Deixa eu achar!”
+**Dedé** “Ele tem um monte de saquinhos de cor na pele!”
 
-**Dedé** “Pai, olha esse fone! O cara falou que é o melhor que tem.”
+**Júlio** “Saquinhos? E como é que a cor aparece?”
 
-**Júlio** “Peraí, volta um pouquinho. O que tá escrito ali em cima?”
+**Dedé** “Ele estica o saquinho e a cor fica grandona!”
 
-**Dedé** “Parceria paga. Ih, pai! Pagaram pra ele falar isso?”
+**Júlio** “E depois, como é que a cor some?”
 
-**Debinha** “Já sei! Agora é a minha vez!”
+**Dedé** “Ih, pai... Essa parte eu não sei.”
+
+**Júlio** “Eu também não sei. Vamos procurar essa parte no vídeo?”
+
+**Dedé** “Peraí que eu acho. Aqui, ó! O saquinho encolhe de novo!”
+
+**Júlio** “Então me explica tudo, do começo.”
+
+**Dedé** “Esticou o saquinho, a cor aparece. Encolheu, ela some!”
+
+**Debinha** “Três! Ele só virou de lado!”
 
 **Último quadro.** Encerrar no acesso à prática.
