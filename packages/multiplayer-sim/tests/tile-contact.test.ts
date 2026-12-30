@@ -304,6 +304,56 @@ test('na troca de vez, o corpo de peças para de andar e a queda continua', asyn
   }
 })
 
+test('no fim da rodada, o corpo de peças para de andar e a queda continua', async () => {
+  // O fim da rodada solta o controle de tudo o que anda (29/12/2026, `turns::release_all`): depois
+  // do fim, o kernel recusa a seta, inclusive a soltura, e o herói seguia andando para sempre.
+  const rules = tileRules('cooperative', (value) => {
+    ;(value.actions as unknown[]).push({
+      id: 'fim',
+      trigger: 'input',
+      allowedRoles: ['player'],
+      phaseIds: [],
+      arguments: [],
+      condition: { kind: 'literal', value: true },
+      effects: [
+        { kind: 'result', winner: { kind: 'literal', value: { kind: 'player-ref', slot: 1 } } },
+      ],
+    })
+  })
+  const config = await load2dFixture()
+  const game = await createSimulation({ ...config, rules })
+  try {
+    let seq = 0
+    const input = (action: string, values: number[]) => ({
+      playerSlot: 1,
+      seatEpoch: 1,
+      seq: ++seq,
+      tick: game.state.tick + 1,
+      action,
+      values,
+    })
+    while (game.state.tick < 25) step(game)
+    // Anda e pula: no tick do fim, o herói está no ar e andando.
+    for (let tick = 0; tick < 4; tick++) step(game, [input('andar', [1, 1])])
+    expect(hero(game).velocity[0]).toBe(MOVE)
+    expect(step(game, [input('fim', [])]).outcomes[0]?.accepted).toBe(true)
+    expect(game.state.finished).toBe(true)
+    expect(game.state.winner).toBe(1)
+    const x = hero(game).position[0]
+    for (let tick = 0; tick < 30; tick++) {
+      // A seta segurada depois do fim continua recusada.
+      expect(step(game, [input('andar', [1, 0])]).outcomes[0]?.accepted).toBe(false)
+    }
+    expect(hero(game).velocity[0]).toBe(0)
+    // A queda é da física: o herói voltou ao chão (o pé a menos de 1 px dele) sem andar.
+    expect(hero(game).position[1] - HALF[1]).toBeGreaterThan(1 - INSET)
+    expect(hero(game).position[1] - HALF[1]).toBeLessThanOrEqual(1)
+    expect(Math.abs(hero(game).position[0] - x)).toBeLessThan(INSET)
+  } finally {
+    game.dispose()
+  }
+})
+
 test('a validação recusa o corpo de peças fora da régua (Core e kernel)', async () => {
   const config = await load2dFixture()
   const cases: [string, (rules: Record<string, unknown>) => void][] = [

@@ -14,11 +14,20 @@ import {
   Quadradinhos,
   type TintaDoPc,
 } from '@sistemazero/ui/kids/computador'
-import { type ComponentProps, type ReactNode, useEffect, useRef } from 'react'
+import {
+  type ComponentProps,
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+} from 'react'
 import { desde } from '../kids'
 import { Figura } from './figura'
 import type { Programa } from './programas'
 
+/** A prévia é inerte, inclusive para os atalhos ouvidos no documento. */
+export const EmDemonstracao = createContext(false)
 type PropsDaJanela = ComponentProps<typeof JanelaDoPrograma>
 
 /** O que cada programa recebe do computador. */
@@ -135,7 +144,8 @@ export function naTela(tela: Tela, f: MachineFile, escolhidos: readonly string[]
   return {
     id: f.id,
     nome: f.name,
-    tipo: f.kind,
+    // Quem ainda não lê distingue o passarinho do violão pelo desenho, não pela nota musical.
+    tipo: faixa === 'faisca' && f.kind === 'som' && f.art ? 'imagem' : f.kind,
     imagem: imagemDe(f, tintasDe(tela.c.draw?.colors ?? ['verde', 'azul', 'amarelo'])),
     nota:
       (mexeu ? undefined : f.note) ??
@@ -167,10 +177,11 @@ export function escrevendo(alvo: EventTarget) {
  * continua do navegador.
  */
 export function useAtalhos(ligado: boolean, atalho: (tecla: string, e: KeyboardEvent) => boolean) {
+  const demonstracao = useContext(EmDemonstracao)
   const agora = useRef(atalho)
   agora.current = atalho
   useEffect(() => {
-    if (!ligado) return
+    if (!ligado || demonstracao) return
     const ouvir = (e: KeyboardEvent) => {
       const alvo = e.target
       if (e.defaultPrevented || !(alvo instanceof Element)) return
@@ -184,7 +195,7 @@ export function useAtalhos(ligado: boolean, atalho: (tecla: string, e: KeyboardE
     }
     document.addEventListener('keydown', ouvir)
     return () => document.removeEventListener('keydown', ouvir)
-  }, [ligado])
+  }, [ligado, demonstracao])
 }
 
 /** Um campo que nasce por um toque já recebe o foco. */

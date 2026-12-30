@@ -1,5 +1,5 @@
 import type { CorDeFuncao } from '../regua'
-import type { Materia } from './tipos'
+import type { LugarDoMapa, Materia } from './tipos'
 import { barco, bola, elipse, forma, grupo, ret, traco } from './traco'
 
 /** A terra de uma ilha: beira, chão e a cor da placa e das paradas. */
@@ -44,9 +44,9 @@ export function ilha(
   [beira, chao]: Terra,
   jeito = 0,
 ): string {
-  const lados = 44
-  const cheia = 2 / 3.7
-  const onda = Math.min(w, h) * 0.014
+  const lados = 32
+  const cheia = 2 / (h > w * 1.15 ? 3.8 : 2.85)
+  const onda = Math.min(w, h) * 0.008
   const d = curvaFechada(
     Array.from({ length: lados }, (_, i) => {
       const a = (i / lados) * Math.PI * 2
@@ -57,21 +57,11 @@ export function ilha(
       return [x + raio(c, w / 2), y + raio(s, h / 2)] as const
     }),
   )
-  return `<path d="${d}" fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="30"/><path d="${d}" transform="translate(0 15)" fill="${beira}" stroke="${beira}" stroke-width="7"/><path d="${d}" fill="${chao}" stroke="#fff" stroke-width="7"/>`
+  return `<path d="${d}" fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="21"/><path d="${d}" transform="translate(0 10)" fill="${beira}" stroke="${beira}" stroke-width="5"/><path d="${d}" fill="${chao}" stroke="#fff" stroke-width="5"/>`
 }
 
-const ILHA_DA_FAISCA =
-  'M-219 18C-221 -42 -195 -91 -123 -113Q-73 -147 7 -135C66 -138 125 -139 168 -91Q225 -59 219 12C232 78 186 108 126 121Q52 151 -22 138C-85 145 -146 121 -170 104Q-226 78 -219 18Z'
-/** A ilha grande da Faísca, de 446 por 296, esticada por `sx` e `sy`. */
-export function ilhaDaFaisca(
-  x: number,
-  y: number,
-  sx: number,
-  sy: number,
-  [beira, chao]: Terra,
-): string {
-  return `<g transform="translate(${x} ${y}) scale(${sx} ${sy})">${forma(ILHA_DA_FAISCA, '#a3dfea', '#dffaff', 27)}<g transform="translate(0 12)">${forma(ILHA_DA_FAISCA, beira, beira, 7)}</g>${forma(ILHA_DA_FAISCA, chao, '#fff', 5)}${traco('M-189 43l5 -4 6 6 5 -6M101 -72l5 -5 6 5 7 -5M-35 107l5 -5 6 5 6 -5', beira, 4)}</g>`
-}
+export const terraDaIlha = (lugares: readonly LugarDoMapa[], i: number): Terra =>
+  lugares[i]?.nome && lugares[i]?.paradas.length === 1 ? AREIA : terraDoLugar(i)
 
 const cargueiro = (x: number, y: number, s: number) =>
   grupo(

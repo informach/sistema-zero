@@ -1256,6 +1256,9 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   movimento. Nos turnos, a soltura fora da vez é recusada pelo kernel; desde o lote C2 (26/12,
   `docs/qa/multiplayer/PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md`) o kernel solta o controle de
   quem perde a vez (`turns::release`), e o ensaio prova também a vez passando com a seta apertada.
+  Desde 29/12 (`docs/qa/multiplayer/MP-34-KERNEL-FIM-20261229.md`) o fim da rodada (`result` ou
+  `round end`) solta o controle de tudo o que anda (`turns::release_all`: o andar para, a queda
+  continua) e a fase de turnos que vem de uma fase sem vez solta todas as vagas fora da vez.
 
 ## Pygame Zero na partida: a execução protegida do Actor (23/12/2026)
 

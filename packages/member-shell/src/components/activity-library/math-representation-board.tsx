@@ -210,7 +210,7 @@ export function MathRepresentationBoard({
             </Button>
           ))}
         </div>
-        <div className="overflow-x-auto rounded-2xl border border-border bg-[#fafbf7]">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-[var(--sz-card)]">
           <svg
             ref={board}
             viewBox={`0 0 ${MATH_BOARD_COLUMNS * 100} ${MATH_BOARD_ROWS * 100}`}

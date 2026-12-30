@@ -442,7 +442,7 @@ export function DesenhoGame({
               aria-pressed={play.more === picture}
               onClick={() => onPlay({ ...play, more: picture })}
               className={cn(
-                'flex size-24 items-center justify-center rounded-3xl border-4 border-white bg-white shadow-[0_5px_0_#e2e8f0]',
+                'flex size-24 items-center justify-center rounded-3xl border-4 border-white bg-white shadow-[0_5px_0_var(--sz-card-step)]',
                 play.more === picture && 'ring-4 ring-sky-400',
                 marks.has(`mais-${picture}`) && 'fg-wrong ring-rose-400',
               )}

@@ -489,7 +489,7 @@ export function BotaoAchei({
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="sz-display ml-auto min-h-20 shrink-0 rounded-[28px] bg-white px-6 text-[1.75rem] text-[var(--fg-ilha-escura,#0a6e3c)] shadow-[0_0_0_3px_var(--fg-ilha-linha,#9fd8b8),0_8px_0_3px_var(--fg-ilha-linha,#9fd8b8)] transition active:translate-y-1 disabled:opacity-50"
+      className="sz-display ml-auto min-h-20 shrink-0 rounded-[28px] bg-white px-6 text-[1.75rem] text-[var(--fg-ilha-escura,var(--kz-verde-degrau))] shadow-[0_0_0_3px_var(--fg-ilha-linha,var(--kz-guardado-suave)),0_8px_0_3px_var(--fg-ilha-linha,var(--kz-guardado-suave))] transition active:translate-y-1 disabled:opacity-50"
     >
       {texto}
     </button>

@@ -24,6 +24,8 @@ export type PassoDaDemonstracao = Readonly<{
  */
 export type RoteiroDaDemonstracao = Readonly<{
   exemplo: FaiscaGameConfig
+  /** A consulta já digitada no navegador de exemplo. */
+  buscaInicial?: string
   passos: readonly PassoDaDemonstracao[]
 }>
 

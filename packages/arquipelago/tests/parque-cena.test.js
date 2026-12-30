@@ -77,3 +77,62 @@ test('a câmera e o avatar percorrem todas as atrações e voltam ao embarque', 
   parque.abrir(false)
   expect(estante.ativo).toBe(true)
 })
+
+test('os seis carros seguem a tangente local em 3 voltas e o passageiro permanece no encaixe', () => {
+  const scene = new Scene()
+  const parque = construirParque({
+    scene,
+    land: () => 6.2,
+    baloes: new BoxGeometry(1, 1, 1),
+    solid: () => ({ setEnabled() {} }),
+  })
+  const raiz = scene.children[0],
+    hero = new Group(),
+    cam = new PerspectiveCamera()
+  for (const transladar of [false, true]) {
+    if (transladar) {
+      raiz.position.set(-13, 12.45, 33)
+      raiz.rotation.y = 0.67
+    }
+    for (const [id, total, lugar] of [
+      ['montanha', 2, 0],
+      ['trem', 4, 1],
+    ]) {
+      const carros = Array.from({ length: total }, (_, j) =>
+        raiz.getObjectByName(id + '-carro-' + j),
+      )
+      const eixo = carros[lugar].getObjectByName('encaixe-passageiro')
+      const pose = (t) => {
+        parque.animar(id, (t + 1) % 1, 0, hero, cam, false)
+        return carros.map((c) => c.getWorldPosition(hero.position.clone()))
+      }
+      let erro = 0,
+        dist = 0,
+        alinha = 1,
+        vertical = 1
+      for (let i = 0; i < 3000; i++) {
+        const f = i / 1000,
+          a = pose(f - 0.0001),
+          b = pose(f + 0.0001)
+        parque.animar(id, f % 1, 0, hero, cam, false)
+        erro = Math.max(
+          erro,
+          hero.quaternion.angleTo(eixo.getWorldQuaternion(hero.quaternion.clone())),
+        )
+        dist = Math.max(
+          dist,
+          hero.position.distanceTo(eixo.getWorldPosition(hero.position.clone())),
+        )
+        carros.forEach((c, j) => {
+          const frente = c.getWorldDirection(hero.position.clone())
+          alinha = Math.min(alinha, frente.dot(b[j].sub(a[j]).normalize()))
+          vertical = Math.min(vertical, c.up.clone().applyQuaternion(c.quaternion).y)
+        })
+      }
+      expect(erro).toBeLessThan(Math.PI / 180)
+      expect(dist).toBeLessThan(0.02)
+      expect(alinha).toBeGreaterThan(0.9998)
+      expect(vertical).toBeGreaterThan(id === 'trem' ? 0.999 : 0.6)
+    }
+  }
+})

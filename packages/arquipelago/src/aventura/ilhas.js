@@ -1,6 +1,5 @@
 import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {
   centroDoRio,
   dentroDaBoia,
@@ -10,7 +9,6 @@ import {
   margemDoLago,
   nivel,
   nomes,
-  onda,
   passeio,
   praia,
   rio,
@@ -18,20 +16,41 @@ import {
   trecho,
 } from './aguas'
 import { projetarAnexo } from './anexos'
+import { enquadrar } from './apresentacao/camera'
+import { instancias } from './apresentacao/instancias'
+import { poseDoAvatar } from './apresentacao/pose'
+import { controleResolucao } from './apresentacao/resolucao'
 import { vestirAvatar } from './avatar'
 import { construirParque } from './brinquedos'
 import { cameraDoLote, invadeLote, planta } from './cameraDoLote'
 import { criarCanoa } from './canoa'
 import celebrando from './celebrating.webp'
-import { decorarPracas, matizesDaIlha, prepararPracas } from './cenariosMapa'
-import { jardins, montarSinais } from './cenariosSinais'
-import { cuidar, folego, lanche, menuCuidados, motivos, moveis } from './cuidados'
+import { montarSinais } from './cenariosSinais'
+import { consolidate, montarCasa } from './construcao/casa'
+import { catalogue, furniture } from './construcao/catalogo'
+import { validacaoDoLote } from './construcao/validar'
+import { acessoMovel, apoioMovel, bracoCamera, camada, grupo as grupos } from './contato'
+import { cuidar, folego, lanche, motivos, moveis } from './cuidados'
+import { FIM_ESCADA, passosEscada } from './escorregador'
 import css from './estilos.css' with { type: 'text' }
-import { distribuir, montarVasos, painelEstufa, reordenar } from './estufaCasa'
+import { distribuir, reordenar } from './estufaCasa'
 import { avaliarRota, propostas } from './faixas'
+import { teclado, teclas } from './fisica/comandos'
+import { criarMovimento, locomover } from './fisica/locomocao'
+import { MundoDasIlhas } from './fisica/mundo'
+import { navegacao } from './fisica/navegacao'
 import feliz from './happy.webp'
 import { historia } from './historia'
 import glyphs from './icones.json'
+import { gems, sites } from './ilhas/geografia'
+import { montarIlha } from './ilhas/montagem'
+import { sorteio } from './ilhas/sementes'
+import { inspecao } from './inspecao'
+import { podeAndar, progressoTorre, proximaFracao, registrarPasseio } from './interacoes'
+import { mostrarDialogo } from './interface/dialogos'
+import { desenharAtlas } from './interface/mapa'
+import { exibirMissao } from './interface/missao'
+import { atualizarPainel } from './interface/painel'
 import {
   abrirLivro,
   animais as animal,
@@ -47,8 +66,7 @@ import {
   ponteAberta,
   tarefa,
 } from './jornada'
-import { menuDoLivro } from './livro'
-import pacote from './modelos.json' with { type: 'file' }
+import { carregarLumis } from './lumisDaPraca'
 import * as A from './motor'
 import {
   atracoes,
@@ -58,8 +76,12 @@ import {
   testarSequencia,
   visitas,
 } from './passeios'
-import { montarRecantos, prepararRecantos } from './recantos'
+import { montarRecantos } from './recantos'
+import { carregarAcervo } from './recursos/acervo'
+import pacote from './recursos/local'
+import { efeitosLocais, liberarCena } from './recursosDaCena'
 import { abrirSegundoMapa } from './segundoMapa'
+import { controleAnalogico, passo, poseVisual, relogio } from './simulacao'
 import { abrirSinais, lugares } from './sinais'
 import { montarAgua } from './superficie'
 import tela from './tela.html' with { type: 'text' }
@@ -67,6 +89,7 @@ import tela from './tela.html' with { type: 'text' }
 const url = (path) => new URL(path, import.meta.url).href
 const raw = { happy: url(feliz), celebrating: url(celebrando) }
 let rapier
+/** @param {HTMLElement} el @param {import('./sessao').PerfilAventura} perfil */
 export async function montarIlhas(el, perfil) {
   const { signal, faixa } = perfil
   const proposta = propostas[faixa],
@@ -90,13 +113,7 @@ export async function montarIlhas(el, perfil) {
       return n * n * (3 - 2 * n)
     }
   const flats = []
-  let seed = 724298
-  function rnd() {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
-    return seed / 4294967296
-  }
-  const pick = (a) => a[Math.floor(rnd() * a.length)],
-    between = (a, b) => mix(a, b, rnd())
+  const { between: brilho } = sorteio('luzes')
   const files = {},
     mapImages = [],
     scene = new T.Scene(),
@@ -129,18 +146,50 @@ export async function montarIlhas(el, perfil) {
     bz = bridge.origem.z,
     ez = bridge.destino.z,
     geo = A.ARQUIPELAGO.slice(0, 2)
+  const apoio = apoioMovel(),
+    efeitos = efeitosLocais(signal)
+  const sim = relogio(),
+    pose = poseVisual(),
+    controle = controleAnalogico()
+  let braco,
+    deslocando = false
+  function sincronizar() {
+    sim.pausar()
+    pose.reset()
+    braco?.reset()
+    apoio.reset()
+    deslocando = false
+  }
+  function integrar(dt) {
+    pose.antes(user)
+    const x = user.x,
+      z = user.z
+    const inicio = painel ? performance.now() : 0,
+      pulo = mov.tapJump
+    const antes = mov.molhado
+    physics(dt)
+    efeitos.tocar(hypot(user.x - x, user.z - z), mov.onGround, mov.molhado, antes !== mov.molhado)
+    painel?.passo(
+      inicio,
+      user,
+      mov.velocity,
+      io,
+      [joy[0] + controle.x, joy[1] + controle.z],
+      pulo,
+      mov.yaw,
+      mov.onGround,
+    )
+    pose.depois(user)
+    deslocando = hypot(user.x - x, user.z - z) / dt > (deslocando ? 0.055 : 0.14)
+  }
+  const mov = criarMovimento(),
+    entradas = teclado(),
+    io = entradas.consumir()
   let user = { x: -5.65, y: 0, z: 47, angle: 0.27, vy: 0 },
-    yaw = -0.22,
     pitch = 0.39,
     zoom = 9,
     lookDir = new V(),
-    io = {},
-    goal = null,
-    tapJump = false,
-    velocity = { x: 0, z: 0 },
-    jump = A.criarPulo(),
-    onGround = true,
-    accum = 0
+    alpha = 0
   const island = (z = user.z) => (z < -323 ? 1 : 0),
     offset = (i) => (i ? -700 : 0),
     lotX = -11,
@@ -172,46 +221,6 @@ export async function montarIlhas(el, perfil) {
       h = mix(14, h, smooth((r - 25) / 15))
     }
     return leito(x, z, h)
-  }
-  function bytes(s) {
-    const b = atob(s),
-      a = new Uint8Array(b.length)
-    for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i)
-    return a
-  }
-  async function unpack() {
-    const resposta = await fetch(url(pacote), { signal })
-    if (!resposta.ok) throw Error('Modelos indisponíveis')
-    const model = await resposta.json()
-    await Promise.all(
-      Object.entries(model).map(async ([id, s]) => {
-        const buf = await new Response(
-          new Blob([bytes(s)]).stream().pipeThrough(new DecompressionStream('gzip')),
-        ).json()
-        const d = buf.d,
-          n = max(...d),
-          rgb = Float32Array.from(bytes(buf.c), (c) => (c / 255) ** 2.2),
-          index =
-            rgb.length > 196605
-              ? new Uint32Array(bytes(buf.i).buffer)
-              : new Uint16Array(bytes(buf.i).buffer)
-        if (signal.aborted) return
-        const frames = buf.v.map((v, j) => {
-          const a = Float32Array.from(
-              new Int16Array(bytes(v).buffer),
-              (q, k) => (q * n) / 39000 + (k % 3 === 1 ? d[1] / 2 : 0),
-            ),
-            b = Float32Array.from(new Int8Array(bytes(buf.n[j]).buffer), (q) => q / 127),
-            geom = new T.BufferGeometry()
-          geom.setAttribute('position', new T.BufferAttribute(a, 3))
-          geom.setAttribute('color', new T.BufferAttribute(rgb, 3))
-          geom.setAttribute('normal', new T.BufferAttribute(b, 3))
-          geom.setIndex(new T.BufferAttribute(index, 1))
-          return geom
-        })
-        files[id] = { d, frames }
-      }),
-    )
   }
   const common = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
     boxGeo = new T.BoxGeometry(),
@@ -253,7 +262,7 @@ export async function montarIlhas(el, perfil) {
       personalizado.animar(
         moving,
         correr(),
-        !onGround && !ride,
+        !mov.onGround && !ride,
         min(0.1, time - ultimoQuadro),
         poseDoPasseio(),
       )
@@ -262,12 +271,29 @@ export async function montarIlhas(el, perfil) {
     }
     o.geometry = files[o.name].frames[moving ? (Math.floor(time * 11) % 8) + 1 : 0]
   }
-  function solid(x, z, w, d, ang = 0, home = false, base = land(x, z), height = 6) {
-    const c = R.ColliderDesc.cuboid(w / 2, height / 2, d / 2)
-      .setTranslation(x, base + height / 2 - 0.08, z)
-      .setRotation({ x: 0, y: sin(ang / 2), z: 0, w: cos(ang / 2) })
-    const hit = world.createCollider(c)
-    ;(home ? homeSolids : solids).push({ x, z, w, d, ang, hit })
+  function solid(
+    x,
+    z,
+    w,
+    d,
+    ang = 0,
+    home = false,
+    base = land(x, z),
+    height = 6,
+    circular = false,
+  ) {
+    const hit = world.criarObstaculo(x, z, w, d, ang, home, base, height, circular)
+    const dados = { x, z, w, d, ang, hit, base, height, circular }
+    hit.funcao = home ? 'morada' : 'sólido'
+    hit.moverPara = (pos) => {
+      dados.x = pos.x
+      dados.z = pos.z
+      dados.base = pos.y - height / 2 + 0.08
+      hit.funcao = 'apoio'
+      hit.setTranslation(pos)
+      hit.setCollisionGroups(grupos(camada.apoio))
+    }
+    ;(home ? homeSolids : solids).push(dados)
     return hit
   }
   const mtx = new T.Object3D()
@@ -289,6 +315,7 @@ export async function montarIlhas(el, perfil) {
       h,
       w,
       d,
+      copa: ['tree', 'oak', 'pine', 'pine2', 'palm', 'sakura', 'orchard', 'bush'].includes(id),
       m: mtx.matrix.clone(),
       dist: idist || clamp(max(h, w) * 8, 12, 136),
       visible: true,
@@ -316,9 +343,40 @@ export async function montarIlhas(el, perfil) {
       invadeLote(x - lotX, lz, w, d, a, 0.16)
     )
       return item
-    if (!block && ['post', 'seat', 'stone', 'flag2', 'umb', 'parasol'].includes(id))
+    if (!block && h > 0.45) {
+      block =
+        {
+          tree: 0.14,
+          oak: 0.14,
+          pine: 0.17,
+          pine2: 0.17,
+          palm: 0.12,
+          sakura: 0.13,
+          orchard: 0.14,
+          bench: 0.72,
+          lamp: 0.13,
+          rock: 0.52,
+          fence: 0.82,
+        }[id] ?? 0
+    }
+    if (!block && h > 0.24 && ['post', 'seat', 'stone', 'flag2', 'umb', 'parasol'].includes(id))
       block = id === 'seat' ? 0.76 : id === 'stone' ? 0.53 : 0.16
-    if (block)
+    if (id === 'arch') {
+      // Intervalos medidos na malha do arco, preservando o vão central.
+      for (const lado of [-1, 1]) {
+        item.collider = solid(
+          x + lado * w * 0.375 * cos(a),
+          z - lado * w * 0.375 * sin(a),
+          0.22 * w,
+          0.82 * d,
+          a,
+          false,
+          y,
+          0.74 * h,
+        )
+      }
+      solid(x, z, 0.84 * w, 0.72 * d, a, false, y + 0.71 * h, h * 0.29)
+    } else if (block)
       item.collider = solid(
         x,
         z,
@@ -329,98 +387,36 @@ export async function montarIlhas(el, perfil) {
         y,
         max(0.42, h),
       )
+    item.funcao = item.collider ? 'sólido' : 'decoração'
     batch[id] ??= { items: [] }
     batch[id].items.push(item)
     if (h > 1.6 && y > 0) shadows.push([x, z, min(w, d) * 0.56])
     return item
   }
   const shadows = []
-  function makeBatches() {
-    for (const [id, b] of Object.entries(batch)) {
-      const m = new T.InstancedMesh(files[id].frames[0], common, b.items.length)
-      b.mesh = m
-      m.frustumCulled = false
-      m.castShadow = m.receiveShadow = true
-      m.instanceMatrix.setUsage(T.DynamicDrawUsage)
-      scene.add(m)
-    }
-  }
-  let lastX = 9e5,
-    lastZ = 9e5,
-    lastAngle = 0
-  function updateBatches(cam) {
-    if (
-      !camDirty &&
-      abs(user.x - lastX) + abs(user.z - lastZ) < 0.65 &&
-      abs(yaw - lastAngle) < 0.11
+
+  let painel,
+    perdido = false,
+    qualidade = 1
+  const perfis = [
+    { nome: 'Econômico', dpr: 1, movel: 0.95, sombra: 500, detalhe: 0.81, gotas: 12 },
+    { nome: 'Equilibrado', dpr: 1.6, movel: 1.25, sombra: 180, detalhe: 1, gotas: 22 },
+    { nome: 'Alto', dpr: 2, movel: 1.6, sombra: 85, detalhe: 1.22, gotas: 28 },
+  ]
+  const limite = () =>
+    min(
+      matchMedia('(pointer: coarse)').matches ? perfis[qualidade].movel : perfis[qualidade].dpr,
+      devicePixelRatio,
     )
-      return
-    lastX = user.x
-    lastZ = user.z
-    lastAngle = yaw
-    camDirty = false
-    const view = new T.Frustum().setFromProjectionMatrix(
-        new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
-      ),
-      sphere = new T.Sphere()
-    for (const [id, b] of Object.entries(batch)) {
-      let m = b.mesh,
-        n = 0,
-        nearest = 99999
-      for (const a of b.items) {
-        if (
-          !a.visible ||
-          (editing && a.h > 2 && abs(a.x - lotX) < 21 && abs(a.z - lotZ(editI)) < 21)
-        )
-          continue
-        const d = (a.x - user.x) ** 2 + (a.z - user.z) ** 2
-        if (projetos?.aerea >= 0) {
-          if (island(a.z) !== projetos.aerea || a.h < 1.05) continue
-        } else if (
-          (!mission && d > a.dist * a.dist) ||
-          (editing && d > 2300) ||
-          (mission && d > 3900)
-        )
-          continue
-        sphere.center.set(a.x, a.y + a.h * 0.5, a.z)
-        sphere.radius = max(a.w, a.h, a.d) * 0.8 + 1.9
-        if (d > 380 && !view.intersectsSphere(sphere)) continue
-        if (projetos?.aerea < 0 && !editing && !mission && d < 1300) {
-          const dx = cam.position.x - user.x,
-            dz = cam.position.z - user.z,
-            t = ((a.x - user.x) * dx + (a.z - user.z) * dz) / (dx * dx + dz * dz)
-          if (
-            hypot(cam.position.x - a.x, cam.position.z - a.z) < max(a.w, a.d) * 0.58 + 0.3 &&
-            cam.position.y < a.y + a.h + 0.3
-          )
-            continue
-          if (
-            t > 0.02 &&
-            t < 1.32 &&
-            hypot(a.x - user.x - dx * t, a.z - user.z - dz * t) < max(0.85, min(a.w, a.d) * 0.51) &&
-            a.y + a.h > mix(user.y + 0.85, cam.position.y, t) - 0.15
-          )
-            continue
-        }
-        nearest = min(nearest, d)
-        m.setMatrixAt(n++, a.m)
-      }
-      m.castShadow = nearest < 940
-      m.count = n
-      m.visible = !!n
-      m.instanceMatrix.needsUpdate = true
-    }
-  }
   const ambiente = new T.HemisphereLight(0xfffbf9, 0xffe7de, 1.54)
+  const visibilidade = instancias({ batch, files, common, scene, lotX, lotZ, island, mix, perfis })
   function setup() {
     renderer = new T.WebGLRenderer({
       antialias: true,
       canvas: $('#view'),
       powerPreference: 'high-performance',
     })
-    renderer.setPixelRatio(
-      min(matchMedia('(pointer: coarse)').matches ? 1.25 : 1.6, devicePixelRatio),
-    )
+    renderer.setPixelRatio(limite())
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = T.PCFShadowMap
     renderer.shadowMap.autoUpdate = false
@@ -464,6 +460,7 @@ export async function montarIlhas(el, perfil) {
       120,
     )
     sky.add(clouds)
+    const { between } = sorteio('ceu')
     for (let k = 0; k < 24; k++) {
       const a = (k * TAU) / 24,
         y = between(24, 84)
@@ -480,14 +477,9 @@ export async function montarIlhas(el, perfil) {
         clouds.setMatrixAt(k * 5 + j, mtx.matrix)
       }
     }
-    // Preserva a sequência de decoração das ilhas após trocar a textura procedural do mar.
-    for (let k = 0; k < 1250; k++) rnd()
-    world = new R.World({ x: 0, y: -A.MUNDO.gravidade, z: 0 })
-    controller = world.createCharacterController(A.CORPO.folga)
-    controller.setMaxSlopeClimbAngle((A.MUNDO.sobeAte * PI) / 180)
-    controller.enableAutostep(A.MUNDO.degrau, 0.16, false)
-    controller.enableSnapToGround(0.26)
-    body = world.createCollider(R.ColliderDesc.capsule(A.CORPO.meiaAltura, A.CORPO.raio))
+    world = new MundoDasIlhas()
+    ;({ controller, body } = world.criarAvatar())
+    braco = bracoCamera(R, world, body)
     const texture = document.createElement('canvas')
     texture.width = texture.height = 128
     const pen = texture.getContext('2d'),
@@ -540,42 +532,11 @@ export async function montarIlhas(el, perfil) {
     return dentroDaBoia(x, z, island()) || onDeck(x, z)
   }
   function irNaAgua(x, z) {
-    goal = { path: [{ x, z }], best: Infinity, stall: 0 }
+    mov.goal = { path: [{ x, z }], best: Infinity, stall: 0 }
     marcarDestino(x, z)
     camDirty = true
   }
-  function obstacles(x, z, r, caminhada = false) {
-    return [...solids, ...buildings.flatMap((h) => h.colliders)]
-      .filter(
-        (a) =>
-          (!caminhada || a.hit !== aguas.piso) &&
-          abs(x - a.x) < r + a.w + a.d &&
-          abs(z - a.z) < r + a.d + a.w &&
-          a.hit.isEnabled(),
-      )
-      .map((a) => ({ ...a, s: sin(a.ang), c: cos(a.ang) }))
-  }
-  function openAt(x, z, list, pad = A.CORPO.raio + 0.1) {
-    return (
-      (dry(x, z) || sobrePassarela(x, z, -pad)) &&
-      !list.some((b) => {
-        const dx = x - b.x,
-          dz = z - b.z
-        return (
-          abs(dx * b.c - dz * b.s) < b.w * 0.5 + pad && abs(dx * b.s + dz * b.c) < b.d * 0.5 + pad
-        )
-      })
-    )
-  }
-  function nearestDry(x, z, list, r = 7) {
-    if (openAt(x, z, list)) return { x, z }
-    for (let j = 0.4; j <= r; j += 0.4)
-      for (let k = 0; k < TAU; k += 0.32 / j) {
-        const a = x + j * sin(k),
-          b = z + j * cos(k)
-        if (openAt(a, b, list)) return { x: a, z: b }
-      }
-  }
+
   function safeLanding() {
     if (!ponteAberta(g) && island()) {
       place(11, 30, 0.18)
@@ -583,7 +544,7 @@ export async function montarIlhas(el, perfil) {
     }
     const p = nearestDry(user.x, user.z, obstacles(user.x, user.z, 22), 20)
     if (!p) place(11, 30, 0.18)
-    else if (p.x !== user.x || p.z !== user.z) place(p.x, p.z, yaw)
+    else if (p.x !== user.x || p.z !== user.z) place(p.x, p.z, mov.yaw)
   }
   let beacon
   function pointWalk() {
@@ -593,7 +554,7 @@ export async function montarIlhas(el, perfil) {
         new V(),
       )
       if (ponto)
-        goal = {
+        mov.goal = {
           path: [{ x: clamp(ponto.x, 100.6, 123.4), z: clamp(ponto.z, -109.88, -106.12) }],
           best: Infinity,
           stall: 0,
@@ -631,76 +592,20 @@ export async function montarIlhas(el, perfil) {
       )
         return irNaAgua(p.x, p.z)
     }
-    if (molhado && a && permitido(a.x, a.z) && hypot(a.x - user.x, a.z - user.z) < 65)
+    if (mov.molhado && a && permitido(a.x, a.z) && hypot(a.x - user.x, a.z - user.z) < 65)
       return irNaAgua(a.x, a.z)
     if (!a || !dry(a.x, a.z)) {
-      goal = null
+      mov.goal = null
       camDirty = true
       return toast('Toque perto de você para andar ou nadar.')
     }
     routeTo(a.x, a.z)
   }
   function routeTo(x, z) {
-    goal = null
+    mov.goal = null
     camDirty = true
-    const dist = hypot(user.x - x, user.z - z)
-    if (dist > 100) return toast('Escolha um ponto mais perto ou use o mapa.')
-    const list = obstacles(user.x, user.z, dist + 18, true),
-      end = nearestDry(x, z, list, 3)
-    if (!end) return toast('Toque num lugar livre ao lado.')
-    function straight(p, q) {
-      const n = Math.ceil(hypot(p.x - q.x, p.z - q.z) / 0.25)
-      for (let j = 1; j <= n; j++)
-        if (!openAt(mix(p.x, q.x, j / n), mix(p.z, q.z, j / n), list)) return false
-      return true
-    }
-    const path = [end]
-    if (!straight(user, end)) {
-      const queue = [],
-        seen = new Map(),
-        step = 0.55
-      function add(i, j, prev, d) {
-        const k = i + 1024 * j
-        if (seen.has(k) && seen.get(k) <= d) return
-        const x = user.x + i * step,
-          z = user.z + j * step
-        if (prev && !openAt(x, z, list)) return
-        const f = d + hypot(end.x - x, end.z - z) * 1.13,
-          node = { x, z, i, j, d, f, prev }
-        seen.set(k, d)
-        let a = 0,
-          b = queue.length
-        while (a < b) {
-          const n = (a + b) >> 1
-          if (queue[n].f > f) a = n + 1
-          else b = n
-        }
-        queue.splice(a, 0, node)
-      }
-      add(0, 0, null, 0)
-      let ok = false
-      for (let l = 0; l < 4300 && queue.length; l++) {
-        let p = queue.pop()
-        if (hypot(p.x - end.x, p.z - end.z) < 2 && straight(p, end)) {
-          while (p.prev) {
-            if (!straight(p.prev, path[0])) path.unshift(p)
-            p = p.prev
-          }
-          ok = true
-          break
-        }
-        for (const [a, b] of [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ])
-          add(p.i + a, p.j + b, p, p.d + step)
-      }
-      if (!ok) return toast('Não encontrei passagem. Tente um ponto mais perto.')
-    }
-    goal = { ...end, path, best: Infinity, stall: 0 }
-    marcarDestino(end.x, end.z)
+    mov.goal = rota(user, x, z, toast) ?? null
+    if (mov.goal) marcarDestino(mov.goal.x, mov.goal.z)
   }
   function marcarDestino(x, z) {
     if (!beacon) {
@@ -740,26 +645,7 @@ export async function montarIlhas(el, perfil) {
       ],
     }
   }
-  const furniture = {
-    bed: [1.56, 'Cama'],
-    desk: [1.38, 'Mesa'],
-    sofa: [1.47, 'Sofá'],
-    chair: [1.3, 'Poltrona'],
-    bear: [0.86, 'Ursinho'],
-    stool: [0.74, 'Banco'],
-    floorlamp: [2.04, 'Luminária'],
-    pot: [0.94, 'Vaso'],
-    flowers: [0.65, 'Floreira'],
-    bush: [1.16, 'Arbusto'],
-    bench: [1.05, 'Banco'],
-    sakura: [6, 'Cerejeira'],
-    orchard: [4, 'Laranjeira'],
-    post: [2.86, 'Luz'],
-    parasol: [3.4, 'Guarda-sol'],
-    tent: [2.7, 'Barraca'],
-    mush: [1.1, 'Cogumelo'],
-    rodaVento: [2.8, 'Cata-vento do Moinho'],
-  }
+
   let buildings = [],
     editing = false,
     editI = 0,
@@ -779,312 +665,38 @@ export async function montarIlhas(el, perfil) {
     inside = false,
     layoutGrid,
     ghost
-  function consolidate(group) {
-    const list = []
-    group.updateMatrixWorld(true)
-    for (const child of [...group.children]) {
-      if (!child.isMesh || child.geometry !== boxGeo) continue
-      const geo = boxGeo.clone()
-      child.updateMatrix()
-      geo.applyMatrix4(child.matrix)
-      const rgb = new Float32Array(24 * 3)
-      for (let j = 0; j < 24; j++) child.material.color.toArray(rgb, j * 3)
-      geo.setAttribute('color', new T.BufferAttribute(rgb, 3))
-      list.push(geo)
-      group.remove(child)
-    }
-    if (list.length) {
-      const merged = mergeGeometries(list)
-      const o = mesh(merged, common, 0, 0, 0, group)
-      o.userData.join = true
-      for (const x of list) x.dispose()
-    }
-  }
-  const roofs = [
-    ['#ef5338', '#ae3223', '#ffe29b'],
-    ['#129d99', '#086672', '#fff2c2'],
-    ['#9262df', '#653ca1', '#ffe8dd'],
-    ['#196bd7', '#10479f', '#f6faff'],
-  ]
+  const { obstacles, nearestDry, openAt, rota } = navegacao({
+    solids,
+    buildings,
+    agua: () => aguas,
+    land,
+    dry,
+    mix,
+  })
   function buildHouse(i, design = g.houses[i]) {
-    const prev = buildings[i]
-    if (prev) {
-      scene.remove(prev.group)
-      prev.group.traverse((o) => {
-        if (o.userData.join) o.geometry.dispose()
-      })
-      for (const a of prev.colliders) world.removeCollider(a.hit, true)
-    }
-    const group = new T.Group(),
-      upper = new T.Group(),
-      lower = new T.Group(),
-      ox = lotX,
-      oz = lotZ(i),
-      h = land(ox, oz) + 0.05,
-      obra = design.obra,
-      plan = A.planta(obra, lots[i]),
-      [tile, dark, wall] = roofs[design.roof],
-      wood = '#a45932',
-      tan = '#e6984d'
-    group.add(upper, lower)
-    scene.add(group)
-    group.position.set(ox, h, oz)
     homeSolids = []
-    const block = (x, z, w, d, angle = 0, height = 3.46) => {
-      if (!editing) solid(x + ox, z + oz, w, d, angle, true, h, height)
-    }
-    function panel(x, y, z, w, dy, d, c, dir = 0, p = lower) {
-      return cube(p, x, y, z, w, dy, d, c, dir)
-    }
-    for (const room of plan.comodos) {
-      const colors = {
-        tabua: ['#eeb470', '#f5c486'],
-        azulejo: ['#b3e6ec', '#e7ffff'],
-        ladrilho: ['#faab76', '#ffebd5'],
-      }[room.quarto && design.baseFloor ? design.baseFloor : room.piso]
-      for (const c of room.celulas)
-        panel(c.x + 0.5, 0.01, c.z + 0.5, 1, 0.07, 1, colors[abs(c.x + c.z) % 2])
-      const r = A.retanguloDoComodo(room)
-      if (!r) {
-        for (const c of room.celulas) panel(c.x + 0.5, 3.6, c.z + 0.5, 1, 0.31, 1, tile, 0, upper)
-        continue
-      }
-      const w = r.x1 - r.x0,
-        d = r.z1 - r.z0,
-        x = (r.x0 + r.x1) / 2,
-        z = (r.z0 + r.z1) / 2
-      for (const side of [-1, 1]) {
-        const slope = Math.atan(0.5),
-          o = panel(
-            x,
-            3.45 + d / 8,
-            z + (side * d) / 4,
-            w + 0.94,
-            0.33,
-            (d * 0.5 + 0.85) * 1.12,
-            tile,
-            0,
-            upper,
-          )
-        o.rotation.x = side * slope
-        for (let j = 0; j <= d; j++) {
-          const f = j * 0.5 + 0.21
-          panel(
-            x,
-            3.62 + (d / 2 - f) * 0.5,
-            z + side * f,
-            w + 1,
-            0.12,
-            0.16,
-            j % 2 ? tile : dark,
-            0,
-            upper,
-          )
-        }
-        panel(x, 3.21, z + side * (d / 2 + 0.58), w + 1.08, 0.24, 0.25, '#fff6d9', 0, upper)
-        for (const n of [-1, 1])
-          panel(
-            x + n * (w / 2 + 0.48),
-            3.56 + d / 8,
-            z + (side * d) / 4,
-            0.24,
-            0.32,
-            (d * 0.5 + 0.88) * 1.12,
-            '#fff0c7',
-            0,
-            upper,
-          ).rotation.x = side * slope
-      }
-      for (let j = 0; j < d; j++)
-        panel(x, 3.51 + j * 0.25, z, w, 0.28, (d - j) * 0.98, wall, 0, upper)
-      panel(x, 3.63 + d / 4, z, w + 1.2, 0.4, 0.48, dark, 0, upper)
-      if (w >= 8) {
-        panel(x - w * 0.26, 3.73 + d / 4, z - 0.9, 1, 0.5 + d * 0.24, 1, wood, 0, upper)
-        panel(x - w * 0.26, 4.02 + d * 0.36, z - 0.9, 1.26, 0.38, 1.26, '#ffdcaf', 0, upper)
-      }
-    }
-    for (const k of plan.paredes) {
-      const ar = A.arestaDaChave(k),
-        zAxis = ar.eixo === 'z',
-        x = ar.x + (zAxis ? 0 : 0.5),
-        z = ar.z + (zAxis ? 0.5 : 0),
-        rot = zAxis ? PI / 2 : 0,
-        ap = obra.aberturas[A.aberturaEm(obra, ar)]
-      const edge = (v, y, w, t, c, dep = 0.24, part = upper) =>
-        panel(x + (zAxis ? 0 : v), y, z + (zAxis ? v : 0), w, t, dep, c, rot, part)
-      if (ap?.tipo !== 'porta') {
-        edge(0, 0.14, 1, 0.28, ap ? '#4ebbe9' : wood, 0.32, lower)
-        edge(0, 0.65, 1, 0.86, wall)
-        block(x, z, zAxis ? 0.18 : 1, zAxis ? 1 : 0.18)
-        if (!ap) edge(0, 1.84, 1, 1.6, wall)
-        else {
-          edge(0, 1.81, 1, 1.58, '#52b6df', 0.21)
-          edge(0, 1.84, 1, 0.095, '#fffcea', 0.31)
-          edge(0, 1.84, 0.09, 1.58, '#fffcea', 0.31)
-          edge(0, 1.1, 1, 0.17, wood, 0.54)
-          edge(0, 2.62, 1, 0.14, wood, 0.38)
-        }
-      } else {
-        edge(0, 0.04, 1, 0.1, tan, 0.6, lower)
-      }
-      edge(0, 3, 1, 0.87, wall)
-      edge(0, 3.34, 1, 0.18, wood, 0.34)
-      if (!ap && (ar.x + ar.z) % 3 === 0) edge(-0.42, 1.75, 0.13, 3.5, tan, 0.29)
-    }
-    for (const ap of obra.aberturas) {
-      const v = ap.eixo === 'z',
-        len = A.LARGURA_DA_ABERTURA[ap.tipo],
-        door = ap.tipo === 'porta'
-      for (const t of [0, len])
-        panel(
-          ap.x + (v ? 0 : t),
-          door ? 1.41 : 1.87,
-          ap.z + (v ? t : 0),
-          0.22,
-          door ? 2.84 : 1.75,
-          0.35,
-          wood,
-          v ? PI / 2 : 0,
-          upper,
-        )
-      if (door)
-        panel(
-          ap.x + (v ? 0 : len / 2),
-          2.73,
-          ap.z + (v ? len / 2 : 0),
-          len + 0.46,
-          0.31,
-          0.53,
-          wood,
-          v ? PI / 2 : 0,
-          upper,
-        )
-    }
-    for (const t of obra.cercas)
-      for (const a of A.arestasDoTrecho(t)) {
-        const v = a.eixo === 'z',
-          x = a.x + (v ? 0 : 0.5),
-          z = a.z + (v ? 0.5 : 0)
-        for (const y of [0.3, 0.7]) panel(x, y, z, 1, 0.17, 0.11, tan, v ? PI / 2 : 0)
-        panel(a.x, 0.5, a.z, 0.17, 1, 0.17, wood)
-        block(x, z, v ? 0.1 : 1, v ? 1 : 0.1, 0, 1.02)
-      }
-    for (const c of obra.caminhos) panel(c.x + 0.5, 0.034, c.z + 0.5, 0.98, 0.064, 0.98, '#e1c7a0')
-    if (i === 0) panel(2.5, 0.03, 1, 5, 0.08, 2, '#ca8c4c')
-    const giram = []
-    for (const [idx, [id, x, z, dir]] of design.decor.entries()) {
-      const size = furniture[id][0]
-      const o = shape(id, x, 0.078, z, size, (dir * PI) / 2, lower),
-        d = files[id].d
-      const w = (size * d[0]) / d[1],
-        l = (size * d[2]) / d[1]
-      if (id === 'rodaVento') giram.push([o, dir])
-      o.userData.decorIndex = idx
-      const f = ['sakura', 'orchard', 'parasol'].includes(id) ? 0.21 : id === 'flowers' ? 0.7 : 0.88
-      block(x, z, max(0.2, w * f), max(0.2, l * f), (dir * PI) / 2, size + 0.12)
-    }
-    for (const [o] of giram) group.add(o)
-    consolidate(lower)
-    consolidate(upper)
-    upper.visible = !editing
-    const vasos = montarVasos(design.decor, group, shape, cube)
-    vasos.atualizar(ordenarCulturas(i, design))
-    buildings[i] = {
-      vasos,
-      group,
-      upper,
-      plan,
-      giram,
-      colliders: homeSolids,
-      tall: lower.children.filter((o) => ['orchard', 'sakura', 'parasol', 'tent'].includes(o.name)),
-    }
+    montarCasa(i, design, {
+      boxGeo,
+      mesh,
+      common,
+      buildings,
+      scene,
+      world,
+      lotX,
+      lotZ,
+      land,
+      lots,
+      editing,
+      solid,
+      cube,
+      shape,
+      files,
+      ordenarCulturas,
+      homeSolids,
+    })
     camDirty = true
-    if (!editing) world.step()
   }
-  function boxOf([id, x, z, a]) {
-    const [w, h, d] = files[id].d,
-      k = furniture[id][0] / h,
-      c = abs(cos((a * PI) / 2)),
-      s = abs(sin((a * PI) / 2))
-    return { x, z, w: (w * c + d * s) * k, d: (d * c + w * s) * k }
-  }
-  function overlapBox(a, b, m = 0) {
-    return abs(a.x - b.x) < (a.w + b.w) / 2 + m && abs(a.z - b.z) < (a.d + b.d) / 2 + m
-  }
-  function conflict(entry, design, plan, ignore = -1, structureOnly = false) {
-    const p = boxOf(entry),
-      o = design.obra
-    if (!structureOnly) {
-      if (abs(p.x) + p.w / 2 > 16 || abs(p.z + 2) + p.d / 2 > 14)
-        return 'O objeto precisa caber na grade inteira.'
-      if (design.decor.some((d, j) => j !== ignore && overlapBox(p, boxOf(d))))
-        return 'Esse espaço já tem outro objeto.'
-    }
-    if (
-      ['orchard', 'tent', 'sakura', 'parasol', 'post'].includes(entry[0]) &&
-      plan.dentro.has(A.chaveDaCelula(A.celulaEm(p.x, p.z)))
-    )
-      return 'Deixe esse objeto no quintal.'
-    for (const a of o.aberturas)
-      if (a.tipo === 'porta') {
-        const v = a.eixo === 'z'
-        if (
-          overlapBox(p, {
-            x: a.x + (v ? 0 : 1.5),
-            z: a.z + (v ? 1.5 : 0),
-            w: v ? 2 : 3,
-            d: v ? 3 : 2,
-          })
-        )
-          return 'Deixe a passagem da porta livre.'
-      }
-    for (const k of [...plan.paredes, ...A.chavesDosTrechos(o.cercas)]) {
-      const a = A.arestaDaChave(k),
-        v = a.eixo === 'z'
-      if (
-        overlapBox(p, {
-          x: a.x + (v ? 0 : 0.5),
-          z: a.z + (v ? 0.5 : 0),
-          w: v ? 0.24 : 1,
-          d: v ? 1 : 0.24,
-        })
-      )
-        return 'O objeto encosta na parede ou na cerca.'
-    }
-  }
-  function accessible(design, plan) {
-    const o = design.obra,
-      blocks = new Set([...plan.paredes, ...A.chavesDosTrechos(o.cercas)])
-    for (const a of o.aberturas)
-      if (a.tipo === 'porta')
-        for (const k of A.arestasDaAbertura(a)) blocks.delete(A.chaveDaAresta(k))
-    const seen = new Set(),
-      rooms = new Set(),
-      queue = [[-17, 12]],
-      boxes = design.decor.map(boxOf)
-    for (let j = 0; j < queue.length; j++) {
-      const [x, z] = queue[j],
-        k = A.chaveDaCelula({ x, z })
-      if (x < -17 || x > 16 || z < -17 || z > 12 || seen.has(k)) continue
-      seen.add(k)
-      if (boxes.some((b) => overlapBox(b, { x: x + 0.5, z: z + 0.5, w: 0.39, d: 0.39 }))) continue
-      if (plan.dentro.has(k)) rooms.add(plan.comodoDe.get(k))
-      for (const [dx, dz] of [
-        [1, 0],
-        [-1, 0],
-        [0, 1],
-        [0, -1],
-      ])
-        if (
-          !blocks.has(
-            A.chaveDaAresta({ x: x + max(0, dx), z: z + max(0, dz), eixo: dx ? 'z' : 'x' }),
-          )
-        )
-          queue.push([x + dx, z + dz])
-    }
-    return rooms.size === plan.comodos.length
-  }
-
+  const { boxOf, overlapBox, conflict, accessible } = validacaoDoLote(files)
   function fresh() {
     return {
       phase: 0,
@@ -1127,11 +739,12 @@ export async function montarIlhas(el, perfil) {
     !editing &&
     !visitandoObra &&
     !projetos?.ocupado &&
-    !molhado &&
+    !mov.molhado &&
     !naTorre &&
-    !salto &&
+    !mov.salto &&
     emPista < 0
-  const correr = () => opts.fast && (!livre() || !onGround || (cuidados.fome > 20 && !ritmo.pausa))
+  const correr = () =>
+    opts.fast && (!livre() || !mov.onGround || (cuidados.fome > 20 && !ritmo.pausa))
   let referencias = [],
     originais = new WeakMap()
   function ordenarCulturas(i, design) {
@@ -1189,11 +802,11 @@ export async function montarIlhas(el, perfil) {
     const [id, x, z, dir] = decor,
       [acao, jeito, h, frente] = moveis[id],
       a = (dir * PI) / 2
-    goal = null
-    io = {}
+    mov.goal = null
+    entradas.limpar()
     joy = [0, 0]
-    tapJump = false
-    velocity = { x: 0, z: 0 }
+    mov.tapJump = false
+    mov.velocity = { x: 0, z: 0 }
     uso = {
       id,
       acao,
@@ -1219,8 +832,8 @@ export async function montarIlhas(el, perfil) {
     if (
       !uso &&
       !ride &&
-      !salto &&
-      !goal &&
+      !mov.salto &&
+      !mov.goal &&
       !joy[0] &&
       !joy[1] &&
       !Object.keys(io).length &&
@@ -1229,14 +842,14 @@ export async function montarIlhas(el, perfil) {
       return
     const antes = motivos(cuidados, ritmo.pausa),
       estavaEmPausa = ritmo.pausa > 0
-    const correndo = livre() && !uso && correr() && hypot(velocity.x, velocity.z) > 1.5
+    const correndo = livre() && !uso && correr() && hypot(mov.velocity.x, mov.velocity.z) > 1.5
     ritmo = folego(cuidados, ritmo, dt, correndo)
     cuidados = cuidar(
       cuidados,
       dt,
       uso?.jeito,
       correndo,
-      !!(ride?.atracao || salto || editing || projetos?.ocupado || challenge),
+      !!(ride?.atracao || mov.salto || editing || projetos?.ocupado || challenge),
     )
     tempoCuidado += dt
     if (tempoCuidado >= 25 && !editing && !projetos?.ocupado && !mission && !ride) {
@@ -1267,8 +880,7 @@ export async function montarIlhas(el, perfil) {
     paginaPerto = -1,
     recado = '',
     dica = false
-  let salto = null,
-    emPista = -1,
+  let emPista = -1,
     plataforma = -1
   const opts = {
     reduce: g.reduce ?? matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -1293,926 +905,38 @@ export async function montarIlhas(el, perfil) {
     ultimo = atual
     return true
   }
-  let margemSegura = null,
-    entradaGuiada = null
-  let ultimoLimite = -10
-  let molhado = false,
-    nadando = false,
-    mudouAgua = false,
-    trocaAgua = -1
   function place(x, z, view = 0) {
-    margemSegura = null
-    entradaGuiada = null
-    molhado = nadando = false
-    trocaAgua = -1
-    mudouAgua = true
-    salto = null
-    onGround = true
+    mov.margemSegura = null
+    mov.entradaGuiada = null
+    mov.molhado = mov.nadando = false
+    mov.trocaAgua = -1
+    mov.mudouAgua = true
+    mov.salto = null
+    mov.onGround = true
     naTorre = false
-    jump = A.criarPulo()
-    accum = 0
+    mov.jump = A.criarPulo()
+    sincronizar()
     user.x = x
     user.z = z
     user.y = terrain(x, z) + 0.12
     user.vy = 0
-    goal = null
-    velocity = { x: 0, z: 0 }
+    mov.goal = null
+    mov.velocity = { x: 0, z: 0 }
     user.angle = view + 0.22
-    yaw = view
+    mov.yaw = view
     zoom = 10.2
     pitch = 0.23
     camDirty = true
-    io = {}
-    onGround = true
-    tapJump = false
+    entradas.limpar()
+    mov.onGround = true
+    mov.tapJump = false
   }
 
   // Distribuição das trilhas e dos modelos
   let trunk, alternate, parque, canoa, stars
-  const sites = [
-    [
-      ['Morada', -7, 45, 'house'],
-      ['Praça da Capi', 13, 26, 'paw-print'],
-      ['Parque', 62, 24, 'ferris-wheel'],
-      ['Horta da Íris', -79, 11, 'sprout'],
-      ['Moinho', -137, 75, 'wind'],
-      ['Porto do Nico', 25, 201, 'sailboat'],
-      ['Praia', 119, 134, 'umbrella'],
-      ['Pomar', -92, -76, 'apple'],
-      ['Farol', 10, -17, 'sun'],
-      ['Castelo', 112, -81, 'castle'],
-      ['Ponte', 0, -200, 'route'],
-      ['Mirante', -151, -119, 'mountain'],
-      ['Parkour', -136, 51, 'footprints'],
-      ...lugares.slice(0, 2).map((l) => [l.nome, l.x, l.z, l.icone]),
-      ['Rio das Estrelas', -34, 149, 'waves'],
-    ],
-    [
-      ['Cabana', -8, 55, 'house'],
-      ['Acampamento', -103, 60, 'tent'],
-      ['Lago da Lua', -88, -38, 'waves'],
-      ['Vila Cogumelo', -8, -128, 'trees'],
-      ['Clareira', 117, -46, 'rabbit'],
-      ['Casa na árvore', 153, 79, 'tree-pine'],
-      ['Ponte', 0, 254, 'route'],
-      ['Trilha da Capi', 10, 28, 'paw-print'],
-      ['Abrigo', 10, -8, 'heart'],
-      ['Ruínas', -144, -134, 'castle'],
-      ['Piquenique', 72, 137, 'apple'],
-      ['Bosque Rosa', 104, -154, 'flower-2'],
-      ['Parkour', -109, -117, 'footprints'],
-      ...lugares.slice(2, 4).map((l) => [l.nome, l.x, l.z, l.icone]),
-    ],
-  ]
-  const tracks = [
-    [
-      [
-        [-8.5, 40],
-        [-8.5, 47],
-        [-8.5, 53],
-        [-2, 56],
-        [8, 47],
-        [9, 38],
-        [13, 26],
-        [13, 10],
-        [10, -17],
-        [2, -52],
-        [8, -94],
-        [0, -144],
-        [0, -205],
-      ],
-      [
-        [13, 26],
-        [35, 31],
-        [62, 24],
-        [88, 6],
-        [99, -42],
-        [112, -81],
-        [34, -86],
-        [8, -94],
-        [-44, -95],
-        [-92, -76],
-        [-151, -119],
-      ],
-      [
-        [13, 26],
-        [-7, 16],
-        [-41, 19],
-        [-79, 11],
-        [-95, -28],
-        [-92, -76],
-      ],
-      [
-        [62, 24],
-        [83, 66],
-        [119, 134],
-        [81, 169],
-        [25, 201],
-        [1, 143],
-        [-38, 90],
-        [-8.5, 54],
-      ],
-      [
-        [-79, 11],
-        [-137, 75],
-        [-38, 90],
-      ],
-      [
-        [-151, -119],
-        [-178, -19],
-        [-137, 75],
-      ],
-      [
-        [-137, 75],
-        [-117, 140],
-        [-64, 183],
-        [25, 201],
-      ],
-      [
-        [0, -144],
-        [44, -176],
-        [112, -81],
-      ],
-      [
-        [119, 134],
-        [172, 74],
-        [193, 9],
-        [112, -81],
-      ],
-    ],
-    [
-      [
-        [0, 263],
-        [26, 198],
-        [72, 137],
-        [56, 95],
-        [20, 67],
-        [3, 68],
-        [-8.5, 65],
-        [-8.5, 59],
-        [-8.5, 50],
-      ],
-      [
-        [20, 67],
-        [13, 49],
-        [10, 28],
-        [10, 21],
-        [3, 15],
-        [3, 6],
-        [10, -8],
-        [2, -52],
-        [-8, -128],
-        [-77, -154],
-        [-144, -134],
-        [-151, -48],
-        [-103, 60],
-      ],
-      [
-        [10, 21],
-        [17, 15],
-        [17, 6],
-        [10, -8],
-      ],
-      [
-        [3, 6],
-        [-8, 0],
-        [-54, 4],
-        [-88, -38],
-      ],
-      [
-        [17, 6],
-        [39, -2],
-        [117, -46],
-        [104, -154],
-        [-8, -128],
-      ],
-      [
-        [13, 49],
-        [70, 47],
-        [153, 79],
-        [117, -46],
-      ],
-      [
-        [-103, 60],
-        [-43, 68],
-        [-8.5, 65],
-      ],
-      [
-        [-103, 60],
-        [-144, 133],
-        [-24, 197],
-        [26, 198],
-      ],
-      [
-        [72, 137],
-        [128, 173],
-        [153, 79],
-      ],
-      [
-        [104, -154],
-        [24, -212],
-        [-8, -128],
-      ],
-      [
-        [117, -46],
-        [191, -103],
-        [217, 13],
-        [153, 79],
-      ],
-      [
-        [-103, 60],
-        [-176, 32],
-        [-211, -58],
-        [-144, -134],
-      ],
-    ],
-  ]
-  function decorate(i) {
-    const Z = offset(i),
-      paths = [],
-      safe = [],
-      road = [],
-      putL = (id, x, z, h, a = 0, b = 0, v = 0, d = 0) => put(id, x, z + Z, h, a, b, v, d)
-    function main(id, x, z, h, a = 0, block = 0.78) {
-      const o = putL(id, x, z, h, a, block, -0.07, 195)
-      safe.push([x, z, max(o.w, o.d) * 0.52])
-      return o
-    }
-    function grove(x, z, s, k = 0) {
-      const h = s * between(0.87, 1.12)
-      putL(
-        pick(
-          k === 3
-            ? ['sakura', 'sakura', 'oak']
-            : k === 2
-              ? ['palm']
-              : k || i
-                ? ['pine', 'pine2', 'oak', 'pine', 'tree']
-                : ['tree', 'oak', 'orchard', 'tree', 'sakura'],
-        ),
-        x,
-        z,
-        h,
-        rnd() * TAU,
-        0.14,
-        -0.18,
-        k === 2 ? 132 : 96,
-      )
-      if (rnd() < 0.68) putL('bush', x + 1, z + 0.83, h * 0.16, rnd() * TAU, 0, -0.1, 46)
-    }
-    for (const [x, z, r] of i
-      ? [
-          [-103, 60, 15],
-          [-8, -128, 24],
-          [153, 73, 12],
-          [-144, -140, 16],
-          [70, 132, 12],
-        ]
-      : [
-          [114, -97, 28],
-          [-78, 7, 29],
-          [-139, 65, 8],
-          [124, 126, 8],
-          [-93, -78, 16],
-          [10, -23, 9],
-          [38, 198, 6],
-          [26, 33, 12],
-        ])
-      flats.push({ i, x, z, r, h: land(x, z + Z) })
-    for (const { x, z, segredo } of lugares.slice(i * 2, i * 2 + 2)) {
-      flats.push({ i, x, z: z - 4, r: 13, h: land(x, Z + z - 4) })
-      safe.push([...segredo, 2])
-    }
-    prepararPracas(i, flats, land)
-    const pista = percursos[i]
-    flats.push({ i, x: pista.x, z: pista.z - 12, r: 18, h: land(pista.x, Z + pista.z - 12) })
-    const acesso = i
-      ? [
-          [-144, -134],
-          [-130, -126],
-          [-119, -118],
-          [-109, -117],
-        ]
-      : [
-          [-137, 75],
-          [-129, 64],
-          [-130, 56],
-          [-136, 51],
-        ]
-    const atalhos = i
-      ? [
-          [
-            [-65, 51],
-            [-63, 67],
-          ],
-          [
-            [35, -142],
-            [36, -139],
-          ],
-        ]
-      : [
-          [
-            [-38, 90],
-            [-34, 149],
-            [-36, 189],
-          ],
-          [
-            [25, 201],
-            [23, 223],
-          ],
-          [
-            [76, 150],
-            [83, 167],
-          ],
-          [
-            [-128, -83],
-            [-124, -98],
-          ],
-        ]
-    for (const p of [...tracks[i], acesso, ...atalhos]) {
-      const pts = new T.CatmullRomCurve3(p.map(([x, z]) => new V(x, 0, z))).getSpacedPoints(
-        max(
-          8,
-          Math.round(
-            p.reduce((v, b, j) => v + (j ? hypot(b[0] - p[j - 1][0], b[1] - p[j - 1][1]) : 0), 0) /
-              1.6,
-          ),
-        ),
-      )
-      paths.push(pts)
-      road.push(...pts)
-    }
-    const tx = document.createElement('canvas')
-    tx.width = tx.height = 3072
-    const q = tx.getContext('2d'),
-      scale = tx.width / 640
-    q.scale(scale, scale)
-    q.translate(320, 320)
-    q.fillStyle = i ? '#79be55' : '#9edb58'
-    q.fillRect(-320, -320, 640, 640)
-    function dot(x, z, w, d, c) {
-      q.fillStyle = c
-      q.beginPath()
-      q.ellipse(x, z, w, d, 0, 0, TAU)
-      q.fill()
-    }
-    q.beginPath()
-    for (let k = 0; k <= 360; k++) {
-      const a = (k * TAU) / 360,
-        r = A.raioDoContorno(geo[i], a) - 6
-      q.lineTo(r * cos(a), r * sin(a))
-    }
-    q.closePath()
-    q.lineWidth = 28
-    q.strokeStyle = '#fcdf8c'
-    q.stroke()
-    for (let j = 0; j < 4500; j++) {
-      const x = between(-300, 300),
-        z = between(-300, 300)
-      dot(
-        x,
-        z,
-        between(1, 10),
-        between(1, 9),
-        pick(['#ffe45715', '#0fa25612', '#ffdd4010', '#3388350f']),
-      )
-    }
-    for (let j = 0; j < 52000; j++)
-      dot(
-        between(-290, 290),
-        between(-290, 290),
-        between(0.08, 0.38),
-        between(0.06, 0.21),
-        pick(['#fff99066', '#2e8d3535']),
-      )
-    matizesDaIlha(i, q)
-    q.lineCap = q.lineJoin = 'round'
-    for (let j = 0; j < 3; j++)
-      for (const [p, pts] of paths.entries()) {
-        q.beginPath()
-        for (const a of pts) q.lineTo(a.x, a.z)
-        q.strokeStyle = ['#d2d759', '#e9b75e', '#ffd98d'][j]
-        q.lineWidth = (i ? 4.2 : 5.4) + (p === 0 ? 1 : 0) - j * 0.52
-        q.stroke()
-      }
-    for (const a of road)
-      for (let j = 0; j < 5; j++)
-        dot(
-          a.x + between(-1.9, 1.9),
-          a.z + between(-1.9, 1.9),
-          between(0.06, 0.19),
-          between(0.04, 0.14),
-          pick(['#fff1b2', '#edbd72']),
-        )
-    for (const [label, x, z] of sites[i]) {
-      if (label === 'Morada' || label === 'Cabana') continue
-      const w = label === 'Parque' ? 23 : label.startsWith('Praça') ? 13 : 5.2
-      dot(x, z, w, w, '#f0bd69')
-      dot(x, z, w - 0.45, w - 0.45, '#ffe2a3')
-    }
-    if (!i) {
-      for (let z = 124; z <= 236; z++) dot(centroDoRio(z), z, 11.6, 11.6, '#fcdf8c')
-      q.strokeStyle = '#ffdfa2'
-      q.lineWidth = 4.8
-      for (const { x, z } of atracoes) {
-        q.beginPath()
-        q.moveTo(62, 28)
-        q.lineTo(x, z)
-        q.stroke()
-        dot(x, z, 3.2, 3.2, '#ffe2a3')
-      }
-    }
-    for (const lado of [-1, 1]) {
-      dot(pista.x + lado * 4.6, pista.z - 12, 2.5, 16, i ? '#4d994e' : '#7cbd43')
-      for (let j = 0; j < 9; j++)
-        dot(pista.x + lado * 4.6, pista.z - j * 3, 1.48, 1.6, i ? '#64af4c' : '#91d945')
-    }
-    dot(pista.x, pista.z - 12, 4, 16, i ? '#80ce92' : '#eccc77')
-    if (!i) {
-      q.fillStyle = '#ce8741'
-      q.fillRect(-86, 4, 14, 4)
-      q.fillStyle = '#f0c375'
-      q.fillRect(-86, 8, 14, 4)
-    }
-    jardins(i, putL, safe, dot)
-    const floor = i ? 50 : 40
-    q.fillStyle = i ? '#85c459' : '#a5d95d'
-    q.fillRect(lotX - 16, floor - 16, 32, 28)
-    for (let j = 0; j < 12; j++) dot(lotX + 2.5, floor + j + 0.5, 1.25, 0.56, '#f4d992')
-    for (const k of [-1, 1]) {
-      const z = i ? 250 : -196
-      putL('post', k * 4, z, 3.5, k === 1 ? PI : 0, 0.18)
-      putL('bush', k * 5, z + 0.6, 1.2)
-      putL('flowers', k * 5, z + 1.65, 0.7)
-    }
-    for (const a of [-1, 1]) {
-      for (let j = 0; j < (a > 0 ? 3 : 4); j++)
-        putL('fence', lotX + (4.7 + j * 3.7) * a + 2.5, floor + 12.4, 1, 0, 0.82)
-      for (let j = 0; j < 6; j++)
-        if (a === -1 || j === 0 || j >= 3)
-          putL('fence', lotX + a * 16.45, floor + 10 - j * 4, 1, -PI / 2, 0.77)
-      putL('post', -8.6 + 3.51 * a, floor + 13.25, 3, a > 0 ? PI : 0, 0.13)
-      for (let j = 0; j < 8; j++) {
-        const x = -8.5 + (4.1 + j * 0.92) * a
-        putL('bush', x, floor + 13.34, between(0.65, 1.12), rnd() * 2)
-        putL(j % 2 ? 'pink' : 'red', x, floor + 14.22, 0.62)
-      }
-    }
-    for (const [x, z, h] of [
-      [-29, floor - 11, 10],
-      [-31, floor + 3, 7],
-      [-30, floor + 6, 6],
-      [-29, floor - 3, 8],
-      [1, floor - 18, 6],
-      [-2, floor - 18, 7],
-      [-5, floor - 18, 8],
-    ])
-      grove(x, z, h, i ? 1 : 0)
-    if (!i) {
-      main('light2', 10, -23, 24, 0, 0.67)
-      for (let j = 0; j < 14; j++) {
-        const a = j * 0.46
-        if (cos(a) < 0.8)
-          putL('rock', 10 + sin(a) * 6, -23 + cos(a) * 6, between(1.4, 3.5), a, 0.44, -0.32)
-      }
-      main('home', 4, 8, 11, 0.4)
-      main('shop', 23, 11, 10, -0.45)
-      main('villa', -9, 8, 9, 0.4)
-      main('house', 27, 39, 10, -1.99)
-      main('market', 21, 28, 3.9, -1.27)
-      main('market', 22, 21, 3.9, -1.64)
-      main('well', 13, 22, 4)
-      main('board', 10, 26, 2.68, 0.48)
-      main('bench', 6, 30, 1.16, 1.11, 0.54)
-      main('parasol', 17, 34, 3.85, 0, 0.4)
-      for (const [x, z] of [
-        [7, 34],
-        [8, 16],
-        [19, 18],
-        [20, 34],
-        [-4, 18],
-        [25, 29],
-        [-2, 27],
-        [33, 15],
-      ])
-        putL('lamp', x, z, 4.15, 0, 0.15)
-      for (const [x, z, h] of [
-        [-9, 21, 6],
-        [2, 24, 6],
-        [3, 15, 7],
-        [-1, 34, 5.1],
-        [25, 20, 7.8],
-        [34, 37, 10],
-        [17, 39, 6.7],
-        [-18, 17, 10],
-        [-14, 22, 8],
-        [30, 3, 9],
-        [-30, 7, 9],
-        [29, 49, 6],
-        [24, 55, 8],
-        [10, 53, 6],
-      ])
-        grove(x, z, h)
-      for (const [x, z] of [
-        [6.9, 38],
-        [4, 21],
-        [22, 36],
-        [24, 15],
-        [2, 19],
-        [31, 41],
-        [-15, 19],
-        [-20, 23],
-      ]) {
-        putL('bush', x, z, 1.15, 0)
-        putL('flowers', x, z + 1.2, 0.62, 0.18)
-      }
-      for (const [x, z] of [
-        [32, 26],
-        [38, 8],
-      ]) {
-        putL('flowers', x, z, 0.72, 0.3)
-        putL('post', x - 1, z - 0.65, 3.2, 0.3)
-      }
-      for (const [x, z] of [
-        [-21, 12],
-        [-18, 10],
-        [8, 39],
-        [11, 40],
-        [31, 31],
-        [39, 17],
-        [26, 8],
-        [54, 33],
-        [29, 35],
-      ]) {
-        putL('bush', x, z, 1.1, 0.3)
-        for (let j = 0; j < 6; j++)
-          putL(
-            ['tulip', 'pink', 'red', 'daisy'][j % 4],
-            x + j * 0.32 - 1,
-            z + 1,
-            0.54 + (j % 3) * 0.11,
-            j,
-          )
-      }
-      safe.push([72, 19, 53], [112, -100, 24])
-      main('pop', 68, 33, 4, 1)
-      main('ice', 101, 15, 6, -0.68)
-      // Os balões usam o modelo original, agora com a base fixa e as cestas móveis.
-      main('seat', 56, 36, 1, PI)
-      main('fountain', 118, -81, 3, 0, 0.55)
-      for (let j = 0; j < 14; j++) {
-        const a = (j * TAU) / 14
-        putL('flag2', 72 + sin(a) * 39, 19 + cos(a) * 41, 4.2, a)
-      }
-      for (const [x, z, h] of [
-        [-79, -7, 10],
-        [-102, 9, 7],
-        [-63, -11, 8],
-      ])
-        main(x === -79 ? 'barn' : x === -102 ? 'farm' : 'green', x, z, h)
-      main('mill', -139, 65, 17)
-      main('cart', -70, 16, 2)
-      main('pit', -87, 16, 3)
-      for (let j = 0; j < 4; j++)
-        for (let l = 0; l < 4; l++)
-          putL(j < 2 ? 'tomato' : 'carrots', -88 + j * 5, 24 + l * 2, j < 2 ? 1.4 : 0.76, 0)
-      for (let j = 0; j < 9; j++) {
-        putL('sunflower', -61, j * 2, 1.7)
-        putL('wheat', -114 + j * 2, 65, 1.4)
-      }
-      for (let j = 0; j < 5; j++)
-        for (let l = 0; l < 4; l++)
-          putL('orchard', -113 + j * 6, -76 - l * 7, 4.2, rnd() * TAU, 0.22)
-      for (let j = 0; j < 6; j++)
-        putL('sheep', -96 + rnd() * 14, 44 + rnd() * 12, 1.25, rnd() * TAU)
-      main('sakura', -151, -127, 16, 0, 0.13)
-      main('arch', -151, -117, 5, 0, 0)
-      main('surf', 124, 126, 7)
-      main('lighthouse', 38, 198, 18)
-      putL('ship', 11, 261, 13, 0.92, 0.74, -0.23 - land(11, 261), 132)
-      for (let j = 0; j < 7; j++) {
-        putL('umb', 92 + j * 5, 156 - j * 3, 3.4, j)
-        grove(110 + 4 * j, 146 - 4 * j, 7, 2)
-      }
-      for (let j = 0; j < 6; j++) {
-        const x = 25 + j * 6,
-          z = 264 + rnd() * 4
-        putL('boat', x, z, 4, rnd() * 2, 0.84, -0.12 - land(x, z), 88)
-      }
-    } else {
-      main('cabin', 10, -16, 7.5)
-      for (const k of [-1, 1]) {
-        for (let j = 0; j < 16; j++) {
-          const x = 10 + k * (16 + sin(j) * 3.8),
-            z = -21 + j * 3.14
-          if (abs(z - 2) > 4 && !(k === -1 && z > 16)) grove(x, z, between(6, 11), 1)
-        }
-        for (let j = 0; j < 7; j++) {
-          const a = -7 + j * 4
-          putL('bush', 10 + k * 11, a, between(1, 2.3))
-          putL('flowers', 10 + k * 11, a + 1, 0.68, 0.5)
-        }
-        for (let j = 0; j < 4; j++) putL('fence', 10 + k * 3.25, 5.6 + j * 3.54, 0.94, PI / 2, 0.65)
-        for (let j = 0; j < 26; j++) {
-          const x = 10 + k * between(2.8, 4.8),
-            z = between(-5, 19)
-          putL(pick(['pink', 'red', 'tulip', 'daisy']), x, z, 0.84, rnd() * 6)
-        }
-        for (let j = 0; j < 5; j++) {
-          putL('stone', 10 + k * between(13, 17), between(-12, -8), between(2, 4), j)
-        }
-        putL('post', 10 + k * 3.6, -8, 3.4, k > 0 ? PI : 0)
-      }
-      main('mushhouse', -16, -16, 10)
-      main('treehouse', 36, -18, 13, 0, 0.37)
-      main('treehouse', 153, 70, 19)
-      main('zoo', 10, 46, 5, 0, 0)
-      main('log', -7, -1, 3, 0, 0.64)
-      main('rock', 28, 2, 4)
-      trunk = main('rock', 17, 11, 3.4, 0, 0.63)
-      alternate = main('rock', 3, 11, 3.4, 0, 0.63)
-      for (const [x, z] of [
-        [-10, 13],
-        [31, 15],
-        [19, -8],
-        [1, -7],
-        [4, 29],
-        [20, 30],
-        [-13, 6],
-        [29, 30],
-        [23, -17],
-        [-12, -12],
-      ])
-        grove(x, z, between(7, 14), 1)
-      for (let j = 0; j < 12; j++) {
-        const a = (j * TAU) / 12
-        putL('mush', 10 + cos(a) * 2.35, 11 + sin(a) * 5, between(0.44, 1.44), j)
-      }
-      for (let j = 0; j < 4; j++) {
-        main('mushhouse', -29 + 13 * j, -142 + abs(j - 1) * 5, 9.5)
-        main('cap', -21 + j * 11, -116, 6, 0, 0.24)
-      }
-      for (let j = 0; j < 7; j++)
-        putL('tent', -107 + sin(j) * 10, 60 + cos(j) * 10, 3.2, j + PI, 0.58)
-      main('fire', -103, 57, 0.88)
-      main('treehouse', -131, 75, 17, 0, 0.48)
-      main('arch', -141, -138, 7, 0, 0)
-      main('castle2', -152, -146, 12)
-      main('castle2', -129, -147, 9)
-      for (let j = 0; j < 12; j++)
-        grove(104 + cos(j * 0.53) * 17, -154 + sin(j * 0.53) * 13, between(6, 11), 3)
-      for (let j = 0; j < 4; j++) putL('parasol', 62 + j * 6, 130, 3.3, j)
-      for (let j = 0; j < 16; j++) {
-        if (j === 4) continue
-        const a = (j * TAU) / 16
-        putL('rock', -92 + 31 * cos(a), -62 + 23 * sin(a), j > 8 ? between(5, 15) : 2, a, 0.48)
-      }
-      for (let j = 0; j < 4; j++)
-        putL('duck', -94 + sin(j) * 6, -62 + cos(j) * 5, 0.95, j, 0, LAGO - 10.7 - 0.14, 84)
-      for (const [id, x, z, h] of [
-        ['deer', 117, -49, 2.8],
-        ['squirrel', 149, 77, 1.2],
-        ['bunny', -7, -130, 1.3],
-        ['panda', 103, -157, 2],
-        ['duck', -86, -40, 1.2],
-        ['sheep', 73, 135, 1.6],
-      ]) {
-        const o = shape(id, x, land(x, z + Z), z + Z, h, 0.25)
-        pals.push({ id, x, z: z + Z, o, h })
-        solid(x, z + Z, h * 0.48, h * 0.48, 0.25, false, land(x, z + Z), h)
-      }
-    }
-    if (!i) {
-      for (const lado of [-1, 1]) {
-        for (let j = 0; j < 29; j++) {
-          const z = 119 + j * 3.62 + lado * 1.4
-          if (Math.abs(z - 186) < 9 || Math.abs(z - 149) < 5) continue
-          const x = centroDoRio(z) + lado * (11.9 + Math.sin(j * 1.7))
-          if (land(x, z) < 0.35) continue
-          putL(j % 4 === 0 ? 'stone' : 'grass', x, z, j % 4 === 0 ? 1.22 : 0.85, j, 0, -0.17)
-          putL(j % 2 ? 'bush' : 'daisy', x + lado * 1.2, z - 0.65, 0.72, j, 0, -0.06)
-          if (j % 3 === 0 && Math.abs(z - 149) > 9)
-            putL(
-              z > 194 ? 'palm' : j % 2 ? 'oak' : 'sakura',
-              x + lado * 5,
-              z,
-              6.8 + (j % 4),
-              j,
-              0.14,
-              -0.35,
-              108,
-            )
-        }
-        for (let j = 0; j < 4; j++) {
-          const x = centroDoRio(119) + lado * (5 + j * 2.7)
-          putL('rock', x, 115 + j, 4.6 - j * 0.77, j, 0.42, -0.64)
-          putL(j % 2 ? 'oak' : 'tree', x + lado * 1.6, 112 + j, 7 + j, j, 0.14, -0.18)
-        }
-      }
-      for (let z = 116; z < 246; z += 8) safe.push([centroDoRio(z), z, 16])
-      safe.push([23, 223, 6])
-    }
-    prepararRecantos(i, putL, safe)
-    decorarPracas(i, safe, putL, solid, land)
-    for (let j = 0; j < (i ? 3350 : 1900); j++) {
-      const x = between(-288, 288),
-        z = between(-288, 288),
-        margin = A.raioDoContorno(geo[i], atan2(z, x)) - hypot(x, z)
-      if (
-        margin < 9 ||
-        gems.some(([a, b]) => hypot(a - x, b - z - Z) < 4) ||
-        (abs(x) < 6 && abs(z) > 166) ||
-        solids.some((o) => abs(o.x - x) < 4 && abs(o.z - z - Z) < 4) ||
-        (abs(x + 11) < 20 && abs(z - floor) < 18) ||
-        safe.some(([a, b, r]) => hypot(a - x, b - z) < r + 3) ||
-        sites[i].some(([, a, b]) => hypot(a - x, b - z) < 8) ||
-        (i && hypot((x + 92) * 0.78, z + 62) < 34) ||
-        (abs(x - 8) < 30 && abs(z - 20) < 43) ||
-        road.some((v) => abs(v.x - x) < 5 && abs(v.z - z) < 5)
-      )
-        continue
-      if (j % 8 === 1) putL('rock', x, z, between(1, 6), rnd() * 6, 0.51, -0.42)
-      else
-        grove(
-          x,
-          z,
-          between(4, i ? 14 : 9),
-          margin < 20 && !i ? 2 : z < -95 && x > 61 && i ? 3 : z < 0 ? 1 : 0,
-        )
-    }
-    for (let j = 0; j < road.length; j += 2) {
-      const a = road[j],
-        b = road[j + 1] || road[j - 1],
-        ang = atan2(b.z - a.z, b.x - a.x),
-        d = (rnd() < 0.5 ? -1 : 1) * between(3.4, 4.8),
-        x = a.x + sin(ang) * d,
-        z = a.z - cos(ang) * d
-      if ((abs(x + 11) < 16 && abs(z - floor) < 12) || (i && abs(x - 10) < 9 && z > -10 && z < 27))
-        continue
-      if (
-        safe.some(([a, b, r]) => hypot(a - x, b - z) < r + 1) ||
-        sites[i].some(([, a, b]) => hypot(a - x, b - z) < 3) ||
-        gems.some(([a, b]) => hypot(a - x, b - z - Z) < 2)
-      )
-        continue
-      if (j % 24 === 0) putL('post', x, z, 3, ang, 0.15)
-      else if (j % 6 === 0) putL('bush', x, z, 1.4, rnd() * 6)
-      else
-        for (let k = 0; k < 4; k++)
-          putL(
-            pick(
-              i ? ['mush', 'grass', 'leaf', 'daisy'] : ['pink', 'daisy', 'grass', 'tulip', 'red'],
-            ),
-            x + between(-0.65, 0.65),
-            z + between(-0.6, 0.6),
-            between(0.29, 0.8),
-            rnd() * 6,
-          )
-    }
-    for (let j = 0; j < 200; j++) {
-      const a = (TAU * j) / 200,
-        r = A.raioDoContorno(geo[i], a) - between(3, 9),
-        x = cos(a) * r,
-        z = sin(a) * r
-      if (abs(x) > 4 && (i || z < 195 || x < -85 || x > 147))
-        putL('stone', x, z, between(1, 4), a, 0)
-    }
-    for (const [title, x, z] of sites[i]) {
-      if (
-        title.includes('Ponte') ||
-        title.includes('Capi') ||
-        title === 'Morada' ||
-        title === 'Cabana' ||
-        title === 'Abrigo'
-      )
-        continue
-      for (let j = 0; j < 12; j++) {
-        const f = (j * TAU) / 12,
-          r = between(9, 15),
-          px = x + sin(f) * r,
-          pz = z + cos(f) * r
-        if (i && hypot((px + 92) * 0.78, pz + 62) < 26) continue
-        if (
-          safe.some(([a, b, d]) => hypot(px - a, pz - b) < d + 1.4) ||
-          road.some((v) => abs(v.x - px) < 3 && abs(v.z - pz) < 3)
-        )
-          continue
-        putL(j % 2 ? 'bush' : i ? 'mush' : 'grass', px, pz, between(0.7, 1.6), f)
-        for (let u = 0; u < 4; u++)
-          putL(
-            pick(['pink', 'red', 'daisy', 'tulip']),
-            px + u * 0.35,
-            pz + 0.82,
-            0.52 + rnd() * 0.42,
-            u,
-          )
-      }
-    }
-    for (let [x, z, r] of shadows) {
-      z -= Z
-      if (abs(z) > 325) continue
-      const gr = q.createRadialGradient(x, z, 0, x, z, r * 1.33)
-      gr.addColorStop(0, '#24371991')
-      gr.addColorStop(0.55, '#39571652')
-      gr.addColorStop(1, '#3c531600')
-      dot(x, z, r * 1.4, r * 1.4, gr)
-    }
-    const tex = new T.CanvasTexture(tx)
-    tex.colorSpace = T.SRGBColorSpace
-    tex.anisotropy = 4
-    mapImages.push(tx)
-    const seg = 320,
-      geom = new T.PlaneGeometry(640, 640, seg, seg)
-    geom.rotateX(-PI / 2)
-    const pos = geom.attributes.position
-    for (let j = 0; j < pos.count; j++) {
-      const x = pos.getX(j),
-        v = pos.getZ(j),
-        h = land(x, v + Z)
-      pos.setY(j, h)
-    }
-    geom.computeVertexNormals()
-    const groundM = mesh(geom, new T.MeshLambertMaterial({ map: tex }), 0, 0, Z)
-    groundM.castShadow = false
-    groundM.visible = false
-    ground.push(groundM)
-    let corners = [],
-      tri = [],
-      uv = []
-    for (let a = 0; a < 320; a += 40)
-      for (let b = 0; b < 320; b += 40) {
-        corners = []
-        tri = []
-        uv = []
-        for (let j = 0; j <= 40; j++)
-          for (let k = 0; k <= 40; k++) {
-            const index = (a + j) * 321 + b + k
-            corners.push(pos.getX(index), pos.getY(index), pos.getZ(index))
-            uv.push((b + k) / 320, 1 - (a + j) / 320)
-            if (j < 40 && k < 40) {
-              const p = j * 41 + k
-              tri.push(p, p + 41, p + 1, p + 1, p + 41, p + 42)
-            }
-          }
-        const piece = new T.BufferGeometry()
-        piece.setAttribute('position', new T.Float32BufferAttribute(corners, 3))
-        piece.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
-        piece.setIndex(tri)
-        piece.computeVertexNormals()
-        const groundPart = mesh(piece, groundM.material, 0, 0, Z)
-        groundPart.castShadow = false
-      }
-    const col = R.ColliderDesc.trimesh(pos.array, geom.index.array).setTranslation(0, 0, Z)
-    world.createCollider(col)
-  }
 
   // Editor de construção
-  const catalogue = [
-    [
-      ['room', 'Cômodo', 'square-plus'],
-      ['oficinaLote', 'Oficina 8 × 12', 'hammer'],
-      ['estufaLote', 'Estufa 8 × 12', 'sprout'],
-      ['wall', 'Parede', 'panel-top'],
-      ['porta', 'Porta', 'door-open'],
-      ['janela-grande', 'Janela', 'grid-3x3'],
-      ['erase', 'Apagar', 'trash-2'],
-    ],
-    [
-      ['paint', 'Cor da casa', 'palette'],
-      ['tabua', 'Madeira', 'panels-top-left'],
-      ['ladrilho', 'Ladrilho', 'grid-3x3'],
-      ['azulejo', 'Azulejo', 'grid-3x3'],
-    ],
-    Object.keys(furniture)
-      .slice(0, 8)
-      .map((id, j) => [
-        id,
-        furniture[id][1],
-        ['bed', 'table', 'sofa', 'armchair', 'rabbit', 'armchair', 'lightbulb', 'flower-2'][j],
-      ]),
-    [
-      ['fence', 'Cerca', 'fence'],
-      ['path', 'Caminho', 'route'],
-      ...Object.keys(furniture)
-        .slice(8)
-        .map((id, j) => [
-          id,
-          furniture[id][1],
-          [
-            'flower-2',
-            'leaf',
-            'armchair',
-            'flower-2',
-            'apple',
-            'lightbulb',
-            'umbrella',
-            'tent',
-            'sprout',
-            'wind',
-          ][j],
-        ]),
-    ],
-  ]
+
   let showRoof = false,
     picked = -1
   function startBuild() {
@@ -2854,28 +1578,7 @@ export async function montarIlhas(el, perfil) {
     challenge = 0,
     frutaPerto = false,
     quiet = false
-  const gems = [
-    [-16, 16],
-    [40, 34],
-    [-62, 16],
-    [-138, 80],
-    [19, 195],
-    [119, 139],
-    [-95, -70],
-    [118, -74],
-    [-148, -114],
-    [3, -155],
-    [-100, -635],
-    [-83, -737],
-    [-12, -830],
-    [114, -742],
-    [157, -616],
-    [-147, -830],
-    [72, -558],
-    [113, -855],
-    [-19, -708],
-    [0, -494],
-  ]
+
   const macas = []
   function atualizarPomar() {
     macas.forEach((o, j) => {
@@ -2909,10 +1612,11 @@ export async function montarIlhas(el, perfil) {
         camDirty = true
       },
     })
+    aguas.conectarParque(parque)
     canoa = criarCanoa({ scene, shape, land, enquadrar: aguas.enquadrar })
     const pts = []
     for (let j = 0; j < 900; j++)
-      pts.push(-102 + between(-96, 96), land(-102, -636) + between(6, 86), -636 - between(16, 92))
+      pts.push(-102 + brilho(-96, 96), land(-102, -636) + brilho(6, 86), -636 - brilho(16, 92))
     const starGeo = new T.BufferGeometry()
     starGeo.setAttribute('position', new T.Float32BufferAttribute(pts, 3))
     stars = new T.Points(starGeo, new T.PointsMaterial({ color: 0xfff2a6, size: 0.29, fog: false }))
@@ -2940,7 +1644,7 @@ export async function montarIlhas(el, perfil) {
         cube(o, k, 1.37, 0, 0.35, 0.15, 0.35, '#ffe8a2')
         for (const y of [0.5, 1.1]) cube(o, k, y, 0, 0.1, 0.13, p.comprimento + 0.03, '#ffe3a1')
       }
-      consolidate(o)
+      consolidate(o, boxGeo, mesh, common)
     }
     beam = mesh(
       new T.SphereGeometry(1.56, 16, 12),
@@ -2981,9 +1685,9 @@ export async function montarIlhas(el, perfil) {
         ).setTranslation(0, (bridge.origem.y + bridge.destino.y) / 2 + 0.08 - 0.26, (bz + ez) / 2),
         ang = Math.atan2(desnivel, bridge.comprimento)
       a.setRotation({ x: sin(ang / 2), y: 0, z: 0, w: cos(ang / 2) })
-      bridgeSolids.push(world.createCollider(a))
+      bridgeSolids.push(world.createCollider(a.setCollisionGroups(grupos(camada.mundo))))
     }
-    world.step()
+    world.sincronizar()
     camDirty = true
   }
   function visit(i, j) {
@@ -3003,7 +1707,7 @@ export async function montarIlhas(el, perfil) {
     }
     if (!i && j === 1) place(11, 30, 0.18)
     if (!i && j === 15) {
-      yaw = 1.25
+      mov.yaw = 1.25
       user.angle = -1.6
     }
     if (j >= 13) {
@@ -3026,14 +1730,14 @@ export async function montarIlhas(el, perfil) {
     if (i && j === 7) place(11, -669, 0)
     if (i && j === 2) {
       pitch = 0.41
-      yaw = 0.15
-      user.angle = yaw + 0.25
+      mov.yaw = 0.15
+      user.angle = mov.yaw + 0.25
     }
     if (!i && j === 5) {
-      yaw = PI - 0.19
+      mov.yaw = PI - 0.19
       zoom = 13
       pitch = 0.32
-      user.angle = yaw + 0.23
+      user.angle = mov.yaw + 0.23
     }
     if (!i && j === 9) {
       pitch = 0.21
@@ -3057,7 +1761,7 @@ export async function montarIlhas(el, perfil) {
     if (!challenge) atualizarPomar()
     safeLanding()
     proximity(true)
-    g.pos = [user.x, user.z, yaw]
+    g.pos = [user.x, user.z, mov.yaw]
     save()
     renderHUD()
   }
@@ -3112,88 +1816,7 @@ export async function montarIlhas(el, perfil) {
     renderHUD()
   }
   function missionUI() {
-    let a = '',
-      h,
-      d,
-      m = g.mode,
-      v = band === 2
-    if (!band) {
-      h =
-        faixa === 'explorador'
-          ? g.dirs[0]
-            ? 'E a segunda curva?'
-            : 'Qual é a primeira curva?'
-          : 'Por onde a Capi vai?'
-      d = proposta.objetivo
-      a = b('go:l', 'Esquerda', 'arrow-left') + b('go:r', 'Direita ' + ico('arrow-right'))
-    }
-    if (faixa === 'realizador' && g.etapa === 1) {
-      h = 'Revisão final'
-      d = 'Qual aviso orienta alguém sem som e sem cores?'
-      a = b('incompleto', 'Luz e som', 'volume-2') + b('validar', 'Seta e texto', 'arrow-right')
-    } else if (band === 1 && !m) {
-      h = 'Crie as placas da trilha'
-      d = 'Qual sinal a Capi deve seguir?'
-      a = ['Folha', 'Estrela', 'Patinha']
-        .map((t, j) => b('symbol:' + j, t, ['leaf', 'star', 'paw-print'][j]))
-        .join('')
-    } else if (v && !m) {
-      h = 'Para quem é o guia?'
-      d = 'Você vai testar uma rota e depois adaptá-la a um visitante.'
-      a = b('mode:gray', 'Sem cor', 'palette') + b('mode:mute', 'Sem som', 'volume-x')
-    } else if (v && g.weather && !g.signal) {
-      h = 'Como sinalizar um desvio?'
-      d = m === 'gray' ? 'A pessoa vê o mapa sem cor.' : 'A pessoa usa o mapa sem som.'
-      a =
-        b(
-          'bad',
-          m === 'gray' ? 'Só com cores' : 'Só com som',
-          m === 'gray' ? 'palette' : 'volume-2',
-        ) + b('signal', 'Com um X', 'x')
-    } else if (band) {
-      h =
-        faixa === 'inventor'
-          ? 'Corrija a placa'
-          : faixa === 'arquiteto'
-            ? g.weather
-              ? 'Planeje o desvio'
-              : 'Planeje a rota'
-            : v
-              ? g.weather
-                ? 'Teste 2 · Desvio ' + (m === 'gray' ? 'sem cor' : 'sem som')
-                : 'Teste 1 · Rota inicial'
-              : 'Monte o caminho'
-      d = g.weather ? 'A passagem mudou. Ajuste as duas direções.' : proposta.objetivo
-      for (let j = 0; j < 2; j++)
-        a +=
-          '<div class="pair"><strong>' +
-          (j + 1) +
-          'ª placa</strong>' +
-          [-1, 1]
-            .map((k) =>
-              b(
-                'turn:' + j + (k < 0 ? 'l' : 'r'),
-                '',
-                k < 0 ? 'arrow-left' : 'arrow-right',
-                g.dirs[j] === k ? 'selected' : '',
-                'aria-label="' +
-                  (j + 1) +
-                  'ª placa para a ' +
-                  (k < 0 ? 'esquerda' : 'direita') +
-                  '"',
-              ),
-            )
-            .join('') +
-          '</div>'
-      a += b('test', 'Testar', 'play', 'primary', g.dirs.includes(0) ? 'disabled' : '')
-    }
-    if (running) {
-      a = ''
-      d = 'A Capi está seguindo as placas…'
-    }
-    $('#view').classList.toggle('grayscale', v && g.weather && m === 'gray')
-    puzzleSigns()
-    return [h, feedback || d, a]
+    return exibirMissao({ g, band, faixa, proposta, b, ico, running, $, puzzleSigns, feedback })
   }
   function setRock() {
     for (const o of [trunk, alternate]) {
@@ -3201,7 +1824,7 @@ export async function montarIlhas(el, perfil) {
       const active = o === trunk ? !desvio : desvio
       if (o.collider.isEnabled() !== active) {
         o.collider.setEnabled(active)
-        world.step()
+        world.sincronizar()
       }
       o.visible = active
     }
@@ -3402,7 +2025,7 @@ export async function montarIlhas(el, perfil) {
     if (revisita) place(10, -706)
     else place(11, 30, 0.18)
     safeLanding()
-    g.pos = [user.x, user.z, yaw]
+    g.pos = [user.x, user.z, mov.yaw]
     proximity(true)
     puzzleSigns()
     setRock()
@@ -3574,16 +2197,12 @@ export async function montarIlhas(el, perfil) {
       lento: opts.reduce,
       t: time,
     }
-    io = {}
-    velocity = { x: 0, z: 0 }
-    goal = null
+    entradas.limpar()
+    mov.velocity = { x: 0, z: 0 }
+    mov.goal = null
     joy = [0, 0]
     if (atracao) {
-      g.rides++
-      g.brinquedos ??= []
-      const i = atracoes.indexOf(atracao)
-      const novo = !g.brinquedos.includes(i)
-      if (novo) g.brinquedos.push(i)
+      const novo = registrarPasseio(g, atracao.id)
       if (save() && novo) void perfil.confirmar()
     }
     renderHUD()
@@ -3611,7 +2230,7 @@ export async function montarIlhas(el, perfil) {
         challenge = 0
         levar(destino.x, destino.z)
         if (destino.id === 'trem') {
-          yaw = PI
+          mov.yaw = PI
           user.angle = PI
           remember()
         }
@@ -3652,7 +2271,7 @@ export async function montarIlhas(el, perfil) {
         if (!repetiu) {
           g.castelo = 1
           parque.abrir(true)
-          world.step()
+          world.sincronizar()
         }
         if (save()) void perfil.confirmar()
         dlg.close()
@@ -3688,36 +2307,35 @@ export async function montarIlhas(el, perfil) {
     else levar(localAtual === 'trono' ? 112 : 122, localAtual === 'trono' ? -106 : -102)
   }
   function poseDoPasseio() {
-    if (uso)
-      return { deitar: 'deitado', sentar: 'sentado', brincar: 'dancar', comer: 'comemorar' }[
-        uso.jeito
-      ]
-    if (ride?.type === 'sail') return 'sentado_no_barco'
-    if (!ride && !mission && !editing) {
-      if (time - trocaAgua < 0.36 && !nadando) return molhado ? 'entrar_na_agua' : 'sair_da_agua'
-      if (nadando) return hypot(velocity.x, velocity.z) > 0.18 ? 'nadar' : 'boiar'
-      if (molhado) return 'andar_na_agua'
-    }
-    if (!ride?.tipoParque) return
-    if (ride.type === 'escada') return 'subir_escada'
-    if (ride.type === 'baloes' || ride.type === 'mirante') return 'parado_relaxado'
-    if (ride.type === 'pulo') return 'pulo_no_ar'
-    if (ride.type === 'toboga')
-      return ride.fracao < 0.42
-        ? 'subir_escada'
-        : ride.fracao < 0.58
-          ? 'andar_frente'
-          : 'escorregar'
-    return 'sentado'
+    return poseDoAvatar({
+      uso,
+      ride,
+      mission,
+      editing,
+      time,
+      trocaAgua: mov.trocaAgua,
+      nadando: mov.nadando,
+      molhado: mov.molhado,
+      velocity: mov.velocity,
+    })
   }
-  function quadroLocal(dt) {
+  function quadroLocal() {
     if (ride.atracao) {
-      ride.fracao = min(1, ride.fracao + dt / (ride.atracao.segundos * (ride.lento ? 1.55 : 1)))
       if (ride.fracao >= 1) {
         desembarcar()
         return true
       }
-      parque.animar(ride.type, ride.fracao, ride.indice, hero, cam, opts.reduce)
+      parque.animar(ride.type, ride.fracao, ride.indice, hero, cam, opts.reduce, time, ride.lento)
+      if (ride.type === 'toboga') {
+        stepAnim(hero, false)
+        if (ride.fracao < FIM_ESCADA) {
+          personalizado?.subirDegraus(passosEscada(ride.fracao), 1, 0.27)
+        }
+      }
+      if (ride.type === 'pulo') {
+        stepAnim(hero, false)
+        if (personalizado) hero.position.y -= personalizado.alturaDaSola()
+      }
     } else if (ride.type === 'mirante') {
       hero.visible = false
       cam.position.set(101, parque.piso + 13, -104)
@@ -3728,11 +2346,10 @@ export async function montarIlhas(el, perfil) {
       cam.position.set(113, parque.piso + 3.25, -103.8)
       cam.lookAt(112, parque.piso + 1.6, -109)
     } else {
-      const duracao = time - ride.t
-      const pausa = ride.cansado ? clamp(duracao - 1.65, 0, 1.45) : 0
-      const f = opts.reduce ? 1 : min(1, (duracao - pausa) / 3.3)
+      const f = progressoTorre(time - ride.t, ride.cansado, opts.reduce)
       hero.position.set(122, parque.piso + f * 9.1, -104.5)
       hero.rotation.y = PI
+      personalizado?.subirDegraus(f * 21, -1, 0.15)
       cam.position.set(118, parque.piso + 7, -96)
       cam.lookAt(122, parque.piso + 5, -105)
       if (f === 1) {
@@ -3856,8 +2473,8 @@ export async function montarIlhas(el, perfil) {
     )
   }
   function proximity(force = false) {
-    force ||= mudouAgua
-    mudouAgua = false
+    force ||= mov.mudouAgua
+    mov.mudouAgua = false
     let d = 1e5,
       site = '',
       i = island(),
@@ -3910,7 +2527,7 @@ export async function montarIlhas(el, perfil) {
       force = true
       save()
     }
-    if (molhado) label = nomes[trecho(user.x, user.z)]
+    if (mov.molhado) label = nomes[trecho(user.x, user.z)]
     else if (user.z < bz && user.z > ez && abs(user.x) < 3) {
       label = 'Ponte do Bosque'
       site = ''
@@ -3959,7 +2576,7 @@ export async function montarIlhas(el, perfil) {
     const noCircuito =
       abs(user.x - p.x) < 6 && user.z <= p.z + 5.2 - 700 * i && user.z >= p.z - 28 - 700 * i
     const j =
-      noCircuito && onGround
+      noCircuito && mov.onGround
         ? plataformas.findIndex(
             (t) =>
               abs(user.x - t.x) < t.largura / 2 + 0.08 &&
@@ -4073,7 +2690,7 @@ export async function montarIlhas(el, perfil) {
       routeTo(alvo.x, alvo.z)
     } else if (id === 'sairPista' && emPista >= 0) {
       visit(emPista, emPista ? 9 : 4)
-    } else if ((id === 'retomarPista' || id === 'repetirPista') && emPista >= 0 && !salto) {
+    } else if ((id === 'retomarPista' || id === 'repetirPista') && emPista >= 0 && !mov.salto) {
       const i = emPista
       if (id === 'repetirPista') livro.saltos[i] = 0
       const t = recantos.pistas[i].plataformas[livro.saltos[i]]
@@ -4087,8 +2704,8 @@ export async function montarIlhas(el, perfil) {
     } else if (
       id === 'saltar' &&
       emPista >= 0 &&
-      !salto &&
-      onGround &&
+      !mov.salto &&
+      mov.onGround &&
       plataforma === livro.saltos[emPista]
     ) {
       const destino = recantos.pistas[emPista].plataformas[plataforma + 1]
@@ -4096,9 +2713,13 @@ export async function montarIlhas(el, perfil) {
       const v0 = A.MUNDO.pulo
       const duracao =
         (v0 + Math.sqrt(v0 * v0 - 2 * A.MUNDO.gravidade * (destino.y - user.y))) / A.MUNDO.gravidade
-      salto = { vx: (destino.x - user.x) / duracao, vz: (destino.z - user.z) / duracao, tempo: 0 }
-      tapJump = true
-      goal = null
+      mov.salto = {
+        vx: (destino.x - user.x) / duracao,
+        vz: (destino.z - user.z) / duracao,
+        tempo: 0,
+      }
+      mov.tapJump = true
+      mov.goal = null
     } else return false
     return true
   }
@@ -4119,675 +2740,116 @@ export async function montarIlhas(el, perfil) {
   function renderHUD() {
     if (editing || visitandoObra || projetos?.ocupado) return
     camDirty = true
-    container.dataset.band = band
-    const u = island(),
-      nearHome = atSite === u + ':0'
-    $('#band').innerHTML = ico(['zap', 'hammer', 'rocket'][band]) + proposta.nome
-    $('#left').innerHTML =
-      '<div class="pill">' +
-      ico('map-pin') +
-      (mission ? 'Trilha da Capi' : nearLabel || 'Ilha Faísca') +
-      '</div>' +
-      b('map', '<span>Mapa</span>', 'map', '', 'aria-label="Mapa"')
-    $('#right').innerHTML =
-      '<div class="pill r">' +
-      ico('lightbulb') +
-      (g.phase >= 4 || ponteAberta(g) ? 1 : 0) +
-      '/1' +
-      ico('gem') +
-      g.found.length +
-      '/20</div>' +
-      (livre()
-        ? b(
-            'cuidados',
-            '<span>Cuidados</span>',
-            'heart',
-            motivos(cuidados) ? 'precisa' : '',
-            'aria-label="Meus cuidados"',
-          )
-        : '') +
-      b('book', '<span>Diário</span>', 'book-open', '', 'aria-label="Diário"') +
-      b('build', '<span>Construir</span>', 'hammer', 'construct', 'aria-label="Construir"')
-    $('#motion').innerHTML =
-      b(
-        'speed',
-        livre() && cuidados.fome <= 20
-          ? 'Comer'
-          : livre() && ritmo.pausa
-            ? 'Respirar'
-            : opts.fast
-              ? 'Correr'
-              : 'Andar',
-        'footprints',
-        correr() ? 'selected' : '',
-      ) + b('jump', 'Pular', 'arrow-up')
-    if (naTorre) $('#motion').innerHTML = b('speed', opts.fast ? 'Correr' : 'Andar', 'footprints')
-    container.classList.toggle('passeando', !!ride?.tipoParque)
-    if (molhado || ride?.type === 'sail') $('#motion').innerHTML = ''
-    container.classList.toggle(
-      'busy',
-      !!(mission || ride) && !(ride?.type === 'sail' && !ride.guiado),
-    )
-    container.classList.toggle('solving', !!mission)
-    if (mission) $('#note').hidden = true
-    let h = '',
-      d = '',
-      a = '',
-      face = 'happy',
-      special = false
-    if (ride) {
-      h = {
-        bridge: 'A ponte está pronta!',
-        cross: 'Travessia do Bosque',
-
-        sail: 'Passeio de barco',
-        night: 'Noite no acampamento',
-        look: 'Mirante da árvore',
-      }[ride.type]
-      a = go(
-        'exitride',
-        ride.type === 'bridge'
-          ? 'Atravessar'
-          : ride.type === 'cross'
-            ? 'Chegar ao Bosque'
-            : 'Voltar',
-      )
-      face = 'celebrating'
-      if (ride.type === 'sail') {
-        h = nomes[ride.i]
-        d = ride.guiado
-          ? band === 0
-            ? 'Toque em Remar para dirigir.'
-            : 'Passeio de canoa'
-          : band === 0
-            ? 'Mova o controle redondo ou use as setas.'
-            : 'Use o controle ou as setas para remar.'
-        a =
-          (ride.guiado
-            ? go('remar', 'Remar', 'sailboat')
-            : go('guiar', 'Passeio guiado', 'route')) + b('exitride', 'Sair', 'door-open')
-      }
-      if (ride.type === 'voo') {
-        h = 'Voo da Íris · ' + (ride.parada + 1) + '/4'
-        d = lugares[ride.parada].nome
-        a = go('proximaVista', 'Próxima vista', 'arrow-right') + b('exitride', 'Pousar', 'map-pin')
-      }
-      if (ride.tipoParque) {
-        h = ride.titulo
-        a = go('exitride', ride.type === 'mirante' ? 'Voltar' : 'Sair', 'door-open')
-        if (ride.atracao) a += b('ritmo', ride.lento ? 'Normal' : 'Devagar', 'wind')
-      }
-    } else if (mission) {
-      ;[h, d, a] = missionUI()
-      special = true
-    } else if (molhado) {
-      h = nadando ? 'Nadando' : 'Água rasa'
-      d = nomes[trecho(user.x, user.z)]
-      a = go('margem', 'Voltar à margem', 'footprints')
-    } else if (emPista >= 0) {
-      const feitos = livro.saltos[emPista]
-      h = percursos[emPista].nome
-      d =
-        feitos === 6
-          ? 'Você encontrou uma página!'
-          : feitos +
-            ' de 6 · ' +
-            (plataforma === feitos
-              ? 'Pule até o próximo número.'
-              : feitos
-                ? 'Volte à plataforma ' + feitos + '.'
-                : 'Suba na plataforma com a seta.')
-      if (salto) {
-        d = 'A caminho da plataforma ' + (feitos + 1) + '.'
-        a = b('saltar', 'Saltando…', 'arrow-up', '', 'disabled')
-      } else if (feitos === 6)
-        a =
-          go('ler:' + emPista * 3, 'Ler página', 'book-open') +
-          b('repetirPista', 'Repetir', 'rotate-ccw')
-      else
-        a =
-          plataforma === feitos
-            ? go('saltar', 'Salto guiado', 'arrow-up')
-            : go('retomarPista', feitos ? 'Retomar' : 'Começar', 'flag')
-      if (!salto) a += b('sairPista', 'Sair', 'door-open')
-    } else if (paginaPerto >= 0) {
-      h = 'Página da Íris'
-      d = 'Um rascunho do Livro Dourado!'
-      a = go('achar', 'Pegar', 'book-open')
-    } else if (lembrancaPerto >= 0) {
-      h = lugares[lembrancaPerto].bicho
-      d = 'Uma lembrança da Íris'
-      a = go(
-        'guardarLembranca',
-        sinais.lembrancas.includes(lembrancaPerto) ? 'Reler' : 'Descobrir',
-        'heart',
-      )
-      if (nearPet >= 0) a += b('photo', 'Fotografar', 'camera')
-    } else if (localSinal >= 0) {
-      ;[h, d, a] = roteiro.painel(localSinal)
-    } else if (atSite === '0:8' && sinais.acesos.length === 4 && g.phase !== 4) {
-      h = sinais.bandeira ? 'A bandeira das ilhas' : 'Os quatro sinais'
-      d = sinais.bandeira
-        ? 'Sua criação está no Farol e nas duas casas.'
-        : 'Íris deixou um desenho para você.'
-      a =
-        (sinais.bandeira
-          ? go('voar', 'Voar', 'wind') + b('bandeira', 'Bandeira', 'flag')
-          : go('bandeira', 'Criar bandeira', 'flag')) + b('sinais', 'História', 'book-open')
-    } else if (challenge) {
-      h = 'Pomar · ' + g.fruit + ' de 6'
-      d = frutaPerto ? 'Você chegou à maçã!' : 'Ande até a maçã vermelha.'
-      a =
-        (frutaPerto ? go('activity', 'Colher', 'apple') : go('irMaca', 'Ir à maçã', 'footprints')) +
-        b('fimPomar', 'Sair', 'door-open')
-    } else if (
-      atSite === '1:10' &&
-      ponteAberta(g) &&
-      (livro.piquenique || tarefa(g, livro, faixa) === 'mesa')
-    ) {
-      h = 'Piquenique da Capi'
-      d = livro.piquenique ? 'Os amigos estão reunidos.' : 'A cesta e os convites estão prontos.'
-      a = livro.piquenique
-        ? go('jornada', 'Ver missão', 'book-open')
-        : go('festejar', 'Arrumar a mesa', 'gift')
-      if (nearPet >= 0) a += b('photo', 'Fotografar', 'camera')
-      if (nearToken >= 0) a += b('collect', 'Abrir baú', 'gem')
-    } else if (nearToken >= 0) {
-      h = 'Um baú escondido!'
-      d = 'Guarde a descoberta no diário.'
-      a = go('collect', 'Abrir baú', 'gem')
-      if (nearPet >= 0) a += b('photo', 'Fotografar', 'camera')
-      else if (atSite === '0:7') a += b('activity', 'Colher maçãs', 'apple')
-      else if (atSite === '0:4' || atSite === '1:9')
-        a += b('irSaltos:' + u, 'Parkour', 'footprints')
-    } else if (nearPet >= 0 && (!g.pets.includes(nearPet) || !['1:2', '1:5'].includes(atSite))) {
-      h = animal[nearPet]
-      d = g.pets.includes(nearPet)
-        ? 'Você já conhece este bichinho.'
-        : 'Adicione uma imagem ao seu diário.'
-      a = go('photo', 'Fotografar', 'camera')
-    } else if (localAtual) {
-      ;[h, d, a] = painelLocal()
-    } else if (atSite === '0:4' || atSite === '1:9') {
-      h = atSite === '0:4' ? 'Moinho' : 'Ruínas'
-      d = 'Há um percurso de saltos aqui perto.'
-      a = go('irSaltos:' + u, 'Parkour', 'footprints')
-    } else if (atSite === '1:10') {
-      h = 'Piquenique da Capi'
-      a = go('jornada', 'Ver missão', 'book-open')
-    } else if (atSite === '0:3') {
-      h = 'Horta da Íris'
-      const total = livro.colheitas.reduce((s, n) => s + n, 0)
-      d = total
-        ? total === 1
-          ? 'Uma colheita na cesta'
-          : total + ' colheitas na cesta'
-        : 'Plante no seu canteiro.'
-      a = go('horta', 'Cuidar', 'sprout') + b('jornada', 'Missão', 'flag')
-    } else if (atSite === '0:7') {
-      h = 'Pomar'
-      a = go('activity', g.fruit ? 'Continuar a colheita' : 'Colher maçãs', 'apple')
-    } else if (destinos.includes(atSite)) {
-      h = 'Hora de navegar'
-      a = go('activity', 'Passear de canoa', 'sailboat')
-    } else if (atSite === '1:1') {
-      h = 'Fogueira'
-      a = go('activity', 'Ver as estrelas', 'moon')
-    } else if (atSite === '1:5') {
-      h = 'Casa na árvore'
-      a = go('activity', 'Subir ao mirante', 'tree-pine')
-    } else if (quiet) {
-      h = nearLabel
-      d = nearHome
-        ? 'Entre pela porta ou mude a casa.'
-        : 'Procure baús, visite o parque e conheça os bichos.'
-      a = b('quest', 'Aventura', 'flag')
-    } else if (g.phase === 0) {
-      h = 'Vamos ajudar a Capi?'
-      d = 'Ela deixou um pedido na praça.'
-      a = go('quest', 'Ir à praça')
-    } else if (g.phase === 1) {
-      h = 'Um filhote perdido'
-      d = 'O Cinza apagou as placas. Ajude a Capi a levar o filhote ao abrigo.'
-      a = go('quest', 'Ajudar a Capi', 'paw-print')
-    } else if (g.phase === 2) {
-      h = 'O Livro Dourado'
-      d = 'Íris deixou um rascunho no livro. Abra a passagem e teste o caminho.'
-      a = go('quest', 'Abrir livro', 'book-open')
-    } else if (g.phase === 3) {
-      h = 'A trilha da Capi'
-      a = go('quest', 'Retomar', 'flag')
-    } else if (g.phase === 4) {
-      const far = atSite === '0:8'
-      h = far ? 'Acenda o Farol' : 'O filhote chegou!'
-      d = far ? 'Use a luz para reconstruir a ponte.' : 'Leve a primeira luz ao Farol.'
-      a = go('quest', far ? 'Acender' : 'Ir ao Farol', 'sun')
-      face = 'celebrating'
-    } else if (g.phase === 5) {
-      h = 'Ponte aberta'
-      a = go('quest', 'Atravessar', 'footprints')
-    } else {
-      h = nearHome ? 'Sua casa' : 'Explore as duas ilhas'
-      d = livro.piquenique
-        ? 'Procure as páginas da Íris nas duas ilhas.'
-        : 'A Capi quer reunir os bichos para um piquenique.'
-      a = livro.piquenique
-        ? go('paginas', 'Livro Dourado', 'book-open')
-        : go('jornada', 'Piquenique', 'flag')
-    }
-    if (!ride && !mission && localSinal < 0 && atSite === '0:1' && g.phase >= 6)
-      a += b('sinais', 'Sinais da Íris', 'sparkles')
-    const busca = lugares.findIndex(
-      (l, j) =>
-        atSite === (j >> 1) + ':' + l.visita &&
-        sinais.acesos.includes(j) &&
-        !sinais.lembrancas.includes(j),
-    )
-    if (busca >= 0 && !mission && !ride && paginaPerto < 0 && lembrancaPerto < 0) {
-      const bicho = lugares[busca]
-      if (nearToken < 0) d = bicho.pista
-      a += b('seguirBicho:' + busca, 'Seguir pista', 'footprints')
-    }
-    if (!ride && !mission && !molhado && destinos.includes(atSite)) {
-      if (!a.includes('data-id="activity"')) a += b('activity', 'Canoa', 'sailboat')
-      a += b('nadar', 'Nadar', 'waves')
-    }
-    container.classList.toggle('usando', !!uso)
-    if (uso?.id === 'pot') {
-      const painel = $('#dial')
-      painel.className = 'cultivo'
-      painel.innerHTML = painelEstufa(
-        uso,
-        g.mapa?.vasos?.[u] ?? [],
-        livro.colheitas,
-        buildings[u].vasos.locais.length,
-        faixa,
-        b,
-        go,
-      )
-      return
-    }
-    if (uso) {
-      h = {
-        deitar: 'Dormindo',
-        sentar: 'Sentado',
-        comer: 'Hora do lanche',
-        brincar: 'Hora de dançar',
-      }[uso.jeito]
-      d =
-        (uso.jeito === 'brincar' ? 'Diversão' : uso.jeito === 'comer' ? 'Alimentação' : 'Energia') +
-        ' <strong id="medidorUso"></strong>'
-      a = go(
-        'levantar',
-        ['comer', 'brincar'].includes(uso.jeito) ? 'Continuar' : 'Levantar',
-        'footprints',
-      )
-    }
-    $('#dial').className = special ? 'puzzle' : a.includes('data-id="rodar:') ? 'sinal' : ''
-    $('#dial').innerHTML =
-      '<img alt="Zappy" src="' +
-      raw[face] +
-      '"><section><h2>' +
-      h +
-      '</h2>' +
-      (d ? '<p>' + d + '</p>' : '') +
-      '</section><div class="buttons">' +
-      a +
-      '</div>'
-    container.style.setProperty('--dh', $('#dial').offsetHeight + 'px')
+    return atualizarPainel({
+      container,
+      band,
+      island,
+      atSite,
+      $,
+      ico,
+      proposta,
+      mission,
+      nearLabel,
+      b,
+      g,
+      livre,
+      cuidados,
+      ritmo,
+      opts,
+      correr,
+      naTorre,
+      ride,
+      molhado: mov.molhado,
+      go,
+      missionUI,
+      nadando: mov.nadando,
+      user,
+      emPista,
+      livro,
+      plataforma,
+      salto: mov.salto,
+      paginaPerto,
+      lembrancaPerto,
+      sinais,
+      nearPet,
+      localSinal,
+      roteiro,
+      challenge,
+      frutaPerto,
+      faixa,
+      nearToken,
+      localAtual,
+      painelLocal,
+      destinos,
+      quiet,
+      uso,
+      buildings,
+      raw,
+    })
   }
   function modal(id, foco, indice) {
-    let html = '',
-      title = '',
-      row = (id, t, sub, ic, active = false) =>
-        b(
-          id,
-          '<span>' +
-            t +
-            (sub ? '<small>' + sub + '</small>' : '') +
-            '</span>' +
-            ico(active ? 'check' : 'chevron-right'),
-          ic,
-          active ? 'selected' : '',
-        )
-    const menuLivro =
-      projetos?.menu(id, row, indice) ??
-      roteiro.menu(id, indice ?? (id === 'lembranca' ? lembrancaPerto : localSinal), row) ??
-      menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, dica })
-    if (id === 'cuidados') {
-      ;[title, html] = menuCuidados(
-        row,
-        cuidados,
-        g.houses[island()].decor,
-        furniture,
-        pertoDaCasa(),
-      )
-    } else if (menuLivro) {
-      ;[title, html] = menuLivro
-    } else if (['parque', 'cavalos', 'castelo', 'enigma'].includes(id)) {
-      ;[title, html] = menuLocal(id, row)
-    } else if (id === 'map') {
-      title = 'Mapa do Arquipélago'
-      html =
-        '<div class="seg">' +
-        ['Ilha Faísca', 'Bosque dos Bichos']
-          .map((v, i) =>
-            b('mapTab:' + i, v, i ? 'trees' : 'house', i === activeMap ? 'selected' : ''),
-          )
-          .join('') +
-        (!mission && !ride ? b('vooMapa:' + activeMap, 'Vista aérea', 'eye') : '') +
-        '</div><div id="atlas"><canvas width="510" height="510"></canvas><div class="places">' +
-        sites[activeMap]
-          .map(([n, x, z, ic], i) =>
-            b(
-              'place:' + i,
-              '<strong>' + (i + 1) + '</strong> ' + n,
-              ic,
-              atSite === activeMap + ':' + i ? 'selected' : '',
-              activeMap && !ponteAberta(g) ? 'disabled' : '',
-            ),
-          )
-          .join('') +
-        '</div></div><p>' +
-        (activeMap && !ponteAberta(g)
-          ? 'Resolva a missão e acenda o Farol para liberar a visita ao Bosque.'
-          : 'Escolha um lugar para ir direto até ele. O ponto azul é você.') +
-        '</p>'
-    } else if (id === 'book') {
-      title = 'Meu diário'
-      html =
-        (!ride && !mission
-          ? row(
-              'segundoMapa',
-              'O segundo mapa da Íris',
-              g.mapa?.ultima !== undefined
-                ? 'Continuar, explorar ou rever'
-                : 'Aventuras, pistas e criações',
-              'map-pinned',
-            )
-          : '') +
-        row(
-          g.phase >= 5 && !ride ? 'caminho' : 'mission',
-          'O caminho da Capi',
-          g.phase >= 5 ? 'Ponte reconstruída' : 'Continuar a aventura',
-          'flag',
-        ) +
-        (!mission && (!ride || ride.tipoParque)
-          ? row(
-              'jornada',
-              'O Piquenique da Capi',
-              livro.piquenique
-                ? 'Festa preparada'
-                : !ponteAberta(g)
-                  ? 'Depois de abrir a ponte'
-                  : 'Ver missão',
-              'flag',
-            ) +
-            (!ride
-              ? row(
-                  'sinais',
-                  'Os sinais da Íris',
-                  sinais.acesos.length +
-                    ' de 4 lugares · ' +
-                    sinais.lembrancas.length +
-                    ' de 4 lembranças',
-                  'sparkles',
-                )
-              : '') +
-            row(
-              'paginas',
-              'Livro Dourado',
-              livro.paginas.length + ' de 6 páginas da Íris',
-              'book-open',
-            ) +
-            row(
-              'percursos',
-              'Parkour',
-              livro.saltos[0] + livro.saltos[1] + ' de 12 saltos',
-              'footprints',
-            ) +
-            row('irHorta', 'Horta da Íris', 'Visitar os três canteiros', 'sprout') +
-            row(
-              'parque',
-              'Parque de diversões',
-              (g.brinquedos?.length ?? 0) + ' de ' + atracoes.length + ' brinquedos',
-              'ferris-wheel',
-            ) +
-            row(
-              'portao',
-              'Castelo',
-              g.castelo === 2
-                ? 'Tesouro encontrado'
-                : g.castelo
-                  ? 'Passagem aberta'
-                  : 'Descubra a passagem',
-              'castle',
-            )
-          : '') +
-        '<p>' +
-        g.found.length +
-        ' de 20 baús encontrados · ' +
-        g.pets.length +
-        ' de 6 bichos registrados</p><div class="places">' +
-        animal
-          .map((n, j) => b('animal:' + j, n, g.pets.includes(j) ? 'circle-check' : 'paw-print'))
-          .join('') +
-        '</div><p>Procure baús dourados perto dos pontos do mapa. Os animais vivem no Bosque.</p>' +
-        (!mission && !ride
-          ? row(
-              'hunt',
-              hunting ? 'Desligar bússola' : 'Procurar baús',
-              'A seta indica o baú mais próximo nesta ilha',
-              'compass',
-              hunting,
-            )
-          : '') +
-        row('map', 'Mapa', '', 'map')
-    } else if (id === 'help') {
-      title = 'Como jogar'
-      html =
-        '<p>Arraste a cena para olhar ao redor. Use o controle redondo, as setas ou WASD para andar. Toque no chão para ir até lá.</p><p>Use Espaço para pular, M para o mapa e E para interagir. A roda do mouse aproxima a câmera.</p>' +
-        '<p>No Porto, no Rio das Estrelas e no Lago da Lua, escolha Nadar ou Canoa. Entre pela margem para nadar. Use Voltar à margem para sair. Na canoa, escolha Remar para dirigir. E ou Esc encerra o passeio.</p>' +
-        '<p>No parque, vá até uma seta ou escolha Brinquedos. Use E ou Esc para sair. Menos movimento mantém a câmera fixa nos passeios.</p>' +
-        row(
-          'reduce',
-          'Menos movimento',
-          opts.reduce ? 'Ativado' : 'Desativado',
-          'footprints',
-          opts.reduce,
-        ) +
-        row('hint', 'Dica da missão', '', 'lightbulb') +
-        row('center', 'Centralizar câmera', '', 'locate-fixed') +
-        (!ride && !mission
-          ? row('unstick', 'Voltar à praça ou à trilha', 'Se ficar preso', 'house')
-          : '')
-    } else if (id === 'hint') {
-      title = 'Dica do Zappy'
-      html =
-        '<p>' +
-        (g.phase < 3
-          ? 'Vá à praça e abra o Livro Dourado.'
-          : g.phase === 3
-            ? proposta.dica
-            : g.phase === 4
-              ? 'Use a luz no Farol para abrir a ponte.'
-              : 'No Diário, abra O Piquenique da Capi. Ele mostra o que falta fazer.') +
-        '</p>' +
-        go('close', 'Entendi', 'check')
-    } else if (id === 'plantas') {
-      title = 'Guardar as plantas?'
-      html =
-        '<p>Confira o quintal. Marque apenas as plantas que quer guardar.</p>' +
-        temp.decor
-          .map(([tipo, x, z], i) =>
-            planta(tipo)
-              ? b(
-                  'incluirPlanta:' + i,
-                  furniture[tipo][1] + ' · ' + x + ', ' + z,
-                  plantasGuardadas.has(i) ? 'check' : 'leaf',
-                  plantasGuardadas.has(i) ? 'selected' : '',
-                  'aria-pressed="' + plantasGuardadas.has(i) + '"',
-                )
-              : '',
-          )
-          .join('') +
-        '<p>' +
-        plantasGuardadas.size +
-        ' selecionadas. Você pode desfazer antes de salvar.</p>' +
-        b('close', 'Manter como está', 'undo-2') +
-        go('guardarPlantas', 'Guardar plantas', 'leaf')
-    } else if (id === 'discard') {
-      title = 'Sair da construção?'
-      html = b('discard', 'Descartar alterações', 'trash-2') + go('close', 'Continuar construindo')
-    } else if (id === 'reset') {
-      title = 'Recomeçar a missão?'
-      html =
-        '<p>Suas casas, descobertas e a ponte já construída serão mantidas.</p>' +
-        b('again', 'Recomeçar', 'rotate-ccw') +
-        go('close', 'Continuar')
-    } else {
-      title = 'Arquipélago Vagalume'
-      html =
-        '<p>' +
-        proposta.nome +
-        ' · ' +
-        (perfil.somenteLeitura ? 'Somente leitura' : 'Salvamento no perfil') +
-        '</p>' +
-        row('explore', 'Explorar livremente', 'Voltar à missão pelo diário', 'compass') +
-        row('book', 'Diário de aventuras', '', 'book-open') +
-        row('reset', 'Recomeçar missão', '', 'rotate-ccw') +
-        row('classico', 'Mundo anterior', 'Morada e aventuras anteriores', 'house') +
-        row('leave', 'Voltar à plataforma', '', 'arrow-left') +
-        go('close', 'Continuar', 'play')
-    }
-    dlg.setAttribute('aria-label', title)
-    dlg.className = id === 'map' ? 'map' : ''
-    dlg.innerHTML =
-      '<div class="row"><h2>' +
-      title +
-      '</h2>' +
-      b('close', '', 'x', 'square', 'aria-label="Fechar"') +
-      '</div>' +
-      html
-    if (!dlg.open) {
-      dlg.showModal()
-      dlg.scrollTop = 0
-    }
-    if (foco) dlg.querySelector('[data-id="' + foco + '"]')?.focus()
-    io = {}
-    goal = null
-    tapJump = false
+    mostrarDialogo({
+      b,
+      ico,
+      projetos,
+      id,
+      indice,
+      roteiro,
+      lembrancaPerto,
+      localSinal,
+      g,
+      livro,
+      faixa,
+      go,
+      recado,
+      pagina,
+      dica,
+      cuidados,
+      island,
+      pertoDaCasa,
+      menuLocal,
+      activeMap,
+      mission,
+      ride,
+      atSite,
+      sinais,
+      hunting,
+      opts,
+      efeitos,
+      perfis,
+      qualidade,
+      proposta,
+      temp,
+      plantasGuardadas,
+      perfil,
+      dlg,
+      foco,
+    })
+    entradas.limpar()
+    mov.goal = null
+    mov.tapJump = false
     joy = [0, 0]
     if (id === 'map') drawMap()
   }
   function drawMap() {
-    const c = $('#atlas canvas'),
-      q = c.getContext('2d'),
-      i = activeMap,
-      k = 0.82
-    q.fillStyle = '#44cce3'
-    q.fillRect(0, 0, 510, 510)
-    q.translate(255, 255)
-    q.scale(k, k)
-    q.beginPath()
-    for (let j = 0; j <= 146; j++) {
-      const a = (j * TAU) / 146,
-        r = A.raioDoContorno(geo[i], a) - 6
-      q.lineTo(r * cos(a), r * sin(a))
-    }
-    q.closePath()
-    q.strokeStyle = '#fff2aa'
-    q.lineWidth = 12
-    q.stroke()
-    q.save()
-    q.clip()
-    q.drawImage(mapImages[i], -320, -320, 640, 640)
-    if (!i) {
-      q.beginPath()
-      for (let z = 123; z < 239; z++) q.lineTo(centroDoRio(z), z)
-      q.strokeStyle = '#30c4ce'
-      q.lineWidth = 18
-      q.lineCap = 'round'
-      q.stroke()
-      q.beginPath()
-      q.moveTo(-73, 181.5)
-      q.lineTo(-31, 190.5)
-      q.strokeStyle = '#995636'
-      q.lineWidth = 5
-      q.stroke()
-    }
-    q.restore()
-    const pins = sites[i].map(([name, x, z], j) => {
-      const [dx, dz] = (i
-        ? {
-            0: [-21, 10],
-            7: [18, 4],
-            8: [0, -8],
-            12: [10, -1],
-            2: [4, 1],
-            13: [-1, -3],
-            14: [5, 0],
-          }
-        : {
-            0: [-20, 18],
-            1: [9, 3],
-            2: [17, 0],
-            8: [0, -9],
-            12: [0, -13],
-            4: [0, 5],
-            13: [-4, 2],
-            14: [-1, 4],
-          })[j] || [0, 0]
-      q.lineWidth = 3
-      q.strokeStyle = 'white'
-      q.beginPath()
-      q.moveTo(x, z)
-      q.lineTo(x + dx, z + dz)
-      q.stroke()
-      x += dx
-      z += dz
-      q.fillStyle = atSite === i + ':' + j ? '#175bfa' : '#002b71'
-      q.beginPath()
-      q.arc(x, z, 18, 0, TAU)
-      q.fill()
-      q.stroke()
-      q.font = '900 21px Nunito'
-      q.textAlign = 'center'
-      q.fillStyle = 'white'
-      q.fillText(String(j + 1), x, z + 7)
-      return [x, z]
+    return desenharAtlas({
+      $,
+      activeMap,
+      geo,
+      mapImages,
+      atSite,
+      mission,
+      island,
+      user,
+      offset,
+      g,
+      click,
     })
-    if (!mission && island() === i) {
-      q.fillStyle = '#175bfa'
-      q.beginPath()
-      q.arc(user.x, user.z - offset(i), 7, 0, TAU)
-      q.fill()
-      q.stroke()
-    }
-    c.style.cursor = 'pointer'
-    c.onclick = (e) => {
-      const rect = c.getBoundingClientRect(),
-        x = (((e.clientX - rect.left) / rect.width) * 510 - 255) / k,
-        z = (((e.clientY - rect.top) / rect.height) * 510 - 255) / k
-      let j = -1,
-        distancia = 22
-      pins.forEach(([a, b], n) => {
-        const d = hypot(x - a, z - b)
-        if (d < distancia) {
-          j = n
-          distancia = d
-        }
-      })
-      if (j >= 0) {
-        if (activeMap && !ponteAberta(g)) return
-        click('place', String(j))
-      }
-    }
   }
   function click(id, v) {
     if (visitandoObra) {
       if (id === 'voltarObra' || id === 'pause') visitarObra(false)
-      if (id === 'jump') tapJump = true
+      if (id === 'jump') mov.tapJump = true
       return
     }
     if (
@@ -4818,7 +2880,9 @@ export async function montarIlhas(el, perfil) {
       if (uso.id === 'pot' && id.startsWith('vaso-')) return cultivarEmCasa(id, v)
       if (['levantar', 'pause', 'help'].includes(id)) {
         if (uso.id === 'pot') buildings[island()].vasos.animar(time, null, true)
+        const casa = uso.id != null
         uso = null
+        if (casa && !naTorre && !mov.molhado) safeLanding()
         if (frutaNaMesa) frutaNaMesa.visible = false
         save()
         proximity(true)
@@ -4833,18 +2897,18 @@ export async function montarIlhas(el, perfil) {
         return modal('cuidados')
       }
       if (id === 'descansoLivre' || id === 'dancaLivre') {
-        if (!onGround) return toast('Espere chegar ao chão.')
-        goal = null
-        io = {}
+        if (!mov.onGround) return toast('Espere chegar ao chão.')
+        mov.goal = null
+        entradas.limpar()
         joy = [0, 0]
-        tapJump = false
-        velocity = { x: 0, z: 0 }
+        mov.tapJump = false
+        mov.velocity = { x: 0, z: 0 }
         uso = {
           jeito: id === 'dancaLivre' ? 'brincar' : 'sentar',
           x: user.x,
           y: user.y,
           z: user.z,
-          a: yaw,
+          a: mov.yaw,
           livre: true,
         }
         renderHUD()
@@ -4919,6 +2983,19 @@ export async function montarIlhas(el, perfil) {
       modal(id)
       return
     }
+    if (id === 'efeitos') {
+      if (!efeitos.alternar()) toast('Áudio indisponível neste navegador.')
+      modal('help')
+      return
+    }
+    if (id === 'qualidade') {
+      qualidade = (qualidade + 1) % perfis.length
+      renderer.setPixelRatio(limite())
+      ajustar = controleResolucao()
+      resize()
+      modal('help')
+      return
+    }
     if (id === 'reduce') {
       opts.reduce = !opts.reduce
       if (ride?.atracao && opts.reduce) ride.lento = true
@@ -4942,7 +3019,7 @@ export async function montarIlhas(el, perfil) {
     }
     if (id === 'center') {
       pitch = 0.28
-      yaw = 0
+      mov.yaw = 0
       zoom = 10
       camDirty = true
       return
@@ -5050,7 +3127,7 @@ export async function montarIlhas(el, perfil) {
     if (ride?.type === 'sail' && (id === 'remar' || id === 'guiar')) {
       ride.guiado = id === 'guiar'
       ride.vel = 0
-      io = {}
+      entradas.limpar()
       joy = [0, 0]
       renderHUD()
       return
@@ -5060,22 +3137,22 @@ export async function montarIlhas(el, perfil) {
       remember()
       const origem = [praia, margemDoLago, { x: -34, z: 149 }][tipo]
       place(origem.x, origem.z, [PI, 0, PI / 2][tipo])
-      entradaGuiada = tipo
-      user.angle = yaw + PI
+      mov.entradaGuiada = tipo
+      user.angle = mov.yaw + PI
       if (tipo === 1) irNaAgua(-89, -750)
       else if (tipo === 2) irNaAgua(centroDoRio(149), 149)
       else irNaAgua(23, 234)
       proximity(true)
       return
     }
-    if (id === 'margem' && molhado) {
-      if (margemSegura && island(margemSegura.z) === island()) {
-        place(margemSegura.x, margemSegura.z, margemSegura.yaw)
+    if (id === 'margem' && mov.molhado) {
+      if (mov.margemSegura && island(mov.margemSegura.z) === island()) {
+        place(mov.margemSegura.x, mov.margemSegura.z, mov.margemSegura.yaw)
         proximity(true)
         remember()
         return
       }
-      const tipo = entradaGuiada ?? trecho(user.x, user.z)
+      const tipo = mov.entradaGuiada ?? trecho(user.x, user.z)
       return visit(island(), tipo === 1 ? 2 : tipo === 2 ? 15 : island() ? 6 : 5)
     }
     if (id === 'exitride' && ride?.tipoParque) return desembarcar()
@@ -5139,7 +3216,7 @@ export async function montarIlhas(el, perfil) {
       }
       return
     }
-    if (id === 'jump' && !salto && !molhado && !ride) tapJump = true
+    if (id === 'jump' && !mov.salto && !mov.molhado && !ride) mov.tapJump = true
     if (id === 'speed') {
       opts.fast = !opts.fast
       save()
@@ -5193,7 +3270,7 @@ export async function montarIlhas(el, perfil) {
         y = (e.clientY - r.top) / r.height - 0.5,
         d = max(0.29, hypot(x, y))
       joy = [x / d, y / d]
-      goal = null
+      mov.goal = null
       $('#knob').style.transform = 'translate(' + joy[0] * 32 + 'px,' + joy[1] * 32 + 'px)'
     }
     joypad.onpointerdown = (e) => {
@@ -5222,7 +3299,7 @@ export async function montarIlhas(el, perfil) {
       pointer = {
         x: e.clientX,
         y: e.clientY,
-        a: yaw,
+        a: mov.yaw,
         p: pitch,
         moved: false,
       }
@@ -5241,7 +3318,7 @@ export async function montarIlhas(el, perfil) {
         dy = e.clientY - pointer.y
       if (hypot(dx, dy) > 5) pointer.moved = true
       if (pointer.moved) {
-        yaw = pointer.a - dx * 0.008
+        mov.yaw = pointer.a - dx * 0.008
         pitch = clamp(pointer.p + dy * 0.005, 0.09, 1.33)
         camDirty = true
       }
@@ -5283,7 +3360,11 @@ export async function montarIlhas(el, perfil) {
           .intersectObject(casa.group, true)
           .find((h) => h.object.visible && (casa.upper.visible || h.object.parent !== casa.upper))
         const j = toque?.object.userData.decorIndex
-        if (j != null && moveis[g.houses[island()].decor[j][0]]) return usarMovel(j)
+        if (j != null && moveis[g.houses[island()].decor[j][0]]) {
+          if (!acessoMovel(R, world, body, user, toque.point))
+            return toast('Chegue mais perto do móvel pelo lado livre.')
+          return usarMovel(j)
+        }
       }
       pointWalk()
     }
@@ -5336,38 +3417,57 @@ export async function montarIlhas(el, perfil) {
       }
       if (editing || (ride && !(ride.type === 'sail' && !ride.guiado))) return
       if (mission && k !== 'e' && k !== 'm') return
-      if (k === 'm') click('map')
+      if (k === 'm' && !e.repeat) click('map')
       if (k === 'e' && !e.repeat) $('#dial button:not(:disabled)')?.click()
       if (k === ' ' && raiz.activeElement?.matches('button')) return
-      if (k === ' ' && !naTorre && !salto && !molhado && !ride) {
+      if (k === ' ' && !naTorre && !mov.salto && !mov.molhado && !ride) {
         e.preventDefault()
-        if (!e.repeat) tapJump = true
+        if (!e.repeat) mov.tapJump = true
       }
-      if (
-        ['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'a', 's', 'd', 'w', 'q', 'r'].includes(
-          k,
-        )
-      ) {
+      if (teclas.includes(k)) {
         e.preventDefault()
-        goal = null
-        io[k] = 1
+        mov.goal = null
+        if (!e.repeat) entradas.receber(k, true)
       }
     })
     ouvir(window, 'keyup', (e) => {
-      delete io[e.key.toLowerCase()]
+      entradas.receber(e.key.toLowerCase(), false)
     })
     function soltar() {
       vista.cancelar()
-      io = {}
+      entradas.limpar()
       pointer = null
-      goal = null
-      tapJump = false
+      mov.goal = null
+      mov.tapJump = false
       joypad.onlostpointercapture()
       camDirty = true
     }
+    ouvir(renderer.domElement, 'webglcontextlost', (e) => {
+      e.preventDefault()
+      perdido = true
+      // Retire os vínculos da geração anterior enquanto o contexto ainda
+      // está perdido. Geometrias e imagens na CPU permanecem para reenvio.
+      liberarCena(scene, files)
+      sun.shadow.dispose()
+      sun.shadow.map = null
+      soltar()
+      sincronizar()
+      toast('A imagem foi pausada. Recuperando a cena…')
+    })
+    ouvir(renderer.domElement, 'webglcontextrestored', () => {
+      perdido = false
+      painel?.restaurar()
+      sincronizar()
+      renderer.shadowMap.enabled = true
+      renderer.shadowMap.type = T.PCFShadowMap
+      renderer.shadowMap.autoUpdate = false
+      renderer.shadowMap.needsUpdate = true
+      resize()
+      toast('Cena recuperada.')
+    })
     ouvir(window, 'blur', soltar)
     ouvir(document, 'visibilitychange', () => {
-      t0 = 0
+      sincronizar()
       if (document.hidden) {
         soltar()
         remember()
@@ -5383,11 +3483,11 @@ export async function montarIlhas(el, perfil) {
       !mission &&
       !ride &&
       !naTorre &&
-      !molhado &&
+      !mov.molhado &&
       dry(user.x, user.z) &&
       !sobrePassarela(user.x, user.z)
     ) {
-      const p = [user.x, user.z, yaw].map((n) => Math.round(n * 100) / 100)
+      const p = [user.x, user.z, mov.yaw].map((n) => Math.round(n * 100) / 100)
       if (g.pos?.every((n, j) => n === p[j])) return
       g.pos = p
       save()
@@ -5399,152 +3499,59 @@ export async function montarIlhas(el, perfil) {
     return innerHeight <= 520 && innerWidth >= 560
   }
   function physics(dt) {
-    const x = joy[0] + (io.d || io.arrowright || 0) - (io.a || io.arrowleft || 0),
-      z = joy[1] + (io.s || io.arrowdown || 0) - (io.w || io.arrowup || 0)
-    yaw += dt * ((io.q || 0) - (io.r || 0)) * 2
-    let vx = x * cos(yaw) + z * sin(yaw),
-      vz = z * cos(yaw) - x * sin(yaw)
-    if (salto) goal = null
-    if (goal) {
-      const p = goal.path[0],
-        rx = p.x - user.x,
-        rz = p.z - user.z,
-        r = hypot(rx, rz)
-      if (r < goal.best - 0.035) {
-        goal.best = r
-        goal.stall = 0
-      } else goal.stall += dt
-      if (r < 0.22 || goal.stall > 0.72) {
-        if (goal.stall > 0.72) {
-          toast('Há um obstáculo aqui. Escolha outro ponto.')
-          goal = null
-        } else {
-          goal.path.shift()
-          goal.best = Infinity
-          if (!goal.path.length) goal = null
-        }
-        vx = vz = 0
-        velocity = { x: 0, z: 0 }
-      } else {
-        const f = min(1, r * 1.65) / r
-        vx = rx * f
-        vz = rz * f
-      }
-    }
-    const d = max(1, hypot(vx, vz)),
-      speed = molhado ? 3.65 : correr() ? A.MUNDO.correr * 1.68 : A.MUNDO.andar
-    A.aproximarVelocidade(
-      velocity,
-      (vx / d) * speed,
-      (vz / d) * speed,
-      onGround || molhado ? A.PERFIS.chao : A.PERFIS.ar,
-      dt,
-    )
-    if (naTorre) {
-      user.x = clamp(user.x + velocity.x * dt, 100.6, 123.4)
-      user.z = clamp(user.z + velocity.z * dt, -109.88, -106.12)
-      user.y = parque.piso + 9.06
-      if (hypot(vx, vz) > 0.07) user.angle = atan2(vx, vz)
-      tapJump = false
-      return
-    }
-    if (salto) {
-      // Mesmo impulso, gravidade e colisores do pulo livre. Só a direção é guiada.
-      velocity.x = salto.vx + (salto.aceleracao ?? 0) * salto.tempo
-      velocity.z = salto.vz
-      salto.tempo += dt
-    }
-    if (A.passoDoPulo(jump, onGround && !molhado, tapJump && !molhado, dt))
-      user.vy = salto?.impulso ?? A.MUNDO.pulo
-    tapJump = false
-    user.vy -= A.MUNDO.gravidade * dt
-    body.setTranslation({ x: user.x, y: user.y + A.CORPO.doCentroAoPe, z: user.z })
-    controller.computeColliderMovement(body, {
-      x: velocity.x * dt,
-      y: user.vy * dt,
-      z: velocity.z * dt,
+    locomover(mov, dt, {
+      io,
+      joy,
+      controle,
+      user,
+      toast,
+      correr,
+      naTorre,
+      controller,
+      body,
+      parque,
+      apoio,
+      bz,
+      ez,
+      permitido,
+      time,
+      visitandoObra,
+      lotX,
+      lotZ,
+      editI,
+      terrain,
+      opts,
+      onDeck,
+      aberta: ponteAberta(g),
     })
-    let delta = controller.computedMovement(),
-      nx = user.x + delta.x,
-      nz = user.z + delta.z
-    if (ponteAberta(g) && nz < bz && nz > ez && abs(user.x) <= 2.18) nx = clamp(nx, -2.17, 2.17)
-    if (!permitido(nx, nz)) {
-      if (molhado && time - ultimoLimite > 5) {
-        toast('Fim da área de nado. Vire ou volte à margem.')
-        ultimoLimite = time
-      }
-
-      if (permitido(user.x, nz)) nx = user.x
-      else if (permitido(nx, user.z)) nz = user.z
-      else {
-        nx = user.x
-        nz = user.z
-      }
-    }
-    if (molhado) {
-      // Encostar em um casco ou no limite interrompe a braçada e a esteira.
-      if (Math.abs(nx - user.x) < 0.0001) velocity.x = 0
-      if (Math.abs(nz - user.z) < 0.0001) velocity.z = 0
-    }
-    if (visitandoObra) {
-      if (abs(nx - lotX) > 17 || nz - lotZ(editI) < -17 || nz - lotZ(editI) > 13.8) {
-        goal = null
-        nx = user.x
-        nz = user.z
-      }
-    }
-    user.x = nx
-    user.z = nz
-    user.y += delta.y
-    const piso = terrain(nx, nz)
-    const agua = nivel(nx, nz)
-    const flutuar = agua - 0.82 + onda(nx, nz, opts.reduce ? 0 : time, agua === LAGO)
-    if (user.y < piso - 0.34) user.y = piso + 0.08
-    if (piso < flutuar && (user.y < flutuar || (nadando && user.vy < 0))) {
-      user.y = flutuar
-      user.vy = 0
-    }
-    const dentro = user.y < agua - (molhado ? 0.025 : 0.095)
-    const fundo = dentro && user.y < agua - (nadando ? 0.54 : 0.65)
-    if (!dentro && molhado) entradaGuiada = null
-    if (
-      !dentro &&
-      piso > agua + 0.34 &&
-      onGround &&
-      Math.abs(piso - user.y) < 0.22 &&
-      !onDeck(nx, nz)
-    ) {
-      if (
-        entradaGuiada === null &&
-        (!margemSegura || hypot(margemSegura.x - nx, margemSegura.z - nz) > 0.8)
-      )
-        margemSegura = { x: nx, z: nz, yaw }
-    }
-    if (dentro !== molhado || fundo !== nadando) {
-      if (dentro !== molhado) trocaAgua = time
-      molhado = dentro
-      nadando = fundo
-      mudouAgua = true
-    }
-    onGround = controller.computedGrounded() || user.y < piso + 0.04
-    if (salto && ((onGround && salto.tempo > 0.18) || salto.tempo > 2)) {
-      salto = null
-      velocity = { x: 0, z: 0 }
-    }
-    if (onGround && user.vy < 0) user.vy = 0
-    if (hypot(vx, vz) > 0.07) {
-      const diff = atan2(vx, vz) - user.angle
-      user.angle += atan2(sin(diff), cos(diff)) * min(1, dt * 15)
-    }
   }
-  function init() {
+  function init(carga) {
+    const montagem = performance.now()
     setup()
-    decorate(0)
-    decorate(1)
+    const recursosIlha = {
+      offset,
+      put,
+      flats,
+      land,
+      geo,
+      lotX,
+      shape,
+      pals,
+      solid,
+      solids,
+      shadows,
+      mapImages,
+      mesh,
+      ground,
+      world,
+    }
+    montarIlha(0, recursosIlha)
+    ;({ trunk, alternate } = montarIlha(1, recursosIlha))
     parque = construirParque({ scene, land, solid, baloes: files.baloes.frames[0] })
     parque.abrir(!!g.castelo, g.castelo === 2)
     initExtra()
     projetos = abrirSegundoMapa({
+      lumi,
       perfil,
       parque,
       scene,
@@ -5608,11 +3615,11 @@ export async function montarIlhas(el, perfil) {
         }
       },
       parar() {
-        io = {}
+        entradas.limpar()
         joy = [0, 0]
-        pointer = goal = salto = null
-        tapJump = false
-        velocity = { x: 0, z: 0 }
+        pointer = mov.goal = mov.salto = null
+        mov.tapJump = false
+        mov.velocity = { x: 0, z: 0 }
         camDirty = true
       },
       retomar() {
@@ -5631,10 +3638,10 @@ export async function montarIlhas(el, perfil) {
           return
         }
         if (como === 'andar') {
-          goal = { path: [p], best: Infinity, stall: 0 }
+          mov.goal = { path: [p], best: Infinity, stall: 0 }
           return
         }
-        if (!onGround || salto) return
+        if (!mov.onGround || mov.salto) return
         const v = A.MUNDO.pulo * (como === 'cipo' ? 1.18 : como === 'impulso' ? 1.06 : 1),
           grav = A.MUNDO.gravidade
         const d = v * v - 2 * grav * (p.y - user.y)
@@ -5644,21 +3651,33 @@ export async function montarIlhas(el, perfil) {
         }
         const duracao = (v + Math.sqrt(d)) / grav
         const aceleracao = como === 'impulso' ? vento * 6 : 0
-        salto = {
+        mov.salto = {
           impulso: v,
           aceleracao,
           vx: (p.x - user.x) / duracao - aceleracao * duracao * 0.5,
           vz: (p.z - user.z) / duracao,
           tempo: 0,
         }
-        tapJump = true
-        goal = null
+        mov.tapJump = true
+        mov.goal = null
       },
     })
-    makeBatches()
+    visibilidade.montar()
     input()
     loadProfile()
     resize()
+    painel = inspecao({
+      scene,
+      world,
+      renderer,
+      container,
+      signal,
+      controller,
+      body,
+      sim,
+      faixa,
+      carga: { ...carga, montagem: performance.now() - montagem },
+    })
     loaded = true
     $('#load').remove()
     frame = requestAnimationFrame(tick)
@@ -5674,38 +3693,88 @@ export async function montarIlhas(el, perfil) {
     camDirty = true
     container.style.setProperty('--dh', $('#dial').offsetHeight + 'px')
   }
-  let t0 = 0,
-    lastShadow = 0,
+  let ajustar = controleResolucao()
+  let lastShadow = 0,
     lastPaint = 0,
-    quadrosLentos = 0,
-    quadrosRapidos = 0,
     snapshot = null
+  // O desenho pode dormir. O avanço da atividade e o consumo de comandos
+  // ocorrem antes de decidir se há uma imagem nova a apresentar.
+  function passoDaAventura(dt) {
+    entradas.consumir()
+    time += dt
+    if (!perfil.somenteLeitura) atualizarCuidados(dt)
+    if (ride?.atracao) ride.fracao = proximaFracao(ride, dt)
+    if (ride?.type === 'sail')
+      canoa.simular({
+        u: user,
+        ride,
+        t: time,
+        dt,
+        reduzir: opts.reduce,
+        io,
+        joy: [joy[0] + controle.x, joy[1] + controle.z],
+        aviso: toast,
+      })
+    if (podeAndar(uso, editing, mission, ride, projetos)) integrar(dt)
+  }
   function tick(t) {
     frame = requestAnimationFrame(tick)
+    if (perdido || painel?.parado) return
     if (perfil.pausa()) {
       if (dlg.open) dlg.close()
-      io = {}
-      goal = null
+      entradas.limpar()
+      mov.goal = null
       joy = [0, 0]
-      tapJump = false
-      t0 = t
+      mov.tapJump = false
+      sincronizar()
       return
     }
     if (dlg.open || document.hidden) {
-      t0 = t
+      entradas.limpar()
+      mov.tapJump = false
+      joy = [0, 0]
+      sincronizar()
       return
     }
+    const intervalo = sim.quadro(t),
+      dt = painel ? painel.tempo(intervalo) : intervalo
+    painel?.iniciar(sim.intervalo)
+    let pad
+    if (
+      document.hasFocus() &&
+      !editing &&
+      !mission &&
+      !uso &&
+      (!projetos.ocupado || projetos.correndo)
+    ) {
+      try {
+        pad = navigator.getGamepads?.()[0]
+      } catch {}
+    }
+    controle.atualizar(pad)
+    if (controle.acao) {
+      if (ride) click('exitride')
+      else $('#dial button:not(:disabled)')?.click()
+      return
+    }
+    if (controle.pulo && !naTorre && !mov.salto && !mov.molhado && !ride) mov.tapJump = true
+    if (controle.x || controle.z) mov.goal = null
     const moving =
-      goal ||
-      salto ||
+      controle.x ||
+      controle.z ||
+      controle.giro ||
+      mov.goal ||
+      mov.salto ||
+      entradas.pendente ||
       Object.keys(io).length ||
-      tapJump ||
-      time - trocaAgua < 0.6 ||
-      (!onGround && !nadando) ||
-      hypot(velocity.x, velocity.z) > 0.005 ||
+      mov.tapJump ||
+      time - mov.trocaAgua < 0.6 ||
+      (!mov.onGround && !mov.nadando) ||
+      hypot(mov.velocity.x, mov.velocity.z) > 0.005 ||
       joy[0] ||
       joy[1]
     const redraw =
+      painel?.redesenhar() ||
       camDirty ||
       uso ||
       moving ||
@@ -5716,48 +3785,42 @@ export async function montarIlhas(el, perfil) {
       (g.phase === 5 && time - started < 9) ||
       snapshot
 
-    const dt = min(0.125, (t - t0) / 1000)
-    if (t0 && !perfil.somenteLeitura) atualizarCuidados(Math.max(0, Math.min(0.5, (t - t0) / 1000)))
-    time += t0 ? min(0.48, (t - t0) / 1000) : 0
-    t0 = t
+    const inicial = sim.tick
+    alpha = sim.avancar(dt, passoDaAventura)
+    const decorrido = (sim.tick - inicial) * passo
+    const podeMover = podeAndar(uso, editing, mission, ride, projetos)
+    if (!podeMover) {
+      pose.reset()
+      apoio.reset()
+    }
     const animar =
       !opts.reduce &&
       !editing &&
-      (molhado ||
+      (mov.molhado ||
         destinos.includes(atSite) ||
+        hypot(user.x - 94, user.z - 43) < 31 ||
         user.y < 3 ||
         hypot(user.x, user.z - offset(island())) > 170 ||
         (localSinal >= 0 && sinais.acesos.includes(localSinal)) ||
-        (atSite === '0:8' && sinais.bandeira))
+        (atSite === '0:8' && sinais.bandeira) ||
+        projetos?.pertoDeCena)
     if (
       !redraw &&
       t - lastPaint < (editing || opts.reduce ? 20000 : animar ? 42 : 900) &&
       !challenge
-    )
+    ) {
+      painel?.repouso()
       return
-    if (moving && !editing && !snapshot && t0) {
-      quadrosLentos = dt > 0.049 ? quadrosLentos + 1 : max(0, quadrosLentos - 1)
-      quadrosRapidos = dt < 0.023 ? quadrosRapidos + 1 : 0
-      if (quadrosLentos >= 42 || quadrosRapidos >= 240) {
-        const teto = min(matchMedia('(pointer: coarse)').matches ? 1.25 : 1.6, devicePixelRatio)
-        const escala = min(
-          teto,
-          max(0.85, renderer.getPixelRatio() + (quadrosLentos >= 42 ? -0.15 : 0.1)),
-        )
-        if (escala !== renderer.getPixelRatio()) {
-          renderer.setPixelRatio(escala)
-          resize()
-        }
-        quadrosRapidos = quadrosLentos = 0
+    }
+    if (moving && !editing && !snapshot && dt) {
+      const escala = ajustar(dt, renderer.getPixelRatio(), limite())
+      if (escala !== renderer.getPixelRatio()) {
+        renderer.setPixelRatio(escala)
+        resize()
       }
     }
     lastPaint = t
-    if (!uso && !editing && !mission && !ride && (!projetos.ocupado || projetos.correndo)) {
-      accum += dt
-      while (accum >= 1 / 60) {
-        physics(1 / 60)
-        accum -= 1 / 60
-      }
+    if (podeMover) {
       if (!visitandoObra && !projetos?.ocupado) proximity()
       if (time - updated > 1) {
         if (time - ultimaPosicao > 6) {
@@ -5769,12 +3832,12 @@ export async function montarIlhas(el, perfil) {
     }
     projetos.proximidade(
       user,
-      !uso && !ride && !mission && !editing && !visitandoObra && !molhado && !challenge,
+      !uso && !ride && !mission && !editing && !visitandoObra && !mov.molhado && !challenge,
       atSite,
       localAtual,
       naTorre,
     )
-    projetos.atualizar(user, dt, time, onGround)
+    projetos.atualizar(user, decorrido, time, mov.onGround)
     for (const casa of buildings)
       for (const [o, dir] of casa.giram)
         o.rotation.y = (dir * PI) / 2 + (opts.reduce || editing ? 0 : sin(time * 1.6) * 0.68)
@@ -5787,15 +3850,18 @@ export async function montarIlhas(el, perfil) {
         o.visible = opts.reduce || phase === 'aberta' || j < (spans.length * (time - started)) / 8
       })
     }
-    let u = user,
+    let u = ride || editing || mission || uso || projetos.ocupado ? user : pose.ler(user, alpha),
       visibleCam = cam
     hero.visible = !editing
     hero.position.set(u.x, u.y, u.z)
     hero.rotation.set(0, u.angle, 0, 'YXZ')
     if (!ride && !naTorre && u.x > 97 && u.x < 127 && u.z < -89 && u.z > -115) {
-      hero.position.y += abs(u.x - 112) < 2.35 ? 0.16 : 0.09
+      hero.position.y +=
+        smooth(min(u.x - 97, 127 - u.x, -89 - u.z, u.z + 115) * 3) *
+        (0.09 + 0.07 * smooth((2.55 - abs(u.x - 112)) * 3))
     }
-    stepAnim(hero, !editing && !mission && hypot(velocity.x, velocity.z) > 0.14)
+    if (ride?.type !== 'cross' && ride?.type !== 'pulo' && ride?.type !== 'toboga')
+      stepAnim(hero, !ride && !uso && !editing && !mission && deslocando)
     // Corrige a altura dos ombros sem deslocar a cápsula que colide com o leito.
     if (personalizado && !ride && !editing && !mission) hero.position.y += personalizado.flutuacao()
     shadow.position.set(
@@ -5814,14 +3880,14 @@ export async function montarIlhas(el, perfil) {
     if (hunting && !editing && !mission && !ride && nearToken < 0 && !(u.z < bz && u.z > ez)) {
       let dst = Infinity,
         heading
-      for (const t of tokens) {
-        if (!t.o.visible || island(t.z) !== i) continue
+      for (const [indice, t] of tokens.entries()) {
+        if (g.found.includes(indice) || island(t.z) !== i) continue
         const dx = t.x - u.x,
           dz = t.z - u.z,
           r = hypot(dx, dz)
         if (r < dst) {
           dst = r
-          heading = atan2(dx, -dz) + yaw
+          heading = atan2(dx, -dz) + mov.yaw
         }
       }
       if (!isFinite(dst)) {
@@ -5833,86 +3899,45 @@ export async function montarIlhas(el, perfil) {
         compass.lastChild.textContent = 'Baú · ' + Math.round(dst) + ' m'
       }
     }
-    if (beacon) beacon.visible = !!goal && !mission && !ride && !editing
+    if (beacon) beacon.visible = !!mov.goal && !mission && !ride && !editing
     const dentroCastelo = !ride && u.x > 96 && u.x < 128 && u.z < -87 && u.z > -117
     parque.mostrar(
       projetos.visitanteCastelo ?? u,
       naTorre || ride?.type === 'escada',
       projetos.aerea,
     )
-    const dst =
-        (dentroCastelo ? (naTorre ? 10 : 12.8) : inHome ? 6.5 : zoom) *
-        (cam.aspect < 0.88 ? 1.19 : 1),
-      tilt = dentroCastelo ? max(0.75, pitch) : inHome ? max(0.61, pitch) : pitch
-    const high = nadando
-      ? 0.94
-      : localAtual === 'castelo' && zoom > 20
-        ? 5.8
-        : cam.aspect < 0.88
-          ? 1
-          : 1.38
-    cam.position.set(
-      u.x + dst * sin(yaw) * cos(tilt),
-      u.y + high + dst * sin(tilt),
-      u.z + dst * cos(yaw) * cos(tilt),
-    )
-    cam.position.y = max(cam.position.y, land(cam.position.x, cam.position.z) + 1.25)
-    if (!ride && !mission && !editing)
-      for (let k = 0.2; k < 1; k += 0.14) {
-        const h = terrain(mix(u.x, cam.position.x, k), mix(u.z, cam.position.z, k))
-        cam.position.y = max(cam.position.y, u.y + high + (h + 0.58 - u.y - high) / k)
-      }
-    if (molhado) aguas.enquadrar(cam, u)
-    cam.lookAt(u.x, u.y + high, u.z)
-    if (!editing && !mission && !ride && localSinal >= 0) {
-      const p = lugares[localSinal]
-      const z = p.z + offset(localSinal >> 1)
-      const peso =
-        1 - smooth(hypot(u.x - p.x, u.z - z) / 4 + abs(sin(yaw / 2)) * 3 + abs(pitch - 0.29) * 3)
-      if (peso > 0) {
-        const dist = max(zoom + 3, 12 / cam.aspect)
-        cam.position.lerp(new V(p.x, u.y + dist * 0.27 + 1.65, z + dist - 4), peso)
-        cam.lookAt(
-          mix(u.x, p.x, peso),
-          u.y + mix(high, cam.aspect > 1.8 ? 0.5 : 0.72, peso),
-          mix(u.z, z - 4, peso),
-        )
-      }
-    }
-    if (!editing) {
-      let cut = inHome
-      if (!cut && !ride && abs(u.x - lotX) < 40 && abs(u.z - lotZ(i)) < 40) {
-        for (let t = 0.025; t < 1; t += 0.025) {
-          if (mix(u.y + 1, cam.position.y, t) > u.y + 5.8) break
-          const x = mix(u.x, cam.position.x, t) - lotX,
-            z = mix(u.z, cam.position.z, t) - lotZ(i)
-          if (buildings[i].plan.dentro.has(A.chaveDaCelula(A.celulaEm(x, z)))) {
-            cut = true
-            break
-          }
-        }
-      }
-      for (let j = 0; j < 2; j++) {
-        const building = buildings[j]
-        building.upper.visible = projetos.aerea >= 0 || !(j === i && cut)
-        for (const tree of building.tall) {
-          const x = tree.position.x + lotX - u.x,
-            z = tree.position.z + lotZ(j) - u.z
-          const dx = cam.position.x - u.x,
-            dz = cam.position.z - u.z,
-            f = (dx * x + dz * z) / (dx * dx + dz * dz)
-          tree.visible =
-            projetos.aerea >= 0 ||
-            !(
-              f > 0.01 &&
-              f < 1.25 &&
-              hypot(x - f * dx, z - f * dz) < 2.05 &&
-              building.group.position.y + furniture[tree.name][0] >
-                mix(u.y + 0.9, cam.position.y, f)
-            )
-        }
-      }
-    }
+    enquadrar({
+      dentroCastelo,
+      naTorre,
+      inHome,
+      zoom,
+      cam,
+      pitch,
+      nadando: mov.nadando,
+      localAtual,
+      u,
+      yaw: mov.yaw,
+      land,
+      ride,
+      mission,
+      editing,
+      terrain,
+      mix,
+      molhado: mov.molhado,
+      aguas,
+      localSinal,
+      offset,
+      smooth,
+      projetos,
+      uso,
+      braco,
+      dt,
+      lotX,
+      lotZ,
+      i,
+      buildings,
+      time,
+    })
     if (mission) {
       const w = innerWidth,
         h = renderer.domElement.clientHeight,
@@ -5936,7 +3961,7 @@ export async function montarIlhas(el, perfil) {
       hero.rotation.y = PI
     }
     canoa.casco.visible = ride?.type === 'sail'
-    shadow.visible = !editing && !ride && !naTorre && !molhado
+    shadow.visible = !editing && !ride && !naTorre && !mov.molhado
     if (!mission) trail.visible = !editing && island() === 1
     else trail.visible = true
     if (ride) {
@@ -5961,20 +3986,9 @@ export async function montarIlhas(el, perfil) {
           return
         }
       }
-      if (ride.tipoParque && quadroLocal(dt)) return
+      if (ride.tipoParque && quadroLocal()) return
       if (ride?.type === 'sail')
-        canoa.atualizar({
-          u,
-          hero,
-          cam,
-          ride,
-          t: time,
-          dt,
-          reduzir: opts.reduce,
-          io,
-          joy,
-          aviso: toast,
-        })
+        canoa.apresentar({ u, hero, cam, ride, t: time, reduzir: opts.reduce })
       if (ride?.type === 'night') {
         cam.position.set(-102, land(-102, -636) + 1, -636)
         cam.lookAt(-101, land(-102, -636) + 6, -646)
@@ -5998,15 +4012,18 @@ export async function montarIlhas(el, perfil) {
     sun.intensity = ride?.type === 'night' ? 0.32 : mix(2.28, 0.55, intensidade)
     scene.fog.color.set(night ? 0x213458 : 0xbeeafa)
     ambiente.intensity = mix(1.54, 0.8, intensidade)
+    if (ride?.type !== 'barco' && !(projetos.ocupado && !projetos.correndo))
+      parque.repouso(time, opts.reduce)
     aguas.animar({
       aerea: projetos.aerea,
+      gotas: perfis[qualidade].gotas,
       u,
       t: time,
       reduzir: opts.reduce,
       noite: night,
-      molhado,
+      molhado: mov.molhado,
       barco: ride?.type === 'sail',
-      velocidade: ride?.vel ?? hypot(velocity.x, velocity.z),
+      velocidade: ride?.vel ?? hypot(mov.velocity.x, mov.velocity.z),
     })
     for (const a of tokens) {
       a.j.rotation.y = time
@@ -6034,13 +4051,25 @@ export async function montarIlhas(el, perfil) {
       }
     }
     const vistaProjeto = projetos.camera(innerWidth, alturaDaCena)
+    for (const p of pals) p.o.visible = !vistaProjeto
+    for (const [j, t] of tokens.entries())
+      t.o.visible = t.j.visible = (!vistaProjeto || projetos.aerea >= 0) && !g.found.includes(j)
     if (vistaProjeto) {
       visibleCam = vistaProjeto
       scene.fog.density = projetos.aerea >= 0 ? 0.00006 : 0.0022
       sky.visible = false
       hero.visible = shadow.visible = false
       projetos.passageiro(hero)
-      scene.background.set(projetos.entardecer ? 0xffab89 : 0x82d9fe)
+      const hora = projetos.horario
+      scene.background.set(
+        hora === 2 ? 0x213458 : projetos.entardecer || hora === 1 ? 0xffab89 : 0x82d9fe,
+      )
+      if (hora >= 0) {
+        scene.fog.color.copy(scene.background)
+        sun.intensity = [2.28, 1.72, 0.54][hora]
+        ambiente.intensity = hora === 2 ? 1.02 : 1.54
+        stars.visible = hora === 2
+      }
     }
     // Em telas baixas, reserve a faixa do mapa e a dos controles do passeio.
     const fixa = ride?.atracao && opts.reduce
@@ -6086,16 +4115,47 @@ export async function montarIlhas(el, perfil) {
     }
     if (
       camDirty ||
-      abs(user.x - lastX) + abs(user.z - lastZ) > 1.6 ||
-      ((moving || ride?.tipoParque) && t - lastShadow > 450)
+      visibilidade.distancia(user) > 1.6 ||
+      ((moving || ride?.tipoParque) && t - lastShadow > perfis[qualidade].sombra)
     ) {
-      sun.position.set(u.x + 23, u.y + 37, u.z + 18)
-      sun.target.position.set(u.x, u.y, u.z)
+      const texel = 52 / sun.shadow.mapSize.x
+      const sx = Math.round(u.x / texel) * texel,
+        sz = Math.round(u.z / texel) * texel
+      const sy = Math.round(u.y * 4) / 4
+      sun.position.set(sx + 23, sy + 37, sz + 18)
+      sun.target.position.set(sx, sy, sz)
       renderer.shadowMap.needsUpdate = true
       lastShadow = t
     }
-    updateBatches(visibleCam)
+    visibilidade.atualizar(visibleCam, {
+      user,
+      yaw: mov.yaw,
+      editing,
+      editI,
+      mission,
+      projetos,
+      qualidade,
+      camDirty,
+    })
+    camDirty = false
+    painel?.antes(
+      hero,
+      visibleCam,
+      ride?.type ??
+        (editing
+          ? 'construir'
+          : mission
+            ? 'missão'
+            : uso
+              ? 'móvel'
+              : mov.nadando
+                ? 'nadar'
+                : projetos.ocupado
+                  ? 'oficina'
+                  : 'livre'),
+    )
     renderer.render(scene, visibleCam)
+    painel?.fim(sim.intervalo)
     if (snapshot) {
       snapshot()
       snapshot = null
@@ -6113,17 +4173,7 @@ export async function montarIlhas(el, perfil) {
       cancelAnimationFrame(frame)
       clearTimeout(timer)
       if (dlg.open) dlg.close()
-      const descartar = new Set()
-      scene.traverse((obj) => {
-        if (obj.geometry) descartar.add(obj.geometry)
-        if (obj.material && !obj.isSkinnedMesh) {
-          descartar.add(obj.material)
-          if (obj.material.map) descartar.add(obj.material.map)
-        }
-        if (obj.isInstancedMesh) obj.dispose()
-      })
-      for (const f of Object.values(files)) for (const geom of f.frames) descartar.add(geom)
-      for (const recurso of descartar) recurso.dispose()
+      liberarCena(scene, files)
       sun?.shadow.dispose()
       aguas?.soltar()
       renderer?.dispose()
@@ -6134,6 +4184,10 @@ export async function montarIlhas(el, perfil) {
   )
   $('#zappy').src = raw.happy
   rapier ??= R.init()
-  await Promise.all([rapier, unpack()])
-  if (!signal.aborted) init()
+  const [lumi, , carga] = await Promise.all([
+    carregarLumis(signal),
+    rapier,
+    carregarAcervo(files, signal, island(g.pos?.[1]), url(pacote)),
+  ])
+  if (!signal.aborted) init(carga)
 }
