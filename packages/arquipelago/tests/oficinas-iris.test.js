@@ -74,7 +74,7 @@ for (const [faixa, n] of Object.entries(niveis)) {
           break
         case 4:
         case 21:
-          agir('pad2 dir andar')
+          agir('pad2 dir nivel passo andar')
           expect(e.modo).toBe('andar')
           agir('tempo')
           expect(e.modo).toBe('tempo')
@@ -90,8 +90,11 @@ for (const [faixa, n] of Object.entries(niveis)) {
           expect(livro.colheitas).toEqual([1, 0, 0])
           expect(livro.canteiros[0].etapa).toBe(2)
           break
-        case 7:
         case 8:
+          agir('amostra bancaA bancaA bancaB testar')
+          if (n >= 4) agir('turno bancaA bancaB bancaC testar')
+          break
+        case 7:
           agir('amostra placaA placaA placaB testar')
           if (n >= 4) agir('placaA placaA placaB testar')
           break
@@ -100,7 +103,9 @@ for (const [faixa, n] of Object.entries(niveis)) {
           agir('angulo1 testar livro molde0 testar alinhar girar testar')
           break
         case 10:
-          agir('ordem ato0 ceu1 ato1 ritmo2 ato2 fim1 luz testar ver1 testar ver2 testar')
+          agir(
+            'plateia1 intervalo2 finale2 ordem ato0 ceu1 ato1 ritmo2 ato2 fim1 luz testar ver1 testar ver2 testar',
+          )
           expect(sequencia(e.d)).toEqual([8, 5, 6])
           break
         case 11:
@@ -130,6 +135,11 @@ for (const [faixa, n] of Object.entries(niveis)) {
         case 20:
           agir('telhado0 telhado2 chuva testar')
           break
+      }
+      if (id >= 12 && id <= 17) {
+        agir('rotina0 rotina1 rotina2 abrigo2')
+        expect(e.d.visitasCampo).toBe(7)
+        expect(e.d.abrigo).toBe(2)
       }
       if (![4, 21].includes(id)) expect([id, e.concluido]).toEqual([id, true])
       const p = emblemas(id, e.d)

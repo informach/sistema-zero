@@ -12,7 +12,11 @@ export function montarIlhas(
     estado?: AventuraDasIlhas
     pausa: () => boolean
     cabe?: (dados: AventuraDasIlhas) => boolean
-    guardar: (dados: AventuraDasIlhas) => boolean
+    necessidades: import('../sistemas/necessidades').Necessidades
+    guardar: (
+      dados: AventuraDasIlhas,
+      necessidades?: import('../sistemas/necessidades').Necessidades,
+    ) => boolean
     confirmar: () => Promise<boolean>
     sair: (classico: boolean) => Promise<void>
     somenteLeitura: boolean

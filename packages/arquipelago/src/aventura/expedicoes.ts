@@ -85,7 +85,7 @@ export const locais = [
     148,
     'footprints',
     'Desenhe duas curvas e escolha o vento. Teste a pista a pé ou saltando.',
-    'A pista ficou pronta. Passe o controle para alguém testar o atalho.',
+    'Cata-vento liberado em Jardim. Passe o controle para testar o atalho.',
     ['Saída|Esquerda|Reto|Direita', 'Volta|Esquerda|Reto|Direita', 'Vento|Oeste|Calmo|Leste'],
     [2, 0, 1],
   ),

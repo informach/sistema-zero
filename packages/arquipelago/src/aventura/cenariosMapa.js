@@ -1,8 +1,10 @@
 import * as T from 'three'
 import { desenho } from './autoria'
+import { marcas, trilhasSecretas } from './bilhetes'
 import { comporCaminhos, ecos } from './caminhosIris'
 import { locais } from './expedicoes'
 import { palco } from './palcos'
+import { criarRotina } from './vida'
 
 const { PI, sin, cos } = Math
 const tinta = [0x175bfa, 0xffbf24, 0xf35685]
@@ -53,6 +55,10 @@ export function matizesDaIlha(i, q) {
   }
 }
 export function decorarPracas(i, safe, put, solid, land) {
+  for (const [x, z, , modelo] of marcas.slice(i * 3, i * 3 + 3)) {
+    safe.push([x, z + i * 700, 4])
+    put(modelo, x, z + i * 700, 1.33, 0.58)
+  }
   comporCaminhos(i, put)
   for (const [id, l] of locais.entries()) {
     if (l.ilha !== i) continue
@@ -272,6 +278,7 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
         solid,
         world,
       })
+    const rotina = criarRotina(id, grupo, obj)
     let pg, versao
     function ver(t, a, reduzir) {
       const atual = porId[id]
@@ -282,10 +289,12 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
       marca.visible = !a && !pg?.atual && ![9, 10, 22].includes(id)
       if (a) a.reduzir = reduzir
       andar(a?.d ?? versao, t, a)
+      rotina?.(a?.d ?? versao, t, a, !!pg?.atual, reduzir)
     }
     if (trilha.includes(id) || id === 5 || id === 13) ver(0, null, false)
     vistas.push({ grupo, ver })
   }
+  const encontros = trilhasSecretas({ g, painel, land, shape, emblema })
   const efeitos = ecos({ scene, land, porId, emblema, shape, cube, luz })
   const recordacoes = []
   // A mesma lembrança acompanha o jogador em lugares que já conhece.
@@ -307,6 +316,7 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
     atualizar(u, t, ativo, longe, reduzir) {
       indexar()
       efeitos(u, t, ativo)
+      encontros(u, t, longe)
       for (const { id, x, z, opcoes } of recordacoes) {
         const k = porId[id]?.atual?.[1]
         const perto = k != null && (longe || (u.x - x) ** 2 + (u.z - z) ** 2 < 70 ** 2)

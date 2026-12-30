@@ -10,6 +10,8 @@ import {
   percurso,
   resumo,
 } from './autoria'
+import { caderno, dupla, finais, marcas } from './bilhetes'
+import { passoSolar, salasDoSol } from './caminhoDoSol'
 import { bilhetes, vinculos } from './caminhosIris'
 import { montarPracas } from './cenariosMapa'
 import { gravarPagina, locais } from './expedicoes'
@@ -54,6 +56,7 @@ export function abrirSegundoMapa({
   opts,
   leitura,
   invalidar,
+  chegarNaSala,
 }) {
   const vitrine = expositor(scene, land, perfil, () => {
     if (ativo?.id === 10) desenhar()
@@ -88,6 +91,8 @@ export function abrirSegundoMapa({
   $('#view').parentElement.appendChild(dica)
   const cam = new T.PerspectiveCamera(50, 1, 0.12, 1200)
   const aerea = new T.OrthographicCamera(-320, 320, 320, -320, 0.1, 1400)
+  let caminhada = null,
+    localSolar = ''
   let ativo = null,
     perto = -1,
     area = -1,
@@ -107,7 +112,23 @@ export function abrirSegundoMapa({
     return false
   }
   let localDeEntrada = ''
-  function menu(id, row) {
+  function menu(id, row, indice) {
+    if (id === 'bilheteIris' && marcas[indice]) {
+      const mask = mapa().bilhetes,
+        par = dupla(mask, indice)
+      return [
+        marcas[indice][2],
+        '<p>' +
+          marcas[indice][6] +
+          '</p><p>' +
+          (par ? finais[indice % 3] : 'Procure a marca irmã na outra ilha.') +
+          '</p>' +
+          (mask === 63
+            ? '<p>Íris desembrulhou a receita. Bento assinou a carta de Vila Doce!</p>'
+            : '') +
+          row('segredos', 'Ler os bilhetes', 'Diário de Íris', 'book-open'),
+      ]
+    }
     if (id === 'boasVindas') {
       const ultima = mapa().ultima,
         p = ultima === undefined ? null : pagina(ultima)
@@ -220,6 +241,7 @@ export function abrirSegundoMapa({
         'Caminhos secretos',
         '<p>Procure os sinais nos caminhos mais longos. Use as pistas ou visite os lugares diretamente.</p>' +
           lista([18, 19, 20, 21, 22]) +
+          caderno(mapa().bilhetes ?? 0, faixa) +
           row('segundoMapa', 'Voltar', '', 'arrow-left'),
       ]
     if (id === 'museu') {
@@ -294,6 +316,7 @@ export function abrirSegundoMapa({
       parque.zerar()
       vitrine.retirar()
     }
+    caminhada = null
     const p = pagina(id)
     const qual = versao ?? (p.rascunho ? 'rascunho' : 'atual')
     const f = qual === 'rascunho' ? p.rascunho.faixa : faixa
@@ -340,6 +363,8 @@ export function abrirSegundoMapa({
     const l = locais[id]
     if (!assinatura) ativo.recado = l.convite
     if (id === 0) place(-34, 177)
+    else if (id === 9 && d.etapa)
+      place(...(d.etapa === 2 ? [102, -103] : d.etapa === 3 ? [122, -102] : [112, -84]))
     else if (id === 2) place(24, 218)
     else place(l.x, l.z + (circuito(id) ? 15 : 5))
     safeLanding()
@@ -434,6 +459,14 @@ export function abrirSegundoMapa({
       livro,
       paginas: concluidas(),
       correr: corrida,
+      caminhar() {
+        if (!rascunho()) return
+        const d = ativo.d
+        caminhada = passoSolar(d)
+        sair()
+        chegarNaSala(['patio', 'real', 'biblioteca', 'escada'][caminhada])
+        toast(salasDoSol[caminhada].pista)
+      },
       projeto(id) {
         if (!ativo.visitante && (!ativo.mudou || rascunho())) abrir(id)
       },
@@ -571,13 +604,16 @@ export function abrirSegundoMapa({
       '</div>' +
       '<p role="status">' +
       (a.recado || plano.convite) +
+      (id === 8 ? ' · ' + plano.ajuda : '') +
       (circuito(id) && !a.visitante && (a.recorde ?? p.recorde)
         ? ' Melhor tempo pessoal ' +
           ((a.recorde ?? p.recorde) / 1000).toFixed(1).replace('.', ',') +
           ' s.'
         : '') +
       '</p>' +
-      (a.dica && !a.visitante ? '<p class="pistaProjeto">' + plano.ajuda + '</p>' : '') +
+      (a.dica && !a.visitante && id !== 8
+        ? '<p class="pistaProjeto">' + plano.ajuda + '</p>'
+        : '') +
       extra +
       html +
       '<div class="linhaProjeto atelier util">' +
@@ -611,6 +647,18 @@ export function abrirSegundoMapa({
       a.inverterVento = false
     }
     a.trajeto = percurso(a.id, a.d)
+    const alto = a.trajeto.findIndex((p, i, lista) => {
+      if (!i) return false
+      const anterior = lista[i - 1]
+      return land(p.x, p.z) + p.h - land(anterior.x, anterior.z) - anterior.h > 1.22
+    })
+    if (alto > 0 && !a.chao) {
+      a.passo = -1
+      a.selecionado = alto
+      a.recado = 'A peça ' + alto + ' ficou alta no terreno. Abaixe ou eleve a anterior.'
+      desenhar()
+      return
+    }
     a.rastro = []
     container.classList.add('emCircuito')
     reposicionar()
@@ -634,6 +682,59 @@ export function abrirSegundoMapa({
     desenhar()
   }
   function acao(id, v) {
+    if (id === 'lerEco') {
+      const j = Number(v)
+      if (perto !== 'eco' + j || !marcas[j] || leitura || ativo) return true
+      const antes = g.mapa,
+        mask = (mapa().bilhetes ?? 0) | (1 << j)
+      g.mapa = { ...mapa(), bilhetes: mask }
+      if (!save()) {
+        g.mapa = antes
+        return true
+      }
+      if (antes?.bilhetes !== mask) void perfil.confirmar()
+      invalidar()
+      perto = -1
+      modal('bilheteIris', undefined, j)
+      return true
+    }
+    if (caminhada !== null && id === 'pausarSol') {
+      caminhada = null
+      dica.hidden = true
+      perto = -1
+      toast('Pista guardada no Teatro de sombras.')
+      return true
+    }
+    if (caminhada !== null && id === 'irSol') {
+      chegarNaSala(['real', 'biblioteca', 'escada', 'saida'][caminhada])
+      return true
+    }
+    if (caminhada !== null && id === 'tocarSol') {
+      if (localSolar !== salasDoSol[caminhada].sala) return true
+      const passo = caminhada
+      if (passo === 0) {
+        const p = pagina(9)
+        const d = { ...p.desenhos.rascunho, achados: 1 }
+        if (!guardar({ ...p, desenhos: { ...p.desenhos, rascunho: d } })) return true
+        caminhada = 1
+        perto = -1
+        toast('Uma ponta da estrela aponta para os livros.')
+        return true
+      }
+      abrir(9, 'rascunho')
+      ativo.d.achados |= 1 << passo
+      ativo.mudou = true
+      if (passo === 1) ativo.d.etapa = 2
+      if (passo === 3) ativo.concluido = true
+      ativo.recado = [
+        '',
+        'Escolha o molde que faltava no trono.',
+        'Enquadre a roda e gire a estrela.',
+        'A sombra abriu o palco. Escolha o símbolo da festa.',
+      ][passo]
+      desenhar()
+      return true
+    }
     if (
       ['segundoMapa', 'ano', 'segredos', 'bestiario', 'museu', 'cartasIris', 'bloqueio'].includes(
         id,
@@ -808,8 +909,12 @@ export function abrirSegundoMapa({
     const dx = q.x - l.x,
       dz = q.z - l.z,
       j = Math.max(0, Math.min(2, Math.round(dx / 3) + 1))
-    if (circuito(a.id) && Math.abs(dz) < 15 && Math.abs(dx) < 6) {
-      const k = Math.max(0, Math.min(6, Math.round((12 - dz) / 4)))
+    if (circuito(a.id) && Math.abs(dz) < 19 && Math.abs(dx) < 6) {
+      const pontos = percurso(a.id, a.d)
+      const k = pontos.reduce(
+        (melhor, p, j) => (Math.abs(q.z - p.z) < Math.abs(q.z - pontos[melhor].z) ? j : melhor),
+        0,
+      )
       a.selecionado = k
       a.d['p' + k] = Math.max(0, Math.min(4, Math.round(dx / 1.7) + 2))
       a.concluido = false
@@ -832,9 +937,43 @@ export function abrirSegundoMapa({
     }
     invalidar()
   }
-  function proximidade(u, livreParaJogar, local) {
+  function proximidade(u, livreParaJogar, local, sala, torre) {
+    localSolar = sala
     if (!livreParaJogar || ativo || area >= 0 || leitura) {
       dica.hidden = true
+      return
+    }
+    if (caminhada !== null) {
+      const passo = salasDoSol[caminhada]
+      const chegou = sala === passo.sala
+      const chave = 'castelo-' + caminhada + sala
+      dica.hidden = false
+      if (chave !== perto) {
+        perto = chave
+        dica.innerHTML =
+          (chegou ? go('tocarSol', passo.acao, 'star') : b('irSol', passo.pista, 'compass')) +
+          b('pausarSol', 'Pausar', 'pause')
+      }
+      return
+    }
+    if (torre) {
+      dica.hidden = true
+      return
+    }
+    const eco = marcas.findIndex(
+      ([x, z], j) => (j < 3 || ponteAberta(g)) && Math.hypot(u.x - x, u.z - z) < 6.4,
+    )
+    if (eco !== -1) {
+      const chave = 'eco' + eco
+      dica.hidden = false
+      if (chave !== perto) {
+        perto = chave
+        dica.innerHTML = b(
+          'lerEco:' + eco,
+          (mapa().bilhetes & (1 << eco) ? 'Reler · ' : 'Investigar · ') + marcas[eco][2],
+          'star',
+        )
+      }
       return
     }
     let r = Infinity,

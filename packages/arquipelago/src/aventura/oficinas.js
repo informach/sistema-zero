@@ -16,8 +16,12 @@ import {
   tem,
   testarRio,
 } from './autoria'
+import { escolherCaminho, passoSolar, salasDoSol } from './caminhoDoSol'
 import { locais } from './expedicoes'
+import { feira } from './feira'
 import { atracoes } from './passeios'
+import { controleDePista } from './percursoLivre'
+import { festa, observar } from './vida'
 
 // As ações da oficina também são as ações acessíveis pelo teclado. Cada clique
 // altera o próprio modelo da cena. Só a estreia substitui a versão publicada.
@@ -63,10 +67,14 @@ export function oficina(e, contexto) {
       : id <= 5 || id === 13 || id === 21
         ? vento(estado)
         : id <= 8
-          ? jardim(estado)
+          ? id === 8
+            ? feira(estado)
+            : jardim(estado)
           : id <= 11 || id === 22
             ? cena(estado)
             : campo(estado)
+  if (id >= 12 && id <= 17) observar(estado)
+  if (id === 10) festa(estado)
   return { linhas, acoes, convite, ajuda }
 }
 function luz({ e, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
@@ -406,6 +414,7 @@ function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits, corre
           'wind',
         ),
     )
+    controleDePista({ e, d, linha, botao, mudar })
     const falha = falhaPista(id, d)
     linha(
       ...['andar', 'pular', 'tempo'].map((modo, i) =>
@@ -418,7 +427,9 @@ function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits, corre
             if (falha >= 0) {
               e.selecionado = falha
               e.recado =
-                'Há um vão antes de ' + passos[falha] + '. Aproxime as peças ou guarde o rascunho.'
+                'Revise ' +
+                passos[falha] +
+                '. Aproxime ou abaixe a peça. Você pode guardar o rascunho.'
               return
             }
             correr(modo)
@@ -601,7 +612,7 @@ function jardim({
     ]
   }
   const cesta = livro.colheitas.flatMap((q, i) => (q ? [i] : []))
-  const feira = id === 8
+
   linha(
     ...(cesta.length
       ? cesta.map((i) =>
@@ -654,15 +665,7 @@ function jardim({
       false,
       'umbrella',
     ),
-    feira &&
-      botao(
-        'tema',
-        ['Horta', 'Café', 'Jardim'][d.tema],
-        () => mudar('tema', (d.tema + 1) % 3),
-        false,
-        'palette',
-      ),
-    testar(feira ? 'Abrir a feira' : 'Receber', () => {
+    testar('Receber', () => {
       if (!d.festa || (d.festa === 1 && !livro.colheitas[d.cesta])) {
         e.recado = 'Escolha a cesta que vai à mesa.'
         return
@@ -689,7 +692,7 @@ function jardim({
     }),
   )
   return [
-    feira ? 'Escolha o que expor junto à Morada.' : 'Leve cada visitante à mesa que prefere.',
+    'Leve cada visitante à mesa que prefere.',
     'A entrada A leva à esquerda. A B leva à direita. Sombra é sossego.',
   ]
 }
@@ -708,9 +711,15 @@ function cena({
   projeto,
   expor,
   externo,
+  caminhar,
 }) {
   if (id === 9 || id === 22) {
     const etapa = d.etapa
+    if (escolherCaminho({ e, d, linha, botao, caminhar })) {
+      e.concluido = false
+      const sala = salasDoSol[passoSolar(d)]
+      return [sala.pista, n < 3 ? sala.pista : sala.curta]
+    }
     if (etapa === 0)
       linha(
         escolher('angulo', ['Oeste', 'Torre', 'Praia']),
@@ -720,6 +729,7 @@ function cena({
             return
           }
           d.etapa = 1
+          d.achados = 0
           animar(e, 'No salão, o feixe desenhou parte de uma estrela. Vá à biblioteca.')
         }),
       )
@@ -762,6 +772,7 @@ function cena({
           animar(e, 'A sombra revelou o palco do Sol. Ele vai aparecer em cada estreia.', true)
         }),
       )
+    if (etapa === 4) linha(escolher('finale', ['Estrela', 'Seta', 'Lua']))
     if (etapa === 4)
       linha(
         botao('voltar', 'Voltar ao espelho', () => mudar('etapa', 0), false, 'undo-2'),
