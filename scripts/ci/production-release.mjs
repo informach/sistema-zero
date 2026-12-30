@@ -37,13 +37,15 @@ export const productionMultiplayerProofs = Object.freeze({
   'multiplayer-wss-recovery': Object.freeze(['ci-multiplayer']),
   // Kernel reproduzível da fonte, lock e ABI, e a paridade entre os hosts (MP-01/05/06/07).
   'multiplayer-kernel-parity': Object.freeze(['multiplayer-kernel', 'ci-multiplayer']),
-  // As telas nos três navegadores: online, modos, Python e aparelhos (MP-21/22/45/57) e a tela de
-  // cada exemplo de referência pela galeria da equipe, em duas partes por navegador (MP-51).
+  // As telas nos três navegadores: online, modos, Python e aparelhos (MP-21/22/45/57), a sala do
+  // jogo do Mural e a do adulto pelo Família (MP-45) e a tela de cada exemplo de referência pela
+  // galeria da equipe, em duas partes por navegador (MP-51).
   'multiplayer-browser-matrix': Object.freeze([
     'multiplayer-online-browser',
     'multiplayer-online-modos',
     'multiplayer-python-browser',
     'multiplayer-dispositivos',
+    'multiplayer-mural-familia',
     'multiplayer-exemplos-chromium-1',
     'multiplayer-exemplos-chromium-2',
     'multiplayer-exemplos-firefox-1',

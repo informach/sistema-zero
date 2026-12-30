@@ -20,6 +20,13 @@ export interface MultiplayerActor {
    */
   readonly edge?: HostingEdgeIdentity
   /**
+   * MP-45: o nome de exibição da conta (`x-auth-user-name`, o `firstName lastName` que a borda
+   * injeta; pode chegar URI-encoded). Só para o primeiro nome do adulto de outra família: a sessão
+   * regular do adulto não tem `x-auth-profile-name`. Fica fora do `edge` (o contrato com o Members
+   * não muda).
+   */
+  readonly accountName?: string
+  /**
    * A sessão própria deste pedido (5.5), que a sala guarda para a reconferência provar no Auth:
    * a regular do adulto ou a de estudo da criança. Ausente em suporte, computador, perfil dentro da
    * conta e prévia da equipe no Kids (sem sessão própria, a reconferência nega).
@@ -81,11 +88,12 @@ export function actorDisplayLabel(actor: MultiplayerActor): string {
 
 /**
  * MP-45/MP-46: o primeiro nome público do adulto de outra família (o que quem abriu a sala vê no
- * pedido e na lista dos lugares), do nome de exibição que a borda injetou. Sem nome, `null`: o
+ * pedido e na lista dos lugares), do nome de exibição que a borda injetou: o do perfil, quando há,
+ * ou o da conta (a sessão regular do adulto só traz `x-auth-user-name`). Sem nome, `null`: o
  * pedido não nasce (a tela pede para completar o nome na Conta).
  */
 export function actorFirstName(actor: MultiplayerActor): string | null {
-  const raw = actor.edge?.['x-auth-profile-name']
+  const raw = actor.edge?.['x-auth-profile-name'] ?? actor.accountName
   if (!raw) return null
   let name = raw
   try {

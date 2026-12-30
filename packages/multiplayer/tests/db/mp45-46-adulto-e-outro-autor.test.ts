@@ -60,7 +60,10 @@ function policy(): HostingPolicy {
   }
 }
 
-/** O adulto na própria sessão regular, com o nome de exibição que a borda injeta. */
+/**
+ * O adulto na própria sessão regular, com o nome de exibição que a borda injeta: o da conta
+ * (`x-auth-user-name`, que vira `accountName`); a sessão regular não tem `x-auth-profile-name`.
+ */
 function adult(
   name: string | null = 'Marta Souza Lima',
   accountId = randomUUID(),
@@ -76,8 +79,8 @@ function adult(
       'x-auth-account-id': accountId,
       'x-auth-user-role': 'customer',
       'x-auth-user-status': 'active',
-      ...(name ? { 'x-auth-profile-name': encodeURIComponent(name) } : {}),
     },
+    ...(name ? { accountName: encodeURIComponent(name) } : {}),
   }
 }
 
