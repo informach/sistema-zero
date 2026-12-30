@@ -333,6 +333,8 @@ async function abrirEstudio(page: Page, kids: string) {
   return ms(inicio)
 }
 const relogar = new WeakMap<Page, () => Promise<void>>()
+/** O nome do projeto aberto no editor desta página (para reabrir depois de recarregar). */
+const projetoAberto = new WeakMap<Page, string>()
 const ultimaSala = new WeakMap<Page, { roomId: string; generation: number }>()
 
 /** "Encerrar a sala" pelo BFF (o mesmo pedido do botão) para a última sala que a página criou. */
@@ -393,6 +395,7 @@ async function criarProjetoPython(
     const inicio = performance.now()
     await criar.click()
     await expect(editorAberto(page)).toBeVisible({ timeout: 120_000 })
+    projetoAberto.set(page, pedido.nome)
     const criarAteEditor = ms(inicio)
     registrar('projeto-python-criado', {
       nome: pedido.nome,
@@ -470,8 +473,21 @@ async function blocosProntos(pessoa: Pessoa) {
   registrar('blocos-presos', {
     quem: pessoa.quem,
     bloqueios: bloqueiosVistos.slice(-6).map((b) => `${b.quem}: ${b.texto}`),
+    erros: pessoa.erros.slice(-8).map(limpar),
   })
   await page.reload()
+  const nome = projetoAberto.get(page)
+  const naGaleria = nome ? page.getByRole('button', { name: `Abrir: ${nome}` }).first() : null
+  await expect(naGaleria ? editorAberto(page).or(naGaleria) : editorAberto(page)).toBeVisible({
+    timeout: 90_000,
+  })
+  if (
+    naGaleria &&
+    !(await editorAberto(page)
+      .isVisible()
+      .catch(() => false))
+  )
+    await naGaleria.click()
   await expect(editorAberto(page)).toBeVisible({ timeout: 90_000 })
   if (!(await sumiu()))
     throw new Error('A Ponte ficou em "Atualizando os blocos a partir do código…" por 3 minutos.')
@@ -630,6 +646,19 @@ async function quadrosDe(iframe: Locator) {
   }
   andar(raiz)
   return todos
+}
+
+/** Clica no canvas do jogo dentro da tela (o teclado do Turtle escuta o canvas), ou no quadro. */
+async function focarTela(tela: Locator) {
+  const lista = await quadrosDe(tela)
+  for (const quadro of [...lista].reverse()) {
+    const canvas = quadro.locator('canvas').first()
+    if ((await canvas.count().catch(() => 0)) > 0) {
+      await canvas.click({ position: { x: 5, y: 5 }, timeout: 10_000 }).catch(() => undefined)
+      return
+    }
+  }
+  await tela.click({ position: { x: 6, y: 6 } })
 }
 
 /** Abre a aba das mensagens do programa (a saída do `print`), se ainda não estiver aberta. */
@@ -853,7 +882,7 @@ async function quatroTelasPython(pessoa: Pessoa, nome: string) {
     const antes = await ondeEstaACor(await quadrosDe(tela(2)), cor1)
     let teclaAteOutraTela: number | null = null
     if (antes) {
-      await tela(1).click({ position: { x: 6, y: 6 } })
+      await focarTela(tela(1))
       const t0 = performance.now()
       await page.keyboard.down('ArrowRight')
       try {
@@ -1105,7 +1134,7 @@ async function salaPython(
       ) => {
         const antes = await ondeEstaACor(await quadrosDe(telaDaEquipe), cor)
         if (!antes) throw new Error('A peça sumiu da tela da equipe.')
-        await tela.click({ position: { x: 6, y: 6 } })
+        await focarTela(tela)
         const inicio = performance.now()
         await quem.page.keyboard.down('ArrowRight')
         try {
@@ -1166,7 +1195,7 @@ async function salaPython(
         if (rodada % 5 === 0) {
           const quem = rodada % 10 === 0 ? convidada : equipe
           const tela = quem === convidada ? telaDaCrianca : telaDaEquipe
-          await tela.click({ position: { x: 6, y: 6 } }).catch(() => undefined)
+          await focarTela(tela).catch(() => undefined)
           const tecla = rodada % 20 < 10 ? 'ArrowLeft' : 'ArrowRight'
           await quem.page.keyboard.down(tecla)
           await quem.page.waitForTimeout(400)
@@ -1232,7 +1261,14 @@ async function salaPython(
     await parte('salaPelaBorda', async () => {
       if (!projetoId) throw new Error('O id do projeto guardado não foi achado na galeria.')
       await abrirEstudio(equipe.page, contas.kids)
-      return provaDeSala(equipe, convidada, projetoId, minutos, `sala-${slug(motor.nome)}.jsonl`)
+      return provaDeSala(
+        equipe,
+        convidada,
+        projetoId,
+        minutos,
+        `sala-${slug(motor.nome)}.jsonl`,
+        motor.chave === 'raylib3d' ? '3d' : '2d',
+      )
     })
     evidencia.errosDasPaginas = {
       equipe: equipe.erros.slice(-10).map(limpar),
@@ -2222,6 +2258,7 @@ async function provaDeSala(
   projetoId: string,
   minutos: number,
   arquivo: string,
+  movimento: '2d' | '3d' = '2d',
 ) {
   const { contas, familia } = await entrar()
   const pasta = join(process.env.RUNNER_TEMP ?? tmpdir(), 'aceite-sessoes')
@@ -2253,6 +2290,8 @@ async function provaDeSala(
           String(minutos),
           '--saida',
           saida,
+          '--movimento',
+          movimento,
         ],
         {
           cwd: RAIZ_DO_REPO,
