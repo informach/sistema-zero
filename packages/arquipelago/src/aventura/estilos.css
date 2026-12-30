@@ -1327,3 +1327,99 @@ dialog.map {
     width: 28px;
   }
 }
+.canteiro {
+  border-radius: 16px;
+  margin: 12px 0;
+  padding: 14px;
+  background: #edf4ff;
+  color: var(--navy);
+  text-align: left;
+}
+.canteiro > div,
+.bichos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 9px;
+}
+.canteiro button,
+.bichos button {
+  padding: 9px;
+  min-height: 48px;
+  flex: 1 1 auto;
+  font-size: 16px;
+}
+.bichos button {
+  flex-basis: 42%;
+}
+.fila,
+.recado {
+  background: #fff4cb;
+  padding: 12px;
+  border-radius: 14px;
+  color: #644620;
+}
+.tarefas {
+  list-style: none;
+  padding: 0;
+  line-height: 1.65;
+}
+.tarefas .feito {
+  color: var(--green);
+}
+.retrato {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.canteiro button {
+  flex-direction: column;
+  gap: 3px;
+}
+.canteiro .primary {
+  flex-direction: row;
+}
+.bichos button.proximo {
+  border-color: var(--blue);
+  background: #eaf2ff;
+  color: var(--navy);
+}
+.figuras {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.figuras img {
+  width: 60px;
+  height: 60px;
+}
+.figuras .pronto {
+  opacity: 0.45;
+}
+@media (max-width: 500px) {
+  .bichos button,
+  .canteiro button {
+    font-size: 14px;
+    padding: 6px;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .canteiro {
+    padding: 9px;
+  }
+  .canteiro > div {
+    gap: 5px;
+  }
+}
+@media (max-height: 520px) {
+  .retrato {
+    width: 30px;
+    height: 30px;
+  }
+  .bichos button {
+    flex-basis: 29%;
+    font-size: 14px;
+    padding: 5px;
+  }
+}
