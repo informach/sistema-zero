@@ -6,6 +6,7 @@ import {
   withStudioPublishedProCsp,
   withStudioPythonCsp,
 } from '@sistemazero/core/studio/runtime-csp'
+import { multiplayerConnectSrc } from '@sistemazero/member-shell/lib/multiplayer-csp'
 import {
   CLASSIC_SHELL_HOST_PATH,
   classicShellHostHeaders,
@@ -87,7 +88,7 @@ function buildCsp({ pro }: { pro: boolean }): string {
       // há `'unsafe-inline'` e não existe sink de HTML cru; o sandbox SEM allow-same-origin
       // segue sendo a fronteira real.
       scriptSrc,
-      "connect-src 'self' https:",
+      multiplayerConnectSrc(process.env.MULTIPLAYER_SOCKET_URL, isDev),
       "worker-src 'self' blob:",
       ...(isDev ? [] : ['upgrade-insecure-requests']),
     ].join('; '),
