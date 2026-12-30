@@ -81,11 +81,15 @@ export function Matematica({ n, arquivo: f, mudar, tela }: Ferramenta & { tela: 
             <p key={'teste' + String(i)}>
               Entrada {c.entrada} · previsão {c.esperado} ·{' '}
               {testes[i]?.erro ??
-                `resultado ${testes[i]?.valor} — ${testes[i]?.valor === Number(c.esperado) ? 'confere' : 'revise'}`}
+                `resultado ${testes[i]?.valor} · ${testes[i]?.valor === Number(c.esperado) ? 'confere' : 'revise'}`}
             </p>
           ))}
           {casos.length > 0 && (
-            <p>Blocos não visitados pelos testes — {ignorados.join(', ') || 'nenhum'}</p>
+            <p>
+              {ignorados.length
+                ? `Os testes não passaram por estes blocos · ${ignorados.join(', ')}`
+                : 'Os testes passaram por todos os blocos.'}
+            </p>
           )}
         </div>
       ) : (
@@ -122,12 +126,12 @@ export function Matematica({ n, arquivo: f, mudar, tela }: Ferramenta & { tela: 
           <output>{medidas}</output>
           {d.base && (
             <p>
-              Área anterior de ABC — {exibir(medir(d.base).area * escala ** 2)} {unidade}²
+              A área anterior de ABC era de {exibir(medir(d.base).area * escala ** 2)} {unidade}²
             </p>
           )}
           {d.geo?.[2] === 'cilindro' && (
             <p>
-              Volume com raio AB e altura AC — {exibir(Math.PI * ab ** 2 * ac * escala ** 3)}{' '}
+              Com raio AB e altura AC, o volume é de {exibir(Math.PI * ab ** 2 * ac * escala ** 3)}{' '}
               {unidade}³
             </p>
           )}

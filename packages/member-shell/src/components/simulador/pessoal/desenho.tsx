@@ -320,7 +320,7 @@ export function Desenho({ n, arquivo: f, mudar, arquivos, abrir, avisar }: Ferra
       </div>
       {n >= 5 && (
         <small>
-          Contraste da cor sobre branco — {contraste(cor).toFixed(1)} para 1.{' '}
+          O contraste da cor sobre fundo branco é de {contraste(cor).toFixed(1)} para 1.{' '}
           {contraste(cor) < 4.5
             ? 'Para textos pequenos, escolha uma cor mais escura.'
             : 'Boa leitura para textos pequenos.'}

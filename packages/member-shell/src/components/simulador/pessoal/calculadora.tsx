@@ -74,7 +74,7 @@ export function Calculadora({ n, ativo }: { n: number; ativo: boolean }) {
     (unidade || modo === 'Porcentagem' || (Number.isInteger(t) && t > 0 && t <= 1000))
   const resumo =
     modo === 'Parcelamento'
-      ? `${t} × ${parcela} = ${exibir(calculo)}. Diferença para ${valor} à vista — ${exibir(calculo - v)}`
+      ? `${t} × ${parcela} = ${exibir(calculo)}. A diferença em relação a ${valor} à vista é ${exibir(calculo - v)}.`
       : unidade
         ? `${valor} ${modo.split(' ')[0]} = ${exibir(calculo)} ${modo.split(' ')[2]}`
         : `${modo} · ${taxa}% de ${valor}${modo === 'Porcentagem' ? '' : ' em ' + t + ' períodos'} = ${exibir(calculo)}`

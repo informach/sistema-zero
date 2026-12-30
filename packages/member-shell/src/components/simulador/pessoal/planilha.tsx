@@ -109,8 +109,10 @@ export function Planilha({ arquivo: f, arquivos, abrir, n, mudar, avisar }: Ferr
       </div>
       <p className="kz-apoio">
         Nomeie as colunas e digite os dados. Para somar, use =SOMA(B1:B3).{' '}
-        {n >= 4 ? 'Exemplos de fórmulas — =B1*C1 e =MÉDIA(B1:B3). ' : ''}
-        {n >= 5 ? 'Condição — =SE(B1>10;1;0). Cada cenário tem seus próprios valores.' : ''}
+        {n >= 4 ? 'Para multiplicar, use =B1*C1. Para calcular a média, use =MÉDIA(B1:B3). ' : ''}
+        {n >= 5
+          ? 'Para testar uma condição, use =SE(B1>10;1;0). Cada cenário tem seus próprios valores.'
+          : ''}
       </p>
       <div className="kz-pc-linha">
         <CampoDeLista
@@ -169,12 +171,12 @@ export function Planilha({ arquivo: f, arquivos, abrir, n, mudar, avisar }: Ferr
       <div className="kz-pc-linha">
         <Sigma aria-hidden />
         <output>
-          Soma de {letra(col)} — {exibir(soma)}
+          Soma da coluna {letra(col)} = {exibir(soma)}
           {n >= 4 && valores.length > 0 ? ' · Média ' + exibir(soma / valores.length) : ''}
         </output>
         {d.cenario && (
           <output>
-            Outro cenário — soma{' '}
+            Soma no outro cenário ={' '}
             {exibir(
               avaliar((b ? d.grade : d.cenario) ?? []).reduce(
                 (s, l, i) =>
