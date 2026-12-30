@@ -238,7 +238,18 @@ await runFamiliaComponentBrowser(
       const entregar = page.getByRole('dialog', { name: 'Entregar este aparelho para Theo?' })
       await entregar.waitFor()
       await entregar.getByText(/hoje ainda tem 36 min/).waitFor()
-      await entregar.getByRole('button', { name: 'Entregar e abrir o Kids de Theo' }).waitFor()
+      const confirmar = entregar.getByRole('button', { name: 'Entregar e abrir o Kids' })
+      await confirmar.waitFor()
+      assert.equal(await confirmar.isDisabled(), true)
+      assert.equal(
+        await confirmar.evaluate(
+          (el) =>
+            el.scrollWidth <= el.clientWidth &&
+            el.getBoundingClientRect().left >= 0 &&
+            el.getBoundingClientRect().right <= window.innerWidth,
+        ),
+        true,
+      )
       assert.equal(
         pedidos.some((p) => p.includes('entregar-aparelho')),
         false,

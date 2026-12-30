@@ -4,6 +4,7 @@ import { type AdultForumReaction, CREATOR_CLUB_SLUGS } from '@sistemazero/core/c
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { renderUgcMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { type CSSProperties, useId, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { PageBody } from '@/components/community/page'
@@ -17,7 +18,9 @@ import {
   autoria,
   type ConversaLeitura,
   consultaDasRespostas,
+  conversasHref,
   estadoDaReacao,
+  filtroDaConversa,
   inicial,
   juntarPagina,
   type OrdemDasRespostas,
@@ -30,9 +33,11 @@ import {
   rotuloDaReacao,
   tomDoAdulto,
 } from '@/lib/comunidade'
-import { comunidadeCanalHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { lerConvite } from '@/lib/convite-comunidade'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { HubCommentView, HubPage, HubReaction, HubThreadView } from '@/lib/types'
 import { FaixaDosCombinados } from './combinados'
+import { VoltarAoConvite } from './convite'
 import { MaisAcoes } from './mais-acoes'
 import { ReadOnlyNote } from './read-only-note'
 import { useCommunityAgreement } from './use-community-agreement'
@@ -101,6 +106,11 @@ function Reacao({
  */
 export function ConversaView({ dados, viewerId }: { dados: Pronta; viewerId: string }) {
   const { podeInteragir, canal } = dados
+  const params = useSearchParams()
+  const origem = params.get('de')
+  const convite = lerConvite(origem)
+  const contexto = convite && convite.canal === canal?.slug ? convite : null
+  const filtro = filtroDaConversa(params.get('filtro'))
   const agreements = useCommunityAgreement(podeInteragir, `${CREATOR_CLUB_SLUGS.adult}:${viewerId}`)
   const podeParticipar = podeInteragir && agreements.canParticipate
   const [conversa, setConversa] = useState<HubThreadView>(dados.conversa)
@@ -304,16 +314,22 @@ export function ConversaView({ dados, viewerId }: { dados: Pronta; viewerId: str
               ›
             </span>
             <Link
-              href={comunidadeCanalHref(canal.slug)}
+              href={conversasHref({ canal: canal.slug, filtro, origem: contexto ? origem : null })}
               prefetch={false}
               aria-current="page"
               className="-my-3 inline-block py-3 text-[0.9375rem] text-muted-foreground no-underline"
             >
               {canal.name}
+              {filtro === 'minhas'
+                ? ' · Minhas'
+                : filtro === 'sem-resposta'
+                  ? ' · Sem resposta'
+                  : ''}
             </Link>
           </>
         ) : null}
       </nav>
+      {contexto ? <VoltarAoConvite convite={contexto} /> : null}
 
       {podeInteragir && !['accepted', 'loading'].includes(agreements.phase) ? (
         <FaixaDosCombinados

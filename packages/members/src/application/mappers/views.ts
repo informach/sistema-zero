@@ -697,6 +697,7 @@ export type CourseAccessReason =
 
 /** A oferta de venda (`metadata.salesOfferRef`), só com o formato de slug do catálogo. */
 export function resolveSalesOfferRef(course: Course): string | null {
+  if (course.status === 'archived') return null
   const raw = course.metadata?.salesOfferRef
   return typeof raw === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$/.test(raw) ? raw : null
 }
@@ -720,6 +721,7 @@ export function resolveSituations(course: Course): string[] {
 
 /** URL da página de vendas (funil) — `metadata.salesPageUrl` string não-vazia, senão `null`. */
 export function resolveSalesPageUrl(course: Course): string | null {
+  if (course.status === 'archived') return null
   const raw = course.metadata?.salesPageUrl
   return typeof raw === 'string' && raw.length > 0 ? raw : null
 }

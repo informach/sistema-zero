@@ -181,7 +181,7 @@ await runFamiliaComponentBrowser(
         if (variacao === 'sem-crianca') {
           assert.equal(await precisa.count(), 0)
           await page.getByRole('heading', { name: 'Continue de onde parou' }).waitFor()
-          await page.getByRole('link', { name: 'Mudar o que aparece primeiro' }).waitFor()
+          await page.getByRole('link', { name: 'Mudar minhas escolhas' }).waitFor()
           await page.getByRole('heading', { name: 'Seu jogo em andamento' }).waitFor()
           await page.getByText('Estúdio · salvo ontem às 21h10').waitFor()
           await page.getByRole('heading', { name: 'Por onde seguir' }).waitFor()
@@ -317,6 +317,16 @@ await runFamiliaComponentBrowser(
             ),
             nome,
           )
+        if (nome === 'pedidos' || nome === 'acompanhamento') {
+          const atalhos = main.getByRole('navigation', { name: 'Minhas escolhas' })
+          const links = await atalhos
+            .getByRole('link')
+            .evaluateAll((items) => items.map((a) => a.getAttribute('href')))
+          assert.equal(links.length, 4)
+          assert.equal(links[nome === 'pedidos' ? 0 : 2], '/minha-familia')
+          assert.equal(links[nome === 'pedidos' ? 2 : 1], '/criar')
+          assert.equal(links.at(-1), '/boas-vindas')
+        }
         if (nome === 'pedidos') {
           const pedidos = await page.getByRole('heading', { name: 'Precisa de você' }).boundingBox()
           const semana = await page.locator('#semana-das-criancas').boundingBox()
@@ -352,11 +362,17 @@ await runFamiliaComponentBrowser(
         if (compra) assert.equal(await main.locator('a[href="/pacote"]').count(), 1)
         if (nome === 'projeto' || nome === 'estudar' || nome === 'formacao' || compra)
           assert.equal(await main.locator('a[href="/minha-familia/criancas/nova"]').count(), 0)
+        if (largura < 768)
+          await page.setViewportSize({
+            width: largura,
+            height: await page.evaluate(() => document.documentElement.scrollHeight),
+          })
         await page.screenshot({ path: join(artifacts, `${nome}-${largura}.png`), fullPage: true })
       }
     }
     // As pranchas abertas no mesmo navegador (com a folha da proposta), para olhar lado a lado.
     // Numa aba à parte: os scripts do canvas não rodam fora dele e não contam como erro da tela.
+    if (process.env.QA_COMPARAR_PRANCHA === '0') return
     const prancha = await page.context().newPage()
     for (const [variacao, nome] of VARIACOES) {
       const largura = variacao.startsWith('celular') ? 390 : 1440

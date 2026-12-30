@@ -40,7 +40,7 @@ const { CONTA, THEO, SOFIA, FAROL, NOITE, CONTADOR } = EXEMPLO.ids
 const TELAS_DA_PROVA = [
   ['lista', '/recados'],
   ['primeira', '/recados?variacao=primeira'],
-  ['vivi', '/recados?variacao=vivi'],
+  ['vivi', '/recados?variacao=vivi&de=voce&assunto=lesson_section'],
   ['helena', '/recados?variacao=helena'],
   ['filtrada', `/recados?de=${THEO}&assunto=pinta_recovery`],
   ['sem-resultados', '/recados?de=voce&assunto=general'],

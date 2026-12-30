@@ -48,7 +48,14 @@ describe('entregar o aparelho pelo botão', () => {
     const dialog = await screen.findByRole('dialog')
     expect(within(dialog).getByText('Entregar este aparelho para Theo?')).toBeTruthy()
     expect(posted).toHaveLength(0)
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Entregar e abrir o Kids de Theo' }))
+    expect(within(dialog).getByRole('link').getAttribute('href')).toContain('#tempo-e-aparelhos')
+    expect(
+      within(dialog)
+        .getByRole('button', { name: 'Entregar e abrir o Kids' })
+        .hasAttribute('disabled'),
+    ).toBe(true)
+    fireEvent.click(within(dialog).getByRole('checkbox'))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Entregar e abrir o Kids' }))
     await waitFor(() => expect(assigned).toEqual([kidsUrl]))
     expect(posted).toEqual([
       {
@@ -75,7 +82,14 @@ describe('entregar o aparelho pelo botão', () => {
     render(<KidsHandoffButton profileId={child} childName="Theo" />)
     fireEvent.click(screen.getByRole('button', { name: 'Abrir o Kids de Theo' }))
     const dialog = await screen.findByRole('dialog')
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Entregar e abrir o Kids de Theo' }))
+    expect(within(dialog).getByRole('link').getAttribute('href')).toContain('#tempo-e-aparelhos')
+    expect(
+      within(dialog)
+        .getByRole('button', { name: 'Entregar e abrir o Kids' })
+        .hasAttribute('disabled'),
+    ).toBe(true)
+    fireEvent.click(within(dialog).getByRole('checkbox'))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Entregar e abrir o Kids' }))
     const alert = await within(dialog).findByRole('alert')
     expect(alert.textContent).toBe(
       'Não foi possível fechar a sua área neste aparelho. Tente novamente.',

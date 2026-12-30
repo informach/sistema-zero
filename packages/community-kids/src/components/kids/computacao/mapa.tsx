@@ -13,6 +13,7 @@ import { BibliotecaNoQuadro, useQuadro } from '@/components/kids/bibliotecas/qua
 import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { documentoDoJogo } from '../bibliotecas/quadro/documento'
 import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
+import { primeirasParadas, type RoteiroDoMapa } from './primeiras-paradas'
 import { carregarTela, nomeDaBiblioteca } from './tela'
 import { conectar } from './tentativas'
 
@@ -33,6 +34,7 @@ const arquivos: Partial<Record<Nivel, string>> = {
   'construtor-avancado': 'Feira-em-Cena',
 }
 type DadosDoMapa = DaBiblioteca & {
+  roteiro?: RoteiroDoMapa
   items: Item[]
   subject: string
   /** O mapa abre direto neste jogo (1, 2, 3…): o "Treinar" do simulado. */
@@ -47,6 +49,7 @@ export function MapaComputacao(props: DadosDoMapa | { espera: true }) {
 }
 
 function MapaComCatalogo({
+  roteiro,
   items,
   libraryId: library,
   subject,
@@ -102,12 +105,11 @@ function MapaComCatalogo({
       ...items.map((i) => i.revisionId),
     ].join(':')
     const open = async (host: HTMLIFrameElement) => {
-      const [montar, session] = await Promise.all([
-        carregarTela(signal, nivel),
-        conectar(library, items, signal),
-      ])
+      const tela = carregarTela(signal, nivel)
+      // Se o histórico falhar, a saída cancela também a leitura dos arquivos.
+      void tela.catch(() => undefined)
+      const session = await conectar(library, items, signal)
       if (signal.aborted) return
-      const { html, falas, pacote, material } = montar(documentoDoJogo)
       let auto = true,
         slow = false,
         storage = true,
@@ -127,6 +129,13 @@ function MapaComCatalogo({
       } catch {
         storage = false
       }
+      const inicio = primeirasParadas(roteiro, nivel, items, session.stars, last, drafts, jogo)
+      // O MessageChannel enfileira os toques até a outra ponta ser entregue
+      // ao quadro. A criança pode escolher uma parada enquanto o jogo carrega.
+      if (inicio) ligar(channel.port1, inicio)
+      const montar = await tela
+      if (signal.aborted) return
+      const { html, falas, pacote, material } = montar(documentoDoJogo)
       let busy = false
       channel.port1.onmessage = async ({ data }) => {
         if (!data || signal.aborted || receber(data)) return
@@ -354,7 +363,7 @@ function MapaComCatalogo({
       host.onload = () => {
         if (signal.aborted) return
         host.onload = null
-        ligar(channel.port1)
+        if (!inicio) ligar(channel.port1)
         setPronto(true)
         host.contentWindow?.postMessage(
           {
@@ -394,6 +403,7 @@ function MapaComCatalogo({
     }
   }, [
     edicao,
+    roteiro,
     library,
     subject,
     failure,

@@ -23,6 +23,7 @@ import { Laboratorios } from '@/components/kids/bibliotecas/ilha-do-laboratorio'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { separarLaboratorios } from '@/components/kids/bibliotecas/separar-laboratorios'
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
+import type { RoteiroDoMapa } from '@/components/kids/computacao/primeiras-paradas'
 import { enderecoDaAtividade, origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
 
 // O Next precisa ver o import aqui para antecipar o JS no HTML da etapa.
@@ -46,6 +47,7 @@ export function LibraryActivities({
   subjectKey,
   comAvaliacoes = false,
   primeiraLeitura,
+  roteiro,
   desenho,
   jogo = null,
   trilhaId,
@@ -57,6 +59,7 @@ export function LibraryActivities({
   subjectKey: string
   /** Procurar os simulados: o botão fica embaixo do mapa ou, sem mapa, ao lado do título. */
   comAvaliacoes?: boolean
+  roteiro?: RoteiroDoMapa
   primeiraLeitura?: MapaInicial
   desenho?: DesenhoDaEtapa
   /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante, Educação financeira e Computação. */
@@ -155,6 +158,7 @@ export function LibraryActivities({
       {computacao && !catalog.page?.hasMore ? (
         <MapaComputacao
           {...daBiblioteca}
+          roteiro={roteiro}
           items={computacao}
           subject={subjectKey}
           jogo={jogo}

@@ -31,8 +31,11 @@ export function PublicIdentityCard({ identity }: { identity: AdultPublicIdentity
           </dd>
         </div>
       </dl>
-      <Link href="/boas-vindas" className="sz-link inline-flex min-h-11 items-center self-start">
-        Mudar apelido ou resposta
+      <Link
+        href="/boas-vindas?de=familia"
+        className="sz-link inline-flex min-h-11 items-center self-start"
+      >
+        Mudar apelido ou escolhas
       </Link>
     </section>
   )

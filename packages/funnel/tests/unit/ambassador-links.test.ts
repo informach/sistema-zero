@@ -20,7 +20,7 @@ const oferta = (o: Partial<OfertaDoEmbaixador>): OfertaDoEmbaixador => ({
 })
 
 describe('links curtos do painel do embaixador (25/11/2026)', () => {
-  test('apelido único por público, e as doze páginas têm apelido', () => {
+  test('apelido único por público, e os links históricos continuam reconhecidos', () => {
     for (const audience of ['kids', 'pro']) {
       const apelidos = Object.values(FUNNELS)
         .filter((f) => f.audience === audience && f.apelido)

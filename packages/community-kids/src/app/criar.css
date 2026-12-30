@@ -283,3 +283,10 @@
     }
   }
 }
+
+/* No celular estreito, o nome da galeria divide a linha com Voltar e Ouvir. */
+@media (width < 23rem) {
+  [data-band="faisca"][data-sz-large-controls="true"] .kz-galeria__alto .kz-placa {
+    padding-inline: 0.375em;
+  }
+}

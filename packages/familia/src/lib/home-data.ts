@@ -168,7 +168,7 @@ export interface HomeData {
   /** Só para compras avulsas. Uma falha de leitura nunca habilita a oferta. */
   semPlanoConfirmado?: boolean
   /**
-   * Sem criança: a resposta das boas-vindas ("Primeiro: …"). `null` com criança, sem a leitura do
+   * A resposta das boas-vindas da conta adulta. `null` sem a leitura do
    * Auth ou sem resposta: a linha sai.
    */
   boasVindas: FamilyWelcomeAudience | null

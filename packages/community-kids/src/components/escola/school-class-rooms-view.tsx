@@ -71,8 +71,11 @@ export function SchoolClassRoomsView({
         if (!response.ok) return
         const body = (await response.json()) as { enabled?: boolean; rooms?: SchoolClassRoom[] }
         if (controller.signal.aborted) return
-        if (body.enabled === false) setDesligou(true)
-        else if (Array.isArray(body.rooms)) setRooms(body.rooms)
+        if (body.enabled === false) {
+          // Para já: a limpeza do efeito só vem depois da tela, e um evento no meio consultaria de novo.
+          ativo = false
+          setDesligou(true)
+        } else if (Array.isArray(body.rooms)) setRooms(body.rooms)
       } catch {
         // A próxima consulta visível tenta novamente.
       } finally {

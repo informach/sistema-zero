@@ -564,9 +564,12 @@ describe('a aba Criações (16/12/2026)', () => {
       }
     render(<CriancaPaginaView pagina={pagina} />)
     expect(screen.getByRole('heading', { name: 'Desenhos tirados' })).toBeTruthy()
+    expect(screen.getAllByText('gato')).toHaveLength(1)
+    expect(screen.getByText('gato').closest('li')?.textContent).toContain('Baixar imagem')
+    expect(screen.getByText('gato').closest('li')?.textContent).toContain('Mudar o nome')
     // O tirado não aparece no "baixar": uma imagem só (a do gato).
     expect(screen.getAllByRole('button', { name: 'Baixar imagem' })).toHaveLength(1)
-    const galeria = within(screen.getByRole('list', { name: 'Desenhos da galeria do Pinta' }))
+    const galeria = within(screen.getByRole('list', { name: 'Desenhos do Pinta' }))
     fireEvent.click(galeria.getByRole('button', { name: 'Mudar o nome' }))
     fireEvent.change(galeria.getByLabelText('Nome novo'), { target: { value: 'Gatão Laranja' } })
     expect(galeria.getByText('Fica assim no Pinta: gatao-laranja')).toBeTruthy()
@@ -601,7 +604,7 @@ describe('a aba Criações (16/12/2026)', () => {
         },
       }
     render(<CriancaPaginaView pagina={pagina} />)
-    const galeria = within(screen.getByRole('list', { name: 'Modelos da galeria do Molda' }))
+    const galeria = within(screen.getByRole('list', { name: 'Criações do Molda' }))
     fireEvent.click(galeria.getByRole('button', { name: 'Mudar o nome' }))
     fireEvent.change(galeria.getByLabelText('Nome novo'), { target: { value: 'Nave Azul' } })
     expect(galeria.getByText('Fica assim no Molda: nave-azul')).toBeTruthy()

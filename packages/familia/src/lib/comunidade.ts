@@ -3,7 +3,7 @@ import {
   type AdultForumReaction,
   isAdultForumReaction,
 } from '@sistemazero/core/creations'
-import { comunidadeCanalHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { comunidadeCanalHref, conversaHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { Read } from '@/lib/home-data'
 import type {
   HubChannelView,
@@ -13,6 +13,7 @@ import type {
   HubThreadPage,
   HubThreadView,
 } from '@/lib/types'
+import { lerConvite } from './convite-comunidade'
 
 /**
  * A Comunidade da Mesa da família (lote 5, 16/12/2026; pranchas Comunidade e Conversa): os tipos
@@ -35,6 +36,14 @@ export function consultaDoFiltro(filtro: ConversaFiltro): Record<string, string>
   if (filtro === 'sem-resposta') return { semResposta: '1' }
   if (filtro === 'minhas') return { mine: '1' }
   return {}
+}
+
+// A conversa leva só o filtro e a origem do convite. O canal vem da resposta do servidor.
+export function abrirConversaHref(id: string, filtro: ConversaFiltro, origem?: string | null) {
+  const q = new URLSearchParams()
+  if (filtro !== 'recentes') q.set('filtro', filtro)
+  if (origem && lerConvite(origem)) q.set('de', origem)
+  return q.size ? `${conversaHref(id)}?${q}` : conversaHref(id)
 }
 
 /** O endereço da lista num canal, com o filtro e o formulário da conversa nova (`?nova=1`). */

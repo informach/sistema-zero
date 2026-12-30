@@ -177,7 +177,7 @@ export function ContaView({
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                     {!dados.readOnly ? (
                       <Link
-                        href={BOAS_VINDAS_HREF}
+                        href={`${BOAS_VINDAS_HREF}?de=conta`}
                         prefetch={false}
                         className="sz-btn-outline min-h-11"
                       >

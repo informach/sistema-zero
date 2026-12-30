@@ -15,6 +15,7 @@ import { purchaseSourceId } from '../../src/domain/commerce/purchase-delivery'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyCommerceCoverageRepository } from '../../src/infrastructure/persistence/drizzle/family-commerce-coverage.repository'
+import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import { DrizzlePurchaseSourceReader } from '../../src/infrastructure/persistence/drizzle/purchase-source.reader'
 import {
@@ -864,6 +865,21 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         includesDigitalCatalog: true,
         base: { licenseId: baseId, extraProfiles: 1 },
       })
+      // Uma fonte de vagas adicional não apaga a base e não antecipa a vigência.
+      const vagas = new DrizzleFamilyProfileSourcesReader(database.connection.db)
+      const consultar = (quando: Date, cursor: string | null = null) =>
+        vagas.list(scope.familyId, quando, () => {}, { cursor, limit: 1, withPaidPackage: 'true' })
+      const primeira = await consultar(at)
+      const fim = familyGraceAccessEnd('2027-01-01T12:05:00.000Z')
+      expect(primeira.paidPackageUntil).toBe(fim)
+      expect(primeira.page.nextCursor).not.toBeNull()
+      expect((await consultar(at, primeira.page.nextCursor)).paidPackageUntil).toBeUndefined()
+      expect((await consultar(new Date('2026-11-30T12:00:00Z'))).paidPackageUntil).toBeNull()
+      expect((await consultar(new Date(fim))).paidPackageUntil).toBeNull()
+      expect(
+        (await vagas.list(scope.familyId, at, () => {}, { cursor: null, limit: 50 }))
+          .paidPackageUntil,
+      ).toBeUndefined()
       const periods = await database.connection.db
         .select()
         .from(purchaseSourcePeriods)

@@ -232,9 +232,9 @@ await runFamiliaComponentBrowser(
           await chamados.getByText(/Você ainda não abriu/).waitFor()
           await foto(nome, largura)
           for (const [label, slug, alvo] of [
-            [/Onde encontro o curso/, 'curso', '/aprender'],
+            [/Onde encontro o curso/, 'curso', '/aprender?acesso=liberados'],
             [/Posso usar o Família/, 'adulto', '/criar'],
-            [/Como tiro uma dúvida/, 'recados', '/recados'],
+            [/Como tiro uma dúvida/, 'recados', '/recados?de=voce&assunto=lesson_section'],
             [/Como volto a uma criação/, 'criar', '/criar'],
             [/Onde posso trocar/, 'comunidade', '/comunidade'],
           ]) {

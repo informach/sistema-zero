@@ -4,7 +4,6 @@ const introductions = [
     name: 'Helena',
     teacher: 'Helena Oliveira',
     art: '/comercial/40a17f65ba556395.svg',
-    photo: '/comercial/e7a9afeab2d4666e.webp',
     lessons: 7,
     parts: 23,
     first: 'O vilão que não dá para tirar',
@@ -15,9 +14,9 @@ const introductions = [
   {
     slug: 'como-ajudar-seu-filho-autista-nas-frustracoes',
     name: 'Vivi',
+    artClass: 'vivi',
     teacher: 'a psicóloga Vivianne Lima',
     art: '/comercial/eb50eae10652a681.svg',
-    photo: '/comercial/049e5bab2f155126.webp',
     lessons: 5,
     parts: 12,
     first: 'Crise não é desobediência, é comunicação',

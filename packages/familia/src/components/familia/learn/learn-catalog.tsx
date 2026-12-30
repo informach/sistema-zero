@@ -2,6 +2,7 @@
 
 import { applyCatalogSort } from '@sistemazero/member-shell/lib/catalog-sort'
 import { BookOpen, Search, SearchX, SlidersHorizontal } from 'lucide-react'
+import Link from 'next/link'
 import { useCallback, useMemo, useState } from 'react'
 import { PageBand, PageBody, type PartTone } from '@/components/community/page'
 import {
@@ -30,6 +31,7 @@ import {
   tonsDosCursos,
 } from '@/lib/aprender-cursos'
 import { cn } from '@/lib/cn'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { type LearnCourse, savedShelf } from '@/lib/learn-shelves'
 import { useFiltrosDosCursos } from '@/lib/use-catalog-filters'
 import { type Cartoes, CursosEmCartoes } from './cursos-em-cartoes'
@@ -145,13 +147,13 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
             <NaoDeuParaLer parte="os cursos para responsáveis" />
           </section>
         ) : null}
-        {vazio ? (
+        {vazio && acesso === 'todos' ? (
           <section className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center">
             <BookOpen className="size-9 text-muted-foreground" aria-hidden />
             <p className="text-muted-foreground">Nenhum curso publicado ainda.</p>
           </section>
         ) : null}
-        {busca || curto ? null : (
+        {busca || curto || acesso !== 'todos' ? null : (
           <>
             <ContinueAssistindo itens={data.emAndamento} tons={tons} agora={agora} />
             <CapasDoAprender
@@ -169,8 +171,9 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
             ) : null}
           </>
         )}
-        {data.courses.length ? (
+        {data.courses.length || (vazio && acesso !== 'todos') ? (
           <TodosOsCursos
+            listaIndisponivel={data.saved === null}
             cartoes={resumo}
             linhas={visiveis}
             total={data.courses.length}
@@ -203,6 +206,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
 
 /** "Todos os cursos" (prancha Aprender): os filtros em linha e a tabela; no celular, um bloco por curso. */
 function TodosOsCursos({
+  listaIndisponivel,
   cartoes,
   linhas,
   total,
@@ -215,6 +219,7 @@ function TodosOsCursos({
   clearFilters,
   primeiro,
 }: {
+  listaIndisponivel: boolean
   cartoes: Cartoes | null
   linhas: readonly LearnCourse[]
   total: number
@@ -243,14 +248,14 @@ function TodosOsCursos({
         <h2 id="todos-os-cursos-titulo" className="sz-h2 [overflow-wrap:anywhere]">
           {busca
             ? `Resultados para “${busca}”`
-            : !cartoes
-              ? 'Todos os cursos'
-              : acesso === 'lista'
-                ? 'Minha lista'
-                : cartoes.emAndamento.length && linhas.every((c) => c.hasAccess)
-                  ? 'Continue de onde parou'
-                  : acesso === 'liberados'
-                    ? 'Meus cursos'
+            : acesso === 'lista'
+              ? 'Minha lista'
+              : acesso === 'liberados'
+                ? 'Meus cursos'
+                : !cartoes
+                  ? 'Todos os cursos'
+                  : cartoes.emAndamento.length && linhas.every((c) => c.hasAccess)
+                    ? 'Continue de onde parou'
                     : 'Cursos para você'}
         </h2>
         {cartoes ? (
@@ -316,7 +321,7 @@ function TodosOsCursos({
           </select>
         </div>
       </div>
-      {cartoes && acesso === 'lista' && !cartoes.salvos ? (
+      {acesso === 'lista' && listaIndisponivel ? (
         <section role="status" className="sz-card p-5">
           <NaoDeuParaLer parte="a sua lista" />
         </section>
@@ -331,8 +336,19 @@ function TodosOsCursos({
               <p>
                 {acesso === 'lista' && !busca
                   ? 'Use o marcador na capa de um curso para guardá-lo aqui. Só você vê a sua lista.'
-                  : 'Nenhum curso encontrado. Tente outro tema ou remova os filtros.'}
+                  : acesso === 'liberados' && !busca
+                    ? 'Nenhum curso liberado nesta lista. Se você acabou de comprar, confira o pagamento e o e-mail usado na compra.'
+                    : 'Nenhum curso encontrado. Tente outro tema ou remova os filtros.'}
               </p>
+              {acesso === 'liberados' && !busca ? (
+                <Link
+                  className="sz-link inline-flex min-h-11 items-center"
+                  prefetch={false}
+                  href={FAMILIA_ROUTES.compras}
+                >
+                  Conferir a compra
+                </Link>
+              ) : null}
               <button
                 type="button"
                 disabled={!pronto}

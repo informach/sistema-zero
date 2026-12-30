@@ -242,7 +242,7 @@ function DepoisDisso({ apelido }: { apelido: string }) {
       icone: ArrowRight,
       titulo: 'Neste aparelho',
       texto:
-        'Escolha “Abrir o Kids” e confirme a troca. Sua sessão do Família será encerrada. Para voltar, entre novamente.',
+        'Se for a primeira vez, gere o código em Tempo e aparelhos e anote. Depois, escolha “Abrir o Kids”. Ao confirmar a troca, você sai do Família neste aparelho.',
     },
   ]
   return (

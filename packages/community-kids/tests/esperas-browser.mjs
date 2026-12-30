@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { comApoiosAmpliados } from './fixtures/medir-apoios.mjs'
 
 /**
  * As esperas, as demoras e as falhas das sete faixas no Chromium (24/12/2026): a cena aparece, as
@@ -74,12 +75,42 @@ await runKidsComponentBrowser(
         })
       return medida
     }
+    // Na retomada, o rodapé desativado não deve tapar a leitura nem as saídas da falha.
+    const conferirRodape = async (faixa, estado) => {
+      // Na rotação o texto pode mudar de linha entre duas chamadas ao navegador.
+      // Compare as bordas na mesma leitura de layout, com os apoios ainda ativos.
+      const espaco = await page.locator('.kz-retomada').evaluate((tela) => {
+        const conteudo = tela.querySelector(':scope > :nth-child(2)')
+        const barra = tela.querySelector('.sz-lesson-nav-immersive')
+        return barra.getBoundingClientRect().top - conteudo.getBoundingClientRect().bottom
+      })
+      const { width, height } = page.viewportSize()
+      assert.ok(
+        espaco >= -0.5,
+        `${faixa}/${estado}/${width}x${height}: a barra cobre a retomada da aula`,
+      )
+    }
     // O navegador da prova pede menos movimento: nenhuma animação é desenhada.
     assert.equal((await abrir('explorador', 'retomar', 1280)).mexendo, 0)
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     assert.ok((await abrir('explorador', 'retomar', 1280)).mexendo > 0)
     for (const band of FAIXAS)
       for (const tela of TELAS) for (const largura of LARGURAS) await abrir(band, tela, largura)
+    for (const faixa of FAIXAS) {
+      for (const estado of ['retomar', 'retomar-falha', 'chegando-aula']) {
+        await abrir(faixa, estado, 320)
+        await comApoiosAmpliados(page, async () => {
+          for (const [width, height] of [
+            [320, 568],
+            [390, 844],
+            [667, 375],
+          ]) {
+            await page.setViewportSize({ width, height })
+            await conferirRodape(faixa, estado)
+          }
+        })
+      }
+    }
     for (const tela of MOMENTOS)
       for (const largura of [1280, 390]) await abrir('explorador', tela, largura)
     for (const tela of ['estudio', 'mapa', 'jogo'])
