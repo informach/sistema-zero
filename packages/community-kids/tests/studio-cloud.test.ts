@@ -792,13 +792,21 @@ describe('createStudioCloudSync — pullMissing', () => {
     ])
     const { cloud, uploads } = fakeCloud(remote)
     const marks = createMemorySyncedMarks()
-    const sync = createStudioCloudSync({ studio: fake.studio, cloud, viewerId: 'v1', marks })
+    const copies: string[] = []
+    const sync = createStudioCloudSync({
+      onConflictCopy: (name) => copies.push(name),
+      studio: fake.studio,
+      cloud,
+      viewerId: 'v1',
+      marks,
+    })
     sync.attach()
     fake.mirror()?.onChanged('p1')
     const job = uploads.get('p1')
     expect((await job?.produce())?.meta?.baseRevision).toBe(0)
     await job?.onStale?.({ itemId: 'p1' })
     expect(fake.imported).toEqual(['Nave (de outro aparelho)'])
+    expect(copies).toEqual(['Nave (de outro aparelho)'])
     expect(uploads.has('p1-copia')).toBe(true)
     // O jogo daqui continua com o id dele e sobe com a base certa (a revisão da nuvem).
     expect(fake.projects.get('p1')?.updatedAt).toBe(500)

@@ -44,7 +44,7 @@ export function QuadroMudou({
   const [titulo, frase] = aoGuardarAmbas
     ? [
         'Duas versões do mesmo quadro',
-        'Guarde as duas para continuar na sua cópia. A outra versão fica no quadro original.',
+        'O quadro também mudou em outra tela. Escolha “Guardar as duas” para continuar na sua cópia e manter a outra edição no original.',
       ]
     : desde(faixa, 'construtor')
       ? [

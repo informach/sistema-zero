@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+export { watchCreationGallery } from './observar'
+
 /** Uma criação que a criança tirou da galeria e ainda pode voltar. `id` = a marca no servidor. */
 export interface MarcaTirada {
   /** `null` logo depois de tirar: a marca é relida na hora de trazer de volta. */
