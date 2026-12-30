@@ -24,6 +24,7 @@ import type {
   CheckpointBlobStore,
 } from '../../domain/ports/checkpoint-blob-store.port'
 import { RoomRefusal } from '../../domain/room-refusal'
+import { errorLogFields } from '../../infrastructure/observability/error-fields'
 import {
   admissionRequests,
   authorRoomSlots,
@@ -737,7 +738,7 @@ export class SubjectPurgeService {
   }
 
   private failed(event: string, error: unknown) {
-    this.deps.log?.(event, { name: error instanceof Error ? error.name : 'unknown' })
+    this.deps.log?.(event, { ...errorLogFields(error) })
   }
 
   private failedFalse(error: unknown): false {

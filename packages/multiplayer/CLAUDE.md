@@ -21,6 +21,15 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   anfitrião do escopo, em ordem de id, e trava as linhas de sala em ordem de id (`lockRoom`). Nunca
   tome os locks de dois autores na mesma transação: a sala vencida de outro autor sai na transação
   própria (`closeIfAbandoned`), antes. Uma sala fora do escopo (autor ou anfitrião) volta `null`.
+- **Quem espera a trava desiste em 1,5 s (`lock_timeout`); quem segura pode levar até 5 s por
+  comando (`statement_timeout`).** Toda escrita da sala viva (diário a cada tick com efeito,
+  checkpoint, posse a cada 3 s, lugares) toma as MESMAS travas do autor e do anfitrião que o
+  `close` e a criação. Uma escrita que demora no banco (na staging de 30/12, escritas de 1 a 5 s no
+  Postgres compartilhado) faz quem espera receber 55P03: posse, diário e checkpoint repetem sozinhos;
+  o `close` vira 503. Desde 30/12 o 55P03 registra quem segurava (`room.lock_holder`: estado da
+  sessão, `wait_event`, idade da transação, comando sem valores; `watchRoomLockTimeouts`) e todo
+  registro de erro leva `sqlstate`/`dbMessage` (`errorLogFields`, sem valores entre aspas). Recibo:
+  `docs/qa/multiplayer/MP-23-LOCK-TIMEOUT-20261230.md`.
 - **Gatilhos de guarda (migration 0002, `--custom`).** O vínculo da publicação na sala é imutável,
   sala fechada não muda, troca de processo exige geração nova, só transições válidas de estado
   (`reserved` → `lobby`/`draining`/`closed`, …), posições duráveis e versões de direito não voltam.

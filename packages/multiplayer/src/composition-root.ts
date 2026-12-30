@@ -68,6 +68,7 @@ import {
 } from './infrastructure/colyseus/room-runtime-factory'
 import { createRoomsServer, type RoomGateway } from './infrastructure/colyseus/server'
 import type { Env } from './infrastructure/config/env'
+import { errorLogFields } from './infrastructure/observability/error-fields'
 import { MultiplayerMetrics } from './infrastructure/observability/metrics'
 import { containerResources, type ResourceSample } from './infrastructure/observability/resources'
 import { Tracer } from './infrastructure/observability/tracing'
@@ -83,6 +84,7 @@ import { roomOriginKey } from './infrastructure/persistence/drizzle/room-origin'
 import {
   type MultiplayerDatabase,
   watchClosedRoomsWithLease,
+  watchRoomLockTimeouts,
 } from './infrastructure/persistence/drizzle/transaction'
 import { ConstructionTeamPolicy } from './infrastructure/policy/construction-team.policy'
 import { InstitutionsSchoolPlay } from './infrastructure/policy/institutions-school-play'
@@ -483,7 +485,7 @@ export function createApplication(
         log('capacity.refused', { cause, utilization: observation.utilization ?? null })
         void ledger.refused(cause).catch((error) =>
           log('capacity.refusal_record_failed', {
-            name: error instanceof Error ? error.name : 'unknown',
+            ...errorLogFields(error),
           }),
         )
       }
@@ -527,11 +529,31 @@ export function createApplication(
     ? watchClosedRoomsWithLease(db, (roomId) => {
         void artifactLeases.releaseRoom(roomId).catch((error) =>
           log('rooms.artifact_lease_release_failed', {
-            name: error instanceof Error ? error.name : 'unknown',
+            ...errorLogFields(error),
           }),
         )
       })
     : undefined
+  // Falha de 30/12/2026 (MP-23): a transação de sala que desiste da trava (55P03) registra quem a
+  // segurava: o estado da sessão no Postgres, no que ela esperava, há quanto tempo e o comando
+  // (sem valores). Um registro por sessão que segurava.
+  const stopLockTimeoutWatch = watchRoomLockTimeouts(db, (report) => {
+    if (report.kind === 'unavailable') {
+      log('room.lock_holders_unavailable', { name: report.name })
+      return
+    }
+    if (!report.holders.length) log('room.lock_holder', { holders: 0 })
+    for (const holder of report.holders)
+      log('room.lock_holder', {
+        lock: holder.lock,
+        holderState: holder.state,
+        holderWaitType: holder.waitEventType,
+        holderWait: holder.waitEvent,
+        holderTransactionMs: holder.transactionMs,
+        holderStateMs: holder.stateMs,
+        holderStatement: holder.statement,
+      })
+  })
   // A retomada (6.5): objetos cifrados com o anel de chaves próprio do diário (a primeira cifra, as
   // anteriores decifram). Sem armazenamento ou sem chaves, nada é durável e a sala sem dono fecha.
   const plainBlobs = checkpointStore(env, overrides.checkpoints)
@@ -765,7 +787,7 @@ export function createApplication(
       await purges.reconcileTombstones()
       tombstonesReady = true
     } catch (error) {
-      log('privacy.reconcile_failed', { name: error instanceof Error ? error.name : 'unknown' })
+      log('privacy.reconcile_failed', { ...errorLogFields(error) })
     }
   }
   // MP-47: as salas da criança para o responsável dela (a guarda pelo Members, como os pedidos de
@@ -786,8 +808,7 @@ export function createApplication(
         }
       },
     },
-    onNotifyFailed: (error) =>
-      log('supervision.notify_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+    onNotifyFailed: (error) => log('supervision.notify_failed', { ...errorLogFields(error) }),
   })
   // MP-48: o Admin › Conteúdo › Multiplayer (a borda confere o papel; o serviço, de novo).
   const adminRooms = new AdminRoomsService({
@@ -801,8 +822,7 @@ export function createApplication(
         return { closed: () => onRoomClosed(roomId, owner) }
       },
     },
-    onNotifyFailed: (error) =>
-      log('admin.notify_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+    onNotifyFailed: (error) => log('admin.notify_failed', { ...errorLogFields(error) }),
   })
   // Multiplayer na escola: a sala da turma para o aluno (pela borda) e para a equipe da escola (só
   // pelo serviço das escolas, token do par). Encerrar e tirar avisam a sala aberta como o responsável.
@@ -820,24 +840,21 @@ export function createApplication(
         }
       },
     },
-    onNotifyFailed: (error) =>
-      log('school.notify_failed', { name: error instanceof Error ? error.name : 'unknown' }),
+    onNotifyFailed: (error) => log('school.notify_failed', { ...errorLogFields(error) }),
   })
   const school = createSchoolApi({
     internalToken: env.INTERNAL_API_TOKEN,
     schoolToken: schoolPlay ? env.MP_SCHOOL_TOKEN : undefined,
     school: schoolRooms,
     invitations,
-    onError: (error) =>
-      log('school.failed', { name: error instanceof Error ? error.name : 'unknown' }),
+    onError: (error) => log('school.failed', { ...errorLogFields(error) }),
   })
   const supervision = createSupervisionApi({
     internalToken: env.INTERNAL_API_TOKEN,
     guardianRooms,
     adminRooms,
     capacity: capacityReport,
-    onError: (error) =>
-      log('supervision.failed', { name: error instanceof Error ? error.name : 'unknown' }),
+    onError: (error) => log('supervision.failed', { ...errorLogFields(error) }),
   })
   const roomsHttp = createHttpApi({
     rooms,
@@ -883,7 +900,7 @@ export function createApplication(
             headers: PRIVATE_JSON,
           })
         } catch (error) {
-          log('rooms.forward_failed', { name: error instanceof Error ? error.name : 'unknown' })
+          log('rooms.forward_failed', { ...errorLogFields(error) })
           return new Response(JSON.stringify({ error: { code: 'SERVICE_UNAVAILABLE' } }), {
             status: 503,
             headers: PRIVATE_JSON,
@@ -957,7 +974,7 @@ export function createApplication(
     },
     onError: (error) =>
       log('http.unexpected_error', {
-        name: error instanceof Error ? error.name : 'unknown',
+        ...errorLogFields(error),
       }),
   }) /** As rotas da supervisão primeiro; o resto é o HTTP das salas. */
   // MP-63: o pedido inteiro corre com o `x-request-id` da borda (só a forma aceita; ver
@@ -1086,7 +1103,7 @@ export function createApplication(
       ledger.sample()
       lastSample = resources.sample()
     } catch (error) {
-      log('usage.sample_failed', { name: error instanceof Error ? error.name : 'unknown' })
+      log('usage.sample_failed', { ...errorLogFields(error) })
     }
     void gateway
       ?.localLoad()
@@ -1096,11 +1113,7 @@ export function createApplication(
       .catch(() => undefined)
   }
   const flushUsage = () =>
-    ledger
-      .flush()
-      .catch((error) =>
-        log('usage.flush_failed', { name: error instanceof Error ? error.name : 'unknown' }),
-      )
+    ledger.flush().catch((error) => log('usage.flush_failed', { ...errorLogFields(error) }))
   return {
     processId,
     get binding() {
@@ -1138,7 +1151,7 @@ export function createApplication(
                 void retention.compactRoom(roomId).catch((error) =>
                   log('retention.compact_failed', {
                     roomId,
-                    name: error instanceof Error ? error.name : 'unknown',
+                    ...errorLogFields(error),
                   }),
                 )
               },
@@ -1204,9 +1217,7 @@ export function createApplication(
             if (recovered) log('rooms.recovered', { recovered })
             if (failed) log('rooms.sweep_room_failed', { failed })
           })
-          .catch((error) =>
-            log('rooms.sweep_failed', { name: error instanceof Error ? error.name : 'unknown' }),
-          )
+          .catch((error) => log('rooms.sweep_failed', { ...errorLogFields(error) }))
           .finally(() => {
             sweeping = undefined
           })
@@ -1222,7 +1233,7 @@ export function createApplication(
           )
           .catch((error) =>
             log('rooms.artifact_sweep_failed', {
-              name: error instanceof Error ? error.name : 'unknown',
+              ...errorLogFields(error),
             }),
           )
       }, ARTIFACT_SWEEP_INTERVAL_MS)
@@ -1238,7 +1249,7 @@ export function createApplication(
             })
             .catch((error) =>
               log('rooms.artifact_lease_sweep_failed', {
-                name: error instanceof Error ? error.name : 'unknown',
+                ...errorLogFields(error),
               }),
             )
             .finally(() => {
@@ -1255,7 +1266,7 @@ export function createApplication(
             })
             .catch((error) =>
               log('retention.sweep_failed', {
-                name: error instanceof Error ? error.name : 'unknown',
+                ...errorLogFields(error),
               }),
             )
             .finally(() => {
@@ -1278,9 +1289,7 @@ export function createApplication(
         checkingCapacity = true
         void monitor
           .checkCapacity()
-          .catch((error) =>
-            log('capacity.check_failed', { name: error instanceof Error ? error.name : 'unknown' }),
-          )
+          .catch((error) => log('capacity.check_failed', { ...errorLogFields(error) }))
           .finally(() => {
             checkingCapacity = false
           })
@@ -1292,7 +1301,7 @@ export function createApplication(
           .checkBudget()
           .catch((error) =>
             log('capacity.budget_check_failed', {
-              name: error instanceof Error ? error.name : 'unknown',
+              ...errorLogFields(error),
             }),
           )
           .finally(() => {
@@ -1308,7 +1317,7 @@ export function createApplication(
         })()
           .catch((error) =>
             log('privacy.purge_sweep_failed', {
-              name: error instanceof Error ? error.name : 'unknown',
+              ...errorLogFields(error),
             }),
           )
           .finally(() => {
@@ -1324,7 +1333,7 @@ export function createApplication(
           })
           .catch((error) =>
             log('privacy.retention_failed', {
-              name: error instanceof Error ? error.name : 'unknown',
+              ...errorLogFields(error),
             }),
           )
           .finally(() => {
@@ -1361,6 +1370,7 @@ export function createApplication(
       for (const timer of [usageSample, loopProbe, usageFlush, capacityCheck, budgetCheck])
         if (timer) clearInterval(timer)
       stopClosedRoomWatch?.()
+      stopLockTimeoutWatch()
       if (leasing)
         await Promise.race([leasing, new Promise((resolve) => setTimeout(resolve, 5_000))])
       if (retaining)
