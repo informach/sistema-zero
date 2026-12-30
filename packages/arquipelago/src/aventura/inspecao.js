@@ -1,9 +1,14 @@
 import * as T from 'three'
+import { acompanhar, referencia } from './diagnostico/cenario'
 import { amostras, distribuicao } from './diagnostico/medidas'
 import { sementes } from './ilhas/sementes'
 
 // Coleta por adesão. O arquivo fica no aparelho e contém só comandos e coordenadas.
 export function inspecao({
+  origemCarga,
+  batch,
+  solids,
+  visibilidade,
   scene,
   world,
   renderer,
@@ -25,6 +30,10 @@ export function inspecao({
     new URLSearchParams(location.search).get('depurarIlhas') !== '1'
   )
     return
+  const parametros = new URLSearchParams(location.search)
+  const item = acompanhar(batch, parametros.get('seguirModelo'))
+  visibilidade.observar(item)
+  const referenciaInicial = parametros.has('registrarCena') ? referencia(batch, solids) : undefined
   const painel = document.createElement('div')
   painel.style.cssText =
     'position:absolute;left:8px;top:62px;z-index:90;padding:8px;border-radius:12px;background:#082254ed;color:white;font:12px monospace;pointer-events:auto'
@@ -38,7 +47,7 @@ export function inspecao({
     painel.append(b)
     return b
   }
-  const origem = performance.now()
+  const origem = origemCarga
   let atualizar = true,
     pausado = false,
     um = false,
@@ -51,6 +60,36 @@ export function inspecao({
     consulta,
     entrada = 0
   const gl = renderer.getContext()
+  // Cronometrar apenas a parte síncrona da submissão de shaders na CPU.
+  // O tempo de execução da GPU vem de uma consulta distinta, se suportada.
+  const shaders = { compilar: 0, vincular: 0, programas: 0 }
+  for (const [nome, campo] of [
+    ['compileShader', 'compilar'],
+    ['linkProgram', 'vincular'],
+  ]) {
+    const original = gl[nome]
+    const medir = (alvo) => {
+      const inicio = performance.now()
+      try {
+        return original.call(gl, alvo)
+      } finally {
+        shaders[campo] += performance.now() - inicio
+        if (campo === 'vincular') shaders.programas++
+      }
+    }
+    try {
+      gl[nome] = medir
+    } catch {
+      continue
+    }
+    signal.addEventListener(
+      'abort',
+      () => {
+        if (gl[nome] === medir) gl[nome] = original
+      },
+      { once: true },
+    )
+  }
   let timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
   const trilha = [],
     tempos = [],
@@ -100,8 +139,12 @@ export function inspecao({
       new Blob(
         [
           JSON.stringify({
-            versao: 2,
+            versao: 3,
+            referencia: referenciaInicial,
+            objeto: item?.exportar(),
+            cliente: import.meta.url.split('/').pop().split('?')[0],
             carga,
+            shaders,
             primeiraImagem,
             primeiraEntrada,
             esperas,
@@ -198,6 +241,7 @@ export function inspecao({
     },
     antes(hero, camera, estado) {
       modo = estado
+      item?.registrar(sim.tick, camera)
       hero.getWorldPosition(pos)
       eixo.position.copy(pos)
       hero.getWorldQuaternion(eixo.quaternion)
@@ -229,6 +273,7 @@ export function inspecao({
         linhas.geometry.setAttribute('color', new T.Float32BufferAttribute(cores, 4))
       }
       logica = performance.now() - base - fisica
+      gpu = 0
       if (timer) {
         if (consulta && gl.getQueryParameter(consulta, gl.QUERY_RESULT_AVAILABLE)) {
           if (!gl.getParameter(timer.GPU_DISJOINT_EXT))

@@ -246,3 +246,36 @@ test('casco, nado e efeitos leem a mesma fase da superfície', () => {
   expect(distribuicao().resumo().p99).toBeNull()
   expect(() => amostras(0)).toThrow()
 })
+
+import { interpretar } from '../src/aventura/interface/entrada'
+
+test('a tecla mantida não atua de novo após desembarcar ou levantar', () => {
+  const c = {
+    modo: 'livre' as const,
+    passeio: null,
+    sinal: false,
+    foco: false,
+    torre: false,
+    saltando: false,
+    molhado: false,
+  }
+  expect(
+    interpretar('e', false, { ...c, modo: 'passeio', passeio: { type: 'roda', tipoParque: true } }),
+  ).toEqual({ tipo: 'botao', id: 'exitride' })
+  expect(interpretar('e', true, c)).toBeUndefined()
+  expect(interpretar('escape', false, { ...c, modo: 'móvel' })).toEqual({
+    tipo: 'botao',
+    id: 'levantar',
+  })
+  expect(interpretar('escape', true, c)).toBeUndefined()
+  expect(interpretar(' ', false, { ...c, foco: true })).toBeUndefined()
+  expect(interpretar(' ', false, c)).toEqual({ tipo: 'pular' })
+  expect(interpretar('w', false, { ...c, modo: 'missão' })).toBeUndefined()
+  expect(
+    interpretar('w', false, { ...c, modo: 'passeio', passeio: { type: 'sail', guiado: false } }),
+  ).toEqual({ tipo: 'andar', tecla: 'w' })
+  expect(interpretar('a', true, { ...c, modo: 'construir' })).toEqual({
+    tipo: 'camera',
+    tecla: 'a',
+  })
+})

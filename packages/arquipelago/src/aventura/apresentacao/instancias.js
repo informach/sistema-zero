@@ -5,6 +5,7 @@ const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
 export function instancias({ batch, files, common, scene, lotX, lotZ, island, mix, perfis }) {
   const grupos = []
+  let observado
   const anterior = new T.Matrix4()
   const maior = Math.max(...perfis.map((p) => p.detalhe))
   function makeBatches() {
@@ -77,6 +78,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     view.setFromProjectionMatrix(
       projecao.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
     )
+    observado?.limpar()
     for (const b of grupos) {
       if (b.troncos) b.troncos.count = 0
       let m = b.mesh,
@@ -133,12 +135,16 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
                 max(0.85, min(a.w, a.d) * 0.51) + (a.oculta ? 0.38 : 0) &&
               a.y + a.h > mix(user.y + 0.85, cam.position.y, t) - (a.oculta ? 0.43 : 0.15)
             if (a.oculta) {
-              if (a.collider && b.troncos) b.troncos.setMatrixAt(b.troncos.count++, a.m)
+              if (a.collider && b.troncos) {
+                b.troncos.setMatrixAt(b.troncos.count++, a.m)
+                if (observado?.item === a) observado.mostrar(true)
+              }
               continue
             }
           }
           nearest = min(nearest, d)
           m.setMatrixAt(n++, a.m)
+          if (observado?.item === a) observado.mostrar(false)
         }
       }
       if (b.troncos) {
@@ -156,5 +162,12 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     }
   }
 
-  return { montar: makeBatches, atualizar, distancia: (u) => abs(u.x - lastX) + abs(u.z - lastZ) }
+  return {
+    observar: (alvo) => {
+      observado = alvo
+    },
+    montar: makeBatches,
+    atualizar,
+    distancia: (u) => abs(u.x - lastX) + abs(u.z - lastZ),
+  }
 }
