@@ -106,7 +106,11 @@
 
 [long pause]
 
-[curious] Eu também não sei o nome, filho. Mostra de novo onde você viu a diferença?
+[curious] Eu ouvi você rindo lá da cozinha. O que foi?
+
+[long pause]
+
+[warmly] No tênis? Ele não cabe ali, não!
 
 [long pause]
 
@@ -122,15 +126,7 @@
 
 [long pause]
 
-[warmly] Eu acho que foi o cachorro, hein? Depois me conta se eu acertei!
-
-[long pause]
-
-[curious] Eu ouvi você rindo lá da cozinha. O que foi?
-
-[long pause]
-
-[warmly] No tênis? Ele não cabe ali, não!
+[warmly] Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!
 
 [long pause]
 
@@ -186,10 +182,6 @@
 
 [long pause]
 
-[warmly] Vamos fazer três lançamentos com cada um? Eu marco onde caiu e você lança.
-
-[long pause]
-
 [curious] Ah é? Então me explica. O que faz o avião subir?
 
 [long pause]
@@ -202,7 +194,7 @@
 
 [long pause]
 
-[warmly] Ih, o pessoal entrou pelos fundos de novo. E eu mandei o mapa!
+[curious] Ih, os convidados da festa erraram o portão. E eu mandei o mapa! Me ajuda, filho?
 
 [long pause]
 
@@ -222,7 +214,7 @@
 
 [long pause]
 
-[curious] Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual?
+[warmly] Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual? Começa pela asa!
 
 [long pause]
 

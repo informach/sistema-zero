@@ -174,7 +174,7 @@ function cartaoDaSemana() {
     '</p></div>' +
     '<label for="texto">Diga do seu jeito</label><textarea id="texto" rows="2" maxlength="155"></textarea>' +
     ajuda(
-      'A frase fica só nesta tela. Guarde uma captura do cartão, selecione e copie ou anote na página 17.',
+      'A frase fica só nesta tela. Guarde uma captura do cartão, selecione e copie ou anote no papel.',
     ) +
     '<div class="botoes">' +
     btn('copiar', 0, 'Selecionar cartão') +

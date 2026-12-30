@@ -38,20 +38,20 @@ footer{margin:25px 0;padding:20px;border-radius:22px;background:#fff3d4}footer a
      ('panela','Júlio prepara o jantar enquanto Dedé assiste a um vídeo. O que a chama do fogão ajuda a entender sobre o celular?','Veja o que o Dedé mostrou ao pai. Registre no mapa os interesses do seu filho e o que ele costuma fazer nas telas.'),
      ('mochila','O que o seu filho precisa lembrar enquanto resolve outro problema? E como o celular ajudou a Debinha a descobrir por que a cabana caiu?','Guarde dois itens na cabeça. Descubra o que acontece quando um imprevisto pede sua atenção.'),
      ('jogar','Seu filho quer levar o carro até a bandeira. Como ajudar sem tomar o controle?','Experimente fazer junto, dar uma pista ou escolher um jogo que ajude seu filho a testar o caminho.'),
-     ('aviao','Pra Júlio, os dois aviões parecem iguais. Dedé mostra onde olhar. Outra hora, Debinha quer ouvir a história em paz.','Se ele nunca chama pra assistir, experimente uma aproximação. Confira também uma promessa de um anúncio.'),
-     ('jogar','Num dia, Dedé fica bravo depois de perder. No outro, ele já chega triste e pede pra jogar.','Compare duas tentativas na curva. Escolha quando conversar e quando proteger seu filho.'),
-     ('chamada','A avó ouviu o fim da história. Quem conta a parte que faltou?','Experimente ajudar seu filho a contar uma novidade e ouvir a resposta sem tomar a frente.'),
-     ('dobras','Qual avião de papel vai mais longe? Um vídeo mostra só um deles.','Compare duas fontes, confira um palpite e descubra o que ainda falta saber.'),
-     ('desenho','O dinossauro ganhou asas. Uma seta ficou entre dois portões. Um gato de pelúcia precisa sumir.','Teste uma ideia no mapa. Veja qual portão alguém escolheria só de olhar a seta.'),
-     ('dino','Debinha sabe o esconderijo, mas duas cartas servem. Dá pra acertar por sorte mesmo com uma pista ruim.','Invente duas pistas. Quantas cartas vão sobrar? Veja em que passo cada carta saiu e mude uma pista.'),
-     ('coracao','Depois de andar de bicicleta, Júlio pede pra ver outro vídeo do gato. Na próxima vez, pode ser que a criança não queira companhia.','Abra o Plano Telas Aliadas, escolha uma ideia pra casa e volte pra ajustar depois de experimentar.')]
+     ('aviao','Pra Júlio, os dois aviões parecem iguais. O Dedé mostra onde olhar. Em outra hora, a Debinha tenta adivinhar quem pegou a meia.','Experimente entrar na conversa a partir do que seu filho já assiste.'),
+     ('jogar','O Dedé perde na curva e tenta de novo. O que ele mudou de uma volta pra outra?','Descubra o que um jogo pede do seu filho e quando ajudar.'),
+     ('chamada','A avó não sabe quem é o Pedro. Quem conta a parte que faltou?','Ajude seu filho a contar, a ouvir e a pensar em quem vai receber o recado.'),
+     ('dobras','Qual avião de papel vai mais longe? Um vídeo mostra só um deles.','Confira uma resposta e descubra o que ainda falta saber.'),
+     ('desenho','O dinossauro ganhou asas. Uma seta ficou entre dois portões. Um gato de pelúcia precisa sumir.','Ajude uma ideia do seu filho a sair da cabeça.'),
+     ('dino','A Debinha escondeu o filhote e deu uma pista. Só que dois lugares servem. E agora?','Invente uma pista, teste e conserte.'),
+     ('coracao','São cinco perguntas e uma frase. O Júlio monta o plano dele, e depois você monta o seu.','Escolha a primeira ideia pra experimentar em casa.')]
     for n,(a,(fig,hist,acao)) in enumerate(zip(aulas,casos,strict=True),1):
         s=sum(x['duracaoEstimadaS'] for x in clips if x['aula']==n)
         h.append(f'''<article id="a{n}"><div class="k">{icone(fig)} Aula {n} · cerca de {round(s/60)} min</div>
         <h3>{escape(a['titulo'])}</h3><p>{hist}</p><p><strong>{escape(a['pratica'])}</strong><br>{acao}</p>
         <nav><a href="ensaio.html#{n}">Ver cenas</a><a href="../leitura.html#a{n}">Ler aula</a><a href="../index.html#{n if n<10 else 'plano'}">{"Praticar" if n<10 else "Meu plano"}</a></nav></article>''')
-    h.append('''</section><footer><h3>Na hora em que você precisar</h3><p>O guia ajuda a escolher uma fala. A apostila serve pra anotar o que funcionou. Se a criança só quer descansar, o convite pode ficar pra depois.</p>
-    <nav><a href="../guia.html">Guia por idade</a><a href="../apostila.html">Apostila digital</a><a href="../apostila.pdf">PDF preenchível</a><a href="../certificado-modelo.pdf">Certificado modelo</a><a href="../pesquisa.html">Pesquisa</a><a href="#inicio">Início</a></nav></footer></main></html>''')
+    h.append('''</section><footer><h3>Na hora em que você precisar</h3><p>Os exemplos por idade ajudam a escolher uma fala. Se a criança só quer descansar, o convite pode ficar pra depois.</p>
+    <nav><a href="../guia.html">Exemplos por idade</a><a href="../apostila.html">Apostila digital</a><a href="../apostila.pdf">PDF preenchível</a><a href="../certificado-modelo.pdf">Certificado modelo</a><a href="../pesquisa.html">Pesquisa</a><a href="#inicio">Início</a></nav></footer></main></html>''')
     put(prod/'percurso.html',''.join(h))
     put(prod/'aberturas.html','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Aberturas</title><a href="percurso.html">Escolher uma aula</a><script>location.replace("percurso.html")</script></html>')
     fonte=prod.parent/'pesquisa.md'

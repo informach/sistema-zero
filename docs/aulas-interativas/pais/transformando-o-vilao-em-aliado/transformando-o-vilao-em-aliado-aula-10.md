@@ -6,19 +6,17 @@ Escolher um momento que já existe na rotina, montar o convite com a cara do seu
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Um plano pra uma tarde comum | Montar um plano completo com o Dedé e reconhecer o primeiro momento da própria casa. |
+| 1. Um plano pra uma tarde comum | Entender o que é um plano pequeno, montar um completo com o Dedé e reconhecer o primeiro momento da própria casa. |
 | 2. Se a resposta for não | Encaixar o plano na vida da casa, manter o convite de pé e descobrir de que ajuda o filho precisa. |
 | 3. Um teste que cabe na semana | Escolher a primeira frase, observar o que o filho fez, ajustar e perceber o que mudou desde a primeira aula. |
-
-Apostila para baixar na aula 1. Pág. 41 • Um detalhe pra amanhã • Pág. 42 • Meu combinado da semana • Pág. 43 • O que aconteceu na nossa casa?
 
 ### Meu combinado da semana
 
 Escolha uma situação, o que deseja proteger e quanto tempo consegue acompanhar. Adapte o convite e faça uma revisão depois de experimentar.
 
-Participar pode ser fazer junto, dar uma pista ou escolher uma experiência que já oriente a criança. Ajuste o apoio à idade, à situação e ao que cabe na sua rotina.
+Escolha um momento que já existe e uma frase só. Tente uma vez, olhe o que aconteceu e mude uma coisa. Se ele disser não, o convite continua de pé.
 
-[Experimentar a prática](index.html#10) · [Roteiro](transformando-o-vilao-em-aliado-aula-10.roteiro.md) · [Apostila](apostila.pdf)
+[Experimentar a prática](index.html#10) · [Roteiro](transformando-o-vilao-em-aliado-aula-10.roteiro.md)
 
 Para concluir, assista aos vídeos e emita seu certificado. A prática é opcional.
 

@@ -340,7 +340,7 @@ Esse curso precisa de duas liberações: o Estúdio aberto na conta do adulto qu
 
 ## Para quem grava
 
-- As falas já estão ajustadas ao foco. As aulas 4, 5 e 10 mudaram em 30/12/2026: a aula 5 abre com o Dedé escolhendo o pneu do carro, e não com o horário de sair. A última fala de cada aula chama a atividade pelo nome.
+- As falas já estão ajustadas ao foco. As aulas 3 a 10 foram refeitas em 30/12/2026, com uma ideia por vídeo e o fechamento “Então, guarda assim”. A última fala de cada aula chama a atividade pelo nome e não explica como ela funciona, então a atividade pode mudar sem nova gravação. Nenhuma aula cita a apostila, os exemplos por idade, estudos ou instituições.
 - Não explique botões nem antecipe o resultado da atividade.
 - O texto que aparece embaixo do nome da atividade muda **quando a atividade nova entrar no ar**, não antes:
 

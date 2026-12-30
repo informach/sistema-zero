@@ -6,19 +6,17 @@ Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentati
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. O que esse jogo pede dele? | Enxergar o que um jogo exercita e o que ele deixa a criança testar, mesmo sem saber jogar. |
-| 2. O que mudou de uma tentativa pra outra? | Reconhecer uma mudança de estratégia e regular a ajuda quando a criança se frustra. |
-| 3. Quando o jogo vira assunto | Agir diante de um contato estranho, abrir espaço para o relato do filho e, se quiser, montar um jogo pra ele. |
-
-Apostila para baixar na aula 1. Pág. 33 • Uma rodada do lado dele • Pág. 34 • Cuidados com um jogo novo
+| 1. O que esse jogo pede dele? | Entender como um jogo pode exercitar o pensamento e usar três perguntas para olhar qualquer jogo, mesmo sem saber jogar. |
+| 2. O que mudou de uma tentativa pra outra? | Reconhecer uma mudança de estratégia, saber a hora de falar e regular a ajuda quando a criança se frustra. |
+| 3. Quando o jogo vira assunto | Saber agir diante de um contato estranho, fazer do jogo um assunto dos dois e, se quiser, montar um jogo pro filho. |
 
 ### Uma rodada do seu lado
 
 Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo.
 
-Confira idade, contatos e compras. Comparem duas jogadas, ofereça uma referência como a placa da curva ou escolha um jogo que permita rever as tentativas. Você também pode montar uma partida em Criar um jogo.
+Espere a rodada acabar e conte o que você viu mudar. Depois, pergunte “Quer companhia ou quer uma dica?” No dia seguinte, volte num detalhe que ele contou.
 
-[Experimentar a prática](index.html#5) · [Roteiro](transformando-o-vilao-em-aliado-aula-5.roteiro.md) · [Apostila](apostila.pdf)
+[Experimentar a prática](index.html#5) · [Roteiro](transformando-o-vilao-em-aliado-aula-5.roteiro.md)
 
 Para concluir, assista aos vídeos. A prática é opcional.
 

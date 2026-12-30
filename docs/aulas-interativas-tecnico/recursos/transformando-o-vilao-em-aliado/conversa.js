@@ -72,8 +72,7 @@ function talk() {
       '<div class="nota cena-casa desfecho"><strong>E depois?</strong>' +
       desfecho[1] +
       '<p class="pagina">Pra sua casa</p>'
-    h +=
-      '<p>Que detalhe do que seu filho contou vale lembrar? Anote na página 5 da apostila.</p></div>'
+    h += '<p>Que detalhe do que seu filho contou vale lembrar? Se quiser, anote.</p></div>'
   }
   return h
 }

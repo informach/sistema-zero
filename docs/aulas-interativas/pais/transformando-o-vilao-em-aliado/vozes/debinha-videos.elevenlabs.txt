@@ -118,11 +118,55 @@
 
 [long pause]
 
+[excited] Já sei! Agora é a minha vez!
+
+[long pause]
+
+[excited] Lua, estrela... Pronto, pode ir!
+
+[long pause]
+
+[excited] Ué! Ficou trocado!
+
+[long pause]
+
+[excited] Agora sim! Estrela e lua!
+
+[long pause]
+
+[excited] Todo mundo! Aí mais gente vê meu tucano!
+
+[long pause]
+
+[excited] Ih, então não. Só a turma!
+
+[long pause]
+
+[excited] Eu tiro ele da foto, ué.
+
+[long pause]
+
+[excited] Tucano... e comida!
+
+[long pause]
+
+[excited] Banana tem. Mas isso não é tucano!
+
+[long pause]
+
 [excited] Pai, olha! Esse aqui eu inventei. Ele tem asa de borboleta.
 
 [long pause]
 
 [excited] Não. Ele abre pra assustar os grandões!
+
+[long pause]
+
+[excited] Vou fazer um bichinho verde... com antena!
+
+[long pause]
+
+[excited] Pronto! E ele tá feliz!
 
 [long pause]
 
@@ -143,6 +187,22 @@
 [long pause]
 
 [excited] Ah, eu esqueci! Ele tá atrás de uma árvore!
+
+[long pause]
+
+[excited] Começar... sumir. Vai, passarinho!
+
+[long pause]
+
+[excited] Ué! Ele sumiu e não voltou mais!
+
+[long pause]
+
+[excited] Ah! Tem que mandar ele voltar!
+
+[long pause]
+
+[excited] Voltou! Pai, vem jogar!
 
 [long pause]
 

@@ -49,13 +49,11 @@ function tarde() {
           [
             'Deixem a última hora antes de dormir sem tela e o aparelho fora do quarto.',
             'Se for ao vivo, vejam se dá pra antecipar o passeio.',
-            'Interrompa contatos suspeitos. Na página 9 há orientações para pedir ajuda.',
+            'Interrompa contatos suspeitos e peça ajuda. O Disque 100 recebe denúncias.',
             'Mantenham o tempo que já estava combinado.',
           ][s.meta],
       ) +
-      ajuda(
-        'Na página 3, compare como você costuma agir e o que tentaria agora. Se quiser, diga em voz alta.',
-      ) +
+      ajuda('Compare como você costuma agir e o que tentaria agora. Se quiser, diga em voz alta.') +
       acao('consulta', 'Antes de ligar · Cinco perguntas')
   }
   return h
@@ -209,7 +207,7 @@ const cenas = {
       [
         [
           'Protejam juntos',
-          'Interrompa o contato, denuncie, bloqueie e reveja a privacidade. Se já respondeu, acolha. Os canais de ajuda estão na página 9.',
+          'Interrompa o contato, denuncie, bloqueie e reveja a privacidade. Se já respondeu, acolha. O Disque 100 recebe denúncias.',
         ],
         [
           'Pode ficar mais difícil pedir ajuda',

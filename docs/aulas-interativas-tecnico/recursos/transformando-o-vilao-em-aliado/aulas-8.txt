@@ -1,8 +1,10 @@
 # Uma ideia que é dele|Partir do que seu filho gosta de fazer, ajudar a ideia a sair da cabeça e deixar que ele decida, teste e mude.|Ateliê de ideias|Monte uma proposta a partir de um interesse e de uma ação favorita. Experimente desenhar um recado que outra pessoa consiga entender.
-## Um assunto, três vontades|Perceber se o filho prefere desenhar, montar, explicar ou contar histórias antes de oferecer uma ferramenta.|sala|desenho
+## Um assunto, três vontades|Entender o que é criar, reconhecer de quem é a ideia e fazer um convite que deixa espaço pro filho inventar.|sala|desenho
 >Pergunta|Meu filho só assiste|filme|Helena
 e@m “Helena, meu filho só assiste. Ele nunca chega dizendo que quer criar alguma coisa.” Pode ser que ele já invente um monte de coisa longe da tela. E é dali que a gente vai partir hoje.|Helena reproduz a dúvida de um responsável. A tela ainda não entrou.
-c@m Quando seu filho cria, ninguém entrega a resposta pronta. É ele que imagina, decide por onde começar, faz, olha o que saiu e muda o que não gostou. Dá pra praticar tudo isso de uma vez.|Uma folha em branco. Um traço por ação, sem formar uma figura reconhecível.
+>Explicação|O que é criar?|desenho|Helena
+c@m Criar é fazer uma coisa que ainda não existia, do jeito que ele imaginou. Pode ser um desenho, uma história, um vídeo, uma música, um joguinho. E ninguém entrega a resposta pronta. É ele que imagina, decide por onde começar, faz, olha o que saiu e muda o que não gostou.|Uma folha em branco. Um traço por ação, sem formar uma figura reconhecível.
+w@m Por isso criar treina tanta coisa de uma vez. Criatividade, planejamento, decisão. E é aqui que a tela mostra pra que ela veio. Ela deixa de ser um lugar onde ele só olha e vira um lugar onde ele faz.|A mesma tela. Primeiro só olhos parados, depois mãos fazendo.
 >Situação|Dinossauro de novo?|dino|Debinha
 i@c Olha o que a Debinha fez com o dinossauro dela.|Debinha na mesa com papel e lápis. Mostrar o desenho com asas, sem revelar para que servem.
 b@p Pai, olha! Esse aqui eu inventei. Ele tem asa de borboleta.|Debinha mostra o desenho dela. Contorno irregular, seis manchas nas asas.
@@ -10,35 +12,66 @@ j@p E com essa asa aí ele consegue voar?|Júlio olha o desenho na altura da fil
 b@p Não. Ele abre pra assustar os grandões!|Ela abre os braços.
 w@m Uma outra criança talvez quisesse construir uma caverna pro boneco caber. Outra ia adorar gravar uma explicação sobre os dentes de um tiranossauro. O assunto é o mesmo. A vontade é outra.|Mostrar cada possibilidade em separado, sem trocar o desenho original.
 ?5@m Quando seu filho se interessa muito por um assunto, o que ele gosta de fazer com aquilo?|Voltar a Helena. Não exibir lista de respostas.
->Resposta|Olhe o que ele faz|desenho|Helena
-i@m Se ele desenha no papel, você pode oferecer uma foto do desenho pra testar outra cor na tela, sem perder o original. Se gosta de montar coisas, pode girar um modelo digital pra ver o outro lado. E se adora explicar, que tal gravar a própria voz, só pra família?|Manter as asas originais no papel e colorir só a cópia digital. Trocar os exemplos em sequência, um por vez.
-w@m Agora, se a Debinha tá feliz pintando no papel, deixa pintar. Se bater a dúvida, aí sim eu posso oferecer. “Quer ver como fica com a asa azul antes de mexer nesse aqui?” E ela pode escolher ficar com a cor que já tinha.|Dois desenhos com o mesmo contorno e cores distintas. A menina decide se quer testar. Não exigir passagem para o digital.
-c@m É nessa hora que a tela ajuda de verdade. No papel, pintou, tá pintado. Na tela, ela guarda a primeira versão, testa outra, compara e volta atrás se quiser. Quando errar não estraga nada, dá coragem de experimentar.|As duas versões lado a lado. A primeira continua intacta.
->Explicação|A ideia é de quem?|busca|Helena
+>Resposta|Olhe o que ele já faz|desenho|Helena
+i@m Se ele desenha no papel, você pode tirar uma foto do desenho pra ele testar outra cor na tela, sem perder o original. Se gosta de montar coisas, pode montar uma cidade ou uma nave num programa de blocos. E, se adora explicar, que tal gravar a própria voz, só pra família?|Manter as asas originais no papel e colorir só a cópia digital. Trocar os exemplos em sequência, um por vez.
+c@m É nessa hora que a tela ajuda de verdade. No papel, pintou, tá pintado. Na tela, a Debinha guarda a primeira versão, testa uma asa azul, compara e volta atrás se quiser. Quando errar não estraga nada, dá coragem de experimentar.|As duas versões lado a lado. A primeira continua intacta.
+w@m E, se ela tá feliz pintando no papel, deixa pintar. A tela entra quando ajuda a ideia a crescer.|Debinha pinta no papel. A tela fica desligada ao lado.
+>Comparação|A ideia é de quem?|busca|Helena
 i@m Só que nem todo aplicativo de criar deixa criar. Tem aquele em que a criança toca e a asa já vem pronta. Pra descobrir, eu uso uma pergunta. “Se outra criança usasse esse aplicativo, ia sair igualzinho?” Se a resposta for sim, a ideia não é do seu filho. É de quem fez o aplicativo.|Comparar uma figura pronta repetida em dois aparelhos e duas criações diferentes.
-w@m E você pode participar dos três jeitos. Dá pra inventar junto. Dá pra deixar uma pista e voltar depois. “Quando você escolher qual ficou mais assustadora, me mostra!”|Mesma asa de borboleta. Preservar o original no aparelho, sem postagem.
-i@m E, se ela quiser aprender a desenhar uma asa que pareça aberta, dá pra escolher uma aula que ensine a dobra e depois convide a criança a inventar outro jeito de abrir. A aula ensina a técnica. Pra que serve a asa e que bicho vai usar, quem decide é ela.|No aplicativo de desenho, mostrar a mesma asa dobrada e aberta. Surgem duas soluções com contornos diferentes.
+t@m E a gente também pode roubar a ideia sem querer. “Que lindo! Agora faz um sol ali em cima.” Pronto, o desenho já é um pouco meu. Eu troco por uma pergunta. “Por que ele tem asa de borboleta?” Aí ela me conta a história toda.|A mão do adulto aponta um canto do desenho e recua. A criança conta a própria história.
+>Exemplo|Da folha em branco até o jogo|kids-logo|Debinha
+e@m E tem programa em que a ideia é mesmo da criança. Olha esse aqui, por exemplo.|Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela de desenho. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.
+i@d Aqui, a criança começa com a folha em branco. Tem forma, lápis, cor e um monte de carinha. Mas quem decide o que vai nascer é ela.|Tela real do programa de desenho com a primeira forma na folha.
+b@p Vou fazer um bichinho verde... com antena!|Debinha pinta a bola e risca as duas antenas.
+b@p Pronto! E ele tá feliz!|Tela real com o personagem de antenas e a carinha escolhida.
+p@d E olha o que acontece depois. O desenho dela entra num jogo. É o bichinho que ela inventou que sai andando pra pegar a estrela.|Tela real do jogo com o personagem desenhado no cenário e nos comandos.
+w@m Pensa na alegria de uma criança quando vê a própria ideia se mexendo. Ela não tá esperando o próximo vídeo. Tá pensando no que vai inventar agora.|Voltar a Helena. O personagem continua pequeno ao lado.
+>Passo a passo|Como fazer o convite na sua casa?|convite|Helena
+i@m Quer convidar seu filho pra criar? Parte de uma coisa que ele já faz e abre a ideia, em vez de fechar. “Desenha um dinossauro” fecha. “Que bicho você inventaria pra assustar os grandões?” abre.|Os dois convites, um por vez, com o que nasce de cada um.
+i@m Na primeira vez, inventem juntos, só pra ele conhecer o programa. Depois, deixa ele seguir e combina de ver. “Quando você escolher a asa mais assustadora, me mostra!” Se ele empacar, aí você dá uma pista. E, se quiser aprender uma técnica, procura uma aula que ensine a fazer e deixe a invenção com ele.|Júlio ao lado no começo. Depois, a filha cria e mostra.
 >Aplicação|E o adolescente?|musica|Helena
 w@m Com um filho mais velho, criar às vezes tem outra cara. É o vídeo que ele edita, a batida que ele monta, a casa que ele constrói no jogo. Experimenta perguntar “Como é que você fez essa parte?” e deixa ele te ensinar.|Três telas fictícias, uma por vez. O adulto se aproxima e escuta.
-p@m Pra dar o primeiro passo, eu deixei junto desta aula umas ideias que funcionam até com papel e lápis. E o Ateliê de ideias ajuda você a montar uma proposta com o que o seu filho já gosta.|Apoio a8. Mostrar uma sugestão da ficha, sem a interface da atividade.
-## Um recado que dá pra testar|Ajudar a criança a planejar para outra pessoa, experimentar uma solução e melhorar a clareza.|sala|mapa
+p@m E o primeiro passo nem precisa da tela. Pode ser papel, lápis e uma pergunta boa. Se a ideia pegar, aí a tela ajuda ela a crescer.|Folha em branco, lápis e o adulto que pergunta. Depois, o mesmo desenho na tela.
+>Fechamento|Criar, em poucas palavras|dino|Helena
+p@m Então, guarda assim. Criar na tela é usar o aparelho pra fazer existir uma ideia que é dele.|Rever o dinossauro de asas e o bichinho de antenas.
+c@m A sua parte é convidar, perguntar e segurar a vontade de completar. A parte dele é imaginar e decidir.|Júlio pergunta. Debinha mostra.
+w@m E sabe como você percebe que deu certo? Quando sai uma coisa que você nunca ia ter imaginado.|Helena ri. As asas de borboleta abertas.
+## Um recado que dá pra testar|Entender por que criar pra outra pessoa ajuda a pensar, experimentar uma solução e melhorar o que não ficou claro.|sala|mapa
+>Explicação|Quando a ideia tem um destino|convite|Helena
+c@m Agora a gente vai dar mais um passo. Até aqui, a Debinha desenhou pra ela. Mas e quando seu filho cria uma coisa pra outra pessoa usar? Um convite, um mapa, um aviso, um vídeo ensinando a dobrar um avião.|Quatro criações, uma por vez, cada uma nas mãos de outra pessoa.
+w@m Aí acontece uma coisa boa. Dá pra testar. A pessoa usa e seu filho vê se funcionou. Se ela não entender, ele descobre o que falta, sem ninguém precisar dar nota.|A pessoa usa a criação e para, em dúvida. A criança observa.
 >Situação|Cadê a entrada?|mapa|Dedé
-j@p Ih, o pessoal entrou pelos fundos de novo. E eu mandei o mapa!|Júlio segura o celular. Usar mapa fictício de dois portões, sem endereços.
+j@p Ih, os convidados da festa erraram o portão. E eu mandei o mapa! Me ajuda, filho?|Júlio segura o celular. Usar mapa fictício de dois portões, sem endereços.
 d@p Deixa eu ver, pai. Ah, você nem falou qual é o portão.|Dedé vê o desenho simplificado sem localização ou endereço.
 j@p É o azul. Dá pra entender isso aí?|Mostrar os dois portões sem seta.
-i@c O portão certo é o azul, do lado da árvore. O Dedé abriu no celular uma cópia do mapa do pai. Aqui, ó. Os dois portões aparecem. Quem nunca veio aqui vai saber por onde entrar?|Portão laranja à esquerda, azul à direita perto da árvore. Não desenhar seta antes da resposta.
+i@c O portão certo é o azul, do lado da árvore. O Dedé abriu no celular uma cópia do mapa do pai. Aqui, ó. Os dois portões aparecem. Quem nunca foi lá vai saber por onde entrar?|Portão laranja à esquerda, azul à direita perto da árvore. Não desenhar seta antes da resposta.
 ?5@c Se você pudesse acrescentar uma coisa nesse desenho, o que colocaria?|Nenhum portão selecionado.
 >Resposta|Testar com outra pessoa|mapa|Dedé
-d@p Vou pôr uma seta aqui. Ô, Debinha, por onde você entrava?|Dedé desenha uma seta entre os dois portões. Sem indicar a cor à irmã.
+d@p Vou pôr uma seta. Ô, Debinha, só pelo mapa, por onde você entrava?|Dedé desenha uma seta entre os dois portões. Sem indicar a cor à irmã.
 b@p É o laranja?|Debinha aponta para o portão laranja à esquerda. A seta permanece no meio.
 d@p Ih, ficou no meio. Peraí, vou puxar mais pra cá.|Ele move a ponta sobre o portão azul. A irmã acompanha.
 b@p Ah, o do lado da árvore!|Árvore junto ao azul desde o início. Ela indica o azul.
+>Explicação|O que ele descobriu testando?|mapa|Helena
 w@m O Dedé sabia qual era o portão. Pra ele, a seta tava ótima. Mas, quando a irmã apontou pro outro lado, ele conseguiu enxergar o mapa com os olhos dela.|Mostrar a primeira posição ambígua e depois a corrigida.
-i@m Dois pesquisadores, Seymour Papert e Idit Harel, explicaram como a gente aprende fazendo algo que outra pessoa também pode experimentar. Aqui, a ideia do Dedé virou um desenho. E foi olhando a irmã usar o desenho que ele descobriu o que precisava mudar.|Crédito discreto. Seymour Papert e Idit Harel, 1991. Manter o mapa. Não exibir retratos, marcas ou citação literal.
-w@m Repara também no Júlio. Ele trouxe um problema de verdade e pediu ajuda. Não precisou ensinar nada. Quem criou, testou e corrigiu o mapa foi o Dedé.|Manter o mapa corrigido. Não acrescentar outra seta.
+c@m Pensar em quem vai usar, testar e melhorar. É assim que se faz um bom texto, um bom cartaz, uma boa apresentação. E a tela deixou tudo mais leve. Ele puxou a seta com o dedo, em vez de apagar e desenhar o mapa inteiro outra vez.|A seta desliza de um lugar para o outro no mesmo mapa.
+i@m Repara também no Júlio. Ele trouxe um problema de verdade e pediu ajuda. Não precisou ensinar nada. Quem criou, testou e corrigiu o mapa foi o Dedé.|Manter o mapa corrigido. Não acrescentar outra seta.
+>Comparação|Corrigir ou deixar testar?|fala|Helena
+t@m O Júlio viu que a seta tava no meio. Dava pra avisar na hora. “Filho, põe mais pra direita.” O mapa ia ficar certo do mesmo jeito. Só que o Dedé ia aprender a obedecer, e não a conferir.|Repetir a seta no meio. O pai olha e não fala.
+c@m Quando você perceber um problema no que ele criou, procura alguém pra testar. Pode ser a irmã, a avó, você mesmo. O teste mostra o que falta com muito mais jeito do que a nossa correção.|A irmã testa. O filho observa.
+>Passo a passo|Como dar um destino pra ideia dele?|convite|Helena
+i@m Na sua casa, começa com um pedido de verdade. “Filho, você faz o convite do aniversário?” “Me ajuda a explicar pra tia como chega aqui?” Tem que ser uma coisa de que alguém precisa mesmo.|O adulto traz um problema pequeno do dia a dia.
+i@m Depois, usa o que ele fez, exatamente do jeito que você entendeu. Se entendeu errado, conta sem bronca. “Olha, eu entrei pelo laranja.” E deixa ele decidir o que muda.|O adulto segue a instrução ao pé da letra e para no lugar errado.
 >Aplicação|E na escola?|livro|Helena
-c@m Isso serve direitinho pra escola. Se seu filho escreveu uma instrução pra um trabalho, experimente fazer exatamente o que você entendeu. Se você dobrou quando era pra recortar, conte isso pra ele. Aí é ele que escolhe qual palavra ou desenho vai mudar.|Apoio escola. Um papel inteiro e uma dobra, sem tesoura em movimento.
-## Um truque com o celular|Planejar uma sequência curta, rever o resultado e manter a experiência privada.|sala|celular
+c@m Isso serve direitinho pra escola. Se seu filho escreveu uma instrução pra um trabalho, experimente fazer exatamente o que você entendeu. Se você dobrou quando era pra recortar, conte isso pra ele. Aí é ele que escolhe qual palavra ou desenho vai mudar.|Um papel inteiro e uma dobra, sem tesoura em movimento.
+w@m Com um filho mais velho, vale o mesmo com a apresentação do trabalho ou com um vídeo que ele fez. “Posso assistir como se eu nunca tivesse ouvido falar disso?” No fim, você conta só o que entendeu. Ele percebe sozinho o que ficou de fora.|Um filho mais velho mostra uma apresentação. O adulto assiste e conta o que entendeu. Manter Helena como narradora.
+>Fechamento|Criar pra alguém, em poucas palavras|mapa|Helena
+p@m Então, guarda assim. Quando a ideia é pra outra pessoa, seu filho ganha um jeito de testar se ela funciona.|Rever a seta no meio e a seta no portão azul.
+c@m A sua parte é trazer um pedido de verdade e usar o que ele fez. A parte dele é olhar o que aconteceu e melhorar.|Júlio usa o mapa. Dedé observa.
+w@m E sabe como você percebe que deu certo? Quando ele chama alguém pra testar antes de dizer que acabou.|Helena sorri. Dedé mostra o mapa para a irmã.
+## Um truque com o celular|Reconhecer o caminho que uma ideia faz até ficar boa, rever o resultado e manter a experiência privada.|sala|celular
+>Explicação|O caminho que toda ideia faz|estrela|Helena
+c@m Muita criança acha que tem que sair perfeito de primeira. Aí erra uma vez e fala “Eu não sei desenhar”, “Eu não sei fazer”. Só que nenhuma ideia nasce pronta. Ela faz um caminho. Imaginar, planejar, fazer, olhar e ajustar.|Cinco momentos de uma mesma ideia, um por vez. O primeiro rascunho é torto.
+w@m Quando seu filho entende esse caminho, o erro vira só um pedaço dele. Vamos ver isso num truque com o celular?|Helena passa a vez para a sala.
 >Situação|O gato desapareceu|gato|Dedé
 w@m Lembra daquele vídeo do gato dentro do tênis? Imagina agora que o Dedé viu um truque. A pessoa estalava os dedos e um brinquedo desaparecia. Ele resolveu tentar com o gato de pelúcia dele.|Exibir só um gato de pelúcia no sofá e depois o mesmo sofá vazio. Sem pessoa no quadro.
 d@p Pai, segura o celular? Quero fazer o gato sumir.|Gato com gravata azul, celular apoiado em livros. Júlio segura o apoio.
@@ -50,11 +83,21 @@ d@p Grava um pouquinho. Agora para que eu vou tirar ele.|Júlio pausa tarde. Um 
 j@p Olha o cantinho aqui.|Reprodução curta. Congelar quando a mão aparece.
 d@p Ah, eu tirei antes! Me avisa quando parar.|Dedé recoloca o gato no mesmo lugar.
 p@c Agora o pai avisa, o Dedé tira o gato e só então o pai volta a gravar. Pronto, sumiu! Se o aparelho não deixa pausar, façam duas fotos e passem de uma pra outra.|Comparar a ordem. Manter enquadramento, iluminação e almofada.
->Explicação|O caminho de uma ideia|estrela|Helena
+>Explicação|Os cinco pedaços do caminho|estrela|Helena
 w@m Olha o caminho que essa ideia fez. O Dedé imaginou o gato sumindo. Planejou a ordem. Gravou. Viu a mão aparecendo. Mudou uma coisa e gravou de novo.|Rever os cinco momentos do truque, um por vez.
-c@m Imaginar, planejar, fazer, olhar e ajustar. É o mesmo caminho de uma redação, de uma maquete, de uma receita nova. Só que muita criança acha que tem que sair perfeito de primeira. Quando ela vê a própria ideia melhorar na segunda tentativa, descobre que não precisa.|Um rascunho riscado, uma maquete torta e um bolo baixo ganham uma segunda versão. Sem tom de lição.
-i@m E a sua parte, qual foi? Segurar o celular e mostrar o cantinho. O Júlio não disse “você tirou antes da hora”. Ele mostrou a imagem e o filho descobriu.|Voltar ao quadro congelado com a ponta da mão. Júlio espera.
+c@m É o mesmo caminho de uma redação, de uma maquete, de uma receita nova. Quando ele vê a própria ideia melhorar na segunda tentativa, descobre que não precisa acertar de primeira.|Um rascunho riscado, uma maquete torta e um bolo baixo ganham uma segunda versão. Sem tom de lição.
+i@m E foi a tela que mostrou a mão no cantinho. Num truque ao vivo, ele nem ia saber o que deu errado. No vídeo, dá pra assistir de novo, parar no quadro certo e ver.|O vídeo volta e congela na ponta da mão.
+>Comparação|Consertar ou mostrar?|fala|Helena
+t@m E a sua parte, qual foi? Segurar o celular e mostrar o cantinho. Quem descobriu o que mudar foi o filho.|Voltar ao quadro congelado com a ponta da mão. Júlio espera.
+c@m E um elogio sozinho não ajuda muito nessa hora. “Ficou lindo” encerra o assunto. “Olha o cantinho aqui” abre uma segunda tentativa. Dá pra fazer os dois, viu? Primeiro comemora, depois mostra.|Júlio comemora com o filho e, em seguida, aponta o quadro.
+>Passo a passo|Como fazer esse caminho em casa?|estrela|Helena
+i@m Quando ele tiver uma ideia, pergunta “O que vem primeiro?” Isso já é planejar. Quando terminar a primeira versão, olhem juntos e pergunta “O que você mudaria?” Uma coisa só. E aí ele faz de novo.|O truque desenhado em etapas, com as duas perguntas nos momentos certos.
+w@m Esse vídeo nem precisa ir pra internet. Dá pra assistir juntos, ali no sofá, e apagar depois. Se for mandar pra alguém, olha antes se não aparece o rosto de ninguém, o uniforme da escola ou o endereço.|Mostrar dois quadros em sequência e legenda de privacidade.
+i@m Um filho mais velho que edita vídeo ou faz música já vive nesse caminho, com dez versões do mesmo projeto. Pede pra ver a primeira e a última. “O que mudou de uma pra outra?” Ele vai ter muito o que contar.|Duas versões de um projeto fictício lado a lado. Manter Helena como narradora.
+>Fechamento|O caminho da ideia, em poucas palavras|estrela|Helena
+p@m Então, guarda assim. Uma ideia fica boa quando seu filho olha pro que fez e tenta mais uma vez.|Rever a mão no cantinho e o gato que some.
+c@m A sua parte é perguntar o que vem primeiro e o que ele mudaria. A parte dele é fazer, olhar e ajustar.|Júlio pergunta. Dedé grava de novo.
+w@m E sabe como você percebe que deu certo? Quando ele fala “Peraí, vou fazer outra versão.”|Helena sorri. Dedé recoloca o gato.
 >Fechamento|Só pra vocês|coracao|Helena
-w@m Junto desta aula, tem o truque desenhado, passo a passo. Antes de usar a câmera, confiram se não aparece ninguém, nem nome, uniforme, endereço ou reflexo. E não precisa postar. Dá pra assistir juntos e apagar depois. A graça pode ficar ali mesmo no sofá.|Apoio truque. Mostrar dois quadros em sequência e legenda de privacidade.
 p@m Um desenho, um recado e um truque de quinze segundos. Seu filho não precisa de um projeto enorme pra criar. Ele precisa de uma ideia que seja dele e de alguém que queira ver.|Voltar ao dinossauro de asas, à seta e ao gato, uma imagem por vez.
 e@m Na próxima aula, a gente vai descobrir o que acontece quando seu filho inventa um jogo e outra pessoa vai jogar. Agora, faça a atividade “Ateliê de ideias”.|Helena encerra. Voltar à professora para o convite.

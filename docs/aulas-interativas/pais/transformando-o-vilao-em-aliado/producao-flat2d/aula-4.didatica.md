@@ -1,6 +1,6 @@
 # Aula 4 · Quando ele diz “vem ver esse vídeo”
 
-Aproveitar um vídeo que seu filho já assiste pra ele observar, comparar, prever e desconfiar. Entrar na conversa mesmo sem convite.
+Usar um vídeo que seu filho já assiste pra ele observar, comparar, prever e desconfiar. Entrar na conversa mesmo sem convite.
 
 [Ensaiar a aula](ensaio.html#4)
 
@@ -16,13 +16,25 @@ Na aula passada, a gente viu três jeitos de ajudar. Fazer junto, dar uma pista 
 
 De longe, parece que ele tá só parado, olhando pra tela. Às vezes é isso mesmo, ele tá descansando. Só que um vídeo também pode dar um bom trabalho pra cabeça dele.
 
+## 2. O que muda de um jeito pro outro?
+
+Parte 1 · Explicação · [Ensaiar](ensaio.html#4-2)
+
 **Helena**
 
-Dá pra reparar num detalhe, lembrar do que apareceu antes, imaginar o que vem depois e até desconfiar de uma promessa. Olha quanta coisa coube num vídeo de avião.
+Pensa num vídeo de que seu filho gosta. Ele pode deixar o vídeo passar, uma cena atrás da outra. Ou pode reparar num detalhe, lembrar do que apareceu antes e imaginar o que vem depois. O vídeo é o mesmo. O que muda é o que ele faz com o que tá vendo.
 
-## 2. Parecem iguais
+**Helena**
 
-Parte 1 · Situação · [Ensaiar](ensaio.html#4-2)
+E a tela ajuda muito nisso, porque ela deixa parar e voltar. No aeroporto, o avião pousa e acabou. No vídeo, seu filho volta, para bem no lugar que interessa e olha de novo, quantas vezes ele quiser.
+
+**Helena**
+
+Só que quase ninguém para e volta um vídeo à toa. Precisa de um motivo. E é aí que você entra. Quando ele quer te mostrar uma coisa, ele para, volta e explica. Olha como isso acontece com o Dedé.
+
+## 3. Parecem iguais
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#4-3)
 
 **Helena**
 
@@ -66,9 +78,9 @@ Se você também não tivesse percebido, o que diria?
 
 Esperar 4 segundos em silêncio.
 
-## 3. Onde você tá olhando?
+## 4. Onde você tá olhando?
 
-Parte 1 · Resposta · [Ensaiar](ensaio.html#4-3)
+Parte 1 · Resposta · [Ensaiar](ensaio.html#4-4)
 
 **Júlio**
 
@@ -82,9 +94,9 @@ Peraí que eu volto. Esse tem dois motores desse lado. O outro só tinha um.
 
 Ah, agora eu vi! Eu tava olhando pro bico.
 
-## 4. O que ele exercitou?
+## 5. O que cada um fez?
 
-Parte 1 · Explicação · [Ensaiar](ensaio.html#4-4)
+Parte 1 · Explicação · [Ensaiar](ensaio.html#4-5)
 
 **Helena**
 
@@ -96,109 +108,47 @@ Prestar atenção num detalhe, lembrar e comparar. É um esforço parecido com o
 
 **Helena**
 
-E a tela ajudou. No aeroporto, o avião pousa e acabou. No vídeo, o Dedé pôde voltar, parar bem na asa e mostrar. Mesmo que ele não achasse as palavras, bastava apontar.
+A tela fez a parte dela. Deixou o Dedé voltar, parar bem na asa e mostrar. Mesmo que ele não achasse as palavras, bastava apontar.
 
 **Helena**
 
-O Júlio fez junto, que é o primeiro jeito. E não precisou saber nada de avião. Ele só quis enxergar o que o filho tava vendo.
+E o Júlio fez junto, que é o primeiro jeito de ajudar. Ele não precisou saber nada de avião. Só quis enxergar o que o filho tava vendo.
+
+## 6. Explicar pra ele ou deixar ele explicar?
+
+Parte 1 · Comparação · [Ensaiar](ensaio.html#4-6)
 
 **Helena**
 
-Agora, e se eu perguntei o nome do avião e ouvi um “sei lá”? Ainda dá pra voltar pro que ele queria mostrar.
-
-**Júlio**
-
-Eu também não sei o nome, filho. Mostra de novo onde você viu a diferença?
-
-## 5. Pra onde foi a meia?
-
-Parte 2 · Situação · [Ensaiar](ensaio.html#4-5)
-
-**Helena narra**
-
-Agora a Debinha tá vendo um desenho no tablet. A menina da história tá procurando uma meia. Já esvaziou a gaveta, olhou debaixo da cama e nada. O cachorro acabou de passar com alguma coisa na boca.
-
-**Debinha**
-
-Pai, olha o cachorro!
-
-**Júlio**
-
-Ih, lá vai ele pro quintal...
-
-**Helena narra**
-
-Aqui o pai podia dizer onde acha que a meia tá. Podia também esperar um pouquinho.
-
-**Helena narra**
-
-O que você acha que a Debinha tá querendo mostrar pro pai?
-
-Esperar 4 segundos em silêncio.
-
-## 6. Ela viu uma pista
-
-Parte 2 · Resposta · [Ensaiar](ensaio.html#4-6)
-
-**Debinha**
-
-Aposto que ele levou pra caminha dele!
-
-**Júlio**
-
-Será? Eu só vi um negócio amarelo.
-
-**Debinha**
-
-É a cor da outra meia, pai!
+Agora imagina que o Júlio tivesse visto a diferença primeiro e falado “Filho, esse aí tem dois motores de cada lado”. Ia ser uma conversa boa também. Só que aí quem reparou, comparou e explicou foi o pai.
 
 **Helena**
 
-Ela viu o cachorro com um pano amarelo e lembrou da outra meia. Juntou as duas pistas e deu um palpite. Ninguém contou isso pra ela. Vamos ver se ela acertou?
+Por isso, quando você perceber uma coisa antes dele, segura um pouquinho. Pergunta onde ele tá olhando. Explicar dá trabalho, e é justamente esse trabalho que ajuda seu filho a se desenvolver.
 
-**Debinha**
+## 7. Como assistir junto na sua casa?
 
-Tá ali, pai! Na caminha dele, ó!
-
-**Helena**
-
-Sabe quando a professora pergunta “Por que você acha que o personagem fez isso?” e a resposta não tá escrita no texto? Seu filho precisa juntar pistas pra entender o que ninguém falou. Isso é interpretação. A Debinha acabou de fazer com um desenho.
-
-## 7. Quero ouvir essa parte
-
-Parte 2 · Impasse · [Ensaiar](ensaio.html#4-7)
-
-**Júlio**
-
-E agora, será que ela vai...
-
-**Debinha**
-
-Peraí, pai, eu quero ouvir!
+Parte 1 · Passo a passo · [Ensaiar](ensaio.html#4-7)
 
 **Helena**
 
-E tá tudo certo! Agora ela quer silêncio pra ouvir a história. Assistir junto não é fazer uma pergunta atrás da outra. Uma pergunta boa já deu assunto. O resto é companhia.
+Na sua casa, dá pra fazer em três passos. Primeiro, deixa ele escolher o que vai te mostrar. “O que você quer que eu veja?” Não precisa sentar pra ver o vídeo inteiro. Um pedacinho já serve.
 
 **Helena**
 
-Uma revisão reuniu dezessete estudos com crianças de até seis anos. Quando um adulto usava a tela junto, elas aprendiam, em média, um pouquinho mais. É uma pequena vantagem, e pra mim já vale. Principalmente porque, nessa hora, a gente tá perto.
+Depois, conta o que você viu, mesmo que não tenha entendido nada. “Eu não vi diferença nenhuma. Me mostra onde?” Quando você mostra que ficou na dúvida, ele ganha um motivo de verdade pra explicar.
 
 **Helena**
 
-E quando não dá pra ficar? Imagina que o Júlio só viu o comecinho e precisa voltar pra cozinha.
-
-**Júlio**
-
-Eu acho que foi o cachorro, hein? Depois me conta se eu acertei!
+E aí usa o que a tela tem de melhor. “Volta um pouquinho e para bem nessa parte?” Quem procura a cena, para na hora certa e mostra é ele.
 
 **Helena**
 
-É o segundo jeito. Ele deixou uma pista e saiu. Agora a Debinha tem um motivo pra acompanhar a história com atenção. Alguém vai querer saber o final.
+E se você perguntar uma coisa e ouvir um “sei lá”? Tudo bem. Nem todo vídeo vira assunto. Dá pra voltar pro que ele queria mostrar, sem cobrar. “Eu também não sei, filho. Mostra de novo aquela parte?”
 
 ## 8. E se ele nunca me chama?
 
-Parte 2 · Aplicação · [Ensaiar](ensaio.html#4-8)
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#4-8)
 
 **Helena**
 
@@ -228,13 +178,199 @@ O Júlio não perguntou o que o vídeo ensina. Ele só duvidou. E o Dedé voltou
 
 E ele podia ter dito que não queria companhia. Aí o Júlio tentava outro dia.
 
-## 9. Um atrás do outro
+**Helena**
 
-Parte 3 · Situação · [Ensaiar](ensaio.html#4-9)
+Com um filho adolescente, duvidar costuma funcionar melhor do que perguntar. “Pra mim esses dois dribles são iguais.” “Duvido que ele acertou de primeira.” Quem gosta do assunto volta o vídeo na hora pra te mostrar.
+
+## 9. Assistir junto, em poucas palavras
+
+Parte 1 · Fechamento · [Ensaiar](ensaio.html#4-9)
 
 **Helena**
 
-E aqueles vídeos curtinhos, um atrás do outro? Em cinco minutos já passou de tudo. Um cachorro, uma receita, um gol, uma dança. Experimenta fazer o que o Júlio fez.
+Então, guarda assim. Assistir junto é dar ao seu filho um motivo pra parar, voltar e te mostrar o que ele viu.
+
+**Helena**
+
+A sua parte é querer enxergar. A parte dele é reparar, comparar e explicar.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando ele volta o vídeo só pra te provar uma coisa.
+
+## 10. O que a história esconde?
+
+Parte 2 · Explicação · [Ensaiar](ensaio.html#4-10)
+
+**Helena**
+
+Toda história esconde alguma coisa da gente. Quem pegou, pra onde foi, o que vai acontecer agora. E tem um momentinho, antes de ela contar o segredo, em que dá pra tentar descobrir. É nesse espacinho que seu filho pode pensar.
+
+**Helena**
+
+Aproveitar esse espaço é o que eu chamo de fazer uma pausa na história. Às vezes você nem precisa parar o vídeo. Basta um palpite, na hora certa. Olha a Debinha.
+
+## 11. Pra onde foi a meia?
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#4-11)
+
+**Helena narra**
+
+Ela tá vendo um desenho no tablet. A menina da história tá procurando uma meia. Já esvaziou a gaveta, olhou debaixo da cama e nada. O cachorro acabou de passar com alguma coisa na boca.
+
+**Debinha**
+
+Pai, olha o cachorro!
+
+**Júlio**
+
+Ih, lá vai ele pro quintal...
+
+**Helena narra**
+
+Aqui o pai podia dizer onde acha que a meia tá. Podia também esperar um pouquinho.
+
+**Helena narra**
+
+O que você acha que a Debinha tá querendo mostrar pro pai?
+
+Esperar 4 segundos em silêncio.
+
+## 12. Ela viu uma pista
+
+Parte 2 · Resposta · [Ensaiar](ensaio.html#4-12)
+
+**Debinha**
+
+Aposto que ele levou pra caminha dele!
+
+**Júlio**
+
+Será? Eu só vi um negócio amarelo.
+
+**Debinha**
+
+É a cor da outra meia, pai!
+
+**Helena**
+
+Ela viu o cachorro com um pano amarelo e lembrou da outra meia. Juntou as duas pistas e deu um palpite. Ninguém contou isso pra ela. Vamos ver se ela acertou?
+
+**Debinha**
+
+Tá ali, pai! Na caminha dele, ó!
+
+## 13. O que cada um fez pela história?
+
+Parte 2 · Explicação · [Ensaiar](ensaio.html#4-13)
+
+**Helena**
+
+Sabe quando a professora pergunta “Por que você acha que o personagem fez isso?” e a resposta não tá escrita no texto? Seu filho precisa juntar pistas pra entender o que ninguém falou. Isso é interpretação. A Debinha acabou de fazer com um desenho.
+
+**Helena**
+
+E olha o que o Júlio disse. “Eu só vi um negócio amarelo.” Ele contou o que viu e esperou. É o segundo jeito de ajudar. Se tivesse falado “É a meia da menina!”, a Debinha não ia precisar explicar como descobriu.
+
+**Helena**
+
+A tela também ajuda aqui. Se bater a dúvida, dá pra voltar na hora em que o cachorro passou e olhar de novo. Ela confere a pista com os próprios olhos.
+
+## 14. Quero ouvir essa parte
+
+Parte 2 · Impasse · [Ensaiar](ensaio.html#4-14)
+
+**Júlio**
+
+E agora, será que ela vai...
+
+**Debinha**
+
+Peraí, pai, eu quero ouvir!
+
+**Helena**
+
+E tá tudo certo! Agora ela quer silêncio pra ouvir a história. Assistir junto não é fazer uma pergunta atrás da outra. Quando o desenho vira prova, perde a graça, e aí ela nem chama mais. Uma pergunta boa já deu assunto. O resto é companhia.
+
+**Helena**
+
+E não precisa ser em todo desenho, viu? Uma pausa dessas, de vez em quando, já rende assunto.
+
+## 15. E quando não dá pra ficar?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#4-15)
+
+**Helena**
+
+Tem dia que não dá pra ficar até o fim. Tem dia que não dá nem pra sentar. Faz parte. Olha o que cabe em dez segundos. O Júlio só viu o comecinho e precisa voltar pra cozinha.
+
+**Júlio**
+
+Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!
+
+**Helena**
+
+Ele deixou um palpite e saiu. Agora a Debinha tem um motivo pra acompanhar a história com atenção. Alguém vai querer saber o final. E, pra contar, ela vai precisar lembrar de tudo na ordem.
+
+## 16. Como fazer essa pausa em casa?
+
+Parte 2 · Passo a passo · [Ensaiar](ensaio.html#4-16)
+
+**Helena**
+
+Quer experimentar? Escolhe uma pausa só. Espera a hora em que a história tá escondendo alguma coisa e fala um palpite seu, que nem precisa estar certo. “Eu acho que tá na máquina de lavar. E você?” Aí ele fica com vontade de dar o dele.
+
+**Helena**
+
+Depois, pergunta de onde ele tirou aquela ideia. “O que você viu pra achar isso?” É essa pergunta que faz ele juntar as pistas.
+
+**Helena**
+
+E aí deixa a história responder. Se ele errou o palpite, fica até mais divertido. Dá pra voltar e procurar a pista que os dois deixaram passar.
+
+## 17. E numa série de adolescente?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#4-17)
+
+**Helena**
+
+Com um filho mais velho, essa pausa cabe numa série de mistério, num filme, até num jogo de futebol. “Quem você acha que foi?” “O que fez você desconfiar dele?” Juntar pistas e defender uma ideia é o que ele precisa fazer numa redação.
+
+## 18. A pausa, em poucas palavras
+
+Parte 2 · Fechamento · [Ensaiar](ensaio.html#4-18)
+
+**Helena**
+
+Então, guarda assim. Fazer uma pausa é dar ao seu filho a chance de descobrir antes de a história contar.
+
+**Helena**
+
+A sua parte é dar um palpite e esperar. A parte dele é juntar as pistas.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando é ele que fala “Peraí, não conta! Deixa eu adivinhar!”
+
+## 19. Quem escolhe o próximo?
+
+Parte 3 · Explicação · [Ensaiar](ensaio.html#4-19)
+
+**Helena**
+
+Até aqui, a gente viu o que seu filho pode fazer com um vídeo. Só que tem uma pergunta que vem antes. Quem foi que escolheu esse vídeo? Às vezes foi ele. Às vezes foi o aplicativo, que emenda um no outro. E às vezes foi alguém que quer vender alguma coisa.
+
+**Helena**
+
+Escolher e desconfiar também se aprende. E dá pra treinar as duas coisas com os vídeos que ele já vê.
+
+## 20. Um atrás do outro
+
+Parte 3 · Situação · [Ensaiar](ensaio.html#4-20)
+
+**Helena**
+
+Sabe aqueles vídeos curtinhos, um atrás do outro? Em cinco minutos já passou de tudo. Um cachorro, uma receita, um gol, uma dança. Experimenta fazer o que o Júlio fez.
 
 **Júlio**
 
@@ -250,15 +386,15 @@ Reparou que ele parou? Pra responder, ele precisou lembrar do que tinha visto, c
 
 **Helena**
 
-Com um filho adolescente, dá pra fazer isso à distância. “Me manda o melhor vídeo que você viu hoje.” Ele vai ter que escolher. E, quando você responder o que achou, a conversa já começou. No guia de bolso, tem outros exemplos pra cada idade.
+Com um filho adolescente, dá pra fazer isso à distância. “Me manda o melhor vídeo que você viu hoje.” Ele vai ter que escolher. E, quando você responder o que achou, a conversa já começou.
 
-## 10. Esse fone é o melhor?
+## 21. Esse fone é o melhor?
 
-Parte 3 · Impasse · [Ensaiar](ensaio.html#4-10)
+Parte 3 · Impasse · [Ensaiar](ensaio.html#4-21)
 
 **Helena**
 
-E às vezes quem escolheu foi alguém que quer vender. Olha o que o Dedé achou no outro dia.
+E quando quem escolheu foi alguém que quer vender? Olha o que o Dedé achou no outro dia.
 
 **Dedé**
 
@@ -270,7 +406,7 @@ Peraí, volta um pouquinho. O que tá escrito ali em cima?
 
 **Dedé**
 
-Parceria paga. E daí?
+Parceria paga. Ih, pai! Pagaram pra ele falar isso?
 
 **Helena**
 
@@ -282,9 +418,9 @@ O que vocês ainda precisam descobrir antes de acreditar que é o melhor?
 
 Esperar 5 segundos em silêncio.
 
-## 11. Três coisas no mesmo vídeo
+## 22. Três coisas no mesmo vídeo
 
-Parte 3 · Explicação · [Ensaiar](ensaio.html#4-11)
+Parte 3 · Explicação · [Ensaiar](ensaio.html#4-22)
 
 **Helena**
 
@@ -296,11 +432,23 @@ Quando seu filho consegue separar essas três coisas, ele pensa antes de acredit
 
 **Helena**
 
-Aí vocês conferem o que interessa. Se a dúvida é o microfone, procurem alguém que mostre um teste numa sala barulhenta. E vejam se essa pessoa também não recebeu pra falar bem.
+Repara também no que o Júlio não fez. Ele não disse “Isso é propaganda, não acredita”. Se ele fala isso, o Dedé aprende que o pai desconfia. Quando é o Dedé que lê o selo, quem aprende a desconfiar é ele.
 
-## 12. Quando você escolhe
+## 23. Como conferir junto?
 
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#4-12)
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#4-23)
+
+**Helena**
+
+Aí na sua casa, cabe em três perguntas. O que dá pra conferir? O que é só opinião de quem falou? E alguém tá ganhando com esse vídeo?
+
+**Helena**
+
+E conferir também é com ele. Se a dúvida é o microfone, ele procura alguém que mostre um teste numa sala barulhenta. E olha se essa pessoa também não recebeu pra falar bem.
+
+## 24. Quando você escolhe
+
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#4-24)
 
 **Helena**
 
@@ -308,19 +456,59 @@ Agora, nem sempre dá pra assistir com ele. É aí que entra o terceiro jeito. E
 
 **Helena**
 
-Lembra da meia que sumiu? A história mostrou o pano amarelo e deu um tempinho antes de revelar o esconderijo. Tem história em que o próprio narrador pergunta “Você viu o que o cachorro levou?” e espera a criança pensar. Quando você achar um vídeo assim, guarda. Ele já faz uma parte do trabalho por você.
+E o que faz um vídeo ser bom pra isso? Olha três coisas. Tem história que dá um tempinho pra pensar antes de contar o segredo, como a da meia. Tem episódio que acaba de verdade, em vez de emendar no próximo. E tem vídeo que convida a criança a fazer alguma coisa depois.
+
+## 25. Uma aula que para na hora certa
+
+Parte 3 · Exemplo · [Ensaiar](ensaio.html#4-25)
 
 **Helena**
 
-Com os menores, veja um trecho antes, confira pra que idade serve e prefira um episódio que tenha fim. E procure a opção que desliga o próximo vídeo automático. Assim sobra um tempinho pra ele contar o que acabou de ver.
+E existem aulas em vídeo feitas desse jeito. Olha essa aqui, por exemplo.
 
-## 13. Vou lembrar disso
+**Helena narra**
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#4-13)
+O vídeo é curto e mostra uma parte só. Do lado, já fica o lugar em que a criança faz. Aqui, a criança tá montando um joguinho. Essa parte ensina a fazer o cachorro soltar um som quando alguém toca nele.
+
+**Debinha**
+
+Já sei! Agora é a minha vez!
+
+**Helena narra**
+
+Ela assiste, experimenta e, se esqueceu alguma coisa, volta o vídeo e vê de novo. O vídeo ajuda ela a fazer, em vez de só passar.
 
 **Helena**
 
-Olha quanta coisa coube em vídeos que eles já iam assistir. Reparar, lembrar, prever, provar, escolher, desconfiar. E foi a tela que deixou voltar, parar e olhar de novo.
+E vale o que a gente combinou na aula passada. Na primeira vez, você assiste com ele. Se ele ainda não dá conta, continua junto. Se já dá, deixa seguir sozinho e, no fim do dia, pede pra ele te mostrar o que fez.
+
+**Helena**
+
+Com os menores, vê um trecho antes, olha a idade indicada e desliga aquela opção que já emenda um vídeo no outro. Assim sobra um tempinho pra ele contar o que acabou de ver.
+
+## 26. Escolher o vídeo, em poucas palavras
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#4-26)
+
+**Helena**
+
+Então, guarda assim. Escolher o vídeo é não deixar o aplicativo decidir tudo por vocês.
+
+**Helena**
+
+A sua parte é separar o que vale a pena e perguntar “Quem ganha com isso?” A parte dele é escolher, conferir e contar por que gostou.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando ele para no meio e fala “Ah, isso aqui é propaganda!”
+
+## 27. Vou lembrar disso
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#4-27)
+
+**Helena**
+
+Olha quanta coisa coube em vídeos que eles já iam assistir. Reparar, lembrar, descobrir, provar, escolher, desconfiar. E foi a tela que deixou voltar, parar e olhar de novo.
 
 **Helena**
 

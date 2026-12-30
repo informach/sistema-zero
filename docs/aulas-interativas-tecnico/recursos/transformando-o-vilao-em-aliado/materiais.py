@@ -61,6 +61,8 @@ document.getElementById('arquivo').onchange=async e=>{
  for(let i=1;i<t.length;i+=2){
    let id=t[i].split(' ')[0]
    if(ordem)id=id.replace(/^campo(\\d+)_/,(_,p)=>ordem[Number(p)-3]+'_')
+   // A ficha do plano tinha três perguntas e agora tem cinco. O que a pessoa ia dizer e a escolha do filho mudaram de lugar.
+   if(ordem&&/^plano_[12]$/.test(id))id=id==='plano_1'?'plano_4':'plano_3'
    const v=JSON.parse(t[i+1])
    if(typeof v!=='string'||v.length>130||!campos.some(c=>c.id===id))throw Error()
    guardadas[id]=v
@@ -78,7 +80,7 @@ def montar_caderno(out,font,put):
     capa=json.loads(subprocess.check_output(['bun',str(here/'gerar-caderno.ts')],input=json.dumps(images).encode()))
     logo='data:image/svg+xml;base64,'+b64encode((root/'packages/familia/public/marca/sistema-zero-familia-horizontal-fundo-escuro.svg').read_bytes()).decode()
     head='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+font+capa['estilo']+CSS+DIDATICA+'</style><main id="inicio">'
-    bar='<nav class="barra"><a class="acao" href="index.html">Práticas</a><a class="acao" href="leitura.html">Ler aulas</a><a class="acao" href="guia.html">Guia de bolso</a><a class="acao primaria" href="apostila.pdf" download>Baixar PDF</a></nav>'
+    bar='<nav class="barra"><a class="acao" href="index.html">Práticas</a><a class="acao" href="leitura.html">Ler aulas</a><a class="acao" href="guia.html">Exemplos por idade</a><a class="acao primaria" href="apostila.pdf" download>Baixar PDF</a></nav>'
     cover='<section class="page capa-familia">'+capa['imagem']+'<div class="edicao">Apostila para a família</div><h1>Transformando<span>o vilão em aliado</span></h1><p>Cinco maneiras de ajudar seu filho a pensar com as telas.</p><img class="marca" src="'+logo+'" alt="Sistema Zero Família"></section>'
     html=[head,bar,cover,'''<aside id="gravar"><h3>Seu caderno particular</h3>Escreva sem nomes nem dados pessoais. Nada sai deste aparelho. Antes de fechar, baixe as anotações. Para continuar depois, abra o arquivo salvo. Só espaços em branco serão preenchidos. Se usar o PDF, salve uma cópia preenchida.<div class="barra"><button type="button" id="salvar" class="primaria">Baixar anotações</button><button type="button" id="ler">Continuar de onde parei</button><input type="file" id="arquivo" accept=".txt" hidden></div><p id="aviso" role="status"></p></aside>''']
     apostila=Apostila(pages)
@@ -98,8 +100,6 @@ def montar_caderno(out,font,put):
             folha+=[apostila.bloco(b) for b in p['blocos']]
         else:
             folha.append(f'''<section class="page" id="{p['id']}"><div class="content"><div class="linha"><div><div class="kicker">{aula}Página {n}</div><h2>{escape(p['title'])}</h2></div><i>{icone(p['icon'])}</i></div><p class="lead">{escape(p['lead'])}</p>''')
-        if p['id']=='a9':
-            folha.append('<div class="quatro">'+''.join(f'<div>{icone(key)}{x}</div>' for key,x in zip(['arvorerio','pedrario','arvore','pedra'],['Árvore com água','Pedra com água','Árvore sem água','Pedra sem água']))+'</div>')
         for k,t,msg in p.get('items',[]):
             folha.append(f'<div class="caso"><i>{icone(k)}</i><div><h3>{escape(t)}</h3><p>{escape(msg)}</p></div></div>')
         # O nome do campo segue a página, não o número dela: a resposta guardada não se perde quando a apostila cresce.

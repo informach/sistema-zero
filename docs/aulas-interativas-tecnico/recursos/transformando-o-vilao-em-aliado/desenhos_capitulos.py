@@ -1,0 +1,110 @@
+"""Desenhos próprios das aulas 4 a 10: a meia, a curva, a chamada, o corredor, o mapa e as cartas.
+
+Entram na galeria de `ilustracoes.py`. A caixa é a mesma (108 x 88) e o contorno vem de lá.
+"""
+import re
+from pathlib import Path
+
+def _texto(x,y,t,tam=11,cor='#142d53',peso=800,ancora='middle'):
+    return f'<text x="{x}" y="{y}" font-family="Nunito,sans-serif" font-size="{tam}" font-weight="{peso}" fill="{cor}" stroke="none" text-anchor="{ancora}">{t}</text>'
+
+MEIA='<path d="M0 0H15V17L6 26Q-5 33 -12 25Q-15 17 0 12Z" fill="#ffca45"/><path d="M1 6H14" stroke="#fff7d1"/>'
+CAO='''<path d="M22 30Q8 26 9 44T24 56" fill="#8f5a32"/><path d="M76 30Q90 26 89 44T74 56" fill="#8f5a32"/>
+<path d="M22 42Q20 14 49 14T76 42Q78 66 49 66T22 42Z" fill="#d79a5b"/><path d="M34 50Q34 38 49 38T64 50Q64 64 49 64T34 50Z" fill="#fbe3c1"/>
+<circle cx="37" cy="33" r="3" fill="#142d53"/><circle cx="61" cy="33" r="3" fill="#142d53"/><path d="M43 42h12l-6 7Z" fill="#142d53"/>'''
+
+def _curva(solta,fim,giro):
+    """A mesma pista nas duas tentativas. Muda onde o dedo solta e onde o carro sai."""
+    pista='M4 70H50Q82 70 82 40V4'
+    return f'''<rect x="1" y="1" width="106" height="86" rx="9" fill="#a8dfb0"/>
+<path d="{pista}" stroke="#142d53" stroke-width="27"/><path d="{pista}" stroke="#4d6284" stroke-width="22"/><path d="{pista}" stroke="#fff" stroke-width="1.8" stroke-dasharray="5 6"/>
+<path d="M47 57V42" stroke-width="3"/><rect x="38" y="27" width="18" height="15" rx="3" fill="#2f7df0"/><path d="M43 35h8m-3-3 3 3-3 3" stroke="#fff" stroke-width="2"/>
+<circle cx="{solta}" cy="70" r="5.5" fill="#ffd45c"/>
+<g transform="translate({fim}) rotate({giro})"><rect x="-10" y="-6" width="20" height="12" rx="4" fill="#ff7b52"/><path d="M-2 -5V5M4 -5V5" stroke-width="2"/></g>'''
+
+def _portoes(seta=None):
+    base='''<path d="M2 78H106" stroke-width="3"/><rect x="4" y="30" width="100" height="47" rx="4" fill="#ffeccb"/><path d="M4 41H104" stroke-width="2"/>
+<rect x="15" y="44" width="25" height="33" fill="#ff9a4d"/><path d="M27.500 44V77" stroke-width="2"/><rect x="57" y="44" width="25" height="33" fill="#4f86f0"/><path d="M69.500 44V77" stroke-width="2"/>
+<path d="M94 77V60" stroke="#8a5a32" stroke-width="5"/><circle cx="94" cy="52" r="12" fill="#5cc78d"/>'''
+    if seta: base+=f'<path d="M{seta} 5V33M{seta-8} 25L{seta} 34L{seta+8} 25" stroke="#142d53" stroke-width="8"/><path d="M{seta} 5V33M{seta-8} 25L{seta} 34L{seta+8} 25" stroke="#ff5e5e" stroke-width="4.5"/>'
+    return base
+
+SOFA='<path d="M8 80V44Q8 34 18 34H90Q100 34 100 44V80Z" fill="#7da7f2"/><rect x="3" y="50" width="17" height="30" rx="7" fill="#5e8be6"/><rect x="88" y="50" width="17" height="30" rx="7" fill="#5e8be6"/><rect x="20" y="58" width="68" height="17" rx="6" fill="#a9c6fa"/>'
+PELUCIA='<g transform="translate(35 23) scale(.36)"><path fill="#ffae59" d="M18 42l3-27 13 9q13-5 24 0l14-9 3 27q0 20-28 20T18 42" stroke-width="7"/><rect x="25" y="56" width="42" height="40" rx="16" fill="#ffae59" stroke-width="7"/><path d="M28 38q5 6 10 0m16 0q5 6 10 0" stroke-width="7"/><path d="M34 62l12 7 12-7v16l-12-7-12 7Z" fill="#3f7bf0" stroke-width="6"/></g>'
+def _quadro(miolo,mao=False):
+    extra='<path d="M106 34L86 39Q78 41 80 46T90 48L106 47" fill="#e8b083"/>' if mao else ''
+    return f'<g>{miolo}{extra}</g><rect x="2" y="16" width="104" height="70" rx="9" stroke-width="4"/>'
+
+def _carta(x,y,bicho,agua,apagada,alvo):
+    arvore='<path d="M22 27V20" stroke="#8a5a32" stroke-width="5"/><path d="M22 3Q32 4 31 13T22 22T13 13T22 3Z" fill="#5cc78d"/>'
+    pedra='<path d="M10 27Q9 14 19 11T35 19Q37 27 34 27Z" fill="#b3bfd0"/><path d="M17 17q4-3 8-2" stroke-width="2"/>'
+    rio='<path d="M5 33q4-4 8 0t8 0t8 0t8 0" stroke="#2f8bd8" stroke-width="3"/>' if agua else '<path d="M7 32H38" stroke="#6fb36f" stroke-width="3"/>'
+    borda='#0f8f5f' if alvo else '#142d53'
+    return f'<g transform="translate({x} {y})" opacity="{.28 if apagada else 1}"><rect width="45" height="39" rx="7" fill="{"#d9f7e4" if alvo else "#fffdf4"}" stroke="{borda}" stroke-width="{4.5 if alvo else 3}"/>{arvore if bicho=="a" else pedra}{rio}</g>'
+def _cartas(fica='',fora=''):
+    lugares=[('ac',6,3,'a',True),('pc',57,3,'p',True),('ab',6,46,'a',False),('pb',57,46,'p',False)]
+    return ''.join(_carta(x,y,b,g,k in fora.split(),k in fica.split()) for k,x,y,b,g in lugares)
+
+def _regua(amarelo,azul):
+    chao='<rect x="1" y="1" width="106" height="86" rx="9" fill="#fff4de"/><path d="M12 8V80" stroke="#ff5e5e" stroke-width="4"/>'
+    for m in range(1,5): chao+=f'<path d="M{12+m*21} 76V82" stroke-width="2.500"/>'+_texto(12+m*21,73,m,9)
+    voo=lambda y,m,c,asa: f'<path d="M14 {y}H{2+m*21}" stroke="{c}" stroke-dasharray="4 5" stroke-width="3"/><path d="M{asa(m)[0]} {y-8}L{16+m*21} {y}L{asa(m)[0]} {y+8}L{asa(m)[0]+6} {y}Z" fill="{c}"/>'
+    return chao+voo(24,amarelo,'#ffca45',lambda m:(m*21-8,))+voo(49,azul,'#58a6f5',lambda m:(m*21-3,))
+
+def _marcas():
+    # Amarelo à frente na primeira. Azul nas outras duas.
+    fundo='<rect x="1" y="1" width="106" height="86" rx="9" fill="#fff4de"/><path d="M24 6V82" stroke="#ff5e5e" stroke-width="4"/>'
+    for n,(a,z) in enumerate([(92,70),(62,86),(66,95)]):
+        y=17+n*27
+        fundo+=_texto(12,y+5,f'{n+1}ª',12)
+        fundo+=f'<path d="M27 {y-6}H{a-7}" stroke="#e0a91c" stroke-dasharray="3 5" stroke-width="2.500"/><circle cx="{a}" cy="{y-6}" r="6" fill="#ffca45" stroke-width="2.500"/>'
+        fundo+=f'<path d="M27 {y+8}H{z-7}" stroke="#3c86d8" stroke-dasharray="3 5" stroke-width="2.500"/><rect x="{z-6}" y="{y+2}" width="12" height="12" rx="2" fill="#58a6f5" stroke-width="2.500"/>'
+    return fundo
+
+def _avo(extra='',boca='M46 47q8 7 16 0'):
+    return f'''<rect x="3" y="6" width="102" height="76" rx="11" fill="#315abe"/><rect x="10" y="13" width="88" height="62" rx="6" fill="#d6f2ff"/>
+<path d="M26 75Q28 57 54 57T82 75Z" fill="#c884d8"/><circle cx="54" cy="20" r="8" fill="#e4e8ef"/><path d="M33 40Q30 19 54 19T75 40Q76 52 70 50H38Q32 52 33 40Z" fill="#e4e8ef"/>
+<path d="M38 38Q38 27 54 27T70 38Q70 57 54 57T38 38Z" fill="#f4c9a2"/><circle cx="46" cy="39" r="5.500" fill="#fff" stroke-width="2.200"/><circle cx="62" cy="39" r="5.500" fill="#fff" stroke-width="2.200"/><path d="M51.500 39h5" stroke-width="2.200"/><circle cx="46" cy="39" r="1.300" fill="#142d53"/><circle cx="62" cy="39" r="1.300" fill="#142d53"/><path d="{boca}" stroke-width="2.600"/>{extra}'''
+
+CAPITULOS={
+ # Só uma pontinha amarela aparece na boca: a meia inteira é a descoberta da Debinha.
+ 'caopano':CAO+'<path d="M42 55Q49 60 57 54L60 68Q55 77 48 70Q43 73 40 66Z" fill="#ffca45"/><path d="M46 60L47 67" stroke="#fff7d1" stroke-width="2.500"/>',
+ 'caocama':'<path d="M6 58Q6 40 54 40T102 58V70Q102 82 54 82T6 70Z" fill="#e36f5a"/><ellipse cx="54" cy="57" rx="38" ry="12" fill="#ffd9c9"/><g transform="translate(52 30) rotate(28)">'+MEIA+'</g>',
+ 'umameia':'<g transform="translate(50 12) scale(2.1)">'+MEIA+'</g>',
+ 'voltavideo':'<rect x="5" y="8" width="98" height="66" rx="10" fill="#315abe"/><rect x="12" y="15" width="84" height="45" rx="5" fill="#cdf1ff"/><path d="M50 27L38 37.500 50 48ZM66 27L54 37.500 66 48Z" fill="#ff9f67"/><path d="M18 67H90" stroke="#9dc0ff"/><circle cx="42" cy="67" r="4.500" fill="#fff"/>',
+ 'pausavideo':'<rect x="5" y="8" width="98" height="66" rx="10" fill="#315abe"/><rect x="12" y="15" width="84" height="45" rx="5" fill="#cdf1ff"/><path d="M45 26V49M62 26V49" stroke="#ff8a4a" stroke-width="9"/><path d="M18 67H90" stroke="#9dc0ff"/><circle cx="66" cy="67" r="4.500" fill="#fff"/>',
+ 'fila':'<rect x="4" y="14" width="29" height="46" rx="6" fill="#ffcf70"/><path d="M14 30V44L25 37Z" fill="#fff"/><rect x="39" y="14" width="29" height="46" rx="6" fill="#8fd9c2"/><path d="M49 30V44L60 37Z" fill="#fff"/><rect x="74" y="14" width="29" height="46" rx="6" fill="#b3a6f5"/><path d="M84 30V44L95 37Z" fill="#fff"/><path d="M16 75H88M80 67L89 75L80 83" stroke="#ff6d5c" stroke-width="5"/>',
+ 'parceria':'<rect x="4" y="5" width="100" height="78" rx="11" fill="#315abe"/><rect x="11" y="12" width="86" height="64" rx="6" fill="#dff4ff"/><rect x="11" y="12" width="86" height="19" rx="6" fill="#ffd45c"/>'+_texto(54,25.500,'Parceria paga',9.500)+'<g transform="translate(29 32) scale(.46)"><path d="M18 58V48C18 24 34 12 54 12S90 24 90 48V58" stroke-width="9"/><rect x="10" y="50" width="24" height="36" rx="9" fill="#ff9f67" stroke-width="7"/><rect x="74" y="50" width="24" height="36" rx="9" fill="#ff9f67" stroke-width="7"/></g>',
+ 'pneus':'<circle cx="29" cy="44" r="24" fill="#40506e"/><circle cx="29" cy="44" r="11" fill="#d7e0ee"/><circle cx="80" cy="44" r="24" fill="#40506e" stroke-dasharray="7 4" stroke-width="7"/><circle cx="80" cy="44" r="21" fill="#40506e" stroke="none"/><circle cx="80" cy="44" r="11" fill="#ffd45c"/><path d="M12 80H46M63 80H97" stroke="#7a8dac"/>',
+ 'curva1':_curva(66,'93 73',4),
+ 'curva2':_curva(32,'98 27',-68),
+ 'avo':_avo(),
+ 'avoduvida':_avo('<circle cx="86" cy="24" r="11" fill="#ffd45c"/>'+_texto(86,29.5,'?',16),'M47 50h12'),
+ 'vaso':'<path d="M54 52V24M54 40Q34 40 32 22Q52 22 54 40ZM54 32Q74 32 78 12Q56 12 54 32Z" fill="#5cc78d"/><path d="M30 52H78L72 82H36Z" fill="#e8814f"/><path d="M27 50H81V60H27Z" fill="#f49a68"/>',
+ 'recado':'<rect x="20" y="3" width="68" height="82" rx="11" fill="#315abe"/><rect x="26" y="12" width="56" height="62" rx="5" fill="#eaf6ff"/><path d="M32 22H76V46H52L43 55V46H32Z" fill="#ffd45c"/>'+_texto(54,37.500,'Não vou.',8.800)+'<path d="M48 80H60" stroke="#fff"/>',
+ 'audio':'<rect x="4" y="22" width="100" height="44" rx="22" fill="#4ebd93"/><circle cx="27" cy="44" r="13" fill="#fff"/><path d="M23 37V51L34 44Z" fill="#142d53"/><path d="M49 38V50M57 32V56M65 39V49M73 30V58M81 37V51M89 41V47" stroke="#fff" stroke-width="4"/>',
+ 'corredor':_regua(4,3),
+ 'corredorsoum':'<rect x="1" y="1" width="106" height="86" rx="9" fill="#fff4de"/><path d="M12 8V80" stroke="#ff5e5e" stroke-width="4"/><path d="M14 28H78" stroke="#e0a91c" stroke-dasharray="4 5" stroke-width="3"/><path d="M76 20L100 28L76 36L82 28Z" fill="#ffca45"/><path d="M20 52L44 60L20 68L26 60Z" fill="#58a6f5" stroke-dasharray="4 4"/>'+_texto(74,67,'?',26),
+ 'marcas':_marcas(),
+ 'portoes':_portoes(),
+ 'portoesmeio':_portoes(48),
+ 'portoescerto':_portoes(69),
+ 'sofagato':_quadro(SOFA+PELUCIA),
+ 'sofamao':_quadro(SOFA,mao=True),
+ 'sofavazio':_quadro(SOFA),
+ 'cartas':_cartas(),
+ 'cartasagua':_cartas('ac pc','ab pb'),
+ 'cartasarvore':_cartas('ac','pc ab pb'),
+ 'cartasarvores':_cartas('ac ab','pc pb'),
+ 'cartasnenhuma':_cartas('','ac pc ab pb'),
+ 'gatomochila':'<path d="M34 24Q34 6 54 6T74 24" stroke-width="5"/><path d="M58 24L62 8L72 17L82 10L84 28" fill="#ffae59"/><rect x="22" y="22" width="64" height="60" rx="15" fill="#4f86f0"/><rect x="31" y="49" width="46" height="25" rx="7" fill="#86adf7"/><path d="M31 57H77" stroke-width="2.500"/><path d="M22 38Q12 42 13 62M86 38Q96 42 95 62" stroke-width="5"/>',
+ # O dinossauro ainda sem a asa, na folha que escorrega: é o que a Debinha não consegue desenhar.
+ 'dinofolha':'<g transform="rotate(-9 54 44)"><rect x="3" y="6" width="102" height="76" rx="7" fill="#fffdf4"/><g transform="translate(9 6) scale(.84)"><path fill="#5fc6a1" d="M18 51Q36 65 47 29Q53 7 72 8Q88 7 89 23Q104 24 100 36Q98 43 74 42L69 67V80H58V69L40 70V80H29L28 68Q16 64 9 43Z"/><circle fill="#193357" cx="76" cy="21" r="2"/><path d="M78 33H99"/><path d="M20 30Q26 20 36 27" stroke="#9fb2cf" stroke-dasharray="4 5"/></g></g>',
+ 'calendario':'<rect x="9" y="14" width="90" height="68" rx="9" fill="#fff"/><path d="M9 34V23Q9 14 18 14H90Q99 14 99 23V34Z" fill="#ff7b6a"/><path d="M30 7V21M78 7V21" stroke-width="5"/><g fill="#d8e5fb" stroke-width="2"><rect x="18" y="42" width="13" height="12" rx="3"/><rect x="38" y="42" width="13" height="12" rx="3"/><rect x="58" y="42" width="13" height="12" rx="3"/><rect x="78" y="42" width="13" height="12" rx="3"/><rect x="18" y="62" width="13" height="12" rx="3"/><rect x="38" y="62" width="13" height="12" rx="3"/><rect x="78" y="62" width="13" height="12" rx="3"/></g><rect x="57" y="60" width="16" height="16" rx="4" fill="#ffd45c"/>',
+ 'cartao':'<rect x="14" y="8" width="80" height="72" rx="10" fill="#fffdf4"/><rect x="24" y="19" width="14" height="14" rx="4" fill="#ffd45c"/><path d="M46 26H84M24 45H84M24 58H84M24 70H60" stroke="#7f95ba" stroke-width="4"/>',
+ 'foto':'<rect x="8" y="10" width="92" height="68" rx="9" fill="#fff"/><rect x="17" y="19" width="74" height="42" rx="4" fill="#bfe9ff"/><circle cx="35" cy="32" r="7" fill="#ffd45c"/><path d="M18 60L42 41L57 54L70 44L90 60" fill="#7fd3a2"/><path d="M22 70H60" stroke="#9fb2cf"/>',
+ 'comando':'<path d="M8 14H34L39 20H49L54 14H92Q98 14 98 20V34Q98 40 92 40H54L49 46H39L34 40H8Z" fill="#8d5cf0"/><path d="M8 48H34L39 54H49L54 48H92Q98 48 98 54V68Q98 74 92 74H54L49 80H39L34 74H8Z" fill="#ff8a3d"/>'+_texto(53,33,'Sumir',13,'#fff')+_texto(53,67,'Esperar',13,'#fff'),
+}
+# O personagem que a Debinha desenha na demonstração da aula 8, a partir da arte exportada do programa.
+_heroi=(Path(__file__).with_name('telas')/'heroi.svg').read_text('utf8')
+CAPITULOS['heroi']='<g transform="translate(10 0) scale(1.375)">'+re.sub(r'^<svg[^>]*>|</svg>\s*$','',_heroi.strip())+'</g>'

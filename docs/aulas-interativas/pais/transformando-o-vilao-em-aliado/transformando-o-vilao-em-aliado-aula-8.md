@@ -6,19 +6,17 @@ Partir do que seu filho gosta de fazer, ajudar a ideia a sair da cabeça e deixa
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Um assunto, três vontades | Perceber se o filho prefere desenhar, montar, explicar ou contar histórias antes de oferecer uma ferramenta. |
-| 2. Um recado que dá pra testar | Ajudar a criança a planejar para outra pessoa, experimentar uma solução e melhorar a clareza. |
-| 3. Um truque com o celular | Planejar uma sequência curta, rever o resultado e manter a experiência privada. |
-
-Apostila para baixar na aula 1. Pág. 37 • Do interesse à primeira ideia • Pág. 38 • O sumiço do gato • Pág. 39 • A mesma ajuda na escola
+| 1. Um assunto, três vontades | Entender o que é criar, reconhecer de quem é a ideia e fazer um convite que deixa espaço pro filho inventar. |
+| 2. Um recado que dá pra testar | Entender por que criar pra outra pessoa ajuda a pensar, experimentar uma solução e melhorar o que não ficou claro. |
+| 3. Um truque com o celular | Reconhecer o caminho que uma ideia faz até ficar boa, rever o resultado e manter a experiência privada. |
 
 ### Ateliê de ideias
 
 Monte uma proposta a partir de um interesse e de uma ação favorita. Experimente desenhar um recado que outra pessoa consiga entender.
 
-Pense no que ele gosta de fazer. Você pode participar como o primeiro a testar, dar uma pista sobre o que ficou confuso ou escolher uma aula que ensine a técnica e deixe a criação com ele.
+Faça um convite que abra a ideia, como “Que bicho você inventaria?” Quando ele mostrar, use de verdade e conte o que você entendeu. Quem decide o que muda é ele.
 
-[Experimentar a prática](index.html#8) · [Roteiro](transformando-o-vilao-em-aliado-aula-8.roteiro.md) · [Apostila](apostila.pdf)
+[Experimentar a prática](index.html#8) · [Roteiro](transformando-o-vilao-em-aliado-aula-8.roteiro.md)
 
 Para concluir, assista aos vídeos. A prática é opcional.
 

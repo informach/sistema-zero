@@ -1,4 +1,4 @@
-"""Guia de bolso filtrável. As idades sugerem o tom, sem servir como escala de avaliação."""
+"""Exemplos por idade, com filtro. As idades sugerem o tom, sem servir como escala de avaliação."""
 from ilustracoes import icone
 
 casos="""relogio|Já vai começar outro|Escolha um episódio curto e fique junto. Antes de dar o play, diga “Esse é o último. Você quer apertar o botão de parar ou quer que eu aperte?”|Se chorou, fique perto e mantenha a saída. Próxima vez, desligue a sequência automática antes.
@@ -29,7 +29,7 @@ def bolso(n):
     grupo=[0,1,1,2,3,4,5,6,6,0][n-1]
     def opcoes(lista,idx):
         return ''.join(f'<option value="{i}"'+(' selected' if i==idx else '')+f'>{x}</option>' for i,x in enumerate(lista))
-    return f'''<details id="bolso"><summary>Guia de bolso por idade</summary>
+    return f'''<details id="bolso"><summary>Exemplos por idade</summary>
     <label>Assunto<select>{opcoes(tipos,grupo)}</select></label>
     <label>Idade em anos<select>{opcoes(idades,0)}</select></label>
     <div id="exemplo" aria-live="polite"></div></details>'''

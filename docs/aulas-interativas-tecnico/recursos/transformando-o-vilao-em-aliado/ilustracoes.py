@@ -158,6 +158,10 @@ APOIOS = {
         <path d="M54 40Q41 32 27 47Q49 56 54 40Z" fill="#ef8b3e"/>
         <circle cx="80" cy="61" r="15" fill="#fff"/><path d="M80 52V61L88 64"/>''',
 }
+# As aulas 4 a 10 têm os próprios desenhos.
+from desenhos_capitulos import CAPITULOS
+APOIOS.update(CAPITULOS)
+
 def icone(nome, galeria=D):
     if nome in APOIOS:
         galeria=APOIOS

@@ -30,15 +30,15 @@ iframe{width:100%;display:block;min-height:240px}
 header a:focus-visible,#proxima:focus-visible{outline-color:#ffc445}
 @media(max-width:580px){header a{margin-right:8px}footer{margin:12px 4px}}
 header .baixar{background:#ffdb75;color:#10284a;padding:8px 14px;border-radius:12px;font-weight:800;text-decoration:none}
-#materiais{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;padding:9px 13px;margin-bottom:12px;background:#fff;border-radius:16px}
+#materiais:empty{display:none}#materiais{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;padding:9px 13px;margin-bottom:12px;background:#fff;border-radius:16px}
 #materiais a{font-weight:800;min-height:44px;display:flex;align-items:center;color:#154fae}
 </style>
 <header><div><img src="__LOGO__" alt="Sistema Zero Família"><b>Escola de Pais</b></div>
 <h1>Transformando o vilão em aliado</h1>
 <p>Experimente a cena da aula. Depois, responda pensando no seu filho. Na aula 10, suas respostas viram um plano pra sua família.</p>
-<a href="#plano">Aula 10 · Plano Telas Aliadas</a><a href="apostila.pdf" download target="_blank" rel="noopener" class="baixar">Baixar apostila em PDF</a><a href="producao-flat2d/percurso.html">Percurso</a><a href="guia.html" target="_blank" rel="noopener">Guia ilustrado</a><a href="apostila.html" target="_blank" rel="noopener">Caderno no celular</a><a href="leitura.html" target="_blank" rel="noopener">Ler as aulas</a></header>
+<a href="#plano">Aula 10 · Plano Telas Aliadas</a><a href="apostila.pdf" download target="_blank" rel="noopener" class="baixar">Baixar apostila em PDF</a><a href="producao-flat2d/percurso.html">Percurso</a><a href="apostila.html" target="_blank" rel="noopener">Apostila no celular</a><a href="leitura.html" target="_blank" rel="noopener">Ler as aulas</a></header>
 <article><aside><label for="trocar">Práticas do curso</label><select id="trocar" aria-label="Escolha uma prática"></select><nav aria-label="Práticas">__LINKS__</nav></aside>
-<div><div id="materiais"></div><template id="planoModelo">__PLANO__</template>__FRAMES__<div class="atalhos"><a id="ler" target="_blank" rel="noopener">Ler esta aula</a><a id="folha" target="_blank" rel="noopener">Ver na apostila</a><a id="proxima">Próxima prática</a></div><footer>Prévia local. <span id="memoria">As escolhas ficam nesta página enquanto ela estiver aberta.</span> <button type="button" hidden id="esquecer">Apagar mapa deste navegador</button></footer></div></article>
+<div><div id="materiais"></div><template id="planoModelo">__PLANO__</template>__FRAMES__<div class="atalhos"><a id="ler" target="_blank" rel="noopener">Ler esta aula</a><a id="proxima">Próxima prática</a></div><footer>Prévia local. <span id="memoria">As escolhas ficam nesta página enquanto ela estiver aberta.</span> <button type="button" hidden id="esquecer">Apagar mapa deste navegador</button></footer></div></article>
 <script>
 const frames=[...document.querySelectorAll('iframe')],links=[...document.querySelectorAll('nav a')],selector=document.querySelector('select')
 links.forEach((a,i)=>{selector.add(new Option((i+1)+'. '+a.lastChild.textContent,i))})
@@ -112,7 +112,6 @@ function abrirPlano(n){
  frames[9].after(f)
  requestAnimationFrame(()=>f.scrollIntoView({block:'start'}))
 }
-const fichas=__FICHAS__,porAula=__PAGINAS__
 function atalhoPlano(n){
  const next=document.getElementById('proxima')
  next.href='#plano-'+(n+1)
@@ -129,9 +128,8 @@ function show(){
  links[n].setAttribute('aria-current','page')
  selector.value=n
  document.getElementById('ler').href='leitura.html#a'+(n+1)
- document.getElementById('folha').href='apostila.html#'+fichas[porAula[n][0]].id
  const material=document.getElementById('materiais')
- material.innerHTML='<b>Apostila</b>'+porAula[n].map(p=>'<a target="_blank" rel="noopener" href="apostila.html#'+fichas[p].id+'">Pág. '+fichas[p].pagina+' • '+fichas[p].titulo+'</a>').join('')
+ material.replaceChildren()
  if(n===0)material.insertAdjacentHTML('beforeend','<a href="mapa-de-interesses.pdf" target="_blank" rel="noopener">Ver os 84 interesses para imprimir</a>')
  if(!planejando&&!banco&&n===9)material.insertAdjacentHTML('afterbegin','<a href="#plano">Abrir meu plano</a>')
  if(planejando)material.innerHTML='<a href="#'+(n+1)+'">Voltar à prática da aula '+(n+1)+'</a>'+(n<9?'<b>Respostas da família · Aula '+(n+1)+'</b>':'<a href="#banco">Banco de ideias da família</a>')
@@ -150,9 +148,9 @@ function show(){
  const next=document.getElementById('proxima')
  if(extra!==null) frames[n].contentWindow.postMessage('abrir-recurso','*')
  const seguirAula=[1,2,3,4,6,7,9].includes(n+1)
- next.href=seguirAula?'producao-flat2d/ensaio.html#'+(n===1?'2-__RETOMADA_A2__':n+2):n===frames.length-1?'apostila.html#plano':'#'+(n+2)
- next.textContent=seguirAula?(n===1?'Continuar a aula 2 · Parte 2 →':'Ver a aula '+(n+2)+' →'):n===frames.length-1?'Anotar meu combinado':'Próxima prática →'
- next.target=n===frames.length-1?'_blank':'_self'
+ next.href=seguirAula?'producao-flat2d/ensaio.html#'+(n===1?'2-__RETOMADA_A2__':n+2):n===frames.length-1?'#plano':'#'+(n+2)
+ next.textContent=seguirAula?(n===1?'Continuar a aula 2 · Parte 2 →':'Ver a aula '+(n+2)+' →'):n===frames.length-1?'Abrir meu plano':'Próxima prática →'
+ next.target='_self'
  next.rel='noopener'
  next.onclick=()=>{if(!seguirAula&&n<frames.length-1)requestAnimationFrame(()=>{frames[n+1].scrollIntoView({block:'start'});frames[n+1].focus({preventScroll:true})})}
  if(planejando){

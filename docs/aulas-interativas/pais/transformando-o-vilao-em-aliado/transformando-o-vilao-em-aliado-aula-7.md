@@ -6,19 +6,17 @@ Transformar uma curiosidade em pergunta, comparar o que cada fonte mostra, testa
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Qual vai mais longe? | Trocar uma pergunta vaga por outra que dê para investigar. |
-| 2. Quem mostrou e como sabe? | Comparar uma afirmação e um registro, identificando o que cada um sustenta. |
+| 1. Qual vai mais longe? | Entender por que uma boa pesquisa começa na pergunta e ajudar o filho a descobrir o que ele quer saber. |
+| 2. Quem mostrou e como sabe? | Aprender três perguntas para comparar o que cada fonte mostra, sem acreditar em tudo nem desconfiar de tudo. |
 | 3. Hora de conferir | Testar o palpite, explicar a conclusão com as próprias palavras e usar a inteligência artificial como ajuda. |
-
-Apostila para baixar na aula 1. Pág. 36 • Dá pra concluir isso?
 
 ### Dá pra concluir isso?
 
 Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine um jeito de conferir em casa.
 
-Comparem duas fontes juntos, peça que seu filho mostre onde encontrou a resposta ou escolha uma pesquisa guiada em que ele possa conferir o palpite.
+Quando ele trouxer uma resposta, façam três perguntas. Quem tá dizendo isso? O que essa pessoa mostrou? O que ainda falta saber? No fim, peça “Me explica do seu jeito?”
 
-[Experimentar a prática](index.html#7) · [Roteiro](transformando-o-vilao-em-aliado-aula-7.roteiro.md) · [Apostila](apostila.pdf)
+[Experimentar a prática](index.html#7) · [Roteiro](transformando-o-vilao-em-aliado-aula-7.roteiro.md)
 
 Para concluir, assista aos vídeos. A prática é opcional.
 

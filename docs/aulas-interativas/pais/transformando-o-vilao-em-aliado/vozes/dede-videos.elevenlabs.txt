@@ -90,7 +90,7 @@
 
 [long pause]
 
-[curious] Parceria paga. E daí?
+[curious] Parceria paga. Ih, pai! Pagaram pra ele falar isso?
 
 [long pause]
 
@@ -178,7 +178,11 @@
 
 [long pause]
 
-[thoughtful] Pai, o amarelo ganhou a primeira. Nas outras duas foi o azul!
+[thoughtful] Pai, vamos fazer três lançamentos com cada um? Eu lanço e você marca onde caiu!
+
+[long pause]
+
+[thoughtful] Olha! O fininho ganhou a primeira. Nas outras duas foi o de asa larga!
 
 [long pause]
 
@@ -198,7 +202,7 @@
 
 [long pause]
 
-[curious] Vou pôr uma seta aqui. Ô, Debinha, por onde você entrava?
+[curious] Vou pôr uma seta. Ô, Debinha, só pelo mapa, por onde você entrava?
 
 [long pause]
 
@@ -218,7 +222,7 @@
 
 [long pause]
 
-[thoughtful] Fácil, pai! Eu paro bem na asa e te mostro!
+[thoughtful] Fácil, pai! Eu paro o vídeo e te mostro!
 
 [long pause]
 

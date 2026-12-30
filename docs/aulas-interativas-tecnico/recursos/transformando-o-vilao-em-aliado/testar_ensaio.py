@@ -1,14 +1,10 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import json
 import sys
 root=Path(__file__).resolve().parents[4]
 here=root/'tmp/vilao-qa/ensaio'
 here.mkdir(parents=True,exist_ok=True)
 url=(root/'docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/producao-flat2d/ensaio.html').as_uri()
-# As páginas da apostila que cada aula abre, na ordem da fala. `guia` é o guia de bolso.
-numero_da_pagina={x['id']:i for i,x in enumerate(json.loads(Path(__file__).with_name('caderno-conteudo.json').read_text('utf8')),2)}
-chamadas=[[],[],['c3-junto-casa','c3-pista-casa','c3-escolher','a3'],['a4','guia','propaganda'],['a5','seguranca'],['a6'],['a7'],['a8','escola','truque'],['a9'],['conversa','plano','revisao']]
 with sync_playwright() as p:
  for engine in sys.argv[1:] or ['chrome','firefox','webkit']:
   b=p.chromium.launch(channel="chrome") if engine=="chrome" else getattr(p,engine).launch()
@@ -44,21 +40,20 @@ with sync_playwright() as p:
        if(document.body.scrollWidth>innerWidth+1||stage.scrollHeight>stage.clientHeight+2||stage.scrollWidth>stage.clientWidth+2||(tag&&tag.scrollWidth>stage.clientWidth))wrong.push([at,stage.scrollWidth,stage.scrollHeight,stage.clientHeight])
        if(Array.isArray(f.painel)&&f.painel.length===1&&stage.querySelector('img')?.clientHeight<stage.clientHeight*.88)throw Error('Detalhe pequeno '+at)
        if(stage.innerHTML.includes('undefined')||!stage.querySelector('img'))throw Error('Arte ausente '+at)
-       if(f?.ficha||f?.texto.includes('guia de bolso')){
-         if(!document.querySelector('#abrir').href.endsWith(f.ficha?'#'+f.ficha.id:'guia.html')||document.querySelector('#ficha').hidden)throw Error('Ficha ausente')
-         ps.push(f.ficha?.pagina||0)
-       }
+       const faixa=document.getElementById('parte'),c=lessons[n].cenas[steps[at].i]
+       if(!faixa.innerText.includes('Vídeo '+c.parte)||!faixa.innerText.includes(lessons[n].partes[c.parte-1]))throw Error('Parte sem nome '+at)
+       if(at<steps.length-1&&lessons[n].cenas[steps[at+1].i].parte!==c.parte){ps.push(c.parte);if(!f.praticar&&!document.getElementById('go').innerText.includes('parte '+(c.parte+1)))throw Error('Passagem de parte '+at)}
      }
      at=0;draw();return [wrong,ps,steps.length]
     }""")
     assert not bad,(engine,width,number,bad[:6])
-    assert paginas==[numero_da_pagina.get(x,0) for x in chamadas[number-1]],paginas
+    assert paginas==([1] if number<3 else [1,2]),paginas
     assert not errors,errors
     total+=count
     if engine=='chrome' and width==390 and number in (1,4,7):
      if number!=1:tab.evaluate('()=>{at=steps.findIndex(s=>s.f?.pausa);draw()}')
      tab.screenshot(path=here/f'a{number}.jpg',full_page=True)
-   print(engine,width,total,'quadros e',sum(map(len,chamadas)),'chamadas')
+   print(engine,width,total,'quadros, cada um com a sua parte')
   # A primeira prática abre a aula 2. A segunda devolve a família à parte 2 da mesma aula.
   tab.goto(url+'#2-1-3')
   tab.locator('#mapa a').wait_for()

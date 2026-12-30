@@ -43,7 +43,7 @@ function decidir() {
     [
       'escudo',
       'Confira antes de abrir',
-      'Deixe esse conteúdo pra depois. Se houver contato suspeito, interrompa a conversa e procure as orientações da página 9.',
+      'Deixe esse conteúdo pra depois. Se houver contato suspeito, interrompa a conversa, guarde as mensagens e procure ajuda.',
       '“Vou ver primeiro como funciona e quem pode falar com você.”',
     ],
     [
@@ -83,7 +83,7 @@ function decidir() {
     quadro(fig, t, p) +
     nota('Uma frase possível', fala, 'fala') +
     ajuda(
-      'O que você diria do seu jeito? Se quiser, anote na página 3. As cinco respostas se apagam ao sair desta consulta.',
+      'O que você diria do seu jeito? Se quiser, anote. As cinco respostas se apagam ao sair desta consulta.',
     )
   )
 }

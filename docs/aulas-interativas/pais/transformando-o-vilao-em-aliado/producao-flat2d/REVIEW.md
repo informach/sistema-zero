@@ -8,11 +8,11 @@ Atualizada em 30/12/2026.
 
 O adulto começa com uma situação da própria família e escolhe como participar sem exigir que o filho crie um jogo. O mapa aceita um assunto ainda desconhecido. Ao final, a família pode proteger uma rotina ou escolher uma entre cinco ações. O exemplo do trabalho escolar na aula 3 reúne pesquisa, conversa e criação.
 
-A abertura mantém a permissão de Júlio e a apresentação de Helena. A hipótese de um dia sem telas antecede a comparação do fogo. A pergunta que fica é como aproveitar o interesse da criança e as possibilidades da ferramenta a favor do desenvolvimento. Os cuidados estão disponíveis para consulta. O mapa vem na segunda parte. A apostila está nos materiais, sem interrupção das falas nas aulas 1 e 2.
+A abertura mantém a permissão de Júlio e a apresentação de Helena. A hipótese de um dia sem telas antecede a comparação do fogo. A pergunta que fica é como aproveitar o interesse da criança e as possibilidades da ferramenta a favor do desenvolvimento. Os cuidados estão disponíveis para consulta. O mapa vem na segunda parte. A apostila está nos materiais da parte 1, sem interrupção das falas.
 
 A aula 2 respeita a diferença entre lembrar, frear uma resposta e mudar de plano. Mostra também planejamento, organização, conferência, criatividade e apoio emocional. Quem ainda não registrou os interesses volta à aula 1. O convite para fazer “O que entrou em ação?” é a última fala da primeira parte. Depois da prática, a segunda parte retoma a escolha da toalha. O celular permite rever de fora a queda da cabana. A menina compara as pontas e decide o que testar. A conclusão explica por que essas habilidades precisam de prática e como aproveitar o interesse da criança e os recursos da tecnologia. A última fala convida a registrar uma situação no plano. O exemplo de preenchimento fica na ficha. A investigação sobre o tubarão fica na prática de pesquisa da aula 7.
 
-A aula 3 começa retomando as habilidades que crianças e adolescentes precisam praticar na escola e na vida. O mesmo desafio da estrada permite comparar o papel do adulto. Cada parte apresenta uma forma de participar, mostra como funciona e explica quando ela ajuda. O adulto compara a participação direta, a pista e o desafio orientado. A cena “Uma pista de cada vez” retoma a mochila após a intervenção breve. A opção “Jogo orientado” abre Duas pistas e as Cinco perguntas. Na aula 4, o vídeo do avião retoma a participação direta. As demais formas entram pela história da meia e pelo tipo de conteúdo que o responsável escolhe.
+A aula 3 apresenta três jeitos de ajudar o filho a desenvolver as habilidades da aula 2: fazer junto, dar uma pista e escolher uma atividade que orienta. Cada parte explica um jeito, com exemplos, como fazer em casa e um fechamento.
 
 Na aula 1, Júlio e Dedé comparam as janelinhas e a conversa volta mesmo depois de guardar o celular. A mesma história mostra por que conhecer um interesse ajuda a conversar e a fazer um convite que tenha sentido para o filho. Helena sugere lembrar do último “Vem cá, olha isso!” e encerra com o pedido de registrar interesses e usos da tela. A retomada vem só na aula 2. Duas perguntas levam ao resumo. O adulto pode alternar entre os temas escolhidos, acompanhar a conversa e ver como voltar ao assunto no dia seguinte. Os usos marcados ajudam a escolher o momento da conversa. As 420 sugestões completas ficam no banco da aula 10.
 
@@ -20,15 +20,22 @@ A porta para conversar sobre outros assuntos continua no relato de Helena sobre 
 
 ## O que mudou na revisão de 30/12/2026
 
-* Aulas 1 a 3. Quatro ajustes de fala. O cumprimento serve para qualquer responsável e a escolha de uma atividade orientada explica por que ela ajuda nos dias corridos.
-* Aula 4. Entraram a abertura com a razão da aula, a cena dos vídeos em sequência, a diferença entre informação, opinião e propaganda e o jeito de escolher um vídeo que dá tempo de pensar.
-* Aula 5. A primeira parte passou a responder o que cada tipo de jogo exercita. “Criar um jogo” foi para o fim, antes da prática.
-* Aula 6. Entrou a razão de a chamada ajudar a contar melhor e a cena da mensagem que pareceu briga.
-* Aula 7. A inteligência artificial ganhou uma cena com o trabalho da escola e três pedidos que ajudam a pensar.
-* Aula 8. Entraram a pergunta que separa tocar de criar, o exemplo do filho mais velho e o caminho de uma ideia.
-* Aula 9. A aula percorre todos os passos de quem cria um jogo e termina com quatro sinais de uma boa orientação.
-* Aula 10. Um plano de exemplo com cinco perguntas, uma atividade só e o reencontro com a primeira cena.
-* Nenhuma fala cita número de página. As fichas continuam ligadas às aulas pelo material.
+As falas das aulas 1 e 2 ficaram como foram aprovadas. A aula 3 foi aprovada com uma mudança no fim: o adulto faz junto na primeira vez, continua se o filho ainda precisa e, quando ele já consegue, deixa seguir e pede “Me mostra como você fez?”. As aulas 4 a 10 foram refeitas no mesmo jeito da aula 3.
+
+* Cada parte é um vídeo e tem a mesma forma: uma cena da família, a explicação do que ela exercita, como fazer em casa em cada idade e o fechamento “Então, guarda assim”. São 28 vídeos.
+* Nenhuma fala cita estudo, instituição, apostila ou guia. A apostila fica só nos materiais da parte 1 da aula 1.
+* Quem não consegue assistir junto tem uma saída na própria aula, sem culpa: um palpite antes de sair, uma pergunta no jantar, uma atividade que orienta.
+* A atividade recebe só o convite, com o nome dela. Como funciona fica na tela da atividade, que pode mudar sem regravar o vídeo.
+* Os exemplos do aplicativo aparecem pela marca e pelas telas reais. A fala não diz de quem é o aplicativo.
+* Aula 4. Reparar no que ele viu, fazer uma pausa na história e escolher o vídeo.
+* Aula 5. Três perguntas pra olhar um jogo, ajudar entre as rodadas e fazer do jogo um assunto. Entrou a conversa com um estranho.
+* Aula 6. Contar pra quem não viu, ouvir e ler o recado no lugar do outro.
+* Aula 7. Começar pela pergunta, conferir quem mostrou e usar a inteligência artificial sem entregar a parte de pensar.
+* Aula 8. Separar o que é criar, dar um destino pra ideia e melhorar uma coisa por vez.
+* Aula 9. Inventar uma pista, testar a regra e reconhecer uma boa aula.
+* Aula 10. As cinco perguntas do plano, três tardes em que o plano muda e a primeira semana.
+
+A apostila passou a ter um capítulo por aula, com quadrinhos, passos, exemplos por idade e resumo. Duas leituras independentes, uma das falas e outra das páginas, apontaram o que ainda confundia. Os acertos entraram nas falas, nos desenhos e nas páginas.
 
 ## Como validar com uma situação inédita
 
@@ -58,7 +65,7 @@ Uma pessoa sozinha consegue testar o mapa pela leitura simulada. No modo com con
 
 ## Conferência local
 
-As verificações desta edição cobrem dez roteiros, 28 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 18 páginas, 28 campos e 16 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
+As verificações desta edição cobrem dez roteiros, 28 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 102 páginas, 30 campos e 99 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
 
 ## Dois resultados a verificar com as famílias
 

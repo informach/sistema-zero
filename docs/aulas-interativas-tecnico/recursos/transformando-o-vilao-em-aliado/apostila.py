@@ -12,7 +12,9 @@ from ilustracoes import D, icone
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[3]
 # Cor forte, clara e média de cada capítulo.
-CORES={1:('#1956d6','#eaf2ff','#c9defd'),2:('#08705a','#e4f6ef','#b5e6d6'),3:('#a5480a','#fff2e0','#ffd9a3')}
+CORES={1:('#1956d6','#eaf2ff','#c9defd'),2:('#08705a','#e4f6ef','#b5e6d6'),3:('#a5480a','#fff2e0','#ffd9a3'),
+ 4:('#6a3bc0','#f1eafd','#d9c8f7'),5:('#b3283c','#fdebee','#f6c6cd'),6:('#0a6a86','#e3f4f9','#b4dfec'),7:('#855600','#fdf3d7','#f3dc9b'),
+ 8:('#a92673','#fdeaf4','#f5c3df'),9:('#2f6f1d','#ebf6e4','#c5e5b5'),10:('#3a3fb5','#eceefe','#cbd0fa')}
 BUSTO=[50,16,380,424]
 LARGO=[0,-30,480,470]
 POSES={
@@ -20,6 +22,9 @@ POSES={
  'dede-preocupado':dict(quem='dede-inventor',rosto='cara-preocupada',olhar=[4,4],esquerda=[14,-100,'open'],recorte=BUSTO),
  'dede-pensa':dict(quem='dede-inventor',rosto='cara-curiosa',olhar=[5,3],esquerda=[34,-150,'point'],recorte=BUSTO),
  'dede-mostra':dict(quem='dede-inventor',fala='A',olhar=[6,2],direita=[-48,-46,'point'],recorte=LARGO),
+ 'dede-raiva':dict(quem='dede-inventor',rosto='cara-brava',olhar=[4,4],recorte=BUSTO),
+ 'dede-triste':dict(quem='dede-inventor',rosto='cara-triste',olhar=[2,5],recorte=BUSTO),
+ 'dede-surpreso':dict(quem='dede-inventor',rosto='cara-surpresa',olhar=[5,3],recorte=BUSTO),
  'dede-feliz':dict(quem='dede-inventor',rosto='cara-feliz',recorte=BUSTO),
  'dede-festa':dict(quem='dede-inventor',rosto='cara-feliz',esquerda=[146,22,'open'],direita=[-146,-22,'open'],recorte=[0,-60,480,500]),
  'julio-ouve':dict(quem='julio',rosto='cara-curiosa',olhar=[-6,3],esquerda=[26,-104,'open'],recorte=BUSTO),
@@ -27,6 +32,7 @@ POSES={
  'julio-aponta':dict(quem='julio',fala='A',olhar=[-6,4],esquerda=[42,38,'point'],recorte=LARGO),
  'julio-feliz':dict(quem='julio',rosto='cara-feliz',olhar=[-3,1],recorte=BUSTO),
  'julio-espera':dict(quem='julio',olhar=[-6,2],esquerda=[-8,-86,'open'],direita=[8,86,'open'],recorte=BUSTO),
+ 'julio-cuida':dict(quem='julio',rosto='cara-preocupada',olhar=[-6,3],recorte=BUSTO),
  'julio-surpreso':dict(quem='julio',rosto='cara-surpresa',olhar=[-6,3],recorte=BUSTO),
  'debinha-fala':dict(quem='debinha-crianca',fala='A',olhar=[5,-3],recorte=BUSTO),
  'debinha-segura':dict(quem='debinha-crianca',rosto='cara-preocupada',olhar=[5,-1],esquerda=[14,-110,'open'],recorte=BUSTO),
@@ -63,7 +69,7 @@ CSS=r"""
 .passos>li:before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cor);color:#fff;font:800 24px "Baloo 2",Nunito,sans-serif}.passos i svg{display:block;width:100%;height:auto}
 .comparar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:12px 0}.lado{border:3px solid #d4deec;border-radius:20px;padding:13px 15px;background:#f6f8fc;break-inside:avoid}.lado.bom{border-color:var(--cor);background:var(--claro)}
 .lado>.selo{display:inline-flex;gap:7px;align-items:center;border-radius:99px;font-weight:800;font-size:.87em;padding:3px 12px;background:#dfe6f0;color:#39496a;margin-bottom:7px}.lado.bom>.selo{background:var(--cor);color:#fff}.lado>.desenho{display:block;margin:4px auto 8px}.lado>.desenho svg{display:block;width:100%;height:auto;margin:auto}.lado>.icone{float:right;width:70px;margin:0 0 4px 8px}.lado>.icone svg{display:block;width:100%;height:auto}
-.cartoes{display:grid;gap:11px;margin:11px 0}.cartoes.dois{grid-template-columns:repeat(2,minmax(0,1fr))}.cartoes.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.cartao{background:var(--claro);border-radius:18px;padding:13px 14px;break-inside:avoid}.cartao:nth-child(even){background:#f2f5fb}.cartao>i{display:block;width:62px;margin-bottom:7px}.cartao>i svg{display:block;width:100%;height:auto}.cartao.largo:has(>i){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:start}.cartao.largo>i{grid-row:1/3;margin:0}.cartao>.boneco{width:112px;margin:-4px auto 5px}
+.cartoes{display:grid;gap:11px;margin:11px 0}.cartoes.dois{grid-template-columns:repeat(2,minmax(0,1fr))}.cartoes.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.cartao{background:var(--claro);border-radius:18px;padding:13px 14px;break-inside:avoid}.cartao:nth-child(even){background:#f2f5fb}.cartao>i{display:block;width:62px;margin-bottom:7px}.cartoes.grande .cartao>i{width:100%;max-width:190px;margin:0 auto 9px}.cartao>i svg{display:block;width:100%;height:auto}.cartao.largo:has(>i){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:start}.cartao.largo>i{grid-row:1/3;margin:0}.cartao>.boneco{width:112px;margin:-4px auto 5px}
 .onde{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--medio);border-radius:18px;overflow:hidden;margin:12px 0}.onde>div{padding:9px 13px 11px}.onde>div+div{border-left:3px solid var(--medio)}.onde b{display:block;color:var(--cor);font-size:1.07em;margin-bottom:2px}
 .dica{display:grid;grid-template-columns:52px 1fr;gap:13px;align-items:center;border-radius:18px;padding:11px 15px;margin:12px 0;background:#fff6d3;border:3px solid #ffdc77;break-inside:avoid}.dica>i svg{display:block;width:100%;height:auto}.dica b{display:block;font-size:1.1em}
 .helena{display:grid;grid-template-columns:104px 1fr;gap:17px;align-items:end;margin:14px 0 6px;break-inside:avoid}.helena>div{position:relative;align-self:center;background:var(--claro);border-radius:20px;padding:13px 17px;font-weight:700}.helena>div:before{content:'';position:absolute;left:-13px;bottom:24px;border:solid transparent;border-width:9px 15px 9px 0;border-right-color:var(--claro)}
@@ -156,7 +162,7 @@ class Apostila:
             for i,a,c in b['itens']:
                 fig=self.boneco(i) if i in POSES else f'<i>{self.desenho(i)}</i>' if i else ''
                 saida.append(f'<div class="cartao{" largo" if b.get("largo") else ""}">{fig}<h3>{tx(a)}</h3><p>{tx(c)}</p></div>')
-            return f'<div class="cartoes {b.get("colunas","tres")}">'+''.join(saida)+'</div>'
+            return f'<div class="cartoes {b.get("colunas","tres")}{" grande" if b.get("grande") else ""}">'+''.join(saida)+'</div>'
         if t=='onde':
             return '<div class="onde">'+''.join(f'<div><b>{r}</b>{tx(x)}</div>' for r,x in zip(b.get('rotulos',['Em casa','Na escola','Na tela']),b['itens'],strict=True))+'</div>'
         if t=='dica':
@@ -184,7 +190,8 @@ class Apostila:
             logo=ROOT/'packages/community-kids/public/marca/sistema-zero-kids-horizontal-fundo-claro.svg'
             return f'<img class="marca-do-app" src="{dados("image/svg+xml",logo.read_bytes())}" alt="Sistema Zero Kids">'
         if t=='pergunta':
-            return ''.join(f'<div class="pergunta"><b>{tx(q)}</b><div><p class="sim"><strong>Bom sinal</strong>{tx(s)}</p><p class="nao"><strong>Procure outra</strong>{tx(n)}</p></div></div>' for q,s,n in b['itens'])
+            sim,nao=b.get('rotulos',['Bom sinal','Procure outra'])
+            return ''.join(f'<div class="pergunta"><b>{tx(q)}</b><div><p class="sim"><strong>{sim}</strong>{tx(s)}</p><p class="nao"><strong>{nao}</strong>{tx(n)}</p></div></div>' for q,s,n in b['itens'])
         if t=='caminho':
             linhas=[]
             for ask,do,como in b['itens']:
@@ -192,8 +199,11 @@ class Apostila:
             return '<div class="caminho">'+'<p>Não ↓</p>'.join(linhas)+'</div>'
         if t=='escada': return '<div class="escada">'+''.join(f'<div><strong>{tx(a)}</strong> {tx(c)}</div>' for a,c in b['itens'])+'</div>'
         if t=='tabuleiro': return f'<div class="tabuleiro">{self.desenho(b["desenho"])}<div>'+''.join(f'<p style="margin:0 0 9px">{tx(p)}</p>' for p in b['p'])+'</div></div>'
+        if t=='quatro':
+            lugares=[('arvorerio','Árvore com água'),('pedrario','Pedra com água'),('arvore','Árvore sem água'),('pedra','Pedra sem água')]
+            return '<div class="quatro">'+''.join(f'<div>{icone(k)}{x}</div>' for k,x in lugares)+'</div>'
         if t=='interesses': return '<div class="barra"><a class="acao" href="mapa-de-interesses.pdf" target="_blank" rel="noopener">Ver os 84 interesses para imprimir</a></div>'
-        if t=='indice': return self.indice()
+        if t=='indice': return self.indice(b['de'],b['ate'])
         raise ValueError('Bloco desconhecido: '+t)
 
     def celula(self,x):
@@ -201,10 +211,10 @@ class Apostila:
         m=re.match(r'#([\w-]+) (.*)',x,re.S)
         return '<span class="com-icone">'+self.desenho(m[1])+'<span>'+self.texto(m[2])+'</span></span>' if m else self.texto(x)
 
-    def indice(self):
+    def indice(self,de,ate):
         from itertools import groupby
         saida=[]
-        for n,grupo in groupby([p for p in self.paginas if p['id']!='indice'],key=lambda p:p['n']):
+        for n,grupo in groupby([p for p in self.paginas if de<=p['n']<=ate or ate==10 and p['id']=='consultar'],key=lambda p:p['n']):
             links=''.join(f'<a class="mapa-link" data-pagina="{self.numero[p["id"]]}" href="#{p["id"]}"><b>{self.numero[p["id"]]}</b>{escape(p.get("curto",p["title"]))}</a>' for p in grupo)
             saida.append(f'<section><h3>{f'Aula {n}' if n else 'No fim'}</h3>{links}</section>')
         return '<div class="indice">'+''.join(saida)+'</div>'
@@ -227,6 +237,8 @@ class Apostila:
             svg=re.sub(r'<\?xml[^>]*>|<title.*?</title>|<desc.*?</desc>','',FUNDOS[nome].read_text('utf8'),flags=re.S)
             caixa=re.search(r'viewBox="([^"]+)"',svg)[1]
             miolo=re.sub(r'^.*?<svg[^>]*>|</svg>\s*$','',svg,flags=re.S)
+            # Do lado de cá da porta, a maçaneta ficava na altura da orelha do pai e parecia um brinco.
+            if nome=='casa': miolo=miolo.replace('cx="1555"','cx="1752"').replace('cx="1553"','cx="1750"')
             miolo=re.sub(r'\bid="([^"]+)"',rf'id="{nome}-\1"',miolo)
             miolo=re.sub(r'url\(#([^)]+)\)',rf'url(#{nome}-\1)',miolo)
             miolo=re.sub(r'href="#([^"]+)"',rf'href="#{nome}-\1"',miolo)

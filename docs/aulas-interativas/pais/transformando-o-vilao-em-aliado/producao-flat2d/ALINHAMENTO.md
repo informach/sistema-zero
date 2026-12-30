@@ -20,7 +20,7 @@ O pedido do Dedé abre espaço para quem se preocupa com a tela e para quem a v�
 
 Referência consultada no Guia de Perfis Pedagógicos do Sistema Zero de 6 de dezembro de 2026, seção Realizador, a partir da página 206. O adulto é o aprendiz. A idade dos filhos serve para adaptar a conversa em casa. Há diferenças de experiência com cuidado, estudo, leitura e tecnologia mesmo entre pessoas de idade parecida.
 
-A primeira e a última aula se encontram nas páginas 3 e 18 da apostila. O adulto parte de uma necessidade, decide, recebe ajuda, revê o resultado e aplica o fundamento a uma situação diferente. As práticas dão retorno sobre a decisão e admitem nova tentativa. Não há nota por rapidez nem exigência de explicar o vocabulário técnico.
+A primeira e a última aula se encontram na mesma cozinha. O adulto parte de uma necessidade, decide, recebe ajuda, revê o resultado e aplica o fundamento a uma situação diferente. As práticas dão retorno sobre a decisão e admitem nova tentativa. Não há nota por rapidez nem exigência de explicar o vocabulário técnico.
 
 | Aula | Primeira tentativa | O que muda em “E se a situação mudar?” | Como reconhecer a aprendizagem do adulto |
 | --- | --- | --- | --- |
@@ -80,77 +80,65 @@ Na atividade Duas pistas, o objetivo é ligar o carro à bandeira. Primeiro o ad
 
 ### O que as aulas 4 a 10 têm em comum desde a revisão de 30/12/2026
 
-Cada aula abre pela razão de ela existir, nomeia a habilidade depois da cena, diz onde o filho vai precisar dela na escola ou na vida e mostra o que a tela acrescentou ali. Os três jeitos de ajudar da aula 3 voltam com esse nome em todas elas. Há sempre um exemplo para filho mais velho. O número da página da apostila saiu da fala. A ficha aparece junto da aula, e a apostila pode mudar sem nova gravação.
+Cada aula tem três partes, e **cada parte é um vídeo**. Toda parte segue o caminho da aula 3:
 
-| Aula | Por que vale a pena | O que a tela acrescenta | Os três jeitos | Filho mais velho |
-| --- | --- | --- | --- | --- |
-| 4 | Lembrar, comparar e interpretar o que não foi dito | Voltar e pausar no detalhe | Olhar junto, deixar um palpite, escolher um vídeo que dá tempo de pensar | “Me manda o melhor vídeo que você viu hoje” |
-| 5 | Planejar, decidir e trocar de estratégia depois de não dar certo | Ver a consequência na hora e tentar de novo | Ficar ao lado, apontar a placa, usar o jogo que mostra a volta anterior | Jogo em equipe e combinar com os outros |
-| 6 | Contar com começo e pensar em quem ouve | A distância dá um motivo para explicar. O áudio e a mensagem podem ser revistos | Esperar na chamada, perguntar o que o outro entendeu, brincar de descrever um desenho | Reler a mensagem no lugar do amigo |
-| 7 | Analisar, conferir e mudar de ideia | Comparar fontes e registros | Comparar junto, separar materiais e deixar uma pista, usar pesquisa guiada | Trocar “faz pra mim” por “me dá uma pista” |
-| 8 | Imaginar, planejar, fazer, olhar e ajustar | Guardar a primeira versão e testar outra | Inventar junto, pedir para ver depois, escolher uma aula que ensina a técnica | Vídeo editado, música, construção no jogo |
-| 9 | Prever o que o outro vai entender | O computador segue a regra ao pé da letra e mostra o resultado | Jogar, apontar onde ficou em dúvida, escolher uma aula que orienta | O caminho serve para qualquer idade que leia as pistas |
-| 10 | Escolher uma coisa só e fazer acontecer | O plano guarda as respostas e ajuda a rever | O plano sugere o jeito que cabe no dia | Mensagem no meio da tarde |
+1. A ideia, com palavras simples, antes da cena.
+2. A cena com o Dedé ou a Debinha, com pausa para quem assiste responder.
+3. O que cada um fez, que habilidade entrou em ação e o que a tela permitiu.
+4. Como fazer em casa, com frases prontas, e um exemplo com filho maior.
+5. “Então, guarda assim.” A ideia em uma frase, a sua parte, a parte dele e como perceber que deu certo.
+
+Regras da fala, pedidas em 30/12/2026:
+
+* **Sem citar estudo, pesquisa ou instituição.** Fala de forma geral. Nada que faça o pai ou a mãe se sentir culpado por não conseguir ficar junto.
+* **Sem citar a apostila nem os exemplos por idade.** A apostila é um download nos materiais da parte 1 da aula 1, e pronto.
+* **A atividade só recebe o convite, pelo nome.** A fala não explica como ela funciona, porque a atividade pode mudar.
+* **Fala com quem é pai ou mãe.** Não usar “aluno”.
+* **O aplicativo de exemplo** aparece pela marca e pelas telas. Ninguém diz que é da casa.
+
+| Aula | Vídeo 1 | Vídeo 2 | Vídeo 3 |
+| --- | --- | --- | --- |
+| 4 | Assistir junto. O filho para, volta e mostra o que viu | Uma pausa para adivinhar antes de a história contar | Quem escolhe o vídeo. Informação, opinião e propaganda |
+| 5 | O que o jogo pede. Três perguntas para qualquer jogo | O que ele mudou de uma tentativa pra outra | O jogo vira assunto, e ele sabe que pode contar |
+| 6 | Contar uma história pra quem não tava lá | Ouvir e se interessar pelo que o outro disse | Ler o recado com os olhos de quem vai receber |
+| 7 | A pesquisa começa na pergunta | Quem disse, o que mostrou e o que falta | Testar a resposta e contar com as próprias palavras |
+| 8 | Criar uma ideia que é dele | Criar pra outra pessoa e testar | Olhar pro que fez e tentar mais uma vez |
+| 9 | Inventar um jogo é pensar em quem vai jogar | Mudar uma coisa e conferir | O computador segue a regra. Quatro sinais de uma boa aula |
+| 10 | Um plano pequeno, com cinco perguntas | Quando a resposta é não | Tentar uma vez e mudar uma coisa só |
+
+Os três jeitos da aula 3 voltam com o mesmo nome. Quando a atividade orienta, vale o combinado da aula 3: junto na primeira vez, sozinho quando ele já dá conta, e a parte do adulto continua sendo acompanhar.
 
 ### Aula 4. A conversa que nasce do interesse
 
-Júlio tem as mãos molhadas, pede um tempo e volta. Ele realmente não distinguiu os aviões. Dedé compara um lado de cada um e aponta os motores. Se o adulto perguntar o nome do avião e o filho não souber, pode voltar à diferença que o menino queria mostrar. Acolher um gesto já é uma maneira de prosseguir. A meia que some dá espaço para uma previsão, a interrupção da fala do pai mostra a hora de recuar e o anúncio propõe conferir uma afirmação. O diálogo pode ser breve, inclusive por gesto. O guia por idade serve para adaptar a situação à própria casa.
+Júlio realmente não distinguiu os aviões. Dedé volta o vídeo e aponta os motores. Se o filho quase nunca chama, o adulto entra contando uma coisa que viu, sem cobrar resposta. Na história da meia, a pausa deixa a criança descobrir sozinha. A Debinha também pede silêncio, e o pai acolhe: uma pausa dessas de vez em quando já rende assunto. Tem dia que não dá pra ficar até o fim, e isso faz parte. Na terceira parte, escolher um vídeo para mostrar ao pai já faz o filho lembrar e comparar. O anúncio do fone junta três coisas no mesmo vídeo.
 
-O celular que vibra é do pai. Guardá-lo e cumprir o que combinou mostra algo que está ao alcance do adulto mesmo que a criança não diga uma palavra.
+### Aula 5. O que o jogo pede
 
-A cena Sem convite dá uma segunda oportunidade a quem costuma se aproximar só na hora de desligar. O adulto pode reparar uma resposta defensiva ou acolher um pedido de silêncio. No roteiro, Dedé aceita rever o trecho. Na prática, ele prefere assistir sozinho. As duas respostas têm lugar no curso.
+Três perguntas servem para qualquer jogo: o que ele decide, o que aconteceu por causa disso e se dá para tentar de outro jeito. Na curva, as duas tentativas do Dedé terminam fora da pista. Na segunda ele foi mais longe, e é isso que o pai conta pra ele. Quando o filho já chega triste, acolher vem antes de falar do jogo. Diante de um contato estranho, a primeira reação do pai decide se o filho vai contar de novo. O relato do André é experiência da família da Helena.
 
-A terceira parte começa pelos vídeos curtos em sequência. Escolher um para mostrar ao pai faz o filho parar, lembrar e comparar. Depois vem o anúncio do fone, com três coisas no mesmo vídeo. O que dá para conferir, o que é opinião e o que é propaganda. Os dezessete estudos ficam ao lado da cena em que a menina pede silêncio, porque a companhia importa mais do que a quantidade de perguntas.
+### Aula 6. Quem tá do outro lado
 
-### Aula 5. Antes e durante a partida
+A avó não sabe quem é o Pedro. O pai segura a resposta, e o Dedé conta o que faltou. Depois ele se perde no meio da conversa e retoma pelo último pedaço que ouviu. A mensagem “Não vou.” mostra o que se perde por escrito: o Léo achou que o Dedé tava bravo.
 
-A primeira parte junta o combinado de horário com a pergunta que dá sentido à aula. O que esse jogo pede dele? Cada tipo de jogo exercita uma coisa, e três perguntas servem para qualquer um. O que ele decide, o que aconteceu por causa disso e se dá para tentar de outro jeito. A proposta de montar um jogo foi para o fim da terceira parte, logo antes da prática, e não interrompe mais a escolha da partida.
+### Aula 7. O que falta conferir
 
-Oferecer três opções sem ordem de preferência. Observar um jogo que o filho já conhece, escolher um pronto pelo tipo de decisão ou adaptar uma partida de matemática. Em Criar um jogo, a família define figura, total e apoio inicial. Mesmo no modo de cálculo mental, a criança pode abrir o quadro e observar as peças. As três rodadas deixam a criança escolher como completar o quadro, receber uma pista pelo que sobra ou falta e tentar de novo. O objetivo é praticar a composição de uma quantidade. Acertar uma rodada não mede desenvolvimento geral.
+O melhor avião depende do que se quer saber. No primeiro resultado, quem vende mostra só um dos aviões. No segundo, uma turma testou os dois. Em casa, os lançamentos podem contrariar o palpite. Quando a inteligência artificial faz o trabalho, o Dedé não aprende. A saída é mudar o pedido, conferir e respeitar a idade mínima. As distâncias são fictícias.
 
-O pai descobre antes se cabe uma partida. Na mesma curva, as duas tentativas de Dedé terminam fora da pista. Na segunda ele chegou mais longe. A prática distingue a terceira tentativa, feita pelo adulto, daquilo que o menino realizou. O filho ainda não ganhou, mas mudou o momento de soltar. O pai ganha algo específico para comentar. A situação de contato indevido muda a prioridade para proteger. O relato de Helena sobre os jogos e André mostra como um assunto de interesse genuíno abriu espaço para outros assuntos. É um relato da família, sem generalizar a experiência.
+### Aula 8. Uma ideia que é dele
 
-A mochila é a pista de que se trata de outra tarde. A frase “nem me escolheram pro time” antecede o jogo. Acolher vem antes de instruir. Sentar perto pode bastar quando o filho prefere o silêncio. O relato do André continua identificado como experiência da família.
-
-### Aula 6. Quem vai contar?
-
-O interesse da família pelo jogo abriu espaço para o Dedé conversar. A ligação com a avó tem outra função. É a tela que permite a troca entre os dois. O adulto experimenta quando esperar, oferecer o começo ou ceder a vez. Testar um áudio sem o gesto torna visível a necessidade de pensar em quem ouve. A criança pode recusar.
-
-A mensagem “Não vou.” mostra o que se perde por escrito. O Léo achou que o Dedé estava bravo. O pai só pede que ele leia como se fosse o amigo, e o menino descobre o que faltou.
-
-### Aula 7. O que falta conferir?
-
-O tubarão-azul fica na opção “Pesquisa da escola” da prática. Na aula, a turma testou ambos os modelos e o vendedor mostrou apenas um. O pai ajuda o filho a perguntar qual comparação sustenta a resposta. Em casa, repetir o teste pode contrariar o palpite. Há também caminhos para a pesquisa escolar e para uma resposta de IA sem fonte verificável. Os exemplos de distância são fictícios.
-
-A inteligência artificial ganhou uma cena própria. O trabalho ficou pronto e o Dedé não sabe explicar o assunto com as palavras dele. A saída não é proibir. É mudar o pedido, conferir a fonte e respeitar a idade mínima do aplicativo. Com os menores, quem usa é o adulto.
-
-### Aula 8. Dar uma escolha de verdade
-
-O assunto preferido é apenas o começo. A prática cruza quatro temas e quatro ações, incluindo a possibilidade de usar outro interesse. Um filho pode desenhar as asas, modelar o abrigo, fotografar uma sequência ou explicar uma ideia. A seta do mapa é um teste de comunicação. A tela do visitante esconde o destino e aceita inclusive “Fiquei em dúvida”. No teste individual há uma leitura possível. Se outra pessoa participar, o retorno reflete o que ela escolheu. A escolha do convidado não é gravada no progresso. O truque do gato é um teste de planejamento. Na escola, o responsável pode ler uma instrução e relatar onde se confundiu. Ele deixa a decisão de corrigir com a criança.
-
-A tela entra quando resolve um problema concreto, como comparar duas cores sem perder a primeira versão em papel. A criança pode preferir continuar no papel. Para saber se um aplicativo deixa criar, uma pergunta basta. Se outra criança usasse, ia sair igualzinho?
+Para saber se um aplicativo deixa criar, uma pergunta basta: se outra criança usasse, ia sair igualzinho? A tela entra quando ajuda a ideia a crescer. Se a criança tá feliz no papel, deixa pintar. A seta do mapa é um teste com outra pessoa. O truque do gato mostra o caminho de toda ideia: imaginar, planejar, fazer, olhar e ajustar.
 
 ### Aula 9. O que inventar um jogo acrescenta
 
-A aula percorre o caminho inteiro de quem cria. Imaginar, inventar as regras, explicar, prever, testar, descobrir o que deu errado, corrigir e tentar de novo. No exemplo do passarinho, quatro sinais mostram uma boa orientação. Uma coisa de cada vez, decisão com a criança, resultado na hora e pista em vez de resposta. Os sinais servem para escolher qualquer atividade, de qualquer lugar.
-
-Na aula 5 o adulto monta uma brincadeira para o filho. Aqui a autoria é da criança. Em Cadê o pássaro?, a aula orienta a sequência de blocos e o projeto dá retorno. A criança escolhe e testa o tempo de espera. O adulto pode ser jogador. O curso continua inteiramente praticável com as cartas e a atividade que já acompanham a aula.
-
-A seta ambígua já mostrou que a intenção de quem desenha pode ser diferente da leitura de outra pessoa. Quem inventa as regras lida com a mesma questão. Antes de passar a vez, quem cria pode antecipar quantas respostas a regra aceita. O jogo esconde essa previsão e o lugar escolhido, recebe o palpite de quem joga e só então revela as cartas compatíveis. Mudar a regra limpa a previsão anterior.
-
-Aqui a autora escolheu uma brincadeira de dedução. Se a intenção fosse um jogo de sorte, uma pista aberta poderia ter outra função. O teste da regra depende do que se queria inventar.
+A Debinha esconde o filhote e a primeira pista serve para dois lugares. Quem joga conta a dúvida em voz alta, e quem inventou percebe o que faltou. O exemplo do passarinho mostra o computador fazendo exatamente o que ela mandou. Os quatro sinais servem para escolher qualquer atividade, de qualquer lugar: uma coisa de cada vez, decisão com a criança, resultado na hora e pista em vez de resposta.
 
 * Perto da água e na fileira de cima deixam duas cartas. Um acerto pode ser sorte.
-* Com água e sem água se contradizem. A criança encontra um problema na regra.
-* Com água e atrás da árvore deixam uma carta. Se o filhote estava na pedra, a regra ainda precisa de revisão.
-
-O computador aplica duas condições à mesma carta. O resultado marca em qual das duas verificações cada carta saiu. Essa informação permite rever só a pista que afastou o esconderijo. A criança escolhe as condições, prevê, espera o teste e pode mudar uma delas. É uma primeira experiência de criação de jogos que funciona com o curso aberto ou com os quatro desenhos da apostila. A brincadeira é uma possibilidade completa e opcional.
+* Árvore e pedra se contradizem. Não sobra nenhuma, e a criança descobre o problema na regra.
+* Perto da água e atrás de uma árvore deixam uma carta.
 
 ### Aula 10. Voltar à própria família
 
-A aula monta um plano completo com o Dedé antes de pedir o do responsável. São cinco perguntas. Quando a tela já aparece, do que ele gosta, o que vale exercitar, de que jeito dá para participar e o que dizer. A fala chama uma atividade só, o Plano Telas Aliadas. O curso termina na cozinha da primeira cena, com o mesmo pedido e outra resposta do pai.
-
-Na aula 4, o gato entrou no tênis. Em outra tarde, a bicicleta veio primeiro e o pai retomou o assunto. No vídeo novo, a orelha do gato aparece na mochila. O que ele guardou da conversa é um começo de assunto longe da tela. Em outra, talvez a decisão certa seja só garantir a hora do banho. A prática devolve a cena da página 3 à memória do responsável. Ele escolhe a situação, a ocasião, um limite, a forma de participar e quanto consegue acompanhar, edita uma frase e revisa a tentativa. Cada combinação produz um cartão. A sugestão considera o tipo de atividade e uma de cinco disponibilidades do responsável. Um horário apertado não significa que a criança já pode ficar sozinha. O adulto pode adaptar o que vai dizer e observar como a criança respondeu. Quando volta ao plano, escolhe um de seis desfechos. O exemplo de ajuda depende da situação. Se precisar de uma pista na corrida, deixe o controle na mão do jogador. Se quiser apoio ao desenhar, descubra se segurar a folha já resolve. A página 18 aceita como resultado “ele não quis”, “não coube” ou “ficamos sem tela”. O plano tem utilidade mesmo se a criança não quiser jogar ou criar.
+A aula monta um plano completo com o Dedé antes de pedir o do responsável. São cinco perguntas: quando a tela já aparece, do que ele gosta, o que vale exercitar, de que jeito dá para participar e o que dizer. Quando a resposta é não, o convite continua de pé. No dia sem tempo nenhum, entra a atividade que orienta, deixada pronta antes. O curso termina na cozinha da primeira cena, com o mesmo pedido e outra resposta do pai. A fala chama uma atividade só, o Plano Telas Aliadas.
 
 ## Como adaptar sem transformar a conversa em prova
 

@@ -52,6 +52,7 @@ for i,meta in enumerate(layout):
         w.rect=pdf.Rect(rect)+(4,2,-4,-2)
         page.add_widget(w)
     # O navegador também imprime os destinos do sumário. Substituí-los por um por ficha.
+    # O índice ocupa as páginas 2 e 3.
     if meta['links']:
         for link in page.get_links():
             page.delete_link(link)
@@ -77,9 +78,10 @@ def field_name(widget):
     return widget['/T']
 widgets=[field_name(a.get_object()) for p in reader.pages for a in p.get('/Annots',[]) if a.get_object().get('/Subtype')=='/Widget']
 assert set(reader.get_fields())==set(names)==set(widgets)
-print('Verificação',len(names),len(widgets),len(doc),len(doc[1].get_links()))
+indice=len(doc[1].get_links())+len(doc[2].get_links())
+print('Verificação',len(names),len(widgets),len(doc),indice)
 paginas=json.loads(Path(__file__).with_name('caderno-conteudo.json').read_text('utf8'))
-assert len(names)==len(widgets)==sum(len(p['fields']) for p in paginas) and len(doc)==len(paginas)+1 and len(doc[1].get_links())==len(doc)-2
+assert len(names)==len(widgets)==sum(len(p['fields']) for p in paginas) and len(doc)==len(paginas)+1 and indice==len(doc)-3
 target.write_bytes(raw)
-print(len(doc),'páginas,',len(names),'campos e',len(doc[1].get_links()),'links no índice.')
+print(len(doc),'páginas,',len(names),'campos e',indice,'links no índice.')
 doc.close()

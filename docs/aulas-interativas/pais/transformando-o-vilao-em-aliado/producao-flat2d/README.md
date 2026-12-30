@@ -37,11 +37,11 @@ Para chamar uma prática, gravar apenas um convite direto. As instruções sobre
 
 ## Referências e exemplo da plataforma
 
-Na aula 5, a demonstração de sete estrelas usa a atividade Criar um jogo do próprio curso. A referência é Dá dez, da extensão Jogo de Treino. A versão curta não precisa instalar a extensão, ter acesso ao Estúdio ou comprar outro curso. Mostrar as sete estrelas antes de acrescentar quatro. Uma sobra, e o desafio continua. O adulto escolhe o tema, o total e se a primeira tentativa começa com o quadro ou de cabeça. A plataforma prepara as rodadas.
+Na aula 5, a cena das sete estrelas mostra um jogo de completar dez que o adulto pode montar. A referência é Dá dez, da extensão Jogo de Treino. Mostrar as sete estrelas antes de acrescentar quatro. Uma sobra, e o desafio continua. A fala não cita a ferramenta nem ensina a usar.
 
-Nas aulas de 1 a 9, a referência chega junto do exemplo que ajuda a explicar. Os atalhos para as fontes ficam na leitura. Em gravação futura, conservar o tempo da fala natural e um crédito curto, sem animação de entrada que cubra o objeto nem referência bibliográfica narrada. Para a UNESCO, distinguir o relatório educacional da aplicação doméstica. Não extrapolar os resultados do estudo de crianças de até seis anos à Debinha. Na aula 6, o capítulo de Papert e Harel fundamenta a autoria e a possibilidade de rever um objeto que outra pessoa experimentou.
+As aulas não citam estudos, pesquisas nem instituições. O que a gente sabe entra na fala traduzido para o pai, de forma geral, sem fazer ninguém se sentir culpado por não conseguir sentar junto. As fontes ficam na [pesquisa](../pesquisa.md), para a equipe.
 
-Na aula 9, a única fala sobre a plataforma se baseia em [Cadê o pássaro?](../../../explorador/criacao-de-jogos/roteiros/cade-o-passaro.md), em que os comandos fazem o pássaro sumir, esperar e aparecer. O adulto pode relatar o que viu e deixar a criança testar uma mudança. Na parte 3, mostrar somente a tarefa no Estúdio. Usar [o manifesto do projeto](../../../explorador/criacao-de-jogos/cade-o-passaro/aula-2.manifesto.json) para conferir a sequência, o comando Rodar e a dica em Verificar projeto. Mostrar a decisão da criança sobre a duração da espera e o adulto jogando. Voltar às cartas. Sem vitrine, preços, presente, convite comercial ou promessa de independência. A referência ao exemplo não implica endosso dos pesquisadores ou das instituições.
+O Sistema Zero Kids aparece nas aulas 3 a 9 como exemplo, só pela marca e pelas telas de verdade. Ninguém diz que é da casa. Sem vitrine, preço, presente ou convite comercial. As fotos estão em `recursos/transformando-o-vilao-em-aliado/telas/`. Se o jogo mudar, refazer as fotos e conferir a fala. Na aula 9, conferir a sequência do passarinho pelo [manifesto do projeto](../../../explorador/criacao-de-jogos/cade-o-passaro/aula-2.manifesto.json).
 
 ## Voz e pausas na gravação
 
@@ -86,6 +86,7 @@ python -B "$r/testar_mapa.py"
 python -B "$r/testar_participacao.py"
 foreach ($motor in 'chrome','firefox','webkit') {
     python -B "$r/testar_praticas.py" $motor
+    python -B "$r/testar_materiais.py" $motor
     bun "$r/conferir-player.ts" $motor
 }
 ```

@@ -14,15 +14,23 @@ Na primeira aula, a gente trocou uma pergunta. Em vez de “Como é que eu tiro 
 
 **Helena**
 
-E você não começa do zero. Ao longo do curso, você foi marcando do que seu filho gosta, o que ele costuma fazer nas telas e onde ele mais precisa da sua ajuda. Agora essas respostas vão trabalhar pra você.
+E você não começa do zero. Você já sabe do que seu filho gosta, o que ele costuma fazer nas telas e onde ele mais precisa da sua ajuda. Agora isso tudo vai trabalhar pra você.
 
-## 2. O plano do Dedé
+## 2. O que é um plano aqui?
 
-Parte 1 · Situação · [Ensaiar](ensaio.html#10-2)
+Parte 1 · Explicação · [Ensaiar](ensaio.html#10-2)
 
 **Helena**
 
-Vamos montar um plano juntos, usando o Dedé de exemplo. São cinco perguntas.
+Quando eu falo em plano, não é uma tabela na geladeira com horário pra tudo. É decidir, antes, uma coisa pequena. Em que momento você vai entrar, o que você quer que ele exercite e o que você vai dizer. Porque, na correria, ninguém lembra de nada disso na hora.
+
+## 3. O plano do Dedé
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#10-3)
+
+**Helena**
+
+Vamos montar um juntos, usando o Dedé de exemplo. São cinco perguntas.
 
 **Helena narra**
 
@@ -38,7 +46,7 @@ A terceira. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e tra
 
 **Helena narra**
 
-A quarta. De que jeito dá pra participar hoje? Com a panela no fogo, não dá pra sentar do lado. Vai ser uma pista.
+A quarta. De que jeito dá pra participar hoje? Com a panela no fogo, não dá pra sentar do lado. Vai ser uma pista, mostrando por onde começar.
 
 **Helena narra**
 
@@ -46,15 +54,15 @@ E a quinta. O que ele vai dizer?
 
 **Júlio**
 
-Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual?
+Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual? Começa pela asa!
 
 **Dedé**
 
-Fácil, pai! Eu paro bem na asa e te mostro!
+Fácil, pai! Eu paro o vídeo e te mostro!
 
-## 3. Um minuto do Júlio
+## 4. Um minuto do Júlio
 
-Parte 1 · Explicação · [Ensaiar](ensaio.html#10-3)
+Parte 1 · Explicação · [Ensaiar](ensaio.html#10-4)
 
 **Helena**
 
@@ -70,9 +78,9 @@ Agora pensa na sua casa. Em que momento do dia a tela já aparece e daria pra vo
 
 Esperar 6 segundos em silêncio.
 
-## 4. Cada idade, um convite
+## 5. Cada idade, um convite
 
-Parte 1 · Aplicação · [Ensaiar](ensaio.html#10-4)
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#10-5)
 
 **Helena**
 
@@ -80,15 +88,39 @@ Se o seu filho é pequeno, esse momento pede companhia. O plano pode ser sentar 
 
 **Helena**
 
-E escolhe uma coisa só. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Uma frase que acontece vale mais do que dez que ficam na intenção.
+Só não tenta mudar tudo de uma vez. Quem resolve virar outra pessoa na segunda-feira costuma desistir na quarta. Uma frase que acontece vale mais do que dez que ficam na intenção.
 
-## 5. O passeio veio primeiro
+## 6. O plano, em poucas palavras
 
-Parte 2 · Situação · [Ensaiar](ensaio.html#10-5)
+Parte 1 · Fechamento · [Ensaiar](ensaio.html#10-6)
 
 **Helena**
 
-O plano entra na vida da sua casa do jeito que ela é. Tem dia em que outra coisa vem primeiro. Olha essa tarde.
+Então, guarda assim. Um plano é uma frase certa, num momento que já existe na sua casa.
+
+**Helena**
+
+A sua parte é escolher o momento e fazer o convite. A parte dele é pensar, mostrar e explicar.
+
+**Helena**
+
+E sabe como você percebe que é um bom plano? Quando ele cabe até numa terça-feira corrida.
+
+## 7. O plano serve pra vocês
+
+Parte 2 · Explicação · [Ensaiar](ensaio.html#10-7)
+
+**Helena**
+
+Todo plano encontra a vida de verdade. Tem dia de chuva, tem dia de visita, tem dia em que ele diz não. E tudo bem. O plano existe pra ajudar vocês, e não pra vocês ficarem presos nele. Vamos ver três tardes diferentes.
+
+## 8. O passeio veio primeiro
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#10-8)
+
+**Helena**
+
+Na primeira, outra coisa vem na frente.
 
 **Júlio**
 
@@ -124,9 +156,13 @@ Esperar 5 segundos em silêncio.
 
 Ele precisou lembrar que o pai ainda não tinha visto. E escolher o que contar sem entregar o gato. Dessa vez quem parou o vídeo na hora certa e quem deu a pista foi o filho. Você começa ajudando e, um dia, percebe que ele aprendeu a ajudar também.
 
-## 6. Agora não, pai
+## 9. Agora não, pai
 
-Parte 2 · Impasse · [Ensaiar](ensaio.html#10-6)
+Parte 2 · Impasse · [Ensaiar](ensaio.html#10-9)
+
+**Helena**
+
+Na segunda tarde, o convite não funciona.
 
 **Júlio**
 
@@ -146,9 +182,9 @@ Como você deixaria o convite de pé sem insistir agora?
 
 Esperar 4 segundos em silêncio.
 
-## 7. Depois você me chama
+## 10. Depois você me chama
 
-Parte 2 · Resposta · [Ensaiar](ensaio.html#10-7)
+Parte 2 · Resposta · [Ensaiar](ensaio.html#10-10)
 
 **Júlio**
 
@@ -168,11 +204,19 @@ Daquela que vocês ficaram tentando ontem? Como é que ele fez?
 
 **Helena**
 
-O pai guardou um detalhe e, quando o filho voltou, tinha assunto. Com os pequenos, um gesto já pode ser um convite. Se a criança apontar, acompanhe o dedo. Se quiser brincar junto, ofereça duas opções que você consegue cumprir.
+O pai guardou um detalhe e, quando o filho voltou, tinha assunto. Se ele tivesse insistido, ou ficado chateado, talvez o Dedé nem viesse contar.
 
-## 8. Faz pra mim?
+**Helena**
 
-Parte 2 · Aplicação · [Ensaiar](ensaio.html#10-8)
+Com os pequenos, o convite às vezes vem sem palavra. Ele aponta pra tela, e você olha. Ele te puxa pela mão, e você diz o que dá. “Quer que eu veja um pedacinho agora ou que eu sente com você depois do jantar?”
+
+## 11. Faz pra mim?
+
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#10-11)
+
+**Helena**
+
+E, na terceira tarde, o pedido é outro.
 
 **Debinha**
 
@@ -190,47 +234,99 @@ Segura aqui que eu vou tentar.
 
 Ela sabia o que queria desenhar. O papel é que tava escorregando. Quando você não souber se é hora de fazer junto, de dar uma pista ou de deixar com a atividade, pergunte. Muitas vezes seu filho sabe de que ajuda precisa.
 
-**Helena**
+## 12. E no dia em que não sobra nem um minuto?
 
-E naqueles dias em que não sobra nem um minuto? É aí que uma atividade bem orientada vale ouro. Você escolhe com calma no fim de semana, usando aqueles quatro sinais, e ela já fica pronta pra terça-feira corrida. Com os pequenos, deixe pra uma hora em que você possa ficar perto.
-
-## 9. A sua primeira frase
-
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#10-9)
+Parte 2 · Passo a passo · [Ensaiar](ensaio.html#10-12)
 
 **Helena**
 
-Lembra das cinco perguntas que a gente fez com o Dedé? O Plano Telas Aliadas faz esse caminho com você. Ele junta o que você marcou desde a primeira aula e sugere por onde começar, com o assunto do seu filho, a habilidade que você quer que ele pratique e um jeito de participar.
+Tem dia que não dá nem pra uma frase. Aí entra a atividade que orienta. Num dia mais calmo, você escolhe usando aqueles quatro sinais e faz a primeira vez com ele. Quando a correria chegar, ela já tá pronta.
 
 **Helena**
 
-Ele traz até uma sugestão do que dizer. Só que quem conhece o seu filho é você. Se a frase não tiver a sua cara, mude. Pode ser mais curta, mais engraçada, do jeito que vocês falam em casa.
+Se ele ainda é pequeno, ou se não tá dando conta, deixa pra uma hora em que você possa ficar perto. Se ele já consegue, pode seguir sozinho. E, no fim do dia, você pede “Me mostra como você fez?”
+
+## 13. O convite, em poucas palavras
+
+Parte 2 · Fechamento · [Ensaiar](ensaio.html#10-13)
 
 **Helena**
 
-Pense na primeira frase que você diria pro seu filho. Ela tem a sua cara?
+Então, guarda assim. Quando ele diz não, o convite continua de pé.
+
+**Helena**
+
+A sua parte é convidar, perguntar de que ajuda ele precisa e saber esperar. A parte dele é escolher a hora.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando quem faz o convite é ele.
+
+## 14. A sua primeira frase
+
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#10-14)
+
+**Helena**
+
+Lembra das cinco perguntas que a gente fez com o Dedé? Agora quem responde é você, pensando na sua casa. O momento, o assunto, o que vale a pena exercitar, o seu jeito de participar e a frase.
+
+**Helena**
+
+E capricha na frase. Quem conhece o seu filho é você, então ela precisa ter a sua cara. Pode ser mais curta, mais engraçada, do jeito que vocês falam em casa.
+
+**Helena**
+
+Pense na primeira frase que você diria pro seu filho. Ela soa como você?
 
 Esperar 6 segundos em silêncio.
 
-## 10. O que aconteceu de verdade?
+## 15. O que aconteceu de verdade?
 
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#10-10)
-
-**Helena**
-
-Depois de tentar, repara no que ele fez. “Ele me mostrou a diferença entre os motores.” Olha aí, ele comparou e explicou. E se eu perguntei bem na hora do pouso e ele pediu silêncio? Eu não preciso jogar o plano fora. Mudo uma coisa só. Da próxima vez, espero o vídeo terminar.
+Parte 3 · Explicação · [Ensaiar](ensaio.html#10-15)
 
 **Helena**
 
-Percebe que é o mesmo caminho que o Dedé fez com o carrinho e a Debinha fez com a cabana? Tentar, olhar o que aconteceu, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
+Depois de tentar, repara no que ele fez. “Ele me mostrou a diferença entre os motores.” Olha aí, ele comparou e explicou. E se você perguntou bem na hora do pouso e ele pediu silêncio? Não precisa jogar o plano fora. Muda uma coisa só. Da próxima vez, espera o vídeo terminar.
 
 **Helena**
 
-E tem dia em que o plano espera. “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Seu filho vem antes do plano.
+Percebe que é o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana? Tentar, olhar o que aconteceu, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
 
-## 11. A mesma cozinha
+**Helena**
 
-Parte 3 · Situação · [Ensaiar](ensaio.html#10-11)
+E tem dia em que o plano espera. Ele chega triste, vocês sentam um pouco na varanda e ele te conta do recreio. Seu filho vem antes do plano.
+
+## 16. A sua primeira semana
+
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#10-16)
+
+**Helena**
+
+Então, a sua primeira semana pode ser assim. Hoje, você escolhe a frase. Amanhã, ou no primeiro dia que der, você fala. No fim da semana, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mudo na próxima?
+
+**Helena**
+
+Se funcionou, repete com outro assunto. Se não funcionou, muda uma coisa e tenta de novo. É pouco, eu sei. E é de pouquinho em pouquinho que isso vira o jeito da sua casa.
+
+## 17. A primeira semana, em poucas palavras
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#10-17)
+
+**Helena**
+
+Então, guarda assim. Tenta uma vez, olha o que aconteceu e muda uma coisa só.
+
+**Helena**
+
+A sua parte é experimentar e reparar. A parte dele é a de sempre. Pensar, escolher e testar.
+
+**Helena**
+
+E sabe como você percebe que tá funcionando? Quando seu filho tá na tela e você sabe a hora de entrar, o que dizer e a hora de deixar com ele.
+
+## 18. A mesma cozinha
+
+Parte 3 · Situação · [Ensaiar](ensaio.html#10-18)
 
 **Helena**
 
@@ -252,9 +348,9 @@ Um avião que pousa na água! Quer ver?
 
 Na água? Essa eu quero que você me explique!
 
-## 12. Uma aliada na sua casa
+## 19. Uma aliada na sua casa
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#10-12)
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#10-19)
 
 **Helena**
 

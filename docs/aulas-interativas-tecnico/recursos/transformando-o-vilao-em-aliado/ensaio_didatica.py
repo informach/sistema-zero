@@ -45,17 +45,20 @@ def publicar(ensaios, prod, fontes, put):
     for nome,svg in quadros_estrada():
         desenho=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')
         artes[nome]='data:image/svg+xml;base64,'+b64encode(desenho.encode()).decode()
-    # A marca e as telas do aplicativo que a aula 3 mostra como exemplo.
+    # A marca e as telas do aplicativo que as aulas mostram como exemplo.
     marca=imagem('packages/community-kids/public/marca/sistema-zero-kids-horizontal-fundo-claro.svg')
     logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#fff"/><image href="'+marca+'" x="350" y="330" width="900" height="240"/></svg>'
     artes['kids-marca']=marca
     artes['kids-logo']='data:image/svg+xml;base64,'+b64encode(logo.encode()).decode()
     for tela in sorted(Path(__file__).with_name('telas').glob('*.webp')):
         artes[tela.stem]='data:image/webp;base64,'+b64encode(tela.read_bytes()).decode()
-    for nome in sorted({'blocos','desenho','tablet','livro','mapa','loja','relogio','fala','coracao'} | set(AULA_DOIS) | set(APOIOS) | {'volta','casa','aviao2','arvorerio','pedrario','arvore','pedra'} | {c['arte'] for a in ensaios for c in a['cenas']}):
+    from imagens_aulas import aplicar, nomes
+    for nome in sorted(nomes() | {'blocos','desenho','tablet','livro','mapa','loja','relogio','fala','coracao'} | set(AULA_DOIS) | set(APOIOS) | {'volta','casa','aviao2','arvorerio','pedrario','arvore','pedra'} | {c['arte'] for a in ensaios for c in a['cenas']}):
         if nome in artes: continue
         desenho=icone(nome).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')
         artes[nome]='data:image/svg+xml;base64,'+b64encode(desenho.encode()).decode()
+    for aula in ensaios:
+        aula['partes']=[p for p in aula.pop('titulos')]
     from abertura import paineis
     paineis(artes,ensaios[0]['cenas'],icone)
     # O chinelo não aparece até a resposta da primeira pausa. A ponta da toalha só recebe destaque quando a Debinha a identifica na gravação.
@@ -122,16 +125,10 @@ def publicar(ensaios, prod, fontes, put):
     objetos('E qual é a minha parte?',f1='tablet',f3='relogio')
     mostrar('Atividade que orienta, em poucas palavras',f1='carta-parou carta-dica')
     mostrar('Como isso cabe na minha casa?',f1='dedos dedo dica',f3='chegada carta-chegou')
-    recado=next(c['falas'] for c in ensaios[5]['cenas'] if c['texto']=='Uma brincadeira que orienta')
-    for fala in recado:
-        if 'dois desenhos' in fala['texto'] or 'gato amarelo' in fala['texto']:
-            fala['painel']=['gatoFora','gato']
     jogo=next(c['falas'] for c in ensaios[4]['cenas'] if c['texto']=='Um jogo feito por você')
     jogo[1]['painel']=['quadrodez']
     jogo[2]['painel']=['sobrou']
-    jogo[3]['jogoCasa']=True
-    for f in next(c['falas'] for c in ensaios[8]['cenas'] if c['texto']=='Quem já preparou o caminho'):
-        f['objeto']='esconde'
+    aplicar(ensaios,artes)
     artes['ambiente']=imagem('art/aulas/estudio/jantar-casa.svg')
     for n, aula in enumerate(ensaios,1):
         cenas = aula['cenas']
