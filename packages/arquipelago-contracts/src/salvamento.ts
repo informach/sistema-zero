@@ -380,6 +380,7 @@ const itemDaIlha = z.enum([
   'parasol',
   'tent',
   'mush',
+  'rodaVento',
 ])
 const casaDaIlha = z.strictObject({
   obra: ObraDaCasaSchema,
@@ -454,6 +455,24 @@ const composicao = z.tuple([marcaDaIlha(2), marcaDaIlha(2), marcaDaIlha(2)])
 const planoDaIlha = z
   .partialRecord(
     z.enum([
+      'nivelA',
+      'nivelB',
+      'passoA',
+      'passoB',
+      'bancaA',
+      'bancaB',
+      'bancaC',
+      'pedidos',
+      'fila',
+      'turno',
+      'guia',
+      'plateia',
+      'intervalo',
+      'finale',
+      'achados',
+      'rotina',
+      'abrigo',
+      'visitasCampo',
       'sinal',
       'cais',
       'curva',
@@ -568,6 +587,7 @@ const paginaDoMapa = z.strictObject({
   recorde: z.int().positive().max(3600000).optional(),
 })
 const segundoMapa = z.strictObject({
+  bilhetes: marcaDaIlha(63).optional(),
   paginas: z
     .array(paginaDoMapa)
     .max(23)

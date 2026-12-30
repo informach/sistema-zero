@@ -2,7 +2,9 @@ import * as T from 'three'
 import { centroDoRio, onda } from './aguas'
 import { desenho, especies, percurso, proxima, rotaRio, sequencia, tem } from './autoria'
 import { locais } from './expedicoes'
+import { montarFeira } from './feira'
 import { atracoes } from './passeios'
+import { arquibancada } from './vida'
 
 const { sin, cos, PI } = Math
 const cor = [0x1980ff, 0xffbf24, 0xff497e, 0x21ccb1]
@@ -273,7 +275,8 @@ export function palco(c) {
       })
     }
   }
-  if (id === 7 || id === 8) {
+  if (id === 8) return montarFeira(c)
+  if (id === 7) {
     const toldo = obj('parasol', -4, 0, 2, 3.5)
     const pratos = lista(2, (j) =>
       ['carrots', 'tomato', 'couve'].map((k, i) =>
@@ -370,10 +373,13 @@ function montarPista({ id, x, y, z, bloco, obj, solid, land, world, grupo, mater
       linha.geometry.setDrawRange(0, tamanho)
       if (tamanho) rastro.needsUpdate = true
     }
+    for (const k of ['nivelA', 'nivelB', 'passoA', 'passoB']) atual = atual * 81 + d[k]
     if (atual === anterior) return
     anterior = atual
     const pontos = percurso(id, d)
-    vao.geometry.setFromPoints(pontos.map((p) => new T.Vector3(p.x - x, p.h + 0.05, p.z - z)))
+    vao.geometry.setFromPoints(
+      pontos.map((p) => new T.Vector3(p.x - x, land(p.x, p.z) - y + p.h + 0.05, p.z - z)),
+    )
     vao.geometry.computeBoundingSphere()
     pontos.forEach(({ x: a, z: b, h }, j) => {
       const p = pads[j],
@@ -392,6 +398,7 @@ function montarPista({ id, x, y, z, bloco, obj, solid, land, world, grupo, mater
       if (p.tronco) p.tronco.position.set(dx, dy - 0.7, dz)
       p.hit.setTranslation({ x: a, y: topo - 0.13, z: b })
     })
+    catavento.position.z = pontos[6].z - z
     catavento.position.x = pontos[6].x - x + 2.6
     catavento.rotation.y = (d.vento - 1) * 1.2
     world.step()
@@ -553,8 +560,8 @@ function teatro({ id, x, y, z, bloco, obj, parque }, marca, linhas) {
   }
   luneta.position.set(101.65 - x, piso + 11, -104 - z)
   const palco = bloco(112 - x, piso + 0.21, -80 - z, 7, 0.36, 3.4, 0x9b6438)
-  const sombra = marca(112 - x, piso + 0.45, -80 - z, 0, 1.55)
-  sombra.rotation.x = -PI / 2
+  const sombras = lista(3, (i) => marca(112 - x, piso + 0.45, -80 - z, i, 1.55))
+  for (const o of sombras) o.rotation.x = -PI / 2
   return (d, t, a) => {
     espelho.rotation.y = (d.angulo - 1) * 0.71
     espelho.visible = id === 9 && d.etapa === 0
@@ -568,10 +575,14 @@ function teatro({ id, x, y, z, bloco, obj, parque }, marca, linhas) {
     luneta.visible = d.etapa === 3
     luneta.position.x = 101.65 - x + (d.janela - 1) * 0.55
     luneta.rotation.z = (d.torre - 1) * 0.84
-    palco.visible = sombra.visible = d.etapa === 4
+    palco.visible = d.etapa === 4
+    sombras.forEach((o, i) => {
+      o.visible = palco.visible && d.finale === i
+    })
   }
 }
 function espetaculo({ grupo, bloco, luz, material, x, y, z, obj, parque }, marca) {
+  const publico = arquibancada(obj, bloco, marca)
   const cabines = lista(3, (i) => marca(0, 0, 0, i, 1.24))
   const brilhos = lista(9, () => lista(15, () => luz(grupo, 0, 0, 0, 0.48)))
   const cauda = []
@@ -586,8 +597,11 @@ function espetaculo({ grupo, bloco, luz, material, x, y, z, obj, parque }, marca
     const tt = t * escala
     const atos = sequencia(d)
     const individual = a?.solo >= 0 ? proxima(d)[a.solo] : -1
-    const ato = individual >= 0 ? individual : atos[Math.floor(tt / 4) % 3]
+    const intervalo = [3, 4, 6][d.intervalo],
+      final = tt % (3 * intervalo) > 2.5 * intervalo
+    const ato = individual >= 0 ? individual : atos[Math.floor(tt / intervalo) % 3]
     const tocando = !a || a.rodar
+    publico(d, tt, tocando, a?.reduzir, atos.indexOf(ato), individual < 0 && final)
     fitas.forEach((m) => {
       m.visible = false
     })
@@ -618,8 +632,7 @@ function espetaculo({ grupo, bloco, luz, material, x, y, z, obj, parque }, marca
         pz = cz - z
       const foco = tem(d.fontes, proxima(d).indexOf(n))
       const aceso =
-        tocando &&
-        (individual === n || (individual < 0 && (a?.reduzir || ato === n || tt % 12 > 10)))
+        tocando && (individual === n || (individual < 0 && (a?.reduzir || ato === n || final)))
       const cabine = cabines[i]
       cabine.position.set(px, py + 1, pz)
       cabine.visible = foco
