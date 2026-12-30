@@ -115,10 +115,10 @@ export function construirParque({ scene, solid, land, baloes }) {
       p = grupo(roda, 10 * sin(a), -10 * cos(a), 2.42)
     haste(p, [0, 0, -3.32], [0, 0, -0.98], 0.14, mar)
     disco(p, 0, -1, 0, 1.04, 0.68, c, 1.31, 12)
-    disco(p, 0, 0.99, 0, 1.34, 0.36, c, 0.92, 12)
-    disco(p, 0, 0.8, 0, 1.36, 0.09, neve)
+    disco(p, 0, 1.25, 0, 1.34, 0.36, c, 0.92, 12)
+    disco(p, 0, 1.06, 0, 1.36, 0.09, neve)
     for (const k of [-1, 1])
-      for (const j of [-1, 1]) caixa(p, k * 0.86, 0, j * 0.83, 0.095, 1.68, 0.095, mar)
+      for (const j of [-1, 1]) caixa(p, k * 0.86, 0.13, j * 0.83, 0.095, 1.94, 0.095, mar)
     assento(grupo(p, 0, -1.05, 0), mar)
     return p
   })
@@ -148,13 +148,22 @@ export function construirParque({ scene, solid, land, baloes }) {
     [giratorio, alto],
   ]) {
     const geo = baloes.clone()
+    // As cestas e o eixo permanecem na altura de origem. Alongar somente
+    // as cordas deixa espaço para o cabelo e os acessórios na parte de cima.
+    if (pai === giratorio) {
+      const pos = geo.attributes.position
+      for (let j = 0; j < pos.count; j++) {
+        const y = pos.getY(j)
+        pos.setY(j, y + 0.27 * T.MathUtils.smoothstep(y, 1.68, 2.45))
+      }
+    }
     geo.setIndex(index)
     const obj = new T.Mesh(geo, tinta)
     obj.castShadow = obj.receiveShadow = true
     pai.add(obj)
   }
   bloquear(49, 23, 12.7, 12.7, 5, true)
-  const cesto = encaixar(giratorio, 1.85, 0.93, 3, 0.55)
+  const cesto = encaixar(giratorio, 1.85, 0.86, 3, 0.55)
   pontos.baloes = (f) => {
     const a = f * volta
     giratorio.rotation.y = a
@@ -193,11 +202,13 @@ export function construirParque({ scene, solid, land, baloes }) {
       5.38,
       mel,
     )
-    caixa(p, 0, 0.72, 0, 0.82, 0.64, 1.48, neve)
-    caixa(p, 0, 1.08, 0, 0.9, 0.19, 0.81, c)
+    caixa(p, 0, 0.72, 0, 0.61, 0.64, 1.48, neve)
+    caixa(p, 0, 1.08, 0, 0.64, 0.19, 0.81, c)
     caixa(p, 0, 1.21, 0.72, 0.52, 1, 0.48, neve)
     caixa(p, 0, 1.69, 0.94, 0.56, 0.54, 0.9, neve)
-    caixa(p, 0, 1.52, 0.46, 0.32, 0.94, 0.23, c)
+    // Rédeas abaixo do rosto. A peça antiga atravessava a cabeça durante a volta.
+    for (const lado of [-1, 1])
+      haste(p, [lado * 0.19, 1.46, 0.18], [lado * 0.24, 1.64, 0.82], 0.043, c)
     for (const s of [-1, 1]) {
       bola(p, s * 0.283, 1.76, 1.07, 0.07, mar)
       disco(p, s * 0.19, 2, 0.82, 0.105, 0.28, neve, 0.02, 6)
@@ -206,7 +217,7 @@ export function construirParque({ scene, solid, land, baloes }) {
     }
     return p
   })
-  const selas = cavalos.map((c) => encaixar(c, 0, 0.78, -0.09))
+  const selas = cavalos.map((c) => encaixar(c, 0, 1.15, -0.16))
   pontos.carrossel = (f, indice = 0) => {
     const a = f * volta * 2
     carrossel.rotation.y = a
@@ -634,7 +645,7 @@ function cameraDoVeiculo(id, a) {
     case 'balanco':
       return [1.6, 3.4, 8.2]
     case 'toboga':
-      return [8, 3, -2.3]
+      return [7.6, 2.8, -3.9]
     case 'baloes':
       return [6 * sin(a), 1.48, 6 * cos(a)]
     case 'carrossel':

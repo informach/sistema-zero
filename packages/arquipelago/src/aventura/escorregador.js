@@ -12,17 +12,11 @@ export function percorrerEscorregador(f) {
     const altura = ((Math.floor(passo) + suave(passo % 1)) * 4.125) / 12
     return [93, Math.max(0.025, altura), 19.4 + (1.26 * f) / 0.42, 0]
   }
-  if (f < 0.58) return [93, 4.125, 20.66 + (f - 0.42) * 14.625, 0]
+  if (f < 0.58) return [93, 4.125, 20.93 + (f - 0.42) * (2.07 / 0.16), 0]
   const tempo = (f - 0.58) / 0.42
   const t = 0.18 * tempo + 0.82 * suave(tempo)
   const [x, y, z] = rampa(t)
   const inclinacao = Math.atan2(1.96 * PI * sin(PI * t), 9)
   const transicao = suave(Math.min(1, t * 8))
-  return [
-    x,
-    Math.max(0.08, y + 0.005 + 0.065 * transicao - 0.33 * transicao),
-    z,
-    0,
-    inclinacao * 0.68,
-  ]
+  return [x, y + 0.005 + 0.065 * transicao, z, 0, inclinacao * 0.68]
 }
