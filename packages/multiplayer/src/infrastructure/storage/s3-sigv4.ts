@@ -83,7 +83,10 @@ const hmac = (key: string | Buffer, data: string) => createHmac('sha256', key).u
  * `x-amz-content-sha256` e `authorization`. O `host` é assinado mas não volta: o `fetch` o escreve
  * a partir da mesma URL.
  */
-export function signSigV4(request: SigV4Request, credentials: SigV4Credentials) {
+export function signSigV4(
+  request: SigV4Request,
+  credentials: SigV4Credentials,
+): Record<string, string> {
   const amzDate = request.now.toISOString().replace(/[:-]|\.\d{3}/g, '')
   const day = amzDate.slice(0, 8)
   const headers: Record<string, string> = {}
