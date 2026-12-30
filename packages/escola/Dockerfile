@@ -18,6 +18,7 @@ ENV NODE_OPTIONS=--max-old-space-size=8192
 ARG RAILWAY_GIT_COMMIT_SHA
 ARG STUDIO_PYTHON_FRAME_ORIGINS
 ARG STUDIO_PRO_RUNTIME_URL
+ARG MULTIPLAYER_SOCKET_URL
 # Build PACKAGE-LOCAL com runtime Node (o `--filter` da raiz quebra a resolução do React nos
 # workers de static-export; ver o CLAUDE.md do Família).
 RUN cd packages/escola && npm run build
