@@ -420,6 +420,21 @@ test('as músicas prontas são válidas e têm o tamanho da faixa', () => {
 })
 
 for (const fonte of ['legacy', 'canonical'] as const) {
+  test(`Sonora ${fonte} confirma o nome na conta e traz a mesma música em outro aparelho`, () =>
+    emCasa('construtor', 'kids', fonte, async (casa) => {
+      casa.ligar()
+      const primeiro = casa.abrir(casa.a)
+      await primeiro.atualizar()
+      await primeiro.concluir()
+      primeiro.renomear('antiga', 'Canção da Lua')
+      expect(await primeiro.nomeConfirmado('antiga', 'Canção da Lua')).toBe(true)
+      expect(await primeiro.nomeConfirmado('antiga', 'Outra')).toBe(false)
+      const segundo = casa.abrir(casa.b)
+      await segundo.atualizar()
+      expect(segundo.ler()?.lista).toEqual([{ ...casa.musica, nome: 'Canção da Lua' }])
+      expect(segundo.ler()?.versoes).toEqual(casa.versoes)
+    }))
+
   for (const faixa of AGE_BANDS)
     test(`Sonora ${fonte} migra, restaura e conserva edições simultâneas em ${faixa}`, () =>
       cenario(faixa, 'kids', fonte))

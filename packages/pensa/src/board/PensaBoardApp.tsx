@@ -103,6 +103,7 @@ function BoardWorkspace({
   // Sem o adaptador, nada muda.
   const ideaMarks = usePensaIdeaMarks(adapter.ideaMarks, !state.loading && !state.error, {
     ideas: () => state.items,
+    refresh: state.refresh,
     rename: (id, title) => state.writeById(id, (document) => ({ ...document, title })),
   })
   useEffect(() => {

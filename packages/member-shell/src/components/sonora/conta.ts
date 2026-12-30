@@ -11,7 +11,11 @@ import {
   type CreationsCloud,
   messageForError,
 } from '../../lib/creations-cloud'
-import { createStudioGameMarks, SONORA_SONG_MARKS_API } from '../../lib/studio-game-marks'
+import {
+  createStudioGameMarks,
+  creationNameSaved,
+  SONORA_SONG_MARKS_API,
+} from '../../lib/studio-game-marks'
 import { capaEmDados } from './capa'
 import {
   chaveSonora,
@@ -240,6 +244,10 @@ export class ContaSonora {
     const p = db.lista.find((m) => m.id === id)
     if (!p || this.fechada) throw Error('Música indisponível.')
     return p
+  }
+  async nomeConfirmado(id: string, nome: string) {
+    if (this.fechada) return false
+    return creationNameSaved(this.cloud, id, nome)
   }
   renomear(id: string, nome: string) {
     this.mudar((db) => {
