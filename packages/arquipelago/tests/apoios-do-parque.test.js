@@ -101,3 +101,14 @@ test('escada alcança o patamar e a descida acompanha a face superior do escorre
     expect(y - h).toBeLessThan(0.071)
   }
 })
+test('a câmera da escada mantém a visão fora do quiosque e do carrossel', () => {
+  const { parque, hero, cam } = montar()
+  for (let i = 0; i <= 180; i++) {
+    parque.animar('toboga', i / 180, 0, hero, cam, false)
+    for (let j = 0; j <= 12; j++) {
+      const p = cam.position.clone().lerp(hero.position, j / 12)
+      expect(Math.hypot(p.x - 101, p.z - 15)).toBeGreaterThan(6)
+      expect(Math.hypot(p.x - 76, p.z - 17)).toBeGreaterThan(6.5)
+    }
+  }
+})
