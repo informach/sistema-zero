@@ -110,7 +110,7 @@ interface Casa {
   ligar(): void
   estado(): EstadoSonora
   /** Abre o Sonora num aparelho e fecha o que estava aberto. A faixa muda quando a criança cresce. */
-  abrir(disco: Disco, faixa?: AgeBand): ContaSonora
+  abrir(disco: Disco, faixa?: AgeBand, ativa?: string): ContaSonora
 }
 async function emCasa(
   band: AgeBand,
@@ -135,7 +135,7 @@ async function emCasa(
   let estado: EstadoSonora = 'aqui'
   let conectado = false
   let aberta: ContaSonora | undefined
-  const abrir = (disco: Disco, faixa = band) => {
+  const abrir = (disco: Disco, faixa = band, ativa?: string) => {
     aberta?.fechar()
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
@@ -151,7 +151,7 @@ async function emCasa(
       (e) => {
         estado = e
       },
-      () => undefined,
+      () => ativa,
       creationsCloudFor(fonte, {
         tool: 'sonora',
         viewerId,
@@ -441,3 +441,21 @@ for (const fonte of ['legacy', 'canonical'] as const) {
   test(`Sonora Família ${fonte} recupera a galeria de adulto`, () =>
     cenario('realizador', 'adult', fonte))
 }
+
+test('um pedido da família não substitui a música em edição nem encerra uma gravação recusada', () =>
+  emCasa('explorador', 'kids', 'canonical', async ({ a, abrir, ligar, servidor, musica }) => {
+    ligar()
+    const mesa = abrir(a, 'explorador', 'antiga')
+    await mesa.atualizar()
+    await mesa.concluir()
+    expect(mesa.renomearPelaFamilia('antiga', 'O vento')).toBeFalse()
+    expect(mesa.ler()?.lista[0]?.nome).toBe(musica.nome)
+    const galeria = abrir(a)
+    await galeria.atualizar()
+    servidor.casa.recusa = 'guardar'
+    expect(galeria.renomearPelaFamilia('antiga', 'O vento')).toBeTrue()
+    const confirmou = await galeria.nomeConfirmado('antiga', 'O vento').catch(() => false)
+    expect(confirmou).toBeFalse()
+    expect(servidor.itens.get('antiga')?.name).toBe(musica.nome)
+    expect(galeria.ler()?.lista.find((m) => m.id === 'antiga')?.nome).toBe('O vento')
+  }))

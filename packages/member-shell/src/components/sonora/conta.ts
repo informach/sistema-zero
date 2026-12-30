@@ -245,6 +245,12 @@ export class ContaSonora {
     if (!p || this.fechada) throw Error('Música indisponível.')
     return p
   }
+  /** Nunca substituir uma edição em andamento ou uma base ainda não sincronizada. */
+  renomearPelaFamilia(id: string, nome: string) {
+    if (this.fechada || this.falha || this.lendo || this.ativo() === id) return false
+    this.renomear(id, nome)
+    return true
+  }
   async nomeConfirmado(id: string, nome: string) {
     if (this.fechada) return false
     return creationNameSaved(this.cloud, id, nome)

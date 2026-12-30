@@ -5,7 +5,7 @@ import { type Conta, marcasDasMusicas } from './conta'
 export interface MusicasMarcadas {
   musicas(): readonly { id: string; nome: string }[]
   apagar(id: string): Promise<void>
-  renomear(id: string, nome: string): void
+  renomear(id: string, nome: string): boolean
   atualizar(): Promise<boolean>
   confirmada(id: string, nome: string): Promise<boolean>
 }
@@ -27,8 +27,7 @@ export function useMarcasDasMusicas(
       return true
     },
     async rename(id, nome) {
-      galeria.renomear(id, nome)
-      return true
+      return galeria.renomear(id, nome)
     },
     saved: galeria.confirmada,
     refresh: galeria.atualizar,

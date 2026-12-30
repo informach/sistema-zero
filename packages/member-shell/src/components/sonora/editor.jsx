@@ -168,12 +168,12 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
     return () => window.removeEventListener('beforeunload', avisar)
   }, [local])
 
-  const marcas = useMarcasDasMusicas(conta, pronta, {
+  const marcas = useMarcasDasMusicas(conta, pronta && !falhou, {
     musicas: () => db.lista,
     atualizar: () => sincronizador.current.atualizar(),
     confirmada: (id, nome) => sincronizador.current.nomeConfirmado(id, nome),
     apagar: (id) => sincronizador.current.apagar(id),
-    renomear: (id, nome) => sincronizador.current.renomear(id, nome),
+    renomear: (id, nome) => sincronizador.current.renomearPelaFamilia(id, nome),
   })
 
   function entrar(base, nova = null) {
