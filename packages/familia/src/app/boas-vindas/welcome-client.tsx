@@ -312,7 +312,7 @@ export function WelcomeClient({
           <div className="mt-2 flex items-center gap-3 rounded-[18px] bg-card p-3 sm:gap-6 sm:p-4">
             <img src={curso.capa} alt="" className="w-20 shrink-0 rounded-xl sm:w-40" />
             <div className="grid gap-1">
-              <span className="sz-kicker">Curso com a {curso.nome}</span>
+              <span className="sz-kicker">Com {curso.nome}</span>
               <h2 className="sz-h2 max-sm:text-base">{curso.titulo}</h2>
               <p className="m-0 text-muted-foreground text-[0.85rem] max-sm:hidden">
                 Confira seus dados para seguir direto para o curso.

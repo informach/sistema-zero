@@ -149,6 +149,15 @@ export const MULTIPLAYER_ERRORS = {
     guardian: 'O período de reconexão terminou. Uma nova entrada depende de admissão.',
     operator: 'A reserva de reconexão expirou e não permite restaurar a participação.',
   },
+  ROOM_OUTPUT_EXCEEDED: {
+    httpStatus: 422,
+    child:
+      'Este jogo tem coisas demais se mexendo ao mesmo tempo para jogar online. Tire algumas e tente de novo. Seu projeto está guardado.',
+    guardian:
+      'O jogo enviaria às telas mais dados por segundo do que a sala online permite. Diminua o que se mexe ao mesmo tempo.',
+    operator:
+      'A saída projetada das regras com deltas (projectRoomOutput) passa de roomOutputBytesPerSecond.',
+  },
   RUNTIME_BUDGET_EXCEEDED: {
     httpStatus: 422,
     child: 'A sala precisou parar porque o jogo ficou pesado demais. Seu projeto está guardado.',

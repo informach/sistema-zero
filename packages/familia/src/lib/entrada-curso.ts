@@ -1,8 +1,15 @@
 import { standaloneFamilyCourse } from '@sistemazero/core/course/family-standalone-courses'
 
+// As chaves preservam links já enviados. Os títulos identificam a formação, inclusive quando há mais de uma por instrutora.
+export const titulosCurtos = {
+  vivi: 'Frustrações e crises no autismo',
+  helena: 'Transformando o vilão em aliado',
+} as const
+
 const cursos = {
   'transformando-o-vilao-em-aliado': {
     name: 'Helena',
+    ideia: 'helena',
     temas:
       'jogos videogame telas tecnologia limites combinados criação programação blocos criatividade raciocínio',
     chamada:
@@ -48,6 +55,7 @@ const cursos = {
   },
   'como-ajudar-seu-filho-autista-nas-frustracoes': {
     name: 'Vivi',
+    ideia: 'vivi',
     temas: 'autismo TEA frustração crise choro transições rotina',
     chamada:
       'A brincadeira acabou e veio o choro. Aprenda a reconhecer sinais de frustração, preparar mudanças de rotina e acolher a criança durante uma crise.',

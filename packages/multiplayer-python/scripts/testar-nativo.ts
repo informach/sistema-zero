@@ -10,6 +10,8 @@
  * 4. MP-53 (`testes/test_versoes.py`): kernel adulterado recusado pelo manifesto do lançamento, a
  *    versão mínima de Python, outra versão do protocolo ou do kernel na rede de casa e o download
  *    antigo aberto depois de uma atualização.
+ * 5. MP-58 (`testes/test_deltas.py`): o `delta.py` com os casos do Core, o protocolo 2 (deltas) e o 1
+ *    na mesma sala, e o pacote novo com a sala e o cliente do lançamento anterior.
  *
  * Uso: bun scripts/testar-nativo.ts --python <CPython 3.14.2 com o wasmtime do requisitos-multiplayer.txt>
  */
@@ -57,6 +59,7 @@ try {
     'testes/test_servidor.py',
     'testes/test_partida.py',
     'testes/test_versoes.py',
+    'testes/test_deltas.py',
   ])
     rodar(python, ['-I', '-B', '-X', 'utf8', teste], { SZ_MP_ENSAIO: turtle })
   for (const pasta of pastas) rodar(process.execPath, ['scripts/paridade.ts', python, pasta, '400'])

@@ -39,6 +39,18 @@ export function parentsCourseAccessReason(
   return specificCourseAccessReason(courseSlug, entitlements, now) ?? 'parents'
 }
 
+/** Um pacote geral ou uma assinatura não reabre um curso retirado da vitrine. */
+export function independentEnrollment(item: EntitlementAggregate, now: Date): boolean {
+  if (item.accessType !== 'course' || !item.courseRef || !item.isActiveAt(now)) return false
+  const grant = item.toSnapshot()
+  return (
+    !grant.subscriptionId &&
+    grant.sourceKind !== 'subscription' &&
+    !grant.revokedAt &&
+    grant.grantedAt <= now
+  )
+}
+
 function specificCourseAccessReason(
   courseSlug: string,
   entitlements: readonly EntitlementAggregate[],

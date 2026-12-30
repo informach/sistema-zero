@@ -521,6 +521,12 @@ try {
     )
     .waitFor()
   const selectedTable = page.locator('table').filter({ hasText: 'Revisão vigente' })
+  // O recibo confirma a preparação antes de o GET das revisões da biblioteca terminar.
+  // A tabela anterior também tem duas linhas. Esperar as duas ofertas certas.
+  assert.equal(librarySource.offers.length, 2)
+  for (const { code } of librarySource.offers) {
+    await selectedTable.locator(`tbody tr[data-offer="${code}"]`).waitFor()
+  }
   assert.equal(await selectedTable.locator('tbody tr').count(), 2)
   const libraryPreparation = requests.filter((request) => request.path.endsWith('/prepare')).at(-1)
   assert.deepEqual(libraryPreparation.body.librarySelection, {

@@ -190,7 +190,7 @@ await runFamiliaComponentBrowser(
       assert.equal(await page.getByRole('checkbox').count(), 0)
       assert.equal(await page.getByRole('switch').count(), 0)
       if (nome !== 'assinatura')
-        await page.getByText(nome === 'vivi' ? /Curso com a Vivi/ : /Curso com a Helena/).waitFor()
+        await page.getByText(nome === 'vivi' ? /Com Vivi/ : /Com Helena/).waitFor()
       await foto(nome, 1280)
       await foto(nome, 390)
       await page.locator('summary').click()

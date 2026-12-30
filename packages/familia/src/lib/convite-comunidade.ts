@@ -1,4 +1,5 @@
 import type { IdeiaDeCriar } from './criar'
+import { titulosCurtos } from './entrada-curso'
 import { cursoHref, FAMILIA_ROUTES } from './familia-routes'
 
 export const assuntos = {
@@ -51,12 +52,12 @@ export function lerConvite(valor?: string | null): ConviteComunidade | null {
   if (valor === 'vivi' || valor === 'helena') {
     const vivi = valor === 'vivi'
     const canal = vivi ? 'dia-a-dia-em-casa' : 'telas-e-aparelhos'
-    const curso = vivi ? 'curso da Vivi' : 'curso da Helena'
+    const curso = titulosCurtos[valor]
     return {
       canal,
-      titulo: `A partir do ${curso}`,
+      titulo: `Do curso “${curso}”`,
       pergunta: assuntos[canal].pergunta,
-      voltar: `Voltar ao ${curso}`,
+      voltar: 'Voltar ao curso',
       href: cursoHref(
         vivi ? 'como-ajudar-seu-filho-autista-nas-frustracoes' : 'transformando-o-vilao-em-aliado',
       ),

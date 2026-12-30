@@ -131,6 +131,23 @@ await runSchoolTabletBrowser(
       await page.locator(`iframe[src="${artifact}"]`).getAttribute('sandbox'),
       'allow-scripts allow-pointer-lock',
     )
+    // O aviso de abertura vem antes do iframe, sobre a própria superfície do jogo.
+    const contraste = await page.locator('#k5-jogo').evaluate((titulo) => {
+      const quadro = titulo.closest('section').querySelector('.aspect-video')
+      const fundo = getComputedStyle(quadro).backgroundColor
+      const texto = getComputedStyle(quadro.querySelector('[role="status"]') ?? quadro).color
+      function luminancia(cor) {
+        const [r, g, b] = cor.match(/\d+/g).map((canal) => {
+          const c = Number(canal) / 255
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+        })
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+      }
+      const a = luminancia(fundo)
+      const b = luminancia(texto)
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    })
+    assert.ok(contraste >= 4.5, `contraste ao abrir o jogo Pro: ${contraste}`)
     const pro = posts.find((p) => p.path === `/api/escola/mural/${POST_PRO}/pro`)
     assert.equal(pro?.method, 'POST')
     assert.equal(pro?.session, SESSAO)

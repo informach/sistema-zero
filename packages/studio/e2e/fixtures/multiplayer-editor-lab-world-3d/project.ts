@@ -4,7 +4,8 @@
  * (`tests/multiplayer/world3dProject.ts`), que o laboratório fotografa antes das telas.
  */
 import { createBlankProjectSnapshot } from '../../../src/core/blankProject'
-import { familyProject } from '../../../tests/multiplayer/fixtures'
+// MP-58: a coleta que abre a sala online (em 3D, com 4 faíscas: a de 8 passa do teto de saída).
+import { onlineFamilyProject as familyProject } from '../../../tests/multiplayer/fixtures'
 import { labModeFromArgs } from '../multiplayer-editor-lab/mode'
 
 const project = familyProject(labModeFromArgs(), 'world-3d')

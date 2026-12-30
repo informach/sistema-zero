@@ -57,11 +57,18 @@ export interface StageSpec {
   concurrency: number
   soak?: boolean
   memoryEverySeconds?: number
+  /**
+   * Diagnóstico do soak: a cada tantos segundos, o heap de cada nó depois de um coletor completo
+   * (o que sobra vivo, por tipo de objeto). O coletor forçado mexe na latência: só no diagnóstico.
+   */
+  heapEverySeconds?: number
   /** Salas por borda (o rollback abre cada sala num nó escolhido). */
   gatewayOf?: (index: number) => number
   /** Qual publicação cada sala usa (o rollback: a única que o nó N-1 conhece). */
   publicationOf?: (index: number) => number
   chaos?: (context: ChaosContext) => Promise<ChaosPlan[]>
+  /** MP-58: o protocolo dos jogadores (2: deltas, o padrão; 1: o retrato inteiro, como antes). */
+  protocol?: 1 | 2
 }
 
 export interface StageExtra {
@@ -74,12 +81,17 @@ export interface StageExtra {
   outputBytesPerRoomSecond: number
   peakRssBytes: number
   clientCpuSeconds: number
+  /** MP-58: o protocolo dos jogadores e as mensagens de estado que eles receberam. */
+  protocol: 1 | 2
+  stateMessages: { full: number; delta: number; discarded: number }
   roomsStarted: number
   roomsFailed: number
   ackServerP95Ms: number | null
   poolRoomsPerProcess: number[][]
   /** O p95 do tempo de parede do passo no kernel (a CPU por tick é o orçamento). */
   kernelWallP95Ms: Partial<Record<'2d' | '3d', number | null>>
+  /** O diagnóstico de memória (`heapEverySeconds`): por nó, ao longo da etapa. */
+  heap?: { atSeconds: number; node: string; stats: unknown }[]
 }
 
 const DIMENSION_OF: Record<ScenarioName, '2d' | '3d'> = {
@@ -149,6 +161,7 @@ export async function runStage(
     rooms: [],
     outFile: resolve(outDir, `${spec.name.replace(/[^a-z0-9@-]/gi, '_')}-w${worker}.json`),
     concurrency: spec.concurrency,
+    protocol: spec.protocol ?? 2,
   }))
   for (const [index, scenario] of scenarios.entries())
     configs[index % spec.workers]!.rooms.push({
@@ -192,7 +205,13 @@ export async function runStage(
   await Bun.sleep(spec.warmupSeconds * 1000)
   tell('measure')
   const before = await scrape(stack)
-  const memory: MemorySample[] = [{ atSeconds: 0, bytes: before.usage.rssBytes }]
+  const sampleOf = (atSeconds: number, usage: typeof before.usage): MemorySample => ({
+    atSeconds,
+    bytes: usage.rssBytes,
+    serviceBytes: usage.serviceRssBytes,
+    childBytes: usage.childRssBytes,
+  })
+  const memory: MemorySample[] = [sampleOf(0, before.usage)]
   let peakRss = before.usage.rssBytes
   // Sala aberta em dois nós em duas leituras seguidas (uma só pode ser a passagem da drenagem).
   const doubleOwned = new Set<string>()
@@ -207,6 +226,18 @@ export async function runStage(
   const endAt = performance.now() + spec.durationSeconds * 1000
   const memoryEvery = (spec.memoryEverySeconds ?? 5) * 1000
   let nextMemory = performance.now() + memoryEvery
+  const heapEvery = (spec.heapEverySeconds ?? 0) * 1000
+  const heap: NonNullable<StageExtra['heap']> = []
+  const sampleHeap = async () => {
+    for (const name of stack.nodes.keys())
+      heap.push({
+        atSeconds: (performance.now() - before.at) / 1000,
+        node: name,
+        stats: await stack.heap(name),
+      })
+  }
+  if (heapEvery) await sampleHeap()
+  let nextHeap = performance.now() + heapEvery
   while (performance.now() < endAt) {
     await Bun.sleep(2_000)
     const seen = new Map<string, number>()
@@ -219,7 +250,11 @@ export async function runStage(
       nextMemory += memoryEvery
       const usage = await stack.usage()
       peakRss = Math.max(peakRss, usage.rssBytes)
-      memory.push({ atSeconds: (performance.now() - before.at) / 1000, bytes: usage.rssBytes })
+      memory.push(sampleOf((performance.now() - before.at) / 1000, usage))
+    }
+    if (heapEvery && performance.now() >= nextHeap) {
+      nextHeap += heapEvery
+      await sampleHeap()
     }
   }
   const plans = await chaos
@@ -346,6 +381,15 @@ export async function runStage(
     outputBytesPerRoomSecond: totalOutput / roomSeconds,
     peakRssBytes: peakRss,
     clientCpuSeconds: workers.reduce((total, worker) => total + worker.cpuSeconds, 0),
+    protocol: spec.protocol ?? 2,
+    stateMessages: workers.reduce(
+      (total, worker) => ({
+        full: total.full + (worker.states?.full ?? 0),
+        delta: total.delta + (worker.states?.delta ?? 0),
+        discarded: total.discarded + (worker.states?.discarded ?? 0),
+      }),
+      { full: 0, delta: 0, discarded: 0 },
+    ),
     roomsStarted,
     roomsFailed: workers.reduce((total, worker) => total + worker.roomsFailed, 0),
     ackServerP95Ms: ackServer ? histogramQuantileOrNull(ackServer, 0.95) : null,
@@ -353,6 +397,7 @@ export async function runStage(
       (value) => value.pool?.roomsPerProcess ?? [],
     ),
     kernelWallP95Ms,
+    ...(heap.length ? { heap } : {}),
   }
   // Espera as salas fecharem antes da etapa seguinte (cada etapa começa do zero).
   const closeDeadline = performance.now() + 90_000

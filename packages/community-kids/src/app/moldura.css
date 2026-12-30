@@ -1795,6 +1795,10 @@
   @media (width >= 24.375rem) {
     .kids-menu.kz-menu--barra[data-band="faisca"]:where(:has(> :last-child:nth-child(5)))
       .kz-menu__item {
+      /* Ao girar no WebKit, reserve a largura de “Meu espaço” antes de dividir a sobra. */
+      @media (width < 40rem) {
+        min-width: max-content;
+      }
       flex-basis: 0;
       gap: 6px;
       padding-inline: 0;
