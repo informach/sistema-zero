@@ -478,6 +478,21 @@ describe('a aba Criações (16/12/2026)', () => {
     expect(screen.queryByRole('button', { name: /Trazer de volta/ }) === null).toBe(true)
   })
 
+  test('voltar à aba só consulta cada galeria uma vez e sair cancela a espera', async () => {
+    const chamadas = install()
+    const tela = render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'criacoes' })} />)
+    const leituras = () => chamadas.filter((c) => c.url.endsWith('/studio-games'))
+    expect(leituras()).toHaveLength(0)
+    document.dispatchEvent(new Event('visibilitychange'))
+    window.dispatchEvent(new Event('focus'))
+    window.dispatchEvent(new Event('online'))
+    await waitFor(() => expect(leituras()).toHaveLength(1))
+    window.dispatchEvent(new Event('focus'))
+    tela.unmount()
+    await new Promise((resolver) => setTimeout(resolver, 150))
+    expect(leituras()).toHaveLength(1)
+  })
+
   test('retirar requer confirmação e usa a data do servidor para a recuperação', async () => {
     const chamadas = install(() =>
       Response.json({

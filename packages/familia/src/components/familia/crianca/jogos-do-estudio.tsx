@@ -143,14 +143,20 @@ export function JogosDoEstudio({
   const [recado, setRecado] = useState('')
   useEffect(() => {
     if (leitura.state !== 'ok') return
+    // Foco, visibilidade e reconexão podem chegar juntos nas cinco galerias.
+    // Um único sinal cancela tanto o agendamento quanto a leitura após uma ação.
     function atualizar() {
-      if (document.visibilityState === 'hidden') return
       consulta.current?.abort()
+      if (document.visibilityState === 'hidden') return
       const controller = new AbortController()
       consulta.current = controller
-      void relerGaleria(sessionFetch, profileId, ferramenta, controller.signal)
+      const timer = window.setTimeout(() => consultar(controller.signal), 80)
+      controller.signal.addEventListener('abort', () => window.clearTimeout(timer), { once: true })
+    }
+    function consultar(signal: AbortSignal) {
+      void relerGaleria(sessionFetch, profileId, ferramenta, signal)
         .then((dados) => {
-          if (!dados || controller.signal.aborted) return
+          if (!dados || signal.aborted) return
           setJogos(dados.items)
           setTirados(dados.removed)
           setRecado('')

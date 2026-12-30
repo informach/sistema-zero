@@ -196,7 +196,7 @@ function pastaDaGaleria(profileId: string, ferramenta: GuardianGameTool) {
 }
 
 export async function relerGaleria(
-  fetcher: typeof fetch,
+  fetcher: (input: string, init?: RequestInit) => Promise<Response>,
   profileId: string,
   ferramenta: GuardianGameTool,
   signal: AbortSignal,
