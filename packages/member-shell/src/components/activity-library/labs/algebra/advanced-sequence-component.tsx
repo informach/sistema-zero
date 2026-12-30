@@ -19,8 +19,8 @@ import {
   resumoDoVisionario,
 } from '@sistemazero/core/activity-labs/client/visionario'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
 import { useId } from 'react'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import {
   AdvancedFrame,
   advancedButton,
@@ -213,7 +213,7 @@ export function AdvancedSequenceTool(props: LabToolProps) {
               slots(3)
                 .filter((to) => (vizinhas ? Math.abs(to - from) === 1 : to !== from))
                 .map((to) => (
-                  <Button
+                  <BotaoDaBancada
                     variant="outline"
                     className={advancedButton}
                     key={`${from}-${to}`}
@@ -221,10 +221,10 @@ export function AdvancedSequenceTool(props: LabToolProps) {
                     onClick={() => update({ moves: [...s.moves, { from: from - 1, to: to - 1 }] })}
                   >
                     Mover {from} → {to}
-                  </Button>
+                  </BotaoDaBancada>
                 )),
             )}
-            <Button
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={advancedButton}
@@ -232,7 +232,7 @@ export function AdvancedSequenceTool(props: LabToolProps) {
               onClick={() => update({ moves: s.moves.slice(0, -1) })}
             >
               Desfazer
-            </Button>
+            </BotaoDaBancada>
           </div>
           <p className="text-sm">
             Movimentos: {s.moves.length}.{' '}

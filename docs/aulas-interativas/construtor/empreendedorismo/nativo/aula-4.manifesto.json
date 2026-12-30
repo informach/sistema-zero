@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ingredientes. Calcular o gasto de produção. Mostre o bloco Faça você. Cada copo preparado usa ingredientes, mesmo quando sobra. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Ingredientes. Calcular o gasto de produção. Você preparou nove copos e vendeu sete. Os dois que sobraram também usaram limão. Mostre o custo dos nove de um lado e a receita de sete do outro. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Uma fruta de R$ 2 e uma embalagem de R$ 1 somam R$ 3 por unidade. Fazer cinco custa R$ 15, mesmo que alguém desista. Anote esses gastos separados das vendas. Demonstre os gestos nesta ordem, com outros dados. Quanto custou o lote? Marque os gastos do preparo. Qual foi o gasto?"
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Cada copo preparado usa ingredientes, mesmo quando sobra."
+        "text": "Uma fruta de R$ 2 e uma embalagem de R$ 1 somam R$ 3 por unidade. Fazer cinco custa R$ 15, mesmo que alguém desista. Anote esses gastos separados das vendas."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+              "title": "Entenda o pedido",
+              "rever": "Os copos que sobraram também custaram.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Cada copo preparado usa ingredientes, mesmo quando sobra."],
+                "prompt": "Quanto custou o lote?",
+                "hints": ["Os copos que sobraram também custaram."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s4-1",
                   "band": "construtor",
                   "title": "Ingredientes",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                  "goal": "Quanto custou o lote?",
+                  "help": "Os copos que sobraram também custaram.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Ingredientes",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                      "say": "Quanto custou o lote?",
+                      "tip": "Os copos que sobraram também custaram.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Os copos que sobraram também custaram."
                     }
                   ],
-                  "example": [["oficina", "14,3,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "12"]],
+                  "explanation": "O custo inclui o lote todo."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+              "title": "Teste uma escolha",
+              "rever": "Selecione o que a barraca precisou comprar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Cada copo preparado usa ingredientes, mesmo quando sobra."],
+                "prompt": "Marque os gastos do preparo.",
+                "hints": ["Selecione o que a barraca precisou comprar."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s4-2",
                   "band": "construtor",
                   "title": "Ingredientes",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                  "goal": "Marque os gastos do preparo.",
+                  "help": "Selecione o que a barraca precisou comprar.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Ingredientes",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                      "say": "Marque os gastos do preparo.",
+                      "tip": "Selecione o que a barraca precisou comprar.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Selecione o que a barraca precisou comprar."
                     }
                   ],
-                  "example": [["oficina", "8,3,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1,0"]],
+                  "explanation": "Receber uma venda é uma entrada."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+              "title": "Confira o resultado",
+              "rever": "Some o gasto de um copo. Repita para cada copo feito.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Cada copo preparado usa ingredientes, mesmo quando sobra."],
+                "prompt": "Qual foi o gasto?",
+                "hints": ["Some o gasto de um copo. Repita para cada copo feito."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s4-3",
                   "band": "construtor",
                   "title": "Ingredientes",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                  "goal": "Qual foi o gasto?",
+                  "help": "Some o gasto de um copo. Repita para cada copo feito.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Ingredientes",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Cada copo preparado usa ingredientes, mesmo quando sobra.",
+                      "say": "Qual foi o gasto?",
+                      "tip": "Some o gasto de um copo. Repita para cada copo feito.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Some o gasto de um copo. Repita para cada copo feito."
                     }
                   ],
-                  "example": [["oficina", "13,3,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "2"]],
+                  "explanation": "O material do copo que sobrou também foi pago."
                 }
               }
             }

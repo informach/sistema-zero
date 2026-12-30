@@ -161,7 +161,7 @@ export function montarCasa(
     if (ap?.tipo !== 'porta') {
       edge(0, 0.14, 1, 0.28, ap ? '#4ebbe9' : wood, 0.32, lower)
       edge(0, 0.65, 1, 0.86, wall)
-      block(x, z, zAxis ? 0.18 : 1, zAxis ? 1 : 0.18)
+      block(x, z, zAxis ? 0.24 : 1, zAxis ? 1 : 0.24)
       if (!ap) edge(0, 1.84, 1, 1.6, wall)
       else {
         edge(0, 1.81, 1, 1.58, '#52b6df', 0.21)
@@ -181,18 +181,29 @@ export function montarCasa(
     const v = ap.eixo === 'z',
       len = A.LARGURA_DA_ABERTURA[ap.tipo],
       door = ap.tipo === 'porta'
-    for (const t of [0, len])
-      panel(
-        ap.x + (v ? 0 : t),
-        door ? 1.41 : 1.87,
-        ap.z + (v ? t : 0),
-        0.22,
-        door ? 2.84 : 1.75,
-        0.35,
-        wood,
-        v ? PI / 2 : 0,
-        upper,
+    for (const t of [0, len]) {
+      const x = ap.x + (v ? 0 : t)
+      const z = ap.z + (v ? t : 0)
+      if (door) block(x, z, 0.22, 0.35, v ? PI / 2 : 0, 2.83 + A.RECUO_OBSTACULO)
+      panel(x, door ? 1.41 : 1.87, z, 0.22, door ? 2.84 : 1.75, 0.35, wood, v ? PI / 2 : 0, upper)
+    }
+    if (door && !editing) {
+      const cx = ox + ap.x + (v ? 0 : len / 2),
+        cz = oz + ap.z + (v ? len / 2 : 0)
+      // O painel superior começa em 3 - 0,87/2. Compensar o recuo
+      // vertical aplicado pelo mundo nas caixas de obstáculos.
+      const fundo = 3 - 0.87 / 2
+      solid(
+        cx,
+        cz,
+        v ? 0.53 : len + 0.46,
+        v ? len + 0.46 : 0.53,
+        0,
+        true,
+        h + fundo + A.RECUO_OBSTACULO,
+        3.435 - fundo,
       )
+    }
     if (door)
       panel(
         ap.x + (v ? 0 : len / 2),
@@ -213,7 +224,8 @@ export function montarCasa(
         z = a.z + (v ? 0.5 : 0)
       for (const y of [0.3, 0.7]) panel(x, y, z, 1, 0.17, 0.11, tan, v ? PI / 2 : 0)
       panel(a.x, 0.5, a.z, 0.17, 1, 0.17, wood)
-      block(x, z, v ? 0.1 : 1, v ? 1 : 0.1, 0, 1.02)
+      block(a.x, a.z, 0.17, 0.17, 0, 1 + A.RECUO_OBSTACULO)
+      block(x, z, v ? 0.11 : 1, v ? 1 : 0.11, 0, 0.785 + A.RECUO_OBSTACULO)
     }
   for (const c of obra.caminhos) panel(c.x + 0.5, 0.034, c.z + 0.5, 0.98, 0.064, 0.98, '#e1c7a0')
   if (i === 0) panel(2.5, 0.03, 1, 5, 0.08, 2, '#ca8c4c')

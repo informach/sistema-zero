@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-construtor-avancado",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-construtor-avancado",
     "title": "Empreendedorismo · Construtor · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ct.oficina.7",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "A fila aumentou",
         "description": "Ajustar o preço para atrair clientes.",
@@ -33,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Estime a fila após a promoção.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Qual preço gera mais receita hoje?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Ajustar o preço para atrair clientes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF04MA25",
@@ -69,10 +75,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Um real a menos atrai duas pessoas. Veja se ainda há lucro."
-        ],
+        "homeGuidance": ["Altere só uma condição antes de comparar os planos."],
         "professionalGuidance": [
+          "Revê o preço após observar sobras e resultado.",
+          "Altere só uma condição antes de comparar os planos.",
           "Compare as estratégias usadas nas três rodadas. Um real a menos atrai duas pessoas. Veja se ainda há lucro.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +100,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Um real a menos atrai duas pessoas. Veja se ainda há lucro."
+              "Conte duas novas pessoas por real de desconto.",
+              "A quantidade vendida fica igual.",
+              "Compare venda, sobra e lucro com a meta. Um real a menos atrai duas pessoas. Veja se ainda há lucro."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Um real a menos atrai duas pessoas. Veja se ainda há lucro."],
+                    "prompt": "Estime a fila após a promoção.",
+                    "hints": ["Conte duas novas pessoas por real de desconto."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s15-1",
                       "band": "construtor",
                       "title": "A fila aumentou",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Um real a menos atrai duas pessoas. Veja se ainda há lucro.",
+                      "goal": "Estime a fila após a promoção.",
+                      "help": "Conte duas novas pessoas por real de desconto.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +136,8 @@
                         {
                           "title": "A fila aumentou",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Um real a menos atrai duas pessoas. Veja se ainda há lucro.",
+                          "say": "Estime a fila após a promoção.",
+                          "tip": "Conte duas novas pessoas por real de desconto.",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +147,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +158,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Conte duas novas pessoas por real de desconto."
                         }
                       ],
-                      "example": [["oficina", "7,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "12"]],
+                      "explanation": "Confira agora se há copos para todos."
                     }
                   }
                 },
@@ -177,16 +185,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Um real a menos atrai duas pessoas. Veja se ainda há lucro."],
+                    "prompt": "Qual preço gera mais receita hoje?",
+                    "hints": ["A quantidade vendida fica igual."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s15-2",
                       "band": "construtor",
                       "title": "A fila aumentou",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Um real a menos atrai duas pessoas. Veja se ainda há lucro.",
+                      "goal": "Qual preço gera mais receita hoje?",
+                      "help": "A quantidade vendida fica igual.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +206,8 @@
                         {
                           "title": "A fila aumentou",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Um real a menos atrai duas pessoas. Veja se ainda há lucro.",
+                          "say": "Qual preço gera mais receita hoje?",
+                          "tip": "A quantidade vendida fica igual.",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +217,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +228,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "A quantidade vendida fica igual."
                         }
                       ],
-                      "example": [["oficina", "14,2,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "Com estoque esgotado, baixar o preço só reduziria a receita neste caso."
                     }
                   }
                 },
@@ -247,7 +256,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Um real a menos atrai duas pessoas. Veja se ainda há lucro."],
+                    "hints": [
+                      "Compare venda, sobra e lucro com a meta. Um real a menos atrai duas pessoas. Veja se ainda há lucro."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -255,7 +266,7 @@
                       "band": "construtor",
                       "title": "A fila aumentou",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Um real a menos atrai duas pessoas. Veja se ainda há lucro.",
+                      "help": "Compare venda, sobra e lucro com a meta. Um real a menos atrai duas pessoas. Veja se ainda há lucro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -268,7 +279,7 @@
                           "title": "A fila aumentou",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Um real a menos atrai duas pessoas. Veja se ainda há lucro.",
+                          "tip": "Compare venda, sobra e lucro com a meta. Um real a menos atrai duas pessoas. Veja se ainda há lucro.",
                           "done": [
                             {
                               "key": "oficina"
@@ -288,11 +299,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare venda, sobra e lucro com a meta. Um real a menos atrai duas pessoas. Veja se ainda há lucro."
                         }
                       ],
                       "example": [["oficina", "6,3,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -334,8 +345,9 @@
               "objective": "Ajustar o preço para atrair clientes.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Um real a menos atrai duas pessoas. Veja se ainda há lucro."
+                "Conte duas novas pessoas por real de desconto.",
+                "A quantidade vendida fica igual.",
+                "Compare venda, sobra e lucro com a meta. Um real a menos atrai duas pessoas. Veja se ainda há lucro."
               ],
               "rubricVersion": 1
             }
@@ -360,7 +372,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ct.oficina.8",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Uma tarde movimentada",
         "description": "Ajustar a produção à demanda.",
@@ -374,7 +386,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Planeje o novo lote sem sobras.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -382,7 +394,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Corrija a linha errada.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,7 +402,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Ajustar a produção à demanda.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -399,6 +411,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF04MA25",
@@ -410,10 +428,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
-        ],
+        "homeGuidance": ["Altere só uma condição antes de comparar os planos."],
         "professionalGuidance": [
+          "Revê o preço após observar sobras e resultado.",
+          "Altere só uma condição antes de comparar os planos.",
           "Compare as estratégias usadas nas três rodadas. Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -435,8 +453,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
+              "Use as vendas como previsão.",
+              "Compare o que entrou e o que saiu do estoque.",
+              "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -449,16 +468,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Ao mudar o preço, conte de novo quantos copos a fila pode comprar."],
+                    "prompt": "Planeje o novo lote sem sobras.",
+                    "hints": ["Use as vendas como previsão."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s16-1",
                       "band": "construtor",
                       "title": "Uma tarde movimentada",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                      "goal": "Planeje o novo lote sem sobras.",
+                      "help": "Use as vendas como previsão.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -470,8 +489,8 @@
                         {
                           "title": "Uma tarde movimentada",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                          "say": "Planeje o novo lote sem sobras.",
+                          "tip": "Use as vendas como previsão.",
                           "done": [
                             {
                               "key": "oficina"
@@ -481,7 +500,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -491,11 +511,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Use as vendas como previsão."
                         }
                       ],
-                      "example": [["oficina", "12,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "6"]],
+                      "explanation": "Ajustar o lote evita gasto com sobras."
                     }
                   }
                 },
@@ -518,16 +538,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Ao mudar o preço, conte de novo quantos copos a fila pode comprar."],
+                    "prompt": "Corrija a linha errada.",
+                    "hints": ["Compare o que entrou e o que saiu do estoque."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s16-2",
                       "band": "construtor",
                       "title": "Uma tarde movimentada",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                      "goal": "Corrija a linha errada.",
+                      "help": "Compare o que entrou e o que saiu do estoque.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -539,8 +559,8 @@
                         {
                           "title": "Uma tarde movimentada",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                          "say": "Corrija a linha errada.",
+                          "tip": "Compare o que entrou e o que saiu do estoque.",
                           "done": [
                             {
                               "key": "oficina"
@@ -550,7 +570,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -560,11 +581,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare o que entrou e o que saiu do estoque."
                         }
                       ],
-                      "example": [["oficina", "6,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,1,2"]],
+                      "explanation": "Agora vendidos e sobra somam o lote."
                     }
                   }
                 },
@@ -588,7 +609,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Ao mudar o preço, conte de novo quantos copos a fila pode comprar."],
+                    "hints": [
+                      "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -596,7 +619,7 @@
                       "band": "construtor",
                       "title": "Uma tarde movimentada",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                      "help": "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -609,7 +632,7 @@
                           "title": "Uma tarde movimentada",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                          "tip": "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
                           "done": [
                             {
                               "key": "oficina"
@@ -629,11 +652,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
                         }
                       ],
                       "example": [["oficina", "11,3,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -675,8 +698,9 @@
               "objective": "Ajustar a produção à demanda.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
+                "Use as vendas como previsão.",
+                "Compare o que entrou e o que saiu do estoque.",
+                "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
               ],
               "rubricVersion": 1
             }
@@ -701,7 +725,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ct.oficina.9",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Antes de fechar",
         "description": "Equilibrar vendas, lucro e sobras.",
@@ -715,7 +739,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Ligue cada valor à linha do caixa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -723,7 +747,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Monte a conta do resultado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -731,7 +755,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Equilibrar vendas, lucro e sobras.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -740,6 +764,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF04MA25",
@@ -751,10 +781,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Confira a meta de clientes, as sobras e o lucro na mesma rodada."
-        ],
+        "homeGuidance": ["Altere só uma condição antes de comparar os planos."],
         "professionalGuidance": [
+          "Revê o preço após observar sobras e resultado.",
+          "Altere só uma condição antes de comparar os planos.",
           "Compare as estratégias usadas nas três rodadas. Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -776,8 +806,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Confira a meta de clientes, as sobras e o lucro na mesma rodada."
+              "Entram as vendas. Sai o custo de todo o lote.",
+              "A receita depende de quantos compraram.",
+              "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -790,16 +821,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Confira a meta de clientes, as sobras e o lucro na mesma rodada."],
+                    "prompt": "Ligue cada valor à linha do caixa.",
+                    "hints": ["Entram as vendas. Sai o custo de todo o lote."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s17-1",
                       "band": "construtor",
                       "title": "Antes de fechar",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                      "goal": "Ligue cada valor à linha do caixa.",
+                      "help": "Entram as vendas. Sai o custo de todo o lote.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -811,8 +842,8 @@
                         {
                           "title": "Antes de fechar",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                          "say": "Ligue cada valor à linha do caixa.",
+                          "tip": "Entram as vendas. Sai o custo de todo o lote.",
                           "done": [
                             {
                               "key": "oficina"
@@ -822,7 +853,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -832,11 +864,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Entram as vendas. Sai o custo de todo o lote."
                         }
                       ],
-                      "example": [["oficina", "6,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,1,2"]],
+                      "explanation": "O caixa mostra o que entrou, o que saiu e o que sobrou."
                     }
                   }
                 },
@@ -859,16 +891,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Confira a meta de clientes, as sobras e o lucro na mesma rodada."],
+                    "prompt": "Monte a conta do resultado.",
+                    "hints": ["A receita depende de quantos compraram."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s17-2",
                       "band": "construtor",
                       "title": "Antes de fechar",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                      "goal": "Monte a conta do resultado.",
+                      "help": "A receita depende de quantos compraram.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -880,8 +912,8 @@
                         {
                           "title": "Antes de fechar",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                          "say": "Monte a conta do resultado.",
+                          "tip": "A receita depende de quantos compraram.",
                           "done": [
                             {
                               "key": "oficina"
@@ -891,7 +923,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -901,11 +934,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "A receita depende de quantos compraram."
                         }
                       ],
-                      "example": [["oficina", "13,2,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "O resultado considera entradas e saídas."
                     }
                   }
                 },
@@ -929,7 +962,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Confira a meta de clientes, as sobras e o lucro na mesma rodada."],
+                    "hints": [
+                      "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -937,7 +972,7 @@
                       "band": "construtor",
                       "title": "Antes de fechar",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                      "help": "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -950,7 +985,7 @@
                           "title": "Antes de fechar",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                          "tip": "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
                           "done": [
                             {
                               "key": "oficina"
@@ -970,11 +1005,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada."
                         }
                       ],
                       "example": [["oficina", "5,3,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -1016,8 +1051,9 @@
               "objective": "Equilibrar vendas, lucro e sobras.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Confira a meta de clientes, as sobras e o lucro na mesma rodada."
+                "Entram as vendas. Sai o custo de todo o lote.",
+                "A receita depende de quantos compraram.",
+                "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada."
               ],
               "rubricVersion": 1
             }

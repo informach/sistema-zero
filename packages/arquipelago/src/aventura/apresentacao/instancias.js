@@ -5,7 +5,18 @@ const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
 export function instancias({ batch, files, common, scene, lotX, lotZ, island, mix, perfis }) {
   const grupos = []
+  let observado
   const anterior = new T.Matrix4()
+  const ultimaProjecao = new T.Matrix4()
+  const deslocamento = 0.28
+  const limiteAngular = 0.002 // 2 - 2 cos(ângulo), cerca de 2,56 graus
+  function mudouRotacao(m) {
+    // Traço da rotação relativa. Inclui a rotação em torno do eixo de visão.
+    const a = anterior.elements
+    let traco = 0
+    for (let i = 0; i < 12; i += 4) traco += a[i] * m[i] + a[i + 1] * m[i + 1] + a[i + 2] * m[i + 2]
+    return traco < 3 - limiteAngular
+  }
   const maior = Math.max(...perfis.map((p) => p.detalhe))
   function makeBatches() {
     for (const [id, b] of Object.entries(batch)) {
@@ -54,14 +65,12 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     cam.updateMatrixWorld()
     const mudou =
       ultimaCamera !== cam ||
-      Math.abs(anterior.elements[12] - cam.position.x) +
-        Math.abs(anterior.elements[13] - cam.position.y) +
-        Math.abs(anterior.elements[14] - cam.position.z) >
-        0.28 ||
-      anterior.elements[8] * cam.matrixWorld.elements[8] +
-        anterior.elements[9] * cam.matrixWorld.elements[9] +
-        anterior.elements[10] * cam.matrixWorld.elements[10] <
-        0.999
+      !ultimaProjecao.equals(cam.projectionMatrix) ||
+      Math.abs(anterior.elements[12] - cam.matrixWorld.elements[12]) +
+        Math.abs(anterior.elements[13] - cam.matrixWorld.elements[13]) +
+        Math.abs(anterior.elements[14] - cam.matrixWorld.elements[14]) >
+        deslocamento ||
+      mudouRotacao(cam.matrixWorld.elements)
     if (
       !camDirty &&
       !mudou &&
@@ -73,10 +82,12 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     lastZ = user.z
     lastAngle = yaw
     anterior.copy(cam.matrixWorld)
+    ultimaProjecao.copy(cam.projectionMatrix)
     ultimaCamera = cam
     view.setFromProjectionMatrix(
       projecao.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
     )
+    observado?.limpar()
     for (const b of grupos) {
       if (b.troncos) b.troncos.count = 0
       let m = b.mesh,
@@ -102,8 +113,15 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
           } else if ((!mission && a.distante) || (editing && d > 2300) || (mission && d > 3900))
             continue
           sphere.center.set(a.x, a.y + a.h * 0.5, a.z)
-          sphere.radius = max(a.w, a.h, a.d) * 0.8 + 1.9
-          if (d > 380 && !view.intersectsSphere(sphere)) continue
+          if (d > 380) {
+            // A margem cobre o deslocamento da imagem até a próxima atualização.
+            // Uma margem fixa perde objetos distantes durante pequenos giros.
+            const distancia2 = sphere.center.distanceToSquared(cam.position)
+            sphere.radius =
+              max(a.w, a.h, a.d) * 0.8 +
+              max(1.9, deslocamento + Math.sqrt(limiteAngular * distancia2))
+            if (!view.intersectsSphere(sphere)) continue
+          }
           if (projetos?.atual >= 12 && projetos.atual <= 17 && a.h > 2.5) {
             // O visor pode ficar atrás de uma copa. Não altere a colisão no passeio a pé.
             const p = sphere.center.applyMatrix4(cam.matrixWorldInverse)
@@ -133,12 +151,16 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
                 max(0.85, min(a.w, a.d) * 0.51) + (a.oculta ? 0.38 : 0) &&
               a.y + a.h > mix(user.y + 0.85, cam.position.y, t) - (a.oculta ? 0.43 : 0.15)
             if (a.oculta) {
-              if (a.collider && b.troncos) b.troncos.setMatrixAt(b.troncos.count++, a.m)
+              if (a.collider && b.troncos) {
+                b.troncos.setMatrixAt(b.troncos.count++, a.m)
+                if (observado?.item === a) observado.mostrar(true)
+              }
               continue
             }
           }
           nearest = min(nearest, d)
           m.setMatrixAt(n++, a.m)
+          if (observado?.item === a) observado.mostrar(false)
         }
       }
       if (b.troncos) {
@@ -156,5 +178,12 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     }
   }
 
-  return { montar: makeBatches, atualizar, distancia: (u) => abs(u.x - lastX) + abs(u.z - lastZ) }
+  return {
+    observar: (alvo) => {
+      observado = alvo
+    },
+    montar: makeBatches,
+    atualizar,
+    distancia: (u) => abs(u.x - lastX) + abs(u.z - lastZ),
+  }
 }

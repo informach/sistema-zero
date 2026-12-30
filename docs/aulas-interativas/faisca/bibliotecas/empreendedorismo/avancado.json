@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-faisca-avancado",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-faisca-avancado",
     "title": "Empreendedorismo · Faísca · Avançado",
-    "description": "Descubra qual fruta aparece duas vezes e complete a cesta.",
+    "description": "Complete os pedidos e troque o que veio errado.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "Cestas de presente",
-      "invitation": "Descubra qual fruta aparece duas vezes e complete a cesta.",
+      "invitation": "Complete os pedidos e troque o que veio errado.",
       "label": "Oficina de Ideias · 3 de 3"
     }
   },
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "fa.oficina.7",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Trocas na banca",
         "description": "Corrigir uma escolha.",
@@ -33,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -59,21 +59,27 @@
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
           {
+            "framework": "EntreComp",
+            "code": "3.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
             "framework": "BNCC",
             "code": "EF01MA03",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta e toque em Conferir.",
+        "startingInstructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Para trocar, toque na fruta que está na cesta."
-        ],
+        "homeGuidance": ["Realce apenas uma diferença. Dê tempo para a troca."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Para trocar, toque na fruta que está na cesta.",
+          "Corrige o pedido preservando o que estava certo.",
+          "Realce apenas uma diferença. Dê tempo para a troca.",
+          "Compare as estratégias usadas nas três rodadas. Para trocar, toque na peça certa e depois na errada.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -94,8 +100,8 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Para trocar, toque na fruta que está na cesta."
+              "Compare o de cima com o de baixo. Troque só o diferente.",
+              "Compare com o pedido. Um desenho não aparece lá."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +114,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Para trocar, toque na fruta que está na cesta."],
+                    "prompt": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                    "hints": ["Compare o de cima com o de baixo. Troque só o diferente."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s15-1",
                       "band": "faisca",
                       "title": "Trocas na banca",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Para trocar, toque na fruta que está na cesta.",
+                      "goal": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                      "help": "Compare o de cima com o de baixo. Troque só o diferente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +135,8 @@
                         {
                           "title": "Trocas na banca",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Para trocar, toque na fruta que está na cesta.",
+                          "say": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                          "tip": "Compare o de cima com o de baixo. Troque só o diferente.",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +146,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +157,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare o de cima com o de baixo. Troque só o diferente."
                         }
                       ],
-                      "example": [["oficina", "maçã,uva,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "0,1"]],
+                      "explanation": "Você consertou o pedido sem mexer no que estava certo!"
                     }
                   }
                 },
@@ -177,16 +184,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Para trocar, toque na fruta que está na cesta."],
+                    "prompt": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
+                    "hints": ["Compare com o pedido. Um desenho não aparece lá."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s15-2",
                       "band": "faisca",
                       "title": "Trocas na banca",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Para trocar, toque na fruta que está na cesta.",
+                      "goal": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
+                      "help": "Compare com o pedido. Um desenho não aparece lá.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +205,8 @@
                         {
                           "title": "Trocas na banca",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Para trocar, toque na fruta que está na cesta.",
+                          "say": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
+                          "tip": "Compare com o pedido. Um desenho não aparece lá.",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +216,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +227,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare com o pedido. Um desenho não aparece lá."
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,banana"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "2"]],
+                      "explanation": "Você achou o que estava sobrando!"
                     }
                   }
                 },
@@ -246,16 +254,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Para trocar, toque na fruta que está na cesta."],
+                    "prompt": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                    "hints": ["Compare o de cima com o de baixo. Troque só o diferente."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s15-3",
                       "band": "faisca",
                       "title": "Trocas na banca",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Para trocar, toque na fruta que está na cesta.",
+                      "goal": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                      "help": "Compare o de cima com o de baixo. Troque só o diferente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -267,8 +275,8 @@
                         {
                           "title": "Trocas na banca",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Para trocar, toque na fruta que está na cesta.",
+                          "say": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                          "tip": "Compare o de cima com o de baixo. Troque só o diferente.",
                           "done": [
                             {
                               "key": "oficina"
@@ -278,7 +286,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -288,11 +297,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare o de cima com o de baixo. Troque só o diferente."
                         }
                       ],
-                      "example": [["oficina", "banana,banana,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "2,0,1"]],
+                      "explanation": "Você consertou o pedido sem mexer no que estava certo!"
                     }
                   }
                 },
@@ -334,8 +343,8 @@
               "objective": "Corrigir uma escolha.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Para trocar, toque na fruta que está na cesta."
+                "Compare o de cima com o de baixo. Troque só o diferente.",
+                "Compare com o pedido. Um desenho não aparece lá."
               ],
               "rubricVersion": 1
             }
@@ -360,7 +369,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "fa.oficina.8",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "A cesta surpresa",
         "description": "Comparar a cesta e o pedido.",
@@ -374,7 +383,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Falta um! Toque nele e depois no lugar vazio.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -382,7 +391,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Use mais ou menos. Deixe um para cada amigo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,7 +399,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -400,21 +409,27 @@
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
           {
+            "framework": "EntreComp",
+            "code": "3.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
             "framework": "BNCC",
             "code": "EF01MA03",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta e toque em Conferir.",
+        "startingInstructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Aponte uma fruta do pedido e ache o par dela na cesta."
-        ],
+        "homeGuidance": ["Realce apenas uma diferença. Dê tempo para a troca."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Aponte uma fruta do pedido e ache o par dela na cesta.",
+          "Corrige o pedido preservando o que estava certo.",
+          "Realce apenas uma diferença. Dê tempo para a troca.",
+          "Compare as estratégias usadas nas três rodadas. Aponte um desenho do pedido e ache o par dele na cesta.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -435,8 +450,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Aponte uma fruta do pedido e ache o par dela na cesta."
+              "Olhe um desenho de cada vez. O que falta?",
+              "Olhe os amigos e conte os produtos.",
+              "Compare o de cima com o de baixo. Troque só o diferente."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -449,16 +465,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Aponte uma fruta do pedido e ache o par dela na cesta."],
+                    "prompt": "Falta um! Toque nele e depois no lugar vazio.",
+                    "hints": ["Olhe um desenho de cada vez. O que falta?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s16-1",
                       "band": "faisca",
                       "title": "A cesta surpresa",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Aponte uma fruta do pedido e ache o par dela na cesta.",
+                      "goal": "Falta um! Toque nele e depois no lugar vazio.",
+                      "help": "Olhe um desenho de cada vez. O que falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -470,8 +486,8 @@
                         {
                           "title": "A cesta surpresa",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Aponte uma fruta do pedido e ache o par dela na cesta.",
+                          "say": "Falta um! Toque nele e depois no lugar vazio.",
+                          "tip": "Olhe um desenho de cada vez. O que falta?",
                           "done": [
                             {
                               "key": "oficina"
@@ -481,7 +497,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -491,11 +508,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe um desenho de cada vez. O que falta?"
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,banana"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "0,2,0"]],
+                      "explanation": "Agora não falta nada!"
                     }
                   }
                 },
@@ -518,16 +535,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Aponte uma fruta do pedido e ache o par dela na cesta."],
+                    "prompt": "Use mais ou menos. Deixe um para cada amigo.",
+                    "hints": ["Olhe os amigos e conte os produtos."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s16-2",
                       "band": "faisca",
                       "title": "A cesta surpresa",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Aponte uma fruta do pedido e ache o par dela na cesta.",
+                      "goal": "Use mais ou menos. Deixe um para cada amigo.",
+                      "help": "Olhe os amigos e conte os produtos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -539,8 +556,8 @@
                         {
                           "title": "A cesta surpresa",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Aponte uma fruta do pedido e ache o par dela na cesta.",
+                          "say": "Use mais ou menos. Deixe um para cada amigo.",
+                          "tip": "Olhe os amigos e conte os produtos.",
                           "done": [
                             {
                               "key": "oficina"
@@ -550,7 +567,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -560,11 +578,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe os amigos e conte os produtos."
                         }
                       ],
-                      "example": [["oficina", "maçã,uva,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "2"]],
+                      "explanation": "Um para cada um. Ninguém ficou sem!"
                     }
                   }
                 },
@@ -587,16 +605,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Aponte uma fruta do pedido e ache o par dela na cesta."],
+                    "prompt": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                    "hints": ["Compare o de cima com o de baixo. Troque só o diferente."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s16-3",
                       "band": "faisca",
                       "title": "A cesta surpresa",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Aponte uma fruta do pedido e ache o par dela na cesta.",
+                      "goal": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                      "help": "Compare o de cima com o de baixo. Troque só o diferente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -608,8 +626,8 @@
                         {
                           "title": "A cesta surpresa",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Aponte uma fruta do pedido e ache o par dela na cesta.",
+                          "say": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                          "tip": "Compare o de cima com o de baixo. Troque só o diferente.",
                           "done": [
                             {
                               "key": "oficina"
@@ -619,7 +637,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -629,11 +648,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare o de cima com o de baixo. Troque só o diferente."
                         }
                       ],
-                      "example": [["oficina", "banana,banana,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "1,2,2"]],
+                      "explanation": "Você consertou o pedido sem mexer no que estava certo!"
                     }
                   }
                 },
@@ -675,8 +694,9 @@
               "objective": "Comparar a cesta e o pedido.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Aponte uma fruta do pedido e ache o par dela na cesta."
+                "Olhe um desenho de cada vez. O que falta?",
+                "Olhe os amigos e conte os produtos.",
+                "Compare o de cima com o de baixo. Troque só o diferente."
               ],
               "rubricVersion": 1
             }
@@ -701,7 +721,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "fa.oficina.9",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Entrega na feira",
         "description": "Conferir antes da entrega.",
@@ -715,7 +735,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Falta um! Toque nele e depois no lugar vazio.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -723,7 +743,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -731,7 +751,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Toque num produto. Depois, toque no amigo que pediu.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -741,21 +761,27 @@
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
           {
+            "framework": "EntreComp",
+            "code": "3.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
             "framework": "BNCC",
             "code": "EF01MA03",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta e toque em Conferir.",
+        "startingInstructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Conte as frutas e olhe os tipos. Depois, toque em Conferir."
-        ],
+        "homeGuidance": ["Realce apenas uma diferença. Dê tempo para a troca."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+          "Corrige o pedido preservando o que estava certo.",
+          "Realce apenas uma diferença. Dê tempo para a troca.",
+          "Compare as estratégias usadas nas três rodadas. Conte as peças e olhe os tipos. Depois, toque em Conferir.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -776,8 +802,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Conte as frutas e olhe os tipos. Depois, toque em Conferir."
+              "Olhe um desenho de cada vez. O que falta?",
+              "Compare o de cima com o de baixo. Troque só o diferente.",
+              "Olhe o pedido ao lado de cada amigo."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -790,16 +817,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Conte as frutas e olhe os tipos. Depois, toque em Conferir."],
+                    "prompt": "Falta um! Toque nele e depois no lugar vazio.",
+                    "hints": ["Olhe um desenho de cada vez. O que falta?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s17-1",
                       "band": "faisca",
                       "title": "Entrega na feira",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                      "goal": "Falta um! Toque nele e depois no lugar vazio.",
+                      "help": "Olhe um desenho de cada vez. O que falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -811,8 +838,8 @@
                         {
                           "title": "Entrega na feira",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                          "say": "Falta um! Toque nele e depois no lugar vazio.",
+                          "tip": "Olhe um desenho de cada vez. O que falta?",
                           "done": [
                             {
                               "key": "oficina"
@@ -822,7 +849,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -832,11 +860,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe um desenho de cada vez. O que falta?"
                         }
                       ],
-                      "example": [["oficina", "banana,uva,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "2,0,1"]],
+                      "explanation": "Agora não falta nada!"
                     }
                   }
                 },
@@ -859,16 +887,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Conte as frutas e olhe os tipos. Depois, toque em Conferir."],
+                    "prompt": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                    "hints": ["Compare o de cima com o de baixo. Troque só o diferente."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s17-2",
                       "band": "faisca",
                       "title": "Entrega na feira",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                      "goal": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                      "help": "Compare o de cima com o de baixo. Troque só o diferente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -880,8 +908,8 @@
                         {
                           "title": "Entrega na feira",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                          "say": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                          "tip": "Compare o de cima com o de baixo. Troque só o diferente.",
                           "done": [
                             {
                               "key": "oficina"
@@ -891,7 +919,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -901,11 +930,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare o de cima com o de baixo. Troque só o diferente."
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,banana"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "0,1,0"]],
+                      "explanation": "Você consertou o pedido sem mexer no que estava certo!"
                     }
                   }
                 },
@@ -928,16 +957,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Conte as frutas e olhe os tipos. Depois, toque em Conferir."],
+                    "prompt": "Toque num produto. Depois, toque no amigo que pediu.",
+                    "hints": ["Olhe o pedido ao lado de cada amigo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s17-3",
                       "band": "faisca",
                       "title": "Entrega na feira",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                      "goal": "Toque num produto. Depois, toque no amigo que pediu.",
+                      "help": "Olhe o pedido ao lado de cada amigo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -949,8 +978,8 @@
                         {
                           "title": "Entrega na feira",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                          "say": "Toque num produto. Depois, toque no amigo que pediu.",
+                          "tip": "Olhe o pedido ao lado de cada amigo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -960,7 +989,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -970,11 +1000,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe o pedido ao lado de cada amigo."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "2,0,1"]],
+                      "explanation": "Cada amigo recebeu o que pediu!"
                     }
                   }
                 },
@@ -1016,8 +1046,9 @@
               "objective": "Conferir antes da entrega.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Conte as frutas e olhe os tipos. Depois, toque em Conferir."
+                "Olhe um desenho de cada vez. O que falta?",
+                "Compare o de cima com o de baixo. Troque só o diferente.",
+                "Olhe o pedido ao lado de cada amigo."
               ],
               "rubricVersion": 1
             }

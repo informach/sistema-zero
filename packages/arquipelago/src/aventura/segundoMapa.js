@@ -18,6 +18,7 @@ import { producao, trocarAto } from './estreia'
 import { locais } from './expedicoes'
 import { expositor } from './expositor'
 import { cuidadosDoBosque } from './habitats'
+import { atualizarTrecho } from './interface/conteudo'
 import { diario } from './interface/diario'
 import { cultivar, ponteAberta } from './jornada'
 import { oficina } from './oficinas'
@@ -27,6 +28,7 @@ const ordem = [4, 1, 2, 0, 3, 5]
 const animal = (id) => id >= 12 && id < 18
 
 export function abrirSegundoMapa({
+  navegante,
   perfil,
   lumi,
   scene,
@@ -62,7 +64,19 @@ export function abrirSegundoMapa({
   const vitrine = expositor(scene, land, perfil, () => {
     if (ativo?.id === 10) desenhar()
   })
-  const pracas = montarPracas({ lumi, scene, land, shape, cube, solid, world, g, parque, livro })
+  const pracas = montarPracas({
+    navegante,
+    lumi,
+    scene,
+    land,
+    shape,
+    cube,
+    solid,
+    world,
+    g,
+    parque,
+    livro,
+  })
   function passageiro(avatar) {
     const a = ativo
     if (a?.id !== 5 || !a.travessia) return
@@ -220,9 +234,9 @@ export function abrirSegundoMapa({
     $('#view').classList.remove('grayscale')
     container.classList.remove('emProjeto', 'emCircuito', 'emVoo')
     trilhas.hidden = true
-    trilhas.innerHTML = ''
+    atualizarTrecho(trilhas, '')
     perto = -1
-    dica.innerHTML = ''
+    atualizarTrecho(dica, '')
     parar()
     retomar()
     if (voltar) modal('segundoMapa')
@@ -358,12 +372,14 @@ export function abrirSegundoMapa({
   function desenhar() {
     invalidar()
     if (area >= 0) {
-      trilhas.innerHTML =
+      atualizarTrecho(
+        trilhas,
         '<div class="linhaProjeto">' +
-        b('vooGiro', 'Girar', 'rotate-cw') +
-        b('vooTopo', visao === 4 ? 'Perspectiva' : 'De cima', 'map') +
-        go('sairProjeto', 'Voltar', 'arrow-left') +
-        '</div>'
+          b('vooGiro', 'Girar', 'rotate-cw') +
+          b('vooTopo', visao === 4 ? 'Perspectiva' : 'De cima', 'map') +
+          go('sairProjeto', 'Voltar', 'arrow-left') +
+          '</div>',
+      )
       return
     }
     if (!ativo) return
@@ -372,7 +388,7 @@ export function abrirSegundoMapa({
       id = a.id,
       p = pagina(id)
     if (a.passo >= 0) {
-      trilhas.innerHTML = botoesCorrida()
+      atualizarTrecho(trilhas, botoesCorrida())
       return
     }
     a.pecas = emblemas(id, a.d)
@@ -427,12 +443,14 @@ export function abrirSegundoMapa({
         '</div>'
     }
     if (a.sair) {
-      trilhas.innerHTML =
+      atualizarTrecho(
+        trilhas,
         '<h2>Guardar o que mudou?</h2><div class="linhaProjeto atelier">' +
-        go('rascunhoMapa', 'Guardar e sair', 'notebook-pen') +
-        b('descartar', 'Sair sem guardar') +
-        b('continuar', 'Continuar') +
-        '</div>'
+          go('rascunhoMapa', 'Guardar e sair', 'notebook-pen') +
+          b('descartar', 'Sair sem guardar') +
+          b('continuar', 'Continuar') +
+          '</div>',
+      )
       return
     }
     const avancar = id < 11 ? id + 1 : id === 11 ? 0 : id === 17 ? 18 : id === 22 ? 10 : id + 1
@@ -446,45 +464,47 @@ export function abrirSegundoMapa({
         b('refazerMapa', 'Recomeçar', 'rotate-ccw') +
         (liberado(avancar) ? b('abrirProjeto:' + avancar, 'Próxima aventura', 'chevron-right') : '')
     const antes = trilhas.getRootNode().activeElement?.dataset?.id
-    trilhas.innerHTML =
+    atualizarTrecho(
+      trilhas,
       '<div class="topProjeto">' +
-      b('voltarMapa', '', 'book-open', '', 'aria-label="Voltar ao diário"') +
-      '<h2>' +
-      locais[id].nome +
-      '</h2>' +
-      b('sairProjeto', '', 'x', '', 'aria-label="Sair da atividade"') +
-      '</div>' +
-      '<p role="status">' +
-      (a.recado || plano.convite) +
-      (id === 8 ? ' · ' + plano.ajuda : '') +
-      (circuito(id) && !a.visitante && (a.recorde ?? p.recorde)
-        ? ' Melhor tempo pessoal ' +
-          ((a.recorde ?? p.recorde) / 1000).toFixed(1).replace('.', ',') +
-          ' s.'
-        : '') +
-      '</p>' +
-      (a.dica && !a.visitante && id !== 8
-        ? '<p class="pistaProjeto">' + plano.ajuda + '</p>'
-        : '') +
-      extra +
-      html +
-      '<div class="linhaProjeto atelier util">' +
-      (a.concluido && !a.visitante
-        ? go('estrearMapa', animal(id) ? 'Registrar' : 'Estrear', 'check')
-        : '') +
-      (a.visitante
-        ? b('familia', 'Meu desenho', 'users')
-        : b('dicaMapa', a.dica ? 'Ocultar dica' : 'Dica', 'lightbulb')) +
-      b('vistaMapa', 'Outra vista', 'eye') +
-      (!a.visitante ? b('rascunhoMapa', 'Guardar e sair', 'notebook-pen') : '') +
-      b('maisMapa', a.mais ? 'Menos' : 'Mais', 'more-horizontal') +
-      '</div>' +
-      (a.mais
-        ? '<div class="linhaProjeto atelier">' +
-          b('monoMapa', a.mono ? 'Com cores' : 'Sem cores', 'eye') +
-          extras +
-          '</div>'
-        : '')
+        b('voltarMapa', '', 'book-open', '', 'aria-label="Voltar ao diário"') +
+        '<h2>' +
+        locais[id].nome +
+        '</h2>' +
+        b('sairProjeto', '', 'x', '', 'aria-label="Sair da atividade"') +
+        '</div>' +
+        '<p role="status">' +
+        (a.recado || plano.convite) +
+        (id === 8 ? ' · ' + plano.ajuda : '') +
+        (circuito(id) && !a.visitante && (a.recorde ?? p.recorde)
+          ? ' Melhor tempo pessoal ' +
+            ((a.recorde ?? p.recorde) / 1000).toFixed(1).replace('.', ',') +
+            ' s.'
+          : '') +
+        '</p>' +
+        (a.dica && !a.visitante && id !== 8
+          ? '<p class="pistaProjeto">' + plano.ajuda + '</p>'
+          : '') +
+        extra +
+        html +
+        '<div class="linhaProjeto atelier util">' +
+        (a.concluido && !a.visitante
+          ? go('estrearMapa', animal(id) ? 'Registrar' : 'Estrear', 'check')
+          : '') +
+        (a.visitante
+          ? b('familia', 'Meu desenho', 'users')
+          : b('dicaMapa', a.dica ? 'Ocultar dica' : 'Dica', 'lightbulb')) +
+        b('vistaMapa', 'Outra vista', 'eye') +
+        (!a.visitante ? b('rascunhoMapa', 'Guardar e sair', 'notebook-pen') : '') +
+        b('maisMapa', a.mais ? 'Menos' : 'Mais', 'more-horizontal') +
+        '</div>' +
+        (a.mais
+          ? '<div class="linhaProjeto atelier">' +
+            b('monoMapa', a.mono ? 'Com cores' : 'Sem cores', 'eye') +
+            extras +
+            '</div>'
+          : ''),
+    )
     if (antes) trilhas.querySelector('[data-id="' + antes + '"]')?.focus({ preventScroll: true })
   }
   function corrida(tipo) {
@@ -847,9 +867,11 @@ export function abrirSegundoMapa({
       dica.hidden = false
       if (chave !== perto) {
         perto = chave
-        dica.innerHTML =
+        atualizarTrecho(
+          dica,
           (chegou ? go('tocarSol', passo.acao, 'star') : b('irSol', passo.pista, 'compass')) +
-          b('pausarSol', 'Pausar', 'pause')
+            b('pausarSol', 'Pausar', 'pause'),
+        )
       }
       return
     }
@@ -865,10 +887,13 @@ export function abrirSegundoMapa({
       dica.hidden = false
       if (chave !== perto) {
         perto = chave
-        dica.innerHTML = b(
-          'lerEco:' + eco,
-          (mapa().bilhetes & (1 << eco) ? 'Reler · ' : 'Investigar · ') + marcas[eco][2],
-          'star',
+        atualizarTrecho(
+          dica,
+          b(
+            'lerEco:' + eco,
+            (mapa().bilhetes & (1 << eco) ? 'Reler · ' : 'Investigar · ') + marcas[eco][2],
+            'star',
+          ),
         )
       }
       return
@@ -877,9 +902,11 @@ export function abrirSegundoMapa({
       dica.hidden = false
       if (perto !== 'praca') {
         perto = 'praca'
-        dica.innerHTML =
+        atualizarTrecho(
+          dica,
           b('montarPraca', 'Estreia dos Lumis', 'sparkles') +
-          b('abrirProjeto:2', 'Festa das margens', 'star')
+            b('abrirProjeto:2', 'Festa das margens', 'star'),
+        )
       }
       return
     }
@@ -903,17 +930,20 @@ export function abrirSegundoMapa({
     if (chave !== perto) {
       perto = chave
       localDeEntrada = local
-      dica.innerHTML = casa
-        ? b(
-            'boasVindas',
-            mapa().ultima === undefined
-              ? 'Escolher aventura'
-              : previa(pagina(mapa().ultima)) + 'Continuar aventura',
-            mapa().ultima === undefined ? 'book-open' : '',
-          )
-        : j < 0
-          ? ''
-          : b((porLocal ? 'pistaLocal:' : 'abrirProjeto:') + j, locais[j].nome, locais[j].icone)
+      atualizarTrecho(
+        dica,
+        casa
+          ? b(
+              'boasVindas',
+              mapa().ultima === undefined
+                ? 'Escolher aventura'
+                : previa(pagina(mapa().ultima)) + 'Continuar aventura',
+              mapa().ultima === undefined ? 'book-open' : '',
+            )
+          : j < 0
+            ? ''
+            : b((porLocal ? 'pistaLocal:' : 'abrirProjeto:') + j, locais[j].nome, locais[j].icone),
+      )
       if (dobra) dica.innerHTML += b('abrirProjeto:1', 'Dobra de Íris', 'star')
     }
   }

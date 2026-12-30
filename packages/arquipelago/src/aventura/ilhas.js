@@ -15,39 +15,40 @@ import {
   sobrePassarela,
   trecho,
 } from './aguas'
-import { projetarAnexo } from './anexos'
 import { enquadrar } from './apresentacao/camera'
 import { instancias } from './apresentacao/instancias'
 import { poseDoAvatar } from './apresentacao/pose'
 import { controleResolucao } from './apresentacao/resolucao'
-import { vestirAvatar } from './avatar'
+import { vestirAvatar, vestirReserva } from './avatar'
 import { construirParque } from './brinquedos'
-import { cameraDoLote, invadeLote, planta } from './cameraDoLote'
+import { invadeLote } from './cameraDoLote'
 import { criarCanoa } from './canoa'
 import celebrando from './celebrating.webp'
 import { montarSinais } from './cenariosSinais'
 import { consolidate, montarCasa } from './construcao/casa'
-import { catalogue, furniture } from './construcao/catalogo'
+import { criarEditor } from './construcao/editor'
 import { validacaoDoLote } from './construcao/validar'
 import { acessoMovel, apoioMovel, bracoCamera, camada, grupo as grupos } from './contato'
 import { cuidar, folego, lanche, motivos, moveis } from './cuidados'
-import { FIM_ESCADA, passosEscada } from './escorregador'
 import css from './estilos.css' with { type: 'text' }
-import { distribuir, reordenar } from './estufaCasa'
+import { distribuir } from './estufaCasa'
 import { avaliarRota, propostas } from './faixas'
-import { teclado, teclas } from './fisica/comandos'
+import { teclado } from './fisica/comandos'
 import { criarMovimento, locomover } from './fisica/locomocao'
 import { MundoDasIlhas } from './fisica/mundo'
 import { navegacao } from './fisica/navegacao'
 import feliz from './happy.webp'
 import { historia } from './historia'
 import glyphs from './icones.json'
-import { gems, sites } from './ilhas/geografia'
+import { destino, gems, sites } from './ilhas/geografia'
 import { montarIlha } from './ilhas/montagem'
 import { sorteio } from './ilhas/sementes'
 import { inspecao } from './inspecao'
-import { podeAndar, progressoTorre, proximaFracao, registrarPasseio } from './interacoes'
+import { modoAventura, modos, proximaFracao } from './interacoes'
+import { acaoLocal, encaminhar } from './interface/acoes'
+import { atualizarTrecho } from './interface/conteudo'
 import { mostrarDialogo } from './interface/dialogos'
+import { acionarBotao, interpretar } from './interface/entrada'
 import { desenharAtlas } from './interface/mapa'
 import { exibirMissao } from './interface/missao'
 import { atualizarPainel } from './interface/painel'
@@ -68,14 +69,10 @@ import {
 } from './jornada'
 import { carregarLumis } from './lumisDaPraca'
 import * as A from './motor'
-import {
-  atracoes,
-  pontoDeVisita,
-  retomarEnigma,
-  simbolos,
-  testarSequencia,
-  visitas,
-} from './passeios'
+import { apresentarPasseio } from './parque/apresentar'
+import { salas } from './parque/paineis'
+import { abrirVisita } from './parque/visita'
+import { atracoes, pontoDeVisita } from './passeios'
 import { montarRecantos } from './recantos'
 import { carregarAcervo } from './recursos/acervo'
 import pacote from './recursos/local'
@@ -91,6 +88,7 @@ const raw = { happy: url(feliz), celebrating: url(celebrando) }
 let rapier
 /** @param {HTMLElement} el @param {import('./sessao').PerfilAventura} perfil */
 export async function montarIlhas(el, perfil) {
+  const origemCarga = performance.now()
   const { signal, faixa } = perfil
   const proposta = propostas[faixa],
     band = proposta.tamanho
@@ -283,17 +281,17 @@ export async function montarIlhas(el, perfil) {
     circular = false,
   ) {
     const hit = world.criarObstaculo(x, z, w, d, ang, home, base, height, circular)
-    const dados = { x, z, w, d, ang, hit, base, height, circular }
+    const dados = { x, z, w, d, ang, c: cos(ang), s: sin(ang), hit, base, height, circular }
     hit.funcao = home ? 'morada' : 'sólido'
     hit.moverPara = (pos) => {
-      dados.x = pos.x
-      dados.z = pos.z
-      dados.base = pos.y - height / 2 + 0.08
+      navegante.mover(dados, pos.x, pos.z)
+      dados.base = pos.y - height / 2 + A.RECUO_OBSTACULO
       hit.funcao = 'apoio'
       hit.setTranslation(pos)
       hit.setCollisionGroups(grupos(camada.apoio))
     }
     ;(home ? homeSolids : solids).push(dados)
+    if (!home) navegante.inserir(dados)
     return hit
   }
   const mtx = new T.Object3D()
@@ -502,20 +500,10 @@ export async function montarIlhas(el, perfil) {
     )
     shadow.castShadow = false
     shadow.rotation.x = -PI / 2
-    hero = actor('hero', 1.62)
-    vestirAvatar(perfil.avatar, signal)
-      .then((avatar) => {
-        if (signal.aborted) return
-        personalizado = avatar
-        hero.removeFromParent()
-        hero = avatar.grupo
-        hero.visible = !editing
-        scene.add(hero)
-        camDirty = true
-      })
-      .catch((e) => {
-        if (!signal.aborted) perfil.falhaAvatar(e)
-      })
+    if (personalizado) {
+      hero = personalizado.grupo
+      scene.add(hero)
+    } else hero = actor('hero', A.ALTURA_AVATAR)
     capi = actor('capi', 1.67)
     pup = actor('dog', 0.8)
   }
@@ -538,13 +526,17 @@ export async function montarIlhas(el, perfil) {
   }
 
   function safeLanding() {
-    if (!ponteAberta(g) && island()) {
-      place(11, 30, 0.18)
+    const remota = !ponteAberta(g) && island()
+    const p = navegante.chegada(
+      remota ? 11 : user.x,
+      remota ? 30 : user.z,
+      (z) => ponteAberta(g) || !island(z),
+    )
+    if (!p) {
+      toast('Procure um ponto livre no mapa.')
       return
     }
-    const p = nearestDry(user.x, user.z, obstacles(user.x, user.z, 22), 20)
-    if (!p) place(11, 30, 0.18)
-    else if (p.x !== user.x || p.z !== user.z) place(p.x, p.z, mov.yaw)
+    if (p.x !== user.x || p.z !== user.z) place(p.x, p.z, remota ? 0.18 : mov.yaw)
   }
   let beacon
   function pointWalk() {
@@ -604,7 +596,7 @@ export async function montarIlhas(el, perfil) {
   function routeTo(x, z) {
     mov.goal = null
     camDirty = true
-    mov.goal = rota(user, x, z, toast) ?? null
+    mov.goal = navegante.rota(user, x, z, toast) ?? null
     if (mov.goal) marcarDestino(mov.goal.x, mov.goal.z)
   }
   function marcarDestino(x, z) {
@@ -646,28 +638,9 @@ export async function montarIlhas(el, perfil) {
     }
   }
 
-  let buildings = [],
-    editing = false,
-    editI = 0,
-    temp,
-    history = [],
-    redo = [],
-    tool = 'room',
-    tab = 0,
-    mark = null,
-    angle = 0,
-    editCam,
-    vista = cameraDoLote(),
-    visitandoObra = false,
-    soLote = false,
-    cameraAberta = false,
-    previaPlantas = false,
-    inside = false,
-    layoutGrid,
-    ghost
-  const { obstacles, nearestDry, openAt, rota } = navegacao({
-    solids,
-    buildings,
+  const buildings = []
+  const inside = false
+  const navegante = navegacao({
     agua: () => aguas,
     land,
     dry,
@@ -686,14 +659,15 @@ export async function montarIlhas(el, perfil) {
       lotZ,
       land,
       lots,
-      editing,
+      editing: editor.editing,
       solid,
       cube,
       shape,
       files,
-      ordenarCulturas,
+      ordenarCulturas: editor.ordenarCulturas,
       homeSolids,
     })
+    navegante.atualizarLote(i, homeSolids)
     camDirty = true
   }
   const { boxOf, overlapBox, conflict, accessible } = validacaoDoLote(files)
@@ -736,8 +710,8 @@ export async function montarIlhas(el, perfil) {
   const livre = () =>
     !mission &&
     !ride &&
-    !editing &&
-    !visitandoObra &&
+    !editor.editing &&
+    !editor.visitandoObra &&
     !projetos?.ocupado &&
     !mov.molhado &&
     !naTorre &&
@@ -745,18 +719,6 @@ export async function montarIlhas(el, perfil) {
     emPista < 0
   const correr = () =>
     opts.fast && (!livre() || !mov.onGround || (cuidados.fome > 20 && !ritmo.pausa))
-  let referencias = [],
-    originais = new WeakMap()
-  function ordenarCulturas(i, design) {
-    const codigos = g.mapa?.vasos?.[i] ?? []
-    return editing && design === temp
-      ? reordenar(
-          referencias,
-          codigos,
-          design.decor.filter((v) => v[0] === 'pot').map((v) => originais.get(v) ?? v),
-        )
-      : codigos
-  }
   function cultivarEmCasa(id, v) {
     const i = island(),
       casa = buildings[i].vasos,
@@ -849,10 +811,10 @@ export async function montarIlhas(el, perfil) {
       dt,
       uso?.jeito,
       correndo,
-      !!(ride?.atracao || mov.salto || editing || projetos?.ocupado || challenge),
+      !!(ride?.atracao || mov.salto || editor.editing || projetos?.ocupado || challenge),
     )
     tempoCuidado += dt
-    if (tempoCuidado >= 25 && !editing && !projetos?.ocupado && !mission && !ride) {
+    if (tempoCuidado >= 25 && !editor.editing && !projetos?.ocupado && !mission && !ride) {
       tempoCuidado = 0
       save()
     }
@@ -934,636 +896,6 @@ export async function montarIlhas(el, perfil) {
 
   // Distribuição das trilhas e dos modelos
   let trunk, alternate, parque, canoa, stars
-
-  // Editor de construção
-
-  let showRoof = false,
-    picked = -1
-  function startBuild() {
-    if (mission || ride || running) return
-    editI = island()
-    if (user.z < bz && user.z > ez) editI = 0
-    picked = -1
-    editing = true
-    temp = structuredClone(g.houses[editI])
-    referencias = temp.decor.filter((v) => v[0] === 'pot')
-    originais = new WeakMap()
-    history = []
-    redo = []
-    tab = 0
-    tool = 'room'
-    angle = 0
-    mark = null
-    vista = cameraDoLote()
-    cameraAberta = soLote = previaPlantas = false
-    pointer = null
-    showRoof = false
-    place(lotX, lotZ(editI))
-    editCam = new T.OrthographicCamera(-20, 20, 20, -20, 0.1, 180)
-    const lines = []
-    for (let x = -16; x <= 16; x++) lines.push(x, 0, -14, x, 0, 14)
-    for (let z = -14; z <= 14; z++) lines.push(-16, 0, z, 16, 0, z)
-    const geom = new T.BufferGeometry()
-    geom.setAttribute('position', new T.Float32BufferAttribute(lines, 3))
-    layoutGrid = new T.LineSegments(geom, new T.LineBasicMaterial({ color: 0x235384 }))
-    layoutGrid.position.set(lotX, land(lotX, lotZ(editI)) + 0.15, lotZ(editI) - 2)
-    layoutGrid.material.opacity = 0.42
-    layoutGrid.material.transparent = true
-    scene.add(layoutGrid)
-    ghost = cube(scene, 0, 0, 0, 1, 0.17, 1, '#175bfa')
-    ghost.visible = false
-    ghost.material = new T.MeshBasicMaterial({
-      color: 0x175bfa,
-      transparent: true,
-      opacity: 0.46,
-      depthWrite: false,
-      depthTest: false,
-    })
-    ghost.castShadow = false
-    ghost.renderOrder = 110
-    $('#edit').hidden = false
-    container.classList.add('editor')
-    hero.visible = shadow.visible = false
-    buildHouse(editI, temp)
-    editDraw()
-  }
-  function endBuild(commit) {
-    let semCopia = false
-    if (commit) {
-      if (!accessible(temp, buildings[editI].plan))
-        return toast('Um cômodo ficou sem acesso. Coloque uma porta ou libere a passagem.')
-      const anterior = g.houses[editI]
-      const mapaAntes = g.mapa
-      const mudou = JSON.stringify(anterior) !== JSON.stringify(temp)
-      g.houses[editI] = temp
-      if (mudou) {
-        const anteriores = [...(g.mapa?.anteriores ?? [null, null])]
-        const primeiras = [...(g.mapa?.primeiras ?? [null, null])]
-        primeiras[editI] ??= anteriores[editI] ?? anterior
-        anteriores[editI] = anterior
-        const comAnterior = { ...g.mapa, paginas: g.mapa?.paginas ?? [], anteriores }
-        g.mapa = { ...comAnterior, primeiras }
-        // Nunca descartar cópias existentes para abrir espaço para uma nova.
-        if (perfil.cabe && !perfil.cabe(g)) {
-          g.mapa = comAnterior
-          if (!perfil.cabe(g)) {
-            g.mapa = mapaAntes
-            semCopia = true
-          }
-        }
-      }
-      if (mudou && mapaAntes?.vasos) {
-        const lista = structuredClone(mapaAntes.vasos)
-        lista[editI] = ordenarCulturas(editI, temp)
-        g.mapa = { ...g.mapa, vasos: lista }
-      }
-      if (!save()) {
-        g.mapa = mapaAntes
-        g.houses[editI] = anterior
-        return
-      }
-    }
-    editing = false
-    container.classList.remove('editor')
-    $('#edit').hidden = true
-    layoutGrid.removeFromParent()
-    layoutGrid.geometry.dispose()
-    layoutGrid.material.dispose()
-    ghost.removeFromParent()
-    ghost.material.dispose()
-    hero.visible = shadow.visible = true
-    buildHouse(editI)
-    place(lotX + 2.5, lotZ(editI) + 7, -0.2)
-    safeLanding()
-    proximity(true)
-    remember()
-    if (commit) {
-      toast('Guardando a casa…')
-      perfil
-        .confirmar()
-        .then((ok) => {
-          if (!signal.aborted)
-            toast(
-              ok
-                ? semCopia
-                  ? 'Casa salva. Sem espaço para mais uma cópia.'
-                  : 'Casa salva no seu perfil.'
-                : 'Aguardando sincronização da casa.',
-            )
-        })
-        .catch(() => toast('Aguardando sincronização da casa.'))
-    } else if (history.length) toast('Você saiu sem salvar as mudanças.')
-  }
-  function editDraw() {
-    const hints = {
-      move: 'Toque no objeto que quer mover ou girar.',
-      oficinaLote: 'Escolha um lado ou toque no centro da oficina. Inclui porta, janelas e móveis.',
-      estufaLote:
-        'Escolha um lado ou toque no centro da estufa. Mova os vasos e plante no quintal.',
-      room: 'Toque em dois cantos opostos de uma área livre para fechar o cômodo.',
-      wall: 'Marque as duas pontas da parede.',
-      fence: 'Marque as duas pontas da cerca.',
-      path: 'Toque no quintal para colocar uma pedra.',
-      porta: 'Toque no meio de uma parede livre com 3 quadrados.',
-      'janela-grande': 'Toque numa parede livre com 3 quadrados.',
-      erase: 'Toque no objeto ou na linha que quer apagar.',
-      paint: 'Toque em Cor da casa para mudar o telhado e a fachada.',
-    }
-    let tools = catalogue[tab]
-      .filter(([id]) => id !== 'rodaVento' || g.mapa?.paginas.some((p) => p.id === 4 && p.atual))
-      .map(([id, t, ic]) => b('pick:' + id, t, ic, id === tool ? 'selected' : ''))
-      .join('')
-    if (tab === 3 && temp.decor.some(([id]) => planta(id)))
-      tools = b('plantas', 'Guardar plantas', 'leaf') + tools
-    if (tab !== 1)
-      tools =
-        b('pick:move', 'Mover', 'move', tool === 'move' || picked >= 0 ? 'selected' : '') + tools
-    if (furniture[tool])
-      tools =
-        '<div class="spin">' +
-        b('rotate', 'Girar ' + Math.round(angle * 90) + '°', 'rotate-cw') +
-        '</div>' +
-        tools
-    if (tool === 'oficinaLote' || tool === 'estufaLote')
-      tools =
-        b('anexo:esq', 'À esquerda', 'arrow-left') +
-        b('anexo:dir', 'À direita', 'arrow-right') +
-        tools
-    if (cameraAberta) {
-      tools =
-        b('vista:mover', 'Mover', 'move', vista.girando ? '' : 'selected') +
-        b('vista:girar', 'Girar e inclinar', 'move-3d', vista.girando ? 'selected' : '') +
-        b('vista:inicio', 'Enquadrar', 'maximize') +
-        b('visitarObra', 'Passear', 'footprints') +
-        (g.mapa?.primeiras?.[editI] ? b('obraInicial', 'Primeira versão', 'star') : '') +
-        (g.mapa?.anteriores?.[editI] ? b('obraAnterior', 'Versão anterior', 'undo-2') : '') +
-        b('vista:cima', 'De cima', 'grid-3x3') +
-        b('vista:q', '45°', 'rotate-ccw', '', 'aria-label="Girar à esquerda"') +
-        b('vista:e', '45°', 'rotate-cw', '', 'aria-label="Girar à direita"') +
-        b('vista:subir', 'Elevar', 'arrow-up') +
-        b('vista:baixar', 'Baixar', 'arrow-down') +
-        b(
-          'soLote',
-          soLote ? 'Mostrar casa' : 'Ver só o lote',
-          soLote ? 'eye' : 'eye-off',
-          soLote ? 'selected' : '',
-        )
-    }
-    const scroll = $('#edit .tools>div:nth-child(2)')?.scrollLeft || 0
-    $('#edit').innerHTML =
-      '<div class="row"><div>' +
-      b('cancel', '', 'x', '', 'aria-label="Sair sem salvar"') +
-      b('undo', '', 'undo-2', '', 'aria-label="Desfazer" ' + (!history.length ? 'disabled' : '')) +
-      b('redo', '', 'redo-2', '', 'aria-label="Refazer" ' + (!redo.length ? 'disabled' : '')) +
-      '</div><div>' +
-      b('minus', '', 'zoom-out', '', 'aria-label="Afastar"') +
-      b('plus', '', 'zoom-in', '', 'aria-label="Aproximar"') +
-      b(
-        'roof',
-        '<span>Telhado</span>',
-        'house',
-        showRoof ? 'selected' : '',
-        'aria-label="Telhado"',
-      ) +
-      b('save', 'Salvar', 'check', 'finish') +
-      '</div></div>' +
-      '<div class="tools"><div class="tabs">' +
-      b(
-        'cameraLote',
-        '<span>Câmera</span>',
-        'camera',
-        cameraAberta ? 'selected' : '',
-        'aria-label="Câmera"',
-      ) +
-      ['Construir', 'Cores', 'Móveis', 'Jardim']
-        .map((n, j) => b('tab:' + j, n, '', !cameraAberta && tab === j ? 'selected' : ''))
-        .join('') +
-      '</div><div>' +
-      tools +
-      (!cameraAberta && tab > 1
-        ? b('pick:erase', 'Apagar', 'trash-2', tool === 'erase' ? 'selected' : '')
-        : '') +
-      '</div><p>' +
-      (cameraAberta
-        ? 'Arraste para ajustar a vista. Use dois dedos para o zoom. Toque em Câmera para voltar.'
-        : showRoof
-          ? 'Prévia da casa. Toque no telhado para continuar.'
-          : mark
-            ? 'Toque no segundo ponto.'
-            : picked >= 0
-              ? furniture[tool][1] + ' · Toque no novo lugar ou em Girar.'
-              : hints[tool] ||
-                (furniture[tool]
-                  ? 'Toque para colocar. Arraste para mover a câmera.'
-                  : 'Toque dentro de um cômodo para mudar o piso.')) +
-      '</p></div>'
-    const list = $('#edit .tools>div:nth-child(2)')
-    list.scrollLeft = scroll
-    const select = picked >= 0 ? null : list.querySelector('.selected')
-    if (picked >= 0) list.scrollLeft = 0
-    if (select) {
-      const r = select.getBoundingClientRect(),
-        v = list.getBoundingClientRect()
-      const margin = list.querySelector('.spin')?.offsetWidth || 0
-      if (r.left < v.left + margin || r.right > v.right)
-        list.scrollLeft += r.left - v.left - margin - 10
-    }
-    buildings[editI].group.visible = !soLote
-    buildings[editI].upper.visible = showRoof
-    if (showRoof) ghost.visible = false
-    layoutGrid.visible = !showRoof || soLote
-    camDirty = true
-  }
-  function mutate(next) {
-    if (next.ok === false) {
-      toast(A.falaDaRecusa(next) || 'Escolha outro lugar.')
-      return
-    }
-    const candidate = next.obra && next.ok ? { ...temp, obra: next.obra } : next
-    if (candidate.obra !== temp.obra) {
-      const plan = A.planta(candidate.obra, lots[editI])
-      for (const entry of candidate.decor) {
-        const msg = conflict(entry, candidate, plan, -1, true)
-        if (msg && msg !== conflict(entry, temp, buildings[editI].plan, -1, true)) {
-          toast('Mova primeiro o objeto ' + furniture[entry[0]][1] + '.')
-          return false
-        }
-      }
-    }
-    ghost.visible = false
-    history.push(temp)
-    if (history.length > 60) history.shift()
-    redo = []
-    temp = candidate
-    buildHouse(editI, temp)
-    editDraw()
-    return true
-  }
-  function visitarObra(andar) {
-    visitandoObra = andar
-    editing = !andar
-    pointer = null
-    vista.cancelar()
-    layoutGrid.visible = !andar
-    ghost.visible = false
-    $('#edit').hidden = andar
-    container.classList.toggle('editor', !andar)
-    container.classList.toggle('visitandoObra', andar)
-    buildHouse(editI, temp)
-    if (andar) {
-      place(lotX + 2.5, lotZ(editI) + 12.8)
-      $('#dial').innerHTML = go('voltarObra', 'Voltar a construir', 'hammer')
-      $('#motion').innerHTML = b('jump', 'Pular', 'arrow-up')
-    } else {
-      place(lotX, lotZ(editI))
-      editDraw()
-    }
-  }
-  function incluirAnexo(x, z) {
-    const lote = lots[editI]
-    const a = projetarAnexo(temp.obra, lote, x, z, tool === 'estufaLote')
-    if (!a) return toast('Reserve uma área livre de 8 × 12 dentro do lote.')
-    const planta = A.planta(a.obra, lote)
-    const obra = { ...temp, obra: a.obra, decor: temp.decor.slice() }
-    for (const m of a.decor) {
-      if (conflict(m, obra, planta) || obra.decor.length >= 120)
-        return toast('Libere espaço para os móveis do anexo.')
-      obra.decor.push(m)
-    }
-    if (!accessible(obra, planta)) return toast('Mantenha um caminho entre o portão e as portas.')
-    if (mutate(obra)) {
-      tool = 'move'
-      editDraw()
-      toast('Anexo pronto. Use Passear para entrar ou Desfazer para retirar.')
-    }
-  }
-  function editorAction(id, v) {
-    if (id === 'anexo' && (tool === 'oficinaLote' || tool === 'estufaLote'))
-      return incluirAnexo(v === 'esq' ? -15 : 7, -10)
-    if (id === 'visitarObra') {
-      visitarObra(true)
-      return
-    }
-
-    if (id === 'cameraLote' || id === 'vista' || id === 'soLote') {
-      if (id === 'cameraLote') {
-        cameraAberta = !cameraAberta
-        if (!cameraAberta) vista.acao('mover')
-        soLote = false
-      } else if (id === 'vista') vista.acao(v)
-      else soLote = !soLote
-      ghost.visible = false
-      editDraw()
-      if (id === 'cameraLote') $('#edit .tools>div:nth-child(2)').scrollLeft = 0
-      return
-    }
-    if (id === 'undo' || id === 'redo') {
-      picked = -1
-      mark = null
-      tool = 'move'
-    }
-    if (id === 'tab' || id === 'roof') {
-      cameraAberta = false
-      soLote = false
-      vista.acao('mover')
-    }
-    if (id === 'plantas') {
-      picked = -1
-      tool = 'move'
-      previaPlantas = true
-      ghost.visible = false
-      plantasGuardadas.clear()
-      temp.decor.forEach(([tipo], i) => {
-        if (planta(tipo)) plantasGuardadas.add(i)
-      })
-      previewJardim()
-      return
-    }
-    if (id === 'guardarPlantas') {
-      previaPlantas = false
-      if (plantasGuardadas.size) mutate(semPlantas())
-      else buildHouse(editI, temp)
-      return
-    }
-    if (id === 'obraAnterior' || id === 'obraInicial') {
-      const antiga = g.mapa?.[id === 'obraInicial' ? 'primeiras' : 'anteriores']?.[editI]
-      if (antiga) {
-        picked = -1
-        mark = null
-        tool = 'move'
-        mutate(structuredClone(antiga))
-        toast('Versão recuperada. Use Desfazer para voltar.')
-      }
-      return
-    }
-    if (id === 'cancel') {
-      if (history.length) modal('discard')
-      else endBuild(false)
-      return
-    }
-    if (id === 'discard') {
-      endBuild(false)
-      return
-    }
-    if (id === 'save') {
-      endBuild(true)
-      return
-    }
-    if (!['rotate', 'plus', 'minus'].includes(id)) {
-      if (picked >= 0) tool = 'move'
-      picked = -1
-    }
-    if (id === 'undo' && history.length) {
-      redo.push(temp)
-      temp = history.pop()
-      buildHouse(editI, temp)
-    }
-    if (id === 'redo' && redo.length) {
-      history.push(temp)
-      temp = redo.pop()
-      buildHouse(editI, temp)
-    }
-    if (id === 'tab') {
-      tab = +v
-      tool = catalogue[tab][0][0]
-      showRoof = false
-    }
-    if (id === 'pick') {
-      tool = v
-      showRoof = false
-      if (v === 'paint') {
-        showRoof = true
-        mutate({ ...temp, roof: (temp.roof + 1) % 4 })
-      }
-    }
-    if (id === 'rotate') {
-      const old = angle
-      angle = (Math.round(angle) + 1) % 4
-      if (picked >= 0) {
-        const [, x, z] = temp.decor[picked]
-        if (!putDecor(x, z, true)) angle = old
-      }
-    }
-    if (id === 'roof') showRoof = !showRoof
-    if (id === 'minus' || id === 'plus') vista.acao(id)
-    if (id !== 'plus' && id !== 'minus') mark = null
-    ghost.visible = false
-    editDraw()
-  }
-  function editPoint(e) {
-    ray(e, editView())
-    const q = caster.ray.intersectPlane(
-      new T.Plane(new V(0, 1, 0), -layoutGrid.position.y),
-      new V(),
-    )
-    if (!q) return
-    return { x: q.x - lotX, z: q.z - lotZ(editI) }
-  }
-  function editClick(e) {
-    if (showRoof) {
-      showRoof = false
-      editDraw()
-      return
-    }
-    const q = editPoint(e)
-    if (!q) return
-    if (tool === 'move' || tool === 'erase') {
-      buildings[editI].group.updateMatrixWorld(true)
-      let item = caster
-        .intersectObject(buildings[editI].group, true)
-        .find((h) => h.object.userData.decorIndex != null)?.object.userData.decorIndex
-      if (item == null) {
-        const j = temp.decor.findIndex((d) =>
-          overlapBox(boxOf(d), { x: q.x, z: q.z, w: 0.05, d: 0.05 }),
-        )
-        if (j >= 0) item = j
-      }
-      if (item != null) {
-        if (tool === 'erase')
-          return mutate({ ...temp, decor: temp.decor.filter((_, k) => k !== item) })
-        picked = item
-        tool = temp.decor[item][0]
-        angle = temp.decor[item][3]
-        editDraw()
-        return
-      }
-      if (tool === 'move') return toast('Toque no objeto que deseja mover.')
-    }
-    let p = A.pontoMaisPerto(q.x, q.z),
-      c = A.celulaEm(q.x, q.z),
-      ar = A.arestaMaisPerto(q.x, q.z),
-      l = lots[editI],
-      o = temp.obra
-    if (
-      q.x < area.x0 - 0.25 ||
-      q.z < area.z0 - 0.25 ||
-      q.x > area.x1 + 0.25 ||
-      q.z > area.z1 + 0.25
-    ) {
-      toast('Escolha um lugar dentro da grade.')
-      return
-    }
-    if (tool === 'oficinaLote' || tool === 'estufaLote')
-      return incluirAnexo(Math.round(q.x) - 4, Math.round(q.z) - 6)
-    if (['room', 'wall', 'fence'].includes(tool)) {
-      if (!mark) {
-        mark = p
-        ghost.material.color.set(0x175bfa)
-        ghost.visible = true
-        ghost.scale.set(0.57, 0.32, 0.57)
-        ghost.position.set(lotX + p.x, layoutGrid.position.y + 0.15, lotZ(editI) + p.z)
-        editDraw()
-        return
-      }
-      const f = mark
-      mark = null
-      ghost.visible = false
-      editDraw()
-      if (tool === 'room') {
-        if (abs(p.x - f.x) < 3 || abs(p.z - f.z) < 3)
-          return toast('Deixe pelo menos 3 quadrados de cada lado.')
-        const points = [f, { x: p.x, z: f.z }, p, { x: f.x, z: p.z }, f]
-        for (let j = 1; j < 5; j++) {
-          const a = points[j - 1],
-            d = points[j],
-            r = A.esticarParede(o, l, a, d)
-          if (!r.ok && r.motivo !== 'nada') return mutate(r)
-          if (r.ok) o = r.obra
-        }
-        if (o === temp.obra) return toast('Esse cômodo já existe.')
-        const x0 = min(f.x, p.x),
-          x1 = max(f.x, p.x),
-          z0 = min(f.z, p.z),
-          z1 = max(f.z, p.z),
-          x = Math.floor((x0 + x1 - 1) / 2),
-          z = Math.floor((z0 + z1 - 1) / 2)
-        for (const ar of [
-          { x, z: z1, eixo: 'x' },
-          { x: x1, z, eixo: 'z' },
-          { x: x0, z, eixo: 'z' },
-          { x, z: z0, eixo: 'x' },
-        ]) {
-          const r = A.porAbertura(o, l, 'porta', ar)
-          if (!r.ok || r.aviso) continue
-          const proposal = { ...temp, obra: r.obra },
-            plan = A.planta(r.obra, l)
-          if (
-            proposal.decor.some(
-              (d) =>
-                conflict(d, proposal, plan, -1, true) &&
-                !conflict(d, temp, buildings[editI].plan, -1, true),
-            )
-          )
-            continue
-          if (accessible(proposal, plan)) {
-            if (mutate(proposal)) toast('Cômodo criado com porta.')
-            return
-          }
-        }
-        if (mutate({ ...temp, obra: o })) toast('Adicione uma porta para entrar.')
-        return
-      }
-      return mutate((tool === 'wall' ? A.esticarParede : A.esticarCerca)(o, l, f, p))
-    }
-    if (tool === 'porta' || tool === 'janela-grande') return mutate(A.porAbertura(o, l, tool, ar))
-    if (['tabua', 'ladrilho', 'azulejo'].includes(tool)) {
-      const plan = buildings[editI].plan,
-        j = plan.comodoDe.get(A.chaveDaCelula(c))
-      if (plan.comodos[j]?.quarto) return mutate({ ...temp, baseFloor: tool })
-      return mutate(A.trocarPiso(o, l, c, tool))
-    }
-    if (tool === 'path') return mutate(A.pintarCaminho(o, l, [c], 'pedra'))
-    if (tool === 'erase') {
-      if (A.aberturaEm(o, ar) !== -1) return mutate(A.tirarAbertura(o, ar, l))
-      if (o.caminhos.some((a) => a.x === c.x && a.z === c.z))
-        return mutate(A.apagarNaCelula(o, c, []))
-      if (A.chavesDosTrechos(o.cercas).has(A.chaveDaAresta(ar)))
-        return mutate(A.apagarCerca(o, [ar]))
-      return mutate(A.apagarParede(o, l, [ar]))
-    }
-    if (furniture[tool]) return putDecor(c.x + 0.5, c.z + 0.5)
-  }
-  function putDecor(x, z, rotate = false) {
-    const item = [tool, x, z, angle],
-      msg = conflict(item, temp, buildings[editI].plan, picked)
-    if (msg) {
-      toast(msg)
-      return false
-    }
-    if (picked < 0 && temp.decor.length >= 120) return toast('O lote atingiu o limite de objetos.')
-    const decor = temp.decor.slice()
-    if (picked < 0) decor.push(item)
-    else {
-      if (item[0] === 'pot') originais.set(item, originais.get(decor[picked]) ?? decor[picked])
-      decor[picked] = item
-      if (!rotate) {
-        picked = -1
-        tool = 'move'
-      }
-    }
-    return mutate({ ...temp, decor })
-  }
-  function preview(e) {
-    ghost.visible = false
-    camDirty = true
-    if (!mark && !furniture[tool]) return
-    const q = editPoint(e)
-    if (!q || abs(q.x) > 16 || abs(q.z + 2) > 14) return
-    let p = A.pontoMaisPerto(q.x, q.z),
-      x = Math.floor(q.x) + 0.5,
-      z = Math.floor(q.z) + 0.5,
-      w,
-      d,
-      invalid = false
-    if (mark) {
-      let dx = p.x - mark.x,
-        dz = p.z - mark.z
-      if (tool !== 'room') {
-        if (abs(dx) > abs(dz)) dz = 0
-        else dx = 0
-      }
-      x = mark.x + dx / 2
-      z = mark.z + dz / 2
-      w = max(0.17, abs(dx))
-      d = max(0.17, abs(dz))
-      invalid = tool === 'room' && (w < 3 || d < 3)
-      $('.tools p').textContent =
-        (tool === 'room' ? w + ' × ' + d : max(w, d)) +
-        ' m · ' +
-        (invalid ? 'Use pelo menos 3 × 3.' : 'Toque para confirmar.')
-    } else {
-      const item = [tool, x, z, angle]
-      ;({ w, d } = boxOf(item))
-      invalid = !!conflict(item, temp, buildings[editI].plan, picked)
-    }
-    ghost.material.color.set(invalid ? 0xe83d52 : 0x175bfa)
-    ghost.visible = true
-    ghost.scale.set(w, 0.08, d)
-    ghost.position.set(lotX + x, layoutGrid.position.y + 0.05, lotZ(editI) + z)
-  }
-  function editView() {
-    const w = renderer.domElement.clientWidth,
-      h = renderer.domElement.clientHeight,
-      top = $('#edit .row').getBoundingClientRect().bottom - $('#bar').offsetHeight + 8,
-      bot = $('.tools').getBoundingClientRect().top - $('#bar').offsetHeight - 8
-    const { x, z, dx, dy, dz, escala: scale, giro } = vista.ajustar(w, bot - top)
-    const mid = (top + bot) / 2
-    Object.assign(editCam, {
-      left: -w / 2 / scale,
-      right: w / 2 / scale,
-      top: mid / scale,
-      bottom: (mid - h) / scale,
-    })
-    const cx = lotX + x,
-      cz = lotZ(editI) - 2 + z,
-      cy = layoutGrid.position.y + 2
-    editCam.position.set(cx + dx, cy + dy, cz + dz)
-    editCam.up.set(-sin(giro), 0, -cos(giro))
-    editCam.lookAt(cx, cy, cz)
-    editCam.updateProjectionMatrix()
-    editCam.updateMatrixWorld()
-    return editCam
-  }
 
   // Primeira aventura e atividades livres
   let spans = [],
@@ -1690,80 +1022,40 @@ export async function montarIlhas(el, perfil) {
     world.sincronizar()
     camDirty = true
   }
+  function chegar(x, z, alcance = 20) {
+    const i = island(z)
+    const p = navegante.destinoLivre(
+      x,
+      z,
+      (b) => island(b) === i && (!i || ponteAberta(g)),
+      alcance,
+    )
+    if (!p) toast('Procure um ponto livre no mapa.')
+    return p
+  }
   function visit(i, j) {
     if (i && !ponteAberta(g)) return toast('Ajude a Capi e acenda o Farol para abrir a ponte.')
     if (ride || running) return
-    naTorre = false
+    const vista = destino(i, j, offset(i), cam.aspect, sinais.bandeira)
+    if (!vista) return
+    const p = chegar(vista.x, vista.z)
+    if (!p) return
     mission = false
     quiet = g.free = g.phase === 3
     feedback = ''
-    const [, x, z] = sites[i][j]
-    place(x, z + offset(i), j === 0 ? -0.38 : 0)
-    if (i && j === 2) place(-88, -735, 0)
-    if (i === 0 && j === 2) {
-      place(62, 28, 0)
-      zoom = 15
-      pitch = 0.33
+    place(p.x, p.z, vista.rumo)
+    if (p.x === vista.x && p.z === vista.z) {
+      zoom = vista.zoom
+      pitch = vista.inclinacao
+      user.angle = vista.olhar
     }
-    if (!i && j === 1) place(11, 30, 0.18)
-    if (!i && j === 15) {
-      mov.yaw = 1.25
-      user.angle = -1.6
-    }
-    if (j >= 13) {
-      zoom = cam.aspect < 0.75 ? 16 : 9
-      pitch = 0.29
-    }
-    if (j === 12) {
-      pitch = 0.5
-      zoom = 8
-    }
-    if (!i && j === 3) {
-      pitch = 0.5
-      zoom = 9
-    }
-    if (i && j === 10) {
-      place(70, -562)
-      pitch = 0.52
-      zoom = cam.aspect < 0.8 ? 15 : 10
-    }
-    if (i && j === 7) place(11, -669, 0)
-    if (i && j === 2) {
-      pitch = 0.41
-      mov.yaw = 0.15
-      user.angle = mov.yaw + 0.25
-    }
-    if (!i && j === 5) {
-      mov.yaw = PI - 0.19
-      zoom = 13
-      pitch = 0.32
-      user.angle = mov.yaw + 0.23
-    }
-    if (!i && j === 9) {
-      pitch = 0.21
-      zoom = 25
-    }
-    if (!i && j === 8) {
-      place(10, -13)
-      zoom = 14
-      if (sinais.bandeira) {
-        pitch = 0.13
-        zoom = 19
-      }
-    }
-    if (i && j === 5) {
-      place(153, -619)
-      zoom = 17
-      pitch = 0.17
-    }
-    if (i && j === 8) place(10, -706)
     if (i && g.phase === 5) g.phase = 6
     if (!challenge) atualizarPomar()
-    safeLanding()
     proximity(true)
     g.pos = [user.x, user.z, mov.yaw]
     save()
     renderHUD()
+    return true
   }
   function goQuest() {
     switch (g.phase) {
@@ -2036,282 +1328,23 @@ export async function montarIlhas(el, perfil) {
   }
   let naTorre = false,
     localAtual = '',
-    sequencia = retomarEnigma(faixa, g.enigma),
-    aviso = ''
-  const visita = visitas[faixa]
-  const salas = {
-    patio: ['Salão real', 112, -96, 'castle'],
-    biblioteca: ['Biblioteca', 102, -103, 'book-open'],
-    escada: ['Torre do Sol', 122, -102, 'chevrons-up'],
-    real: ['Trono', 112, -106, 'star'],
-    passagem: ['Passagem secreta', 102, -110, 'gem'],
-    saida: ['Sair do castelo', 112, -82, 'door-open'],
-  }
-  function painelLocal() {
-    const atracao = atracoes.find((a) => a.id === localAtual)
-    const mais = b('parque', 'Parque', 'ferris-wheel')
-    if (atracao)
-      return [
-        atracao.nome,
-        band === 0 ? 'Toque em Brincar.' : '',
-        go('embarcar', 'Brincar', 'play') + mais,
-      ]
-    const salasBtn = b('castelo', 'Salas', 'castle')
-    switch (localAtual) {
-      case 'parque':
-        return [
-          'Parque de diversões',
-          (g.brinquedos?.length ?? 0) + ' de ' + atracoes.length + ' brinquedos',
-          go('parque', 'Brinquedos', 'ticket'),
-        ]
-      case 'castelo':
-        return ['Castelo do Sol', '', go('sala:patio', 'Entrar', 'door-open')]
-      case 'trono':
-        return ['Trono real', '', go('sentar', 'Sentar', 'star') + salasBtn]
-      case 'torre':
-        return ['Torre do Sol', '', go('subir', 'Subir', 'chevrons-up') + salasBtn]
-      case 'mirante':
-        return [
-          'Torre da Lua',
-          '',
-          go('olhar', 'Ver o parque', 'eye') + b('descer', 'Descer', 'arrow-down'),
-        ]
-      case 'passarela':
-        return [
-          'Passarela das torres',
-          'Siga até a luneta na outra ponta.',
-          go('descer', 'Descer', 'arrow-down'),
-        ]
-      case 'livros':
-        return [
-          'Biblioteca',
-          g.castelo ? 'A estante se abriu.' : 'Há um segredo nos livros.',
-          (g.castelo
-            ? go('sala:passagem', 'Passar')
-            : go('enigma', sequencia ? 'Continuar' : 'Investigar', 'book-open')) + salasBtn,
-        ]
-      case 'tesouro':
-        return [
-          g.castelo === 2 ? 'Tesouro encontrado!' : 'Tesouro do castelo',
-          '',
-          (g.castelo === 2 ? '' : go('tesouro', 'Abrir', 'gift')) + salasBtn,
-        ]
-      default:
-        return [
-          'Salão real',
-          'Explore as salas e procure a passagem.',
-          go('castelo', 'Salas', 'castle'),
-        ]
-    }
-  }
-  function menuLocal(id, row) {
-    if (id === 'parque')
-      return [
-        'Parque de diversões',
-        '<p class="selos">' +
-          ico('ticket') +
-          ' ' +
-          (g.brinquedos?.length ?? 0) +
-          ' de ' +
-          atracoes.length +
-          ' brinquedos visitados</p><p>' +
-          visita.ajuda +
-          '</p><div class="atracoes">' +
-          atracoes
-            .map((a, i) =>
-              b(
-                'estacao:' + a.id,
-                a.nome,
-                g.brinquedos?.includes(i) ? 'circle-check' : a.icone,
-                g.brinquedos?.includes(i) ? 'selected' : '',
-                'aria-label="' + a.nome + (g.brinquedos?.includes(i) ? ', visitado' : '') + '"',
-              ),
-            )
-            .join('') +
-          '</div>',
-      ]
-    if (id === 'cavalos')
-      return [
-        'Escolha um cavalinho',
-        '<div class="atracoes">' +
-          ['Coral', 'Dourado', 'Verde', 'Azul', 'Violeta', 'Rosa']
-            .map((cor, i) => b('cavalo:' + i, '<i class="sela"></i>' + cor))
-            .join('') +
-          '</div>',
-      ]
-    if (id === 'castelo')
-      return [
-        'Castelo do Sol',
-        (g.castelo
-          ? row('repetir', 'Refazer o enigma', 'Sua passagem continua aberta.', 'rotate-ccw')
-          : '') +
-          Object.entries(salas)
-            .map(([k, [nome, , , ic]]) =>
-              k === 'passagem' && !g.castelo ? '' : row('sala:' + k, nome, '', ic),
-            )
-            .join(''),
-      ]
-    return [
-      'O segredo da estante',
-      '<p>' +
-        visita.pista +
-        '</p><p role="status">' +
-        (aviso || (sequencia ? 'Continue de onde parou.' : 'Escolha os símbolos na ordem.')) +
-        '</p><div class="simbolos">' +
-        simbolos.map((n, i) => b('simbolo:' + i, n, ['sun', 'moon', 'star'][i])).join('') +
-        '</div><p>' +
-        sequencia.length +
-        ' de ' +
-        visita.codigo.length +
-        '</p><div class="passos" aria-label="Símbolos escolhidos">' +
-        Array.from(visita.codigo, (_, i) => {
-          const n = sequencia[i]
-          return n === undefined
-            ? '<span>' + (i + 1) + '</span>'
-            : '<span class="feito" role="img" aria-label="' +
-                simbolos[n] +
-                '">' +
-                ico(['sun', 'moon', 'star'][n]) +
-                '</span>'
-        }).join('') +
-        '</div>' +
-        row('pista', 'Ver sequência', '', 'lightbulb'),
-    ]
+    visitaParque
+  function desembarcar() {
+    visitaParque.desembarcar()
   }
   function levar(x, z) {
-    place(x, z)
-    safeLanding()
+    const p = chegar(x, z)
+    if (!p) return
+    place(p.x, p.z)
     proximity(true)
     remember()
-  }
-  function iniciar(tipo, titulo, atracao, indice = 0) {
-    remember()
-    ride = {
-      type: tipo,
-      tipoParque: true,
-      cansado: cuidados.energia <= 20,
-      titulo,
-      atracao,
-      indice,
-      fracao: 0,
-      lento: opts.reduce,
-      t: time,
-    }
-    entradas.limpar()
-    mov.velocity = { x: 0, z: 0 }
-    mov.goal = null
-    joy = [0, 0]
-    if (atracao) {
-      const novo = registrarPasseio(g, atracao.id)
-      if (save() && novo) void perfil.confirmar()
-    }
-    renderHUD()
-  }
-  function acaoLocal(id, v) {
-    if (ride?.tipoParque && id === 'ritmo') {
-      ride.lento = !ride.lento
-      renderHUD()
-      return true
-    }
-    if (ride?.tipoParque && id === 'parque') {
-      modal('parque')
-      return true
-    }
-    if (ride?.tipoParque && (id === 'estacao' || id === 'portao')) desembarcar()
-    if (ride || mission || running) return false
-    const a = atracoes.find((a) => a.id === localAtual)
-    if (id === 'parque' || id === 'castelo' || id === 'enigma') {
-      aviso = ''
-      modal(id)
-    } else if (id === 'portao') visit(0, 9)
-    else if (id === 'estacao') {
-      const destino = atracoes.find((item) => item.id === v)
-      if (destino) {
-        challenge = 0
-        levar(destino.x, destino.z)
-        if (destino.id === 'trem') {
-          mov.yaw = PI
-          user.angle = PI
-          remember()
-        }
-        zoom = destino.id === 'roda' ? 17 : 11
-        pitch = 0.26
-      }
-    } else if (id === 'embarcar' && a) {
-      if (a.id === 'carrossel') modal('cavalos')
-      else iniciar(a.id, a.nome, a)
-    } else if (id === 'cavalo' && a?.id === 'carrossel') iniciar(a.id, a.nome, a, +v)
-    else if (id === 'sala' && salas[v]) {
-      if (v === 'passagem' && !g.castelo) return true
-      const [, x, z] = salas[v]
-      levar(x, z)
-    } else if (id === 'repetir' && g.castelo) {
-      levar(102, -103)
-      aviso = ''
-      modal('enigma')
-    } else if (id === 'olhar' && naTorre && localAtual === 'mirante')
-      iniciar('mirante', 'Vista do parque')
-    else if (id === 'sentar' && localAtual === 'trono') iniciar('trono', 'Trono real')
-    else if (id === 'subir' && localAtual === 'torre') iniciar('escada', 'Subindo a torre')
-    else if (id === 'descer' && naTorre) levar(122, -102)
-    else if (id === 'pista') {
-      aviso = visita.codigo
-        .split('')
-        .map((n) => simbolos[n])
-        .join(' → ')
-      modal('enigma', 'pista')
-    } else if (id === 'simbolo' && localAtual === 'livros') {
-      const resposta = testarSequencia(faixa, sequencia, v)
-      sequencia = resposta.atual
-      aviso = resposta.erro ? 'Tente outro símbolo. Mantive os acertos.' : 'Muito bem! Continue.'
-      if (resposta.abriu) {
-        const repetiu = !!g.castelo
-        sequencia = ''
-        delete g.enigma
-        if (!repetiu) {
-          g.castelo = 1
-          parque.abrir(true)
-          world.sincronizar()
-        }
-        if (save()) void perfil.confirmar()
-        dlg.close()
-        renderHUD()
-        toast(repetiu ? 'Você resolveu o enigma de novo!' : 'Você abriu a passagem secreta!')
-      } else {
-        if (!resposta.erro) {
-          g.enigma = { faixa, acertos: sequencia.length }
-          save()
-        }
-        modal('enigma', 'simbolo:' + v)
-      }
-    } else if (id === 'tesouro' && localAtual === 'tesouro' && g.castelo === 1) {
-      g.castelo = 2
-      parque.abrir(true, true)
-      const gravou = save()
-      if (gravou) void perfil.confirmar()
-      renderHUD()
-      toast(gravou ? 'Tesouro do Sol registrado no diário!' : 'Tesouro encontrado nesta sessão.')
-    } else return false
-    return true
-  }
-  function desembarcar() {
-    const a = ride.atracao
-    const mirante = ride.type === 'mirante'
-    ride = null
-    if (mirante) {
-      proximity(true)
-      return
-    }
-    parque.zerar()
-    if (a) levar(a.x, a.z)
-    else levar(localAtual === 'trono' ? 112 : 122, localAtual === 'trono' ? -106 : -102)
   }
   function poseDoPasseio() {
     return poseDoAvatar({
       uso,
       ride,
       mission,
-      editing,
+      editing: editor.editing,
       time,
       trocaAgua: mov.trocaAgua,
       nadando: mov.nadando,
@@ -2319,52 +1352,28 @@ export async function montarIlhas(el, perfil) {
       velocity: mov.velocity,
     })
   }
-  function quadroLocal() {
-    if (ride.atracao) {
-      if (ride.fracao >= 1) {
-        desembarcar()
-        return true
-      }
-      parque.animar(ride.type, ride.fracao, ride.indice, hero, cam, opts.reduce, time, ride.lento)
-      if (ride.type === 'toboga') {
-        stepAnim(hero, false)
-        if (ride.fracao < FIM_ESCADA) {
-          personalizado?.subirDegraus(passosEscada(ride.fracao), 1, 0.27)
-        }
-      }
-      if (ride.type === 'pulo') {
-        stepAnim(hero, false)
-        if (personalizado) hero.position.y -= personalizado.alturaDaSola()
-      }
-    } else if (ride.type === 'mirante') {
-      hero.visible = false
-      cam.position.set(101, parque.piso + 13, -104)
-      cam.lookAt(68, 11, 14)
-    } else if (ride.type === 'trono') {
-      hero.position.set(112, parque.piso + 0.85, -108.32)
-      hero.rotation.y = 0
-      cam.position.set(113, parque.piso + 3.25, -103.8)
-      cam.lookAt(112, parque.piso + 1.6, -109)
-    } else {
-      const f = progressoTorre(time - ride.t, ride.cansado, opts.reduce)
-      hero.position.set(122, parque.piso + f * 9.1, -104.5)
-      hero.rotation.y = PI
-      personalizado?.subirDegraus(f * 21, -1, 0.15)
-      cam.position.set(118, parque.piso + 7, -96)
-      cam.lookAt(122, parque.piso + 5, -105)
-      if (f === 1) {
-        ride = null
-        place(122, -108, PI)
-        naTorre = true
-        user.y = parque.piso + 9.06
-        pitch = 0.33
-        proximity(true)
-        return true
-      }
-    }
-    return false
+  function chegarNaTorre() {
+    ride = null
+    place(122, -108, PI)
+    naTorre = true
+    user.y = parque.piso + 9.06
+    pitch = 0.33
+    proximity(true)
   }
-
+  function quadroLocal() {
+    return apresentarPasseio({
+      ride,
+      parque,
+      hero,
+      cam,
+      opts,
+      time,
+      stepAnim,
+      personalizado,
+      desembarcar,
+      chegarNaTorre,
+    })
+  }
   function irAoMiranteAereo() {
     const { x, z } = lugares[ride.parada]
     place(x, z + offset(ride.parada >> 1))
@@ -2430,24 +1439,33 @@ export async function montarIlhas(el, perfil) {
       '</button>',
     go = (id, t, ic = 'arrow-right') => b(id, t + ico(ic), '', 'primary')
   const dlg = $('dialog')
-  const plantasGuardadas = new Set()
-  function semPlantas() {
-    return {
-      ...temp,
-      decor: temp.decor.filter((item, i) => !plantasGuardadas.has(i) || !planta(item[0])),
-    }
-  }
-  function previewJardim() {
-    buildHouse(editI, semPlantas())
-    modal('plantas')
-  }
-  function cancelarPrevia() {
-    if (!previaPlantas || !editing) return
-    previaPlantas = false
-    buildHouse(editI, temp)
-    editDraw()
-  }
-  dlg.addEventListener('cancel', cancelarPrevia, { signal })
+
+  const editor = criarEditor({
+    ilha: { island, user, bz, ez, place, lotX, lotZ, land, safeLanding, proximity, remember },
+    obra: { lots, buildings, buildHouse, area, accessible, conflict, boxOf, overlapBox },
+    cena: {
+      scene,
+      cube,
+      ray,
+      caster,
+      visivel: (ativo) => {
+        hero.visible = shadow.visible = ativo
+      },
+      invalidar: () => {
+        camDirty = true
+      },
+      soltar: () => {
+        pointer = null
+      },
+      tamanho: () => renderer.domElement,
+    },
+    tela: { $, container, b, go, modal, toast, dlg },
+    perfil,
+    g,
+    save,
+    podeAbrir: () =>
+      !mission && !ride && !running && !uso && !projetos?.ocupado && !perfil.somenteLeitura,
+  })
   let hunting = false,
     timer = 0,
     nearToken = -1,
@@ -2738,7 +1756,7 @@ export async function montarIlhas(el, perfil) {
     toast,
   })
   function renderHUD() {
-    if (editing || visitandoObra || projetos?.ocupado) return
+    if (editor.editing || editor.visitandoObra || projetos?.ocupado) return
     camDirty = true
     return atualizarPainel({
       container,
@@ -2779,7 +1797,7 @@ export async function montarIlhas(el, perfil) {
       faixa,
       nearToken,
       localAtual,
-      painelLocal,
+      painelLocal: visitaParque.painelLocal,
       destinos,
       quiet,
       uso,
@@ -2807,7 +1825,7 @@ export async function montarIlhas(el, perfil) {
       cuidados,
       island,
       pertoDaCasa,
-      menuLocal,
+      menuLocal: visitaParque.menuLocal,
       activeMap,
       mission,
       ride,
@@ -2819,8 +1837,8 @@ export async function montarIlhas(el, perfil) {
       perfis,
       qualidade,
       proposta,
-      temp,
-      plantasGuardadas,
+      temp: editor.temp,
+      plantasGuardadas: editor.plantasGuardadas,
       perfil,
       dlg,
       foco,
@@ -2846,34 +1864,55 @@ export async function montarIlhas(el, perfil) {
       click,
     })
   }
-  function click(id, v) {
-    if (visitandoObra) {
-      if (id === 'voltarObra' || id === 'pause') visitarObra(false)
+  function click(chave, valor) {
+    const acao = acaoLocal(chave, valor, {
+      ilha: activeMap,
+      distritos: sites,
+      animais: animal.length,
+      pistas: lugares.length,
+    })
+    if (acao) return encaminhar(acao, executarAcao)
+  }
+  function executarAcao(id, v) {
+    if (editor.visitandoObra) {
+      if (id === 'voltarObra' || id === 'pause') editor.visitarObra(false)
       if (id === 'jump') mov.tapJump = true
       return
     }
     if (
       dlg.open &&
-      !['incluirPlanta', 'simbolo', 'pista', 'chamar', 'ajudaFila', 'desenho', 'tinta'].includes(id)
+      ![
+        'qualidade',
+        'efeitos',
+        'reduce',
+        'mapTab',
+        'incluirPlanta',
+        'simbolo',
+        'pista',
+        'chamar',
+        'ajudaFila',
+        'desenho',
+        'tinta',
+      ].includes(id)
     )
       dlg.close()
     camDirty = true
-    if (previaPlantas && id === 'incluirPlanta') {
-      if (plantasGuardadas.has(+v)) plantasGuardadas.delete(+v)
-      else plantasGuardadas.add(+v)
-      previewJardim()
+    if (editor.previaPlantas && id === 'incluirPlanta') {
+      if (editor.plantasGuardadas.has(+v)) editor.plantasGuardadas.delete(+v)
+      else editor.plantasGuardadas.add(+v)
+      editor.previewJardim()
       return
     }
-    if (previaPlantas && id !== 'guardarPlantas') cancelarPrevia()
+    if (editor.previaPlantas && id !== 'guardarPlantas') editor.cancelarPrevia()
     if (id === 'close') return
     if (id === 'full') {
       if (document.fullscreenElement) document.exitFullscreen()
       else el.requestFullscreen()?.catch(() => toast('Use o modo de tela cheia do navegador.'))
       return
     }
-    if (editing) {
+    if (editor.editing) {
       if (id === 'pause' || id === 'band' || id === 'help') return
-      editorAction(id, v)
+      editor.editorAction(id, v)
       return
     }
     if (uso) {
@@ -2966,7 +2005,7 @@ export async function montarIlhas(el, perfil) {
       return
     }
     if (acaoDaJornada(id, v)) return
-    if (acaoLocal(id, v)) return
+    if (visitaParque.acaoLocal(id, v)) return
     if (id === 'mapTab') {
       activeMap = +v
       modal('map')
@@ -3047,15 +2086,17 @@ export async function montarIlhas(el, perfil) {
     if (id === 'animal' && fotos[v]) {
       dlg.className = ''
       dlg.setAttribute('aria-label', animal[v])
-      dlg.innerHTML =
+      atualizarTrecho(
+        dlg,
         '<div class="row"><h2>' +
-        animal[v] +
-        '</h2>' +
-        b('close', '', 'x', 'square', 'aria-label="Fechar"') +
-        '</div><img style="width:100%;border-radius:14px" src="' +
-        fotos[v] +
-        '">' +
-        go('book', 'Meu diário', 'book-open')
+          animal[v] +
+          '</h2>' +
+          b('close', '', 'x', 'square', 'aria-label="Fechar"') +
+          '</div><img style="width:100%;border-radius:14px" src="' +
+          fotos[v] +
+          '">' +
+          go('book', 'Meu diário', 'book-open'),
+      )
       dlg.showModal()
       return
     }
@@ -3097,13 +2138,14 @@ export async function montarIlhas(el, perfil) {
       // Ao escolher outro destino, encerra o deslocamento antes de visitar.
       if (ride?.type === 'cross' || ride?.type === 'sail') click('exitride')
       if (running || ride) return toast('Termine o passeio primeiro.')
-      if (mission) {
-        puzzleSigns()
-        $('#view').classList.remove('grayscale')
-      }
+      const anterior = challenge
+      const emMissao = mission
       challenge = 0
-      visit(activeMap, +v)
-      proximity(true)
+      if (!visit(activeMap, +v)) {
+        challenge = anterior
+        return
+      }
+      if (emMissao) $('#view').classList.remove('grayscale')
       puzzleSigns()
       return
     }
@@ -3111,7 +2153,7 @@ export async function montarIlhas(el, perfil) {
       if (perfil.somenteLeitura) return toast('Construção indisponível em modo de leitura.')
       if (mission || ride) return toast('Termine o passeio ou volte à sua ilha pelo mapa.')
       challenge = 0
-      startBuild()
+      editor.startBuild()
       return
     }
     if (id === 'quest') {
@@ -3192,12 +2234,13 @@ export async function montarIlhas(el, perfil) {
         pet = pals[n],
         owner = g
 
-      place(pet.x + 0.55, pet.z + 4, 0)
-      safeLanding()
+      const foto = chegar(pet.x + 0.55, pet.z + 4, 4)
+      if (!foto) return
+      place(foto.x, foto.z, 0)
       pitch = 0.14
       zoom = 5.5
       snapshot = () => {
-        if (g !== owner || editing || mission || ride) return
+        if (g !== owner || editor.editing || mission || ride) return
         const c = document.createElement('canvas')
         c.width = 440
         c.height = 248
@@ -3216,7 +2259,7 @@ export async function montarIlhas(el, perfil) {
       }
       return
     }
-    if (id === 'jump' && !mov.salto && !mov.molhado && !ride) mov.tapJump = true
+    if (id === 'jump') executarEntrada({ tipo: 'pular' })
     if (id === 'speed') {
       opts.fast = !opts.fast
       save()
@@ -3226,8 +2269,7 @@ export async function montarIlhas(el, perfil) {
   }
   ouvir(raiz, 'click', (e) => {
     if (perfil.pausa()) return
-    const btn = e.target.closest('button[data-id]')
-    if (btn && !btn.disabled) click(...btn.dataset.id.split(':'))
+    acionarBotao(e.target, click)
   })
   function loadProfile() {
     naTorre = false
@@ -3251,6 +2293,33 @@ export async function montarIlhas(el, perfil) {
     else place(-4.8, 46.4, -0.62)
     if (!mission) safeLanding()
     proximity(true)
+  }
+  /** @param {import('./interface/entrada').EventoDeEntrada} evento */
+  function executarEntrada(evento) {
+    switch (evento.tipo) {
+      case 'botao':
+        click(evento.id, evento.valor)
+        break
+      case 'interagir':
+        $('#dial button:not(:disabled)')?.click()
+        break
+      case 'camera':
+        if (!editor.vista.acao(evento.tecla)) return false
+        camDirty = true
+        editor.ghost.visible = false
+        break
+      case 'andar':
+        mov.goal = null
+        entradas.receber(evento.tecla, true)
+        break
+      case 'pular':
+        if (naTorre || mov.salto || mov.molhado || ride || !modos[modoAtual()].andar) return false
+        mov.tapJump = true
+        break
+      default:
+        return false
+    }
+    return true
   }
   function input() {
     $('[data-id=pause]').innerHTML = ico('arrow-left')
@@ -3290,9 +2359,9 @@ export async function montarIlhas(el, perfil) {
         camDirty = true
         return
       }
-      if (editing) {
-        ghost.visible = false
-        vista.iniciar(e.pointerId, e.clientX, e.clientY)
+      if (editor.editing) {
+        editor.ghost.visible = false
+        editor.vista.iniciar(e.pointerId, e.clientX, e.clientY)
         view.setPointerCapture(e.pointerId)
         return
       }
@@ -3306,11 +2375,11 @@ export async function montarIlhas(el, perfil) {
       view.setPointerCapture(e.pointerId)
     }
     view.onpointermove = (e) => {
-      if (editing) {
-        if (vista.tocando) {
-          vista.arrastar(e.pointerId, e.clientX, e.clientY, e.shiftKey)
+      if (editor.editing) {
+        if (editor.vista.tocando) {
+          editor.vista.arrastar(e.pointerId, e.clientX, e.clientY, e.shiftKey)
           camDirty = true
-        } else if (!showRoof && !cameraAberta) preview(e)
+        } else if (!editor.showRoof && !editor.cameraAberta) editor.preview(e)
         return
       }
       if (!pointer || mission || ride) return
@@ -3325,14 +2394,15 @@ export async function montarIlhas(el, perfil) {
     }
     view.onpointercancel = () => {
       pointer = null
-      vista.cancelar()
+      editor.vista.cancelar()
     }
     view.onlostpointercapture = (e) => {
-      if (editing) vista.soltar(e.pointerId)
+      if (editor.editing) editor.vista.soltar(e.pointerId)
     }
     view.onpointerup = (e) => {
-      if (editing) {
-        if (vista.soltar(e.pointerId) && !cameraAberta && !perfil.pausa()) editClick(e)
+      if (editor.editing) {
+        if (editor.vista.soltar(e.pointerId) && !editor.cameraAberta && !perfil.pausa())
+          editor.editClick(e)
         return
       }
       if (perfil.pausa()) {
@@ -3369,72 +2439,32 @@ export async function montarIlhas(el, perfil) {
       pointWalk()
     }
     view.onwheel = (e) => {
-      if (editing) {
+      if (editor.editing) {
         e.preventDefault()
-        vista.aproximar(Math.exp(-e.deltaY * 0.0016))
-        ghost.visible = false
+        editor.vista.aproximar(Math.exp(-e.deltaY * 0.0016))
+        editor.ghost.visible = false
       } else zoom = clamp(zoom + e.deltaY * 0.013, 4.7, 30)
       camDirty = true
     }
     ouvir(window, 'keydown', (e) => {
       if (perfil.pausa()) return
       if (dlg.open || !loaded || e.ctrlKey || e.metaKey || e.altKey) return
-      const k = e.key.toLowerCase()
-      if (uso) {
-        if (k === 'escape' || k === 'e') click('levantar')
-        return
-      }
-      if (!e.repeat && /^[123]$/.test(k) && $('#dial').classList.contains('sinal')) {
-        click('rodar', String(Number(k) - 1))
-        return
-      }
-      if (
-        (ride?.type === 'voo' || ride?.type === 'sail') &&
-        (k === 'escape' || k === 'e') &&
-        !e.repeat
-      ) {
-        click('exitride')
-        return
-      }
-      if ((ride?.tipoParque || ride?.type === 'sail') && k === 'm' && !e.repeat) {
-        click('map')
-        return
-      }
-      if (ride?.tipoParque && (k === 'e' || k === 'escape') && !e.repeat) {
-        click('exitride')
-        return
-      }
-      if (k === 'escape') {
-        click(editing ? 'cancel' : 'pause')
-        return
-      }
-      if (projetos?.ocupado && !projetos.correndo) return
-      if (editing && vista.acao(k)) {
-        camDirty = true
-        ghost.visible = false
-        e.preventDefault()
-        return
-      }
-      if (editing || (ride && !(ride.type === 'sail' && !ride.guiado))) return
-      if (mission && k !== 'e' && k !== 'm') return
-      if (k === 'm' && !e.repeat) click('map')
-      if (k === 'e' && !e.repeat) $('#dial button:not(:disabled)')?.click()
-      if (k === ' ' && raiz.activeElement?.matches('button')) return
-      if (k === ' ' && !naTorre && !mov.salto && !mov.molhado && !ride) {
-        e.preventDefault()
-        if (!e.repeat) mov.tapJump = true
-      }
-      if (teclas.includes(k)) {
-        e.preventDefault()
-        mov.goal = null
-        if (!e.repeat) entradas.receber(k, true)
-      }
+      const evento = interpretar(e.key.toLowerCase(), e.repeat, {
+        modo: modoAtual(),
+        passeio: ride,
+        sinal: $('#dial').classList.contains('sinal'),
+        foco: !!raiz.activeElement?.matches('button'),
+        torre: naTorre,
+        saltando: !!mov.salto,
+        molhado: mov.molhado,
+      })
+      if (evento && executarEntrada(evento)) e.preventDefault()
     })
     ouvir(window, 'keyup', (e) => {
       entradas.receber(e.key.toLowerCase(), false)
     })
     function soltar() {
-      vista.cancelar()
+      editor.vista.cancelar()
       entradas.limpar()
       pointer = null
       mov.goal = null
@@ -3476,10 +2506,10 @@ export async function montarIlhas(el, perfil) {
     ouvir(window, 'pagehide', remember)
   }
   function remember() {
-    if (visitandoObra || projetos?.ocupado) return
+    if (editor.visitandoObra || projetos?.ocupado) return
     if (
       loaded &&
-      !editing &&
+      !editor.editing &&
       !mission &&
       !ride &&
       !naTorre &&
@@ -3515,10 +2545,10 @@ export async function montarIlhas(el, perfil) {
       ez,
       permitido,
       time,
-      visitandoObra,
+      visitandoObra: editor.visitandoObra,
       lotX,
       lotZ,
-      editI,
+      editI: editor.editI,
       terrain,
       opts,
       onDeck,
@@ -3549,8 +2579,40 @@ export async function montarIlhas(el, perfil) {
     ;({ trunk, alternate } = montarIlha(1, recursosIlha))
     parque = construirParque({ scene, land, solid, baloes: files.baloes.frames[0] })
     parque.abrir(!!g.castelo, g.castelo === 2)
+    visitaParque = abrirVisita({
+      mundo: { user, mov, entradas, parque, world, levar, proximity, visit, remember },
+      tela: {
+        renderHUD,
+        modal,
+        dlg,
+        toast,
+        b,
+        band,
+        go,
+        ico,
+        enquadrar: (z, p) => {
+          zoom = z
+          pitch = p
+        },
+      },
+      perfil,
+      g,
+      faixa,
+      opts,
+      ler: () => ({ cuidados, time, ride, mission, running, localAtual, naTorre }),
+      trocarPasseio: (r) => {
+        ride = r
+        joy = [0, 0]
+        sincronizar()
+      },
+      encerrarDesafio: () => {
+        challenge = 0
+      },
+      save,
+    })
     initExtra()
     projetos = abrirSegundoMapa({
+      navegante,
       lumi,
       perfil,
       parque,
@@ -3667,6 +2729,10 @@ export async function montarIlhas(el, perfil) {
     loadProfile()
     resize()
     painel = inspecao({
+      origemCarga,
+      batch,
+      solids,
+      visibilidade,
       scene,
       world,
       renderer,
@@ -3699,6 +2765,9 @@ export async function montarIlhas(el, perfil) {
     snapshot = null
   // O desenho pode dormir. O avanço da atividade e o consumo de comandos
   // ocorrem antes de decidir se há uma imagem nova a apresentar.
+  function modoAtual() {
+    return modoAventura(uso, editor.editing, mission, ride, projetos, mov.nadando)
+  }
   function passoDaAventura(dt) {
     entradas.consumir()
     time += dt
@@ -3715,7 +2784,7 @@ export async function montarIlhas(el, perfil) {
         joy: [joy[0] + controle.x, joy[1] + controle.z],
         aviso: toast,
       })
-    if (podeAndar(uso, editing, mission, ride, projetos)) integrar(dt)
+    if (modos[modoAtual()].andar) integrar(dt)
   }
   function tick(t) {
     frame = requestAnimationFrame(tick)
@@ -3740,24 +2809,17 @@ export async function montarIlhas(el, perfil) {
       dt = painel ? painel.tempo(intervalo) : intervalo
     painel?.iniciar(sim.intervalo)
     let pad
-    if (
-      document.hasFocus() &&
-      !editing &&
-      !mission &&
-      !uso &&
-      (!projetos.ocupado || projetos.correndo)
-    ) {
+    if (document.hasFocus() && modos[modoAtual()].controle) {
       try {
         pad = navigator.getGamepads?.()[0]
       } catch {}
     }
     controle.atualizar(pad)
     if (controle.acao) {
-      if (ride) click('exitride')
-      else $('#dial button:not(:disabled)')?.click()
+      executarEntrada(ride ? { tipo: 'botao', id: 'exitride' } : { tipo: 'interagir' })
       return
     }
-    if (controle.pulo && !naTorre && !mov.salto && !mov.molhado && !ride) mov.tapJump = true
+    if (controle.pulo) executarEntrada({ tipo: 'pular' })
     if (controle.x || controle.z) mov.goal = null
     const moving =
       controle.x ||
@@ -3788,14 +2850,14 @@ export async function montarIlhas(el, perfil) {
     const inicial = sim.tick
     alpha = sim.avancar(dt, passoDaAventura)
     const decorrido = (sim.tick - inicial) * passo
-    const podeMover = podeAndar(uso, editing, mission, ride, projetos)
+    const podeMover = modos[modoAtual()].andar
     if (!podeMover) {
       pose.reset()
       apoio.reset()
     }
     const animar =
       !opts.reduce &&
-      !editing &&
+      !editor.editing &&
       (mov.molhado ||
         destinos.includes(atSite) ||
         hypot(user.x - 94, user.z - 43) < 31 ||
@@ -3806,13 +2868,13 @@ export async function montarIlhas(el, perfil) {
         projetos?.pertoDeCena)
     if (
       !redraw &&
-      t - lastPaint < (editing || opts.reduce ? 20000 : animar ? 42 : 900) &&
+      t - lastPaint < (editor.editing || opts.reduce ? 20000 : animar ? 42 : 900) &&
       !challenge
     ) {
       painel?.repouso()
       return
     }
-    if (moving && !editing && !snapshot && dt) {
+    if (moving && !editor.editing && !snapshot && dt) {
       const escala = ajustar(dt, renderer.getPixelRatio(), limite())
       if (escala !== renderer.getPixelRatio()) {
         renderer.setPixelRatio(escala)
@@ -3821,7 +2883,7 @@ export async function montarIlhas(el, perfil) {
     }
     lastPaint = t
     if (podeMover) {
-      if (!visitandoObra && !projetos?.ocupado) proximity()
+      if (!editor.visitandoObra && !projetos?.ocupado) proximity()
       if (time - updated > 1) {
         if (time - ultimaPosicao > 6) {
           remember()
@@ -3832,7 +2894,13 @@ export async function montarIlhas(el, perfil) {
     }
     projetos.proximidade(
       user,
-      !uso && !ride && !mission && !editing && !visitandoObra && !mov.molhado && !challenge,
+      !uso &&
+        !ride &&
+        !mission &&
+        !editor.editing &&
+        !editor.visitandoObra &&
+        !mov.molhado &&
+        !challenge,
       atSite,
       localAtual,
       naTorre,
@@ -3840,7 +2908,7 @@ export async function montarIlhas(el, perfil) {
     projetos.atualizar(user, decorrido, time, mov.onGround)
     for (const casa of buildings)
       for (const [o, dir] of casa.giram)
-        o.rotation.y = (dir * PI) / 2 + (opts.reduce || editing ? 0 : sin(time * 1.6) * 0.68)
+        o.rotation.y = (dir * PI) / 2 + (opts.reduce || editor.editing ? 0 : sin(time * 1.6) * 0.68)
     recantos.mostrar(user.x, user.z, projetos.aerea)
     cenario.mostrar(user, time, opts.reduce, projetos.aerea)
     walkMission()
@@ -3850,9 +2918,10 @@ export async function montarIlhas(el, perfil) {
         o.visible = opts.reduce || phase === 'aberta' || j < (spans.length * (time - started)) / 8
       })
     }
-    let u = ride || editing || mission || uso || projetos.ocupado ? user : pose.ler(user, alpha),
+    let u =
+        ride || editor.editing || mission || uso || projetos.ocupado ? user : pose.ler(user, alpha),
       visibleCam = cam
-    hero.visible = !editing
+    hero.visible = !editor.editing
     hero.position.set(u.x, u.y, u.z)
     hero.rotation.set(0, u.angle, 0, 'YXZ')
     if (!ride && !naTorre && u.x > 97 && u.x < 127 && u.z < -89 && u.z > -115) {
@@ -3861,9 +2930,10 @@ export async function montarIlhas(el, perfil) {
         (0.09 + 0.07 * smooth((2.55 - abs(u.x - 112)) * 3))
     }
     if (ride?.type !== 'cross' && ride?.type !== 'pulo' && ride?.type !== 'toboga')
-      stepAnim(hero, !ride && !uso && !editing && !mission && deslocando)
+      stepAnim(hero, !ride && !uso && !editor.editing && !mission && deslocando)
     // Corrige a altura dos ombros sem deslocar a cápsula que colide com o leito.
-    if (personalizado && !ride && !editing && !mission) hero.position.y += personalizado.flutuacao()
+    if (personalizado && !ride && !editor.editing && !mission)
+      hero.position.y += personalizado.flutuacao()
     shadow.position.set(
       u.x,
       plataforma >= 0 && emPista >= 0
@@ -3877,7 +2947,14 @@ export async function montarIlhas(el, perfil) {
       inHome = buildings[i].plan.dentro.has(A.chaveDaCelula(A.celulaEm(u.x - lotX, u.z - lotZ(i))))
     const compass = $('#finder')
     compass.hidden = true
-    if (hunting && !editing && !mission && !ride && nearToken < 0 && !(u.z < bz && u.z > ez)) {
+    if (
+      hunting &&
+      !editor.editing &&
+      !mission &&
+      !ride &&
+      nearToken < 0 &&
+      !(u.z < bz && u.z > ez)
+    ) {
       let dst = Infinity,
         heading
       for (const [indice, t] of tokens.entries()) {
@@ -3899,7 +2976,7 @@ export async function montarIlhas(el, perfil) {
         compass.lastChild.textContent = 'Baú · ' + Math.round(dst) + ' m'
       }
     }
-    if (beacon) beacon.visible = !!mov.goal && !mission && !ride && !editing
+    if (beacon) beacon.visible = !!mov.goal && !mission && !ride && !editor.editing
     const dentroCastelo = !ride && u.x > 96 && u.x < 128 && u.z < -87 && u.z > -117
     parque.mostrar(
       projetos.visitanteCastelo ?? u,
@@ -3920,7 +2997,7 @@ export async function montarIlhas(el, perfil) {
       land,
       ride,
       mission,
-      editing,
+      editing: editor.editing,
       terrain,
       mix,
       molhado: mov.molhado,
@@ -3961,8 +3038,8 @@ export async function montarIlhas(el, perfil) {
       hero.rotation.y = PI
     }
     canoa.casco.visible = ride?.type === 'sail'
-    shadow.visible = !editing && !ride && !naTorre && !mov.molhado
-    if (!mission) trail.visible = !editing && island() === 1
+    shadow.visible = !editor.editing && !ride && !naTorre && !mov.molhado
+    if (!mission) trail.visible = !editor.editing && island() === 1
     else trail.visible = true
     if (ride) {
       const f = time - ride.t
@@ -3988,7 +3065,15 @@ export async function montarIlhas(el, perfil) {
       }
       if (ride.tipoParque && quadroLocal()) return
       if (ride?.type === 'sail')
-        canoa.apresentar({ u, hero, cam, ride, t: time, reduzir: opts.reduce })
+        canoa.apresentar({
+          u,
+          hero,
+          cam,
+          ride,
+          t: time,
+          reduzir: opts.reduce,
+          maos: personalizado?.maos,
+        })
       if (ride?.type === 'night') {
         cam.position.set(-102, land(-102, -636) + 1, -636)
         cam.lookAt(-101, land(-102, -636) + 6, -646)
@@ -4002,7 +3087,7 @@ export async function montarIlhas(el, perfil) {
     // O crepúsculo acompanha a entrada no vale, inclusive quando se chega a pé.
     const vale = lugares[2]
     const intensidade =
-      (!ride && !mission && !editing) || ride?.type === 'voo'
+      (!ride && !mission && !editor.editing) || ride?.type === 'voo'
         ? smooth((19 - hypot(u.x - vale.x, u.z - vale.z - offset(1))) / 11)
         : 0
     const night = ride?.type === 'night' || intensidade > 0.98
@@ -4030,14 +3115,16 @@ export async function montarIlhas(el, perfil) {
       a.j.position.y = a.o.position.y + 2 + 0.17 * sin(2 * time)
     }
     const panoramica = ride?.type === 'mirante' || (ride?.atracao && opts.reduce)
-    scene.fog.density = panoramica ? 0.0018 : editing ? 0.0019 : mission ? 0.0046 : 0.0103
-    if (editing) visibleCam = editView()
+    scene.fog.density = panoramica ? 0.0018 : editor.editing ? 0.0019 : mission ? 0.0046 : 0.0103
+    if (editor.editing) visibleCam = editor.editView()
     if (uso) {
       const { x, y, z, a, jeito } = uso
       if (!uso.livre) buildings[i].upper.visible = false
       shadow.visible = false
       hero.position.set(x, y, z)
       hero.rotation.y = a + (jeito === 'comer' ? PI : 0)
+      if (jeito === 'sentar' && !uso.livre && uso.id !== 'parasol')
+        personalizado?.sentarNaSuperficie()
       const lado =
         a + (jeito === 'deitar' ? 0.7 : jeito === 'comer' ? 1.23 : uso.id === 'bear' ? -0.95 : 0.24)
       const recuo = innerWidth < 500 ? 3.8 : 2.85
@@ -4098,7 +3185,7 @@ export async function montarIlhas(el, perfil) {
     pin.hidden = true
     if (
       !mission &&
-      !editing &&
+      !editor.editing &&
       !ride &&
       !quiet &&
       !localAtual &&
@@ -4130,30 +3217,15 @@ export async function montarIlhas(el, perfil) {
     visibilidade.atualizar(visibleCam, {
       user,
       yaw: mov.yaw,
-      editing,
-      editI,
+      editing: editor.editing,
+      editI: editor.editI,
       mission,
       projetos,
       qualidade,
       camDirty,
     })
     camDirty = false
-    painel?.antes(
-      hero,
-      visibleCam,
-      ride?.type ??
-        (editing
-          ? 'construir'
-          : mission
-            ? 'missão'
-            : uso
-              ? 'móvel'
-              : mov.nadando
-                ? 'nadar'
-                : projetos.ocupado
-                  ? 'oficina'
-                  : 'livre'),
-    )
+    painel?.antes(hero, visibleCam, ride?.type ?? modoAtual())
     renderer.render(scene, visibleCam)
     painel?.fim(sim.intervalo)
     if (snapshot) {
@@ -4183,11 +3255,38 @@ export async function montarIlhas(el, perfil) {
     { once: true },
   )
   $('#zappy').src = raw.happy
+  vestirAvatar(perfil.avatar, signal)
+    .then((avatar) => {
+      if (signal.aborted) return
+      personalizado?.soltar()
+      personalizado = avatar
+      if (!hero) return
+      hero.removeFromParent()
+      hero = avatar.grupo
+      hero.visible = !editor.editing
+      scene.add(hero)
+      camDirty = true
+    })
+    .catch((e) => {
+      if (!signal.aborted) perfil.falhaAvatar(e)
+    })
+
   rapier ??= R.init()
   const [lumi, , carga] = await Promise.all([
     carregarLumis(signal),
     rapier,
-    carregarAcervo(files, signal, island(g.pos?.[1]), url(pacote)),
+    carregarAcervo(
+      files,
+      signal,
+      island(g.pos?.[1]),
+      url(pacote),
+      () => personalizado !== null,
+      async (dados) => {
+        const reserva = await vestirReserva(dados, signal)
+        if (personalizado || signal.aborted) reserva.soltar()
+        else personalizado = reserva
+      },
+    ),
   ])
   if (!signal.aborted) init(carga)
 }

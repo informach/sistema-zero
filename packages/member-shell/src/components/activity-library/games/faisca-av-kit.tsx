@@ -11,6 +11,7 @@ import { Check, X } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import type { FaiscaGameProps } from './faisca-game-kit'
+import { ControleDoJogo } from './faisca-game-kit'
 
 /**
  * Peças comuns do Faísca Avançado (os quatro pilares: criar, achar todos, o Zappy errou? e mostrar
@@ -87,7 +88,8 @@ export function PlacaDoZappy({
       disabled={disabled}
     >
       <legend className="sr-only">A afirmação está certa?</legend>
-      <button
+      <ControleDoJogo
+        data-fluido=""
         type="button"
         aria-label="Está certo"
         disabled={disabled}
@@ -100,8 +102,9 @@ export function PlacaDoZappy({
         <span className="flex items-center gap-2">
           <Check className="size-6" strokeWidth={4} aria-hidden="true" /> Está certo
         </span>
-      </button>
-      <button
+      </ControleDoJogo>
+      <ControleDoJogo
+        data-fluido=""
         type="button"
         aria-label="Não está"
         disabled={disabled}
@@ -114,7 +117,7 @@ export function PlacaDoZappy({
         <span className="flex items-center gap-2">
           <X className="size-6" strokeWidth={4} aria-hidden="true" /> Não está
         </span>
-      </button>
+      </ControleDoJogo>
     </fieldset>
   )
 }
@@ -195,7 +198,8 @@ export function BotaoAcheiTodos({
   className?: string
 }>) {
   return (
-    <button
+    <ControleDoJogo
+      data-fluido=""
       type="button"
       disabled={disabled}
       onClick={() => round.onDone(play)}
@@ -205,7 +209,7 @@ export function BotaoAcheiTodos({
       )}
     >
       {texto}
-    </button>
+    </ControleDoJogo>
   )
 }
 

@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-visionario-desafio-final",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-visionario-desafio-final",
     "title": "Empreendedorismo · Visionário · Desafio final",
-    "description": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+    "description": "Compare o impacto do evento e teste se a operação se paga.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "O circuito sustentável",
-      "invitation": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+      "invitation": "Compare o impacto do evento e teste se a operação se paga.",
       "label": "Oficina de Ideias · desafio final"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "vs.oficina.10",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "O circuito sustentável",
-        "description": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+        "description": "Compare o impacto do evento e teste se a operação se paga.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+            "observableResult": "Compare o impacto do evento e teste se a operação se paga.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Planeje uma comparação de impacto.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Compare a taxa de retorno.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Compare o impacto do evento e teste se a operação se paga.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,24 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "2.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "1.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -69,10 +87,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
-        ],
+        "homeGuidance": ["Verifique caixa e sobras e identifique o dado ambiental ausente."],
         "professionalGuidance": [
+          "Distingue volume atendido de impacto comprovado.",
+          "Verifique caixa e sobras e identifique o dado ambiental ausente.",
           "Compare as estratégias usadas nas três rodadas. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +112,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
+              "Antes de mudar, registre o ponto de partida.",
+              "Divida cada número de devoluções pelos usos do mesmo evento.",
+              "Compare a despesa inicial com o caixa e o uso com a meta. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,18 +127,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
-                    ],
+                    "prompt": "Planeje uma comparação de impacto.",
+                    "hints": ["Antes de mudar, registre o ponto de partida."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s18-1",
                       "band": "visionario",
                       "title": "O circuito sustentável",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                      "goal": "Planeje uma comparação de impacto.",
+                      "help": "Antes de mudar, registre o ponto de partida.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -131,8 +148,8 @@
                         {
                           "title": "O circuito sustentável",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                          "say": "Planeje uma comparação de impacto.",
+                          "tip": "Antes de mudar, registre o ponto de partida.",
                           "done": [
                             {
                               "key": "oficina"
@@ -142,7 +159,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -152,11 +170,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Antes de mudar, registre o ponto de partida."
                         }
                       ],
-                      "example": [["oficina", "60,5,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "Agora há uma referência para interpretar o piloto."
                     }
                   }
                 },
@@ -179,18 +197,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
-                    ],
+                    "prompt": "Compare a taxa de retorno.",
+                    "hints": ["Divida cada número de devoluções pelos usos do mesmo evento."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s18-2",
                       "band": "visionario",
                       "title": "O circuito sustentável",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                      "goal": "Compare a taxa de retorno.",
+                      "help": "Divida cada número de devoluções pelos usos do mesmo evento.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -202,8 +218,8 @@
                         {
                           "title": "O circuito sustentável",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                          "say": "Compare a taxa de retorno.",
+                          "tip": "Divida cada número de devoluções pelos usos do mesmo evento.",
                           "done": [
                             {
                               "key": "oficina"
@@ -213,7 +229,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -223,11 +240,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Divida cada número de devoluções pelos usos do mesmo evento."
                         }
                       ],
-                      "example": [["oficina", "90,5,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "A teve 80% de retorno e B teve 90%."
                     }
                   }
                 },
@@ -252,7 +269,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
+                      "Compare a despesa inicial com o caixa e o uso com a meta. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -261,7 +278,7 @@
                       "band": "visionario",
                       "title": "O circuito sustentável",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                      "help": "Compare a despesa inicial com o caixa e o uso com a meta. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -274,7 +291,7 @@
                           "title": "O circuito sustentável",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
+                          "tip": "Compare a despesa inicial com o caixa e o uso com a meta. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras.",
                           "done": [
                             {
                               "key": "oficina"
@@ -294,11 +311,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare a despesa inicial com o caixa e o uso com a meta. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
                         }
                       ],
                       "example": [["oficina", "110,5,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -336,12 +353,13 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Substitua descartáveis em três eventos e mantenha a operação viável.",
-              "objective": "Substitua descartáveis em três eventos e mantenha a operação viável.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Compare o impacto do evento e teste se a operação se paga.",
+              "objective": "Compare o impacto do evento e teste se a operação se paga.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
+                "Antes de mudar, registre o ponto de partida.",
+                "Divida cada número de devoluções pelos usos do mesmo evento.",
+                "Compare a despesa inicial com o caixa e o uso com a meta. Alcance a meta de reutilização de cada evento sem exceder o caixa nem gerar sobras."
               ],
               "rubricVersion": 1
             }

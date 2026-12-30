@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Conferência da banca. Conferir pedido, quantidade e preço. Mostre o bloco Faça você. Confira os três pontos antes de entregar a cesta. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Conferência da banca. Conferir pedido, quantidade e preço. Uma caixa passa no teste do preço. E a quantidade? E o que o cliente queria receber? Mostre uma falha por vez. Corrija o pacote e mantenha os três sinais de conferência visíveis. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. Ouça, monte e confira. Dois sabores, até oito moedas, com manga. Manga de três e coco de quatro dão sete. São dois tipos, tem manga e cabe no limite. Demonstre os gestos nesta ordem, com outros dados. Organize o atendimento. Escolha 2 itens diferentes gastando o mínimo. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Confira os três pontos antes de entregar a cesta."
+        "text": "Ouça, monte e confira. Dois sabores, até oito moedas, com manga. Manga de três e coco de quatro dão sete. São dois tipos, tem manga e cabe no limite."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Confira os três pontos antes de entregar a cesta.",
+              "title": "Entenda o pedido",
+              "rever": "Descubra o pedido antes de preparar o pacote.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira os três pontos antes de entregar a cesta."],
+                "prompt": "Organize o atendimento.",
+                "hints": ["Descubra o pedido antes de preparar o pacote."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s9-1",
                   "band": "explorador",
                   "title": "Conferência da banca",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira os três pontos antes de entregar a cesta.",
+                  "goal": "Organize o atendimento.",
+                  "help": "Descubra o pedido antes de preparar o pacote.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Conferência da banca",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira os três pontos antes de entregar a cesta.",
+                      "say": "Organize o atendimento.",
+                      "tip": "Descubra o pedido antes de preparar o pacote.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Descubra o pedido antes de preparar o pacote."
                     }
                   ],
-                  "example": [["oficina", "maçã,maçã,uva"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "Você conferiu antes de entregar."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Confira os três pontos antes de entregar a cesta.",
+              "title": "Teste uma escolha",
+              "rever": "Comece pelo menor preço e compare os demais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira os três pontos antes de entregar a cesta."],
+                "prompt": "Escolha 2 itens diferentes gastando o mínimo.",
+                "hints": ["Comece pelo menor preço e compare os demais."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s9-2",
                   "band": "explorador",
                   "title": "Conferência da banca",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira os três pontos antes de entregar a cesta.",
+                  "goal": "Escolha 2 itens diferentes gastando o mínimo.",
+                  "help": "Comece pelo menor preço e compare os demais.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Conferência da banca",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira os três pontos antes de entregar a cesta.",
+                      "say": "Escolha 2 itens diferentes gastando o mínimo.",
+                      "tip": "Comece pelo menor preço e compare os demais.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Comece pelo menor preço e compare os demais."
                     }
                   ],
-                  "example": [["oficina", "maçã,banana,banana"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0,2"]],
+                  "explanation": "Você completou o pedido sem repetir produtos."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Confira os três pontos antes de entregar a cesta.",
+              "title": "Confira o resultado",
+              "rever": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira os três pontos antes de entregar a cesta."],
+                "hints": [
+                  "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "explorador",
                   "title": "Conferência da banca",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira os três pontos antes de entregar a cesta.",
+                  "help": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Conferência da banca",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira os três pontos antes de entregar a cesta.",
+                      "tip": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
                     }
                   ],
                   "example": [["oficina", "maçã,maçã,uva"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

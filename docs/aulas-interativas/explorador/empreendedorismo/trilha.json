@@ -4,12 +4,12 @@
   "faixa": "explorador",
   "area": "empreendedorismo",
   "nome": "Empreendedorismo",
-  "objetivo": "Atenda cada pedido pelo valor combinado. Some os preços de três frutas e use o valor combinado. Respeite o gosto de cada pessoa e o limite de moedas. Prepare três cestas com pedidos e orçamentos diferentes.",
+  "objetivo": "Atenda cada pedido pelo valor combinado. Some os preços de três frutas e use o valor combinado. Respeite o gosto de cada pessoa e o limite de moedas. Monte um pacote, calcule o troco e confira uma encomenda.",
   "metas": [
     "Ler o preço de uma fruta. Somar dois valores. Atender ao gosto do cliente.",
     "Somar três preços. Respeitar uma restrição. Incluir o item pedido.",
     "Distinguir limite de valor exato. Rever o total depois da troca. Conferir pedido, quantidade e preço.",
-    "Prepare três cestas com pedidos e orçamentos diferentes."
+    "Monte um pacote, calcule o troco e confira uma encomenda."
   ],
   "cursos": [
     {

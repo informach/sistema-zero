@@ -10,7 +10,7 @@ import {
   useState,
 } from 'react'
 import { cn } from '../../../../lib/cn'
-import { FaiscaEscala } from '../faisca-game-kit'
+import { ControleDoJogo, FaiscaEscala } from '../faisca-game-kit'
 import { BALOO, COR, NUNITO } from './m1-pecas'
 
 /**
@@ -127,7 +127,8 @@ export function BotaoCon({
 }>) {
   const branco = claro || aceso === false
   return (
-    <button
+    <ControleDoJogo
+      tom={aceso ? 'amarelo' : branco ? 'branco' : 'ilha'}
       type="button"
       aria-label={rotulo}
       aria-pressed={aceso}
@@ -160,7 +161,7 @@ export function BotaoCon({
       }}
     >
       {children}
-    </button>
+    </ControleDoJogo>
   )
 }
 

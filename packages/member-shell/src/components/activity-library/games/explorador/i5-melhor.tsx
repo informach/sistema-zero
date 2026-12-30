@@ -12,7 +12,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/i5'
 import { type CSSProperties, type MouseEventHandler, type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
-import { useFaiscaDrag } from '../faisca-game-kit'
+import { ControleDoJogo, useFaiscaDrag } from '../faisca-game-kit'
 import { em, Quadro, useRetrato } from './m1-pecas'
 import { M5_ANEL_ERRO, M5_COR, M5_NUNITO, M5_TEXTO } from './m5-pecas'
 import { usePedidoDaVez } from './pedido-da-vez'
@@ -68,7 +68,7 @@ function Carta({
   onTap: MouseEventHandler
 }>) {
   return (
-    <button
+    <ControleDoJogo
       type="button"
       aria-label={label}
       aria-pressed={selecionada}
@@ -95,7 +95,7 @@ function Carta({
       }}
     >
       {value}
-    </button>
+    </ControleDoJogo>
   )
 }
 
@@ -455,7 +455,8 @@ function Retangulos({
     cheio: boolean,
     fonte: number,
   ) => (
-    <button
+    <ControleDoJogo
+      tom={cheio ? 'ilha' : 'branco'}
       type="button"
       aria-label={label}
       disabled={disabled}
@@ -473,7 +474,7 @@ function Retangulos({
       }}
     >
       {texto}
-    </button>
+    </ControleDoJogo>
   )
   const [lx, ly, lw, lh] = L.lados
   const AL = L.alb

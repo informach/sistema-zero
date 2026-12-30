@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-arquiteto-basico",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-arquiteto-basico",
     "title": "Empreendedorismo · Arquiteto · Básico",
-    "description": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+    "description": "Calcule o tamanho dos lotes, o ritmo de produção e o material.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "Fábrica de cadernos",
-      "invitation": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+      "invitation": "Calcule o tamanho dos lotes, o ritmo de produção e o material.",
       "label": "Oficina de Ideias"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.1",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Fábrica de cadernos",
-        "description": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+        "description": "Ler quantidade e prazo.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+            "observableResult": "Ler quantidade e prazo.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Reserve os lotes necessários.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Quantos vão no último lote?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Registre o pedido.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -69,11 +75,11 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Some o gasto com material e o custo dos dias de trabalho."
-        ],
+        "homeGuidance": ["Torne visível a parte que exige um dia adicional."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Some o gasto com material e o custo dos dias de trabalho.",
+          "Confronta tamanho do lote com capacidade por período.",
+          "Torne visível a parte que exige um dia adicional.",
+          "Compare as estratégias usadas nas três rodadas. Divida o pedido pela produção diária e arredonde os dias para cima.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -94,8 +100,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Some o gasto com material e o custo dos dias de trabalho."
+              "Um lote incompleto também ocupa espaço.",
+              "Desconte os lotes completos.",
+              "Separe tamanho da caixa e tamanho do pedido."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some o gasto com material e o custo dos dias de trabalho."],
+                    "prompt": "Reserve os lotes necessários.",
+                    "hints": ["Um lote incompleto também ocupa espaço."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-1",
                       "band": "arquiteto",
                       "title": "Fábrica de cadernos",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some o gasto com material e o custo dos dias de trabalho.",
+                      "goal": "Reserve os lotes necessários.",
+                      "help": "Um lote incompleto também ocupa espaço.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +136,8 @@
                         {
                           "title": "Fábrica de cadernos",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some o gasto com material e o custo dos dias de trabalho.",
+                          "say": "Reserve os lotes necessários.",
+                          "tip": "Um lote incompleto também ocupa espaço.",
                           "done": [
                             {
                               "key": "oficina"
@@ -139,7 +146,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 1
+                        "round": 1,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -149,11 +157,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Um lote incompleto também ocupa espaço."
                         }
                       ],
-                      "example": [["oficina", "0,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "4"]],
+                      "explanation": "O planejamento reserva os lotes necessários."
                     }
                   }
                 },
@@ -176,16 +184,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some o gasto com material e o custo dos dias de trabalho."],
+                    "prompt": "Quantos vão no último lote?",
+                    "hints": ["Desconte os lotes completos."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-2",
                       "band": "arquiteto",
                       "title": "Fábrica de cadernos",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some o gasto com material e o custo dos dias de trabalho.",
+                      "goal": "Quantos vão no último lote?",
+                      "help": "Desconte os lotes completos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -197,8 +205,8 @@
                         {
                           "title": "Fábrica de cadernos",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some o gasto com material e o custo dos dias de trabalho.",
+                          "say": "Quantos vão no último lote?",
+                          "tip": "Desconte os lotes completos.",
                           "done": [
                             {
                               "key": "oficina"
@@ -207,7 +215,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 2
+                        "round": 2,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -217,11 +226,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Desconte os lotes completos."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "A última parte também precisa de produção."
                     }
                   }
                 },
@@ -244,16 +253,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some o gasto com material e o custo dos dias de trabalho."],
+                    "prompt": "Registre o pedido.",
+                    "hints": ["Separe tamanho da caixa e tamanho do pedido."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-3",
                       "band": "arquiteto",
                       "title": "Fábrica de cadernos",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some o gasto com material e o custo dos dias de trabalho.",
+                      "goal": "Registre o pedido.",
+                      "help": "Separe tamanho da caixa e tamanho do pedido.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -265,8 +274,8 @@
                         {
                           "title": "Fábrica de cadernos",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some o gasto com material e o custo dos dias de trabalho.",
+                          "say": "Registre o pedido.",
+                          "tip": "Separe tamanho da caixa e tamanho do pedido.",
                           "done": [
                             {
                               "key": "oficina"
@@ -275,7 +284,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 3
+                        "round": 3,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -285,11 +295,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe tamanho da caixa e tamanho do pedido."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "0,2"]],
+                      "explanation": "O plano parte da quantidade total e da data limite."
                     }
                   }
                 },
@@ -327,12 +337,13 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Escolha material e equipe para entregar no prazo com o lucro pedido.",
-              "objective": "Escolha material e equipe para entregar no prazo com o lucro pedido.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Ler quantidade e prazo.",
+              "objective": "Ler quantidade e prazo.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Some o gasto com material e o custo dos dias de trabalho."
+                "Um lote incompleto também ocupa espaço.",
+                "Desconte os lotes completos.",
+                "Separe tamanho da caixa e tamanho do pedido."
               ],
               "rubricVersion": 1
             }
@@ -357,7 +368,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.2",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Equipe da vez",
         "description": "Calcular a capacidade necessária.",
@@ -371,7 +382,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Quantos dias inteiros de produção?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -379,7 +390,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Que equipe atende em dois dias?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -387,7 +398,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Ajuste a capacidade mínima diária.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -396,6 +407,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -407,10 +424,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Compare a quantidade que a equipe consegue entregar com o pedido."
-        ],
+        "homeGuidance": ["Torne visível a parte que exige um dia adicional."],
         "professionalGuidance": [
+          "Confronta tamanho do lote com capacidade por período.",
+          "Torne visível a parte que exige um dia adicional.",
           "Compare as estratégias usadas nas três rodadas. Compare a quantidade que a equipe consegue entregar com o pedido.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -432,8 +449,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Compare a quantidade que a equipe consegue entregar com o pedido."
+              "Verifique se sobra algo depois dos dias completos.",
+              "Multiplique cada capacidade por dois.",
+              "Teste se uma unidade a menos por dia basta."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -446,16 +464,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                    "prompt": "Quantos dias inteiros de produção?",
+                    "hints": ["Verifique se sobra algo depois dos dias completos."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s10-1",
                       "band": "arquiteto",
                       "title": "Equipe da vez",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "goal": "Quantos dias inteiros de produção?",
+                      "help": "Verifique se sobra algo depois dos dias completos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -467,8 +485,8 @@
                         {
                           "title": "Equipe da vez",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                          "say": "Quantos dias inteiros de produção?",
+                          "tip": "Verifique se sobra algo depois dos dias completos.",
                           "done": [
                             {
                               "key": "oficina"
@@ -478,7 +496,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -488,11 +507,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Verifique se sobra algo depois dos dias completos."
                         }
                       ],
-                      "example": [["oficina", "0,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "4"]],
+                      "explanation": "O planejamento reserva os dias necessários."
                     }
                   }
                 },
@@ -515,16 +534,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                    "prompt": "Que equipe atende em dois dias?",
+                    "hints": ["Multiplique cada capacidade por dois."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s10-2",
                       "band": "arquiteto",
                       "title": "Equipe da vez",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "goal": "Que equipe atende em dois dias?",
+                      "help": "Multiplique cada capacidade por dois.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -536,8 +555,8 @@
                         {
                           "title": "Equipe da vez",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                          "say": "Que equipe atende em dois dias?",
+                          "tip": "Multiplique cada capacidade por dois.",
                           "done": [
                             {
                               "key": "oficina"
@@ -547,7 +566,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -557,11 +577,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Multiplique cada capacidade por dois."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0"]],
+                      "explanation": "A equipe atende sem reservar capacidade desnecessária."
                     }
                   }
                 },
@@ -584,16 +604,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                    "prompt": "Ajuste a capacidade mínima diária.",
+                    "hints": ["Teste se uma unidade a menos por dia basta."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s10-3",
                       "band": "arquiteto",
                       "title": "Equipe da vez",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "goal": "Ajuste a capacidade mínima diária.",
+                      "help": "Teste se uma unidade a menos por dia basta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -605,8 +625,8 @@
                         {
                           "title": "Equipe da vez",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                          "say": "Ajuste a capacidade mínima diária.",
+                          "tip": "Teste se uma unidade a menos por dia basta.",
                           "done": [
                             {
                               "key": "oficina"
@@ -616,7 +636,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -626,11 +647,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Teste se uma unidade a menos por dia basta."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "10"]],
+                      "explanation": "Uma fração de unidade exige arredondar para cima."
                     }
                   }
                 },
@@ -672,8 +693,9 @@
               "objective": "Calcular a capacidade necessária.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Compare a quantidade que a equipe consegue entregar com o pedido."
+                "Verifique se sobra algo depois dos dias completos.",
+                "Multiplique cada capacidade por dois.",
+                "Teste se uma unidade a menos por dia basta."
               ],
               "rubricVersion": 1
             }
@@ -698,7 +720,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.3",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Preço do papel",
         "description": "Estimar o custo total do material.",
@@ -712,7 +734,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Marque os custos que fazem parte do orçamento.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -720,7 +742,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Calcule só o custo do material.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -728,7 +750,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Quanto reservar só para o papel?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -737,6 +759,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -748,10 +776,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Multiplique o preço de um caderno pelo tamanho da encomenda."
-        ],
+        "homeGuidance": ["Torne visível a parte que exige um dia adicional."],
         "professionalGuidance": [
+          "Confronta tamanho do lote com capacidade por período.",
+          "Torne visível a parte que exige um dia adicional.",
           "Compare as estratégias usadas nas três rodadas. Multiplique o preço de um caderno pelo tamanho da encomenda.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -773,8 +801,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Multiplique o preço de um caderno pelo tamanho da encomenda."
+              "O que a gráfica vai pagar?",
+              "Multiplique o preço unitário pelo tamanho do lote.",
+              "Calcule o custo por unidade antes de multiplicar pelo lote."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -787,16 +816,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
+                    "prompt": "Marque os custos que fazem parte do orçamento.",
+                    "hints": ["O que a gráfica vai pagar?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s11-1",
                       "band": "arquiteto",
                       "title": "Preço do papel",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                      "goal": "Marque os custos que fazem parte do orçamento.",
+                      "help": "O que a gráfica vai pagar?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -808,8 +837,8 @@
                         {
                           "title": "Preço do papel",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                          "say": "Marque os custos que fazem parte do orçamento.",
+                          "tip": "O que a gráfica vai pagar?",
                           "done": [
                             {
                               "key": "oficina"
@@ -819,7 +848,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -829,11 +859,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "O que a gráfica vai pagar?"
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2"]],
+                      "explanation": "Receita e lucro desejado não são gastos."
                     }
                   }
                 },
@@ -856,16 +886,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
+                    "prompt": "Calcule só o custo do material.",
+                    "hints": ["Multiplique o preço unitário pelo tamanho do lote."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s11-2",
                       "band": "arquiteto",
                       "title": "Preço do papel",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                      "goal": "Calcule só o custo do material.",
+                      "help": "Multiplique o preço unitário pelo tamanho do lote.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -877,8 +907,8 @@
                         {
                           "title": "Preço do papel",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                          "say": "Calcule só o custo do material.",
+                          "tip": "Multiplique o preço unitário pelo tamanho do lote.",
                           "done": [
                             {
                               "key": "oficina"
@@ -888,7 +918,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -898,11 +929,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Multiplique o preço unitário pelo tamanho do lote."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "Cada unidade recebeu sua parte do orçamento."
                     }
                   }
                 },
@@ -925,16 +956,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Multiplique o preço de um caderno pelo tamanho da encomenda."],
+                    "prompt": "Quanto reservar só para o papel?",
+                    "hints": ["Calcule o custo por unidade antes de multiplicar pelo lote."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s11-3",
                       "band": "arquiteto",
                       "title": "Preço do papel",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                      "goal": "Quanto reservar só para o papel?",
+                      "help": "Calcule o custo por unidade antes de multiplicar pelo lote.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -946,8 +977,8 @@
                         {
                           "title": "Preço do papel",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Multiplique o preço de um caderno pelo tamanho da encomenda.",
+                          "say": "Quanto reservar só para o papel?",
+                          "tip": "Calcule o custo por unidade antes de multiplicar pelo lote.",
                           "done": [
                             {
                               "key": "oficina"
@@ -957,7 +988,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -967,11 +999,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Calcule o custo por unidade antes de multiplicar pelo lote."
                         }
                       ],
-                      "example": [["oficina", "0,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "1"]],
+                      "explanation": "Duas folhas por unidade entraram na conta."
                     }
                   }
                 },
@@ -1013,8 +1045,9 @@
               "objective": "Estimar o custo total do material.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Multiplique o preço de um caderno pelo tamanho da encomenda."
+                "O que a gráfica vai pagar?",
+                "Multiplique o preço unitário pelo tamanho do lote.",
+                "Calcule o custo por unidade antes de multiplicar pelo lote."
               ],
               "rubricVersion": 1
             }

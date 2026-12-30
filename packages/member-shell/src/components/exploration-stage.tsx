@@ -8,6 +8,7 @@ import type {
 } from '@sistemazero/core/learning/scene'
 import { isJeitoSceneId, oncePreset } from '@sistemazero/core/learning/scene'
 import { Button } from '@sistemazero/ui/button'
+import { Botao, usePecasDoKids } from '@sistemazero/ui/kids'
 import type { ComponentProps } from 'react'
 import { cn } from '../lib/cn'
 import { ExperienceScene } from './experience-scene'
@@ -112,22 +113,8 @@ export function ehLaboratorio(cena: string): cena is (typeof LABORATORIO)[number
 }
 
 /**
- * Um controle da cena, VESTIDO PELO APP.
- *
- * ⭐⭐ Ele é o `Button` compartilhado (15/09/2026, lote 3), e não um `<button>` com classes
- * próprias. O motivo é medido, não estético: o kids dá a TODO botão do app o relevo 3D do
- * Brilliant por um seletor que casa `button[data-slot="button"]` com a classe da variante
- * (`.bg-primary.text-primary-foreground`, `.bg-background`, `.bg-secondary`). O botão da cena
- * não tinha nem o `data-slot` nem as classes de variante, então era o ÚNICO controle chapado da
- * tela — e era isso que fazia a cena parecer de outro aplicativo, mais do que qualquer cor.
- *
- * ⚠️⚠️ Por isso o TOM entra por `variant`, e não por `!bg-primary` no `className`: o `cn` é
- * `tailwind-merge`, então uma classe de fundo escrita no call site APAGA a da variante — e com
- * ela some o seletor que o app usa para dar o relevo. Um botão plano no meio de três em relevo
- * é a deriva voltando pela porta dos fundos.
- *
- * ⚠ `min-h-11` sobrepõe a altura da variante (`min-height` vence `height` quando é maior): o
- * alvo de toque de 44px é requisito do público infantil, e não um detalhe de estilo.
+ * O Kids veste o gesto, as ferramentas e a escolha com o Botao da faixa.
+ * Família e Escola continuam usando as variantes da própria casa.
  *
  * ⚠️⚠️ `fechado` NÃO é `disabled` (review do lote 1 do Raio-X). O `disabled` nativo tira o botão
  * da ordem do Tab, e o motivo ("Abre depois que…") ficava num `aria-describedby` que o teclado
@@ -149,18 +136,33 @@ export function SceneButton({
   onPointerMove,
   ...props
 }: ComponentProps<'button'> & { tom?: TomDoControle; fechado?: boolean }) {
-  const { variant, extra } = TOM[fechado ? 'discreta' : tom]
+  const tomAtual = fechado ? 'discreta' : tom
+  const comum = {
+    ...props,
+    'data-tom': tomAtual,
+    'aria-disabled': fechado || props['aria-disabled'],
+    onClick: fechado ? undefined : onClick,
+    onPointerDown: fechado ? undefined : onPointerDown,
+    onPointerUp: fechado ? undefined : onPointerUp,
+    onPointerMove: fechado ? undefined : onPointerMove,
+  }
+  if (usePecasDoKids()) {
+    return (
+      <Botao
+        {...comum}
+        papel={tomAtual === 'gesto' ? 'seguir' : 'outro'}
+        icone={null}
+        className={cn('kz-cena-controle', className)}
+      >
+        {children}
+      </Botao>
+    )
+  }
+  const { variant, extra } = TOM[tomAtual]
   return (
     <Button
       variant={variant}
-      {...props}
-      // O tom no DOM: é por ele que o CSS dá ao gesto a linha inteira (`.sz-scene-gestos > [data-tom="gesto"]`).
-      data-tom={fechado ? 'discreta' : tom}
-      aria-disabled={fechado || undefined}
-      onClick={fechado ? undefined : onClick}
-      onPointerDown={fechado ? undefined : onPointerDown}
-      onPointerUp={fechado ? undefined : onPointerUp}
-      onPointerMove={fechado ? undefined : onPointerMove}
+      {...comum}
       className={cn(
         'min-h-11 gap-2 rounded-xl px-3 py-2 text-sm font-semibold',
         extra,

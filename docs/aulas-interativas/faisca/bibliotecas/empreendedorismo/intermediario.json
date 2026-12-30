@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-faisca-intermediario",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-faisca-intermediario",
     "title": "Empreendedorismo · Faísca · Intermediário",
-    "description": "Conte três frutas e confira o que o cliente pediu.",
+    "description": "Conte os produtos e descubra o que se repete.",
     "curriculumFramework": "BNCC",
     "learner": {
-      "title": "Festa das frutas",
-      "invitation": "Conte três frutas e confira o que o cliente pediu.",
+      "title": "Festa na feira",
+      "invitation": "Conte os produtos e descubra o que se repete.",
       "label": "Oficina de Ideias · 2 de 3"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "fa.oficina.4",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Três do mesmo tipo",
-        "description": "Contar os lugares da cesta.",
+        "description": "Contar os itens para três clientes.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Contar os lugares da cesta.",
+            "observableResult": "Contar os itens para três clientes.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Use mais ou menos. Deixe um para cada amigo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Monte o pedido. Toque uma vez para cada desenho.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Toque num produto. Depois, toque no amigo que pediu.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -59,21 +59,27 @@
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
           {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
             "framework": "BNCC",
             "code": "EF01MA03",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta e toque em Conferir.",
+        "startingInstructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Conte os espaços. Cada fruta ocupa um lugar."
-        ],
+        "homeGuidance": ["Mostre quais lugares já foram ocupados."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Conte os espaços. Cada fruta ocupa um lugar.",
+          "Distribui uma peça para cada lugar sem perder a variedade.",
+          "Mostre quais lugares já foram ocupados.",
+          "Compare as estratégias usadas nas três rodadas. Conte os espaços. Cada peça ocupa um lugar.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -94,8 +100,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Conte os espaços. Cada fruta ocupa um lugar."
+              "Olhe os amigos e conte os produtos.",
+              "Olhe um desenho de cada vez. O que falta?",
+              "Olhe o pedido ao lado de cada amigo."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Conte os espaços. Cada fruta ocupa um lugar."],
+                    "prompt": "Use mais ou menos. Deixe um para cada amigo.",
+                    "hints": ["Olhe os amigos e conte os produtos."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s12-1",
                       "band": "faisca",
                       "title": "Três do mesmo tipo",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Conte os espaços. Cada fruta ocupa um lugar.",
+                      "goal": "Use mais ou menos. Deixe um para cada amigo.",
+                      "help": "Olhe os amigos e conte os produtos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +136,8 @@
                         {
                           "title": "Três do mesmo tipo",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Conte os espaços. Cada fruta ocupa um lugar.",
+                          "say": "Use mais ou menos. Deixe um para cada amigo.",
+                          "tip": "Olhe os amigos e conte os produtos.",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +147,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +158,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe os amigos e conte os produtos."
                         }
                       ],
-                      "example": [["oficina", "uva,uva,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "3"]],
+                      "explanation": "Um para cada um. Ninguém ficou sem!"
                     }
                   }
                 },
@@ -177,16 +185,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Conte os espaços. Cada fruta ocupa um lugar."],
+                    "prompt": "Monte o pedido. Toque uma vez para cada desenho.",
+                    "hints": ["Olhe um desenho de cada vez. O que falta?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s12-2",
                       "band": "faisca",
                       "title": "Três do mesmo tipo",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Conte os espaços. Cada fruta ocupa um lugar.",
+                      "goal": "Monte o pedido. Toque uma vez para cada desenho.",
+                      "help": "Olhe um desenho de cada vez. O que falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +206,8 @@
                         {
                           "title": "Três do mesmo tipo",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Conte os espaços. Cada fruta ocupa um lugar.",
+                          "say": "Monte o pedido. Toque uma vez para cada desenho.",
+                          "tip": "Olhe um desenho de cada vez. O que falta?",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +217,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +228,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe um desenho de cada vez. O que falta?"
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,maçã"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "1,1,1"]],
+                      "explanation": "O pedido ficou completo!"
                     }
                   }
                 },
@@ -246,16 +255,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Conte os espaços. Cada fruta ocupa um lugar."],
+                    "prompt": "Toque num produto. Depois, toque no amigo que pediu.",
+                    "hints": ["Olhe o pedido ao lado de cada amigo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s12-3",
                       "band": "faisca",
                       "title": "Três do mesmo tipo",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Conte os espaços. Cada fruta ocupa um lugar.",
+                      "goal": "Toque num produto. Depois, toque no amigo que pediu.",
+                      "help": "Olhe o pedido ao lado de cada amigo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -267,8 +276,8 @@
                         {
                           "title": "Três do mesmo tipo",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Conte os espaços. Cada fruta ocupa um lugar.",
+                          "say": "Toque num produto. Depois, toque no amigo que pediu.",
+                          "tip": "Olhe o pedido ao lado de cada amigo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -278,7 +287,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -288,11 +298,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe o pedido ao lado de cada amigo."
                         }
                       ],
-                      "example": [["oficina", "banana,banana,banana"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "2,2,2"]],
+                      "explanation": "Cada amigo recebeu o que pediu!"
                     }
                   }
                 },
@@ -330,12 +340,13 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Contar os lugares da cesta.",
-              "objective": "Contar os lugares da cesta.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Contar os itens para três clientes.",
+              "objective": "Contar os itens para três clientes.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Conte os espaços. Cada fruta ocupa um lugar."
+                "Olhe os amigos e conte os produtos.",
+                "Olhe um desenho de cada vez. O que falta?",
+                "Olhe o pedido ao lado de cada amigo."
               ],
               "rubricVersion": 1
             }
@@ -360,21 +371,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "fa.oficina.5",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Duas e mais uma",
-        "description": "Identificar a fruta repetida.",
+        "description": "Identificar o produto repetido.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Identificar a fruta repetida.",
+            "observableResult": "Identificar o produto repetido.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Qual aparece duas vezes? Toque nele.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -382,7 +393,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Falta um! Toque nele e depois no lugar vazio.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,7 +401,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Monte o pedido. Toque uma vez para cada desenho.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -400,20 +411,26 @@
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
           {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
             "framework": "BNCC",
             "code": "EF01MA03",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta e toque em Conferir.",
+        "startingInstructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Pegue as duas iguais. Agora procure a que sobrou."
-        ],
+        "homeGuidance": ["Mostre quais lugares já foram ocupados."],
         "professionalGuidance": [
+          "Distribui uma peça para cada lugar sem perder a variedade.",
+          "Mostre quais lugares já foram ocupados.",
           "Compare as estratégias usadas nas três rodadas. Pegue as duas iguais. Agora procure a que sobrou.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -435,8 +452,8 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Pegue as duas iguais. Agora procure a que sobrou."
+              "Ache os dois desenhos iguais.",
+              "Olhe um desenho de cada vez. O que falta?"
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -449,16 +466,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Pegue as duas iguais. Agora procure a que sobrou."],
+                    "prompt": "Qual aparece duas vezes? Toque nele.",
+                    "hints": ["Ache os dois desenhos iguais."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s13-1",
                       "band": "faisca",
                       "title": "Duas e mais uma",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Pegue as duas iguais. Agora procure a que sobrou.",
+                      "goal": "Qual aparece duas vezes? Toque nele.",
+                      "help": "Ache os dois desenhos iguais.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -470,8 +487,8 @@
                         {
                           "title": "Duas e mais uma",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Pegue as duas iguais. Agora procure a que sobrou.",
+                          "say": "Qual aparece duas vezes? Toque nele.",
+                          "tip": "Ache os dois desenhos iguais.",
                           "done": [
                             {
                               "key": "oficina"
@@ -481,7 +498,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -491,11 +509,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Ache os dois desenhos iguais."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,banana"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "0"]],
+                      "explanation": "Você achou o que se repete!"
                     }
                   }
                 },
@@ -518,16 +536,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Pegue as duas iguais. Agora procure a que sobrou."],
+                    "prompt": "Falta um! Toque nele e depois no lugar vazio.",
+                    "hints": ["Olhe um desenho de cada vez. O que falta?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s13-2",
                       "band": "faisca",
                       "title": "Duas e mais uma",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Pegue as duas iguais. Agora procure a que sobrou.",
+                      "goal": "Falta um! Toque nele e depois no lugar vazio.",
+                      "help": "Olhe um desenho de cada vez. O que falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -539,8 +557,8 @@
                         {
                           "title": "Duas e mais uma",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Pegue as duas iguais. Agora procure a que sobrou.",
+                          "say": "Falta um! Toque nele e depois no lugar vazio.",
+                          "tip": "Olhe um desenho de cada vez. O que falta?",
                           "done": [
                             {
                               "key": "oficina"
@@ -550,7 +568,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -560,11 +579,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe um desenho de cada vez. O que falta?"
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "1,0,1"]],
+                      "explanation": "Agora não falta nada!"
                     }
                   }
                 },
@@ -587,16 +606,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Pegue as duas iguais. Agora procure a que sobrou."],
+                    "prompt": "Monte o pedido. Toque uma vez para cada desenho.",
+                    "hints": ["Olhe um desenho de cada vez. O que falta?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s13-3",
                       "band": "faisca",
                       "title": "Duas e mais uma",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Pegue as duas iguais. Agora procure a que sobrou.",
+                      "goal": "Monte o pedido. Toque uma vez para cada desenho.",
+                      "help": "Olhe um desenho de cada vez. O que falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -608,8 +627,8 @@
                         {
                           "title": "Duas e mais uma",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Pegue as duas iguais. Agora procure a que sobrou.",
+                          "say": "Monte o pedido. Toque uma vez para cada desenho.",
+                          "tip": "Olhe um desenho de cada vez. O que falta?",
                           "done": [
                             {
                               "key": "oficina"
@@ -619,7 +638,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -629,11 +649,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe um desenho de cada vez. O que falta?"
                         }
                       ],
-                      "example": [["oficina", "banana,uva,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "2,2,1"]],
+                      "explanation": "O pedido ficou completo!"
                     }
                   }
                 },
@@ -671,12 +691,12 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Identificar a fruta repetida.",
-              "objective": "Identificar a fruta repetida.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Identificar o produto repetido.",
+              "objective": "Identificar o produto repetido.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Pegue as duas iguais. Agora procure a que sobrou."
+                "Ache os dois desenhos iguais.",
+                "Olhe um desenho de cada vez. O que falta?"
               ],
               "rubricVersion": 1
             }
@@ -701,21 +721,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "fa.oficina.6",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "As três amigas",
-        "description": "Entregar três tipos de fruta.",
+        "description": "Entregar três produtos diferentes.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Entregar três tipos de fruta.",
+            "observableResult": "Entregar três produtos diferentes.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -723,7 +743,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Monte o pedido. Toque uma vez para cada desenho.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -731,7 +751,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Toque num produto. Depois, toque no amigo que pediu.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -741,21 +761,27 @@
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
           {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
             "framework": "BNCC",
             "code": "EF01MA03",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta e toque em Conferir.",
+        "startingInstructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Procure a maçã, a banana e a uva. Pegue uma de cada."
-        ],
+        "homeGuidance": ["Mostre quais lugares já foram ocupados."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Procure a maçã, a banana e a uva. Pegue uma de cada.",
+          "Distribui uma peça para cada lugar sem perder a variedade.",
+          "Mostre quais lugares já foram ocupados.",
+          "Compare as estratégias usadas nas três rodadas. Veja os três desenhos. Pegue uma de cada.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -776,8 +802,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Procure a maçã, a banana e a uva. Pegue uma de cada."
+              "Compare com o pedido. Um desenho não aparece lá.",
+              "Olhe um desenho de cada vez. O que falta?",
+              "Olhe o pedido ao lado de cada amigo."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -790,16 +817,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Procure a maçã, a banana e a uva. Pegue uma de cada."],
+                    "prompt": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
+                    "hints": ["Compare com o pedido. Um desenho não aparece lá."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s14-1",
                       "band": "faisca",
                       "title": "As três amigas",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                      "goal": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
+                      "help": "Compare com o pedido. Um desenho não aparece lá.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -811,8 +838,8 @@
                         {
                           "title": "As três amigas",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                          "say": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
+                          "tip": "Compare com o pedido. Um desenho não aparece lá.",
                           "done": [
                             {
                               "key": "oficina"
@@ -822,7 +849,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -832,11 +860,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare com o pedido. Um desenho não aparece lá."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "2"]],
+                      "explanation": "Você achou o que estava sobrando!"
                     }
                   }
                 },
@@ -859,16 +887,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Procure a maçã, a banana e a uva. Pegue uma de cada."],
+                    "prompt": "Monte o pedido. Toque uma vez para cada desenho.",
+                    "hints": ["Olhe um desenho de cada vez. O que falta?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s14-2",
                       "band": "faisca",
                       "title": "As três amigas",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                      "goal": "Monte o pedido. Toque uma vez para cada desenho.",
+                      "help": "Olhe um desenho de cada vez. O que falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -880,8 +908,8 @@
                         {
                           "title": "As três amigas",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                          "say": "Monte o pedido. Toque uma vez para cada desenho.",
+                          "tip": "Olhe um desenho de cada vez. O que falta?",
                           "done": [
                             {
                               "key": "oficina"
@@ -891,7 +919,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -901,11 +930,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe um desenho de cada vez. O que falta?"
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "0,2,1"]],
+                      "explanation": "O pedido ficou completo!"
                     }
                   }
                 },
@@ -928,16 +957,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Procure a maçã, a banana e a uva. Pegue uma de cada."],
+                    "prompt": "Toque num produto. Depois, toque no amigo que pediu.",
+                    "hints": ["Olhe o pedido ao lado de cada amigo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s14-3",
                       "band": "faisca",
                       "title": "As três amigas",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                      "goal": "Toque num produto. Depois, toque no amigo que pediu.",
+                      "help": "Olhe o pedido ao lado de cada amigo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -949,8 +978,8 @@
                         {
                           "title": "As três amigas",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                          "say": "Toque num produto. Depois, toque no amigo que pediu.",
+                          "tip": "Olhe o pedido ao lado de cada amigo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -960,7 +989,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -970,11 +1000,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe o pedido ao lado de cada amigo."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "Cada amigo recebeu o que pediu!"
                     }
                   }
                 },
@@ -1012,12 +1042,13 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Entregar três tipos de fruta.",
-              "objective": "Entregar três tipos de fruta.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Entregar três produtos diferentes.",
+              "objective": "Entregar três produtos diferentes.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Procure a maçã, a banana e a uva. Pegue uma de cada."
+                "Compare com o pedido. Um desenho não aparece lá.",
+                "Olhe um desenho de cada vez. O que falta?",
+                "Olhe o pedido ao lado de cada amigo."
               ],
               "rubricVersion": 1
             }

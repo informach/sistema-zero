@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-visionario-basico",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-visionario-basico",
     "title": "Empreendedorismo · Visionário · Básico",
-    "description": "Planeje aluguéis para atingir a meta de reutilização com lucro e sem sobras.",
+    "description": "Compare preços, estime a procura e planeje a quantidade de copos.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "Copo Circular",
-      "invitation": "Planeje aluguéis para atingir a meta de reutilização com lucro e sem sobras.",
+      "invitation": "Compare preços, estime a procura e planeje a quantidade de copos.",
       "label": "Oficina de Ideias"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "vs.oficina.1",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Copo Circular",
-        "description": "Planeje aluguéis para atingir a meta de reutilização com lucro e sem sobras.",
+        "description": "Estimar a adesão ao aluguel.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Planeje aluguéis para atingir a meta de reutilização com lucro e sem sobras.",
+            "observableResult": "Estimar a adesão ao aluguel.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Ligue cada previsão ao preço pesquisado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Qual é a estimativa de demanda?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Que dado ajuda a rever a previsão depois do evento?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -69,11 +75,11 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Compare a previsão de procura com o custo de preparar o lote inteiro."
-        ],
+        "homeGuidance": ["Compare dois preços na mesma curva."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Compare a previsão de procura com o custo de preparar o lote inteiro.",
+          "Separa estimativa de demanda de atendimento possível.",
+          "Compare dois preços na mesma curva.",
+          "Compare as estratégias usadas nas três rodadas. Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -94,8 +100,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Compare a previsão de procura com o custo de preparar o lote inteiro."
+              "Mantenha cada quantidade junto do preço da consulta.",
+              "Separe presença de intenção.",
+              "Busque a ação realizada."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,18 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare a previsão de procura com o custo de preparar o lote inteiro."
-                    ],
+                    "prompt": "Ligue cada previsão ao preço pesquisado.",
+                    "hints": ["Mantenha cada quantidade junto do preço da consulta."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-1",
                       "band": "visionario",
                       "title": "Copo Circular",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
+                      "goal": "Ligue cada previsão ao preço pesquisado.",
+                      "help": "Mantenha cada quantidade junto do preço da consulta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -131,8 +136,8 @@
                         {
                           "title": "Copo Circular",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
+                          "say": "Ligue cada previsão ao preço pesquisado.",
+                          "tip": "Mantenha cada quantidade junto do preço da consulta.",
                           "done": [
                             {
                               "key": "oficina"
@@ -141,7 +146,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 1
+                        "round": 1,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -151,11 +157,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Mantenha cada quantidade junto do preço da consulta."
                         }
                       ],
-                      "example": [["oficina", "60,5,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,0"]],
+                      "explanation": "A previsão depende do preço observado."
                     }
                   }
                 },
@@ -178,18 +184,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare a previsão de procura com o custo de preparar o lote inteiro."
-                    ],
+                    "prompt": "Qual é a estimativa de demanda?",
+                    "hints": ["Separe presença de intenção."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-2",
                       "band": "visionario",
                       "title": "Copo Circular",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
+                      "goal": "Qual é a estimativa de demanda?",
+                      "help": "Separe presença de intenção.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -201,8 +205,8 @@
                         {
                           "title": "Copo Circular",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
+                          "say": "Qual é a estimativa de demanda?",
+                          "tip": "Separe presença de intenção.",
                           "done": [
                             {
                               "key": "oficina"
@@ -211,7 +215,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 2
+                        "round": 2,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -221,11 +226,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe presença de intenção."
                         }
                       ],
-                      "example": [["oficina", "40,5,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "A previsão ainda precisa ser comparada ao uso real."
                     }
                   }
                 },
@@ -248,18 +253,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare a previsão de procura com o custo de preparar o lote inteiro."
-                    ],
+                    "prompt": "Que dado ajuda a rever a previsão depois do evento?",
+                    "hints": ["Busque a ação realizada."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-3",
                       "band": "visionario",
                       "title": "Copo Circular",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
+                      "goal": "Que dado ajuda a rever a previsão depois do evento?",
+                      "help": "Busque a ação realizada.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -271,8 +274,8 @@
                         {
                           "title": "Copo Circular",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare a previsão de procura com o custo de preparar o lote inteiro.",
+                          "say": "Que dado ajuda a rever a previsão depois do evento?",
+                          "tip": "Busque a ação realizada.",
                           "done": [
                             {
                               "key": "oficina"
@@ -281,7 +284,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 3
+                        "round": 3,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -291,11 +295,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Busque a ação realizada."
                         }
                       ],
-                      "example": [["oficina", "100,5,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "0"]],
+                      "explanation": "A comparação entre intenção e uso permite calibrar a previsão."
                     }
                   }
                 },
@@ -333,12 +337,13 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Planeje aluguéis para atingir a meta de reutilização com lucro e sem sobras.",
-              "objective": "Planeje aluguéis para atingir a meta de reutilização com lucro e sem sobras.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Estimar a adesão ao aluguel.",
+              "objective": "Estimar a adesão ao aluguel.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Compare a previsão de procura com o custo de preparar o lote inteiro."
+                "Mantenha cada quantidade junto do preço da consulta.",
+                "Separe presença de intenção.",
+                "Busque a ação realizada."
               ],
               "rubricVersion": 1
             }
@@ -363,7 +368,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "vs.oficina.2",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "O gráfico do evento",
         "description": "Relacionar preço e procura.",
@@ -377,7 +382,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Associe as previsões à receita prevista.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -385,7 +390,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Ligue cada previsão ao preço pesquisado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -393,7 +398,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Qual a maior receita estimada?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -402,6 +407,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -413,10 +424,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Toque em dois preços no gráfico e compare os volumes previstos."
-        ],
+        "homeGuidance": ["Compare dois preços na mesma curva."],
         "professionalGuidance": [
+          "Separa estimativa de demanda de atendimento possível.",
+          "Compare dois preços na mesma curva.",
           "Compare as estratégias usadas nas três rodadas. Toque em dois preços no gráfico e compare os volumes previstos.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -438,8 +449,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Toque em dois preços no gráfico e compare os volumes previstos."
+              "Multiplique preço e procura no mesmo ponto.",
+              "Mantenha cada quantidade junto do preço da consulta.",
+              "Multiplique cada preço por sua própria previsão."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -452,16 +464,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Toque em dois preços no gráfico e compare os volumes previstos."],
+                    "prompt": "Associe as previsões à receita prevista.",
+                    "hints": ["Multiplique preço e procura no mesmo ponto."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s10-1",
                       "band": "visionario",
                       "title": "O gráfico do evento",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Toque em dois preços no gráfico e compare os volumes previstos.",
+                      "goal": "Associe as previsões à receita prevista.",
+                      "help": "Multiplique preço e procura no mesmo ponto.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -473,8 +485,8 @@
                         {
                           "title": "O gráfico do evento",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Toque em dois preços no gráfico e compare os volumes previstos.",
+                          "say": "Associe as previsões à receita prevista.",
+                          "tip": "Multiplique preço e procura no mesmo ponto.",
                           "done": [
                             {
                               "key": "oficina"
@@ -484,7 +496,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -494,11 +507,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Multiplique preço e procura no mesmo ponto."
                         }
                       ],
-                      "example": [["oficina", "50,5,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,0"]],
+                      "explanation": "O maior preço não garantiu a maior receita."
                     }
                   }
                 },
@@ -521,16 +534,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Toque em dois preços no gráfico e compare os volumes previstos."],
+                    "prompt": "Ligue cada previsão ao preço pesquisado.",
+                    "hints": ["Mantenha cada quantidade junto do preço da consulta."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s10-2",
                       "band": "visionario",
                       "title": "O gráfico do evento",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Toque em dois preços no gráfico e compare os volumes previstos.",
+                      "goal": "Ligue cada previsão ao preço pesquisado.",
+                      "help": "Mantenha cada quantidade junto do preço da consulta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -542,8 +555,8 @@
                         {
                           "title": "O gráfico do evento",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Toque em dois preços no gráfico e compare os volumes previstos.",
+                          "say": "Ligue cada previsão ao preço pesquisado.",
+                          "tip": "Mantenha cada quantidade junto do preço da consulta.",
                           "done": [
                             {
                               "key": "oficina"
@@ -553,7 +566,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -563,11 +577,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Mantenha cada quantidade junto do preço da consulta."
                         }
                       ],
-                      "example": [["oficina", "70,5,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,0"]],
+                      "explanation": "A previsão depende do preço observado."
                     }
                   }
                 },
@@ -590,16 +604,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Toque em dois preços no gráfico e compare os volumes previstos."],
+                    "prompt": "Qual a maior receita estimada?",
+                    "hints": ["Multiplique cada preço por sua própria previsão."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s10-3",
                       "band": "visionario",
                       "title": "O gráfico do evento",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Toque em dois preços no gráfico e compare os volumes previstos.",
+                      "goal": "Qual a maior receita estimada?",
+                      "help": "Multiplique cada preço por sua própria previsão.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -611,8 +625,8 @@
                         {
                           "title": "O gráfico do evento",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Toque em dois preços no gráfico e compare os volumes previstos.",
+                          "say": "Qual a maior receita estimada?",
+                          "tip": "Multiplique cada preço por sua própria previsão.",
                           "done": [
                             {
                               "key": "oficina"
@@ -622,7 +636,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -632,11 +647,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Multiplique cada preço por sua própria previsão."
                         }
                       ],
-                      "example": [["oficina", "90,5,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "0"]],
+                      "explanation": "O ganho de volume compensou o preço menor."
                     }
                   }
                 },
@@ -678,8 +693,9 @@
               "objective": "Relacionar preço e procura.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Toque em dois preços no gráfico e compare os volumes previstos."
+                "Multiplique preço e procura no mesmo ponto.",
+                "Mantenha cada quantidade junto do preço da consulta.",
+                "Multiplique cada preço por sua própria previsão."
               ],
               "rubricVersion": 1
             }
@@ -704,7 +720,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "vs.oficina.3",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Lote sem ociosidade",
         "description": "Evitar copos ociosos.",
@@ -718,7 +734,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Ajuste o lote à procura prevista.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -726,7 +742,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Quantos copos ficam sem uso?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -734,7 +750,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Estime quantos pedidos ficarão sem copo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -743,6 +759,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -754,10 +776,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Cobre-se pelo aluguel, mas a higienização vale para todo o lote."
-        ],
+        "homeGuidance": ["Compare dois preços na mesma curva."],
         "professionalGuidance": [
+          "Separa estimativa de demanda de atendimento possível.",
+          "Compare dois preços na mesma curva.",
           "Compare as estratégias usadas nas três rodadas. Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -779,8 +801,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Cobre-se pelo aluguel, mas a higienização vale para todo o lote."
+              "Cada toque muda o lote em dez copos.",
+              "Desconte os aluguéis do lote.",
+              "Subtraia a capacidade da demanda."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -793,16 +816,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Cobre-se pelo aluguel, mas a higienização vale para todo o lote."],
+                    "prompt": "Ajuste o lote à procura prevista.",
+                    "hints": ["Cada toque muda o lote em dez copos."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s11-1",
                       "band": "visionario",
                       "title": "Lote sem ociosidade",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                      "goal": "Ajuste o lote à procura prevista.",
+                      "help": "Cada toque muda o lote em dez copos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -814,8 +837,8 @@
                         {
                           "title": "Lote sem ociosidade",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                          "say": "Ajuste o lote à procura prevista.",
+                          "tip": "Cada toque muda o lote em dez copos.",
                           "done": [
                             {
                               "key": "oficina"
@@ -825,7 +848,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -835,11 +859,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Cada toque muda o lote em dez copos."
                         }
                       ],
-                      "example": [["oficina", "80,5,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "8"]],
+                      "explanation": "A quantidade planejada coincide com a previsão."
                     }
                   }
                 },
@@ -862,16 +886,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Cobre-se pelo aluguel, mas a higienização vale para todo o lote."],
+                    "prompt": "Quantos copos ficam sem uso?",
+                    "hints": ["Desconte os aluguéis do lote."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s11-2",
                       "band": "visionario",
                       "title": "Lote sem ociosidade",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                      "goal": "Quantos copos ficam sem uso?",
+                      "help": "Desconte os aluguéis do lote.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -883,8 +907,8 @@
                         {
                           "title": "Lote sem ociosidade",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                          "say": "Quantos copos ficam sem uso?",
+                          "tip": "Desconte os aluguéis do lote.",
                           "done": [
                             {
                               "key": "oficina"
@@ -894,7 +918,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -904,11 +929,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Desconte os aluguéis do lote."
                         }
                       ],
-                      "example": [["oficina", "40,5,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2"]],
+                      "explanation": "Mesmo sem uso, esses copos tiveram custo de preparo."
                     }
                   }
                 },
@@ -931,16 +956,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Cobre-se pelo aluguel, mas a higienização vale para todo o lote."],
+                    "prompt": "Estime quantos pedidos ficarão sem copo.",
+                    "hints": ["Subtraia a capacidade da demanda."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s11-3",
                       "band": "visionario",
                       "title": "Lote sem ociosidade",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                      "goal": "Estime quantos pedidos ficarão sem copo.",
+                      "help": "Subtraia a capacidade da demanda.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -952,8 +977,8 @@
                         {
                           "title": "Lote sem ociosidade",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                          "say": "Estime quantos pedidos ficarão sem copo.",
+                          "tip": "Subtraia a capacidade da demanda.",
                           "done": [
                             {
                               "key": "oficina"
@@ -963,7 +988,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -973,11 +999,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Subtraia a capacidade da demanda."
                         }
                       ],
-                      "example": [["oficina", "60,5,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "20"]],
+                      "explanation": "Usar o lote inteiro não garante atender a todos."
                     }
                   }
                 },
@@ -1019,8 +1045,9 @@
               "objective": "Evitar copos ociosos.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Cobre-se pelo aluguel, mas a higienização vale para todo o lote."
+                "Cada toque muda o lote em dez copos.",
+                "Desconte os aluguéis do lote.",
+                "Subtraia a capacidade da demanda."
               ],
               "rubricVersion": 1
             }

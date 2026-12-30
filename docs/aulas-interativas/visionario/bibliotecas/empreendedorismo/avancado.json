@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-visionario-avancado",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-visionario-avancado",
     "title": "Empreendedorismo · Visionário · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "vs.oficina.7",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Novos públicos",
         "description": "Atingir mais pessoas sem perder margem.",
@@ -33,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Escolha dois cenários para medir só o efeito do preço.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Ajuste o lote à procura prevista.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Qual plano amplia o uso com resultado positivo?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -69,10 +75,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Compare reduzir o preço com divulgar o serviço para ampliar a procura."
-        ],
+        "homeGuidance": ["Verifique caixa e sobras e identifique o dado ambiental ausente."],
         "professionalGuidance": [
+          "Distingue volume atendido de impacto comprovado.",
+          "Verifique caixa e sobras e identifique o dado ambiental ausente.",
           "Compare as estratégias usadas nas três rodadas. Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +100,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Compare reduzir o preço com divulgar o serviço para ampliar a procura."
+              "Mude uma variável por vez.",
+              "Cada toque muda o lote em dez copos.",
+              "Exija aumento de uso e receita acima do custo."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,18 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare reduzir o preço com divulgar o serviço para ampliar a procura."
-                    ],
+                    "prompt": "Escolha dois cenários para medir só o efeito do preço.",
+                    "hints": ["Mude uma variável por vez."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s15-1",
                       "band": "visionario",
                       "title": "Novos públicos",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                      "goal": "Escolha dois cenários para medir só o efeito do preço.",
+                      "help": "Mude uma variável por vez.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -131,8 +136,8 @@
                         {
                           "title": "Novos públicos",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                          "say": "Escolha dois cenários para medir só o efeito do preço.",
+                          "tip": "Mude uma variável por vez.",
                           "done": [
                             {
                               "key": "oficina"
@@ -142,7 +147,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -152,11 +158,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Mude uma variável por vez."
                         }
                       ],
-                      "example": [["oficina", "90,5,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,0"]],
+                      "explanation": "O par escolhido isola a mudança de preço."
                     }
                   }
                 },
@@ -179,18 +185,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare reduzir o preço com divulgar o serviço para ampliar a procura."
-                    ],
+                    "prompt": "Ajuste o lote à procura prevista.",
+                    "hints": ["Cada toque muda o lote em dez copos."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s15-2",
                       "band": "visionario",
                       "title": "Novos públicos",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                      "goal": "Ajuste o lote à procura prevista.",
+                      "help": "Cada toque muda o lote em dez copos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -202,8 +206,8 @@
                         {
                           "title": "Novos públicos",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                          "say": "Ajuste o lote à procura prevista.",
+                          "tip": "Cada toque muda o lote em dez copos.",
                           "done": [
                             {
                               "key": "oficina"
@@ -213,7 +217,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -223,11 +228,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Cada toque muda o lote em dez copos."
                         }
                       ],
-                      "example": [["oficina", "60,5,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "9"]],
+                      "explanation": "A quantidade planejada coincide com a previsão."
                     }
                   }
                 },
@@ -250,18 +255,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare reduzir o preço com divulgar o serviço para ampliar a procura."
-                    ],
+                    "prompt": "Qual plano amplia o uso com resultado positivo?",
+                    "hints": ["Exija aumento de uso e receita acima do custo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s15-3",
                       "band": "visionario",
                       "title": "Novos públicos",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                      "goal": "Qual plano amplia o uso com resultado positivo?",
+                      "help": "Exija aumento de uso e receita acima do custo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -273,8 +276,8 @@
                         {
                           "title": "Novos públicos",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                          "say": "Qual plano amplia o uso com resultado positivo?",
+                          "tip": "Exija aumento de uso e receita acima do custo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -284,7 +287,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -294,11 +298,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Exija aumento de uso e receita acima do custo."
                         }
                       ],
-                      "example": [["oficina", "80,5,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "1"]],
+                      "explanation": "O preço cobre os gastos sem perder o alcance."
                     }
                   }
                 },
@@ -340,8 +344,9 @@
               "objective": "Atingir mais pessoas sem perder margem.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Compare reduzir o preço com divulgar o serviço para ampliar a procura."
+                "Mude uma variável por vez.",
+                "Cada toque muda o lote em dez copos.",
+                "Exija aumento de uso e receita acima do custo."
               ],
               "rubricVersion": 1
             }
@@ -366,7 +371,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "vs.oficina.8",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Escolhas de investimento",
         "description": "Respeitar o capital disponível.",
@@ -380,7 +385,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "O preparo pode começar?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -388,7 +393,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Reserve o máximo de dezenas para anúncios.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -396,7 +401,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Respeitar o capital disponível.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -405,6 +410,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -416,10 +427,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Confira se o gasto cabe no caixa antes de simular o evento."
-        ],
+        "homeGuidance": ["Verifique caixa e sobras e identifique o dado ambiental ausente."],
         "professionalGuidance": [
+          "Distingue volume atendido de impacto comprovado.",
+          "Verifique caixa e sobras e identifique o dado ambiental ausente.",
           "Compare as estratégias usadas nas três rodadas. Confira se o gasto cabe no caixa antes de simular o evento.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -441,8 +452,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Confira se o gasto cabe no caixa antes de simular o evento."
+              "Receita futura ainda não entrou no caixa.",
+              "Desconte o preparo. Divida o restante por dez.",
+              "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -455,16 +467,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Confira se o gasto cabe no caixa antes de simular o evento."],
+                    "prompt": "O preparo pode começar?",
+                    "hints": ["Receita futura ainda não entrou no caixa."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s16-1",
                       "band": "visionario",
                       "title": "Escolhas de investimento",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                      "goal": "O preparo pode começar?",
+                      "help": "Receita futura ainda não entrou no caixa.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -476,8 +488,8 @@
                         {
                           "title": "Escolhas de investimento",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                          "say": "O preparo pode começar?",
+                          "tip": "Receita futura ainda não entrou no caixa.",
                           "done": [
                             {
                               "key": "oficina"
@@ -487,7 +499,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -497,11 +510,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Receita futura ainda não entrou no caixa."
                         }
                       ],
-                      "example": [["oficina", "60,5,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "É preciso cobrir a falta antes de começar."
                     }
                   }
                 },
@@ -524,16 +537,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Confira se o gasto cabe no caixa antes de simular o evento."],
+                    "prompt": "Reserve o máximo de dezenas para anúncios.",
+                    "hints": ["Desconte o preparo. Divida o restante por dez."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s16-2",
                       "band": "visionario",
                       "title": "Escolhas de investimento",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                      "goal": "Reserve o máximo de dezenas para anúncios.",
+                      "help": "Desconte o preparo. Divida o restante por dez.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -545,8 +558,8 @@
                         {
                           "title": "Escolhas de investimento",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                          "say": "Reserve o máximo de dezenas para anúncios.",
+                          "tip": "Desconte o preparo. Divida o restante por dez.",
                           "done": [
                             {
                               "key": "oficina"
@@ -556,7 +569,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -566,11 +580,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Desconte o preparo. Divida o restante por dez."
                         }
                       ],
-                      "example": [["oficina", "90,5,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "8"]],
+                      "explanation": "O gasto total cabe no caixa."
                     }
                   }
                 },
@@ -594,7 +608,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Confira se o gasto cabe no caixa antes de simular o evento."],
+                    "hints": [
+                      "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -602,7 +618,7 @@
                       "band": "visionario",
                       "title": "Escolhas de investimento",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                      "help": "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -615,7 +631,7 @@
                           "title": "Escolhas de investimento",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                          "tip": "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento.",
                           "done": [
                             {
                               "key": "oficina"
@@ -635,11 +651,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento."
                         }
                       ],
                       "example": [["oficina", "110,5,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -681,8 +697,9 @@
               "objective": "Respeitar o capital disponível.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Confira se o gasto cabe no caixa antes de simular o evento."
+                "Receita futura ainda não entrou no caixa.",
+                "Desconte o preparo. Divida o restante por dez.",
+                "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento."
               ],
               "rubricVersion": 1
             }
@@ -707,7 +724,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "vs.oficina.9",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Balanço sustentável",
         "description": "Conciliar reutilização e resultado.",
@@ -721,7 +738,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Marque duas medidas que faltam.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -729,7 +746,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Corrija o indicador de retorno.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -737,7 +754,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Conciliar reutilização e resultado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -746,6 +763,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -757,10 +780,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Use os aluguéis como medida de impacto e confira o lucro e as sobras."
-        ],
+        "homeGuidance": ["Verifique caixa e sobras e identifique o dado ambiental ausente."],
         "professionalGuidance": [
+          "Distingue volume atendido de impacto comprovado.",
+          "Verifique caixa e sobras e identifique o dado ambiental ausente.",
           "Compare as estratégias usadas nas três rodadas. Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -782,8 +805,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Use os aluguéis como medida de impacto e confira o lucro e as sobras."
+              "Procure evidências de uso e descarte.",
+              "Compare cada indicador com seu registro de origem.",
+              "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -796,18 +820,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Use os aluguéis como medida de impacto e confira o lucro e as sobras."
-                    ],
+                    "prompt": "Marque duas medidas que faltam.",
+                    "hints": ["Procure evidências de uso e descarte."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s17-1",
                       "band": "visionario",
                       "title": "Balanço sustentável",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                      "goal": "Marque duas medidas que faltam.",
+                      "help": "Procure evidências de uso e descarte.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -819,8 +841,8 @@
                         {
                           "title": "Balanço sustentável",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                          "say": "Marque duas medidas que faltam.",
+                          "tip": "Procure evidências de uso e descarte.",
                           "done": [
                             {
                               "key": "oficina"
@@ -830,7 +852,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -840,11 +863,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Procure evidências de uso e descarte."
                         }
                       ],
-                      "example": [["oficina", "90,5,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "3,1"]],
+                      "explanation": "Esses dados ajudam a avaliar o impacto. Falta considerar a lavagem."
                     }
                   }
                 },
@@ -867,18 +890,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Use os aluguéis como medida de impacto e confira o lucro e as sobras."
-                    ],
+                    "prompt": "Corrija o indicador de retorno.",
+                    "hints": ["Compare cada indicador com seu registro de origem."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-vs-s17-2",
                       "band": "visionario",
                       "title": "Balanço sustentável",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                      "goal": "Corrija o indicador de retorno.",
+                      "help": "Compare cada indicador com seu registro de origem.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -890,8 +911,8 @@
                         {
                           "title": "Balanço sustentável",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                          "say": "Corrija o indicador de retorno.",
+                          "tip": "Compare cada indicador com seu registro de origem.",
                           "done": [
                             {
                               "key": "oficina"
@@ -901,7 +922,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -911,11 +933,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare cada indicador com seu registro de origem."
                         }
                       ],
-                      "example": [["oficina", "60,5,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "Você separou uso de devolução."
                     }
                   }
                 },
@@ -940,7 +962,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Use os aluguéis como medida de impacto e confira o lucro e as sobras."
+                      "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -949,7 +971,7 @@
                       "band": "visionario",
                       "title": "Balanço sustentável",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                      "help": "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -962,7 +984,7 @@
                           "title": "Balanço sustentável",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                          "tip": "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                           "done": [
                             {
                               "key": "oficina"
@@ -982,11 +1004,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras."
                         }
                       ],
                       "example": [["oficina", "80,5,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -1028,8 +1050,9 @@
               "objective": "Conciliar reutilização e resultado.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Use os aluguéis como medida de impacto e confira o lucro e as sobras."
+                "Procure evidências de uso e descarte.",
+                "Compare cada indicador com seu registro de origem.",
+                "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras."
               ],
               "rubricVersion": 1
             }

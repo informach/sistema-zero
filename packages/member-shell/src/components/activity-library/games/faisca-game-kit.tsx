@@ -6,8 +6,10 @@ import type {
   FaiscaGameMechanic,
   FaiscaGamePlayOf,
 } from '@sistemazero/core/activity-games'
+import { Cartao, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Star } from 'lucide-react'
 import {
+  type ComponentPropsWithoutRef,
   type ComponentType,
   type CSSProperties,
   createContext,
@@ -178,6 +180,53 @@ export function Dots({ count, className }: Readonly<{ count: number; className?:
   )
 }
 
+type TomDoJogo =
+  | 'branco'
+  | 'amarelo'
+  | 'verde'
+  | 'azul'
+  | 'rosa'
+  | 'roxo'
+  | 'ilha'
+  | 'contorno'
+  | 'cinza'
+  | 'laranja'
+  | 'azulado'
+
+/** Cartas, teclas e comandos no plano de coordenadas do jogo. Conserva o nó
+ * de botão, o conteúdo e a geometria (inclusive a escala aplicada pelo palco).
+ * Só o jogo decide quando a escolha já foi conferida. */
+export function ControleDoJogo({
+  tom = 'branco',
+  certo,
+  errado,
+  style,
+  className,
+  ...props
+}: ComponentPropsWithoutRef<'button'> & {
+  tom?: TomDoJogo
+  certo?: boolean
+  errado?: boolean
+}) {
+  if (!usePecasDoKids()) return <button {...props} className={className} style={style} />
+  const geometria = { ...style }
+  delete geometria.background
+  delete geometria.color
+  delete geometria.boxShadow
+  delete geometria.borderRadius
+  return (
+    <Cartao
+      como="button"
+      solto
+      {...props}
+      className={cn('kz-jogo-acao', className)}
+      data-tom={tom}
+      data-resultado={errado ? 'quase' : certo ? 'certo' : undefined}
+      style={geometria}
+    />
+  )
+}
+
 /** Cartas de resposta: bolinhas e o algarismo, um toque escolhe. */
 export function AnswerCards({
   options,
@@ -202,7 +251,8 @@ export function AnswerCards({
         {options.map((option) => {
           const chosen = value === option
           return (
-            <button
+            <ControleDoJogo
+              errado={chosen && marks.has(`carta-${option}`)}
               key={option}
               type="button"
               aria-pressed={chosen}
@@ -218,7 +268,7 @@ export function AnswerCards({
               <span className={cn('font-black leading-none', algarismos ? 'text-4xl' : 'text-2xl')}>
                 {option}
               </span>
-            </button>
+            </ControleDoJogo>
           )
         })}
       </div>
@@ -246,6 +296,14 @@ export function GameButton({
   className?: string
   style?: CSSProperties
 }>) {
+  const cores = {
+    sky: 'azul',
+    amber: 'amarelo',
+    green: 'verde',
+    rose: 'rosa',
+    violet: 'roxo',
+    ilha: 'ilha',
+  } as const
   const tones = {
     sky: 'bg-sky-500 shadow-[0_5px_0_var(--kz-azul-degrau)]',
     amber: 'bg-amber-400 shadow-[0_5px_0_var(--kz-amarelo-degrau)] text-amber-950',
@@ -256,7 +314,9 @@ export function GameButton({
     ilha: 'bg-[var(--fg-ilha,var(--kz-verde))] shadow-[0_8px_0_var(--fg-ilha-escura,var(--kz-verde-degrau))]',
   }
   return (
-    <button
+    <ControleDoJogo
+      data-fluido=""
+      tom={cores[tone]}
       type="button"
       aria-label={label}
       aria-pressed={pressed}
@@ -272,7 +332,7 @@ export function GameButton({
       )}
     >
       {children}
-    </button>
+    </ControleDoJogo>
   )
 }
 

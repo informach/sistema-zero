@@ -10,7 +10,7 @@ import {
   useState,
 } from 'react'
 import { cn } from '../../../../lib/cn'
-import { FaiscaAlgarismos, FaiscaEscala } from '../faisca-game-kit'
+import { ControleDoJogo, FaiscaAlgarismos, FaiscaEscala } from '../faisca-game-kit'
 
 /**
  * Peças comuns das experiências das aulas A05–A08 (grupo 2, tema verde), com o visual dos
@@ -101,6 +101,7 @@ export function A2Prancha({
   return (
     <section
       ref={caixa}
+      data-fg-quadro=""
       aria-label={label}
       className="relative mx-auto max-w-full overflow-hidden rounded-[32px]"
       style={{
@@ -305,7 +306,9 @@ export function A2Cartas({
         const ruim = on && marks.has(`carta-${n}`)
         const ok = on && passou
         return (
-          <button
+          <ControleDoJogo
+            errado={ruim}
+            certo={ok}
             key={n}
             type="button"
             aria-label={`${n}`}
@@ -323,7 +326,7 @@ export function A2Cartas({
             }}
           >
             <A2Bolinhas n={n} tamanho={150} />
-          </button>
+          </ControleDoJogo>
         )
       })}
     </fieldset>

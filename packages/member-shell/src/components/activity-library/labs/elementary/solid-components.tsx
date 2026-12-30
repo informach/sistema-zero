@@ -16,7 +16,7 @@ import {
   solidSummary,
 } from '@sistemazero/core/activity-labs/client/elementary/solids'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, NumberControl, Options, Output, panelClass } from './ui'
 
 function Stacks({ state, hideResults }: { state: SolidState; hideResults?: boolean }) {
@@ -670,7 +670,7 @@ export function SolidsTool({ launch, state: raw, onChange, hideResults }: LabToo
                 {state.stacks
                   .map((height, index) => ({ height, index }))
                   .map(({ height, index }) => (
-                    <Button
+                    <BotaoDaBancada
                       variant="outline"
                       type="button"
                       key={index}
@@ -685,7 +685,7 @@ export function SolidsTool({ launch, state: raw, onChange, hideResults }: LabToo
                       }
                     >
                       {height}
-                    </Button>
+                    </BotaoDaBancada>
                   ))}
               </div>
               <p className="mt-2 text-center text-sm">Alturas das pilhas vistas de cima</p>
@@ -705,14 +705,14 @@ export function SolidsTool({ launch, state: raw, onChange, hideResults }: LabToo
                 update({ view: view === 'frente' ? 'frente' : view === 'lado' ? 'lado' : 'cima' })
               }
             />
-            <Button
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={buttonClass}
               onClick={() => update({ rotation: (state.rotation + 1) % 4 })}
             >
               Girar um quarto de volta
-            </Button>
+            </BotaoDaBancada>
           </div>
           <Projection state={state} hideResults={hideResults} />
         </>
@@ -832,16 +832,16 @@ export function SolidsTool({ launch, state: raw, onChange, hideResults }: LabToo
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={buttonClass}
               onClick={() => update({ rotation: (state.rotation + 1) % 4 })}
             >
               Girar a vista
-            </Button>
+            </BotaoDaBancada>
             {kind === 'surface' && (
-              <Button
+              <BotaoDaBancada
                 variant="outline"
                 type="button"
                 className={buttonClass}
@@ -849,7 +849,7 @@ export function SolidsTool({ launch, state: raw, onChange, hideResults }: LabToo
                 onClick={() => update({ unfolded: !state.unfolded })}
               >
                 {state.unfolded ? 'Ver sólido montado' : 'Abrir a superfície'}
-              </Button>
+              </BotaoDaBancada>
             )}
           </div>
           {kind === 'oblique' ? (

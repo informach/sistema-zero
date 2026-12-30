@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A faixa de negociação. Estabelecer o preço mínimo viável. Mostre o bloco Faça você. Compare custos mais lucro mínimo com o teto informado pelo cliente. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: A faixa de negociação. Estabelecer o preço mínimo viável. O mínimo aceitável é o custo completo mais o ganho pretendido. Se superar o teto do cliente, talvez seja preciso rever o escopo. Marque piso e teto. Mostre um intervalo viável e outro sem interseção. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. O piso soma custo e ganho mínimo. Para R$ 650 de custo e R$ 200 de ganho, peça pelo menos R$ 850. Se o teto for R$ 810, renegocie escopo ou preço. Um sinal maior melhora o caixa sem aumentar a receita. Demonstre os gestos nesta ordem, com outros dados. Qual o menor preço aceitável? Marque duas saídas que preservam o ganho mínimo. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Compare custos mais lucro mínimo com o teto informado pelo cliente."
+        "text": "O piso soma custo e ganho mínimo. Para R$ 650 de custo e R$ 200 de ganho, peça pelo menos R$ 850. Se o teto for R$ 810, renegocie escopo ou preço. Um sinal maior melhora o caixa sem aumentar a receita."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+              "title": "Entenda o pedido",
+              "rever": "Some os custos ao ganho exigido.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare custos mais lucro mínimo com o teto informado pelo cliente."],
+                "prompt": "Qual o menor preço aceitável?",
+                "hints": ["Some os custos ao ganho exigido."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s8-1",
                   "band": "realizador",
                   "title": "A faixa de negociação",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                  "goal": "Qual o menor preço aceitável?",
+                  "help": "Some os custos ao ganho exigido.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "A faixa de negociação",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                      "say": "Qual o menor preço aceitável?",
+                      "tip": "Some os custos ao ganho exigido.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 8
+                    "scenario": 8,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Some os custos ao ganho exigido."
                     }
                   ],
-                  "example": [["oficina", "2,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2"]],
+                  "explanation": "O valor mínimo cobre os dois componentes."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+              "title": "Teste uma escolha",
+              "rever": "Reveja o combinado sem apagar despesas reais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare custos mais lucro mínimo com o teto informado pelo cliente."],
+                "prompt": "Marque duas saídas que preservam o ganho mínimo.",
+                "hints": ["Reveja o combinado sem apagar despesas reais."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s8-2",
                   "band": "realizador",
                   "title": "A faixa de negociação",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                  "goal": "Marque duas saídas que preservam o ganho mínimo.",
+                  "help": "Reveja o combinado sem apagar despesas reais.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "A faixa de negociação",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                      "say": "Marque duas saídas que preservam o ganho mínimo.",
+                      "tip": "Reveja o combinado sem apagar despesas reais.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 8
+                    "scenario": 8,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Reveja o combinado sem apagar despesas reais."
                     }
                   ],
-                  "example": [["oficina", "0,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "3,1"]],
+                  "explanation": "A negociação pode mudar o escopo ou o preço."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+              "title": "Confira o resultado",
+              "rever": "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare custos mais lucro mínimo com o teto informado pelo cliente."],
+                "hints": [
+                  "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "realizador",
                   "title": "A faixa de negociação",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                  "help": "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "A faixa de negociação",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                      "tip": "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente."
                     }
                   ],
                   "example": [["oficina", "1,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

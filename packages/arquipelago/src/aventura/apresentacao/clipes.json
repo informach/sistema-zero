@@ -1,0 +1,22 @@
+[
+  "parado_relaxado",
+  "andar_frente",
+  "correr_frente",
+  "pulo_no_ar",
+  "pulo_inicio",
+  "pulo_fim",
+  "cair",
+  "sentado",
+  "montado_largo",
+  "deitado",
+  "dancar",
+  "comemorar",
+  "nadar",
+  "boiar",
+  "entrar_na_agua",
+  "sair_da_agua",
+  "andar_na_agua",
+  "sentado_no_barco",
+  "subir_escada",
+  "escorregar"
+]

@@ -6,21 +6,21 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A mochila ideal. Separar duas necessidades. Mostre o bloco Faça você. Leia a fala da pessoa. Identifique como ela leva e protege os objetos. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: A mochila ideal. Separar duas necessidades. Um ciclista pede uma mochila maior porque a garrafa molha os cadernos. Que necessidade está por trás do pedido? Compare aumentar o volume e separar a garrafa em um bolso externo. Simule a viagem e conte cadernos secos. Repita o teste com a mochila inclinada. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Necessidade é o que a pessoa precisa conseguir. O teste é uma mudança pequena. A medida mostra se ajudou. Para achar o passe sem perder as moedas, experimente um bolso dividido e observe tempo de busca e moedas perdidas. Confira as duas necessidades. Demonstre os gestos nesta ordem, com outros dados. O que testar primeiro? Associe a necessidade, o teste e a medida. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos."
+        "text": "Necessidade é o que a pessoa precisa conseguir. O teste é uma mudança pequena. A medida mostra se ajudou. Para achar o passe sem perder as moedas, experimente um bolso dividido e observe tempo de busca e moedas perdidas. Confira as duas necessidades."
       }
     },
     {
       "key": "caderno",
       "content": {
         "kind": "materials",
-        "title": "Passo a passo do projeto · Empreendedorismo",
+        "title": "Caderno do aluno",
         "bookPreview": false,
         "items": []
       }
@@ -38,21 +38,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
+              "title": "Entenda o pedido",
+              "rever": "Escolha algo que afete diretamente a dificuldade.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Leia a fala da pessoa. Identifique como ela leva e protege os objetos."],
+                "prompt": "O que testar primeiro?",
+                "hints": ["Escolha algo que afete diretamente a dificuldade."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s1-1",
                   "band": "inventor",
                   "title": "A mochila ideal",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
+                  "goal": "O que testar primeiro?",
+                  "help": "Escolha algo que afete diretamente a dificuldade.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -64,8 +64,8 @@
                     {
                       "title": "A mochila ideal",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
+                      "say": "O que testar primeiro?",
+                      "tip": "Escolha algo que afete diretamente a dificuldade.",
                       "done": [
                         {
                           "key": "oficina"
@@ -75,7 +75,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -85,31 +86,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Escolha algo que afete diretamente a dificuldade."
                     }
                   ],
-                  "example": [["oficina", "1,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2"]],
+                  "explanation": "Riscos na tela é um sinal para acompanhar."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
+              "title": "Teste uma escolha",
+              "rever": "Separe o que a pessoa precisa da ação e do que será observado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Leia a fala da pessoa. Identifique como ela leva e protege os objetos."],
+                "prompt": "Associe a necessidade, o teste e a medida.",
+                "hints": ["Separe o que a pessoa precisa da ação e do que será observado."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s1-2",
                   "band": "inventor",
                   "title": "A mochila ideal",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
+                  "goal": "Associe a necessidade, o teste e a medida.",
+                  "help": "Separe o que a pessoa precisa da ação e do que será observado.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -121,8 +122,8 @@
                     {
                       "title": "A mochila ideal",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
+                      "say": "Associe a necessidade, o teste e a medida.",
+                      "tip": "Separe o que a pessoa precisa da ação e do que será observado.",
                       "done": [
                         {
                           "key": "oficina"
@@ -132,7 +133,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -142,23 +144,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe o que a pessoa precisa da ação e do que será observado."
                     }
                   ],
-                  "example": [["oficina", "2,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "Assim é possível comparar o antes e o depois."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
+              "title": "Confira o resultado",
+              "rever": "Teste o conjunto contra as duas condições. Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Leia a fala da pessoa. Identifique como ela leva e protege os objetos."],
+                "hints": [
+                  "Teste o conjunto contra as duas condições. Leia a fala da pessoa. Identifique como ela leva e protege os objetos."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -166,7 +170,7 @@
                   "band": "inventor",
                   "title": "A mochila ideal",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
+                  "help": "Teste o conjunto contra as duas condições. Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -179,7 +183,7 @@
                       "title": "A mochila ideal",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
+                      "tip": "Teste o conjunto contra as duas condições. Leia a fala da pessoa. Identifique como ela leva e protege os objetos.",
                       "done": [
                         {
                           "key": "oficina"
@@ -199,11 +203,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Teste o conjunto contra as duas condições. Leia a fala da pessoa. Identifique como ela leva e protege os objetos."
                     }
                   ],
                   "example": [["oficina", "0,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

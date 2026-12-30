@@ -12,6 +12,7 @@ import { fractionText } from '@sistemazero/core/activity-labs/client/elementary/
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
 import { Button } from '@sistemazero/ui/button'
 import { useState } from 'react'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { FractionNumberLine, FractionRegion } from './fraction-representations'
 import { buttonClass, NumberControl, Options, Output } from './ui'
 
@@ -130,7 +131,7 @@ function FractionBar({
             }))}
           onChange={(value) => setSelectedPart(Number(value))}
         />
-        <Button
+        <BotaoDaBancada
           variant="outline"
           type="button"
           className={`${buttonClass} self-end`}
@@ -142,7 +143,7 @@ function FractionBar({
           }
         >
           {strip.painted[selection] ? 'Apagar' : 'Pintar'} parte {selection + 1} da faixa {name}
-        </Button>
+        </BotaoDaBancada>
       </div>
       {!hideResults && (
         <p className="text-sm">
@@ -159,7 +160,7 @@ function FractionBar({
       <p className="text-sm">Nova divisão (limpa a pintura desta faixa):</p>
       <div className="flex flex-wrap gap-2">
         {[2, 4, 8, 12].map((parts) => (
-          <Button
+          <BotaoDaBancada
             variant="outline"
             className={buttonClass}
             type="button"
@@ -167,9 +168,9 @@ function FractionBar({
             onClick={() => divide(parts)}
           >
             {parts} partes iguais
-          </Button>
+          </BotaoDaBancada>
         ))}
-        <Button
+        <BotaoDaBancada
           variant="outline"
           type="button"
           className={buttonClass}
@@ -178,7 +179,7 @@ function FractionBar({
           }
         >
           Partes de tamanhos diferentes
-        </Button>
+        </BotaoDaBancada>
       </div>
     </div>
   )

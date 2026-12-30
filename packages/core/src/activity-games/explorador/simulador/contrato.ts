@@ -4,6 +4,7 @@ import { contratoEstudo } from './estudos'
 import { tipoOficina } from './experimentos'
 import { contratoFluxo } from './fluxograma'
 import { contratoLab } from './laboratorios'
+import { praticaGuiada } from './oficina/cenarios'
 
 /** O contrato do computador das atividades: o que a missão traz, o que a criança fez e a resposta. */
 export const apps = [
@@ -377,8 +378,9 @@ const schema = z.strictObject({
         .strictObject({
           round: z.number().int().min(1).max(5),
           scenario: z.number().int().min(1).max(18).optional(),
+          pratica: z.literal(true).optional(),
         })
-        .refine((v) => !v.scenario || v.round <= 3),
+        .refine((v) => (!v.scenario && !v.pratica) || v.round <= 3),
     ])
     .optional(),
   flow: contratoFluxo.optional(),
@@ -446,7 +448,14 @@ const schema = z.strictObject({
     })
     .optional(),
 })
-export const simConfig = schema.readonly()
+export const simConfig = schema
+  .refine(
+    (c) =>
+      typeof c.workshop !== 'object' ||
+      !c.workshop.pratica ||
+      praticaGuiada(c.band, c.workshop.scenario ?? 0, c.workshop.round),
+  )
+  .readonly()
 export type SimConfig = z.infer<typeof simConfig>
 export type AppDoComputador = (typeof apps)[number]
 

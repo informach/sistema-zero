@@ -1,4 +1,5 @@
 import { REGRAS_DA_MOLDURA } from '@sistemazero/ui/kids/moldura/regras'
+import { CONTROLES_DO_PALCO } from '../../../../lib/controles-do-palco'
 import { TELA_DAS_FINANCAS } from './palco'
 
 /** A marca de tudo o que o jogo desenha: o palco, o miolo das janelas e as peças que voam. */
@@ -92,7 +93,8 @@ ${soDentroDoPalco(semComentarios(cssDoJogo))}
 @layer palco {
 ${TELA_DAS_FINANCAS}${mesa}
 }
-${REGRAS_DA_MOLDURA}`
+${REGRAS_DA_MOLDURA}
+@layer components {${CONTROLES_DO_PALCO}}`
 
 const prontas = new Map<string, string>()
 /**

@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Dinheiro que entra. Calcular a receita das vendas. Mostre o bloco Faça você. Multiplique a quantidade vendida pelo preço de cada copo. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Dinheiro que entra. Calcular a receita das vendas. Quatro vendas a cinco reais trazem vinte reais. Esse dinheiro que entra se chama receita. Falta pagar os ingredientes. Faça as moedas entrarem por venda. Mostre receita antes de descontar o custo. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Um lote de teste”. Explique com este exemplo antes de pedir a tentativa. Receita é o dinheiro das vendas. Se cinco pessoas pagam R$ 3 cada, entram R$ 15. O que ficou na prateleira ainda não rendeu dinheiro. Para testar um lote, conte reservas confirmadas, além de observar o interesse. Demonstre os gestos nesta ordem, com outros dados. Registre a receita. Separe as entradas e saídas. Quanto entrou no caixa?"
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Multiplique a quantidade vendida pelo preço de cada copo."
+        "text": "Receita é o dinheiro das vendas. Se cinco pessoas pagam R$ 3 cada, entram R$ 15. O que ficou na prateleira ainda não rendeu dinheiro. Para testar um lote, conte reservas confirmadas, além de observar o interesse."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Multiplique a quantidade vendida pelo preço de cada copo.",
+              "title": "Entenda o pedido",
+              "rever": "Multiplique o número de vendas pelo preço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Multiplique a quantidade vendida pelo preço de cada copo."],
+                "prompt": "Registre a receita.",
+                "hints": ["Multiplique o número de vendas pelo preço."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s3-1",
                   "band": "construtor",
                   "title": "Dinheiro que entra",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                  "goal": "Registre a receita.",
+                  "help": "Multiplique o número de vendas pelo preço.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Dinheiro que entra",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                      "say": "Registre a receita.",
+                      "tip": "Multiplique o número de vendas pelo preço.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Multiplique o número de vendas pelo preço."
                     }
                   ],
-                  "example": [["oficina", "9,3,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "16"]],
+                  "explanation": "Receita é o dinheiro das vendas, antes dos gastos."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Multiplique a quantidade vendida pelo preço de cada copo.",
+              "title": "Teste uma escolha",
+              "rever": "Quem paga em cada situação?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Multiplique a quantidade vendida pelo preço de cada copo."],
+                "prompt": "Separe as entradas e saídas.",
+                "hints": ["Quem paga em cada situação?"],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s3-2",
                   "band": "construtor",
                   "title": "Dinheiro que entra",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                  "goal": "Separe as entradas e saídas.",
+                  "help": "Quem paga em cada situação?",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Dinheiro que entra",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                      "say": "Separe as entradas e saídas.",
+                      "tip": "Quem paga em cada situação?",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Quem paga em cada situação?"
                     }
                   ],
-                  "example": [["oficina", "14,3,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1,0"]],
+                  "explanation": "Você distinguiu venda de gasto."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Multiplique a quantidade vendida pelo preço de cada copo.",
+              "title": "Confira o resultado",
+              "rever": "Conte só os copos vendidos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Multiplique a quantidade vendida pelo preço de cada copo."],
+                "prompt": "Quanto entrou no caixa?",
+                "hints": ["Conte só os copos vendidos."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s3-3",
                   "band": "construtor",
                   "title": "Dinheiro que entra",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                  "goal": "Quanto entrou no caixa?",
+                  "help": "Conte só os copos vendidos.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Dinheiro que entra",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                      "say": "Quanto entrou no caixa?",
+                      "tip": "Conte só os copos vendidos.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,115 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Conte só os copos vendidos."
                     }
                   ],
-                  "example": [["oficina", "8,3,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "2"]],
+                  "explanation": "O copo que sobrou não trouxe dinheiro."
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Um lote de teste",
+              "rever": "Gostar de uma ideia e reservar uma unidade são decisões diferentes.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. Nove pessoas gostaram dos cartões. Só três fizeram reserva. Escreva como começar sem encher o estoque.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-construtor-3",
+                  "band": "construtor",
+                  "title": "Um lote de teste",
+                  "goal": "Abra Texto. Nove pessoas gostaram dos cartões. Só três fizeram reserva. Escreva como começar sem encher o estoque.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual pista ajuda mais a escolher o primeiro lote?",
+                      "choices": ["Elogios sem pedido", "Pedidos confirmados"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "Nove pessoas gostaram dos cartões. Só três fizeram reserva. Escreva como começar sem encher o estoque.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 3 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Gostar de uma ideia e reservar uma unidade são decisões diferentes.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Um lote de teste",
+                    "lines": ["Registro:"],
+                    "name": "Registro 3"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-construtor-3",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Pedidos confirmados"],
+                      "hint": "Gostar de uma ideia e reservar uma unidade são decisões diferentes."
+                    }
+                  ],
+                  "example": [
+                    ["rascunho:Texto", "Registro:Começar com as três reservas."],
+                    ["salvar:pc", "texto|Registro 3|Registro:Começar com as três reservas."],
+                    ["campo:fim", "Pedidos confirmados"]
+                  ],
+                  "explanation": "Gostar de uma ideia e reservar uma unidade são decisões diferentes."
                 }
               }
             }

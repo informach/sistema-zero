@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Comparar fornecedores. Comparar custo e prazo. Mostre o bloco Faça você. O papel mais barato pode exigir uma equipe mais rápida. Compare o total. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Comparar fornecedores. Comparar custo e prazo. Material barato pode chegar tarde e exigir uma equipe mais cara. Compare combinações inteiras. Mantenha o mesmo pedido. Some material e diárias para cada plano e compare os prazos. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Fornecedor com frete”. Explique com este exemplo antes de pedir a tentativa. Elimine as opções que atrasam. Depois some frete e custo por unidade vezes quantidade. Se uma loja economiza R$ 3 por peça e cobra R$ 18 de frete, seis peças empatam os custos. Acima disso a economia supera o frete. Demonstre os gestos nesta ordem, com outros dados. Selecione o menor custo viável. Associe as propostas ao dia de entrega. Qual fornecedor preserva o prazo pelo menor custo?"
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
+        "text": "Elimine as opções que atrasam. Depois some frete e custo por unidade vezes quantidade. Se uma loja economiza R$ 3 por peça e cobra R$ 18 de frete, seis peças empatam os custos. Acima disso a economia supera o frete."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,23 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+              "title": "Entenda o pedido",
+              "rever": "Retire os atrasados antes de comparar preços.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
-                ],
+                "prompt": "Selecione o menor custo viável.",
+                "hints": ["Retire os atrasados antes de comparar preços."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s6-1",
                   "band": "arquiteto",
                   "title": "Comparar fornecedores",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                  "goal": "Selecione o menor custo viável.",
+                  "help": "Retire os atrasados antes de comparar preços.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -57,8 +55,8 @@
                     {
                       "title": "Comparar fornecedores",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                      "say": "Selecione o menor custo viável.",
+                      "tip": "Retire os atrasados antes de comparar preços.",
                       "done": [
                         {
                           "key": "oficina"
@@ -68,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -78,33 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Retire os atrasados antes de comparar preços."
                     }
                   ],
-                  "example": [["oficina", "0,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2"]],
+                  "explanation": "O menor preço isolado perderia o prazo."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+              "title": "Teste uma escolha",
+              "rever": "Adicione o transporte aos dias de produção.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
-                ],
+                "prompt": "Associe as propostas ao dia de entrega.",
+                "hints": ["Adicione o transporte aos dias de produção."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s6-2",
                   "band": "arquiteto",
                   "title": "Comparar fornecedores",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                  "goal": "Associe as propostas ao dia de entrega.",
+                  "help": "Adicione o transporte aos dias de produção.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -116,8 +113,8 @@
                     {
                       "title": "Comparar fornecedores",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                      "say": "Associe as propostas ao dia de entrega.",
+                      "tip": "Adicione o transporte aos dias de produção.",
                       "done": [
                         {
                           "key": "oficina"
@@ -127,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -137,33 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Adicione o transporte aos dias de produção."
                     }
                   ],
-                  "example": [["oficina", "1,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0,1"]],
+                  "explanation": "A espera aumenta o prazo total."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+              "title": "Confira o resultado",
+              "rever": "Desconte os dias inteiros de produção.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
-                ],
+                "prompt": "Qual fornecedor preserva o prazo pelo menor custo?",
+                "hints": ["Desconte os dias inteiros de produção."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s6-3",
                   "band": "arquiteto",
                   "title": "Comparar fornecedores",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                  "goal": "Qual fornecedor preserva o prazo pelo menor custo?",
+                  "help": "Desconte os dias inteiros de produção.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -175,8 +171,8 @@
                     {
                       "title": "Comparar fornecedores",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                      "say": "Qual fornecedor preserva o prazo pelo menor custo?",
+                      "tip": "Desconte os dias inteiros de produção.",
                       "done": [
                         {
                           "key": "oficina"
@@ -186,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -196,11 +193,115 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Desconte os dias inteiros de produção."
                     }
                   ],
-                  "example": [["oficina", "1,2"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "2"]],
+                  "explanation": "O frete de um dia cabe no prazo e economiza frente à entrega imediata."
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Fornecedor com frete",
+              "rever": "Divida o frete pela economia em cada unidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. A loja A cobra R$ 8 por unidade e R$ 16 de frete por pedido. A loja B cobra R$ 10 por unidade com entrega incluída. Justifique qual loja escolher para comprar quatro unidades pelo menor custo.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-arquiteto-6",
+                  "band": "arquiteto",
+                  "title": "Fornecedor com frete",
+                  "goal": "Abra Texto. A loja A cobra R$ 8 por unidade e R$ 16 de frete por pedido. A loja B cobra R$ 10 por unidade com entrega incluída. Justifique qual loja escolher para comprar quatro unidades pelo menor custo.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Em qual lote o frete de A é compensado exatamente?",
+                      "choices": ["Oito unidades", "Duas unidades"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "A loja A cobra R$ 8 por unidade e R$ 16 de frete por pedido. A loja B cobra R$ 10 por unidade com entrega incluída. Justifique qual loja escolher para comprar quatro unidades pelo menor custo.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 6 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Divida o frete pela economia em cada unidade.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Fornecedor com frete",
+                    "lines": ["Registro:"],
+                    "name": "Registro 6"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-arquiteto-6",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Oito unidades"],
+                      "hint": "Divida o frete pela economia em cada unidade."
+                    }
+                  ],
+                  "example": [
+                    ["rascunho:Texto", "Registro:B custa 40 e A custa 48."],
+                    ["salvar:pc", "texto|Registro 6|Registro:B custa 40 e A custa 48."],
+                    ["campo:fim", "Oito unidades"]
+                  ],
+                  "explanation": "Divida o frete pela economia em cada unidade."
                 }
               }
             }

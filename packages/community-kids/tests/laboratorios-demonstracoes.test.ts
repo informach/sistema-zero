@@ -13,6 +13,47 @@ for (const faixa of [
   'visionario',
   'realizador',
 ] as const) {
+  for (const area of ['digitacao', 'empreendedorismo']) {
+    test(`${faixa}: as nove práticas e o desafio de ${area} mostram a ferramenta da faixa`, async () => {
+      for (const nivel of ['basico', 'intermediario', 'avancado', 'desafio-final']) {
+        const desafio = nivel === 'desafio-final'
+        const arquivo = desafio
+          ? resolve(base, faixa, area, 'avaliacoes', `${area}-${faixa}-${nivel}.json`)
+          : resolve(base, faixa, 'bibliotecas', area, `${nivel}.json`)
+        const { activities } = await Bun.file(arquivo).json()
+        expect(activities).toHaveLength(desafio ? 1 : 3)
+        for (const atividade of activities) {
+          const { steps } = atividade.content.variants[0]
+          const c = FaiscaGameConfigSchema.parse(steps[0].workspace.interaction.config)
+          if (c.mechanic !== 'simulador') throw Error(arquivo)
+          const demo = roteiroDaDemonstracao(c)
+          if (!demo) throw Error(c.title)
+          const exemplo = FaiscaGameConfigSchema.parse(demo.exemplo)
+          if (exemplo.mechanic !== 'simulador') throw Error(c.title)
+          expect(exemplo.band).toBe(faixa)
+          expect(exemplo.apps).toEqual(c.apps)
+          expect(exemplo.steps).toBeUndefined()
+          expect(exemplo.id).not.toBe(c.id)
+          expect(demo.passos.length).toBeGreaterThan(0)
+          expect(demo.passos.length).toBeLessThanOrEqual(3)
+          expect(roteiroNaRodada(c)).toBeNull()
+          if (area === 'digitacao') {
+            const modelo = exemplo.typing?.phrase
+            if (!modelo) throw Error(c.title)
+            if (faixa === 'faisca')
+              expect(modelo).toMatch(/\d/.test(c.typing?.phrase ?? '') ? /^[123]+$/ : /^[aeiou]+$/)
+            for (const passo of steps)
+              expect(modelo).not.toBe(passo.workspace.interaction.config.typing.phrase)
+          } else {
+            expect(exemplo.workshop).toBeDefined()
+            for (const passo of steps)
+              expect(exemplo.workshop).not.toEqual(passo.workspace.interaction.config.workshop)
+          }
+        }
+      }
+    })
+  }
+
   test(`${faixa}: cada laboratório abre com um exemplo separado, na mesma ferramenta`, async () => {
     for (const area of ['computacao', 'matematica', 'educacao-financeira']) {
       for (const nivel of ['basico', 'intermediario', 'avancado']) {

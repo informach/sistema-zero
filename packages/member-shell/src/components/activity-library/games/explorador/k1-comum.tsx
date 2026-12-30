@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { useEffect } from 'react'
+import { ControleDoJogo } from '../faisca-game-kit'
 import { type Teclado, TecladoAula, type TemaAula } from './kit-aulas'
 import { BALOO, COR, em, NUNITO } from './m1-pecas'
 
@@ -120,7 +121,8 @@ export function BotaoK1({
   treme?: boolean
 }>) {
   return (
-    <button
+    <ControleDoJogo
+      tom={cheio ? 'ilha' : 'contorno'}
       type="button"
       aria-label={rotulo}
       disabled={disabled}
@@ -141,7 +143,7 @@ export function BotaoK1({
       }}
     >
       {children}
-    </button>
+    </ControleDoJogo>
   )
 }
 

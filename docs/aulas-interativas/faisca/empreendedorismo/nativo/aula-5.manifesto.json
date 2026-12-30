@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quem se repete?. Identificar a fruta repetida. Mostre o bloco Faça você. Pegue as duas iguais. Agora procure a que sobrou. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Quem se repete?. Identificar o produto repetido. Dois pães e um queijo. O que aparece de novo? Procure os dois desenhos iguais. Aproxime os pães sem mudar a quantidade. Aponte a peça diferente por último. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. Olhe os desenhos. Lua, sol, lua. Qual voltou? A lua! Separe as duas luas e depois o sol. Demonstre os gestos nesta ordem, com outros dados. Qual aparece duas vezes? Toque nele. Falta um! Toque nele e depois no lugar vazio. Monte o pedido. Toque uma vez para cada desenho."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Pegue as duas iguais. Agora procure a que sobrou."
+        "text": "Olhe os desenhos. Lua, sol, lua. Qual voltou? A lua! Separe as duas luas e depois o sol."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Monte a cesta e toque em Conferir.",
+        "instructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Pegue as duas iguais. Agora procure a que sobrou.",
+              "title": "Entenda o pedido",
+              "rever": "Ache os dois desenhos iguais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Pegue as duas iguais. Agora procure a que sobrou."],
+                "prompt": "Qual aparece duas vezes? Toque nele.",
+                "hints": ["Ache os dois desenhos iguais."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s5-1",
                   "band": "faisca",
                   "title": "Quem se repete?",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Pegue as duas iguais. Agora procure a que sobrou.",
+                  "goal": "Qual aparece duas vezes? Toque nele.",
+                  "help": "Ache os dois desenhos iguais.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Quem se repete?",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Pegue as duas iguais. Agora procure a que sobrou.",
+                      "say": "Qual aparece duas vezes? Toque nele.",
+                      "tip": "Ache os dois desenhos iguais.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Ache os dois desenhos iguais."
                     }
                   ],
-                  "example": [["oficina", "maçã,maçã,banana"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "0"]],
+                  "explanation": "Você achou o que se repete!"
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Pegue as duas iguais. Agora procure a que sobrou.",
+              "title": "Teste uma escolha",
+              "rever": "Olhe um desenho de cada vez. O que falta?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Pegue as duas iguais. Agora procure a que sobrou."],
+                "prompt": "Falta um! Toque nele e depois no lugar vazio.",
+                "hints": ["Olhe um desenho de cada vez. O que falta?"],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s5-2",
                   "band": "faisca",
                   "title": "Quem se repete?",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Pegue as duas iguais. Agora procure a que sobrou.",
+                  "goal": "Falta um! Toque nele e depois no lugar vazio.",
+                  "help": "Olhe um desenho de cada vez. O que falta?",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Quem se repete?",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Pegue as duas iguais. Agora procure a que sobrou.",
+                      "say": "Falta um! Toque nele e depois no lugar vazio.",
+                      "tip": "Olhe um desenho de cada vez. O que falta?",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe um desenho de cada vez. O que falta?"
                     }
                   ],
-                  "example": [["oficina", "banana,banana,uva"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "1,0,1"]],
+                  "explanation": "Agora não falta nada!"
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Pegue as duas iguais. Agora procure a que sobrou.",
+              "title": "Confira o resultado",
+              "rever": "Olhe um desenho de cada vez. O que falta?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Pegue as duas iguais. Agora procure a que sobrou."],
+                "prompt": "Monte o pedido. Toque uma vez para cada desenho.",
+                "hints": ["Olhe um desenho de cada vez. O que falta?"],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s5-3",
                   "band": "faisca",
                   "title": "Quem se repete?",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Pegue as duas iguais. Agora procure a que sobrou.",
+                  "goal": "Monte o pedido. Toque uma vez para cada desenho.",
+                  "help": "Olhe um desenho de cada vez. O que falta?",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Quem se repete?",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Pegue as duas iguais. Agora procure a que sobrou.",
+                      "say": "Monte o pedido. Toque uma vez para cada desenho.",
+                      "tip": "Olhe um desenho de cada vez. O que falta?",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe um desenho de cada vez. O que falta?"
                     }
                   ],
-                  "example": [["oficina", "maçã,uva,uva"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "2,2,1"]],
+                  "explanation": "O pedido ficou completo!"
                 }
               }
             }
@@ -207,7 +210,7 @@
     {
       "key": "faca-voce",
       "title": "Oficina de Ideias",
-      "objective": "Identificar a fruta repetida.",
+      "objective": "Identificar o produto repetido.",
       "intent": "application",
       "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,
