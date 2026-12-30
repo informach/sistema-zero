@@ -4,6 +4,7 @@ import { desenho, especies, percurso, proxima, rotaRio, sequencia, tem } from '.
 import { moldura } from './cartoes'
 import { locais } from './expedicoes'
 import { montarFeira } from './feira'
+import { flutuar } from './habitats'
 import { atracoes } from './passeios'
 import { arquibancada } from './vida'
 
@@ -115,7 +116,11 @@ export function palco(c) {
       if (sapo) {
         sapo.visible = !!vale
         const u = Math.min(f, tem(d.baixo, 1) ? 0.32 : 1)
-        sapo.position.set(-3.2, 0.28 + 0.35 * Math.abs(sin(PI * u * 7)), 5 - 9 * u)
+        sapo.position.set(
+          -3.2 + (vale?.tracoIris ? (vale.tracoIris - 2) * sin(PI * u) * 1.55 : 0),
+          0.28 + 0.35 * Math.abs(sin(PI * u * 7)),
+          5 - 9 * u,
+        )
       }
       const rota = (k, outra = false) => {
         const b = rio ? 11 - 20 * k : 8 - 14 * k
@@ -176,6 +181,8 @@ export function palco(c) {
     }
   }
   if (id === 1) {
+    const curva = marca(0, 1.3, 1.55, 0, 0.54)
+    const uniao = lista(13, () => ponto(0, 0.23, 0, 0.115, 0xffbf24))
     const folhas = lista(3, (i) => obj('leaf', (i - 1) * 3, 2, 0, 1.25))
     const pegadas = lista(10, (i) => ponto(-3 + i * 0.68, 0.16, i % 2 ? 0.2 : -0.2, 0.26, 0x1a6682))
     const sombras = lista(3, (i) => ponto((i - 1) * 3, 0.08, 0, 1.66, 0x306e65))
@@ -185,6 +192,19 @@ export function palco(c) {
     const agua = ponto(0, 0.13, 0, 1.7, 0x67cffa)
     return (d, t, a) => {
       const f = a ? avanco(a) : 0.5 - 0.5 * cos(t)
+      const rio = porId[0]?.desenhos?.atual
+      curva.visible = !!rio
+      if (rio) curva.position.x = (rio.curva - 1) * 3
+      uniao.forEach((m, i) => {
+        m.visible = !!d.tracoIris
+        const f = i / 12
+        if (m.visible)
+          m.position.set(
+            (d.tracoIris - 2) * 3 * (1 - f) + 3 * f,
+            0.19,
+            1.55 * (1 - f) + Math.sin(f * PI) * 0.57,
+          )
+      })
       lanterna.visible = d.luas > 0
       lua.visible = !d.luas
       agua.visible = !!d.chuva
@@ -207,6 +227,7 @@ export function palco(c) {
   if (id === 4 || id === 21) return montarPista(c, ponto)
   if (id === 5 || id === 13) {
     const plataformas = [-4, 4].map((k) => bloco(k, 0.2, 0, 3.4, 0.4, 3.4, 0xbc692d))
+    const cascas = id === 13 ? lista(3, () => obj('stone', 0, 0, 0, 0.16)) : []
     const segmentos = lista(3, (i) => bloco((i - 1) * 1.55, 1, 0, 1.5, 0.26, 2, cor[i]))
     const cipo = obj('cipo', -4, 0, -1, 3)
     const esquilo = obj('squirrel', -4, 0.4, 0, 1.24)
@@ -223,6 +244,10 @@ export function palco(c) {
     let ultimo = ''
     return (d, t, a) => {
       const topo = 1.1 + d.altura * 1.82
+      cascas.forEach((o, i) => {
+        o.visible = !d.visitasCampo
+        o.position.set(3.55 + 0.17 * i, (topo + 2) * (1 - ((t * 0.42 + i / 3) % 1)), 1.75)
+      })
       const f = a?.travessia === 'copa' ? avanco(a, 7) : null
       const b = f === null ? topo : Math.min(topo, 0.2 + ((topo + 0.2) * f) / 0.28)
       const fim = f === null ? topo : Math.min(topo, 0.2 + ((topo + 0.2) * (1 - f)) / 0.24)
@@ -431,34 +456,44 @@ function natureza({ id, bloco, obj, luz, grupo }, ponto, marca) {
     const pata = obj('duck', 0, 0.08, -2, 1.26)
     const patinhos = [-1, 1].map((v) => obj('duck', v, 0.08, -1.5, 0.62))
     const pena = obj('leaf', 0, 0, -1, 0.65)
-    const visor = obj('visor', 0, 0, 2, 0.95)
-    for (let k = 0; k < 6; k++) obj('grass', 3 + sin(k) * 0.7, 0, cos(k) * 0.7, 0.9)
+    const visor = obj('visor', 0, 0.03, -0.8, 0.95)
+    for (let k = 0; k < 6; k++) obj('grass', 3 + sin(k) * 0.7, -0.32, -4.1 + cos(k) * 0.7, 1.42)
     return (d, t, a) => {
       const f = d.filhotes ? (a ? avanco(a) : 0.5 - 0.5 * cos(t)) : 0
       visor.position.x = (d.visor - 1) * 3
-      pata.position.x = -4 + f * 5
+      flutuar(pata, -4 + f * 5, -0.82, t)
       pata.rotation.y = PI / 2
-      pena.position.set(2.45 + 0.7 * cos(t), 0.42 + 0.17 * sin(t), -1.5 + sin(t))
+      flutuar(pena, 2.45 + 0.7 * cos(t), -1.5 + sin(t), t)
+      pena.position.y += 0.21
       pena.rotation.y = t
       patinhos.forEach((p, i) => {
         p.visible = f > 0.25
-        p.position.set(-4 + f * 4.4, 0.16, -1.3 - i * 1.1)
+        flutuar(p, -4 + f * 4.4, -1.3 - i * 1.1, t)
       })
     }
   }
   if (id === 14 || id === 20) {
     const folhas = lista(3, (i) => obj('leaf', (i - 1) * 2.6, 2.32, 0, 1.7))
+    if (id === 14) {
+      for (const x of [-3.72, 3.72]) bloco(x, 1.13, -0.38, 0.19, 2.26, 0.19, 0x92522e)
+      bloco(0, 2.24, -0.38, 7.8, 0.16, 0.2, 0x92522e)
+    }
     const nuvem = lista(16, (i) =>
       bloco(((i % 8) - 4) * 0.85, 2, (i % 3) - 1, 0.045, 0.43, 0.05, 0x6bcaff),
     )
     const brotos = [-1, 1].map((v) => obj('flowers', v * 2.4, 0, 0, 0.85))
+    if (id === 14)
+      for (const lado of [-1, 1])
+        for (let j = 0; j < 6; j++)
+          ponto(lado * (1.4 + j * 0.41), 0.15, 0.43 + (j % 2) * 0.35, 0.132, 0x98683d)
     const coelhos = [-1, 1].map((v) => obj('bunny', v * 2.6, 0.05, 1, 1.18))
     const pocos = lista(3, (i) => ponto((i - 1) * 2.6, 0.11, 0, 1.24, 0x60bbe3))
     return (d, t, a) => {
       folhas.forEach((m, i) => {
-        m.visible = tem(d.telhado, i)
-        m.rotation.z = (i - 1) * 0.6
-        pocos[i].visible = !m.visible && !!d.chuva
+        m.visible = tem(d.telhado, i) && !(id === 14 && (a?.campo || d.protecao))
+        m.rotation.z = (i - 1) * 0.26
+        if (id === 14) m.rotation.x = 1.12
+        pocos[i].visible = !m.visible && !!d.chuva && !(id === 14 && d.protecao)
       })
       nuvem.forEach((m, i) => {
         m.visible = !!d.chuva
@@ -498,7 +533,8 @@ function natureza({ id, bloco, obj, luz, grupo }, ponto, marca) {
     const lua = marca(0, 1, -1.47, 2, 0.64)
     bloco(0, 1, -1.9, 1.35, 3, 0.62, 0x985933)
     const petalas = lista(9, (i) => ponto(-4 + i * 0.48, 0.13, 3 - i * 0.38, 0.25, 0xff6292))
-    return (d) => {
+    return (d, _t, a) => {
+      toldo.visible = !d.protecao && !a?.campo
       toldo.position.x = (d.sombra - 1) * 3
       panda.position.x = d.petalas === 3 ? toldo.position.x : 0
       lua.visible = panda.position.x !== 0
@@ -508,8 +544,9 @@ function natureza({ id, bloco, obj, luz, grupo }, ponto, marca) {
     }
   }
   if (id === 17) {
+    for (let j = 0; j < 9; j++) obj('leaf', -3.7 + j * 0.84, 0.08, -2.8 - 0.43 * sin(j), 0.47, j)
     obj('toalha', 0, 0.11, 0, 0.12)
-    obj('bunny', 3, 0, -2, 1.16)
+    obj('bunny', 3.6, 0, 1.62, 1.16)
     const o = obj('sheep', -3, 0.1, 2, 1.37)
     const placas = [-3, 3].map((v) => marca(v, 1.63, 1, 1, 0.59))
     return (d, t, a) => {
