@@ -38,10 +38,46 @@ export function useCaixaDosTirados(adapter: LeitorDeMarcas | undefined) {
     () => new Set(tirados.map((marca) => marca.itemId)),
     [tirados],
   )
-  const ler = useCallback((removed: readonly MarcaTirada[]) => {
-    setTirados(removed.map(({ id, itemId, expiresAt }) => ({ id, itemId, expiresAt })))
+  // Uma leitura anterior à retirada ou à volta não pode desfazer a ação local.
+  const versao = useRef(0)
+  const iniciarLeitura = useCallback(() => {
+    const inicio = versao.current
+    return (removed: readonly MarcaTirada[]) => {
+      if (inicio !== versao.current) return false
+      setTirados(removed.map(({ id, itemId, expiresAt }) => ({ id, itemId, expiresAt })))
+      return true
+    }
   }, [])
+  useEffect(() => {
+    if (!adapter || typeof window === 'undefined') return
+    let alive = true
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const atualizar = () => {
+      if (document.visibilityState === 'hidden') return
+      clearTimeout(timer)
+      timer = setTimeout(async () => {
+        const ler = iniciarLeitura()
+        try {
+          const marks = await adapter.list()
+          if (alive) ler(marks.removed)
+        } catch {
+          // Sem conexão, mantém a caixa até a próxima retomada.
+        }
+      }, 150)
+    }
+    window.addEventListener('focus', atualizar)
+    window.addEventListener('online', atualizar)
+    document.addEventListener('visibilitychange', atualizar)
+    return () => {
+      alive = false
+      clearTimeout(timer)
+      window.removeEventListener('focus', atualizar)
+      window.removeEventListener('online', atualizar)
+      document.removeEventListener('visibilitychange', atualizar)
+    }
+  }, [adapter, iniciarLeitura])
   const guardar = useCallback((itemId: string) => {
+    versao.current++
     setTirados((marcas) => [
       { id: null, itemId, expiresAt: new Date(Date.now() + DIAS_NA_CAIXA * DIA_MS).toISOString() },
       ...marcas.filter((marca) => marca.itemId !== itemId),
@@ -56,11 +92,12 @@ export function useCaixaDosTirados(adapter: LeitorDeMarcas | undefined) {
         id = (await adapter.list()).removed.find((marca) => marca.itemId === itemId)?.id ?? null
       // Sem marca aberta no servidor, alguém já trouxe de volta: a lista só precisa mostrar.
       if (id) await adapter.resolve(id, 'restored')
+      versao.current++
       setTirados((marcas) => marcas.filter((marca) => marca.itemId !== itemId))
     },
     [adapter],
   )
-  return { tirados, hidden, ler, guardar, trazer: adapter ? trazer : null }
+  return { tirados, hidden, iniciarLeitura, guardar, trazer: adapter ? trazer : null }
 }
 
 type PedidoDeNome = { id: string; itemId: string; name: string }
@@ -99,7 +136,7 @@ export function useSyncedCreationMarks(
   ready: boolean,
   gallery: GaleriaDaConta,
 ) {
-  const { hidden, tirados, ler, guardar, trazer } = useCaixaDosTirados(adapter)
+  const { hidden, tirados, iniciarLeitura, guardar, trazer } = useCaixaDosTirados(adapter)
   const current = useRef(gallery)
   current.current = gallery
   const session = useMemo(
@@ -133,9 +170,9 @@ export function useSyncedCreationMarks(
     }
 
     const sync = async () => {
+      const ler = iniciarLeitura()
       const marks = await adapter.list()
-      if (!alive) return
-      ler(marks.removed)
+      if (!alive || !ler(marks.removed)) return
       const open = new Set(marks.renames.map((mark) => mark.id))
       for (const mark of marks.renames) pending.set(mark.id, mark)
       if (!ready) return
@@ -201,7 +238,7 @@ export function useSyncedCreationMarks(
       alive = false
       clearTimeout(timer)
     }
-  }, [session, ready, ler])
+  }, [session, ready, iniciarLeitura])
 
   const remove = useCallback(
     async (itemId: string, name: string) => {

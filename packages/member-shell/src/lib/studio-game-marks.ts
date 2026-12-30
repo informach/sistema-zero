@@ -45,6 +45,8 @@ export function createStudioGameMarks(options: {
     if (!options.viewerId) throw new Error('Sem o perfil da página.')
     const response = await fetcher(path, {
       method: 'POST',
+      keepalive:
+        path.endsWith('/tirados') || (body as { resolution?: string }).resolution === 'restored',
       cache: 'no-store',
       headers: headers(true),
       body: JSON.stringify(body),

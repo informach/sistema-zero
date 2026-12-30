@@ -61,14 +61,9 @@ export function useGaleria(
   const [marcadas, setMarcadas] = useState<ReadonlySet<string> | null>(null)
   const [aviso, setAviso] = useState<AvisoDaGaleria | null>(null)
   const relogioDoAviso = useRef<ReturnType<typeof setTimeout> | null>(null)
-  // "Tirar daqui": some na hora; só sai de verdade quando o prazo de desfazer acaba.
+  // Esconde enquanto aguarda o servidor. Desfazer usa a mesma restauração da caixa.
   const [saindo, setSaindo] = useState<ReadonlySet<string>>(new Set())
-  const esperando = useRef<{ id: string; nome: string } | null>(null)
-  const relogioDaSaida = useRef<ReturnType<typeof setTimeout> | null>(null)
   const montada = useRef(true)
-  const tirarRef = useRef(aoTirar)
-  tirarRef.current = aoTirar
-
   const avisar = useCallback((novo: AvisoDaGaleria, ms = AVISO_MS) => {
     if (relogioDoAviso.current) clearTimeout(relogioDoAviso.current)
     setAviso(novo)
@@ -96,36 +91,13 @@ export function useGaleria(
     [avisar],
   )
 
-  const confirmarSaida = useCallback(() => {
-    if (relogioDaSaida.current) clearTimeout(relogioDaSaida.current)
-    relogioDaSaida.current = null
-    const vai = esperando.current
-    esperando.current = null
-    if (!vai) return
-    const tentar = async () => {
-      try {
-        await tirarRef.current(vai.id, vai.nome)
-      } catch {
-        if (!montada.current) return
-        setSaindo((ids) => sem(ids, vai.id))
-        naoDeu(frases.naoTirou, () => {
-          setSaindo((ids) => new Set(ids).add(vai.id))
-          void tentar()
-        })
-      }
-    }
-    void tentar()
-  }, [naoDeu, frases.naoTirou])
-
-  // Sair da galeria (abrir uma criação, trocar de perfil) confirma o que esperava o desfazer.
   useEffect(() => {
     montada.current = true
     return () => {
       montada.current = false
       if (relogioDoAviso.current) clearTimeout(relogioDoAviso.current)
-      confirmarSaida()
     }
-  }, [confirmarSaida])
+  }, [])
 
   // A lista releu sem a criação tirada: ela sai dos escondidos daqui.
   useEffect(() => {
@@ -164,7 +136,6 @@ export function useGaleria(
 
   const abrir = (item: ItemDaGaleria) => {
     setJanela(null)
-    confirmarSaida()
     setAbrindo(item.id)
     const volta = aoAbrir(item.id)
     if (volta instanceof Promise)
@@ -231,15 +202,7 @@ export function useGaleria(
       naoDeu(frases.naoTirou, () => void apagar(item))
     }
   }
-  const desfazer = () => {
-    const vai = esperando.current
-    esperando.current = null
-    if (relogioDaSaida.current) clearTimeout(relogioDaSaida.current)
-    relogioDaSaida.current = null
-    if (vai) setSaindo((ids) => sem(ids, vai.id))
-    deuCerto(frases.voltou)
-  }
-  const tirar = (item: ItemDaGaleria) => {
+  const tirar = async (item: ItemDaGaleria) => {
     if (presa?.(item)) {
       setJanela({ tipo: 'presa', id: item.id })
       return
@@ -249,17 +212,24 @@ export function useGaleria(
       return
     }
     setJanela(null)
-    confirmarSaida()
-    esperando.current = { id: item.id, nome: item.nome }
     setSaindo((ids) => new Set(ids).add(item.id))
-    relogioDaSaida.current = setTimeout(confirmarSaida, DESFAZER_MS)
+    // Se a página for recarregada logo após o toque, a retirada já foi enviada.
+    try {
+      await aoTirar(item.id, item.nome)
+    } catch {
+      if (!montada.current) return
+      setSaindo((ids) => sem(ids, item.id))
+      naoDeu(frases.naoTirou, () => void tirar(item))
+      return
+    }
+    if (!montada.current) return
     avisar(
       {
         texto: faixa === 'faisca' ? frases.tirou : `Tirei “${item.nome}” daqui.`,
         fala: frases.tirou,
         acao: {
           nome: faixa === 'faisca' ? 'Desfazer' : 'Trazer de volta',
-          aoTocar: desfazer,
+          aoTocar: () => void trazer(item.id),
         },
       },
       DESFAZER_MS,
@@ -334,11 +304,7 @@ export function useGaleria(
       trazer,
       trazendo,
       ver: (ver: boolean) => {
-        // O que ainda esperava o desfazer entra na caixa antes de ela abrir.
-        if (ver) {
-          confirmarSaida()
-          setAviso(null)
-        }
+        if (ver) setAviso(null)
         setVoltou(!ver)
         setNaCaixa(ver)
       },
@@ -346,7 +312,6 @@ export function useGaleria(
     aviso,
     fecharAviso: () => {
       if (relogioDoAviso.current) clearTimeout(relogioDoAviso.current)
-      if (esperando.current) confirmarSaida()
       setAviso(null)
     },
   }

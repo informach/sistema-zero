@@ -31,7 +31,7 @@ export function usePintaDrawingMarks(
   gallery: DrawingMarksGallery,
   synchronized = true,
 ) {
-  const { hidden, tirados, ler, guardar, trazer } = useCaixaDosTirados(adapter)
+  const { hidden, tirados, iniciarLeitura, guardar, trazer } = useCaixaDosTirados(adapter)
   const galleryRef = useRef(gallery)
   galleryRef.current = gallery
   const waiting = useRef(new Map<string, { itemId: string; name: string }>())
@@ -50,6 +50,7 @@ export function usePintaDrawingMarks(
       retry = setTimeout(adapter.refreshGallery, delay)
     }
     void (async () => {
+      const ler = iniciarLeitura()
       let marks: Awaited<ReturnType<PintaDrawingMarks['list']>>
       try {
         marks = await adapter.list()
@@ -57,8 +58,7 @@ export function usePintaDrawingMarks(
         retrySync(true)
         return
       }
-      if (!alive) return
-      ler(marks.removed)
+      if (!alive || !ler(marks.removed)) return
       // A primeira lista pode vir do aparelho vazio ou com uma versão antiga.
       if (!synchronized) {
         for (const mark of marks.renames) waiting.current.set(mark.id, mark)
@@ -126,7 +126,7 @@ export function usePintaDrawingMarks(
       alive = false
       clearTimeout(retry)
     }
-  }, [ready, adapter, ler, synchronized])
+  }, [ready, adapter, iniciarLeitura, synchronized])
 
   const remove = useCallback(
     async (itemId: string, name: string) => {
