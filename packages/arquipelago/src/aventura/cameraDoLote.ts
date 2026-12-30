@@ -99,6 +99,7 @@ export function cameraDoLote() {
   }
   function distancia() {
     const [a, b] = [...dedos.values()]
+    if (!a || !b) return 0
     return Math.hypot(a.x - b.x, a.z - b.z)
   }
   return {
