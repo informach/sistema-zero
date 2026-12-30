@@ -50,7 +50,7 @@ Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião 
 
 **Dedé**
 
-Fácil, pai! Na janta eu te mostro!
+Fácil, pai! Eu paro bem na asa e te mostro!
 
 ## 3. Um minuto do Júlio
 
@@ -58,7 +58,11 @@ Parte 1 · Explicação · [Ensaiar](ensaio.html#10-3)
 
 **Helena**
 
-Quanto custou esse plano pro Júlio? Uma frase. O jantar saiu na hora, o tempo de tela foi o mesmo de sempre e, na mesa, o Dedé tinha uma coisa pra explicar pro pai.
+Quanto custou esse plano pro Júlio? Uma frase. O Dedé viu o vídeo que já ia ver, parou bem na asa e explicou pro pai como sabia. Era essa explicação que o Júlio queria que ele praticasse.
+
+**Helena**
+
+E a tela fez a parte dela. Quando faltou palavra, ele pôde voltar e apontar. É o mesmo caminho de explicar uma conta na prova. Mostrar onde e dizer por quê.
 
 **Helena**
 
@@ -84,7 +88,7 @@ Parte 2 · Situação · [Ensaiar](ensaio.html#10-5)
 
 **Helena**
 
-Um plano bom também protege o que não pode faltar. O sono, a escola, a brincadeira lá fora, o tempo com a família. Olha essa outra tarde.
+O plano entra na vida da sua casa do jeito que ela é. Tem dia em que outra coisa vem primeiro. Olha essa tarde.
 
 **Júlio**
 
@@ -94,35 +98,31 @@ Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.
 
 Tá. É o do gato que eu salvei pra te mostrar.
 
-**Helena narra**
-
-Na volta do passeio, é o pai que lembra do vídeo e chama o filho.
-
 **Júlio**
 
-E aí, filho? Onde foi que ele se escondeu hoje?
+Cadê o gato? Não me conta, não. Quero achar sozinho!
 
 **Dedé**
 
-Dentro da mochila, pai! Olha a orelha dele saindo!
+Vou parar aqui, ó. Quer uma pista?
+
+**Júlio**
+
+Quero!
+
+**Dedé**
+
+Olha perto da porta. Tem uma coisa que não é de pano!
+
+**Helena narra**
+
+Pra dar uma pista dessas, no que o Dedé precisou pensar?
+
+Esperar 5 segundos em silêncio.
 
 **Helena**
 
-O passeio aconteceu e o vídeo também. O Júlio cumpriu a parte dele do combinado, que era voltar pra ver.
-
-**Helena**
-
-E às vezes a vida muda o combinado. Imagina que amanhã o Dedé vai assistir a uma partida ao vivo com o avô, bem na hora da bicicleta.
-
-**Helena**
-
-O que você manteria do combinado e o que mudaria dessa vez?
-
-Esperar 6 segundos em silêncio.
-
-**Helena**
-
-Se couber, eu adiantaria o passeio. Se ficar tarde demais pra ver até o fim, dá pra combinar com o avô de assistir só o começo. O horário mudou. O que eu quis proteger continua lá, o tempo de brincar, o sono e o encontro dos dois.
+Ele precisou lembrar que o pai ainda não tinha visto. E escolher o que contar sem entregar o gato. Dessa vez quem parou o vídeo na hora certa e quem deu a pista foi o filho. Você começa ajudando e, um dia, percebe que ele aprendeu a ajudar também.
 
 ## 6. Agora não, pai
 
@@ -138,7 +138,7 @@ Hoje não, pai. Tô com o pessoal.
 
 **Helena**
 
-Isso vai acontecer. E não quer dizer que o seu plano deu errado. O que vocês combinaram sobre o horário continua valendo.
+Isso vai acontecer. E não quer dizer que o seu plano deu errado. Ele só queria outra coisa naquela hora.
 
 **Helena**
 
@@ -226,7 +226,7 @@ Percebe que é o mesmo caminho que o Dedé fez com o carrinho e a Debinha fez co
 
 **Helena**
 
-E se a melhor escolha da semana foi deixar a tela desligada? “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Às vezes era desse tempo que vocês precisavam. Se o uso continuar atrapalhando o sono, a escola ou a convivência, converse com o pediatra.
+E tem dia em que o plano espera. “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Seu filho vem antes do plano.
 
 ## 11. A mesma cozinha
 

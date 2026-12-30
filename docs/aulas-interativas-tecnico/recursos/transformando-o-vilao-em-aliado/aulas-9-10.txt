@@ -61,29 +61,29 @@ c@c A terceira. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e
 c@c A quarta. De que jeito dá pra participar hoje? Com a panela no fogo, não dá pra sentar do lado. Vai ser uma pista.|Júlio mexe a panela e olha na direção da sala.
 i@c E a quinta. O que ele vai dizer?|Manter os dois no mesmo quadro.
 j@p Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual?|Júlio fala da porta da cozinha, sem interromper o vídeo.
-d@p Fácil, pai! Na janta eu te mostro!|Dedé responde sem tirar os olhos da tela.
+d@p Fácil, pai! Eu paro bem na asa e te mostro!|Dedé responde sem tirar os olhos da tela.
 >Explicação|Um minuto do Júlio|relogio|Helena
-w@m Quanto custou esse plano pro Júlio? Uma frase. O jantar saiu na hora, o tempo de tela foi o mesmo de sempre e, na mesa, o Dedé tinha uma coisa pra explicar pro pai.|Os dois à mesa, sem aparelhos. Dedé desenha uma asa no ar com a mão.
+w@m Quanto custou esse plano pro Júlio? Uma frase. O Dedé viu o vídeo que já ia ver, parou bem na asa e explicou pro pai como sabia. Era essa explicação que o Júlio queria que ele praticasse.|Antes do jantar, Dedé mostra o vídeo parado na asa e aponta. Júlio escuta com o pano de prato no ombro.
+c@m E a tela fez a parte dela. Quando faltou palavra, ele pôde voltar e apontar. É o mesmo caminho de explicar uma conta na prova. Mostrar onde e dizer por quê.|A asa parada na tela e, ao lado, o caderno com a linha da explicação. Não prometer resultado na prova.
 ?6@m Agora pensa na sua casa. Em que momento do dia a tela já aparece e daria pra você entrar com uma frase?|Sem sugerir uma opção durante a pausa.
 >Aplicação|Cada idade, um convite|convite|Helena
 w@m Se o seu filho é pequeno, esse momento pede companhia. O plano pode ser sentar junto e dizer “Vamos achar onde o cachorro se escondeu?” Com um adolescente, pode ser uma mensagem no meio da tarde. “Me conta a melhor jogada de hoje?” O caminho é o mesmo. O que muda é o convite.|Um convite de cada vez. Sem associar uma idade ao Dedé.
 c@m E escolhe uma coisa só. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Uma frase que acontece vale mais do que dez que ficam na intenção.|Várias folhas saem da mesa. Fica uma.
-## Se a resposta for não|Proteger o que importa na rotina, manter o convite de pé e descobrir de que ajuda o filho precisa.|sala|fala
+## Se a resposta for não|Encaixar o plano na vida da casa, manter o convite de pé e descobrir de que ajuda o filho precisa.|sala|fala
 >Situação|O passeio veio primeiro|casa|Dedé
-w@m Um plano bom também protege o que não pode faltar. O sono, a escola, a brincadeira lá fora, o tempo com a família. Olha essa outra tarde.|Ainda é dia. O capacete perto da porta.
+w@m O plano entra na vida da sua casa do jeito que ela é. Tem dia em que outra coisa vem primeiro. Olha essa tarde.|Ainda é dia. O capacete perto da porta.
 j@p Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.|Júlio pega o capacete. Aguardar Dedé concordar.
 d@p Tá. É o do gato que eu salvei pra te mostrar.|O filho guarda o celular e pega a bicicleta. Corte para depois do passeio.
-i@c Na volta do passeio, é o pai que lembra do vídeo e chama o filho.|Capacete no gancho. O segundo vídeo do mesmo gato está salvo.
-j@p E aí, filho? Onde foi que ele se escondeu hoje?|Júlio aguarda. A tela fica com Dedé.
-d@p Dentro da mochila, pai! Olha a orelha dele saindo!|Gato deitado dentro de uma mochila aberta no vídeo. O tênis fica fora da tela. Os dois riem e guardam o aparelho.
-p@m O passeio aconteceu e o vídeo também. O Júlio cumpriu a parte dele do combinado, que era voltar pra ver.|Voltar à Helena depois da cena resolvida.
-t@m E às vezes a vida muda o combinado. Imagina que amanhã o Dedé vai assistir a uma partida ao vivo com o avô, bem na hora da bicicleta.|Ilustrar os dois compromissos sem dar uma solução.
-?6@m O que você manteria do combinado e o que mudaria dessa vez?|Aguardar sem assinalar uma resposta.
-p@m Se couber, eu adiantaria o passeio. Se ficar tarde demais pra ver até o fim, dá pra combinar com o avô de assistir só o começo. O horário mudou. O que eu quis proteger continua lá, o tempo de brincar, o sono e o encontro dos dois.|Mostrar uma mudança por vez. A ocasião mudou. O adulto preserva o que é importante.
+j@p Cadê o gato? Não me conta, não. Quero achar sozinho!|Capacete no gancho. É o pai que lembra do vídeo. A tela fica com Dedé.
+d@p Vou parar aqui, ó. Quer uma pista?|Dedé para o vídeo num quarto cheio de coisas. O gato está dentro da mochila, com a ponta da orelha de fora.
+j@p Quero!|Júlio procura no lugar errado.
+d@p Olha perto da porta. Tem uma coisa que não é de pano!|A mochila fica perto da porta. Não realçar a orelha até Júlio achar.
+?5@p Pra dar uma pista dessas, no que o Dedé precisou pensar?|Manter a imagem parada. Sem assinalar uma resposta.
+p@m Ele precisou lembrar que o pai ainda não tinha visto. E escolher o que contar sem entregar o gato. Dessa vez quem parou o vídeo na hora certa e quem deu a pista foi o filho. Você começa ajudando e, um dia, percebe que ele aprendeu a ajudar também.|Júlio acha a orelha e os dois riem. Voltar à Helena depois da cena resolvida.
 >Impasse|Agora não, pai|fala|Dedé
 j@p Quando acabar, me mostra a fase que você falou ontem?|Pai pede licença de fora da área do controle.
 d@p Hoje não, pai. Tô com o pessoal.|Dedé olha para a partida com amigos. Nenhum nome ou chat visível.
-i@m Isso vai acontecer. E não quer dizer que o seu plano deu errado. O que vocês combinaram sobre o horário continua valendo.|Helena retoma o combinado em quadro.
+i@m Isso vai acontecer. E não quer dizer que o seu plano deu errado. Ele só queria outra coisa naquela hora.|Helena ao lado da cena parada.
 ?4@m Como você deixaria o convite de pé sem insistir agora?|Manter Júlio esperando sem tocar no controle.
 >Resposta|Depois você me chama|coracao|Dedé
 j@p Tá bom. Se der vontade, depois você me chama.|Júlio volta ao que estava fazendo.
@@ -105,7 +105,7 @@ w@m Ele traz até uma sugestão do que dizer. Só que quem conhece o seu filho �
 >Aplicação|O que aconteceu de verdade?|livro|Helena
 i@m Depois de tentar, repara no que ele fez. “Ele me mostrou a diferença entre os motores.” Olha aí, ele comparou e explicou. E se eu perguntei bem na hora do pouso e ele pediu silêncio? Eu não preciso jogar o plano fora. Mudo uma coisa só. Da próxima vez, espero o vídeo terminar.|Apoio 18. Colocar o plano ao lado do fato observado. Marcar só o horário que muda.
 c@m Percebe que é o mesmo caminho que o Dedé fez com o carrinho e a Debinha fez com a cabana? Tentar, olhar o que aconteceu, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.|Rever a curva e a cabana por um instante. Voltar ao plano com uma linha alterada.
-w@m E se a melhor escolha da semana foi deixar a tela desligada? “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Às vezes era desse tempo que vocês precisavam. Se o uso continuar atrapalhando o sono, a escola ou a convivência, converse com o pediatra.|Helena com a cena da mochila ao fundo. Os dois na varanda sem tela. Voltar à câmera antes da orientação.
+w@m E tem dia em que o plano espera. “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Seu filho vem antes do plano.|Helena com a cena da mochila ao fundo. Os dois na varanda, sem tela.
 >Situação|A mesma cozinha|panela|Dedé
 w@m Pra terminar, eu queria voltar com você pra cozinha do Júlio.|Mesmo enquadramento da abertura do curso. Panela azul no fogão.
 d@p Pai, posso assistir mais um pouquinho?|Dedé à porta da cozinha, celular na mão, como na primeira cena.

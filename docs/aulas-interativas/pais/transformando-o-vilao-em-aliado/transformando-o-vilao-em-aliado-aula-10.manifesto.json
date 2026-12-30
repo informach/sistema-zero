@@ -10,7 +10,7 @@
     },
     {
       "key": "video-a10-convite",
-      "plannedVideo": "Título: Se a resposta for não\n\nProteger o que importa na rotina, manter o convite de pé e descobrir de que ajuda o filho precisa. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 2."
+      "plannedVideo": "Título: Se a resposta for não\n\nEncaixar o plano na vida da casa, manter o convite de pé e descobrir de que ajuda o filho precisa. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 2."
     },
     {
       "key": "video-a10-semana",
@@ -113,7 +113,7 @@
     {
       "key": "convite",
       "title": "Se a resposta for não",
-      "objective": "Proteger o que importa na rotina, manter o convite de pé e descobrir de que ajuda o filho precisa.",
+      "objective": "Encaixar o plano na vida da casa, manter o convite de pé e descobrir de que ajuda o filho precisa.",
       "intent": "explanation",
       "blockKeys": [
         "video-a10-convite"

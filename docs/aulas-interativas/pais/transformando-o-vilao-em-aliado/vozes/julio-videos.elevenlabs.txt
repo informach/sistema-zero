@@ -126,7 +126,11 @@
 
 [long pause]
 
-[curious] Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?
+[curious] Eu ouvi você rindo lá da cozinha. O que foi?
+
+[long pause]
+
+[warmly] No tênis? Ele não cabe ali, não!
 
 [long pause]
 
@@ -138,15 +142,7 @@
 
 [long pause]
 
-[curious] A gente sai às cinco. Dá tempo de terminar uma partida?
-
-[long pause]
-
-[curious] Se a gente tiver que sair, dá pra parar?
-
-[long pause]
-
-[warmly] Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.
+[curious] Não faço ideia, filho. Como é que é essa pista?
 
 [long pause]
 
@@ -234,7 +230,11 @@
 
 [long pause]
 
-[curious] E aí, filho? Onde foi que ele se escondeu hoje?
+[warmly] Cadê o gato? Não me conta, não. Quero achar sozinho!
+
+[long pause]
+
+[warmly] Quero!
 
 [long pause]
 

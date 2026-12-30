@@ -19,7 +19,7 @@
       [
         "relogio",
         "Referências de tempo diário",
-        "A SBP orienta evitar passar de 30 a 60 minutos dos 3 aos 6 anos. Aos 6, usamos aqui a orientação de primeira infância. Dos 7 aos 10, o limite geral é de 1 a 2 horas. Dos 11 aos 17, de 2 a 3 horas. Você pode combinar menos."
+        "A SBP orienta evitar passar de 30 a 60 minutos dos 3 aos 6 anos. Aos 6, usamos aqui a orientação de primeira infância. Dos 7 aos 10, o limite geral é de 1 a 2 horas. Dos 11 aos 17, de 2 a 3 horas. Se o uso atrapalhar o sono, a escola ou a convivência, converse com o pediatra."
       ]
     ],
     "fields": []
@@ -143,7 +143,7 @@
       [
         "gato",
         "E se ele nunca me chama?",
-        "“Ouvi você rindo lá da cozinha. Posso ver também?” Se ele quiser assistir sozinho, aceite. O horário de parar continua valendo."
+        "“Eu ouvi você rindo lá da cozinha. O que foi?” Duvide de brincadeira, “Ele não cabe ali, não!”, e deixe seu filho provar com o vídeo. Se ele quiser assistir sozinho, tente outro dia."
       ],
       [
         "aviao",
@@ -156,10 +156,7 @@
         "“Acho que foi o cachorro, hein? Depois me conta se acertei.” Em outro dia, retome um detalhe que ele te mostrou."
       ]
     ],
-    "fields": [
-      "Que detalhe eu quero lembrar?",
-      "Uma frase que eu diria com as minhas palavras"
-    ]
+    "fields": ["Que detalhe eu quero lembrar?", "Uma frase que eu diria com as minhas palavras"]
   },
   {
     "id": "propaganda",
@@ -203,8 +200,8 @@
       ],
       [
         "relogio",
-        "Antes da partida",
-        "“Que horas costuma acabar? Dá pra parar no meio?” Confira classificação, contatos e compras. Se não couber, ofereça uma partida curta ou combinem outro horário."
+        "Antes da largada",
+        "“Qual pneu você pegaria?” “Não sei, filho. Como é que é essa pista?” Uma pergunta sobre o jogo já ajuda seu filho a planejar. Você não precisa saber jogar."
       ],
       [
         "volta",
@@ -217,14 +214,11 @@
         "Em Criar um jogo, escolha as figuras e o total. Com sete estrelas, quantas faltam pra dez? Deixe que ele tente. Se escolher quatro, onde coube a última?"
       ]
     ],
-    "fields": [
-      "O que ele decidiu e o que aconteceu?",
-      "Qual seria um bom momento pra participar?"
-    ]
+    "fields": ["O que ele decidiu e o que aconteceu?", "Qual seria um bom momento pra participar?"]
   },
   {
     "id": "seguranca",
-    "title": "Antes de liberar um jogo",
+    "title": "Cuidados com um jogo novo",
     "n": 5,
     "icon": "escudo",
     "lead": "Use esta página também para aplicativos, vídeos e criação digital. Segurança é uma tarefa do adulto.",
@@ -236,8 +230,8 @@
       ],
       [
         "moedas",
-        "Compras e permanência",
-        "Exija aprovação para gastos. Observe sorteios pagos, contagens regressivas e recompensas por ficar mais tempo. Se o limite não cabe nessa modalidade, ofereça outra opção."
+        "Compras e recompensas",
+        "Exija aprovação para gastos. Observe sorteios pagos, contagens regressivas e recompensas por ficar mais tempo."
       ],
       [
         "fala",
@@ -374,10 +368,7 @@
         "Alternem as fotos. Se a almofada pulou, o que se mexeu? Mudem só isso na próxima tentativa. Vocês podem ver juntos e apagar os registros."
       ]
     ],
-    "fields": [
-      "Qual foi a ordem que ele escolheu?",
-      "O que percebeu depois que viu o resultado?"
-    ]
+    "fields": ["Qual foi a ordem que ele escolheu?", "O que percebeu depois que viu o resultado?"]
   },
   {
     "id": "escola",
@@ -432,21 +423,19 @@
         "“Me mostra por que você achou que serviam os dois.” Se a ideia era um jogo de sorte, duas respostas podem até ser divertidas. A regra depende do que a criança quis inventar."
       ]
     ],
-    "fields": [
-      "O que o jogador entendeu? O que quero mudar?"
-    ]
+    "fields": ["O que o jogador entendeu? O que quero mudar?"]
   },
   {
     "id": "conversa",
     "title": "Um detalhe pra amanhã",
     "n": 10,
     "icon": "fala",
-    "lead": "Se a conversa costuma começar com “já tá na hora de desligar”, experimente chegar antes. E se o filho preferir ficar na dele, deixe o convite de pé.",
+    "lead": "Guarde um detalhe do que seu filho mostrou e volte nele outro dia. Se ele preferir ficar na dele, deixe o convite de pé.",
     "items": [
       [
         "fala",
         "Hoje",
-        "“Quando acabar, me mostra a fase que você falou ontem?” “Hoje não, pai. Tô com o pessoal.” Júlio aceita e mantém o horário combinado."
+        "“Quando acabar, me mostra a fase que você falou ontem?” “Hoje não, pai. Tô com o pessoal.” Júlio aceita e volta ao que estava fazendo."
       ],
       [
         "jogar",
@@ -459,10 +448,7 @@
         "Se ouvir “aqui, ó”, olhe pra onde ele apontou. Se for um adolescente, peça licença antes de entrar no assunto. Um convite recusado pode continuar aberto."
       ]
     ],
-    "fields": [
-      "O que ele quis compartilhar?",
-      "Quando seria uma boa hora pra retomar?"
-    ]
+    "fields": ["O que ele quis compartilhar?", "Quando seria uma boa hora pra retomar?"]
   },
   {
     "id": "plano",
@@ -473,8 +459,8 @@
     "items": [
       [
         "relogio",
-        "Escolha um limite possível",
-        "O que proteger? Onde dá pra parar? A atividade precisa caber no tempo que já existe."
+        "Escolha um momento que já existe",
+        "Quando a tela já aparece na sua casa? O que ela ajuda seu filho a fazer ali? Voltar, testar, comparar ou criar?"
       ],
       [
         "coracao",
@@ -488,7 +474,7 @@
       ]
     ],
     "fields": [
-      "Quando, onde e em que ponto vamos parar?",
+      "Em que momento e com qual assunto?",
       "O que vou dizer ou fazer?",
       "Qual escolha é do meu filho? E se ele não quiser?"
     ]
@@ -503,7 +489,7 @@
       [
         "fala",
         "Guarde um fato",
-        "“Ele apontou o motor.” “Eu interrompi a partida.” “Deixamos o celular de lado e ele me contou do recreio.” Compare com o que você queria preservar."
+        "“Ele apontou o motor.” “Ele voltou o vídeo pra me provar.” “Eu interrompi a partida.” Compare com o que você queria que ele exercitasse."
       ],
       [
         "convite",

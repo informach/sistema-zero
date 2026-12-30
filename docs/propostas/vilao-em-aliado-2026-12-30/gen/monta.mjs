@@ -1,8 +1,11 @@
 /** Monta as telas, mede, aponta defeito e fotografa. node gen/monta.mjs [Tela ...] [--abas 2]
     Com o motor do canvas por perto (support.js, que não vai para o repositório) usa ele; sem ele, a mesma página sem o motor. */
 import { createRequire } from 'node:module'; import { writeFileSync, readFileSync, existsSync, mkdirSync, copyFileSync } from 'node:fs'; import http from 'node:http'
-import { TELAS, ARQ, RAIZ, REPO, doc } from './base.mjs'; import { carrega } from './carrega.mjs'
+import { TELAS, ARQ, RAIZ, REPO, doc } from './base.mjs'; import { carrega } from './carrega.mjs'; import { ATIV, CASA } from './ferramentas.mjs'
 await carrega()
+/* o foco do curso: toda atividade e toda ferramenta fecha dizendo o que a tela permitiu, e nenhuma fala de tempo de tela */
+const TEM_REGUA = /A tela (permit|ajuda)/, FECHA = new Set('Mapa1 MapaC A2Cena A2Fim A2Precisa A2C A3Momento A3Fim A3C A4Fim A5Rodadas A5Olhar A5C JogoDepois A6Fim A7Fim A8Meu A9Fim A10Plano A10Pronto A10C Ideia IdeiaC Exercita ExercitaC Plano PlanoC'.split(' ')), DE_TEMPO = /tempo de tela|tempo demais|mais um pouquinho|deslig\w+|antes de liberar|hora de parar|horário de|limite de/i
+for (const f of [...ATIV, ...CASA]) for (const k of ['tela', 'exercita', 'serve', 'pra']) if (!f[k]) { console.error('sem régua:', f.nome, k); process.exit(1) }
 const SUP = [process.env.DC_SUPPORT, ...['docs/propostas/', '.claude/worktrees/fin-faisca-3/docs/propostas/'].map((d) => `${REPO}${d}faisca-uniformizacao-2026-12-24/project/support.js`)].find((f) => f && existsSync(f))
 const a = process.argv.slice(2), i = a.indexOf('--abas'), ABAS = i < 0 ? 2 : +a.splice(i, 2)[1]
 const fila = TELAS.filter((t) => !a.length || a.some((x) => t.arq === x || (x.endsWith('*') && t.arq.startsWith(x.slice(0, -1))))), tot = fila.length
@@ -15,6 +18,8 @@ await Promise.all(Array.from({ length: ABAS }, async () => { const pg = await cx
   for (let t; (t = fila.shift());) { err.length = 0
     try { const html = t.html(t.w), arq = `${O}${t.arq}.dc.html`, limpo = html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
       if (/undefined|NaN|\[object/.test(html)) err.push('tem undefined/NaN: ' + (html.match(/.{50}(undefined|NaN|\[object).{20}/s)?.[0] ?? ''))
+      if (!TEM_REGUA.test(html) && FECHA.has(t.arq)) err.push('fecha a atividade sem dizer o que a tela permitiu')
+      if (/^(?!Mapa$|Guia|Reuso|Treino|Protege)/.test(t.arq) && DE_TEMPO.test(limpo)) err.push('fala de tempo de tela: ' + limpo.match(DE_TEMPO)[0])
       if (/—|–|Vivi|\bpais\b/i.test(limpo)) err.push('palavra proibida ' + limpo.match(/.{20}(—|–|Vivi|\bpais\b)/i)?.[0])
       writeFileSync(arq, doc(t, html, 900)); await pg.setViewportSize({ width: t.w, height: 700 }); await pg.goto(`http://127.0.0.1:${s.address().port}/${t.arq}.dc.html`)
       await pg.waitForSelector('.tela', { timeout: 15000 }); await pg.evaluate(() => document.fonts.ready); await pg.waitForLoadState('load')

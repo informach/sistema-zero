@@ -16,9 +16,11 @@
 
 [curious] Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual?
 
-[thoughtful] Fácil, pai! Na janta eu te mostro!
+[thoughtful] Fácil, pai! Eu paro bem na asa e te mostro!
 
-[warmly] Quanto custou esse plano pro Júlio? Uma frase. O jantar saiu na hora, o tempo de tela foi o mesmo de sempre e, na mesa, o Dedé tinha uma coisa pra explicar pro pai.
+[warmly] Quanto custou esse plano pro Júlio? Uma frase. O Dedé viu o vídeo que já ia ver, parou bem na asa e explicou pro pai como sabia. Era essa explicação que o Júlio queria que ele praticasse.
+
+[confident, clear, unhurried voice] E a tela fez a parte dela. Quando faltou palavra, ele pôde voltar e apontar. É o mesmo caminho de explicar uma conta na prova. Mostrar onde e dizer por quê.
 
 [curious] Agora pensa na sua casa. Em que momento do dia a tela já aparece e daria pra você entrar com uma frase? [short pause]
 
@@ -28,31 +30,29 @@
 
 [long pause]
 
-[warmly] Um plano bom também protege o que não pode faltar. O sono, a escola, a brincadeira lá fora, o tempo com a família. Olha essa outra tarde.
+[warmly] O plano entra na vida da sua casa do jeito que ela é. Tem dia em que outra coisa vem primeiro. Olha essa tarde.
 
 [warmly] Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.
 
 [thoughtful] Tá. É o do gato que eu salvei pra te mostrar.
 
-[interested, animated voice] Na volta do passeio, é o pai que lembra do vídeo e chama o filho.
+[warmly] Cadê o gato? Não me conta, não. Quero achar sozinho!
 
-[curious] E aí, filho? Onde foi que ele se escondeu hoje?
+[curious] Vou parar aqui, ó. Quer uma pista?
 
-[thoughtful] Dentro da mochila, pai! Olha a orelha dele saindo!
+[warmly] Quero!
 
-[pleased, lively voice] O passeio aconteceu e o vídeo também. O Júlio cumpriu a parte dele do combinado, que era voltar pra ver.
+[thoughtful] Olha perto da porta. Tem uma coisa que não é de pano!
 
-[thoughtful] E às vezes a vida muda o combinado. Imagina que amanhã o Dedé vai assistir a uma partida ao vivo com o avô, bem na hora da bicicleta.
+[curious] Pra dar uma pista dessas, no que o Dedé precisou pensar? [short pause]
 
-[curious] O que você manteria do combinado e o que mudaria dessa vez? [short pause]
-
-[pleased, lively voice] Se couber, eu adiantaria o passeio. Se ficar tarde demais pra ver até o fim, dá pra combinar com o avô de assistir só o começo. O horário mudou. O que eu quis proteger continua lá, o tempo de brincar, o sono e o encontro dos dois.
+[pleased, lively voice] Ele precisou lembrar que o pai ainda não tinha visto. E escolher o que contar sem entregar o gato. Dessa vez quem parou o vídeo na hora certa e quem deu a pista foi o filho. Você começa ajudando e, um dia, percebe que ele aprendeu a ajudar também.
 
 [curious] Quando acabar, me mostra a fase que você falou ontem?
 
 [thoughtful] Hoje não, pai. Tô com o pessoal.
 
-[interested, animated voice] Isso vai acontecer. E não quer dizer que o seu plano deu errado. O que vocês combinaram sobre o horário continua valendo.
+[interested, animated voice] Isso vai acontecer. E não quer dizer que o seu plano deu errado. Ele só queria outra coisa naquela hora.
 
 [curious] Como você deixaria o convite de pé sem insistir agora? [short pause]
 
@@ -88,7 +88,7 @@
 
 [confident, clear, unhurried voice] Percebe que é o mesmo caminho que o Dedé fez com o carrinho e a Debinha fez com a cabana? Tentar, olhar o que aconteceu, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
 
-[warmly] E se a melhor escolha da semana foi deixar a tela desligada? Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio. Às vezes era desse tempo que vocês precisavam. Se o uso continuar atrapalhando o sono, a escola ou a convivência, converse com o pediatra.
+[warmly] E tem dia em que o plano espera. Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio. Seu filho vem antes do plano.
 
 [warmly] Pra terminar, eu queria voltar com você pra cozinha do Júlio.
 

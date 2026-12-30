@@ -598,15 +598,19 @@ Júlio diz “Eu acho que foi o cachorro, hein? Depois me conta se eu acertei!�
 
 #### E se ele nunca me chama?
 
-Pode ser que você esteja pensando “Aqui em casa ninguém me chama pra ver nada”. Dá pra entrar mesmo sem convite. Só que, se eu chego perto apenas pra mandar desligar, o que será que meu filho pensa quando me vê chegando? Olha o que acontece quando o Júlio se aproxima só pra fazer companhia.
+Pode ser que você esteja pensando “Aqui em casa ninguém me chama pra ver nada”. Dá pra entrar mesmo sem convite. Começa pelo que ele já tá vendo. Olha o que o Júlio faz.
 
-Dedé diz “Ah, pai, ainda falta um tempão!”
+Júlio pergunta “Eu ouvi você rindo lá da cozinha. O que foi?”
 
-Júlio pergunta “Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?”
+Dedé diz “O gato vai entrar no tênis, pai! Peraí que eu volto.”
 
-Dedé diz “Peraí, vou voltar. Olha o gato entrando no tênis!”
+Júlio diz “No tênis? Ele não cabe ali, não!”
 
-Ele podia ter dito que não. Aí o Júlio podia tentar outro dia. O que vai ficando é que o pai também aparece quando ainda tem tempo de sobra.
+Dedé diz “Cabe, sim! Olha como ele se encolhe.”
+
+O Júlio não perguntou o que o vídeo ensina. Ele só duvidou. E o Dedé voltou o vídeo pra provar. Procurar uma prova pro que a gente tá dizendo é argumentar. Ele vai fazer isso num debate, num texto, numa conversa com você.
+
+E ele podia ter dito que não queria companhia. Aí o Júlio tentava outro dia.
 
 ### Quem escolheu esse vídeo?
 
@@ -650,11 +654,11 @@ Agora, nem sempre dá pra assistir com ele. É aí que entra o terceiro jeito. E
 
 Lembra da meia que sumiu? A história mostrou o pano amarelo e deu um tempinho antes de revelar o esconderijo. Tem história em que o próprio narrador pergunta “Você viu o que o cachorro levou?” e espera a criança pensar. Quando você achar um vídeo assim, guarda. Ele já faz uma parte do trabalho por você.
 
-Com os menores, veja um trecho antes, confira pra que idade serve e prefira um episódio que tenha fim. E procure a opção que desliga o próximo vídeo automático. Assim, quem decide se vai ter outro é a sua família.
+Com os menores, veja um trecho antes, confira pra que idade serve e prefira um episódio que tenha fim. E procure a opção que desliga o próximo vídeo automático. Assim sobra um tempinho pra ele contar o que acabou de ver.
 
 #### Vou lembrar disso
 
-Olha quanta coisa a gente encontrou em vídeos que eles já iam assistir. Reparar, lembrar, prever, escolher, desconfiar. Tudo isso sem nenhum minuto a mais de tela.
+Olha quanta coisa coube em vídeos que eles já iam assistir. Reparar, lembrar, prever, provar, escolher, desconfiar. E foi a tela que deixou voltar, parar e olhar de novo.
 
 E, se amanhã passar um avião e você disser “Olhei pro motor dessa vez, hein?”, seu filho vai saber que você prestou atenção. Às vezes a melhor parte do vídeo é a conversa que sobra depois que ele acaba.
 
@@ -668,35 +672,33 @@ Agora é a sua vez. Faça a atividade “Assiste comigo?”
 
 Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentativa pra outra e decidir quando ajudar.
 
-### Antes de entrar na partida
+### O que esse jogo pede dele?
 
-#### Só uma partida?
+#### Qual pneu?
 
-Dedé pergunta “Pai, posso jogar com o Léo antes da gente sair?”
+De longe, um jogo pode parecer só barulho e dedo correndo na tela. Hoje a gente vai chegar mais perto. E você não precisa saber jogar.
 
-Júlio pergunta “A gente sai às cinco. Dá tempo de terminar uma partida?”
+O Dedé vai correr numa pista nova. Antes da largada, o jogo deixa escolher o pneu.
 
-Dedé diz “Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.”
+Dedé diz “Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.”
 
-São quatro e quarenta. Faltam vinte minutos pra sair.
+Júlio pergunta “Não faço ideia, filho. Como é que é essa pista?”
 
-Saber quanto dura uma partida já basta pra decidir se dá tempo?
+Dedé diz “Tem muita curva, ó.”
 
-#### Dá pra sair no meio?
+Antes mesmo de largar, o que o Dedé já tá precisando pensar?
 
-Júlio pergunta “Se a gente tiver que sair, dá pra parar?”
+#### Se não der, eu troco
 
-Dedé diz “Sozinho dá. Com o Léo não. Vou chamar ele depois.”
+Dedé diz “Vou com esse que segura. Se não der, eu troco.”
 
-Júlio diz “Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.”
+Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente. Isso é planejamento. E a pergunta que ajudou, “Como é que é essa pista?”, veio do pai, que nem sabe jogar.
 
-Quantas brigas começam porque a gente manda desligar bem no meio da partida? O Júlio perguntou antes. E quem fez a conta e escolheu o jogo que cabia foi o Dedé. Olha o planejamento aí, e ele nem começou a jogar.
+Agora repara no que o jogo oferece. Se a ideia não funcionar, o Dedé volta, troca o pneu e corre na mesma pista de novo. Num instante ele descobre se pensou direito. É difícil achar um lugar em que errar custe tão pouco.
 
-O Júlio já conhecia esse jogo. Se você não conhece, confira a idade indicada, veja com quem seu filho pode conversar ali e proteja as compras com a sua senha. Se não dá pra fazer isso agora, o jogo novo fica pra outra hora.
+#### Cada jogo pede uma coisa
 
-#### O que esse jogo pede dele?
-
-Combinado o horário, vem a parte que quase ninguém conta pra gente. O que o seu filho tá exercitando enquanto joga? Depende muito do jogo.
+E essa é a parte que quase ninguém conta pra gente. O que o seu filho tá exercitando enquanto joga? Depende muito do jogo.
 
 Num quebra-cabeça, ele testa um caminho e volta quando não dá certo. Num jogo de construção, imagina o que quer e planeja o que fazer primeiro. Numa corrida, precisa decidir rápido e segurar o dedo na hora certa. Num jogo em equipe, tem que combinar com os outros e esperar a vez.
 
@@ -708,11 +710,13 @@ Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito. E tudo 
 
 Então não precisa trocar de jogo. Começa pelo que ele já adora. Senta do lado uma vez e tenta responder àquelas três perguntas. Você vai olhar pra essa partida com outros olhos.
 
+E, quando ele aparecer com um jogo que você não conhece, confira três coisas antes. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
+
 ### O que mudou de uma tentativa pra outra?
 
 #### De novo nessa curva
 
-Em outra tarde, o Dedé escolheu jogar sozinho. No celular, ele abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
+Em outra tarde, o Dedé abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
 
 Dedé diz “Ah, não! Pai, agora não fala!”
 
@@ -746,9 +750,9 @@ E se, em outra rodada, ele pedir aquela dica? “Filho, repara na placa azul. On
 
 E tem jogo que já ajuda a comparar. Guarda a volta anterior e mostra as duas na mesma pista. Aí a pista vem do próprio jogo. Percebe? Fazer junto, dar uma pista, escolher um jogo que orienta. Os três jeitos apareceram na mesma curva.
 
-#### Foi antes ou depois do jogo?
+#### Do que ele precisa agora?
 
-E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. “Poxa, filho. Você queria muito conseguir, né? Vem cá.” Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali. Se o tempo acabou, dá pra acolher e encerrar do mesmo jeito.
+E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. “Poxa, filho. Você queria muito conseguir, né? Vem cá.” Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali.
 
 E tem dia em que ele já tava chateado antes de jogar. Imagina que o Dedé chega da escola, larga a mochila e pede o celular.
 
@@ -1288,11 +1292,13 @@ E a quinta. O que ele vai dizer?
 
 Júlio pergunta “Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual?”
 
-Dedé diz “Fácil, pai! Na janta eu te mostro!”
+Dedé diz “Fácil, pai! Eu paro bem na asa e te mostro!”
 
 #### Um minuto do Júlio
 
-Quanto custou esse plano pro Júlio? Uma frase. O jantar saiu na hora, o tempo de tela foi o mesmo de sempre e, na mesa, o Dedé tinha uma coisa pra explicar pro pai.
+Quanto custou esse plano pro Júlio? Uma frase. O Dedé viu o vídeo que já ia ver, parou bem na asa e explicou pro pai como sabia. Era essa explicação que o Júlio queria que ele praticasse.
+
+E a tela fez a parte dela. Quando faltou palavra, ele pôde voltar e apontar. É o mesmo caminho de explicar uma conta na prova. Mostrar onde e dizer por quê.
 
 Agora pensa na sua casa. Em que momento do dia a tela já aparece e daria pra você entrar com uma frase?
 
@@ -1306,25 +1312,23 @@ E escolhe uma coisa só. Quem resolve mudar tudo na segunda-feira costuma desist
 
 #### O passeio veio primeiro
 
-Um plano bom também protege o que não pode faltar. O sono, a escola, a brincadeira lá fora, o tempo com a família. Olha essa outra tarde.
+O plano entra na vida da sua casa do jeito que ela é. Tem dia em que outra coisa vem primeiro. Olha essa tarde.
 
 Júlio diz “Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.”
 
 Dedé diz “Tá. É o do gato que eu salvei pra te mostrar.”
 
-Na volta do passeio, é o pai que lembra do vídeo e chama o filho.
+Júlio diz “Cadê o gato? Não me conta, não. Quero achar sozinho!”
 
-Júlio pergunta “E aí, filho? Onde foi que ele se escondeu hoje?”
+Dedé pergunta “Vou parar aqui, ó. Quer uma pista?”
 
-Dedé diz “Dentro da mochila, pai! Olha a orelha dele saindo!”
+Júlio diz “Quero!”
 
-O passeio aconteceu e o vídeo também. O Júlio cumpriu a parte dele do combinado, que era voltar pra ver.
+Dedé diz “Olha perto da porta. Tem uma coisa que não é de pano!”
 
-E às vezes a vida muda o combinado. Imagina que amanhã o Dedé vai assistir a uma partida ao vivo com o avô, bem na hora da bicicleta.
+Pra dar uma pista dessas, no que o Dedé precisou pensar?
 
-O que você manteria do combinado e o que mudaria dessa vez?
-
-Se couber, eu adiantaria o passeio. Se ficar tarde demais pra ver até o fim, dá pra combinar com o avô de assistir só o começo. O horário mudou. O que eu quis proteger continua lá, o tempo de brincar, o sono e o encontro dos dois.
+Ele precisou lembrar que o pai ainda não tinha visto. E escolher o que contar sem entregar o gato. Dessa vez quem parou o vídeo na hora certa e quem deu a pista foi o filho. Você começa ajudando e, um dia, percebe que ele aprendeu a ajudar também.
 
 #### Agora não, pai
 
@@ -1332,7 +1336,7 @@ Júlio pergunta “Quando acabar, me mostra a fase que você falou ontem?”
 
 Dedé diz “Hoje não, pai. Tô com o pessoal.”
 
-Isso vai acontecer. E não quer dizer que o seu plano deu errado. O que vocês combinaram sobre o horário continua valendo.
+Isso vai acontecer. E não quer dizer que o seu plano deu errado. Ele só queria outra coisa naquela hora.
 
 Como você deixaria o convite de pé sem insistir agora?
 
@@ -1376,7 +1380,7 @@ Depois de tentar, repara no que ele fez. “Ele me mostrou a diferença entre os
 
 Percebe que é o mesmo caminho que o Dedé fez com o carrinho e a Debinha fez com a cabana? Tentar, olhar o que aconteceu, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
 
-E se a melhor escolha da semana foi deixar a tela desligada? “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Às vezes era desse tempo que vocês precisavam. Se o uso continuar atrapalhando o sono, a escola ou a convivência, converse com o pediatra.
+E tem dia em que o plano espera. “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Seu filho vem antes do plano.
 
 #### A mesma cozinha
 

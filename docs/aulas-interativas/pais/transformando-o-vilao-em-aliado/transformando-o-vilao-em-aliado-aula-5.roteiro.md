@@ -4,35 +4,33 @@
 
 Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-5.storyboard.md).
 
-## Parte 1. Antes de entrar na partida
+## Parte 1. O que esse jogo pede dele?
 
 **Clipe:** `video-a5-antes`
 
-**Na tela:** No "Pai, posso jogar com o Léo antes da gente sair?", [na edição: Dedé espera a resposta no menu. Relógio marca quatro e quarenta.] No "A gente sai às cinco. Dá tempo de terminar uma partida?", [na edição: Pai olha o relógio e a mochila junto à porta.] No "Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.", [na edição: Mostrar duas modalidades fictícias com duração aproximada.] No "São quatro e quarenta.", [na edição: No relógio, mostrar o intervalo das 16h40 às 17h.] No "Saber quanto dura uma partida já basta pra decidir se dá tempo?", [na edição: Manter os dois modos na tela. Não indicar a opção mais curta. Pausa de 4 s após a fala.] No "Se a gente tiver que sair, dá pra parar?", [na edição: Júlio olha o menu com o filho.] No "Sozinho dá. Com o Léo não. Vou chamar ele depois.", [na edição: Dedé escolhe uma corrida curta individual.] No "Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.", [na edição: Pai combina a saída antes da largada.] No "Quantas brigas começam porque a gente manda desligar bem no meio da partida?", [na edição: Relógio, menu e escolha, nessa ordem. Sem encenar uma briga.] No "O Júlio já conhecia esse jogo.", [na edição: Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas.] No "Combinado o horário, vem a parte que quase ninguém conta pra gente.", [na edição: Helena volta ao quadro. Quatro jogos fictícios ainda fechados.] No "Num quebra-cabeça, ele testa um caminho e volta quando não dá certo.", [na edição: Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação.] No "Pra descobrir o que o jogo do seu filho pede, olha uma rodada e pensa em três perguntas.", [na edição: Destacar os comandos da corrida, depois o resultado e a nova largada.] No "Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito.", [na edição: Mesmo trajeto automático e manual. Sem classificar jogos.] No "Então não precisa trocar de jogo.", [na edição: Apoio 8. Júlio se senta ao lado de Dedé, sem pegar o controle.]
+**Na tela:** No "De longe, um jogo pode parecer só barulho e dedo correndo na tela.", [na edição: Dedé no sofá, visto de costas, com o celular. A câmera se aproxima da tela.] No "O Dedé vai correr numa pista nova.", [na edição: Menu fictício com o mapa da pista e dois pneus. Nenhum escolhido.] No "Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.", [na edição: Dedé mostra um pneu de cada vez.] No "Não faço ideia, filho. Como é que é essa pista?", [na edição: Júlio senta ao lado e olha o mapa na tela, sem tocar.] No "Tem muita curva, ó.", [na edição: Dedé passa o dedo pelo caminho da pista.] No "Antes mesmo de largar, o que o Dedé já tá precisando pensar?", [na edição: Manter o mapa e os dois pneus. Não indicar a escolha. Pausa de 4 s após a fala.] No "Vou com esse que segura. Se não der, eu troco.", [na edição: Dedé escolhe e larga. O carro chega à primeira curva.] No "Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente.", [na edição: Mapa, pneus e escolha, nessa ordem.] No "Agora repara no que o jogo oferece.", [na edição: A mesma pista duas vezes, uma com cada pneu. Sem vencedor.] No "E essa é a parte que quase ninguém conta pra gente.", [na edição: Helena volta ao quadro. Quatro jogos fictícios ainda fechados.] No "Num quebra-cabeça, ele testa um caminho e volta quando não dá certo.", [na edição: Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação.] No "Pra descobrir o que o jogo do seu filho pede, olha uma rodada e pensa em três perguntas.", [na edição: Destacar a escolha do pneu, depois o resultado e a nova largada.] No "Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito.", [na edição: Mesmo trajeto automático e manual. Sem classificar jogos.] No "Então não precisa trocar de jogo.", [na edição: Apoio 8. Júlio se senta ao lado de Dedé, sem pegar o controle.] No "E, quando ele aparecer com um jogo que você não conhece, confira três coisas antes.", [na edição: Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas.]
 
 **Fala para ElevenLabs:**
 ```text
-[curious] Pai, posso jogar com o Léo antes da gente sair?
+[warmly] De longe, um jogo pode parecer só barulho e dedo correndo na tela. Hoje a gente vai chegar mais perto. E você não precisa saber jogar.
 
-[curious] A gente sai às cinco. Dá tempo de terminar uma partida?
+[interested, animated voice] O Dedé vai correr numa pista nova. Antes da largada, o jogo deixa escolher o pneu.
 
-[thoughtful] Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.
+[thoughtful] Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.
 
-[interested, animated voice] São quatro e quarenta. Faltam vinte minutos pra sair.
+[curious] Não faço ideia, filho. Como é que é essa pista?
 
-[curious] Saber quanto dura uma partida já basta pra decidir se dá tempo? [short pause]
+[thoughtful] Tem muita curva, ó.
 
-[curious] Se a gente tiver que sair, dá pra parar?
+[curious] Antes mesmo de largar, o que o Dedé já tá precisando pensar? [short pause]
 
-[thoughtful] Sozinho dá. Com o Léo não. Vou chamar ele depois.
+[thoughtful] Vou com esse que segura. Se não der, eu troco.
 
-[warmly] Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.
+[warmly] Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente. Isso é planejamento. E a pergunta que ajudou, Como é que é essa pista?, veio do pai, que nem sabe jogar.
 
-[warmly] Quantas brigas começam porque a gente manda desligar bem no meio da partida? O Júlio perguntou antes. E quem fez a conta e escolheu o jogo que cabia foi o Dedé. Olha o planejamento aí, e ele nem começou a jogar.
+[pleased, lively voice] Agora repara no que o jogo oferece. Se a ideia não funcionar, o Dedé volta, troca o pneu e corre na mesma pista de novo. Num instante ele descobre se pensou direito. É difícil achar um lugar em que errar custe tão pouco.
 
-[confident, clear, unhurried voice] O Júlio já conhecia esse jogo. Se você não conhece, confira a idade indicada, veja com quem seu filho pode conversar ali e proteja as compras com a sua senha. Se não dá pra fazer isso agora, o jogo novo fica pra outra hora.
-
-[interested, animated voice] Combinado o horário, vem a parte que quase ninguém conta pra gente. O que o seu filho tá exercitando enquanto joga? Depende muito do jogo.
+[interested, animated voice] E essa é a parte que quase ninguém conta pra gente. O que o seu filho tá exercitando enquanto joga? Depende muito do jogo.
 
 [warmly] Num quebra-cabeça, ele testa um caminho e volta quando não dá certo. Num jogo de construção, imagina o que quer e planeja o que fazer primeiro. Numa corrida, precisa decidir rápido e segurar o dedo na hora certa. Num jogo em equipe, tem que combinar com os outros e esperar a vez.
 
@@ -41,17 +39,19 @@ Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com
 [interested, animated voice] Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito. E tudo bem, ele também joga pra se divertir. Mas, se a ideia é exercitar a decisão, tem que sobrar alguma coisa pra ele decidir.
 
 [warmly] Então não precisa trocar de jogo. Começa pelo que ele já adora. Senta do lado uma vez e tenta responder àquelas três perguntas. Você vai olhar pra essa partida com outros olhos.
+
+[confident, clear, unhurried voice] E, quando ele aparecer com um jogo que você não conhece, confira três coisas antes. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
 ```
 
 ## Parte 2. O que mudou de uma tentativa pra outra?
 
 **Clipe:** `video-a5-rodada`
 
-**Na tela:** No "Em outra tarde, o Dedé escolheu jogar sozinho.", [na edição: Mesma geometria da prática, diferente da aula 3. Júlio segura a vontade de interromper, sem mover a boca.] No "Ah, não! Pai, agora não fala!", [na edição: Dedé tenta outra vez. O pai respeita e espera o carro parar.] No "O Júlio espera o carro parar.", [na edição: Aguardar a tela de fim da tentativa. Nenhum conselho durante a corrida.] No "Quer que eu fique aqui quietinho ou quer uma dica?", [na edição: Júlio se senta ao lado. As mãos dele estão livres.] No "Fica aí. Quero te mostrar uma coisa.", [na edição: Dedé espera a bandeira.] No "Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora.", [na edição: Retomar a primeira saída e mostrar a segunda. Usar a mesma placa azul. Não realçar o dedo ainda.] No "O que você vai olhar pra descobrir se ele tentou de outro jeito?", [na edição: Congelar na largada. Não apontar os dedos. Pausa de 4 s após a fala.] No "Antes ele soltava o acelerador depois da placa.", [na edição: Mesma pista e mesmo carro em dois quadros. Dedo solta em pontos diferentes. Marcar os dois locais de saída.] No "Ó, dessa vez você passou daquele pedaço!", [na edição: Pai comenta o que percebeu.] No "É! Se eu soltar um pouquinho antes ainda, acho que dá.", [na edição: Dedé volta à largada.] No "Pra quem olha de longe, o Dedé perdeu duas vezes.", [na edição: Rever as duas tentativas, sem terceira vitória. Destacar só a mudança no instante de soltar.] No "Lembra da flexibilidade cognitiva?", [na edição: Alternar a curva e uma linha de conta sem números legíveis. Não prometer transferência automática.] No "E o Júlio nem sabe jogar esse jogo.", [na edição: Pai e filho lado a lado. O controle continua com Dedé.] No "E se, em outra rodada, ele pedir aquela dica?", [na edição: Alternativa no intervalo entre rodadas. Placa azul fixa. A mão que decide é a do filho.] No "E tem jogo que já ajuda a comparar.", [na edição: Rever as duas chegadas em linhas separadas como exemplo de recurso. Não sugerir vitória ou classificação.] No "E se ele já estiver chorando de raiva?", [na edição: Helena fala com o responsável, em hipótese. A corrida está pausada. Evitar atribuir choro à tentativa anterior.] No "E tem dia em que ele já tava chateado antes de jogar.", [na edição: Mochila da escola de Dedé junto à porta. Tela desligada. Mostrar uma tarde diferente antes da fala do filho.] No "Pai, posso jogar? Hoje nem me escolheram pro time.", [na edição: Dedé encosta a mochila no sofá e senta sem o controle.] No "Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.", [na edição: Júlio se senta ao lado. Aceitar o silêncio. Sem aparelho na mão.] No "Pode ser que ele prefira ficar quieto.", [na edição: Manter a mesma mochila. Pai e filho juntos sem tela. Deixar a expressão do menino natural.]
+**Na tela:** No "Em outra tarde, o Dedé abriu uma pista diferente.", [na edição: Mesma geometria da prática, diferente da aula 3. Júlio segura a vontade de interromper, sem mover a boca.] No "Ah, não! Pai, agora não fala!", [na edição: Dedé tenta outra vez. O pai respeita e espera o carro parar.] No "O Júlio espera o carro parar.", [na edição: Aguardar a tela de fim da tentativa. Nenhum conselho durante a corrida.] No "Quer que eu fique aqui quietinho ou quer uma dica?", [na edição: Júlio se senta ao lado. As mãos dele estão livres.] No "Fica aí. Quero te mostrar uma coisa.", [na edição: Dedé espera a bandeira.] No "Vamos rever a primeira tentativa e comparar com a segunda, que ele vai fazer agora.", [na edição: Retomar a primeira saída e mostrar a segunda. Usar a mesma placa azul. Não realçar o dedo ainda.] No "O que você vai olhar pra descobrir se ele tentou de outro jeito?", [na edição: Congelar na largada. Não apontar os dedos. Pausa de 4 s após a fala.] No "Antes ele soltava o acelerador depois da placa.", [na edição: Mesma pista e mesmo carro em dois quadros. Dedo solta em pontos diferentes. Marcar os dois locais de saída.] No "Ó, dessa vez você passou daquele pedaço!", [na edição: Pai comenta o que percebeu.] No "É! Se eu soltar um pouquinho antes ainda, acho que dá.", [na edição: Dedé volta à largada.] No "Pra quem olha de longe, o Dedé perdeu duas vezes.", [na edição: Rever as duas tentativas, sem terceira vitória. Destacar só a mudança no instante de soltar.] No "Lembra da flexibilidade cognitiva?", [na edição: Alternar a curva e uma linha de conta sem números legíveis. Não prometer transferência automática.] No "E o Júlio nem sabe jogar esse jogo.", [na edição: Pai e filho lado a lado. O controle continua com Dedé.] No "E se, em outra rodada, ele pedir aquela dica?", [na edição: Alternativa no intervalo entre rodadas. Placa azul fixa. A mão que decide é a do filho.] No "E tem jogo que já ajuda a comparar.", [na edição: Rever as duas chegadas em linhas separadas como exemplo de recurso. Não sugerir vitória ou classificação.] No "E se ele já estiver chorando de raiva?", [na edição: Helena fala com o responsável, em hipótese. A corrida está pausada. Evitar atribuir choro à tentativa anterior.] No "E tem dia em que ele já tava chateado antes de jogar.", [na edição: Mochila da escola de Dedé junto à porta. Tela desligada. Mostrar uma tarde diferente antes da fala do filho.] No "Pai, posso jogar? Hoje nem me escolheram pro time.", [na edição: Dedé encosta a mochila no sofá e senta sem o controle.] No "Poxa, filho. Quer me contar como foi? Posso ficar aqui com você.", [na edição: Júlio se senta ao lado. Aceitar o silêncio. Sem aparelho na mão.] No "Pode ser que ele prefira ficar quieto.", [na edição: Manter a mesma mochila. Pai e filho juntos sem tela. Deixar a expressão do menino natural.]
 
 **Fala para ElevenLabs:**
 ```text
-[engaging, energetic, conversational voice] Em outra tarde, o Dedé escolheu jogar sozinho. No celular, ele abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
+[engaging, energetic, conversational voice] Em outra tarde, o Dedé abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
 
 [thoughtful] Ah, não! Pai, agora não fala!
 
@@ -81,7 +81,7 @@ Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com
 
 [warmly] E tem jogo que já ajuda a comparar. Guarda a volta anterior e mostra as duas na mesma pista. Aí a pista vem do próprio jogo. Percebe? Fazer junto, dar uma pista, escolher um jogo que orienta. Os três jeitos apareceram na mesma curva.
 
-[thoughtful] E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. Poxa, filho. Você queria muito conseguir, né? Vem cá. Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali. Se o tempo acabou, dá pra acolher e encerrar do mesmo jeito.
+[thoughtful] E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. Poxa, filho. Você queria muito conseguir, né? Vem cá. Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali.
 
 [warmly] E tem dia em que ele já tava chateado antes de jogar. Imagina que o Dedé chega da escola, larga a mochila e pede o celular.
 

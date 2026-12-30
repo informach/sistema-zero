@@ -74,11 +74,11 @@
 
 [long pause]
 
-[thoughtful] Ah, pai, ainda falta um tempão!
+[thoughtful] O gato vai entrar no tênis, pai! Peraí que eu volto.
 
 [long pause]
 
-[thoughtful] Peraí, vou voltar. Olha o gato entrando no tênis!
+[thoughtful] Cabe, sim! Olha como ele se encolhe.
 
 [long pause]
 
@@ -94,15 +94,15 @@
 
 [long pause]
 
-[curious] Pai, posso jogar com o Léo antes da gente sair?
+[thoughtful] Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.
 
 [long pause]
 
-[thoughtful] Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.
+[thoughtful] Tem muita curva, ó.
 
 [long pause]
 
-[thoughtful] Sozinho dá. Com o Léo não. Vou chamar ele depois.
+[thoughtful] Vou com esse que segura. Se não der, eu troco.
 
 [long pause]
 
@@ -218,7 +218,7 @@
 
 [long pause]
 
-[thoughtful] Fácil, pai! Na janta eu te mostro!
+[thoughtful] Fácil, pai! Eu paro bem na asa e te mostro!
 
 [long pause]
 
@@ -226,7 +226,11 @@
 
 [long pause]
 
-[thoughtful] Dentro da mochila, pai! Olha a orelha dele saindo!
+[curious] Vou parar aqui, ó. Quer uma pista?
+
+[long pause]
+
+[thoughtful] Olha perto da porta. Tem uma coisa que não é de pano!
 
 [long pause]
 

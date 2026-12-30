@@ -80,15 +80,19 @@
 
 [warmly] É o segundo jeito. Ele deixou uma pista e saiu. Agora a Debinha tem um motivo pra acompanhar a história com atenção. Alguém vai querer saber o final.
 
-[warmly] Pode ser que você esteja pensando Aqui em casa ninguém me chama pra ver nada. Dá pra entrar mesmo sem convite. Só que, se eu chego perto apenas pra mandar desligar, o que será que meu filho pensa quando me vê chegando? Olha o que acontece quando o Júlio se aproxima só pra fazer companhia.
+[warmly] Pode ser que você esteja pensando Aqui em casa ninguém me chama pra ver nada. Dá pra entrar mesmo sem convite. Começa pelo que ele já tá vendo. Olha o que o Júlio faz.
 
-[thoughtful] Ah, pai, ainda falta um tempão!
+[curious] Eu ouvi você rindo lá da cozinha. O que foi?
 
-[curious] Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?
+[thoughtful] O gato vai entrar no tênis, pai! Peraí que eu volto.
 
-[thoughtful] Peraí, vou voltar. Olha o gato entrando no tênis!
+[warmly] No tênis? Ele não cabe ali, não!
 
-[pleased, lively voice] Ele podia ter dito que não. Aí o Júlio podia tentar outro dia. O que vai ficando é que o pai também aparece quando ainda tem tempo de sobra.
+[thoughtful] Cabe, sim! Olha como ele se encolhe.
+
+[pleased, lively voice] O Júlio não perguntou o que o vídeo ensina. Ele só duvidou. E o Dedé voltou o vídeo pra provar. Procurar uma prova pro que a gente tá dizendo é argumentar. Ele vai fazer isso num debate, num texto, numa conversa com você.
+
+[interested, animated voice] E ele podia ter dito que não queria companhia. Aí o Júlio tentava outro dia.
 
 [long pause]
 
@@ -124,9 +128,9 @@
 
 [interested, animated voice] Lembra da meia que sumiu? A história mostrou o pano amarelo e deu um tempinho antes de revelar o esconderijo. Tem história em que o próprio narrador pergunta Você viu o que o cachorro levou? e espera a criança pensar. Quando você achar um vídeo assim, guarda. Ele já faz uma parte do trabalho por você.
 
-[confident, clear, unhurried voice] Com os menores, veja um trecho antes, confira pra que idade serve e prefira um episódio que tenha fim. E procure a opção que desliga o próximo vídeo automático. Assim, quem decide se vai ter outro é a sua família.
+[confident, clear, unhurried voice] Com os menores, veja um trecho antes, confira pra que idade serve e prefira um episódio que tenha fim. E procure a opção que desliga o próximo vídeo automático. Assim sobra um tempinho pra ele contar o que acabou de ver.
 
-[warmly] Olha quanta coisa a gente encontrou em vídeos que eles já iam assistir. Reparar, lembrar, prever, escolher, desconfiar. Tudo isso sem nenhum minuto a mais de tela.
+[warmly] Olha quanta coisa coube em vídeos que eles já iam assistir. Reparar, lembrar, prever, provar, escolher, desconfiar. E foi a tela que deixou voltar, parar e olhar de novo.
 
 [pleased, lively voice] E, se amanhã passar um avião e você disser Olhei pro motor dessa vez, hein?, seu filho vai saber que você prestou atenção. Às vezes a melhor parte do vídeo é a conversa que sobra depois que ele acaba.
 

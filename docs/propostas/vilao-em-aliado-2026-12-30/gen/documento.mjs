@@ -1,6 +1,6 @@
 /** Escreve o FERRAMENTAS.md do curso com o mesmo texto do canvas. node gen/documento.mjs */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
-import { REPO } from './base.mjs'; import { MEDE, ATIV, CASA, SITUACAO, REUSO, FORA, TREINO } from './ferramentas.mjs'
+import { REPO } from './base.mjs'; import { FOCO, REGUA, MEDE, ATIV, CASA, REUSO, FORA, TREINO } from './ferramentas.mjs'
 const PASTA = `${REPO}docs/aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/`
 /* lê os roteiros: as falas de cada aula e o texto que hoje descreve a atividade */
 const aulas = []; for (const a of readdirSync(PASTA).filter((x) => /^aulas-.*\.txt$/.test(x)).sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6)))) for (const l of readFileSync(PASTA + a, 'utf8').split(/\r?\n/)) {
@@ -8,16 +8,24 @@ const aulas = []; for (const a of readdirSync(PASTA).filter((x) => /^aulas-.*\.t
 const falta = []
 for (const f of ATIV) if (!aulas[f.n - 1].falas.some((t) => t.includes(f.deixa))) falta.push(`deixa da aula ${f.n}: ${f.deixa}`)
 if (falta.length) { console.error('Não bate com o roteiro:\n' + falta.join('\n')); process.exit(1) }
-const ficha = (f, titulo) => [`### ${titulo ?? f.nome}`, '', `- **Pra quê:** ${f.pra}`, f.caso && `- **O caso:** ${f.caso}`, `- **Onde:** ${f.onde}`, f.deixa && `- **Deixa no vídeo:** “${f.deixa.replace(/“/g, '‘').replace(/”/g, '’')}”`, `- **Quando:** ${f.quando}`, f.volta && `- **Quando voltar:** ${f.volta}`, f.evite && `- **Quando não usar:** ${f.evite}`, '- **Como:**', ...f.como.map((t, i) => `  ${i + 1}. ${t}`), `- **O que fica guardado:** ${f.fica}`, f.leva && `- **Pra onde vai:** ${f.leva}.`, f.base && `- **Do que é feita:** ${f.base}`, ''].filter((x) => x !== undefined && x !== false).join('\n')
+const ficha = (f, titulo) => [`### ${titulo ?? f.nome}`, '', `- **Pra quê:** ${f.pra}`, f.uso && `- **Uso da tela:** ${f.uso}`, `- **A tela permite:** ${f.tela}`, `- **O filho exercita:** ${f.exercita}`, `- **Onde isso ajuda:** ${f.serve}`, f.caso && `- **O caso:** ${f.caso}`, `- **Onde:** ${f.onde}`, f.deixa && `- **Deixa no vídeo:** “${f.deixa.replace(/“/g, '‘').replace(/”/g, '’')}”`, `- **Quando:** ${f.quando}`, f.volta && `- **Quando voltar:** ${f.volta}`, f.evite && `- **Quando não usar:** ${f.evite}`, '- **Como:**', ...f.como.map((t, i) => `  ${i + 1}. ${t}`), `- **O que fica guardado:** ${f.fica}`, f.leva && `- **Pra onde vai:** ${f.leva}.`, f.base && `- **Do que é feita:** ${f.base}`, ''].filter((x) => x !== undefined && x !== false).join('\n')
 const md = `# Onde, quando e como usar cada atividade e cada ferramenta
 
 Guia de **Transformando o vilão em aliado**. Serve para quem grava, para quem programa e para quem atende a família. As telas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md), que **aguarda aprovação**: nada daqui mudou no aplicativo ainda.
 
 Este arquivo é gerado por \`docs/propostas/vilao-em-aliado-2026-12-30/gen/documento.mjs\`, a partir de \`gen/ferramentas.mjs\`. Para mudar um texto, mude lá e rode de novo. O gerador confere se as deixas continuam iguais às dos roteiros.
 
-## O critério
+## O foco
 
-O curso muda o adulto: ele chega preocupado com a tela e sai sabendo usar o interesse do filho. Uma atividade ou ferramenta só fica se ajudar nisso. Cada uma tem **um propósito só**, traz um **caso que não está no vídeo** e termina com **uma coisa para fazer em casa**.
+**${FOCO}**
+
+Tudo no curso gira em torno disso: aula, atividade, ferramenta e apostila. **Tempo de tela não é o assunto.** A aula 1 passa por ele de leve, e mais nada pergunta, mede ou aconselha sobre horário, limite ou hora de parar.
+
+Cada item responde a quatro perguntas. Se não responder, sai:
+
+${REGUA.map(([t, s], i) => `${i + 1}. **${t}** ${s}`).join('\n')}
+
+Cada atividade tem **um propósito só**, traz um **caso que não está no vídeo** e fecha com o mesmo quadro: **a tela permitiu, ele exercitou, onde isso ajuda**. Depois vem uma coisa para fazer em casa. O gerador das telas reprova a que fechar sem esse quadro ou falar de tempo de tela.
 
 ## O que o curso promete e o que a gente mede
 
@@ -25,11 +33,11 @@ O curso muda o adulto: ele chega preocupado com a tela e sai sabendo usar o inte
 |---|---|---|---|---|---|
 ${MEDE.map((m) => `| “${m.p}” | ${m.q} | ${m.aula} | ${m.antes} | ${m.depois} | ${m.muda} |`).join('\n')}
 
-As quatro perguntas são sobre o adulto. A equipe vê só os números somados, sem nome, e nunca o texto escrito. O curso não promete nem mede nota na escola, menos tempo de tela ou alguma habilidade do filho.
+As quatro perguntas são sobre o adulto. A equipe vê só os números somados, sem nome, e nunca o texto escrito. O curso não promete nem mede nota na escola ou alguma habilidade do filho. A pergunta 1 não tem resposta certa, e a imagem ao lado não dá exemplo, para não induzir.
 
 ## Quem é o filho
 
-O cadastro é o primeiro passo do mapa, na aula 1: a idade e um desenho. A partir daí, todas as atividades e ferramentas mostram “Seu filho, 8 anos” com esse desenho, e é nesse botão que a pessoa troca ou acrescenta outro filho. O nome não é pedido. Quem já tem os filhos no Kids escolhe pelo nome. Quem comprou só o curso não precisa de “Minha família”.
+O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido), **menino ou menina** e **idade**. A partir daí, os textos falam do Theo ou da Lara, com “ele” ou “ela”, e todas as atividades e ferramentas mostram “Theo, 8 anos”. É nesse botão que a pessoa troca ou acrescenta outro filho. Quem já tem os filhos no Kids escolhe pelo nome e só responde se é menino ou menina, porque o Kids não guarda isso. Quem comprou só o curso não precisa de “Minha família”.
 
 ## As atividades das aulas
 
@@ -38,7 +46,7 @@ ${ATIV.map((f) => ficha(f, `Aula ${f.n}. ${f.nome}`)).join('\n')}
 
 Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. Quem comprou só o curso usa todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
 
-| O que está acontecendo | Ferramenta |
+| Quando | Ferramenta |
 |---|---|
 ${CASA.map((f) => `| ${f.quando} | ${f.nome} |`).join('\n')}
 | Um desconhecido pediu foto, contato, dinheiro ou segredo | Aconteceu algo estranho |
@@ -67,7 +75,7 @@ Esse curso precisa de duas liberações: o Estúdio aberto na conta do adulto qu
 
 ## Para quem grava
 
-- As falas dos roteiros não mudam. A última fala de cada aula já chama a atividade pelo nome.
+- As falas já estão ajustadas ao foco. As aulas 4, 5 e 10 mudaram em 30/12/2026: a aula 5 abre com o Dedé escolhendo o pneu do carro, e não com o horário de sair. A última fala de cada aula chama a atividade pelo nome.
 - Não explique botões nem antecipe o resultado da atividade.
 - O texto que aparece embaixo do nome da atividade muda **quando a atividade nova entrar no ar**, não antes:
 
@@ -79,7 +87,9 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 
 ## Para quem programa
 
-- O mapa e a idade passam a chegar em todas as atividades. Hoje só o plano recebe.
+- O mapa, o nome, menino ou menina e a idade passam a chegar em todas as atividades. Hoje só o plano e o banco de ideias recebem o mapa.
+- Todo texto que fala do filho tem a versão com “ele” e a versão com “ela”.
+- As 425 ideias passam a dizer o que a tela permite. As que dispensam a tela são trocadas.
 - A aula 1 ganha uma parte antes do primeiro vídeo (“Antes de começar”), e a aula 10, uma parte no fim (“Antes de ir”).
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
@@ -89,8 +99,8 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 ## Para quem atende
 
 - “Não sei por onde começar”: aula 1, até o mapa. Depois, “Ideia pra agora”.
-- “Tenho dois filhos”: toque em “Seu filho, 8 anos” e em “Acrescentar outro filho”. Cada um tem o próprio mapa e o próprio plano.
-- “Ele não quis”: “Meu plano”, opção “Não quis agora”. A resposta sugere outra hora ou outro assunto.
+- “Tenho dois filhos”: toque no nome do filho, no alto da atividade, e em “Acrescentar outro filho”. Cada um tem o próprio mapa e o próprio plano.
+- “Ele não quis”: “Plano Telas Aliadas”, na página do curso, opção “Não quis agora”. A resposta sugere outra hora ou outro assunto.
 - “Mudei de ideia sobre o que marquei”: “Fazer de novo” na atividade da aula. O plano acompanha.
 - Relato de perigo com a criança: mande abrir “Aconteceu algo estranho” na hora.
 `

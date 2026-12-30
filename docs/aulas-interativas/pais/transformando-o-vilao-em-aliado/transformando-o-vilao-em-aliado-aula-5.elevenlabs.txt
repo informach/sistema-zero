@@ -1,24 +1,22 @@
-[curious] Pai, posso jogar com o Léo antes da gente sair?
+[warmly] De longe, um jogo pode parecer só barulho e dedo correndo na tela. Hoje a gente vai chegar mais perto. E você não precisa saber jogar.
 
-[curious] A gente sai às cinco. Dá tempo de terminar uma partida?
+[interested, animated voice] O Dedé vai correr numa pista nova. Antes da largada, o jogo deixa escolher o pneu.
 
-[thoughtful] Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.
+[thoughtful] Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.
 
-[interested, animated voice] São quatro e quarenta. Faltam vinte minutos pra sair.
+[curious] Não faço ideia, filho. Como é que é essa pista?
 
-[curious] Saber quanto dura uma partida já basta pra decidir se dá tempo? [short pause]
+[thoughtful] Tem muita curva, ó.
 
-[curious] Se a gente tiver que sair, dá pra parar?
+[curious] Antes mesmo de largar, o que o Dedé já tá precisando pensar? [short pause]
 
-[thoughtful] Sozinho dá. Com o Léo não. Vou chamar ele depois.
+[thoughtful] Vou com esse que segura. Se não der, eu troco.
 
-[warmly] Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.
+[warmly] Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente. Isso é planejamento. E a pergunta que ajudou, Como é que é essa pista?, veio do pai, que nem sabe jogar.
 
-[warmly] Quantas brigas começam porque a gente manda desligar bem no meio da partida? O Júlio perguntou antes. E quem fez a conta e escolheu o jogo que cabia foi o Dedé. Olha o planejamento aí, e ele nem começou a jogar.
+[pleased, lively voice] Agora repara no que o jogo oferece. Se a ideia não funcionar, o Dedé volta, troca o pneu e corre na mesma pista de novo. Num instante ele descobre se pensou direito. É difícil achar um lugar em que errar custe tão pouco.
 
-[confident, clear, unhurried voice] O Júlio já conhecia esse jogo. Se você não conhece, confira a idade indicada, veja com quem seu filho pode conversar ali e proteja as compras com a sua senha. Se não dá pra fazer isso agora, o jogo novo fica pra outra hora.
-
-[interested, animated voice] Combinado o horário, vem a parte que quase ninguém conta pra gente. O que o seu filho tá exercitando enquanto joga? Depende muito do jogo.
+[interested, animated voice] E essa é a parte que quase ninguém conta pra gente. O que o seu filho tá exercitando enquanto joga? Depende muito do jogo.
 
 [warmly] Num quebra-cabeça, ele testa um caminho e volta quando não dá certo. Num jogo de construção, imagina o que quer e planeja o que fazer primeiro. Numa corrida, precisa decidir rápido e segurar o dedo na hora certa. Num jogo em equipe, tem que combinar com os outros e esperar a vez.
 
@@ -28,9 +26,11 @@
 
 [warmly] Então não precisa trocar de jogo. Começa pelo que ele já adora. Senta do lado uma vez e tenta responder àquelas três perguntas. Você vai olhar pra essa partida com outros olhos.
 
+[confident, clear, unhurried voice] E, quando ele aparecer com um jogo que você não conhece, confira três coisas antes. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
+
 [long pause]
 
-[engaging, energetic, conversational voice] Em outra tarde, o Dedé escolheu jogar sozinho. No celular, ele abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
+[engaging, energetic, conversational voice] Em outra tarde, o Dedé abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
 
 [thoughtful] Ah, não! Pai, agora não fala!
 
@@ -60,7 +60,7 @@
 
 [warmly] E tem jogo que já ajuda a comparar. Guarda a volta anterior e mostra as duas na mesma pista. Aí a pista vem do próprio jogo. Percebe? Fazer junto, dar uma pista, escolher um jogo que orienta. Os três jeitos apareceram na mesma curva.
 
-[thoughtful] E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. Poxa, filho. Você queria muito conseguir, né? Vem cá. Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali. Se o tempo acabou, dá pra acolher e encerrar do mesmo jeito.
+[thoughtful] E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. Poxa, filho. Você queria muito conseguir, né? Vem cá. Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali.
 
 [warmly] E tem dia em que ele já tava chateado antes de jogar. Imagina que o Dedé chega da escola, larga a mochila e pede o celular.
 

@@ -4,63 +4,59 @@ Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentati
 
 [Ensaiar a aula](ensaio.html#5)
 
-## 1. Só uma partida?
+## 1. Qual pneu?
 
 Parte 1 · Situação · [Ensaiar](ensaio.html#5-1)
 
+**Helena**
+
+De longe, um jogo pode parecer só barulho e dedo correndo na tela. Hoje a gente vai chegar mais perto. E você não precisa saber jogar.
+
+**Helena narra**
+
+O Dedé vai correr numa pista nova. Antes da largada, o jogo deixa escolher o pneu.
+
 **Dedé**
 
-Pai, posso jogar com o Léo antes da gente sair?
+Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.
 
 **Júlio**
 
-A gente sai às cinco. Dá tempo de terminar uma partida?
+Não faço ideia, filho. Como é que é essa pista?
 
 **Dedé**
 
-Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.
+Tem muita curva, ó.
 
-**Helena**
+**Helena narra**
 
-São quatro e quarenta. Faltam vinte minutos pra sair.
-
-**Helena**
-
-Saber quanto dura uma partida já basta pra decidir se dá tempo?
+Antes mesmo de largar, o que o Dedé já tá precisando pensar?
 
 Esperar 4 segundos em silêncio.
 
-## 2. Dá pra sair no meio?
+## 2. Se não der, eu troco
 
 Parte 1 · Resposta · [Ensaiar](ensaio.html#5-2)
 
-**Júlio**
-
-Se a gente tiver que sair, dá pra parar?
-
 **Dedé**
 
-Sozinho dá. Com o Léo não. Vou chamar ele depois.
-
-**Júlio**
-
-Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.
+Vou com esse que segura. Se não der, eu troco.
 
 **Helena**
 
-Quantas brigas começam porque a gente manda desligar bem no meio da partida? O Júlio perguntou antes. E quem fez a conta e escolheu o jogo que cabia foi o Dedé. Olha o planejamento aí, e ele nem começou a jogar.
+Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente. Isso é planejamento. E a pergunta que ajudou, “Como é que é essa pista?”, veio do pai, que nem sabe jogar.
 
 **Helena**
 
-O Júlio já conhecia esse jogo. Se você não conhece, confira a idade indicada, veja com quem seu filho pode conversar ali e proteja as compras com a sua senha. Se não dá pra fazer isso agora, o jogo novo fica pra outra hora.
+Agora repara no que o jogo oferece. Se a ideia não funcionar, o Dedé volta, troca o pneu e corre na mesma pista de novo. Num instante ele descobre se pensou direito. É difícil achar um lugar em que errar custe tão pouco.
 
-## 3. O que esse jogo pede dele?
+## 3. Cada jogo pede uma coisa
 
 Parte 1 · Explicação · [Ensaiar](ensaio.html#5-3)
 
 **Helena**
 
-Combinado o horário, vem a parte que quase ninguém conta pra gente. O que o seu filho tá exercitando enquanto joga? Depende muito do jogo.
+E essa é a parte que quase ninguém conta pra gente. O que o seu filho tá exercitando enquanto joga? Depende muito do jogo.
 
 **Helena**
 
@@ -82,13 +78,17 @@ Parte 1 · Aplicação · [Ensaiar](ensaio.html#5-4)
 
 Então não precisa trocar de jogo. Começa pelo que ele já adora. Senta do lado uma vez e tenta responder àquelas três perguntas. Você vai olhar pra essa partida com outros olhos.
 
+**Helena**
+
+E, quando ele aparecer com um jogo que você não conhece, confira três coisas antes. A idade indicada, com quem ele pode conversar ali e se as compras pedem a sua senha.
+
 ## 5. De novo nessa curva
 
 Parte 2 · Situação · [Ensaiar](ensaio.html#5-5)
 
 **Helena narra**
 
-Em outra tarde, o Dedé escolheu jogar sozinho. No celular, ele abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
+Em outra tarde, o Dedé abriu uma pista diferente. Na primeira tentativa, ele saiu da pista bem na curva. O Júlio tá quase dando uma dica.
 
 **Dedé**
 
@@ -156,13 +156,13 @@ E se, em outra rodada, ele pedir aquela dica? “Filho, repara na placa azul. On
 
 E tem jogo que já ajuda a comparar. Guarda a volta anterior e mostra as duas na mesma pista. Aí a pista vem do próprio jogo. Percebe? Fazer junto, dar uma pista, escolher um jogo que orienta. Os três jeitos apareceram na mesma curva.
 
-## 8. Foi antes ou depois do jogo?
+## 8. Do que ele precisa agora?
 
 Parte 2 · Aplicação · [Ensaiar](ensaio.html#5-8)
 
 **Helena**
 
-E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. “Poxa, filho. Você queria muito conseguir, né? Vem cá.” Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali. Se o tempo acabou, dá pra acolher e encerrar do mesmo jeito.
+E se ele já estiver chorando de raiva? Aí eu guardaria a dica pra depois. “Poxa, filho. Você queria muito conseguir, né? Vem cá.” Ele não vai conseguir ouvir sobre placa nenhuma agora. Primeiro se acalma, com você ali.
 
 **Helena**
 

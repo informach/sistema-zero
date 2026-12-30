@@ -202,23 +202,31 @@ Parte 2 · Aplicação · [Ensaiar](ensaio.html#4-8)
 
 **Helena**
 
-Pode ser que você esteja pensando “Aqui em casa ninguém me chama pra ver nada”. Dá pra entrar mesmo sem convite. Só que, se eu chego perto apenas pra mandar desligar, o que será que meu filho pensa quando me vê chegando? Olha o que acontece quando o Júlio se aproxima só pra fazer companhia.
-
-**Dedé**
-
-Ah, pai, ainda falta um tempão!
+Pode ser que você esteja pensando “Aqui em casa ninguém me chama pra ver nada”. Dá pra entrar mesmo sem convite. Começa pelo que ele já tá vendo. Olha o que o Júlio faz.
 
 **Júlio**
 
-Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?
+Eu ouvi você rindo lá da cozinha. O que foi?
 
 **Dedé**
 
-Peraí, vou voltar. Olha o gato entrando no tênis!
+O gato vai entrar no tênis, pai! Peraí que eu volto.
+
+**Júlio**
+
+No tênis? Ele não cabe ali, não!
+
+**Dedé**
+
+Cabe, sim! Olha como ele se encolhe.
 
 **Helena**
 
-Ele podia ter dito que não. Aí o Júlio podia tentar outro dia. O que vai ficando é que o pai também aparece quando ainda tem tempo de sobra.
+O Júlio não perguntou o que o vídeo ensina. Ele só duvidou. E o Dedé voltou o vídeo pra provar. Procurar uma prova pro que a gente tá dizendo é argumentar. Ele vai fazer isso num debate, num texto, numa conversa com você.
+
+**Helena**
+
+E ele podia ter dito que não queria companhia. Aí o Júlio tentava outro dia.
 
 ## 9. Um atrás do outro
 
@@ -304,7 +312,7 @@ Lembra da meia que sumiu? A história mostrou o pano amarelo e deu um tempinho a
 
 **Helena**
 
-Com os menores, veja um trecho antes, confira pra que idade serve e prefira um episódio que tenha fim. E procure a opção que desliga o próximo vídeo automático. Assim, quem decide se vai ter outro é a sua família.
+Com os menores, veja um trecho antes, confira pra que idade serve e prefira um episódio que tenha fim. E procure a opção que desliga o próximo vídeo automático. Assim sobra um tempinho pra ele contar o que acabou de ver.
 
 ## 13. Vou lembrar disso
 
@@ -312,7 +320,7 @@ Parte 3 · Fechamento · [Ensaiar](ensaio.html#4-13)
 
 **Helena**
 
-Olha quanta coisa a gente encontrou em vídeos que eles já iam assistir. Reparar, lembrar, prever, escolher, desconfiar. Tudo isso sem nenhum minuto a mais de tela.
+Olha quanta coisa coube em vídeos que eles já iam assistir. Reparar, lembrar, prever, provar, escolher, desconfiar. E foi a tela que deixou voltar, parar e olhar de novo.
 
 **Helena**
 

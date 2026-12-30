@@ -4,49 +4,49 @@ Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentati
 
 [Fala integral](../transformando-o-vilao-em-aliado-aula-5.roteiro.md) · [Direção e continuidade](README.md) · [Alinhamento](ALINHAMENTO.md)
 
-## video-a5-antes · Antes de entrar na partida
+## video-a5-antes · O que esse jogo pede dele?
 
-Combinar uma parada possível, conferir a segurança e descobrir o que o jogo pede da criança. Cerca de 144 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
+Enxergar o que um jogo exercita e o que ele deixa a criança testar, mesmo sem saber jogar. Cerca de 154 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Pai, posso jogar com o Léo antes da gente sair?” | proximo | Dedé espera a resposta no menu. Relógio marca quatro e quarenta. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 2 | “A gente sai às cinco. Dá tempo de terminar uma partida?” | proximo | Pai olha o relógio e a mochila junto à porta. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 3 | “Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.” | proximo | Mostrar duas modalidades fictícias com duração aproximada. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 4 | “São quatro e quarenta.” | medio-da-professora | No relógio, mostrar o intervalo das 16h40 às 17h. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
-| 5 | “Saber quanto dura uma partida já basta pra decidir se dá tempo?” | medio-da-professora | Manter os dois modos na tela. Não indicar a opção mais curta. Pausa de 4 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Situação |
-| 6 | “Se a gente tiver que sair, dá pra parar?” | proximo | Júlio olha o menu com o filho. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 7 | “Sozinho dá. Com o Léo não. Vou chamar ele depois.” | proximo | Dedé escolhe uma corrida curta individual. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 8 | “Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.” | proximo | Pai combina a saída antes da largada. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 9 | “Quantas brigas começam porque a gente manda desligar bem no meio da partida?” | medio-da-professora | Relógio, menu e escolha, nessa ordem. Sem encenar uma briga. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 10 | “O Júlio já conhecia esse jogo.” | medio-da-professora | Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Resposta |
-| 11 | “Combinado o horário, vem a parte que quase ninguém conta pra gente.” | medio-da-professora | Helena volta ao quadro. Quatro jogos fictícios ainda fechados. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 12 | “Num quebra-cabeça, ele testa um caminho e volta quando não dá certo.” | comparacao | Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 13 | “Pra descobrir o que o jogo do seu filho pede, olha uma rodada e pensa em três perguntas.” | medio-da-professora | Destacar os comandos da corrida, depois o resultado e a nova largada. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 14 | “Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito.” | medio-da-professora | Mesmo trajeto automático e manual. Sem classificar jogos. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 15 | “Então não precisa trocar de jogo.” | medio-da-professora | Apoio 8. Júlio se senta ao lado de Dedé, sem pegar o controle. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 1 | “De longe, um jogo pode parecer só barulho e dedo correndo na tela.” | medio-da-professora | Dedé no sofá, visto de costas, com o celular. A câmera se aproxima da tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |
+| 2 | “O Dedé vai correr numa pista nova.” | conjunto | Menu fictício com o mapa da pista e dois pneus. Nenhum escolhido. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 3 | “Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.” | proximo | Dedé mostra um pneu de cada vez. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 4 | “Não faço ideia, filho. Como é que é essa pista?” | proximo | Júlio senta ao lado e olha o mapa na tela, sem tocar. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 5 | “Tem muita curva, ó.” | proximo | Dedé passa o dedo pelo caminho da pista. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 6 | “Antes mesmo de largar, o que o Dedé já tá precisando pensar?” | proximo | Manter o mapa e os dois pneus. Não indicar a escolha. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Situação |
+| 7 | “Vou com esse que segura. Se não der, eu troco.” | proximo | Dedé escolhe e larga. O carro chega à primeira curva. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 8 | “Ele olhou a pista, comparou os dois pneus e escolheu pensando no que vinha pela frente.” | medio-da-professora | Mapa, pneus e escolha, nessa ordem. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
+| 9 | “Agora repara no que o jogo oferece.” | medio-da-professora | A mesma pista duas vezes, uma com cada pneu. Sem vencedor. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Resposta |
+| 10 | “E essa é a parte que quase ninguém conta pra gente.” | medio-da-professora | Helena volta ao quadro. Quatro jogos fictícios ainda fechados. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 11 | “Num quebra-cabeça, ele testa um caminho e volta quando não dá certo.” | comparacao | Um jogo fictício por vez, na ordem da fala. Mostrar a ação da criança, sem pontuação. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 12 | “Pra descobrir o que o jogo do seu filho pede, olha uma rodada e pensa em três perguntas.” | medio-da-professora | Destacar a escolha do pneu, depois o resultado e a nova largada. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 13 | “Se o carro faz a curva sozinho, o Dedé pode se divertir do mesmo jeito.” | medio-da-professora | Mesmo trajeto automático e manual. Sem classificar jogos. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 14 | “Então não precisa trocar de jogo.” | medio-da-professora | Apoio 8. Júlio se senta ao lado de Dedé, sem pegar o controle. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 15 | “E, quando ele aparecer com um jogo que você não conhece, confira três coisas antes.” | medio-da-professora | Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Aplicação |
 
-**Dedé** “Pai, posso jogar com o Léo antes da gente sair?”
+**Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-**Júlio** “A gente sai às cinco. Dá tempo de terminar uma partida?”
+- Linha 8. “Como é que é essa pista?”
 
-**Dedé** “Depende. Tem uma que demora meia hora. A de corrida acaba rapidinho.”
+**Dedé** “Pai, qual você pegaria? Esse aqui corre mais. Esse outro segura melhor na curva.”
 
-**Júlio** “Se a gente tiver que sair, dá pra parar?”
+**Júlio** “Não faço ideia, filho. Como é que é essa pista?”
 
-**Dedé** “Sozinho dá. Com o Léo não. Vou chamar ele depois.”
+**Dedé** “Tem muita curva, ó.”
 
-**Júlio** “Fechado. Daqui a pouco eu te aviso pra dar tempo de guardar e calçar o tênis.”
+**Dedé** “Vou com esse que segura. Se não der, eu troco.”
 
-**Último quadro.** Apoio 8. Júlio se senta ao lado de Dedé, sem pegar o controle.
+**Último quadro.** Mostrar um cuidado por vez no aparelho do adulto. Não simular menus de marcas.
 
 ## video-a5-rodada · O que mudou de uma tentativa pra outra?
 
-Reconhecer uma mudança de estratégia e regular a ajuda quando a criança se frustra. Cerca de 190 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
+Reconhecer uma mudança de estratégia e regular a ajuda quando a criança se frustra. Cerca de 183 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Em outra tarde, o Dedé escolheu jogar sozinho.” | conjunto | Mesma geometria da prática, diferente da aula 3. Júlio segura a vontade de interromper, sem mover a boca. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 1 | “Em outra tarde, o Dedé abriu uma pista diferente.” | conjunto | Mesma geometria da prática, diferente da aula 3. Júlio segura a vontade de interromper, sem mover a boca. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
 | 2 | “Ah, não! Pai, agora não fala!” | proximo | Dedé tenta outra vez. O pai respeita e espera o carro parar. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
 | 3 | “O Júlio espera o carro parar.” | conjunto | Aguardar a tela de fim da tentativa. Nenhum conselho durante a corrida. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
 | 4 | “Quer que eu fique aqui quietinho ou quer uma dica?” | proximo | Júlio se senta ao lado. As mãos dele estão livres. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |

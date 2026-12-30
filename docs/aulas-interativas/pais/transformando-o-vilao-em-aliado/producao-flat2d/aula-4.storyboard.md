@@ -61,7 +61,7 @@ Entrar na conversa pelo que o filho viu e reconhecer o que ele exercitou ao comp
 
 ## video-a4-historia · Uma pausa que cabe na história
 
-Dar espaço pra uma previsão, reconhecer quando a criança só quer ouvir e se aproximar sem convite. Cerca de 174 s com as pausas. Cenário `sala`. Grupo de objetos `tv`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Dar espaço pra uma previsão, reconhecer quando a criança só quer ouvir e se aproximar sem convite. Cerca de 178 s com as pausas. Cenário `sala`. Grupo de objetos `tv`. Elenco helena, julio, dede-inventor, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -83,11 +83,13 @@ Dar espaço pra uma previsão, reconhecer quando a criança só quer ouvir e se 
 | 16 | “E quando não dá pra ficar?” | medio-da-professora | Retomar o instante antes da revelação. Júlio se levanta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
 | 17 | “Eu acho que foi o cachorro, hein? Depois me conta se eu acertei!” | proximo | Júlio sai de quadro. A criança segue vendo a história. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
 | 18 | “É o segundo jeito.” | medio-da-professora | Debinha olha a tela e depois a porta por onde o pai saiu. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
-| 19 | “Pode ser que você esteja pensando Aqui em casa ninguém me chama pra ver nada.” | medio-da-professora | Apoio 6. Outra tarde, com o horário de terminar ainda distante. Júlio aparece à porta da sala. Deixar o tablet da cena anterior fora do quadro. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 20 | “Ah, pai, ainda falta um tempão!” | proximo | Dedé olha para Júlio e protege a tela por um instante, sem desligar. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
-| 21 | “Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?” | proximo | Júlio espera fora do sofá e não toca no aparelho. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
-| 22 | “Peraí, vou voltar. Olha o gato entrando no tênis!” | proximo | Primeiro vídeo do gato. Mostrar o tênis. Dedé abre espaço no sofá. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
-| 23 | “Ele podia ter dito que não.” | medio-da-professora | Os dois assistem. Evitar interrogatório ou moral da história na tela. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
+| 19 | “Pode ser que você esteja pensando Aqui em casa ninguém me chama pra ver nada.” | medio-da-professora | Apoio 6. Outra tarde. Júlio aparece à porta da sala. Deixar o tablet da cena anterior fora do quadro. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 20 | “Eu ouvi você rindo lá da cozinha. O que foi?” | proximo | Júlio espera fora do sofá e não toca no aparelho. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 21 | “O gato vai entrar no tênis, pai! Peraí que eu volto.” | proximo | Primeiro vídeo do gato. Mostrar o tênis. Dedé abre espaço no sofá. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 22 | “No tênis? Ele não cabe ali, não!” | proximo | Júlio senta ao lado, com cara de quem duvida. O gato ainda fora do tênis. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 23 | “Cabe, sim! Olha como ele se encolhe.” | proximo | Dedé volta e para bem na hora em que o gato entra. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
+| 24 | “O Júlio não perguntou o que o vídeo ensina.” | medio-da-professora | O instante parado do gato entrando no tênis. Evitar interrogatório ou moral da história na tela. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
+| 25 | “E ele podia ter dito que não queria companhia.” | medio-da-professora | Os dois voltam a assistir. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
@@ -112,17 +114,19 @@ Dar espaço pra uma previsão, reconhecer quando a criança só quer ouvir e se 
 
 **Júlio** “Eu acho que foi o cachorro, hein? Depois me conta se eu acertei!”
 
-**Dedé** “Ah, pai, ainda falta um tempão!”
+**Júlio** “Eu ouvi você rindo lá da cozinha. O que foi?”
 
-**Júlio** “Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?”
+**Dedé** “O gato vai entrar no tênis, pai! Peraí que eu volto.”
 
-**Dedé** “Peraí, vou voltar. Olha o gato entrando no tênis!”
+**Júlio** “No tênis? Ele não cabe ali, não!”
 
-**Último quadro.** Os dois assistem. Evitar interrogatório ou moral da história na tela.
+**Dedé** “Cabe, sim! Olha como ele se encolhe.”
+
+**Último quadro.** Os dois voltam a assistir.
 
 ## video-a4-conferir · Quem escolheu esse vídeo?
 
-Perceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e procurar conteúdos que deixem a criança participar. Cerca de 204 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor.
+Perceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e procurar conteúdos que deixem a criança participar. Cerca de 205 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -142,8 +146,8 @@ Perceber quem escolhe o próximo vídeo, separar informação, opinião e propag
 | 14 | “Aí vocês conferem o que interessa.” | medio-da-professora | Apoio 7. Separar opinião, relação comercial e teste. Nenhuma compra. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
 | 15 | “Agora, nem sempre dá pra assistir com ele.” | medio-da-professora | Júlio na cozinha, de costas. Na sala, o aparelho ainda sem vídeo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 | 16 | “Lembra da meia que sumiu?” | medio-da-professora | Rever o pano amarelo. Mostrar pausa real, replay e descoberta. Sem exigir que a criança fale. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 17 | “Com os menores, veja um trecho antes, confira pra que idade serve e prefira um episódio que tenha fim.” | medio-da-professora | Adulto escolhe um episódio, fecha ao final e guarda o aparelho. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Aplicação |
-| 18 | “Olha quanta coisa a gente encontrou em vídeos que eles já iam assistir.” | medio-da-professora | Rever motor, meia, skate e selo, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 17 | “Com os menores, veja um trecho antes, confira pra que idade serve e prefira um episódio que tenha fim.” | medio-da-professora | Adulto escolhe um episódio. Quando acaba, a última cena fica parada e a criança conta para o adulto. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Aplicação |
+| 18 | “Olha quanta coisa coube em vídeos que eles já iam assistir.” | medio-da-professora | Rever motor, meia, gato, skate e selo, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 19 | “E, se amanhã passar um avião e você disser Olhei pro motor dessa vez, hein?, seu filho vai saber que você prestou atenção.” | medio-da-professora | Pai e filho olham o avião. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
 | 20 | “Agora é a sua vez.” | medio-da-professora | Encerrar no acesso à prática. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 

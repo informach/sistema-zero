@@ -6,11 +6,11 @@ Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentati
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Antes de entrar na partida | Combinar uma parada possível, conferir a segurança e descobrir o que o jogo pede da criança. |
+| 1. O que esse jogo pede dele? | Enxergar o que um jogo exercita e o que ele deixa a criança testar, mesmo sem saber jogar. |
 | 2. O que mudou de uma tentativa pra outra? | Reconhecer uma mudança de estratégia e regular a ajuda quando a criança se frustra. |
 | 3. Quando o jogo vira assunto | Agir diante de um contato estranho, abrir espaço para o relato do filho e, se quiser, montar um jogo pra ele. |
 
-Apostila para baixar na aula 1. Pág. 8 • Uma rodada do lado dele • Pág. 9 • Antes de liberar um jogo
+Apostila para baixar na aula 1. Pág. 8 • Uma rodada do lado dele • Pág. 9 • Cuidados com um jogo novo
 
 ### Uma rodada do seu lado
 
