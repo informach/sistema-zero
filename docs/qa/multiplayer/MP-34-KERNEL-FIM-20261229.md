@@ -120,4 +120,64 @@ apagada depois), com o kernel compilado duas vezes da fonte: `gerar.ts` do pacot
 Nenhuma.
 
 
-<!-- CI -->
+## CI
+
+- `qa/multiplayer-kernel-fim-b` (`db518b3af0`, origin/staging `810656c18b` juntada, run
+  [52753044379](https://github.com/informach/sistema-zero/actions/runs/52753044379)): 56 jobs verdes,
+  todos os do Multiplayer inclusive; reprovou só o `ci-pacotes`, duas vezes igual, num teste do
+  Pinta no member-shell (`pinta-local-authority.test.ts`, "a ponte de nuvem preserva a autoridade
+  local em realm isolado": a unidade com sucessor durável ficava pendente), que nada tem do kernel.
+  A staging tinha commits novos no Pinta e no member-shell, e o `ci-pacotes` da staging passou no
+  `1781988e60` (run 52754800806). Juntei a staging de novo. Ref apagada.
+- **`qa/multiplayer-kernel-fim-c` (`e84f3f56ae`, origin/staging `6896398619` juntada), run
+  [52773790804](https://github.com/informach/sistema-zero/actions/runs/52773790804): 58 jobs verdes,
+  o agregador `ci` verde e o `deploy-staging` pulado (como em toda ref de QA).** Entre eles:
+  `multiplayer-kernel` (o kernel compilado duas vezes igual ao versionado `0528cb4c…`),
+  `ci-multiplayer` (o `cargo test` com os 10 testes novos, as suítes do kernel e do cliente e a
+  paridade 2D e 3D), `ci-estudio` (o `adapter-support.json` conferido pelo harness), os três
+  `multiplayer-pacote-local-*` (paridade do pacote local pelo wasmtime e os artefatos do 1.1.0 iguais
+  ao manifesto no Linux, no Windows e no macOS), `multiplayer-online-modos` (o Jogo 2D em turnos com a
+  seta apertada até a vez passar, nos três navegadores), `multiplayer-exemplos-*` e
+  `multiplayer-exemplos-nativo-*` (os 33 exemplos da MP-51 com o kernel novo), `ci-demais` e os
+  quatro `typecheck`. Na primeira tentativa, o `ci-multiplayer` foi cancelado pelo limite de 40 min
+  no meio da fundação do serviço de salas. O mesmo job leva 39 min na staging pura (run 52754800806,
+  13:17 a 13:56), sem nada desta branch. Repetido sozinho, passou em 39 min (job 163413708518).
+  Isso fica registrado para quem cuida do CI: o job está colado no limite.
+
+## O que a produção precisa
+
+Deploy, nesta ordem, quando esta entrega estiver na staging promovida:
+
+1. **multiplayer** (Railway): o serviço de salas com o kernel `0528cb4c…`. Sem migration e sem
+   variável nova. **As salas abertas na hora do deploy fecham**: um nó com outro kernel não retoma
+   a sala. Com durabilidade, a sala sai do nó velho e nenhum nó novo a aceita: ela fecha com
+   `recovery-expired`, e a tela mostra o fim da sala. Sem durabilidade, ela segue até o prazo da
+   drenagem e fecha com `node-drained`. Quem estava jogando abre a sala de novo (já no kernel
+   novo). Recomendo o deploy quando o Admin (Conteúdo › Multiplayer) não mostrar salas abertas.
+2. **Os apps que levam o editor e o kernel** (`sync-kernel` no build): community-kids, community (o
+   pacote `familia`), admin e escola. Servem o kernel novo e o retido `01e42e16…`: a página aberta
+   antes do deploy segue carregando o kernel dela (a sala online não depende do kernel da página;
+   o laboratório e a prévia do editor, sim).
+3. **studio-runtime** (Worker): nada mudou (o `validation-profile.json` e os carregadores do Pro
+   foram gerados de novo sem diferença). Não precisa de deploy por esta entrega.
+
+O pacote local (o download do Python) passa a dizer 1.1.0 e o kernel novo. Um computador com o
+download anterior e outro com o novo na mesma rede de casa recusam juntos com a frase de "outra
+versão do jogo" (o kernel é diferente), como já era a regra.
+
+## Decisões tomadas pela recomendação
+
+1. **Fim da rodada: soltar o controle, não aceitar a soltura depois do fim.** A mesma escolha do
+   C2 para a troca de vez: com a seta segurada nenhuma soltura chega, e aceitar entrada depois
+   do fim abriria os outros efeitos da ação.
+2. **Soltar tudo o que tem controle, inclusive o que é do mundo** (uma regra de tick controlava a
+   caixa e também é recusada depois do fim). O inimigo da campanha não tem controle e continua
+   andando sozinho, como no jogo individual.
+3. **Na fase de turnos, soltar todas as vagas sem a vez**, e não só quem estava com ela: é a causa
+   do caso que o C2 não cobria (a entrada nos turnos vinda de uma fase sem vez).
+4. **Lançamento 1.1.0, e não o 1.0.0 regravado.** O kernel do 1.0.0 está na produção. Pela política
+   N/N-1 ele fica retido, e as páginas abertas antes do deploy continuam funcionando.
+5. **Os gerados pesados foram gravados por um workflow temporário só na ref** (o patch como
+   artefato, aplicado aqui sem mexer). O workflow não entra na staging.
+6. **A linha MP-34 da matriz continua `[ ]`.** A soltura fora da vez está provada, e a linha não
+   pede mais nada além disso. Ela depende da MP-31 (a publicação, ainda aberta), por isso não marquei.
