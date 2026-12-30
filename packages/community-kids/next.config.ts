@@ -6,6 +6,7 @@ import {
   withStudioPublishedProCsp,
   withStudioPythonCsp,
 } from '@sistemazero/core/studio/runtime-csp'
+import { multiplayerConnectSrc } from '@sistemazero/member-shell/lib/multiplayer-csp'
 import {
   CLASSIC_SHELL_HOST_PATH,
   classicShellHostHeaders,
@@ -87,7 +88,7 @@ function buildCsp({ pro }: { pro: boolean }): string {
       // há `'unsafe-inline'` e não existe sink de HTML cru; o sandbox SEM allow-same-origin
       // segue sendo a fronteira real.
       scriptSrc,
-      "connect-src 'self' https:",
+      multiplayerConnectSrc(process.env.MULTIPLAYER_SOCKET_URL, isDev),
       "worker-src 'self' blob:",
       ...(isDev ? [] : ['upgrade-insecure-requests']),
     ].join('; '),
@@ -188,8 +189,12 @@ const nextConfig: NextConfig = {
   // arquivos em sequência. Agrupe os menores sem antecipar o editor ou os modos.
   experimental: {
     turbopackChunking: {
+      // Uma entrada combina vários grupos (layout, página e mapa). O teto é por
+      // grupo. Manter a arte de cada faixa e os editores sob demanda.
+      maxChunkCountPerGroup: 3,
+      requestCost: 400_000,
       minChunkSize: 220_000,
-      maxMergeChunkSize: 700_000,
+      maxMergeChunkSize: 1_100_000,
       // Nos links diretos do mapa, o último script pode esperar mais de 1 s na fila.
       // Dar prioridade à primeira carga só nessas entradas, mantendo a divisão por faixa.
       priorityRoutes: [

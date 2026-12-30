@@ -48,6 +48,12 @@ const { values: args } = parseArgs({
      * variável `MP_PROVA_RESPONSAVEL_TOKEN`, nunca por argumento nem pela saída.
      */
     borda: { type: 'string' },
+    /**
+     * Os valores do `move` das regras do jogo: `2d` (padrão) manda `[x, y]`; `3d` manda
+     * `[x, z, 0]` (o `move` dos jogos 3D tem o pulo como terceiro argumento; a ponte só leva
+     * números, e o "verdadeiro ou falso" vai como 1 ou 0).
+     */
+    movimento: { type: 'string', default: '2d' },
   },
 })
 const guestStates = args.convidada ?? []
@@ -433,12 +439,26 @@ for (const convidada of convidadas) {
   await connect(convidada)
 }
 
-// Prontas e começo (só quem hospeda começa).
-anfitria.session?.control('ready')
-for (const convidada of convidadas) convidada.session?.control('ready')
-await Bun.sleep(1500)
-anfitria.session?.control('start')
-log('comecou', { infoStatus: anfitria.session?.info?.status ?? null })
+// Prontas e começo (só quem hospeda começa). O "começar" só vale com todas prontas na sala: espera
+// a sala dizer que estão prontas (até 20 s) e confere que a partida saiu do saguão; se não saiu,
+// todas avisam de novo e quem hospeda começa outra vez (no máximo três vezes).
+const pessoas = 1 + convidadas.length
+const prontas = () =>
+  ((anfitria.session?.info as { ready?: readonly unknown[] } | null | undefined)?.ready?.length ??
+    0) >= pessoas
+let tentativasDeComecar = 0
+for (; tentativasDeComecar < 3; tentativasDeComecar++) {
+  anfitria.session?.control('ready')
+  for (const convidada of convidadas) convidada.session?.control('ready')
+  for (let i = 0; i < 40 && !prontas(); i++) await Bun.sleep(500)
+  anfitria.session?.control('start')
+  for (let i = 0; i < 40 && anfitria.session?.info?.status === 'lobby'; i++) await Bun.sleep(500)
+  if (anfitria.session?.info?.status !== 'lobby') break
+}
+log('comecou', {
+  infoStatus: anfitria.session?.info?.status ?? null,
+  tentativas: tentativasDeComecar + 1,
+})
 
 const players = [anfitria, ...convidadas]
 const directions = [
@@ -453,7 +473,8 @@ const stepper = setInterval(() => {
   for (const player of players) {
     const session = player.session
     if (session?.status !== 'connected' || !session.latest) continue
-    const values = directions[tickOfStep % directions.length] ?? [0, 0]
+    const direction = directions[tickOfStep % directions.length] ?? [0, 0]
+    const values: number[] = args.movimento === '3d' ? [...direction, 0] : [...direction]
     const seqBefore = session.latest.privateState.lastInputSeq ?? 0
     if (session.bridge.sendInput({ action: 'move', values: [...values] } as never)) {
       player.sent++

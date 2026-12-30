@@ -21,6 +21,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { observeAuditWait } from '../../src/infrastructure/persistence/drizzle/decision-audit-wait'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
 import {
   accessDecisionAudit,
@@ -179,7 +180,7 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
     }
     await migrate(connection.db, options)
     await migrate(connection.db, options)
-    repository = new DrizzleAccessRightsRepository(connection.db)
+    repository = new DrizzleAccessRightsRepository(connection.db, undefined, connection.sql)
   }, 60_000)
 
   afterAll(async () => {
@@ -270,6 +271,60 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
           r.decision.status === 'denied',
       ),
     ).toBe(true)
+  })
+
+  test('a espera do INSERT registra apenas os totais, sem confirmar antes do commit', async () => {
+    const { sql: pool, db } = current()
+    const logged = Promise.withResolvers<Record<string, unknown> | undefined>()
+    const logger = {
+      ...createLogger({ level: 'error' }),
+      info: (message: string, fields?: Record<string, unknown>) => {
+        if (message === 'access.audit.wait') logged.resolve(fields)
+      },
+    }
+    const repo = new DrizzleAccessRightsRepository(db, logger, pool, observeAuditWait(pool, logger))
+    let write: Promise<void> | undefined
+    let confirmed = false
+    await pool.begin(async (tx) => {
+      await tx`lock table members.access_decision_audit in share mode`
+      write = repo
+        .recordDecision({
+          id: randomUUID(),
+          actorUserId: randomUUID(),
+          selection: { profileId, resource: game, action: 'read' },
+          decision: { status: 'denied', reason: 'not_covered' },
+          at: now,
+        })
+        .then(() => {
+          confirmed = true
+        })
+      const fields = await Promise.race([logged.promise, Bun.sleep(2200).then(() => null)])
+      expect(fields).toEqual({ active: 1, locks: 1, wal: 0 })
+      expect(confirmed).toBeFalse()
+    })
+    await write
+    expect(confirmed).toBeTrue()
+  })
+
+  test('a gravação preparada preserva exatamente os valores da gravação do Drizzle', async () => {
+    const owner = randomUUID()
+    const txRepository = new DrizzleAccessRightsRepository(current().db)
+    const input = {
+      actorUserId: owner,
+      selection: { profileId, resource: game, action: 'read' as const },
+      decision: { status: 'denied' as const, reason: 'not_covered' as const },
+      at: new Date('2026-12-30T02:17:43.123-03:00'),
+    }
+    const ids = [randomUUID(), randomUUID()]
+    await Promise.all(
+      [repository, txRepository].map((repo, i) => repo.recordDecision({ ...input, id: ids[i]! })),
+    )
+    const rows = await current()
+      .db.select()
+      .from(accessDecisionAudit)
+      .where(eq(accessDecisionAudit.actorUserId, owner))
+    expect(rows.map((r) => r.id).sort()).toEqual(ids.sort())
+    expect(rows[0]).toEqual({ ...rows[1]!, id: rows[0]!.id })
   })
 
   test('retry é idempotente, mudança de payload não reaproveita a mesma operação', async () => {

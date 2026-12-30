@@ -26,6 +26,10 @@ export default defineConfig({
     screenshot: 'off',
     locale: 'pt-BR',
     timezoneId: 'America/Sao_Paulo',
+    // Um clique que não acha o controle falha com a tela registrada, em vez de esperar o teste
+    // inteiro acabar (o primeiro run de 29/12 gastou 45 min num "Mais blocos" que não apareceu).
+    actionTimeout: 30_000,
+    navigationTimeout: 90_000,
   },
   projects: [
     {

@@ -6,7 +6,7 @@ import {
   type StudioGameMarkChildResolution,
   type StudioGameMarkTool,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
-import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lte, ne, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import {
   CreationDropSoDaCriancaError,
@@ -553,6 +553,44 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
           .returning(markColumns)
         if (!row) throw new Error('A marca do jogo tirado não foi gravada.')
         return row as StudioGameMarkRow
+      },
+    )
+  }
+
+  claimRenameForChild(
+    context: Parameters<StudioGameMarksRepository['resolveForChild']>[0],
+    markId: string,
+  ) {
+    return withLearningStorageWrite(
+      this.db,
+      context,
+      this.clock,
+      async (tx, identity, at, budget) => {
+        if (identity.kind !== 'learner_profile' || this.tool !== 'pinta')
+          throw new CreationDropSoDaCriancaError()
+        const profileId = identity.profileId
+        await budget()
+        await tx.execute(markLock(profileId))
+        await budget()
+        // Se o aparelho fechar antes de enviar o desenho, outro poderá retomar o pedido.
+        const rows = await tx
+          .update(studioGameMarks)
+          .set({ renameClaimedUntil: new Date(at.getTime() + 30_000) })
+          .where(
+            and(
+              eq(studioGameMarks.id, markId),
+              eq(studioGameMarks.profileId, profileId),
+              eq(studioGameMarks.tool, this.tool),
+              eq(studioGameMarks.kind, 'rename'),
+              isNull(studioGameMarks.resolvedAt),
+              or(
+                isNull(studioGameMarks.renameClaimedUntil),
+                lte(studioGameMarks.renameClaimedUntil, at),
+              ),
+            ),
+          )
+          .returning({ id: studioGameMarks.id })
+        return rows.length > 0
       },
     )
   }

@@ -18,6 +18,9 @@ import {
   validatePinnedPlan,
 } from './railway-config.mjs'
 
+import { buildPathsPatch } from './staging-build-paths.mjs'
+import { launchCommandsPatch } from './staging-launch-commands.mjs'
+
 const tree = 'a'.repeat(40)
 
 describe('dependências embarcadas no deploy', () => {
@@ -992,5 +995,61 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
     expect(
       (await resourcesOf('production', multiplayerId)).some((item) => item.type === 'redis'),
     ).toBe(false)
+  })
+})
+
+describe('funções de QA fora da IaC', () => {
+  const qa = ['qa-retencao-6ce6dc', 'kids-qa-perfis-temporarios'].map((name) => ({
+    address: `service.${name}`,
+    kind: 'resource.delete',
+    severity: 'destructive',
+  }))
+  const fixture = (changes: unknown[]) => ({
+    ...plan(changes),
+    environmentId: railwayEnvironments.staging,
+    destructive: true,
+  })
+  test('somente leitura e nova consulta, inclusive com claim. O validador de apply continua recusando', () => {
+    const original = { ...fixture(qa), claim: true }
+    expect(() => validatePinnedPlan(original, 'staging', tree)).toThrow()
+    expect(buildPathsPatch(original, {}, tree)).toEqual({ services: {} })
+    expect(launchCommandsPatch(original, {}, tree)).toEqual({ services: {} })
+    const f = execution(original)
+    const exec = (cmd: string, args: string[]) => {
+      if (cmd === 'railway' && args[1] === 'plan' && args[2] === '--out') {
+        writeFileSync(args[3]!, JSON.stringify(original))
+        return ''
+      }
+      return f.exec(cmd, args)
+    }
+    runConfig('apply', 'staging', f.path, exec)
+    expect(f.calls.some((c) => c.includes('apply'))).toBe(false)
+  })
+  test('recusa divergência na segunda consulta', () => {
+    const f = execution(fixture(qa))
+    expect(() =>
+      runConfig('apply', 'staging', f.path, (cmd: string, args: string[]) => {
+        if (cmd === 'railway' && args[1] === 'plan' && args[2] === '--out') {
+          writeFileSync(args[3]!, JSON.stringify(fixture([build])))
+          return ''
+        }
+        return f.exec(cmd, args)
+      }),
+    ).toThrow('Divergência')
+  })
+  test('plano misto, outra exclusão, repetição, partial e produção são recusados', () => {
+    for (const candidate of [
+      fixture([...qa, build]),
+      fixture([qa[0], build]),
+      fixture([{ ...qa[0], address: 'service.auth' }]),
+      fixture([qa[0], qa[0]]),
+      { ...fixture(qa), changeSet: { changes: qa, partial: true } },
+    ]) {
+      const f = execution(candidate)
+      expect(() => runConfig('apply', 'staging', f.path, f.exec)).toThrow()
+      expect(f.calls.some((c) => c.includes('apply'))).toBe(false)
+    }
+    const f = execution({ ...plan(qa), destructive: true })
+    expect(() => runConfig('apply', 'production', f.path, f.exec)).toThrow()
   })
 })

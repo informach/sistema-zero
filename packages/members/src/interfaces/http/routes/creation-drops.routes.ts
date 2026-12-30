@@ -39,7 +39,7 @@ export function creationDropsRoutes(deps: {
   /** As marcas dos jogos do Estúdio, o lado da criança (18/12/2026). */
   studioGameMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
   /** As marcas dos desenhos do Pinta (19/12/2026): as mesmas regras, outra ferramenta. */
-  pintaDrawingMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
+  pintaDrawingMarks?: Pick<StudioGameMarksService, 'claimRename' | 'list' | 'remove' | 'resolve'>
   /** As marcas dos modelos do Molda (19/12/2026): as mesmas regras. */
   moldaModelMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
   /** As marcas das músicas do Sonora (29/12/2026): as mesmas regras. */
@@ -171,8 +171,16 @@ export function creationDropsRoutes(deps: {
       .post(
         '/members/pinta-drawing-marks/:markId/resolve',
         async ({ headers, params, body }) =>
-          drawingMarks().resolve(await context(headers), params.markId, body),
-        { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
+          body.resolution === 'claim-rename'
+            ? drawingMarks().claimRename(await context(headers), params.markId)
+            : drawingMarks().resolve(await context(headers), params.markId, body),
+        {
+          params: t.Object({ markId: t.String({ format: 'uuid' }) }),
+          body: t.Union([
+            resolveBody,
+            t.Object({ resolution: t.Literal('claim-rename') }, { additionalProperties: false }),
+          ]),
+        },
       )
       // As marcas dos modelos do Molda (galeria do Molda da Faísca, 19/12/2026): o mesmo jeito.
       .get(
