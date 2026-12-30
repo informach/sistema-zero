@@ -7,7 +7,7 @@ test('a grade fica inteira em todos os ângulos e proporções, inclusive de cim
     [320, 400],
     [760, 126],
     [1200, 700],
-  ]) {
+  ] as const) {
     for (let i = 0; i < 8; i++) {
       v.acao('e')
       for (const k of ['baixar', 'baixar', 'subir', 'subir', 'subir', 'subir']) {
