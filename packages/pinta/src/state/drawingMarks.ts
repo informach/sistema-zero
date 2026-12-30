@@ -58,7 +58,7 @@ export function usePintaDrawingMarks(
         retrySync(true)
         return
       }
-      if (!alive || !ler(marks.removed)) return
+      if (!alive || !ler(marks.removed, marks.checkedAt)) return
       // A primeira lista pode vir do aparelho vazio ou com uma versão antiga.
       if (!synchronized) {
         for (const mark of marks.renames) waiting.current.set(mark.id, mark)

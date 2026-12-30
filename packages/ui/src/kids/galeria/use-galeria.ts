@@ -253,7 +253,17 @@ export function useGaleria(
     const porId = new Map(caixa.itens.map((item) => [item.id, item]))
     return caixa.marcas.flatMap((marca) => {
       const item = porId.get(marca.itemId)
-      return item ? [{ item, dias: diasNaCaixa(marca.expiresAt) }] : []
+      return item
+        ? [
+            {
+              item,
+              dias: diasNaCaixa(
+                marca.expiresAt,
+                marca.checkedAt ? Date.parse(marca.checkedAt) : undefined,
+              ),
+            },
+          ]
+        : []
     })
   }, [caixa])
 

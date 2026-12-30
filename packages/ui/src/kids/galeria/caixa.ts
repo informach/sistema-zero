@@ -8,10 +8,14 @@ export interface MarcaTirada {
   id: string | null
   itemId: string
   expiresAt: string
+  checkedAt?: string
 }
 
 export interface LeitorDeMarcas {
-  list(): Promise<{ removed: readonly { id: string; itemId: string; expiresAt: string }[] }>
+  list(): Promise<{
+    checkedAt?: string
+    removed: readonly { id: string; itemId: string; expiresAt: string }[]
+  }>
   resolve(markId: string, resolution: 'deleted' | 'applied' | 'restored'): Promise<void>
 }
 
@@ -38,13 +42,19 @@ export function useCaixaDosTirados(adapter: LeitorDeMarcas | undefined) {
     () => new Set(tirados.map((marca) => marca.itemId)),
     [tirados],
   )
+  // Uma criação vencida pode ainda estar no aparelho aguardando a limpeza.
+  // Ela não volta à lista e não oferece um botão de restauração inválido.
+  const recuperaveis = useMemo(
+    () => tirados.filter((m) => !m.checkedAt || Date.parse(m.expiresAt) > Date.parse(m.checkedAt)),
+    [tirados],
+  )
   // Uma leitura anterior à retirada ou à volta não pode desfazer a ação local.
   const versao = useRef(0)
   const iniciarLeitura = useCallback(() => {
     const inicio = versao.current
-    return (removed: readonly MarcaTirada[]) => {
+    return (removed: readonly MarcaTirada[], checkedAt?: string) => {
       if (inicio !== versao.current) return false
-      setTirados(removed.map(({ id, itemId, expiresAt }) => ({ id, itemId, expiresAt })))
+      setTirados(removed.map(({ id, itemId, expiresAt }) => ({ id, itemId, expiresAt, checkedAt })))
       return true
     }
   }, [])
@@ -59,7 +69,7 @@ export function useCaixaDosTirados(adapter: LeitorDeMarcas | undefined) {
         const ler = iniciarLeitura()
         try {
           const marks = await adapter.list()
-          if (alive) ler(marks.removed)
+          if (alive) ler(marks.removed, marks.checkedAt)
         } catch {
           // Sem conexão, mantém a caixa até a próxima retomada.
         }
@@ -97,7 +107,7 @@ export function useCaixaDosTirados(adapter: LeitorDeMarcas | undefined) {
     },
     [adapter],
   )
-  return { tirados, hidden, iniciarLeitura, guardar, trazer: adapter ? trazer : null }
+  return { tirados: recuperaveis, hidden, iniciarLeitura, guardar, trazer: adapter ? trazer : null }
 }
 
 type PedidoDeNome = { id: string; itemId: string; name: string }
@@ -172,7 +182,7 @@ export function useSyncedCreationMarks(
     const sync = async () => {
       const ler = iniciarLeitura()
       const marks = await adapter.list()
-      if (!alive || !ler(marks.removed)) return
+      if (!alive || !ler(marks.removed, marks.checkedAt)) return
       const open = new Set(marks.renames.map((mark) => mark.id))
       for (const mark of marks.renames) pending.set(mark.id, mark)
       if (!ready) return
