@@ -4,12 +4,12 @@
   "faixa": "construtor",
   "area": "empreendedorismo",
   "nome": "Empreendedorismo",
-  "objetivo": "Venda a quantidade pedida sem sobras e com lucro. Ajuste a produção à procura e pague os ingredientes. Mude o preço para alcançar a meta de vendas com lucro. Planeje três vendas com custos e públicos diferentes.",
+  "objetivo": "Estime a procura, escolha o lote e calcule a receita. Ajuste a produção à procura e pague os ingredientes. Mude o preço para alcançar a meta de vendas com lucro. Revise as vendas, feche o caixa e planeje o próximo lote.",
   "metas": [
     "Estimar quantos copos vender. Escolher o tamanho do lote. Calcular a receita das vendas.",
     "Calcular o gasto de produção. Rever o preço diante do custo. Distinguir lucro e receita.",
     "Ajustar o preço para atrair clientes. Ajustar a produção à demanda. Equilibrar vendas, lucro e sobras.",
-    "Planeje três vendas com custos e públicos diferentes."
+    "Revise as vendas, feche o caixa e planeje o próximo lote."
   ],
   "cursos": [
     {

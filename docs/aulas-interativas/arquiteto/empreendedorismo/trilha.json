@@ -4,12 +4,12 @@
   "faixa": "arquiteto",
   "area": "empreendedorismo",
   "nome": "Empreendedorismo",
-  "objetivo": "Escolha material e equipe para entregar no prazo com o lucro pedido. Combine o prazo do fornecedor com o ritmo da equipe. Atenda lotes diferentes preservando a margem de cada encomenda. Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+  "objetivo": "Calcule o tamanho dos lotes, o ritmo de produção e o material. Combine o prazo do fornecedor com o ritmo da equipe. Atenda lotes diferentes preservando a margem de cada encomenda. Planeje o prazo, confira os custos e preserve o lucro do pedido.",
   "metas": [
     "Ler quantidade e prazo. Calcular a capacidade necessária. Estimar o custo total do material.",
     "Contar o prazo de transporte. Calcular o custo da equipe. Comparar custo e prazo.",
     "Calcular o lucro previsto. Determinar o custo máximo. Cumprir prazo e margem.",
-    "Entregue três lotes no prazo e garanta o lucro de cada contrato."
+    "Planeje o prazo, confira os custos e preserve o lucro do pedido."
   ],
   "cursos": [
     {

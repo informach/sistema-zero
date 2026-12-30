@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-realizador-avancado",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-realizador-avancado",
     "title": "Empreendedorismo · Realizador · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "rl.oficina.7",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Resultado líquido",
         "description": "Estimar o resultado do serviço.",
@@ -33,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Qual a consequência de aceitar sem reajuste?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Recalcule uma mudança de escopo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Atualize o lucro estimado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -69,10 +75,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Subtraia do preço os gastos do início e da entrega."
-        ],
+        "homeGuidance": ["Explicite a condição que precisa mudar antes de assumir o compromisso."],
         "professionalGuidance": [
+          "Negocia uma condição de entrega que respeite caixa e resultado.",
+          "Explicite a condição que precisa mudar antes de assumir o compromisso.",
           "Compare as estratégias usadas nas três rodadas. Subtraia do preço os gastos do início e da entrega.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +100,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Subtraia do preço os gastos do início e da entrega."
+              "Retire do lucro o custo das três horas.",
+              "A nova proposta depende do esforço adicional.",
+              "Inclua as duas revisões no custo."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Subtraia do preço os gastos do início e da entrega."],
+                    "prompt": "Qual a consequência de aceitar sem reajuste?",
+                    "hints": ["Retire do lucro o custo das três horas."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s15-1",
                       "band": "realizador",
                       "title": "Resultado líquido",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Subtraia do preço os gastos do início e da entrega.",
+                      "goal": "Qual a consequência de aceitar sem reajuste?",
+                      "help": "Retire do lucro o custo das três horas.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +136,8 @@
                         {
                           "title": "Resultado líquido",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Subtraia do preço os gastos do início e da entrega.",
+                          "say": "Qual a consequência de aceitar sem reajuste?",
+                          "tip": "Retire do lucro o custo das três horas.",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +147,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +158,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Retire do lucro o custo das três horas."
                         }
                       ],
-                      "example": [["oficina", "2,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2"]],
+                      "explanation": "A margem encolhe se o custo sobe e o preço fica igual."
                     }
                   }
                 },
@@ -177,16 +185,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Subtraia do preço os gastos do início e da entrega."],
+                    "prompt": "Recalcule uma mudança de escopo.",
+                    "hints": ["A nova proposta depende do esforço adicional."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s15-2",
                       "band": "realizador",
                       "title": "Resultado líquido",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Subtraia do preço os gastos do início e da entrega.",
+                      "goal": "Recalcule uma mudança de escopo.",
+                      "help": "A nova proposta depende do esforço adicional.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +206,8 @@
                         {
                           "title": "Resultado líquido",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Subtraia do preço os gastos do início e da entrega.",
+                          "say": "Recalcule uma mudança de escopo.",
+                          "tip": "A nova proposta depende do esforço adicional.",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +217,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +228,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "A nova proposta depende do esforço adicional."
                         }
                       ],
-                      "example": [["oficina", "0,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "As revisões deixam de ser trabalho não previsto."
                     }
                   }
                 },
@@ -246,16 +255,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Subtraia do preço os gastos do início e da entrega."],
+                    "prompt": "Atualize o lucro estimado.",
+                    "hints": ["Inclua as duas revisões no custo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s15-3",
                       "band": "realizador",
                       "title": "Resultado líquido",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Subtraia do preço os gastos do início e da entrega.",
+                      "goal": "Atualize o lucro estimado.",
+                      "help": "Inclua as duas revisões no custo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -267,8 +276,8 @@
                         {
                           "title": "Resultado líquido",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Subtraia do preço os gastos do início e da entrega.",
+                          "say": "Atualize o lucro estimado.",
+                          "tip": "Inclua as duas revisões no custo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -278,7 +287,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -288,11 +298,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Inclua as duas revisões no custo."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "0"]],
+                      "explanation": "O trabalho extra reduz o resultado se o preço não mudar."
                     }
                   }
                 },
@@ -331,8 +341,9 @@
               "objective": "Estimar o resultado do serviço.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Subtraia do preço os gastos do início e da entrega."
+                "Retire do lucro o custo das três horas.",
+                "A nova proposta depende do esforço adicional.",
+                "Inclua as duas revisões no custo."
               ],
               "rubricVersion": 1
             }
@@ -357,7 +368,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "rl.oficina.8",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Dentro do orçamento",
         "description": "Estabelecer o preço mínimo viável.",
@@ -371,7 +382,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Qual o menor preço aceitável?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -379,7 +390,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Marque duas saídas que preservam o ganho mínimo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -387,7 +398,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Estabelecer o preço mínimo viável.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -396,6 +407,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -407,10 +424,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Compare custos mais lucro mínimo com o teto informado pelo cliente."
-        ],
+        "homeGuidance": ["Explicite a condição que precisa mudar antes de assumir o compromisso."],
         "professionalGuidance": [
+          "Negocia uma condição de entrega que respeite caixa e resultado.",
+          "Explicite a condição que precisa mudar antes de assumir o compromisso.",
           "Compare as estratégias usadas nas três rodadas. Compare custos mais lucro mínimo com o teto informado pelo cliente.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -432,8 +449,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Compare custos mais lucro mínimo com o teto informado pelo cliente."
+              "Some os custos ao ganho exigido.",
+              "Reveja o combinado sem apagar despesas reais.",
+              "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -446,18 +464,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare custos mais lucro mínimo com o teto informado pelo cliente."
-                    ],
+                    "prompt": "Qual o menor preço aceitável?",
+                    "hints": ["Some os custos ao ganho exigido."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s16-1",
                       "band": "realizador",
                       "title": "Dentro do orçamento",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                      "goal": "Qual o menor preço aceitável?",
+                      "help": "Some os custos ao ganho exigido.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -469,8 +485,8 @@
                         {
                           "title": "Dentro do orçamento",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                          "say": "Qual o menor preço aceitável?",
+                          "tip": "Some os custos ao ganho exigido.",
                           "done": [
                             {
                               "key": "oficina"
@@ -480,7 +496,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -490,11 +507,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Some os custos ao ganho exigido."
                         }
                       ],
-                      "example": [["oficina", "0,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "O valor mínimo cobre os dois componentes."
                     }
                   }
                 },
@@ -517,18 +534,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare custos mais lucro mínimo com o teto informado pelo cliente."
-                    ],
+                    "prompt": "Marque duas saídas que preservam o ganho mínimo.",
+                    "hints": ["Reveja o combinado sem apagar despesas reais."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s16-2",
                       "band": "realizador",
                       "title": "Dentro do orçamento",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                      "goal": "Marque duas saídas que preservam o ganho mínimo.",
+                      "help": "Reveja o combinado sem apagar despesas reais.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -540,8 +555,8 @@
                         {
                           "title": "Dentro do orçamento",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                          "say": "Marque duas saídas que preservam o ganho mínimo.",
+                          "tip": "Reveja o combinado sem apagar despesas reais.",
                           "done": [
                             {
                               "key": "oficina"
@@ -551,7 +566,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -561,11 +577,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Reveja o combinado sem apagar despesas reais."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2,0"]],
+                      "explanation": "A negociação pode mudar o escopo ou o preço."
                     }
                   }
                 },
@@ -590,7 +606,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Compare custos mais lucro mínimo com o teto informado pelo cliente."
+                      "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -599,7 +615,7 @@
                       "band": "realizador",
                       "title": "Dentro do orçamento",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                      "help": "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -612,7 +628,7 @@
                           "title": "Dentro do orçamento",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare custos mais lucro mínimo com o teto informado pelo cliente.",
+                          "tip": "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente.",
                           "done": [
                             {
                               "key": "oficina"
@@ -632,11 +648,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente."
                         }
                       ],
                       "example": [["oficina", "2,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -675,8 +691,9 @@
               "objective": "Estabelecer o preço mínimo viável.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Compare custos mais lucro mínimo com o teto informado pelo cliente."
+                "Some os custos ao ganho exigido.",
+                "Reveja o combinado sem apagar despesas reais.",
+                "Separe dinheiro disponível hoje de lucro na entrega. Compare custos mais lucro mínimo com o teto informado pelo cliente."
               ],
               "rubricVersion": 1
             }
@@ -701,7 +718,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "rl.oficina.9",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Condições finais",
         "description": "Validar os termos da contratação.",
@@ -715,7 +732,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Marque o que falta antes de fechar.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -723,7 +740,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Corrija a parcela final.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -731,7 +748,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Validar os termos da contratação.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -740,6 +757,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -751,10 +774,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Verifique preço, limite de entrada, caixa inicial e lucro previsto."
-        ],
+        "homeGuidance": ["Explicite a condição que precisa mudar antes de assumir o compromisso."],
         "professionalGuidance": [
+          "Negocia uma condição de entrega que respeite caixa e resultado.",
+          "Explicite a condição que precisa mudar antes de assumir o compromisso.",
           "Compare as estratégias usadas nas três rodadas. Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -776,8 +799,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Verifique preço, limite de entrada, caixa inicial e lucro previsto."
+              "Confira quando termina e como o cliente aprova.",
+              "O preço total já inclui a entrada.",
+              "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -790,18 +814,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Verifique preço, limite de entrada, caixa inicial e lucro previsto."
-                    ],
+                    "prompt": "Marque o que falta antes de fechar.",
+                    "hints": ["Confira quando termina e como o cliente aprova."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s17-1",
                       "band": "realizador",
                       "title": "Condições finais",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                      "goal": "Marque o que falta antes de fechar.",
+                      "help": "Confira quando termina e como o cliente aprova.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -813,8 +835,8 @@
                         {
                           "title": "Condições finais",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                          "say": "Marque o que falta antes de fechar.",
+                          "tip": "Confira quando termina e como o cliente aprova.",
                           "done": [
                             {
                               "key": "oficina"
@@ -824,7 +846,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -834,11 +857,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Confira quando termina e como o cliente aprova."
                         }
                       ],
-                      "example": [["oficina", "1,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "3,1"]],
+                      "explanation": "O acordo passa a prever data e aceite."
                     }
                   }
                 },
@@ -861,18 +884,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Verifique preço, limite de entrada, caixa inicial e lucro previsto."
-                    ],
+                    "prompt": "Corrija a parcela final.",
+                    "hints": ["O preço total já inclui a entrada."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s17-2",
                       "band": "realizador",
                       "title": "Condições finais",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                      "goal": "Corrija a parcela final.",
+                      "help": "O preço total já inclui a entrada.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -884,8 +905,8 @@
                         {
                           "title": "Condições finais",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                          "say": "Corrija a parcela final.",
+                          "tip": "O preço total já inclui a entrada.",
                           "done": [
                             {
                               "key": "oficina"
@@ -895,7 +916,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -905,11 +927,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "O preço total já inclui a entrada."
                         }
                       ],
-                      "example": [["oficina", "2,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,0"]],
+                      "explanation": "O sinal deixou de ser contado duas vezes."
                     }
                   }
                 },
@@ -934,7 +956,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Verifique preço, limite de entrada, caixa inicial e lucro previsto."
+                      "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -943,7 +965,7 @@
                       "band": "realizador",
                       "title": "Condições finais",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                      "help": "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -956,7 +978,7 @@
                           "title": "Condições finais",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                          "tip": "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                           "done": [
                             {
                               "key": "oficina"
@@ -976,11 +998,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto."
                         }
                       ],
                       "example": [["oficina", "0,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -1019,8 +1041,9 @@
               "objective": "Validar os termos da contratação.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Verifique preço, limite de entrada, caixa inicial e lucro previsto."
+                "Confira quando termina e como o cliente aprova.",
+                "O preço total já inclui a entrada.",
+                "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto."
               ],
               "rubricVersion": 1
             }

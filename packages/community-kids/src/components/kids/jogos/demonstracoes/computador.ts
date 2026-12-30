@@ -1,3 +1,8 @@
+import {
+  diaDaOficina,
+  posicoesIniciais,
+  praticaDaOficina,
+} from '@sistemazero/core/activity-games/oficina'
 import type { SimConfig } from '@sistemazero/core/activity-games/simulador'
 import { type PassoDaDemonstracao, type RoteiroDaDemonstracao, toca } from './tipos'
 
@@ -88,6 +93,61 @@ export function roteiroDoComputador(c: SimConfig): RoteiroDaDemonstracao | null 
     )
   }
   if (c.apps.length === 1 && app === 'Oficina de Ideias' && typeof c.workshop === 'object') {
+    if (c.workshop.pratica) {
+      const original = praticaDaOficina(c.band, diaDaOficina(c.workshop))
+      // Use apenas a mecânica da parada, com os dados de outro cenário.
+      for (let scenario = 1; scenario <= 9; scenario++) {
+        if (scenario === c.workshop.scenario) continue
+        for (let round = 1; round <= 3; round++) {
+          const workshop = { scenario, round, pratica: true as const }
+          const t = praticaDaOficina(c.band, diaDaOficina(workshop))
+          if (
+            !t ||
+            t.tipo !== original?.tipo ||
+            (JSON.stringify(t.pecas) === JSON.stringify(original.pecas) && t.cena === original.cena)
+          )
+            continue
+          const antes = posicoesIniciais(t)
+          const i = antes.findIndex((v, j) => v !== t.meta[j])
+          if (i < 0) continue
+          const dados = { workshop }
+          if (t.tipo === 'medir') {
+            const mais = antes[i]! < t.meta[i]!
+            return mostrar(
+              dados,
+              toca(
+                mais ? 'Aumentar' : 'Diminuir',
+                mais ? 'Toco no mais para colocar mais um.' : 'Toco no menos para tirar um.',
+              ),
+            )
+          }
+          const nome = (s: string) => s.replaceAll('|', ', ')
+          const item = nome(t.pecas[t.meta[i]!]!)
+          if (t.tipo === 'entregar' || t.tipo === 'trocar') {
+            const trocar = t.tipo === 'trocar'
+            return mostrar(
+              dados,
+              toca(
+                item,
+                trocar ? 'Primeiro escolho o que vai entrar.' : 'Primeiro escolho uma peça.',
+                900,
+              ),
+              toca(
+                'Pôr ' + item + ' em ' + nome(t.lugares[i]!),
+                trocar ? 'Agora toco onde quero trocar.' : 'Agora toco no lugar dela.',
+              ),
+            )
+          }
+          if (t.tipo === 'escolher')
+            return mostrar(dados, toca(item, 'Olho as opções e toco na minha escolha.'))
+          return mostrar(
+            dados,
+            toca(item, 'Toco para colocar uma peça.', 950),
+            toca('Tirar ' + item + ' do lugar 1', 'Para tirar, toco nela lá embaixo.'),
+          )
+        }
+      }
+    }
     // Uma única escolha, em uma situação diferente das paradas do mapa.
     const oficina = { workshop: { round: 1, scenario: 2 } }
     switch (c.band) {

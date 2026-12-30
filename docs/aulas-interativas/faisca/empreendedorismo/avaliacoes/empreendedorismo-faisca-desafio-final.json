@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-faisca-desafio-final",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-faisca-desafio-final",
     "title": "Empreendedorismo · Faísca · Desafio final",
-    "description": "Atenda três clientes e confira cada cesta antes de entregar.",
+    "description": "Atenda três amigos, complete um pedido e corrija uma troca.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "A feira do bairro",
-      "invitation": "Atenda três clientes e confira cada cesta antes de entregar.",
+      "invitation": "Atenda três amigos, complete um pedido e corrija uma troca.",
       "label": "Oficina de Ideias · desafio final"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "fa.oficina.10",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "A feira do bairro",
-        "description": "Atenda três clientes e confira cada cesta antes de entregar.",
+        "description": "Atenda três amigos, complete um pedido e corrija uma troca.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Atenda três clientes e confira cada cesta antes de entregar.",
+            "observableResult": "Atenda três amigos, complete um pedido e corrija uma troca.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Toque num produto. Depois, toque no amigo que pediu.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Falta um! Toque nele e depois no lugar vazio.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -59,20 +59,38 @@
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
           {
+            "framework": "EntreComp",
+            "code": "1.1",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "3.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
             "framework": "BNCC",
             "code": "EF01MA03",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte a cesta e toque em Conferir.",
+        "startingInstructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Olhe o pedido de cada pessoa. Confira antes de entregar."
-        ],
+        "homeGuidance": ["Realce apenas uma diferença. Dê tempo para a troca."],
         "professionalGuidance": [
+          "Corrige o pedido preservando o que estava certo.",
+          "Realce apenas uma diferença. Dê tempo para a troca.",
           "Compare as estratégias usadas nas três rodadas. Olhe o pedido de cada pessoa. Confira antes de entregar.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +112,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Olhe o pedido de cada pessoa. Confira antes de entregar."
+              "Olhe o pedido ao lado de cada amigo.",
+              "Olhe um desenho de cada vez. O que falta?",
+              "Compare o de cima com o de baixo. Troque só o diferente."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +127,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Olhe o pedido de cada pessoa. Confira antes de entregar."],
+                    "prompt": "Toque num produto. Depois, toque no amigo que pediu.",
+                    "hints": ["Olhe o pedido ao lado de cada amigo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s18-1",
                       "band": "faisca",
                       "title": "A feira do bairro",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
+                      "goal": "Toque num produto. Depois, toque no amigo que pediu.",
+                      "help": "Olhe o pedido ao lado de cada amigo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +148,8 @@
                         {
                           "title": "A feira do bairro",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
+                          "say": "Toque num produto. Depois, toque no amigo que pediu.",
+                          "tip": "Olhe o pedido ao lado de cada amigo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +159,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +170,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe o pedido ao lado de cada amigo."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "Cada amigo recebeu o que pediu!"
                     }
                   }
                 },
@@ -177,16 +197,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Olhe o pedido de cada pessoa. Confira antes de entregar."],
+                    "prompt": "Falta um! Toque nele e depois no lugar vazio.",
+                    "hints": ["Olhe um desenho de cada vez. O que falta?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s18-2",
                       "band": "faisca",
                       "title": "A feira do bairro",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
+                      "goal": "Falta um! Toque nele e depois no lugar vazio.",
+                      "help": "Olhe um desenho de cada vez. O que falta?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +218,8 @@
                         {
                           "title": "A feira do bairro",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
+                          "say": "Falta um! Toque nele e depois no lugar vazio.",
+                          "tip": "Olhe um desenho de cada vez. O que falta?",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +229,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +240,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Olhe um desenho de cada vez. O que falta?"
                         }
                       ],
-                      "example": [["oficina", "banana,uva,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "0,2,2"]],
+                      "explanation": "Agora não falta nada!"
                     }
                   }
                 },
@@ -246,16 +267,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Monte a cesta e toque em Conferir.",
-                    "hints": ["Olhe o pedido de cada pessoa. Confira antes de entregar."],
+                    "prompt": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                    "hints": ["Compare o de cima com o de baixo. Troque só o diferente."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-fa-s18-3",
                       "band": "faisca",
                       "title": "A feira do bairro",
-                      "goal": "Monte a cesta e toque em Conferir.",
-                      "help": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
+                      "goal": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                      "help": "Compare o de cima com o de baixo. Troque só o diferente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -267,8 +288,8 @@
                         {
                           "title": "A feira do bairro",
                           "app": "Oficina de Ideias",
-                          "say": "Monte a cesta e toque em Conferir.",
-                          "tip": "Olhe o pedido de cada pessoa. Confira antes de entregar.",
+                          "say": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                          "tip": "Compare o de cima com o de baixo. Troque só o diferente.",
                           "done": [
                             {
                               "key": "oficina"
@@ -278,7 +299,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -288,11 +310,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare o de cima com o de baixo. Troque só o diferente."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Você montou a cesta certa!"
+                      "example": [["oficina", "0,1,2"]],
+                      "explanation": "Você consertou o pedido sem mexer no que estava certo!"
                     }
                   }
                 },
@@ -330,12 +352,13 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Atenda três clientes e confira cada cesta antes de entregar.",
-              "objective": "Atenda três clientes e confira cada cesta antes de entregar.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Atenda três amigos, complete um pedido e corrija uma troca.",
+              "objective": "Atenda três amigos, complete um pedido e corrija uma troca.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Olhe o pedido de cada pessoa. Confira antes de entregar."
+                "Olhe o pedido ao lado de cada amigo.",
+                "Olhe um desenho de cada vez. O que falta?",
+                "Compare o de cima com o de baixo. Troque só o diferente."
               ],
               "rubricVersion": 1
             }

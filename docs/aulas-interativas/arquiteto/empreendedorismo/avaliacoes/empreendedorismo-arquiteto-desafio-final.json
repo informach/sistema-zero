@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-arquiteto-desafio-final",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-arquiteto-desafio-final",
     "title": "Empreendedorismo · Arquiteto · Desafio final",
-    "description": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+    "description": "Planeje o prazo, confira os custos e preserve o lucro do pedido.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "A gráfica do bairro",
-      "invitation": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+      "invitation": "Planeje o prazo, confira os custos e preserve o lucro do pedido.",
       "label": "Oficina de Ideias · desafio final"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.10",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "A gráfica do bairro",
-        "description": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+        "description": "Planeje o prazo, confira os custos e preserve o lucro do pedido.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+            "observableResult": "Planeje o prazo, confira os custos e preserve o lucro do pedido.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Inclua a espera no cronograma.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Distribua os valores no orçamento.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Planeje o prazo, confira os custos e preserve o lucro do pedido.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,24 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "2.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -69,10 +87,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Compare os custos de cada combinação viável dentro do prazo da encomenda."
-        ],
+        "homeGuidance": ["Compare os limites em separado e procure a interseção."],
         "professionalGuidance": [
+          "Rejeita propostas fora do prazo ou do ganho mínimo.",
+          "Compare os limites em separado e procure a interseção.",
           "Compare as estratégias usadas nas três rodadas. Compare os custos de cada combinação viável dentro do prazo da encomenda.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +112,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Compare os custos de cada combinação viável dentro do prazo da encomenda."
+              "Conte um dia antes de iniciar a produção.",
+              "Papel por unidade e equipe por dia inteiro.",
+              "Confira prazo e resultado do pedido juntos. Compare os custos de cada combinação viável dentro do prazo da encomenda."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,18 +127,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare os custos de cada combinação viável dentro do prazo da encomenda."
-                    ],
+                    "prompt": "Inclua a espera no cronograma.",
+                    "hints": ["Conte um dia antes de iniciar a produção."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s18-1",
                       "band": "arquiteto",
                       "title": "A gráfica do bairro",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                      "goal": "Inclua a espera no cronograma.",
+                      "help": "Conte um dia antes de iniciar a produção.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -131,8 +148,8 @@
                         {
                           "title": "A gráfica do bairro",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                          "say": "Inclua a espera no cronograma.",
+                          "tip": "Conte um dia antes de iniciar a produção.",
                           "done": [
                             {
                               "key": "oficina"
@@ -142,7 +159,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -152,11 +170,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Conte um dia antes de iniciar a produção."
                         }
                       ],
-                      "example": [["oficina", "0,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "5"]],
+                      "explanation": "O planejamento reserva os dias necessários."
                     }
                   }
                 },
@@ -179,18 +197,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Compare os custos de cada combinação viável dentro do prazo da encomenda."
-                    ],
+                    "prompt": "Distribua os valores no orçamento.",
+                    "hints": ["Papel por unidade e equipe por dia inteiro."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s18-2",
                       "band": "arquiteto",
                       "title": "A gráfica do bairro",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                      "goal": "Distribua os valores no orçamento.",
+                      "help": "Papel por unidade e equipe por dia inteiro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -202,8 +218,8 @@
                         {
                           "title": "A gráfica do bairro",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                          "say": "Distribua os valores no orçamento.",
+                          "tip": "Papel por unidade e equipe por dia inteiro.",
                           "done": [
                             {
                               "key": "oficina"
@@ -213,7 +229,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -223,11 +240,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Papel por unidade e equipe por dia inteiro."
                         }
                       ],
-                      "example": [["oficina", "0,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2,0,1"]],
+                      "explanation": "O orçamento inclui material e todas as diárias."
                     }
                   }
                 },
@@ -252,7 +269,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Compare os custos de cada combinação viável dentro do prazo da encomenda."
+                      "Confira prazo e resultado do pedido juntos. Compare os custos de cada combinação viável dentro do prazo da encomenda."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -261,7 +278,7 @@
                       "band": "arquiteto",
                       "title": "A gráfica do bairro",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                      "help": "Confira prazo e resultado do pedido juntos. Compare os custos de cada combinação viável dentro do prazo da encomenda.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -274,7 +291,7 @@
                           "title": "A gráfica do bairro",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare os custos de cada combinação viável dentro do prazo da encomenda.",
+                          "tip": "Confira prazo e resultado do pedido juntos. Compare os custos de cada combinação viável dentro do prazo da encomenda.",
                           "done": [
                             {
                               "key": "oficina"
@@ -294,11 +311,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Confira prazo e resultado do pedido juntos. Compare os custos de cada combinação viável dentro do prazo da encomenda."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -336,12 +353,13 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Entregue três lotes no prazo e garanta o lucro de cada contrato.",
-              "objective": "Entregue três lotes no prazo e garanta o lucro de cada contrato.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Planeje o prazo, confira os custos e preserve o lucro do pedido.",
+              "objective": "Planeje o prazo, confira os custos e preserve o lucro do pedido.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Compare os custos de cada combinação viável dentro do prazo da encomenda."
+                "Conte um dia antes de iniciar a produção.",
+                "Papel por unidade e equipe por dia inteiro.",
+                "Confira prazo e resultado do pedido juntos. Compare os custos de cada combinação viável dentro do prazo da encomenda."
               ],
               "rubricVersion": 1
             }

@@ -1,9 +1,17 @@
 import { join } from 'node:path'
-import { frutas, resolveuOficina } from '../../../packages/core/src/activity-games/oficina'
+import {
+  diaDaOficina,
+  frutas,
+  praticaDaOficina,
+  resolveuOficina,
+} from '../../../packages/core/src/activity-games/oficina'
 import { libraryLearnerName } from '../../../packages/core/src/activity-library/learner-names'
 import { AULAS_DA_FAIXA, daFaixa, FAIXAS } from '../computador/bibliotecas'
 import { type Faixa, montar } from '../computador/missao'
+import { ensino, pistaOficina } from '../oficinas-aplicadas/ensino'
+import { iniciativa, referencias } from '../oficinas-aplicadas/progressao'
 import { type Aula, cursos } from './conteudo'
+import { explicacoes } from './explicacoes'
 
 const niveis = [
   ['basico', 'Básico', 'basic'],
@@ -17,7 +25,7 @@ const chaveRodada = (r: number) => `rodada-${r + 1}`
 const app = 'Oficina de Ideias'
 const instrucao = (f: Faixa) =>
   f === 'faisca'
-    ? 'Monte a cesta e toque em Conferir.'
+    ? 'Olhe o pedido. Toque nos desenhos e depois em Conferir.'
     : 'Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.'
 // O exemplo fica na solução privada da interação. A avaliação aceita qualquer plano viável.
 function* planos(f: Faixa) {
@@ -38,27 +46,28 @@ function* planos(f: Faixa) {
 }
 function rodadas(f: Faixa, p: Aula, serie: number, naAula = false) {
   const scenario = serie || undefined
-  const fala = instrucao(f)
+
   return [0, 1, 2].map((i) => {
-    const valor = [...planos(f)].find((v) => resolveuOficina(f, i, v, scenario))
+    const base = { round: i + 1, ...(scenario ? { scenario } : {}) }
+    const guiada = { ...base, pratica: true as const }
+    const tarefa = praticaDaOficina(f, diaDaOficina(guiada))
+    const fala = tarefa?.pedido ?? instrucao(f)
+    const valor =
+      tarefa?.meta.join() ?? [...planos(f)].find((v) => resolveuOficina(f, i, v, scenario))
     if (!valor) throw Error(`Sem solução: ${f}/${serie}/${i}`)
+    const dica = tarefa?.dica ?? pistaOficina(f, i, p.dica, serie * 3 + i)
     const nome = naAula ? p.titulo : p.parada
     return montar(
       {
         nome,
         fala,
-        dica: p.dica,
+        dica,
         apps: app,
-        oficina: { round: i + 1, ...(scenario ? { scenario } : {}) },
-        passos: [[nome, app, fala, p.dica, 'oficina']],
+        oficina: tarefa ? guiada : base,
+        passos: [[nome, app, fala, dica, 'oficina']],
         faz: [`oficina ${valor}`],
-        confere: [['oficina', 'sim', 'Mude uma escolha e toque em Conferir.']],
-        fim:
-          f === 'faisca'
-            ? 'Você montou a cesta certa!'
-            : i === 2
-              ? 'Você cumpriu as três metas! Que escolha fez a diferença?'
-              : 'Meta atingida! Pense no que funcionou antes de seguir.',
+        confere: [['oficina', 'sim', dica]],
+        fim: tarefa?.efeito ?? 'Você conferiu o pedido e alcançou a meta!',
       },
       f,
       serie ? `of-${daFaixa(f).chave}-s${serie}-${i + 1}` : `of-${daFaixa(f).chave}-${i + 1}`,
@@ -68,21 +77,32 @@ function rodadas(f: Faixa, p: Aula, serie: number, naAula = false) {
 function aula(f: Faixa, courseSlug: string, p: Aula, n: number) {
   const titulo = app
   const pratica = rodadas(f, p, n, true)
-  const orientar = pratica[0]!.prompt
+  const orientar = instrucao(f)
+  const exemplo = explicacoes[f][n - 1]
+  if (!exemplo) throw Error('Falta explicação em ' + f + '/' + n)
+  const { plano, aplicar } = ensino('empreendedorismo', f, n)
   const momentos = pratica.map((interaction, i) => ({
     key: chaveRodada(i),
-    title: ['Para começar', 'Outro pedido', 'Última rodada'][i],
-    rever: p.dica,
+    title: ['Entenda o pedido', 'Teste uma escolha', 'Confira o resultado'][i]!,
+    rever: interaction.config.help,
     interaction,
   }))
+  if (aplicar) momentos.push(aplicar)
+  const fechamento = aplicar
+    ? ' Depois, abra Texto, complete o registro, salve e responda à pergunta.'
+    : ''
   const blocks = [
     {
       key: 'video-1',
-      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} Mostre o bloco Faça você. ${p.dica} Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar.`,
+      plannedVideo: `Título: ${p.titulo}. ${p.objetivo} ${plano} Explique com este exemplo antes de pedir a tentativa. ${exemplo} Demonstre os gestos nesta ordem, com outros dados. ${pratica.map((r) => r.prompt).join(' ')}`,
     },
     {
       key: 'orientacao',
-      content: { kind: 'dialogue', pose: 'speaking', text: p.dica },
+      content: {
+        kind: 'dialogue',
+        pose: 'speaking',
+        text: exemplo,
+      },
     },
     ...(n === 1
       ? [
@@ -90,7 +110,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, n: number) {
             key: 'caderno',
             content: {
               kind: 'materials',
-              title: 'Passo a passo do projeto · Empreendedorismo',
+              title: 'Caderno do aluno',
               bookPreview: false,
               items: [],
             },
@@ -102,7 +122,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, n: number) {
       content: {
         kind: 'interactive',
         title: titulo,
-        instructions: orientar,
+        instructions: orientar + fechamento,
         hints: [],
         required: true,
         activity: { type: 'faisca-game', momentos },
@@ -130,25 +150,7 @@ function aula(f: Faixa, courseSlug: string, p: Aula, n: number) {
     ],
   }
 }
-// A primeira parada mantém os pedidos da Oficina original, diferentes da aula de abertura.
-const dicasDaPartida = {
-  faisca: 'Ouça o pedido e conte as frutas na cesta.',
-  explorador: 'Some os preços das frutas e confira as moedas disponíveis.',
-  construtor: 'Consulte a previsão do dia e compare o preço com o custo de cada copo.',
-  inventor: 'Confira o que funcionou e mude só a parte que ainda precisa melhorar.',
-  arquiteto: 'Some o gasto com material e o custo dos dias de trabalho.',
-  visionario: 'Compare a previsão de procura com o custo de preparar o lote inteiro.',
-  realizador: 'Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.',
-}
-function atividade(f: Faixa, roteiro: Aula, j: number, i: number) {
-  const p =
-    j === 0 && i === 0
-      ? {
-          ...roteiro,
-          dica: dicasDaPartida[f],
-          objetivo: libraryLearnerName(`empreendedorismo-${f}-basico`)!.invitation,
-        }
-      : roteiro
+function atividade(f: Faixa, p: Aula, j: number, i: number) {
   const area =
     f === 'inventor'
       ? 'pc-codigos-maquinas'
@@ -159,15 +161,16 @@ function atividade(f: Faixa, roteiro: Aula, j: number, i: number) {
   const faixa = daFaixa(f)
   const key = `${faixa.chave}.oficina.${n}`
   const desafio = j === 3
+  const [, evidencia, apoio] = iniciativa[f][Math.min(j, 2)]!
   const difficulty = niveis[j]![2]
   const series = rodadas(f, p, n === 1 ? 0 : n + 8)
-  const supports = ['Ouça a orientação e teste outra ideia quando precisar.', p.dica]
+  const supports = [...new Set(series.map((s) => s.config.help))]
   const levels = faixa.anos[2]
   const medio = ['realizador', 'visionario'].includes(f)
   return {
     sourceNamespace,
     key,
-    contentVersion: 2,
+    contentVersion: 4,
     content: {
       title: p.parada,
       description: p.objetivo,
@@ -178,9 +181,9 @@ function atividade(f: Faixa, roteiro: Aula, j: number, i: number) {
           criterionKeys: series.map((_, r) => chaveRodada(r)),
         },
       ],
-      criteria: series.map((_, r) => ({
+      criteria: series.map((rodada, r) => ({
         key: chaveRodada(r),
-        statement: `Cumprir a meta da rodada ${r + 1} na Oficina de Ideias.`,
+        statement: rodada.prompt === instrucao(f) ? p.objetivo : rodada.prompt,
         verification: 'interactive_check',
         scope: 'creator_action',
         requiresAuthorialChange: false,
@@ -188,6 +191,7 @@ function atividade(f: Faixa, roteiro: Aula, j: number, i: number) {
       })),
       skillsPracticed: ['comparar', 'testar'],
       curricularReferences: [
+        ...referencias('empreendedorismo', f, j),
         {
           framework: 'BNCC',
           code: cursos[f].bncc,
@@ -204,10 +208,10 @@ function atividade(f: Faixa, roteiro: Aula, j: number, i: number) {
       playtestProcedure: [],
       homeGuide: null,
       professionalGuide: null,
-      homeGuidance: [
-        `Peça que mostre a primeira escolha e explique como conferiu o resultado. ${p.dica}`,
-      ],
+      homeGuidance: [apoio],
       professionalGuidance: [
+        evidencia,
+        apoio,
         `Compare as estratégias usadas nas três rodadas. ${p.dica}`,
         'Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste.',
       ],
@@ -315,7 +319,16 @@ export function arquivos(f: Faixa) {
         const n = lessonFiles.length + 1
         const arquivo = `aula-${n}.manifesto.json`
         lessonFiles.push(arquivo)
-        md.push(`### Aula ${n}. ${p.titulo}`, p.objetivo)
+        const trecho = ensino('empreendedorismo', f, n)
+        md.push(
+          `### Aula ${n}. ${p.titulo}`,
+          p.objetivo,
+          trecho.historia,
+          explicacoes[f][n - 1]!,
+          ...rodadas(f, p, n, true).map((r, i) => i + 1 + '. ' + r.prompt + ' ' + r.config.help),
+        )
+        if (trecho.aplicar)
+          md.push(`**Produção no computador** — ${trecho.aplicar.interaction.prompt}`)
         saida.set(`empreendedorismo/nativo/${arquivo}`, aula(f, slug, p, n))
       }
       praticas = aulas
@@ -337,7 +350,7 @@ export function arquivos(f: Faixa) {
         kind: 'library',
         sourceNamespace,
         key,
-        contentVersion: 2,
+        contentVersion: 4,
         library: {
           slug: key,
           title: `${titulo} · ${nivel}`,

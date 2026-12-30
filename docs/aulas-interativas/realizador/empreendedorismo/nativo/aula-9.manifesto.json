@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Fechar o contrato. Validar os termos da contratação. Mostre o bloco Faça você. Verifique preço, limite de entrada, caixa inicial e lucro previsto. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Fechar o contrato. Validar os termos da contratação. Um acordo claro identifica entrega, prazo, preço, sinal e como o cliente vai aceitar o resultado. O que ainda está em aberto? Mostre uma proposta completa. Verifique caixa e lucro e explique uma condição de revisão de escopo. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Aceite e revisão”. Explique com este exemplo antes de pedir a tentativa. Registre quantidade, prazo, preço, parcelas, revisões e uma prova de aceite. “O relatório abre e mostra os três meses combinados” é verificável. Se surgir uma entrega extra, estime esforço e negocie a mudança antes de fazê-la. Confira caixa e lucro. Demonstre os gestos nesta ordem, com outros dados. Marque o que falta antes de fechar. Corrija a parcela final. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Verifique preço, limite de entrada, caixa inicial e lucro previsto."
+        "text": "Registre quantidade, prazo, preço, parcelas, revisões e uma prova de aceite. “O relatório abre e mostra os três meses combinados” é verificável. Se surgir uma entrega extra, estime esforço e negocie a mudança antes de fazê-la. Confira caixa e lucro."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+              "title": "Entenda o pedido",
+              "rever": "Confira quando termina e como o cliente aprova.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Verifique preço, limite de entrada, caixa inicial e lucro previsto."],
+                "prompt": "Marque o que falta antes de fechar.",
+                "hints": ["Confira quando termina e como o cliente aprova."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s9-1",
                   "band": "realizador",
                   "title": "Fechar o contrato",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                  "goal": "Marque o que falta antes de fechar.",
+                  "help": "Confira quando termina e como o cliente aprova.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Fechar o contrato",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                      "say": "Marque o que falta antes de fechar.",
+                      "tip": "Confira quando termina e como o cliente aprova.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Confira quando termina e como o cliente aprova."
                     }
                   ],
                   "example": [["oficina", "0,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "explanation": "O acordo passa a prever data e aceite."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+              "title": "Teste uma escolha",
+              "rever": "O preço total já inclui a entrada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Verifique preço, limite de entrada, caixa inicial e lucro previsto."],
+                "prompt": "Corrija a parcela final.",
+                "hints": ["O preço total já inclui a entrada."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s9-2",
                   "band": "realizador",
                   "title": "Fechar o contrato",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                  "goal": "Corrija a parcela final.",
+                  "help": "O preço total já inclui a entrada.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Fechar o contrato",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                      "say": "Corrija a parcela final.",
+                      "tip": "O preço total já inclui a entrada.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "O preço total já inclui a entrada."
                     }
                   ],
-                  "example": [["oficina", "1,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,1"]],
+                  "explanation": "O sinal deixou de ser contado duas vezes."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+              "title": "Confira o resultado",
+              "rever": "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Verifique preço, limite de entrada, caixa inicial e lucro previsto."],
+                "hints": [
+                  "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "realizador",
                   "title": "Fechar o contrato",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                  "help": "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Fechar o contrato",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
+                      "tip": "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,124 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe dinheiro disponível hoje de lucro na entrega. Verifique preço, limite de entrada, caixa inicial e lucro previsto."
                     }
                   ],
                   "example": [["oficina", "2,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Aceite e revisão",
+              "rever": "Um critério verificável descreve uma ação e o resultado esperado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. O pedido prevê uma revisão. Foi solicitada uma segunda versão completa. Escreva como negociar antes de executar.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-realizador-9",
+                  "band": "realizador",
+                  "title": "Aceite e revisão",
+                  "goal": "Abra Texto. O pedido prevê uma revisão. Foi solicitada uma segunda versão completa. Escreva como negociar antes de executar.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual situação já atende a um critério objetivo de aceite?",
+                      "choices": [
+                        "O resultado parece moderno",
+                        "A busca localiza os cinco registros de teste"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "O pedido prevê uma revisão. Foi solicitada uma segunda versão completa. Escreva como negociar antes de executar.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 9 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Um critério verificável descreve uma ação e o resultado esperado.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Aceite e revisão",
+                    "lines": ["Registro:"],
+                    "name": "Registro 9"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-realizador-9",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["A busca localiza os cinco registros de teste"],
+                      "hint": "Um critério verificável descreve uma ação e o resultado esperado."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "rascunho:Texto",
+                      "Registro:Estimar o esforço e combinar preço e prazo antes de iniciar."
+                    ],
+                    [
+                      "salvar:pc",
+                      "texto|Registro 9|Registro:Estimar o esforço e combinar preço e prazo antes de iniciar."
+                    ],
+                    ["campo:fim", "A busca localiza os cinco registros de teste"]
+                  ],
+                  "explanation": "Um critério verificável descreve uma ação e o resultado esperado."
                 }
               }
             }

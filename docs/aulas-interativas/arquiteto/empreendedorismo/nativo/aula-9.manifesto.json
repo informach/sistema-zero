@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Aceitar a encomenda. Cumprir prazo e margem. Mostre o bloco Faça você. Confira primeiro a data de entrega e depois o lucro restante. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Aceitar a encomenda. Cumprir prazo e margem. A proposta que rende mais pode perder o prazo. Separe as inviáveis antes de ordenar as demais pelo resultado. Mostre prazo e lucro juntos. Retire uma proposta inviável e indique o motivo. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Negociar a entrega”. Explique com este exemplo antes de pedir a tentativa. Com a mesma receita, o menor custo dá o maior lucro entre os planos que cumprem o prazo. Se faltam duas horas, negocie uma entrega parcial ou um prazo maior antes de aceitar. Aumentar o preço sozinho não cria tempo. Demonstre os gestos nesta ordem, com outros dados. Marque os dois planos viáveis. Compare as propostas viáveis. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Confira primeiro a data de entrega e depois o lucro restante."
+        "text": "Com a mesma receita, o menor custo dá o maior lucro entre os planos que cumprem o prazo. Se faltam duas horas, negocie uma entrega parcial ou um prazo maior antes de aceitar. Aumentar o preço sozinho não cria tempo."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Confira primeiro a data de entrega e depois o lucro restante.",
+              "title": "Entenda o pedido",
+              "rever": "Confira as duas condições de cada plano.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira primeiro a data de entrega e depois o lucro restante."],
+                "prompt": "Marque os dois planos viáveis.",
+                "hints": ["Confira as duas condições de cada plano."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s9-1",
                   "band": "arquiteto",
                   "title": "Aceitar a encomenda",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira primeiro a data de entrega e depois o lucro restante.",
+                  "goal": "Marque os dois planos viáveis.",
+                  "help": "Confira as duas condições de cada plano.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Aceitar a encomenda",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira primeiro a data de entrega e depois o lucro restante.",
+                      "say": "Marque os dois planos viáveis.",
+                      "tip": "Confira as duas condições de cada plano.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Confira as duas condições de cada plano."
                     }
                   ],
-                  "example": [["oficina", "0,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "3,0"]],
+                  "explanation": "Os dois planos respeitam custo e prazo."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Confira primeiro a data de entrega e depois o lucro restante.",
+              "title": "Teste uma escolha",
+              "rever": "Considere os valores como custos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira primeiro a data de entrega e depois o lucro restante."],
+                "prompt": "Compare as propostas viáveis.",
+                "hints": ["Considere os valores como custos."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s9-2",
                   "band": "arquiteto",
                   "title": "Aceitar a encomenda",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira primeiro a data de entrega e depois o lucro restante.",
+                  "goal": "Compare as propostas viáveis.",
+                  "help": "Considere os valores como custos.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Aceitar a encomenda",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira primeiro a data de entrega e depois o lucro restante.",
+                      "say": "Compare as propostas viáveis.",
+                      "tip": "Considere os valores como custos.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Considere os valores como custos."
                     }
                   ],
-                  "example": [["oficina", "1,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "Com receita igual, o menor custo resulta no maior lucro."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Confira primeiro a data de entrega e depois o lucro restante.",
+              "title": "Confira o resultado",
+              "rever": "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira primeiro a data de entrega e depois o lucro restante."],
+                "hints": [
+                  "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "arquiteto",
                   "title": "Aceitar a encomenda",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira primeiro a data de entrega e depois o lucro restante.",
+                  "help": "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Aceitar a encomenda",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira primeiro a data de entrega e depois o lucro restante.",
+                      "tip": "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,124 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante."
                     }
                   ],
                   "example": [["oficina", "1,2"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Negociar a entrega",
+              "rever": "Receber mais não aumenta automaticamente a capacidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. Um serviço exige catorze horas de trabalho. Restam dez horas disponíveis até a entrega. Escreva uma contraproposta viável.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-arquiteto-9",
+                  "band": "arquiteto",
+                  "title": "Negociar a entrega",
+                  "goal": "Abra Texto. Um serviço exige catorze horas de trabalho. Restam dez horas disponíveis até a entrega. Escreva uma contraproposta viável.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual alteração resolve a falta de tempo por si só?",
+                      "choices": [
+                        "Cobrar mais pelo mesmo serviço",
+                        "Reduzir quatro horas de escopo com aceite"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "Um serviço exige catorze horas de trabalho. Restam dez horas disponíveis até a entrega. Escreva uma contraproposta viável.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 9 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Receber mais não aumenta automaticamente a capacidade.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Negociar a entrega",
+                    "lines": ["Registro:"],
+                    "name": "Registro 9"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-arquiteto-9",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Reduzir quatro horas de escopo com aceite"],
+                      "hint": "Receber mais não aumenta automaticamente a capacidade."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "rascunho:Texto",
+                      "Registro:Entregar uma parte e negociar novo prazo para o restante."
+                    ],
+                    [
+                      "salvar:pc",
+                      "texto|Registro 9|Registro:Entregar uma parte e negociar novo prazo para o restante."
+                    ],
+                    ["campo:fim", "Reduzir quatro horas de escopo com aceite"]
+                  ],
+                  "explanation": "Receber mais não aumenta automaticamente a capacidade."
                 }
               }
             }

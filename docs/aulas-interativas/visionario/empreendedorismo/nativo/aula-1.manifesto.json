@@ -6,21 +6,21 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Copos que voltam. Estimar a adesão ao aluguel. Mostre o bloco Faça você. Consulte a previsão do público a R$ 5 antes de escolher a capacidade. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Copos que voltam. Estimar a adesão ao aluguel. Uma previsão só faz sentido junto do preço e das condições da consulta. Nem todo visitante aluga um copo. Separe público total de intenção de aluguel na referência. Descreva a procura como estimativa. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Separe público, intenção e uso observado. De 120 visitantes, 72 dizem que alugariam a R$ 4. A previsão nesse preço é 72. Registre os aluguéis reais para medir o erro da previsão. Demonstre os gestos nesta ordem, com outros dados. Ligue cada previsão ao preço pesquisado. Qual é a estimativa de demanda? Que dado ajuda a rever a previsão depois do evento?"
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade."
+        "text": "Separe público, intenção e uso observado. De 120 visitantes, 72 dizem que alugariam a R$ 4. A previsão nesse preço é 72. Registre os aluguéis reais para medir o erro da previsão."
       }
     },
     {
       "key": "caderno",
       "content": {
         "kind": "materials",
-        "title": "Passo a passo do projeto · Empreendedorismo",
+        "title": "Caderno do aluno",
         "bookPreview": false,
         "items": []
       }
@@ -38,21 +38,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+              "title": "Entenda o pedido",
+              "rever": "Mantenha cada quantidade junto do preço da consulta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Consulte a previsão do público a R$ 5 antes de escolher a capacidade."],
+                "prompt": "Ligue cada previsão ao preço pesquisado.",
+                "hints": ["Mantenha cada quantidade junto do preço da consulta."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s1-1",
                   "band": "visionario",
                   "title": "Copos que voltam",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                  "goal": "Ligue cada previsão ao preço pesquisado.",
+                  "help": "Mantenha cada quantidade junto do preço da consulta.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -64,8 +64,8 @@
                     {
                       "title": "Copos que voltam",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                      "say": "Ligue cada previsão ao preço pesquisado.",
+                      "tip": "Mantenha cada quantidade junto do preço da consulta.",
                       "done": [
                         {
                           "key": "oficina"
@@ -75,7 +75,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -85,31 +86,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Mantenha cada quantidade junto do preço da consulta."
                     }
                   ],
-                  "example": [["oficina", "70,5,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0,1"]],
+                  "explanation": "A previsão depende do preço observado."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+              "title": "Teste uma escolha",
+              "rever": "Separe presença de intenção.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Consulte a previsão do público a R$ 5 antes de escolher a capacidade."],
+                "prompt": "Qual é a estimativa de demanda?",
+                "hints": ["Separe presença de intenção."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s1-2",
                   "band": "visionario",
                   "title": "Copos que voltam",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                  "goal": "Qual é a estimativa de demanda?",
+                  "help": "Separe presença de intenção.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -121,8 +122,8 @@
                     {
                       "title": "Copos que voltam",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                      "say": "Qual é a estimativa de demanda?",
+                      "tip": "Separe presença de intenção.",
                       "done": [
                         {
                           "key": "oficina"
@@ -132,7 +133,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -142,31 +144,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe presença de intenção."
                     }
                   ],
-                  "example": [["oficina", "90,5,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2"]],
+                  "explanation": "A previsão ainda precisa ser comparada ao uso real."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+              "title": "Confira o resultado",
+              "rever": "Busque a ação realizada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Consulte a previsão do público a R$ 5 antes de escolher a capacidade."],
+                "prompt": "Que dado ajuda a rever a previsão depois do evento?",
+                "hints": ["Busque a ação realizada."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s1-3",
                   "band": "visionario",
                   "title": "Copos que voltam",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                  "goal": "Que dado ajuda a rever a previsão depois do evento?",
+                  "help": "Busque a ação realizada.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -178,8 +180,8 @@
                     {
                       "title": "Copos que voltam",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Consulte a previsão do público a R$ 5 antes de escolher a capacidade.",
+                      "say": "Que dado ajuda a rever a previsão depois do evento?",
+                      "tip": "Busque a ação realizada.",
                       "done": [
                         {
                           "key": "oficina"
@@ -189,7 +191,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -199,11 +202,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Busque a ação realizada."
                     }
                   ],
-                  "example": [["oficina", "50,5,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "1"]],
+                  "explanation": "A comparação entre intenção e uso permite calibrar a previsão."
                 }
               }
             }

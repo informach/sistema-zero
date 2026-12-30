@@ -162,7 +162,7 @@ export function Medida({
      * diferença na altura da prancha.
      */
     <div
-      className={`rounded-2xl border border-border px-2.5 py-2 text-sm font-semibold ${
+      className={`sz-medida-da-cena rounded-2xl border border-border px-2.5 py-2 text-sm font-semibold ${
         umaLinha ? 'flex flex-wrap items-center gap-x-2 gap-y-1' : ''
       }`}
     >
@@ -212,7 +212,9 @@ export function Medida({
       )}
       {/* ⚠️ `min-w-0` no grupo (e não no deslizante sozinho): numa linha só ele precisa poder
           encolher até o piso do `flex-1`, senão empurra o valor para fora da peça. */}
-      <div className={`flex min-w-0 items-center gap-2 ${umaLinha ? 'flex-1' : 'mt-1.5'}`}>
+      <div
+        className={`sz-medida-trilho flex min-w-0 items-center gap-2 ${umaLinha ? 'flex-1' : 'mt-1.5'}`}
+      >
         <SceneButton
           className="min-w-11 px-2"
           aria-label={`Diminuir ${label}${quanto}`}
@@ -371,7 +373,7 @@ export function Escolha<T extends string | number>({
   const id = useId()
   const descrito = nota ? `${id}-nota` : undefined
   return (
-    <fieldset className="rounded-2xl border border-border px-2.5 py-2 text-sm font-semibold">
+    <fieldset className="sz-escolha-da-cena rounded-2xl border border-border px-2.5 py-2 text-sm font-semibold">
       <legend className="px-1">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {opcoes.map((o) => (

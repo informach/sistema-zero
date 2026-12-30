@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Diárias de trabalho. Calcular o custo da equipe. Mostre o bloco Faça você. Pague por dia inteiro de produção, inclusive quando o último lote é menor. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Diárias de trabalho. Calcular o custo da equipe. Uma diária vale pelo dia contratado. Um lote de 31 para uma equipe que faz 15 por dia usa uma terceira diária. Mostre quinze, quinze e um. Destaque por que o custo do último dia não desaparece. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Uma diária paga cada dia iniciado. Para 31 peças a 15 por dia, reserve três diárias. A R$ 50 cada, são R$ 150. Com R$ 62 de material, o custo chega a R$ 212. Demonstre os gestos nesta ordem, com outros dados. Reserve o pagamento da equipe. Distribua os valores no orçamento. Calcule o orçamento completo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
+        "text": "Uma diária paga cada dia iniciado. Para 31 peças a 15 por dia, reserve três diárias. A R$ 50 cada, são R$ 150. Com R$ 62 de material, o custo chega a R$ 212."
       }
     },
     {
@@ -29,23 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+              "title": "Entenda o pedido",
+              "rever": "Conte o último dia mesmo se sobrar tempo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
-                ],
+                "prompt": "Reserve o pagamento da equipe.",
+                "hints": ["Conte o último dia mesmo se sobrar tempo."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s5-1",
                   "band": "arquiteto",
                   "title": "Diárias de trabalho",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                  "goal": "Reserve o pagamento da equipe.",
+                  "help": "Conte o último dia mesmo se sobrar tempo.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -57,8 +55,8 @@
                     {
                       "title": "Diárias de trabalho",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                      "say": "Reserve o pagamento da equipe.",
+                      "tip": "Conte o último dia mesmo se sobrar tempo.",
                       "done": [
                         {
                           "key": "oficina"
@@ -68,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -78,33 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Conte o último dia mesmo se sobrar tempo."
                     }
                   ],
-                  "example": [["oficina", "0,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2"]],
+                  "explanation": "A diária inclui o último dia parcial."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+              "title": "Teste uma escolha",
+              "rever": "Papel por unidade e equipe por dia inteiro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
-                ],
+                "prompt": "Distribua os valores no orçamento.",
+                "hints": ["Papel por unidade e equipe por dia inteiro."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s5-2",
                   "band": "arquiteto",
                   "title": "Diárias de trabalho",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                  "goal": "Distribua os valores no orçamento.",
+                  "help": "Papel por unidade e equipe por dia inteiro.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -116,8 +113,8 @@
                     {
                       "title": "Diárias de trabalho",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                      "say": "Distribua os valores no orçamento.",
+                      "tip": "Papel por unidade e equipe por dia inteiro.",
                       "done": [
                         {
                           "key": "oficina"
@@ -127,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -137,33 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Papel por unidade e equipe por dia inteiro."
                     }
                   ],
-                  "example": [["oficina", "0,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "O orçamento inclui material e todas as diárias."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+              "title": "Confira o resultado",
+              "rever": "Some material e dias iniciados.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
-                ],
+                "prompt": "Calcule o orçamento completo.",
+                "hints": ["Some material e dias iniciados."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s5-3",
                   "band": "arquiteto",
                   "title": "Diárias de trabalho",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                  "goal": "Calcule o orçamento completo.",
+                  "help": "Some material e dias iniciados.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -175,8 +171,8 @@
                     {
                       "title": "Diárias de trabalho",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                      "say": "Calcule o orçamento completo.",
+                      "tip": "Some material e dias iniciados.",
                       "done": [
                         {
                           "key": "oficina"
@@ -186,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -196,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Some material e dias iniciados."
                     }
                   ],
-                  "example": [["oficina", "1,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "1"]],
+                  "explanation": "A equipe recebeu inclusive o último dia."
                 }
               }
             }

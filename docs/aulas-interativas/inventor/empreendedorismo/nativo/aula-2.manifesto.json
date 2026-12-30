@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um aviso que funciona. Combinar canal e horário de aviso. Mostre o bloco Faça você. Descubra como a pessoa percebe o sinal e quando precisa dele. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Um aviso que funciona. Combinar canal e horário de aviso. O pão fica pronto enquanto a equipe atende no balcão. Um aviso dentro da cozinha é suficiente? Compare um aviso luminoso dentro da cozinha com um sinal audível no balcão. Marque quando o alerta precisa chegar e conte fornadas perdidas. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Combine como e quando avisar. Uma luz antes da saída ajuda quem olha o painel. Sem olhar, outro sinal pode funcionar melhor. Conte os avisos perdidos antes e depois, no mesmo intervalo. Mude uma coisa por vez. Demonstre os gestos nesta ordem, com outros dados. Associe a necessidade, o teste e a medida. Organize o experimento. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Descubra como a pessoa percebe o sinal e quando precisa dele."
+        "text": "Combine como e quando avisar. Uma luz antes da saída ajuda quem olha o painel. Sem olhar, outro sinal pode funcionar melhor. Conte os avisos perdidos antes e depois, no mesmo intervalo. Mude uma coisa por vez."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
+              "title": "Entenda o pedido",
+              "rever": "Separe o que a pessoa precisa da ação e do que será observado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Descubra como a pessoa percebe o sinal e quando precisa dele."],
+                "prompt": "Associe a necessidade, o teste e a medida.",
+                "hints": ["Separe o que a pessoa precisa da ação e do que será observado."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s2-1",
                   "band": "inventor",
                   "title": "Um aviso que funciona",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
+                  "goal": "Associe a necessidade, o teste e a medida.",
+                  "help": "Separe o que a pessoa precisa da ação e do que será observado.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Um aviso que funciona",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
+                      "say": "Associe a necessidade, o teste e a medida.",
+                      "tip": "Separe o que a pessoa precisa da ação e do que será observado.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 2
+                    "scenario": 2,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe o que a pessoa precisa da ação e do que será observado."
                     }
                   ],
-                  "example": [["oficina", "2,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "Assim é possível comparar o antes e o depois."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
+              "title": "Teste uma escolha",
+              "rever": "Para comparar, registre primeiro como está hoje.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Descubra como a pessoa percebe o sinal e quando precisa dele."],
+                "prompt": "Organize o experimento.",
+                "hints": ["Para comparar, registre primeiro como está hoje."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s2-2",
                   "band": "inventor",
                   "title": "Um aviso que funciona",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
+                  "goal": "Organize o experimento.",
+                  "help": "Para comparar, registre primeiro como está hoje.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Um aviso que funciona",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
+                      "say": "Organize o experimento.",
+                      "tip": "Para comparar, registre primeiro como está hoje.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 2
+                    "scenario": 2,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Para comparar, registre primeiro como está hoje."
                     }
                   ],
-                  "example": [["oficina", "0,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "O teste fica entre duas observações comparáveis."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
+              "title": "Confira o resultado",
+              "rever": "Teste o conjunto contra as duas condições. Descubra como a pessoa percebe o sinal e quando precisa dele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Descubra como a pessoa percebe o sinal e quando precisa dele."],
+                "hints": [
+                  "Teste o conjunto contra as duas condições. Descubra como a pessoa percebe o sinal e quando precisa dele."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "inventor",
                   "title": "Um aviso que funciona",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
+                  "help": "Teste o conjunto contra as duas condições. Descubra como a pessoa percebe o sinal e quando precisa dele.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Um aviso que funciona",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Descubra como a pessoa percebe o sinal e quando precisa dele.",
+                      "tip": "Teste o conjunto contra as duas condições. Descubra como a pessoa percebe o sinal e quando precisa dele.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Teste o conjunto contra as duas condições. Descubra como a pessoa percebe o sinal e quando precisa dele."
                     }
                   ],
                   "example": [["oficina", "1,2"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

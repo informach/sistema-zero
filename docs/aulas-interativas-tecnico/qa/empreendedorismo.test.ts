@@ -3,6 +3,13 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createFaiscaGameState } from '../../../packages/core/src/activity-games'
 import {
+  diaDaOficina,
+  inicioDaOficina,
+  praticaDaOficina,
+  prontaParaConferir,
+  resolveuNoDia,
+} from '../../../packages/core/src/activity-games/oficina'
+import {
   ActivityPublicationContentSchema,
   relatedLearnerLibraries,
 } from '../../../packages/core/src/activity-library'
@@ -25,10 +32,14 @@ import { sectionCompletionIssues } from '../../../packages/core/src/learning/sec
 import { lerTrilha, planoDaTrilha } from '../../../scripts/cursos/lib/trilha-por-faixa'
 import { AULAS_DA_FAIXA, FAIXAS } from '../computador/bibliotecas'
 import { reproduzir, simConfig, simLogica, simSolution } from '../computador/nucleo'
+import { explicacoes } from '../oficina/explicacoes'
 import { arquivos } from '../oficina/gerar'
+import { conferirProducao } from '../oficinas-aplicadas/verificar'
 
 for (const f of FAIXAS)
-  test(`Empreendedorismo · ${f} · cinco etapas e 57 rodadas distintas`, () => {
+  test(`Empreendedorismo · ${f} · 57 rodadas, conclusão e aplicação por faixa`, () => {
+    const casos = new Set<string>()
+    const gestos = new Set<string>()
     const alvos = new Set<string>()
     const ids = new Set<string>()
     const base = AULAS_DA_FAIXA(f)
@@ -42,7 +53,23 @@ for (const f of FAIXAS)
       const c = simConfig.parse(config)
       const s = simSolution.parse(solution)
       const tarefa = c.workshop
-      if (!tarefa) throw Error(c.id)
+      if (typeof tarefa !== 'object') throw Error(c.id)
+      const dia = diaDaOficina(tarefa)
+      const t = praticaDaOficina(f, dia)
+      if (t) {
+        const caso = JSON.stringify([t.pedido, t.cena, [...t.pecas].sort(), t.lugares])
+        expect(casos.has(caso)).toBe(false)
+        casos.add(caso)
+        gestos.add(t.tipo)
+        expect(new Set(t.pecas).size).toBe(t.pecas.length)
+        expect(prontaParaConferir(f, dia, inicioDaOficina(f, dia))).toBe(false)
+        expect(c.goal).toBe(t.pedido)
+        expect(c.help).toBe(t.dica)
+        expect(prontaParaConferir(f, dia, t.meta.join())).toBe(true)
+        expect(resolveuNoDia(f, dia, t.meta.join())).toBe(true)
+        if (t.tipo === 'juntar')
+          expect(resolveuNoDia(f, dia, t.meta.slice().reverse().join())).toBe(true)
+      }
       expect(c.band).toBe(f)
       expect(c.apps).toEqual(['Oficina de Ideias'])
       expect(tarefa.round).toBe(r + 1)
@@ -86,6 +113,12 @@ for (const f of FAIXAS)
         return { id: b.key, kind: b.content.kind, content: b.content }
       })
       expect(m.blocks.filter((b) => 'plannedVideo' in b)).toHaveLength(1)
+      const exemplo = explicacoes[f][i]!
+      const orientacao = blocks.find((b) => b.kind === 'dialogue')?.content
+      expect(orientacao?.kind === 'dialogue' && orientacao.text).toBe(exemplo)
+      expect(m.blocks.some((b) => 'plannedVideo' in b && b.plannedVideo.includes(exemplo))).toBe(
+        true,
+      )
       expect(sections[0]?.blockIds[0]).toBe('video-1')
       expect(
         readFileSync(
@@ -97,7 +130,7 @@ for (const f of FAIXAS)
       if (i === 0)
         expect(materiais[0]?.content).toMatchObject({
           bookPreview: false,
-          title: 'Passo a passo do projeto · Empreendedorismo',
+          title: 'Caderno do aluno',
         })
       expect(validateLessonSections(sections, blocks)).toBeNull()
       expect(sectionCompletionIssues(sections, blocks)).toEqual([])
@@ -121,12 +154,13 @@ for (const f of FAIXAS)
           ...vazio,
           play: { ...vazio.play, steps: solution.example },
         })
-        expect(evaluateLearningNoServidor(bloco, answers).passed).toBe(r === 2)
+        expect(evaluateLearningNoServidor(bloco, answers).passed).toBe(
+          r === atividade.momentos.length - 1,
+        )
       }
       expect(isFaiscaGameActivityCompleta(atividade)).toBe(true)
-      expect(atividade.momentos).toHaveLength(3)
-      expect(bloco.title).toBe('Oficina de Ideias')
-      for (const [r, momento] of atividade.momentos.entries())
+      conferirProducao(f, i + 1, atividade.momentos)
+      for (const [r, momento] of atividade.momentos.slice(0, 3).entries())
         conferir(momento.interaction, Math.floor(i / 3) + 1, r)
     }
     const bibliotecas = ['basico', 'intermediario', 'avancado', 'desafio-final'].map((id, j) => {
@@ -141,6 +175,7 @@ for (const f of FAIXAS)
         const content = ActivityPublicationContentSchema.parse(
           materializeActivityManifestContent(a.content, () => crypto.randomUUID()),
         )
+        expect(content.curricularReferences.some((r) => r.framework === 'EntreComp')).toBe(true)
         expect(content.record?.ageBand).toBe(f)
         expect(content.record?.learningArea).toBe(trilha.area)
         const steps = content.variants[0]!.steps
@@ -187,8 +222,10 @@ for (const f of FAIXAS)
     if (plano.acao !== 'criar') throw Error(f)
     expect(plano.corpo.items).toEqual([
       { kind: 'course', id, challenge: false },
-      ...bibliotecas.map((b) => ({ kind: 'library', id: b.id, challenge: false })),
+      ...bibliotecas.map((b) => ({ kind: 'library' as const, id: b.id, challenge: false })),
     ])
+    expect(gestos.size).toBeGreaterThanOrEqual(4)
+    if (f === 'faisca') expect(casos.size).toBe(57)
     expect(ids.size).toBe(57)
     expect(alvos.size).toBe(57)
   })

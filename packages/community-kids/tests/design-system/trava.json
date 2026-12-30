@@ -849,15 +849,6 @@
     "packages/member-shell/src/components/pratica-financeira.tsx": {
       "janela": 1
     },
-    "packages/member-shell/src/components/quiz-cena-viva-scene.tsx": {
-      "cor": 3
-    },
-    "packages/member-shell/src/components/scene-found-counter.tsx": {
-      "cor": 3
-    },
-    "packages/member-shell/src/components/scene-stages.tsx": {
-      "cor": 17
-    },
     "packages/member-shell/src/components/studio/studio-block.tsx": {
       "janela": 1
     },

@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-arquiteto-intermediario",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-arquiteto-intermediario",
     "title": "Empreendedorismo · Arquiteto · Intermediário",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.4",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Papel a caminho",
         "description": "Contar o prazo de transporte.",
@@ -33,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Organize o prazo deste pedido.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Marque o dia da entrega.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Quantos dias podem ser usados para o transporte?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -69,10 +75,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Some o tempo de entrega do material aos dias de trabalho."
-        ],
+        "homeGuidance": ["Conte a espera pelo material antes dos dias de produção."],
         "professionalGuidance": [
+          "Coordena suprimento, diárias e ritmo da equipe.",
+          "Conte a espera pelo material antes dos dias de produção.",
           "Compare as estratégias usadas nas três rodadas. Some o tempo de entrega do material aos dias de trabalho.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +100,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Some o tempo de entrega do material aos dias de trabalho."
+              "Qual etapa fornece o insumo da próxima?",
+              "Some espera e produção. Não há trabalho antes do papel.",
+              "Reserve primeiro o tempo de produção."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some o tempo de entrega do material aos dias de trabalho."],
+                    "prompt": "Organize o prazo deste pedido.",
+                    "hints": ["Qual etapa fornece o insumo da próxima?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s12-1",
                       "band": "arquiteto",
                       "title": "Papel a caminho",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some o tempo de entrega do material aos dias de trabalho.",
+                      "goal": "Organize o prazo deste pedido.",
+                      "help": "Qual etapa fornece o insumo da próxima?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +136,8 @@
                         {
                           "title": "Papel a caminho",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some o tempo de entrega do material aos dias de trabalho.",
+                          "say": "Organize o prazo deste pedido.",
+                          "tip": "Qual etapa fornece o insumo da próxima?",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +147,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +158,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Qual etapa fornece o insumo da próxima?"
                         }
                       ],
-                      "example": [["oficina", "0,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "O calendário precisa incluir a espera do papel."
                     }
                   }
                 },
@@ -177,16 +185,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some o tempo de entrega do material aos dias de trabalho."],
+                    "prompt": "Marque o dia da entrega.",
+                    "hints": ["Some espera e produção. Não há trabalho antes do papel."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s12-2",
                       "band": "arquiteto",
                       "title": "Papel a caminho",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some o tempo de entrega do material aos dias de trabalho.",
+                      "goal": "Marque o dia da entrega.",
+                      "help": "Some espera e produção. Não há trabalho antes do papel.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +206,8 @@
                         {
                           "title": "Papel a caminho",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some o tempo de entrega do material aos dias de trabalho.",
+                          "say": "Marque o dia da entrega.",
+                          "tip": "Some espera e produção. Não há trabalho antes do papel.",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +217,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +228,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Some espera e produção. Não há trabalho antes do papel."
                         }
                       ],
-                      "example": [["oficina", "0,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "6"]],
+                      "explanation": "O planejamento reserva os dias necessários."
                     }
                   }
                 },
@@ -246,16 +255,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some o tempo de entrega do material aos dias de trabalho."],
+                    "prompt": "Quantos dias podem ser usados para o transporte?",
+                    "hints": ["Reserve primeiro o tempo de produção."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s12-3",
                       "band": "arquiteto",
                       "title": "Papel a caminho",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some o tempo de entrega do material aos dias de trabalho.",
+                      "goal": "Quantos dias podem ser usados para o transporte?",
+                      "help": "Reserve primeiro o tempo de produção.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -267,8 +276,8 @@
                         {
                           "title": "Papel a caminho",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some o tempo de entrega do material aos dias de trabalho.",
+                          "say": "Quantos dias podem ser usados para o transporte?",
+                          "tip": "Reserve primeiro o tempo de produção.",
                           "done": [
                             {
                               "key": "oficina"
@@ -278,7 +287,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -288,11 +298,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Reserve primeiro o tempo de produção."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "2"]],
+                      "explanation": "A espera cabe no tempo restante."
                     }
                   }
                 },
@@ -334,8 +344,9 @@
               "objective": "Contar o prazo de transporte.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Some o tempo de entrega do material aos dias de trabalho."
+                "Qual etapa fornece o insumo da próxima?",
+                "Some espera e produção. Não há trabalho antes do papel.",
+                "Reserve primeiro o tempo de produção."
               ],
               "rubricVersion": 1
             }
@@ -360,7 +371,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.5",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "A conta da equipe",
         "description": "Calcular o custo da equipe.",
@@ -374,7 +385,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Reserve o pagamento da equipe.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -382,7 +393,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Distribua os valores no orçamento.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,7 +401,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Calcule o orçamento completo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -399,6 +410,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -410,10 +427,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Pague por dia inteiro de produção, inclusive quando o último lote é menor."
-        ],
+        "homeGuidance": ["Conte a espera pelo material antes dos dias de produção."],
         "professionalGuidance": [
+          "Coordena suprimento, diárias e ritmo da equipe.",
+          "Conte a espera pelo material antes dos dias de produção.",
           "Compare as estratégias usadas nas três rodadas. Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -435,8 +452,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
+              "Conte o último dia mesmo se sobrar tempo.",
+              "Papel por unidade e equipe por dia inteiro.",
+              "Some material e dias iniciados."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -449,18 +467,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
-                    ],
+                    "prompt": "Reserve o pagamento da equipe.",
+                    "hints": ["Conte o último dia mesmo se sobrar tempo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s13-1",
                       "band": "arquiteto",
                       "title": "A conta da equipe",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                      "goal": "Reserve o pagamento da equipe.",
+                      "help": "Conte o último dia mesmo se sobrar tempo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -472,8 +488,8 @@
                         {
                           "title": "A conta da equipe",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                          "say": "Reserve o pagamento da equipe.",
+                          "tip": "Conte o último dia mesmo se sobrar tempo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -483,7 +499,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -493,11 +510,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Conte o último dia mesmo se sobrar tempo."
                         }
                       ],
-                      "example": [["oficina", "0,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "A diária inclui o último dia parcial."
                     }
                   }
                 },
@@ -520,18 +537,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
-                    ],
+                    "prompt": "Distribua os valores no orçamento.",
+                    "hints": ["Papel por unidade e equipe por dia inteiro."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s13-2",
                       "band": "arquiteto",
                       "title": "A conta da equipe",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                      "goal": "Distribua os valores no orçamento.",
+                      "help": "Papel por unidade e equipe por dia inteiro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -543,8 +558,8 @@
                         {
                           "title": "A conta da equipe",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                          "say": "Distribua os valores no orçamento.",
+                          "tip": "Papel por unidade e equipe por dia inteiro.",
                           "done": [
                             {
                               "key": "oficina"
@@ -554,7 +569,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -564,11 +580,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Papel por unidade e equipe por dia inteiro."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "O orçamento inclui material e todas as diárias."
                     }
                   }
                 },
@@ -591,18 +607,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
-                    ],
+                    "prompt": "Calcule o orçamento completo.",
+                    "hints": ["Some material e dias iniciados."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s13-3",
                       "band": "arquiteto",
                       "title": "A conta da equipe",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                      "goal": "Calcule o orçamento completo.",
+                      "help": "Some material e dias iniciados.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -614,8 +628,8 @@
                         {
                           "title": "A conta da equipe",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Pague por dia inteiro de produção, inclusive quando o último lote é menor.",
+                          "say": "Calcule o orçamento completo.",
+                          "tip": "Some material e dias iniciados.",
                           "done": [
                             {
                               "key": "oficina"
@@ -625,7 +639,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -635,11 +650,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Some material e dias iniciados."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "0"]],
+                      "explanation": "A equipe recebeu inclusive o último dia."
                     }
                   }
                 },
@@ -681,8 +696,9 @@
               "objective": "Calcular o custo da equipe.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Pague por dia inteiro de produção, inclusive quando o último lote é menor."
+                "Conte o último dia mesmo se sobrar tempo.",
+                "Papel por unidade e equipe por dia inteiro.",
+                "Some material e dias iniciados."
               ],
               "rubricVersion": 1
             }
@@ -707,7 +723,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.6",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Acordo local",
         "description": "Comparar custo e prazo.",
@@ -721,7 +737,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Selecione o menor custo viável.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -729,7 +745,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Associe as propostas ao dia de entrega.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -737,7 +753,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Qual fornecedor preserva o prazo pelo menor custo?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -746,6 +762,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -757,10 +779,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
-        ],
+        "homeGuidance": ["Conte a espera pelo material antes dos dias de produção."],
         "professionalGuidance": [
+          "Coordena suprimento, diárias e ritmo da equipe.",
+          "Conte a espera pelo material antes dos dias de produção.",
           "Compare as estratégias usadas nas três rodadas. O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -782,8 +804,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
+              "Retire os atrasados antes de comparar preços.",
+              "Adicione o transporte aos dias de produção.",
+              "Desconte os dias inteiros de produção."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -796,18 +819,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
-                    ],
+                    "prompt": "Selecione o menor custo viável.",
+                    "hints": ["Retire os atrasados antes de comparar preços."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s14-1",
                       "band": "arquiteto",
                       "title": "Acordo local",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                      "goal": "Selecione o menor custo viável.",
+                      "help": "Retire os atrasados antes de comparar preços.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -819,8 +840,8 @@
                         {
                           "title": "Acordo local",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                          "say": "Selecione o menor custo viável.",
+                          "tip": "Retire os atrasados antes de comparar preços.",
                           "done": [
                             {
                               "key": "oficina"
@@ -830,7 +851,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -840,11 +862,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Retire os atrasados antes de comparar preços."
                         }
                       ],
-                      "example": [["oficina", "0,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "O menor preço isolado perderia o prazo."
                     }
                   }
                 },
@@ -867,18 +889,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
-                    ],
+                    "prompt": "Associe as propostas ao dia de entrega.",
+                    "hints": ["Adicione o transporte aos dias de produção."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s14-2",
                       "band": "arquiteto",
                       "title": "Acordo local",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                      "goal": "Associe as propostas ao dia de entrega.",
+                      "help": "Adicione o transporte aos dias de produção.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -890,8 +910,8 @@
                         {
                           "title": "Acordo local",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                          "say": "Associe as propostas ao dia de entrega.",
+                          "tip": "Adicione o transporte aos dias de produção.",
                           "done": [
                             {
                               "key": "oficina"
@@ -901,7 +921,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -911,11 +932,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Adicione o transporte aos dias de produção."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,0"]],
+                      "explanation": "A espera aumenta o prazo total."
                     }
                   }
                 },
@@ -938,18 +959,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
-                    ],
+                    "prompt": "Qual fornecedor preserva o prazo pelo menor custo?",
+                    "hints": ["Desconte os dias inteiros de produção."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s14-3",
                       "band": "arquiteto",
                       "title": "Acordo local",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                      "goal": "Qual fornecedor preserva o prazo pelo menor custo?",
+                      "help": "Desconte os dias inteiros de produção.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -961,8 +980,8 @@
                         {
                           "title": "Acordo local",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "O papel mais barato pode exigir uma equipe mais rápida. Compare o total.",
+                          "say": "Qual fornecedor preserva o prazo pelo menor custo?",
+                          "tip": "Desconte os dias inteiros de produção.",
                           "done": [
                             {
                               "key": "oficina"
@@ -972,7 +991,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -982,11 +1002,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Desconte os dias inteiros de produção."
                         }
                       ],
-                      "example": [["oficina", "0,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "1"]],
+                      "explanation": "O frete de um dia cabe no prazo e economiza frente à entrega imediata."
                     }
                   }
                 },
@@ -1028,8 +1048,9 @@
               "objective": "Comparar custo e prazo.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "O papel mais barato pode exigir uma equipe mais rápida. Compare o total."
+                "Retire os atrasados antes de comparar preços.",
+                "Adicione o transporte aos dias de produção.",
+                "Desconte os dias inteiros de produção."
               ],
               "rubricVersion": 1
             }

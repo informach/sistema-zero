@@ -1,0 +1,268 @@
+{
+  "faisca": [
+    [
+      "O coelhinho pediu uma cenoura. O que ajuda mais, olhar para o coelho ou para o desenho do pedido?",
+      "Mostre a cenoura no balão. Faça o par com uma da banca. Depois mostre a primeira rodada sem selecionar a resposta."
+    ],
+    [
+      "Um para cada pata. Uma cereja só deixa uma pata vazia. Onde tem outra igual?",
+      "Coloque uma cereja em cada pata. Conte um e dois. Mostre como tocar duas vezes no mesmo produto."
+    ],
+    [
+      "Um morango e uma pera. Duas peras enchem a caixa. Será que era isso que ele queria?",
+      "Aproxime os dois pedidos. Mostre a troca de uma só pera por um morango."
+    ],
+    [
+      "Chegaram três amigos. Cada amigo quer um pão. Olhe quem ainda espera.",
+      "Faça um pão chegar a cada personagem. Pare antes do terceiro e dê tempo para perceber a falta."
+    ],
+    [
+      "Dois pães e um queijo. O que aparece de novo? Procure os dois desenhos iguais.",
+      "Aproxime os pães sem mudar a quantidade. Aponte a peça diferente por último."
+    ],
+    [
+      "A feira tem três flores diferentes. Uma de cada faz um buquê. Já tem essa flor? Procure outra.",
+      "Mostre três flores pela forma e pela cor. Faça cada uma ganhar um lugar."
+    ],
+    [
+      "O cliente pediu um tambor. Veio uma bola. Vamos trocar só o que veio errado?",
+      "Mostre a bola no lugar do tambor. Toque primeiro no tambor e depois na bola que precisa sair. Espere a troca aparecer."
+    ],
+    [
+      "O pato pediu uma folha e uma flor. A folha já está na cesta. O que ele ainda espera?",
+      "Ligue pedido e cesta com pares visuais. Deixe visível o que falta antes de completar."
+    ],
+    [
+      "O pacote vai sair! Tem tudo que o cliente pediu? Tem alguma coisa a mais?",
+      "Mostre um objeto a mais e retire só esse. Depois aponte Conferir no jogo e aguarde o resultado."
+    ]
+  ],
+  "explorador": [
+    [
+      "Uma muda custa duas moedas. Separe uma moeda para cada bolinha do preço. O que sobrou?",
+      "Mostre três moedas e retire duas. Passe para os preços da banca."
+    ],
+    [
+      "Papel custa duas moedas e fita custa uma. Junte os dois montinhos. Quantas moedas vão sair?",
+      "Anime os preços chegando ao mesmo grupo. Mostre a soma com as moedas visíveis."
+    ],
+    [
+      "Duas pessoas têm o mesmo dinheiro. Uma quer dois sabores iguais. A outra prefere provar sabores diferentes.",
+      "Compare dois pares de sorvetes. Confira primeiro o pedido e depois a soma."
+    ],
+    [
+      "São três lugares no estojo. Se o primeiro lápis levar todas as moedas, como entram os outros dois?",
+      "Reserve uma moeda por espaço antes de testar um item mais caro."
+    ],
+    [
+      "A pessoa pediu um lanche sem ovo. O sanduíche cabe no preço, mas vem com ovo. Ele serve?",
+      "Mostre que o ovo impede a escolha. Faça uma troca que mantenha o preço dentro do limite."
+    ],
+    [
+      "O kit precisa ter um pincel. Separe o pincel antes de escolher as outras peças. Quanto ainda dá para gastar?",
+      "Mantenha a peça pedida e retire seu custo do orçamento. Compare duas possibilidades."
+    ],
+    [
+      "Até seis moedas quer dizer que cinco serve e seis também. Se o pedido exigir seis certinhas, cinco já não serve.",
+      "Compare uma barra de limite com uma marca de valor exato. Mostre dois totais."
+    ],
+    [
+      "O adesivo de três moedas sai. Entra um de duas. O pacote ficou mais barato ou mais caro?",
+      "Retire três moedas da conta e acrescente duas. Mostre que as demais peças ficaram."
+    ],
+    [
+      "Uma caixa passa no teste do preço. E a quantidade? E o que o cliente queria receber?",
+      "Mostre uma falha por vez. Corrija o pacote e mantenha os três sinais de conferência visíveis."
+    ]
+  ],
+  "construtor": [
+    [
+      "Doze pessoas passam pela barraca. Só cinco comprariam pelo preço da placa. Qual grupo ajuda a planejar o preparo?",
+      "Diferencie visitantes de compradores no desenho. Nomeie a procura por aquele preço."
+    ],
+    [
+      "Sete pessoas querem suco e só há cinco copos. Mesmo com fila, quantos podem sair?",
+      "Faça cada copo encontrar uma pessoa. Deixe a fila restante visível e depois teste o contrário."
+    ],
+    [
+      "Quatro vendas a cinco reais trazem vinte reais. Esse dinheiro que entra se chama receita. Falta pagar os ingredientes.",
+      "Faça as moedas entrarem por venda. Mostre receita antes de descontar o custo."
+    ],
+    [
+      "Você preparou nove copos e vendeu sete. Os dois que sobraram também usaram limão.",
+      "Mostre o custo dos nove de um lado e a receita de sete do outro."
+    ],
+    [
+      "O gasto por copo passou de um para dois reais. Cobrando quatro, o que sobra por venda encolhe.",
+      "Mantenha o preço na tela e altere só o custo. Compare antes e depois."
+    ],
+    [
+      "Entraram 24 reais e preparar tudo custou 18. A diferença de seis é o lucro desse dia na barraca simulada.",
+      "Retire os gastos da receita e depois mostre o que acontece se os gastos passarem dela."
+    ],
+    [
+      "Baixar o preço pode trazer gente. Se os copos acabarem, a fila maior não vira mais vendas.",
+      "Mantenha o lote fixo e compare dois preços. Aponte onde a previsão para de virar venda."
+    ],
+    [
+      "A barraca preparou dez e vendeu seis. Antes de fazer outra promoção, será que vale reduzir o lote?",
+      "Compare uma produção menor com o mesmo preço. Mantenha as sobras na tela."
+    ],
+    [
+      "Um bom fechamento mostra quantos foram atendidos, o que sobrou e o ganho. Uma conta sozinha pode enganar.",
+      "Exiba dois planos. Compare as três condições e mude só o item que impede o resultado."
+    ]
+  ],
+  "inventor": [
+    [
+      "Um ciclista pede uma mochila maior porque a garrafa molha os cadernos. Que necessidade está por trás do pedido?",
+      "Compare aumentar o volume e separar a garrafa em um bolso externo. Simule a viagem e conte cadernos secos. Repita o teste com a mochila inclinada."
+    ],
+    [
+      "O pão fica pronto enquanto a equipe atende no balcão. Um aviso dentro da cozinha é suficiente?",
+      "Compare um aviso luminoso dentro da cozinha com um sinal audível no balcão. Marque quando o alerta precisa chegar e conte fornadas perdidas."
+    ],
+    [
+      "O estojo não abre na mochila, mas as pontas dos lápis continuam quebrando. O que faltou testar?",
+      "Compare o fecho e o apoio de espuma depois do mesmo percurso. Mostre um teste que protege a ponta mas deixa os lápis caírem."
+    ],
+    [
+      "O mapa da estação usa duas cores parecidas. Como orientar quem não distingue uma da outra?",
+      "Compare os caminhos com cores e caminhos com setas de formas diferentes. Simule uma viagem inteira e observe os enganos."
+    ],
+    [
+      "No ateliê, duas pessoas embalam o mesmo pedido. O que falta para quem chega depois saber o que já foi feito?",
+      "Mostre o pedido mudando de estado para pronto. Mantenha a identificação e teste o próximo turno sem repetir a tarefa."
+    ],
+    [
+      "“Você gostou?” pode render um sim sem explicar a dificuldade. “Em que passo você parou?” ajuda a decidir o que mudar.",
+      "Compare uma opinião com um relato de uso. Destaque a evidência que orienta a próxima versão."
+    ],
+    [
+      "Uma inscrição no passeio foi recebida. Como a pessoa vai saber se conseguiu a vaga?",
+      "Simule o envio e a confirmação por canais diferentes. Compare a quantidade de inscrições com as presenças em cada horário."
+    ],
+    [
+      "Antes de descartar uma peça, descubra qual função falhou. Um reparo precisa manter a utilidade e a segurança.",
+      "Mostre componente, defeito e teste após o reparo. Rejeite uma troca que só esconde o problema."
+    ],
+    [
+      "A estante tem várias prateleiras vazias. Isso quer dizer que há espaço para os cartazes da escola?",
+      "Simule um cartaz aberto, um enrolado e a retirada de cada um. Conte os lugares realmente úteis e registre como repetir o teste."
+    ]
+  ],
+  "arquiteto": [
+    [
+      "O pedido é de 42 peças e cada lote comporta 20. A última dupla exige a abertura de um terceiro lote.",
+      "Preencha dois lotes e deixe duas peças visíveis. Diferencie capacidade de produção efetiva."
+    ],
+    [
+      "Uma equipe faz 18 unidades por dia. Em dois dias, consegue prometer 40? Verifique o volume antes do orçamento.",
+      "Mostre a barra chegando a 36 e a diferença para a meta. Compare com outro ritmo."
+    ],
+    [
+      "Se o material custa quatro por unidade, vinte unidades consomem oitenta. A diária da equipe deve entrar em outra linha.",
+      "Compare custo por unidade e por dia. Multiplique cada componente pela base certa."
+    ],
+    [
+      "O fornecedor leva dois dias e produzir leva três. Se o trabalho depende do papel, esses prazos se somam.",
+      "Monte uma linha de tempo sem sobreposição. Aponte a primeira data possível."
+    ],
+    [
+      "Uma diária vale pelo dia contratado. Um lote de 31 para uma equipe que faz 15 por dia usa uma terceira diária.",
+      "Mostre quinze, quinze e um. Destaque por que o custo do último dia não desaparece."
+    ],
+    [
+      "Material barato pode chegar tarde e exigir uma equipe mais cara. Compare combinações inteiras.",
+      "Mantenha o mesmo pedido. Some material e diárias para cada plano e compare os prazos."
+    ],
+    [
+      "Um contrato de 600 com gastos de 390 deixa 210. Divida o lucro pela venda. A margem é de 35%.",
+      "Compare lucro em reais e margem percentual. Marque a receita como denominador."
+    ],
+    [
+      "Para reservar 80 de lucro em uma receita de 380, o total de gastos pode chegar a 300. O que ainda falta incluir?",
+      "Monte o teto de gastos com duas parcelas. Teste uma opção exatamente no limite."
+    ],
+    [
+      "A proposta que rende mais pode perder o prazo. Separe as inviáveis antes de ordenar as demais pelo resultado.",
+      "Mostre prazo e lucro juntos. Retire uma proposta inviável e indique o motivo."
+    ]
+  ],
+  "visionario": [
+    [
+      "Uma previsão só faz sentido junto do preço e das condições da consulta. Nem todo visitante aluga um copo.",
+      "Separe público total de intenção de aluguel na referência. Descreva a procura como estimativa."
+    ],
+    [
+      "No gráfico, cada preço tem uma previsão de procura. Compare dois pontos mantendo o mesmo evento.",
+      "Destaque os eixos e projete cada ponto até os valores. Interprete a mudança sem extrapolar o modelo."
+    ],
+    [
+      "Cem copos disponíveis para sessenta aluguéis possíveis deixam quarenta sem uso. O lote inteiro ainda exige cuidado.",
+      "Distinga capacidade, procura e uso efetivo em três barras. Mostre o menor limite."
+    ],
+    [
+      "O transporte pode custar o mesmo por viagem, enquanto a lavagem acompanha o lote. Como separar esses gastos?",
+      "Mantenha a viagem e amplie o lote. Marque o custo que mudou e a despesa da campanha."
+    ],
+    [
+      "Se o lote custa 94 reais e o aluguel rende seis, 15 usos trazem 90. O próximo cobre o gasto e deixa dois reais.",
+      "Mostre o cruzamento da receita com o gasto. Diferencie empatar de obter lucro e confira a capacidade."
+    ],
+    [
+      "Uma campanha custa 30. Se só houver espaço para mais quatro aluguéis a cinco, a receita extra não cobre a divulgação.",
+      "Compare uma rodada com campanha e outra sem, mantendo preço e capacidade. Realce apenas o ganho adicional."
+    ],
+    [
+      "Diminuir o preço muda a receita de todos os aluguéis. Divulgar altera o gasto. Para comparar, escolha uma referência comum.",
+      "Teste uma alteração por vez. Compare público atendido e lucro em relação ao mesmo ponto de partida."
+    ],
+    [
+      "Uma despesa de 260 não cabe num caixa de 220, mesmo que a previsão de receita seja 400. A ordem dos movimentos importa.",
+      "Desenhe a linha do tempo com desembolso antes do evento e recebimento depois."
+    ],
+    [
+      "Aluguéis indicam uso. Para estimar impacto ambiental, ainda seria preciso observar devoluções, lavagens e descartes evitados.",
+      "Apresente o indicador da simulação e explicite o que ele não mede. Confira também caixa e resultado."
+    ]
+  ],
+  "realizador": [
+    [
+      "Um cliente aceita pagar até 1.500 e antecipar no máximo 20%. São dois limites diferentes na mesma proposta.",
+      "Destaque preço e percentual em campos distintos. Mostre como o valor de entrada depende dos dois."
+    ],
+    [
+      "Somar materiais e entrega revela parte do esforço. Em um orçamento real, inclua também o seu tempo e as revisões previstas.",
+      "Mostre um orçamento simples e identifique quais custos já aparecem no simulador."
+    ],
+    [
+      "Um sinal de 25% sobre 640 antecipa 160. Quando o preço muda, a mesma fração produz outro valor.",
+      "Divida a barra em quatro e destaque uma parte. Evite somar o sinal ao preço final."
+    ],
+    [
+      "Antes do serviço entram os recursos disponíveis e o sinal. Se o primeiro gasto for maior, é preciso rever o compromisso.",
+      "Exiba um saldo inicial insuficiente. Mude apenas o percentual dentro do limite."
+    ],
+    [
+      "Uma proposta de 900 com sinal de 180 deixa 720 a receber. O valor total continua sendo 900.",
+      "Mova a fração antecipada para o início da linha do tempo. Some os recebimentos uma só vez."
+    ],
+    [
+      "O serviço promete lucro, mas o fornecedor recebe antes do cliente pagar. Em qual dia faltariam recursos?",
+      "Compare o saldo ao iniciar com o resultado final. Mostre um projeto lucrativo e inviável no início."
+    ],
+    [
+      "Se a entrega exige duas visitas, considerar uma só infla o ganho. Liste quais compromissos o preço cobre.",
+      "Acrescente o custo da segunda visita e refaça a diferença. Separe estimativa de valor comprovado."
+    ],
+    [
+      "O mínimo aceitável é o custo completo mais o ganho pretendido. Se superar o teto do cliente, talvez seja preciso rever o escopo.",
+      "Marque piso e teto. Mostre um intervalo viável e outro sem interseção."
+    ],
+    [
+      "Um acordo claro identifica entrega, prazo, preço, sinal e como o cliente vai aceitar o resultado. O que ainda está em aberto?",
+      "Mostre uma proposta completa. Verifique caixa e lucro e explique uma condição de revisão de escopo."
+    ]
+  ]
+}
