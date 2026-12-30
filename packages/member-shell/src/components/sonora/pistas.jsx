@@ -22,7 +22,7 @@ import {
   WandSparkles,
   Zap,
 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { Espaco } from './arte'
 import {
   canais,
@@ -117,6 +117,8 @@ export function Grade({
   function iniciar(e, x) {
     if (e.button !== 0) return
     e.stopPropagation()
+    // A alça pode sair da casa inicial. O clique sintetizado ao soltar não é outro toque.
+    mouse.current = true
     play.parar()
     escolher(x)
     const botao = e.currentTarget.closest('button')
@@ -538,8 +540,19 @@ export function Trilho({ rotulo, valor, min = 0, max = 100, passo = 1, diz, onMu
 const lado = (pan) => (pan ? `${pan < 0 ? 'Esquerda' : 'Direita'} ${Math.abs(pan)}%` : 'Centro')
 
 /** Na horizontal, cada parte mantém seus próprios passos. */
+const NotasDaParte = memo(function NotasDaParte({ b, i }) {
+  return b[tipos[i]].map((x) => (
+    <rect
+      key={x}
+      x={10 * (x >> 3)}
+      y={42 - 6 * (x % 8)}
+      width={10 * (duracao(b, i, x) ?? 1) - 1}
+      height="5"
+      rx="2"
+    />
+  ))
+})
 function ParteDaPista({ b, i, j, ir, agora }) {
-  const linhas = b[tipos[i]]
   return (
     <button
       className="son-ficha son-trecho"
@@ -550,16 +563,7 @@ function ParteDaPista({ b, i, j, ir, agora }) {
     >
       {'ABCDEFGH'[j]}
       <svg aria-hidden="true" viewBox="0 0 160 48" preserveAspectRatio="none">
-        {linhas.map((x) => (
-          <rect
-            key={x}
-            x={10 * (x >> 3)}
-            y={42 - 6 * (x % 8)}
-            width={10 * (duracao(b, i, x) ?? 1) - 1}
-            height="5"
-            rx="2"
-          />
-        ))}
+        <NotasDaParte b={b} i={i} />
         {agora >= 0 && <rect x={agora * 10} width="10" height="48" opacity=".35" />}
       </svg>
     </button>

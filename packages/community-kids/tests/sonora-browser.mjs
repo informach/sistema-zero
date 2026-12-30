@@ -243,6 +243,15 @@ async function editarPistas({ novaPagina, origin }) {
       await page.mouse.move(x + 120, y, { steps: 5 })
       await page.mouse.up()
       assert.equal(await botao(page, 'Dó, passo 3').getAttribute('aria-pressed'), 'true')
+      const fim = await page.locator('.son-casa[data-selecionada] .son-alca').boundingBox()
+      await page.mouse.move(fim.x + fim.width / 2, fim.y + fim.height / 2)
+      await page.mouse.down()
+      await page.mouse.move(x, y, { steps: 5 })
+      await page.mouse.up()
+      assert.equal(await botao(page, 'Dó, passo 3').getAttribute('aria-pressed'), 'false')
+      assert.equal(await page.locator('.son-casa[data-selecionada]').count(), 2)
+      await botao(page, 'Desfazer').click()
+      assert.equal(await botao(page, 'Dó, passo 3').getAttribute('aria-pressed'), 'true')
       await botao(page, 'Desfazer').click()
       assert.equal(await botao(page, 'Dó, passo 3').getAttribute('aria-pressed'), 'false')
       if (faixa !== 'construtor') {
@@ -258,6 +267,10 @@ async function editarPistas({ novaPagina, origin }) {
             ? 'Arranjo'
             : 'Mixagem',
       )(page)
+      const comecos = await page
+        .locator('.son-trechos > button:first-child')
+        .evaluateAll((botoes) => botoes.map((b) => Math.round(b.getBoundingClientRect().left)))
+      assert.equal(new Set(comecos).size, 1)
       await botao(page, 'Editar Ritmo, parte A').click()
       await botao(page, 'Bumbo, passo 1').waitFor()
     }
