@@ -17,7 +17,7 @@ import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { readChildrenSchoolAccessReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
-import { lerVagasDoPacote } from '@/server/vagas-do-pacote'
+import { lerPacoteDaFamilia, type lerVagasDoPacote } from '@/server/vagas-do-pacote'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Compras e assinatura' }
@@ -44,13 +44,14 @@ export default async function PurchasesPage({
   // Lote D1 (F6 do canvas): a fonte Escola de cada filho, POR PERFIL (a vaga lida no Members). A
   // leitura começa aqui e NÃO é esperada: as duas seções a esperam dentro do Suspense.
   const schoolAccess = readChildrenSchoolAccessReadonly(session).catch(() => null)
-  const vagas = contaPropria ? lerVagasDoPacote(session) : null
-  const plano = vagas?.then(async (pacote) => {
-    if (pacote?.kind === 'pacote') return 'active' as const
+  const pacote = contaPropria ? lerPacoteDaFamilia(session, 'compras') : null
+  const vagas = pacote?.then((p) => p.vagas)
+  const plano = pacote?.then(async (dados) => {
+    const ate = dados.paidPackageUntil
+    if (ate && Date.parse(ate) > Date.now()) return 'active' as const
     const planoAtual = await shell.familyPlans.readFamilyPlan().catch(() => null)
     // Sem as vagas, uma matrícula vazia não exclui um pacote vigente.
-    if (!planoAtual || (planoAtual.state === 'none' && pacote?.kind === 'indisponivel'))
-      return 'unknown' as const
+    if (!planoAtual || (planoAtual.state === 'none' && ate === undefined)) return 'unknown' as const
     return planoAtual.state
   })
   const [familia, buyer] = await Promise.all([
