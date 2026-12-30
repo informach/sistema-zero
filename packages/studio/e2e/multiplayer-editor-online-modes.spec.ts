@@ -626,8 +626,11 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
   // As cores da campanha (`CAMPAIGN_APPEARANCE`): o guardião e o terrestre.
   const BOSS = [0x8e, 0x3b, 0x9c] as const
   const WALKER = [0x7a, 0x4c, 0x2a] as const
+  // Cada pessoa toca a própria tela antes de jogar (como `walkRight`): no WebKit, trazer a janela
+  // para a frente nem sempre devolve o foco do teclado ao quadro do jogo.
   const pressing = async (page: Page, key: string, until: () => Promise<void>) => {
     await page.bringToFront()
+    await online(page).locator('iframe[data-online-screen]').click()
     await page.keyboard.down(key)
     try {
       await until()
@@ -637,8 +640,6 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
   }
   let closed = false
   try {
-    await online(a.page).locator('iframe[data-online-screen]').click()
-    await online(b.page).locator('iframe[data-online-screen]').click()
     await shown('o guardião nas duas telas', BOSS, true)
     // Quem abriu anda para a esquerda até a saída que pede o guardião: com ele vivo, ela põe o
     // herói antes dela (do lado esquerdo, `hero.x = Math.min(hero.x, saida.x - hero.w)`) e avisa.
