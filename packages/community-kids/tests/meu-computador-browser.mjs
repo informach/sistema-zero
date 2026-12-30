@@ -38,16 +38,20 @@ async function conferirAlto(page) {
       'o alto quebrou em duas linhas',
     )
   const pagina = page.viewportSize()
-  if (pagina.width < 1000) return
+  if (pagina.height < 760) return
   const pc = await page.locator('.kz-computador').boundingBox()
   assert.ok(pc.y + pc.height <= pagina.height, 'o computador passou da altura da tela')
 }
 /** Abrir um programa não muda o computador de lugar. */
 async function abrirDigitacao(page) {
   const antes = await alto(page)
+  const barra = page.locator('.kz-barra-do-pc')
+  const y = await barra.evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY)
   await page.getByRole('button', { name: 'Digitação', exact: true }).first().click()
   await page.locator('.kz-programa').first().waitFor()
   const depois = await alto(page)
+  const fim = await barra.evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY)
+  assert.ok(Math.abs(y - fim) < 1, 'o programa empurrou a barra para baixo')
   assert.ok(Math.abs(antes.height - depois.height) < 1, 'o alto mudou de altura')
   await conferirAlto(page)
 }

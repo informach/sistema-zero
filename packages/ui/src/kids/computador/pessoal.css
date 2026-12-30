@@ -1,4 +1,11 @@
 @layer components {
+  /* Não herdar o flex da página de Slides das missões. A barra permanece na tela
+     e cada programa rola dentro da própria janela. */
+  .kz-pagina-do-pc:has(> .kz-pessoal) {
+    flex: none;
+    font-weight: 400;
+  }
+
   .kz-pessoal {
     .kz-pc-projeto,
     .kz-pc-painel,
