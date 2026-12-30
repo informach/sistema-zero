@@ -59,7 +59,7 @@ import { resumeExistingCreation } from '../../lib/resume-creation'
 import { createStudioCloudSync, guardStudioUpload } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { watchStudioGallery } from '../../lib/studio-gallery-refresh'
-import { createStudioGameMarks } from '../../lib/studio-game-marks'
+import { createStudioGameMarks, creationNameSaved } from '../../lib/studio-game-marks'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
@@ -218,12 +218,6 @@ export function StudioFullClient({
   preferencesReadOnly?: boolean
 }) {
   const localNamespace = creatorStorageNamespace(viewerId, audience)
-  // As marcas dos jogos (18/12/2026): o "Tirar daqui" esconde por 30 dias e o nome novo do
-  // responsável é aplicado aqui. Só o perfil da criança no Kids (o adulto não tem marcas).
-  const studioGameMarks = useMemo(
-    () => (audience === 'kids' && viewerId ? createStudioGameMarks({ viewerId }) : undefined),
-    [audience, viewerId],
-  )
   const router = useRouter()
   const curatedPresentation = tier.presentationPolicy?.catalog === 'earned'
   const {
@@ -311,6 +305,14 @@ export function StudioFullClient({
     cancelPull: () => void
   } | null>(null)
   const cloud = cloudSync?.cloud ?? null
+  const studioGameMarks = useMemo(() => {
+    if (audience !== 'kids' || !viewerId || !cloudSync) return undefined
+    return {
+      ...createStudioGameMarks({ viewerId }),
+      refreshGallery: cloudSync.pullMissing,
+      renameSaved: (id: string, name: string) => creationNameSaved(cloudSync.cloud, id, name),
+    }
+  }, [audience, viewerId, cloudSync])
   const editingId = view.name === 'editor' ? view.projectId : null
   useEffect(() => {
     if (!cloud?.supported || !editingId) return

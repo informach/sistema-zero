@@ -1704,6 +1704,12 @@ export function createCreationsCloud(options: {
       // Partes: o BFF/members não acharam no R2 uma parte que subiu (corrida com o GC, R2 com
       // soluço) ou a dança do "preciso dos bytes" não fechou — reservar de novo resolve.
       const retriable =
+        // Outra reserva pode substituir o arquivo numerado entre o PUT e a confirmação.
+        // Refazer a reserva com a MESMA base permite detectar a edição concorrente.
+        // Não reaproveitar o arquivo recusado nem dar baixa sem confirmação.
+        (job.kind === 'upload' &&
+          err.status === 409 &&
+          err.code === 'NATIVE_NUMBERED_FILE_INVALID') ||
         (err.status === 409 && err.code === 'CREATION_REVISION_MISMATCH') ||
         (err.status === 409 && err.code === 'CREATION_PART_MISSING') ||
         (err.status === 409 && err.code === 'CREATION_PARTS_NEED_BYTES') ||

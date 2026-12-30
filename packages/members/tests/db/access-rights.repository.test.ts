@@ -21,6 +21,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { observeAuditWait } from '../../src/infrastructure/persistence/drizzle/decision-audit-wait'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
 import {
   accessDecisionAudit,
@@ -270,6 +271,39 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
           r.decision.status === 'denied',
       ),
     ).toBe(true)
+  })
+
+  test('a espera do INSERT registra apenas os totais, sem confirmar antes do commit', async () => {
+    const { sql: pool, db } = current()
+    const logged = Promise.withResolvers<Record<string, unknown> | undefined>()
+    const logger = {
+      ...createLogger({ level: 'error' }),
+      info: (message: string, fields?: Record<string, unknown>) => {
+        if (message === 'access.audit.wait') logged.resolve(fields)
+      },
+    }
+    const repo = new DrizzleAccessRightsRepository(db, logger, pool, observeAuditWait(pool, logger))
+    let write: Promise<void> | undefined
+    let confirmed = false
+    await pool.begin(async (tx) => {
+      await tx`lock table members.access_decision_audit in share mode`
+      write = repo
+        .recordDecision({
+          id: randomUUID(),
+          actorUserId: randomUUID(),
+          selection: { profileId, resource: game, action: 'read' },
+          decision: { status: 'denied', reason: 'not_covered' },
+          at: now,
+        })
+        .then(() => {
+          confirmed = true
+        })
+      const fields = await Promise.race([logged.promise, Bun.sleep(2200).then(() => null)])
+      expect(fields).toEqual({ active: 1, locks: 1, wal: 0 })
+      expect(confirmed).toBeFalse()
+    })
+    await write
+    expect(confirmed).toBeTrue()
   })
 
   test('a gravação preparada preserva exatamente os valores da gravação do Drizzle', async () => {

@@ -2,7 +2,8 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { PensaBoardDocument } from '@sistemazero/core/pensa'
 import { Botao, DuasVersoes, desde, Janela, quandoFoi } from '@sistemazero/ui/kids'
 import { Dizer } from '@sistemazero/ui/kids/galeria'
-import { Check, Download } from 'lucide-react'
+import { Check, Copy, Download } from 'lucide-react'
+import { useState } from 'react'
 import { contagem } from './tipos-de-registro'
 import { QuadroDeLonge } from './VersoesDoQuadro'
 
@@ -16,6 +17,7 @@ export function QuadroMudou({
   quando,
   guardadoEm,
   aoFicar,
+  aoGuardarAmbas,
   aoBaixar,
 }: {
   faixa: AgeBand
@@ -24,15 +26,32 @@ export function QuadroMudou({
   quando: string
   /** "Guardado na conta", ou "Guardado nesta prévia". */
   guardadoEm: string
+  aoGuardarAmbas?: () => Promise<boolean>
   aoFicar: (comADaqui: boolean) => void
   aoBaixar: () => void
 }) {
-  const [titulo, frase] = desde(faixa, 'construtor')
+  const [guardando, setGuardando] = useState(false)
+  const [falhou, setFalhou] = useState(false)
+  async function guardarAmbas() {
+    if (guardando || !aoGuardarAmbas) return
+    setGuardando(true)
+    setFalhou(false)
+    if (!(await aoGuardarAmbas())) {
+      setGuardando(false)
+      setFalhou(true)
+    }
+  }
+  const [titulo, frase] = aoGuardarAmbas
     ? [
-        'Este quadro mudou em outra janela',
-        'Compare antes de continuar. Para não perder a sua, baixe uma cópia.',
+        'Duas versões do mesmo quadro',
+        'Guarde as duas para continuar na sua cópia. A outra versão fica no quadro original.',
       ]
-    : ['Qual é o seu quadro?', 'Ele mudou em outra janela. Fique com um.']
+    : desde(faixa, 'construtor')
+      ? [
+          'Este quadro mudou em outra janela',
+          'Compare antes de continuar. Para não perder a sua, baixe uma cópia.',
+        ]
+      : ['Qual é o seu quadro?', 'Ele mudou em outra janela. Fique com um.']
   return (
     <Janela
       titulo={titulo}
@@ -45,11 +64,28 @@ export function QuadroMudou({
       semX
       onFechar={() => {}}
       acoes={
-        <Botao papel="outro" icone={Download} onClick={aoBaixar}>
-          Baixar minha edição
-        </Botao>
+        <>
+          {aoGuardarAmbas ? (
+            <Botao
+              papel="projeto"
+              icone={Copy}
+              disabled={guardando}
+              onClick={() => void guardarAmbas()}
+            >
+              {guardando ? 'Guardando…' : 'Guardar as duas'}
+            </Botao>
+          ) : null}
+          <Botao papel="outro" icone={Download} onClick={aoBaixar}>
+            Baixar minha edição
+          </Botao>
+        </>
       }
     >
+      {falhou ? (
+        <p role="alert">
+          Não consegui confirmar a cópia. Tente de novo ou baixe sua edição antes de sair.
+        </p>
+      ) : null}
       <DuasVersoes
         versoes={[
           {
@@ -57,8 +93,14 @@ export function QuadroMudou({
             apoio: `agora · ${quanto(daqui)}`,
             foto: <QuadroDeLonge document={daqui} />,
             acao: (
-              <Botao papel="projeto" icone={Check} cheio onClick={() => aoFicar(true)}>
-                Ficar com este
+              <Botao
+                papel={aoGuardarAmbas ? 'outro' : 'projeto'}
+                disabled={guardando}
+                icone={Check}
+                cheio
+                onClick={() => aoFicar(true)}
+              >
+                {aoGuardarAmbas ? 'Usar só a minha' : 'Ficar com este'}
               </Botao>
             ),
           },
@@ -67,8 +109,14 @@ export function QuadroMudou({
             apoio: `${quandoFoi(quando, { hora: true })} · ${quanto(deLa)}`,
             foto: <QuadroDeLonge document={deLa} />,
             acao: (
-              <Botao papel="outro" icone={Check} cheio onClick={() => aoFicar(false)}>
-                Ficar com este
+              <Botao
+                papel="outro"
+                disabled={guardando}
+                icone={Check}
+                cheio
+                onClick={() => aoFicar(false)}
+              >
+                {aoGuardarAmbas ? 'Usar só a da conta' : 'Ficar com este'}
               </Botao>
             ),
           },

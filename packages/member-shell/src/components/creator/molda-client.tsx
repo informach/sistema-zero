@@ -32,7 +32,11 @@ import {
 } from '../../lib/molda-cloud-persistence'
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
-import { createStudioGameMarks, MOLDA_MODEL_MARKS_API } from '../../lib/studio-game-marks'
+import {
+  createStudioGameMarks,
+  creationNameSaved,
+  MOLDA_MODEL_MARKS_API,
+} from '../../lib/studio-game-marks'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
@@ -176,10 +180,14 @@ export function MoldaClient({
   // por 30 dias e o nome novo do responsável é aplicado aqui. Só o perfil da criança no Kids.
   const modelMarks = useMemo(
     () =>
-      audience === 'kids' && viewerId
-        ? createStudioGameMarks({ viewerId, basePath: MOLDA_MODEL_MARKS_API })
+      audience === 'kids' && viewerId && cloud && persistence
+        ? {
+            ...createStudioGameMarks({ viewerId, basePath: MOLDA_MODEL_MARKS_API }),
+            refreshGallery: persistence.refreshGallery,
+            renameSaved: (id: string, name: string) => creationNameSaved(cloud, id, name),
+          }
         : undefined,
-    [audience, viewerId],
+    [audience, viewerId, cloud, persistence],
   )
   const onWorkspaceChange = useCallback(
     (active: boolean) => {

@@ -136,6 +136,7 @@ describe.skipIf(!url)('Lenda: versão 2 e revisão humana no Postgres local desc
       ],
     })
     const membros = membrosDeMentira({
+      lerJogador: async () => ({ posicao: 8, total: 8, blocos: [], cursosBase: [] }),
       lerCurriculo: async () => ({ versao: 1, cursos: [], catalogo: [] }),
       verificarObjetivos: async () => ({
         passou: passar,

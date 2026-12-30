@@ -136,6 +136,7 @@ export function Programa({
 
 /** Um comando do programa: figura e palavra. Só aparece o que dá para usar agora. */
 export function Comando({
+  compacto,
   icone,
   children,
   tecla,
@@ -147,6 +148,7 @@ export function Comando({
   tipo = 'button',
 }: {
   icone: Icone
+  compacto?: boolean
   children: string
   /** O atalho do teclado, a partir do Arquiteto: "Ctrl C". */
   tecla?: string
@@ -164,14 +166,15 @@ export function Comando({
       type={tipo}
       className="kz-comando"
       aria-pressed={ligado}
-      aria-label={soFigura ? children : undefined}
+      aria-label={soFigura || compacto ? children : undefined}
+      title={compacto ? children : undefined}
       aria-keyshortcuts={tecla?.replace('Ctrl ', 'Control+').replace(' ', '')}
       data-destaque={destaque || undefined}
       disabled={disabled}
       onClick={onClick}
     >
       <Desenho icone={icone} />
-      {soFigura ? null : children}
+      {soFigura ? null : compacto ? <span className="kz-pc-rotulo">{children}</span> : children}
       {tecla ? <kbd aria-hidden>{tecla}</kbd> : null}
     </button>
   )

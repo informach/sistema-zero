@@ -3,6 +3,7 @@
  * Um por `<MoldaApp>` (nada global: dois apps na mesma página não se veem).
  */
 import type { CreatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import type { ReservaDeNome } from '@sistemazero/ui/kids/galeria/caixa'
 import { createContext, type ReactNode, useContext } from 'react'
 import { useStore } from 'zustand'
 import type { MoldaStarterBox } from '../core/model'
@@ -43,7 +44,7 @@ export interface MoldaGuardianInbox {
  * As marcas dos modelos guardadas pelo host (`MoldaHostAdapter.modelMarks`, galeria "Meus modelos"
  * da Faísca, 19/12/2026), o mesmo contrato das marcas do Pinta e do Estúdio.
  */
-export interface MoldaModelMarks {
+export interface MoldaModelMarks extends ReservaDeNome {
   list(): Promise<{
     /** Instante da consulta no servidor. Sem ele só escondemos (nunca o relógio do aparelho). */
     checkedAt?: string

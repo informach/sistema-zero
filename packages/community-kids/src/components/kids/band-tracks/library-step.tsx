@@ -17,7 +17,7 @@ export function LibraryStep({
 }: {
   trackId: string
   trackName: string
-  item: LearnerTrackItemView
+  item: Pick<LearnerTrackItemView, 'title' | 'library'>
   /** A matéria da trilha: o desenho e a cor dos cartões. */
   area?: string | null
 }) {

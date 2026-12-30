@@ -75,6 +75,7 @@ test('os jogos do Estúdio (18/12/2026): o responsável pela sessão dele, a cri
   const games = `/members/parents/children/${ID}/studio-games`
   for (const [method, path, id] of [
     ['GET', games, 'members-guardian-studio-games'],
+    ['POST', `${games}/praia/remove`, 'members-guardian-studio-game-remove'],
     ['POST', `${games}/praia/restore`, 'members-guardian-studio-game-restore'],
     ['PUT', `${games}/nave/name`, 'members-guardian-studio-game-name'],
     ['DELETE', `${games}/nave/name`, 'members-guardian-studio-game-name'],
@@ -89,6 +90,7 @@ test('os jogos do Estúdio (18/12/2026): o responsável pela sessão dele, a cri
   }
   for (const claim of [student, support, school]) {
     expect(kidsMayAccess(claim, games, 'GET', ID)).toBe(false)
+    expect(kidsMayAccess(claim, `${games}/praia/remove`, 'POST', ID)).toBe(false)
     expect(kidsMayAccess(claim, `${games}/praia/restore`, 'POST', ID)).toBe(false)
   }
   expect(kidsMayAccess(student, '/members/studio-game-marks', 'GET', ID)).toBe(true)
@@ -101,6 +103,7 @@ test('os desenhos do Pinta (19/12/2026): o responsável pela sessão dele, a cri
   const drawings = `/members/parents/children/${ID}/pinta-drawings`
   for (const [method, path, id] of [
     ['GET', drawings, 'members-guardian-pinta-drawings'],
+    ['POST', `${drawings}/d1/remove`, 'members-guardian-pinta-drawing-remove'],
     ['POST', `${drawings}/d1/restore`, 'members-guardian-pinta-drawing-restore'],
     ['PUT', `${drawings}/d1/name`, 'members-guardian-pinta-drawing-name'],
     ['DELETE', `${drawings}/d1/name`, 'members-guardian-pinta-drawing-name'],
@@ -115,6 +118,7 @@ test('os desenhos do Pinta (19/12/2026): o responsável pela sessão dele, a cri
   }
   for (const claim of [student, support, school]) {
     expect(kidsMayAccess(claim, drawings, 'GET', ID)).toBe(false)
+    expect(kidsMayAccess(claim, `${drawings}/d1/remove`, 'POST', ID)).toBe(false)
     expect(kidsMayAccess(claim, `${drawings}/d1/restore`, 'POST', ID)).toBe(false)
   }
   expect(kidsMayAccess(student, '/members/pinta-drawing-marks', 'GET', ID)).toBe(true)
@@ -125,13 +129,21 @@ test('os desenhos do Pinta (19/12/2026): o responsável pela sessão dele, a cri
 
 test('os modelos do Molda e as ideias do Pensa (19/12/2026): o responsável pela sessão dele, a criança só as marcas', () => {
   const models = `/members/parents/children/${ID}/molda-models`
+  const songs = `/members/parents/children/${ID}/sonora-songs`
   const ideas = `/members/parents/children/${ID}/pensa-ideas`
   for (const [method, path, id] of [
     ['GET', models, 'members-guardian-molda-models'],
+    ['GET', songs, 'members-guardian-sonora-songs'],
+    ['POST', `${models}/m1/remove`, 'members-guardian-molda-model-remove'],
     ['POST', `${models}/m1/restore`, 'members-guardian-molda-model-restore'],
+    ['POST', `${songs}/m1/remove`, 'members-guardian-sonora-song-remove'],
+    ['POST', `${songs}/m1/restore`, 'members-guardian-sonora-song-restore'],
     ['PUT', `${models}/m1/name`, 'members-guardian-molda-model-name'],
+    ['PUT', `${songs}/m1/name`, 'members-guardian-sonora-song-name'],
     ['DELETE', `${models}/m1/name`, 'members-guardian-molda-model-name'],
+    ['DELETE', `${songs}/m1/name`, 'members-guardian-sonora-song-name'],
     ['GET', ideas, 'members-guardian-pensa-ideas'],
+    ['POST', `${ideas}/${DROP}/remove`, 'members-guardian-pensa-idea-remove'],
     ['POST', `${ideas}/${DROP}/restore`, 'members-guardian-pensa-idea-restore'],
     ['PUT', `${ideas}/${DROP}/name`, 'members-guardian-pensa-idea-name'],
     ['DELETE', `${ideas}/${DROP}/name`, 'members-guardian-pensa-idea-name'],
@@ -153,7 +165,9 @@ test('os modelos do Molda e as ideias do Pensa (19/12/2026): o responsável pela
   }
   for (const claim of [student, support, school]) {
     expect(kidsMayAccess(claim, models, 'GET', ID)).toBe(false)
+    expect(kidsMayAccess(claim, songs, 'GET', ID)).toBe(false)
     expect(kidsMayAccess(claim, `${ideas}/${DROP}/download`, 'GET', ID)).toBe(false)
+    expect(kidsMayAccess(claim, `${ideas}/${DROP}/remove`, 'POST', ID)).toBe(false)
     expect(kidsMayAccess(claim, `${ideas}/${DROP}/restore`, 'POST', ID)).toBe(false)
   }
   for (const marks of [
