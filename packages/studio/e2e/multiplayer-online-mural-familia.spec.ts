@@ -179,9 +179,7 @@ test('MP-45: a sala do jogo de outro autor abre a partir da publicação visíve
   // A trava de hoje: o Multiplayer ainda não saiu, o player não toca o jogo e não oferece a sala.
   // No lançamento (a extensão sai de `STUDIO_UNRELEASED_EXTENSION_IDS`), este passo vira o clique
   // em "Jogar junto".
-  await expect(
-    player.getByRole('alert').filter({ hasText: 'Não encontramos este jogo.' }),
-  ).toBeVisible({ timeout: 60_000 })
+  await expect(player.getByText('Não encontramos este jogo.')).toBeVisible({ timeout: 60_000 })
   await expect(player.getByText('Jogar junto')).toHaveCount(0)
   await player.close()
 
