@@ -27,7 +27,7 @@
     ]
   },
   "lock": {
-    "compatibilityLockSha256": "9fde520b79b65149d5442b0812f97ab709d0de156cb96e5906a5b020d4627696",
+    "compatibilityLockSha256": "8e26ebf8a0f1f7dc585ff8f15866b010ac8d6097478db6377b54658cdeb27926",
     "wasmHash": "0528cb4c04f3199a3085d040134624c54f982d8edfca6ced2f31a69451eadb18",
     "sdk": "0.18.10",
     "transport": "0.18.5",
@@ -74,14 +74,14 @@
     {
       "target": "navegador",
       "url": "navegador/sistemazero-multiplayer-navegador-1.1.0.zip",
-      "sha256": "92f37f8511babbf2a1d2332ea7b0dda373b19381e52d42df4232161c76c23f08",
-      "bytes": 5757816
+      "sha256": "22a03b06124c53679ad8da6a3ef0868f721b575e66b8c7281c5689d0bdf7ee81",
+      "bytes": 10589370
     },
     {
       "target": "pacote-local",
       "url": "pacote-local/sistemazero-multiplayer-pacote-local-1.1.0.zip",
-      "sha256": "c778eaa7edd6c6f328533c6394c6308744bac1a7be33fb9681fb9208ee1c3c59",
-      "bytes": 5362114
+      "sha256": "b1eaa74c3b88ce5723f2661364b709a80686d88924064c24ba2667895693f8d0",
+      "bytes": 5362982
     }
   ]
 }
