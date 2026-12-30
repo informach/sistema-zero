@@ -12,7 +12,7 @@ import {
   parseFinance,
 } from '@sistemazero/core/activity-labs/client/reasoning/finance'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, Controls, NumberField, panelClass, Stat, Toggle } from './controls'
 
 const fieldLabels: Record<
@@ -513,7 +513,7 @@ export function FinanceTool({ launch, state: raw, onChange, hideResults = false 
                     })
                   }
                 />
-                <Button
+                <BotaoDaBancada
                   variant="outline"
                   type="button"
                   className={buttonClass}
@@ -523,7 +523,7 @@ export function FinanceTool({ launch, state: raw, onChange, hideResults = false 
                   }
                 >
                   Retirar fluxo {index + 1}
-                </Button>
+                </BotaoDaBancada>
                 {!hideResults && (
                   <p className="text-xs sm:col-span-3">
                     Valor no mês 0: {money(flow.cents / (1 + state.rateBps / 10000) ** flow.month)}.
@@ -532,7 +532,7 @@ export function FinanceTool({ launch, state: raw, onChange, hideResults = false 
               </div>
             ))}
           </div>
-          <Button
+          <BotaoDaBancada
             variant="outline"
             type="button"
             className={`${buttonClass} mt-3`}
@@ -552,7 +552,7 @@ export function FinanceTool({ launch, state: raw, onChange, hideResults = false 
             }
           >
             Acrescentar fluxo
-          </Button>
+          </BotaoDaBancada>
           {!hideResults && (
             <p className="mt-3 font-semibold">
               Valor presente líquido: {money(metrics.flowsPresent)}.

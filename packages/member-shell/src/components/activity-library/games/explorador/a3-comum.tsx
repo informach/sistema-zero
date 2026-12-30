@@ -3,6 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
 import type { useFaiscaDrag } from '../faisca-game-kit'
+import { ControleDoJogo } from '../faisca-game-kit'
 import { BALOO, em, Quadro } from './m1-pecas'
 
 /**
@@ -187,7 +188,8 @@ export function CartasAula({
         const errada = escolha === n && marks.has(`carta-${n}`)
         const escolhida = escolha === n
         return (
-          <button
+          <ControleDoJogo
+            errado={errada}
             key={n}
             type="button"
             aria-label={`${n}`}
@@ -232,7 +234,7 @@ export function CartasAula({
             >
               {n}
             </span>
-          </button>
+          </ControleDoJogo>
         )
       })}
     </div>

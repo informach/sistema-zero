@@ -4,6 +4,7 @@ import type { QuadroDoAno } from '@sistemazero/core/activity-games'
 import type { ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
+import { ControleDoJogo } from '../faisca-game-kit'
 import { FiguraDoAno } from './ano-figuras'
 import {
   CenaDoCartao,
@@ -138,7 +139,9 @@ export function AulaExpAno({
             const ruim = on && marks.has(`carta-${i}`)
             const boa = on && feito
             return (
-              <button
+              <ControleDoJogo
+                errado={ruim}
+                certo={boa}
                 key={texto}
                 type="button"
                 aria-label={texto}
@@ -181,7 +184,7 @@ export function AulaExpAno({
                 ) : (
                   texto
                 )}
-              </button>
+              </ControleDoJogo>
             )
           })}
           <ZappyOuvirButton

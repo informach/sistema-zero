@@ -70,7 +70,12 @@ export function validacaoDoLote(files) {
         k = A.chaveDaCelula({ x, z })
       if (x < -17 || x > 16 || z < -17 || z > 12 || seen.has(k)) continue
       seen.add(k)
-      if (boxes.some((b) => overlapBox(b, { x: x + 0.5, z: z + 0.5, w: 0.39, d: 0.39 }))) continue
+      if (
+        boxes.some((b) =>
+          overlapBox(b, { x: x + 0.5, z: z + 0.5, w: A.diametroLivre, d: A.diametroLivre }),
+        )
+      )
+        continue
       if (plan.dentro.has(k)) rooms.add(plan.comodoDe.get(k))
       for (const [dx, dz] of [
         [1, 0],

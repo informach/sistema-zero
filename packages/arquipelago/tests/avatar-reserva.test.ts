@@ -56,3 +56,38 @@ test('reserva anima as articulações e apoia os pés em todos os degraus', asyn
     modelo.soltar()
   }
 }, 30000)
+
+test('altura da sola coincide com a transformação completa dos vértices em todos os clipes', async () => {
+  const ciclo = new AbortController()
+  const { grupo, animar, alturaDaSola } = await vestirReserva(
+    compacto.toString('base64'),
+    ciclo.signal,
+  )
+  try {
+    const p = new Vector3()
+    const pontos: Array<[SkinnedMesh, number]> = []
+    grupo.updateMatrixWorld(true)
+    grupo.traverse((o) => {
+      if (!(o instanceof SkinnedMesh)) return
+      for (let j = 0; j < o.geometry.getAttribute('position').count; j++) {
+        if (o.getVertexPosition(j, p).applyMatrix4(o.matrixWorld).y <= 1.62 * 0.085)
+          pontos.push([o, j])
+      }
+    })
+    expect(pontos.length).toBeGreaterThan(50)
+    for (const pose of clipes) {
+      for (let fase = 0; fase < 5; fase++) {
+        grupo.rotation.set(fase * 0.08, fase * 1.2, 0.03 * fase)
+        grupo.position.set(-12, 4 + fase, -700)
+        for (let i = 0; i < 10; i++) animar(false, false, false, 1 / 60, pose)
+        const medido = alturaDaSola()
+        let exato = Infinity
+        for (const [o, j] of pontos)
+          exato = Math.min(exato, o.getVertexPosition(j, p).applyMatrix4(o.matrixWorld).y)
+        expect(medido).toBeCloseTo(exato - grupo.position.y, 7)
+      }
+    }
+  } finally {
+    ciclo.abort()
+  }
+}, 30000)

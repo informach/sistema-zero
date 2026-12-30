@@ -27,6 +27,9 @@ import {
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import clipes from './apresentacao/clipes.json'
+import { maosDaCanoa } from './apresentacao/remada'
+import { medirSola } from './apresentacao/sola'
+import { ALTURA_AVATAR } from './motor'
 
 /** Montagem fora do Canvas React. Usa o mesmo catálogo, esqueleto, textura e peças do perfil.
  * A ilha continua disponível com o avatar inicial enquanto as peças estão em trânsito. */
@@ -163,10 +166,11 @@ function animarCorpo(
   if (!(altura > 0)) throw Error('Avatar indisponível')
   const grupo = new Group()
   grupo.add(corpo)
+  const maos = maosDaCanoa(rig.ossos, grupo)
   // Guarda somente vértices próximos à sola na pose de referência. Medir a caixa
   // inteira em todos os quadros incluiria mochila, cabelo e acessórios.
   const amostra = new Vector3()
-  const solas: Array<[SkinnedMesh, number[]]> = []
+  const solas: Array<() => number> = []
   corpo.traverse((o) => {
     if (!(o instanceof SkinnedMesh)) return
     const indices: number[] = []
@@ -175,7 +179,7 @@ function animarCorpo(
       const y = o.getVertexPosition(j, amostra).applyMatrix4(o.matrixWorld).y
       if (y <= caixa.min.y + altura * 0.085) indices.push(j)
     }
-    if (indices.length) solas.push([o, indices])
+    if (indices.length) solas.push(medirSola(o, indices))
   })
   const quadril = rig.ossos.get('Hips'),
     pescoco = rig.ossos.get('Neck')
@@ -184,12 +188,13 @@ function animarCorpo(
   const origem = new Vector3(),
     eixo = new Vector3()
   corpo.position.y = -caixa.min.y
-  grupo.scale.setScalar(1.62 / altura)
+  grupo.scale.setScalar(ALTURA_AVATAR / altura)
   liberar.push(() => mixer.stopAllAction())
   signal.addEventListener('abort', soltar, { once: true })
   return {
     soltar,
     grupo,
+    maos,
     subirDegraus(passos: number, sentido: 1 | -1, aproximacao: number) {
       // Um ciclo completo do clipe alterna os dois pés. A pausa para
       // recuperar energia também segura os pés no mesmo degrau.
@@ -225,13 +230,7 @@ function animarCorpo(
     alturaDaSola() {
       grupo.updateMatrixWorld(true)
       let minimo = Infinity
-      for (const [malha, indices] of solas)
-        for (const j of indices) {
-          minimo = Math.min(
-            minimo,
-            malha.getVertexPosition(j, amostra).applyMatrix4(malha.matrixWorld).y,
-          )
-        }
+      for (const medir of solas) minimo = Math.min(minimo, medir())
       return Number.isFinite(minimo) ? minimo - grupo.position.y : 0
     },
     flutuacao() {
@@ -242,6 +241,7 @@ function animarCorpo(
       return Math.min(0.94, 0.94 * peso('boiar') + 0.82 * peso('nadar'))
     },
     animar(movendo: boolean, correndo: boolean, noAr: boolean, dt: number, pose?: string) {
+      maos.restaurar()
       const proxima =
         acoes.get(
           pose ??

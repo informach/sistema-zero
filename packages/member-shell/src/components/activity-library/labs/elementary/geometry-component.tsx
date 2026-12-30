@@ -12,6 +12,7 @@ import {
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
 import { Button } from '@sistemazero/ui/button'
 import { useState } from 'react'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, NumberControl, Options, Output, Plane, panelClass, positions } from './ui'
 
 export function GeometryTool({ launch, state: raw, onChange, hideResults }: LabToolProps) {
@@ -226,7 +227,7 @@ export function GeometryTool({ launch, state: raw, onChange, hideResults }: LabT
             })}
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={buttonClass}
@@ -234,8 +235,8 @@ export function GeometryTool({ launch, state: raw, onChange, hideResults }: LabT
               onClick={() => update({ tilingStep: state.tilingStep + 1 })}
             >
               Colocar a próxima peça L
-            </Button>
-            <Button
+            </BotaoDaBancada>
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={buttonClass}
@@ -243,16 +244,16 @@ export function GeometryTool({ launch, state: raw, onChange, hideResults }: LabT
               onClick={() => update({ tilingStep: state.tilingStep - 1 })}
             >
               Retirar a última peça
-            </Button>
+            </BotaoDaBancada>
             {!hideResults && (
-              <Button
+              <BotaoDaBancada
                 variant="outline"
                 type="button"
                 className={buttonClass}
                 onClick={() => update({ tilingStep: tiles.length })}
               >
                 Ver a cobertura completa
-              </Button>
+              </BotaoDaBancada>
             )}
           </div>
           <p className="text-sm">
@@ -278,14 +279,14 @@ export function GeometryTool({ launch, state: raw, onChange, hideResults }: LabT
               onChange={(column) => update({ pieceColumn: column - 1 })}
             />
           </div>
-          <Button
+          <BotaoDaBancada
             variant="outline"
             type="button"
             className={buttonClass}
             onClick={() => update({ pieceTurn: (state.pieceTurn + 1) % 4 })}
           >
             Girar a peça L um quarto de volta
-          </Button>
+          </BotaoDaBancada>
           <div
             className="mx-auto grid w-full max-w-sm grid-cols-6 gap-1"
             role="img"
@@ -386,7 +387,7 @@ export function GeometryTool({ launch, state: raw, onChange, hideResults }: LabT
             })}
           </fieldset>
           <div className="flex flex-wrap gap-2">
-            <Button
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={buttonClass}
@@ -394,8 +395,8 @@ export function GeometryTool({ launch, state: raw, onChange, hideResults }: LabT
               onClick={() => setSelected(selected === null ? -1 : null)}
             >
               {selected === null ? 'Mover uma peça' : 'Cancelar movimento'}
-            </Button>
-            <Button
+            </BotaoDaBancada>
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={buttonClass}
@@ -405,7 +406,7 @@ export function GeometryTool({ launch, state: raw, onChange, hideResults }: LabT
               }}
             >
               Limpar a malha
-            </Button>
+            </BotaoDaBancada>
           </div>
           {selected !== null && (
             <p role="status">

@@ -2,9 +2,9 @@
 'use client'
 import { parseActivityLabToolState } from '@sistemazero/core/activity-labs'
 import type { LabToolProps, ToolFamilyId } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
 import { Component, lazy, type ReactNode, Suspense, useMemo, useState } from 'react'
 import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
+import { BotaoDaBancada } from './botao-da-bancada'
 
 class ToolBoundary extends Component<
   { children: ReactNode; retry: () => void },
@@ -18,14 +18,14 @@ class ToolBoundary extends Component<
     return this.state.failed ? (
       <div role="alert" className="rounded-2xl border-2 border-destructive p-4">
         <p>Não foi possível abrir a ferramenta. Sua investigação continua guardada nesta tela.</p>
-        <Button
+        <BotaoDaBancada
           variant="outline"
           type="button"
           className="mt-2 min-h-11 underline"
           onClick={this.props.retry}
         >
           Tentar abrir a ferramenta novamente
-        </Button>
+        </BotaoDaBancada>
       </div>
     ) : (
       this.props.children
