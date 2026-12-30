@@ -248,7 +248,7 @@ export function JogosDoEstudio({
           titulo={t.tiradosTitulo}
           apoio={
             decide
-              ? 'Você e a criança podem trazer a criação de volta por 30 dias, pelo Família ou pelo Kids. Depois desse prazo, ela sai de vez.'
+              ? 'Você pode recuperar a criação aqui por 30 dias. A partir dos 7 anos, a criança também pode usar a caixa “Tirei daqui” no Kids.'
               : 'As criações retiradas da galeria ficam aqui por 30 dias.'
           }
         >
@@ -389,8 +389,8 @@ function CartaoDoJogo({
         >
           <p className="font-bold [overflow-wrap:anywhere]">Tirar “{jogo.name}” da galeria?</p>
           <p className="text-sm">
-            A criação sai da galeria em todos os aparelhos. Você e a criança têm 30 dias para
-            trazê-la de volta. Depois disso, ela será apagada.
+            A criação sai da galeria em todos os aparelhos. Você tem 30 dias para trazê-la de volta
+            pelo Família. Depois disso, ela será apagada.
           </p>
           {jogo.pendingName ? (
             <p className="text-sm">O pedido de mudança de nome também será cancelado.</p>

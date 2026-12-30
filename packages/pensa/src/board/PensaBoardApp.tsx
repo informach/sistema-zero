@@ -424,6 +424,14 @@ function BoardWorkspace({
           quando={state.conflict.updatedAt}
           guardadoEm={ondeGuarda(lesson, adapter.boardStorage)}
           aoFicar={state.resolveConflict}
+          aoGuardarAmbas={
+            !lesson &&
+            adapter.mode === 'kids' &&
+            adapter.boardStorage !== 'temporary' &&
+            !adapter.readOnly
+              ? state.keepBoth
+              : undefined
+          }
           aoBaixar={baixar}
         />
       ) : null}

@@ -14,7 +14,27 @@ Este guia é para a equipe que prepara aulas e jogos com o Multiplayer do Estúd
 - **Os exemplos não substituem os cursos.** Ilha do Farol, Chave, Jardim e Cadê seguem como estão;
   nenhum exemplo tem o nome de um curso nem troca uma aula.
 - **Arte só do motor:** formas e cores do próprio motor (retângulos, círculos, cubos, o texto da
-  tela). Quem quiser personagens desenhados usa o Pinta (2D) ou o Molda (3D) depois.
+  tela). Quem quiser personagens desenhados usa o Pinta (2D) ou o Molda (3D) depois. O Pygame Zero
+  é a exceção que confirma a regra: o `Actor` só nasce de uma imagem do projeto, então o exemplo usa
+  o desenho `jogador` que a galeria já tem (Bolhas que se Dividem), com um círculo da cor de cada
+  vaga embaixo. "Usar este exemplo" acrescenta esse desenho ao projeto, e a criança troca pelo dela
+  no Pinta.
+- **Cada jogador tem o seu personagem na tela (29/12/2026):** o programa cria um objeto do motor
+  para cada jogador, liga à partida e pede as setas para o seu. No Python isso acontece quando a
+  partida começa (`sz.bind_player` e `sz.use_player_controls`), com a tartaruga no Turtle, o
+  `Actor` no Pygame Zero, o `Sprite` no pygame-ce, o `Vector2` no Raylib 2D e o `Vector3` no
+  Raylib 3D. No JavaScript, o bloco "Para cada jogador" faz o mesmo (`mp.bindPlayer` e
+  `mp.usePlayerControls`): o sprite no Jogo 2D, o personagem no Jogo 2D Avançado (o jogo começa
+  direto em "jogando"), a caixa no Jogo 3D e um molde por cor que nasce quando o jogo entra em
+  "jogando" no Jogo 3D Avançado (o menu passa direto para o jogo). O Mundo 3D tem uma pessoa a pé
+  só: ela vira o personagem de quem joga naquela tela, e os outros aparecem pela partida. Sem isso as setas não andam: a tela só manda as
+  setas para o objeto que o programa ligou e pediu (o e2e e a execução nativa da MP-51 acharam isso
+  nos 33 exemplos).
+- **O Espaço já é um botão do controle no Jogo 2D e no Python:** com os controles do personagem, o
+  Espaço manda a primeira ação sem valores das regras (marcar um ponto, pegar a bandeira). Nesses
+  motores o programa não pede essa ação de novo, senão cada aperto viraria dois pedidos (o e2e da
+  MP-51 viu uma marca virar duas). Nos motores 3D o Espaço é o pulo, e o programa pede a ação no
+  Espaço como antes.
 - **De 2 a 4 pessoas** em todos os exemplos. O executor joga cada um com quatro pessoas e os de
   turnos e os híbridos também com duas.
 
@@ -57,6 +77,12 @@ Todo exemplo separa duas coisas, e o guia de cada um lista as duas (`sharedState
 As teclas **pedem** jogadas (`mp.submitTurn`, `mp.requestAction`; `sz.submit_turn`,
 `sz.request_action`). A sala pode recusar, e a tela continua igual.
 
+**Um pedido por aperto.** A sala confere cada pedido com o estado que a tela viu (a revisão). Dois
+pedidos da mesma tela no mesmo instante: o primeiro é conferido e o segundo chega velho e é
+recusado. Por isso o híbrido tem uma tecla para cada baú (o número dele), e não um laço que pede
+todos de uma vez: a execução nativa da MP-51 (29/12/2026) mostrou que, com o laço, só o primeiro baú
+abria.
+
 ## Os 33 exemplos
 
 | # | Motor | Modo | Nome | O que acontece | `id` |
@@ -96,9 +122,9 @@ As teclas **pedem** jogadas (`mp.submitTurn`, `mp.requestAction`; `sz.submit_tur
 | 33 | Raylib 3D | Ação | Bandeira na Montanha | Corra até a bandeira e aperte o botão. O primeiro pedido confirmado vence. | `multiplayer:python-raylib-3d:acao` |
 
 Teclas: setas para andar; **1, 2 ou 3** para somar nos turnos do plano (**Q, E ou R** nos motores
-3D, que só têm as teclas do menu comum); **espaço** para pegar a bandeira, marcar a estrela (Turtle)
-ou abrir o baú (híbridos); **S** ou **L** para escolher a equipe no híbrido do plano (**Q** ou **E**
-no 3D).
+3D); **espaço** para pegar a bandeira ou marcar a estrela (Turtle); nos híbridos, **1, 2 ou 3** para
+abrir o baú com esse número (os baús ficam em fila, da esquerda para a direita; o Jogo 3D tem dois,
+1 e 2) e **S** ou **L** para escolher a equipe (**Q** ou **E** no 3D).
 
 ## Como usar com a turma
 

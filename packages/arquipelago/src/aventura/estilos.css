@@ -59,7 +59,10 @@
 }
 button {
   position: relative;
-  font: 900 var(--m) / 1.16 var(--font-nunito, Nunito);
+  font:
+    900 var(--m) / 1.16 var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   color: var(--ink);
   padding: 8px 16px;
   cursor: pointer;
@@ -305,11 +308,17 @@ header h1 {
   color: #087957;
 }
 .pill small {
-  font: 800 14px var(--font-nunito, Nunito);
+  font:
+    800 14px var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   color: #42557a;
 }
 .pill.r {
-  font: 900 17px var(--font-nunito, Nunito);
+  font:
+    900 17px var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   gap: 7px;
 }
 .pill.r svg:first-child {
@@ -562,7 +571,10 @@ dialog > button span {
   text-align: left;
 }
 small {
-  font: 750 14px / 1.2 var(--font-nunito, Nunito);
+  font:
+    750 14px / 1.2 var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   color: #435576;
   display: block;
   margin-top: 4px;
@@ -1120,7 +1132,10 @@ dialog.map {
 #finder b {
   display: grid;
   place-items: center;
-  font: 900 22px / 1 var(--font-nunito, Nunito);
+  font:
+    900 22px / 1 var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   border-radius: 50%;
   width: 31px;
   height: 31px;
@@ -1180,4 +1195,231 @@ dialog.map {
 }
 #band {
   cursor: default;
+}
+.atracoes,
+.simbolos {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px 0 9px;
+}
+.atracoes button,
+.simbolos button {
+  white-space: normal;
+  font-size: clamp(14px, 2vw, 17px);
+  padding: 10px 6px;
+  line-height: 1.14;
+  min-height: 54px;
+  overflow-wrap: anywhere;
+}
+.atracoes button svg,
+.simbolos button svg {
+  flex-shrink: 0;
+}
+.simbolos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.simbolos button {
+  flex-direction: column;
+}
+.sela {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f34e65;
+  box-shadow: inset 0 -3px #0002;
+}
+.atracoes :nth-child(2) .sela {
+  background: #ffbb19;
+}
+.atracoes :nth-child(3) .sela {
+  background: #00b59b;
+}
+.atracoes :nth-child(4) .sela {
+  background: #185df6;
+}
+.atracoes :nth-child(5) .sela {
+  background: #7846df;
+}
+.atracoes :nth-child(6) .sela {
+  background: #ff7997;
+}
+@media (max-width: 470px) {
+  .atracoes button {
+    flex-direction: column;
+  }
+  .atracoes {
+    gap: 9px;
+  }
+}
+#passageiro {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 9px));
+  border-radius: 14px;
+  background: var(--navy);
+  color: white;
+  padding: 4px 10px;
+  font-size: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px white;
+}
+#passageiro::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 7px);
+  border: 7px solid transparent;
+  border-top-color: var(--navy);
+  border-bottom: 0;
+}
+#passageiro.abaixo {
+  transform: translate(-50%, 9px);
+}
+#passageiro.abaixo::after {
+  bottom: 100%;
+  transform: rotate(180deg);
+}
+@media (max-height: 520px) {
+  #passageiro {
+    padding: 2px 7px;
+    font-size: 12px;
+  }
+  .mundo.busy:not(.solving) #dial {
+    max-width: calc(100% - 24px);
+  }
+}
+.selos,
+.passos {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.selos {
+  color: var(--green);
+}
+.passos {
+  margin: 0 0 18px;
+  gap: 4px;
+}
+.passos span {
+  display: grid;
+  place-items: center;
+  width: min(36px, 10vw);
+  aspect-ratio: 1;
+  font-size: 14px;
+  border-radius: 10px;
+  background: #edf3ff;
+  color: #354f7f;
+}
+.passos .feito {
+  background: var(--blue);
+  color: white;
+}
+.mundo.passeando #dial {
+  max-width: calc(100% - 24px);
+}
+@media (max-height: 520px) {
+  .passos {
+    margin-bottom: 9px;
+  }
+  .passos span {
+    width: 28px;
+  }
+}
+.canteiro {
+  border-radius: 16px;
+  margin: 12px 0;
+  padding: 14px;
+  background: #edf4ff;
+  color: var(--navy);
+  text-align: left;
+}
+.canteiro > div,
+.bichos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 9px;
+}
+.canteiro button,
+.bichos button {
+  padding: 9px;
+  min-height: 48px;
+  flex: 1 1 auto;
+  font-size: 16px;
+}
+.bichos button {
+  flex-basis: 42%;
+}
+.fila,
+.recado {
+  background: #fff4cb;
+  padding: 12px;
+  border-radius: 14px;
+  color: #644620;
+}
+.tarefas {
+  list-style: none;
+  padding: 0;
+  line-height: 1.65;
+}
+.tarefas .feito {
+  color: var(--green);
+}
+.retrato {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.canteiro button {
+  flex-direction: column;
+  gap: 3px;
+}
+.canteiro .primary {
+  flex-direction: row;
+}
+.bichos button.proximo {
+  border-color: var(--blue);
+  background: #eaf2ff;
+  color: var(--navy);
+}
+.figuras {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.figuras img {
+  width: 60px;
+  height: 60px;
+}
+.figuras .pronto {
+  opacity: 0.45;
+}
+@media (max-width: 500px) {
+  .bichos button,
+  .canteiro button {
+    font-size: 14px;
+    padding: 6px;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .canteiro {
+    padding: 9px;
+  }
+  .canteiro > div {
+    gap: 5px;
+  }
+}
+@media (max-height: 520px) {
+  .retrato {
+    width: 30px;
+    height: 30px;
+  }
+  .bichos button {
+    flex-basis: 29%;
+    font-size: 14px;
+    padding: 5px;
+  }
 }

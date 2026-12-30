@@ -292,3 +292,26 @@ for (const map of [true, false]) {
     expect(writes.slice(-2).map((r) => r.length)).toEqual(map ? [1, 4] : [4, 4])
   })
 }
+
+for (const map of [true, false]) {
+  test(`decisões espaçadas de ${map ? 'mapas' : 'páginas'} compartilham a janela só sob pressão`, async () => {
+    const wait = Promise.withResolvers<void>()
+    const writes: string[][] = []
+    const writer = new DecisionAuditWriter(async (rows) => {
+      writes.push(rows.map((r) => r.id))
+      if (writes.length <= 2) await wait.promise
+    })
+    const append = () => writer.append(map ? mapRead() : row(), map ? 'map_read' : undefined)
+    const pending = Array.from({ length: map ? 5 : 8 }, append)
+    expect(writes).toHaveLength(2)
+    const a = append()
+    await Bun.sleep(5)
+    const b = append()
+    // Um commit libera o lote, sem esperar o temporizador vencer.
+    wait.resolve()
+    await Promise.all(pending)
+    expect(writes[2]).toHaveLength(2)
+    await Promise.all([a, b])
+    expect(writes).toHaveLength(3)
+  })
+}

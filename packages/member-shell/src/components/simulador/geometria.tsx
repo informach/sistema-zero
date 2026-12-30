@@ -40,12 +40,28 @@ const ponto = (a: Ponto, b: Ponto, t: number): Ponto => [
 function linha(a: Ponto, b: Ponto) {
   return <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />
 }
-export function Geometria(tela: Tela) {
+type Construcao = [Ponto[], number, Modo]
+export function Geometria(
+  tela: Tela & {
+    projeto?: {
+      geo?: Construcao
+      base?: Ponto[]
+      fixo?: boolean
+      mudar: (d: { geo: Construcao }) => void
+    }
+  },
+) {
+  const projeto = tela.projeto
   const id = useId()
   const salvo = ensaioGeo.safeParse(JSON.parse(tela.s.values.laboratorio ?? 'null')).data
-  const [p, mover] = useState<Ponto[]>(salvo?.[0] ?? padrao)
-  const [n, lados] = useState(salvo?.[1] ?? 5)
-  const [modo, trocar] = useState<Modo>(salvo?.[2] ?? (tela.c.lab as Modo) ?? 'triangulo')
+  const [pontos, moverLocal] = useState<Ponto[]>(salvo?.[0] ?? padrao)
+  const [quantidade, ladosLocal] = useState(salvo?.[1] ?? 5)
+  const [tipo, trocarLocal] = useState<Modo>(salvo?.[2] ?? (tela.c.lab as Modo) ?? 'triangulo')
+  const [p, n, modo] = projeto?.geo ?? [pontos, quantidade, tipo]
+  const mover = (novos: Ponto[]) =>
+    projeto ? projeto.mudar({ geo: [novos, n, modo] }) : moverLocal(novos)
+  const lados = (q: number) => (projeto ? projeto.mudar({ geo: [p, q, modo] }) : ladosLocal(q))
+  const trocar = (m: Modo) => (projeto ? projeto.mudar({ geo: [p, n, m] }) : trocarLocal(m))
   const alvo = useRef<number | null>(null)
   const [a, b, c] = p as [Ponto, Ponto, Ponto]
   const { ab, ac, bc, m, area, alfa, beta, gama } = medir(p)
@@ -120,7 +136,8 @@ export function Geometria(tela: Tela) {
     transformar: `A refletido = (${refletido[0]?.join(' | ')}). Confira a distância de cada par ao eixo.`,
   }
   function ajustar(i: number, x: number, y: number) {
-    if (!tela.bloqueada) mover(p.map((q, j) => (j === i ? limite(x, y) : q)))
+    if (!tela.bloqueada && !(projeto?.fixo && i < 2))
+      mover(p.map((q, j) => (j === i ? limite(x, y) : q)))
   }
   const ang =
     Math.atan2(b[1] - a[1], b[0] - a[0]) +
@@ -175,6 +192,14 @@ export function Geometria(tela: Tela) {
             <rect width="16" height="12" fill={`url(#${id})`} />
             <path d="M0 12V0H16" fill="none" stroke="currentColor" strokeWidth=".06" />
             <g className="kz-traco">
+              {projeto?.base && (
+                <polygon
+                  points={projeto.base.map(em).join(' ')}
+                  fill="none"
+                  strokeDasharray=".25 .18"
+                  opacity=".65"
+                />
+              )}
               {modo === 'circulo' ? (
                 <>
                   <circle cx={a[0]} cy={a[1]} r={ab} />
@@ -347,13 +372,16 @@ export function Geometria(tela: Tela) {
         <Comando
           icone={RotateCcw}
           onClick={() => {
-            mover(padrao)
-            lados(5)
+            if (projeto) projeto.mudar({ geo: [padrao, 5, modo] })
+            else {
+              mover(padrao)
+              lados(5)
+            }
           }}
         >
           Repor figura
         </Comando>
-        <Registro tela={tela} dados={[p, n, modo]} />
+        {!projeto && <Registro tela={tela} dados={[p, n, modo]} />}
       </fieldset>
     </>
   )

@@ -44,6 +44,213 @@ beforeEach(() => {
 })
 
 describe('authority of the causal gallery', () => {
+  for (const conflict of ['mapa', 'pecas', 'remocao'] as const) {
+    it(`recupera um mapa com portas e peças compartilhadas, conflito de ${conflict}`, async () => {
+      const namespace = `mapas-${conflict}`
+      const { causal } = createPintaCausalPersistence({ namespace })
+      const sheet = createTilesetAsset({ name: 'pecas', tileSize: 16 })
+      const map = (name: string) =>
+        addObjectLayer(
+          createTilemapAsset({ name, tilesetId: sheet.id, cols: 4, rows: 4 }),
+          'Portas',
+        )
+      const forest = map('bosque'),
+        lake = map('lago')
+      forest.layers
+        .find(isObjectLayer)!
+        .objects.push(
+          createMapObject({ id: 'porta', role: 'door', properties: { destino: lake.name } }),
+        )
+      lake.layers
+        .find(isObjectLayer)!
+        .objects.push(
+          createMapObject({ id: 'volta', role: 'door', properties: { destino: forest.id } }),
+        )
+      const catalog = [sheet, forest, lake]
+      const remote = { revision: 1, layoutRevision: null, sha256: 'a'.repeat(64) }
+      expect(
+        await causal.applyPull(
+          {
+            fromEpoch: null,
+            epoch: '1',
+            transitions: catalog.map((after) => ({
+              id: after.id,
+              before: null,
+              beforeRevision: null,
+              after,
+              remote: after === sheet ? { ...remote, layoutRevision: '1' } : remote,
+            })),
+          },
+          () => true,
+        ),
+      ).toBe(true)
+      const [base] = await causal.capture([forest.id])
+      if (!base?.before) throw Error('fixture')
+      const after = { ...base.before, name: 'bosque-local' }
+      const opId = crypto.randomUUID(),
+        intentHash = 'b'.repeat(64)
+      const shadow = await causal.encodeCandidates([after], new AbortController().signal)
+      const readSet = [sheet.id, lake.id].sort().map((targetId) => ({
+        source: 'snapshot' as const,
+        consumerId: forest.id,
+        targetId,
+        revision: 1,
+        sha256: remote.sha256,
+        ...(targetId === sheet.id ? { layoutRevision: '1' } : {}),
+      }))
+      const draft = await causal.stage({
+        opId,
+        baseEpoch: '1',
+        shadow,
+        readSet,
+        transitions: [{ ...base, after, baseRevision: 1, operation: { type: 'update' } }],
+      })
+      const intent: PintaCausalIntent = {
+        protocol: 1,
+        reader: 7,
+        baseEpoch: '1',
+        opId,
+        readSet,
+        members: [
+          { ...shadow.puts[0]!, action: 'put', baseRevision: 1, operation: { type: 'update' } },
+        ],
+      }
+      expect(await causal.seal(draft.preparation, intent, intentHash, shadow.blobs)).toBeTruthy()
+      const [edited, art] = await causal.capture([forest.id, sheet.id])
+      if (!edited?.before || !art?.before) throw Error('fixture')
+      const latest = { ...remote, revision: 2, sha256: 'c'.repeat(64) }
+      const pull = {
+        fromEpoch: '1',
+        epoch: '2',
+        recoverInitial: true as const,
+        recoverDiverged: true as const,
+        transitions: [
+          {
+            ...edited,
+            after: conflict === 'remocao' ? null : forest,
+            remote: conflict === 'remocao' ? null : conflict === 'mapa' ? latest : remote,
+          },
+          ...(conflict === 'pecas'
+            ? [
+                {
+                  ...art,
+                  after: { ...sheet, name: 'outras-pecas' },
+                  remote: { ...latest, layoutRevision: '1' },
+                },
+              ]
+            : []),
+        ],
+        recoverUnit: { opId, intentHash, pending: [], terminal: 'unknown' as const },
+      }
+      const impact = await causal.pullImpact(pull)
+      expect(await causal.applyPull({ ...pull, coveredIds: impact.ids }, () => true)).toBe(true)
+      const reopened = createPintaCausalPersistence({ namespace })
+      const state = await reopened.causal.inspect()
+      if (conflict === 'remocao') {
+        expect(state.pending).toHaveLength(0)
+        expect(state.recovered?.size).toBe(3)
+        return
+      }
+      expect(state.pending).toHaveLength(1)
+      const unit = state.pending[0]!
+      expect(unit.members).toHaveLength(3)
+      const ids = unit.members.map((m) => m.itemId)
+      expect(
+        unit.members.every((m) => m.baseRevision === 0 && m.operation?.type === 'create'),
+      ).toBe(true)
+      expect(catalog.every((a) => !ids.includes(a.id))).toBe(true)
+      expect(unit.readSet).toHaveLength(4)
+      expect(
+        unit.readSet.every(
+          (r) => r.source === 'unit' && ids.includes(r.targetId) && ids.includes(r.consumerId),
+        ),
+      ).toBe(true)
+      const prepared = await reopened.causal.prepare(unit.opId)
+      expect(prepared?.assets).toHaveLength(3)
+      const candidates = await reopened.causal.encodeCandidates(
+        prepared!.assets,
+        new AbortController().signal,
+      )
+      expect(candidates.puts).toHaveLength(3)
+      expect(await reopened.causal.applyPull({ ...pull, coveredIds: impact.ids }, () => true)).toBe(
+        false,
+      )
+      expect((await reopened.causal.inspect()).pending).toHaveLength(1)
+    })
+  }
+  it('envia uma única cópia quando dois aparelhos editam um desenho já guardado', async () => {
+    const local = createPintaCausalPersistence({ namespace: 'edicao-concorrente' })
+    const { causal } = local
+    const first = createPixelSpriteAsset({ name: 'pipa', frameSize: 8 })
+    const id = first.id
+    const remote = { revision: 1, layoutRevision: null, sha256: 'a'.repeat(64) }
+    expect(
+      await causal.applyPull(
+        {
+          fromEpoch: null,
+          epoch: '1',
+          transitions: [{ id, before: null, beforeRevision: null, after: first, remote }],
+        },
+        () => true,
+      ),
+    ).toBe(true)
+    const [base] = await causal.capture([id])
+    if (!base?.before) throw Error('fixture')
+    const after = { ...base.before, name: 'pipa-local' }
+    const opId = crypto.randomUUID()
+    const intentHash = 'b'.repeat(64)
+    const shadow = await causal.encodeCandidates([after], new AbortController().signal)
+    const queued = await causal.stage({
+      opId,
+      baseEpoch: '1',
+      shadow,
+      readSet: [],
+      transitions: [{ ...base, after, baseRevision: 1, operation: { type: 'update' } }],
+    })
+    const intent: PintaCausalIntent = {
+      protocol: 1,
+      reader: 7,
+      baseEpoch: '1',
+      opId,
+      readSet: [],
+      members: [
+        { ...shadow.puts[0]!, action: 'put', baseRevision: 1, operation: { type: 'update' } },
+      ],
+    }
+    expect(await causal.seal(queued.preparation, intent, intentHash, shadow.blobs)).toBeTruthy()
+    const [edited] = await causal.capture([id])
+    if (!edited?.before) throw Error('fixture')
+    const pull = {
+      fromEpoch: '1',
+      epoch: '2',
+      recoverInitial: true as const,
+      recoverDiverged: true as const,
+      transitions: [
+        {
+          ...edited,
+          after: { ...first, name: 'pipa-conta' },
+          remote: { ...remote, revision: 2, sha256: 'c'.repeat(64) },
+        },
+      ],
+      recoverUnit: { opId, intentHash, pending: [], terminal: 'unknown' as const },
+    }
+    const impact = await causal.pullImpact(pull)
+    expect(await causal.applyPull({ ...pull, coveredIds: impact.ids }, () => true)).toBe(true)
+    const assets = await local.listAllAssets()
+    expect(assets).toHaveLength(2)
+    expect(assets.find((a) => a.id === id)?.name).toBe('pipa-conta')
+    const copy = assets.find((a) => a.id !== id)!
+    const next = await causal.inspect()
+    expect(next.pending).toHaveLength(1)
+    expect(next.pending[0]?.members[0]).toMatchObject({
+      itemId: copy.id,
+      baseRevision: 0,
+      operation: { type: 'create' },
+    })
+    expect(next.recovered?.has(copy.id) ?? false).toBe(false)
+    expect(await causal.applyPull({ ...pull, coveredIds: impact.ids }, () => true)).toBe(false)
+    expect((await causal.inspect()).pending).toHaveLength(1)
+  })
   it('keeps the resource revision actually observed even after the editable lineage advances', async () => {
     const local = createPintaCausalPersistence({ namespace: 'revision-observada' })
     const created = createTilesetAsset({ name: 'pecas', tileSize: 16 })

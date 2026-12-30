@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O Multiplayer também na rota do Pro (MP-44, 30/12/2026)
+
+`/estudio/pro/[id]` passa ao `StudioProClient` o `multiplayerLab` de `studioGalleryOptions` (a prévia
+da equipe, só staging) e o `multiplayerRooms` de `childMayOpenRooms`, o mesmo portão do `/estudio`.
+Antes o Pro nunca mostrava "Quatro jogadores" nem "Jogar junto" (defeito 2 do aceite MP-22). A
+criança comum não recebe nada; suporte e produção, sem laboratório. Testes:
+`tests/estudio-pro-multiplayer.test.ts` (a página, por `fixtures/estudio-pro-multiplayer.fixture.ts`)
+e o caso MP-44 de `tests/studio-pro-editor.test.tsx` (o cliente até o `StudioEditor`).
+
 ## A prévia da equipe também no Estúdio do jogo (29/12/2026)
 
 `api/arquipelago/ferramentas/estudio` usa as mesmas ferramentas do Estúdio da sessão que o

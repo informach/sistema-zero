@@ -11,7 +11,6 @@ import { EstadoDoMapa } from '@/components/kids/bibliotecas/estado-do-mapa'
 import type { DaBiblioteca } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { BibliotecaNoQuadro, useQuadro } from '@/components/kids/bibliotecas/quadro/quadro'
 import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
-import { documentoDoJogo } from '../bibliotecas/quadro/documento'
 import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { primeirasParadas, type RoteiroDoMapa } from './primeiras-paradas'
 import { carregarTela, nomeDaBiblioteca } from './tela'
@@ -105,7 +104,12 @@ function MapaComCatalogo({
       ...items.map((i) => i.revisionId),
     ].join(':')
     const open = async (host: HTMLIFrameElement) => {
-      const tela = carregarTela(signal, nivel)
+      // O CSS e o código da moldura pertencem ao jogo. Baixá-los junto com
+      // os pacotes, sem colocá-los na fila que bloqueia as primeiras paradas.
+      const tela = Promise.all([
+        carregarTela(signal, nivel),
+        import('../bibliotecas/quadro/documento'),
+      ])
       // Se o histórico falhar, a saída cancela também a leitura dos arquivos.
       void tela.catch(() => undefined)
       const session = await conectar(library, items, signal)
@@ -133,7 +137,7 @@ function MapaComCatalogo({
       // O MessageChannel enfileira os toques até a outra ponta ser entregue
       // ao quadro. A criança pode escolher uma parada enquanto o jogo carrega.
       if (inicio) ligar(channel.port1, inicio)
-      const montar = await tela
+      const [montar, { documentoDoJogo }] = await tela
       if (signal.aborted) return
       const { html, falas, pacote, material } = montar(documentoDoJogo)
       let busy = false

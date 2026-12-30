@@ -230,6 +230,29 @@ describe.skipIf(!accessRightsDatabaseUrl)('FAM27: complete bounded authoring cat
     expect(renamed.version).toBe(2)
     expect((await walk('activity-libraries')).length).toBe(201)
   })
+  test('arquivados saem da fila e das duas contagens, preservando a consulta por ID', async () => {
+    const before = await repo.getLibrary(libraryId)
+    const first = (await repo.listActivities(libraryId, { limit: 1 })).items[0]!
+    const setState = (state: 'active' | 'archived') =>
+      database.connection.db
+        .update(activityDrafts)
+        .set({ state })
+        .where(eq(activityDrafts.id, first.draftId))
+    await setState('archived')
+    try {
+      const page = await repo.listActivities(libraryId, { limit: 1 })
+      expect(page.items).toHaveLength(1)
+      expect(page.items[0]?.activityId).not.toBe(first.activityId)
+      expect((await repo.getLibrary(libraryId)).activityCount).toBe(before.activityCount - 1)
+      const listed = (await repo.listLibraries()).items.find((row) => row.id === libraryId)
+      expect(listed?.activityCount).toBe(before.activityCount - 1)
+      expect(listed?.publishedActivityCount).toBe(before.publishedActivityCount)
+      expect(await repo.getActivitySummary(libraryId, first.activityId)).toEqual(first)
+    } finally {
+      await setState('active')
+    }
+  })
+
   test('navigation rejects invalid scope/limit and never broadens staff or child authority', async () => {
     const page = await repo.listActivities(libraryId, { limit: 1 }),
       cursor = page.nextCursor

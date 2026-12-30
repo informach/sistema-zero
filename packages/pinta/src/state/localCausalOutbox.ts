@@ -899,6 +899,7 @@ export function installLocalCausalPull<Asset extends PintaWorkshopAsset>(
   }
   const returned = new Set(localRemovalsReturnedByPull(state, pull).map(({ id }) => id))
   let copies: Asset[] = []
+  let toUpload: Asset[] = []
   let moved = new Set<string>()
   const snapshot = write((before) => {
     const impact = localCausalPullImpact(pull, state, before)
@@ -936,6 +937,10 @@ export function installLocalCausalPull<Asset extends PintaWorkshopAsset>(
     if (!recovery) throw new PintaCausalPullDeferred()
     const retained = copyArchivedRecovery(archive, recovery.catalog)
     if (!retained) throw new PintaCausalPullDeferred()
+    // O lote atual inclui também as peças e os mapas ligados. As versões
+    // antigas do arquivo de recuperação nunca entram nesta publicação.
+    if (terminal && canSyncRecovery(terminal, moved, before, state, pull))
+      toUpload = recovery.copies
     copies = [...recovery.copies, ...retained.copies]
     return [...recovery.writes, ...retained.writes]
   })
@@ -1004,6 +1009,9 @@ export function installLocalCausalPull<Asset extends PintaWorkshopAsset>(
       records.delete(localPreparedKey(unbased.opId))
     }
   }
+  // A fila e a troca do original são confirmadas na mesma transação.
+  const retry = prepareRecoveryCopies(toUpload, pull, snapshot, confirmed)
+  if (retry) for (const member of retry.members) recovered.delete(member.itemId)
   saveState(records, {
     ...account,
     ...(state.shadows ? { shadows: terminal ? new Map() : shadows } : {}),
@@ -1013,7 +1021,7 @@ export function installLocalCausalPull<Asset extends PintaWorkshopAsset>(
     confirmed,
     ...(recovered.size || state.recovered ? { recovered } : {}),
     ...(local?.members.length ? { pending: [...state.pending, local] } : {}),
-    ...(terminal ? { pending: [], sealed: null, prepared: new Map() } : {}),
+    ...(terminal ? { pending: retry ? [retry] : [], sealed: null, prepared: new Map() } : {}),
   })
   if (terminal) {
     records.delete(PINTA_CAUSAL_BLOBS_KEY)
@@ -1021,6 +1029,86 @@ export function installLocalCausalPull<Asset extends PintaWorkshopAsset>(
       records.delete(localPreparedKey(id))
   }
   return snapshot
+}
+
+/** Só publica uma edição que disputou uma revisão da conta. Não promove
+ * rascunhos alheios ao conflito nem ressuscita uma remoção em outro aparelho. */
+function canSyncRecovery<Asset extends PintaWorkshopAsset>(
+  terminal: ReadonlyMap<string, PintaCausalPendingMember>,
+  moved: ReadonlySet<string>,
+  before: LocalSnapshot<Asset>,
+  state: LocalCausalState,
+  pull: PintaCausalLocalPull<Asset>,
+): boolean {
+  if (state.unbased || !terminal.size || moved.size > PINTA_CAUSAL_LIMITS.members) return false
+  const connected = localRecoveryClosure(new Set(terminal.keys()), before.assets)
+  if (
+    connected.incomplete ||
+    connected.ids.length !== moved.size ||
+    connected.ids.some((id) => !moved.has(id))
+  )
+    return false
+  const changes = new Map(pull.transitions.map((change) => [change.id, change]))
+  let advanced = false
+  for (const id of moved) {
+    const edit = terminal.get(id)
+    const prior = state.confirmed.get(id)
+    const change = changes.get(id)
+    const revision = before.documents.get(id)?.revision
+    if (edit && (edit.action !== 'put' || revision !== edit.localRevision)) return false
+    if (!prior) {
+      if (edit?.operation?.type !== 'create' || change?.remote) return false
+      continue
+    }
+    if (prior.deleted || (!edit && prior.localRevision !== revision)) return false
+    if (!change) continue
+    if (
+      !change.remote ||
+      change.beforeRevision !== revision ||
+      change.after?.kind !== before.assets.get(id)?.kind
+    )
+      return false
+    if (change.remote.revision > prior.revision) advanced = true
+  }
+  return advanced
+}
+
+/** Uma só criação atômica para o conjunto remapeado. Uma referência fora
+ * do lote não pode apontar silenciosamente para uma peça do original. */
+function prepareRecoveryCopies<Asset extends PintaWorkshopAsset>(
+  copies: readonly Asset[],
+  pull: PintaCausalLocalPull<Asset>,
+  snapshot: LocalSnapshot<Asset>,
+  confirmed: ReadonlyMap<string, PintaCausalConfirmed>,
+): PintaCausalPending | null {
+  if (!copies.length) return null
+  const members: PintaLocalUnbased['members'][number][] = []
+  const readSet: PintaLocalUnbasedRead[] = []
+  const ids = new Set(copies.map((copy) => copy.id))
+  for (const id of ids) {
+    const asset = snapshot.assets.get(id)
+    const localRevision = snapshot.documents.get(id)?.revision
+    if (!asset || !localRevision || confirmed.has(id)) return null
+    members.push({ itemId: id, localRevision, deleted: false })
+    const refs = new Set(pintaAssetDependencyIds(asset))
+    for (const { binding } of pintaDoorBindings(asset, snapshot.assets)) {
+      if (binding.type !== 'target') return null
+      refs.add(binding.id)
+    }
+    refs.delete(id)
+    for (const targetId of refs) {
+      const target = snapshot.documents.get(targetId)
+      if (!ids.has(targetId) || !target || readSet.length >= PINTA_CAUSAL_LIMITS.readEdges)
+        return null
+      readSet.push({ consumerId: id, targetId, localRevision: target.revision })
+    }
+  }
+  return prepareUnbasedCreates(
+    { opId: crypto.randomUUID(), members, readSet },
+    pull,
+    snapshot,
+    confirmed,
+  )
 }
 
 function prepareUnbasedCreates<Asset extends PintaWorkshopAsset>(

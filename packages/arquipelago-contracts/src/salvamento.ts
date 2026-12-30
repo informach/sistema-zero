@@ -403,6 +403,33 @@ const colecaoDaIlha = (n: number) =>
     .max(n)
     .refine((a) => new Set(a).size === a.length)
 const direcaoDaTrilha = z.int().min(-1).max(1)
+const faixaDaAventura = z.enum([
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+])
+const canteiro = z
+  .strictObject({
+    planta: z.enum(['cenoura', 'tomate', 'couve']),
+    etapa: z.int().min(1).max(2),
+  })
+  .nullable()
+const caminhoDaCapi = z.tuple([direcaoDaTrilha, direcaoDaTrilha])
+const livroDasIlhas = z.strictObject({
+  primeiraRota: caminhoDaCapi.optional(),
+  rotaFinal: caminhoDaCapi.optional(),
+  ponte: z.literal(true).optional(),
+  canteiros: z.tuple([canteiro, canteiro, canteiro]),
+  colheitas: z.tuple([marcaDaIlha(99), marcaDaIlha(99), marcaDaIlha(99)]),
+  paginas: colecaoDaIlha(6),
+  saltos: z.tuple([marcaDaIlha(6), marcaDaIlha(6)]),
+  piquenique: z.boolean(),
+  convidados: z.strictObject({ faixa: faixaDaAventura, ordem: colecaoDaIlha(6) }).optional(),
+})
 export const AventuraDasIlhasSchema = z.strictObject({
   phase: marcaDaIlha(6),
   houses: z.tuple([casaDaIlha, casaDaIlha]),
@@ -412,8 +439,11 @@ export const AventuraDasIlhasSchema = z.strictObject({
   found: colecaoDaIlha(20),
   pets: colecaoDaIlha(6),
   farm: marcaDaIlha(2),
+  livro: livroDasIlhas.optional(),
   fruit: marcaDaIlha(6),
   rides: z.int().nonnegative(),
+  brinquedos: colecaoDaIlha(9).optional(),
+  castelo: marcaDaIlha(2).optional(),
   dirs: z.tuple([direcaoDaTrilha, direcaoDaTrilha]),
   weather: z.boolean(),
   mark: marcaDaIlha(2),
@@ -423,17 +453,8 @@ export const AventuraDasIlhasSchema = z.strictObject({
   reduce: z.boolean().optional(),
   fast: z.boolean().optional(),
   etapa: marcaDaIlha(2).optional(),
-  faixaDaTrilha: z
-    .enum([
-      'faisca',
-      'explorador',
-      'construtor',
-      'inventor',
-      'arquiteto',
-      'visionario',
-      'realizador',
-    ])
-    .optional(),
+  faixaDaTrilha: faixaDaAventura.optional(),
+  enigma: z.strictObject({ faixa: faixaDaAventura, acertos: z.int().min(1).max(6) }).optional(),
 })
 export type AventuraDasIlhas = z.infer<typeof AventuraDasIlhasSchema>
 export type Obra = z.infer<typeof ObraDaCasaSchema>

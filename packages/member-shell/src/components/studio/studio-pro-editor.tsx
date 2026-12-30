@@ -65,6 +65,11 @@ interface Props {
   proRuntime?: StudioEditorProps['proRuntime']
   /** Kids Complete Studio. Contextual lesson/live hosts supply their own authority. */
   freeRuntime?: boolean
+  /** Laboratório do Multiplayer da equipe (MP-44): o host decide, como no Clássico. */
+  multiplayerLab?: StudioEditorProps['multiplayerLab']
+  multiplayerRooms?: StudioEditorProps['multiplayerRooms']
+  /** A sala online (as rotas do BFF do host); só vale com o laboratório ou as salas. */
+  multiplayerOnline?: StudioEditorProps['multiplayerOnline']
   onCompletionControlChange?: (
     control: { flush(): Promise<{ id: string; snapshot: unknown }> } | null,
   ) => void
@@ -135,6 +140,9 @@ function StudioProEditorSession({
   runtimeEnvironment,
   proRuntime,
   freeRuntime = false,
+  multiplayerLab,
+  multiplayerRooms,
+  multiplayerOnline,
   onCompletionControlChange,
 }: Props) {
   // "Meus testes" no Pro do Estúdio Completo: os testes rodam no executor do servidor (o do
@@ -370,6 +378,9 @@ function StudioProEditorSession({
           allowedModes={state.project.programmingLanguage === 'python' ? ['code'] : undefined}
           onExit={onExit}
           onOpenProject={onOpenProject}
+          multiplayerLab={multiplayerLab}
+          multiplayerRooms={multiplayerRooms}
+          multiplayerOnline={multiplayerOnline}
         />
       </div>
     </div>

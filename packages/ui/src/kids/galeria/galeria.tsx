@@ -926,8 +926,8 @@ function Caixa({
 }) {
   const { guardadas, trazer, trazendo, ver } = g.caixa
   const fala = guardadas.length
-    ? 'O que você tirou espera aqui por 30 dias. Dá para trazer de volta!'
-    : 'Não tem nada aqui. O que você tirar aparece nesta caixa.'
+    ? 'As criações que saíram da galeria ficam aqui por 30 dias. Você pode trazer de volta!'
+    : 'Não tem nada aqui. As criações que saírem da galeria vão aparecer aqui.'
   return (
     <>
       <AltoDaGaleria

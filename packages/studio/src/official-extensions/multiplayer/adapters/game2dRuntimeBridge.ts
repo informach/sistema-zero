@@ -138,7 +138,9 @@ const MOVE_KEYS: Readonly<Record<string, readonly [number, number]>> = {
   w: [0, 1],
   s: [0, -1],
 }
-const BUTTON_KEYS: readonly string[] = [' ', 'Enter']
+/** As ações sem argumento, na ordem dos botões das regras: Espaço e Enter. */
+export const GAME_2D_BUTTON_KEYS: readonly string[] = [' ', 'Enter']
+const BUTTON_KEYS = GAME_2D_BUTTON_KEYS
 
 /** Ângulo em z do quaternion, no sentido do motor (no canvas y-down, o giro inverte). */
 export function game2dSpriteAngle(

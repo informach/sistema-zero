@@ -38,16 +38,20 @@ async function conferirAlto(page) {
       'o alto quebrou em duas linhas',
     )
   const pagina = page.viewportSize()
-  if (pagina.width < 1000) return
+  if (pagina.height < 760) return
   const pc = await page.locator('.kz-computador').boundingBox()
   assert.ok(pc.y + pc.height <= pagina.height, 'o computador passou da altura da tela')
 }
 /** Abrir um programa não muda o computador de lugar. */
 async function abrirDigitacao(page) {
   const antes = await alto(page)
+  const barra = page.locator('.kz-barra-do-pc')
+  const y = await barra.evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY)
   await page.getByRole('button', { name: 'Digitação', exact: true }).first().click()
   await page.locator('.kz-programa').first().waitFor()
   const depois = await alto(page)
+  const fim = await barra.evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY)
+  assert.ok(Math.abs(y - fim) < 1, 'o programa empurrou a barra para baixo')
   assert.ok(Math.abs(antes.height - depois.height) < 1, 'o alto mudou de altura')
   await conferirAlto(page)
 }
@@ -55,16 +59,29 @@ async function abrirDigitacao(page) {
 // No celular, conferir só o tamanho da página não detecta uma mão atrás do alto da janela
 // ou uma tecla encoberta pela folha. Verifique o recorte e o ponto de toque.
 async function conferirGuia(page) {
-  const visiveis = await page.locator('.kz-programa__dentro').evaluate((area) => {
-    const janela = area.getBoundingClientRect()
-    const itens = area.querySelectorAll(
-      '.kz-dig-mao, .kz-dig-frase, button[data-da-vez]:not([data-tecla="Shift"])',
-    )
-    return [...itens].filter((item) => {
-      const r = item.getBoundingClientRect()
-      const centro = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
-      return r.top >= janela.top && r.bottom <= janela.bottom && item.contains(centro)
-    }).length
+  const visiveis = await page.locator('.kz-programa__dentro').evaluate(async (area) => {
+    // O balão da dica muda de altura. O ResizeObserver ajusta a rolagem
+    // em mais de um quadro. Exigir dois quadros inteiros, sem mudar o recorte.
+    function contar() {
+      const janela = area.getBoundingClientRect()
+      const itens = area.querySelectorAll(
+        '.kz-dig-mao, .kz-dig-frase, button[data-da-vez]:not([data-tecla="Shift"])',
+      )
+      return [...itens].filter((item) => {
+        const r = item.getBoundingClientRect()
+        const centro = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return r.top >= janela.top && r.bottom <= janela.bottom && item.contains(centro)
+      }).length
+    }
+    const limite = performance.now() + 500
+    let anterior = 0
+    do {
+      await new Promise(requestAnimationFrame)
+      const agora = contar()
+      if (agora === 4 && anterior === 4) return agora
+      anterior = agora
+    } while (performance.now() < limite)
+    return 0
   })
   assert.equal(visiveis, 4, 'a janela precisa mostrar as duas mãos, a frase e a tecla')
 }
@@ -104,6 +121,48 @@ async function avancarComEnter(page) {
   assert.equal(await page.locator('.kz-dig-letra[data-estado="feita"]').count(), 1)
 }
 
+async function abrirPessoal(page, nome) {
+  await page.getByRole('button', { name: 'Programas', exact: true }).click()
+  await page.locator('.kz-programas--menu').getByRole('button', { name: nome, exact: true }).click()
+}
+async function conferirPlanilha(page) {
+  await abrirPessoal(page, 'Planilha')
+  const cabecalho = page.locator('.kz-pc-tabela th').first()
+  await cabecalho.waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const fixo = await cabecalho.evaluate(async (th) => {
+    const grade = th.closest('.kz-pc-tabela')
+    const texto = document.createRange()
+    texto.selectNodeContents(th)
+    if (texto.getClientRects().length !== 1) return false
+    th.scrollIntoView({ block: 'center' })
+    grade.scrollLeft = grade.scrollWidth
+    grade.scrollTop = grade.scrollHeight
+    await new Promise(requestAnimationFrame)
+    const r = th.getBoundingClientRect()
+    return th.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+  })
+  assert.ok(fixo, 'o nome da coluna precisa ficar inteiro e visível durante a rolagem')
+}
+async function conferirGeometria(page) {
+  await abrirPessoal(page, 'Geometria')
+  const letras = page.locator('.kz-plano text')
+  await letras.first().waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const alturas = await letras.evaluateAll((ns) => ns.map((n) => n.getBBox().height))
+  assert.ok(
+    alturas.length >= 3 && alturas.every((h) => h > 0 && h < 2),
+    'os rótulos dos vértices devem caber na malha de 16 × 12',
+  )
+}
+async function encerrarSlides(page) {
+  await abrirPessoal(page, 'Slides')
+  await page.getByLabel('Título do slide').fill('Meu projeto')
+  await page.getByRole('button', { name: 'Apresentar', exact: true }).click()
+  await page.getByRole('button', { name: 'Encerrar', exact: true }).click()
+  await page.getByLabel('Título do slide').waitFor()
+  assert.equal(await page.getByLabel('Título do slide').inputValue(), 'Meu projeto')
+}
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/meu-computador-browser.tsx',
@@ -116,6 +175,32 @@ await runKidsComponentBrowser(
       fotos: process.argv.includes('--fotos'),
       aoMesmoTempo: 3,
       roteiros: FAIXAS.filter((faixa) => !soFaixa || faixa === soFaixa).flatMap((faixa) => [
+        ...(FAIXAS.indexOf(faixa) >= 3
+          ? [
+              {
+                nome: `PcPlanilha-${faixa}`,
+                endereco: `faixa=${faixa}`,
+                toques: conferirPlanilha,
+                larguras: [1440, 834, 390, '320x568'],
+              },
+              {
+                nome: `PcGeometria-${faixa}`,
+                endereco: `faixa=${faixa}`,
+                toques: conferirGeometria,
+                larguras: [1440, 834, 390, '320x568'],
+              },
+            ]
+          : []),
+        ...(FAIXAS.indexOf(faixa) >= 2
+          ? [
+              {
+                nome: `PcSlides-${faixa}`,
+                endereco: `faixa=${faixa}`,
+                toques: encerrarSlides,
+                larguras: [1440, 390],
+              },
+            ]
+          : []),
         {
           nome: `PcMesa-${faixa}`,
           endereco: `faixa=${faixa}`,
