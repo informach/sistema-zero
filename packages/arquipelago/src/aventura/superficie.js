@@ -2,7 +2,7 @@ import * as T from 'three'
 import caustica from './agua_caustica.webp'
 import espuma from './agua_espuma.webp'
 import normal from './agua_ondas_normal.webp'
-import { centroDoRio, LAGO, MAR, nivel, onda, rio } from './aguas'
+import { centroDoRio, distanciaDaPassarela, LAGO, MAR, nivel, onda, rio } from './aguas'
 
 const vertice = `
 uniform float tempo, forca;
@@ -161,6 +161,8 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     }
     const cortina = mesh(geo, queda, x, y + h * 0.5, z)
     cortina.castShadow = false
+    // A cortina arqueada avança 1,65 m à frente das pedras.
+    solid(x, z + 0.45, w + 1, 2.15, 0, false, y - 1, h + 1)
     for (let j = -1; j <= 1; j++) {
       const r = x + j * w * 0.54
       const tam = j ? h * 1.14 : h
@@ -172,24 +174,24 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
   cascata(centroDoRio(119), MAR - 0.29, 117.3, 6, 6.85)
   const ponte = new T.Group()
   scene.add(ponte)
-  ponte.position.set(rio.x, 4.09, rio.z)
-  ponte.rotation.y = -0.21
+  ponte.position.set(rio.x, rio.altura - 0.16, rio.z)
+  ponte.rotation.y = rio.angulo
   const matTabua = new T.BoxGeometry(1.08, 0.32, 4.6)
   const tabuas = new T.InstancedMesh(matTabua, new T.MeshLambertMaterial({ color: 0xbd7440 }), 39)
   const m = new T.Matrix4()
   for (let j = 0; j < 39; j++) tabuas.setMatrixAt(j, m.makeTranslation((j - 19) * 1.1, 0, 0))
   tabuas.receiveShadow = true
   ponte.add(tabuas)
-  solid(rio.x, rio.z, 42.9, 4.6, -0.21, false, 4.01, 0.32)
+  const piso = solid(rio.x, rio.z, 42.9, 4.6, rio.angulo, false, rio.altura - 0.24, 0.32)
   for (const lado of [-1, 1]) {
     cube(ponte, 0, 1.14, lado * 2.15, 42, 0.16, 0.17, 0xffc466)
     const dz = lado * 2.15
     solid(
-      rio.x + Math.sin(-0.21) * dz,
-      rio.z + Math.cos(-0.21) * dz,
+      rio.x + Math.sin(rio.angulo) * dz,
+      rio.z + Math.cos(rio.angulo) * dz,
       41,
       0.23,
-      -0.21,
+      rio.angulo,
       false,
       4.24,
       1.16,
@@ -197,10 +199,14 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     for (let j = -5; j <= 5; j++) {
       cube(ponte, j * 4, 0.56, dz, 0.23, 1.6, 0.23, 0x914823)
       if (Math.abs(j) === 5) shape('lampiao', j * 4, 1.37, dz, 0.68, 0, ponte)
-      if (Math.abs(j) === 3) cube(ponte, j * 4, -2.82, dz, 0.63, 5.8, 0.63, 0x774329)
+      if (Math.abs(j) === 3) {
+        cube(ponte, j * 4, -2.82, dz, 0.63, 5.8, 0.63, 0x774329)
+        const apoio = ponte.localToWorld(new T.Vector3(j * 4, 0, dz))
+        solid(apoio.x, apoio.z, 0.63, 0.63, rio.angulo, false, -1.62, 5.58)
+      }
     }
   }
-  const gota = new T.SphereGeometry(0.058, 6, 4)
+  const gota = new T.SphereGeometry(0.036, 6, 4)
   const respingos = new T.InstancedMesh(gota, new T.MeshBasicMaterial({ color: 0xe1fbff }), 28)
   respingos.frustumCulled = false
   scene.add(respingos)
@@ -211,14 +217,18 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     const agora = reduzir ? 0 : t
     const lago = nivel(u.x, u.z) === LAGO
     superficies[1].visible = Math.hypot(u.x + 92, u.z + 762) < 148
-    ponte.visible = !(u.y < 3 && Math.abs(u.x - rio.x) < 19 && Math.abs(u.z - rio.z) < 8)
+
     uni.tempo.value = agora
     uni.noite.value = +noite
     const desliza = molhado || barco
     const passo = barco ? 1 : 0.52
     uni.impulso.value = desliza && !reduzir ? Math.min(passo, velocidade * 0.28) : 0
     uni.rastro.value.set(u.x, u.z, Math.sin(u.angle), Math.cos(u.angle))
-    if (molhado !== anterior || (!reduzir && molhado && velocidade > 0.3 && t - ultimo > 0.89)) {
+    // Uma mudança de destino não produz respingos no meio da terra ou no barco.
+    if (!molhado) {
+      ultimo = passou = -10
+    }
+    if (molhado && (!anterior || (!reduzir && velocidade > 0.3 && t - ultimo > 0.89))) {
       if (molhado !== anterior) passou = t
       ultimo = t
       uni.anel.value.set(u.x, u.z, 0)
@@ -229,21 +239,45 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     respingos.visible = !reduzir && (idade < 0.61 || (desliza && velocidade > 0.55))
     if (respingos.visible) {
       const h = (lago ? LAGO : MAR) + onda(u.x, u.z, t, lago)
+      const entrou = idade < 0.61
+      const dx = Math.sin(u.angle),
+        dz = Math.cos(u.angle)
       for (let j = 0; j < 28; j++) {
-        const a = j * 2.4
-        const k = idade < 0.61 ? idade / 0.61 : (t * 2.3 + j * 0.33) % 1
-        const r = 0.37 + k * (idade < 0.61 ? 0.79 : 0.28)
-        m.makeTranslation(
-          u.x + r * Math.cos(a),
-          h + 4 * k * (1 - k) * (idade < 0.61 ? 0.86 : 0.19),
-          u.z + r * Math.sin(a),
-        )
+        const fase = (j * 0.618) % 1
+        const k = entrou
+          ? Math.max(0, (idade / 0.61 - fase * 0.31) / (1 - fase * 0.31))
+          : (t * 2.3 + fase) % 1
+        // Entrada em arco e, em movimento, dois rastros baixos ao lado do casco ou dos braços.
+        const r = 0.43 + k * (0.32 + 0.52 * fase)
+        const lado = (j % 2 ? 1 : -1) * ((barco ? 0.61 : 0.4) + k * 0.24)
+        const cauda = (barco ? 0.62 : 0.27) + k * (barco ? 1.74 : 0.68)
+        const x = entrou ? r * Math.cos(j * 2.4) : lado * dz - cauda * dx
+        const z = entrou ? r * Math.sin(j * 2.4) : -lado * dx - cauda * dz
+        const alcance = entrou ? 0.19 + fase * 0.35 : 0.09 + fase * 0.12
+        m.makeTranslation(u.x + x, h + 4 * k * (1 - k) * alcance, u.z + z)
         respingos.setMatrixAt(j, m)
       }
       respingos.instanceMatrix.needsUpdate = true
     }
   }
+  // Baixa a câmera antes da travessia, mantendo a ponte e os pilares na cena.
+  function enquadrar(cam, u) {
+    if (Math.abs(u.x - rio.x) > 28 || Math.abs(u.z - rio.z) > 32) return
+    const c = cam.position
+    const peso = 1 - T.MathUtils.smoothstep(distanciaDaPassarela(u.x, u.z), 11, 19)
+    if (peso <= 0) return
+    const altura = Math.min(c.y, 2.72)
+    const x = c.x - u.x,
+      z = c.z - u.z
+    let r = 1
+    while (r > 0.34 && land(u.x + x * r, u.z + z * r) > altura - 0.72) r -= 0.08
+    c.x = u.x + x * (1 - peso * (1 - r))
+    c.z = u.z + z * (1 - peso * (1 - r))
+    c.y += (altura - c.y) * peso
+  }
   return {
+    piso,
+    enquadrar,
     animar,
     soltar() {
       for (const m of mapas) m.dispose()

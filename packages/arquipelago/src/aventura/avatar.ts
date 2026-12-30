@@ -128,7 +128,7 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
           const acao = acoes.get(nome)
           return acao?.isRunning() ? acao.getEffectiveWeight() : 0
         }
-        return 0.94 * Math.min(1, peso('boiar') + peso('nadar'))
+        return Math.min(0.94, 0.94 * peso('boiar') + 0.82 * peso('nadar'))
       },
       animar(movendo: boolean, correndo: boolean, noAr: boolean, dt: number, pose?: string) {
         const proxima =
