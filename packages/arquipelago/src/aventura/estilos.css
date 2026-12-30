@@ -1181,3 +1181,59 @@ dialog.map {
 #band {
   cursor: default;
 }
+.atracoes,
+.simbolos {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px 0 9px;
+}
+.atracoes button,
+.simbolos button {
+  white-space: normal;
+  font-size: clamp(14px, 2vw, 17px);
+  padding: 10px 6px;
+  line-height: 1.14;
+  min-height: 54px;
+  overflow-wrap: anywhere;
+}
+.atracoes button svg,
+.simbolos button svg {
+  flex-shrink: 0;
+}
+.simbolos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.simbolos button {
+  flex-direction: column;
+}
+.sela {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f34e65;
+  box-shadow: inset 0 -3px #0002;
+}
+.atracoes :nth-child(2) .sela {
+  background: #ffbb19;
+}
+.atracoes :nth-child(3) .sela {
+  background: #00b59b;
+}
+.atracoes :nth-child(4) .sela {
+  background: #185df6;
+}
+.atracoes :nth-child(5) .sela {
+  background: #7846df;
+}
+.atracoes :nth-child(6) .sela {
+  background: #ff7997;
+}
+@media (max-width: 470px) {
+  .atracoes button {
+    flex-direction: column;
+  }
+  .atracoes {
+    gap: 9px;
+  }
+}

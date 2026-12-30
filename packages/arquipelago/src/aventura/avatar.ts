@@ -89,7 +89,17 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
     const mixer = new AnimationMixer(rig.cena)
     const acoes = new Map<string, AnimationAction>()
     for (const clip of animacoes.animations) {
-      if (['parado_relaxado', 'andar_frente', 'correr_frente', 'pulo_no_ar'].includes(clip.name))
+      if (
+        [
+          'parado_relaxado',
+          'andar_frente',
+          'correr_frente',
+          'pulo_no_ar',
+          'sentado',
+          'subir_escada',
+          'escorregar',
+        ].includes(clip.name)
+      )
         acoes.set(clip.name, mixer.clipAction(semDeslocamento(clip, clip.name)))
     }
     const repouso = acoes.get('parado_relaxado')
@@ -107,16 +117,17 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
     signal.addEventListener('abort', soltar, { once: true })
     return {
       grupo,
-      animar(movendo: boolean, correndo: boolean, noAr: boolean, dt: number) {
+      animar(movendo: boolean, correndo: boolean, noAr: boolean, dt: number, pose?: string) {
         const proxima =
           acoes.get(
-            noAr
-              ? 'pulo_no_ar'
-              : movendo
-                ? correndo
-                  ? 'correr_frente'
-                  : 'andar_frente'
-                : 'parado_relaxado',
+            pose ??
+              (noAr
+                ? 'pulo_no_ar'
+                : movendo
+                  ? correndo
+                    ? 'correr_frente'
+                    : 'andar_frente'
+                  : 'parado_relaxado'),
           ) ?? repouso
         if (proxima !== atual) {
           atual.fadeOut(0.12)
