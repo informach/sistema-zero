@@ -1,9 +1,10 @@
 /**
  * A aventura do Jogo 2D Avançado com inimigos na sala online (MP-35): duas fases.
  *
- * - `guardiao`: a saída que pede o guardião fica à esquerda do começo; à direita, uma moeda, a
- *   estrela, o ponto de retorno e o guardião, encostado numa parede (quem chega nela com a estrela
- *   encosta nele quando ele passa).
+ * - `guardiao`: a saída que pede o guardião fica à esquerda do começo (com ele vivo, ela põe quem
+ *   encosta do lado esquerdo dela, como a campanha); à direita, uma moeda, a estrela, o ponto de
+ *   retorno e o guardião, que passa na frente de uma parede (quem chega nela com a estrela encosta
+ *   nele e o derrota).
  * - `pisada`: um terrestre preso num buraco de um tile no meio do patamar; quem anda para a direita
  *   cai em cima dele e o pisa. Um gatilho no fundo do buraco (`fundo`) só dispara com o terrestre
  *   fora (ele ocupa o buraco). A última saída fica à esquerda do começo.

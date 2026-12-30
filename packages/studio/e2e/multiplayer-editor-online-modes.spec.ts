@@ -638,13 +638,16 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
   let closed = false
   try {
     await online(a.page).locator('iframe[data-online-screen]').click()
+    await online(b.page).locator('iframe[data-online-screen]').click()
     await shown('o guardião nas duas telas', BOSS, true)
-    // Para a esquerda, até a saída que pede o guardião: ela empurra de volta e avisa.
+    // Quem abriu anda para a esquerda até a saída que pede o guardião: com ele vivo, ela põe o
+    // herói antes dela (do lado esquerdo, `hero.x = Math.min(hero.x, saida.x - hero.w)`) e avisa.
     await pressing(a.page, 'ArrowLeft', () =>
       both('a saída bloqueada', has('saida-bloqueada', { boss: true })),
     )
-    // Para a direita: a moeda, a estrela, o ponto de retorno e, na parede, o guardião que passa.
-    await pressing(a.page, 'ArrowRight', () =>
+    // A outra pessoa anda para a direita: a moeda, a estrela, o ponto de retorno e, na parede, o
+    // guardião que passa (com a estrela, quem encosta o derrota).
+    await pressing(b.page, 'ArrowRight', () =>
       both('o guardião derrotado', has('guardiao', { id: 'chefe' })),
     )
     for (const frame of [screenA, screenB]) {
@@ -664,8 +667,9 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
       expect(list.filter(([name]) => name === 'guardiao')).toHaveLength(1)
     }
     await shown('o guardião sumiu das duas telas', BOSS, false)
-    // De volta à saída, sem guardião: ela leva as duas pessoas à fase seguinte.
-    await pressing(a.page, 'ArrowLeft', () =>
+    // Quem abriu, antes da saída, anda para a direita: sem o guardião, ela leva as duas pessoas
+    // à fase seguinte.
+    await pressing(a.page, 'ArrowRight', () =>
       both('a fase nova', has('fase', { stageId: 'pisada', reason: 'next' })),
     )
     await shown('o terrestre nas duas telas', WALKER, true)
@@ -673,7 +677,6 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
     await pressing(a.page, 'ArrowRight', () => both('o fundo do buraco', has('fundo')))
     await shown('o terrestre sumiu das duas telas', WALKER, false)
     // A outra pessoa anda até a última saída: a jornada completa, nas duas telas.
-    await online(b.page).locator('iframe[data-online-screen]').click()
     await pressing(b.page, 'ArrowLeft', () =>
       both('o fim', has('fim', { complete: true, journey: 2 })),
     )
