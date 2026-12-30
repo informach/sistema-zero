@@ -51,6 +51,9 @@ export default defineConfig({
         // MP-57: os aparelhos com toque e as redes emuladas, na mesma pilha das telas da criança
         // (`playwright.multiplayer-online-dispositivos.config.ts`).
         /multiplayer-online-dispositivos\.spec\.ts/,
+        // MP-45: o Mural e o Família, na mesma pilha, com o Família de verdade
+        // (`playwright.multiplayer-online-mural-familia.config.ts`).
+        /multiplayer-online-mural-familia\.spec\.ts/,
       ],
       use: {
         ...devices['Desktop Chrome'],

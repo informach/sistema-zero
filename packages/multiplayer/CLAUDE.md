@@ -618,6 +618,24 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   segunda família (Theo e Nina). `/ensaio/kids/responsavel/tirar-permissao` desliga a chave de entrar
   em salas e manda o aviso imediato às salas (`sendProfileRevocation` com o `REVOCATION_TOKEN`, como
   o `ParentControlsService.save`); `/ensaio/kids/tempo` marca o fim do tempo de hoje de uma criança.
+- Ensaio do Mural e do Família (MP-45, `studio/playwright.multiplayer-online-mural-familia.config.ts`,
+  job `multiplayer-mural-familia`): o modo do Estúdio da criança mais `MP_ONLINE_STACK_MURAL=1` e
+  `MP_ONLINE_STACK_FAMILIA=1`. `tests/e2e/mural-publication.ts` põe o jogo da Lia no Mural: as funções
+  do Worker de publicações (`publicationCommand`, `pinRoomRevision`, `serveRoomSource`,
+  `serveRoomLease`) sobre o balde em memória, no MESMO endereço do studio-runtime do ensaio (o serviço
+  de salas só lê a fonte e o lease na origem de `MP_WORLD_MAP_RUNTIME_URL`); o bucket privado do R2 do
+  app (recibo de propriedade e retrato jogável) no armazenamento selado de mentira
+  (`startSealedStorage` com `privateBucket`, HEAD e GET com a credencial do app); e o Hub de mentira
+  atrás da borda (`HUB_URL`: o servidor `mural-dos-criadores`, o canal `parede`, o post e o
+  `/hub/internal/studio-play/<id>`). O Members responde o autor do post visível pelo
+  `HostedPlayService` de verdade (o Hub do ensaio e o registro dos perfis no Auth). O Família de
+  verdade (build standalone, `familia/scripts/serve-e2e.mjs`) fica atrás da sua porta única
+  (`openAppDoor`, a mesma do Kids). Rotas: `/ensaio/kids/publicar`, `/ensaio/kids/retirar` (o post
+  escondido e o aviso da MP-25 às salas), `/ensaio/kids/responsavel/hospedar`,
+  `/ensaio/kids/salas-do-jogo` (o vínculo e quem abriu, do banco) e `/ensaio/familia/adulto` (a conta
+  do responsável, com o apelido público gravado). ⚠️ A extensão Multiplayer segue na lista das que
+  não saíram (`STUDIO_UNRELEASED_EXTENSION_IDS`): o `/jogar/<id>` recusa o jogo e o "Jogar junto" do
+  player não aparece; o caso abre a sala pelo endereço dela e prova essa trava.
 
 ## Em aberto
 
