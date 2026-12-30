@@ -22,6 +22,7 @@ import { DrizzleAccessRightsRepository } from './infrastructure/persistence/driz
 import { DrizzleAccessRightsOperationsRepository } from './infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from './infrastructure/persistence/drizzle/access-work-ownership.repository'
 import type { Database, PgClient } from './infrastructure/persistence/drizzle/db'
+import { observeAuditWait } from './infrastructure/persistence/drizzle/decision-audit-wait'
 import { DrizzleLegacyEntitlementMigrationRepository } from './infrastructure/persistence/drizzle/legacy-entitlement-migration.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 
@@ -77,7 +78,14 @@ export function createAccessRights(input: {
         },
       }
   const guardian = auth ? createGuardianAuthorizationHttpGateway(auth) : undefined
-  const rights = new DrizzleAccessRightsRepository(db, logger)
+  const rights = new DrizzleAccessRightsRepository(
+    db,
+    logger,
+    input.sql,
+    input.sql && process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+      ? observeAuditWait(input.sql, logger)
+      : undefined,
+  )
   const operations = new DrizzleAccessRightsOperationsRepository(db)
   const ownership = new DrizzleWorkOwnership(db)
   // Apenas a chave técnica de novas linhas de auditoria. A ordem temporal do UUIDv7

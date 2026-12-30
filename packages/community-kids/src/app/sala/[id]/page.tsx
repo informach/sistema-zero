@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import { SalaDeJogo } from '@/components/kids/multiplayer/sala-de-jogo'
+import { PlatformFrame } from '@/components/kids/platform-frame'
 import { SessionBoundary } from '@/components/kids/session-boundary'
 import { UsageChrome } from '@/components/kids/usage-chrome'
 import { multiplayerOpenForFamilies } from '@/server/multiplayer-kids'
@@ -39,7 +40,9 @@ export default async function SalaDeJogoPage({
     <>
       <meta name="sz-session" content={session.kids.sessionId} />
       <SessionBoundary />
-      <SalaDeJogo roomId={id.toLowerCase()} generation={generation} />
+      <PlatformFrame salaDeJogo>
+        <SalaDeJogo roomId={id.toLowerCase()} generation={generation} />
+      </PlatformFrame>
       <Suspense fallback={null}>
         <UsageChrome session={session} />
       </Suspense>
