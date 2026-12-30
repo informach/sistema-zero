@@ -134,7 +134,7 @@ Entender a diferença entre pista e resposta, descobrir onde o filho travou, ofe
 
 ## video-a3-escolhas · Escolher uma atividade que orienta
 
-Entender como uma atividade pode orientar a criança, reconhecer uma boa escolha e saber o que continua sendo a parte do adulto. Cerca de 450 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Entender como uma atividade pode orientar a criança, reconhecer uma boa escolha e saber o que continua sendo a parte do adulto. Cerca de 469 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -171,16 +171,18 @@ Entender como uma atividade pode orientar a criança, reconhecer uma boa escolha
 | 31 | “E a terceira. Quando ele pede ajuda, o que aparece?” | medio-da-professora | Mostrar o recado da dica com o plano ainda por ajustar. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
 | 32 | “E pra um filho adolescente?” | medio-da-professora | Mostrar um programa de fazer música sem marca. O filho ouve um trecho, muda uma parte e ouve de novo. Manter Helena como narradora, sem atribuir a Dedé a idade do exemplo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 | 33 | “No fim, pede pra ele te mostrar.” | medio-da-professora | O filho mostra as duas versões para o adulto. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 34 | “E escolher uma atividade que orienta não é entregar a tela e sumir.” | medio-da-professora | Júlio experimenta o jogo antes. Depois, ele fica ao lado da Debinha enquanto ela joga. Não mostrar criança pequena desacompanhada. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 35 | “E, quando ele terminar, faz um pedido simples.” | medio-da-professora | Júlio ouve a explicação do filho com atenção. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 36 | “Então, guarda assim. Escolher uma atividade que orienta é achar um jogo ou um aplicativo que ajuda seu filho a pensar, sem dar a resposta pra ele.” | medio-da-professora | Mostrar o plano com setas, o caminho marcado e a dica, um de cada vez. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 37 | “A sua parte é escolher, experimentar e depois querer saber como foi.” | medio-da-professora | Júlio experimenta o jogo. Depois, o filho joga e conta como fez. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 38 | “E sabe como você percebe que escolheu bem?” | medio-da-professora | Helena sorri. O filho mostra o caminho na tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 39 | “Agora você tem três jeitos de ajudar.” | medio-da-professora | Apoio a3. Rever em sequência os dois dedos, a pista falada e a trilha destacada pelo jogo. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 40 | “E dá pra mudar até no meio da brincadeira.” | medio-da-professora | Mostrar Júlio recuando a mão. Dedé escolhe e testa a peça no celular. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 41 | “Nos três, uma coisa não muda.” | medio-da-professora | Helena olha para quem assiste. Rever a curva escolhida por Dedé e a seta trocada por Debinha. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 42 | “Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos quando seu filho tá assistindo, jogando, se comunicando, pesquisando ou criando.” | medio-da-professora | Mostrar um uso de cada vez, sem cartela de texto. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 43 | “Agora, faça a atividade Três jeitos de ajudar.” | medio-da-professora | Encerrar no convite à prática da aula três. Sem demonstrar a interface. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 34 | “Escolheu a atividade? Então, na primeira vez, faz junto.” | medio-da-professora | Júlio se senta ao lado da Debinha na primeira rodada. O aparelho fica nas mãos dela. Ele aponta onde fica a dica, sem tocar na resposta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 35 | “Se ele ainda é pequeno, ou se não tá dando conta de fazer sozinho, você continua com ele.” | medio-da-professora | Mostrar os dois caminhos, um de cada vez. Primeiro, Júlio continua ao lado da Debinha. Depois, Dedé joga e Júlio cuida de outra coisa. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Aplicação |
+| 36 | “Daí em diante, a sua parte é acompanhar.” | medio-da-professora | Mostrar o fim da tarde. Júlio volta e Dedé vira a tela para ele. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 37 | “Pra te explicar, ele precisa lembrar do caminho e organizar as ideias.” | medio-da-professora | Júlio ouve a explicação do filho com atenção. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 38 | “Então, guarda assim. Escolher uma atividade que orienta é achar um jogo ou um aplicativo que ajuda seu filho a pensar, sem dar a resposta pra ele.” | medio-da-professora | Mostrar o plano com setas, o caminho marcado e a dica, um de cada vez. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 39 | “A sua parte é escolher, experimentar e depois querer saber como foi.” | medio-da-professora | Júlio experimenta o jogo. Depois, o filho joga e conta como fez. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 40 | “E sabe como você percebe que escolheu bem?” | medio-da-professora | Helena sorri. O filho mostra o caminho na tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 41 | “Agora você tem três jeitos de ajudar.” | medio-da-professora | Apoio a3. Rever em sequência os dois dedos, a pista falada e a trilha destacada pelo jogo. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 42 | “E dá pra mudar até no meio da brincadeira.” | medio-da-professora | Mostrar Júlio recuando a mão. Dedé escolhe e testa a peça no celular. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 43 | “Nos três, uma coisa não muda.” | medio-da-professora | Helena olha para quem assiste. Rever a curva escolhida por Dedé e a seta trocada por Debinha. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 44 | “Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos quando seu filho tá assistindo, jogando, se comunicando, pesquisando ou criando.” | medio-da-professora | Mostrar um uso de cada vez, sem cartela de texto. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 45 | “Agora, faça a atividade Três jeitos de ajudar.” | medio-da-professora | Encerrar no convite à prática da aula três. Sem demonstrar a interface. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
@@ -188,9 +190,9 @@ Entender como uma atividade pode orientar a criança, reconhecer uma boa escolha
 - Linha 22. “Será que outra ordem de setas também funciona?”
 - Linha 30. “errado”
 - Linha 33. “O que você mudou da primeira versão pra essa?”
-- Linha 35. “Me mostra como você fez?”
-- Linha 40. “Agora deixa comigo”
-- Linha 43. “Três jeitos de ajudar”
+- Linha 36. “Me mostra como você fez?”
+- Linha 42. “Agora deixa comigo”
+- Linha 45. “Três jeitos de ajudar”
 
 **Dedé** “Ih, foi parar na grama! Peraí, tem uma dica aqui.”
 

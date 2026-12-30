@@ -3124,7 +3124,7 @@
       "clipe": "video-a3-escolhas",
       "aula": 3,
       "titulo": "Escolher uma atividade que orienta",
-      "duracaoEstimadaS": 450,
+      "duracaoEstimadaS": 469,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["controle"],
@@ -3585,25 +3585,49 @@
           "detalhe": "O filho mostra as duas versões para o adulto."
         },
         {
-          "ancora": "E escolher uma atividade que orienta não é entregar a tela e sumir.",
+          "ancora": "Escolheu a atividade? Então, na primeira vez, faz junto.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E escolher uma atividade que orienta não é entregar a tela e sumir.",
+          "ancora": "Escolheu a atividade? Então, na primeira vez, faz junto.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio experimenta o jogo antes. Depois, ele fica ao lado da Debinha enquanto ela joga. Não mostrar criança pequena desacompanhada."
+          "detalhe": "Júlio se senta ao lado da Debinha na primeira rodada. O aparelho fica nas mãos dela. Ele aponta onde fica a dica, sem tocar na resposta."
         },
         {
-          "ancora": "E, quando ele terminar, faz um pedido simples.",
+          "ancora": "Se ele ainda é pequeno, ou se não tá dando conta de fazer sozinho, você continua com ele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Se ele ainda é pequeno, ou se não tá dando conta de fazer sozinho, você continua com ele.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar os dois caminhos, um de cada vez. Primeiro, Júlio continua ao lado da Debinha. Depois, Dedé joga e Júlio cuida de outra coisa."
+        },
+        {
+          "ancora": "Daí em diante, a sua parte é acompanhar.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E, quando ele terminar, faz um pedido simples.",
+          "ancora": "Daí em diante, a sua parte é acompanhar.",
+          "alvo": "controle",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar o fim da tarde. Júlio volta e Dedé vira a tela para ele."
+        },
+        {
+          "ancora": "Pra te explicar, ele precisa lembrar do caminho e organizar as ideias.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Pra te explicar, ele precisa lembrar do caminho e organizar as ideias.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
           "detalhe": "Júlio ouve a explicação do filho com atenção."
@@ -3769,7 +3793,7 @@
           "texto": "E qual é a minha parte?",
           "arte": "fala",
           "foco": "Helena",
-          "ancora": "E escolher uma atividade que orienta não é entregar a tela e sumir.",
+          "ancora": "Escolheu a atividade? Então, na primeira vez, faz junto.",
           "linha": 34
         },
         {
@@ -3778,7 +3802,7 @@
           "arte": "jogar",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Escolher uma atividade que orienta é achar um jogo ou um aplicativo que ajuda seu filho a pensar, sem dar a resposta pra ele.",
-          "linha": 36
+          "linha": 38
         },
         {
           "funcao": "Fechamento",
@@ -3786,7 +3810,7 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "Agora você tem três jeitos de ajudar.",
-          "linha": 39
+          "linha": 41
         }
       ]
     },

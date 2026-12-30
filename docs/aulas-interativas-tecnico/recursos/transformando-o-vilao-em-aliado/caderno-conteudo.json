@@ -1624,7 +1624,7 @@
     "id": "c3-escolher",
     "n": 3,
     "title": "Como escolher uma boa atividade",
-    "lead": "Antes de entregar o aparelho, jogue uma rodada você mesmo. E olhe três coisas.",
+    "lead": "Antes de entregar o aparelho, jogue uma rodada você mesmo. Veja se é pra idade dele, se tem anúncio, compra ou conversa com estranhos. E olhe três coisas.",
     "blocos": [
       {
         "t": "pergunta",
@@ -1648,16 +1648,16 @@
       },
       {
         "t": "titulo",
-        "texto": "A sua parte continua"
+        "texto": "Escolheu? Agora, a sua parte"
       },
       {
         "t": "onde",
         "itens": [
-          "Jogue uma rodada. Veja se é pra idade dele, se tem anúncio, compra ou conversa com estranhos.",
-          "Fique por perto. Com os pequenos, fique junto.",
-          "“Me mostra como você fez?” Pra explicar, ele lembra do caminho e organiza as ideias."
+          "Faça junto. É só pra ele entender como funciona e onde pede uma dica.",
+          "É pequeno ou não dá conta sozinho? Continue com ele.",
+          "Deixe seguir sozinho e acompanhe. No fim da tarde, peça “Me mostra como você fez?”"
         ],
-        "rotulos": ["Antes", "Durante", "Depois"]
+        "rotulos": ["Na primeira vez", "Se ele ainda precisa", "Quando já consegue"]
       },
       {
         "t": "dica",
@@ -1674,7 +1674,7 @@
       }
     ],
     "fields": [],
-    "letra": 16.4
+    "letra": 15.6
   },
   {
     "id": "a3",

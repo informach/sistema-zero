@@ -68,6 +68,8 @@ Os três jeitos têm a mesma estrutura, e cada parte fecha antes de a seguinte c
 5. Como fazer em casa, em três passos com frases prontas, e um exemplo com filho maior.
 6. “Então, guarda assim.” O jeito em uma frase, a sua parte, a parte dele e como perceber que deu certo.
 
+**A parte do adulto no terceiro jeito.** Ela não contradiz a ideia de deixar o filho seguir. Na primeira vez, faz junto, só pra ele entender a atividade. Se é pequeno ou não dá conta sozinho, continua com ele. Se já consegue, segue sozinho. Daí em diante, a parte do adulto é acompanhar: saber o que ele faz e o que aprende, nem que seja com um “Me mostra como você fez?” no fim da tarde.
+
 A aula fala com quem é pai ou mãe. Não usar “aluno” nem citar a UNESCO: a orientação de começar pelo que se quer desenvolver, e só depois escolher a tecnologia, virou a pergunta “O que eu quero ajudar meu filho a desenvolver?”. A fonte fica em [pesquisa](../pesquisa.md).
 
 **O aplicativo de exemplo.** Na terceira parte entram telas de verdade do Sistema Zero Kids. A Helena diz “existem aplicativos feitos pra isso, olha esse aqui, por exemplo”. A marca aparece na imagem e ninguém diz que é da casa. O que ela narra é o que o aplicativo faz de fato: mostra onde a carta parou, marca o caminho, não aponta a seta errada, dá uma dica e deixa a escolha com a criança. As fotos estão em `recursos/transformando-o-vilao-em-aliado/telas/`. Se o jogo mudar, refazer as fotos e conferir a fala.

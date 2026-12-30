@@ -480,11 +480,19 @@ Parte 3 · Aplicação · [Ensaiar](ensaio.html#3-25)
 
 **Helena**
 
-E escolher uma atividade que orienta não é entregar a tela e sumir. Você escolhe, joga uma rodada antes e fica por perto. Com os pequenos, você fica junto.
+Escolheu a atividade? Então, na primeira vez, faz junto. É só pro seu filho entender como ela funciona, o que ele tem que fazer e onde pede uma dica.
 
 **Helena**
 
-E, quando ele terminar, faz um pedido simples. “Me mostra como você fez?” Pra explicar, ele precisa lembrar do caminho e organizar as ideias. É mais um treino. E, de quebra, você descobre como seu filho pensa.
+Se ele ainda é pequeno, ou se não tá dando conta de fazer sozinho, você continua com ele. Agora, se ele já entendeu e já consegue fazer, pode deixar seguir sozinho.
+
+**Helena**
+
+Daí em diante, a sua parte é acompanhar. É saber o que ele tá fazendo e o que ele tá aprendendo. E pode ser bem simples. No fim da tarde, você pede “Me mostra como você fez?”
+
+**Helena**
+
+Pra te explicar, ele precisa lembrar do caminho e organizar as ideias. É mais um treino. E, de quebra, você descobre como seu filho pensa.
 
 ## 26. Atividade que orienta, em poucas palavras
 

@@ -119,6 +119,7 @@ def publicar(ensaios, prod, fontes, put):
     mostrar('O que olhar antes de escolher?',f2='indicada carta-comeco')
     cenas3['O que olhar antes de escolher?'][2]['painel']='carta-parou'
     cenas3['O que olhar antes de escolher?'][3]['painel']='carta-dica'
+    objetos('E qual é a minha parte?',f1='tablet',f3='relogio')
     mostrar('Atividade que orienta, em poucas palavras',f1='carta-parou carta-dica')
     mostrar('Como isso cabe na minha casa?',f1='dedos dedo dica',f3='chegada carta-chegou')
     recado=next(c['falas'] for c in ensaios[5]['cenas'] if c['texto']=='Uma brincadeira que orienta')
