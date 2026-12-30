@@ -223,7 +223,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'ci-estudio': 60,
     'ci-pacotes': 75,
     'ci-banco': 60,
-    'ci-multiplayer': 40,
+    'ci-multiplayer': 55,
     'ci-sandbox': 40,
     'ci-demais': 30,
     arquipelago: 20,
@@ -241,7 +241,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'community-kids-scenes': 65,
     'virada-browser': 15,
     'studio-e2e-chromium': 50,
-    'studio-e2e-firefox': 20,
+    'studio-e2e-firefox': 30,
     'studio-e2e-firefox-required': 5,
     'studio-e2e-firefox-webgl': 20,
     'studio-e2e-webkit': 20,
@@ -550,7 +550,7 @@ echo POST-institutions
 test('Firefox preserva todos os casos em duas partes', () => {
   const matrix = jobs['studio-e2e-firefox']!
   expect(matrix.strategy?.matrix?.shard).toEqual([1, 2])
-  expect(matrix['timeout-minutes']).toBe(20)
+  expect(matrix['timeout-minutes']).toBe(30)
   expect(
     matrix.steps
       .filter((step) => step.run?.includes('bunx playwright test --project=firefox'))
