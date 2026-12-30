@@ -1001,7 +1001,10 @@ export async function currentPublishedPublication(bucket: PublicationBucket, pla
 export async function servePublishedArtifact(
   request: Request,
   bucket: PublicationBucket,
-  authorize: (context: StudioArtifactContext) => Promise<StudioArtifactDecision>,
+  authorize: (
+    context: StudioArtifactContext,
+    signal: AbortSignal,
+  ) => Promise<StudioArtifactDecision>,
   now: () => number = Date.now,
 ): Promise<Response> {
   const url = new URL(request.url)
@@ -1024,14 +1027,18 @@ export async function servePublishedArtifact(
     saved.state.activeRevision !== revisionId
   )
     return unavailableArtifact()
-  const decision = await authorize({
-    capability: 'public-play',
-    playId,
-    revision: revisionId,
-    roomId: null,
-    generation: null,
-    rightsEpoch: null,
-  })
+  const decision = await authorize(
+    {
+      capability: 'public-play',
+      playId,
+      revision: revisionId,
+      roomId: null,
+      generation: null,
+      rightsEpoch: null,
+    },
+    // A consulta ao host é deste pedido: cancelado o pedido, ela para junto.
+    request.signal,
+  )
   if (!decision.allowed || decision.revision !== revisionId || decision.expiresAt <= now())
     return unavailableArtifact()
   const prefix = publishedRevisionPrefix(playId, revisionId)
@@ -1061,6 +1068,13 @@ export async function servePublishedArtifact(
  * cookies. MP-27: the body is the typed context and the reply must name the same revision; a
  * legacy host reply `{ visible: true }` (before the typed contract) is honoured only for the
  * active revision it always covered, with the same short window.
+ *
+ * Cada pedido pergunta ao host por conta própria, com o seu sinal e o prazo da consulta, e nada
+ * fica guardado entre pedidos (o contrato de `servePublishedArtifact`). Nunca compartilhar a
+ * consulta em andamento entre pedidos: num Worker, ela pertence ao contexto de I/O do pedido que a
+ * começou. Quando esse pedido acaba ou é cancelado, quem esperava junto herda o cancelamento ou
+ * espera para sempre (o mesmo defeito do catálogo Python, item 1a de
+ * `docs/qa/multiplayer/FALHAS-STAGING-20261230.md`).
  */
 export function createPublicationAuthorizer(
   endpoint: string | readonly string[] | undefined,
@@ -1070,8 +1084,10 @@ export function createPublicationAuthorizer(
   now: () => number = Date.now,
 ) {
   const endpoints = Object.freeze(typeof endpoint === 'string' ? [endpoint] : [...(endpoint ?? [])])
-  const pending = new Map<string, Promise<StudioArtifactDecision>>()
-  return (context: StudioArtifactContext): Promise<StudioArtifactDecision> => {
+  return async (
+    context: StudioArtifactContext,
+    signal?: AbortSignal,
+  ): Promise<StudioArtifactDecision> => {
     const denied: StudioArtifactDecision = {
       allowed: false,
       revision: context.revision,
@@ -1084,76 +1100,71 @@ export function createPublicationAuthorizer(
       !isStudioPublicationId(context.playId) ||
       !isStudioPublicationHash(context.revision)
     )
-      return Promise.resolve(denied)
-    const key = `${context.playId}:${context.revision}`
-    const current = pending.get(key)
-    if (current) return current
-    if (pending.size >= 1000) return Promise.resolve(denied)
+      return denied
+    if (signal?.aborted) return denied
     const controllers = endpoints.map(() => new AbortController())
-    const result = Promise.resolve()
-      .then(() =>
-        Promise.any(
-          endpoints.map(async (url, index) => {
-            const response = await fetchWithRuntimeTokens(
-              url,
-              {
-                method: 'POST',
-                // Workers supports manual/follow; manual keeps the service token on this endpoint.
-                redirect: 'manual',
-                cache: 'no-store',
-                headers: {
-                  Authorization: `Bearer ${token}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ version: 1, context }),
-                signal: AbortSignal.any([AbortSignal.timeout(5000), controllers[index]!.signal]),
+    try {
+      return await Promise.any<StudioArtifactDecision>(
+        endpoints.map(async (url, index) => {
+          const response = await fetchWithRuntimeTokens(
+            url,
+            {
+              method: 'POST',
+              // Workers supports manual/follow; manual keeps the service token on this endpoint.
+              redirect: 'manual',
+              cache: 'no-store',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json',
               },
-              runtimeTokens(token, nextToken),
-              fetchImpl,
+              body: JSON.stringify({ version: 1, context }),
+              signal: AbortSignal.any([
+                AbortSignal.timeout(5000),
+                controllers[index]!.signal,
+                ...(signal ? [signal] : []),
+              ]),
+            },
+            runtimeTokens(token, nextToken),
+            fetchImpl,
+          )
+          if (!response.ok) {
+            void response.body?.cancel().catch(() => {})
+            throw new Error('Publication authorization unavailable')
+          }
+          const raw = await readJsonBodyWithLimit(response, 1024)
+          const at = now()
+          const typed = StudioPublicArtifactAuthorizationReplySchema.safeParse(raw)
+          if (typed.success) {
+            const reply = typed.data
+            if (
+              !reply.visible ||
+              !reply.allowed ||
+              reply.revision !== context.revision ||
+              reply.expiresAt === null ||
+              reply.expiresAt <= at
             )
-            if (!response.ok) {
-              void response.body?.cancel().catch(() => {})
-              throw new Error('Publication authorization unavailable')
-            }
-            const raw = await readJsonBodyWithLimit(response, 1024)
-            const at = now()
-            const typed = StudioPublicArtifactAuthorizationReplySchema.safeParse(raw)
-            if (typed.success) {
-              const reply = typed.data
-              if (
-                !reply.visible ||
-                !reply.allowed ||
-                reply.revision !== context.revision ||
-                reply.expiresAt === null ||
-                reply.expiresAt <= at
-              )
-                throw new Error('Publication is not authorized')
-              return {
-                allowed: true as const,
-                revision: context.revision,
-                expiresAt: Math.min(reply.expiresAt, at + STUDIO_PUBLIC_ARTIFACT_DECISION_MS),
-              }
-            }
-            const legacy = object(raw)
-            if (Object.keys(legacy).length !== 1 || legacy.visible !== true)
-              throw new Error('Publication is not visible')
+              throw new Error('Publication is not authorized')
             return {
               allowed: true as const,
               revision: context.revision,
-              expiresAt: at + STUDIO_PUBLIC_ARTIFACT_DECISION_MS,
+              expiresAt: Math.min(reply.expiresAt, at + STUDIO_PUBLIC_ARTIFACT_DECISION_MS),
             }
-          }),
-        )
-          .then((approved) => {
-            for (const controller of controllers) controller.abort()
-            return approved as StudioArtifactDecision
-          })
-          .catch(() => denied),
+          }
+          const legacy = object(raw)
+          if (Object.keys(legacy).length !== 1 || legacy.visible !== true)
+            throw new Error('Publication is not visible')
+          return {
+            allowed: true as const,
+            revision: context.revision,
+            expiresAt: at + STUDIO_PUBLIC_ARTIFACT_DECISION_MS,
+          }
+        }),
       )
-      .finally(() => {
-        pending.delete(key)
-      })
-    pending.set(key, result)
-    return result
+    } catch {
+      return denied
+    } finally {
+      // O primeiro host que aprovou basta: as outras consultas deste pedido param aqui.
+      for (const controller of controllers) controller.abort()
+    }
   }
 }

@@ -200,7 +200,10 @@ export function createStudioRuntimeHandler(
         endpointsKey: string
         token: string
         nextToken?: string
-        check: (context: StudioArtifactContext) => Promise<StudioArtifactDecision>
+        check: (
+          context: StudioArtifactContext,
+          signal?: AbortSignal,
+        ) => Promise<StudioArtifactDecision>
       }
     | undefined
   return {
@@ -605,10 +608,10 @@ export function createStudioRuntimeHandler(
         }
         const check = authorization.check
         try {
-          return await servePublishedArtifact(request, env.PRO_ARTIFACTS, (context) =>
+          return await servePublishedArtifact(request, env.PRO_ARTIFACTS, (context, signal) =>
             authorizeArtifact(env.PRO_ARTIFACTS, context, {
               now: Date.now(),
-              authorizePublic: check,
+              authorizePublic: (publicContext) => check(publicContext, signal),
             }),
           )
         } catch {

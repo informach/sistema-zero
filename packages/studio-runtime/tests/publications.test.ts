@@ -389,27 +389,19 @@ test('moderation gates HTML, materials and conditional reads; authorization fail
       ).status,
     ).toBe(404)
   }
-  let calls = 0
-  let release!: () => void
-  const gate = new Promise<void>((resolve) => {
-    release = resolve
-  })
+  // Cada pedido pergunta ao host (sem consulta compartilhada entre pedidos do isolado): ver
+  // `publication-authorizer.test.ts`. Retirada a visibilidade, o pedido seguinte já recusa.
+  let visible = true
   const authorize = createPublicationAuthorizer(
     'https://kids.test/api/internal/studio-play',
     'private',
     async (_url, init) => {
-      calls++
       expect(init?.redirect).toBe('manual')
-      await gate
-      return Response.json({ visible: calls === 1 })
+      return Response.json({ visible })
     },
   )
-  const a = authorize(publicPlay(state.playId)),
-    b = authorize(publicPlay(state.playId))
-  release()
-  expect((await a).allowed).toBe(true)
-  expect((await b).allowed).toBe(true)
-  expect(calls).toBe(1)
+  expect((await authorize(publicPlay(state.playId))).allowed).toBe(true)
+  visible = false
   expect((await authorize(publicPlay(state.playId))).allowed).toBe(false)
   expect(
     await createPublicationAuthorizer(undefined, 'private')(publicPlay(state.playId)),
