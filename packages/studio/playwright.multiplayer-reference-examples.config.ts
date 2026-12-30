@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { WEBKIT_WINDOW_TRACE } from './playwright.webkit-window'
 
 /**
  * MP-51: a tela de cada exemplo de referência JavaScript no editor de verdade, pela galeria da
@@ -55,6 +56,8 @@ export default defineConfig({
         ...devices['Desktop Safari'],
         viewport: { width: 1440, height: 1000 },
         headless: !janela,
+        // Sem as imagens da tela no trace (o teclado do Playwright passa pela interface do WebKit).
+        trace: WEBKIT_WINDOW_TRACE,
       },
     },
   ],

@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { WEBKIT_WINDOW_TRACE } from './playwright.webkit-window'
 
 /**
  * A sala online dos motores JavaScript no editor de verdade, no Chromium, no Firefox e no WebKit
@@ -61,6 +62,8 @@ export default defineConfig({
         ...devices['Desktop Safari'],
         viewport: { width: 1440, height: 1000 },
         headless: process.env.PLAYWRIGHT_WEBGL_WINDOW !== '1',
+        // Sem as imagens da tela no trace (o teclado do Playwright passa pela interface do WebKit).
+        trace: WEBKIT_WINDOW_TRACE,
       },
     },
   ],

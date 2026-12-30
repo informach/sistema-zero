@@ -327,8 +327,8 @@ export async function levarAte(
   /**
    * O que o arquétipo quer, além de chegar: `pronto` encerra assim que a sala mostra o objetivo
    * (a coleta por contato pode acontecer de passagem), e `perto` age dentro do alcance (o Espaço
-   * da bandeira, a tecla do baú). Com quatro telas Python no WebKit a seta solta chega atrasada e
-   * cada toque anda metros: parar exatamente no ponto pode não acontecer, passar por perto sim.
+   * da bandeira, a tecla do baú): parar exatamente no ponto pode não acontecer (o personagem anda
+   * enquanto a soltura viaja até a sala), passar por perto sim.
    */
   objetivo: {
     pronto?: (atual: Sala) => boolean
@@ -336,10 +336,6 @@ export async function levarAte(
   } = {},
 ) {
   const [tx, ty] = plano2d(plano, alvo)
-  if (plano.motor === 'python-pgzero') {
-    await levarPeloToque(page, plano, vaga, [tx, ty], tolerancia, objetivo)
-    return
-  }
   await focar(page, vaga)
   // O toque se ajusta à tela: com quatro telas Python no WebKit a sala anda devagar e um toque
   // curto às vezes nem chega; numa tela rápida o mesmo toque passa do ponto. A cada toque o e2e
@@ -405,74 +401,6 @@ export async function levarAte(
   const [x, y] = heroi(await sala(page), vaga, vaga, plano)
   throw new Error(
     `O Jogador ${vaga} não chegou em ${JSON.stringify(alvo)} pelas setas: está em ${x}, ${y}.`,
-  )
-}
-
-/**
- * Pygame Zero: o jogador segura o dedo (o ponteiro) no ponto do jogo e o personagem anda até ele e
- * para ali, pelo controle de toque da camada da partida (a direção é recalculada a cada quadro e
- * para a 6 px do dedo). Com quatro telas Pygame Zero no WebKit a soltura da seta chega cerca de um
- * segundo atrasada e cada toque de seta anda metros; o dedo parado no alvo não depende disso. As
- * setas continuam provadas em `andarSo` (cada jogador mexe só o seu).
- */
-async function levarPeloToque(
-  page: Page,
-  plano: PlanoDoExemplo,
-  vaga: number,
-  [tx, ty]: readonly [number, number],
-  tolerancia: number,
-  objetivo: {
-    pronto?: (atual: Sala) => boolean
-    perto?: { alcance: number; agir: () => Promise<void> }
-  },
-) {
-  const quadro = page.locator(`iframe[title="Tela do Jogador ${vaga}"]`)
-  const caixa = await quadro.boundingBox()
-  const frame = await (await quadro.elementHandle())?.contentFrame()
-  if (!caixa || !frame) throw new Error(`Sem a tela do Jogador ${vaga}`)
-  // O ponto do kernel em pixels do jogo (32 por unidade, y para baixo, a partir do centro), e daí
-  // no canvas da tela, do mesmo jeito que o jogo converte o toque de volta.
-  const ponto = await frame.evaluate(
-    ([gx, gy]) => {
-      const tela = [...document.querySelectorAll('canvas')].find((item) => item.style.aspectRatio)
-      if (!tela) return null
-      const largura = Number.parseFloat(tela.style.width)
-      const altura = (largura * tela.height) / tela.width
-      const caixaDaTela = tela.getBoundingClientRect()
-      const fit = Math.min(caixaDaTela.width / largura, caixaDaTela.height / altura)
-      const esquerda = caixaDaTela.left + (caixaDaTela.width - largura * fit) / 2
-      const topo = caixaDaTela.top + (caixaDaTela.height - altura * fit) / 2
-      return [esquerda + (largura / 2 + gx) * fit, topo + (altura / 2 + gy) * fit] as const
-    },
-    [tx * 32, -ty * 32] as const,
-  )
-  if (!ponto) throw new Error(`A tela do Jogador ${vaga} não tem o jogo do Pygame Zero`)
-  await page.mouse.move(caixa.x + ponto[0], caixa.y + ponto[1])
-  await page.mouse.down()
-  let agiuEm = 0
-  try {
-    const limite = Date.now() + 180_000
-    while (Date.now() < limite) {
-      await semFalha(page)
-      const atual = await sala(page)
-      if (atual.finished || objetivo.pronto?.(atual)) return
-      const [x, y] = heroi(atual, vaga, vaga, plano)
-      const distancia = Math.hypot(tx - x, ty - y)
-      // Dentro do alcance, age; se a sala ainda não mostrou o resultado, tenta de novo em 3 s.
-      if (objetivo.perto && distancia <= objetivo.perto.alcance && Date.now() - agiuEm > 3_000) {
-        await objetivo.perto.agir()
-        agiuEm = Date.now()
-      }
-      if (distancia <= tolerancia && !objetivo.perto) return
-      await page.waitForTimeout(300)
-    }
-  } finally {
-    await page.mouse.up()
-  }
-  const [x, y] = heroi(await sala(page), vaga, vaga, plano)
-  if (Math.hypot(tx - x, ty - y) <= tolerancia) return
-  throw new Error(
-    `O Jogador ${vaga} não chegou em ${JSON.stringify([tx, ty])} pelo toque: está em ${x}, ${y}.`,
   )
 }
 
