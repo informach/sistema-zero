@@ -54,6 +54,15 @@ for (const kind of ['classic', 'pro'] as const)
     await extensions.getByRole('button', { name: 'Instalar', exact: true }).click()
     await expect(extensions.getByText('Instalada', { exact: true })).toBeVisible()
     await extensions.getByRole('button', { name: 'Fechar', exact: true }).click()
+    if (kind === 'classic') {
+      // Depois de instalar o motor, a Ponte refaz os blocos e LIBERA a caixa: ela não pode ficar
+      // em "Atualizando os blocos a partir do código…" (FALHAS-STAGING-20261230, item 1b; recibo
+      // docs/qa/multiplayer/PONTE-E-PUBLICACOES-20261230.md).
+      const blocks = page.locator('section[aria-label="Editor de blocos Python"]')
+      await expect(blocks).toHaveCount(1, { timeout: 30_000 })
+      await expect(blocks).not.toHaveAttribute('inert', /.*/, { timeout: 30_000 })
+      await expect(page.getByText('Atualizando os blocos a partir do código…')).toHaveCount(0)
+    }
     const inUse =
       '# R20: import is inspected, not executed\nfrom turtle import Turtle as Pen\nprint("preserved")\n'
     await page.evaluate((source) => studioFreeProbe.source(source), inUse)
