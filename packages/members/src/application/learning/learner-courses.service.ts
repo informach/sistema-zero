@@ -11,6 +11,7 @@ import { courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
   independentCourseAccessReason,
+  independentEnrollment,
   parentsCourseAccessReason,
 } from '../../domain/entitlement/independent-course-access'
 import {
@@ -137,18 +138,26 @@ export class LearnerCoursesService {
         ? await this.deps.courses.adultJourneyReading()
         : NO_ADULT_JOURNEY_READING,
       selection = courseEnrollments(active, audience, reading.aliases),
+      ownArchived = !child
+        ? courseEnrollments(
+            active.filter((item) => independentEnrollment(item, window.started)),
+            audience,
+          ).bySlug
+        : null,
       sharedForAdult = (course: { origin?: string | null }) =>
         adultReader && course.origin === 'shared_journey',
       // O curso da Jornada vale para o adulto pela compra da cópia ou pela chave-mestra dele; a
       // compra do Kids pelo slug do canônico não conta.
       entitlementFor = (course: Course) =>
-        archivedCreatorJourney(course)
-          ? sharedForAdult(course)
-            ? null
-            : (selection.bySlug.get(course.slug) ?? null)
-          : sharedForAdult(course)
-            ? adultSharedJourneyEntitlement(course.slug, active, reading)
-            : selection.forCourse(course.slug)
+        ownArchived && course.status === 'archived' && course.destination === 'familia'
+          ? (ownArchived.get(course.slug) ?? null)
+          : archivedCreatorJourney(course)
+            ? sharedForAdult(course)
+              ? null
+              : (selection.bySlug.get(course.slug) ?? null)
+            : sharedForAdult(course)
+              ? adultSharedJourneyEntitlement(course.slug, active, reading)
+              : selection.forCourse(course.slug)
     const family =
       (parents || (adultReader && familyAdultSession(request.actor.session))) &&
       ownAccountId &&
@@ -217,6 +226,10 @@ export class LearnerCoursesService {
             request.actor.session?.app !== 'familia' ||
             courseServesSession(course, request.actor.session)) &&
           isCourseAccessible(course.status) &&
+          (!ownArchived ||
+            course.status !== 'archived' ||
+            course.destination !== 'familia' ||
+            ownArchived.has(course.slug)) &&
           (!archivedCreatorJourney(course) ||
             entitlementFor(course) ||
             profileLicense?.(course)?.directCourse) &&

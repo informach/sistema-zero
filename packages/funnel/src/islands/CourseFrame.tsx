@@ -97,7 +97,7 @@ export function OrderSummary({
   return (
     <>
       <section className="box sum">
-        <div className={c.name === 'Vivi' ? 'art vivi' : 'art'}>
+        <div className={c.artClass === 'vivi' ? 'art vivi' : 'art'}>
           <img src={c.art} alt="" />
         </div>
         <div className="pad">
@@ -122,7 +122,7 @@ export function OrderSummary({
         <div className="minihead">
           <img src={c.art} alt="" />
           <div>
-            <div className="tag">Curso com a {c.name}</div>
+            <div className="tag">Com {c.teacher}</div>
             <h3>{c.title}</h3>
           </div>
         </div>
