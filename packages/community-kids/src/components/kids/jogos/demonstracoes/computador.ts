@@ -8,7 +8,6 @@ const escolher = (...choices: string[]) => [
 /** Uma mesa descartável. Só a faixa e o tipo de ferramenta vêm da missão.
  * Não copia enunciados, arquivos, respostas ou o histórico da criança. */
 export function roteiroDoComputador(c: SimConfig): RoteiroDaDemonstracao | null {
-  if (!/^lab-[012]-[012]-[012]-0$/.test(c.id)) return null
   const app = c.apps[0]
   if (!app) return null
   const pequeno = c.band === 'faisca'
@@ -36,6 +35,99 @@ export function roteiroDoComputador(c: SimConfig): RoteiroDaDemonstracao | null 
     },
     passos: [primeiro, ...mais],
   })
+  // Estas práticas abrem direto na ferramenta, inclusive no desafio final.
+  // Mostre um modelo novo no teclado da faixa, sem usar o texto da rodada.
+  if (c.apps.length === 1 && app === 'Digitação' && c.typing) {
+    const texto = c.typing.phrase ?? ''
+    const modelo = (phrase: string) => ({ typing: { level: 1, round: 1, phrase } })
+    if (pequeno && /\d/.test(texto))
+      return mostrar(
+        modelo('313'),
+        toca('Tecla 3', 'Olho o primeiro desenho. Toco no três.', 650),
+        toca('Tecla 1', 'Agora, no um.', 650),
+        toca('Tecla 3', 'E no três de novo!'),
+      )
+    if (pequeno)
+      return mostrar(
+        modelo('oi'),
+        toca('Tecla O', 'Olha a letra redondinha. Toco na igual.', 850),
+        toca('Tecla I', 'Agora é a vez do I.'),
+      )
+    if (/[ãõ]/i.test(texto))
+      return mostrar(
+        modelo('lã'),
+        toca('Tecla L', 'Começo pelo L.', 650),
+        toca('Tecla do til', 'Para fazer o Ã, toco primeiro no til.', 850),
+        toca('Tecla A', 'Depois toco no A. As duas teclas formam o Ã.'),
+      )
+    if (/[áéíóú]/i.test(texto))
+      return mostrar(
+        modelo('pé'),
+        toca('Tecla P', 'Começo pelo P.', 650),
+        toca('Tecla do acento agudo', 'Toco no acento antes da vogal.', 850),
+        toca('Tecla E', 'Agora toco no E e a letra aparece com acento.'),
+      )
+    if (/\d/.test(texto))
+      return mostrar(
+        modelo('42'),
+        toca('Tecla 4', 'Na fileira de cima, digito o quatro.', 850),
+        toca('Tecla 2', 'Depois o dois. Confiro a ordem dos números.'),
+      )
+    if (c.band !== 'explorador' && /[A-Z]/.test(texto))
+      return mostrar(
+        modelo('Oi'),
+        toca('Shift esquerdo', 'No teclado da tela, toco em Shift.', 850),
+        toca('Tecla O', 'O primeiro toque na letra produz um O maiúsculo.', 800),
+        toca('Tecla I', 'Agora o I sai em minúscula.'),
+      )
+    return mostrar(
+      modelo('sol'),
+      toca('Tecla S', 'Começo pela primeira letra de sol. Toco no S.', 700),
+      toca('Tecla O', 'Sigo a luz até o O.', 700),
+      toca('Tecla L', 'Termino com o L.'),
+    )
+  }
+  if (c.apps.length === 1 && app === 'Oficina de Ideias' && typeof c.workshop === 'object') {
+    // Uma única escolha, em uma situação diferente das paradas do mapa.
+    const oficina = { workshop: { round: 1, scenario: 2 } }
+    switch (c.band) {
+      case 'faisca':
+        return mostrar(
+          oficina,
+          toca(/^Pôr maçã na cesta/, 'Olha o pedido! Toco na maçã.', 1000),
+          toca(/^Pôr maçã na cesta/, 'Mais uma! Olha as duas maçãs na cesta.'),
+        )
+      case 'explorador':
+        return mostrar(
+          oficina,
+          toca(/^Pôr maçã na cesta/, 'Coloco uma maçã na cesta. Ela custa uma moeda.', 1000),
+          toca(/^Pôr maçã na cesta/, 'Com mais uma maçã, são duas frutas e duas moedas.'),
+        )
+      case 'construtor':
+        return mostrar(oficina, toca('Aumentar copos', 'Toco no mais para preparar mais limonada.'))
+      case 'inventor':
+        return mostrar(
+          oficina,
+          toca(/Vibração/, 'Escolho um sinal e observo a mudança no protótipo.'),
+        )
+      case 'arquiteto':
+        return mostrar(
+          oficina,
+          toca(/^30 por dia/, 'Escolho uma equipe pela quantidade que produz por dia.'),
+        )
+      case 'visionario':
+        return mostrar(
+          oficina,
+          toca('Diminuir copos preparados', 'Reduzo a quantidade de copos e comparo os custos.'),
+        )
+      case 'realizador':
+        return mostrar(
+          oficina,
+          toca(/^R\$\s*800/, 'Seleciono um valor para a proposta e confiro o resultado.'),
+        )
+    }
+  }
+  if (!/^lab-[012]-[012]-[012]-0$/.test(c.id)) return null
   switch (app) {
     case 'Arquivos': {
       const files: SimConfig['files'] = [

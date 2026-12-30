@@ -87,7 +87,7 @@ function JogadaComMao({
     const caixa = palco.current
     if (pronto || !caixa) return
     const verificar = () => {
-      if (caixa.querySelector('.kz-computador')) setPronto(true)
+      if (caixa.querySelector('.kz-computador, .kz-dig, .kz-ofi')) setPronto(true)
     }
     const observador = new MutationObserver(verificar)
     observador.observe(caixa, { childList: true, subtree: true })
