@@ -74,6 +74,23 @@ const mesa = (config: SimConfig, steps: Command[]) =>
     />,
   )
 
+test('a ilha do Explorador usa os dados do jardim, da semana e da planilha das missões publicadas', () => {
+  const todas = rodadas().filter(({ onde }) => onde.startsWith('ex.lab.1.'))
+  expect(todas).toHaveLength(27)
+  const tela = (id: string, inicio = false) => {
+    const jogo = todas.find(({ config }) => config.id === id)
+    if (!jogo) throw Error(id)
+    return mesa(jogo.config, inicio ? [] : (jogo.solution.example as Command[]))
+  }
+  expect(tela('lab-1-1-0-1', true)).not.toContain('kz-banco-do-jardim')
+  expect(tela('lab-1-1-0-1')).toContain('kz-banco-do-jardim')
+  expect(tela('lab-1-2-0-0')).toContain('kz-volta-do-jardim')
+  expect(tela('lab-1-0-1-2')).toContain('Hoje')
+  expect(tela('lab-1-2-1-1')).toContain('Dia 1')
+  expect(tela('lab-1-0-2-2').match(/data-comparar=/g)).toHaveLength(2)
+  expect(tela('lab-1-1-2-1')).toContain('linha da pipoca')
+}, 30000)
+
 test('cada rodada abre no começo, no meio e no fim, e o caminho certo passa na conferência', () => {
   const todas = rodadas()
   expect(todas.length).toBeGreaterThanOrEqual(100)

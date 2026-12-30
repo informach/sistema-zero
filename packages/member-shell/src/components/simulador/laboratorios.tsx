@@ -22,10 +22,12 @@ import {
   ListPlus,
   Percent,
   Plus,
+  RotateCw,
   Square,
   Thermometer,
   UserRound,
 } from 'lucide-react'
+import { useState } from 'react'
 import { rostoDaFamilia } from '../activity-library/rostos-da-familia'
 import { Desenho, desde, Ladrilho } from '../kids'
 import { escrito, Janela, reais, type Tela } from './comum'
@@ -80,8 +82,12 @@ function Plantar({ tela, p }: { tela: Tela; p: PainelDe<'canteiro'> }) {
 
 function Medir({ tela, p }: { tela: Tela; p: PainelDe<'canteiro'> }) {
   const { s, faixa, act } = tela
+  const [volta, repetir] = useState(0)
   const largura = Number(s.values.lado ?? 1)
   const altura = Number(s.values.altura ?? 1)
+  const jardim = faixa === 'explorador' && p.modo === 'medir'
+  const banco = jardim && tela.c.id === 'lab-1-1-0-1' && largura === 5 && altura === 4
+  const formiga = jardim && tela.c.id === 'lab-1-2-0-0' && largura === 7 && altura === 2
   const depois = desde(faixa, 'inventor')
   const m = p.unidade ? ` ${p.unidade}` : ''
   const m2 = p.unidade ? ` ${p.unidade}²` : ''
@@ -92,6 +98,8 @@ function Medir({ tela, p }: { tela: Tela; p: PainelDe<'canteiro'> }) {
     <Janela tela={tela}>
       <div className="kz-bancada-do-pc">
         <MalhaDoPc
+          key={volta}
+          ilustracao={banco ? 'banco' : formiga ? 'volta' : undefined}
           rotulo={`Malha com ${largura} de largura e ${altura} de altura`}
           colunas={p.colunas}
           linhas={p.linhas}
@@ -116,6 +124,21 @@ function Medir({ tela, p }: { tela: Tela; p: PainelDe<'canteiro'> }) {
             unidade={p.unidade}
             onMudar={(n) => act('altura', n)}
           />
+          {banco && (
+            <p className="kz-pista-do-pc" role="status">
+              O banco ocupa dois quadradinhos. Conte só os que ficaram livres.
+            </p>
+          )}
+          {formiga && (
+            <>
+              <p className="kz-pista-do-pc" role="status">
+                Siga a borda. Cada lado de um quadradinho vale um passo.
+              </p>
+              <Comando icone={RotateCw} onClick={() => repetir((v) => v + 1)}>
+                Repetir a volta
+              </Comando>
+            </>
+          )}
           {desde(faixa, 'construtor') ? (
             <div className="kz-saidas-do-pc">
               <SaidaDoPc
@@ -201,14 +224,37 @@ function Clima({ tela, p }: { tela: Tela; p: PainelDe<'clima'> }) {
   }
   if (p.modo === 'semana') {
     const marcas = marcados(s.values, 'marcas')
+    const festa = faixa === 'explorador' && tela.c.id === 'lab-1-0-1-2'
+    const passeio = faixa === 'explorador' && tela.c.id === 'lab-1-2-1-1'
+    const legenda: Record<string, string> = festa
+      ? { Ter: 'Hoje', Qua: 'Dia 1', Sáb: 'Festa' }
+      : passeio
+        ? { Qui: 'Dia 1' }
+        : {}
     return (
       <Janela tela={tela}>
         <div className="kz-semana-do-pc">
+          {(festa || passeio) && (
+            <p className="kz-pista-do-pc">
+              {festa
+                ? 'Hoje é terça. Conte a partir de amanhã, até o dia da festa.'
+                : 'A quinta já faz parte do passeio. Comece a contar nela.'}
+            </p>
+          )}
           {p.dias.map((d, i) => (
             <PecaDoPc
               key={d.nome}
               figura={<Figura nome={d.tempo ?? 'sol'} rotulo={TEMPO[d.tempo ?? 'sol']} />}
-              nome={d.nome}
+              nome={
+                legenda[d.nome] ? (
+                  <span>
+                    {d.nome}
+                    <b className="kz-marco-do-dia">{legenda[d.nome]}</b>
+                  </span>
+                ) : (
+                  d.nome
+                )
+              }
               escolhida={marcas.includes(String(i))}
               onClick={() => act('marca', i)}
             />
