@@ -822,7 +822,11 @@ function GameStage({
               verComo={verComo}
               desligado={locked}
               acao={
-                digitando && !tela.adiante && !tela.falha && !readOnly && !tela.conferindo ? (
+                digitando &&
+                (repetindo || !tela.adiante) &&
+                !tela.falha &&
+                !readOnly &&
+                !tela.conferindo ? (
                   <ConfereSozinho faixa={faixaDoPrograma} />
                 ) : (
                   <AcaoDaRodada

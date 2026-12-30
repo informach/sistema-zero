@@ -6,6 +6,7 @@ import type { ActivityInteractionView } from '@sistemazero/core/activity-attempt
 import type { ActivityFaiscaGameState, FaiscaGameConfig } from '@sistemazero/core/activity-games'
 import { createFaiscaGameState } from '@sistemazero/core/activity-games'
 import { reproduzir, simLogica } from '@sistemazero/core/activity-games/simulador'
+import { avancoDaDigitacao } from '@sistemazero/ui/kids/computador/avanco'
 import { BarraDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
@@ -138,7 +139,12 @@ function Pagina({ missao }: { missao: Missao }) {
               lugar: 'praca',
               adiante:
                 result?.result === 'passed' ? (
-                  <Botao papel="seguir" icone={ArrowRight} onClick={() => location.reload()}>
+                  <Botao
+                    {...(config.typing ? avancoDaDigitacao : {})}
+                    papel="seguir"
+                    icone={ArrowRight}
+                    onClick={() => location.reload()}
+                  >
                     Próxima rodada
                   </Botao>
                 ) : undefined,

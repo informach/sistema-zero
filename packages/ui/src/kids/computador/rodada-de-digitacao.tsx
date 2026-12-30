@@ -313,8 +313,8 @@ export function RodadaDeDigitacao({
             }),
       )
     if (acabou) {
-      if (raiz.current?.contains(document.activeElement))
-        raiz.current.focus({ preventScroll: true })
+      // A resposta pode vir só depois do salvamento. Até lá o foco fica nesta rodada.
+      raiz.current?.focus({ preventScroll: true })
       contar.current.onFim({
         hits: novo.hits,
         errors: novo.errors,
