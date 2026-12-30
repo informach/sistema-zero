@@ -1,32 +1,35 @@
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { expect, type Page, test } from '@playwright/test'
+import { type Browser, expect, type Frame, type Locator, type Page, test } from '@playwright/test'
 import {
   bff,
   borda,
+  type Contas,
   codigoDeAcesso,
   controles,
   entrarNaBorda,
   entrarNoKids,
-  foto,
   lerContas,
   mascarar,
   novaPessoa,
+  type Pessoa,
   RAIZ,
   registrar,
 } from './staging'
 
 /**
- * Aceite da release Python Multiplayer na staging (MP-22, passo 7 do roteiro
- * `docs/qa/multiplayer/MP-22-RELEASE-STAGING-20261228.md`), com as contas de teste e nada mais.
+ * Aceite da release Python Multiplayer na staging (MP-22 e MP-30/31/36-44), PELA TELA, com as contas
+ * de teste e nada mais. Desde 29/12/2026 o perfil Kids da própria conta da equipe tem o catálogo
+ * inteiro na staging (`PREVIA-EQUIPE-KIDS-20261229.md`): o "Novo projeto" oferece o Python, a
+ * galeria abre os projetos do laboratório e a aba "Quatro jogadores" aparece.
  *
- * Cada item termina num resultado registrado (`resultado.json`): `passou`, `falhou` (defeito ou
- * falha do produto, com a evidência) ou `nao-provado` (a conta de teste não alcança o caso pelo
- * produto; o motivo é lido do próprio Members ou da tela). O caso só reprova o job com `falhou`.
+ * Cada caso é um teste próprio (um que falha não impede os outros) e termina num resultado
+ * (`resultado.json`): `passou` ou `falhou`, com o que foi medido. Não existe "não provado": o que a
+ * conta não alcança é uma falha com o motivo lido do produto (Members, BFF ou tela).
  */
 
 const WORKER = 'https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'
@@ -38,24 +41,873 @@ const ANTIGA = {
   releaseId: '2026-12-24-multiplayer-raylib-1',
   manifestSha256: '5b2c99712c42dc4d89c3e8d1d082250dd80437d6c21075f63bfa5f4e6d79ce38',
 }
-/** A release seguinte (Members com a política 0b3c18bb desde 29/12, 19:3x UTC). */
+/** A release ativa no catálogo do Kids desde 29/12 (política `0b3c18bb`). */
 const ESCOLA = {
   releaseId: '2026-12-29-multiplayer-escola-1',
   manifestSha256: '083c08fe76cc89875617b73c1e8f5945f25b8f29af8169454c01eb90cdba782a',
 }
 const RAIZ_DO_REPO = fileURLToPath(new URL('../../..', import.meta.url))
+/** A sala do Jogo 2D (prova de sala da staging), como nos aceites anteriores. */
 const SALA_MINUTOS = Number(process.env.ACEITE_SALA_ABERTA_MIN ?? '10')
+/** Cada sala Python jogada pela tela. */
+const SALA_PYTHON_MINUTOS = Number(process.env.ACEITE_SALA_PYTHON_MIN ?? '3')
+/** Sufixo dos projetos criados neste run (o "Novo projeto" recusa nome repetido). */
+const RODADA = (process.env.GITHUB_RUN_ID ?? String(Date.now())).slice(-6)
+
+/** As cores de cada vaga nos programas do laboratório (`multiplayer-python-authoring/program.ts`). */
+const CORES_DAS_VAGAS: Record<number, [number, number, number]> = {
+  1: [171, 18, 52],
+  2: [220, 18, 85],
+  3: [17, 34, 170],
+  4: [17, 170, 34],
+}
+const VERMELHO: [number, number, number] = [220, 38, 38]
+const AZUL: [number, number, number] = [17, 34, 170]
 
 type Json = Record<string, unknown>
 const objeto = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v)
-type Estado = 'passou' | 'falhou' | 'nao-provado'
-const resultados: Record<string, { estado: Estado; evidencia: unknown }> = {}
-const tempos: Record<string, number | null> = {}
+type Estado = 'passou' | 'falhou'
 
+// ── Registro dos resultados (um arquivo por linha; o `resultado.json` junta todos).
+
+const RESULTADOS = join(RAIZ, 'resultados.jsonl')
 function resultado(item: string, estado: Estado, evidencia: unknown) {
-  resultados[item] = { estado, evidencia }
   registrar('resultado', { item, estado, evidencia })
+  appendFileSync(RESULTADOS, `${JSON.stringify({ item, estado, evidencia })}\n`)
+  const todos: Record<string, unknown> = {}
+  for (const linha of readFileSync(RESULTADOS, 'utf8').split('\n').filter(Boolean)) {
+    const r = JSON.parse(linha) as { item: string }
+    todos[r.item] = r
+  }
+  writeFileSync(join(RAIZ, 'resultado.json'), `${JSON.stringify(todos, null, 2)}\n`)
 }
+
+/** Roda o caso e registra o resultado; a falha leva o motivo ao `resultado.json` e reprova o teste. */
+async function caso(item: string, evidencia: Json, corpo: () => Promise<void>) {
+  try {
+    await corpo()
+    resultado(item, 'passou', evidencia)
+  } catch (erro) {
+    resultado(item, 'falhou', { ...evidencia, erro: limpar(String(erro)).slice(0, 2_000) })
+    throw erro
+  }
+}
+
+// ── Sessões.
+
+let acesso: { contas: Contas; familia: string; admin: string } | null = null
+async function entrar() {
+  if (acesso) return acesso
+  const contas = lerContas()
+  for (const nome of [contas.adminPerfil.name, ...contas.criancas.map((c) => c.name)])
+    nomesDosPerfis.push(nome)
+  acesso = {
+    contas,
+    familia: await entrarNaBorda(contas, contas.familia, 'familia'),
+    admin: await entrarNaBorda(contas, contas.admin, 'admin'),
+  }
+  return acesso
+}
+const nomesDosPerfis: string[] = []
+const codigosDaRodada: string[] = []
+
+/** Tira da evidência o que identifica perfil, convite ou sala. */
+function limpar(texto: string) {
+  let saida = texto
+  for (const nome of nomesDosPerfis) if (nome) saida = saida.split(nome).join('«perfil»')
+  for (const codigo of codigosDaRodada) if (codigo) saida = saida.split(codigo).join('«código»')
+  return saida
+    .replace(/[A-Za-z0-9_-]{40,}/g, '«código»')
+    .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(\.\d+)?/gi, '«id»')
+    .replace(/[0-9A-HJKMNP-TV-Z]{26}/g, '«id»')
+}
+
+/** O perfil Kids da equipe (a prévia da equipe na staging), entrando pelo código de acesso. */
+async function equipeNoKids(browser: Browser, quem = 'equipe') {
+  const { contas, admin } = await entrar()
+  const pessoa = await novaPessoa(browser, quem)
+  await pessoa.contexto.grantPermissions(['clipboard-read', 'clipboard-write'], {
+    origin: contas.kids,
+  })
+  await entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, admin, contas.adminPerfil, quem))
+  return pessoa
+}
+
+/** "Teste Convidada": a criança comum de outra família (faixa Inventor). */
+async function convidadaNoKids(browser: Browser) {
+  const { contas, familia } = await entrar()
+  const perfil = contas.criancas[1]
+  if (!perfil) throw new Error('Falta a criança convidada nas contas de teste.')
+  const pessoa = await novaPessoa(browser, 'convidada')
+  await entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, familia, perfil, 'convidada'))
+  return pessoa
+}
+
+// ── Evidência pela tela.
+
+/** A foto sem o código da sala nem o convite (o artefato é público para quem vê o repositório). */
+async function foto(page: Page, nome: string) {
+  const esconder = (sim: boolean) =>
+    page
+      .evaluate((sim) => {
+        for (const el of document.querySelectorAll<HTMLElement>(
+          '[data-online-code],[data-online-invitation-code],[data-online-invitation-link],[data-online-code-input]',
+        ))
+          el.style.visibility = sim ? 'hidden' : ''
+      }, sim)
+      .catch(() => undefined)
+  await esconder(true)
+  await page
+    .screenshot({ path: join(RAIZ, `${nome}.png`), fullPage: false })
+    .catch((erro: unknown) => registrar('foto-falhou', { nome, erro: String(erro).slice(0, 200) }))
+  await esconder(false)
+}
+
+async function evidenciar(pessoa: Pessoa, nome: string) {
+  const { page } = pessoa
+  await foto(page, nome)
+  const tela = await page
+    .locator('body')
+    .innerText({ timeout: 5_000 })
+    .catch(() => '')
+  registrar('tela', {
+    quem: pessoa.quem,
+    nome,
+    caminho: (() => {
+      try {
+        return new URL(page.url()).pathname.replace(/[0-9a-f-]{36}/g, ':id')
+      } catch {
+        return null
+      }
+    })(),
+    tela: limpar(tela.replace(/\s+/g, ' ')).slice(0, 2_500),
+    controles: (await controles(page).catch(() => [])).map(limpar).slice(0, 120),
+    erros: pessoa.erros.slice(-20).map(limpar),
+  })
+}
+
+const slug = (texto: string) =>
+  texto
+    .normalize('NFD')
+    .replace(/[^\w]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase()
+    .slice(0, 60)
+
+/** Um passo medido; se falhar, a tela vai para o registro antes do erro subir. */
+async function passo<T>(pessoa: Pessoa, nome: string, corpo: () => Promise<T>): Promise<T> {
+  const inicio = performance.now()
+  try {
+    const valor = await corpo()
+    registrar('passo', { quem: pessoa.quem, nome, ms: Math.round(performance.now() - inicio) })
+    return valor
+  } catch (erro) {
+    registrar('passo-falhou', {
+      quem: pessoa.quem,
+      nome,
+      ms: Math.round(performance.now() - inicio),
+      erro: limpar(String(erro)).slice(0, 1_500),
+    })
+    await evidenciar(pessoa, `falha-${pessoa.quem}-${slug(nome)}`)
+    throw erro
+  }
+}
+
+const ms = (inicio: number) => Math.round(performance.now() - inicio)
+
+// ── O Estúdio pela tela.
+
+/** Abre a galeria do Estúdio e mede até "Novo projeto" estar na tela. */
+async function abrirEstudio(page: Page, kids: string) {
+  const inicio = performance.now()
+  await page.goto(`${kids}/estudio`)
+  await expect(page.getByRole('button', { name: 'Novo projeto' })).toBeVisible({ timeout: 90_000 })
+  return ms(inicio)
+}
+
+const editorAberto = (page: Page) => page.locator('.monaco-editor, .blocklySvg').first()
+
+/**
+ * "Novo projeto" > Python, pela janela real: a linguagem, o jeito (com blocos ou com código, se a
+ * janela oferecer) e o ponto de partida. Devolve o jeito usado e os tempos.
+ */
+async function criarProjetoPython(
+  pessoa: Pessoa,
+  kids: string,
+  pedido: { nome: string; jeito: 'blocos' | 'codigo'; ponto?: RegExp },
+) {
+  const { page } = pessoa
+  return passo(pessoa, `criar ${pedido.nome}`, async () => {
+    const galeria = await abrirEstudio(page, kids)
+    await page.getByRole('button', { name: 'Novo projeto' }).click()
+    const janela = page.getByRole('dialog')
+    await expect(janela).toBeVisible()
+    await janela.locator('input[name="new-project-name"]').fill(pedido.nome)
+    const python = janela.getByRole('radio', { name: /^Python/ })
+    const inicioDoPython = performance.now()
+    await expect(python).toBeEnabled({ timeout: 90_000 })
+    const pythonPronto = ms(inicioDoPython)
+    await python.click()
+    const codigo = janela.getByRole('radio', { name: 'Com código', exact: true })
+    const blocos = janela.getByRole('radio', { name: 'Com blocos', exact: true })
+    let jeito: 'blocos' | 'codigo' = pedido.jeito
+    if (pedido.jeito === 'codigo') {
+      if (await codigo.isVisible().catch(() => false)) await codigo.click()
+      else jeito = 'blocos'
+    } else if (await blocos.isVisible().catch(() => false)) await blocos.click()
+    if (pedido.ponto) await janela.getByRole('button', { name: pedido.ponto }).click()
+    const opcoes = (await controles(page, '[role="dialog"]')).map(limpar)
+    const criar = janela.getByRole('button', { name: 'Criar e abrir', exact: true })
+    await expect(criar).toBeEnabled({ timeout: 30_000 })
+    const inicio = performance.now()
+    await criar.click()
+    await expect(editorAberto(page)).toBeVisible({ timeout: 120_000 })
+    const criarAteEditor = ms(inicio)
+    registrar('projeto-python-criado', {
+      nome: pedido.nome,
+      jeitoPedido: pedido.jeito,
+      jeito,
+      galeria,
+      pythonPronto,
+      criarAteEditor,
+      opcoes,
+    })
+    return { jeito, galeria, pythonPronto, criarAteEditor }
+  })
+}
+
+/** O modo Ponte (blocos e código lado a lado) do Python com blocos. */
+async function irParaPonte(pessoa: Pessoa) {
+  const { page } = pessoa
+  await passo(pessoa, 'Ponte', async () => {
+    await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
+    await page.getByRole('button', { name: 'Ponte', exact: true }).click()
+    await expect(page.locator('.monaco-editor').first()).toBeVisible({ timeout: 60_000 })
+  })
+}
+
+/** "Mais opções" > "Mais blocos": a janela das extensões Python. */
+async function abrirExtensoes(page: Page) {
+  const janela = page.getByRole('dialog', { name: 'Extensões Python' })
+  if (await janela.isVisible().catch(() => false)) return janela
+  await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
+  await page
+    .getByRole('button', { name: 'Mais blocos', exact: true })
+    .or(page.getByRole('menuitem', { name: 'Mais blocos', exact: true }))
+    .first()
+    .click()
+  await expect(janela).toBeVisible({ timeout: 30_000 })
+  return janela
+}
+
+/** Instala uma extensão pela janela (o botão "Instalar <nome>" ou "Trocar para <nome>"). */
+async function instalar(pessoa: Pessoa, nome: string) {
+  const { page } = pessoa
+  return passo(pessoa, `instalar ${nome}`, async () => {
+    const janela = await abrirExtensoes(page)
+    const remover = janela.getByRole('button', { name: `Remover ${nome}`, exact: true })
+    if (await remover.isVisible().catch(() => false)) return 0
+    const botao = janela
+      .getByRole('button', { name: `Instalar ${nome}`, exact: true })
+      .or(janela.getByRole('button', { name: `Trocar para ${nome}`, exact: true }))
+    const inicio = performance.now()
+    await botao.click()
+    await expect(remover).toBeVisible({ timeout: 90_000 })
+    return ms(inicio)
+  })
+}
+
+async function fecharExtensoes(page: Page) {
+  const janela = page.getByRole('dialog', { name: 'Extensões Python' })
+  if (!(await janela.isVisible().catch(() => false))) return
+  await janela
+    .getByRole('button', { name: /^Fechar/ })
+    .first()
+    .click()
+  await expect(janela).toBeHidden({ timeout: 15_000 })
+}
+
+/**
+ * Escreve o programa no editor de código (Monaco) como quem cola: seleciona tudo e cola com
+ * Ctrl+V. Se a colagem do sistema não chegar ao editor, cola pelo evento de colar do próprio campo.
+ */
+async function escreverCodigo(pessoa: Pessoa, fonte: string) {
+  const { page } = pessoa
+  return passo(pessoa, 'escrever o programa', async () => {
+    const editor = page.locator('.monaco-editor').first()
+    await expect(editor).toBeVisible({ timeout: 60_000 })
+    const linhas = fonte.split('\n').filter((l) => l.trim())
+    const primeira = (linhas[0] ?? '').trim().slice(0, 40)
+    const ultima = (linhas.at(-1) ?? '').trim().slice(0, 40)
+    const conferir = async () => {
+      await page.keyboard.press('Control+Home')
+      const comeco = await editor.locator('.view-lines').innerText()
+      await page.keyboard.press('Control+End')
+      await page.waitForTimeout(300)
+      const fim = await editor.locator('.view-lines').innerText()
+      const normal = (t: string) => t.replace(/\s+/g, ' ')
+      return normal(comeco).includes(normal(primeira)) && normal(fim).includes(normal(ultima))
+    }
+    await editor.locator('.view-lines').click({ position: { x: 40, y: 10 } })
+    await page.keyboard.press('Control+a')
+    let jeito = 'ctrl+v'
+    const copiou = await page
+      .evaluate((texto) => navigator.clipboard.writeText(texto).then(() => true), fonte)
+      .catch(() => false)
+    if (copiou) await page.keyboard.press('Control+v')
+    await page.waitForTimeout(800)
+    if (!copiou || !(await conferir())) {
+      jeito = 'evento-de-colar'
+      await editor.locator('.view-lines').click({ position: { x: 40, y: 10 } })
+      await page.keyboard.press('Control+a')
+      await editor
+        .locator('textarea')
+        .first()
+        .evaluate((campo, texto) => {
+          const dados = new DataTransfer()
+          dados.setData('text/plain', texto)
+          campo.dispatchEvent(
+            new ClipboardEvent('paste', { clipboardData: dados, bubbles: true, cancelable: true }),
+          )
+        }, fonte)
+      await page.waitForTimeout(800)
+    }
+    const conferido = await conferir()
+    registrar('programa-escrito', { jeito, linhas: linhas.length, conferido })
+    if (!conferido) throw new Error('O programa não chegou inteiro ao editor.')
+    await page.keyboard.press('Control+s')
+    return jeito
+  })
+}
+
+/** Cada quadro da página (o executor Python roda em quadros do Worker), sem o documento principal. */
+function quadros(page: Page) {
+  return page.frames().filter((f) => f !== page.mainFrame())
+}
+
+/**
+ * Conta os pixels de cada cor nos canvas de um quadro (WebGL copiado para um canvas 2D; o Raylib
+ * preserva o quadro pintado) e o centro deles. Folga por canal só para a conversão de cor.
+ */
+async function pixelsNoQuadro(quadro: Frame, cores: [number, number, number][], folga = 6) {
+  return quadro
+    .evaluate(
+      ({ cores, folga }) =>
+        cores.map((rgb) => {
+          let x = 0
+          let y = 0
+          let n = 0
+          for (const canvas of document.querySelectorAll('canvas')) {
+            if (!canvas.width || !canvas.height) continue
+            const copia = document.createElement('canvas')
+            copia.width = canvas.width
+            copia.height = canvas.height
+            const ctx = copia.getContext('2d')
+            if (!ctx) continue
+            try {
+              ctx.drawImage(canvas, 0, 0)
+            } catch {
+              continue
+            }
+            const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+            for (let i = 0; i < d.length; i += 4)
+              if (
+                Math.abs((d[i] ?? 0) - rgb[0]) <= folga &&
+                Math.abs((d[i + 1] ?? 0) - rgb[1]) <= folga &&
+                Math.abs((d[i + 2] ?? 0) - rgb[2]) <= folga &&
+                d[i + 3] === 255
+              ) {
+                const p = i / 4
+                x += p % canvas.width
+                y += Math.floor(p / canvas.width)
+                n++
+              }
+          }
+          return { n, x: n ? x / n : 0, y: n ? y / n : 0 }
+        }),
+      { cores, folga },
+    )
+    .catch(() => cores.map(() => ({ n: 0, x: 0, y: 0 })))
+}
+
+/** O quadro (entre os dados) com mais pixels da cor, e o centro dela nele. */
+async function ondeEstaACor(lista: Frame[], rgb: [number, number, number]) {
+  let melhor: { quadro: Frame; n: number; x: number; y: number } | null = null
+  for (const quadro of lista) {
+    const [r] = await pixelsNoQuadro(quadro, [rgb], 3)
+    if (r && r.n > 8 && (!melhor || r.n > melhor.n)) melhor = { quadro, ...r }
+  }
+  return melhor
+}
+
+/** O quadro de um iframe e todos os quadros dentro dele. */
+async function quadrosDe(iframe: Locator) {
+  const handle = await iframe.elementHandle()
+  const raiz = await handle?.contentFrame()
+  if (!raiz) return []
+  const todos: Frame[] = []
+  const andar = (f: Frame) => {
+    todos.push(f)
+    for (const filho of f.childFrames()) andar(filho)
+  }
+  andar(raiz)
+  return todos
+}
+
+/** Abre a aba das mensagens do programa (a saída do `print`), se ainda não estiver aberta. */
+async function abrirMensagens(page: Page) {
+  const aba = page.getByRole('tab', { name: 'Mensagens do programa', exact: true })
+  if (await aba.isVisible().catch(() => false)) {
+    if ((await aba.getAttribute('aria-selected')) !== 'true') await aba.click()
+    return 'aba'
+  }
+  await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
+  const item = page
+    .getByRole('button', { name: /^(Mensagens do programa|Console)$/ })
+    .or(page.getByRole('menuitem', { name: /^(Mensagens do programa|Console)$/ }))
+    .first()
+  await item.click()
+  if (await aba.isVisible().catch(() => false))
+    if ((await aba.getAttribute('aria-selected')) !== 'true') await aba.click()
+  return 'menu'
+}
+
+/** "Rodar" e a prova da execução: o texto do `print` nas mensagens e as cores no quadro. */
+async function rodarEConferir(
+  pessoa: Pessoa,
+  marcador: string,
+  cores: { rgb: [number, number, number]; minimo: number }[],
+) {
+  const { page } = pessoa
+  return passo(pessoa, `rodar ${marcador}`, async () => {
+    const inicio = performance.now()
+    await page
+      .getByRole('button', { name: /^(Rodar|Rodar de novo)$/ })
+      .first()
+      .click()
+    const quadro = page.locator('iframe[title="Pré-visualização Python"]')
+    await expect(quadro).toHaveCount(1, { timeout: 120_000 })
+    const ateQuadro = ms(inicio)
+    const mensagens = await abrirMensagens(page)
+    // A linha do `print` nas mensagens (fora do editor de código, onde o texto está entre aspas).
+    await expect
+      .poll(
+        () =>
+          page.evaluate((texto) => {
+            for (const el of document.querySelectorAll<HTMLElement>('body *')) {
+              if (el.closest('.monaco-editor') || el.children.length > 0) continue
+              if (el.textContent?.trim() !== texto) continue
+              const r = el.getBoundingClientRect()
+              if (r.width > 0 && r.height > 0) return true
+            }
+            return false
+          }, marcador),
+        { timeout: 240_000, intervals: [1_000, 2_000] },
+      )
+      .toBe(true)
+    const ateSaida = ms(inicio)
+    let medida: { n: number }[] = []
+    await expect
+      .poll(
+        async () => {
+          const somas = cores.map(() => 0)
+          for (const f of quadros(page)) {
+            const r = await pixelsNoQuadro(
+              f,
+              cores.map((c) => c.rgb),
+            )
+            r.forEach((v, i) => {
+              somas[i] = (somas[i] ?? 0) + v.n
+            })
+          }
+          medida = somas.map((n) => ({ n }))
+          return cores.every((c, i) => (somas[i] ?? 0) >= c.minimo)
+        },
+        { timeout: 120_000, intervals: [1_000, 2_000, 3_000] },
+      )
+      .toBe(true)
+    const atePixels = ms(inicio)
+    const origens = [
+      ...new Set(
+        quadros(page)
+          .map((f) => {
+            try {
+              return new URL(f.url()).origin
+            } catch {
+              return null
+            }
+          })
+          .filter(Boolean),
+      ),
+    ]
+    return { ateQuadro, ateSaida, atePixels, mensagens, pixels: medida, origens }
+  })
+}
+
+// ── A sala online pela tela (aba "Quatro jogadores" > "Sala online da equipe").
+
+const salaDaEquipe = (page: Page) => page.getByRole('region', { name: 'Sala online da equipe' })
+const estadoDaSala = (page: Page) => salaDaEquipe(page).locator('[data-online-status]')
+
+async function faseDaSala(page: Page) {
+  return salaDaEquipe(page)
+    .getAttribute('data-phase', { timeout: 2_000 })
+    .catch(() => null)
+}
+
+/** Espera a fase da sala; se ela parar em "failed", a falha traz a frase e o detalhe da tela. */
+async function esperarFase(page: Page, fase: string, prazo: number) {
+  const inicio = performance.now()
+  while (performance.now() - inicio < prazo) {
+    const agora = await faseDaSala(page)
+    if (agora === fase) return ms(inicio)
+    if (agora === 'failed') break
+    await page.waitForTimeout(500)
+  }
+  const frase = await estadoDaSala(page)
+    .textContent({ timeout: 2_000 })
+    .catch(() => null)
+  const detalhe = await salaDaEquipe(page)
+    .locator('details pre')
+    .textContent({ timeout: 1_000 })
+    .catch(() => null)
+  throw new Error(
+    `A sala não chegou a "${fase}" (fase ${await faseDaSala(page)}): ${frase ?? '(sem frase)'} ${detalhe ?? ''}`,
+  )
+}
+
+/** A aba "Quatro jogadores" do editor (laboratório da equipe, com o Multiplayer instalado). */
+async function abrirQuatroJogadores(pessoa: Pessoa) {
+  const { page } = pessoa
+  return passo(pessoa, 'aba Quatro jogadores', async () => {
+    const aba = page.getByRole('tab', { name: 'Quatro jogadores', exact: true })
+    await expect(aba).toBeVisible({ timeout: 60_000 })
+    if ((await aba.getAttribute('aria-selected')) !== 'true') await aba.click()
+    return aba
+  })
+}
+
+/** A tela do jogo da criança na página da sala (`/sala/<id>`), e o lugar dela ("Jogador N"). */
+async function lugarDaCrianca(page: Page) {
+  const rotulo = page
+    .getByRole('complementary', { name: 'Partida' })
+    .locator('section', { has: page.getByRole('heading', { name: 'Você', exact: true }) })
+    .locator('strong')
+  await expect(rotulo).toHaveText(/^Jogador \d$/, { timeout: 60_000 })
+  return Number(((await rotulo.textContent()) ?? '').replace('Jogador ', ''))
+}
+
+/**
+ * O caso inteiro de uma sala Python pela tela: a equipe cria o projeto, instala o motor e o
+ * Multiplayer, escreve o programa do laboratório, abre a sala na aba "Quatro jogadores" e gera o
+ * convite; a convidada (outra família) abre o link do convite no app Kids, pede, o responsável dela
+ * deixa e a equipe aprova; as duas ficam prontas, a partida começa e as duas jogam.
+ */
+async function salaPython(
+  browser: Browser,
+  motor: { chave: 'main.py' | 'raylib2d' | 'raylib3d'; nome: string; extensao?: string },
+  minutos: number,
+) {
+  const { contas, familia } = await entrar()
+  const fonte = (
+    JSON.parse(
+      readFileSync(
+        join(
+          RAIZ_DO_REPO,
+          'packages/studio/e2e-runtime/fixtures/multiplayer-python-lab/source.json',
+        ),
+        'utf8',
+      ),
+    ) as Record<string, string>
+  )[motor.chave]
+  if (!fonte) throw new Error(`Sem o programa do laboratório para ${motor.nome}.`)
+  const tempos: Json = {}
+  const evidencia: Json = { motor: motor.nome, tempos }
+  const equipe = await equipeNoKids(browser)
+  const convidada = await convidadaNoKids(browser)
+  let aberta = false
+  try {
+    const criado = await criarProjetoPython(equipe, contas.kids, {
+      nome: `Aceite sala ${motor.nome} ${RODADA}`,
+      jeito: 'blocos',
+      ...(motor.extensao ? {} : { ponto: /^Desenho com a tartaruga/ }),
+    })
+    tempos.criarAteEditor = criado.criarAteEditor
+    await irParaPonte(equipe)
+    if (motor.extensao) tempos.instalarMotor = await instalar(equipe, motor.extensao)
+    tempos.instalarMultiplayer = await instalar(equipe, 'Multiplayer')
+    await fecharExtensoes(equipe.page)
+    evidencia.colagem = await escreverCodigo(equipe, fonte)
+    // O projeto guardado na conta é o que abre a sala: espera a gravação da nuvem assentar.
+    await equipe.page.waitForTimeout(8_000)
+    await abrirQuatroJogadores(equipe)
+    const painel = salaDaEquipe(equipe.page)
+    await expect(painel).toBeVisible({ timeout: 30_000 })
+
+    // Abrir a sala (uma segunda tentativa só se a primeira esbarrar no projeto ainda não guardado).
+    const inicioDaSala = performance.now()
+    await passo(equipe, 'abrir a sala online', async () => {
+      await painel.getByRole('button', { name: 'Abrir a sala online' }).click()
+      try {
+        await esperarFase(equipe.page, 'lobby', 240_000)
+      } catch (erro) {
+        registrar('sala-primeira-tentativa', { erro: limpar(String(erro)).slice(0, 600) })
+        await equipe.page.waitForTimeout(15_000)
+        await painel.getByRole('button', { name: 'Abrir a sala online' }).click()
+        await esperarFase(equipe.page, 'lobby', 240_000)
+      }
+    })
+    aberta = true
+    tempos.abrirAteSala = ms(inicioDaSala)
+    evidencia.abertaUtc = new Date().toISOString()
+    const codigoDaSala = (await painel.locator('[data-online-code]').textContent())?.trim() ?? ''
+    if (codigoDaSala) {
+      mascarar(codigoDaSala)
+      codigosDaRodada.push(codigoDaSala)
+    }
+    await painel.getByRole('button', { name: 'Gerar o convite' }).click()
+    const campoDoConvite = painel.locator('[data-online-invitation-code]')
+    await expect(campoDoConvite).toHaveText(/\S{20,}/, { timeout: 30_000 })
+    const convite = ((await campoDoConvite.textContent()) ?? '').trim()
+    mascarar(convite)
+    codigosDaRodada.push(convite)
+
+    // A convidada abre o link do convite já com a sessão dela.
+    const inicioDoPedido = performance.now()
+    const pedido = await passo(convidada, 'pedir para entrar', async () => {
+      await convidada.page.goto(`${contas.kids}/sala#${convite}`)
+      await expect(
+        convidada.page.getByRole('heading', { name: 'Você recebeu um convite para jogar' }),
+      ).toBeVisible({ timeout: 60_000 })
+      const pedir = convidada.page.getByRole('button', { name: 'Pedir para entrar' })
+      await expect(pedir).toBeEnabled({ timeout: 60_000 })
+      const resposta = convidada.page.waitForResponse(
+        (r) =>
+          r.url().endsWith('/api/multiplayer/convites/pedido') && r.request().method() === 'POST',
+        { timeout: 60_000 },
+      )
+      await pedir.click()
+      const r = await resposta
+      const corpo = (await r.json().catch(() => null)) as Json | null
+      const request = objeto(corpo?.request) ? corpo.request : {}
+      return { http: r.status(), id: String(request.id ?? ''), status: request.status ?? null }
+    })
+    if (pedido.id) {
+      mascarar(pedido.id)
+      codigosDaRodada.push(pedido.id)
+    }
+    evidencia.pedido = { http: pedido.http, status: pedido.status }
+    if (pedido.http !== 201 && pedido.http !== 200)
+      throw new Error(`O pedido para entrar respondeu ${pedido.http}.`)
+    if (pedido.status === 'guardian_pending') {
+      const aprovou = await fetch(
+        `${contas.gateway}/multiplayer/v1/guardian/admissions/${pedido.id}/approve`,
+        {
+          method: 'POST',
+          headers: { authorization: `Bearer ${familia}`, 'content-type': 'application/json' },
+          body: '{}',
+        },
+      )
+      evidencia.responsavel = { http: aprovou.status }
+      if (!aprovou.ok) throw new Error(`O responsável não conseguiu deixar: ${aprovou.status}.`)
+    }
+    await passo(equipe, 'aprovar o pedido', async () => {
+      const pedidos = painel.locator('[data-online-requests]')
+      await expect(pedidos.getByRole('button', { name: 'Aprovar' })).toHaveCount(1, {
+        timeout: 60_000,
+      })
+      await pedidos.getByRole('button', { name: 'Aprovar' }).click()
+    })
+    await passo(convidada, 'entrar na sala', async () => {
+      await convidada.page.waitForURL(/\/sala\/[0-9a-f-]{36}\?g=\d+$/, { timeout: 60_000 })
+      await expect(convidada.page.getByRole('heading', { name: 'Você está na sala' })).toBeVisible({
+        timeout: 60_000,
+      })
+    })
+    tempos.pedidoAteNaSala = ms(inicioDoPedido)
+    await expect(estadoDaSala(equipe.page)).toContainText('Na sala: 2 de 4', { timeout: 60_000 })
+
+    // Prontas e a partida.
+    const inicioDaPartida = performance.now()
+    await passo(convidada, 'estou pronta', () =>
+      convidada.page.getByRole('button', { name: 'Estou pronto' }).click(),
+    )
+    await painel.getByRole('button', { name: 'Estou pronto' }).click()
+    await expect(estadoDaSala(equipe.page)).toContainText('Prontos: 2', { timeout: 60_000 })
+    await painel.getByRole('button', { name: 'Começar a partida' }).click()
+    await passo(equipe, 'partida começa', () => esperarFase(equipe.page, 'playing', 300_000))
+    tempos.comecarAteJogando = ms(inicioDaPartida)
+
+    // As duas telas mostram as duas peças: a da equipe (Jogador 1) e a da convidada.
+    const vaga = await lugarDaCrianca(convidada.page)
+    evidencia.vagaDaConvidada = vaga
+    const telaDaCrianca = convidada.page
+      .getByRole('region', { name: 'Jogo' })
+      .locator('iframe[data-online-screen]')
+    const telaDaEquipe = painel.locator('iframe[data-online-screen]')
+    const corDaEquipe = CORES_DAS_VAGAS[1]!
+    const corDaCrianca = CORES_DAS_VAGAS[vaga]!
+    const inicioDasPecas = performance.now()
+    await passo(convidada, 'as duas peças na tela da convidada', async () => {
+      await expect(telaDaCrianca).toHaveCount(1, { timeout: 180_000 })
+      await expect
+        .poll(
+          async () => {
+            const qs = await quadrosDe(telaDaCrianca)
+            return [
+              Boolean(await ondeEstaACor(qs, corDaEquipe)),
+              Boolean(await ondeEstaACor(qs, corDaCrianca)),
+            ]
+          },
+          { timeout: 240_000, intervals: [1_000, 2_000, 3_000] },
+        )
+        .toEqual([true, true])
+    })
+    await passo(equipe, 'as duas peças na tela da equipe', async () => {
+      await expect(telaDaEquipe).toHaveCount(1, { timeout: 120_000 })
+      await expect
+        .poll(
+          async () => {
+            const qs = await quadrosDe(telaDaEquipe)
+            return [
+              Boolean(await ondeEstaACor(qs, corDaEquipe)),
+              Boolean(await ondeEstaACor(qs, corDaCrianca)),
+            ]
+          },
+          { timeout: 240_000, intervals: [1_000, 2_000, 3_000] },
+        )
+        .toEqual([true, true])
+    })
+    tempos.jogandoAteAsDuasPecas = ms(inicioDasPecas)
+    await foto(equipe.page, `sala-${slug(motor.nome)}-equipe`)
+    await foto(convidada.page, `sala-${slug(motor.nome)}-convidada`)
+
+    // O teclado da convidada move a peça dela na tela da equipe (o servidor confirma).
+    const moverNaTelaDaEquipe = async (
+      quem: Pessoa,
+      tela: Locator,
+      cor: [number, number, number],
+    ) => {
+      const antes = await ondeEstaACor(await quadrosDe(telaDaEquipe), cor)
+      if (!antes) throw new Error('A peça sumiu da tela da equipe.')
+      await tela.click({ position: { x: 6, y: 6 } })
+      const inicio = performance.now()
+      await quem.page.keyboard.down('ArrowRight')
+      try {
+        await expect
+          .poll(
+            async () =>
+              Math.abs(((await pixelsNoQuadro(antes.quadro, [cor], 3))[0]?.x ?? antes.x) - antes.x),
+            { timeout: 30_000, intervals: [200, 300, 500] },
+          )
+          .toBeGreaterThan(4)
+      } finally {
+        await quem.page.keyboard.up('ArrowRight')
+      }
+      return ms(inicio)
+    }
+    tempos.teclaDaConvidadaAteTelaDaEquipe = await passo(convidada, 'a convidada move a peça', () =>
+      moverNaTelaDaEquipe(convidada, telaDaCrianca, corDaCrianca),
+    )
+
+    // Jogam por alguns minutos: as duas apertam teclas, e a cada 2 s a tela diz como está a sala.
+    const quedas = { equipe: 0, convidada: 0 }
+    const amostras: Json[] = []
+    const fimDoJogo = performance.now() + minutos * 60_000
+    let rodada = 0
+    let ultimaEquipe = ''
+    let ultimaConvidada = ''
+    while (performance.now() < fimDoJogo) {
+      const frase = (
+        (await estadoDaSala(equipe.page)
+          .textContent()
+          .catch(() => '')) ?? ''
+      ).trim()
+      const fraseDaCrianca =
+        (
+          await convidada.page
+            .getByRole('status')
+            .filter({ hasText: /Na sala|Jogando|conexão|Voltando/ })
+            .first()
+            .textContent({ timeout: 1_000 })
+            .catch(() => '')
+        )?.trim() ?? ''
+      if (/caiu|Voltando/.test(frase) && !/caiu|Voltando/.test(ultimaEquipe)) quedas.equipe++
+      if (/caiu|Voltando/.test(fraseDaCrianca) && !/caiu|Voltando/.test(ultimaConvidada))
+        quedas.convidada++
+      ultimaEquipe = frase
+      ultimaConvidada = fraseDaCrianca
+      if (rodada % 15 === 0)
+        amostras.push({
+          t: new Date().toISOString(),
+          fase: await faseDaSala(equipe.page),
+          equipe: limpar(frase),
+          convidada: limpar(fraseDaCrianca),
+        })
+      if (rodada % 5 === 0) {
+        const quem = rodada % 10 === 0 ? convidada : equipe
+        const tela = quem === convidada ? telaDaCrianca : telaDaEquipe
+        await tela.click({ position: { x: 6, y: 6 } }).catch(() => undefined)
+        const tecla = rodada % 20 < 10 ? 'ArrowLeft' : 'ArrowRight'
+        await quem.page.keyboard.down(tecla)
+        await quem.page.waitForTimeout(400)
+        await quem.page.keyboard.up(tecla)
+      }
+      rodada++
+      await equipe.page.waitForTimeout(2_000)
+    }
+    evidencia.partida = { minutos, quedas, amostras }
+    if ((await faseDaSala(equipe.page)) !== 'playing')
+      throw new Error(`A partida não seguiu até o fim: fase ${await faseDaSala(equipe.page)}.`)
+    // Depois de minutos de jogo, as duas peças continuam nas duas telas.
+    for (const [tela, quem] of [
+      [telaDaEquipe, 'equipe'],
+      [telaDaCrianca, 'convidada'],
+    ] as const) {
+      const qs = await quadrosDe(tela)
+      const pecas = [
+        Boolean(await ondeEstaACor(qs, corDaEquipe)),
+        Boolean(await ondeEstaACor(qs, corDaCrianca)),
+      ]
+      if (!pecas.every(Boolean))
+        throw new Error(`No fim, a tela da ${quem} não mostra as duas peças: ${pecas}.`)
+    }
+    tempos.teclaDaConvidadaNoFim = await moverNaTelaDaEquipe(convidada, telaDaCrianca, corDaCrianca)
+
+    // A equipe encerra; a página da convidada diz que a sala fechou.
+    await passo(equipe, 'encerrar a sala', async () => {
+      await painel.getByRole('button', { name: 'Encerrar a sala' }).click()
+      await esperarFase(equipe.page, 'closed', 60_000)
+    })
+    aberta = false
+    evidencia.fechadaUtc = new Date().toISOString()
+    await passo(convidada, 'a sala fechou', () =>
+      expect(convidada.page.getByRole('heading', { name: 'A sala fechou' })).toBeVisible({
+        timeout: 60_000,
+      }),
+    )
+    evidencia.errosDasPaginas = {
+      equipe: equipe.erros.slice(-10).map(limpar),
+      convidada: convidada.erros.slice(-10).map(limpar),
+    }
+    return evidencia
+  } catch (erro) {
+    evidencia.tempos = tempos
+    throw Object.assign(new Error(String(erro)), { evidencia })
+  } finally {
+    if (aberta) {
+      evidencia.fechadaUtc = new Date().toISOString()
+      await salaDaEquipe(equipe.page)
+        .getByRole('button', { name: 'Encerrar a sala' })
+        .click({ timeout: 10_000 })
+        .catch(() => undefined)
+    }
+    await equipe.contexto.close().catch(() => undefined)
+    await convidada.contexto.close().catch(() => undefined)
+  }
+}
+
+// ── O que o Members autoriza (pergunta do editor) e o Worker serve.
 
 function politicas(dados: Json | null) {
   const catalogo = objeto(dados?.catalog) ? dados.catalog : null
@@ -65,10 +917,7 @@ function politicas(dados: Json | null) {
   })
 }
 
-/**
- * O projeto Python de referência do curso arquivado "A Tartaruga" (Turtle, salvo na release
- * `2026-10-25-integrated-games-2`), fixado em outra release só para a pergunta ao Members.
- */
+/** O projeto Turtle de referência do curso arquivado "A Tartaruga", fixado numa release. */
 function sujeitoTurtle(release: { releaseId: string; manifestSha256: string } | null) {
   const arquivo = join(
     RAIZ_DO_REPO,
@@ -78,18 +927,10 @@ function sujeitoTurtle(release: { releaseId: string; manifestSha256: string } | 
     runtime: Json
     python: Json & { dependencyLock: Json }
     installedExtensions: Json[]
-    files?: unknown
   }
   const runtime = release
     ? { profileId: 'python-browser', ...release }
     : (projeto.runtime as { profileId: string; releaseId: string; manifestSha256: string })
-  const python = {
-    ...projeto.python,
-    dependencyLock: {
-      ...projeto.python.dependencyLock,
-      runtimeManifestSha256: runtime.manifestSha256,
-    },
-  }
   return {
     formatVersion: 3,
     id: projeto.id,
@@ -98,693 +939,843 @@ function sujeitoTurtle(release: { releaseId: string; manifestSha256: string } | 
     mode: projeto.mode,
     runtime,
     installedExtensions: projeto.installedExtensions.map(({ id, version }) => ({ id, version })),
-    python,
+    python: {
+      ...projeto.python,
+      dependencyLock: {
+        ...projeto.python.dependencyLock,
+        runtimeManifestSha256: runtime.manifestSha256,
+      },
+    },
     requirements: '',
   }
 }
 
-/** Abre a galeria do Estúdio e mede até "Novo projeto" estar na tela. */
-async function abrirEstudio(page: Page, kids: string) {
-  const inicio = performance.now()
-  await page.goto(`${kids}/estudio`)
-  await expect(page.getByRole('button', { name: 'Novo projeto' })).toBeVisible({ timeout: 90_000 })
-  return Math.round(performance.now() - inicio)
+// ── Os casos.
+
+test.describe.configure({ mode: 'default' })
+
+test('0. o Worker serve as releases e o Members autoriza a execução Python em cada uma', async () => {
+  test.setTimeout(5 * 60_000)
+  const { contas, admin } = await entrar()
+  const worker: Json = {}
+  const execucao: Json = {}
+  await caso('0-worker-e-members', { worker, execucao }, async () => {
+    for (const [nome, caminho] of [
+      ['healthz', '/healthz'],
+      ['nova', `/v1/runtime-deployments/${NOVA.manifestSha256}`],
+      ['antiga', `/v1/runtime-deployments/${ANTIGA.manifestSha256}`],
+      ['escola', `/v1/runtime-deployments/${ESCOLA.manifestSha256}`],
+    ] as const) {
+      const inicio = performance.now()
+      const r = await fetch(`${WORKER}${caminho}`)
+      const corpo = await r.text()
+      worker[nome] = {
+        status: r.status,
+        release: /"releaseId":"([^"]+)"/.exec(corpo)?.[1] ?? null,
+        ms: ms(inicio),
+      }
+    }
+    for (const [nome, release] of [
+      ['nova', NOVA],
+      ['antiga-24-12', ANTIGA],
+      ['salva-25-10', null],
+      ['escola', ESCOLA],
+    ] as const) {
+      const sujeito = sujeitoTurtle(release)
+      const inicio = performance.now()
+      const r = await borda(
+        contas,
+        'POST',
+        '/members/studio/free-runtime',
+        {
+          operation: 'execute',
+          subject: sujeito,
+          revision: createHash('sha256').update(JSON.stringify(sujeito)).digest('hex'),
+          context: { kind: 'free', audience: 'kids', projectId: sujeito.id },
+        },
+        admin,
+      )
+      const decisao = r.dados
+      const frame = objeto(decisao?.frame) ? String(decisao.frame.url) : null
+      const frameStatus = frame ? (await fetch(frame)).status : null
+      execucao[nome] = {
+        status: r.status,
+        ms: ms(inicio),
+        release: objeto(decisao?.runtime) ? decisao.runtime.releaseId : null,
+        releaseStatus: decisao?.releaseStatus ?? null,
+        frameOrigem: frame ? new URL(frame).origin : null,
+        frameCaminho: frame ? new URL(frame).pathname : null,
+        frameStatus,
+      }
+    }
+    for (const nome of ['nova', 'antiga', 'escola'])
+      expect((worker[nome] as Json).status, `Worker ${nome}`).toBe(200)
+    for (const [nome, release] of [
+      ['nova', NOVA.releaseId],
+      ['antiga-24-12', ANTIGA.releaseId],
+      ['escola', ESCOLA.releaseId],
+    ] as const) {
+      const e = execucao[nome] as Json
+      expect(e.status, `execução ${nome}`).toBe(200)
+      expect(e.release, `release ${nome}`).toBe(release)
+      expect(e.frameStatus, `frame.html ${nome}`).toBe(200)
+    }
+    expect((execucao['salva-25-10'] as Json).frameStatus).toBe(200)
+  })
+})
+
+test('1. a criança comum não vê o Python nem a extensão Multiplayer que não conquistou', async ({
+  browser,
+}) => {
+  test.setTimeout(10 * 60_000)
+  const { contas } = await entrar()
+  const evidencia: Json = {}
+  await caso('1-negativo-crianca-comum', evidencia, async () => {
+    const convidada = await convidadaNoKids(browser)
+    const equipe = await equipeNoKids(browser)
+    try {
+      evidencia.galeria = await abrirEstudio(convidada.page, contas.kids)
+      const opcoes = await bff(convidada.page, '/api/studio/free-options')
+      const opcoesDaEquipe = await bff(equipe.page, '/api/studio/free-options')
+      evidencia.freeOptions = {
+        convidada: {
+          status: opcoes.status,
+          canCreatePython: opcoes.dados?.canCreatePython ?? null,
+          teamPreview: opcoes.dados?.teamPreview ?? null,
+        },
+        equipe: {
+          status: opcoesDaEquipe.status,
+          canCreatePython: opcoesDaEquipe.dados?.canCreatePython ?? null,
+          teamPreview: opcoesDaEquipe.dados?.teamPreview ?? null,
+          politicas: politicas(opcoesDaEquipe.dados as Json | null),
+        },
+      }
+      expect(opcoes.status).toBe(200)
+      expect(opcoes.dados?.canCreatePython).not.toBe(true)
+      expect(opcoes.dados?.teamPreview).not.toBe(true)
+      expect(opcoesDaEquipe.dados?.teamPreview).toBe(true)
+      expect(opcoesDaEquipe.dados?.canCreatePython).toBe(true)
+      const ativa = politicas(opcoesDaEquipe.dados as Json | null).filter(
+        (p) => p.status === 'active',
+      )
+      evidencia.ativa = ativa
+      expect(ativa.map((p) => p.manifest)).toEqual([ESCOLA.manifestSha256])
+
+      // O "Novo projeto" da convidada: sem Python.
+      await convidada.page.getByRole('button', { name: 'Novo projeto' }).click()
+      const janela = convidada.page.getByRole('dialog')
+      await expect(janela).toBeVisible()
+      evidencia.novoProjeto = (await controles(convidada.page, '[role="dialog"]')).map(limpar)
+      await foto(convidada.page, '1-convidada-novo-projeto')
+      await expect(janela.getByRole('radio', { name: /^Python/ })).toHaveCount(0)
+      await expect(janela.getByText(/Python/)).toHaveCount(0)
+
+      // Um projeto dela (o mesmo a cada run): "Mais blocos" sem o Multiplayer.
+      const nome = 'Aceite sem Multiplayer'
+      const abrir = convidada.page.getByRole('button', { name: `Abrir: ${nome}` })
+      await janela.getByRole('button', { name: 'Agora não' }).click()
+      if (await abrir.isVisible().catch(() => false)) await abrir.click()
+      else {
+        await convidada.page.getByRole('button', { name: 'Novo projeto' }).click()
+        await janela.locator('input[name="new-project-name"]').fill(nome)
+        await janela.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
+      }
+      await expect(editorAberto(convidada.page)).toBeVisible({ timeout: 120_000 })
+      await convidada.page.getByRole('button', { name: 'Mais opções', exact: true }).click()
+      const maisBlocos = convidada.page
+        .getByRole('button', { name: 'Mais blocos', exact: true })
+        .or(convidada.page.getByRole('menuitem', { name: 'Mais blocos', exact: true }))
+        .first()
+      if (await maisBlocos.isVisible().catch(() => false)) {
+        await maisBlocos.click()
+        const extensoes = convidada.page.getByRole('dialog')
+        await expect(extensoes).toBeVisible({ timeout: 30_000 })
+        evidencia.extensoes = (await controles(convidada.page, '[role="dialog"]')).map(limpar)
+        await foto(convidada.page, '1-convidada-mais-blocos')
+        await expect(extensoes.getByText('Multiplayer', { exact: true })).toHaveCount(0)
+        await expect(extensoes.getByRole('button', { name: /Multiplayer/ })).toHaveCount(0)
+      } else evidencia.extensoes = 'sem "Mais blocos" no painel da convidada'
+      await expect(convidada.page.getByRole('tab', { name: 'Quatro jogadores' })).toHaveCount(0)
+      await expect(convidada.page.getByRole('tab', { name: 'Jogar junto' })).toHaveCount(0)
+    } catch (erro) {
+      await evidenciar(convidada, 'falha-1-negativo')
+      throw erro
+    } finally {
+      await convidada.contexto.close()
+      await equipe.contexto.close()
+    }
+  })
+})
+
+const MOTORES = [
+  {
+    nome: 'Turtle',
+    extensao: 'Turtle',
+    marcador: 'aceite-turtle-ok',
+    cores: [{ rgb: VERMELHO, minimo: 30 }],
+    fonte: `import turtle
+tela = turtle.Screen()
+tela.setup(640, 480)
+tela.bgcolor("white")
+turtle.hideturtle()
+turtle.pensize(12)
+turtle.pencolor("#dc2626")
+turtle.forward(150)
+print("aceite-turtle-ok")
+turtle.done()
+`,
+  },
+  {
+    nome: 'Pygame Zero',
+    extensao: 'Pygame Zero',
+    marcador: 'aceite-pgzero-ok',
+    cores: [{ rgb: VERMELHO, minimo: 500 }],
+    fonte: `import pgzrun
+WIDTH = 320
+HEIGHT = 240
+print("aceite-pgzero-ok")
+
+
+def draw():
+    screen.fill((220, 38, 38))
+
+
+pgzrun.go()
+`,
+  },
+  {
+    nome: 'Pygame-ce',
+    extensao: 'Pygame-ce',
+    marcador: 'aceite-pygame-ok',
+    cores: [{ rgb: VERMELHO, minimo: 500 }],
+    fonte: `import sys
+import pygame
+
+pygame.init()
+tela = pygame.display.set_mode((320, 240))
+print("aceite-pygame-ok", flush=True)
+relogio = pygame.time.Clock()
+while True:
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+    tela.fill((220, 38, 38))
+    pygame.display.flip()
+    relogio.tick(30)
+`,
+  },
+  {
+    nome: 'Raylib 2D',
+    extensao: 'Raylib 2D',
+    marcador: 'aceite-raylib2d-ok',
+    cores: [{ rgb: VERMELHO, minimo: 500 }],
+    fonte: `from pyray import *
+
+init_window(320, 240, "Aceite 2D")
+set_target_fps(30)
+print("aceite-raylib2d-ok", flush=True)
+while not window_should_close():
+    begin_drawing()
+    clear_background(Color(220, 38, 38, 255))
+    end_drawing()
+close_window()
+`,
+  },
+  {
+    nome: 'Raylib 3D',
+    extensao: 'Raylib 3D',
+    marcador: 'aceite-raylib3d-ok',
+    cores: [
+      { rgb: VERMELHO, minimo: 500 },
+      { rgb: AZUL, minimo: 50 },
+    ],
+    fonte: `from pyray import *
+
+init_window(320, 240, "Aceite 3D")
+set_target_fps(30)
+camera = Camera3D(Vector3(4, 4, 4), Vector3(0, 0, 0), Vector3(0, 1, 0), 45, CAMERA_PERSPECTIVE)
+print("aceite-raylib3d-ok", flush=True)
+while not window_should_close():
+    begin_drawing()
+    clear_background(Color(220, 38, 38, 255))
+    begin_mode_3d(camera)
+    draw_cube(Vector3(0, 0, 0), 2, 2, 2, Color(17, 34, 170, 255))
+    end_mode_3d()
+    end_drawing()
+close_window()
+`,
+  },
+] as const
+
+test('2. Python no editor: "Novo projeto" > Python e os cinco motores abrem e rodam', async ({
+  browser,
+}) => {
+  test.setTimeout(45 * 60_000)
+  const { contas } = await entrar()
+  const motores: Json = {}
+  await caso('2-python-no-editor', { motores }, async () => {
+    const equipe = await equipeNoKids(browser)
+    try {
+      for (const motor of MOTORES) {
+        const registro: Json = {}
+        motores[motor.nome] = registro
+        try {
+          const criado = await criarProjetoPython(equipe, contas.kids, {
+            nome: `Aceite ${motor.nome} ${RODADA}`,
+            jeito: 'codigo',
+          })
+          registro.jeito = criado.jeito
+          registro.galeria = criado.galeria
+          registro.pythonPronto = criado.pythonPronto
+          registro.criarAteEditor = criado.criarAteEditor
+          if (criado.jeito === 'blocos') await irParaPonte(equipe)
+          registro.instalar = await instalar(equipe, motor.extensao)
+          await fecharExtensoes(equipe.page)
+          registro.colagem = await escreverCodigo(equipe, motor.fonte)
+          Object.assign(registro, await rodarEConferir(equipe, motor.marcador, [...motor.cores]))
+          await foto(equipe.page, `2-${slug(motor.nome)}-rodando`)
+          registro.estado = 'passou'
+        } catch (erro) {
+          registro.estado = 'falhou'
+          registro.erro = limpar(String(erro)).slice(0, 1_000)
+        }
+      }
+    } finally {
+      await equipe.contexto.close()
+    }
+    const falhas = Object.entries(motores).filter(([, r]) => (r as Json).estado !== 'passou')
+    if (falhas.length)
+      throw new Error(`Motores que não abriram e rodaram: ${falhas.map(([n]) => n).join(', ')}`)
+  })
+})
+
+for (const [indice, motor, minutos] of [
+  ['3', { chave: 'main.py', nome: 'Turtle' }, SALA_PYTHON_MINUTOS],
+  ['4', { chave: 'raylib2d', nome: 'Raylib 2D', extensao: 'Raylib 2D' }, SALA_PYTHON_MINUTOS],
+  ['5', { chave: 'raylib3d', nome: 'Raylib 3D', extensao: 'Raylib 3D' }, 1],
+] as const)
+  test(`${indice}. sala online do ${motor.nome} pela tela: a equipe abre, a convidada entra e as duas jogam`, async ({
+    browser,
+  }) => {
+    test.setTimeout(30 * 60_000)
+    const item = `${indice}-sala-${slug(motor.nome)}`
+    try {
+      const evidencia = await salaPython(browser, motor, minutos)
+      resultado(item, 'passou', evidencia)
+    } catch (erro) {
+      const evidencia = (erro as { evidencia?: Json }).evidencia ?? {}
+      resultado(item, 'falhou', { ...evidencia, erro: limpar(String(erro)).slice(0, 2_000) })
+      throw erro
+    }
+  })
+
+/** Traz um projeto do laboratório pela galeria ("Trazer um arquivo") e abre no editor. */
+async function trazerEAbrir(pessoa: Pessoa, kids: string, projeto: Json, nome: string) {
+  const { page } = pessoa
+  return passo(pessoa, `trazer ${nome}`, async () => {
+    await abrirEstudio(page, kids)
+    const inicio = performance.now()
+    await page.locator('input[name="project-import-file"]').setInputFiles({
+      name: `${slug(nome)}.szproject.json`,
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ ...projeto, name: nome })),
+    })
+    const aba = page.getByRole('tab', { name: 'Quatro jogadores', exact: true })
+    const abrir = page.getByRole('button', { name: /^Abrir( agora| o jogo)?$/ })
+    const depois = page.getByRole('button', { name: 'Ver depois' })
+    await expect(aba.or(abrir).or(depois).or(editorAberto(page)).first()).toBeVisible({
+      timeout: 120_000,
+    })
+    const trazerAteResposta = ms(inicio)
+    if (
+      !(await editorAberto(page)
+        .isVisible()
+        .catch(() => false))
+    ) {
+      if (await abrir.isVisible().catch(() => false)) await abrir.click()
+      else {
+        if (await depois.isVisible().catch(() => false)) await depois.click()
+        await page
+          .getByRole('button', { name: `Abrir: ${nome}` })
+          .first()
+          .click()
+      }
+    }
+    await expect(editorAberto(page)).toBeVisible({ timeout: 120_000 })
+    await foto(page, `6-${slug(nome)}-aberto`)
+    return { trazerAteResposta, trazerAteEditor: ms(inicio) }
+  })
 }
 
-test('aceite MP-22 na staging: release Python, salas e objetivos', async ({ browser }) => {
-  test.setTimeout(55 * 60_000)
-  const contas = lerContas()
-  const equipePerfil = contas.adminPerfil
-  const [anfitriaPerfil, convidadaPerfil] = contas.criancas
-  if (!anfitriaPerfil || !convidadaPerfil) throw new Error('Faltam as crianças de teste.')
-
-  // ── 0. O Worker de staging serve as duas releases (público, sem segredo).
-  const worker: Json = {}
-  for (const [nome, caminho] of [
-    ['healthz', '/healthz'],
-    ['nova', `/v1/runtime-deployments/${NOVA.manifestSha256}`],
-    ['antiga', `/v1/runtime-deployments/${ANTIGA.manifestSha256}`],
-    ['escola', `/v1/runtime-deployments/${ESCOLA.manifestSha256}`],
-  ] as const) {
+/** "Abrir as quatro telas": as quatro vagas jogam no editor (sala local do laboratório). */
+async function quatroTelas(pessoa: Pessoa, nome: string) {
+  const { page } = pessoa
+  return passo(pessoa, `quatro telas ${nome}`, async () => {
+    await abrirQuatroJogadores(pessoa)
     const inicio = performance.now()
-    const r = await fetch(`${WORKER}${caminho}`)
-    const corpo = await r.text()
-    const release = /"releaseId":"([^"]+)"/.exec(corpo)?.[1] ?? null
-    worker[nome] = { status: r.status, release, ms: Math.round(performance.now() - inicio) }
-  }
-  registrar('worker', worker)
-
-  const familia = await entrarNaBorda(contas, contas.familia, 'familia')
-  const admin = await entrarNaBorda(contas, contas.admin, 'admin')
-
-  // ── 1 e 2. O que o Members oferece a cada pessoa e a autorização da execução por release.
-  const equipe = await novaPessoa(browser, 'equipe')
-  await entrarNoKids(contas, equipe, await codigoDeAcesso(contas, admin, equipePerfil, 'equipe'))
-  tempos.equipe_abrir_estudio_ms = await abrirEstudio(equipe.page, contas.kids)
-  // O Members de staging estava reiniciando com a política nova (0b3c18bb, doze hosts, a release
-  // da escola): espera ela chegar (até 10 min) antes das leituras, sem aceitar resposta de erro.
-  let opcoesEquipe = await bff(equipe.page, '/api/studio/free-options')
-  const esperaDoMembers = performance.now()
-  while (
-    performance.now() - esperaDoMembers < 600_000 &&
-    (opcoesEquipe.status !== 200 ||
-      !JSON.stringify(opcoesEquipe.dados ?? {}).includes(ESCOLA.manifestSha256))
-  ) {
-    await equipe.page.waitForTimeout(20_000)
-    opcoesEquipe = await bff(equipe.page, '/api/studio/free-options')
-  }
-  registrar('members-com-a-politica-nova', {
-    escolaNoCatalogo: JSON.stringify(opcoesEquipe.dados ?? {}).includes(ESCOLA.manifestSha256),
-    esperaMs: Math.round(performance.now() - esperaDoMembers),
-  })
-  const catalogoKids = politicas(opcoesEquipe.dados as Json | null)
-  registrar('opcoes-livres-kids', {
-    quem: 'equipe',
-    status: opcoesEquipe.status,
-    canCreatePython: opcoesEquipe.dados?.canCreatePython ?? null,
-    politicas: catalogoKids,
-  })
-  await equipe.page.getByRole('button', { name: 'Novo projeto' }).click()
-  const dialogo = equipe.page.getByRole('dialog')
-  await expect(dialogo).toBeVisible()
-  await foto(equipe.page, '1-equipe-novo-projeto')
-  const opcoesDoDialogo = await controles(equipe.page, '[role="dialog"]')
-  registrar('novo-projeto', { quem: 'equipe', controles: opcoesDoDialogo })
-  await dialogo.getByRole('button', { name: 'Agora não' }).click()
-
-  // A sdk-1 no catálogo: ativa, ou retirada se a release da escola já entrou como a ativa.
-  const ativas = catalogoKids.filter((p) => p.status === 'active').map((p) => p.releaseId)
-  const ativaNoCatalogo = catalogoKids.some(
-    (p) =>
-      p.manifest === NOVA.manifestSha256 &&
-      (p.status === 'active' || (p.status === 'retired' && ativas.includes(ESCOLA.releaseId))),
-  )
-  const antigaNoCatalogo = catalogoKids.some(
-    (p) => p.manifest === ANTIGA.manifestSha256 && p.status === 'retired',
-  )
-
-  // A pergunta que o editor faz ao abrir e rodar um projeto Python (`/members/studio/free-runtime`),
-  // pela prévia da equipe na própria conta (a única identidade de teste com Python liberado).
-  const execucao: Json = {}
-  for (const [nome, release] of [
-    ['nova', NOVA],
-    ['antiga-24-12', ANTIGA],
-    ['salva-25-10', null],
-    ['escola', ESCOLA],
-  ] as const) {
-    const sujeito = sujeitoTurtle(release)
-    const revisao = createHash('sha256').update(JSON.stringify(sujeito)).digest('hex')
-    const r = await borda(
-      contas,
-      'POST',
-      '/members/studio/free-runtime',
-      {
-        operation: 'execute',
-        subject: sujeito,
-        revision: revisao,
-        context: { kind: 'free', audience: 'kids', projectId: sujeito.id },
-      },
-      admin,
-    )
-    const decisao = r.dados
-    const frame = objeto(decisao?.frame) ? String(decisao.frame.url) : null
-    let frameStatus: number | null = null
-    if (frame) frameStatus = (await fetch(frame)).status
-    execucao[nome] = {
-      status: r.status,
-      release: objeto(decisao?.runtime) ? decisao.runtime.releaseId : null,
-      releaseStatus: decisao?.releaseStatus ?? null,
-      frameOrigem: frame ? new URL(frame).origin : null,
-      frameCaminho: frame ? new URL(frame).pathname : null,
-      frameStatus,
-      erro: r.status === 200 ? null : (decisao?.error ?? decisao),
-    }
-  }
-  registrar('autorizacao-da-execucao', execucao)
-
-  const n = execucao.nova as Json
-  const a = execucao['antiga-24-12'] as Json
-  const pythonNaTela = opcoesEquipe.dados?.canCreatePython === true
-  resultado(
-    '1-projeto-python-novo',
-    n.status === 200 && n.release === NOVA.releaseId && ativaNoCatalogo
-      ? pythonNaTela
-        ? 'passou'
-        : 'nao-provado'
-      : 'falhou',
-    {
-      worker: worker.nova,
-      catalogoDoMembersNoKids: {
-        sdk1NoCatalogo: ativaNoCatalogo,
-        ativas,
-        politicas: catalogoKids.length,
-      },
-      escola: { worker: worker.escola, autorizacao: execucao.escola },
-      autorizacao: n,
-      telaDoKids: { canCreatePython: opcoesEquipe.dados?.canCreatePython ?? null, opcoesDoDialogo },
-    },
-  )
-  resultado(
-    '2-projeto-python-antigo',
-    a.status === 200 && a.release === ANTIGA.releaseId && antigaNoCatalogo
-      ? 'nao-provado'
-      : 'falhou',
-    {
-      worker: worker.antiga,
-      catalogoDoMembersNoKids: { antigaRetirada: antigaNoCatalogo },
-      autorizacao: a,
-      salvaEm2510: execucao['salva-25-10'],
-    },
-  )
-
-  // ── 6. Objetivos Python de uma aula: as aulas Python publicadas que a conta alcança.
-  const cursos: Json[] = []
-  for (let offset = 0; offset < 600; offset += 100) {
-    const r = await borda(
-      contas,
-      'GET',
-      `/members/admin/courses?audience=kids&status=published&limit=100&offset=${offset}`,
-      undefined,
-      admin,
-    )
-    const itens = ((r.dados?.items as Json[] | undefined) ?? []) as Json[]
-    cursos.push(...itens)
-    if (itens.length < 100) break
-  }
-  const comPython: Json[] = []
-  for (const curso of cursos.slice(0, 150)) {
-    const d = await borda(
-      contas,
-      'GET',
-      `/members/admin/courses/${String(curso.id)}`,
-      undefined,
-      admin,
-    )
-    const texto = JSON.stringify(d.dados ?? {})
-    const desbloqueia = /sz_py_/.test(texto)
-    if (!desbloqueia && !/python/i.test(texto)) continue
-    comPython.push({
-      slug: curso.slug,
-      titulo: curso.title,
-      desbloqueiaPython: desbloqueia,
-      faixas: objeto(d.dados) ? (d.dados.bands ?? d.dados.ageBands ?? null) : null,
-    })
-  }
-  registrar('cursos-publicados-com-python', { publicados: cursos.length, comPython })
-  resultado('6-objetivos-python-de-aula', 'nao-provado', {
-    cursosPublicadosNoKids: cursos.length,
-    comPython,
-  })
-
-  // ── 5. Os casos do Pro do MP-38/44 (o laboratório "Quatro jogadores" e a sala do Mundo 3D do Pro).
-  resultado('5-casos-pro-do-worker', 'nao-provado', {
-    laboratorio:
-      'multiplayerLab só com catalog=all e papel de equipe; o perfil da equipe no Kids é sessão de estudante (catálogo earned)',
-    novoProjeto: opcoesDoDialogo,
-  })
-
-  // ── 2 (pelo produto). Jogos Python já publicados no Mural (salvos em releases anteriores): a
-  // página de jogar pede o ambiente ao Members e roda o Python no Worker.
-  await equipe.page.goto(`${contas.kids}/mural-dos-criadores`)
-  await equipe.page.waitForLoadState('networkidle', { timeout: 60_000 }).catch(() => undefined)
-  const jogos = [
-    ...new Set(
-      await equipe.page
-        .locator('a[href*="/jogar/"]')
-        .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)),
-    ),
-  ].slice(0, 20)
-  const doMural: Json[] = []
-  for (const endereco of jogos) {
-    const pagina = await equipe.contexto.newPage()
-    const pedidosAoWorker: string[] = []
-    const ambientes: Json[] = []
-    pagina.on('request', (p) => {
-      if (p.url().startsWith(WORKER)) pedidosAoWorker.push(new URL(p.url()).pathname)
-    })
-    pagina.on('response', (r) => {
-      if (!r.url().includes('/api/studio/public-runtime')) return
-      void r
-        .json()
-        .then((d: Json) =>
-          ambientes.push({
-            status: r.status(),
-            release: objeto(d?.runtime) ? d.runtime.releaseId : null,
-            releaseStatus: d?.releaseStatus ?? null,
-          }),
-        )
-        .catch(() => ambientes.push({ status: r.status() }))
-    })
-    const inicio = performance.now()
-    await pagina.goto(endereco).catch(() => undefined)
-    await pagina.waitForTimeout(20_000)
-    doMural.push({
-      jogo: new URL(endereco).pathname,
-      ms: Math.round(performance.now() - inicio),
-      ambientes,
-      worker: [...new Set(pedidosAoWorker.map((c) => c.split('/').slice(0, 4).join('/')))],
-    })
-    if (ambientes.length) await foto(pagina, `2-mural-${doMural.length}`)
-    await pagina.close()
-  }
-  registrar('mural', { jogos: jogos.length, doMural })
-  const pythonNoMural = doMural.filter((j) => (j.ambientes as Json[]).length > 0)
-  if (pythonNoMural.length) {
-    const antigo = resultados['2-projeto-python-antigo']
-    if (antigo) antigo.evidencia = { ...(antigo.evidencia as Json), mural: pythonNoMural }
-  }
-
-  // ── MP-38/44, seção 6 (Worker de staging republicado às 19:17 UTC, versão 7623c239): o Mundo 3D
-  // com o cenário do Molda, a água e o Mundo 3D do Pro. Primeiro pelo "Novo projeto" da equipe;
-  // depois trazendo os projetos do laboratório pela própria conta ("Trazer um arquivo") e abrindo
-  // a sala de cada um pelo BFF do Kids (o mesmo pedido do painel "Jogar junto").
-  const mp38: Json = { inicio: new Date().toISOString() }
-  const editor = equipe.page
-  try {
-    await abrirEstudio(editor, contas.kids)
-    await editor.getByRole('button', { name: 'Novo projeto' }).click()
-    const novo = editor.getByRole('dialog')
-    await expect(novo).toBeVisible()
-    const mais = novo.getByRole('button', { name: 'Mais criações' })
-    if (await mais.isVisible().catch(() => false)) await mais.click()
-    mp38.pontosDePartida = (await controles(editor, '[role="dialog"]')).filter((c) =>
-      c.startsWith('button: '),
-    )
-    await foto(editor, 'mp38-1-pontos-de-partida')
-    mp38.mundo3dNoNovoProjeto = await novo
-      .getByRole('button', { name: /^Mundo 3D/ })
-      .isVisible()
-      .catch(() => false)
-    await novo.getByRole('button', { name: 'Agora não' }).click()
-
-    for (const [chave, fixture, argumento, nome] of [
-      ['mundo3d', 'multiplayer-editor-lab-world-3d', 'cooperative', 'Aceite MP-38 Mundo 3D'],
-      ['mundo3dPro', 'multiplayer-editor-lab-pro', 'mundo', 'Aceite MP-44 Mundo 3D Pro'],
-    ] as const) {
-      const caso: Json = {}
-      mp38[chave] = caso
-      const projeto = JSON.parse(
-        execFileSync(
-          'bun',
-          ['--no-env-file', `packages/studio/e2e/fixtures/${fixture}/project.ts`, argumento],
-          { cwd: RAIZ_DO_REPO, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
-        ),
-      ) as Json
-      projeto.name = nome
-      await abrirEstudio(editor, contas.kids)
-      const t0 = performance.now()
-      await editor.locator('input[name="project-import-file"]').setInputFiles({
-        name: `${chave}.szproject.json`,
-        mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify(projeto)),
-      })
+    await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+    const janela = page.getByRole('dialog', { name: 'Testar com quatro jogadores' })
+    await expect(janela).toBeVisible({ timeout: 30_000 })
+    const fase = janela.locator('[role="status"][data-phase]')
+    await expect(fase).toHaveAttribute('data-phase', /playing|failed/, { timeout: 240_000 })
+    if ((await fase.getAttribute('data-phase')) !== 'playing')
+      throw new Error(`O laboratório parou: ${limpar((await janela.textContent()) ?? '')}`)
+    const ateJogando = ms(inicio)
+    await expect(janela.locator('iframe[data-player]')).toHaveCount(4)
+    for (const vaga of [1, 2, 3, 4])
       await expect(
-        editor
-          .getByRole('tab', { name: /Jogar junto|Quatro jogadores/ })
-          .or(editor.getByText(/ainda vai (ganhar|conquistar)/))
-          .or(editor.getByRole('button', { name: /Mais blocos/ }))
-          .first(),
-      ).toBeVisible({ timeout: 120_000 })
-      caso.trazerAteResposta = Math.round(performance.now() - t0)
-      caso.tela = (await editor.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 300)
-      caso.quatroJogadores = await editor
-        .getByRole('tab', { name: 'Quatro jogadores' })
-        .isVisible()
-        .catch(() => false)
-      await foto(editor, `mp38-2-${chave}-trazido`)
-      const depois = editor.getByRole('button', { name: 'Ver depois' })
-      if (await depois.isVisible().catch(() => false)) await depois.click()
-      // O id que a galeria guardou (a cópia local da nuvem), pelo nome dado acima.
-      await editor.waitForTimeout(5_000)
-      const id = await editor.evaluate(async (procurado) => {
-        for (const { name } of await indexedDB.databases()) {
-          if (!name) continue
-          const db = await new Promise<IDBDatabase>((ok, erro) => {
-            const r = indexedDB.open(name)
-            r.onsuccess = () => ok(r.result)
-            r.onerror = () => erro(r.error)
-          })
-          for (const loja of Array.from(db.objectStoreNames)) {
-            const todos = await new Promise<unknown[]>((ok) => {
-              const r = db.transaction(loja, 'readonly').objectStore(loja).getAll(null, 300)
-              r.onsuccess = () => ok(r.result as unknown[])
-              r.onerror = () => ok([])
-            })
-            for (const item of todos) {
-              const texto = JSON.stringify(item) ?? ''
-              if (!texto.includes(`"name":"${procurado}"`)) continue
-              const achado = /"id":"([0-9A-Z]{26})"/.exec(texto)?.[1]
-              if (achado) {
-                db.close()
-                return achado
-              }
-            }
-          }
-          db.close()
-        }
-        return null
-      }, nome)
-      caso.guardado = Boolean(id)
-      if (!id) continue
-      mascarar(id)
-      const sala = await editor.evaluate(async (projectId) => {
-        const sessao =
-          document.querySelector('meta[name="sz-session"]')?.getAttribute('content') ?? ''
-        const cabecalhos = {
-          accept: 'application/json',
-          'content-type': 'application/json',
-          ...(sessao ? { 'x-sz-session': sessao } : {}),
-        }
-        const pedir = async (
-          caminho: string,
-          metodo: string,
-          corpo?: unknown,
-          chave = `aceite-${crypto.randomUUID()}`,
-        ) => {
-          const inicio = performance.now()
-          const r = await fetch(caminho, {
-            method: metodo,
-            headers: { ...cabecalhos, 'idempotency-key': chave },
-            body: corpo === undefined ? undefined : JSON.stringify(corpo),
-            cache: 'no-store',
-          })
-          const texto = await r.text()
-          let dados: Record<string, unknown> | null = null
-          try {
-            dados = JSON.parse(texto)
-          } catch {}
-          return { status: r.status, ms: Math.round(performance.now() - inicio), dados, texto }
-        }
-        const aberta = new Date().toISOString()
-        // O Mundo 3D: 202 enquanto o servidor prepara o mapa (no Worker); o Estúdio repete a MESMA
-        // criação depois do prazo pedido. Aqui igual, por até 5 minutos.
-        const chaveDaCriacao = `aceite-${crypto.randomUUID()}`
-        const tentativas: unknown[] = []
-        const inicioDaCriacao = performance.now()
-        let criada = await pedir(
-          '/api/multiplayer/salas',
-          'POST',
-          { origin: { kind: 'saved-project', projectId } },
-          chaveDaCriacao,
+        page.frameLocator(`iframe[data-player="${vaga}"]`).locator('body'),
+      ).toHaveAttribute('data-partida', 'pronta', { timeout: 90_000 })
+    const ateQuatroProntas = ms(inicio)
+    // O teclado da tela do Jogador 1 move o personagem dele (o kernel confirma a pose).
+    const quadro = await (
+      await page.locator('iframe[data-player="1"]').elementHandle()
+    )?.contentFrame()
+    let andou: number | string = 'sem leitura'
+    if (quadro) {
+      const x = () =>
+        quadro.evaluate(() =>
+          Number(
+            (
+              window as unknown as { SZWorld3D?: { playerPos(e: string): number } }
+            ).SZWorld3D?.playerPos('x'),
+          ),
         )
-        while (criada.status === 202 && performance.now() - inicioDaCriacao < 300_000) {
-          const espera = Number(
-            (criada.dados?.preparing as Record<string, unknown> | undefined)?.retryAfterMs ?? 2000,
-          )
-          tentativas.push({ status: 202, ms: criada.ms, retryAfterMs: espera })
-          await new Promise((ok) => setTimeout(ok, Math.min(Math.max(espera, 500), 15_000)))
-          criada = await pedir(
-            '/api/multiplayer/salas',
-            'POST',
-            { origin: { kind: 'saved-project', projectId } },
-            chaveDaCriacao,
-          )
-        }
-        const room = (criada.dados?.room ?? null) as Record<string, unknown> | null
-        const erro = (criada.dados?.error ?? null) as Record<string, unknown> | null
-        const saida: Record<string, unknown> = {
-          abertaUtc: aberta,
-          criar: {
-            status: criada.status,
-            ateResposta: Math.round(performance.now() - inicioDaCriacao),
-            preparando: tentativas,
-            codigo: erro?.code ?? null,
-          },
-          estado: room?.status ?? null,
-        }
-        if (room?.roomId) {
-          const sala = String(room.roomId)
-          // A equipe toma o lugar de autora (a entrada do painel) e lê o jogo da sala: o Jogo do
-          // Clássico (GET /jogo) e, no Pro, o jogo compilado no studio-runtime (POST /jogo-pro).
-          const geracao = Number(room.generation)
-          const entrada = await pedir(`/api/multiplayer/salas/${sala}/entrada`, 'POST', {
-            generation: geracao,
-          })
-          saida.entrada = {
-            status: entrada.status,
-            ms: entrada.ms,
-            codigo: (entrada.dados?.error as Record<string, unknown> | undefined)?.code ?? null,
-          }
-          for (const [rota, metodo] of [
-            ['jogo', 'GET'],
-            ['jogo-pro', 'POST'],
-          ] as const) {
-            const r = await pedir(
-              `/api/multiplayer/salas/${sala}/${rota}`,
-              metodo,
-              metodo === 'POST' ? { generation: geracao } : undefined,
-            )
-            const e = (r.dados?.error ?? null) as Record<string, unknown> | null
-            saida[rota] = {
-              status: r.status,
-              ms: r.ms,
-              codigo: e?.code ?? null,
-              bytes: r.texto.length,
-            }
-          }
-          await new Promise((ok) => setTimeout(ok, 60_000))
-          const fim = await pedir(`/api/multiplayer/salas/${sala}/fim`, 'POST', {
-            generation: Number(room.generation),
-          })
-          saida.fim = { status: fim.status }
-          saida.fechadaUtc = new Date().toISOString()
-        }
-        return saida
-      }, id)
-      caso.sala = sala
-    }
-  } catch (erro) {
-    mp38.erro = String(erro).slice(0, 500)
-    await foto(editor, 'mp38-erro')
-  }
-  mp38.fim = new Date().toISOString()
-  registrar('mp38-44', mp38)
-  const motivoDoLaboratorio =
-    'a aba "Quatro jogadores" só existe no laboratório da equipe (`multiplayerLab`), que o Kids só liga com catálogo `all`; o perfil da equipe é sessão de estudante (catálogo `earned`)'
-  const salaDe = (caso: unknown) =>
-    objeto(caso) && objeto(caso.sala) && objeto(caso.sala.criar) ? caso.sala.criar.status : null
-  const classico = objeto(mp38.mundo3d) ? mp38.mundo3d : null
-  const jogoDoClassico =
-    objeto(classico?.sala) && objeto(classico.sala.jogo) ? classico.sala.jogo.status : null
-  resultado(
-    'mp38-1-mundo3d-cenario-molda',
-    salaDe(classico) === null || (salaDe(classico) === 201 && jogoDoClassico === 200)
-      ? 'nao-provado'
-      : 'falhou',
-    {
-      motivo: `${motivoDoLaboratorio}; o "Novo projeto" da equipe não oferece o Mundo 3D; o cenário do Molda pede uma cena do Molda na conta`,
-      salaDoMundo3dSemCenario: classico?.sala ?? null,
-    },
-  )
-  resultado('mp38-2-agua-do-cenario', 'nao-provado', {
-    motivo: `pede a partida do laboratório com o cenário do Molda; ${motivoDoLaboratorio}`,
-  })
-  const pro = objeto(mp38.mundo3dPro) ? mp38.mundo3dPro : null
-  resultado(
-    'mp38-3-mundo3d-pro',
-    salaDe(pro) === 201 &&
-      objeto(pro?.sala) &&
-      objeto(pro.sala['jogo-pro']) &&
-      pro.sala['jogo-pro'].status === 200
-      ? 'nao-provado'
-      : salaDe(pro) === null
-        ? 'nao-provado'
-        : 'falhou',
-    {
-      motivo: `${motivoDoLaboratorio}; /jogar/<id>/sala pede a publicação no Mural, que a extensão Multiplayer bloqueia`,
-      caso: pro,
-    },
-  )
-
-  // ── 3 e 4. Sala online com duas pessoas (o jogo guardado da equipe) e o tempo de entrar.
-  // O jogo guardado na conta da equipe: o Jogo 2D do laboratório do Multiplayer ("Coleta da família").
-  await abrirEstudio(equipe.page, contas.kids)
-  await expect(equipe.page.getByRole('button', { name: 'Abrir: Coleta da família' })).toBeVisible({
-    timeout: 60_000,
-  })
-  const canonica = await bff(equipe.page, '/api/criacoes/livres/studio')
-  const lista =
-    canonica.status === 200 && ((canonica.dados?.items as unknown[] | undefined)?.length ?? 0) > 0
-      ? canonica
-      : await bff(equipe.page, '/api/creations/studio')
-  const itens = (
-    Array.isArray(lista.dados)
-      ? lista.dados
-      : ((lista.dados?.items ?? lista.dados?.creations ?? []) as unknown[])
-  ) as Json[]
-  registrar('criacoes-da-equipe', {
-    status: lista.status,
-    chaves: lista.dados && !Array.isArray(lista.dados) ? Object.keys(lista.dados) : null,
-    itens: itens.map((i) => ({
-      id: i.id,
-      nome: i.name ?? i.title,
-      linguagem: i.programmingLanguage ?? null,
-    })),
-    chavesDoItem: itens[0] ? Object.keys(itens[0]) : null,
-  })
-  const coleta = itens.find((i) => /Coleta da fam/i.test(JSON.stringify(i)))
-  const abrir = equipe.page.getByRole('button', { name: /^Abrir:? Coleta da família$/ }).first()
-  let projetoId = coleta ? String(coleta.id ?? coleta.itemId ?? coleta.projectId) : null
-  if (await abrir.isVisible().catch(() => false)) {
-    const inicio = performance.now()
-    await abrir.click()
-    // O editor abre (a aba "Jogar junto") ou a tela diz que o projeto espera ferramentas.
-    await expect(
-      equipe.page
-        .getByRole('tab', { name: 'Jogar junto' })
-        .or(equipe.page.getByText('Este projeto usa ferramentas que você ainda vai conquistar')),
-    ).toBeVisible({ timeout: 90_000 })
-    tempos.equipe_abrir_projeto_guardado_ate_resposta_ms = Math.round(performance.now() - inicio)
-    await foto(equipe.page, '3-equipe-projeto-guardado')
-    const aqui = new URL(equipe.page.url())
-    projetoId ??= aqui.searchParams.get('projeto')
-    registrar('projeto-guardado', {
-      url: aqui.pathname,
-      projeto: projetoId,
-      jogarJunto: await equipe.page
-        .getByRole('tab', { name: 'Jogar junto' })
-        .isVisible()
-        .catch(() => false),
-      texto: (await equipe.page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 600),
-    })
-  }
-
-  // A galeria guarda a cópia da nuvem no IndexedDB da página: o id do projeto vem de lá.
-  if (!projetoId)
-    projetoId = await equipe.page.evaluate(async () => {
-      const bancos = await indexedDB.databases()
-      for (const { name } of bancos) {
-        if (!name) continue
-        const db = await new Promise<IDBDatabase>((ok, erro) => {
-          const r = indexedDB.open(name)
-          r.onsuccess = () => ok(r.result)
-          r.onerror = () => erro(r.error)
-        })
-        for (const loja of Array.from(db.objectStoreNames)) {
-          const todos = await new Promise<unknown[]>((ok) => {
-            const r = db.transaction(loja, 'readonly').objectStore(loja).getAll(null, 200)
-            r.onsuccess = () => ok(r.result as unknown[])
-            r.onerror = () => ok([])
-          })
-          for (const item of todos) {
-            const texto = JSON.stringify(item) ?? ''
-            if (!texto.includes('"name":"Coleta da família"')) continue
-            const id = /"id":"([0-9A-Z]{26})"/.exec(texto)?.[1]
-            if (id) {
-              db.close()
-              return id
-            }
-          }
-        }
-        db.close()
+      const antes = await x().catch(() => Number.NaN)
+      if (Number.isFinite(antes)) {
+        await page.locator('iframe[data-player="1"]').click()
+        await page.keyboard.down('ArrowRight')
+        await expect.poll(x, { timeout: 20_000 }).toBeGreaterThan(antes)
+        await page.keyboard.up('ArrowRight')
+        andou = Number(((await x()) - antes).toFixed(2))
       }
-      return null
-    })
-  registrar('projeto-da-sala', {
-    achado: Boolean(projetoId),
-    pedidosDaGaleria: [
-      ...new Set(
-        equipe.rede
-          .filter((l) => l.includes('/api/'))
-          .map((l) => l.replace(/[0-9a-f-]{36}|[0-9A-Z]{26}/g, ':id')),
-      ),
-    ].slice(0, 60),
+    }
+    await foto(page, `6-${slug(nome)}-quatro-telas`)
+    await janela.getByRole('button', { name: 'Encerrar' }).click()
+    await expect(page.locator('iframe[data-player]')).toHaveCount(0, { timeout: 30_000 })
+    return { ateJogando, ateQuatroProntas, andou }
   })
+}
 
-  const convidada = await novaPessoa(browser, 'convidada')
-  await entrarNoKids(
-    contas,
-    convidada,
-    await codigoDeAcesso(contas, familia, convidadaPerfil, 'convidada'),
-  )
-  tempos.convidada_abrir_estudio_ms = await abrirEstudio(convidada.page, contas.kids)
+/** A sala online do projeto aberto pela aba "Quatro jogadores", só a equipe, e o encerramento. */
+async function salaOnlineSoAEquipe(pessoa: Pessoa, nome: string) {
+  const { page } = pessoa
+  return passo(pessoa, `sala online ${nome}`, async () => {
+    await abrirQuatroJogadores(pessoa)
+    const painel = salaDaEquipe(page)
+    await expect(painel).toBeVisible({ timeout: 30_000 })
+    const abertaUtc = new Date().toISOString()
+    const inicio = performance.now()
+    await painel.getByRole('button', { name: 'Abrir a sala online' }).click()
+    let preparando = false
+    const vigia = setInterval(() => {
+      void estadoDaSala(page)
+        .textContent({ timeout: 500 })
+        .then((t) => {
+          if (t?.includes('Preparando o mundo')) preparando = true
+        })
+        .catch(() => undefined)
+    }, 500)
+    try {
+      await esperarFase(page, 'lobby', 300_000)
+    } finally {
+      clearInterval(vigia)
+    }
+    const ateSala = ms(inicio)
+    const codigo = (await painel.locator('[data-online-code]').textContent())?.trim() ?? ''
+    if (codigo) {
+      mascarar(codigo)
+      codigosDaRodada.push(codigo)
+    }
+    await foto(page, `6-${slug(nome)}-sala-aberta`)
+    // A partida com uma pessoa só: medida (a regra da sala pode pedir mais gente; não reprova).
+    let partida: Json = {}
+    try {
+      await painel.getByRole('button', { name: 'Estou pronto' }).click()
+      await expect(estadoDaSala(page)).toContainText('Prontos: 1', { timeout: 30_000 })
+      const inicioDaPartida = performance.now()
+      await painel.getByRole('button', { name: 'Começar a partida' }).click()
+      await esperarFase(page, 'playing', 180_000)
+      await expect(painel.locator('iframe[data-online-screen]')).toHaveCount(1, {
+        timeout: 120_000,
+      })
+      partida = { ateJogando: ms(inicioDaPartida) }
+      await page.waitForTimeout(15_000)
+      await foto(page, `6-${slug(nome)}-sala-jogando`)
+    } catch (erro) {
+      partida = {
+        semPartida: limpar(String(erro)).slice(0, 400),
+        frase: limpar(
+          (await estadoDaSala(page)
+            .textContent()
+            .catch(() => '')) ?? '',
+        ),
+      }
+    }
+    await painel.getByRole('button', { name: 'Encerrar a sala' }).click()
+    await esperarFase(page, 'closed', 60_000)
+    return { abertaUtc, fechadaUtc: new Date().toISOString(), preparando, ateSala, partida }
+  })
+}
 
-  if (!projetoId) {
-    resultado('3-sala-online-duas-pessoas', 'falhou', {
-      motivo: 'o jogo guardado da equipe não foi achado',
-    })
-  } else {
-    // A prova de sala da staging (`scripts/multiplayer/prova-staging-sala.ts`, MP-20/24), com as
-    // sessões destas duas janelas: a equipe abre e convida, o responsável da convidada deixa, a
-    // equipe aprova, as duas entram com o host oficial do navegador e jogam por SALA_MINUTOS.
-    const pasta = join(process.env.RUNNER_TEMP ?? tmpdir(), 'aceite-sessoes')
-    const estadoEquipe = join(pasta, 'equipe.json')
-    const estadoConvidada = join(pasta, 'convidada.json')
-    await equipe.contexto.storageState({ path: estadoEquipe })
-    await convidada.contexto.storageState({ path: estadoConvidada })
-    const saida = join(RAIZ, 'sala.jsonl')
-    mascarar(projetoId)
-    const codigo = await new Promise<number | null>((resolver) => {
-      const filho = spawn(
+test('6. laboratório "Quatro jogadores": o Mundo 3D, o Mundo 3D do Pro, o cenário do Molda e a água', async ({
+  browser,
+}) => {
+  test.setTimeout(45 * 60_000)
+  const { contas } = await entrar()
+  const equipe = await equipeNoKids(browser)
+  const gerar = (fixture: string, argumento: string) =>
+    JSON.parse(
+      execFileSync(
         'bun',
-        [
-          '--no-env-file',
-          'scripts/multiplayer/prova-staging-sala.ts',
-          '--kids',
+        ['--no-env-file', `packages/studio/e2e/fixtures/${fixture}/project.ts`, argumento],
+        { cwd: RAIZ_DO_REPO, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
+      ),
+    ) as Json
+  const falhas: string[] = []
+  try {
+    for (const [item, fixture, argumento, nome] of [
+      [
+        '6a-mundo3d-quatro-telas-e-sala',
+        'multiplayer-editor-lab-world-3d',
+        'cooperative',
+        'Aceite MP-38 Mundo 3D',
+      ],
+      [
+        '6b-mundo3d-pro-quatro-telas-e-sala',
+        'multiplayer-editor-lab-pro',
+        'mundo',
+        'Aceite MP-44 Mundo 3D Pro',
+      ],
+    ] as const) {
+      const evidencia: Json = {}
+      await caso(item, evidencia, async () => {
+        evidencia.trazer = await trazerEAbrir(
+          equipe,
           contas.kids,
-          '--borda',
-          contas.gateway,
-          '--anfitria',
-          estadoEquipe,
-          '--convidada',
-          estadoConvidada,
-          '--projeto',
-          projetoId,
-          '--minutos',
-          String(SALA_MINUTOS),
-          '--saida',
-          saida,
-        ],
-        {
-          cwd: RAIZ_DO_REPO,
-          env: { ...process.env, MP_PROVA_RESPONSAVEL_TOKEN: familia },
-          stdio: ['ignore', 'inherit', 'inherit'],
-        },
-      )
-      filho.on('exit', (code) => resolver(code))
-    })
-    rmSync(pasta, { recursive: true, force: true })
-    const linhas = readFileSync(saida, 'utf8')
-      .trim()
-      .split('\n')
-      .filter(Boolean)
-      .map((l) => JSON.parse(l) as Json)
-    const evento = (nome: string) => linhas.filter((l) => l.event === nome)
-    const criada = evento('sala-criada')[0]
-    const encerrada = evento('sala-encerrada')[0]
-    const resumos = evento('resumo')
-    const conectadas = evento('conectada')
-    const ms = (de: unknown, ate: unknown) =>
-      typeof de === 'string' && typeof ate === 'string' ? Date.parse(ate) - Date.parse(de) : null
-    tempos.sala_criada_ate_anfitria_conectada_ms = ms(criada?.t, conectadas[0]?.t)
-    tempos.sala_criada_ate_convidada_conectada_ms = ms(criada?.t, conectadas[1]?.t)
-    const andou =
-      resumos.length === 2 &&
-      resumos.every((r) => Number(r.tickFinal) > 0 && Number(r.estadosConfirmados) > 100)
-    registrar('sala', {
-      saida: codigo,
-      aberta: criada?.t ?? null,
-      fechada: encerrada?.t ?? null,
-      fim: encerrada ?? null,
-      resumos,
-    })
-    resultado('3-sala-online-duas-pessoas', codigo === 0 && andou ? 'passou' : 'falhou', {
-      jogo: 'Jogo 2D do laboratório (JavaScript), guardado na conta da equipe',
-      turtle: 'nao-provado: nenhuma conta de teste cria projeto Python (ver item 1)',
-      abertaUtc: criada?.t ?? null,
-      fechadaUtc: encerrada?.t ?? null,
-      resumos,
-    })
-  }
-  resultado('4-raylib-2d-3d-online', 'nao-provado', {
-    motivo:
-      'sem projeto Python na conta de teste (item 1); a sala de Raylib nasce de um projeto Python guardado',
-  })
+          gerar(fixture, argumento),
+          `${nome} ${RODADA}`,
+        )
+        evidencia.quatroTelas = await quatroTelas(equipe, nome)
+        evidencia.salaOnline = await salaOnlineSoAEquipe(equipe, nome)
+      }).catch(() => falhas.push(item))
+    }
 
-  // ── 7. Tempos.
-  registrar('tempos', tempos)
-  const arquivo = join(RAIZ, 'resultado.json')
-  writeFileSync(arquivo, `${JSON.stringify({ worker, resultados, tempos }, null, 2)}\n`)
-  for (const [item, { estado }] of Object.entries(resultados))
-    expect.soft(estado, `${item} falhou`).not.toBe('falhou')
+    // O cenário do Molda: o que a conta da equipe tem guardado no Molda Cenários.
+    const molda: Json = {}
+    await caso('6c-cenario-do-molda-e-agua', molda, async () => {
+      await abrirEstudio(equipe.page, contas.kids)
+      const lerLista = async (caminho: string) => {
+        const r = await bff(equipe.page, caminho)
+        const corpo = r.dados
+        const listas = objeto(corpo)
+          ? Object.entries(corpo).filter(([, v]) => Array.isArray(v))
+          : Array.isArray(corpo)
+            ? [['itens', corpo]]
+            : []
+        const itens = listas.flatMap(([, v]) => v as Json[]).filter(objeto)
+        return {
+          status: r.status,
+          chaves: objeto(corpo) ? Object.keys(corpo) : null,
+          ids: itens.map((i) => String(i.id ?? '')).filter(Boolean),
+        }
+      }
+      const acessoAoMolda = await bff(equipe.page, '/api/cenarios/acesso')
+      molda.acesso = {
+        status: acessoAoMolda.status,
+        dados: objeto(acessoAoMolda.dados)
+          ? limpar(JSON.stringify(acessoAoMolda.dados)).slice(0, 400)
+          : null,
+      }
+      const espacos = await lerLista('/api/cenarios/espacos')
+      molda.espacos = {
+        status: espacos.status,
+        chaves: espacos.chaves,
+        quantos: espacos.ids.length,
+      }
+      let mundos = 0
+      let cenarios = 0
+      for (const espaco of espacos.ids) {
+        const m = await lerLista(`/api/cenarios/espacos/${espaco}/mundos`)
+        mundos += m.ids.length
+        for (const mundo of m.ids)
+          cenarios += (await lerLista(`/api/cenarios/mundos/${mundo}/cenarios`)).ids.length
+      }
+      molda.mundos = mundos
+      molda.cenarios = cenarios
+      // A oficina dos cenários pela tela, para saber se a conta cria um cenário ali.
+      const inicio = performance.now()
+      await equipe.page.goto(`${contas.kids}/molda/cenarios`)
+      await equipe.page.waitForLoadState('networkidle', { timeout: 60_000 }).catch(() => undefined)
+      molda.oficina = {
+        ms: ms(inicio),
+        caminho: new URL(equipe.page.url()).pathname,
+        controles: (await controles(equipe.page)).map(limpar).slice(0, 60),
+        tela: limpar((await equipe.page.locator('body').innerText()).replace(/\s+/g, ' ')).slice(
+          0,
+          800,
+        ),
+      }
+      await foto(equipe.page, '6c-molda-cenarios')
+      if (cenarios === 0)
+        throw new Error(
+          `A conta da equipe não tem cenário do Molda guardado (espaços ${espacos.ids.length}, mundos ${mundos}, cenários 0): o Mundo 3D com o cenário e a água do lago pedem um cenário trazido do Molda ("Trazer do Molda" > Cenários).`,
+        )
+      throw new Error(
+        `A conta tem ${cenarios} cenário(s) do Molda; o Mundo 3D com o cenário ainda não foi montado por este aceite.`,
+      )
+    }).catch(() => falhas.push('6c-cenario-do-molda-e-agua'))
+
+    // `/jogar/<id>/sala` do Mundo 3D do Pro: pede o jogo publicado no Mural.
+    const mural: Json = {}
+    await caso('6d-sala-do-jogo-publicado', mural, async () => {
+      await equipe.page.goto(`${contas.kids}/mural-dos-criadores`)
+      await equipe.page.waitForLoadState('networkidle', { timeout: 60_000 }).catch(() => undefined)
+      const jogos = [
+        ...new Set(
+          await equipe.page
+            .locator('a[href*="/jogar/"]')
+            .evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname)),
+        ),
+      ]
+      mural.jogosNoMural = jogos.length
+      mural.controles = (await controles(equipe.page)).map(limpar).slice(0, 40)
+      await foto(equipe.page, '6d-mural')
+      let comSala = 0
+      for (const jogo of jogos.slice(0, 20)) {
+        await equipe.page.goto(`${contas.kids}${jogo}`)
+        const jogarJunto = equipe.page.getByRole('link', { name: 'Jogar junto' })
+        if (await jogarJunto.isVisible({ timeout: 15_000 }).catch(() => false)) comSala++
+      }
+      mural.comJogarJunto = comSala
+      if (comSala === 0)
+        throw new Error(
+          `Nenhum jogo do Mural alcançável pela equipe tem "Jogar junto" (${jogos.length} jogo(s) no Mural): a sala do jogo publicado pede um jogo com o Multiplayer publicado.`,
+        )
+    }).catch(() => falhas.push('6d-sala-do-jogo-publicado'))
+  } finally {
+    await equipe.contexto.close()
+  }
+  expect(falhas, 'itens do laboratório que falharam').toEqual([])
+})
+
+test('7. objetivos Python de uma aula publicada que a equipe alcança', async () => {
+  test.setTimeout(20 * 60_000)
+  const { contas, admin } = await entrar()
+  const evidencia: Json = {}
+  await caso('7-objetivos-python-de-aula', evidencia, async () => {
+    const cursos: Json[] = []
+    const listagens: Json = {}
+    for (const publico of ['kids', 'adult'] as const) {
+      let lidos = 0
+      for (let offset = 0; offset < 1_000; offset += 100) {
+        const r = await borda(
+          contas,
+          'GET',
+          `/members/admin/courses?audience=${publico}&status=published&limit=100&offset=${offset}`,
+          undefined,
+          admin,
+        )
+        const itens = ((r.dados?.items as Json[] | undefined) ?? []) as Json[]
+        listagens[`${publico}-${offset}`] = r.status
+        for (const c of itens) cursos.push({ ...c, publico })
+        lidos += itens.length
+        if (itens.length < 100) break
+      }
+      evidencia[`cursos-${publico}`] = lidos
+    }
+    evidencia.listagens = listagens
+    // Cada aula de cada curso publicado: o conteúdo traz os blocos do Estúdio e os objetivos.
+    const aulas: { curso: string; publico: unknown; id: string }[] = []
+    for (const curso of cursos) {
+      const d = await borda(
+        contas,
+        'GET',
+        `/members/admin/courses/${String(curso.id)}`,
+        undefined,
+        admin,
+      )
+      const vistos = new Set<string>()
+      const andar = (v: unknown, dentroDeAulas: boolean) => {
+        if (Array.isArray(v)) for (const x of v) andar(x, dentroDeAulas)
+        else if (objeto(v)) {
+          if (dentroDeAulas && typeof v.id === 'string' && !vistos.has(v.id)) {
+            vistos.add(v.id)
+            aulas.push({ curso: String(curso.slug ?? curso.id), publico: curso.publico, id: v.id })
+          }
+          for (const [k, x] of Object.entries(v)) andar(x, k === 'lessons')
+        }
+      }
+      andar(d.dados, false)
+    }
+    evidencia.aulas = aulas.length
+    const comPython: Json[] = []
+    const naoLidas: Json[] = []
+    let lidas = 0
+    for (const aula of aulas) {
+      const caminho = `/members/admin/lessons/${aula.id}/content`
+      let r = await borda(contas, 'GET', caminho, undefined, admin)
+      for (let tentativa = 0; r.status === 429 && tentativa < 4; tentativa++) {
+        await new Promise((ok) => setTimeout(ok, 20_000))
+        r = await borda(contas, 'GET', caminho, undefined, admin)
+      }
+      if (r.status !== 200) {
+        naoLidas.push({ aula: aula.id, status: r.status })
+        continue
+      }
+      lidas++
+      const texto = JSON.stringify(r.dados ?? {})
+      if (!/"programmingLanguage":"python"/.test(texto)) continue
+      comPython.push({
+        curso: aula.curso,
+        publico: aula.publico,
+        aula: aula.id,
+        objetivos: /"(projectChecks|checks|objectives)":\[\{/.test(texto),
+      })
+    }
+    evidencia.aulasLidas = lidas
+    evidencia.aulasNaoLidas = naoLidas
+    evidencia.aulasComPython = comPython
+    if (naoLidas.length)
+      throw new Error(
+        `${naoLidas.length} aula(s) não puderam ser lidas; a lista não está completa.`,
+      )
+    const comObjetivo = comPython.filter((a) => a.objetivos)
+    if (!comObjetivo.length)
+      throw new Error(
+        `Nenhuma aula publicada na staging tem objetivo Python (${cursos.length} cursos publicados, ${aulas.length} aulas lidas, ${comPython.length} com projeto Python e nenhum com objetivo).`,
+      )
+    throw new Error(
+      `Há ${comObjetivo.length} aula(s) com objetivo Python; a conferência pela aula ainda não foi feita por este aceite.`,
+    )
+  })
+})
+
+/** O id que a galeria guardou (a cópia local da nuvem) para o projeto com este nome exato. */
+async function idGuardado(page: Page, nome: string) {
+  return page.evaluate(async (procurado) => {
+    for (const { name } of await indexedDB.databases()) {
+      if (!name) continue
+      const db = await new Promise<IDBDatabase>((ok, erro) => {
+        const r = indexedDB.open(name)
+        r.onsuccess = () => ok(r.result)
+        r.onerror = () => erro(r.error)
+      })
+      for (const loja of Array.from(db.objectStoreNames)) {
+        const todos = await new Promise<unknown[]>((ok) => {
+          const r = db.transaction(loja, 'readonly').objectStore(loja).getAll(null, 300)
+          r.onsuccess = () => ok(r.result as unknown[])
+          r.onerror = () => ok([])
+        })
+        for (const item of todos) {
+          const texto = JSON.stringify(item) ?? ''
+          if (!texto.includes(`"name":"${procurado}"`)) continue
+          const achado = /"id":"([0-9A-Z]{26})"/.exec(texto)?.[1]
+          if (achado) {
+            db.close()
+            return achado
+          }
+        }
+      }
+      db.close()
+    }
+    return null
+  }, nome)
+}
+
+test('8. sala de duas pessoas do Jogo 2D (prova de sala da staging)', async ({ browser }) => {
+  test.setTimeout(30 * 60_000)
+  const { contas, familia } = await entrar()
+  const evidencia: Json = { minutos: SALA_MINUTOS }
+  await caso('8-sala-jogo-2d-duas-pessoas', evidencia, async () => {
+    const equipe = await equipeNoKids(browser)
+    const convidada = await convidadaNoKids(browser)
+    try {
+      await abrirEstudio(equipe.page, contas.kids)
+      const abrir = equipe.page.getByRole('button', { name: /^Abrir:? Coleta da família$/ }).first()
+      await expect(abrir).toBeVisible({ timeout: 60_000 })
+      const inicio = performance.now()
+      await abrir.click()
+      await expect(editorAberto(equipe.page)).toBeVisible({ timeout: 90_000 })
+      evidencia.abrirProjetoGuardado = ms(inicio)
+      evidencia.abaDoLaboratorio = await equipe.page
+        .getByRole('tab', { name: 'Quatro jogadores' })
+        .isVisible({ timeout: 30_000 })
+        .catch(() => false)
+      const projetoId =
+        new URL(equipe.page.url()).searchParams.get('projeto') ??
+        (await idGuardado(equipe.page, 'Coleta da família'))
+      await foto(equipe.page, '8-coleta-aberta')
+      if (!projetoId) throw new Error('O endereço do editor não traz o projeto aberto.')
+      mascarar(projetoId)
+      await abrirEstudio(equipe.page, contas.kids)
+      const pasta = join(process.env.RUNNER_TEMP ?? tmpdir(), 'aceite-sessoes')
+      const estadoEquipe = join(pasta, 'equipe.json')
+      const estadoConvidada = join(pasta, 'convidada.json')
+      await equipe.contexto.storageState({ path: estadoEquipe })
+      await convidada.contexto.storageState({ path: estadoConvidada })
+      const saida = join(RAIZ, 'sala.jsonl')
+      rmSync(saida, { force: true })
+      const codigo = await new Promise<number | null>((resolver) => {
+        const filho = spawn(
+          'bun',
+          [
+            '--no-env-file',
+            'scripts/multiplayer/prova-staging-sala.ts',
+            '--kids',
+            contas.kids,
+            '--borda',
+            contas.gateway,
+            '--anfitria',
+            estadoEquipe,
+            '--convidada',
+            estadoConvidada,
+            '--projeto',
+            projetoId,
+            '--minutos',
+            String(SALA_MINUTOS),
+            '--saida',
+            saida,
+          ],
+          {
+            cwd: RAIZ_DO_REPO,
+            env: { ...process.env, MP_PROVA_RESPONSAVEL_TOKEN: familia },
+            stdio: ['ignore', 'inherit', 'inherit'],
+          },
+        )
+        filho.on('exit', (code) => resolver(code))
+      })
+      rmSync(pasta, { recursive: true, force: true })
+      const linhas = readFileSync(saida, 'utf8')
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .map((l) => JSON.parse(l) as Json)
+      const evento = (nome: string) => linhas.filter((l) => l.event === nome)
+      const criada = evento('sala-criada')[0]
+      const encerrada = evento('sala-encerrada')[0]
+      const resumos = evento('resumo')
+      const conectadas = evento('conectada')
+      const entre = (de: unknown, ate: unknown) =>
+        typeof de === 'string' && typeof ate === 'string' ? Date.parse(ate) - Date.parse(de) : null
+      Object.assign(evidencia, {
+        saida: codigo,
+        abertaUtc: criada?.t ?? null,
+        fechadaUtc: encerrada?.t ?? null,
+        salaAteEquipeConectada: entre(criada?.t, conectadas[0]?.t),
+        salaAteConvidadaConectada: entre(criada?.t, conectadas[1]?.t),
+        resumos,
+      })
+      expect(codigo, 'a prova de sala terminou bem').toBe(0)
+      expect(resumos).toHaveLength(2)
+      for (const r of resumos) {
+        expect(Number(r.tickFinal)).toBeGreaterThan(0)
+        expect(Number(r.estadosConfirmados)).toBeGreaterThan(100)
+      }
+    } finally {
+      await equipe.contexto.close()
+      await convidada.contexto.close()
+    }
+  })
 })
