@@ -28,7 +28,8 @@ export function navegacao({ agua, land, dry, mix }) {
           a.hit.isValid() &&
           a.hit.isEnabled() &&
           (!caminhada ||
-            (a.base < land(a.x, a.z) + 1.64 && a.base + a.height > land(a.x, a.z) + 0.22)),
+            (a.base - A.RECUO_OBSTACULO < land(a.x, a.z) + A.ALTURA_AVATAR + A.CORPO.folga &&
+              a.base + a.height > land(a.x, a.z) + 0.22)),
       )
   }
   function openAt(x, z, list, pad = A.CORPO.raio + 0.1) {
