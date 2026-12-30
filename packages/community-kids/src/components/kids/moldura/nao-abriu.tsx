@@ -147,6 +147,17 @@ export function FerramentaNaoAbriu({ ferramenta }: { ferramenta: FerramentaDoEst
   return <PaginaNaoVeio {...daFerramenta(ferramenta)} saida="criar" />
 }
 
+export function MeuComputadorNaoAbriu() {
+  return (
+    <PaginaNaoVeio
+      pagina="Meu Computador"
+      titulo="O Meu Computador não abriu agora"
+      frase="Não conseguimos conferir a sua faixa."
+      saida="criar"
+    />
+  )
+}
+
 /** Um editor, um jogo ou um bloco da aula que não carregou, dentro da tela que o chamou. */
 export function NaoAbriuKids({
   aoFecharJanela,
