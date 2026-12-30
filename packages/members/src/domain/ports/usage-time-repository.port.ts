@@ -1,6 +1,12 @@
 import type { UsageBeatAction, UsageParcel } from '@sistemazero/core/usage-time'
 
+import type { LearningCreationContext } from '../creations/learning-creation-context'
+
+export type FirstClockAuthority = () => Promise<LearningCreationContext>
+
 export interface UsageBeatInput {
+  /** Obrigatória para criar o relógio. Sem ela, só se pode usar um relógio já existente. */
+  firstClock?: FirstClockAuthority
   /** O perfil da criança. */
   userId: string
   /** A conta do responsável dona do perfil. */

@@ -241,6 +241,9 @@ export class SendWorker {
     let sent = 0
     while (sent < this.deps.config.whatsappBatchSize) {
       const now = this.deps.clock.now()
+      // Evita reservar e liberar o número (dois UPDATEs) a cada tick sem trabalho.
+      // Outra réplica ainda pode vencer o claim após a consulta.
+      if (!(await this.deps.messages.hasDueWhatsApp(now))) break
       const lane = await this.deps.instances.reserveAvailableLane(
         now,
         this.deps.config.laneLeaseMs,

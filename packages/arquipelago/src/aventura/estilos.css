@@ -1552,3 +1552,228 @@ dialog.map {
 .mundo.visitandoObra :is(#hud, #pin, #bar button) {
   visibility: hidden;
 }
+#pistaIris {
+  position: absolute;
+  top: 84px;
+  right: 18px;
+  max-width: 80%;
+  z-index: 2;
+}
+#pistaIris button {
+  background: #fff5ce;
+  border: 2px solid #ffbf24;
+  color: var(--navy);
+  border-radius: 16px;
+  font-size: 16px;
+}
+.mundo.emProjeto :is(#hud, #motion, #pin, #dial, #finder, #note, #pistaIris),
+.mundo.emProjeto:not(.emCircuito) #joystick,
+.mundo.emProjeto #bar button:not(#full) {
+  display: none;
+}
+#projetoIris {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  isolation: isolate;
+  width: min(680px, 96%);
+  padding: 13px 17px;
+  border: 2px solid #dbe5f5;
+  border-radius: 22px;
+  /* Manter a textura WebGL visível fora do painel rolável no Chromium. */
+  background: rgb(255 255 255 / 98%);
+  box-shadow:
+    0 4px #adc1e3,
+    0 12px 30px #002b7130;
+  z-index: 3;
+}
+#projetoIris h2 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.08;
+  text-align: center;
+}
+#projetoIris p {
+  margin: 5px auto;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.22;
+}
+#projetoIris button {
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 7px 12px;
+  line-height: 1.18;
+  font-size: 16px;
+}
+#projetoIris button small {
+  font-size: 13px;
+  display: block;
+  opacity: 0.93;
+  font-weight: 700;
+}
+#projetoIris .pistaProjeto {
+  color: var(--navy);
+  font-weight: 800;
+}
+.topProjeto,
+.linhaProjeto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+.linhaProjeto {
+  padding: 4px 1px 6px;
+  overflow-x: auto;
+  justify-content: safe center;
+}
+.escolhas button {
+  flex: 1;
+}
+.rolar button {
+  flex-shrink: 0;
+}
+.mundo.emVoo #projetoIris,
+.mundo.emCircuito #projetoIris {
+  width: max-content;
+  max-width: 96%;
+  padding: 5px 10px;
+}
+.mundo.emCircuito #projetoIris {
+  top: 12px;
+  bottom: auto;
+}
+@media (max-width: 600px), (max-height: 520px) {
+  #pistaIris {
+    top: 62px;
+    right: 8px;
+  }
+  #pistaIris button {
+    font-size: 13px;
+    padding: 6px 9px;
+    min-height: 33px;
+  }
+  #projetoIris {
+    padding: 7px 9px;
+    bottom: 10px;
+    border-radius: 16px;
+  }
+  #projetoIris h2 {
+    font-size: 19px;
+  }
+  #projetoIris p {
+    font-size: 14px;
+  }
+  #projetoIris button {
+    font-size: 14px;
+    padding: 6px 9px;
+    min-height: 36px;
+    gap: 5px;
+  }
+  #projetoIris .escolhas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #projetoIris .escolhas button {
+    white-space: normal;
+    min-width: 0;
+    padding: 6px 2px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  #projetoIris .escolhas button:not(.primary) svg {
+    display: none;
+  }
+  #projetoIris .escolhas button:last-child {
+    grid-column: 1 / -1;
+  }
+  #projetoIris .escolhas small {
+    font-size: 11px;
+  }
+  .linhaProjeto {
+    gap: 6px;
+  }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .mundo.emProjeto:not(.emCircuito, .emVoo) #projetoIris {
+    left: auto;
+    right: 10px;
+    margin-inline: 0;
+    width: 40%;
+    top: 7px;
+    bottom: 10px;
+    overflow: auto;
+  }
+}
+
+/* Oficinas de campo usam as mesmas superfícies, botões e foco do Diário. */
+#projetoIris {
+  max-height: min(54%, 455px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#projetoIris .atelier {
+  flex-wrap: wrap;
+  padding: 3px 2px 5px;
+  justify-content: center;
+}
+#projetoIris .atelier button {
+  white-space: normal;
+  min-width: 40px;
+  max-width: 100%;
+}
+#projetoIris .atelier .escolhida {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 3px var(--navy);
+}
+#projetoIris .atelier button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: -4px;
+}
+#projetoIris .util {
+  border-top: 1px solid #dbe5f5;
+  margin-top: 3px;
+  padding-top: 7px;
+}
+#projetoIris .comparacao {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#projetoIris .comparacao button {
+  display: block;
+  white-space: normal;
+}
+@media (max-width: 620px), (max-height: 520px) {
+  #projetoIris .atelier button {
+    font-size: 14px;
+    min-height: 38px;
+    padding: 5px 9px;
+  }
+  #projetoIris .util button:not(.primary) svg {
+    display: none;
+  }
+  #projetoIris .atelier {
+    gap: 5px;
+  }
+  #projetoIris {
+    max-height: 56%;
+  }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .mundo.emProjeto:not(.emCircuito, .emVoo) #projetoIris {
+    max-height: none;
+  }
+}
+@media (min-height: 700px) and (min-width: 750px) {
+  .mundo:not(.emCircuito, .emVoo) #projetoIris {
+    width: min(850px, 96%);
+    max-height: 50%;
+  }
+}
