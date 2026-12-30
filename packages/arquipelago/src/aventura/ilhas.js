@@ -1,0 +1,4060 @@
+import R from '@dimforge/rapier3d-compat'
+import * as T from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { vestirAvatar } from './avatar'
+import celebrando from './celebrating.webp'
+import css from './estilos.css' with { type: 'text' }
+import { avaliarRota, propostas } from './faixas'
+import feliz from './happy.webp'
+import glyphs from './icones.json'
+import pacote from './modelos.json' with { type: 'file' }
+import * as A from './motor'
+import tela from './tela.html' with { type: 'text' }
+
+const url = (path) => new URL(path, import.meta.url).href
+const raw = { happy: url(feliz), celebrating: url(celebrando) }
+let rapier
+export async function montarIlhas(el, perfil) {
+  const { signal, faixa } = perfil
+  const proposta = propostas[faixa],
+    band = proposta.tamanho
+  const raiz = el.shadowRoot ?? el.attachShadow({ mode: 'open' })
+  const estilo = document.createElement('style')
+  estilo.textContent = css
+  const template = document.createElement('template')
+  template.innerHTML = tela
+  raiz.append(estilo, template.content)
+  const container = raiz.querySelector('.mundo')
+  const ouvir = (alvo, nome, acao) => alvo.addEventListener(nome, acao, { signal })
+  const $ = (s) => raiz.querySelector(s),
+    V = T.Vector3,
+    { sin, cos, PI, hypot, max, min, abs, atan2 } = Math,
+    TAU = PI * 2,
+    clamp = (v, l, h) => max(l, min(h, v)),
+    mix = (a, b, t) => a + (b - a) * t,
+    smooth = (t) => {
+      const n = clamp(t, 0, 1)
+      return n * n * (3 - 2 * n)
+    }
+  const flats = []
+  let seed = 724298
+  function rnd() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+  const pick = (a) => a[Math.floor(rnd() * a.length)],
+    between = (a, b) => mix(a, b, rnd())
+  const files = {},
+    mapImages = [],
+    scene = new T.Scene(),
+    cam = new T.PerspectiveCamera(47, 1, 0.09, 480),
+    caster = new T.Raycaster()
+  let questCam = new T.OrthographicCamera(-30, 30, 30, -30, 0.1, 160),
+    renderer,
+    world,
+    body,
+    controller,
+    sun,
+    sea,
+    sky,
+    hero,
+    capi,
+    pup,
+    shadow,
+    ground = [],
+    statics = [],
+    solids = [],
+    homeSolids = [],
+    worldItems = [],
+    pals = [],
+    batch = {},
+    animated = [],
+    near = [],
+    time = 0,
+    loaded = false,
+    camDirty = true
+  const bridge = A.conexaoDaIlha('bosque'),
+    bz = bridge.origem.z,
+    ez = bridge.destino.z,
+    geo = A.ARQUIPELAGO.slice(0, 2)
+  let user = { x: -5.65, y: 0, z: 47, angle: 0.27, vy: 0 },
+    yaw = -0.22,
+    pitch = 0.39,
+    zoom = 9,
+    lookDir = new V(),
+    io = {},
+    goal = null,
+    tapJump = false,
+    velocity = { x: 0, z: 0 },
+    jump = A.criarPulo(),
+    onGround = true,
+    accum = 0
+  const island = (z = user.z) => (z < -323 ? 1 : 0),
+    offset = (i) => (i ? -700 : 0),
+    lotX = -11,
+    lotZ = (i) => (i ? -650 : 40)
+  function terrain(x, z) {
+    if (z < bz && z > ez && abs(x) < 2.61 && g.phase >= 5)
+      return mix(bridge.origem.y, bridge.destino.y, (bz - z) / bridge.comprimento) + 0.09
+    return land(x, z)
+  }
+  function land(x, z) {
+    let i = island(z),
+      v = z - offset(i),
+      h = A.alturaDoTerritorio(geo[i], x, v)
+    if (abs(x) < 56 && abs(v - 36) < 70)
+      h = mix(i ? 19 : 6.2, h, smooth(max((abs(x) - 33) / 22, (abs(v - 36) - 40) / 28)))
+    if (i && abs(x - 10) < 36 && abs(v + 10) < 38)
+      h = mix(19, h, smooth(max((abs(x - 10) - 20) / 16, (abs(v + 10) - 21) / 17)))
+    for (const f of flats) {
+      if (f.i !== i || abs(x - f.x) > f.r + 8 || abs(v - f.z) > f.r + 8) continue
+      const d = hypot(x - f.x, v - f.z)
+      h = mix(f.h, h, smooth((d - f.r) / 8))
+    }
+    if (i) {
+      const r = hypot((x + 92) * 0.78, v + 62)
+      h = mix(14, h, smooth((r - 25) / 15))
+      if (r < 23) h -= 2 * smooth((23 - r) / 4)
+    }
+    return h
+  }
+  function bytes(s) {
+    const b = atob(s),
+      a = new Uint8Array(b.length)
+    for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i)
+    return a
+  }
+  async function unpack() {
+    const resposta = await fetch(url(pacote), { signal })
+    if (!resposta.ok) throw Error('Modelos indisponíveis')
+    const model = await resposta.json()
+    await Promise.all(
+      Object.entries(model).map(async ([id, s]) => {
+        const buf = await new Response(
+          new Blob([bytes(s)]).stream().pipeThrough(new DecompressionStream('gzip')),
+        ).json()
+        const d = buf.d,
+          n = max(...d),
+          rgb = Float32Array.from(bytes(buf.c), (c) => (c / 255) ** 2.2),
+          index =
+            rgb.length > 196605
+              ? new Uint32Array(bytes(buf.i).buffer)
+              : new Uint16Array(bytes(buf.i).buffer)
+        if (signal.aborted) return
+        const frames = buf.v.map((v, j) => {
+          const a = Float32Array.from(
+              new Int16Array(bytes(v).buffer),
+              (q, k) => (q * n) / 39000 + (k % 3 === 1 ? d[1] / 2 : 0),
+            ),
+            b = Float32Array.from(new Int8Array(bytes(buf.n[j]).buffer), (q) => q / 127),
+            geom = new T.BufferGeometry()
+          geom.setAttribute('position', new T.BufferAttribute(a, 3))
+          geom.setAttribute('color', new T.BufferAttribute(rgb, 3))
+          geom.setAttribute('normal', new T.BufferAttribute(b, 3))
+          geom.setIndex(new T.BufferAttribute(index, 1))
+          return geom
+        })
+        files[id] = { d, frames }
+      }),
+    )
+  }
+  const common = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
+    boxGeo = new T.BoxGeometry(),
+    paints = {}
+  function paint(c) {
+    paints[c] ??= new T.MeshLambertMaterial({ color: c })
+    return paints[c]
+  }
+  function mesh(geo, mat, x, y, z, parent = scene) {
+    const o = new T.Mesh(geo, mat)
+    o.position.set(x, y, z)
+    o.castShadow = o.receiveShadow = true
+    parent.add(o)
+    return o
+  }
+  function cube(parent, x, y, z, w, h, d, col, angle = 0) {
+    const o = mesh(boxGeo, paint(col), x, y, z, parent)
+    o.scale.set(w, h, d)
+    o.rotation.y = angle
+    return o
+  }
+  function shape(id, x, y, z, h, dir = 0, parent = scene) {
+    const f = files[id],
+      o = mesh(f.frames[0], common, x, y, z, parent)
+    o.scale.setScalar(h / f.d[1])
+    o.rotation.y = dir
+    o.name = id
+    return o
+  }
+  function actor(id, h) {
+    const o = shape(id, 0, 0, 0, h)
+    o.frustumCulled = false
+    return o
+  }
+  let personalizado = null,
+    ultimoQuadro = 0
+  function stepAnim(o, moving) {
+    if (personalizado && o === hero) {
+      personalizado.animar(moving, opts.fast, !onGround && !ride, min(0.1, time - ultimoQuadro))
+      ultimoQuadro = time
+      return
+    }
+    o.geometry = files[o.name].frames[moving ? (Math.floor(time * 11) % 8) + 1 : 0]
+  }
+  function solid(x, z, w, d, ang = 0, home = false, base = land(x, z), height = 6) {
+    const c = R.ColliderDesc.cuboid(w / 2, height / 2, d / 2)
+      .setTranslation(x, base + height / 2 - 0.08, z)
+      .setRotation({ x: 0, y: sin(ang / 2), z: 0, w: cos(ang / 2) })
+    const hit = world.createCollider(c)
+    ;(home ? homeSolids : solids).push({ x, z, w, d, ang, hit })
+    return hit
+  }
+  const mtx = new T.Object3D()
+  function put(id, x, z, h, a = 0, block = 0, off = 0, idist = 0) {
+    const f = files[id],
+      k = h / f.d[1],
+      y = land(x, z) + off,
+      w = f.d[0] * k,
+      d = f.d[2] * k
+    mtx.position.set(x, y, z)
+    mtx.scale.setScalar(k)
+    mtx.rotation.set(0, a, 0)
+    mtx.updateMatrix()
+    const item = {
+      id,
+      x,
+      y,
+      z,
+      h,
+      w,
+      d,
+      m: mtx.matrix.clone(),
+      dist: idist || clamp(max(h, w) * 8, 12, 136),
+      visible: true,
+    }
+    const lz = z - lotZ(island(z))
+    if (abs(x - lotX) < 16 && lz > -16 && lz < 12) return item
+    if (!block && ['post', 'seat', 'stone', 'flag2', 'umb', 'parasol'].includes(id))
+      block = id === 'seat' ? 0.76 : id === 'stone' ? 0.53 : 0.16
+    if (block)
+      item.collider = solid(
+        x,
+        z,
+        max(0.23, block * w),
+        max(0.23, block * d),
+        a,
+        false,
+        y,
+        max(0.42, h),
+      )
+    batch[id] ??= { items: [] }
+    batch[id].items.push(item)
+    if (h > 1.6 && y > 0) shadows.push([x, z, min(w, d) * 0.56])
+    return item
+  }
+  const shadows = []
+  function makeBatches() {
+    for (const [id, b] of Object.entries(batch)) {
+      const m = new T.InstancedMesh(files[id].frames[0], common, b.items.length)
+      b.mesh = m
+      m.frustumCulled = false
+      m.castShadow = m.receiveShadow = true
+      m.instanceMatrix.setUsage(T.DynamicDrawUsage)
+      scene.add(m)
+    }
+  }
+  let lastX = 9e5,
+    lastZ = 9e5,
+    lastAngle = 0
+  function updateBatches(cam) {
+    if (
+      !camDirty &&
+      abs(user.x - lastX) + abs(user.z - lastZ) < 0.65 &&
+      abs(yaw - lastAngle) < 0.11
+    )
+      return
+    lastX = user.x
+    lastZ = user.z
+    lastAngle = yaw
+    camDirty = false
+    const view = new T.Frustum().setFromProjectionMatrix(
+        new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
+      ),
+      sphere = new T.Sphere()
+    for (const [id, b] of Object.entries(batch)) {
+      let m = b.mesh,
+        n = 0,
+        nearest = 99999
+      for (const a of b.items) {
+        if (
+          !a.visible ||
+          (editing && a.h > 2 && abs(a.x - lotX) < 21 && abs(a.z - lotZ(editI)) < 21)
+        )
+          continue
+        const d = (a.x - user.x) ** 2 + (a.z - user.z) ** 2
+        if ((!mission && d > a.dist * a.dist) || (editing && d > 2300) || (mission && d > 3900))
+          continue
+        sphere.center.set(a.x, a.y + a.h * 0.5, a.z)
+        sphere.radius = max(a.w, a.h, a.d) * 0.8 + 1.9
+        if (d > 380 && !view.intersectsSphere(sphere)) continue
+        if (!editing && !mission && d < 1300) {
+          const dx = cam.position.x - user.x,
+            dz = cam.position.z - user.z,
+            t = ((a.x - user.x) * dx + (a.z - user.z) * dz) / (dx * dx + dz * dz)
+          if (
+            hypot(cam.position.x - a.x, cam.position.z - a.z) < max(a.w, a.d) * 0.58 + 0.3 &&
+            cam.position.y < a.y + a.h + 0.3
+          )
+            continue
+          if (
+            t > 0.02 &&
+            t < 1.32 &&
+            hypot(a.x - user.x - dx * t, a.z - user.z - dz * t) < max(0.85, min(a.w, a.d) * 0.51) &&
+            a.y + a.h > mix(user.y + 0.85, cam.position.y, t) - 0.15
+          )
+            continue
+        }
+        nearest = min(nearest, d)
+        m.setMatrixAt(n++, a.m)
+      }
+      m.castShadow = nearest < 940
+      m.count = n
+      m.visible = !!n
+      m.instanceMatrix.needsUpdate = true
+    }
+  }
+  function setup() {
+    renderer = new T.WebGLRenderer({
+      antialias: true,
+      canvas: $('#view'),
+      powerPreference: 'high-performance',
+    })
+    renderer.setPixelRatio(min(1.6, devicePixelRatio))
+    renderer.shadowMap.enabled = true
+    renderer.shadowMap.type = T.PCFShadowMap
+    renderer.shadowMap.autoUpdate = false
+    scene.background = new T.Color(0x91deff)
+    scene.fog = new T.FogExp2(0xbeeafa, 0.0103)
+    scene.add(new T.HemisphereLight(0xfffbf9, 0xffe7de, 1.54))
+    sun = new T.DirectionalLight(0xfff4d5, 2.28)
+    sun.castShadow = true
+    sun.shadow.mapSize.set(1024, 1024)
+    Object.assign(sun.shadow.camera, {
+      left: -26,
+      right: 26,
+      top: 26,
+      bottom: -26,
+      near: 0.5,
+      far: 122,
+    })
+    sun.shadow.camera.updateProjectionMatrix()
+    sun.shadow.normalBias = 0.034
+    sun.shadow.bias = -0.00026
+    sun.shadow.radius = 2
+    scene.add(sun, sun.target)
+    sky = mesh(
+      new T.SphereGeometry(362, 36, 24),
+      new T.ShaderMaterial({
+        side: T.BackSide,
+        depthWrite: false,
+        vertexShader:
+          'varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+        fragmentShader:
+          'varying vec3 w;void main(){float h=normalize(w).y;gl_FragColor=vec4(mix(vec3(.83,.958,1.),vec3(.19,.704,.994),smoothstep(-.08,.42,h)),1.);}',
+      }),
+      0,
+      0,
+      0,
+    )
+    sky.castShadow = false
+    const clouds = new T.InstancedMesh(
+      new T.SphereGeometry(1, 9, 7),
+      new T.MeshBasicMaterial({ color: 0xfffcf4, fog: false }),
+      120,
+    )
+    sky.add(clouds)
+    for (let k = 0; k < 24; k++) {
+      const a = (k * TAU) / 24,
+        y = between(24, 84)
+      for (let j = 0; j < 5; j++) {
+        const s = between(5, 12)
+        mtx.position.set(
+          cos(a) * 235 + between(-16, 16),
+          y + s * 0.34,
+          sin(a) * 235 + between(-13, 13),
+        )
+        mtx.rotation.set(0, 0, 0)
+        mtx.scale.set(s * 1.8, s * 0.85, s * 1.5)
+        mtx.updateMatrix()
+        clouds.setMatrixAt(k * 5 + j, mtx.matrix)
+      }
+    }
+    const c = document.createElement('canvas')
+    c.width = c.height = 512
+    const q = c.getContext('2d')
+    q.fillStyle = '#24c0d9'
+    q.fillRect(0, 0, 512, 512)
+    for (let i = 0; i < 250; i++) {
+      q.fillStyle = pick(['#8df6fa88', '#479bd225', '#fff7bb55'])
+      q.beginPath()
+      q.ellipse(rnd() * 512, rnd() * 512, between(2, 17), between(1, 3), 0, 0, TAU)
+      q.fill()
+    }
+    const t = new T.CanvasTexture(c)
+    t.wrapS = t.wrapT = T.RepeatWrapping
+    t.repeat.set(68, 68)
+    t.colorSpace = T.SRGBColorSpace
+    sea = mesh(new T.PlaneGeometry(1600, 2000), new T.MeshBasicMaterial({ map: t }), 0, 0.04, -350)
+    sea.rotation.x = -PI / 2
+    sea.castShadow = false
+    world = new R.World({ x: 0, y: -A.MUNDO.gravidade, z: 0 })
+    controller = world.createCharacterController(A.CORPO.folga)
+    controller.setMaxSlopeClimbAngle((A.MUNDO.sobeAte * PI) / 180)
+    controller.enableAutostep(A.MUNDO.degrau, 0.16, false)
+    controller.enableSnapToGround(0.26)
+    body = world.createCollider(R.ColliderDesc.capsule(A.CORPO.meiaAltura, A.CORPO.raio))
+    const texture = document.createElement('canvas')
+    texture.width = texture.height = 128
+    const pen = texture.getContext('2d'),
+      gradient = pen.createRadialGradient(64, 64, 0, 64, 64, 64)
+    gradient.addColorStop(0, '#562d12a6')
+    gradient.addColorStop(0.54, '#47281866')
+    gradient.addColorStop(1, '#48200200')
+    pen.fillStyle = gradient
+    pen.fillRect(0, 0, 128, 128)
+    shadow = mesh(
+      new T.PlaneGeometry(1.58, 1.18),
+      new T.MeshBasicMaterial({
+        map: new T.CanvasTexture(texture),
+        transparent: true,
+        depthWrite: false,
+      }),
+      0,
+      0,
+      0,
+    )
+    shadow.castShadow = false
+    shadow.rotation.x = -PI / 2
+    hero = actor('hero', 1.62)
+    if (Object.keys(perfil.avatar.slots).length) {
+      vestirAvatar(perfil.avatar, signal)
+        .then((avatar) => {
+          if (signal.aborted) return
+          personalizado = avatar
+          hero.removeFromParent()
+          hero = avatar.grupo
+          hero.visible = !editing
+          scene.add(hero)
+          camDirty = true
+        })
+        .catch((e) => {
+          if (!signal.aborted) perfil.falhaAvatar(e)
+        })
+    }
+    capi = actor('capi', 1.67)
+    pup = actor('dog', 0.8)
+  }
+
+  function onDeck(x, z) {
+    return g.phase >= 5 && z < bz && z > ez && abs(x) <= 2.17
+  }
+  function dry(x, z) {
+    if (z < bz && z > ez && abs(x) < 2.61 && g.phase >= 5) return onDeck(x, z)
+    if (z < -730 && hypot((x + 92) * 0.78, z + 762) < 21.65) return false
+    return land(x, z) > 0.38
+  }
+  function obstacles(x, z, r) {
+    return [...solids, ...buildings.flatMap((h) => h.colliders)]
+      .filter(
+        (a) => abs(x - a.x) < r + a.w + a.d && abs(z - a.z) < r + a.d + a.w && a.hit.isEnabled(),
+      )
+      .map((a) => ({ ...a, s: sin(a.ang), c: cos(a.ang) }))
+  }
+  function openAt(x, z, list, pad = A.CORPO.raio + 0.1) {
+    return (
+      dry(x, z) &&
+      !list.some((b) => {
+        const dx = x - b.x,
+          dz = z - b.z
+        return (
+          abs(dx * b.c - dz * b.s) < b.w * 0.5 + pad && abs(dx * b.s + dz * b.c) < b.d * 0.5 + pad
+        )
+      })
+    )
+  }
+  function nearestDry(x, z, list, r = 7) {
+    if (openAt(x, z, list)) return { x, z }
+    for (let j = 0.4; j <= r; j += 0.4)
+      for (let k = 0; k < TAU; k += 0.32 / j) {
+        const a = x + j * sin(k),
+          b = z + j * cos(k)
+        if (openAt(a, b, list)) return { x: a, z: b }
+      }
+  }
+  function safeLanding() {
+    if (g.phase < 5 && island()) {
+      place(11, 30, 0.18)
+      return
+    }
+    const p = nearestDry(user.x, user.z, obstacles(user.x, user.z, 22), 20)
+    if (!p) place(11, 30, 0.18)
+    else if (p.x !== user.x || p.z !== user.z) place(p.x, p.z, yaw)
+  }
+  let beacon
+  function pointWalk() {
+    let a = caster.intersectObjects(ground, false).find((r) => r.point.y > 0.1)?.point
+    if (g.phase >= 5) {
+      const slope = (bridge.origem.y - bridge.destino.y) / (bz - ez)
+      const q = caster.ray.intersectPlane(
+        new T.Plane(new V(0, 1, -slope), slope * bz - bridge.origem.y - 0.09),
+        new V(),
+      )
+      if (q && onDeck(q.x, q.z) && (!a || q.distanceTo(cam.position) < a.distanceTo(cam.position)))
+        a = q
+    }
+    if (!a || !dry(a.x, a.z)) {
+      goal = null
+      camDirty = true
+      return toast('Toque em terra firme ou na ponte aberta.')
+    }
+    routeTo(a.x, a.z)
+  }
+  function routeTo(x, z) {
+    goal = null
+    camDirty = true
+    const dist = hypot(user.x - x, user.z - z)
+    if (dist > 100) return toast('Escolha um ponto mais perto ou use o mapa.')
+    const list = obstacles(user.x, user.z, dist + 18),
+      end = nearestDry(x, z, list, 3)
+    if (!end) return toast('Toque num lugar livre ao lado.')
+    function straight(p, q) {
+      const n = Math.ceil(hypot(p.x - q.x, p.z - q.z) / 0.25)
+      for (let j = 1; j <= n; j++)
+        if (!openAt(mix(p.x, q.x, j / n), mix(p.z, q.z, j / n), list)) return false
+      return true
+    }
+    const path = [end]
+    if (!straight(user, end)) {
+      const queue = [],
+        seen = new Map(),
+        step = 0.55
+      function add(i, j, prev, d) {
+        const k = i + 1024 * j
+        if (seen.has(k) && seen.get(k) <= d) return
+        const x = user.x + i * step,
+          z = user.z + j * step
+        if (prev && !openAt(x, z, list)) return
+        const f = d + hypot(end.x - x, end.z - z) * 1.13,
+          node = { x, z, i, j, d, f, prev }
+        seen.set(k, d)
+        let a = 0,
+          b = queue.length
+        while (a < b) {
+          const n = (a + b) >> 1
+          if (queue[n].f > f) a = n + 1
+          else b = n
+        }
+        queue.splice(a, 0, node)
+      }
+      add(0, 0, null, 0)
+      let ok = false
+      for (let l = 0; l < 4300 && queue.length; l++) {
+        let p = queue.pop()
+        if (hypot(p.x - end.x, p.z - end.z) < 2 && straight(p, end)) {
+          while (p.prev) {
+            if (!straight(p.prev, path[0])) path.unshift(p)
+            p = p.prev
+          }
+          ok = true
+          break
+        }
+        for (const [a, b] of [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ])
+          add(p.i + a, p.j + b, p, p.d + step)
+      }
+      if (!ok) return toast('Não encontrei passagem. Tente um ponto mais perto.')
+    }
+    goal = { ...end, path, best: Infinity, stall: 0 }
+    if (!beacon) {
+      beacon = mesh(
+        new T.RingGeometry(0.38, 0.59, 40),
+        new T.MeshBasicMaterial({ color: 0xffdc32, side: T.DoubleSide }),
+        0,
+        0,
+        0,
+      )
+      beacon.rotation.x = -PI / 2
+      beacon.castShadow = false
+    }
+    beacon.position.set(end.x, terrain(end.x, end.z) + 0.18, end.z)
+  }
+
+  // Construção e colisões dos dois lotes
+  const area = { x0: -16, x1: 16, z0: -16, z1: 12 },
+    baseLot = { ...A.LOTE_DA_CASA_GRANDE, ocupadas: [], area },
+    lots = [baseLot, { ...A.loteDaCabana('bosque', area), limites: baseLot.limites }]
+  function firstHouse(i) {
+    const obra = structuredClone(baseLot.obraInicial)
+    if (i) obra.paredes = structuredClone(baseLot.paredesTravadas)
+    return {
+      obra,
+      roof: i ? 1 : 0,
+      decor: [
+        ['bed', -4, -6, 0],
+        ['desk', -0.5, -6.8, 0],
+        ['sofa', -3.6, -2, 1],
+        ['bear', -1, -1.5, 0],
+        ['floorlamp', -5.44, -3.53, 0],
+        ['pot', 5, -1, 0],
+        ['pot', 0.35, 1, 0],
+        ['pot', 4.7, 1, 0],
+        ['flowers', -2.7, 1.12, 0],
+        ['bush', -5.68, 1.22, 1],
+        ['post', 6.7, 1, 0],
+        ['bench', -9, 3, 0.22],
+        ['sakura', -10, -2, 0],
+        ['orchard', -13, 6, 0],
+        ['sakura', -12, -12, 0],
+        ['orchard', 12, -12, 0],
+        ['bush', 11, 3, 0],
+        ['flowers', 11, 5, 0],
+        ['orchard', 11, -4, 0],
+        ['flowers', 7.2, 3, 0],
+        ['bush', -7.66, 1.35, 0],
+      ],
+    }
+  }
+  const furniture = {
+    bed: [1.56, 'Cama'],
+    desk: [1.38, 'Mesa'],
+    sofa: [1.47, 'Sofá'],
+    chair: [1.3, 'Poltrona'],
+    bear: [0.86, 'Ursinho'],
+    stool: [0.74, 'Banco'],
+    floorlamp: [2.04, 'Luminária'],
+    pot: [0.94, 'Vaso'],
+    flowers: [0.65, 'Floreira'],
+    bush: [1.16, 'Arbusto'],
+    bench: [1.05, 'Banco'],
+    sakura: [6, 'Cerejeira'],
+    orchard: [4, 'Laranjeira'],
+    post: [2.86, 'Luz'],
+    parasol: [3.4, 'Guarda-sol'],
+    tent: [2.7, 'Barraca'],
+    mush: [1.1, 'Cogumelo'],
+  }
+  let buildings = [],
+    editing = false,
+    editI = 0,
+    temp,
+    history = [],
+    redo = [],
+    tool = 'room',
+    tab = 0,
+    mark = null,
+    angle = 0,
+    editCam,
+    editZoom = 1,
+    editPan = { x: 0, z: 0 },
+    inside = false,
+    layoutGrid,
+    ghost
+  function consolidate(group) {
+    const list = []
+    group.updateMatrixWorld(true)
+    for (const child of [...group.children]) {
+      if (!child.isMesh || child.geometry !== boxGeo) continue
+      const geo = boxGeo.clone()
+      child.updateMatrix()
+      geo.applyMatrix4(child.matrix)
+      const rgb = new Float32Array(24 * 3)
+      for (let j = 0; j < 24; j++) child.material.color.toArray(rgb, j * 3)
+      geo.setAttribute('color', new T.BufferAttribute(rgb, 3))
+      list.push(geo)
+      group.remove(child)
+    }
+    if (list.length) {
+      const merged = mergeGeometries(list)
+      const o = mesh(merged, common, 0, 0, 0, group)
+      o.userData.join = true
+      for (const x of list) x.dispose()
+    }
+  }
+  const roofs = [
+    ['#ef5338', '#ae3223', '#ffe29b'],
+    ['#129d99', '#086672', '#fff2c2'],
+    ['#9262df', '#653ca1', '#ffe8dd'],
+    ['#196bd7', '#10479f', '#f6faff'],
+  ]
+  function buildHouse(i, design = g.houses[i]) {
+    const prev = buildings[i]
+    if (prev) {
+      scene.remove(prev.group)
+      prev.group.traverse((o) => {
+        if (o.userData.join) o.geometry.dispose()
+      })
+      for (const a of prev.colliders) world.removeCollider(a.hit, true)
+    }
+    const group = new T.Group(),
+      upper = new T.Group(),
+      lower = new T.Group(),
+      ox = lotX,
+      oz = lotZ(i),
+      h = land(ox, oz) + 0.05,
+      obra = design.obra,
+      plan = A.planta(obra, lots[i]),
+      [tile, dark, wall] = roofs[design.roof],
+      wood = '#a45932',
+      tan = '#e6984d'
+    group.add(upper, lower)
+    scene.add(group)
+    group.position.set(ox, h, oz)
+    homeSolids = []
+    const block = (x, z, w, d, angle = 0, height = 3.46) => {
+      if (!editing) solid(x + ox, z + oz, w, d, angle, true, h, height)
+    }
+    function panel(x, y, z, w, dy, d, c, dir = 0, p = lower) {
+      return cube(p, x, y, z, w, dy, d, c, dir)
+    }
+    for (const room of plan.comodos) {
+      const colors = {
+        tabua: ['#eeb470', '#f5c486'],
+        azulejo: ['#b3e6ec', '#e7ffff'],
+        ladrilho: ['#faab76', '#ffebd5'],
+      }[room.quarto && design.baseFloor ? design.baseFloor : room.piso]
+      for (const c of room.celulas)
+        panel(c.x + 0.5, 0.01, c.z + 0.5, 1, 0.07, 1, colors[abs(c.x + c.z) % 2])
+      const r = A.retanguloDoComodo(room)
+      if (!r) {
+        for (const c of room.celulas) panel(c.x + 0.5, 3.6, c.z + 0.5, 1, 0.31, 1, tile, 0, upper)
+        continue
+      }
+      const w = r.x1 - r.x0,
+        d = r.z1 - r.z0,
+        x = (r.x0 + r.x1) / 2,
+        z = (r.z0 + r.z1) / 2
+      for (const side of [-1, 1]) {
+        const slope = Math.atan(0.5),
+          o = panel(
+            x,
+            3.45 + d / 8,
+            z + (side * d) / 4,
+            w + 0.94,
+            0.33,
+            (d * 0.5 + 0.85) * 1.12,
+            tile,
+            0,
+            upper,
+          )
+        o.rotation.x = side * slope
+        for (let j = 0; j <= d; j++) {
+          const f = j * 0.5 + 0.21
+          panel(
+            x,
+            3.62 + (d / 2 - f) * 0.5,
+            z + side * f,
+            w + 1,
+            0.12,
+            0.16,
+            j % 2 ? tile : dark,
+            0,
+            upper,
+          )
+        }
+        panel(x, 3.21, z + side * (d / 2 + 0.58), w + 1.08, 0.24, 0.25, '#fff6d9', 0, upper)
+        for (const n of [-1, 1])
+          panel(
+            x + n * (w / 2 + 0.48),
+            3.56 + d / 8,
+            z + (side * d) / 4,
+            0.24,
+            0.32,
+            (d * 0.5 + 0.88) * 1.12,
+            '#fff0c7',
+            0,
+            upper,
+          ).rotation.x = side * slope
+      }
+      for (let j = 0; j < d; j++)
+        panel(x, 3.51 + j * 0.25, z, w, 0.28, (d - j) * 0.98, wall, 0, upper)
+      panel(x, 3.63 + d / 4, z, w + 1.2, 0.4, 0.48, dark, 0, upper)
+      if (w >= 8) {
+        panel(x - w * 0.26, 3.73 + d / 4, z - 0.9, 1, 0.5 + d * 0.24, 1, wood, 0, upper)
+        panel(x - w * 0.26, 4.02 + d * 0.36, z - 0.9, 1.26, 0.38, 1.26, '#ffdcaf', 0, upper)
+      }
+    }
+    for (const k of plan.paredes) {
+      const ar = A.arestaDaChave(k),
+        zAxis = ar.eixo === 'z',
+        x = ar.x + (zAxis ? 0 : 0.5),
+        z = ar.z + (zAxis ? 0.5 : 0),
+        rot = zAxis ? PI / 2 : 0,
+        ap = obra.aberturas[A.aberturaEm(obra, ar)]
+      const edge = (v, y, w, t, c, dep = 0.24, part = upper) =>
+        panel(x + (zAxis ? 0 : v), y, z + (zAxis ? v : 0), w, t, dep, c, rot, part)
+      if (ap?.tipo !== 'porta') {
+        edge(0, 0.14, 1, 0.28, ap ? '#4ebbe9' : wood, 0.32, lower)
+        edge(0, 0.65, 1, 0.86, wall)
+        block(x, z, zAxis ? 0.18 : 1, zAxis ? 1 : 0.18)
+        if (!ap) edge(0, 1.84, 1, 1.6, wall)
+        else {
+          edge(0, 1.81, 1, 1.58, '#52b6df', 0.21)
+          edge(0, 1.84, 1, 0.095, '#fffcea', 0.31)
+          edge(0, 1.84, 0.09, 1.58, '#fffcea', 0.31)
+          edge(0, 1.1, 1, 0.17, wood, 0.54)
+          edge(0, 2.62, 1, 0.14, wood, 0.38)
+        }
+      } else {
+        edge(0, 0.04, 1, 0.1, tan, 0.6, lower)
+      }
+      edge(0, 3, 1, 0.87, wall)
+      edge(0, 3.34, 1, 0.18, wood, 0.34)
+      if (!ap && (ar.x + ar.z) % 3 === 0) edge(-0.42, 1.75, 0.13, 3.5, tan, 0.29)
+    }
+    for (const ap of obra.aberturas) {
+      const v = ap.eixo === 'z',
+        len = A.LARGURA_DA_ABERTURA[ap.tipo],
+        door = ap.tipo === 'porta'
+      for (const t of [0, len])
+        panel(
+          ap.x + (v ? 0 : t),
+          door ? 1.41 : 1.87,
+          ap.z + (v ? t : 0),
+          0.22,
+          door ? 2.84 : 1.75,
+          0.35,
+          wood,
+          v ? PI / 2 : 0,
+          upper,
+        )
+      if (door)
+        panel(
+          ap.x + (v ? 0 : len / 2),
+          2.73,
+          ap.z + (v ? len / 2 : 0),
+          len + 0.46,
+          0.31,
+          0.53,
+          wood,
+          v ? PI / 2 : 0,
+          upper,
+        )
+    }
+    for (const t of obra.cercas)
+      for (const a of A.arestasDoTrecho(t)) {
+        const v = a.eixo === 'z',
+          x = a.x + (v ? 0 : 0.5),
+          z = a.z + (v ? 0.5 : 0)
+        for (const y of [0.3, 0.7]) panel(x, y, z, 1, 0.17, 0.11, tan, v ? PI / 2 : 0)
+        panel(a.x, 0.5, a.z, 0.17, 1, 0.17, wood)
+        block(x, z, v ? 0.1 : 1, v ? 1 : 0.1, 0, 1.02)
+      }
+    for (const c of obra.caminhos) panel(c.x + 0.5, 0.034, c.z + 0.5, 0.98, 0.064, 0.98, '#e1c7a0')
+    if (i === 0) panel(2.5, 0.03, 1, 5, 0.08, 2, '#ca8c4c')
+    for (const [idx, [id, x, z, dir]] of design.decor.entries()) {
+      const size = furniture[id][0]
+      const o = shape(id, x, 0.078, z, size, (dir * PI) / 2, lower),
+        d = files[id].d
+      const w = (size * d[0]) / d[1],
+        l = (size * d[2]) / d[1]
+      o.userData.decorIndex = idx
+      const f = ['sakura', 'orchard', 'parasol'].includes(id) ? 0.21 : id === 'flowers' ? 0.7 : 0.88
+      block(x, z, max(0.2, w * f), max(0.2, l * f), (dir * PI) / 2, size + 0.12)
+    }
+    consolidate(lower)
+    consolidate(upper)
+    upper.visible = !editing
+    buildings[i] = {
+      group,
+      upper,
+      plan,
+      colliders: homeSolids,
+      tall: lower.children.filter((o) => ['orchard', 'sakura', 'parasol', 'tent'].includes(o.name)),
+    }
+    camDirty = true
+    if (!editing) world.step()
+  }
+  function boxOf([id, x, z, a]) {
+    const [w, h, d] = files[id].d,
+      k = furniture[id][0] / h,
+      c = abs(cos((a * PI) / 2)),
+      s = abs(sin((a * PI) / 2))
+    return { x, z, w: (w * c + d * s) * k, d: (d * c + w * s) * k }
+  }
+  function overlapBox(a, b, m = 0) {
+    return abs(a.x - b.x) < (a.w + b.w) / 2 + m && abs(a.z - b.z) < (a.d + b.d) / 2 + m
+  }
+  function conflict(entry, design, plan, ignore = -1, structureOnly = false) {
+    const p = boxOf(entry),
+      o = design.obra
+    if (!structureOnly) {
+      if (abs(p.x) + p.w / 2 > 16 || abs(p.z + 2) + p.d / 2 > 14)
+        return 'O objeto precisa caber na grade inteira.'
+      if (design.decor.some((d, j) => j !== ignore && overlapBox(p, boxOf(d))))
+        return 'Esse espaço já tem outro objeto.'
+    }
+    if (
+      ['orchard', 'tent', 'sakura', 'parasol', 'post'].includes(entry[0]) &&
+      plan.dentro.has(A.chaveDaCelula(A.celulaEm(p.x, p.z)))
+    )
+      return 'Deixe esse objeto no quintal.'
+    for (const a of o.aberturas)
+      if (a.tipo === 'porta') {
+        const v = a.eixo === 'z'
+        if (
+          overlapBox(p, {
+            x: a.x + (v ? 0 : 1.5),
+            z: a.z + (v ? 1.5 : 0),
+            w: v ? 2 : 3,
+            d: v ? 3 : 2,
+          })
+        )
+          return 'Deixe a passagem da porta livre.'
+      }
+    for (const k of [...plan.paredes, ...A.chavesDosTrechos(o.cercas)]) {
+      const a = A.arestaDaChave(k),
+        v = a.eixo === 'z'
+      if (
+        overlapBox(p, {
+          x: a.x + (v ? 0 : 0.5),
+          z: a.z + (v ? 0.5 : 0),
+          w: v ? 0.24 : 1,
+          d: v ? 1 : 0.24,
+        })
+      )
+        return 'O objeto encosta na parede ou na cerca.'
+    }
+  }
+  function accessible(design, plan) {
+    const o = design.obra,
+      blocks = new Set([...plan.paredes, ...A.chavesDosTrechos(o.cercas)])
+    for (const a of o.aberturas)
+      if (a.tipo === 'porta')
+        for (const k of A.arestasDaAbertura(a)) blocks.delete(A.chaveDaAresta(k))
+    const seen = new Set(),
+      rooms = new Set(),
+      queue = [[-17, 12]],
+      boxes = design.decor.map(boxOf)
+    for (let j = 0; j < queue.length; j++) {
+      const [x, z] = queue[j],
+        k = A.chaveDaCelula({ x, z })
+      if (x < -17 || x > 16 || z < -17 || z > 12 || seen.has(k)) continue
+      seen.add(k)
+      if (boxes.some((b) => overlapBox(b, { x: x + 0.5, z: z + 0.5, w: 0.39, d: 0.39 }))) continue
+      if (plan.dentro.has(k)) rooms.add(plan.comodoDe.get(k))
+      for (const [dx, dz] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ])
+        if (
+          !blocks.has(
+            A.chaveDaAresta({ x: x + max(0, dx), z: z + max(0, dz), eixo: dx ? 'z' : 'x' }),
+          )
+        )
+          queue.push([x + dx, z + dz])
+    }
+    return rooms.size === plan.comodos.length
+  }
+
+  function fresh() {
+    return {
+      phase: 0,
+      houses: [firstHouse(0), firstHouse(1)],
+      pos: null,
+      found: [],
+      pets: [],
+      farm: 0,
+      fruit: 0,
+      rides: 0,
+      dirs: [0, 0],
+      weather: false,
+      mark: 0,
+      mode: '',
+      signal: false,
+    }
+  }
+
+  const g = structuredClone(perfil.estado ?? fresh())
+  // Uma mudança de faixa preserva os lotes e as descobertas. Só uma sequência
+  // ainda incompleta precisa recomeçar se o conjunto de placas mudar.
+  if (g.phase === 3 && g.faixaDaTrilha !== faixa) {
+    Object.assign(g, { phase: 2, dirs: [0, 0], mode: '', etapa: 0, weather: false, signal: false })
+  }
+  const opts = {
+    reduce: g.reduce ?? matchMedia('(prefers-reduced-motion: reduce)').matches,
+    fast: g.fast ?? true,
+  }
+  let mission = false,
+    ride = null,
+    running = null,
+    activeMap = 0,
+    ultimo = ''
+  const fotos = []
+  function save() {
+    if (perfil.somenteLeitura || signal.aborted || perfil.pausa()) return false
+    g.reduce = opts.reduce
+    g.fast = opts.fast
+    const atual = JSON.stringify(g)
+    if (atual === ultimo) return true
+    if (!perfil.guardar(g)) {
+      toast('Não foi possível guardar. Confira o espaço disponível.')
+      return false
+    }
+    ultimo = atual
+    return true
+  }
+  function place(x, z, view = 0) {
+    jump = A.criarPulo()
+    accum = 0
+    user.x = x
+    user.z = z
+    user.y = terrain(x, z) + 0.12
+    user.vy = 0
+    goal = null
+    velocity = { x: 0, z: 0 }
+    user.angle = view + 0.22
+    yaw = view
+    zoom = 10.2
+    pitch = 0.23
+    camDirty = true
+    io = {}
+    onGround = true
+    tapJump = false
+  }
+
+  // Distribuição das trilhas e dos modelos
+  let trunk, alternate, wheel, sailing, stars, orchardPrize
+  const sites = [
+    [
+      ['Morada', -7, 45, 'house'],
+      ['Praça da Capi', 13, 26, 'paw-print'],
+      ['Parque', 62, 24, 'ferris-wheel'],
+      ['Horta da Íris', -79, 11, 'sprout'],
+      ['Moinho', -137, 75, 'wind'],
+      ['Porto do Nico', 25, 201, 'sailboat'],
+      ['Praia', 119, 134, 'umbrella'],
+      ['Pomar', -92, -76, 'apple'],
+      ['Farol', 10, -17, 'sun'],
+      ['Castelo', 112, -81, 'castle'],
+      ['Ponte', 0, -200, 'route'],
+      ['Mirante', -151, -119, 'mountain'],
+    ],
+    [
+      ['Cabana', -8, 55, 'house'],
+      ['Acampamento', -103, 60, 'tent'],
+      ['Lago da Lua', -88, -38, 'waves'],
+      ['Vila Cogumelo', -8, -128, 'trees'],
+      ['Clareira', 117, -46, 'rabbit'],
+      ['Casa na árvore', 153, 79, 'tree-pine'],
+      ['Ponte', 0, 254, 'route'],
+      ['Trilha da Capi', 10, 28, 'paw-print'],
+      ['Abrigo', 10, -8, 'heart'],
+      ['Ruínas', -144, -134, 'castle'],
+      ['Piquenique', 72, 137, 'apple'],
+      ['Bosque Rosa', 104, -154, 'flower-2'],
+    ],
+  ]
+  const tracks = [
+    [
+      [
+        [-8.5, 40],
+        [-8.5, 47],
+        [-8.5, 53],
+        [-2, 56],
+        [8, 47],
+        [9, 38],
+        [13, 26],
+        [13, 10],
+        [10, -17],
+        [2, -52],
+        [8, -94],
+        [0, -144],
+        [0, -205],
+      ],
+      [
+        [13, 26],
+        [35, 31],
+        [62, 24],
+        [88, 6],
+        [99, -42],
+        [112, -81],
+        [34, -86],
+        [8, -94],
+        [-44, -95],
+        [-92, -76],
+        [-151, -119],
+      ],
+      [
+        [13, 26],
+        [-7, 16],
+        [-41, 19],
+        [-79, 11],
+        [-95, -28],
+        [-92, -76],
+      ],
+      [
+        [62, 24],
+        [83, 66],
+        [119, 134],
+        [81, 169],
+        [25, 201],
+        [1, 143],
+        [-38, 90],
+        [-8.5, 54],
+      ],
+      [
+        [-79, 11],
+        [-137, 75],
+        [-38, 90],
+      ],
+      [
+        [-151, -119],
+        [-178, -19],
+        [-137, 75],
+      ],
+      [
+        [-137, 75],
+        [-117, 140],
+        [-64, 183],
+        [25, 201],
+      ],
+      [
+        [0, -144],
+        [44, -176],
+        [112, -81],
+      ],
+      [
+        [119, 134],
+        [172, 74],
+        [193, 9],
+        [112, -81],
+      ],
+    ],
+    [
+      [
+        [0, 263],
+        [26, 198],
+        [72, 137],
+        [56, 95],
+        [20, 67],
+        [3, 68],
+        [-8.5, 65],
+        [-8.5, 59],
+        [-8.5, 50],
+      ],
+      [
+        [20, 67],
+        [13, 49],
+        [10, 28],
+        [10, 21],
+        [3, 15],
+        [3, 6],
+        [10, -8],
+        [2, -52],
+        [-8, -128],
+        [-77, -154],
+        [-144, -134],
+        [-151, -48],
+        [-103, 60],
+      ],
+      [
+        [10, 21],
+        [17, 15],
+        [17, 6],
+        [10, -8],
+      ],
+      [
+        [3, 6],
+        [-8, 0],
+        [-54, 4],
+        [-88, -38],
+      ],
+      [
+        [17, 6],
+        [39, -2],
+        [117, -46],
+        [104, -154],
+        [-8, -128],
+      ],
+      [
+        [13, 49],
+        [70, 47],
+        [153, 79],
+        [117, -46],
+      ],
+      [
+        [-103, 60],
+        [-43, 68],
+        [-8.5, 65],
+      ],
+      [
+        [-103, 60],
+        [-144, 133],
+        [-24, 197],
+        [26, 198],
+      ],
+      [
+        [72, 137],
+        [128, 173],
+        [153, 79],
+      ],
+      [
+        [104, -154],
+        [24, -212],
+        [-8, -128],
+      ],
+      [
+        [117, -46],
+        [191, -103],
+        [217, 13],
+        [153, 79],
+      ],
+      [
+        [-103, 60],
+        [-176, 32],
+        [-211, -58],
+        [-144, -134],
+      ],
+    ],
+  ]
+  function decorate(i) {
+    const Z = offset(i),
+      paths = [],
+      safe = [],
+      road = [],
+      putL = (id, x, z, h, a = 0, b = 0, v = 0, d = 0) => put(id, x, z + Z, h, a, b, v, d)
+    function main(id, x, z, h, a = 0, block = 0.78) {
+      const o = putL(id, x, z, h, a, block, -0.07, 195)
+      safe.push([x, z, max(o.w, o.d) * 0.52])
+      return o
+    }
+    function grove(x, z, s, k = 0) {
+      const h = s * between(0.87, 1.12)
+      putL(
+        pick(
+          k === 3
+            ? ['sakura', 'sakura', 'oak']
+            : k === 2
+              ? ['palm']
+              : k || i
+                ? ['pine', 'pine2', 'oak', 'pine', 'tree']
+                : ['tree', 'oak', 'orchard', 'tree', 'sakura'],
+        ),
+        x,
+        z,
+        h,
+        rnd() * TAU,
+        0.14,
+        -0.18,
+        k === 2 ? 132 : 96,
+      )
+      if (rnd() < 0.68) putL('bush', x + 1, z + 0.83, h * 0.16, rnd() * TAU, 0, -0.1, 46)
+    }
+    for (const [x, z, r] of i
+      ? [
+          [-103, 60, 15],
+          [-8, -128, 24],
+          [153, 73, 12],
+          [-144, -140, 16],
+          [70, 132, 12],
+        ]
+      : [
+          [62, 17, 33],
+          [114, -97, 28],
+          [-78, 7, 29],
+          [-139, 65, 8],
+          [124, 126, 8],
+          [-93, -78, 16],
+          [10, -23, 9],
+          [38, 198, 6],
+          [26, 33, 12],
+        ])
+      flats.push({ i, x, z, r, h: land(x, z + Z) })
+    for (const p of tracks[i]) {
+      const pts = new T.CatmullRomCurve3(p.map(([x, z]) => new V(x, 0, z))).getSpacedPoints(
+        max(
+          8,
+          Math.round(
+            p.reduce((v, b, j) => v + (j ? hypot(b[0] - p[j - 1][0], b[1] - p[j - 1][1]) : 0), 0) /
+              1.6,
+          ),
+        ),
+      )
+      paths.push(pts)
+      road.push(...pts)
+    }
+    const tx = document.createElement('canvas')
+    tx.width = tx.height = 3072
+    const q = tx.getContext('2d'),
+      scale = tx.width / 640
+    q.scale(scale, scale)
+    q.translate(320, 320)
+    q.fillStyle = i ? '#79be55' : '#9edb58'
+    q.fillRect(-320, -320, 640, 640)
+    function dot(x, z, w, d, c) {
+      q.fillStyle = c
+      q.beginPath()
+      q.ellipse(x, z, w, d, 0, 0, TAU)
+      q.fill()
+    }
+    q.beginPath()
+    for (let k = 0; k <= 360; k++) {
+      const a = (k * TAU) / 360,
+        r = A.raioDoContorno(geo[i], a) - 6
+      q.lineTo(r * cos(a), r * sin(a))
+    }
+    q.closePath()
+    q.lineWidth = 28
+    q.strokeStyle = '#fcdf8c'
+    q.stroke()
+    for (let j = 0; j < 4500; j++) {
+      const x = between(-300, 300),
+        z = between(-300, 300)
+      dot(
+        x,
+        z,
+        between(1, 10),
+        between(1, 9),
+        pick(['#ffe45715', '#0fa25612', '#ffdd4010', '#3388350f']),
+      )
+    }
+    for (let j = 0; j < 52000; j++)
+      dot(
+        between(-290, 290),
+        between(-290, 290),
+        between(0.08, 0.38),
+        between(0.06, 0.21),
+        pick(['#fff99066', '#2e8d3535']),
+      )
+    q.lineCap = q.lineJoin = 'round'
+    for (let j = 0; j < 3; j++)
+      for (const [p, pts] of paths.entries()) {
+        q.beginPath()
+        for (const a of pts) q.lineTo(a.x, a.z)
+        q.strokeStyle = ['#d2d759', '#e9b75e', '#ffd98d'][j]
+        q.lineWidth = (i ? 4.2 : 5.4) + (p === 0 ? 1 : 0) - j * 0.52
+        q.stroke()
+      }
+    for (const a of road)
+      for (let j = 0; j < 5; j++)
+        dot(
+          a.x + between(-1.9, 1.9),
+          a.z + between(-1.9, 1.9),
+          between(0.06, 0.19),
+          between(0.04, 0.14),
+          pick(['#fff1b2', '#edbd72']),
+        )
+    for (const [label, x, z] of sites[i]) {
+      if (label === 'Morada' || label === 'Cabana') continue
+      const w = label === 'Parque' ? 23 : label.startsWith('Praça') ? 13 : 5.2
+      dot(x, z, w, w, '#f0bd69')
+      dot(x, z, w - 0.45, w - 0.45, '#ffe2a3')
+    }
+    const floor = i ? 50 : 40
+    q.fillStyle = i ? '#85c459' : '#a5d95d'
+    q.fillRect(lotX - 16, floor - 16, 32, 28)
+    for (let j = 0; j < 12; j++) dot(lotX + 2.5, floor + j + 0.5, 1.25, 0.56, '#f4d992')
+    for (const k of [-1, 1]) {
+      const z = i ? 250 : -196
+      putL('post', k * 4, z, 3.5, k === 1 ? PI : 0, 0.18)
+      putL('bush', k * 5, z + 0.6, 1.2)
+      putL('flowers', k * 5, z + 1.65, 0.7)
+    }
+    for (const a of [-1, 1]) {
+      for (let j = 0; j < (a > 0 ? 3 : 4); j++)
+        putL('fence', lotX + (4.7 + j * 3.7) * a + 2.5, floor + 12.4, 1, 0, 0.82)
+      for (let j = 0; j < 6; j++)
+        if (a === -1 || j === 0 || j >= 3)
+          putL('fence', lotX + a * 16.45, floor + 10 - j * 4, 1, -PI / 2, 0.77)
+      putL('post', -8.6 + 3.51 * a, floor + 13.25, 3, a > 0 ? PI : 0, 0.13)
+      for (let j = 0; j < 8; j++) {
+        const x = -8.5 + (4.1 + j * 0.92) * a
+        putL('bush', x, floor + 13.34, between(0.65, 1.12), rnd() * 2)
+        putL(j % 2 ? 'pink' : 'red', x, floor + 14.22, 0.62)
+      }
+    }
+    for (const [x, z, h] of [
+      [-29, floor - 11, 10],
+      [-31, floor + 3, 7],
+      [-30, floor + 6, 6],
+      [-29, floor - 3, 8],
+      [1, floor - 18, 6],
+      [-2, floor - 18, 7],
+      [-5, floor - 18, 8],
+    ])
+      grove(x, z, h, i ? 1 : 0)
+    if (!i) {
+      main('light2', 10, -23, 24, 0, 0.67)
+      for (let j = 0; j < 14; j++) {
+        const a = j * 0.46
+        if (cos(a) < 0.8)
+          putL('rock', 10 + sin(a) * 6, -23 + cos(a) * 6, between(1.4, 3.5), a, 0.44, -0.32)
+      }
+      main('home', 4, 8, 11, 0.4)
+      main('shop', 23, 11, 10, -0.45)
+      main('villa', -9, 8, 9, 0.4)
+      main('house', 27, 39, 10, -1.99)
+      main('market', 21, 28, 3.9, -1.27)
+      main('market', 22, 21, 3.9, -1.64)
+      main('well', 13, 22, 4)
+      main('board', 10, 26, 2.68, 0.48)
+      main('bench', 6, 30, 1.16, 1.11, 0.54)
+      main('parasol', 17, 34, 3.85, 0, 0.4)
+      for (const [x, z] of [
+        [7, 34],
+        [8, 16],
+        [19, 18],
+        [20, 34],
+        [-4, 18],
+        [25, 29],
+        [-2, 27],
+        [33, 15],
+      ])
+        putL('lamp', x, z, 4.15, 0, 0.15)
+      for (const [x, z, h] of [
+        [-9, 21, 6],
+        [2, 24, 6],
+        [3, 15, 7],
+        [-1, 34, 5.1],
+        [25, 20, 7.8],
+        [34, 37, 10],
+        [17, 39, 6.7],
+        [-18, 17, 10],
+        [-14, 22, 8],
+        [30, 3, 9],
+        [-30, 7, 9],
+        [29, 49, 6],
+        [24, 55, 8],
+        [10, 53, 6],
+      ])
+        grove(x, z, h)
+      for (const [x, z] of [
+        [6.9, 38],
+        [4, 21],
+        [22, 36],
+        [24, 15],
+        [2, 19],
+        [31, 41],
+        [-15, 19],
+        [-20, 23],
+      ]) {
+        putL('bush', x, z, 1.15, 0)
+        putL('flowers', x, z + 1.2, 0.62, 0.18)
+      }
+      for (const [x, z] of [
+        [32, 26],
+        [37, 37],
+        [49, 13],
+        [76, 32],
+        [64, 45],
+        [70, 42],
+        [81, 26],
+        [85, 20],
+        [38, 8],
+      ]) {
+        putL('flowers', x, z, 0.72, 0.3)
+        putL('post', x - 1, z - 0.65, 3.2, 0.3)
+      }
+      for (let j = 0; j < 12; j++) {
+        const a = (j * TAU) / 12,
+          x = 62 + cos(a) * 13,
+          z = 20 + sin(a) * 13
+        if (j % 3 !== 0) putL('seat', x, z, 1.04, -PI * 0.5 - a)
+      }
+      for (const [x, z] of [
+        [-21, 12],
+        [-18, 10],
+        [8, 39],
+        [11, 40],
+        [31, 31],
+        [41, 18],
+        [26, 8],
+        [48, 31],
+        [29, 35],
+      ]) {
+        putL('bush', x, z, 1.1, 0.3)
+        for (let j = 0; j < 6; j++)
+          putL(
+            ['tulip', 'pink', 'red', 'daisy'][j % 4],
+            x + j * 0.32 - 1,
+            z + 1,
+            0.54 + (j % 3) * 0.11,
+            j,
+          )
+      }
+      main('park', 64, -1, 33, -0.22, 0.56)
+      main('castle', 114, -101, 25)
+      main('coaster', 95, -76, 7, 0, 0.87)
+      main('pop', 46, 24, 4, 1)
+      main('ice', 80, 36, 9, -0.68)
+      main('baloes', 81, 9, 9)
+      main('train', 50, 3, 3.2)
+      main('seat', 64, 35, 1, PI)
+      main('bouncy', 47, 43, 2.9, 0, 0.32)
+      wheel = shape('circus', 61, land(61, 17), 17, 9)
+      solid(61, 17, 11, 11)
+      main('fountain', 118, -81, 3, 0, 0.55)
+      for (let j = 0; j < 14; j++) {
+        const a = (j * TAU) / 14
+        putL('flag2', 62 + sin(a) * 24, 24 + cos(a) * 22, 4.2, a)
+      }
+      for (const [x, z, h] of [
+        [-79, -2, 10],
+        [-102, 9, 7],
+        [-63, -11, 8],
+      ])
+        main(x === -79 ? 'barn' : x === -102 ? 'farm' : 'green', x, z, h)
+      main('mill', -139, 65, 17)
+      main('cart', -70, 16, 2)
+      main('pit', -87, 16, 3)
+      for (let j = 0; j < 4; j++)
+        for (let l = 0; l < 4; l++)
+          putL(j < 2 ? 'tomato' : 'carrots', -88 + j * 5, 24 + l * 2, j < 2 ? 1.4 : 0.76, 0)
+      for (let j = 0; j < 9; j++) {
+        putL('sunflower', -61, j * 2, 1.7)
+        putL('wheat', -114 + j * 2, 65, 1.4)
+      }
+      for (let j = 0; j < 5; j++)
+        for (let l = 0; l < 4; l++)
+          putL('orchard', -113 + j * 6, -76 - l * 7, 4.2, rnd() * TAU, 0.22)
+      for (let j = 0; j < 6; j++)
+        putL('sheep', -96 + rnd() * 14, 44 + rnd() * 12, 1.25, rnd() * TAU)
+      main('sakura', -151, -127, 16, 0, 0.13)
+      main('arch', -151, -117, 5, 0, 0)
+      main('surf', 124, 126, 7)
+      main('lighthouse', 38, 198, 18)
+      putL('ship', 11, 261, 13, 0.92, 0, -0.23 - land(11, 261), 132)
+      for (let j = 0; j < 7; j++) {
+        putL('umb', 92 + j * 5, 156 - j * 3, 3.4, j)
+        grove(110 + 4 * j, 146 - 4 * j, 7, 2)
+      }
+      for (let j = 0; j < 6; j++) {
+        const x = 25 + j * 6,
+          z = 252 + rnd() * 6
+        putL('boat', x, z, 4, rnd() * 2, 0, -0.12 - land(x, z), 88)
+      }
+    } else {
+      main('cabin', 10, -16, 7.5)
+      for (const k of [-1, 1]) {
+        for (let j = 0; j < 16; j++) {
+          const x = 10 + k * (16 + sin(j) * 3.8),
+            z = -21 + j * 3.14
+          if (abs(z - 2) > 4 && !(k === -1 && z > 16)) grove(x, z, between(6, 11), 1)
+        }
+        for (let j = 0; j < 7; j++) {
+          const a = -7 + j * 4
+          putL('bush', 10 + k * 11, a, between(1, 2.3))
+          putL('flowers', 10 + k * 11, a + 1, 0.68, 0.5)
+        }
+        for (let j = 0; j < 4; j++) putL('fence', 10 + k * 3.25, 5.6 + j * 3.54, 0.94, PI / 2, 0.65)
+        for (let j = 0; j < 26; j++) {
+          const x = 10 + k * between(2.8, 4.8),
+            z = between(-5, 19)
+          putL(pick(['pink', 'red', 'tulip', 'daisy']), x, z, 0.84, rnd() * 6)
+        }
+        for (let j = 0; j < 5; j++) {
+          putL('stone', 10 + k * between(13, 17), between(-12, -8), between(2, 4), j)
+        }
+        putL('post', 10 + k * 3.6, -8, 3.4, k > 0 ? PI : 0)
+      }
+      main('mushhouse', -16, -16, 10)
+      main('treehouse', 36, -18, 13, 0, 0.37)
+      main('treehouse', 153, 70, 19)
+      main('zoo', 10, 46, 5, 0, 0)
+      main('log', -7, -1, 3, 0, 0.64)
+      main('rock', 28, 2, 4)
+      trunk = main('rock', 17, 11, 3.4, 0, 0.63)
+      alternate = main('rock', 3, 11, 3.4, 0, 0.63)
+      for (const [x, z] of [
+        [-10, 13],
+        [31, 15],
+        [19, -8],
+        [1, -7],
+        [4, 29],
+        [20, 30],
+        [-13, 6],
+        [29, 30],
+        [23, -17],
+        [-12, -12],
+      ])
+        grove(x, z, between(7, 14), 1)
+      for (let j = 0; j < 12; j++) {
+        const a = (j * TAU) / 12
+        putL('mush', 10 + cos(a) * 2.35, 11 + sin(a) * 5, between(0.44, 1.44), j)
+      }
+      for (let j = 0; j < 4; j++) {
+        main('mushhouse', -29 + 13 * j, -142 + abs(j - 1) * 5, 9.5)
+        main('cap', -21 + j * 11, -116, 6, 0, 0.24)
+      }
+      for (let j = 0; j < 7; j++)
+        putL('tent', -107 + sin(j) * 10, 60 + cos(j) * 10, 3.2, j + PI, 0.58)
+      main('fire', -103, 57, 0.88)
+      main('treehouse', -131, 75, 17)
+      main('arch', -141, -138, 7, 0, 0)
+      main('castle2', -152, -146, 12)
+      main('castle2', -129, -147, 9)
+      for (let j = 0; j < 12; j++)
+        grove(104 + cos(j * 0.53) * 17, -154 + sin(j * 0.53) * 13, between(6, 11), 3)
+      for (let j = 0; j < 4; j++) putL('parasol', 62 + j * 6, 130, 3.3, j)
+      for (let j = 0; j < 16; j++) {
+        if (j === 4) continue
+        const a = (j * TAU) / 16
+        putL('rock', -92 + 31 * cos(a), -62 + 23 * sin(a), j > 8 ? between(5, 15) : 2, a, 0.48)
+      }
+      for (let j = 0; j < 4; j++)
+        putL('duck', -94 + sin(j) * 6, -62 + cos(j) * 5, 0.95, j, 0, 0.87, 84)
+      putL('boat2', -98, -49, 1.22, 0.67, 0, 0.82, 86)
+      const water = sea.material.map.clone()
+      water.repeat.set(3, 2)
+      water.needsUpdate = true
+      const lake = mesh(
+        new T.CircleGeometry(1, 72),
+        new T.MeshBasicMaterial({ map: water, color: 0xcafffc }),
+        -92,
+        12.91,
+        -762,
+      )
+      lake.rotation.x = -PI / 2
+      lake.scale.set(29, 21.9, 1)
+      lake.castShadow = false
+      for (let j = 0; j < 4; j++) {
+        const o = cube(scene, -98 + j * 3, 17.5, -781, 3.1, 10.2, 2, j % 2 ? 0x84ecfe : 0xb4ffff)
+        animated.push([o, 'fall', j])
+      }
+      for (const [id, x, z, h] of [
+        ['deer', 117, -49, 2.8],
+        ['squirrel', 149, 77, 1.2],
+        ['bunny', -7, -130, 1.3],
+        ['panda', 103, -157, 2],
+        ['duck', -86, -40, 1.2],
+        ['sheep', 73, 135, 1.6],
+      ]) {
+        const o = shape(id, x, land(x, z + Z), z + Z, h, 0.25)
+        pals.push({ id, x, z: z + Z, o, h })
+      }
+    }
+    for (let j = 0; j < (i ? 3350 : 1900); j++) {
+      const x = between(-288, 288),
+        z = between(-288, 288),
+        margin = A.raioDoContorno(geo[i], atan2(z, x)) - hypot(x, z)
+      if (
+        margin < 9 ||
+        gems.some(([a, b]) => hypot(a - x, b - z - Z) < 4) ||
+        (abs(x) < 6 && abs(z) > 166) ||
+        solids.some((o) => abs(o.x - x) < 4 && abs(o.z - z - Z) < 4) ||
+        (abs(x + 11) < 20 && abs(z - floor) < 18) ||
+        safe.some(([a, b, r]) => hypot(a - x, b - z) < r + 3) ||
+        sites[i].some(([, a, b]) => hypot(a - x, b - z) < 8) ||
+        (i && hypot((x + 92) * 0.78, z + 62) < 34) ||
+        (abs(x - 8) < 30 && abs(z - 20) < 43) ||
+        road.some((v) => abs(v.x - x) < 5 && abs(v.z - z) < 5)
+      )
+        continue
+      if (j % 8 === 1) putL('rock', x, z, between(1, 6), rnd() * 6, 0.51, -0.42)
+      else
+        grove(
+          x,
+          z,
+          between(4, i ? 14 : 9),
+          margin < 20 && !i ? 2 : z < -95 && x > 61 && i ? 3 : z < 0 ? 1 : 0,
+        )
+    }
+    for (let j = 0; j < road.length; j += 2) {
+      const a = road[j],
+        b = road[j + 1] || road[j - 1],
+        ang = atan2(b.z - a.z, b.x - a.x),
+        d = (rnd() < 0.5 ? -1 : 1) * between(3.4, 4.8),
+        x = a.x + sin(ang) * d,
+        z = a.z - cos(ang) * d
+      if ((abs(x + 11) < 16 && abs(z - floor) < 12) || (i && abs(x - 10) < 9 && z > -10 && z < 27))
+        continue
+      if (
+        safe.some(([a, b, r]) => hypot(a - x, b - z) < r + 1) ||
+        sites[i].some(([, a, b]) => hypot(a - x, b - z) < 3) ||
+        gems.some(([a, b]) => hypot(a - x, b - z - Z) < 2)
+      )
+        continue
+      if (j % 24 === 0) putL('post', x, z, 3, ang, 0.15)
+      else if (j % 6 === 0) putL('bush', x, z, 1.4, rnd() * 6)
+      else
+        for (let k = 0; k < 4; k++)
+          putL(
+            pick(
+              i ? ['mush', 'grass', 'leaf', 'daisy'] : ['pink', 'daisy', 'grass', 'tulip', 'red'],
+            ),
+            x + between(-0.65, 0.65),
+            z + between(-0.6, 0.6),
+            between(0.29, 0.8),
+            rnd() * 6,
+          )
+    }
+    for (let j = 0; j < 200; j++) {
+      const a = (TAU * j) / 200,
+        r = A.raioDoContorno(geo[i], a) - between(3, 9),
+        x = cos(a) * r,
+        z = sin(a) * r
+      if (abs(x) > 4) putL('stone', x, z, between(1, 4), a, 0)
+    }
+    for (const [title, x, z] of sites[i]) {
+      if (
+        title.includes('Ponte') ||
+        title.includes('Capi') ||
+        title === 'Morada' ||
+        title === 'Cabana' ||
+        title === 'Abrigo'
+      )
+        continue
+      for (let j = 0; j < 12; j++) {
+        const f = (j * TAU) / 12,
+          r = between(9, 15),
+          px = x + sin(f) * r,
+          pz = z + cos(f) * r
+        if (i && hypot((px + 92) * 0.78, pz + 62) < 26) continue
+        if (
+          safe.some(([a, b, d]) => hypot(px - a, pz - b) < d + 1.4) ||
+          road.some((v) => abs(v.x - px) < 3 && abs(v.z - pz) < 3)
+        )
+          continue
+        putL(j % 2 ? 'bush' : i ? 'mush' : 'grass', px, pz, between(0.7, 1.6), f)
+        for (let u = 0; u < 4; u++)
+          putL(
+            pick(['pink', 'red', 'daisy', 'tulip']),
+            px + u * 0.35,
+            pz + 0.82,
+            0.52 + rnd() * 0.42,
+            u,
+          )
+      }
+    }
+    for (let [x, z, r] of shadows) {
+      z -= Z
+      if (abs(z) > 325) continue
+      const gr = q.createRadialGradient(x, z, 0, x, z, r * 1.33)
+      gr.addColorStop(0, '#24371991')
+      gr.addColorStop(0.55, '#39571652')
+      gr.addColorStop(1, '#3c531600')
+      dot(x, z, r * 1.4, r * 1.4, gr)
+    }
+    const tex = new T.CanvasTexture(tx)
+    tex.colorSpace = T.SRGBColorSpace
+    tex.anisotropy = 4
+    mapImages.push(tx)
+    const seg = 320,
+      geom = new T.PlaneGeometry(640, 640, seg, seg)
+    geom.rotateX(-PI / 2)
+    const pos = geom.attributes.position
+    for (let j = 0; j < pos.count; j++) {
+      const x = pos.getX(j),
+        v = pos.getZ(j),
+        h = land(x, v + Z)
+      pos.setY(j, h)
+    }
+    geom.computeVertexNormals()
+    const groundM = mesh(geom, new T.MeshLambertMaterial({ map: tex }), 0, 0, Z)
+    groundM.castShadow = false
+    groundM.visible = false
+    ground.push(groundM)
+    let corners = [],
+      tri = [],
+      uv = []
+    for (let a = 0; a < 320; a += 40)
+      for (let b = 0; b < 320; b += 40) {
+        corners = []
+        tri = []
+        uv = []
+        for (let j = 0; j <= 40; j++)
+          for (let k = 0; k <= 40; k++) {
+            const index = (a + j) * 321 + b + k
+            corners.push(pos.getX(index), pos.getY(index), pos.getZ(index))
+            uv.push((b + k) / 320, 1 - (a + j) / 320)
+            if (j < 40 && k < 40) {
+              const p = j * 41 + k
+              tri.push(p, p + 41, p + 1, p + 1, p + 41, p + 42)
+            }
+          }
+        const piece = new T.BufferGeometry()
+        piece.setAttribute('position', new T.Float32BufferAttribute(corners, 3))
+        piece.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+        piece.setIndex(tri)
+        piece.computeVertexNormals()
+        const groundPart = mesh(piece, groundM.material, 0, 0, Z)
+        groundPart.castShadow = false
+      }
+    const col = R.ColliderDesc.trimesh(pos.array, geom.index.array).setTranslation(0, 0, Z)
+    world.createCollider(col)
+  }
+
+  // Editor de construção
+  const catalogue = [
+    [
+      ['room', 'Cômodo', 'square-plus'],
+      ['wall', 'Parede', 'panel-top'],
+      ['porta', 'Porta', 'door-open'],
+      ['janela-grande', 'Janela', 'grid-3x3'],
+      ['erase', 'Apagar', 'trash-2'],
+    ],
+    [
+      ['paint', 'Cor da casa', 'palette'],
+      ['tabua', 'Madeira', 'panels-top-left'],
+      ['ladrilho', 'Ladrilho', 'grid-3x3'],
+      ['azulejo', 'Azulejo', 'grid-3x3'],
+    ],
+    Object.keys(furniture)
+      .slice(0, 8)
+      .map((id, j) => [
+        id,
+        furniture[id][1],
+        ['bed', 'table', 'sofa', 'armchair', 'rabbit', 'armchair', 'lightbulb', 'flower-2'][j],
+      ]),
+    [
+      ['fence', 'Cerca', 'fence'],
+      ['path', 'Caminho', 'route'],
+      ...Object.keys(furniture)
+        .slice(8)
+        .map((id, j) => [
+          id,
+          furniture[id][1],
+          [
+            'flower-2',
+            'leaf',
+            'armchair',
+            'flower-2',
+            'apple',
+            'lightbulb',
+            'umbrella',
+            'tent',
+            'sprout',
+          ][j],
+        ]),
+    ],
+  ]
+  let showRoof = false,
+    picked = -1
+  function startBuild() {
+    if (mission || ride || running) return
+    editI = island()
+    if (user.z < bz && user.z > ez) editI = 0
+    picked = -1
+    editing = true
+    temp = structuredClone(g.houses[editI])
+    history = []
+    redo = []
+    tab = 0
+    tool = 'room'
+    angle = 0
+    mark = null
+    editPan = { x: 0, z: 0 }
+    editZoom = 1
+    showRoof = false
+    place(lotX, lotZ(editI))
+    editCam = new T.OrthographicCamera(-20, 20, 20, -20, 0.1, 180)
+    const lines = []
+    for (let x = -16; x <= 16; x++) lines.push(x, 0, -14, x, 0, 14)
+    for (let z = -14; z <= 14; z++) lines.push(-16, 0, z, 16, 0, z)
+    const geom = new T.BufferGeometry()
+    geom.setAttribute('position', new T.Float32BufferAttribute(lines, 3))
+    layoutGrid = new T.LineSegments(geom, new T.LineBasicMaterial({ color: 0x235384 }))
+    layoutGrid.position.set(lotX, land(lotX, lotZ(editI)) + 0.15, lotZ(editI) - 2)
+    layoutGrid.material.opacity = 0.42
+    layoutGrid.material.transparent = true
+    scene.add(layoutGrid)
+    ghost = cube(scene, 0, 0, 0, 1, 0.17, 1, '#175bfa')
+    ghost.visible = false
+    ghost.material = new T.MeshBasicMaterial({
+      color: 0x175bfa,
+      transparent: true,
+      opacity: 0.46,
+      depthWrite: false,
+      depthTest: false,
+    })
+    ghost.castShadow = false
+    ghost.renderOrder = 110
+    $('#edit').hidden = false
+    container.classList.add('editor')
+    hero.visible = shadow.visible = false
+    buildHouse(editI, temp)
+    editDraw()
+  }
+  function endBuild(commit) {
+    if (commit) {
+      if (!accessible(temp, buildings[editI].plan))
+        return toast('Um cômodo ficou sem acesso. Coloque uma porta ou libere a passagem.')
+      const anterior = g.houses[editI]
+      g.houses[editI] = temp
+      if (!save()) {
+        g.houses[editI] = anterior
+        return
+      }
+    }
+    editing = false
+    container.classList.remove('editor')
+    $('#edit').hidden = true
+    layoutGrid.removeFromParent()
+    layoutGrid.geometry.dispose()
+    layoutGrid.material.dispose()
+    ghost.removeFromParent()
+    ghost.material.dispose()
+    hero.visible = shadow.visible = true
+    buildHouse(editI)
+    place(lotX + 2.5, lotZ(editI) + 7, -0.2)
+    safeLanding()
+    proximity(true)
+    remember()
+    if (commit) {
+      toast('Guardando a casa…')
+      perfil
+        .confirmar()
+        .then((ok) => {
+          if (!signal.aborted)
+            toast(ok ? 'Casa salva no seu perfil.' : 'Aguardando sincronização da casa.')
+        })
+        .catch(() => toast('Aguardando sincronização da casa.'))
+    } else if (history.length) toast('Você saiu sem salvar as mudanças.')
+  }
+  function editDraw() {
+    const btn = (id, ic, tx, on = false) =>
+      b(id, tx ? '<span>' + tx + '</span>' : '', ic, on ? 'selected' : '')
+    const hints = {
+      move: 'Toque no objeto que quer mover ou girar.',
+      room: 'Toque em dois cantos opostos de uma área livre para fechar o cômodo.',
+      wall: 'Marque as duas pontas da parede.',
+      fence: 'Marque as duas pontas da cerca.',
+      path: 'Toque no quintal para colocar uma pedra.',
+      porta: 'Toque no meio de uma parede livre com 3 quadrados.',
+      'janela-grande': 'Toque numa parede livre com 3 quadrados.',
+      erase: 'Toque no objeto ou na linha que quer apagar.',
+      paint: 'Toque em Cor da casa para mudar o telhado e a fachada.',
+    }
+    let tools = catalogue[tab]
+      .map(([id, t, ic]) => b('pick:' + id, t, ic, id === tool ? 'selected' : ''))
+      .join('')
+    if (tab !== 1)
+      tools =
+        b('pick:move', 'Mover', 'move', tool === 'move' || picked >= 0 ? 'selected' : '') + tools
+    if (furniture[tool])
+      tools =
+        '<div class="spin">' +
+        b('rotate', 'Girar ' + Math.round(angle * 90) + '°', 'rotate-cw') +
+        '</div>' +
+        tools
+    const scroll = $('#edit .tools>div:nth-child(2)')?.scrollLeft || 0
+    $('#edit').innerHTML =
+      '<div class="row"><div>' +
+      b('cancel', '', 'x', '', 'aria-label="Sair sem salvar"') +
+      b('undo', '', 'undo-2', '', 'aria-label="Desfazer" ' + (!history.length ? 'disabled' : '')) +
+      b('redo', '', 'redo-2', '', 'aria-label="Refazer" ' + (!redo.length ? 'disabled' : '')) +
+      '</div><div>' +
+      b('minus', '', 'zoom-out', '', 'aria-label="Afastar"') +
+      b('plus', '', 'zoom-in', '', 'aria-label="Aproximar"') +
+      btn('roof', 'house', 'Telhado', showRoof) +
+      b('save', 'Salvar', 'check', 'finish') +
+      '</div></div>' +
+      '<div class="tools"><div class="tabs">' +
+      ['Construir', 'Cores', 'Móveis', 'Jardim']
+        .map((n, j) => b('tab:' + j, n, '', tab === j ? 'selected' : ''))
+        .join('') +
+      '</div><div>' +
+      tools +
+      (tab > 1 ? b('pick:erase', 'Apagar', 'trash-2', tool === 'erase' ? 'selected' : '') : '') +
+      '</div><p>' +
+      (showRoof
+        ? 'Prévia da casa. Toque no telhado para continuar.'
+        : mark
+          ? 'Toque no segundo ponto.'
+          : picked >= 0
+            ? furniture[tool][1] + ' · Toque no novo lugar ou em Girar.'
+            : hints[tool] ||
+              (furniture[tool]
+                ? 'Toque para colocar. Arraste para mover a câmera.'
+                : 'Toque dentro de um cômodo para mudar o piso.')) +
+      '</p></div>'
+    const list = $('#edit .tools>div:nth-child(2)')
+    list.scrollLeft = scroll
+    const select = picked >= 0 ? null : list.querySelector('.selected')
+    if (picked >= 0) list.scrollLeft = 0
+    if (select) {
+      const r = select.getBoundingClientRect(),
+        v = list.getBoundingClientRect()
+      const margin = list.querySelector('.spin')?.offsetWidth || 0
+      if (r.left < v.left + margin || r.right > v.right)
+        list.scrollLeft += r.left - v.left - margin - 10
+    }
+    buildings[editI].upper.visible = showRoof
+    if (showRoof) ghost.visible = false
+    layoutGrid.visible = !showRoof
+    camDirty = true
+  }
+  function mutate(next) {
+    if (next.ok === false) {
+      toast(A.falaDaRecusa(next) || 'Escolha outro lugar.')
+      return
+    }
+    const candidate = next.obra && next.ok ? { ...temp, obra: next.obra } : next
+    if (candidate.obra !== temp.obra) {
+      const plan = A.planta(candidate.obra, lots[editI])
+      for (const entry of candidate.decor) {
+        const msg = conflict(entry, candidate, plan, -1, true)
+        if (msg && msg !== conflict(entry, temp, buildings[editI].plan, -1, true)) {
+          toast('Mova primeiro o objeto ' + furniture[entry[0]][1] + '.')
+          return false
+        }
+      }
+    }
+    ghost.visible = false
+    history.push(temp)
+    if (history.length > 60) history.shift()
+    redo = []
+    temp = candidate
+    buildHouse(editI, temp)
+    editDraw()
+    return true
+  }
+  function editorAction(id, v) {
+    if (id === 'cancel') {
+      if (history.length) modal('discard')
+      else endBuild(false)
+      return
+    }
+    if (id === 'discard') {
+      endBuild(false)
+      return
+    }
+    if (id === 'save') {
+      endBuild(true)
+      return
+    }
+    if (!['rotate', 'plus', 'minus'].includes(id)) {
+      if (picked >= 0) tool = 'move'
+      picked = -1
+    }
+    if (id === 'undo' && history.length) {
+      redo.push(temp)
+      temp = history.pop()
+      buildHouse(editI, temp)
+    }
+    if (id === 'redo' && redo.length) {
+      history.push(temp)
+      temp = redo.pop()
+      buildHouse(editI, temp)
+    }
+    if (id === 'tab') {
+      tab = +v
+      tool = catalogue[tab][0][0]
+      showRoof = false
+    }
+    if (id === 'pick') {
+      tool = v
+      showRoof = false
+      if (v === 'paint') {
+        showRoof = true
+        mutate({ ...temp, roof: (temp.roof + 1) % 4 })
+      }
+    }
+    if (id === 'rotate') {
+      const old = angle
+      angle = (Math.round(angle) + 1) % 4
+      if (picked >= 0) {
+        const [, x, z] = temp.decor[picked]
+        if (!putDecor(x, z, true)) angle = old
+      }
+    }
+    if (id === 'roof') showRoof = !showRoof
+    if (id === 'minus' || id === 'plus')
+      editZoom = clamp(editZoom * (id === 'minus' ? 0.78 : 1.26), 0.85, 4)
+    if (id !== 'plus' && id !== 'minus') mark = null
+    ghost.visible = false
+    editDraw()
+  }
+  function editPoint(e) {
+    ray(e, editCam)
+    const q = caster.ray.intersectPlane(
+      new T.Plane(new V(0, 1, 0), -layoutGrid.position.y),
+      new V(),
+    )
+    if (!q) return
+    return { x: q.x - lotX, z: q.z - lotZ(editI) }
+  }
+  function editClick(e) {
+    if (showRoof) {
+      showRoof = false
+      editDraw()
+      return
+    }
+    const q = editPoint(e)
+    if (!q) return
+    if (tool === 'move' || tool === 'erase') {
+      buildings[editI].group.updateMatrixWorld(true)
+      let item = caster
+        .intersectObject(buildings[editI].group, true)
+        .find((h) => h.object.userData.decorIndex != null)?.object.userData.decorIndex
+      if (item == null) {
+        const j = temp.decor.findIndex((d) =>
+          overlapBox(boxOf(d), { x: q.x, z: q.z, w: 0.05, d: 0.05 }),
+        )
+        if (j >= 0) item = j
+      }
+      if (item != null) {
+        if (tool === 'erase')
+          return mutate({ ...temp, decor: temp.decor.filter((_, k) => k !== item) })
+        picked = item
+        tool = temp.decor[item][0]
+        angle = temp.decor[item][3]
+        editDraw()
+        return
+      }
+      if (tool === 'move') return toast('Toque no objeto que deseja mover.')
+    }
+    let p = A.pontoMaisPerto(q.x, q.z),
+      c = A.celulaEm(q.x, q.z),
+      ar = A.arestaMaisPerto(q.x, q.z),
+      l = lots[editI],
+      o = temp.obra
+    if (
+      q.x < area.x0 - 0.25 ||
+      q.z < area.z0 - 0.25 ||
+      q.x > area.x1 + 0.25 ||
+      q.z > area.z1 + 0.25
+    ) {
+      toast('Escolha um lugar dentro da grade.')
+      return
+    }
+    if (['room', 'wall', 'fence'].includes(tool)) {
+      if (!mark) {
+        mark = p
+        ghost.material.color.set(0x175bfa)
+        ghost.visible = true
+        ghost.scale.set(0.57, 0.32, 0.57)
+        ghost.position.set(lotX + p.x, layoutGrid.position.y + 0.15, lotZ(editI) + p.z)
+        editDraw()
+        return
+      }
+      const f = mark
+      mark = null
+      ghost.visible = false
+      editDraw()
+      if (tool === 'room') {
+        if (abs(p.x - f.x) < 3 || abs(p.z - f.z) < 3)
+          return toast('Deixe pelo menos 3 quadrados de cada lado.')
+        const points = [f, { x: p.x, z: f.z }, p, { x: f.x, z: p.z }, f]
+        for (let j = 1; j < 5; j++) {
+          const a = points[j - 1],
+            d = points[j],
+            r = A.esticarParede(o, l, a, d)
+          if (!r.ok && r.motivo !== 'nada') return mutate(r)
+          if (r.ok) o = r.obra
+        }
+        if (o === temp.obra) return toast('Esse cômodo já existe.')
+        const x0 = min(f.x, p.x),
+          x1 = max(f.x, p.x),
+          z0 = min(f.z, p.z),
+          z1 = max(f.z, p.z),
+          x = Math.floor((x0 + x1 - 1) / 2),
+          z = Math.floor((z0 + z1 - 1) / 2)
+        for (const ar of [
+          { x, z: z1, eixo: 'x' },
+          { x: x1, z, eixo: 'z' },
+          { x: x0, z, eixo: 'z' },
+          { x, z: z0, eixo: 'x' },
+        ]) {
+          const r = A.porAbertura(o, l, 'porta', ar)
+          if (!r.ok || r.aviso) continue
+          const proposal = { ...temp, obra: r.obra },
+            plan = A.planta(r.obra, l)
+          if (
+            proposal.decor.some(
+              (d) =>
+                conflict(d, proposal, plan, -1, true) &&
+                !conflict(d, temp, buildings[editI].plan, -1, true),
+            )
+          )
+            continue
+          if (accessible(proposal, plan)) {
+            if (mutate(proposal)) toast('Cômodo criado com porta.')
+            return
+          }
+        }
+        if (mutate({ ...temp, obra: o })) toast('Adicione uma porta para entrar.')
+        return
+      }
+      return mutate((tool === 'wall' ? A.esticarParede : A.esticarCerca)(o, l, f, p))
+    }
+    if (tool === 'porta' || tool === 'janela-grande') return mutate(A.porAbertura(o, l, tool, ar))
+    if (['tabua', 'ladrilho', 'azulejo'].includes(tool)) {
+      const plan = buildings[editI].plan,
+        j = plan.comodoDe.get(A.chaveDaCelula(c))
+      if (plan.comodos[j]?.quarto) return mutate({ ...temp, baseFloor: tool })
+      return mutate(A.trocarPiso(o, l, c, tool))
+    }
+    if (tool === 'path') return mutate(A.pintarCaminho(o, l, [c], 'pedra'))
+    if (tool === 'erase') {
+      if (A.aberturaEm(o, ar) !== -1) return mutate(A.tirarAbertura(o, ar, l))
+      if (o.caminhos.some((a) => a.x === c.x && a.z === c.z))
+        return mutate(A.apagarNaCelula(o, c, []))
+      if (A.chavesDosTrechos(o.cercas).has(A.chaveDaAresta(ar)))
+        return mutate(A.apagarCerca(o, [ar]))
+      return mutate(A.apagarParede(o, l, [ar]))
+    }
+    if (furniture[tool]) return putDecor(c.x + 0.5, c.z + 0.5)
+  }
+  function putDecor(x, z, rotate = false) {
+    const item = [tool, x, z, angle],
+      msg = conflict(item, temp, buildings[editI].plan, picked)
+    if (msg) {
+      toast(msg)
+      return false
+    }
+    if (picked < 0 && temp.decor.length >= 120) return toast('O lote atingiu o limite de objetos.')
+    const decor = temp.decor.slice()
+    if (picked < 0) decor.push(item)
+    else {
+      decor[picked] = item
+      if (!rotate) {
+        picked = -1
+        tool = 'move'
+      }
+    }
+    return mutate({ ...temp, decor })
+  }
+  function preview(e) {
+    ghost.visible = false
+    camDirty = true
+    if (!mark && !furniture[tool]) return
+    const q = editPoint(e)
+    if (!q || abs(q.x) > 16 || abs(q.z + 2) > 14) return
+    let p = A.pontoMaisPerto(q.x, q.z),
+      x = Math.floor(q.x) + 0.5,
+      z = Math.floor(q.z) + 0.5,
+      w,
+      d,
+      invalid = false
+    if (mark) {
+      let dx = p.x - mark.x,
+        dz = p.z - mark.z
+      if (tool !== 'room') {
+        if (abs(dx) > abs(dz)) dz = 0
+        else dx = 0
+      }
+      x = mark.x + dx / 2
+      z = mark.z + dz / 2
+      w = max(0.17, abs(dx))
+      d = max(0.17, abs(dz))
+      invalid = tool === 'room' && (w < 3 || d < 3)
+      $('.tools p').textContent =
+        (tool === 'room' ? w + ' × ' + d : max(w, d)) +
+        ' m · ' +
+        (invalid ? 'Use pelo menos 3 × 3.' : 'Toque para confirmar.')
+    } else {
+      const item = [tool, x, z, angle]
+      ;({ w, d } = boxOf(item))
+      invalid = !!conflict(item, temp, buildings[editI].plan, picked)
+    }
+    ghost.material.color.set(invalid ? 0xe83d52 : 0x175bfa)
+    ghost.visible = true
+    ghost.scale.set(w, 0.08, d)
+    ghost.position.set(lotX + x, layoutGrid.position.y + 0.05, lotZ(editI) + z)
+  }
+  function editView() {
+    const w = renderer.domElement.clientWidth,
+      h = renderer.domElement.clientHeight,
+      top = $('#edit .row').getBoundingClientRect().bottom - $('#bar').offsetHeight + 8,
+      bot = $('.tools').getBoundingClientRect().top - $('#bar').offsetHeight - 8
+    const scale = min(w / 35, max(100, bot - top) / 28) * editZoom,
+      mid = (top + bot) / 2
+    Object.assign(editCam, {
+      left: -w / 2 / scale,
+      right: w / 2 / scale,
+      top: mid / scale,
+      bottom: (mid - h) / scale,
+    })
+    const x = lotX + editPan.x,
+      z = lotZ(editI) - 2 + editPan.z
+    editCam.position.set(x, user.y + 63, z + 27)
+    editCam.lookAt(x, user.y, z)
+    editCam.updateProjectionMatrix()
+    editCam.updateMatrixWorld()
+    return editCam
+  }
+
+  // Primeira aventura e atividades livres
+  let spans = [],
+    started = -50,
+    bridgeSolids = [],
+    prize,
+    beam,
+    trail = new T.Group(),
+    feedback = '',
+    tokens = [],
+    atSite = '',
+    challenge = 0,
+    remaining = 0,
+    quiet = false
+  const gems = [
+    [-16, 16],
+    [44, 31],
+    [-62, 16],
+    [-138, 80],
+    [19, 195],
+    [119, 139],
+    [-95, -70],
+    [118, -74],
+    [-148, -114],
+    [3, -155],
+    [-100, -635],
+    [-83, -737],
+    [-12, -830],
+    [114, -742],
+    [157, -616],
+    [-147, -830],
+    [72, -558],
+    [113, -855],
+    [-19, -708],
+    [0, -494],
+  ]
+  const gardenRow = []
+  function garden() {
+    for (const [j, o] of gardenRow.entries()) o.visible = g.farm === 2 || (g.farm === 1 && j < 3)
+    camDirty = true
+  }
+  function initExtra() {
+    for (let j = 0; j < 6; j++)
+      gardenRow.push(
+        shape(
+          j < 3 ? 'carrots' : 'tomato',
+          -83 + (j % 3) * 4,
+          land(-79, 5),
+          3 + Math.floor(j / 3) * 2,
+          j < 3 ? 0.8 : 1.5,
+        ),
+      )
+    garden()
+    scene.add(trail)
+    sailing = shape('boat2', 0, 0, 0, 0.98)
+    sailing.visible = false
+    const pts = []
+    for (let j = 0; j < 900; j++)
+      pts.push(-102 + between(-96, 96), land(-102, -636) + between(6, 86), -636 - between(16, 92))
+    const starGeo = new T.BufferGeometry()
+    starGeo.setAttribute('position', new T.Float32BufferAttribute(pts, 3))
+    stars = new T.Points(starGeo, new T.PointsMaterial({ color: 0xfff2a6, size: 0.29, fog: false }))
+    scene.add(stars)
+
+    for (const p of A.modulosDaPonte(bridge)) {
+      const o = new T.Group()
+      o.position.set(p.x, p.y, p.z)
+      o.rotation.x = -p.inclinacao
+      scene.add(o)
+      spans.push(o)
+      for (let j = 0; j < 9; j++)
+        cube(
+          o,
+          0,
+          -0.12,
+          ((j - 4) * p.comprimento) / 9,
+          5,
+          0.4,
+          p.comprimento / 9 - 0.012,
+          j % 2 ? '#d98947' : '#eba764',
+        )
+      for (const k of [-2.4, 2.4]) {
+        cube(o, k, 0.64, 0, 0.24, 1.68, 0.24, '#743a1c')
+        cube(o, k, 1.37, 0, 0.35, 0.15, 0.35, '#ffe8a2')
+        for (const y of [0.5, 1.1]) cube(o, k, y, 0, 0.1, 0.13, p.comprimento + 0.03, '#ffe3a1')
+      }
+      consolidate(o)
+    }
+    beam = mesh(
+      new T.SphereGeometry(1.56, 16, 12),
+      new T.MeshBasicMaterial({ color: 0xfff487 }),
+      10,
+      land(10, -23) + 19.7,
+      -23,
+    )
+    for (const [x, z] of gems) {
+      const y = land(x, z)
+      const o = shape('box', x, y, z, 1.13, 0.35),
+        j = mesh(
+          new T.OctahedronGeometry(0.43),
+          new T.MeshBasicMaterial({ color: 0xffcf00 }),
+          x,
+          y + 2,
+          z,
+        )
+      tokens.push({ x, z, o, j })
+    }
+    syncExtra()
+  }
+  function syncExtra() {
+    const opened = g.phase >= 5
+    tokens.forEach(({ o, j }, i) => {
+      o.visible = j.visible = !g.found.includes(i)
+    })
+    beam.visible = opened
+    for (const o of spans) o.visible = opened
+    for (const a of bridgeSolids) world.removeCollider(a, true)
+    bridgeSolids = []
+    if (opened) {
+      const a = R.ColliderDesc.cuboid(2.51, 0.26, bridge.comprimento / 2 + 0.23).setTranslation(
+          0,
+          5.815,
+          (bz + ez) / 2,
+        ),
+        ang = -Math.atan2(4, bridge.comprimento)
+      a.setRotation({ x: sin(ang / 2), y: 0, z: 0, w: cos(ang / 2) })
+      bridgeSolids.push(world.createCollider(a))
+    }
+    world.step()
+    camDirty = true
+  }
+  function visit(i, j) {
+    if (i && g.phase < 5) return toast('Ajude a Capi e acenda o Farol para abrir a ponte.')
+    if (ride || running) return
+    mission = false
+    quiet = g.free = g.phase === 3
+    feedback = ''
+    const [, x, z] = sites[i][j]
+    place(x, z + offset(i), j === 0 ? -0.38 : 0)
+    if (i && j === 2) place(-88, -735, 0)
+    if (i === 0 && j === 2) place(62, 28, 0)
+    if (!i && j === 1) place(11, 30, 0.18)
+    if (i && j === 7) place(11, -669, 0)
+    if (i && j === 2) {
+      pitch = 0.41
+      yaw = 0.15
+      user.angle = yaw + 0.25
+    }
+    if (!i && j === 5) {
+      yaw = PI - 0.19
+      zoom = 13
+      pitch = 0.32
+      user.angle = yaw + 0.23
+    }
+    if (!i && j === 9) {
+      pitch = 0.36
+      zoom = 16
+    }
+    if (!i && j === 8) {
+      place(10, -13)
+      zoom = 14
+    }
+    if (i && j === 5) {
+      place(153, -618)
+      zoom = 17
+      pitch = 0.17
+    }
+    if (i && j === 8) place(10, -706)
+    if (i && g.phase === 5) g.phase = 6
+    safeLanding()
+    proximity(true)
+    g.pos = [user.x, user.z, yaw]
+    save()
+    renderHUD()
+  }
+  function goQuest() {
+    switch (g.phase) {
+      case 0:
+        visit(0, 1)
+        g.phase = 1
+        break
+      case 1:
+        g.phase = 2
+        break
+      case 2:
+        challenge = 0
+        if (faixa === 'inventor') {
+          g.dirs = [-1, -1]
+          g.mode = 'sign'
+        }
+        place(10, -671)
+        mission = true
+        g.faixaDaTrilha = faixa
+        g.phase = 3
+        break
+      case 3:
+        mission = true
+        place(10, -671)
+        break
+      case 4:
+        if (atSite !== '0:8') {
+          place(10, -13)
+          safeLanding()
+          proximity(true)
+          break
+        } else {
+          g.phase = 5
+          started = time
+          syncExtra()
+          place(0, bz + 4)
+          ride = { type: 'bridge', t: time }
+        }
+        break
+      case 5:
+        ride = { type: 'cross', t: time }
+        place(0, bz + 1)
+        break
+      default:
+        modal('map')
+        return
+    }
+    quiet = g.free = false
+    save()
+    renderHUD()
+  }
+  function missionUI() {
+    let a = '',
+      h,
+      d,
+      m = g.mode,
+      v = band === 2
+    if (!band) {
+      h =
+        faixa === 'explorador'
+          ? g.dirs[0]
+            ? 'E a segunda curva?'
+            : 'Qual é a primeira curva?'
+          : 'Por onde a Capi vai?'
+      d = proposta.objetivo
+      a = b('go:l', 'Esquerda', 'arrow-left') + b('go:r', 'Direita ' + ico('arrow-right'))
+    }
+    if (faixa === 'realizador' && g.etapa === 1) {
+      h = 'Revisão final'
+      d = 'Qual aviso orienta alguém sem som e sem cores?'
+      a = b('incompleto', 'Luz e som', 'volume-2') + b('validar', 'Seta e texto', 'arrow-right')
+    } else if (band === 1 && !m) {
+      h = 'Crie as placas da trilha'
+      d = 'Qual sinal a Capi deve seguir?'
+      a = ['Folha', 'Estrela', 'Patinha']
+        .map((t, j) => b('symbol:' + j, t, ['leaf', 'star', 'paw-print'][j]))
+        .join('')
+    } else if (v && !m) {
+      h = 'Para quem é o guia?'
+      d = 'Você vai testar uma rota e depois adaptá-la a um visitante.'
+      a = b('mode:gray', 'Sem cor', 'palette') + b('mode:mute', 'Sem som', 'volume-x')
+    } else if (v && g.weather && !g.signal) {
+      h = 'Como sinalizar um desvio?'
+      d = m === 'gray' ? 'A pessoa vê o mapa sem cor.' : 'A pessoa usa o mapa sem som.'
+      a =
+        b(
+          'bad',
+          m === 'gray' ? 'Só com cores' : 'Só com som',
+          m === 'gray' ? 'palette' : 'volume-2',
+        ) + b('signal', 'Com um X', 'x')
+    } else if (band) {
+      h =
+        faixa === 'inventor'
+          ? 'Corrija a placa'
+          : faixa === 'arquiteto'
+            ? g.weather
+              ? 'Planeje o desvio'
+              : 'Planeje a rota'
+            : v
+              ? g.weather
+                ? 'Teste 2 · Desvio ' + (m === 'gray' ? 'sem cor' : 'sem som')
+                : 'Teste 1 · Rota inicial'
+              : 'Monte o caminho'
+      d = g.weather ? 'A passagem mudou. Ajuste as duas direções.' : proposta.objetivo
+      for (let j = 0; j < 2; j++)
+        a +=
+          '<div class="pair"><strong>' +
+          (j + 1) +
+          'ª placa</strong>' +
+          [-1, 1]
+            .map((k) =>
+              b(
+                'turn:' + j + (k < 0 ? 'l' : 'r'),
+                '',
+                k < 0 ? 'arrow-left' : 'arrow-right',
+                g.dirs[j] === k ? 'selected' : '',
+                'aria-label="' +
+                  (j + 1) +
+                  'ª placa para a ' +
+                  (k < 0 ? 'esquerda' : 'direita') +
+                  '"',
+              ),
+            )
+            .join('') +
+          '</div>'
+      a += b('test', 'Testar', 'play', 'primary', g.dirs.includes(0) ? 'disabled' : '')
+    }
+    if (running) {
+      a = ''
+      d = 'A Capi está seguindo as placas…'
+    }
+    $('#view').classList.toggle('grayscale', v && g.weather && m === 'gray')
+    puzzleSigns()
+    return [h, feedback || d, a]
+  }
+  function setRock() {
+    for (const o of [trunk, alternate]) {
+      const active = o === trunk ? !g.weather : g.weather
+      if (o.collider.isEnabled() !== active) {
+        o.collider.setEnabled(active)
+        world.step()
+      }
+      o.visible = active
+    }
+  }
+  function puzzleSigns() {
+    for (const o of [...trail.children]) {
+      trail.remove(o)
+      o.material.map?.dispose()
+      o.material.dispose()
+    }
+    setRock()
+    if (!mission && g.phase < 4) return
+    const k = g.weather ? 1 : -1
+    function label(x, z, text, color = '#fff5bf', symbol = '') {
+      const c = document.createElement('canvas')
+      c.width = 256
+      c.height = 160
+      const q = c.getContext('2d')
+      q.fillStyle = '#79401c'
+      q.beginPath()
+      q.roundRect(0, 0, 256, 160, 24)
+      q.fill()
+      q.fillStyle = color
+      q.beginPath()
+      q.roundRect(10, 10, 236, 136, 19)
+      q.fill()
+      q.fillStyle = '#092357'
+      q.textAlign = 'center'
+      q.font = '900 113px sans-serif'
+      q.fillText(text, symbol ? 169 : 128, 113)
+      if (text === '←' || text === '→') {
+        q.strokeStyle = '#092357'
+        q.lineWidth = 5
+        q.strokeText(text, symbol ? 169 : 128, 113)
+      }
+      const t = new T.CanvasTexture(c)
+      t.colorSpace = T.SRGBColorSpace
+      if (symbol) {
+        const im = new Image()
+        im.onload = () => {
+          q.drawImage(im, 24, 44, 70, 70)
+          t.needsUpdate = true
+        }
+        im.src =
+          'data:image/svg+xml,' +
+          encodeURIComponent(
+            ico(symbol).replace(
+              '<svg',
+              '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="none" stroke="#175bfa" stroke-width="2.5"',
+            ),
+          )
+      }
+      const o = new T.Sprite(new T.SpriteMaterial({ map: t, depthTest: false }))
+      o.position.set(x, land(x, z - 700) + 2, z - 700)
+      if (mission) {
+        o.scale.set(5, 3.125, 1)
+        o.renderOrder = 100
+      } else {
+        o.scale.set(1.54, 0.96, 1)
+        o.material.depthTest = true
+        o.position.y -= 0.35
+      }
+      trail.add(o)
+    }
+    if (!g.weather || g.signal) label(10 - k * 7, 11, '×', '#ffdf91')
+    if (!band && mission) {
+      if (faixa === 'explorador' && g.dirs[0]) {
+        label(10, 20, '←')
+        label(-1, 5, '←')
+        label(6, 5, '→')
+      } else {
+        label(4, 20, '←')
+        label(16, 20, '→')
+      }
+    } else if (g.mode || g.phase >= 4) {
+      for (let j = 0; j < 2; j++)
+        label(
+          j ? 10 + (g.dirs[0] || k) * 7 : 10,
+          j ? 5 : 20,
+          g.dirs[j] === 1 ? '→' : g.dirs[j] ? '←' : String(j + 1),
+          '#fffcdd',
+          band === 1 ? ['leaf', 'star', 'paw-print'][g.mark] : '',
+        )
+    }
+    camDirty = true
+  }
+  function missionAction(id, v) {
+    if (running) return
+    feedback = ''
+    if (id === 'symbol') {
+      g.mode = 'sign'
+      g.mark = +v
+    }
+    if (id === 'mode') g.mode = v
+    if (id === 'signal') g.signal = true
+    if (id === 'bad')
+      feedback =
+        g.mode === 'gray'
+          ? 'As cores parecem iguais. Tente uma forma.'
+          : 'Sem áudio, o aviso não chega. Use uma marca visível.'
+    if (id === 'turn') g.dirs[Number(v[0])] = v[1] === 'l' ? -1 : 1
+    if (id === 'incompleto') feedback = 'Sem som e sem cores, procure uma forma com uma instrução.'
+    if (id === 'validar' && faixa === 'realizador' && g.etapa === 1) {
+      g.etapa = 2
+      resgate()
+      return
+    }
+    if (id === 'go') {
+      const lado = v === 'l' ? -1 : 1
+      if (faixa === 'explorador') {
+        if (!g.dirs[0]) {
+          if (lado === 1) feedback = 'Uma pedra! Tente a outra seta.'
+          else g.dirs = [-1, 0]
+          save()
+          renderHUD()
+          return
+        }
+        g.dirs[1] = lado
+      } else g.dirs = [lado, 1]
+    }
+    if (id === 'test' || id === 'go') {
+      const [a] = g.dirs,
+        error = avaliarRota(g.dirs, g.weather),
+        blocked = error === 1,
+        miss = error === 2
+      const points = [
+        [10, 25],
+        [10, 21],
+        [10 + a * 7, 15],
+      ]
+      if (!blocked) points.push([10 + a * 7, 6], miss ? [10 + a * 15, 1] : [10, -8])
+      running = { t: time, pts: points, error }
+    }
+    save()
+    renderHUD()
+  }
+  function walkMission() {
+    const a = running
+    capi.scale.setScalar((mission ? 3.54 : 1.67) / files.capi.d[1])
+    pup.scale.setScalar((mission ? 2.03 : 0.8) / files.dog.d[1])
+    if (!mission) {
+      capi.rotation.y = pup.rotation.y = 0
+      const z = g.phase >= 4 ? -709 : -675
+      capi.position.set(9, land(9, z), z)
+      pup.position.set(11, land(11, z), z)
+      stepAnim(capi, false)
+      stepAnim(pup, false)
+      return
+    }
+    const t = a ? min(1, (time - a.t) / (opts.reduce ? 0.36 : a.pts.length * 0.62)) : 0
+    function follow(o, k) {
+      const points = a
+          ? a.pts
+          : [
+              [10, 25],
+              [10, 24],
+            ],
+        f = clamp(t * (points.length - 1) - k * 0.24, 0, points.length - 1),
+        j = min(points.length - 2, Math.floor(f)),
+        [x, z] = points[j],
+        [xx, zz] = points[j + 1],
+        u = mix(x, xx, f - j) + k * 1.3,
+        v = mix(z, zz, f - j) - 700
+      o.position.set(u, land(u, v), v)
+      o.rotation.y = a ? atan2(xx - x, zz - z) : 0
+      stepAnim(o, !!a && !opts.reduce)
+    }
+    follow(capi, 0)
+    follow(pup, 1)
+    if (t === 1) {
+      running = null
+      if (a.error)
+        feedback =
+          a.error === 1
+            ? 'Tem uma pedra! Troque a primeira direção.'
+            : 'A trilha termina aqui. Troque a segunda direção.'
+      else if ((band === 2 || faixa === 'arquiteto') && !g.weather) {
+        g.weather = true
+        g.signal = faixa === 'arquiteto'
+        feedback =
+          faixa === 'arquiteto'
+            ? 'Uma pedra fechou a passagem. Refaça a rota.'
+            : 'A primeira rota funcionou. Uma pedra fechou a passagem. Como avisar?'
+      } else if (faixa === 'realizador') {
+        g.etapa = 1
+      } else return resgate()
+      save()
+      renderHUD()
+    }
+  }
+  function resgate() {
+    mission = false
+    g.phase = 4
+    place(11, 30, 0.18)
+    g.pos = [11, 30, 0.18]
+    proximity(true)
+    puzzleSigns()
+    setRock()
+    $('#view').classList.remove('grayscale')
+    toast('Você encontrou a primeira luz!')
+    save()
+    renderHUD()
+  }
+  function activity() {
+    const [i, j] = atSite.split(':').map(Number)
+    if (challenge) {
+      if (atSite !== '0:7') {
+        challenge = 0
+        renderHUD()
+        return
+      }
+      if (time < remaining) g.fruit++
+      if (g.fruit >= 6) {
+        challenge = 0
+        g.fruit = 0
+        toast('Cesta cheia! Você colheu 6 maçãs.')
+      }
+      save()
+      renderHUD()
+      return
+    }
+    if (i === 0 && j === 2) {
+      ride = { type: 'carousel', t: time }
+      g.rides++
+      place(61, 25)
+    }
+    if (i === 0 && j === 3) {
+      g.farm = (g.farm + 1) % 3
+      garden()
+      toast(['Colheita guardada!', 'Sementes plantadas.', 'Brotos regados!'][g.farm])
+    }
+    if (i === 0 && j === 7) {
+      challenge = 1
+      g.fruit = 0
+      remaining = time + 12
+    }
+    if ((i === 0 && j === 5) || (i === 1 && j === 2)) {
+      ride = { type: 'sail', t: time, i }
+      place(i ? -94 : 19, i ? -747 : 208)
+    }
+    if (i === 1 && j === 1) {
+      ride = { type: 'night', t: time }
+      place(-102, -636)
+    }
+    if (i === 1 && j === 5) {
+      ride = { type: 'look', t: time }
+      place(153, -620)
+    }
+    save()
+    renderHUD()
+  }
+
+  // Interface da plataforma e controles de entrada
+  const ico = (id) =>
+    '<svg viewBox="0 0 24 24" aria-hidden="true">' + (glyphs[id] || glyphs.star) + '</svg>'
+  const b = (id, t, ic = '', s = '', attr = '') =>
+      '<button data-id="' +
+      id +
+      '" class="' +
+      s +
+      '" ' +
+      attr +
+      '>' +
+      (ic ? ico(ic) : '') +
+      t +
+      '</button>',
+    go = (id, t, ic = 'arrow-right') => b(id, t + ico(ic), '', 'primary')
+  const dlg = $('dialog')
+  let hunting = false,
+    timer = 0,
+    nearToken = -1,
+    nearPet = -1,
+    nearLabel = '',
+    updated = 0,
+    joy = [0, 0],
+    pointer = null
+  function toast(t) {
+    clearTimeout(timer)
+    $('#note').hidden = false
+    $('#note').textContent = t
+    timer = setTimeout(() => ($('#note').hidden = true), 3200)
+  }
+  function ray(e, c = cam) {
+    const r = $('#view').getBoundingClientRect()
+    caster.setFromCamera(
+      new T.Vector2(
+        (2 * (e.clientX - r.left)) / r.width - 1,
+        1 - (2 * (e.clientY - r.top)) / r.height,
+      ),
+      c,
+    )
+  }
+  function proximity(force = false) {
+    let d = 1e5,
+      site = '',
+      i = island(),
+      label = '',
+      tok = -1,
+      pet = -1
+    sites[i].forEach(([name, x, z], j) => {
+      const f = hypot(user.x - x, user.z - z - offset(i))
+      if (f < d) {
+        d = f
+        site = i + ':' + j
+        label = name
+      }
+    })
+    if (d > 12) site = ''
+    if (challenge && site !== '0:7') {
+      challenge = 0
+      toast('Volte ao pomar para tentar a colheita.')
+    }
+    if (d > 27) label = i ? 'Bosque dos Bichos' : 'Ilha Faísca'
+    if (!mission && !ride && g.phase === 5 && user.z <= ez) {
+      g.phase = 6
+      force = true
+      save()
+    }
+    if (user.z < bz && user.z > ez) {
+      label = 'Ponte do Bosque'
+      site = ''
+    }
+    tokens.forEach(({ x, z }, j) => {
+      if (!g.found.includes(j) && hypot(x - user.x, z - user.z) < 7) tok = j
+    })
+    pals.forEach(({ x, z }, j) => {
+      if (hypot(x - user.x, z - user.z) < 10) pet = j
+    })
+    if (force || site !== atSite || label !== nearLabel || tok !== nearToken || pet !== nearPet) {
+      nearLabel = label
+      atSite = site
+      nearToken = tok
+      nearPet = pet
+      renderHUD()
+    }
+  }
+  const animal = ['Cervo', 'Esquilo', 'Coelho', 'Panda', 'Pato', 'Ovelha']
+  function renderHUD() {
+    if (editing) return
+    camDirty = true
+    container.dataset.band = band
+    const u = island(),
+      nearHome = atSite === u + ':0'
+    $('#band').innerHTML = ico(['zap', 'hammer', 'rocket'][band]) + proposta.nome
+    $('#left').innerHTML =
+      '<div class="pill">' +
+      ico('map-pin') +
+      (mission ? 'Trilha da Capi' : nearLabel || 'Ilha Faísca') +
+      '</div>' +
+      b('map', '<span>Mapa</span>', 'map', '', 'aria-label="Mapa"')
+    $('#right').innerHTML =
+      '<div class="pill r">' +
+      ico('lightbulb') +
+      (g.phase >= 4 ? 1 : 0) +
+      '/1' +
+      ico('gem') +
+      g.found.length +
+      '/20</div>' +
+      b('book', '<span>Diário</span>', 'book-open', '', 'aria-label="Diário"') +
+      b('build', '<span>Construir</span>', 'hammer', 'construct', 'aria-label="Construir"')
+    $('#motion').innerHTML =
+      b('speed', opts.fast ? 'Correr' : 'Andar', 'footprints', opts.fast ? 'selected' : '') +
+      b('jump', 'Pular', 'arrow-up')
+    container.classList.toggle('busy', !!(mission || ride))
+    container.classList.toggle('solving', !!mission)
+    if (mission) $('#note').hidden = true
+    let h = '',
+      d = '',
+      a = '',
+      face = 'happy',
+      special = false
+    if (ride) {
+      h = {
+        bridge: 'A ponte está pronta!',
+        cross: 'Travessia do Bosque',
+        carousel: 'Carrossel da praça',
+        sail: 'Passeio de barco',
+        night: 'Noite no acampamento',
+        look: 'Mirante da árvore',
+      }[ride.type]
+      a = go(
+        'exitride',
+        ride.type === 'bridge'
+          ? 'Atravessar'
+          : ride.type === 'cross'
+            ? 'Chegar ao Bosque'
+            : 'Voltar',
+      )
+      face = 'celebrating'
+    } else if (mission) {
+      ;[h, d, a] = missionUI()
+      special = true
+    } else if (challenge) {
+      h = 'Colha 6 maçãs'
+      d = g.fruit + ' de 6 • ' + max(0, Math.ceil(remaining - time)) + ' s'
+      a = go('activity', 'Colher', 'apple')
+    } else if (nearToken >= 0) {
+      h = 'Um baú escondido!'
+      d = 'Guarde a descoberta no diário.'
+      a = go('collect', 'Abrir baú', 'gem')
+    } else if (nearPet >= 0 && (!g.pets.includes(nearPet) || !['1:2', '1:5'].includes(atSite))) {
+      h = animal[nearPet]
+      d = g.pets.includes(nearPet)
+        ? 'Você já conhece este bichinho.'
+        : 'Adicione uma imagem ao seu diário.'
+      a = go('photo', 'Fotografar', 'camera')
+    } else if (atSite === '0:2') {
+      h = 'Parque de diversões'
+      a = go('activity', 'Andar no carrossel', 'ferris-wheel')
+    } else if (atSite === '0:3') {
+      h = 'Horta da Íris'
+      d = ['Prepare o canteiro.', 'As sementes precisam de água.', 'As cenouras cresceram!'][g.farm]
+      a = go('activity', ['Plantar', 'Regar', 'Colher'][g.farm], 'sprout')
+    } else if (atSite === '0:7') {
+      h = 'Pomar'
+      a = go('activity', 'Desafio da colheita', 'apple')
+    } else if (atSite === '0:5' || atSite === '1:2') {
+      h = 'Hora de navegar'
+      a = go('activity', 'Passear de barco', 'sailboat')
+    } else if (atSite === '1:1') {
+      h = 'Fogueira'
+      a = go('activity', 'Ver as estrelas', 'moon')
+    } else if (atSite === '1:5') {
+      h = 'Casa na árvore'
+      a = go('activity', 'Subir ao mirante', 'tree-pine')
+    } else if (quiet) {
+      h = nearLabel
+      d = nearHome
+        ? 'Entre pela porta ou mude a casa.'
+        : 'Procure baús, visite o parque e conheça os bichos.'
+      a = b('quest', 'Aventura', 'flag')
+    } else if (g.phase === 0) {
+      h = 'Vamos ajudar a Capi?'
+      d = 'Ela deixou um pedido na praça.'
+      a = go('quest', 'Ir à praça')
+    } else if (g.phase === 1) {
+      h = 'Um filhote perdido'
+      d = 'As placas sumiram. A Capi precisa achar o abrigo.'
+      a = go('quest', 'Ajudar a Capi', 'paw-print')
+    } else if (g.phase === 2) {
+      h = 'O Livro Dourado'
+      d = 'A ponte quebrou. Use o livro para abrir uma passagem até a trilha.'
+      a = go('quest', 'Abrir livro', 'book-open')
+    } else if (g.phase === 3) {
+      h = 'A trilha da Capi'
+      a = go('quest', 'Retomar', 'flag')
+    } else if (g.phase === 4) {
+      const far = atSite === '0:8'
+      h = far ? 'Acenda o Farol' : 'O filhote chegou!'
+      d = far ? 'Use a luz para reconstruir a ponte.' : 'Leve a primeira luz ao Farol.'
+      a = go('quest', far ? 'Acender' : 'Ir ao Farol', 'sun')
+      face = 'celebrating'
+    } else if (g.phase === 5) {
+      h = 'Ponte aberta'
+      a = go('quest', 'Atravessar', 'footprints')
+    } else {
+      h = nearHome ? 'Sua casa' : 'Explore as duas ilhas'
+      d = 'A ponte está aberta. Encontre os baús e os seis bichos.'
+      a = go('map', 'Mapa', 'map')
+    }
+    $('#dial').className = special ? 'puzzle' : ''
+    $('#dial').innerHTML =
+      '<img alt="Zappy" src="' +
+      raw[face] +
+      '"><section><h2>' +
+      h +
+      '</h2>' +
+      (d ? '<p>' + d + '</p>' : '') +
+      '</section><div class="buttons">' +
+      a +
+      '</div>'
+    container.style.setProperty('--dh', $('#dial').offsetHeight + 'px')
+  }
+  function modal(id) {
+    let html = '',
+      title = '',
+      row = (id, t, sub, ic, active = false) =>
+        b(
+          id,
+          '<span>' +
+            t +
+            (sub ? '<small>' + sub + '</small>' : '') +
+            '</span>' +
+            ico(active ? 'check' : 'chevron-right'),
+          ic,
+          active ? 'selected' : '',
+        )
+    if (id === 'map') {
+      title = 'Mapa do Arquipélago'
+      html =
+        '<div class="seg">' +
+        ['Ilha Faísca', 'Bosque dos Bichos']
+          .map((v, i) =>
+            b('mapTab:' + i, v, i ? 'trees' : 'house', i === activeMap ? 'selected' : ''),
+          )
+          .join('') +
+        '</div><div id="atlas"><canvas width="510" height="510"></canvas><div class="places">' +
+        sites[activeMap]
+          .map(([n, x, z, ic], i) =>
+            b(
+              'place:' + i,
+              '<strong>' + (i + 1) + '</strong> ' + n,
+              ic,
+              atSite === activeMap + ':' + i ? 'selected' : '',
+              activeMap && g.phase < 5 ? 'disabled' : '',
+            ),
+          )
+          .join('') +
+        '</div></div><p>' +
+        (activeMap && g.phase < 5
+          ? 'Resolva a missão e acenda o Farol para liberar a visita ao Bosque.'
+          : 'Escolha um lugar para ir direto até ele. O ponto azul é você.') +
+        '</p>'
+    } else if (id === 'book') {
+      title = 'Meu diário'
+      html =
+        row(
+          'mission',
+          'O caminho da Capi',
+          g.phase >= 5 ? 'Ponte reconstruída' : 'Continuar a aventura',
+          'flag',
+        ) +
+        '<p>' +
+        g.found.length +
+        ' de 20 baús encontrados · ' +
+        g.pets.length +
+        ' de 6 bichos registrados</p><div class="places">' +
+        animal
+          .map((n, j) => b('animal:' + j, n, g.pets.includes(j) ? 'circle-check' : 'paw-print'))
+          .join('') +
+        '</div><p>Procure baús dourados perto dos pontos do mapa. Os animais vivem no Bosque.</p>' +
+        (!mission && !ride
+          ? row(
+              'hunt',
+              hunting ? 'Desligar bússola' : 'Procurar baús',
+              'A seta indica o baú mais próximo nesta ilha',
+              'compass',
+              hunting,
+            )
+          : '') +
+        row('map', 'Mapa', '', 'map')
+    } else if (id === 'help') {
+      title = 'Como jogar'
+      html =
+        '<p>Arraste a cena para olhar ao redor. Use o controle redondo, as setas ou WASD para andar. Toque no chão para ir até lá.</p><p>Use Espaço para pular, M para o mapa e E para interagir. A roda do mouse aproxima a câmera.</p>' +
+        row(
+          'reduce',
+          'Menos movimento',
+          opts.reduce ? 'Ativado' : 'Desativado',
+          'footprints',
+          opts.reduce,
+        ) +
+        row('hint', 'Dica da missão', '', 'lightbulb') +
+        row('center', 'Centralizar câmera', '', 'locate-fixed') +
+        (!ride && !mission
+          ? row('unstick', 'Voltar à praça ou à trilha', 'Se ficar preso', 'house')
+          : '')
+    } else if (id === 'hint') {
+      title = 'Dica do Zappy'
+      html =
+        '<p>' +
+        (g.phase < 3
+          ? 'Vá à praça e abra o Livro Dourado.'
+          : g.phase === 3
+            ? proposta.dica
+            : g.phase === 4
+              ? 'Use a luz no Farol para abrir a ponte.'
+              : 'Visite as duas ilhas pelo mapa.') +
+        '</p>' +
+        go('close', 'Entendi', 'check')
+    } else if (id === 'discard') {
+      title = 'Sair da construção?'
+      html = b('discard', 'Descartar alterações', 'trash-2') + go('close', 'Continuar construindo')
+    } else if (id === 'reset') {
+      title = 'Recomeçar a missão?'
+      html =
+        '<p>Suas casas e descobertas serão mantidas.</p>' +
+        b('again', 'Recomeçar', 'rotate-ccw') +
+        go('close', 'Continuar')
+    } else {
+      title = 'Arquipélago Vagalume'
+      html =
+        '<p>' +
+        proposta.nome +
+        ' · ' +
+        (perfil.somenteLeitura ? 'Somente leitura' : 'Salvamento no perfil') +
+        '</p>' +
+        row('explore', 'Explorar livremente', 'Voltar à missão pelo diário', 'compass') +
+        row('book', 'Diário de aventuras', '', 'book-open') +
+        row('reset', 'Recomeçar missão', '', 'rotate-ccw') +
+        row('classico', 'Mundo anterior', 'Morada e aventuras anteriores', 'house') +
+        row('leave', 'Voltar à plataforma', '', 'arrow-left') +
+        go('close', 'Continuar', 'play')
+    }
+    dlg.className = id === 'map' ? 'map' : ''
+    dlg.innerHTML =
+      '<div class="row"><h2>' +
+      title +
+      '</h2>' +
+      b('close', '', 'x', 'square', 'aria-label="Fechar"') +
+      '</div>' +
+      html
+    if (!dlg.open) dlg.showModal()
+    io = {}
+    goal = null
+    tapJump = false
+    joy = [0, 0]
+    if (id === 'map') drawMap()
+  }
+  function drawMap() {
+    const c = $('#atlas canvas'),
+      q = c.getContext('2d'),
+      i = activeMap,
+      k = 0.82
+    q.fillStyle = '#44cce3'
+    q.fillRect(0, 0, 510, 510)
+    q.translate(255, 255)
+    q.scale(k, k)
+    q.beginPath()
+    for (let j = 0; j <= 146; j++) {
+      const a = (j * TAU) / 146,
+        r = A.raioDoContorno(geo[i], a) - 6
+      q.lineTo(r * cos(a), r * sin(a))
+    }
+    q.closePath()
+    q.strokeStyle = '#fff2aa'
+    q.lineWidth = 12
+    q.stroke()
+    q.save()
+    q.clip()
+    q.drawImage(mapImages[i], -320, -320, 640, 640)
+    q.restore()
+    const pins = sites[i].map(([name, x, z], j) => {
+      const [dx, dz] = (i
+        ? { 0: [-21, 10], 7: [18, 4], 8: [0, -8] }
+        : { 0: [-20, 18], 1: [9, 3], 2: [17, 0], 8: [0, -9] })[j] || [0, 0]
+      q.lineWidth = 3
+      q.strokeStyle = 'white'
+      q.beginPath()
+      q.moveTo(x, z)
+      q.lineTo(x + dx, z + dz)
+      q.stroke()
+      x += dx
+      z += dz
+      q.fillStyle = atSite === i + ':' + j ? '#175bfa' : '#002b71'
+      q.beginPath()
+      q.arc(x, z, 18, 0, TAU)
+      q.fill()
+      q.stroke()
+      q.font = '900 21px Nunito'
+      q.textAlign = 'center'
+      q.fillStyle = 'white'
+      q.fillText(String(j + 1), x, z + 7)
+      return [x, z]
+    })
+    if (!mission && island() === i) {
+      q.fillStyle = '#175bfa'
+      q.beginPath()
+      q.arc(user.x, user.z - offset(i), 7, 0, TAU)
+      q.fill()
+      q.stroke()
+    }
+    c.style.cursor = 'pointer'
+    c.onclick = (e) => {
+      const rect = c.getBoundingClientRect(),
+        x = (((e.clientX - rect.left) / rect.width) * 510 - 255) / k,
+        z = (((e.clientY - rect.top) / rect.height) * 510 - 255) / k
+      const j = pins.findIndex(([a, b]) => hypot(x - a, z - b) < 22)
+      if (j >= 0) {
+        if (activeMap && g.phase < 5) return
+        click('place', String(j))
+      }
+    }
+  }
+  function click(id, v) {
+    if (dlg.open) dlg.close()
+    camDirty = true
+    if (id === 'close') return
+    if (id === 'full') {
+      if (document.fullscreenElement) document.exitFullscreen()
+      else el.requestFullscreen()?.catch(() => toast('Use o modo de tela cheia do navegador.'))
+      return
+    }
+    if (editing) {
+      if (id === 'pause' || id === 'band' || id === 'help') return
+      editorAction(id, v)
+      return
+    }
+    if (id === 'mapTab') {
+      activeMap = +v
+      modal('map')
+      return
+    }
+    if (id === 'map') activeMap = mission ? 0 : island()
+    if (id === 'leave' || id === 'classico') {
+      remember()
+      void perfil.sair(id === 'classico')
+      return
+    }
+    if (['help', 'hint', 'pause', 'map', 'book', 'reset'].includes(id)) {
+      modal(id)
+      return
+    }
+    if (id === 'reduce') {
+      opts.reduce = !opts.reduce
+      save()
+      modal('help')
+      return
+    }
+    if (id === 'unstick') {
+      challenge = 0
+      visit(island(), island() ? 7 : 1)
+      return
+    }
+    if (id === 'hunt') {
+      hunting = !hunting
+      return
+    }
+    if (id === 'center') {
+      pitch = 0.28
+      yaw = 0
+      zoom = 10
+      camDirty = true
+      return
+    }
+    if (id === 'again') {
+      Object.assign(g, {
+        etapa: 0,
+        phase: 0,
+        free: false,
+        mode: '',
+        dirs: [0, 0],
+        weather: false,
+        signal: false,
+        pos: null,
+      })
+      loadProfile()
+      save()
+      return
+    }
+    if (id === 'animal' && mission) {
+      toast('Termine a missão para visitar os animais.')
+      return
+    }
+    if (id === 'animal' && fotos[v]) {
+      dlg.className = ''
+      dlg.innerHTML =
+        '<div class="row"><h2>' +
+        animal[v] +
+        '</h2>' +
+        b('close', '', 'x', 'square') +
+        '</div><img style="width:100%;border-radius:14px" src="' +
+        fotos[v] +
+        '">' +
+        go('book', 'Meu diário', 'book-open')
+      dlg.showModal()
+      return
+    }
+    if (id === 'animal') {
+      if (g.phase < 5) {
+        toast('Acenda o Farol para visitar o Bosque.')
+        return
+      }
+      visit(1, [4, 5, 3, 11, 2, 10][+v])
+      return
+    }
+    if (id === 'explore' || id === 'mission') {
+      if (ride) {
+        click('exitride')
+        if (ride) click('exitride')
+      }
+      quiet = g.free = id === 'explore'
+      if (mission && quiet) {
+        running = null
+        mission = false
+        place(-4.8, 46.4, -0.62)
+        puzzleSigns()
+        $('#view').classList.remove('grayscale')
+      }
+      if (!quiet && !mission && g.phase < 6) {
+        challenge = 0
+        if (g.phase === 3) goQuest()
+        else if (g.phase < 4) visit(0, 1)
+        else if (g.phase === 4) visit(0, 8)
+        else visit(0, 10)
+      }
+      save()
+      renderHUD()
+      return
+    }
+    if (id === 'place') {
+      if (running || ride) return toast('Termine o passeio primeiro.')
+      if (mission) {
+        puzzleSigns()
+        $('#view').classList.remove('grayscale')
+      }
+      challenge = 0
+      visit(activeMap, +v)
+      proximity(true)
+      puzzleSigns()
+      return
+    }
+    if (id === 'build') {
+      if (perfil.somenteLeitura) return toast('Construção indisponível em modo de leitura.')
+      if (mission || ride) return toast('Termine o passeio ou volte à sua ilha pelo mapa.')
+      challenge = 0
+      startBuild()
+      return
+    }
+    if (id === 'quest') {
+      if (quiet) {
+        click('mission')
+      } else goQuest()
+      return
+    }
+    if (id === 'activity') {
+      activity()
+      return
+    }
+    if (id === 'exitride' && ride) {
+      const type = ride.type
+      ride = null
+      if (type === 'bridge') {
+        started = -50
+        for (const o of spans) o.visible = true
+        goQuest()
+        return
+      }
+      if (type === 'cross') {
+        g.phase = 6
+        visit(1, 6)
+        toast('O Bosque está aberto para explorar!')
+      } else if (type === 'carousel') visit(0, 2)
+      else if (type === 'sail') visit(island(), island() ? 2 : 5)
+      else if (type === 'night') visit(1, 1)
+      else if (type === 'look') visit(1, 5)
+      proximity(true)
+      return
+    }
+    if (id === 'collect' && nearToken >= 0) {
+      g.found.push(nearToken)
+      toast('Baú encontrado! ' + g.found.length + ' de 20.')
+      syncExtra()
+      save()
+      proximity(true)
+      return
+    }
+    if (id === 'photo' && nearPet >= 0 && !snapshot) {
+      const n = nearPet,
+        pet = pals[n],
+        owner = g
+
+      place(pet.x + 0.55, pet.z + 4, 0)
+      pitch = 0.14
+      zoom = 5.5
+      snapshot = () => {
+        if (g !== owner || editing || mission || ride) return
+        const c = document.createElement('canvas')
+        c.width = 440
+        c.height = 248
+        const ctx = c.getContext('2d'),
+          v = renderer.domElement
+        const w = min(v.width, (v.height * 440) / 248),
+          h = (w * 248) / 440
+        ctx.drawImage(v, (v.width - w) / 2, (v.height - h) / 2, w, h, 0, 0, 440, 248)
+        if (!g.pets.includes(n)) g.pets.push(n)
+        fotos[n] = c.toDataURL('image/jpeg', 0.86)
+        if (save()) toast(animal[n] + ' entrou no diário!')
+        else toast('Foto disponível nesta sessão.')
+        renderHUD()
+      }
+      return
+    }
+    if (id === 'jump') tapJump = true
+    if (id === 'speed') {
+      opts.fast = !opts.fast
+      save()
+      renderHUD()
+    }
+    if (mission) missionAction(id, v)
+  }
+  ouvir(raiz, 'click', (e) => {
+    if (perfil.pausa()) return
+    const btn = e.target.closest('button[data-id]')
+    if (btn && !btn.disabled) click(...btn.dataset.id.split(':'))
+  })
+  function loadProfile() {
+    hunting = false
+    quiet = !!g.free
+    challenge = 0
+    ride = null
+    running = null
+    feedback = ''
+    mission = !quiet && g.phase === 3
+    $('#view').classList.remove('grayscale')
+    puzzleSigns()
+    started = -50
+    buildHouse(0)
+    buildHouse(1)
+    syncExtra()
+    garden()
+    if (mission) place(10, -671)
+    else if (g.pos) place(...g.pos)
+    else place(-4.8, 46.4, -0.62)
+    if (!mission) safeLanding()
+    proximity(true)
+  }
+  function input() {
+    $('[data-id=pause]').innerHTML = ico('arrow-left')
+    $('.mark').innerHTML = ico('compass')
+    $('#help').innerHTML = ico('sliders-horizontal') + '<span>Apoios</span>'
+    $('#full').innerHTML = ico('maximize')
+    $('#full').hidden = !document.fullscreenEnabled
+    $('#knob').innerHTML = ico('move')
+    $('#pin').onclick = () => {
+      if (g.phase < 2) click('quest')
+    }
+    const joypad = $('#joystick'),
+      view = $('#view')
+    function stick(e) {
+      const r = joypad.getBoundingClientRect(),
+        x = (e.clientX - r.left) / r.width - 0.5,
+        y = (e.clientY - r.top) / r.height - 0.5,
+        d = max(0.29, hypot(x, y))
+      joy = [x / d, y / d]
+      goal = null
+      $('#knob').style.transform = 'translate(' + joy[0] * 32 + 'px,' + joy[1] * 32 + 'px)'
+    }
+    joypad.onpointerdown = (e) => {
+      joypad.setPointerCapture(e.pointerId)
+      stick(e)
+    }
+    joypad.onpointermove = (e) => {
+      if (joypad.hasPointerCapture(e.pointerId)) stick(e)
+    }
+    joypad.onlostpointercapture = () => {
+      joy = [0, 0]
+      $('#knob').style.transform = ''
+    }
+    view.onpointerdown = (e) => {
+      pointer = {
+        x: e.clientX,
+        y: e.clientY,
+        a: yaw,
+        p: pitch,
+        moved: false,
+        ox: editPan.x,
+        oz: editPan.z,
+      }
+      view.setPointerCapture(e.pointerId)
+    }
+    view.onpointermove = (e) => {
+      if (editing && !pointer && !showRoof) preview(e)
+      if (!pointer || mission || ride) return
+      const dx = e.clientX - pointer.x,
+        dy = e.clientY - pointer.y
+      if (hypot(dx, dy) > 5) pointer.moved = true
+      if (pointer.moved) {
+        if (editing) {
+          const f = (editCam.right - editCam.left) / view.clientWidth
+          editPan = {
+            x: clamp(pointer.ox - dx * f, -16, 16),
+            z: clamp(pointer.oz - dy * f, -16, 16),
+          }
+        } else {
+          yaw = pointer.a - dx * 0.008
+          pitch = clamp(pointer.p + dy * 0.005, 0.09, 1.33)
+        }
+        camDirty = true
+      }
+    }
+    view.onpointercancel = () => (pointer = null)
+    view.onpointerup = (e) => {
+      if (perfil.pausa()) {
+        pointer = null
+        return
+      }
+      const p = pointer
+      pointer = null
+      if (!p || p.moved || ride) return
+      if (editing) return editClick(e)
+      if (mission) {
+        if (!band && !running)
+          missionAction(
+            'go',
+            e.clientX < (sidePuzzle() ? $('#dial').offsetLeft : innerWidth) / 2 ? 'l' : 'r',
+          )
+        return
+      }
+      ray(e)
+      pointWalk()
+    }
+    view.onwheel = (e) => {
+      if (editing) editZoom = clamp(editZoom - e.deltaY * 0.002, 0.85, 4)
+      else zoom = clamp(zoom + e.deltaY * 0.013, 4.7, 30)
+      camDirty = true
+    }
+    ouvir(window, 'keydown', (e) => {
+      if (perfil.pausa()) return
+      if (dlg.open || !loaded || e.ctrlKey || e.metaKey || e.altKey) return
+      const k = e.key.toLowerCase()
+      if (k === 'escape') {
+        click(editing ? 'cancel' : 'pause')
+        return
+      }
+      if (editing || ride) return
+      if (mission && k !== 'e' && k !== 'm') return
+      if (k === 'm') click('map')
+      if (k === 'e' && !e.repeat) $('#dial button:not(:disabled)')?.click()
+      if (k === ' ') {
+        e.preventDefault()
+        if (!e.repeat) tapJump = true
+      }
+      if (
+        ['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'a', 's', 'd', 'w', 'q', 'r'].includes(
+          k,
+        )
+      ) {
+        e.preventDefault()
+        goal = null
+        io[k] = 1
+      }
+    })
+    ouvir(window, 'keyup', (e) => {
+      delete io[e.key.toLowerCase()]
+    })
+    function soltar() {
+      io = {}
+      pointer = null
+      goal = null
+      tapJump = false
+      joypad.onlostpointercapture()
+      camDirty = true
+    }
+    ouvir(window, 'blur', soltar)
+    ouvir(document, 'visibilitychange', () => {
+      t0 = 0
+      if (document.hidden) {
+        soltar()
+        remember()
+      }
+    })
+    ouvir(window, 'pagehide', remember)
+  }
+  function remember() {
+    if (loaded && !editing && !mission && !ride) {
+      const p = [user.x, user.z, yaw].map((n) => Math.round(n * 100) / 100)
+      if (g.pos?.every((n, j) => n === p[j])) return
+      g.pos = p
+      save()
+    }
+  }
+
+  // Simulação em passos fixos e desenho
+  function sidePuzzle() {
+    return innerHeight <= 520 && innerWidth >= 560
+  }
+  function physics(dt) {
+    const x = joy[0] + (io.d || io.arrowright || 0) - (io.a || io.arrowleft || 0),
+      z = joy[1] + (io.s || io.arrowdown || 0) - (io.w || io.arrowup || 0)
+    yaw += dt * ((io.q || 0) - (io.r || 0)) * 2
+    let vx = x * cos(yaw) + z * sin(yaw),
+      vz = z * cos(yaw) - x * sin(yaw)
+    if (goal) {
+      const p = goal.path[0],
+        rx = p.x - user.x,
+        rz = p.z - user.z,
+        r = hypot(rx, rz)
+      if (r < goal.best - 0.035) {
+        goal.best = r
+        goal.stall = 0
+      } else goal.stall += dt
+      if (r < 0.22 || goal.stall > 0.72) {
+        if (goal.stall > 0.72) {
+          toast('Há um obstáculo aqui. Escolha outro ponto.')
+          goal = null
+        } else {
+          goal.path.shift()
+          goal.best = Infinity
+          if (!goal.path.length) goal = null
+        }
+        vx = vz = 0
+        velocity = { x: 0, z: 0 }
+      } else {
+        const f = min(1, r * 1.65) / r
+        vx = rx * f
+        vz = rz * f
+      }
+    }
+    const d = max(1, hypot(vx, vz)),
+      speed = opts.fast ? A.MUNDO.correr * 1.68 : A.MUNDO.andar
+    A.aproximarVelocidade(
+      velocity,
+      (vx / d) * speed,
+      (vz / d) * speed,
+      onGround ? A.PERFIS.chao : A.PERFIS.ar,
+      dt,
+    )
+    if (A.passoDoPulo(jump, onGround, tapJump, dt)) user.vy = A.MUNDO.pulo
+    tapJump = false
+    user.vy -= A.MUNDO.gravidade * dt
+    body.setTranslation({ x: user.x, y: user.y + A.CORPO.doCentroAoPe, z: user.z })
+    controller.computeColliderMovement(body, {
+      x: velocity.x * dt,
+      y: user.vy * dt,
+      z: velocity.z * dt,
+    })
+    let delta = controller.computedMovement(),
+      nx = user.x + delta.x,
+      nz = user.z + delta.z
+    if (g.phase >= 5 && nz < bz && nz > ez && abs(user.x) <= 2.18) nx = clamp(nx, -2.17, 2.17)
+    if (!dry(nx, nz)) {
+      if (dry(user.x, nz)) nx = user.x
+      else if (dry(nx, user.z)) nz = user.z
+      else {
+        nx = user.x
+        nz = user.z
+      }
+    }
+    user.x = nx
+    user.z = nz
+    user.y += delta.y
+    if (user.y < terrain(user.x, user.z) - 0.34 || user.y < 0.11)
+      user.y = terrain(user.x, user.z) + 0.08
+    onGround = controller.computedGrounded() || user.y < terrain(user.x, user.z) + 0.04
+    if (onGround && user.vy < 0) user.vy = 0
+    if (hypot(vx, vz) > 0.07) {
+      const diff = atan2(vx, vz) - user.angle
+      user.angle += atan2(sin(diff), cos(diff)) * min(1, dt * 15)
+    }
+  }
+  function init() {
+    setup()
+    decorate(0)
+    decorate(1)
+    initExtra()
+    makeBatches()
+    input()
+    loadProfile()
+    resize()
+    loaded = true
+    $('#load').remove()
+    frame = requestAnimationFrame(tick)
+  }
+  function resize() {
+    const w = innerWidth,
+      h = innerHeight - $('#bar').offsetHeight
+    renderer.setSize(w, h, false)
+    cam.aspect = w / h
+    cam.updateProjectionMatrix()
+    camDirty = true
+    container.style.setProperty('--dh', $('#dial').offsetHeight + 'px')
+  }
+  let t0 = 0,
+    lastShadow = 0,
+    lastPaint = 0,
+    snapshot = null
+  function tick(t) {
+    frame = requestAnimationFrame(tick)
+    if (perfil.pausa()) {
+      if (dlg.open) dlg.close()
+      io = {}
+      goal = null
+      joy = [0, 0]
+      tapJump = false
+      t0 = t
+      return
+    }
+    if (dlg.open || document.hidden) {
+      t0 = t
+      return
+    }
+    const moving =
+      goal ||
+      Object.keys(io).length ||
+      tapJump ||
+      !onGround ||
+      hypot(velocity.x, velocity.z) > 0.005 ||
+      joy[0] ||
+      joy[1]
+    const redraw =
+      camDirty || moving || running || ride || (g.phase === 5 && time - started < 9) || snapshot
+
+    const dt = min(0.125, (t - t0) / 1000)
+    time += t0 ? min(0.48, (t - t0) / 1000) : 0
+    t0 = t
+    if (!redraw && t - lastPaint < (editing || opts.reduce ? 20000 : 900) && !challenge) return
+    lastPaint = t
+    if (!editing && !mission && !ride) {
+      accum += dt
+      while (accum >= 1 / 60) {
+        physics(1 / 60)
+        accum -= 1 / 60
+      }
+      proximity()
+      if (time - updated > 1) {
+        if (time - ultimaPosicao > 6) {
+          remember()
+          ultimaPosicao = time
+        }
+        updated = time
+        if (challenge) {
+          if (time > remaining) {
+            challenge = 0
+            toast('Tente outra vez!')
+          }
+          renderHUD()
+        }
+      }
+    }
+    walkMission()
+    if (g.phase >= 5 && time - started < 10) {
+      const phase = A.estadoDaPonte(true, started, time)
+      spans.forEach((o, j) => {
+        o.visible = opts.reduce || phase === 'aberta' || j < (spans.length * (time - started)) / 8
+      })
+    }
+    let u = user,
+      visibleCam = cam
+    hero.position.set(u.x, u.y, u.z)
+    hero.rotation.y = u.angle
+    stepAnim(hero, !editing && !mission && hypot(velocity.x, velocity.z) > 0.14)
+    shadow.position.set(u.x, terrain(u.x, u.z) + 0.093, u.z)
+    const i = island(),
+      inHome = buildings[i].plan.dentro.has(A.chaveDaCelula(A.celulaEm(u.x - lotX, u.z - lotZ(i))))
+    const compass = $('#finder')
+    compass.hidden = true
+    if (hunting && !editing && !mission && !ride && nearToken < 0 && !(u.z < bz && u.z > ez)) {
+      let dst = Infinity,
+        heading
+      for (const t of tokens) {
+        if (!t.o.visible || island(t.z) !== i) continue
+        const dx = t.x - u.x,
+          dz = t.z - u.z,
+          r = hypot(dx, dz)
+        if (r < dst) {
+          dst = r
+          heading = atan2(dx, -dz) + yaw
+        }
+      }
+      if (!isFinite(dst)) {
+        hunting = false
+        toast('Você já encontrou todos os baús desta ilha!')
+      } else {
+        compass.hidden = false
+        compass.firstChild.style.transform = 'rotate(' + heading + 'rad)'
+        compass.lastChild.textContent = 'Baú · ' + Math.round(dst) + ' m'
+      }
+    }
+    if (beacon) beacon.visible = !!goal && !mission && !ride && !editing
+    const dst = (inHome ? 6.5 : zoom) * (cam.aspect < 0.88 ? 1.19 : 1),
+      tilt = inHome ? max(0.61, pitch) : pitch
+    const high = cam.aspect < 0.88 ? 1 : 1.38
+    cam.position.set(
+      u.x + dst * sin(yaw) * cos(tilt),
+      u.y + high + dst * sin(tilt),
+      u.z + dst * cos(yaw) * cos(tilt),
+    )
+    cam.position.y = max(cam.position.y, land(cam.position.x, cam.position.z) + 1.25)
+    if (!ride && !mission && !editing)
+      for (let k = 0.2; k < 1; k += 0.14) {
+        const h = terrain(mix(u.x, cam.position.x, k), mix(u.z, cam.position.z, k))
+        cam.position.y = max(cam.position.y, u.y + high + (h + 0.58 - u.y - high) / k)
+      }
+    cam.lookAt(u.x, u.y + high, u.z)
+    if (!editing) {
+      let cut = inHome
+      if (!cut && !ride && abs(u.x - lotX) < 40 && abs(u.z - lotZ(i)) < 40) {
+        for (let t = 0.025; t < 1; t += 0.025) {
+          if (mix(u.y + 1, cam.position.y, t) > u.y + 5.8) break
+          const x = mix(u.x, cam.position.x, t) - lotX,
+            z = mix(u.z, cam.position.z, t) - lotZ(i)
+          if (buildings[i].plan.dentro.has(A.chaveDaCelula(A.celulaEm(x, z)))) {
+            cut = true
+            break
+          }
+        }
+      }
+      for (let j = 0; j < 2; j++) {
+        const building = buildings[j]
+        building.upper.visible = !(j === i && cut)
+        for (const tree of building.tall) {
+          const x = tree.position.x + lotX - u.x,
+            z = tree.position.z + lotZ(j) - u.z
+          const dx = cam.position.x - u.x,
+            dz = cam.position.z - u.z,
+            f = (dx * x + dz * z) / (dx * dx + dz * dz)
+          tree.visible = !(
+            f > 0.01 &&
+            f < 1.25 &&
+            hypot(x - f * dx, z - f * dz) < 2.05 &&
+            building.group.position.y + furniture[tree.name][0] > mix(u.y + 0.9, cam.position.y, f)
+          )
+        }
+      }
+    }
+    if (mission) {
+      const w = innerWidth,
+        h = renderer.domElement.clientHeight,
+        top = 8,
+        side = sidePuzzle(),
+        pane = side ? $('#dial').offsetLeft - 8 : w,
+        base = side ? h - 8 : $('#dial').getBoundingClientRect().top - $('#bar').offsetHeight - 12
+      const sc = min(pane / 28, max(100, base - top) / 33),
+        mid = (top + base) / 2
+      Object.assign(questCam, {
+        left: -pane / 2 / sc,
+        right: (w - pane / 2) / sc,
+        top: mid / sc,
+        bottom: (mid - h) / sc,
+      })
+      questCam.position.set(10, 69, -649)
+      questCam.lookAt(10, 19, -692)
+      questCam.updateProjectionMatrix()
+      questCam.updateMatrixWorld()
+      visibleCam = questCam
+      hero.rotation.y = PI
+    }
+    sailing.visible = ride?.type === 'sail'
+    shadow.visible = !editing && !ride
+    if (!mission) trail.visible = !editing && island() === 1
+    else trail.visible = true
+    stars.visible = ride?.type === 'night'
+    if (ride) {
+      const f = time - ride.t
+      if (ride?.type === 'bridge') {
+        cam.position.set(-24, 29, bz + 13)
+        cam.lookAt(0, 4, bz - 43)
+      }
+      if (ride?.type === 'cross') {
+        const k = opts.reduce ? 1 : min(1, f / 6.5)
+        u.z = mix(bz, ez, k)
+        u.y = terrain(0, u.z) + 0.06
+        hero.rotation.y = PI
+        stepAnim(hero, true)
+        cam.position.set(0, 10 + u.y, u.z + 17)
+        cam.lookAt(0, u.y, u.z - 5)
+        if (k === 1) {
+          click('exitride')
+          return
+        }
+      }
+      if (ride?.type === 'carousel') {
+        const a = opts.reduce ? 0.45 : f * 0.73
+        wheel.rotation.y = a
+        hero.position.set(
+          61 + sin(a) * 5.65,
+          wheel.position.y + 1.04 + 0.17 * sin(a * 3),
+          17 + cos(a) * 5.65,
+        )
+        hero.rotation.y = a + PI / 2
+        cam.position.set(61 + sin(a + 0.39) * 14, u.y + 5, 17 + cos(a + 0.39) * 14)
+        cam.lookAt(hero.position.x, hero.position.y + 1, hero.position.z)
+      }
+      if (ride?.type === 'sail') {
+        const a = opts.reduce ? 0 : f * 0.38,
+          lake = ride.i === 1,
+          x = lake ? -92 + sin(a) * 16 : 20 + sin(a) * 43,
+          z = lake ? -761 + cos(a) * 10 : 289 + cos(a) * 10,
+          y = lake ? 12.95 : 0.05
+        sailing.position.set(x, y - 0.14, z)
+        sailing.rotation.y = a + 1.57
+        hero.position.set(x, y + 0.26, z)
+        hero.rotation.y = a + 1.57
+        cam.position.set(x + 6, y + 4, z + 8)
+        cam.lookAt(x, y + 0.85, z)
+      }
+      if (ride?.type === 'night') {
+        cam.position.set(-102, land(-102, -636) + 1, -636)
+        cam.lookAt(-101, land(-102, -636) + 6, -646)
+      }
+      if (ride?.type === 'look') {
+        cam.position.set(153, land(153, -630) + 16, -623)
+        cam.lookAt(108, 13, -670)
+      }
+    }
+    sky.material.uniformsNeedUpdate = false
+    const night = ride?.type === 'night'
+    sky.visible = !night
+    scene.background.set(night ? 0x182954 : 0x91deff)
+    sun.intensity = night ? 0.32 : 2.28
+    scene.fog.color.set(night ? 0x213458 : 0xbeeafa)
+    for (const [o, k, j] of animated)
+      if (k === 'fall') o.position.z = -781 + sin(time * 4 + j) * 0.26
+    for (const a of tokens) {
+      a.j.rotation.y = time
+      a.j.position.y = a.o.position.y + 2 + 0.17 * sin(2 * time)
+    }
+    scene.fog.density = editing ? 0.0019 : mission ? 0.0046 : 0.0103
+    if (editing) visibleCam = editView()
+    cam.updateMatrixWorld()
+    sky.position.copy(visibleCam.position)
+    sea.material.map.offset.x = time * 0.016
+    const pin = $('#pin')
+    pin.hidden = true
+    if (
+      !mission &&
+      !editing &&
+      !ride &&
+      !quiet &&
+      g.phase < 2 &&
+      atSite !== '0:1' &&
+      nearToken < 0
+    ) {
+      const pt = new V(10, land(10, 26) + 3.8, 26).project(cam)
+      if (pt.z < 1 && abs(pt.x) < 0.96 && abs(pt.y) < 0.76) {
+        pin.hidden = false
+        pin.style.left = (pt.x + 1) * 50 + '%'
+        pin.style.top = (1 - pt.y) * 50 + '%'
+      }
+    }
+    if (
+      camDirty ||
+      abs(user.x - lastX) + abs(user.z - lastZ) > 1.6 ||
+      (moving && t - lastShadow > 1200)
+    ) {
+      sun.position.set(u.x + 23, u.y + 37, u.z + 18)
+      sun.target.position.set(u.x, u.y, u.z)
+      renderer.shadowMap.needsUpdate = true
+      lastShadow = t
+    }
+    updateBatches(visibleCam)
+    renderer.render(scene, visibleCam)
+    if (snapshot) {
+      snapshot()
+      snapshot = null
+    }
+  }
+
+  let frame = 0,
+    ultimaPosicao = 0
+  ouvir(window, 'resize', () => {
+    if (loaded) resize()
+  })
+  signal.addEventListener(
+    'abort',
+    () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(timer)
+      if (dlg.open) dlg.close()
+      const descartar = new Set()
+      scene.traverse((obj) => {
+        if (obj.geometry) descartar.add(obj.geometry)
+        if (obj.material && !obj.isSkinnedMesh) {
+          descartar.add(obj.material)
+          if (obj.material.map) descartar.add(obj.material.map)
+        }
+        if (obj.isInstancedMesh) obj.dispose()
+      })
+      for (const f of Object.values(files)) for (const geom of f.frames) descartar.add(geom)
+      for (const recurso of descartar) recurso.dispose()
+      sun?.shadow.dispose()
+      renderer?.dispose()
+      world?.free()
+      raiz.replaceChildren()
+    },
+    { once: true },
+  )
+  $('#zappy').src = raw.happy
+  rapier ??= R.init()
+  await Promise.all([rapier, unpack()])
+  if (!signal.aborted) init()
+}
