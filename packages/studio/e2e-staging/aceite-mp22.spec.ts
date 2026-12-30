@@ -129,6 +129,7 @@ async function equipeNoKids(browser: Browser, quem = 'equipe') {
   await pessoa.contexto.grantPermissions(['clipboard-read', 'clipboard-write'], {
     origin: contas.kids,
   })
+  vigiarRede(pessoa)
   await entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, admin, contas.adminPerfil, quem))
   return pessoa
 }
@@ -139,8 +140,60 @@ async function convidadaNoKids(browser: Browser) {
   const perfil = contas.criancas[1]
   if (!perfil) throw new Error('Falta a criança convidada nas contas de teste.')
   const pessoa = await novaPessoa(browser, 'convidada')
+  vigiarRede(pessoa)
   await entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, familia, perfil, 'convidada'))
   return pessoa
+}
+
+/**
+ * As respostas do BFF das salas e do Estúdio (método, caminho sem ids, status e o código do erro)
+ * e os sockets da sala (origem, caminho sem ids e o fechamento): o que a tela resume numa frase.
+ */
+function vigiarRede(pessoa: Pessoa) {
+  const caminho = (url: string) => {
+    try {
+      const u = new URL(url)
+      return `${u.origin}${u.pathname}`.replace(/[0-9a-f-]{36}|[0-9A-Z]{26}/g, ':id')
+    } catch {
+      return '?'
+    }
+  }
+  pessoa.page.on('response', (r) => {
+    const url = r.url()
+    if (!/\/api\/(multiplayer|studio|escola\/salas)\//.test(url)) return
+    const base = { quem: pessoa.quem, metodo: r.request().method(), caminho: caminho(url) }
+    if (r.status() < 400) {
+      if (/\/api\/multiplayer\//.test(url)) registrar('rede', { ...base, status: r.status() })
+      return
+    }
+    void r
+      .json()
+      .then((corpo: Json) => {
+        const erro = objeto(corpo?.error) ? corpo.error : {}
+        registrar('rede', { ...base, status: r.status(), codigo: erro.code ?? null })
+      })
+      .catch(() => registrar('rede', { ...base, status: r.status(), codigo: null }))
+  })
+  pessoa.page.on('websocket', (ws) => {
+    const inicio = Date.now()
+    registrar('socket', { quem: pessoa.quem, caminho: caminho(ws.url()), evento: 'abriu' })
+    ws.on('close', () =>
+      registrar('socket', {
+        quem: pessoa.quem,
+        caminho: caminho(ws.url()),
+        evento: 'fechou',
+        durouMs: Date.now() - inicio,
+      }),
+    )
+    ws.on('socketerror', (erro) =>
+      registrar('socket', {
+        quem: pessoa.quem,
+        caminho: caminho(ws.url()),
+        evento: 'erro',
+        erro: String(erro).slice(0, 200),
+      }),
+    )
+  })
 }
 
 // ── Evidência pela tela.
@@ -290,12 +343,37 @@ async function irParaPonte(pessoa: Pessoa) {
 async function abrirExtensoes(page: Page) {
   const janela = page.getByRole('dialog', { name: 'Extensões Python' })
   if (await janela.isVisible().catch(() => false)) return janela
-  await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
-  await page
+  const maisBlocos = page
     .getByRole('button', { name: 'Mais blocos', exact: true })
     .or(page.getByRole('menuitem', { name: 'Mais blocos', exact: true }))
     .first()
-    .click()
+  const apareceu = () =>
+    maisBlocos
+      .waitFor({ state: 'visible', timeout: 10_000 })
+      .then(() => true)
+      .catch(() => false)
+  // O painel "Mais opções" abre e fecha no mesmo botão: se o item não aparecer, fecha e abre de novo.
+  let achou = false
+  for (let tentativa = 0; tentativa < 3 && !achou; tentativa++) {
+    if (!(await maisBlocos.isVisible().catch(() => false)))
+      await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
+    achou = await apareceu()
+    if (achou) break
+    registrar('mais-opcoes-sem-mais-blocos', {
+      tentativa,
+      controles: (await controles(page)).map(limpar).slice(0, 80),
+    })
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(2_000)
+  }
+  if (achou) await maisBlocos.click()
+  // A outra porta da mesma janela: "+ Mais blocos" no fim da caixa de blocos do Clássico.
+  else
+    await page
+      .locator('.blocklyToolboxCategory, .blocklyTreeRow, [role="treeitem"]')
+      .filter({ hasText: 'Mais blocos' })
+      .first()
+      .click()
   await expect(janela).toBeVisible({ timeout: 30_000 })
   return janela
 }
@@ -485,8 +563,10 @@ async function rodarEConferir(
       .getByRole('button', { name: /^(Rodar|Rodar de novo)$/ })
       .first()
       .click()
-    const quadro = page.locator('iframe[title="Pré-visualização Python"]')
-    await expect(quadro).toHaveCount(1, { timeout: 120_000 })
+    // O quadro do executor vem do Worker de staging (a página da release que o Members autorizou).
+    await expect
+      .poll(() => quadros(page).some((f) => f.url().startsWith(WORKER)), { timeout: 120_000 })
+      .toBe(true)
     const ateQuadro = ms(inicio)
     const mensagens = await abrirMensagens(page)
     // A linha do `print` nas mensagens (fora do editor de código, onde o texto está entre aspas).
@@ -576,6 +656,29 @@ async function esperarFase(page: Page, fase: string, prazo: number) {
   )
 }
 
+/**
+ * "Abrir a sala online" até o saguão. Uma nova tentativa só quando a recusa é a sala que a equipe
+ * ainda hospeda (a reserva de uma tentativa anterior vence em 30 s, `seatReservationMs`); qualquer
+ * outra recusa é a falha, com a frase da tela.
+ */
+async function abrirSalaDaEquipe(page: Page) {
+  const painel = salaDaEquipe(page)
+  const tentativas: string[] = []
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    await painel.getByRole('button', { name: 'Abrir a sala online' }).click()
+    try {
+      await esperarFase(page, 'lobby', 300_000)
+      return tentativas
+    } catch (erro) {
+      const frase = limpar(String(erro)).slice(0, 400)
+      tentativas.push(frase)
+      if (!frase.includes('Você já hospeda uma sala')) throw erro
+      await page.waitForTimeout(40_000)
+    }
+  }
+  throw new Error(`A sala não abriu em três tentativas: ${tentativas.join(' | ')}`)
+}
+
 /** A aba "Quatro jogadores" do editor (laboratório da equipe, com o Multiplayer instalado). */
 async function abrirQuatroJogadores(pessoa: Pessoa) {
   const { page } = pessoa
@@ -644,19 +747,10 @@ async function salaPython(
     const painel = salaDaEquipe(equipe.page)
     await expect(painel).toBeVisible({ timeout: 30_000 })
 
-    // Abrir a sala (uma segunda tentativa só se a primeira esbarrar no projeto ainda não guardado).
     const inicioDaSala = performance.now()
-    await passo(equipe, 'abrir a sala online', async () => {
-      await painel.getByRole('button', { name: 'Abrir a sala online' }).click()
-      try {
-        await esperarFase(equipe.page, 'lobby', 240_000)
-      } catch (erro) {
-        registrar('sala-primeira-tentativa', { erro: limpar(String(erro)).slice(0, 600) })
-        await equipe.page.waitForTimeout(15_000)
-        await painel.getByRole('button', { name: 'Abrir a sala online' }).click()
-        await esperarFase(equipe.page, 'lobby', 240_000)
-      }
-    })
+    evidencia.tentativasDeAbrir = await passo(equipe, 'abrir a sala online', () =>
+      abrirSalaDaEquipe(equipe.page),
+    )
     aberta = true
     tempos.abrirAteSala = ms(inicioDaSala)
     evidencia.abertaUtc = new Date().toISOString()
@@ -1027,7 +1121,7 @@ test('0. o Worker serve as releases e o Members autoriza a execução Python em 
 test('1. a criança comum não vê o Python nem a extensão Multiplayer que não conquistou', async ({
   browser,
 }) => {
-  test.setTimeout(10 * 60_000)
+  test.setTimeout(5 * 60_000)
   const { contas } = await entrar()
   const evidencia: Json = {}
   await caso('1-negativo-crianca-comum', evidencia, async () => {
@@ -1211,7 +1305,7 @@ close_window()
 test('2. Python no editor: "Novo projeto" > Python e os cinco motores abrem e rodam', async ({
   browser,
 }) => {
-  test.setTimeout(45 * 60_000)
+  test.setTimeout(20 * 60_000)
   const { contas } = await entrar()
   const motores: Json = {}
   await caso('2-python-no-editor', { motores }, async () => {
@@ -1223,7 +1317,7 @@ test('2. Python no editor: "Novo projeto" > Python e os cinco motores abrem e ro
         try {
           const criado = await criarProjetoPython(equipe, contas.kids, {
             nome: `Aceite ${motor.nome} ${RODADA}`,
-            jeito: 'codigo',
+            jeito: 'blocos',
           })
           registro.jeito = criado.jeito
           registro.galeria = criado.galeria
@@ -1258,7 +1352,7 @@ for (const [indice, motor, minutos] of [
   test(`${indice}. sala online do ${motor.nome} pela tela: a equipe abre, a convidada entra e as duas jogam`, async ({
     browser,
   }) => {
-    test.setTimeout(30 * 60_000)
+    test.setTimeout(12 * 60_000)
     const item = `${indice}-sala-${slug(motor.nome)}`
     try {
       const evidencia = await salaPython(browser, motor, minutos)
@@ -1367,7 +1461,6 @@ async function salaOnlineSoAEquipe(pessoa: Pessoa, nome: string) {
     await expect(painel).toBeVisible({ timeout: 30_000 })
     const abertaUtc = new Date().toISOString()
     const inicio = performance.now()
-    await painel.getByRole('button', { name: 'Abrir a sala online' }).click()
     let preparando = false
     const vigia = setInterval(() => {
       void estadoDaSala(page)
@@ -1377,8 +1470,9 @@ async function salaOnlineSoAEquipe(pessoa: Pessoa, nome: string) {
         })
         .catch(() => undefined)
     }, 500)
+    let tentativas: string[] = []
     try {
-      await esperarFase(page, 'lobby', 300_000)
+      tentativas = await abrirSalaDaEquipe(page)
     } finally {
       clearInterval(vigia)
     }
@@ -1415,14 +1509,21 @@ async function salaOnlineSoAEquipe(pessoa: Pessoa, nome: string) {
     }
     await painel.getByRole('button', { name: 'Encerrar a sala' }).click()
     await esperarFase(page, 'closed', 60_000)
-    return { abertaUtc, fechadaUtc: new Date().toISOString(), preparando, ateSala, partida }
+    return {
+      abertaUtc,
+      fechadaUtc: new Date().toISOString(),
+      preparando,
+      tentativas,
+      ateSala,
+      partida,
+    }
   })
 }
 
 test('6. laboratório "Quatro jogadores": o Mundo 3D, o Mundo 3D do Pro, o cenário do Molda e a água', async ({
   browser,
 }) => {
-  test.setTimeout(45 * 60_000)
+  test.setTimeout(20 * 60_000)
   const { contas } = await entrar()
   const equipe = await equipeNoKids(browser)
   const gerar = (fixture: string, argumento: string) =>
@@ -1561,7 +1662,7 @@ test('6. laboratório "Quatro jogadores": o Mundo 3D, o Mundo 3D do Pro, o cená
 })
 
 test('7. objetivos Python de uma aula publicada que a equipe alcança', async () => {
-  test.setTimeout(20 * 60_000)
+  test.setTimeout(12 * 60_000)
   const { contas, admin } = await entrar()
   const evidencia: Json = {}
   await caso('7-objetivos-python-de-aula', evidencia, async () => {
@@ -1685,7 +1786,7 @@ async function idGuardado(page: Page, nome: string) {
 }
 
 test('8. sala de duas pessoas do Jogo 2D (prova de sala da staging)', async ({ browser }) => {
-  test.setTimeout(30 * 60_000)
+  test.setTimeout(18 * 60_000)
   const { contas, familia } = await entrar()
   const evidencia: Json = { minutos: SALA_MINUTOS }
   await caso('8-sala-jogo-2d-duas-pessoas', evidencia, async () => {
