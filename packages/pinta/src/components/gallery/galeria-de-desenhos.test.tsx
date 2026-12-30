@@ -670,6 +670,28 @@ describe('as marcas do host', () => {
     expect(await nomes(persistence)).toEqual(['pipa', 'pipa-2'])
   })
 
+  test('a reserva indisponível agenda outra sincronização sem confirmar nem gravar', async () => {
+    const asset = vetor('nuvem')
+    const { drawingMarks, resolvidas } = marcas({
+      renames: [{ id: 'm', itemId: asset.id, name: 'Pipa' }],
+    })
+    let retries = 0
+    const persistence = await galeria([asset], {
+      drawingMarks: {
+        ...drawingMarks,
+        claimRename: async () => {
+          throw new Error('503')
+        },
+        refreshGallery: () => {
+          retries++
+        },
+      },
+    })
+    await waitFor(() => expect(retries).toBe(1), { timeout: 5000 })
+    expect(await nomes(persistence)).toEqual(['nuvem'])
+    expect(resolvidas).toEqual([])
+  }, 8000)
+
   test('outro aparelho já está gravando o nome, então não há segunda gravação', async () => {
     const asset = vetor('nuvem')
     const { drawingMarks, resolvidas } = marcas({

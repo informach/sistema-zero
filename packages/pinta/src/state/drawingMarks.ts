@@ -34,28 +34,45 @@ export function usePintaDrawingMarks(
   const { hidden, tirados, ler, guardar, trazer } = useCaixaDosTirados(adapter)
   const galleryRef = useRef(gallery)
   galleryRef.current = gallery
+  const waiting = useRef(new Map<string, { itemId: string; name: string }>())
+  const failures = useRef(0)
   const ready = adapter !== undefined && loaded
 
   useEffect(() => {
     if (!ready || !adapter) return
     let alive = true
     let retry: ReturnType<typeof setTimeout> | undefined
-    function waitForOtherDevice() {
-      if (alive && !retry && adapter?.refreshGallery)
-        retry = setTimeout(adapter.refreshGallery, 3500)
+    function retrySync(failed = false) {
+      if (!alive || retry || !adapter?.refreshGallery || !synchronized) return
+      // Uma falha de rede não encerra a espera. Limite as tentativas automáticas sem conexão.
+      if (failed && failures.current >= 4) return
+      const delay = failed ? 3500 * 2 ** failures.current++ : 3500
+      retry = setTimeout(adapter.refreshGallery, delay)
     }
     void (async () => {
       let marks: Awaited<ReturnType<PintaDrawingMarks['list']>>
       try {
         marks = await adapter.list()
       } catch {
+        retrySync(true)
         return
       }
       if (!alive) return
       ler(marks.removed)
       // A primeira lista pode vir do aparelho vazio ou com uma versão antiga.
-      if (!synchronized) return
+      if (!synchronized) {
+        for (const mark of marks.renames) waiting.current.set(mark.id, mark)
+        return
+      }
       const here = new Map(galleryRef.current.drawings().map((d) => [d.id, d.name]))
+      // O outro aparelho pode confirmar entre a leitura do desenho e a das marcas.
+      // Nesse caso ainda precisamos de uma última descida, mesmo com a lista vazia.
+      const open = new Set(marks.renames.map((mark) => mark.id))
+      for (const [id, previous] of waiting.current) {
+        if (open.has(id)) continue
+        waiting.current.delete(id)
+        if (here.get(previous.itemId) !== previous.name) retrySync()
+      }
       // Nunca o relógio do aparelho para uma exclusão definitiva (sem `checkedAt`, só esconde).
       const now = Date.parse(marks.checkedAt ?? '')
       const expired = marks.removed.filter(
@@ -85,7 +102,9 @@ export function usePintaDrawingMarks(
           const name = uniqueName(target, taken)
           if (current !== name) {
             if (adapter.claimRename && !(await adapter.claimRename(mark.id))) {
-              waitForOtherDevice()
+              if (!alive) return
+              waiting.current.set(mark.id, { itemId: mark.itemId, name })
+              retrySync()
               continue
             }
             if (!alive || !(await galleryRef.current.rename(mark.itemId, name, mark.name))) continue
@@ -94,10 +113,14 @@ export function usePintaDrawingMarks(
           if (adapter.renameSaved && !(await adapter.renameSaved(mark.itemId, name))) continue
           if (!alive) return
           await adapter.resolve(mark.id, 'applied')
+          waiting.current.delete(mark.id)
         } catch {
-          // O nome novo continua esperando.
+          if (!alive) return
+          waiting.current.set(mark.id, mark)
+          retrySync(true)
         }
       }
+      if (alive && !retry) failures.current = 0
     })()
     return () => {
       alive = false
