@@ -2845,3 +2845,33 @@
     }
   }
 }
+
+/* As três reações da Faísca passam para linhas quando as figuras não cabem lado a lado. */
+@media (width < 23rem) {
+  [data-band="faisca"] [aria-labelledby="o-que-achou"] .kz-escolhas--figura {
+    grid-template-columns: minmax(0, 1fr);
+    & .kz-escolha {
+      flex-direction: row;
+      padding: 0.5em;
+    }
+  }
+}
+
+/* O convite precisa de espaço para a palavra mais comprida entre a figura e Ouvir. */
+@media (width < 64rem) {
+  [data-band="faisca"][data-sz-large-controls="true"] .kz-destaque__sobre {
+    flex-wrap: wrap;
+    & > p {
+      flex: 1 1 min-content;
+      overflow-wrap: break-word;
+    }
+  }
+}
+@media (width < 23rem) {
+  [data-band="faisca"][data-sz-large-controls="true"]
+    .kz-cabecalho--saudacao
+    .kz-cabecalho__titulo
+    > .kz-titulo {
+    flex-basis: 100%;
+  }
+}

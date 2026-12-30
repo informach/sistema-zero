@@ -40,7 +40,13 @@ async function barraNoLugar(page) {
       cortados: [...barra.querySelectorAll('button')]
         .filter((el) => {
           const { left, right, width, height } = caixa(el)
-          return left < -1 || right > innerWidth + 1 || width < 43.5 || height < 43.5
+          return (
+            left < -1 ||
+            right > innerWidth + 1 ||
+            width < 43.5 ||
+            height < 43.5 ||
+            el.scrollWidth > el.clientWidth + 1
+          )
         })
         .map((el) => el.getAttribute('aria-label') ?? el.innerText),
       juntos: nomes
@@ -104,6 +110,7 @@ async function girarNaChamada(page) {
   try {
     for (const [width, height] of [
       [320, 640],
+      [667, 375],
       [844, 390],
     ]) {
       await page.setViewportSize({ width, height })
@@ -456,8 +463,11 @@ const ROTEIRO = [
       await page.evaluate(() => document.fonts.ready)
       assert.ok(
         await aviso.evaluate((texto) => {
-          const palco = texto.closest('.sz-live-stage').getBoundingClientRect()
+          const quadro = texto.closest('.sz-live-stage')
+          const palco = quadro.getBoundingClientRect()
+          const ampliar = quadro.querySelector('.sz-live-stage-enlarge')?.getBoundingClientRect()
           const frase = texto.getBoundingClientRect()
+          if (ampliar && frase.right > ampliar.left && frase.top < ampliar.bottom) return false
           return (
             frase.top >= palco.top &&
             frase.bottom <= palco.bottom &&
@@ -465,7 +475,7 @@ const ROTEIRO = [
             frase.right <= palco.right
           )
         }),
-        'o quadro cortou o aviso de recepção',
+        'o aviso de recepção deve caber no quadro sem cobrir o botão de ampliar',
       )
     }),
   ],
