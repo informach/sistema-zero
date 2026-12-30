@@ -14,13 +14,24 @@ import {
   studioGameName,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Box, Download, Gamepad2, Lightbulb, Music, Palette, Pencil, RotateCcw } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import {
+  Archive,
+  Box,
+  Download,
+  Gamepad2,
+  Lightbulb,
+  Music,
+  Palette,
+  Pencil,
+  RotateCcw,
+} from 'lucide-react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   acaoDoJogo,
   baixarIdeia,
   mudouEm,
   prazoDoJogoTirado,
+  relerGaleria,
   salvarNoAparelho,
 } from '@/lib/criacoes'
 import type { Read } from '@/lib/home-data'
@@ -43,8 +54,6 @@ const TEXTOS = {
     vazio: 'Ainda não há jogos do Estúdio na conta.',
     ferramenta: 'o Estúdio',
     tiradosTitulo: 'Jogos tirados',
-    tiradoFrase:
-      'tira um jogo da galeria, ele fica guardado aqui por 30 dias. Depois disso, ele sai de vez.',
     max: NOME_MAX,
     regua: studioGameName,
     previa: null,
@@ -57,8 +66,6 @@ const TEXTOS = {
     vazio: 'Ainda não há desenhos do Pinta na conta.',
     ferramenta: 'o Pinta',
     tiradosTitulo: 'Desenhos tirados',
-    tiradoFrase:
-      'tira um desenho da galeria, ele fica guardado aqui por 30 dias. Depois disso, ele sai de vez.',
     max: PINTA_DRAWING_NAME_MAX,
     regua: pintaDrawingName,
     previa: 'Fica assim no Pinta:',
@@ -71,8 +78,6 @@ const TEXTOS = {
     vazio: 'Ainda não há modelos do Molda na conta.',
     ferramenta: 'o Molda',
     tiradosTitulo: 'Modelos tirados',
-    tiradoFrase:
-      'tira um modelo da galeria, ele fica guardado aqui por 30 dias. Depois disso, ele sai de vez.',
     max: MOLDA_MODEL_NAME_MAX,
     regua: moldaModelName,
     previa: 'Fica assim no Molda:',
@@ -85,8 +90,6 @@ const TEXTOS = {
     vazio: 'Ainda não há músicas do Sonora na conta.',
     ferramenta: 'o Sonora',
     tiradosTitulo: 'Músicas tiradas',
-    tiradoFrase:
-      'tira uma música da galeria, ela fica guardada aqui por 30 dias. Depois disso, ela sai de vez.',
     max: 120,
     regua: sonoraSongName,
     previa: null,
@@ -99,8 +102,6 @@ const TEXTOS = {
     vazio: 'Ainda não há ideias do Pensa na conta.',
     ferramenta: 'o Pensa',
     tiradosTitulo: 'Ideias tiradas',
-    tiradoFrase:
-      'tira uma ideia da galeria, ela fica guardada aqui por 30 dias. Depois disso, ela sai de vez.',
     max: PENSA_IDEA_NAME_MAX,
     regua: pensaIdeaName,
     previa: null,
@@ -138,7 +139,47 @@ export function JogosDoEstudio({
   const [jogos, setJogos] = useState(leitura.state === 'ok' ? leitura.value.items : [])
   const [tirados, setTirados] = useState(leitura.state === 'ok' ? leitura.value.removed : [])
 
+  const consulta = useRef<AbortController | null>(null)
+  const [recado, setRecado] = useState('')
+  useEffect(() => {
+    if (leitura.state !== 'ok') return
+    function atualizar() {
+      if (document.visibilityState === 'hidden') return
+      consulta.current?.abort()
+      const controller = new AbortController()
+      consulta.current = controller
+      void relerGaleria(sessionFetch, profileId, ferramenta, controller.signal)
+        .then((dados) => {
+          if (!dados || controller.signal.aborted) return
+          setJogos(dados.items)
+          setTirados(dados.removed)
+          setRecado('')
+        })
+        .catch(() => {
+          /* A lista atual continua disponível até a próxima leitura. */
+        })
+    }
+    window.addEventListener('focus', atualizar)
+    window.addEventListener('online', atualizar)
+    document.addEventListener('visibilitychange', atualizar)
+    return () => {
+      consulta.current?.abort()
+      window.removeEventListener('focus', atualizar)
+      window.removeEventListener('online', atualizar)
+      document.removeEventListener('visibilitychange', atualizar)
+    }
+  }, [profileId, ferramenta, leitura.state])
+
+  const tirou = (jogo: GuardianStudioRemovedGame) => {
+    consulta.current?.abort()
+    setJogos((atual) => atual.filter((item) => item.id !== jogo.id))
+    setTirados((atual) => [jogo, ...atual.filter((item) => item.id !== jogo.id)])
+    setRecado(`“${jogo.name}” saiu da galeria. Você pode trazer a criação de volta abaixo.`)
+  }
+
   const trouxe = (jogo: GuardianStudioRemovedGame) => {
+    consulta.current?.abort()
+    setRecado(`“${jogo.name}” voltou à galeria.`)
     setTirados((atual) => atual.filter((item) => item.id !== jogo.id))
     setJogos((atual) => [
       {
@@ -148,11 +189,13 @@ export function JogosDoEstudio({
         thumb: jogo.thumb,
         pendingName: null,
       },
-      ...atual,
+      ...atual.filter((item) => item.id !== jogo.id),
     ])
   }
-  const mudou = (id: string, pendingName: string | null) =>
+  const mudou = (id: string, pendingName: string | null) => {
+    consulta.current?.abort()
     setJogos((atual) => atual.map((item) => (item.id === id ? { ...item, pendingName } : item)))
+  }
 
   return (
     <>
@@ -165,6 +208,11 @@ export function JogosDoEstudio({
             : `${t.coisas} que estão na conta de ${nome}.`
         }
       >
+        {recado ? (
+          <p role="status" className="text-sm font-bold [overflow-wrap:anywhere]">
+            {recado}
+          </p>
+        ) : null}
         {aviso ? <NaoDeuParaLer>{aviso}</NaoDeuParaLer> : null}
         {leitura.state === 'falhou' ? (
           <NaoDeuParaLer>{t.guardados}</NaoDeuParaLer>
@@ -180,6 +228,7 @@ export function JogosDoEstudio({
                 decide={decide}
                 botoesDeArquivo={botoesDeArquivo?.(jogo.id)}
                 onMudou={mudou}
+                onTirou={tirou}
                 ferramenta={ferramenta}
               />
             ))}
@@ -191,7 +240,11 @@ export function JogosDoEstudio({
         <Secao
           id={`${t.secao}-tirados`}
           titulo={t.tiradosTitulo}
-          apoio={`Quando ${nome} ${t.tiradoFrase}`}
+          apoio={
+            decide
+              ? 'Você e a criança podem trazer a criação de volta por 30 dias, pelo Família ou pelo Kids. Depois desse prazo, ela sai de vez.'
+              : 'As criações retiradas da galeria ficam aqui por 30 dias.'
+          }
         >
           <ul className="grid gap-3" aria-label={t.tiradosTitulo}>
             {tirados.map((jogo) => (
@@ -245,19 +298,38 @@ function CartaoDoJogo({
   jogo,
   decide,
   onMudou,
+  onTirou,
   ferramenta,
 }: {
   profileId: string
   jogo: GuardianStudioGame
   decide: boolean
   botoesDeArquivo?: ReactNode
+  onTirou: (jogo: GuardianStudioRemovedGame) => void
   onMudou: (id: string, pendingName: string | null) => void
   ferramenta: Ferramenta
 }) {
+  const [confirmando, setConfirmando] = useState(false)
   const [editando, setEditando] = useState(false)
   const [texto, setTexto] = useState('')
   const [ocupado, setOcupado] = useState(false)
   const [erro, setErro] = useState('')
+
+  async function retirar() {
+    if (ocupado) return
+    setOcupado(true)
+    setErro('')
+    const resultado = await acaoDoJogo(
+      sessionFetch,
+      profileId,
+      jogo.id,
+      { tipo: 'tirar' },
+      ferramenta,
+    )
+    setOcupado(false)
+    if (resultado.ok && resultado.removed) onTirou(resultado.removed)
+    else setErro(resultado.ok ? 'Atualize a página para conferir a retirada.' : resultado.frase)
+  }
 
   async function baixar() {
     if (ocupado) return
@@ -303,7 +375,43 @@ function CartaoDoJogo({
           Nome novo esperando: {jogo.pendingName}
         </p>
       ) : null}
-      {decide && editando ? (
+      {decide && confirmando ? (
+        <div
+          className="flex flex-col gap-3 rounded-xl bg-muted p-3"
+          role="group"
+          aria-label="Confirmar retirada"
+        >
+          <p className="font-bold [overflow-wrap:anywhere]">Tirar “{jogo.name}” da galeria?</p>
+          <p className="text-sm">
+            A criação sai da galeria em todos os aparelhos. Você e a criança têm 30 dias para
+            trazê-la de volta. Depois disso, ela será apagada.
+          </p>
+          {jogo.pendingName ? (
+            <p className="text-sm">O pedido de mudança de nome também será cancelado.</p>
+          ) : null}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="sz-btn-outline sz-btn-sm min-h-11 px-4"
+              disabled={ocupado}
+              onClick={() => {
+                setConfirmando(false)
+                setErro('')
+              }}
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              className="sz-btn sz-btn-sm min-h-11 px-4"
+              disabled={ocupado}
+              onClick={() => void retirar()}
+            >
+              {ocupado ? 'Retirando…' : 'Sim, tirar da galeria'}
+            </button>
+          </div>
+        </div>
+      ) : decide && editando ? (
         <form
           className="flex flex-col gap-2"
           onSubmit={(event) => {
@@ -374,6 +482,19 @@ function CartaoDoJogo({
             >
               <Pencil aria-hidden className="size-4" />
               Mudar o nome
+            </button>
+          ) : null}
+          {decide ? (
+            <button
+              type="button"
+              className="sz-btn-outline sz-btn-sm min-h-11 gap-2 px-4 text-[0.85rem]"
+              disabled={ocupado}
+              onClick={() => {
+                setErro('')
+                setConfirmando(true)
+              }}
+            >
+              <Archive aria-hidden className="size-4" /> Tirar da galeria
             </button>
           ) : null}
           {decide && jogo.pendingName ? (

@@ -471,12 +471,46 @@ describe('a aba Criações (16/12/2026)', () => {
     )
     expect(screen.queryByRole('heading', { name: 'Tamanho da folha nova' }) === null).toBe(true)
     expect(screen.getByText(/ficam com quem decide pela criança/)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Tirar da galeria' })).toBeNull()
     // Os jogos do Estúdio aparecem, sem os botões de quem decide.
     expect(screen.getByRole('heading', { name: 'Jogos do Estúdio' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Mudar o nome' }) === null).toBe(true)
     expect(screen.queryByRole('button', { name: /Trazer de volta/ }) === null).toBe(true)
   })
 
+  test('retirar requer confirmação e usa a data do servidor para a recuperação', async () => {
+    const chamadas = install(() =>
+      Response.json({
+        id: 'nave-1',
+        removed: {
+          id: 'nave-1',
+          name: 'Nave',
+          thumb: null,
+          removedAt: '2026-12-18T12:00:00.000Z',
+          expiresAt: '2027-01-17T12:00:00.000Z',
+        },
+      }),
+    )
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'criacoes' })} />)
+    const clicar = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+    clicar('Tirar da galeria')
+    expect(screen.getByText(/pedido de mudança de nome também será cancelado/)).toBeTruthy()
+    clicar('Cancelar')
+    expect(chamadas.some((c) => c.url.endsWith('/remove'))).toBe(false)
+    clicar('Tirar da galeria')
+    clicar('Sim, tirar da galeria')
+    await waitFor(() =>
+      expect(screen.getAllByRole('button', { name: 'Trazer de volta' })).toHaveLength(2),
+    )
+    expect(
+      chamadas.filter(
+        (c) =>
+          c.method === 'POST' &&
+          c.url === `/api/familia/children/${THEO}/studio-games/nave-1/remove`,
+      ),
+    ).toHaveLength(1)
+    expect(screen.queryByText('Nome novo esperando: Nave do Theo')).toBeNull()
+  })
   test('os jogos do Estúdio: o nome novo espera a criança e o tirado volta (18/12/2026)', async () => {
     const chamadas = install((chamada) =>
       chamada.url.endsWith('/restore')
