@@ -296,7 +296,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
     const acervo = async () => {
       const items: ActivityCataloguePage['items'] = []
       let cursor: ActivityCatalogueCursor | null = null
-      const maxPages = Math.ceil(trail.stops.length / ACTIVITY_CATALOGUE_PAGE_LIMIT)
+      const maxPages = Math.ceil((trail.stops.length + 3) / ACTIVITY_CATALOGUE_PAGE_LIMIT)
       for (let i = 0; i < maxPages; i++) {
         const query = cursor ? `?after=${encodeURIComponent(JSON.stringify(cursor))}` : ''
         const page: ActivityCataloguePage = ActivityCataloguePageSchema.parse(
@@ -309,6 +309,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
       throw new Error('A expedição contém mais páginas que o catálogo previsto.')
     }
     const content = await h.authoring.content()
+    const labs = ['Um jardim na malha', 'O tempo da semana', 'O lanche da turma'].map(
+      (nome, i) => `Laboratório ${i + 1} · ${nome}`,
+    )
+    for (const title of [...labs, 'Laboratório 4 · Outra edição']) {
+      await h.authoring.publishApproved(lib, { ...content, title })
+    }
     for (const [i, stop] of trail.stops.entries()) {
       if (i === trail.stops.length - 1)
         expect((await acervo()).some((item) => item.revisionId === revision.id)).toBe(true)
@@ -316,7 +322,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
     }
     const catalog = await acervo()
     expect(catalog.some((item) => item.revisionId === revision.id)).toBe(false)
-    const titles = trail.stops.map((s) => s.title).sort()
+    const titles = [...trail.stops.map((s) => s.title), ...labs].sort()
     expect(catalog.map((x) => x.title).sort()).toEqual(titles)
     const tracks = new DrizzleBandTrackRepository(h.db)
     const track = await tracks.create(

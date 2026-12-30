@@ -1,12 +1,18 @@
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { advanceUsageClock } from '@sistemazero/core/usage-time'
 import { and, asc, between, eq, inArray, sql } from 'drizzle-orm'
+import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import type {
   UsageBeatInput,
   UsageTimeRepository,
 } from '../../../domain/ports/usage-time-repository.port'
+import { qualifyCreationSubjectGeneration } from './creation-subject-generation'
 import type { Database } from './db'
+import { registerKidsProfileOn } from './kids-journey.repository'
+import { withLearningStorageWrite } from './learning-storage-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import { usageTimeClocks, usageTimeDays } from './schema'
+import { initializeEmptySubjectDomainOn } from './subject-domain-origin'
 
 /** Mesma leitura por perfil/dia, sem batimento ou materialização. */
 export async function readUsageSecondsOn(
@@ -33,7 +39,10 @@ const MAX_BEATS_PER_TRANSACTION = 8
 export class DrizzleUsageTimeRepository implements UsageTimeRepository {
   private readonly waiting = new Map<string, PendingBeat[]>()
 
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
 
   // A trava no Postgres continua valendo entre réplicas. No mesmo processo, várias abas
   // não precisam ocupar o pool inteiro esperando a mesma linha durante um commit lento.
@@ -57,7 +66,9 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
     while (queue.length) {
       const batch = queue.splice(0, MAX_BEATS_PER_TRANSACTION)
       try {
-        const balances = await this.db.transaction((tx) => this.applyBeats(tx, batch))
+        const balances =
+          (await this.db.transaction((tx) => this.applyBeats(tx, batch))) ??
+          (await this.startClock(batch))
         for (const [i, { done }] of batch.entries()) done.resolve(balances[i]!)
       } catch (error) {
         for (const { done } of batch) done.reject(error)
@@ -66,7 +77,39 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
     this.waiting.delete(key)
   }
 
-  private async applyBeats(tx: Transaction, batch: PendingBeat[]) {
+  // Não ocupar uma conexão nem manter locks enquanto o Auth confirma a sessão.
+  // Na volta, a ordem canônica de travas precede a segunda leitura do relógio.
+  private async startClock(batch: PendingBeat[]) {
+    const { firstClock, userId } = batch[0]!.input
+    if (!firstClock) throw new LearningIdentityUnavailableError()
+    const context = await firstClock()
+    const { identity } = context
+    if (identity.kind !== 'learner_profile' || identity.profileId !== userId)
+      throw new LearningIdentityUnavailableError()
+    return withPrivateLearningStorage(() =>
+      withLearningStorageWrite(
+        this.db,
+        context.storage,
+        this.clock,
+        async (tx, _identity, _at, budget) => {
+          await qualifyCreationSubjectGeneration(tx, context, true, budget, 'usage_time')
+          await initializeEmptySubjectDomainOn(tx, context, 'usage_time', budget)
+          await registerKidsProfileOn(
+            tx,
+            { userId, accountId: identity.creatorAccountSnapshotId },
+            budget,
+          )
+          await budget()
+          const balances = await this.applyBeats(tx, batch, true)
+          context.assertCurrent()
+          if (!balances) throw new LearningIdentityUnavailableError()
+          return balances
+        },
+      ),
+    )
+  }
+
+  private async applyBeats(tx: Transaction, batch: PendingBeat[], admitted = false) {
     const { userId, accountId, now, action, tabId } = batch[0]!.input
     // No fluxo normal o relógio já existe. Trave a linha antes de calcular a
     // parcela. Na primeira abertura, só quem criou a linha é dono do instante inicial.
@@ -77,6 +120,7 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
         .where(eq(usageTimeClocks.userId, userId))
         .for('update')
     let [clock] = await lockClock()
+    if (!clock && !admitted) return null
     if (!clock) {
       const { next } = advanceUsageClock(null, now, action, tabId)
       const [created] = await tx

@@ -555,6 +555,11 @@ describe('modelo Pinta nativo na promoção e cópia de curso', () => {
     const work: PublicationWorkTask = { ...task, taskKey: task.id, status: 'completed', result }
     const proof = courseTransferProof(context, [work]),
       promoted = promotedCourseSource(value, proof)
+    expect(proof.verifiedPintaModels).toEqual([model])
+    expect(courseTransferProof(context, []).verifiedPintaModels).toBeUndefined()
+    expect(() =>
+      courseTransferProof(context, [{ ...work, result: { ...result, bytes: model.bytes + 1 } }]),
+    ).toThrow('chave canônica')
     expect(promoted.lessons[0]?.published.blocks[0]?.content.initialAsset).toEqual(model)
     expect(promoted.lessons[0]?.draft?.document.blocks[0]?.content.initialAsset).toEqual(model)
     expect(value.lessons[0]?.published.blocks[0]?.content.initialAsset).toEqual(model)

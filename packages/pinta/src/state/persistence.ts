@@ -436,6 +436,8 @@ export function runSerializedWrite<Result>(
  * do disco mudou (a galeria relê, coalescido).
  */
 export interface PintaPersistence<Asset extends PintaWorkshopAsset = PintaAsset> {
+  /** Só durante a exibição da galeria da conta. */
+  watchGallery?(): () => void
   /** Explicit root and complete capture for a block's isolated storage authority. */
   readonly lessonDocument?: PintaLessonLocalPort<Asset>
   readonly workshopReader?: true

@@ -17,6 +17,7 @@ import {
 } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { AltoDaGaleria, VoltarDaPlataforma } from '@sistemazero/ui/kids/galeria'
+import { watchCreationGallery } from '@sistemazero/ui/kids/galeria/caixa'
 import { useRouter } from 'next/navigation'
 import {
   type ReactNode,
@@ -58,13 +59,13 @@ import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { resumeExistingCreation } from '../../lib/resume-creation'
 import { createStudioCloudSync, guardStudioUpload } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
-import { watchStudioGallery } from '../../lib/studio-gallery-refresh'
 import { createStudioGameMarks, creationNameSaved } from '../../lib/studio-game-marks'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
 import { AvisoDeFalha, Botao, EsperaCurta } from '../kids'
 import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
+import { CopyNotice } from './copy-notice'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { ExploradorHostDaFerramenta } from './explorador-host'
 import {
@@ -305,6 +306,7 @@ export function StudioFullClient({
     cancelPull: () => void
   } | null>(null)
   const cloud = cloudSync?.cloud ?? null
+  const [copy, setCopy] = useState<{ owner: typeof cloud; name: string } | null>(null)
   const studioGameMarks = useMemo(() => {
     if (audience !== 'kids' || !viewerId || !cloudSync) return undefined
     return {
@@ -320,9 +322,9 @@ export function StudioFullClient({
   }, [cloud, editingId])
 
   useEffect(() => {
-    if (!cloudSync?.cloud.supported || view.name !== 'list' || taskId || initialProjectId) return
-    return watchStudioGallery(cloudSync.pullMissing)
-  }, [cloudSync, view.name, taskId, initialProjectId])
+    if (!cloudSync?.cloud.supported || view.name !== 'list' || taskId) return
+    return watchCreationGallery(cloudSync.pullMissing)
+  }, [cloudSync, view.name, taskId])
   /** Reconcile the authoritative saved revision before opening a restored game. */
   const preparePensaOpen = useCallback(
     async (projectId: string): Promise<void> => {
@@ -459,6 +461,7 @@ export function StudioFullClient({
             source,
           })
           const sync = createStudioCloudSync({
+            onConflictCopy: (name) => setCopy({ owner: nextCloud, name }),
             studio: m,
             cloud: nextCloud,
             viewerId,
@@ -891,6 +894,9 @@ export function StudioFullClient({
   return (
     <div className={EMBEDDED_STUDIO_FRAME}>
       <VozDoZappyNoEstudio />
+      {copy && copy.owner === cloud && (
+        <CopyNotice tool="estudio" name={copy.name} close={() => setCopy(null)} />
+      )}
       {taskHandoffStatus === 'error' ||
       // Missão de outra pessoa: depois de reler o guia, a tela certa é a da missão bloqueada
       // (com "Voltar para o plano"), e não o erro da abertura.

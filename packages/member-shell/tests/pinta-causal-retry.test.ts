@@ -34,3 +34,11 @@ test('a retomada respeita o Retry-After sem ultrapassar cinco minutos', () => {
     pintaCausalRetryDelay(new PintaCausalRequestError(503, 'unavailable', undefined, 600000), 1),
   ).toBe(300000)
 })
+
+test('só a reserva em disputa de um item admite retomada curta ao voltar à galeria', () => {
+  const busy = new PintaCausalRequestError(409, 'operation-conflict', 'bosque')
+  expect([1, 2, 3, 4].map((i) => pintaCausalRetryDelay(busy, i))).toEqual([1000, 3000, 10000, null])
+  expect(
+    pintaCausalRetryDelay(new PintaCausalRequestError(409, 'operation-conflict'), 1),
+  ).toBeNull()
+})

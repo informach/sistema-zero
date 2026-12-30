@@ -47,6 +47,10 @@ export function Aventura({
         salvamentoPausado(s.salvamentoSituacao)
       )
     }
+    function cabe(aventura: AventuraDasIlhas) {
+      const proximo = { ...loja.getState().salvamento, aventura }
+      return new TextEncoder().encode(JSON.stringify(proximo)).length <= SALVAMENTO_MAX_BYTES
+    }
     function guardar(dados: AventuraDasIlhas) {
       if (signal.aborted || pausa() || !fila) return false
       const lido = AventuraDasIlhasSchema.safeParse(dados)
@@ -56,8 +60,7 @@ export function Aventura({
       }
       const s = loja.getState()
       const proximo = { ...s.salvamento, aventura: lido.data }
-      if (new TextEncoder().encode(JSON.stringify(proximo)).length > SALVAMENTO_MAX_BYTES)
-        return false
+      if (!cabe(lido.data)) return false
       ultima = lido.data
       s.mudar(() => proximo)
       return loja.getState().salvamento.aventura === ultima
@@ -83,6 +86,7 @@ export function Aventura({
           avatar: loja.getState().avatar,
           falhaAvatar: (e) => plataforma.relatarErro(e, 'avatar'),
           pausa,
+          cabe,
           guardar,
           confirmar,
           sair,

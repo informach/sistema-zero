@@ -1,6 +1,8 @@
 'use client'
 
+import { watchCreationGallery } from '@sistemazero/ui/kids/galeria/caixa'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { CopyNotice } from '../creator/copy-notice'
 import { ContaSonora, chaveDaConta } from './conta'
 import { faixaDaMusica, lerGaleria, trocarMusica } from './galeria'
 import { useMarcasDasMusicas } from './marcas'
@@ -55,7 +57,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
   const estado = local === 'falhou' ? local : estadoConta
   const [pronta, setPronta] = useState(false)
   const [falhou, setFalhou] = useState(false)
-  const [conflito, informarCopia] = useState(false)
+  const [conflito, informarCopia] = useState(null)
   const [sumiu, setSumiu] = useState(false)
   const sincronizador = useRef(null)
   const editando = useRef(false)
@@ -86,7 +88,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
     if (persistida.current.bloqueada) return
     function receber(base, duplicada) {
       if (falhaLocal.current) return
-      if (duplicada) informarCopia(true)
+      if (duplicada) informarCopia(base.lista.find((m) => m.id === duplicada.nova)?.nome ?? 'cópia')
       const id = atual.current.id
       const mudouId = duplicada?.original === id
       // Não trocar a música aberta por uma atualização de outra aba ou de outra música.
@@ -105,8 +107,8 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
       editando.current ? atual.current.id : undefined,
     )
     sincronizador.current = sync
-    const atualizar = () => {
-      void sync.atualizar().then((ok) => {
+    const atualizar = (background = false) => {
+      return sync.atualizar(background).then((ok) => {
         if (sincronizador.current !== sync) return
         setPronta(true)
         setFalhou(!ok)
@@ -114,7 +116,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
         pedida.current = undefined
       })
     }
-    const relerTudo = () => {
+    const relerTudo = (background = false) => {
       if (!editando.current) {
         try {
           const dados = sync.ler()
@@ -123,24 +125,28 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
           situacao('aqui')
         }
       }
-      atualizar()
+      return atualizar(background)
     }
     reler.current = relerTudo
-    window.addEventListener('online', atualizar)
-    window.addEventListener('focus', relerTudo)
-    const intervalo = setInterval(() => {
-      if (!document.hidden && !editando.current) relerTudo()
-    }, 60000)
-    atualizar()
+    const reconectar = () => {
+      if (editando.current) void atualizar()
+    }
+    window.addEventListener('online', reconectar)
+    void atualizar()
     return () => {
-      clearInterval(intervalo)
-      window.removeEventListener('online', atualizar)
-      window.removeEventListener('focus', relerTudo)
+      window.removeEventListener('online', reconectar)
       reler.current = null
       sincronizador.current = null
       sync.fechar()
     }
   }, [faixa, conta])
+
+  useEffect(() => {
+    if (naMesa || !pronta || db.bloqueada) return
+    return watchCreationGallery(async () => {
+      if (!editando.current) await reler.current?.(true)
+    })
+  }, [naMesa, pronta, db.bloqueada])
 
   const gravar = useCallback((base) => {
     if (base.bloqueada) return false
@@ -177,6 +183,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
   })
 
   function entrar(base, nova = null) {
+    informarCopia(null)
     previa.parar()
     rascunhar(nova)
     guardar(base)
@@ -206,7 +213,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
         pronta={pronta}
         falhou={falhou}
         situacao={db.bloqueada ? 'aqui' : estado}
-        conflito={conflito}
+        conflito={!!conflito}
         sumiu={sumiu ? { aoEsquecer: () => setSumiu(false) } : null}
         semVoltar={semVoltar}
         marcas={marcas}
@@ -223,42 +230,45 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
       />
     )
   return (
-    <Mesa
-      {...som}
-      key={visita}
-      p={p}
-      atual={atual}
-      faixa={faixa}
-      bloqueado={false}
-      aoMudar={(obj) => {
-        atual.current = obj
-        rascunhar(null)
-        guardar((antes) => trocarMusica(antes, obj))
-      }}
-      livre={{
-        ajuda,
-        estado,
-        sair,
-        tentar,
-        ouvir,
-        ouvindo,
-        pararDeOuvir: () => previa.parar(),
-        versoes: db.versoes[p.id] ?? [],
-        nomesEmUso: db.lista.map((m) => m.nome),
-        guardarVersao: () => {
-          const base = trocarMusica(db, p)
-          const proxima = {
-            ...base,
-            versoes: {
-              ...base.versoes,
-              [p.id]: [{ data: Date.now(), p }, ...(base.versoes[p.id] ?? [])].slice(0, 12),
-            },
-          }
-          if (!gravar(proxima)) return false
-          guardar(proxima)
-          return true
-        },
-      }}
-    />
+    <>
+      {conflito && <CopyNotice tool="sonora" name={conflito} close={() => informarCopia(null)} />}
+      <Mesa
+        {...som}
+        key={visita}
+        p={p}
+        atual={atual}
+        faixa={faixa}
+        bloqueado={false}
+        aoMudar={(obj) => {
+          atual.current = obj
+          rascunhar(null)
+          guardar((antes) => trocarMusica(antes, obj))
+        }}
+        livre={{
+          ajuda,
+          estado,
+          sair,
+          tentar,
+          ouvir,
+          ouvindo,
+          pararDeOuvir: () => previa.parar(),
+          versoes: db.versoes[p.id] ?? [],
+          nomesEmUso: db.lista.map((m) => m.nome),
+          guardarVersao: () => {
+            const base = trocarMusica(db, p)
+            const proxima = {
+              ...base,
+              versoes: {
+                ...base.versoes,
+                [p.id]: [{ data: Date.now(), p }, ...(base.versoes[p.id] ?? [])].slice(0, 12),
+              },
+            }
+            if (!gravar(proxima)) return false
+            guardar(proxima)
+            return true
+          },
+        }}
+      />
+    </>
   )
 }

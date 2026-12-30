@@ -397,6 +397,7 @@ export function createStudioCloudSync(options: {
   now?: () => number
   /** Avisos de saneamento das descidas (partes descartadas). Default: `console.warn`. */
   onWarnings?: (itemId: string, warnings: string[]) => void
+  onConflictCopy?: (name: string) => void
   /** Prazo de cada PÁGINA da lista da nuvem (testes). Default: `LIST_TIMEOUT_MS`. */
   listTimeoutMs?: number
   /**
@@ -625,11 +626,12 @@ export function createStudioCloudSync(options: {
           : id
       // Cópia = jogo NOVO (id novo) — o import minta ulid, sanitiza e sobe pelo espelho. Nasce
       // com a capa que a nuvem listou (senão o card da cópia ficava em branco até ser aberto).
-      await studio.importProjectSnapshot(raw, {
+      const copy = await studio.importProjectSnapshot(raw, {
         name: studioProjectIndexName(`${name} (de outro aparelho)`),
         namespace: options.localNamespace ?? options.viewerId,
         thumb: downloaded.summary.thumb,
       })
+      if (!pullAbort.signal.aborted) options.onConflictCopy?.(copy.project.name)
       marks.set(id, downloaded.summary.itemUpdatedAt, downloaded.summary.revision)
     }
     enqueue(id)
@@ -916,7 +918,10 @@ export function createStudioCloudSync(options: {
             silent: true,
           })
           return {
-            commit: () => enqueue(imported.project.id),
+            commit: () => {
+              enqueue(imported.project.id)
+              if (!pullAbort.signal.aborted) options.onConflictCopy?.(imported.project.name)
+            },
             rollback: () =>
               studio.discardImportedProjectSnapshot(imported.project.id, {
                 namespace: options.localNamespace ?? options.viewerId,

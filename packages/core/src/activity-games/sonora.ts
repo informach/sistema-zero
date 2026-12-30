@@ -19,7 +19,19 @@ const casas = (linhas: number) =>
     .array(xint(0, 127).refine((n) => n % 8 < linhas))
     .max(16 * linhas)
     .refine(xunique)
-const parte = z.strictObject({ mel: casas(8), bat: casas(6), fx: casas(6), bass: casas(8) })
+const parte = z.strictObject({
+  mel: casas(8),
+  bat: casas(6),
+  fx: casas(6),
+  bass: casas(8),
+  // As sequências antigas usam seq. A partir da primeira edição, as três pistas compartilham o relógio.
+  camadas: z.literal(true).optional(),
+  // Canal, casa de início e duração (articulação na sequência ou passos na grade).
+  duracoes: z
+    .array(z.tuple([z.union([z.literal(0), z.literal(3)]), xint(0, 127), xint(1, 16)]))
+    .max(256)
+    .optional(),
+})
 const toque = z.tuple([xint(0, 2), xint(0, 7)]).refine(([p, n]) => p === 0 || n < 6)
 const efeito = z.strictObject({ altura: xint(-12, 12), dur: xint(40, 200), eco: xint(0, 100) })
 export const arranjoSchema = z.strictObject({
@@ -50,9 +62,33 @@ export function novoArranjo(band: AgeBand): Arranjo {
     swing: 0,
   }
 }
+function parteValida(p: Arranjo['partes'][number], limite: number) {
+  if (p.camadas && !limite) return false
+  if (limite) {
+    for (const k of pistas) {
+      const tempos = p[k].map((x) => x >> 3)
+      if ((!p.camadas && tempos.length) || tempos.some((t) => t >= limite) || !xunique(tempos))
+        return false
+    }
+  }
+  const vistos = new Set<number>()
+  for (const [c, x, d] of p.duracoes ?? []) {
+    const notas = p[c === 0 ? 'mel' : 'bass']
+    const chave = c * 128 + x
+    if (vistos.has(chave) || !notas.includes(x)) return false
+    vistos.add(chave)
+    if (limite) {
+      if (d > 3 || (limite === 8 && d === 2)) return false
+    } else if ((x >> 3) + d > 16 || notas.some((y) => y > x && y < x + d * 8 && y % 8 === x % 8))
+      return false
+  }
+  return true
+}
 export function cabeNaFaixa(band: AgeBand, a: Arranjo) {
   const f = SONORA[band]
   if (a.seq.length > f.sequencia || a.partes.length > f.partes) return false
+  if (a.partes.some((p) => !parteValida(p, f.sequencia) || (p.camadas && a.seq.length)))
+    return false
   if (!f.baixo && a.partes.some((p) => p.bass.length)) return false
   if (
     !f.mixagem &&
@@ -65,9 +101,7 @@ export function cabeNaFaixa(band: AgeBand, a: Arranjo) {
     return false
   if (
     f.sequencia &&
-    (![72, 100, 132].includes(a.bpm) ||
-      a.fx.some((e) => e.altura || e.eco || e.dur !== 100) ||
-      a.partes.some((p) => pistas.some((k) => p[k].length)))
+    (![72, 100, 132].includes(a.bpm) || a.fx.some((e) => e.altura || e.eco || e.dur !== 100))
   )
     return false
   return true
@@ -121,7 +155,7 @@ function contar(band: AgeBand, a: Arranjo) {
     tempos.add(t)
     porPista[i]?.add(t)
   }
-  if (SONORA[band].sequencia)
+  if (SONORA[band].sequencia && !a.partes[0]?.camadas)
     a.seq.forEach(([i], t) => {
       marcar(i, t)
     })

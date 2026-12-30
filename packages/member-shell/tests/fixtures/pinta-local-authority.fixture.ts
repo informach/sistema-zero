@@ -1180,7 +1180,7 @@ test.each([
     const state = await local.causal.inspect()
     expect(state.epoch).toBe('4')
     expect(state.sealed).toBeNull()
-    expect(state.pending).toEqual([])
+    expect(state.pending).toHaveLength(1)
     expect(await local.causal.prepared(next.opId)).toBeNull()
     expect(state.confirmed.get(sheet.id)?.opId).toBeUndefined()
     const gallery = await local.listAllAssets()
@@ -1196,6 +1196,16 @@ test.each([
     expect(copySheet.tiles[0]?.data[0]).toBe(5)
     expect(official.tiles[0]?.data[0]).toBe(3)
     expect(copyMap.tilesetId).toBe(copySheet.id)
+    // As duas cópias são uma única criação na fila causal, sem envios avulsos pela antiga.
+    const [copies] = state.pending
+    expect(copies?.baseEpoch).toBe('4')
+    expect(copies?.members.map(({ itemId }) => itemId).sort()).toEqual(
+      [copyMap.id, copySheet.id].sort(),
+    )
+    expect(copies?.members.every((member) => member.operation?.type === 'create')).toBe(true)
+    expect(copies?.readSet).toEqual([
+      { source: 'unit', consumerId: copyMap.id, targetId: copySheet.id },
+    ])
     expect(queued).toEqual([])
   } finally {
     wrapper.dispose?.()

@@ -31,6 +31,32 @@ import { Pesquisa } from './pesquisa'
 const NUMERO = /^-?\d{0,6}([.,]\d{0,2})?$/
 const valorDe = (t: string | undefined) => Number((t ?? '').replace(',', '.')) || 0
 
+/** As pistas apontam os dados da pergunta, sem distinguir a resposta correta. */
+function comparar({ faixa, c, s }: Tela) {
+  if (faixa !== 'explorador') return
+  const primeira = c.fields[0]
+  const segunda = primeira && s.values[`campo:${primeira.id}`]
+  switch (c.id) {
+    case 'lab-1-0-2-2':
+      return {
+        linhas: ['Suco', 'Leite'],
+        pista: 'Compare as barras de suco e leite. Quanto falta para ficarem iguais?',
+      }
+    case 'lab-1-1-2-1':
+      return segunda
+        ? { linhas: ['Pipoca'], pista: 'Leia a linha da pipoca nas duas turmas.' }
+        : { coluna: 'Turma B', pista: 'Compare os três lanches da turma B.' }
+    case 'lab-1-2-1-2':
+      return segunda
+        ? { linhas: ['Sol'], pista: 'Veja os dias de sol nas duas semanas.' }
+        : { coluna: 'Semana 2', pista: 'Compare os números da segunda semana.' }
+    case 'lab-1-2-2-1':
+      return segunda
+        ? { coluna: 'ambas', pista: 'Compare o total da manhã com o da tarde.' }
+        : { coluna: 'Tarde', pista: 'Junte os lanches da tarde.' }
+  }
+}
+
 export function Planilha(tela: Tela) {
   if (tela.c.lab && estatistico(tela.c.lab)) return <Pesquisa {...tela} />
   const p = painelDoTipo(tela.c, 'tabela')
@@ -42,6 +68,9 @@ export function Planilha(tela: Tela) {
 /* ══ contar e pôr na tabela ══ */
 function Contar({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
   const { s, act } = tela
+  const foco =
+    tela.faixa === 'explorador' &&
+    (tela.c.id === 'lab-1-1-2-2' ? 'Suco' : tela.c.id === 'lab-1-2-2-2' ? 'Pão' : null)
   const [contados, marcar] = useState<number[]>([])
   // Misturados sempre do mesmo jeito: a criança conta, volta e encontra tudo no lugar.
   const bandeja = useMemo(() => {
@@ -78,7 +107,14 @@ function Contar({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
           {p.linhas.map((l, i) => {
             const n = valorDe(s.values[`cel:${i}`])
             return (
-              <li key={l.nome}>
+              <li
+                key={l.nome}
+                data-comparar={
+                  (foco === l.nome &&
+                    p.linhas.every((_, k) => valorDe(s.values[`cel:${k}`]) > 0)) ||
+                  undefined
+                }
+              >
                 <Figura nome={l.art ?? 'maca'} />
                 <b className="kz-nome">{l.nome}</b>
                 <span>
@@ -114,6 +150,7 @@ function Dados({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
   const v = s.values
   const [escolhida, escolher] = useState(-1)
   const coluna = p.coluna - 1
+  const foco = comparar(tela)
   // As missões de antes guardam o resultado pedido em `grafico`: 1 soma, 2 barras, 3 média.
   const antiga = !c.panel
   const ligado = {
@@ -131,6 +168,7 @@ function Dados({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
     .filter((l) => !ligado.filtro || !p.filtro || p.filtro.linhas.includes(l.i))
   if (ligado.ordem) linhas.sort((a, b) => b.valor - a.valor)
   const soma = linhas.reduce((t, l) => t + l.valor, 0)
+  const compararBarras = linhas.flatMap((l, i) => (foco?.linhas?.includes(l.nome) ? [i] : []))
   const mudar = (qual: keyof typeof ligado) => {
     if (qual === 'grafico' || (antiga && (qual === 'soma' || qual === 'media')))
       act('grafico', ligado[qual] ? '' : { soma: 1, grafico: 2, media: 3 }[qual as 'soma'])
@@ -203,6 +241,11 @@ function Dados({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
               ))}
             </ul>
           ) : null}
+          {foco && (
+            <p className="kz-pista-do-pc" role="status">
+              {foco.pista}
+            </p>
+          )}
           <div className="kz-planilha-do-pc">
             <table>
               <thead>
@@ -232,7 +275,17 @@ function Dados({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
                     <th scope="row">{r + 2}</th>
                     <td>{l.nome}</td>
                     {l.valores.map((n, i) => (
-                      <td key={p.colunas[i + 1]} data-coluna={i === coluna || undefined}>
+                      <td
+                        key={p.colunas[i + 1]}
+                        data-coluna={i === coluna || undefined}
+                        data-comparar={
+                          (foco &&
+                            (foco.linhas?.includes(l.nome) ||
+                              foco.coluna === 'ambas' ||
+                              foco.coluna === p.colunas[i + 1])) ||
+                          undefined
+                        }
+                      >
                         {p.preencher && i === coluna ? (
                           <input
                             inputMode="decimal"
@@ -271,7 +324,9 @@ function Dados({ tela, p }: { tela: Tela; p: PainelDe<'tabela'> }) {
           <BarrasDoPc
             titulo={`${nomeDaColuna} por ${(p.colunas[0] ?? '').toLowerCase()}`}
             barras={linhas.map((l) => ({ nome: l.nome, valor: l.valor }))}
-            destaque={linhas.findIndex((l) => l.i === escolhida)}
+            destaque={
+              compararBarras.length ? compararBarras : linhas.findIndex((l) => l.i === escolhida)
+            }
           />
         ) : p.comandos.includes('grafico') ? (
           <LugarVazio cheio>O gráfico aparece aqui.</LugarVazio>

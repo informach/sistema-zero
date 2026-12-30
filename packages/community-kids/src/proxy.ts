@@ -1,5 +1,7 @@
 import { createMemberProxy } from '@sistemazero/member-shell/server/proxy'
+import type { NextRequest } from 'next/server'
 import { ACCESS_COOKIE, PALETTE_COOKIE, REFRESH_COOKIE } from '@/lib/cookies'
+import { entradaDoMapa, scriptsDoMapa } from './server/scripts-do-mapa'
 
 /**
  * Gate de borda da plataforma kids — a LÓGICA vive no @sistemazero/member-shell
@@ -8,7 +10,7 @@ import { ACCESS_COOKIE, PALETTE_COOKIE, REFRESH_COOKIE } from '@/lib/cookies'
  * config deste app e o `matcher` (literal estaticamente analisável pelo Next).
  * SEM `/compras` (não existe no kids — decisão da v1).
  */
-export const proxy = createMemberProxy({
+const proteger = createMemberProxy({
   kidsAccess: true,
   cookies: { accessCookie: ACCESS_COOKIE, refreshCookie: REFRESH_COOKIE },
   paletteCookie: PALETTE_COOKIE,
@@ -65,6 +67,16 @@ export const proxy = createMemberProxy({
   // Conta logada SEM perfil selecionado (token sem `pfl`) → escolher um perfil
   // antes de entrar na área de aprender (estilo Netflix).
 })
+
+export async function proxy(req: NextRequest) {
+  const response = await proteger(req)
+  if (req.method === 'GET' && response.headers.get('x-middleware-next') === '1') {
+    const entrada = entradaDoMapa(req.nextUrl.pathname, req.headers)
+    const links = entrada && (await scriptsDoMapa(entrada))
+    if (links) response.headers.append('Link', links)
+  }
+  return response
+}
 
 export const config = {
   // `api/me/avatar` e o upload de imagem do hub (`api/hub/uploads/image`) ficam

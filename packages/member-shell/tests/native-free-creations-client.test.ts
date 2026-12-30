@@ -623,45 +623,7 @@ test('numbered replies preserve origin A apart from authorizer B, pin generation
       baseRevision: 1,
       numberedIntent: acceptance,
     }
-  const make = (path: string, command: Command) => {
-    const data = z
-      .object({
-        readReceipt: FreeToolAccessReadReceiptSchema,
-        result: z.record(z.string(), z.unknown()),
-      })
-      .parse(reply(path, command, f.now()))
-    const ticket = NumberedCreationTicketSchema.parse({
-      protocol: 'numbered-creation-intent-v1',
-      operationId,
-      identity: data.readReceipt.identity,
-      authCreatedAtUTC6: data.readReceipt.generationCreatedAt,
-      requestHash: 'b'.repeat(64),
-      acceptedAt: new Date(base).toISOString(),
-      expiresAt: new Date(base + 600_000).toISOString(),
-      tool: 'molda',
-      itemId: 'item',
-      baseRevision: 1,
-      revision: 2,
-      storageKey: canonicalCreationObjectKey(
-        data.readReceipt.identity,
-        creationStorageKey(id, 'molda', 'item', 2, 'kids'),
-      ),
-      manifestBytes: 10,
-      totalBytes: 10,
-      gzipSha256: hash,
-      metadata: {
-        name: input.name,
-        kind: input.kind,
-        itemUpdatedAt: input.itemUpdatedAt,
-        formatVersion: 1,
-        maxReadFormatVersion: null,
-        thumbSha256: hash,
-        contentFingerprint: null,
-      },
-      parts: [],
-    })
-    return { ...data, ticket }
-  }
+  const make = (path: string, command: Command) => numberedReply(f, input, path, command)
   f.respond((path, command) => {
     const data = make(path, command)
     return {
@@ -807,5 +769,254 @@ test('exclusão por geração aceita a revisão zerada só com a confirmação d
         NativeFreeClientUnavailableError,
       )
     }
+  }
+})
+
+const model = {
+  tool: 'molda' as const,
+  catalogAudience: 'kids' as const,
+  itemId: 'item',
+  name: 'Criação',
+  kind: 'model',
+  bytes: 10,
+  formatVersion: 1,
+  itemUpdatedAt: new Date(base).toISOString(),
+  baseRevision: 1,
+}
+function numberedReply(
+  f: ReturnType<typeof fixture>,
+  input: typeof model,
+  path: string,
+  command: Command,
+) {
+  const data = z
+    .object({
+      readReceipt: FreeToolAccessReadReceiptSchema,
+      result: z.record(z.string(), z.unknown()),
+    })
+    .parse(reply(path, command, f.now()))
+  const ticket = NumberedCreationTicketSchema.parse({
+    protocol: 'numbered-creation-intent-v1',
+    operationId,
+    identity: data.readReceipt.identity,
+    authCreatedAtUTC6: data.readReceipt.generationCreatedAt,
+    requestHash: 'b'.repeat(64),
+    acceptedAt: new Date(base).toISOString(),
+    expiresAt: new Date(base + 600_000).toISOString(),
+    tool: 'molda',
+    itemId: 'item',
+    baseRevision: 1,
+    revision: 2,
+    storageKey: canonicalCreationObjectKey(
+      data.readReceipt.identity,
+      creationStorageKey(id, 'molda', 'item', 2, 'kids'),
+    ),
+    manifestBytes: 10,
+    totalBytes: 10,
+    gzipSha256: hash,
+    metadata: {
+      name: input.name,
+      kind: input.kind,
+      itemUpdatedAt: input.itemUpdatedAt,
+      formatVersion: 1,
+      maxReadFormatVersion: null,
+      thumbSha256: hash,
+      contentFingerprint: null,
+    },
+    parts: [],
+  })
+  return { ...data, ticket }
+}
+
+const numberedModel = { ...model, numberedIntent: { operationId, gzipSha256: hash, parts: [] } }
+
+test('a espera por outra escrita não consome a janela de acesso nem prende leituras', async () => {
+  const f = fixture(),
+    entered = Promise.withResolvers<void>(),
+    release = Promise.withResolvers<void>()
+  f.respond(async (path, command) => {
+    if (f.calls.length === 1) {
+      entered.resolve()
+      await release.promise
+    }
+    return reply(path, command, f.now())
+  })
+  const a = f.client().reserve(model)
+  await entered.promise
+  const stop = new AbortController()
+  const cancelled = f.client().reserve(model, { signal: stop.signal })
+  stop.abort()
+  expect(await failure(() => cancelled)).toBe(stop.signal.reason)
+  const b = f.client().reserve(model)
+  await f.client().list({ tool: 'molda', catalogAudience: 'kids' })
+  expect(f.calls.map((c) => c.path.split('/').at(-1))).toEqual(['reserve', 'list'])
+  f.advance(base + 1450)
+  release.resolve()
+  await a
+  await b
+  expect(f.calls).toHaveLength(3)
+})
+
+test('após timeout repete uma única vez com exatamente a mesma intenção e nova leitura', async () => {
+  const f = fixture()
+  f.respond((path, command) => {
+    if (f.calls.length === 1) {
+      f.advance(base + 2000)
+      return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+    }
+    const data = numberedReply(f, numberedModel, path, command)
+    return {
+      readReceipt: data.readReceipt,
+      result: { ...data.result, numberedTicket: data.ticket, numberedTicketHash: hash },
+    }
+  })
+  const result = await f.client().reserve(numberedModel)
+  expect(result.value.revision).toBe(2)
+  expect(f.calls).toHaveLength(2)
+  expect(f.calls[0]?.raw).toBe(f.calls[1]?.raw)
+  expect(f.calls[0]?.signal).not.toBe(f.calls[1]?.signal)
+})
+
+test('prazo não autoriza repetir reserva sem intenção nem passar por pausa ou recusa', async () => {
+  for (const [input, status, code] of [
+    [model, 503, 'SERVICE_UNAVAILABLE'],
+    [numberedModel, 503, 'CREATION_SOURCE_MIGRATING'],
+    [numberedModel, 409, 'CREATION_STALE_BASE'],
+    [numberedModel, 403, 'FORBIDDEN'],
+  ] as const) {
+    const f = fixture()
+    f.respond(() => {
+      f.advance(base + 1940)
+      return Response.json({ error: { code } }, { status })
+    })
+    expect(await failure(() => f.client().reserve(input))).toMatchObject({ status })
+    expect(f.calls).toHaveLength(1)
+  }
+})
+
+test('se o banco continuar lento, devolve indisponível sem nova sequência de tentativas', async () => {
+  const f = fixture()
+  f.respond(() => {
+    f.advance(f.now() + 2000)
+    return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+  })
+  expect(await failure(() => f.client().reserve(numberedModel))).toMatchObject({ status: 503 })
+  expect(f.calls).toHaveLength(2)
+})
+
+test('confirmação sem resposta recupera o recibo com a mesma prova, sem reservar de novo', async () => {
+  const f = fixture(),
+    proof = {
+      operationId,
+      ticketHash: hash,
+      gzipSha256: hash,
+      jsonSha256: hash,
+      manifestBytes: 10,
+      verifiedFormatVersion: 1,
+      parts: [],
+    }
+  f.respond(async (path, command) => {
+    if (f.calls.length === 1) return new Promise(() => {})
+    const data = z
+      .object({
+        readReceipt: FreeToolAccessReadReceiptSchema,
+        result: z.object({ item: z.record(z.string(), z.unknown()) }),
+      })
+      .parse(reply(path, command, f.now()))
+    const { deletedAt: _, ...item } = data.result.item
+    return {
+      readReceipt: data.readReceipt,
+      result: {
+        item,
+        previousStorageKey: null,
+        releasedStorageKeys: [],
+        numberedAck: { operationId, ticketHash: hash, proofHash: hash, item },
+      },
+    }
+  })
+  const confirmed = await f.client().confirm({
+    tool: 'molda',
+    catalogAudience: 'kids',
+    itemId: 'item',
+    revision: 2,
+    numberedProof: proof,
+  })
+  expect(confirmed.value.numberedAck?.operationId).toEqual(operationId)
+  expect(f.calls).toHaveLength(2)
+  expect(f.calls[0]?.raw).toEqual(f.calls[1]?.raw)
+  expect(f.calls.every((c) => c.path.endsWith('/confirm'))).toBe(true)
+})
+test('uma sessão expirada durante a espera não inicia outra gravação', async () => {
+  const f = fixture()
+  f.respond(() => {
+    f.advance(base + 60000)
+    return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+  })
+  expect(await failure(() => f.client().reserve(numberedModel))).toMatchObject({ status: 503 })
+  expect(f.calls).toHaveLength(1)
+})
+
+const studioReservation = {
+  ...model,
+  tool: 'studio' as const,
+  baseRevision: 0,
+  studioSeal: {
+    protocol: 'studio-sealed-v1' as const,
+    baseGeneration: null,
+    requirements: {
+      envelopeVersion: 2 as const,
+      projectFormat: 3 as const,
+      materials: 'legacy' as const,
+    },
+  },
+}
+
+test('reserva lenta do Estúdio relê a base antes de tentar novamente', async () => {
+  const f = fixture()
+  f.respond((path, command) => {
+    if (f.calls.length === 1) {
+      f.advance(base + 2000)
+      return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+    }
+    return reply(path, command, f.now())
+  })
+  const result = await f.client().reserve(studioReservation)
+  expect(result.value.revision).toBe(2)
+  expect(f.calls.map((c) => c.path.split('/').at(-1))).toEqual([
+    'reserve',
+    'studio-head',
+    'reserve',
+  ])
+  expect(f.calls[0]?.raw).toBe(f.calls[2]?.raw)
+})
+
+test('se outra tela gravou ou removeu o jogo durante a espera, a reserva não se repete', async () => {
+  for (const exists of [true, false]) {
+    const f = fixture()
+    f.respond((path, command) => {
+      if (f.calls.length === 1) {
+        f.advance(base + 2000)
+        return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+      }
+      return {
+        ...z
+          .object({ readReceipt: FreeToolAccessReadReceiptSchema })
+          .parse(reply(path, command, f.now())),
+        result: {
+          studioHead: {
+            protocol: 'studio-sealed-v1',
+            generation: randomUUID(),
+            revision: exists ? 1 : 0,
+            exists,
+            adopted: true,
+          },
+        },
+      }
+    })
+    expect(await failure(() => f.client().reserve(studioReservation))).toMatchObject({
+      status: 409,
+      code: exists ? 'CREATION_STALE_BASE' : 'CREATION_REOPEN_REQUIRED',
+    })
+    expect(f.calls).toHaveLength(2)
   }
 })

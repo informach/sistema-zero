@@ -126,6 +126,7 @@ import {
 import { flushPintaCausalOutbox, freezePintaCausalPending } from './pinta-causal-queue'
 import { pintaCausalRetryDelay } from './pinta-causal-retry'
 import { syncPintaCausalAccount } from './pinta-causal-sync'
+import { watchPintaGallery } from './pinta-gallery-watch'
 
 /** O que o wrapper avisa ao pacote (espelho estrutural de `PintaPersistenceEvent`). */
 export type PintaCloudPersistenceEvent =
@@ -291,6 +292,7 @@ export interface PintaPersistenceLike<Asset extends PintaWorkshopAsset = PintaAs
   renameSaved?(id: string, name: string): Promise<boolean>
   /** Busca o que outro aparelho gravou na conta. */
   refreshGallery?(): void
+  watchGallery?(): () => void
   readonly nativeWriterVersion?: number
   readonly workshopReader?: true
   persistAsset(asset: Asset, context?: PintaEditorWriteContext): Promise<void>
@@ -459,6 +461,8 @@ export function createCloudMirroredPintaPersistence(
   let lastRemapChain = ''
   let queuedSlots: PintaQueuedSlots | undefined
   let knownLegacy = false
+  let galleryEpoch: string | null = null
+  let openConflict: string | undefined
   let needsRetainedRecovery = false
   async function loadRetainedRecoveryFiles(): Promise<ReadonlyMap<string, Blob>> {
     const files = new Map<string, Blob>()
@@ -524,6 +528,17 @@ export function createCloudMirroredPintaPersistence(
     const ids = new Set(pending.flatMap((unit) => unit.members.map((member) => member.itemId)))
     for (const member of sealed?.local.members ?? []) ids.add(member.itemId)
     for (const member of unbased?.members ?? []) ids.add(member.itemId)
+    const disputed =
+      error instanceof PintaCausalRequestError &&
+      (['epoch-changed', 'stale-base', 'layout-stale'].includes(error.reason) ||
+        (error.reason === 'operation-conflict' && !!error.itemId && ids.has(error.itemId)))
+    if (disputed) openConflict = [...ids].find((id) => options.isAssetOpen?.(id))
+    if (openConflict && (!ids.has(openConflict) || !options.isAssetOpen?.(openConflict)))
+      openConflict = undefined
+    if (openConflict && (!error || disputed)) {
+      cloud.reportPintaQueue([...ids], 'conflict')
+      return
+    }
     if (!ids.size && confirmed.size) {
       const assets = new Map((await local.listAllAssets()).map((asset) => [asset.id, asset]))
       const deviceChanges = [...confirmed]
@@ -572,16 +587,6 @@ export function createCloudMirroredPintaPersistence(
       const wait = error.retryAfterMs ?? CAUSAL_SOURCE_RETRY_MS
       causalPausedUntil = Date.now() + wait
       scheduleCausalRetry(wait)
-    } else if (
-      error instanceof PintaCausalRequestError &&
-      ['epoch-changed', 'stale-base', 'layout-stale'].includes(error.reason) &&
-      [...ids].some((id) => options.isAssetOpen?.(id))
-    ) {
-      cloud.reportPintaQueue(
-        [...ids],
-        'error',
-        'Este desenho mudou em outro aparelho. Toque em Pronto! e aguarde na galeria para separar as duas versões.',
-      )
     } else if (
       error &&
       retryCausalTransient(
@@ -1914,6 +1919,7 @@ export function createCloudMirroredPintaPersistence(
       knownLegacy = result.mode === 'legacy'
       if (result.mode === 'causal') {
         if (result.applied) {
+          galleryEpoch = result.snapshot.epoch
           needsRetainedRecovery = false
           if ((await causalLocal.inspect()).pending.length > 0) wakeCausal()
         }
@@ -2127,6 +2133,10 @@ export function createCloudMirroredPintaPersistence(
   let unsubscribeOpenState: (() => void) | null =
     options.subscribeAssetOpenState?.((event) => {
       if (event.type !== 'closed') return
+      if (openConflict === event.id) {
+        openConflict = undefined
+        void reportCausalQueue().catch(() => {})
+      }
       if (lastRemap?.source.id === event.id) lastRemap = undefined
       if (causalLocal && causalCloud) wakeCausal()
       if (!skippedOpen.has(event.id)) return
@@ -2270,6 +2280,24 @@ export function createCloudMirroredPintaPersistence(
         }
       : undefined
   return {
+    ...(causalLocal && causalCloud && cloud.supported
+      ? {
+          watchGallery: () =>
+            watchPintaGallery({
+              session: causalSession.signal,
+              ready: () =>
+                !knownLegacy &&
+                !needsRetainedRecovery &&
+                !reconcileInFlight &&
+                !causalTimer &&
+                !causalRetryTimer &&
+                causalPausedUntil <= Date.now(),
+              epoch: () => galleryEpoch,
+              verify: (epoch, signal) => causalCloud.verifyEpoch(epoch, signal),
+              refresh: () => startReconcile(() => local.listAllAssets()),
+            }),
+        }
+      : {}),
     refreshGallery() {
       startReconcile(() => local.listAllAssets())
     },

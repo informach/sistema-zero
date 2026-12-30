@@ -1,8 +1,14 @@
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { modosGeo, operadores } from '@sistemazero/core/activity-games/simulador'
-import type { AgeBand } from '@sistemazero/core/age-bands'
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { z } from 'zod'
 import { catalogo } from '../components/simulador/pessoal/catalogo'
+import {
+  disponivel,
+  preservarOcultos,
+  reunir,
+  vazio,
+} from '../components/simulador/pessoal/conciliar'
 import type { Disco } from '../components/simulador/pessoal/modelo'
 import { isReadonlyImpersonation } from '../lib/act'
 import { learnerIdentity } from '../lib/learner-identity'
@@ -125,25 +131,58 @@ export function rotaDoDisco(
       return resposta(403)
     const banda = await faixa(s)
     if (!banda || banda !== req.headers.get('x-sz-faixa')) return resposta(403)
-    const key = [
-      'meu-computador',
-      'v1',
-      process.env.RAILWAY_ENVIRONMENT_ID ?? 'local',
-      publico,
-      encodeURIComponent(aluno.learnerId),
-      banda + '.json.gz',
-    ].join('/')
+    const caminho = (versao: string, arquivo: string) =>
+      [
+        'meu-computador',
+        versao,
+        process.env.RAILWAY_ENVIRONMENT_ID ?? 'local',
+        publico,
+        encodeURIComponent(aluno.learnerId),
+        arquivo + '.json.gz',
+      ].join('/')
+    const key = publico === 'kids' ? caminho('v2', 'perfil') : caminho('v1', banda)
     const tag = req.headers.get('x-sz-revisao')
     if (tag !== null && tag !== 'novo' && !/^"[a-f0-9-]{1,80}"$/i.test(tag)) return resposta(400)
     const gravar = req.method === 'PUT'
     try {
-      const atual = await storage.ler(key, gravar ? null : tag, maxZip)
+      let atual = await storage.ler(key, gravar ? null : tag, maxZip)
       if (!atual) return resposta(204)
+      if (publico === 'kids' && !atual.bytes) {
+        // Só inicializar depois de ler TODAS as origens. Erro de rede não equivale
+        // a pasta vazia. Os sete objetos v1 ficam intactos, inclusive na concorrência.
+        const fontes = await Promise.all(
+          AGE_BANDS.map(async (f) => {
+            const origem = await storage.ler(caminho('v1', f), null, maxZip)
+            if (!origem) throw Error('Leitura incompleta')
+            if (!origem.bytes) return vazio
+            const dados = JSON.parse(decodificar(origem.bytes).toString('utf8'))
+            discoSchema.parse(dados)
+            return dados as Disco
+          }),
+        )
+        const unido = reunir(fontes)
+        if (unido.arquivos.length || unido.pastas.length) {
+          const bruto = Buffer.from(JSON.stringify(unido))
+          if (bruto.length > maxJson) return resposta(413)
+          const body = gzipSync(bruto)
+          if (body.length > maxZip) return resposta(413)
+          let versao = ''
+          const criado = await storage.gravar(
+            { key, body, contentType: 'application/gzip' },
+            'novo',
+            (v) => {
+              versao = v
+            },
+          )
+          atual = criado && versao ? { bytes: body, versao } : await storage.ler(key, null, maxZip)
+          if (!atual?.bytes) return resposta(503)
+        }
+      }
+      const antes: Disco = atual.bytes
+        ? JSON.parse(decodificar(atual.bytes).toString('utf8'))
+        : vazio
       if (!gravar) {
-        const body = atual.bytes
-          ? decodificar(atual.bytes).toString('utf8')
-          : '{"arquivos":[],"pastas":[]}'
-        return new Response(body, {
+        return new Response(JSON.stringify(disponivel(antes, banda)), {
           headers: { ...headers, 'Content-Type': 'application/json', 'x-sz-revisao': atual.versao },
         })
       }
@@ -168,17 +207,26 @@ export function rotaDoDisco(
         return resposta(422)
       // Uma exclusão é sempre uma ida à Lixeira. Nunca aceite um disco truncado.
       if (atual.bytes) {
-        const antes: Disco = JSON.parse(decodificar(atual.bytes).toString('utf8'))
+        disco = preservarOcultos(antes, disco, banda)
         if (
-          antes.arquivos.some((f) => ids.get(f.id) !== f.tipo) ||
+          antes.arquivos.some((f) =>
+            catalogo(banda).includes(f.tipo) ? ids.get(f.id) !== f.tipo : ids.has(f.id),
+          ) ||
           antes.pastas.some((p) => !disco.pastas.includes(p))
         )
           return resposta(422)
       }
-      const body = gzipSync(JSON.stringify(disco))
+      const bruto = Buffer.from(JSON.stringify(disco))
+      if (bruto.length > maxJson) return resposta(413)
+      const body = gzipSync(bruto)
       if (body.length > maxZip) return resposta(413)
-      const ok = await storage.gravar({ key, body, contentType: 'application/gzip' }, atual.versao)
-      return resposta(ok ? 204 : 409)
+      const confirmacao = new Headers(headers)
+      const ok = await storage.gravar(
+        { key, body, contentType: 'application/gzip' },
+        atual.versao,
+        (tag) => confirmacao.set('x-sz-revisao', tag),
+      )
+      return ok ? new Response(null, { status: 204, headers: confirmacao }) : resposta(409)
     } catch {
       return resposta(503)
     }

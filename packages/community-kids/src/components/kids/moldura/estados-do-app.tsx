@@ -167,7 +167,9 @@ function assinarRede(avisar: () => void): () => void {
  */
 export function SemInternet({ children }: { children: ReactNode }) {
   const faixa = useFaixa()
-  const fazendo = isFocusRoutePath(usePathname() ?? '/')
+  const caminho = usePathname() ?? '/'
+  // O Meu Computador mantém a navegação normal e permite editar os arquivos locais sem rede.
+  const fazendo = isFocusRoutePath(caminho) || /^\/meu-computador\/?$/.test(caminho)
   const semInternet = useSyncExternalStore(
     assinarRede,
     () => navigator.onLine === false,

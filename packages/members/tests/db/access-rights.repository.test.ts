@@ -299,7 +299,14 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
           confirmed = true
         })
       const fields = await Promise.race([logged.promise, Bun.sleep(2200).then(() => null)])
-      expect(fields).toEqual({ active: 1, locks: 1, wal: 0 })
+      expect(fields).toEqual({
+        active: 1,
+        locks: 1,
+        wal: 0,
+        io: 0,
+        oldestStatementMs: expect.any(Number),
+        sampleMs: expect.any(Number),
+      })
       expect(confirmed).toBeFalse()
     })
     await write
