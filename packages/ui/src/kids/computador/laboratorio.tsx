@@ -10,6 +10,7 @@ export function MalhaDoPc({
   linhas,
   largura,
   altura,
+  ilustracao,
   onMarcar,
 }: {
   rotulo: string
@@ -17,6 +18,7 @@ export function MalhaDoPc({
   linhas: number
   largura: number
   altura: number
+  ilustracao?: 'banco' | 'volta'
   /** A coluna e a linha do canto, contadas do zero. */
   onMarcar: (coluna: number, linha: number) => void
 }) {
@@ -58,6 +60,35 @@ export function MalhaDoPc({
           )
         })}
         <i aria-hidden />
+        {ilustracao === 'banco' && largura >= 2 && (
+          <svg className="kz-banco-do-jardim" viewBox="0 0 80 40" aria-hidden="true">
+            <path
+              d="M10 10v26m60-26v26M15 26l-3 10m53-10 3 10"
+              stroke="var(--sz-ink)"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <g stroke="#823e1f" strokeWidth="2">
+              <rect x="4" y="3" width="72" height="12" rx="3" fill="#ffbc65" />
+              <path d="M7 19h66l4 8H3Z" fill="#ffc77f" strokeLinejoin="round" />
+              <path d="M4 28h72" strokeWidth="4" />
+            </g>
+            <path d="M40 2v35" stroke="var(--sz-ink)" strokeDasharray="3 3" opacity=".55" />
+          </svg>
+        )}
+        {ilustracao === 'volta' && (
+          <span className="kz-volta-do-jardim" aria-hidden="true">
+            <svg viewBox="0 0 40 32" fill="var(--sz-ink)">
+              <g fill="none" stroke="var(--sz-ink)" strokeWidth="2.2" strokeLinecap="round">
+                <path d="M16 14 10 6H5m13 8V4m3 10 5-8M16 18l-6 8H5m13-8v10m3-10 5 8M30 13l5-9h3m-8 15 5 9h3" />
+              </g>
+              <ellipse cx="9" cy="16" rx="8" ry="6" />
+              <circle cx="19" cy="16" r="5" />
+              <circle cx="29" cy="16" r="7" />
+              <circle cx="31" cy="14" r="2" fill="white" />
+            </svg>
+          </span>
+        )}
       </div>
     </div>
   )
