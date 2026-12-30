@@ -194,6 +194,8 @@ function vigiarRede(pessoa: Pessoa) {
     const url = r.url()
     // As gravações da conta (o projeto subindo para a nuvem): método, caminho e status.
     if (/\/api\/(criacoes|creations)\//.test(url) && r.request().method() !== 'GET') {
+      const id = /\/([0-9A-HJKMNP-TV-Z]{26})(?:\/|$|\?)/.exec(url)?.[1]
+      if (id && r.status() < 400) ultimoGravado.set(pessoa.page, id)
       registrar('gravacao', {
         quem: pessoa.quem,
         metodo: r.request().method(),
@@ -369,6 +371,8 @@ const relogar = new WeakMap<Page, () => Promise<void>>()
 /** O nome do projeto aberto no editor desta página (para reabrir depois de recarregar). */
 const projetoAberto = new WeakMap<Page, string>()
 const ultimaSala = new WeakMap<Page, { roomId: string; generation: number }>()
+/** O id do último projeto que a página subiu para a conta (pelo caminho da gravação). */
+const ultimoGravado = new WeakMap<Page, string>()
 
 /** "Encerrar a sala" pelo BFF (o mesmo pedido do botão) para a última sala que a página criou. */
 async function encerrarUltimaSala(page: Page) {
@@ -1112,7 +1116,13 @@ async function salaPython(
       }
     }
     const desde = Date.now()
-    const projetoId = await idGuardado(equipe.page, nome)
+    // O id do projeto aberto: o endereço do editor, a última gravação da página ou a galeria.
+    const projetoId =
+      new URL(equipe.page.url()).searchParams.get('projeto') ??
+      (await idGuardado(equipe.page, nome)) ??
+      ultimoGravado.get(equipe.page) ??
+      null
+    evidencia.idDoProjeto = projetoId ? 'achado' : 'não achado'
     if (projetoId) mascarar(projetoId)
 
     // 1. As quatro telas do laboratório, no próprio computador (sem rede).
@@ -2356,7 +2366,7 @@ async function idGuardado(page: Page, nome: string) {
       })
       for (const loja of Array.from(db.objectStoreNames)) {
         const todos = await new Promise<unknown[]>((ok) => {
-          const r = db.transaction(loja, 'readonly').objectStore(loja).getAll(null, 300)
+          const r = db.transaction(loja, 'readonly').objectStore(loja).getAll()
           r.onsuccess = () => ok(r.result as unknown[])
           r.onerror = () => ok([])
         })
