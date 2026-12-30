@@ -130,6 +130,34 @@ describe('Compras: a assinatura da família', () => {
     expect(screen.queryByText('Nova compra')).toBeNull()
     expect(calls.map((c) => c.method)).toEqual(['GET'])
   })
+  test('a mensalidade confirmada aparece mesmo se a consulta do pacote não terminar', async () => {
+    install({
+      'GET /api/payments/my/subscriptions': () => Response.json({ items: [pacote] }),
+      'GET /api/payments/my/family-subscriptions': () => Response.json(deMariana),
+    })
+    render(<SubscriptionsSection lerFamilia plano={new Promise<never>(() => {})} />)
+    expect(await screen.findByText('Pacote da família · mensal')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Pausar' })).toBeTruthy()
+  })
+  test('sem recorrência, uma falha do plano permite conferir de novo sem oferecer compra', async () => {
+    install({
+      'GET /api/payments/my/subscriptions': () => Response.json({ items: [] }),
+      'GET /api/payments/my/family-subscriptions': () => Response.json({ ...deMariana, items: [] }),
+    })
+    render(<SubscriptionsSection lerFamilia plano={Promise.resolve('unknown' as const)} />)
+    expect(await screen.findByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
+    expect(screen.queryByText('Conhecer os planos')).toBeNull()
+    expect(screen.queryByText('Seu plano está ativo')).toBeNull()
+  })
+  test('o pacote anual sem recorrência não oferece um segundo plano', async () => {
+    install({
+      'GET /api/payments/my/subscriptions': () => Response.json({ items: [] }),
+      'GET /api/payments/my/family-subscriptions': () => Response.json({ ...deMariana, items: [] }),
+    })
+    render(<SubscriptionsSection lerFamilia plano={Promise.resolve('active' as const)} />)
+    expect(await screen.findByText('Seu plano está ativo')).toBeTruthy()
+    expect(screen.queryByText('Conhecer os planos')).toBeNull()
+  })
   test('renovação cancelada e primeira cobrança pendente mantêm o histórico sem oferecer outra compra', async () => {
     const cancelada = {
       ...pendente,
@@ -155,7 +183,7 @@ describe('Compras: a assinatura da família', () => {
     expect(await screen.findByText(/A primeira cobrança ainda está em análise/)).toBeTruthy()
     expect(
       screen.getByRole('link', { name: 'Preciso de ajuda com a cobrança' }).getAttribute('href'),
-    ).toBe('/ajuda')
+    ).toBe('/ajuda?canal=financeiro#falar')
     expect(screen.queryByText('Nova compra')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Cancelar a renovação' })).toBeNull()
     expect(calls.every((c) => c.method === 'GET')).toBe(true)
@@ -458,6 +486,16 @@ describe('Saída e retorno da família', () => {
       </>,
     )
   }
+  test('depois do fim da mensalidade confere o pacote atual antes de oferecer a volta', async () => {
+    install({
+      'GET /api/payments/my/subscriptions': () => Response.json({ items: [] }),
+      'GET /api/payments/my/family-subscriptions': () => Response.json(encerrada(-2)),
+    })
+    render(<SubscriptionsSection lerFamilia plano={Promise.resolve('unknown' as const)} />)
+    expect(await screen.findByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
+    expect(screen.queryByText('Ver planos para voltar')).toBeNull()
+    expect(screen.getByText('Pacote da família · mensal')).toBeTruthy()
+  })
   test('antes do fim pago, preserva os cursos e não oferece compra nem pelo acesso direto', async () => {
     abrir(encerrada(3))
     expect(await screen.findByText('Aproveitem o período já pago')).toBeTruthy()

@@ -14,8 +14,8 @@ import { ContaGaveta } from '@/components/familia/account/conta-gaveta'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { AiCreditsPanel } from './profile/ai-credits-panel'
 
-/** A Política de Privacidade do adulto (publicada pelo funil em `/pro/privacidade`). */
-const POLITICA_PRIVACIDADE_URL = 'https://sistemazero.com.br/pro/privacidade'
+/** A Política de Privacidade do adulto (publicada pelo funil em `/privacidade`). */
+const POLITICA_PRIVACIDADE_URL = 'https://sistemazero.com.br/privacidade'
 
 const CHECKBOX =
   'mt-0.5 size-[1.4rem] shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed'
@@ -28,10 +28,12 @@ const CHECKBOX =
  */
 export function PublicProfileSettings({
   initial,
+  podeEditarApelido = true,
   viewerId,
   readOnly,
   ai,
 }: {
+  podeEditarApelido?: boolean
   initial: AdultProfilePreferences | null
   viewerId: string
   readOnly: boolean
@@ -63,7 +65,7 @@ export function PublicProfileSettings({
   }
 
   async function save(section: 'identity' | 'voice') {
-    if (!saved || !identity) return
+    if (readOnly || busy || !saved || !identity) return
     const next =
       section === 'identity' ? { ...saved, ...identity } : { ...saved, voiceEnabled: voiceEnabled }
     const parsed = AdultProfilePreferencesSchema.safeParse(next)
@@ -100,16 +102,24 @@ export function PublicProfileSettings({
     <>
       <ContaGaveta
         id="identidade"
-        titulo="Na comunidade"
-        apoio="Mostrar meu perfil para outros adultos da comunidade"
+        titulo="Na Comunidade"
+        apoio={
+          saved
+            ? saved.publicEnabled
+              ? 'Seu perfil está visível para outros membros.'
+              : 'Seu perfil está oculto para outros membros.'
+            : 'Escolha quem pode ver seu perfil.'
+        }
       >
         {saved && identity ? (
           <>
             <p className="text-muted-foreground">
               Seu apelido público é o mesmo em toda a plataforma.{' '}
-              <Link className="sz-link" href="/boas-vindas" prefetch={false}>
-                Conferir ou alterar meu apelido
-              </Link>
+              {podeEditarApelido && !readOnly ? (
+                <Link className="sz-link" href="/boas-vindas?de=apelido" prefetch={false}>
+                  Conferir ou alterar meu apelido
+                </Link>
+              ) : null}
             </p>
             <label className="sz-soft flex cursor-pointer items-start gap-3.5 p-4">
               <input
@@ -133,12 +143,14 @@ export function PublicProfileSettings({
               <button
                 type="button"
                 className="sz-btn"
-                disabled={busy !== null || readOnly}
+                disabled={
+                  busy !== null || readOnly || saved.publicEnabled === identity.publicEnabled
+                }
                 onClick={() => void save('identity')}
               >
                 {busy === 'identity' ? 'Salvando...' : 'Salvar preferências'}
               </button>
-              {saved.publicEnabled ? (
+              {saved.publicEnabled && identity.publicEnabled ? (
                 <Link className="sz-link" href={`/criador/${viewerId}?de=perfil`} prefetch={false}>
                   Ver meu perfil público
                 </Link>
@@ -155,9 +167,9 @@ export function PublicProfileSettings({
           id="creditos"
           titulo="Créditos e voz"
           apoio={
-            ai.pensaUnlocked
-              ? 'Créditos do Zappy e do Pensa, voz no Pensa e no Zappy'
-              : 'Créditos do Zappy e a voz'
+            ai.voiceConfigured
+              ? 'Confira o saldo e escolha se quer usar a voz com o Zappy.'
+              : 'Consulte os créditos disponíveis para usar o Zappy.'
           }
         >
           <div className="flex flex-col gap-1.5">
@@ -179,12 +191,12 @@ export function PublicProfileSettings({
                 </div>
                 {saved ? (
                   saved.voiceEnabled ? (
-                    <span className="sz-chip sz-chip-ok">
+                    <span className="text-[0.85rem]! sz-chip sz-chip-ok">
                       <Mic aria-hidden />
                       Ligada
                     </span>
                   ) : (
-                    <span className="sz-chip">
+                    <span className="text-[0.85rem]! sz-chip">
                       <MicOff aria-hidden />
                       Desligada
                     </span>
@@ -202,7 +214,9 @@ export function PublicProfileSettings({
                       onChange={(event) => setVoiceEnabled(event.target.checked)}
                     />
                     <span className="flex flex-col gap-1">
-                      <strong>Usar voz no Pensa e no Zappy</strong>
+                      <strong>
+                        {ai.pensaUnlocked ? 'Usar voz no Pensa e no Zappy' : 'Usar voz no Zappy'}
+                      </strong>
                       <span className="text-[0.9rem] text-muted-foreground">
                         Você confere o texto antes de enviar e pode desligar quando quiser. Na
                         primeira vez, o navegador pede licença para usar o microfone.
@@ -230,7 +244,7 @@ export function PublicProfileSettings({
                   <button
                     type="button"
                     className="sz-btn self-start"
-                    disabled={busy !== null || readOnly}
+                    disabled={busy !== null || readOnly || saved.voiceEnabled === voiceEnabled}
                     onClick={() => void save('voice')}
                   >
                     {busy === 'voice' ? 'Salvando...' : 'Salvar preferência'}

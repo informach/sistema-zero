@@ -5,6 +5,7 @@ import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser
 // 1.8 (proposta Família): as boas-vindas do adulto, com o CSS e as fontes reais. O apelido é
 // conferido antes do envio com a mesma régua do Auth; a resposta "para quem é" é opcional e decide
 // o próximo passo. Transporte controlado: a gravação é do Auth (`tests/welcome.test.ts`).
+let falhaDeLeitura = false
 const posts = []
 const prefs = []
 
@@ -60,6 +61,7 @@ await runFamiliaComponentBrowser(
       }
       // Lote 7: o passo 3 lê as preferências da conta e grava só o que mudou.
       if (url.pathname === '/api/members/preferences') {
+        if (falhaDeLeitura && request.method === 'GET') return send({}, 503)
         if (request.method === 'GET') return send({ platform: { version: 1 } })
         let raw = ''
         for await (const chunk of request) raw += chunk
@@ -188,7 +190,7 @@ await runFamiliaComponentBrowser(
       assert.equal(await page.getByRole('checkbox').count(), 0)
       assert.equal(await page.getByRole('switch').count(), 0)
       if (nome !== 'assinatura')
-        await page.getByText(nome === 'vivi' ? /Curso com a Vivi/ : /Curso com a Helena/).waitFor()
+        await page.getByText(nome === 'vivi' ? /Com Vivi/ : /Com Helena/).waitFor()
       await foto(nome, 1280)
       await foto(nome, 390)
       await page.locator('summary').click()
@@ -196,6 +198,30 @@ await runFamiliaComponentBrowser(
       await foto(nome, 320)
       await continuar(acao, next.replace('ABC123', 'abc123'), null)
       assert.equal(posts.at(-1).welcomePurposes, undefined)
+    }
+    for (const [de, volta] of [
+      ['conta', '/conta#voce'],
+      ['apelido', '/conta#identidade'],
+      ['familia', '/minha-familia'],
+    ]) {
+      falhaDeLeitura = de === 'conta'
+      await page.goto(`${origin}/boas-vindas?de=${de}`)
+      const link = page.getByRole('link', { name: /sem salvar/ })
+      await link.waitFor()
+      assert.equal(await link.getAttribute('href'), volta)
+      if (falhaDeLeitura) {
+        const tentar = page.getByRole('button', { name: 'Tentar de novo' })
+        await tentar.waitFor()
+        assert.equal(await page.getByRole('switch').count(), 0)
+        falhaDeLeitura = false
+        await tentar.click()
+      }
+      await page.getByRole('switch', { name: 'Texto maior' }).waitFor()
+      await foto(`editar-${de}`, 1440)
+      await foto(`editar-${de}`, 390)
+      await page.getByRole('button', { name: 'Salvar alterações' }).click()
+      await page.waitForURL(origin + volta)
+      assert.deepEqual(posts.at(-1).welcomePurposes, ['aprender', 'criar', 'acompanhar'])
     }
   },
 )

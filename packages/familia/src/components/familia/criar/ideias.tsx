@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { cn } from '@/lib/cn'
 import { conviteHref } from '@/lib/convite-comunidade'
 import { type CriarDados, FERRAMENTA, type FerramentaDeCriar, type IdeiaDeCriar } from '@/lib/criar'
+import { titulosCurtos } from '@/lib/entrada-curso'
 
 type Proposta = {
   rotulo: string
@@ -128,7 +129,7 @@ export function Ideias({
           <div aria-live="polite" aria-atomic="true" className="flex flex-col gap-2.5">
             <span className="sz-kicker flex items-center gap-1.5 text-(--parte)">
               <Lightbulb className="size-4" aria-hidden />
-              {curso ? `Do curso da ${escolha === 'vivi' ? 'Vivi' : 'Helena'}` : ferramenta.nome}
+              {curso ? titulosCurtos[escolha === 'vivi' ? 'vivi' : 'helena'] : ferramenta.nome}
             </span>
             <h3 className="sz-h2">{ideia.titulo}</h3>
             <p className="text-[0.95rem]">{ideia.texto}</p>
@@ -160,7 +161,7 @@ export function Ideias({
             ) : null}
             {curso ? (
               <Link className="sz-btn-outline max-sm:w-full" href={curso} prefetch={false}>
-                Voltar ao curso da {escolha === 'vivi' ? 'Vivi' : 'Helena'}
+                Voltar ao curso
               </Link>
             ) : null}
           </div>

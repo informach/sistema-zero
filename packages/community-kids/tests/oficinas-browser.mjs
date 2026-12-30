@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { comApoiosAmpliados } from './fixtures/medir-apoios.mjs'
 import { conferirBotaoGrande } from './fixtures/medir-atalho.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
@@ -39,7 +40,13 @@ async function barraNoLugar(page) {
       cortados: [...barra.querySelectorAll('button')]
         .filter((el) => {
           const { left, right, width, height } = caixa(el)
-          return left < -1 || right > innerWidth + 1 || width < 43.5 || height < 43.5
+          return (
+            left < -1 ||
+            right > innerWidth + 1 ||
+            width < 43.5 ||
+            height < 43.5 ||
+            el.scrollWidth > el.clientWidth + 1
+          )
         })
         .map((el) => el.getAttribute('aria-label') ?? el.innerText),
       juntos: nomes
@@ -103,6 +110,7 @@ async function girarNaChamada(page) {
   try {
     for (const [width, height] of [
       [320, 640],
+      [667, 375],
       [844, 390],
     ]) {
       await page.setViewportSize({ width, height })
@@ -416,7 +424,25 @@ const conferirRetorno =
 
 const ROTEIRO = [
   ['agenda', 'proposta', 'OficinasProposta', conferirDestaque],
-  ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
+  [
+    'agenda',
+    'cheia',
+    'Oficinas',
+    depois(esperar('Vamos fazer um robô'), async (page) => {
+      const faixa = await page.locator('html').getAttribute('data-band')
+      if (faixa === 'faisca' || faixa === 'explorador') return
+      const titulos = page.locator('.kz-agenda-encontros .kz-item__texto')
+      await titulos.first().waitFor()
+      const legiveis = async () => {
+        const estreitos = await titulos.evaluateAll((itens) =>
+          itens.filter((e) => e.clientWidth < 160).map((e) => e.innerText),
+        )
+        assert.deepEqual(estreitos, [], 'O selo comprimiu o título do encontro')
+      }
+      await legiveis()
+      await comApoiosAmpliados(page, legiveis)
+    }),
+  ],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
   [
     'agenda',
@@ -437,8 +463,11 @@ const ROTEIRO = [
       await page.evaluate(() => document.fonts.ready)
       assert.ok(
         await aviso.evaluate((texto) => {
-          const palco = texto.closest('.sz-live-stage').getBoundingClientRect()
+          const quadro = texto.closest('.sz-live-stage')
+          const palco = quadro.getBoundingClientRect()
+          const ampliar = quadro.querySelector('.sz-live-stage-enlarge')?.getBoundingClientRect()
           const frase = texto.getBoundingClientRect()
+          if (ampliar && frase.right > ampliar.left && frase.top < ampliar.bottom) return false
           return (
             frase.top >= palco.top &&
             frase.bottom <= palco.bottom &&
@@ -446,7 +475,7 @@ const ROTEIRO = [
             frase.right <= palco.right
           )
         }),
-        'o quadro cortou o aviso de recepção',
+        'o aviso de recepção deve caber no quadro sem cobrir o botão de ampliar',
       )
     }),
   ],

@@ -84,10 +84,11 @@ export default function CourseReceipt({
     <CourseFrame step={2} terms={terms}>
       <div className="box full" data-curso-liberado={available ? 'sim' : 'nao'}>
         <aside className="stack pad aside">
-          <img className="photo" src={c.photo} alt={c.name} />
+          <img src={c.art} alt="" />
           <div>
             <div className="tag">Seu curso · Família</div>
             <h2>{c.title}</h2>
+            <p>Com {c.teacher}</p>
           </div>
         </aside>
         <div className="stack maincol">
@@ -98,7 +99,7 @@ export default function CourseReceipt({
           </div>
           {available ? (
             <>
-              <h1>Seu curso com a {c.name} já está disponível!</h1>
+              <h1>Seu curso já está disponível!</h1>
               <p className="note">{c.question}</p>
               {email ? (
                 <>

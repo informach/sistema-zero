@@ -42,6 +42,8 @@ export type StudioAuthoringOptions = z.infer<typeof StudioAuthoringOptionsSchema
 
 /** Free creation rights are checked independently from lesson/live/admin context. */
 export const StudioFreeOptionsSchema = StudioAuthoringOptionsSchema.extend({
+  /** Prova da prévia nesta resposta. Não substitui a autorização de execução. */
+  teamPreview: z.literal(true).optional(),
   canCreatePro: z.boolean(),
   /** Course eligibility, independent of support for the existing JavaScript writer. */
   canCreateJavaScript: z.boolean(),

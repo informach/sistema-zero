@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/member-shell/lib/study-request'
 import { Clock, KeyRound, LockKeyhole, Sparkles } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
+import { childHref, familyHref } from '@/app/(app)/minha-familia/parent-routes'
 import { ChildAvatar, useChildTone } from '@/components/familia/child-tone'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { cn } from '@/lib/cn'
@@ -65,6 +66,7 @@ export function KidsHandoffButton({
   restante?: string | null
 }) {
   const [open, setOpen] = useState(false)
+  const [pronto, setPronto] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const tone = useChildTone(band)
@@ -81,7 +83,7 @@ export function KidsHandoffButton({
       </span>
     )
   async function handOff() {
-    if (busy) return
+    if (busy || !pronto) return
     setBusy(true)
     setError('')
     try {
@@ -105,6 +107,7 @@ export function KidsHandoffButton({
         className={buttonClass}
         onClick={() => {
           setError('')
+          setPronto(false)
           setOpen(true)
         }}
       >
@@ -140,35 +143,51 @@ export function KidsHandoffButton({
             >
               Agora não
             </button>
-            <button type="button" className="sz-btn" disabled={busy} onClick={() => void handOff()}>
-              {busy
-                ? 'Abrindo…'
-                : childName
-                  ? `Entregar e abrir o Kids de ${childName}`
-                  : 'Entregar e abrir o Kids'}
+            <button
+              type="button"
+              className="sz-btn min-w-0 max-w-full whitespace-normal py-2 [overflow-wrap:anywhere]"
+              disabled={busy || !pronto}
+              onClick={() => void handOff()}
+            >
+              {busy ? 'Abrindo…' : 'Entregar e abrir o Kids'}
             </button>
           </>
         }
       >
         <div className="flex flex-col gap-4">
-          <p className="text-muted-foreground">
-            {childName
-              ? `O Kids de ${childName} vai abrir aqui. Se a criança for usar outro aparelho, escolha “Agora não” e confira os aparelhos no perfil dela.`
-              : 'O Kids abre aqui. Antes, a sua área se fecha para nada seu ficar à vista.'}
-          </p>
+          <div className="flex flex-col gap-2">
+            <p>Primeira vez neste aparelho? Gere o código e anote antes de sair do Família.</p>
+            <a
+              className="sz-link inline-flex min-h-11 items-center self-start"
+              href={
+                profileId ? `${childHref(profileId, 'limites')}#tempo-e-aparelhos` : familyHref()
+              }
+            >
+              {profileId ? 'Preparar o acesso' : 'Escolher a criança e autorizar o aparelho'}
+            </a>
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 font-bold">
+              <input
+                type="checkbox"
+                className="size-5 shrink-0"
+                checked={pronto}
+                onChange={(e) => setPronto(e.target.checked)}
+                disabled={busy}
+              />
+              Já autorizei este aparelho ou tenho o código
+            </label>
+          </div>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             <Linha icon={<LockKeyhole aria-hidden />}>
-              Sua sessão do Família será encerrada <b>neste aparelho</b> e em todas as abas abertas
-              nele.
+              Você sai do Família em todas as abas <b>deste aparelho</b>.
             </Linha>
             <Linha icon={<KeyRound aria-hidden />}>
-              Para voltar, você entra de novo com a sua senha ou com um código no seu e-mail.
+              Para voltar, use a senha ou o código enviado por e-mail.
             </Linha>
             {childName ? (
               <Linha icon={<Clock aria-hidden />}>
                 {restante
-                  ? `Os limites de ${childName} continuam valendo: ${restante}.`
-                  : `Os limites de ${childName} continuam valendo.`}
+                  ? `Limites de tempo · ${restante}.`
+                  : 'Os limites de tempo continuam valendo.'}
               </Linha>
             ) : null}
           </ul>

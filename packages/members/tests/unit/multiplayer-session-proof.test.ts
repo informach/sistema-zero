@@ -122,3 +122,17 @@ describe('a sessão do convidado gratuito no Auth (Multiplayer 5.4)', () => {
     }
   })
 })
+
+test('a prévia exige titularidade atual, sem a opção de outro adulto da família', async () => {
+  let valid = true
+  const { proof, seen } = auth(() => ({ status: 200, body: { valid, name: 'Teste' } }))
+  expect(await proof.ownsProfile(ACCOUNT, PROFILE)).toBe(true)
+  valid = false
+  expect(await proof.ownsProfile(ACCOUNT, PROFILE)).toBe(false)
+  expect(seen).toHaveLength(2)
+  expect(seen[0]?.url).toBe('http://auth.internal/auth/internal/profiles/ownership')
+  expect(seen[0]?.body).toEqual({ accountId: ACCOUNT, profileId: PROFILE })
+  await expect(
+    auth(() => ({ status: 200, body: { valid: 'false' } })).proof.ownsProfile(ACCOUNT, PROFILE),
+  ).rejects.toThrow()
+})

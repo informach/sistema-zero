@@ -185,7 +185,7 @@ export function AvaliarCurso({
     ) : null
   const doCurso = (
     <p className="kz-linha">
-      <Foto src={capa} className="aspect-video w-40 flex-none" />
+      <Foto src={capa} className="aspect-video w-2/5 max-w-40 flex-none" />
       <b className="kz-nome">{curso}</b>
     </p>
   )

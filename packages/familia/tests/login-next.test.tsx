@@ -17,12 +17,32 @@ afterEach(() => {
 })
 
 describe('a volta do login', () => {
+  test('a Ajuda conserva só um assunto conhecido, sem o conteúdo da conversa', () => {
+    for (const q of [
+      'canal=financeiro',
+      'canal=privacidade',
+      'fila=incidente_tecnico',
+      'fila=acesso_conta_compra',
+      'fila=denuncia_comunidade',
+    ]) {
+      expect(safeLoginNext(`/ajuda?${q}&token=fora&q=privado#falar`)).toBe(`/ajuda?${q}`)
+    }
+    for (const q of [
+      'chamado=11111111-aaaa-4111-8111-111111111111',
+      'canal=outro',
+      'canal=privacidade&canal=financeiro',
+      'fila=incidente_tecnico&canal=financeiro',
+      'q=privado',
+    ]) {
+      expect(safeLoginNext(`/ajuda?${q}`)).toBe('/ajuda')
+    }
+  })
   test('preserva só uma indicação pública na assinatura', () => {
     expect(safeLoginNext('/conta/assinar?porta=kids&indicacao=Ana-123&token=x')).toBe(
       '/conta/assinar?porta=kids&indicacao=ana-123',
     )
     for (const s of ['abc!', 'teste&indicacao=outra', 'abc%2Fx'])
-      expect(safeLoginNext('/conta/assinar?indicacao=' + s)).toBe('/conta/assinar')
+      expect(safeLoginNext(`/conta/assinar?indicacao=${s}`)).toBe('/conta/assinar')
   })
   test('os links antigos do Kids voltam ao destino sem carregar parâmetros privados', () => {
     const id = '11111111-aaaa-4111-8111-111111111111'
@@ -54,6 +74,36 @@ describe('a volta do login', () => {
       expect(safeLoginNext(path)).toBeNull()
   })
 
+  test('as áreas do Família conservam apenas o contexto necessário ao entrar', () => {
+    const id = '11111111-aaaa-4111-8111-111111111111'
+    for (const rota of [
+      '/mais',
+      '/aprender/percurso',
+      '/aprender/oficinas',
+      '/aprender/bibliotecas',
+      '/aprender?acesso=liberados',
+      '/aprender?aba=minha-lista',
+      '/criar?ideia=vivi',
+      '/comunidade?canal=criando-jogos&filtro=minhas&de=criar-helena',
+      '/comunidade/tema-do-mes',
+      '/comunidade/mural',
+      '/comunidade/mural?aba=familia',
+      `/comunidade/conversas/${id}?filtro=minhas&de=helena`,
+      `/comunidade/conversas/${id}`,
+      '/recados?de=voce&assunto=lesson_section',
+      `/minha-familia/crianca/${id}?aba=limites`,
+    ]) {
+      expect(
+        safeLoginNext(`${rota}${rota.includes('?') ? '&' : '?'}q=privado&token=x&nova=1#codigo`),
+      ).toBe(rota)
+    }
+    expect(safeLoginNext('/aprender?acesso=lista&acesso=liberados')).toBe('/aprender')
+    expect(safeLoginNext('/criar?ideia=fora')).toBe('/criar')
+    expect(safeLoginNext('/comunidade?canal=privado&de=//fora')).toBe('/comunidade')
+    expect(safeLoginNext('/recados?de=privado&assunto=texto')).toBe('/recados')
+    expect(safeLoginNext('/comunidade/conversas/qualquer')).toBeNull()
+  })
+
   test('o bilhete passa sem o código; outro site ou caminho fora da lista vão ao Início', () => {
     expect(safeLoginNext('/bilhete')).toBe('/bilhete')
     // A consulta e o fragmento caem: só o caminho volta, nunca o código.
@@ -80,6 +130,7 @@ describe('a volta do login', () => {
   test('entrar com a volta aceita leva ao bilhete; com uma volta torta, ao Início', async () => {
     for (const [next, destination] of [
       ['/bilhete', '/boas-vindas?next=%2Fbilhete'],
+      ['/ajuda?canal=financeiro', '/boas-vindas?next=%2Fajuda%3Fcanal%3Dfinanceiro'],
       ['//evil.example', '/'],
       [null, '/'],
     ] as const) {
@@ -107,9 +158,9 @@ test('cursos avulsos preservam só o destino escolhido, sem segredos na URL', ()
     'transformando-o-vilao-em-aliado',
     'como-ajudar-seu-filho-autista-nas-frustracoes',
   ]) {
-    const start = '/cursos/' + slug + '/comecar'
-    expect(safeLoginNext(start + '?email=privado#123456')).toBe(start)
-    expect(safeLoginNext(start + '/outro')).toBeNull()
+    const start = `/cursos/${slug}/comecar`
+    expect(safeLoginNext(`${start}?email=privado#123456`)).toBe(start)
+    expect(safeLoginNext(`${start}/outro`)).toBeNull()
   }
   expect(safeLoginNext('/cursos/outro/comecar')).toBeNull()
 })

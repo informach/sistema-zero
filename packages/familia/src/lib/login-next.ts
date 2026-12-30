@@ -1,10 +1,8 @@
 import { sanitizeReferralCode } from '@sistemazero/core/referrals'
 
 /**
- * O retorno depois de entrar (ou de criar a conta): só a entrada das portas do funil
- * (`/conta/assinar`, com `plano` e `porta` conhecidos), remontada aqui. Qualquer outro destino,
- * outra origem ou outro parâmetro cai fora (sem redirecionamento aberto). O login do Família
- * continua levando ao Início no resto dos casos.
+ * Depois de entrar, volte apenas a destinos conhecidos. Reconstruímos os filtros sem
+ * levar buscas, mensagens, dados de pagamento ou códigos privados para a tela de login.
  */
 const SUBSCRIBE = '/conta/assinar'
 /** O aceite do convite de outro responsável (#32): volta sem parâmetros, o convite fica na aba. */
@@ -23,12 +21,16 @@ const FAMILY_RETURNS: readonly string[] = [
   '/minha-familia/oficinas',
   // Mesa da família, lote 3: as oficinas e as duplas moram em "Fazer junto".
   '/minha-familia/fazer-junto',
-  '/aprender',
   '/aprender/certificados',
+  '/aprender/oficinas',
+  '/aprender/percurso',
+  '/aprender/bibliotecas',
+  '/aprender/bibliotecas/experimentar',
+  '/comunidade/tema-do-mes',
+  '/ranking',
+  '/mais',
   '/conta',
   '/conta/compras',
-  '/recados',
-  '/ajuda',
   // Revisão do lote F: o bilhete da escola, aberto pelo QR antes de entrar. Só o caminho: o código
   // fica depois do `#` e nunca vai no endereço da volta.
   '/bilhete',
@@ -54,11 +56,23 @@ function isDetailReturn(path: string): boolean {
   const prefix = path.slice(0, last)
   return (
     prefix === '/recados' ||
+    prefix === '/comunidade/conversas' ||
     prefix === '/minha-familia/crianca' ||
     (prefix.endsWith('/aulas') && COURSE_RETURN.test(prefix.slice(0, -'/aulas'.length)))
   )
 }
 const BASE = 'https://familia.invalid'
+
+// Somente opções dos controles da interface. O destino continua conferindo o acesso.
+function voltaComFiltros(url: URL, campos: Record<string, readonly string[]>) {
+  const params = new URLSearchParams()
+  for (const [chave, opcoes] of Object.entries(campos)) {
+    const valores = url.searchParams.getAll(chave)
+    const valor = valores[0]
+    if (valores.length === 1 && valor && opcoes.includes(valor)) params.set(chave, valor)
+  }
+  return params.size ? `${url.pathname}?${params}` : url.pathname
+}
 
 export function safeLoginNext(raw: unknown): string | null {
   const value = Array.isArray(raw) ? raw[0] : raw
@@ -71,8 +85,73 @@ export function safeLoginNext(raw: unknown): string | null {
     return null
   }
   if (url.origin !== BASE) return null
+  if (url.pathname === '/criar')
+    return voltaComFiltros(url, {
+      ideia: ['projeto', 'casa', 'rotina', 'vivi', 'helena', 'juntos'],
+    })
+  if (url.pathname === '/aprender')
+    return voltaComFiltros(url, {
+      acesso: ['liberados', 'lista'],
+      aba: ['minha-lista'],
+      ordem: ['az'],
+    })
+  if (url.pathname === '/comunidade/mural') return voltaComFiltros(url, { aba: ['familia'] })
+  if (
+    url.pathname === '/comunidade' ||
+    (url.pathname.startsWith('/comunidade/conversas/') && isDetailReturn(url.pathname))
+  )
+    return voltaComFiltros(url, {
+      canal: ['dia-a-dia-em-casa', 'telas-e-aparelhos', 'criando-jogos', 'geral'],
+      filtro: ['minhas', 'sem-resposta'],
+      de: [
+        'vivi',
+        'helena',
+        'criar-projeto',
+        'criar-casa',
+        'criar-rotina',
+        'criar-vivi',
+        'criar-helena',
+        'criar-juntos',
+      ],
+    })
+  if (
+    url.pathname === '/recados' ||
+    (url.pathname.startsWith('/recados/') && isDetailReturn(url.pathname))
+  )
+    return voltaComFiltros(url, {
+      de: ['voce'],
+      assunto: [
+        'lesson_section',
+        'studio_submission',
+        'mural_publication',
+        'pinta_recovery',
+        'workshop_occurrence',
+        'general',
+      ],
+    })
+  if (url.pathname.startsWith('/minha-familia/crianca/') && isDetailReturn(url.pathname))
+    return voltaComFiltros(url, {
+      aba: ['semana', 'criacoes', 'limites', 'autorizacoes', 'perfil'],
+      onde: ['escola'],
+    })
+  // Só os atalhos de assunto da Ajuda. Nunca repasse texto, busca ou identificação do chamado.
+  if (url.pathname === '/ajuda') {
+    const filas = url.searchParams.getAll('fila')
+    const canais = url.searchParams.getAll('canal')
+    if (filas.length + canais.length !== 1) return '/ajuda'
+    const [fila] = filas
+    if (
+      fila === 'acesso_conta_compra' ||
+      fila === 'incidente_tecnico' ||
+      fila === 'denuncia_comunidade'
+    )
+      return `/ajuda?fila=${fila}`
+    const [canal] = canais
+    if (canal === 'privacidade' || canal === 'financeiro') return `/ajuda?canal=${canal}`
+    return '/ajuda'
+  }
   if (url.pathname === GUARDIAN_INVITATION_ACCEPT) return GUARDIAN_INVITATION_ACCEPT
-  const moved = MOVED_RETURNS[url.pathname]
+  const moved = Object.hasOwn(MOVED_RETURNS, url.pathname) ? MOVED_RETURNS[url.pathname] : undefined
   if (moved) return moved
   if (
     FAMILY_RETURNS.includes(url.pathname) ||

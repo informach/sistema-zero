@@ -13,6 +13,7 @@ import {
 } from '@sistemazero/member-shell/components/kids'
 import { paraTreinarMais } from '@sistemazero/member-shell/components/simulador/rodada'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { enterDaDigitacao } from '@sistemazero/ui/kids/computador/avanco'
 import {
   BarraDoJogo,
   FimDoJogo,
@@ -48,6 +49,11 @@ const digitacoesDe = (content: LearnerActivityContent) =>
       : [],
   )
 
+function focarParada(link: HTMLAnchorElement | null) {
+  if (link && document.activeElement === document.body && !document.querySelector('dialog[open]'))
+    link.focus()
+}
+
 /** O fim do jogo: a festa no palco, o mapa, jogar de novo e a próxima parada em amarelo. */
 export function FimDoJogoDaTrilha({
   content,
@@ -57,6 +63,7 @@ export function FimDoJogoDaTrilha({
   voltar,
   ocupado,
   erro,
+  acabouDeJogar,
   onJogarDeNovo,
 }: {
   content: LearnerActivityContent
@@ -67,6 +74,7 @@ export function FimDoJogoDaTrilha({
   voltar: { href: string; label: string }
   ocupado: boolean
   erro?: string | null
+  acabouDeJogar?: boolean
   /** Recomeça e abre direto a rodada 1. */
   onJogarDeNovo: () => void
 }) {
@@ -136,6 +144,11 @@ export function FimDoJogoDaTrilha({
             acao={
               abre ? (
                 <Botao
+                  {...(acabouDeJogar &&
+                  digitou.length > 0 &&
+                  digitou.length === content.steps.length
+                    ? { ...enterDaDigitacao, ref: focarParada }
+                    : {})}
                   como={Link}
                   href={enderecoDaAtividade(libraryId, abre.item, de)}
                   prefetch={false}

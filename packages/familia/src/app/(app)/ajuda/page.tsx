@@ -21,5 +21,5 @@ export default async function AjudaPage({
   const session = await getSession()
   if (!session) redirect('/login')
   const [leitura, query] = await Promise.all([readAjuda(session), searchParams])
-  return <AjudaView leitura={leitura} aberto={abertoDoEndereco(query)} />
+  return <AjudaView key={session.id} leitura={leitura} aberto={abertoDoEndereco(query)} />
 }

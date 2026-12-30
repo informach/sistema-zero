@@ -11,6 +11,7 @@ import { KidsBand } from '@/components/kids/kids-band'
 import { libraryActivityHref } from '@/lib/band-tracks'
 import { mapaInicial } from '@/server/mapa-inicial'
 import { bandTrackReadonly } from '@/server/members'
+import { roteiroDoMapa } from '@/server/roteiro-do-mapa'
 import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
@@ -59,6 +60,7 @@ export default async function EtapaBibliotecaPage({
     <>
       {primeiraLeitura && <ArteDoDocumento desenho={mapa.desenho} />}
       <LibraryActivities
+        roteiro={primeiraLeitura ? await roteiroDoMapa(mapa.desenho) : undefined}
         primeiraLeitura={primeiraLeitura}
         subjectKey={session.id}
         desenho={mapa.desenho}

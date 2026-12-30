@@ -1,5 +1,5 @@
 import 'server-only'
-import { isReadonlyImpersonation } from '../lib/act'
+import { isReadonlyImpersonation, isSupportSession } from '../lib/act'
 import { learnerIdentity } from '../lib/learner-identity'
 import { isPrivilegedRole } from '../lib/studio-tier'
 import type { GatewayModule } from './gateway'
@@ -18,7 +18,15 @@ export async function authorizePintaActor(
   req: Request,
   write: boolean,
   { gateway, session }: PintaActorAuthorization,
-): Promise<{ status: number; reason: string } | { actor: PintaCausalActor; readOnly: boolean }> {
+): Promise<
+  | { status: number; reason: string }
+  | {
+      actor: PintaCausalActor
+      readOnly: boolean
+      /** Sessão de suporte (leitura ou escrita): leva o papel do ALVO, nunca a prévia da equipe. */
+      support: boolean
+    }
+> {
   const denied = (status: number, reason: string) => ({ status, reason })
   // HMAC authenticates Member Shell, so the user token needs strict verification here.
   const [access, refresh] = await Promise.all([session.getAccessToken(), session.getRefreshToken()])
@@ -57,5 +65,5 @@ export async function authorizePintaActor(
     return denied(409, 'viewer-mismatch')
   const readOnly = isReadonlyImpersonation(user)
   if (write && readOnly) return denied(403, 'impersonation-readonly')
-  return { actor: actor.data, readOnly }
+  return { actor: actor.data, readOnly, support: isSupportSession(user) }
 }

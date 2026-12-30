@@ -68,10 +68,10 @@ describe('os chamados', () => {
       'Denúncia na comunidade',
     )
     // Um helpdesk anterior ao lote 6 não manda a fila: ela vem do par propósito e categoria.
-    expect(tipoDoChamado({ purpose: 'financial', category: null })).toBe('Acesso, conta e compra')
+    expect(tipoDoChamado({ purpose: 'financial', category: null })).toBe('Pagamento e assinatura')
     expect(tipoDoChamado({ queue: null, purpose: 'support', category: 'outro' })).toBe('Outro')
     expect(tipoDoChamado({ queue: null, purpose: 'privacy', category: null })).toBe('Seus dados')
-    expect(SITUACAO_DO_CHAMADO.waiting.rotulo).toBe('Esperando você')
+    expect(SITUACAO_DO_CHAMADO.waiting.rotulo).toBe('Aguardando você')
     expect(SITUACAO_DO_CHAMADO.resolved.tag).toBe('sz-tag-ok')
   })
 
@@ -80,6 +80,7 @@ describe('os chamados', () => {
     for (const aberto of [
       { kind: 'fila', fila: 'incidente_tecnico' },
       { kind: 'dados' },
+      { kind: 'financeiro' },
       { kind: 'chamado', id: TICKET },
     ] as const) {
       const url = new URL(hrefDoAberto(aberto), 'https://familia.test')
@@ -110,13 +111,13 @@ describe('a tela das crianças', () => {
   test('a última entrada da equipe, no dia de São Paulo', () => {
     const agora = new Date('2026-12-16T15:00:00Z')
     expect(fraseDaVisita({ at: '2026-12-16T13:00:00Z', staffName: 'Ana' }, agora)).toBe(
-      'A equipe olhou hoje, Ana.',
+      'Ana consultou o perfil hoje.',
     )
     expect(fraseDaVisita({ at: '2026-12-15T13:00:00Z', staffName: null }, agora)).toBe(
-      'A equipe olhou ontem.',
+      'A equipe consultou o perfil ontem.',
     )
     expect(fraseDaVisita({ at: '2026-12-12T13:00:00Z', staffName: 'Ana' }, agora)).toBe(
-      'A equipe olhou em 12/12, Ana.',
+      'Ana consultou o perfil em 12/12.',
     )
   })
 })

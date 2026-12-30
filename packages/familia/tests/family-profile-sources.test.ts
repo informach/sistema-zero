@@ -1,7 +1,10 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { FamilyProfileSourceView } from '@sistemazero/core/profile-admission'
-import { collectFamilyProfileSources } from '../src/app/(app)/minha-familia/criancas/nova/family-profile-sources'
+import {
+  collectFamilyProfileInventory,
+  collectFamilyProfileSources,
+} from '../src/app/(app)/minha-familia/criancas/nova/family-profile-sources'
 
 const familyId = randomUUID(),
   sourceId = randomUUID()
@@ -74,4 +77,19 @@ test('inventário incompleto, família divergente e pedido cancelado não viram 
     ),
   ).toBe(true)
   expect(calls).toBe(0)
+})
+
+test('Compras distingue a vigência do pacote da contagem de vagas em páginas diferentes', async () => {
+  for (const paidPackageUntil of ['2027-01-31T12:00:00.000Z', null, undefined]) {
+    const inventario = await collectFamilyProfileInventory(
+      familyId,
+      async (cursor) =>
+        cursor === null
+          ? { ...page([item('purchase')], `purchase:${sourceId}`), paidPackageUntil }
+          : page([item('scholarship')], null),
+      new AbortController().signal,
+    )
+    expect(inventario.paidPackageUntil).toBe(paidPackageUntil)
+    expect(inventario.sources).toHaveLength(2)
+  }
 })

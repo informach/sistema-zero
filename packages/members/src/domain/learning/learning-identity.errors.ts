@@ -1,4 +1,5 @@
 import { DomainError } from '@sistemazero/core/errors'
+import type { LearningLessonPublication } from './lesson-publication'
 
 export class LearningIdentityUnavailableError extends DomainError {
   readonly code = 'LEARNING_IDENTITY_UNAVAILABLE'
@@ -12,6 +13,13 @@ export class LearningIdentityUnavailableError extends DomainError {
  * A data só identifica o registro a reler. O erro não carrega respostas nem concede acesso. */
 export class LearningProgressConfirmationExpiredError extends LearningIdentityUnavailableError {
   constructor(readonly updatedAt: string) {
+    super()
+  }
+}
+
+/** Só após COMMIT confirmado. A nova leitura tem de encontrar a mesma publicação e posição. */
+export class LearningNavigationConfirmationExpiredError extends LearningIdentityUnavailableError {
+  constructor(readonly publication: LearningLessonPublication) {
     super()
   }
 }

@@ -22,7 +22,15 @@ export function ContaGaveta({
   const ref = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
     const abrirSeForAqui = () => {
-      if (window.location.hash === `#${id}` && ref.current) {
+      if (
+        (window.location.hash === `#${id}` ||
+          (id === 'assistentes' &&
+            !window.location.hash &&
+            ['connected', 'failed'].includes(
+              new URLSearchParams(window.location.search).get('openrouter') ?? '',
+            ))) &&
+        ref.current
+      ) {
         ref.current.open = true
         ref.current.scrollIntoView({ block: 'start' })
       }

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { comApoiosAmpliados, conferirOuvirNaJanela } from './fixtures/medir-apoios.mjs'
 import { conferirBotaoGrande } from './fixtures/medir-atalho.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
@@ -8,6 +9,29 @@ import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-tel
  * Construtor em diante, no Chromium. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/convivio/`.
  */
+async function conferirOrigemDoRecado(page) {
+  const conferir = async () => {
+    const titulo = page
+      .getByRole('link', { name: /^(Abrir o jogo|Abrir a aula|Voltar à parte)$/ })
+      .first()
+      .locator('..')
+      .locator('b.kz-nome')
+    await titulo.waitFor()
+    const largura = await titulo.evaluate((el) => el.clientWidth)
+    assert.ok(largura >= 96, 'o botão do recado espreme o título da aula ou do jogo')
+  }
+  await conferir()
+  await comApoiosAmpliados(page, conferir)
+}
+
+const combinados = depois(
+  esperar('Meu peixe não para de pular!'),
+  tocar('Combinados'),
+  async (p) => {
+    await p.locator('dialog[open]').waitFor()
+    await comApoiosAmpliados(p, () => conferirOuvirNaJanela(p))
+  },
+)
 const abrirJogo = (nome) => tocar(`Abrir ${nome}`)
 // O nome do botão leva junto quem começou, do Construtor em diante.
 const abrirConversa = (p) =>
@@ -65,7 +89,24 @@ const MURAL = ({ convite, vazio, falha, motivo, avisar, obrigado }) => [
   ['mural', 'vazia', 'MuralVazio', muralVazio(vazio)],
   ['mural', 'falha', 'MuralNao', esperar(falha)],
   ['mural-fechado', 'cheia', 'MuralFechado'],
-  ['mural', 'cheia', 'MuralJogo', depois(abrirJogo('O sapo feliz'), esperar('Algo me incomodou'))],
+  [
+    'mural',
+    'cheia',
+    'MuralJogo',
+    depois(abrirJogo('O sapo feliz'), esperar('Algo me incomodou'), async (page) => {
+      if (page.viewportSize().width >= 368) return
+      const escolhas = page.locator('[aria-labelledby="o-que-achou"] .kz-escolha')
+      const conferir = async () => {
+        assert.ok(await escolhas.count())
+        const cabe = await escolhas.evaluateAll((itens) =>
+          itens.every((item) => item.scrollWidth <= item.clientWidth),
+        )
+        assert.ok(cabe, 'A reação deve caber no cartão do Mural')
+      }
+      await conferir()
+      await comApoiosAmpliados(page, conferir)
+    }),
+  ],
   [
     'mural',
     'cheia',
@@ -206,7 +247,17 @@ const RECADOS = ({ assunto, campo, contar, obrigado }) => {
       ? tocar(assunto)
       : escrever(campo ?? 'Conte o que aconteceu', 'O gato pula duas vezes.'),
   )
-  const relatar = depois(tocar(/^Algo me incomodou/), contar)
+  const relatar = depois(tocar(/^Algo me incomodou/), contar, async (page) => {
+    const opcoes = page.locator('dialog[open] .kz-escolha')
+    const conferir = async () => {
+      const cabem = await opcoes.evaluateAll((itens) =>
+        itens.every((el) => el.scrollWidth <= el.clientWidth + 1),
+      )
+      assert.ok(cabem, 'o texto ficou fora da opção em Algo me incomodou')
+    }
+    await conferir()
+    await comApoiosAmpliados(page, conferir)
+  })
   return [
     ['recados', 'cheia', 'Recados'],
     [
@@ -253,8 +304,13 @@ const RECADOS = ({ assunto, campo, contar, obrigado }) => {
       'IncomodouNao',
       depois(relatar, tocar('Enviar'), esperar(/Não deu para enviar agora/)),
     ],
-    ['recado', 'cheia', 'RecadoJogo', esperar(/Um som curto/)],
-    ['recado', 'aula', 'Recado', esperar(/Tire um e teste de novo/)],
+    ['recado', 'cheia', 'RecadoJogo', depois(esperar(/Um som curto/), conferirOrigemDoRecado)],
+    [
+      'recado',
+      'aula',
+      'Recado',
+      depois(esperar(/Tire um e teste de novo/), conferirOrigemDoRecado),
+    ],
     ['recado', 'sumiu', 'RecadoNao', esperar('Ver meus recados')],
     ['recado', 'falha', 'RecadoFalha', esperar('O recado não abriu agora')],
   ]
@@ -274,7 +330,26 @@ const AJUDA = (faixa) => {
   const buscar = (texto) => escrever('O que você quer fazer?', texto)
   const proximo = tocar('Próximo')
   return [
-    ['ajuda', 'cheia', 'MeAjuda'],
+    [
+      'ajuda',
+      'cheia',
+      'MeAjuda',
+      async (p) => {
+        if (!faisca && faixa !== 'explorador') return
+        await p.locator('#ajuda-gente').waitFor()
+        const conferir = async () => {
+          const fora = await p
+            .locator('[aria-labelledby="ajuda-gente"] .kz-linha, .kz-porta--mao .kz-nome')
+            .evaluateAll((itens) =>
+              itens.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent),
+            )
+          assert.deepEqual(fora, [], 'O título com Ouvir ou o nome da opção ultrapassou a coluna')
+        }
+        await p.evaluate(() => document.fonts.ready)
+        await conferir()
+        await comApoiosAmpliados(p, conferir)
+      },
+    ],
     ['ajuda-assunto', 'cheia', 'AjudaAssunto'],
     ['ajuda-assunto', 'vazia', 'AjudaVazia'],
     ['explicacao', 'cheia', 'AjudaPasso'],
@@ -322,12 +397,7 @@ const ROTEIROS = {
     ],
     ['clube', 'cheia', 'Clube', esperar('Meu peixe não para de pular!')],
     ['clube', 'vazia', 'ClubeVazio', esperar('Ninguém começou ainda')],
-    [
-      'clube',
-      'cheia',
-      'ClubeCombinados',
-      depois(esperar('Meu peixe não para de pular!'), tocar('Combinados')),
-    ],
+    ['clube', 'cheia', 'ClubeCombinados', combinados],
     ['clube', 'cheia', 'ClubeConversa', depois(abrirConversa, esperar('Eu também! Coloquei'))],
     [
       'clube',
@@ -388,18 +458,13 @@ const OUTROS_ESTADOS = [
 for (const [faixa, lista] of Object.entries(ROTEIROS)) {
   if (faixa === 'faisca') continue
   lista.push(...OUTROS_ESTADOS)
-  if (faixa !== 'explorador')
-    lista.push([
-      'clube',
-      'cheia',
-      'ClubeCombinados',
-      depois(esperar('Meu peixe não para de pular!'), tocar('Combinados')),
-    ])
+  if (faixa !== 'explorador') lista.push(['clube', 'cheia', 'ClubeCombinados', combinados])
 }
 
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/convivio-browser.tsx',
+    cacheEstatico: true,
     artifacts: 'convivio',
     sessionId: '00000000-0000-4000-8000-0000000000aa',
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),

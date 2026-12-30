@@ -712,7 +712,15 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     },
   })
-  const freeStudioAccess = new FreeStudioAccessService(accessCheck, getStudioUnlocks, toolAccess)
+  const multiplayerProof = multiplayerSessionProof(env, clock)
+  const stagingPreview =
+    process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ? multiplayerProof : undefined
+  const freeStudioAccess = new FreeStudioAccessService(
+    accessCheck,
+    getStudioUnlocks,
+    toolAccess,
+    stagingPreview,
+  )
   const authorizeFreeRuntime = new AuthorizeFreeRuntimeService(
     freeStudioAccess,
     studioRuntimePolicy,
@@ -2256,7 +2264,6 @@ export async function createApplication(env: Env): Promise<Application> {
     }),
     store: new DrizzlePensaBoardRepository(db, clock),
   })
-  const multiplayerProof = multiplayerSessionProof(env, clock)
   // MP-26/27: a regra comum dos jogos hospedados do Mural (T + 12 meses) e o autor da publicação
   // para a sala. A regra só decide na staging com `MULTIPLAYER_HOSTED_PLAY_RULE=enforced`
   // (`hostedPlayRuleMode`); sem a chave e nos outros ambientes, é observada.
@@ -2296,9 +2303,7 @@ export async function createApplication(env: Env): Promise<Application> {
         // 5.4: a sessão do convidado gratuito também é provada no Auth.
         sessions: { ...multiplayerProof.sessions, guest: multiplayerProof.guestSession },
         standing: multiplayerProof.standing,
-        ...(process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
-          ? { activeTeam: multiplayerProof.activeTeam }
-          : {}),
+        ...(stagingPreview ? { activeTeam: stagingPreview.activeTeam } : {}),
       }),
       token: env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN,
       // 5.3b: o apelido público e a guarda de quem é de outra família, pelo mesmo token.

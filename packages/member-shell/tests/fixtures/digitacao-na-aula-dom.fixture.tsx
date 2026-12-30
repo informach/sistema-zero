@@ -130,6 +130,7 @@ async function abrir(faixa: string, semInternet = false) {
       },
       frase: () => um('.kz-dig-frase')?.getAttribute('aria-label') ?? '',
       feitas: () => cartao.querySelectorAll('.kz-dig-letra[data-estado="feita"]').length,
+      focoEmAvancar: () => document.activeElement === um('[data-avanco-digitacao]'),
       pronta: () => um('.kz-dig')?.hasAttribute('data-fim') ?? false,
       botoes: () => botoes().map((b) => b.getAttribute('aria-label') ?? b.textContent?.trim()),
       resposta: () => um('.kz-balao__caixa')?.getAttribute('data-resposta') ?? null,
@@ -180,11 +181,14 @@ for (const faixa of AGE_BANDS)
     expect(um.resposta()).toBe('quase')
     expect(um.balao()).not.toBe(pedido)
     expect(um.feitas()).toBe(0)
+    expect(um.focoEmAvancar()).toBe(false)
 
     // Na última letra certa, a rodada fecha sem Conferir e sem janela.
     await um.escrever()
     expect(um.pronta()).toBe(true)
     await ate('a resposta certa', () => um.resposta() === 'certa')
+    expect(um.focoEmAvancar()).toBe(true)
+    expect(outro.focoEmAvancar()).toBe(false)
     expect(um.frase()).toBe(primeira)
     expect(document.querySelector('[role="dialog"], dialog[open]') === null).toBe(true)
     expect(um.botoes()).toHaveLength(1)
@@ -195,9 +199,11 @@ for (const faixa of AGE_BANDS)
     for (let rodada = 2; rodada <= 3; rodada++) {
       await um.seguir()
       expect(um.pronta()).toBe(false)
+      expect(document.activeElement?.matches('.kz-dig')).toBe(true)
       expect(um.resposta()).toBeNull()
       await um.escrever()
       await ate(`a rodada ${rodada}`, () => um.resposta() === 'certa')
+      expect(um.focoEmAvancar()).toBe(rodada < 3)
     }
     expect(um.pronta()).toBe(true)
     expect(um.botoes()).toEqual(['Fazer de novo'])
@@ -238,6 +244,7 @@ test('sem internet, a frase fica pronta na tela e o Conferir aparece para tentar
   expect(um.pronta()).toBe(true)
   expect(um.botoes()).toEqual(['Dica', 'Recomeçar'])
   await ate('o Conferir', () => um.botoes().includes('Conferir'))
+  expect(um.focoEmAvancar()).toBe(false)
   await um.apertar('Conferir')
   expect(um.pronta()).toBe(true)
 })
@@ -284,6 +291,16 @@ test('no Meu Computador, consultar as outras abas mantém a frase em andamento o
   await aba('Treino')
   expect(feitas()).toBe(1)
   for (let i = 1; i < total; i++) await acertar()
+  expect(
+    document.activeElement?.matches('[data-avanco-digitacao][aria-keyshortcuts="Enter"]'),
+  ).toBe(true)
+  const repetir = new KeyboardEvent('keydown', {
+    key: 'Enter',
+    repeat: true,
+    cancelable: true,
+    bubbles: true,
+  })
+  expect(document.activeElement?.dispatchEvent(repetir)).toBe(false)
   await aba('Missões')
   await aba('Treino')
   expect(feitas()).toBe(total)

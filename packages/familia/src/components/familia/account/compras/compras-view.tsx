@@ -14,7 +14,7 @@ import {
   type CriancasNoPlano,
   podeIncluirExtra,
 } from '@/lib/compras'
-import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { FAMILIA_ROUTES, MEUS_CURSOS_HREF } from '@/lib/familia-routes'
 import type { PayerForm } from '@/lib/family-subscribe'
 import { OrigemDasVagas } from './origem-das-vagas'
 
@@ -27,6 +27,7 @@ import { OrigemDasVagas } from './origem-das-vagas'
  * página inteira (a migalha e o título) mora aqui: a prova de navegador monta o mesmo componente.
  */
 export function ComprasView({
+  plano,
   lotacao,
   vagas,
   contaPropria,
@@ -37,6 +38,7 @@ export function ComprasView({
   escola,
   escolaDepois,
 }: {
+  plano?: Promise<'active' | 'none' | 'unknown'>
   lotacao?: Promise<boolean | undefined>
   vagas?: ReactNode
   /** O `sub` da sessão regular própria; `null` em suporte, perfil e Kids. */
@@ -65,14 +67,41 @@ export function ComprasView({
           </span>
         </nav>
         <h1 className="sz-h1">Compras e assinatura</h1>
-        <p className="sz-lead">Consulte seus pagamentos, cursos avulsos e assinaturas.</p>
+        <p className="sz-lead">Confira o que você comprou e acompanhe os pagamentos.</p>
+        <nav
+          aria-label="Atalhos de compras"
+          className="flex flex-wrap items-center gap-x-5 gap-y-1"
+        >
+          <a className="sz-link inline-flex items-center min-h-11" href="#compras-historico">
+            Ver pagamentos
+          </a>
+          <Link
+            className="sz-link inline-flex items-center min-h-11"
+            href={MEUS_CURSOS_HREF}
+            prefetch={false}
+          >
+            Ver meus cursos
+          </Link>
+          {contaPropria ? (
+            <Link
+              className="sz-link inline-flex items-center min-h-11"
+              href="/ajuda?canal=financeiro#falar"
+              prefetch={false}
+            >
+              Ajuda com uma cobrança
+            </Link>
+          ) : null}
+        </nav>
       </header>
-      <SubscriptionsSection
-        key={revisao}
-        criancas={criancas}
-        lerFamilia={contaPropria !== null}
-        onDestaque={onDestaque}
-      />
+      <Suspense fallback={<p role="status">Conferindo sua assinatura…</p>}>
+        <SubscriptionsSection
+          plano={plano}
+          key={revisao}
+          criancas={criancas}
+          lerFamilia={contaPropria !== null}
+          onDestaque={onDestaque}
+        />
+      </Suspense>
       {contaPropria ? vagas : null}
       {escola}
       {contaPropria ? (

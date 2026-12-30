@@ -182,7 +182,7 @@ describe('crédito do curso: o BFF da Conta', () => {
 describe('crédito do curso: o que a Conta mostra', () => {
   test('autorizado oferece deixar de autorizar; sem o outro adulto, nenhuma ação', () => {
     expect(courseCreditLine(course, true)).toEqual({
-      status: 'Sem autorização para novos pedidos',
+      status: 'Crédito não compartilhado',
       note: 'Acesso ao curso até 01/03/2027.',
       action: 'authorize',
       tone: 'neutro',
@@ -192,7 +192,7 @@ describe('crédito do curso: o que a Conta mostra', () => {
       action: null,
     })
     expect(courseCreditLine({ ...course, authorized: true }, true)).toMatchObject({
-      status: 'Autorizado para o outro adulto',
+      status: 'Crédito compartilhado',
       action: 'revoke',
       tone: 'ok',
     })

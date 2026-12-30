@@ -104,7 +104,11 @@ function setup(
         calls.push({ actor, language: language ?? 'javascript' })
         if (outcome instanceof Error) throw outcome
         return {
-          access: { pro: false, modes: ['blocks'], blocks: outcome.blocks ?? [] },
+          access: {
+            pro: false,
+            modes: ['blocks'],
+            blocks: outcome.blocks === undefined ? [] : outcome.blocks,
+          },
           coverageEnd: outcome.coverageEnd,
         }
       },
@@ -504,8 +508,8 @@ describe('extensão que a criança ainda vai ganhar (prova da staging de 25/12/2
     })
   })
 
-  test('a prévia da equipe abre com o catálogo inteiro', async () => {
-    const { service } = setup({ coverageEnd: null, blocks: [] })
+  test('a prévia da equipe abre com o catálogo inteiro que o editor deu (`blocks: null`)', async () => {
+    const { service } = setup({ coverageEnd: null, blocks: null })
     const staff = {
       'x-auth-user-id': ACCOUNT,
       'x-auth-user-role': 'admin',
@@ -520,6 +524,48 @@ describe('extensão que a criança ainda vai ganhar (prova da staging de 25/12/2
         }),
       ),
     ).toMatchObject({ allowed: true })
+  })
+
+  test('o perfil da equipe a quem o editor deu só a faixa não abre o que o editor recusa (29/12/2026)', async () => {
+    // Sem a prévia no editor (fora da staging), o editor responde com as conquistas do perfil: a
+    // sala decide igual, em vez de deduzir o catálogo inteiro do papel.
+    const { service, calls } = setup({ coverageEnd: null, blocks: [GAME_2D_BLOCK] })
+    const staffProfile = { ...studentEdge, 'x-auth-user-role': 'admin' }
+    expect(
+      await service.decide(ask({ edge: staffProfile, extensions: multiplayerProject })),
+    ).toEqual({ allowed: false, reason: 'extension_locked' })
+    expect(calls.at(-1)?.actor.privileged).toBe(true)
+    expect(
+      await service.decide(ask({ edge: staffProfile, extensions: ['game-2d'] })),
+    ).toMatchObject({ allowed: true })
+  })
+
+  test('a conta adulta da equipe no Família segue como antes: o papel abre o catálogo da sala', async () => {
+    const { service } = setup({ coverageEnd: null, blocks: [GAME_2D_BLOCK] })
+    const adultStaff = {
+      'x-auth-user-id': ACCOUNT,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+    }
+    expect(
+      await service.decide(
+        ask({
+          author: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' },
+          edge: adultStaff,
+          extensions: multiplayerProject,
+        }),
+      ),
+    ).toMatchObject({ allowed: true })
+    // O adulto comum segue a regra do editor.
+    expect(
+      await service.decide(
+        ask({
+          author: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' },
+          edge: { ...adultStaff, 'x-auth-user-role': 'customer' },
+          extensions: multiplayerProject,
+        }),
+      ),
+    ).toEqual({ allowed: false, reason: 'extension_locked' })
   })
 })
 

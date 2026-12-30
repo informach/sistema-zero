@@ -296,7 +296,7 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
           </Lembrete>
         ) : null}
         {playing.kind === 'ready' ? (
-          <div className="aspect-video w-full overflow-hidden rounded-(--fx-raio-carta) bg-black">
+          <div className="aspect-video w-full overflow-hidden rounded-(--fx-raio-carta) bg-(--sz-card) text-(--sz-ink) [&_.kz-espera-curta]:justify-center [&_p[role=status]]:text-center">
             <SchoolWallPlayer
               project={playing.project}
               title={playing.post.title}

@@ -176,6 +176,43 @@ await runFamiliaComponentBrowser(
       )
     }
 
+    // Fechar o menu conserva a tela anterior, os filtros e o ponto da conversa.
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 })
+      const de = '/aprender?acesso=liberados'
+      await page.goto(origin + (width < 1024 ? de : '/mais'))
+      if (width < 1024) await page.getByRole('link', { name: 'Você: conta, ajuda e mais' }).click()
+      const main = page.locator('main')
+      await main.getByText('Abrir minha conta').waitFor()
+      for (const href of [
+        '/conta',
+        '/conta/compras',
+        '/recados',
+        '/ajuda',
+        de,
+        '/aprender?aba=minha-lista',
+        '/conta#identidade',
+        '/minha-familia',
+      ]) {
+        assert.equal(await main.locator(`a[href="${href}"]`).count(), 1, href)
+      }
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        true,
+      )
+      const h = await page.evaluate(() => document.documentElement.scrollHeight)
+      if (width < 1024) await page.setViewportSize({ width, height: h })
+      await page.screenshot({ path: join(artifacts, `voce-${width}.png`), fullPage: true })
+      if (width < 1024) {
+        await page.getByRole('link', { name: 'Fechar', exact: true }).click()
+        await page.waitForURL(origin + de)
+        await main.getByText('Abrir minha conta').waitFor({ state: 'detached' })
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(`${origin}/mais`)
+    await page.getByRole('link', { name: 'Fechar', exact: true }).click()
+    await page.waitForURL(`${origin}/`)
     // Sem perfil de criança: o Família é todo da pessoa.
     await page.setViewportSize({ width: 1440, height: 1000 })
     await page.goto(`${origin}/?crianca=nao`)

@@ -125,6 +125,8 @@ await runKidsComponentBrowser(
       await page.getByRole('button', { name: 'Apoios', exact: true }).click()
       const titulo = page.locator('.kz-janela--apoios .kz-janela__titulo .kz-secao')
       await titulo.waitFor()
+      await page.getByText('Para ficar mais fácil', { exact: true }).first().waitFor()
+      assert.equal((await titulo.innerText()).trim(), 'Para ficar mais fácil')
       await page.evaluate(() => document.fonts.ready)
       for (const width of [320, 360, 375, 390, 412]) {
         await page.setViewportSize({ width, height: 844 })

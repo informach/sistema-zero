@@ -6,6 +6,7 @@ import {
 } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { CommunityFrame } from '../../src/components/community/community-frame'
+import { PreferenciasDeUsoNoHtml } from '../../src/components/familia/account/como-prefiro-usar'
 import { ComprasView } from '../../src/components/familia/account/compras/compras-view'
 import { ContaView } from '../../src/components/familia/account/conta-view'
 import { AssinarMoldura } from '../../src/components/familia/account/subscribe/assinar-moldura'
@@ -30,6 +31,10 @@ const SOFIA = '55555555-aaaa-4555-8555-555555555555'
 const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} }
 const pathname = window.location.pathname
 const variacao = new URLSearchParams(window.location.search).get('variacao')
+const avulso = variacao === 'avulso'
+const depois = variacao === 'depois'
+const semCriancas = avulso || depois || variacao === 'sem-resposta'
+const suporte = variacao === 'suporte'
 const user = {
   id: MARIANA,
   email: 'mariana@exemplo.com.br',
@@ -47,35 +52,50 @@ function conta(): ContaDados {
     user: user as never,
     avatarUrl: null,
     apelido: 'Lua Criadora',
-    boasVindas:
-      variacao === 'falha'
-        ? FALHOU
-        : variacao === 'sem-resposta'
-          ? lido({ welcomeAudience: null })
-          : lido({ welcomeAudience: 'me_and_child_now', welcomePurposes: ['acompanhar', 'criar'] }),
+    boasVindas: suporte
+      ? null
+      : avulso
+        ? lido({ welcomeAudience: 'just_me', welcomePurposes: ['aprender'] })
+        : depois
+          ? lido({
+              welcomeAudience: 'child_later',
+              welcomePurposes: ['aprender', 'criar', 'acompanhar'],
+            })
+          : variacao === 'falha'
+            ? FALHOU
+            : variacao === 'sem-resposta'
+              ? lido({ welcomeAudience: null })
+              : lido({
+                  welcomeAudience: 'me_and_child_now',
+                  welcomePurposes: ['acompanhar', 'criar'],
+                }),
     viewerId: MARIANA,
-    readOnly: false,
-    impersonating: false,
-    contaPropria: true,
+    readOnly: suporte,
+    cadastroIndisponivel: variacao === 'cadastro',
+    impersonating: suporte,
+    contaPropria: !suporte,
     paleta: 'blue',
     preferencias:
-      variacao === 'falha'
+      variacao === 'falha' || suporte
         ? null
         : { displayName: 'Lua Criadora', publicEnabled: true, voiceEnabled: false },
-    ai: {
-      credits: {
-        unlimited: false,
-        dayLimit: 10,
-        dayRemaining: 6,
-        monthLimit: 100,
-        monthRemaining: 60,
-        monthRenewsOn: '2027-01-01',
-      },
-      voiceConfigured: false,
-      pensaUnlocked: true,
-    },
-    indicacoes:
-      variacao === 'falha'
+    ai: avulso
+      ? null
+      : {
+          credits: {
+            unlimited: false,
+            dayLimit: 10,
+            dayRemaining: 6,
+            monthLimit: 100,
+            monthRemaining: 60,
+            monthRenewsOn: '2027-01-01',
+          },
+          voiceConfigured: true,
+          pensaUnlocked: true,
+        },
+    indicacoes: semCriancas
+      ? { enrolled: false }
+      : variacao === 'falha' || suporte
         ? null
         : {
             enrolled: true,
@@ -93,7 +113,7 @@ function conta(): ContaDados {
             stats: { redemptionsCompleted: 2, invitesSent: 0 },
             bonus: { amountCents: 3000, eligibleCount: 0, paidCount: 0 },
           },
-    passwordSet: true,
+    passwordSet: !avulso,
   } as ContaDados
 }
 
@@ -103,7 +123,7 @@ const oferta: CommerceCatalogOffer = {
   name: 'Transformando o vilão em aliado',
   status: 'active',
   isAvailable: true,
-  priceCents: 9700,
+  priceCents: 6700,
   pricingMode: 'one_time',
   billingIntervalMonths: null,
   installmentsMax: null,
@@ -140,7 +160,7 @@ function Pacote() {
       courseTitle="Transformando o vilão em aliado"
       course={{ lessonsCount: 12, presenterName: 'Júlio Sousa', coverImageUrl: null }}
       courseSalesUrl={null}
-      credit="O valor do seu curso “Desenhar personagens” pode virar desconto na primeira cobrança do pacote."
+      credit="O valor do seu curso avulso pode virar desconto na primeira cobrança do pacote."
       back={{ href: '/aprender', label: 'Voltar ao curso' }}
       muralShortcut={false}
       courseOffer={{
@@ -160,17 +180,31 @@ function Tela() {
     return (
       <ComprasView
         contaPropria={MARIANA}
-        criancas={{ usadas: 2, limite: 2, nomes: ['Theo', 'Sofia'] }}
-        filhos={[
-          { profileId: THEO, nome: 'Theo' },
-          { profileId: SOFIA, nome: 'Sofia' },
-        ]}
+        lotacao={depois ? Promise.resolve(false) : undefined}
+        criancas={
+          semCriancas
+            ? { usadas: 0, limite: avulso ? 0 : 2, nomes: [] }
+            : { usadas: 2, limite: 2, nomes: ['Theo', 'Sofia'] }
+        }
+        filhos={
+          semCriancas
+            ? []
+            : [
+                { profileId: THEO, nome: 'Theo' },
+                { profileId: SOFIA, nome: 'Sofia' },
+              ]
+        }
         initialPayer={pagador}
         pedidoDaExtra={null}
       />
     )
   if (pathname === '/pacote') return <Pacote />
-  return <ContaView dados={conta()} openRouter={false} />
+  return (
+    <>
+      {!suporte && <PreferenciasDeUsoNoHtml viewerId={MARIANA} />}
+      <ContaView dados={conta()} openRouter={!suporte} />
+    </>
+  )
 }
 
 function Fixture() {
@@ -197,11 +231,15 @@ function Fixture() {
           <CommunityFrame
             user={user as never}
             banner={null}
-            temCrianca
-            criancas={[
-              { id: THEO, name: 'Theo', band: 'explorador' },
-              { id: SOFIA, name: 'Sofia', band: 'construtor' },
-            ]}
+            temCrianca={!semCriancas}
+            criancas={
+              semCriancas
+                ? []
+                : [
+                    { id: THEO, name: 'Theo', band: 'explorador' },
+                    { id: SOFIA, name: 'Sofia', band: 'construtor' },
+                  ]
+            }
             nickname="Lua Criadora"
           >
             <Tela />

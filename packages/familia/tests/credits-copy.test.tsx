@@ -35,7 +35,7 @@ test('preferências públicas remetem ao apelido único e não oferecem nome pú
       ai={null}
     />,
   )
-  expect(html).toContain('href="/boas-vindas"')
+  expect(html).toContain('href="/boas-vindas?de=apelido"')
   expect(html).toContain('Conferir ou alterar meu apelido')
   expect(html).not.toContain('Nome Legado Privado')
   expect(html).not.toContain('id="displayName"')

@@ -114,6 +114,7 @@ import {
 } from '../../src/domain/learning/learning.errors'
 import {
   LearningIdentityUnavailableError,
+  LearningNavigationConfirmationExpiredError,
   LearningProgressConfirmationExpiredError,
 } from '../../src/domain/learning/learning-identity.errors'
 import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
@@ -175,7 +176,10 @@ import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructu
 import { DrizzleLearningStudioBindingRepository } from '../../src/infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleLearningSubmissionDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission-delivery.repository'
-import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
+import {
+  lockLessonStructure,
+  lockLessonStructureForLearning,
+} from '../../src/infrastructure/persistence/drizzle/lesson-structure'
 import { DrizzleNativeOwnGamificationRepository } from '../../src/infrastructure/persistence/drizzle/native-own-gamification.repository'
 import { parentLessonAdmission } from '../../src/infrastructure/persistence/drizzle/parent-lesson-admission'
 import { DrizzleProgressRepository } from '../../src/infrastructure/persistence/drizzle/progress.repository'
@@ -12954,7 +12958,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toHaveLength(0)
   })
 
-  test('rascunho: sinal de confirmação tardia só depois do COMMIT, nunca em rollback', async () => {
+  test.each([
+    'rascunho',
+    'navegação',
+  ] as const)('%s: sinal de confirmação tardia só depois do COMMIT, nunca em rollback', async (operacao) => {
     for (const confirmado of [false, true]) {
       const { scope } = child()
       const fixture = await activityFixture()
@@ -12979,18 +12986,29 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       })
       const repo = new DrizzleLearningActivityRepository(atrasado, () => new Date(agora))
       const error = await rejected(() =>
-        repo.save(
-          scope,
-          { lessonId: fixture.lessonId, progress: fixture.progress },
-          fixture.publication,
-        ),
+        operacao === 'navegação'
+          ? repo.navigate(scope, fixture.lessonId, fixture.sectionId, false, fixture.publication)
+          : repo.save(
+              scope,
+              { lessonId: fixture.lessonId, progress: fixture.progress },
+              fixture.publication,
+            ),
       )
       expect(error).toBeInstanceOf(LearningIdentityUnavailableError)
-      expect(error instanceof LearningProgressConfirmationExpiredError).toBe(confirmado)
+      expect(error instanceof LearningProgressConfirmationExpiredError).toBe(
+        confirmado && operacao === 'rascunho',
+      )
+      expect(error instanceof LearningNavigationConfirmationExpiredError).toBe(
+        confirmado && operacao === 'navegação',
+      )
       const salvo = await new DrizzleLearningActivityRepository(db, clock).read(
         scope,
         fixture.lessonId,
       )
+      if (operacao === 'navegação') {
+        expect(salvo.sectionId).toBe(confirmado ? fixture.sectionId : null)
+        continue
+      }
       expect(salvo.blocks.some((b) => b.blockId === fixture.videoId)).toBe(confirmado)
       if (confirmado)
         expect(salvo.blocks.find((b) => b.blockId === fixture.videoId)?.updatedAt).toBe(
@@ -13516,6 +13534,33 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .from(lessonEvidence)
         .where(eq(lessonEvidence.lessonId, fixture.lessonId)),
     ).toHaveLength(1)
+  })
+
+  test('navegação de outro aluno compartilha a leitura da aula e espera a edição do catálogo', async () => {
+    const c = child(),
+      fixture = await sectionFixture(),
+      repo = new DrizzleLearningRepository(current().db)
+    const navigate = () =>
+      repo.saveNavigation(
+        { userId: c.profileId, accountId: c.creator, subjectKind: 'learner_profile' },
+        fixture.lessonId,
+        fixture.sectionId,
+      )
+    const db = current().db
+    await db.transaction(async (tx) => {
+      await lockLessonStructureForLearning(tx, fixture.lessonId)
+      // A espera limitada evita que uma regressão deixe as duas transações travadas.
+      expect(
+        await Promise.race([navigate().then(() => true), Bun.sleep(2000).then(() => false)]),
+      ).toBe(true)
+    })
+    let pending: Promise<void> | undefined
+    await db.transaction(async (tx) => {
+      await lockLessonStructure(tx, fixture.lessonId)
+      pending = navigate()
+      await waitForDatabaseWait()
+    })
+    await pending
   })
 
   test('salvar progresso e editar aula obedecem à mesma ordem advisory antes da linha da aula', async () => {
