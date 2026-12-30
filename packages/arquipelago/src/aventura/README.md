@@ -99,3 +99,10 @@ No mapa, abra **Porto do Nico**, **Rio das Estrelas** ou **Lago da Lua**. Teste 
 - A origem das artes é a árvore `3c2ccd1583104aab88e0710615388f9b9b666a4a` de `biblioteca_aventura` em `informach/artes-3d`. As texturas `agua_caustica`, `agua_espuma` e `agua_ondas_normal` foram convertidas de PNG para WebP. O casco e o remo vêm de `templo/objetos/glb/canoa.glb` e `templo/objetos/glb/remo_canoa.glb`, com o remo separado para a animação.
 - O avatar usa os clipes do perfil. O nível da água e o leito em `aguas.ts` orientam a flutuação, as cores da superfície, as colisões com o relevo e o calado da canoa. A travessia entre as ilhas continua vinculada à missão da Capi e ao Farol.
 - Rode `bun test tests/aguas.test.ts` no pacote. Verifique também a travessia a pé pela passarela do rio nos dois sentidos, a passagem da canoa sob ela, a saída do lago pela margem e a reabertura do jogo após fechar na água.
+
+## Quintal e câmera
+
+- A casa inicial tem o quarto mobiliado e o terreno livre. Os objetos salvos são do jogador. Em Jardim, Guardar plantas mostra uma prévia e só altera a cópia em edição quando confirmado. Use Desfazer ou saia sem salvar para cancelar.
+- A câmera fica em Câmera. Escolha Mover ou Girar e inclinar e arraste, ou use os botões. Q e E giram 45°, as setas deslocam a vista, + e − mudam o zoom e 0 enquadra a grade. Há zoom de pinça. O segundo dedo cancela o toque de construção até que todos saiam da tela.
+- Passear usa os colisores do rascunho. Voltar a construir mantém a câmera e o histórico da edição. A posição de teste e as alterações só afetam o lote salvo após Salvar.
+- Validar nas duas ilhas com perfil novo e antigo, inclusive uma planta colocada pela criança, troca de faixa, cancelamento da prévia e reabertura após salvar.
