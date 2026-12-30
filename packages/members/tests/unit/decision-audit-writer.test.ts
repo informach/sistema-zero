@@ -58,8 +58,8 @@ describe('gravação das decisões', () => {
     const writer = new DecisionAuditWriter(async (rows) => {
       lengths.push(rows.length)
     })
-    await Promise.all(Array.from({ length: 19 }, () => writer.append(row())))
-    expect(lengths).toEqual([4, 4, 4, 4, 3])
+    await Promise.all(Array.from({ length: 43 }, () => writer.append(row())))
+    expect(lengths).toEqual([4, 4, 16, 16, 3])
   })
 })
 
@@ -269,3 +269,26 @@ test('banco ocupado limita os commits sem segurar a rajada até o fim da primeir
   await Promise.all(normal.map((r) => writer.append(r, 'map_read')))
   expect(batches.slice(-2).map((b) => b.length)).toEqual([1, 4])
 })
+
+for (const map of [true, false]) {
+  test(`rajada imediata de ${map ? 'mapas' : 'páginas'} reduz commits antes do limite de tempo`, async () => {
+    const wait = Promise.withResolvers<void>()
+    const writes: string[][] = []
+    const writer = new DecisionAuditWriter(async (rows) => {
+      writes.push(rows.map((r) => r.id))
+      if (writes.length <= 2) await wait.promise
+    })
+    const rows = Array.from({ length: 24 }, () => (map ? mapRead() : row()))
+    const append = (r: (typeof rows)[number]) => writer.append(r, map ? 'map_read' : undefined)
+    const firstTwo = map ? 5 : 8
+    const pending = rows.map(append)
+    // O restante não aguarda os dois primeiros commits.
+    await Promise.all(pending.slice(firstTwo))
+    expect(writes.map((r) => r.length)).toEqual(map ? [1, 4, 16, 3] : [4, 4, 16])
+    expect(writes.flat()).toEqual(rows.map((r) => r.id))
+    wait.resolve()
+    await Promise.all(pending)
+    await Promise.all(rows.slice(0, firstTwo).map(append))
+    expect(writes.slice(-2).map((r) => r.length)).toEqual(map ? [1, 4] : [4, 4])
+  })
+}
