@@ -157,6 +157,13 @@ export function isMoldaSceneRefusal(
  * literais no nível principal; uma troca de fase local recusa, porque na partida quem troca a fase
  * é o kernel (a saída da aventura), em todas as telas juntas.
  */
+/** `boundedInteger(requiredGems, 0, 0, 128)` do motor: ausente ou não numérico, zero. */
+function campaignRequiredGems(value: unknown): number {
+  // O valor é um literal do projeto (JSON): o `Number` do motor não roda código da criança.
+  const number = value === null || value === undefined || value === '' ? 0 : Number(value)
+  return Math.max(0, Math.min(128, Math.round(Number.isFinite(number) ? number : 0)))
+}
+
 function campaignDeclaration(calls: readonly EngineCall[]): CampaignDeclaration | null {
   if (!calls.length) return null
   for (const call of calls) {
@@ -185,7 +192,12 @@ function campaignDeclaration(calls: readonly EngineCall[]): CampaignDeclaration 
   const options = prepared[0]?.value
   const campaign =
     record(options) && typeof options.id === 'string' && typeof options.firstStage === 'string'
-      ? { id: options.id, firstStage: options.firstStage }
+      ? {
+          id: options.id,
+          firstStage: options.firstStage,
+          // As gemas que completam a jornada, como `boundedInteger(requiredGems, 0, 0, 128)`.
+          requiredGems: campaignRequiredGems(options.requiredGems),
+        }
       : null
   if (prepared.length && !campaign)
     throw new CampaignProblem(

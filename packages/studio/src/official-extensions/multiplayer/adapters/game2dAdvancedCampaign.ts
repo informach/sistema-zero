@@ -44,6 +44,10 @@
  * - GATILHOS da fase: uma caixa sensora por gatilho; o primeiro herói que encosta dispara, uma vez
  *   por entrada na fase, e o número dele vai a todas as telas (`aventura-gatilhos`), que avisam o
  *   projeto como a campanha (`onCampaignEvent`, pela porta nativa `campaign.emit`).
+ * - OS OUTROS AVISOS da campanha ao projeto (coleta, bloco, ponto de retorno, fase, fim, guardião e
+ *   saída bloqueada): cada um é um número em `aventura-avisos` (`campaignNotice`), escrito no tick
+ *   em que a partida decide; cada tela avisa o projeto pela porta nativa (`campaign.notify`). O
+ *   guardião sai do mundo no passo do kernel: a tela avisa com o número que ele leva no campo.
  *
  * O que não cabe é RECUSADO com a fase, a peça e o que fazer (`CampaignKernelIssue`): fases demais
  * e o que passar dos limites do kernel. A recusa nunca muda o projeto.
@@ -76,6 +80,7 @@ export * from './game2dAdvancedCampaignIds'
 import {
   CAMPAIGN_BOSS_ALIVE_GLOBAL,
   CAMPAIGN_BRICK_DEFINITION,
+  CAMPAIGN_CHECKPOINT_TOUCHED,
   CAMPAIGN_COIN_DEFINITION,
   CAMPAIGN_COINS_GLOBAL,
   CAMPAIGN_ENEMY_DEFINITIONS,
@@ -84,6 +89,9 @@ import {
   CAMPAIGN_GEMS_GLOBAL,
   CAMPAIGN_HERO_DEFINITION,
   CAMPAIGN_MOVE_ACTION,
+  CAMPAIGN_NOTICE_FIELD,
+  CAMPAIGN_NOTICE_MAX,
+  CAMPAIGN_NOTICES_GLOBAL,
   CAMPAIGN_PLATFORM_DEFINITION,
   CAMPAIGN_POWER_DEFINITION,
   CAMPAIGN_PRIZE_DEFINITION,
@@ -91,6 +99,8 @@ import {
   CAMPAIGN_RETURN_Y,
   CAMPAIGN_RULE_PREFIX,
   CAMPAIGN_SHIELD_FIELD,
+  CAMPAIGN_STAGE_ENTITY_SLOTS,
+  CAMPAIGN_STAGE_REASONS,
   CAMPAIGN_STAGE_STRIDE,
   CAMPAIGN_STAR_FIELD,
   CAMPAIGN_TAKEN_FIELD,
@@ -100,13 +110,20 @@ import {
   CAMPAIGN_TRIGGERS_GLOBAL,
   CAMPAIGN_ZONE_PREFIXES,
   type CampaignEnemyKind,
+  type CampaignNoticeKind,
+  campaignNotice,
   campaignPhaseId,
   campaignStageOffset,
 } from './game2dAdvancedCampaignIds'
 
 /** O que a aventura declarou no projeto (só literais, lidos pelo compilador). */
 export interface CampaignDeclaration {
-  readonly campaign: { readonly id: string; readonly firstStage: string } | null
+  readonly campaign: {
+    readonly id: string
+    readonly firstStage: string
+    /** As gemas que completam a jornada (`requiredGems`; o aviso `fim` diz se completou). */
+    readonly requiredGems?: number
+  } | null
   readonly stages: readonly unknown[]
   /** A fase de `startCampaign("…")`; sem argumento ou sem a chamada, a primeira da aventura. */
   readonly start: string | null
@@ -223,6 +240,9 @@ const SPAWN_STEPS = [0, -1, -2, -3, 1, 2, 3, -4, 4, -5, 5]
 const MAX_STAGES = 16
 
 const lit = (value: unknown) => ({ kind: 'literal', value })
+/** O detalhe dos avisos de um personagem da fase: a fase e a posição dele na lista dela. */
+const entityNotice = (stageIndex: number, entityIndex: number) =>
+  stageIndex * CAMPAIGN_STAGE_ENTITY_SLOTS + entityIndex
 const fixed = (entityId: number) => ({ kind: 'fixed', entityId, generation: 1 })
 const NUMBER = {
   kind: 'number',
@@ -659,6 +679,8 @@ export async function withCampaignStages(
     speed: number
   }[] = []
   const marks = new Map<string, Json>()
+  /** O aviso `checkpoint` de cada ponto de retorno (a entidade fixa dele). */
+  const checkpointNotices = new Map<number, number>()
   const stageMarks: {
     checkpoints: number[]
     exits: number[]
@@ -675,11 +697,15 @@ export async function withCampaignStages(
       secrets: [] as number[],
     }
     stageMarks.push(own)
-    for (const entity of stage.entities) {
+    for (const [entityIndex, entity] of stage.entities.entries()) {
       const size = ENTITY_SIZE_PX[entity.kind]
       if (!size) continue
       const at = stagePoint(stage, layout.offsetX, entity.x * PX, entity.y * PX, size)
       const entityId = take()
+      const notice = (kind: CampaignNoticeKind) => ({
+        fieldId: CAMPAIGN_NOTICE_FIELD,
+        value: campaignNotice(kind, entityNotice(index, entityIndex)),
+      })
       if (entity.kind === 'coin' || entity.kind === 'gem') {
         ;(entity.kind === 'coin' ? coins : gems).push(entityId)
         initial.push(
@@ -687,18 +713,19 @@ export async function withCampaignStages(
             entityId,
             entity.kind === 'coin' ? CAMPAIGN_COIN_DEFINITION : CAMPAIGN_GEM_DEFINITION,
             at,
+            [notice('coleta')],
           ),
         )
       } else if (entity.kind === 'powerup') {
         // A estrela é o poder de variante "invencivel"; o resto é o cogumelo (`proStepCampaignEntity`).
         powers.push(entityId)
         initial.push(
-          instance(
-            entityId,
-            CAMPAIGN_POWER_DEFINITION,
-            at,
-            entity.variant === 'invencivel' ? [{ fieldId: CAMPAIGN_STAR_FIELD, value: true }] : [],
-          ),
+          instance(entityId, CAMPAIGN_POWER_DEFINITION, at, [
+            ...(entity.variant === 'invencivel'
+              ? [{ fieldId: CAMPAIGN_STAR_FIELD, value: true }]
+              : []),
+            notice('coleta'),
+          ]),
         )
       } else if (entity.kind === 'movingPlatform') {
         const range = Math.max(16, Number(entity.props?.range ?? 64))
@@ -725,10 +752,27 @@ export async function withCampaignStages(
           bodyKind: 'static',
           controller: 'none',
           maxInstances: 0,
-          fields: [],
+          // O ponto de retorno avisa o projeto uma vez por entrada na fase (`setCampaignCheckpoint`
+          // e a campanha o desliga); o aviso de cada um é fixo.
+          fields:
+            entity.kind === 'checkpoint'
+              ? [
+                  {
+                    id: CAMPAIGN_CHECKPOINT_TOUCHED,
+                    scope: 'public',
+                    valueType: { kind: 'boolean' },
+                    initialValue: false,
+                  },
+                ]
+              : [],
           physics: body(true),
           colliders: collider('aventura-marca-forma'),
         })
+        if (entity.kind === 'checkpoint')
+          checkpointNotices.set(
+            entityId,
+            campaignNotice('checkpoint', entityNotice(index, entityIndex)),
+          )
         ;(entity.kind === 'checkpoint'
           ? own.checkpoints
           : entity.kind === 'exit'
@@ -752,7 +796,7 @@ export async function withCampaignStages(
   const stageEnemies: EnemySpawn[][] = stages.map((stage, index) => {
     const layout = layouts[index]!
     const out: EnemySpawn[] = []
-    for (const entity of stage.entities) {
+    for (const [entityIndex, entity] of stage.entities.entries()) {
       if (!isEnemy(entity.kind)) continue
       const size = entity.kind === 'boss' ? CAMPAIGN_SIZES_PX.boss : CAMPAIGN_SIZES_PX.enemy
       const at = stagePoint(stage, layout.offsetX, entity.x * PX, entity.y * PX, size)
@@ -773,6 +817,11 @@ export async function withCampaignStages(
           fields.push(
             { fieldId: 'vida', value: Math.max(3, health) },
             { fieldId: 'vida-inicial', value: health },
+            // O aviso `guardiao` que a tela dá quando ele sai do mundo derrotado.
+            {
+              fieldId: CAMPAIGN_NOTICE_FIELD,
+              value: campaignNotice('guardiao', entityNotice(index, entityIndex)),
+            },
           )
         }
       } else {
@@ -820,7 +869,11 @@ export async function withCampaignStages(
         { id: 'origem-x', scope: 'public', valueType: NUMBER, initialValue: 0 },
         { id: 'origem-y', scope: 'public', valueType: NUMBER, initialValue: 0 },
         ...(kind === 'boss'
-          ? [numberField('vida', 0, 1000, 0), numberField('vida-inicial', 0, 1000, 0)]
+          ? [
+              numberField('vida', 0, 1000, 0),
+              numberField('vida-inicial', 0, 1000, 0),
+              numberField(CAMPAIGN_NOTICE_FIELD, 0, CAMPAIGN_NOTICE_MAX, 0),
+            ]
           : []),
       ]
     return [
@@ -866,6 +919,9 @@ export async function withCampaignStages(
       ]
     : [['?', CAMPAIGN_PRIZE_DEFINITION]]
   const blocks = new Map<string, number[]>(blockTiles.map(([, id]) => [id, []]))
+  // O aviso `bloco` de cada um: a posição dele entre todos os blocos, fase a fase, linha a linha
+  // (a porta nativa conta os mesmos para achar a fase, a coluna e a linha).
+  let blockNumber = 0
   for (const [index, stage] of stages.entries()) {
     const layout = layouts[index]!
     for (let row = 0; row < stage.height; row++)
@@ -876,12 +932,20 @@ export async function withCampaignStages(
         const entityId = take()
         blocks.get(definitionId)!.push(entityId)
         initial.push(
-          instance(entityId, definitionId, [
-            layout.offsetX + column + 0.5,
-            stage.height - row - 0.5,
-          ]),
+          instance(
+            entityId,
+            definitionId,
+            [layout.offsetX + column + 0.5, stage.height - row - 0.5],
+            [{ fieldId: CAMPAIGN_NOTICE_FIELD, value: campaignNotice('bloco', blockNumber++) }],
+          ),
         )
       }
+  }
+  const noticeField = {
+    id: CAMPAIGN_NOTICE_FIELD,
+    scope: 'public',
+    valueType: { kind: 'number', minimum: 0, maximum: CAMPAIGN_NOTICE_MAX },
+    initialValue: 0,
   }
   if ([...blocks.values()].some((ids) => ids.length))
     assets.push(box('aventura-bloco-forma', { w: PX, h: PX }))
@@ -893,7 +957,7 @@ export async function withCampaignStages(
         bodyKind: 'static',
         controller: 'none',
         maxInstances: ids.length,
-        fields: [],
+        fields: [noticeField],
         physics: body(false),
         colliders: collider('aventura-bloco-forma'),
       })
@@ -912,7 +976,7 @@ export async function withCampaignStages(
       bodyKind: 'static',
       controller: 'none',
       maxInstances: coins.length,
-      fields: [takenField],
+      fields: [takenField, noticeField],
       physics: body(true),
       colliders: collider('aventura-moeda-forma'),
     })
@@ -923,7 +987,7 @@ export async function withCampaignStages(
       bodyKind: 'static',
       controller: 'none',
       maxInstances: gems.length,
-      fields: [takenField],
+      fields: [takenField, noticeField],
       physics: body(true),
       colliders: collider('aventura-moeda-forma'),
     })
@@ -942,6 +1006,7 @@ export async function withCampaignStages(
           valueType: { kind: 'boolean' },
           initialValue: false,
         },
+        noticeField,
       ],
       physics: body(true),
       colliders: collider('aventura-marca-forma'),
@@ -1198,14 +1263,34 @@ export async function withCampaignStages(
     items.reduce((left, right) => ({ kind: 'binary', op: 'or', left, right }))
   const and = (left: unknown, right: unknown) => ({ kind: 'binary', op: 'and', left, right })
   const not = (value: unknown) => ({ kind: 'unary', op: 'not', value })
+  /** Um aviso da campanha ao projeto: todas as telas recebem o número (`campaign.notify`). */
+  const notify = (value: unknown) => ({
+    kind: 'set-global',
+    fieldId: CAMPAIGN_NOTICES_GLOBAL,
+    value,
+  })
   /**
    * Todos os heróis vão para o começo da fase (a mesma vaga, o mesmo lugar de sempre) e os gatilhos
-   * dela voltam a valer (`proLoadStage` zera os gatilhos disparados).
+   * dela voltam a valer (`proLoadStage` zera os gatilhos disparados); os pontos de retorno dela
+   * voltam a avisar, e o projeto recebe o aviso `fase` com o motivo (`next` pela saída, `warp`
+   * pela saída secreta e pelo portal).
    */
-  const enter = (layout: CampaignStageLayout) => [
+  const enter = (layout: CampaignStageLayout, reason: 'next' | 'warp') => [
     { kind: 'phase', phaseId: layout.phaseId },
+    notify(
+      lit(
+        campaignNotice(
+          'fase',
+          layouts.indexOf(layout) * CAMPAIGN_STAGE_REASONS.length +
+            CAMPAIGN_STAGE_REASONS.indexOf(reason),
+        ),
+      ),
+    ),
     ...stageTriggers[layouts.indexOf(layout)]!.map(({ entityId }) =>
       setField(fixed(entityId), CAMPAIGN_TRIGGER_FIRED, lit(false)),
+    ),
+    ...stageMarks[layouts.indexOf(layout)]!.checkpoints.map((entityId) =>
+      setField(fixed(entityId), CAMPAIGN_CHECKPOINT_TOUCHED, lit(false)),
     ),
     // Os inimigos da fase que fica saem e os da fase nova nascem no lugar de começo, com o estado
     // de começo (`proLoadStage` refaz as entidades da fase).
@@ -1323,6 +1408,12 @@ export async function withCampaignStages(
         (enemy) => enemy.kind === 'boss',
       ),
     })
+  globals.push({
+    id: CAMPAIGN_NOTICES_GLOBAL,
+    scope: 'public',
+    valueType: { kind: 'number', minimum: 0, maximum: CAMPAIGN_NOTICE_MAX },
+    initialValue: 0,
+  })
   if (triggerShapes.size)
     globals.push({
       id: CAMPAIGN_TRIGGERS_GLOBAL,
@@ -1358,7 +1449,11 @@ export async function withCampaignStages(
                 not(field(iterated, CAMPAIGN_TAKEN_FIELD)),
                 or(heroIds.map((_, slotIndex) => touching(heroTarget(slotIndex), iterated))),
               ),
-              onTrue: [setField(iterated, CAMPAIGN_TAKEN_FIELD, lit(true)), addOne(item.global)],
+              onTrue: [
+                setField(iterated, CAMPAIGN_TAKEN_FIELD, lit(true)),
+                addOne(item.global),
+                notify(field(iterated, CAMPAIGN_NOTICE_FIELD)),
+              ],
               onFalse: [],
             },
           ],
@@ -1388,7 +1483,11 @@ export async function withCampaignStages(
               condition: or(
                 heroIds.map((_, slotIndex) => touching(heroTarget(slotIndex), iterated)),
               ),
-              onTrue: [{ kind: 'despawn', target: iterated }, addOne(CAMPAIGN_COINS_GLOBAL)],
+              onTrue: [
+                notify(field(iterated, CAMPAIGN_NOTICE_FIELD)),
+                { kind: 'despawn', target: iterated },
+                addOne(CAMPAIGN_COINS_GLOBAL),
+              ],
               onFalse: [],
             },
           ],
@@ -1425,7 +1524,10 @@ export async function withCampaignStages(
                   }),
                 ),
               ),
-              onTrue: [{ kind: 'despawn', target: iterated }],
+              onTrue: [
+                notify(field(iterated, CAMPAIGN_NOTICE_FIELD)),
+                { kind: 'despawn', target: iterated },
+              ],
               onFalse: [],
             },
           ],
@@ -1457,6 +1559,7 @@ export async function withCampaignStages(
             ),
             onTrue: [
               setField(iterated, CAMPAIGN_TAKEN_FIELD, lit(true)),
+              notify(field(iterated, CAMPAIGN_NOTICE_FIELD)),
               {
                 kind: 'if',
                 condition: field(iterated, CAMPAIGN_STAR_FIELD),
@@ -1537,6 +1640,28 @@ export async function withCampaignStages(
       ],
     })
   }
+  // A última saída (`nextStage` sem fase seguinte): o aviso `fim`, com a jornada completa quando
+  // a partida pegou as gemas pedidas (`requiredGems`), e o fim da partida.
+  const requiredGems = declaration.campaign.requiredGems ?? 0
+  const finish = (): Json[] => {
+    const end = (complete: boolean) => notify(lit(campaignNotice('fim', complete ? 1 : 0)))
+    return [
+      gems.length
+        ? {
+            kind: 'if',
+            condition: {
+              kind: 'binary',
+              op: 'lte',
+              left: lit(requiredGems),
+              right: { kind: 'global', fieldId: CAMPAIGN_GEMS_GLOBAL },
+            },
+            onTrue: [end(true)],
+            onFalse: [end(false)],
+          }
+        : end(requiredGems <= 0),
+      { kind: 'result', winner: null },
+    ]
+  }
   // Cada fase: ponto de retorno, saída, saída secreta e o tempo da fase.
   for (const [index, stage] of stages.entries()) {
     const layout = layouts[index]!
@@ -1559,6 +1684,19 @@ export async function withCampaignStages(
       })
     for (const checkpoint of own.checkpoints) {
       const at = initial.find((entry) => entry.entityId === checkpoint)!.position
+      // O primeiro herói que toca avisa o projeto, uma vez por entrada na fase.
+      effects.push({
+        kind: 'if',
+        condition: and(
+          not(field(fixed(checkpoint), CAMPAIGN_CHECKPOINT_TOUCHED)),
+          or(heroIds.map((_, slotIndex) => touching(heroTarget(slotIndex), fixed(checkpoint)))),
+        ),
+        onTrue: [
+          setField(fixed(checkpoint), CAMPAIGN_CHECKPOINT_TOUCHED, lit(true)),
+          notify(lit(checkpointNotices.get(checkpoint)!)),
+        ],
+        onFalse: [],
+      })
       for (const slotIndex of heroIds.keys())
         effects.push({
           kind: 'if',
@@ -1580,7 +1718,7 @@ export async function withCampaignStages(
           onFalse: [],
         })
     }
-    const leave = (ids: number[], target: string | undefined) => {
+    const leave = (ids: number[], target: string | undefined, reason: 'next' | 'warp') => {
       if (!ids.length) return
       const reached = or(
         ids.flatMap((id) => heroIds.map((_, slot) => touching(heroTarget(slot), fixed(id)))),
@@ -1589,11 +1727,11 @@ export async function withCampaignStages(
       effects.push({
         kind: 'if',
         condition: reached,
-        onTrue: destination ? grouped(enter(destination)) : [{ kind: 'result', winner: null }],
+        onTrue: destination ? grouped(enter(destination, reason)) : finish(),
         onFalse: [],
       })
     }
-    leave(own.exits, stage.nextStage || undefined)
+    leave(own.exits, stage.nextStage || undefined, 'next')
     // A saída que pede o guardião: com guardião vivo, o herói que encosta nela volta para antes dela
     // (`hero.x = Math.min(hero.x, saida.x - hero.w)`); sem guardião, é a saída de sempre.
     if (own.bossExits.length) {
@@ -1628,9 +1766,7 @@ export async function withCampaignStages(
           heroIds.map((_, slot) => touching(heroTarget(slot), fixed(id))),
         ),
       )
-      const leaveNow = destination
-        ? grouped(enter(destination))
-        : [{ kind: 'result', winner: null }]
+      const leaveNow = destination ? grouped(enter(destination, 'next')) : finish()
       // Só quando um herói encosta numa dessas saídas: há guardião vivo (só existem os da fase)?
       // O valor é refeito ali, e não a cada tick (cada escrita é um aviso às telas).
       effects.push({
@@ -1651,7 +1787,8 @@ export async function withCampaignStages(
               {
                 kind: 'if',
                 condition: { kind: 'global', fieldId: CAMPAIGN_BOSS_ALIVE_GLOBAL },
-                onTrue: grouped(pushBack),
+                // `proEmitCampaign('saida-bloqueada', { boss: true })`, uma vez no tick.
+                onTrue: [notify(lit(campaignNotice('saida-bloqueada', 0))), ...grouped(pushBack)],
                 onFalse: leaveNow,
               },
             ]
@@ -1660,7 +1797,7 @@ export async function withCampaignStages(
       })
     }
     // Sem fase secreta, a saída secreta e o portal não fazem nada (como na campanha).
-    if (stage.secretStage) leave(own.secrets, stage.secretStage)
+    if (stage.secretStage) leave(own.secrets, stage.secretStage, 'warp')
     const timeLimit = stage.timeLimit ?? 300
     if (timeLimit > 0) {
       const ticks = Math.max(1, Math.round(timeLimit * limits.authoritativeHz))
