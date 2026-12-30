@@ -1,7 +1,14 @@
+import { JanelaDoPedidoDeJogo } from '@sistemazero/member-shell/components/multiplayer-pedido'
 import type { createRoomPlayer, RoomPlayerState } from '@sistemazero/studio/multiplayer-room'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 import { SalaDeJogo } from '../../src/components/kids/multiplayer/sala-de-jogo'
+
+import {
+  JanelaDaSala,
+  TelaDaSala,
+  TopoEstudio,
+} from '../../src/components/kids/multiplayer/sala-pecas'
 
 // Um nome sem espaços precisa caber tanto na lista de lugares como ao lado da reação.
 const nome = 'PinguimDaFloresta'
@@ -62,8 +69,27 @@ const criarJogador: typeof createRoomPlayer = ({ onChange }) => {
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
+const pedido = new URLSearchParams(location.search).get('pedido')
 createRoot(root).render(
   <PecasDoKids>
-    <SalaDeJogo roomId={roomId} generation={1} buscar={buscar} criarJogador={criarJogador} />
+    {pedido === 'convite' ? (
+      <TelaDaSala topo={<TopoEstudio titulo="Convite" />}>
+        <JanelaDaSala modal={false} titulo="Convite" icone={null}>
+          <div className="h-[35rem]">Conteúdo alto</div>
+          <a href="#voltar">Agora não</a>
+        </JanelaDaSala>
+      </TelaDaSala>
+    ) : pedido === 'esperando-responsavel' ||
+      pedido === 'esperando-sala' ||
+      pedido === 'nao-deu' ? (
+      <JanelaDoPedidoDeJogo
+        janela={pedido}
+        onBotao={() => {
+          root.dataset.acionado = 'sim'
+        }}
+      />
+    ) : (
+      <SalaDeJogo roomId={roomId} generation={1} buscar={buscar} criarJogador={criarJogador} />
+    )}
   </PecasDoKids>,
 )
