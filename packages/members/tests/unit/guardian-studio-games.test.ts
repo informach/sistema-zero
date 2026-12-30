@@ -78,6 +78,13 @@ class InMemoryMarks implements StudioGameMarksRepository {
   async openForChild() {
     return this.openRows(PERFIL)
   }
+  async removeForGuardian(
+    input: Parameters<StudioGameMarksRepository['removeForGuardian']>[0],
+    max: number,
+  ) {
+    await this.cancelRename(input.profileId, input.itemId)
+    return this.removeForChild(child, input, max)
+  }
   async removeForChild(
     _: LearningStorageContext,
     input: { itemId: string; name: string },
@@ -528,3 +535,21 @@ describe('a baixa da ideia do Pensa pelo responsável (19/12/2026)', () => {
     )
   })
 })
+
+for (const tool of ['studio', 'molda', 'pinta', 'pensa', 'sonora'] as const) {
+  test(`retirada por responsável e recuperação pela criança em ${tool}`, async () => {
+    const { guardian, kid, requests } = setup(undefined, tool)
+    const result = await guardian.remove(actor, PERFIL, 'nave')
+    expect(requests).toEqual(['manage_consents'])
+    expect(result.removed?.name).toBe('Nave')
+    const [mark] = (await kid.list(child)).removed
+    expect(mark?.expiresAt).toBe(result.removed?.expiresAt)
+    await guardian.remove(actor, PERFIL, 'nave')
+    expect((await kid.list(child)).removed).toHaveLength(1)
+    await kid.resolve(child, mark?.id ?? '', { resolution: 'restored' })
+    expect((await guardian.list(actor, PERFIL)).removed).toHaveLength(0)
+    await expect(guardian.remove(actor, PERFIL, 'sumiu')).rejects.toBeInstanceOf(
+      GuardianCreationNotFoundError,
+    )
+  })
+}

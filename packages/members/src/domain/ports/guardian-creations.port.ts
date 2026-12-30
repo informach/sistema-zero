@@ -132,6 +132,18 @@ export interface StudioGameMarksRepository {
    * depois de `since` (dentro dos 30 dias). `false` quando não havia.
    */
   restore(profileId: string, itemId: string, since: Date, at: Date): Promise<boolean>
+  /** A mesma caixa da criança, com o responsável como autor da retirada. */
+  removeForGuardian(
+    input: {
+      id: string
+      profileId: string
+      itemId: string
+      name: string
+      createdBy: string
+      at: Date
+    },
+    max: number,
+  ): Promise<StudioGameMarkRow>
   /** O nome novo: troca o que esperava (`replaced`) e grava o novo, sob a trava do perfil. */
   rename(input: {
     id: string

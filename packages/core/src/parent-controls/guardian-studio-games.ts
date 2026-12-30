@@ -187,6 +187,7 @@ export const GuardianStudioRenameInputSchema = z.strictObject({
 export const GuardianStudioGameActionSchema = z.strictObject({
   id: GuardianCreationItemIdSchema,
   restored: z.boolean().optional(),
+  removed: GuardianStudioRemovedGameSchema.optional(),
   pendingName: z.string().min(1).max(STUDIO_GAME_MARK_NAME_MAX).nullable().optional(),
 })
 export type GuardianStudioGameAction = z.infer<typeof GuardianStudioGameActionSchema>

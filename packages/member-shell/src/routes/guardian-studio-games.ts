@@ -180,6 +180,7 @@ export function createParentStudioGamesRoutes(
     if (result.status !== 200) return upstreamFailure(result, p)
     const parsed = GuardianStudioGameActionSchema.safeParse(result.body)
     if (!parsed.success || parsed.data.id !== game.gameId) return unavailable()
+    if (suffix === 'remove' && parsed.data.removed?.id !== game.gameId) return unavailable()
     return response(parsed.data)
   }
 
@@ -203,6 +204,10 @@ export function createParentStudioGamesRoutes(
   return {
     list,
     download,
+    remove: {
+      POST: (request: Request, context: { params: Promise<GameParams> }) =>
+        write(request, context, 'POST', 'remove'),
+    },
     restore: {
       POST: (request: Request, context: { params: Promise<GameParams> }) =>
         write(request, context, 'POST', 'restore'),

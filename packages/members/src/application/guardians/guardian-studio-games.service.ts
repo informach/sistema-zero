@@ -79,7 +79,10 @@ export class GuardianStudioGamesService {
     private readonly deps: {
       authority: GuardianAuthorizationAuthority | undefined
       creations: Pick<GuardianCreationsReader, 'list' | 'items' | 'item'>
-      marks: Pick<StudioGameMarksRepository, 'open' | 'restore' | 'rename' | 'cancelRename'>
+      marks: Pick<
+        StudioGameMarksRepository,
+        'open' | 'removeForGuardian' | 'restore' | 'rename' | 'cancelRename'
+      >
       clock: () => Date
       newId?: () => string
       /**
@@ -166,6 +169,40 @@ export class GuardianStudioGamesService {
     if (!result.success) throw new ParentAuthorityUnavailableError(result.error)
     current.assertCurrent()
     return result.data
+  }
+
+  async remove(actor: ParentProfileActor, profileId: string, gameId: string) {
+    const itemId = GuardianCreationItemIdSchema.parse(gameId)
+    const current = await this.authorize(actor, profileId, 'manage_consents')
+    const perfil = current.authorization.profileId
+    const game = await this.deps.creations.item(perfil, this.tool, itemId)
+    if (!game) throw new GuardianCreationNotFoundError()
+    current.assertCurrent()
+    const row = await this.deps.marks.removeForGuardian(
+      {
+        id: (this.deps.newId ?? (() => crypto.randomUUID()))(),
+        profileId: perfil,
+        itemId,
+        name: nameOf(game.name),
+        createdBy: current.authorization.actor.userId,
+        at: this.deps.clock(),
+      },
+      GUARDIAN_STUDIO_REMOVED_MAX,
+    )
+    current.assertCurrent()
+    const expiresAt = studioGameRemovedExpiresAt(row.createdAt)
+    if (expiresAt <= this.deps.clock())
+      throw new StudioGameMarkNotFoundError('O prazo para recuperar esta criação terminou.')
+    return GuardianStudioGameActionSchema.parse({
+      id: itemId,
+      removed: {
+        id: itemId,
+        name: nameOf(game.name),
+        thumb: thumbOf(game.thumb),
+        removedAt: row.createdAt.toISOString(),
+        expiresAt: expiresAt.toISOString(),
+      },
+    })
   }
 
   /** Traz de volta um jogo tirado (dentro dos 30 dias): a marca sai e o mesmo jogo reaparece. */
