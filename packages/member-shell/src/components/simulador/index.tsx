@@ -33,7 +33,7 @@ import { Botao, desde, Passos } from '../kids'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { Arquivos, Lixeira } from './arquivos'
 import { Ajustes, Calculadora, Mensagens } from './avulsos'
-import { semInternet, type Tela, useAtalhos } from './comum'
+import { EmDemonstracao, semInternet, type Tela, useAtalhos } from './comum'
 import { Digitacao, RodadaDaDigitacao } from './digitacao'
 import { Banco, Investimentos, Jornal, Mercado } from './dinheiro'
 import { Desenho, Slides, Texto } from './editores'
@@ -105,12 +105,16 @@ type Props = Pick<
 >
 
 /** O computador das atividades: os programas da missão, com as peças do design system. */
-export default function MesaVirtual(props: Props) {
+export default function MesaVirtual(props: Props & { id?: string }) {
   const c = props.config
   const direta = praticaDireta(c)
   if (direta === 'Digitação') return <RodadaDaDigitacao key={c.id} {...props} />
   if (direta) return <RodadaDaOficinaNoJogo key={c.id} {...props} />
-  return <Mesa {...props} />
+  return (
+    <EmDemonstracao.Provider value={props.id === 'demonstracao'}>
+      <Mesa {...props} />
+    </EmDemonstracao.Provider>
+  )
 }
 
 /** O que a página do Meu Computador põe no alto dela: a volta e os Apoios de cada plataforma. */

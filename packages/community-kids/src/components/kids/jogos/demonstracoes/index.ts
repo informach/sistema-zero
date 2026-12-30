@@ -1,4 +1,5 @@
 import type { FaiscaGameConfig } from '@sistemazero/core/activity-games'
+import { roteiroDoComputador } from './computador'
 import { DEMONSTRACOES_DO_CONSTRUTOR } from './construtor'
 import { DEMONSTRACOES_DO_EXPLORADOR } from './explorador'
 import { DEMONSTRACOES_DA_FAISCA } from './faisca'
@@ -14,6 +15,7 @@ const TODAS: RoteirosPorMecanica = {
 
 /** O roteiro da mãozinha para a primeira rodada de um jogo (`null`: o jogo tem demonstração própria). */
 export function roteiroDaDemonstracao(config: FaiscaGameConfig): RoteiroDaDemonstracao | null {
+  if (config.mechanic === 'simulador') return roteiroDoComputador(config)
   const fazer = TODAS[config.mechanic] as
     | ((config: FaiscaGameConfig) => RoteiroDaDemonstracao)
     | undefined
@@ -34,6 +36,7 @@ export function falasDaDemonstracao(config: FaiscaGameConfig): readonly string[]
 
 /** Na rodada, Ver como permite pausar e rever cada operação. A abertura segue curta. */
 export function roteiroNaRodada(entrada: FaiscaGameConfig): RoteiroDaDemonstracao | null {
+  if (entrada.mechanic === 'simulador') return null
   const config = semCartao(entrada)
   if (
     config.mechanic === 'pesos' &&
