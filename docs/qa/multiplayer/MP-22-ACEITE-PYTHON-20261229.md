@@ -345,3 +345,14 @@ Defeitos do próprio aceite e da prova de sala, corrigidos nesta entrega: a prov
    agora exercitada pela tela: instalar, rodar, quatro telas e a sala pela borda). As outras linhas
    ganharam o que foi provado e o motivo do que falta, e o "falta o deploy do Worker" saiu (o Worker
    foi publicado em 29/12).
+
+## CI
+
+- **CI focado** na ref `qa/aceite-python-a` (`1bf33d54c9`, run
+  [52707948173](https://github.com/informach/sistema-zero/actions/runs/52707948173)): o lint (Biome)
+  passou; o plano pediu o CI completo porque o Estúdio alcança 13 pacotes.
+- **CI completo** na mesma ref e SHA (run
+  [52708335326](https://github.com/informach/sistema-zero/actions/runs/52708335326)): **verde**, o
+  agregador `ci` com `success` (49 jobs verdes; o `deploy-staging` pulado, como em toda ref que não é
+  a `staging`).
+- O commit seguinte ao `1bf33d54c9` só acrescenta esta seção do recibo (sem código).
