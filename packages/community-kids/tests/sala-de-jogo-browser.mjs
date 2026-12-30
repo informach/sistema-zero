@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict'
+import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+
+const faixas = [
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+]
+const tamanhos = [
+  [1440, 900],
+  [834, 1112],
+  [390, 844],
+  [320, 568],
+  [667, 375],
+]
+await runKidsComponentBrowser(
+  {
+    entry: 'tests/fixtures/sala-de-jogo-browser.tsx',
+    artifacts: 'sala-de-jogo',
+    sessionId: '11111111-1111-4111-8111-111111111111',
+    api: (_req, _url, send) => send({}, 404),
+  },
+  async ({ page, origin, assertFonts }) => {
+    await page.goto(origin)
+    const botao = (name) => page.getByRole('button', { name, exact: true })
+    const chave = page.getByRole('switch', { name: 'Mostrar as reações dos outros' })
+    await botao('Estou pronto').waitFor()
+    await assertFonts()
+    for (const jogando of [false, true]) {
+      if (jogando) await botao('Estou pronto').click()
+      for (const faixa of faixas) {
+        await page.evaluate((f) => {
+          document.documentElement.dataset.band = f
+        }, faixa)
+        for (const [width, height] of tamanhos) {
+          await page.setViewportSize({ width, height })
+          await page.evaluate(() => document.fonts.ready)
+          const onde = [faixa, width, jogando ? 'partida' : 'espera'].join('/')
+          // A rotação pode ajustar a rolagem. Compare os dois botões no mesmo quadro.
+          const topo = await page
+            .locator('header button')
+            .evaluateAll((botoes) => botoes.map((b) => b.getBoundingClientRect().toJSON()))
+          const [ajuda, sair] = topo
+          assert.ok(
+            ajuda &&
+              sair &&
+              ajuda.y === sair.y &&
+              ajuda.right <= sair.left &&
+              ajuda.height >= 44 &&
+              sair.height >= 44 &&
+              sair.right <= width,
+            `${onde} ${JSON.stringify(topo)}`,
+          )
+          assert.ok(
+            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+            onde,
+          )
+          const nome = page
+            .getByText('PinguimDaFloresta', { exact: true })
+            .filter({ visible: true })
+          assert.ok(
+            await nome.evaluate(
+              (e) =>
+                e.scrollWidth <= e.clientWidth &&
+                e.getBoundingClientRect().width <= e.closest('li').clientWidth,
+            ),
+            onde,
+          )
+          if (!jogando) continue
+          const caixa = await chave.boundingBox()
+          assert.ok(caixa && caixa.width >= 44 && caixa.height >= 44, onde)
+          await chave.click({ position: { x: 8, y: 8 } })
+          assert.equal(await chave.getAttribute('aria-checked'), 'false', onde)
+          await chave.press('Space')
+          assert.equal(await chave.getAttribute('aria-checked'), 'true', onde)
+        }
+      }
+    }
+  },
+)

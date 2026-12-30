@@ -24,7 +24,7 @@ export function TopoEstudio({ titulo, children }: { titulo: string; children?: R
   return (
     <header className={TOPO}>
       <strong className="font-black text-[1.19rem]">Estúdio</strong>
-      <span className="font-bold text-white/70">{titulo}</span>
+      <span className="min-w-0 wrap-anywhere font-bold text-white/70">{titulo}</span>
       <span className="flex-1" />
       {children}
     </header>
@@ -42,12 +42,14 @@ export function TopoSala({
 }) {
   return (
     <TopoEstudio titulo={jogo ? `Sala de jogo · ${jogo}` : 'Sala de jogo'}>
-      <Botao papel="outro" icone={CircleHelp} onClick={onAjuda}>
-        Ajuda
-      </Botao>
-      <Botao papel="outro" icone={LogOut} onClick={onSair}>
-        Sair da sala
-      </Botao>
+      <div className="ml-auto flex items-center gap-3">
+        <Botao papel="outro" icone={CircleHelp} emPeNoCelular onClick={onAjuda}>
+          Ajuda
+        </Botao>
+        <Botao papel="outro" icone={LogOut} emPeNoCelular="Sair" onClick={onSair}>
+          Sair da sala
+        </Botao>
+      </div>
     </TopoEstudio>
   )
 }
