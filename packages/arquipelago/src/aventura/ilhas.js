@@ -1,8 +1,23 @@
 import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import {
+  centroDoRio,
+  dentroDaBoia,
+  LAGO,
+  leito,
+  MAR,
+  margemDoLago,
+  nivel,
+  nomes,
+  onda,
+  passeio,
+  praia,
+  trecho,
+} from './aguas'
 import { vestirAvatar } from './avatar'
 import { construirParque } from './brinquedos'
+import { criarCanoa } from './canoa'
 import celebrando from './celebrating.webp'
 import { jardins, montarSinais } from './cenariosSinais'
 import css from './estilos.css' with { type: 'text' }
@@ -38,6 +53,7 @@ import {
 } from './passeios'
 import { montarRecantos, prepararRecantos } from './recantos'
 import { abrirSinais, lugares } from './sinais'
+import { montarAgua } from './superficie'
 import tela from './tela.html' with { type: 'text' }
 
 const url = (path) => new URL(path, import.meta.url).href
@@ -84,7 +100,7 @@ export async function montarIlhas(el, perfil) {
     body,
     controller,
     sun,
-    sea,
+    aguas,
     sky,
     hero,
     capi,
@@ -97,7 +113,6 @@ export async function montarIlhas(el, perfil) {
     worldItems = [],
     pals = [],
     batch = {},
-    animated = [],
     near = [],
     time = 0,
     loaded = false,
@@ -147,9 +162,8 @@ export async function montarIlhas(el, perfil) {
     if (i) {
       const r = hypot((x + 92) * 0.78, v + 62)
       h = mix(14, h, smooth((r - 25) / 15))
-      if (r < 23) h -= 2 * smooth((23 - r) / 4)
     }
-    return h
+    return leito(x, z, h)
   }
   function bytes(s) {
     const b = atob(s),
@@ -429,24 +443,8 @@ export async function montarIlhas(el, perfil) {
         clouds.setMatrixAt(k * 5 + j, mtx.matrix)
       }
     }
-    const c = document.createElement('canvas')
-    c.width = c.height = 512
-    const q = c.getContext('2d')
-    q.fillStyle = '#24c0d9'
-    q.fillRect(0, 0, 512, 512)
-    for (let i = 0; i < 250; i++) {
-      q.fillStyle = pick(['#8df6fa88', '#479bd225', '#fff7bb55'])
-      q.beginPath()
-      q.ellipse(rnd() * 512, rnd() * 512, between(2, 17), between(1, 3), 0, 0, TAU)
-      q.fill()
-    }
-    const t = new T.CanvasTexture(c)
-    t.wrapS = t.wrapT = T.RepeatWrapping
-    t.repeat.set(68, 68)
-    t.colorSpace = T.SRGBColorSpace
-    sea = mesh(new T.PlaneGeometry(1600, 2000), new T.MeshBasicMaterial({ map: t }), 0, 0.04, -350)
-    sea.rotation.x = -PI / 2
-    sea.castShadow = false
+    // Preserva a sequência de decoração das ilhas após trocar a textura procedural do mar.
+    for (let k = 0; k < 1250; k++) rnd()
     world = new R.World({ x: 0, y: -A.MUNDO.gravidade, z: 0 })
     controller = world.createCharacterController(A.CORPO.folga)
     controller.setMaxSlopeClimbAngle((A.MUNDO.sobeAte * PI) / 180)
@@ -476,21 +474,19 @@ export async function montarIlhas(el, perfil) {
     shadow.castShadow = false
     shadow.rotation.x = -PI / 2
     hero = actor('hero', 1.62)
-    if (Object.keys(perfil.avatar.slots).length) {
-      vestirAvatar(perfil.avatar, signal)
-        .then((avatar) => {
-          if (signal.aborted) return
-          personalizado = avatar
-          hero.removeFromParent()
-          hero = avatar.grupo
-          hero.visible = !editing
-          scene.add(hero)
-          camDirty = true
-        })
-        .catch((e) => {
-          if (!signal.aborted) perfil.falhaAvatar(e)
-        })
-    }
+    vestirAvatar(perfil.avatar, signal)
+      .then((avatar) => {
+        if (signal.aborted) return
+        personalizado = avatar
+        hero.removeFromParent()
+        hero = avatar.grupo
+        hero.visible = !editing
+        scene.add(hero)
+        camDirty = true
+      })
+      .catch((e) => {
+        if (!signal.aborted) perfil.falhaAvatar(e)
+      })
     capi = actor('capi', 1.67)
     pup = actor('dog', 0.8)
   }
@@ -500,8 +496,16 @@ export async function montarIlhas(el, perfil) {
   }
   function dry(x, z) {
     if (z < bz && z > ez && abs(x) < 2.61 && ponteAberta(g)) return onDeck(x, z)
-    if (z < -730 && hypot((x + 92) * 0.78, z + 762) < 21.65) return false
-    return land(x, z) > 0.38
+    return land(x, z) > nivel(x, z) + 0.16
+  }
+  function permitido(x, z) {
+    if (z < bz && z > ez && abs(x) < 2.61) return onDeck(x, z) && user.y > 1
+    return dentroDaBoia(x, z, island()) || onDeck(x, z)
+  }
+  function irNaAgua(x, z) {
+    goal = { path: [{ x, z }], best: Infinity, stall: 0 }
+    marcarDestino(x, z)
+    camDirty = true
   }
   function obstacles(x, z, r) {
     return [...solids, ...buildings.flatMap((h) => h.colliders)]
@@ -565,10 +569,24 @@ export async function montarIlhas(el, perfil) {
       if (q && onDeck(q.x, q.z) && (!a || q.distanceTo(cam.position) < a.distanceTo(cam.position)))
         a = q
     }
+    for (const altura of [LAGO, MAR]) {
+      const p = caster.ray.intersectPlane(new T.Plane(new V(0, 1, 0), -altura), new V())
+      if (
+        p &&
+        nivel(p.x, p.z) === altura &&
+        land(p.x, p.z) < altura &&
+        permitido(p.x, p.z) &&
+        (!a || p.distanceTo(cam.position) < a.distanceTo(cam.position)) &&
+        hypot(p.x - user.x, p.z - user.z) < 65
+      )
+        return irNaAgua(p.x, p.z)
+    }
+    if (molhado && a && permitido(a.x, a.z) && hypot(a.x - user.x, a.z - user.z) < 65)
+      return irNaAgua(a.x, a.z)
     if (!a || !dry(a.x, a.z)) {
       goal = null
       camDirty = true
-      return toast('Toque em terra firme ou na ponte aberta.')
+      return toast('Toque perto de você para andar ou nadar.')
     }
     routeTo(a.x, a.z)
   }
@@ -632,6 +650,9 @@ export async function montarIlhas(el, perfil) {
       if (!ok) return toast('Não encontrei passagem. Tente um ponto mais perto.')
     }
     goal = { ...end, path, best: Infinity, stall: 0 }
+    marcarDestino(end.x, end.z)
+  }
+  function marcarDestino(x, z) {
     if (!beacon) {
       beacon = mesh(
         new T.RingGeometry(0.38, 0.59, 40),
@@ -643,7 +664,7 @@ export async function montarIlhas(el, perfil) {
       beacon.rotation.x = -PI / 2
       beacon.castShadow = false
     }
-    beacon.position.set(end.x, terrain(end.x, end.z) + 0.18, end.z)
+    beacon.position.set(x, max(nivel(x, z), terrain(x, z)) + 0.18, z)
   }
 
   // Construção e colisões dos dois lotes
@@ -1076,7 +1097,18 @@ export async function montarIlhas(el, perfil) {
     ultimo = atual
     return true
   }
+  let margemSegura = null,
+    entradaGuiada = false
+  let molhado = false,
+    nadando = false,
+    mudouAgua = false,
+    trocaAgua = -1
   function place(x, z, view = 0) {
+    margemSegura = null
+    entradaGuiada = false
+    molhado = nadando = false
+    trocaAgua = -1
+    mudouAgua = true
     salto = null
     onGround = true
     naTorre = false
@@ -1099,7 +1131,7 @@ export async function montarIlhas(el, perfil) {
   }
 
   // Distribuição das trilhas e dos modelos
-  let trunk, alternate, parque, sailing, stars
+  let trunk, alternate, parque, canoa, stars
   const sites = [
     [
       ['Morada', -7, 45, 'house'],
@@ -1116,6 +1148,7 @@ export async function montarIlhas(el, perfil) {
       ['Mirante', -151, -119, 'mountain'],
       ['Parkour', -136, 51, 'footprints'],
       ...lugares.slice(0, 2).map((l) => [l.nome, l.x, l.z, l.icone]),
+      ['Rio das Estrelas', -34, 149, 'waves'],
     ],
     [
       ['Cabana', -8, 55, 'house'],
@@ -1381,6 +1414,15 @@ export async function montarIlhas(el, perfil) {
         ]
       : [
           [
+            [-38, 90],
+            [-34, 149],
+            [-36, 189],
+          ],
+          [
+            [25, 201],
+            [23, 223],
+          ],
+          [
             [76, 150],
             [83, 167],
           ],
@@ -1470,6 +1512,7 @@ export async function montarIlhas(el, perfil) {
       dot(x, z, w - 0.45, w - 0.45, '#ffe2a3')
     }
     if (!i) {
+      for (let z = 124; z <= 236; z++) dot(centroDoRio(z), z, 11.6, 11.6, '#fcdf8c')
       q.strokeStyle = '#ffdfa2'
       q.lineWidth = 4.8
       for (const { x, z } of atracoes) {
@@ -1654,7 +1697,7 @@ export async function montarIlhas(el, perfil) {
       }
       for (let j = 0; j < 6; j++) {
         const x = 25 + j * 6,
-          z = 252 + rnd() * 6
+          z = 264 + rnd() * 4
         putL('boat', x, z, 4, rnd() * 2, 0, -0.12 - land(x, z), 88)
       }
     } else {
@@ -1726,25 +1769,7 @@ export async function montarIlhas(el, perfil) {
         putL('rock', -92 + 31 * cos(a), -62 + 23 * sin(a), j > 8 ? between(5, 15) : 2, a, 0.48)
       }
       for (let j = 0; j < 4; j++)
-        putL('duck', -94 + sin(j) * 6, -62 + cos(j) * 5, 0.95, j, 0, 0.87, 84)
-      putL('boat2', -98, -49, 1.22, 0.67, 0, 0.82, 86)
-      const water = sea.material.map.clone()
-      water.repeat.set(3, 2)
-      water.needsUpdate = true
-      const lake = mesh(
-        new T.CircleGeometry(1, 72),
-        new T.MeshBasicMaterial({ map: water, color: 0xcafffc }),
-        -92,
-        12.91,
-        -762,
-      )
-      lake.rotation.x = -PI / 2
-      lake.scale.set(29, 21.9, 1)
-      lake.castShadow = false
-      for (let j = 0; j < 4; j++) {
-        const o = cube(scene, -98 + j * 3, 17.5, -781, 3.1, 10.2, 2, j % 2 ? 0x84ecfe : 0xb4ffff)
-        animated.push([o, 'fall', j])
-      }
+        putL('duck', -94 + sin(j) * 6, -62 + cos(j) * 5, 0.95, j, 0, LAGO - 10.7 - 0.14, 84)
       for (const [id, x, z, h] of [
         ['deer', 117, -49, 2.8],
         ['squirrel', 149, 77, 1.2],
@@ -1757,6 +1782,36 @@ export async function montarIlhas(el, perfil) {
         pals.push({ id, x, z: z + Z, o, h })
         solid(x, z + Z, h * 0.48, h * 0.48, 0.25, false, land(x, z + Z), h)
       }
+    }
+    if (!i) {
+      for (const lado of [-1, 1]) {
+        for (let j = 0; j < 29; j++) {
+          const z = 119 + j * 3.62 + lado * 1.4
+          if (Math.abs(z - 186) < 9 || Math.abs(z - 149) < 5) continue
+          const x = centroDoRio(z) + lado * (11.9 + Math.sin(j * 1.7))
+          if (land(x, z) < 0.35) continue
+          putL(j % 4 === 0 ? 'stone' : 'grass', x, z, j % 4 === 0 ? 1.22 : 0.85, j, 0, -0.17)
+          putL(j % 2 ? 'bush' : 'daisy', x + lado * 1.2, z - 0.65, 0.72, j, 0, -0.06)
+          if (j % 3 === 0 && Math.abs(z - 149) > 9)
+            putL(
+              z > 194 ? 'palm' : j % 2 ? 'oak' : 'sakura',
+              x + lado * 5,
+              z,
+              6.8 + (j % 4),
+              j,
+              0.14,
+              -0.35,
+              108,
+            )
+        }
+        for (let j = 0; j < 4; j++) {
+          const x = centroDoRio(119) + lado * (5 + j * 2.7)
+          putL('rock', x, 115 + j, 4.6 - j * 0.77, j, 0.42, -0.64)
+          putL(j % 2 ? 'oak' : 'tree', x + lado * 1.6, 112 + j, 7 + j, j, 0.14, -0.18)
+        }
+      }
+      for (let z = 116; z < 246; z += 8) safe.push([centroDoRio(z), z, 16])
+      safe.push([23, 223, 6])
     }
     prepararRecantos(i, putL, safe)
     for (let j = 0; j < (i ? 3350 : 1900); j++) {
@@ -1819,7 +1874,8 @@ export async function montarIlhas(el, perfil) {
         r = A.raioDoContorno(geo[i], a) - between(3, 9),
         x = cos(a) * r,
         z = sin(a) * r
-      if (abs(x) > 4) putL('stone', x, z, between(1, 4), a, 0)
+      if (abs(x) > 4 && (i || z < 195 || x < -85 || x > 147))
+        putL('stone', x, z, between(1, 4), a, 0)
     }
     for (const [title, x, z] of sites[i]) {
       if (
@@ -2458,8 +2514,18 @@ export async function montarIlhas(el, perfil) {
     }
     atualizarPomar()
     scene.add(trail)
-    sailing = shape('boat2', 0, 0, 0, 0.98)
-    sailing.visible = false
+    aguas = montarAgua({
+      scene,
+      land,
+      mesh,
+      shape,
+      cube,
+      solid,
+      atualizar: () => {
+        camDirty = true
+      },
+    })
+    canoa = criarCanoa({ scene, shape, land })
     const pts = []
     for (let j = 0; j < 900; j++)
       pts.push(-102 + between(-96, 96), land(-102, -636) + between(6, 86), -636 - between(16, 92))
@@ -2552,6 +2618,10 @@ export async function montarIlhas(el, perfil) {
       pitch = 0.33
     }
     if (!i && j === 1) place(11, 30, 0.18)
+    if (!i && j === 15) {
+      yaw = 1.25
+      user.angle = -1.6
+    }
     if (j >= 13) {
       zoom = cam.aspect < 0.75 ? 16 : 9
       pitch = 0.29
@@ -3233,6 +3303,12 @@ export async function montarIlhas(el, perfil) {
     else levar(localAtual === 'trono' ? 112 : 122, localAtual === 'trono' ? -106 : -102)
   }
   function poseDoPasseio() {
+    if (ride?.type === 'sail') return 'sentado_no_barco'
+    if (!ride && !mission && !editing) {
+      if (time - trocaAgua < 0.36 && !nadando) return molhado ? 'entrar_na_agua' : 'sair_da_agua'
+      if (nadando) return hypot(velocity.x, velocity.z) > 0.18 ? 'nadar' : 'boiar'
+      if (molhado) return 'andar_na_agua'
+    }
     if (!ride?.tipoParque) return
     if (ride.type === 'escada') return 'subir_escada'
     if (ride.type === 'baloes' || ride.type === 'mirante') return 'parado_relaxado'
@@ -3288,6 +3364,15 @@ export async function montarIlhas(el, perfil) {
     nearLabel = ride.parada < 2 ? 'Ilha Faísca' : 'Bosque dos Bichos'
     renderHUD()
   }
+  const destinos = ['0:5', '1:2', '0:15']
+  function embarcar(i) {
+    remember()
+    ride = canoa.iniciar(i, opts.reduce)
+    const p = passeio(i, 0)
+    place(p.x, p.z)
+    user.y = nivel(p.x, p.z)
+    renderHUD()
+  }
   function activity() {
     const [i, j] = atSite.split(':').map(Number)
     if (challenge && frutaPerto) {
@@ -3308,10 +3393,7 @@ export async function montarIlhas(el, perfil) {
       atualizarPomar()
       proximity(true)
     }
-    if ((i === 0 && j === 5) || (i === 1 && j === 2)) {
-      ride = { type: 'sail', t: time, i }
-      place(i ? -94 : 19, i ? -747 : 208)
-    }
+    if (destinos.includes(atSite)) return embarcar(destinos.indexOf(atSite))
     if (i === 1 && j === 1) {
       ride = { type: 'night', t: time }
       place(-102, -636)
@@ -3365,6 +3447,8 @@ export async function montarIlhas(el, perfil) {
     )
   }
   function proximity(force = false) {
+    force ||= mudouAgua
+    mudouAgua = false
     let d = 1e5,
       site = '',
       i = island(),
@@ -3416,7 +3500,8 @@ export async function montarIlhas(el, perfil) {
       force = true
       save()
     }
-    if (user.z < bz && user.z > ez) {
+    if (molhado) label = nomes[trecho(user.x, user.z)]
+    else if (user.z < bz && user.z > ez && abs(user.x) < 3) {
       label = 'Ponte do Bosque'
       site = ''
     }
@@ -3641,7 +3726,11 @@ export async function montarIlhas(el, perfil) {
       b('jump', 'Pular', 'arrow-up')
     if (naTorre) $('#motion').innerHTML = b('speed', opts.fast ? 'Correr' : 'Andar', 'footprints')
     container.classList.toggle('passeando', !!ride?.tipoParque)
-    container.classList.toggle('busy', !!(mission || ride))
+    if (molhado || ride?.type === 'sail') $('#motion').innerHTML = ''
+    container.classList.toggle(
+      'busy',
+      !!(mission || ride) && !(ride?.type === 'sail' && !ride.guiado),
+    )
     container.classList.toggle('solving', !!mission)
     if (mission) $('#note').hidden = true
     let h = '',
@@ -3667,6 +3756,20 @@ export async function montarIlhas(el, perfil) {
             : 'Voltar',
       )
       face = 'celebrating'
+      if (ride.type === 'sail') {
+        h = nomes[ride.i]
+        d = ride.guiado
+          ? band === 0
+            ? 'Toque em Remar para dirigir.'
+            : 'Passeio de canoa'
+          : band === 0
+            ? 'Mova o controle redondo ou use as setas.'
+            : 'Use o controle ou as setas para remar.'
+        a =
+          (ride.guiado
+            ? go('remar', 'Remar', 'sailboat')
+            : go('guiar', 'Passeio guiado', 'route')) + b('exitride', 'Sair', 'door-open')
+      }
       if (ride.type === 'voo') {
         h = 'Voo da Íris · ' + (ride.parada + 1) + '/4'
         d = lugares[ride.parada].nome
@@ -3680,6 +3783,10 @@ export async function montarIlhas(el, perfil) {
     } else if (mission) {
       ;[h, d, a] = missionUI()
       special = true
+    } else if (molhado) {
+      h = nadando ? 'Nadando' : 'Água rasa'
+      d = nomes[trecho(user.x, user.z)]
+      a = go('margem', 'Voltar à margem', 'footprints')
     } else if (emPista >= 0) {
       const feitos = livro.saltos[emPista]
       h = percursos[emPista].nome
@@ -3783,9 +3890,9 @@ export async function montarIlhas(el, perfil) {
     } else if (atSite === '0:7') {
       h = 'Pomar'
       a = go('activity', g.fruit ? 'Continuar a colheita' : 'Colher maçãs', 'apple')
-    } else if (atSite === '0:5' || atSite === '1:2') {
+    } else if (destinos.includes(atSite)) {
       h = 'Hora de navegar'
-      a = go('activity', 'Passear de barco', 'sailboat')
+      a = go('activity', 'Passear de canoa', 'sailboat')
     } else if (atSite === '1:1') {
       h = 'Fogueira'
       a = go('activity', 'Ver as estrelas', 'moon')
@@ -3843,6 +3950,10 @@ export async function montarIlhas(el, perfil) {
       const bicho = lugares[busca]
       if (nearToken < 0) d = bicho.pista
       a += b('seguirBicho:' + busca, 'Seguir pista', 'footprints')
+    }
+    if (!ride && !mission && !molhado && destinos.includes(atSite)) {
+      if (!a.includes('data-id="activity"')) a += b('activity', 'Canoa', 'sailboat')
+      a += b('nadar', 'Nadar', 'waves')
     }
     $('#dial').className = special ? 'puzzle' : a.includes('data-id="rodar:') ? 'sinal' : ''
     $('#dial').innerHTML =
@@ -3988,6 +4099,7 @@ export async function montarIlhas(el, perfil) {
       title = 'Como jogar'
       html =
         '<p>Arraste a cena para olhar ao redor. Use o controle redondo, as setas ou WASD para andar. Toque no chão para ir até lá.</p><p>Use Espaço para pular, M para o mapa e E para interagir. A roda do mouse aproxima a câmera.</p>' +
+        '<p>No Porto, no Rio das Estrelas e no Lago da Lua, escolha Nadar ou Canoa. Entre pela margem para nadar. Use Voltar à margem para sair. Na canoa, escolha Remar para dirigir. E ou Esc encerra o passeio.</p>' +
         '<p>No parque, vá até uma seta ou escolha Brinquedos. Use E ou Esc para sair. Menos movimento mantém a câmera fixa nos passeios.</p>' +
         row(
           'reduce',
@@ -4080,6 +4192,20 @@ export async function montarIlhas(el, perfil) {
     q.save()
     q.clip()
     q.drawImage(mapImages[i], -320, -320, 640, 640)
+    if (!i) {
+      q.beginPath()
+      for (let z = 123; z < 239; z++) q.lineTo(centroDoRio(z), z)
+      q.strokeStyle = '#30c4ce'
+      q.lineWidth = 18
+      q.lineCap = 'round'
+      q.stroke()
+      q.beginPath()
+      q.moveTo(-73, 181.5)
+      q.lineTo(-31, 190.5)
+      q.strokeStyle = '#995636'
+      q.lineWidth = 5
+      q.stroke()
+    }
     q.restore()
     const pins = sites[i].map(([name, x, z], j) => {
       const [dx, dz] = (i
@@ -4342,9 +4468,41 @@ export async function montarIlhas(el, perfil) {
       activity()
       return
     }
+    if (ride?.type === 'sail' && (id === 'remar' || id === 'guiar')) {
+      if (id === 'guiar') {
+        const i = ride.i
+        embarcar(i)
+        ride.guiado = true
+      } else ride.guiado = false
+      renderHUD()
+      return
+    }
+    if (id === 'nadar' && !ride && !mission && destinos.includes(atSite)) {
+      const tipo = destinos.indexOf(atSite)
+      remember()
+      const origem = [praia, margemDoLago, { x: -34, z: 149 }][tipo]
+      place(origem.x, origem.z, [PI, 0, PI / 2][tipo])
+      entradaGuiada = true
+      user.angle = yaw + PI
+      if (tipo === 1) irNaAgua(-89, -750)
+      else if (tipo === 2) irNaAgua(centroDoRio(149), 149)
+      else irNaAgua(23, 234)
+      proximity(true)
+      return
+    }
+    if (id === 'margem' && molhado) {
+      if (margemSegura && island(margemSegura.z) === island()) {
+        place(margemSegura.x, margemSegura.z, margemSegura.yaw)
+        proximity(true)
+        remember()
+        return
+      }
+      const tipo = trecho(user.x, user.z)
+      return visit(island(), tipo === 1 ? 2 : tipo === 2 ? 15 : island() ? 6 : 5)
+    }
     if (id === 'exitride' && ride?.tipoParque) return desembarcar()
     if (id === 'exitride' && ride) {
-      const { type, parada } = ride
+      const { type, parada, i: origem } = ride
       ride = null
       if (type === 'voo') {
         visit(parada >> 1, 13 + (parada % 2))
@@ -4360,7 +4518,7 @@ export async function montarIlhas(el, perfil) {
         g.phase = 6
         visit(1, 6)
         toast('O Bosque está aberto para explorar!')
-      } else if (type === 'sail') visit(island(), island() ? 2 : 5)
+      } else if (type === 'sail') visit(origem === 1 ? 1 : 0, [5, 2, 15][origem])
       else if (type === 'night') visit(1, 1)
       else if (type === 'look') visit(1, 5)
       proximity(true)
@@ -4403,7 +4561,7 @@ export async function montarIlhas(el, perfil) {
       }
       return
     }
-    if (id === 'jump' && !salto) tapJump = true
+    if (id === 'jump' && !salto && !molhado && !ride) tapJump = true
     if (id === 'speed') {
       opts.fast = !opts.fast
       save()
@@ -4537,7 +4695,11 @@ export async function montarIlhas(el, perfil) {
         click('rodar', String(Number(k) - 1))
         return
       }
-      if (ride?.type === 'voo' && (k === 'escape' || k === 'e') && !e.repeat) {
+      if (
+        (ride?.type === 'voo' || ride?.type === 'sail') &&
+        (k === 'escape' || k === 'e') &&
+        !e.repeat
+      ) {
         click('exitride')
         return
       }
@@ -4553,12 +4715,12 @@ export async function montarIlhas(el, perfil) {
         click(editing ? 'cancel' : 'pause')
         return
       }
-      if (editing || ride) return
+      if (editing || (ride && !(ride.type === 'sail' && !ride.guiado))) return
       if (mission && k !== 'e' && k !== 'm') return
       if (k === 'm') click('map')
       if (k === 'e' && !e.repeat) $('#dial button:not(:disabled)')?.click()
       if (k === ' ' && raiz.activeElement?.matches('button')) return
-      if (k === ' ' && !naTorre && !salto) {
+      if (k === ' ' && !naTorre && !salto && !molhado && !ride) {
         e.preventDefault()
         if (!e.repeat) tapJump = true
       }
@@ -4594,7 +4756,7 @@ export async function montarIlhas(el, perfil) {
     ouvir(window, 'pagehide', remember)
   }
   function remember() {
-    if (loaded && !editing && !mission && !ride && !naTorre) {
+    if (loaded && !editing && !mission && !ride && !naTorre && !molhado && dry(user.x, user.z)) {
       const p = [user.x, user.z, yaw].map((n) => Math.round(n * 100) / 100)
       if (g.pos?.every((n, j) => n === p[j])) return
       g.pos = p
@@ -4640,12 +4802,12 @@ export async function montarIlhas(el, perfil) {
       }
     }
     const d = max(1, hypot(vx, vz)),
-      speed = opts.fast ? A.MUNDO.correr * 1.68 : A.MUNDO.andar
+      speed = molhado ? 3.65 : opts.fast ? A.MUNDO.correr * 1.68 : A.MUNDO.andar
     A.aproximarVelocidade(
       velocity,
       (vx / d) * speed,
       (vz / d) * speed,
-      onGround ? A.PERFIS.chao : A.PERFIS.ar,
+      onGround || molhado ? A.PERFIS.chao : A.PERFIS.ar,
       dt,
     )
     if (naTorre) {
@@ -4662,7 +4824,7 @@ export async function montarIlhas(el, perfil) {
       velocity.z = salto.vz
       salto.tempo += dt
     }
-    if (A.passoDoPulo(jump, onGround, tapJump, dt)) user.vy = A.MUNDO.pulo
+    if (A.passoDoPulo(jump, onGround && !molhado, tapJump && !molhado, dt)) user.vy = A.MUNDO.pulo
     tapJump = false
     user.vy -= A.MUNDO.gravidade * dt
     body.setTranslation({ x: user.x, y: user.y + A.CORPO.doCentroAoPe, z: user.z })
@@ -4675,9 +4837,9 @@ export async function montarIlhas(el, perfil) {
       nx = user.x + delta.x,
       nz = user.z + delta.z
     if (ponteAberta(g) && nz < bz && nz > ez && abs(user.x) <= 2.18) nx = clamp(nx, -2.17, 2.17)
-    if (!dry(nx, nz)) {
-      if (dry(user.x, nz)) nx = user.x
-      else if (dry(nx, user.z)) nz = user.z
+    if (!permitido(nx, nz)) {
+      if (permitido(user.x, nz)) nx = user.x
+      else if (permitido(nx, user.z)) nz = user.z
       else {
         nx = user.x
         nz = user.z
@@ -4686,9 +4848,37 @@ export async function montarIlhas(el, perfil) {
     user.x = nx
     user.z = nz
     user.y += delta.y
-    if (user.y < terrain(user.x, user.z) - 0.34 || user.y < 0.11)
-      user.y = terrain(user.x, user.z) + 0.08
-    onGround = controller.computedGrounded() || user.y < terrain(user.x, user.z) + 0.04
+    const piso = terrain(nx, nz)
+    const agua = nivel(nx, nz)
+    const flutuar = agua - 0.82 + onda(nx, nz, opts.reduce ? 0 : time, agua === LAGO)
+    if (user.y < piso - 0.34) user.y = piso + 0.08
+    if (piso < flutuar && user.y < flutuar) {
+      user.y = flutuar
+      user.vy = 0
+    }
+    const dentro = user.y < agua - (molhado ? 0.025 : 0.095)
+    const fundo = dentro && user.y < agua - (nadando ? 0.54 : 0.65)
+    if (!dentro && molhado) entradaGuiada = false
+    if (
+      !dentro &&
+      piso > agua + 0.34 &&
+      onGround &&
+      Math.abs(piso - user.y) < 0.22 &&
+      !onDeck(nx, nz)
+    ) {
+      if (
+        !entradaGuiada &&
+        (!margemSegura || hypot(margemSegura.x - nx, margemSegura.z - nz) > 0.8)
+      )
+        margemSegura = { x: nx, z: nz, yaw }
+    }
+    if (dentro !== molhado || fundo !== nadando) {
+      if (dentro !== molhado) trocaAgua = time
+      molhado = dentro
+      nadando = fundo
+      mudouAgua = true
+    }
+    onGround = controller.computedGrounded() || user.y < piso + 0.04
     if (salto && ((onGround && salto.tempo > 0.18) || salto.tempo > 2)) {
       salto = null
       velocity = { x: 0, z: 0 }
@@ -4749,7 +4939,8 @@ export async function montarIlhas(el, perfil) {
       salto ||
       Object.keys(io).length ||
       tapJump ||
-      !onGround ||
+      time - trocaAgua < 0.6 ||
+      (!onGround && !nadando) ||
       hypot(velocity.x, velocity.z) > 0.005 ||
       joy[0] ||
       joy[1]
@@ -4762,7 +4953,11 @@ export async function montarIlhas(el, perfil) {
     const animar =
       !opts.reduce &&
       !editing &&
-      ((localSinal >= 0 && sinais.acesos.includes(localSinal)) ||
+      (molhado ||
+        destinos.includes(atSite) ||
+        user.y < 3 ||
+        hypot(user.x, user.z - offset(island())) > 170 ||
+        (localSinal >= 0 && sinais.acesos.includes(localSinal)) ||
         (atSite === '0:8' && sinais.bandeira))
     if (
       !redraw &&
@@ -4798,12 +4993,15 @@ export async function montarIlhas(el, perfil) {
     let u = user,
       visibleCam = cam
     hero.visible = !editing
+    // Os clipes aquáticos têm a raiz abaixo dos ombros. Mantém a cabeça
+    // acima da superfície sem deslocar a cápsula que colide com o leito.
     hero.position.set(u.x, u.y, u.z)
     hero.rotation.set(0, u.angle, 0, 'YXZ')
     if (!ride && !naTorre && u.x > 97 && u.x < 127 && u.z < -89 && u.z > -115) {
       hero.position.y += abs(u.x - 112) < 2.35 ? 0.16 : 0.09
     }
     stepAnim(hero, !editing && !mission && hypot(velocity.x, velocity.z) > 0.14)
+    if (personalizado && !ride && !editing && !mission) hero.position.y += personalizado.flutuacao()
     shadow.position.set(
       u.x,
       plataforma >= 0 && emPista >= 0
@@ -4844,7 +5042,13 @@ export async function montarIlhas(el, perfil) {
         (dentroCastelo ? (naTorre ? 10 : 12.8) : inHome ? 6.5 : zoom) *
         (cam.aspect < 0.88 ? 1.19 : 1),
       tilt = dentroCastelo ? max(0.75, pitch) : inHome ? max(0.61, pitch) : pitch
-    const high = localAtual === 'castelo' && zoom > 20 ? 5.8 : cam.aspect < 0.88 ? 1 : 1.38
+    const high = nadando
+      ? 0.94
+      : localAtual === 'castelo' && zoom > 20
+        ? 5.8
+        : cam.aspect < 0.88
+          ? 1
+          : 1.38
     cam.position.set(
       u.x + dst * sin(yaw) * cos(tilt),
       u.y + high + dst * sin(tilt),
@@ -4925,8 +5129,8 @@ export async function montarIlhas(el, perfil) {
       visibleCam = questCam
       hero.rotation.y = PI
     }
-    sailing.visible = ride?.type === 'sail'
-    shadow.visible = !editing && !ride && !naTorre
+    canoa.casco.visible = ride?.type === 'sail'
+    shadow.visible = !editing && !ride && !naTorre && !molhado
     if (!mission) trail.visible = !editing && island() === 1
     else trail.visible = true
     if (ride) {
@@ -4952,19 +5156,19 @@ export async function montarIlhas(el, perfil) {
         }
       }
       if (ride.tipoParque && quadroLocal(dt)) return
-      if (ride?.type === 'sail') {
-        const a = opts.reduce ? 0 : f * 0.38,
-          lake = ride.i === 1,
-          x = lake ? -92 + sin(a) * 16 : 20 + sin(a) * 43,
-          z = lake ? -761 + cos(a) * 10 : 289 + cos(a) * 10,
-          y = lake ? 12.95 : 0.05
-        sailing.position.set(x, y - 0.14, z)
-        sailing.rotation.y = a + 1.57
-        hero.position.set(x, y + 0.26, z)
-        hero.rotation.y = a + 1.57
-        cam.position.set(x + 6, y + 4, z + 8)
-        cam.lookAt(x, y + 0.85, z)
-      }
+      if (ride?.type === 'sail')
+        canoa.atualizar({
+          u,
+          hero,
+          cam,
+          ride,
+          t: time,
+          dt,
+          reduzir: opts.reduce,
+          io,
+          joy,
+          aviso: toast,
+        })
       if (ride?.type === 'night') {
         cam.position.set(-102, land(-102, -636) + 1, -636)
         cam.lookAt(-101, land(-102, -636) + 6, -646)
@@ -4988,8 +5192,15 @@ export async function montarIlhas(el, perfil) {
     sun.intensity = ride?.type === 'night' ? 0.32 : mix(2.28, 0.55, intensidade)
     scene.fog.color.set(night ? 0x213458 : 0xbeeafa)
     ambiente.intensity = mix(1.54, 0.8, intensidade)
-    for (const [o, k, j] of animated)
-      if (k === 'fall') o.position.z = -781 + sin(time * 4 + j) * 0.26
+    aguas.animar({
+      u,
+      t: time,
+      reduzir: opts.reduce,
+      noite: night,
+      molhado,
+      barco: ride?.type === 'sail',
+      velocidade: ride?.vel ?? hypot(velocity.x, velocity.z),
+    })
     for (const a of tokens) {
       a.j.rotation.y = time
       a.j.position.y = a.o.position.y + 2 + 0.17 * sin(2 * time)
@@ -5006,7 +5217,7 @@ export async function montarIlhas(el, perfil) {
     }
     cam.updateMatrixWorld()
     sky.position.copy(visibleCam.position)
-    sea.material.map.offset.x = time * 0.016
+
     const indicador = $('#passageiro')
     indicador.hidden = !fixa
     if (!indicador.hidden) {
@@ -5080,6 +5291,7 @@ export async function montarIlhas(el, perfil) {
       for (const f of Object.values(files)) for (const geom of f.frames) descartar.add(geom)
       for (const recurso of descartar) recurso.dispose()
       sun?.shadow.dispose()
+      aguas?.soltar()
       renderer?.dispose()
       world?.free()
       raiz.replaceChildren()
