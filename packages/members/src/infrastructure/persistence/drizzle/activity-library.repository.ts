@@ -40,7 +40,7 @@ import {
 } from '@sistemazero/core/activity-library'
 import { validateGuidePlanningReference } from '@sistemazero/core/pedagogical-guide/planning'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, asc, desc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm'
 import {
   ActivityLibraryConflictError,
   ActivityLibraryNotFoundError,
@@ -117,6 +117,13 @@ type MaterialRow = typeof activityMaterials.$inferSelect
 /** Reserva de material vale uma hora: o envio ao R2 e a conferência do hash cabem nela. */
 export const ACTIVITY_MATERIAL_RESERVATION_MS = 60 * 60 * 1000
 const LIST_LIMIT = 200
+
+// A fila editorial inclui inéditos em trabalho e toda publicação vigente.
+// Arquivar um rascunho retirado preserva o acesso direto ao histórico por ID.
+const inEditorialList = or(
+  eq(activityDrafts.state, 'active'),
+  isNotNull(activities.currentRevisionId),
+)
 
 const contentHash = (value: unknown) => sha256Hex(canonicalJson(value))
 const iso = (value: Date) => value.toISOString()
@@ -222,7 +229,8 @@ export class DrizzleActivityLibraryRepository {
         publishedActivityCount: sql<number>`count(${activities.currentRevisionId})::int`,
       })
       .from(activities)
-      .where(eq(activities.libraryId, row.id))
+      .innerJoin(activityDrafts, eq(activityDrafts.activityId, activities.id))
+      .where(and(eq(activities.libraryId, row.id), inEditorialList))
     return this.projectLibrary(row, counts)
   }
 
@@ -285,7 +293,8 @@ export class DrizzleActivityLibraryRepository {
                 publishedActivityCount: sql<number>`count(${activities.currentRevisionId})::int`,
               })
               .from(activities)
-              .where(inArray(activities.libraryId, ids))
+              .innerJoin(activityDrafts, eq(activityDrafts.activityId, activities.id))
+              .where(and(inArray(activities.libraryId, ids), inEditorialList))
               .groupBy(activities.libraryId)
           : []
         const byId = new Map(counts.map((item) => [item.libraryId, item]))
@@ -636,6 +645,7 @@ export class DrizzleActivityLibraryRepository {
       .where(
         and(
           eq(activities.libraryId, libraryId),
+          inEditorialList,
           cursor
             ? sql`(${activities.createdAt},${activities.id})>(${cursor.createdAt}::timestamptz,${cursor.id}::uuid)`
             : undefined,

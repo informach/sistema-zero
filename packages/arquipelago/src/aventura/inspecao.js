@@ -1,0 +1,341 @@
+import * as T from 'three'
+import { acompanhar, referencia } from './diagnostico/cenario'
+import { amostras, distribuicao } from './diagnostico/medidas'
+import { sementes } from './ilhas/sementes'
+
+// Coleta por adesão. O arquivo fica no aparelho e contém só comandos e coordenadas.
+export function inspecao({
+  origemCarga,
+  batch,
+  solids,
+  visibilidade,
+  scene,
+  world,
+  renderer,
+  container,
+  signal,
+  controller,
+  body,
+  sim,
+  faixa,
+  carga,
+}) {
+  if (
+    ![
+      'localhost',
+      '127.0.0.1',
+      'community-kids-staging.up.railway.app',
+      'community-family-staging.up.railway.app',
+    ].includes(location.hostname) ||
+    new URLSearchParams(location.search).get('depurarIlhas') !== '1'
+  )
+    return
+  const parametros = new URLSearchParams(location.search)
+  const item = acompanhar(batch, parametros.get('seguirModelo'))
+  visibilidade.observar(item)
+  const referenciaInicial = parametros.has('registrarCena') ? referencia(batch, solids) : undefined
+  const painel = document.createElement('div')
+  painel.style.cssText =
+    'position:absolute;left:8px;top:62px;z-index:90;padding:8px;border-radius:12px;background:#082254ed;color:white;font:12px monospace;pointer-events:auto'
+  const dados = document.createElement('pre')
+  painel.append(dados)
+  container.append(painel)
+  const botao = (nome, acao) => {
+    const b = document.createElement('button')
+    b.textContent = nome
+    b.onclick = acao
+    painel.append(b)
+    return b
+  }
+  const origem = origemCarga
+  let atualizar = true,
+    pausado = false,
+    um = false,
+    ultimo = 0,
+    base = 0,
+    fisica = 0,
+    desenho = 0,
+    logica = 0,
+    gpu = 0,
+    consulta,
+    entrada = 0
+  const gl = renderer.getContext()
+  // Cronometrar apenas a parte síncrona da submissão de shaders na CPU.
+  // O tempo de execução da GPU vem de uma consulta distinta, se suportada.
+  const shaders = { compilar: 0, vincular: 0, programas: 0 }
+  for (const [nome, campo] of [
+    ['compileShader', 'compilar'],
+    ['linkProgram', 'vincular'],
+  ]) {
+    const original = gl[nome]
+    const medir = (alvo) => {
+      const inicio = performance.now()
+      try {
+        return original.call(gl, alvo)
+      } finally {
+        shaders[campo] += performance.now() - inicio
+        if (campo === 'vincular') shaders.programas++
+      }
+    }
+    try {
+      gl[nome] = medir
+    } catch {
+      continue
+    }
+    signal.addEventListener(
+      'abort',
+      () => {
+        if (gl[nome] === medir) gl[nome] = original
+      },
+      { once: true },
+    )
+  }
+  let timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
+  const trilha = [],
+    tempos = [],
+    registros = amostras(3600),
+    custos = amostras(1800)
+  const quadros = distribuicao(),
+    apresentados = distribuicao()
+  let anterior,
+    esperas = 0,
+    primeiraImagem,
+    primeiraEntrada
+  const medirEntrada = () => {
+    primeiraEntrada ??= performance.now() - origem
+  }
+  for (const evento of ['keydown', 'pointerdown'])
+    window.addEventListener(evento, medirEntrada, { signal, once: true })
+  const pausa = botao('Pausar', () => {
+    pausado = !pausado
+    pausa.textContent = pausado ? 'Retomar' : 'Pausar'
+    sim.pausar()
+  })
+  botao('+1 passo', () => {
+    pausado = um = true
+    pausa.textContent = 'Retomar'
+  })
+  const linhas = new T.LineSegments(
+    new T.BufferGeometry(),
+    new T.LineBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.78,
+      depthTest: false,
+    }),
+  )
+  linhas.frustumCulled = false
+  linhas.renderOrder = 999
+  const eixo = new T.AxesHelper(1.6)
+  scene.add(linhas, eixo)
+  botao('Formas', () => {
+    atualizar = true
+    eixo.visible = linhas.visible = !linhas.visible
+  })
+  botao('Exportar', () => {
+    const link = document.createElement('a')
+    link.download = 'arquipelago-ensaio.json'
+    link.href = URL.createObjectURL(
+      new Blob(
+        [
+          JSON.stringify({
+            versao: 3,
+            referencia: referenciaInicial,
+            objeto: item?.exportar(),
+            cliente: import.meta.url.split('/').pop().split('?')[0],
+            carga,
+            shaders,
+            primeiraImagem,
+            primeiraEntrada,
+            esperas,
+            motor: { three: T.REVISION, rapier: '0.19.2' },
+            quadros: quadros.resumo(),
+            apresentados: apresentados.resumo(),
+            descartados: sim.perdidos,
+            recursos: {
+              ...renderer.info.memory,
+              programas: renderer.info.programs?.length,
+              formas: world.colliders.len(),
+            },
+            custos: custos.valores(),
+            faixa,
+            passo: 1 / 60,
+            semente: sementes.ceu,
+            sementes,
+            piores: tempos
+              .slice()
+              .sort((a, b) => b - a)
+              .slice(0, 5),
+            tela: [innerWidth, innerHeight, renderer.getPixelRatio()],
+            registros: registros.valores(),
+            trilha,
+            tempos,
+          }),
+        ],
+        { type: 'application/json' },
+      ),
+    )
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+  })
+  signal.addEventListener(
+    'abort',
+    () => {
+      painel.remove()
+      if (consulta) gl.deleteQuery(consulta)
+    },
+    { once: true },
+  )
+  const xyz = (p) => [p.x, p.y, p.z]
+  const pos = new T.Vector3()
+  const contatos = []
+  let modo = 'livre'
+  return {
+    get parado() {
+      return pausado && !um
+    },
+    redesenhar() {
+      const pediu = atualizar
+      atualizar = false
+      return pediu
+    },
+    tempo(dt) {
+      if (!um) return dt
+      atualizar = true
+      um = false
+      sim.pausar()
+      return 1 / 60
+    },
+    restaurar() {
+      consulta = null
+      entrada = 0
+      timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
+    },
+    repouso() {
+      esperas++
+      anterior = undefined
+    },
+    iniciar(dt) {
+      if (dt) quadros.adicionar(dt * 1000)
+      base = performance.now()
+      fisica = 0
+    },
+    passo(ms, u, v, io, joy, salto, yaw, apoio) {
+      fisica += performance.now() - ms
+      contatos.length = 0
+      for (let i = 0; i < controller.numComputedCollisions(); i++) {
+        const c = controller.computedCollision(i)
+        contatos.push([...xyz(c.witness1), ...xyz(c.normal1)])
+      }
+      registros.adicionar({
+        tick: sim.tick,
+        p: xyz(u),
+        v: [v.x, u.vy, v.z],
+        teclas: Object.keys(io).filter((k) => /^(?:[wasdqr]|arrow(?:up|down|right|left))$/.test(k)),
+        joy,
+        salto,
+        yaw,
+        apoio,
+        contatos: contatos.slice(),
+      })
+    },
+    antes(hero, camera, estado) {
+      modo = estado
+      item?.registrar(sim.tick, camera)
+      hero.getWorldPosition(pos)
+      eixo.position.copy(pos)
+      hero.getWorldQuaternion(eixo.quaternion)
+      trilha.push([...xyz(pos), ...xyz(camera.position), modo])
+      if (trilha.length > 300) trilha.shift()
+      if (linhas.visible) {
+        const buffers = world.debugRender(undefined, (c) => {
+          const p = c.translation()
+          return c === body || (Math.hypot(p.x - pos.x, p.z - pos.z) < 27 && c.shapeType() !== 6)
+        })
+        const vertices = Array.from(buffers.vertices),
+          cores = Array.from(buffers.colors)
+        const segmento = (a, b, r, g, az) => {
+          vertices.push(...a, ...b)
+          cores.push(r, g, az, 1, r, g, az, 1)
+        }
+        for (const [x, y, z, n, m, l] of contatos)
+          segmento([x, y, z], [x + n, y + m, z + l], 1, 0, 0.2)
+        segmento(xyz(pos), xyz(camera.position), 1, 1, 0)
+        for (let i = 1; i < trilha.length; i++) {
+          const a = trilha[i - 1],
+            b = trilha[i]
+          if (Math.hypot(a[0] - b[0], a[2] - b[2]) < 2)
+            segmento(a.slice(0, 3), b.slice(0, 3), 0, 1, 1)
+        }
+        linhas.geometry.dispose()
+        linhas.geometry = new T.BufferGeometry()
+        linhas.geometry.setAttribute('position', new T.Float32BufferAttribute(vertices, 3))
+        linhas.geometry.setAttribute('color', new T.Float32BufferAttribute(cores, 4))
+      }
+      logica = performance.now() - base - fisica
+      gpu = 0
+      if (timer) {
+        if (consulta && gl.getQueryParameter(consulta, gl.QUERY_RESULT_AVAILABLE)) {
+          if (!gl.getParameter(timer.GPU_DISJOINT_EXT))
+            gpu = gl.getQueryParameter(consulta, gl.QUERY_RESULT) / 1e6
+          gl.deleteQuery(consulta)
+          consulta = null
+        }
+        if (!consulta) {
+          consulta = gl.createQuery()
+          gl.beginQuery(timer.TIME_ELAPSED_EXT, consulta)
+          entrada = 1
+        }
+      }
+      base = performance.now()
+    },
+    fim(dt) {
+      if (entrada) {
+        gl.endQuery(timer.TIME_ELAPSED_EXT)
+        entrada = 0
+      }
+      desenho = performance.now() - base
+      const agora = performance.now()
+      primeiraImagem ??= agora - origem
+      if (anterior !== undefined && dt) apresentados.adicionar(agora - anterior)
+      anterior = agora
+      custos.adicionar({
+        passo: sim.tick,
+        modo,
+        fisica,
+        logica,
+        desenho,
+        gpu: gpu || null,
+        chamadas: renderer.info.render.calls,
+        triangulos: renderer.info.render.triangles,
+      })
+      if (dt) tempos.push(dt * 1000)
+      if (tempos.length > 600) tempos.shift()
+      if (agora - ultimo < 300 && !pausado) return
+      ultimo = agora
+      const t = tempos.slice().sort((a, b) => a - b)
+      const p = (q) => (t[Math.floor(t.length * q)] || 0).toFixed(1)
+      const { render, memory } = renderer.info
+      const r = registros.ultimo()
+      dados.textContent = [
+        modo + ' · ' + sim.tick + ' · descartados ' + sim.perdidos,
+        'FPS ' +
+          Math.round((1000 * t.length) / (t.reduce((a, b) => a + b, 0) || 1)) +
+          ' · p95 ' +
+          p(0.95) +
+          ' · p99 ' +
+          p(0.99) +
+          ' ms',
+        'Lógica / física / desenho / GPU (ms)',
+        [logica, fisica, desenho, gpu].map((n) => (n ? n.toFixed(2) : '–')).join(' / '),
+        render.calls + ' chamadas · ' + render.triangles + ' triângulos',
+        memory.geometries + ' geometrias · ' + memory.textures + ' texturas',
+        'v ' +
+          (r?.v.map((n) => n.toFixed(2)).join(' ') ?? '–') +
+          ' · ' +
+          (r?.apoio ? 'apoio' : 'ar'),
+        contatos.length + ' contatos · ' + Math.round((agora - origem) / 1000) + ' s',
+      ].join('\n')
+    },
+  }
+}

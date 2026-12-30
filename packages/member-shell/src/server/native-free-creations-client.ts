@@ -56,6 +56,44 @@ export class NativeFreeClientUnavailableError extends NativeFreeClientError {
     super(503, 'NATIVE_FREE_UNAVAILABLE')
   }
 }
+// Só o transporte que não respondeu a tempo. Uma resposta inválida, uma recusa
+// de acesso ou um conflito nunca autoriza repetir a operação.
+class WriteTimeout extends NativeFreeClientUnavailableError {}
+
+// Os handlers do Next podem estar em bundles distintos do mesmo processo.
+// A fila é apenas uma otimização. Outros processos continuam protegidos pelas
+// travas e verificações do Members. Não manter uma autorização aberta na fila.
+const symbol = Symbol.for('sistemazero.native-free.pending-writes')
+const shared = globalThis as typeof globalThis & { [symbol]?: Map<string, Promise<void>> }
+shared[symbol] ??= new Map()
+const pending = shared[symbol]
+
+async function sequenceWrite<T>(key: string, signal: AbortSignal, work: () => Promise<T>) {
+  const previous = pending.get(key)
+  const { promise, resolve } = Promise.withResolvers<void>()
+  // Se alguém cancelar no meio da espera, o próximo ainda aguarda o anterior.
+  const tail = previous ? previous.then(() => promise) : promise
+  pending.set(key, tail)
+  void tail.then(() => {
+    if (pending.get(key) === tail) pending.delete(key)
+  })
+  try {
+    if (previous) {
+      const limit = AbortSignal.timeout(2000)
+      try {
+        await awaitWithSignal(() => previous, AbortSignal.any([signal, limit]))
+      } catch (error) {
+        // Se outra gravação ainda estiver presa, devolve a arbitragem ao banco.
+        if (!limit.aborted) throw error
+      }
+    }
+    signal.throwIfAborted()
+    return await work()
+  } finally {
+    resolve()
+  }
+}
+
 type Call = { signal?: AbortSignal }
 type Receipt = ReturnType<typeof captureFreeToolAccessRead>
 
@@ -257,6 +295,10 @@ export function createNativeFreeCreationsClient(
     return at
   }
   currentSession()
+  const subject =
+    actor.kind === 'learner_profile'
+      ? `learner:${actor.actor.profileId}`
+      : `adult:${actor.accountId}`
   async function request<O extends { readReceipt: FreeToolAccessReadReceipt }, V>(
     operation: keyof typeof paths,
     input: unknown,
@@ -266,74 +308,147 @@ export function createNativeFreeCreationsClient(
     correlate: (reply: O) => void,
     call: Call = {},
   ) {
-    // Each RPC gets a fresh, bounded observation; neither actor nor JWT expiry is renewed.
-    const started = currentSession(),
-      deadline = Math.min(started + 2000, expiresAt),
-      body = { actor: structuredClone(actor), input: structuredClone(input) }
     const callerSignal = call.signal
     const caller = () => {
       requestSignal?.throwIfAborted()
       callerSignal?.throwIfAborted()
     }
-    const signal = AbortSignal.any([
-      AbortSignal.timeout(Math.max(1, Math.ceil(deadline - started))),
-      ...(requestSignal ? [requestSignal] : []),
-      ...(callerSignal ? [callerSignal] : []),
-    ])
-    let closed = false
-    const assertCurrent = () => {
-      caller()
-      if (closed || signal.aborted || currentSession() >= deadline) {
-        closed = true
+    const run = async () => {
+      // Each RPC gets a fresh, bounded observation; neither actor nor JWT expiry is renewed.
+      const started = currentSession(),
+        deadline = Math.min(started + 2000, expiresAt),
+        body = { actor: structuredClone(actor), input: structuredClone(input) }
+      const signal = AbortSignal.any([
+        AbortSignal.timeout(Math.max(1, Math.ceil(deadline - started))),
+        ...(requestSignal ? [requestSignal] : []),
+        ...(callerSignal ? [callerSignal] : []),
+      ])
+      let closed = false
+      const assertCurrent = () => {
+        caller()
+        if (closed || signal.aborted || currentSession() >= deadline) {
+          closed = true
+          throw new NativeFreeClientUnavailableError()
+        }
+      }
+      let received = false
+      try {
+        assertCurrent()
+        const response = await awaitWithSignal(
+          () =>
+            gateway.gatewayFetchHmac(
+              `/members/internal/free-creations/${namespace}/${paths[operation]}`,
+              {
+                method: 'POST',
+                body,
+                signal,
+                timeoutMs: Math.max(1, Math.ceil(deadline - currentSession())),
+              },
+            ),
+          signal,
+        )
+        received = true
+        if (
+          response.status === 503 &&
+          !isCreationSourceMigrating(response) &&
+          !response.retryAfter &&
+          currentSession() - started >= 1900
+        )
+          throw new WriteTimeout()
+        assertCurrent()
+        if (response.status !== 200) remoteError(response)
+        const parsed = schema.safeParse(response.body)
+        if (!parsed.success) throw new NativeFreeClientUnavailableError()
+        const read = captureFreeToolAccessRead(
+          parsed.data.readReceipt,
+          capturedUser,
+          selected,
+          started,
+          currentSession,
+        )
+        correlate(parsed.data)
+        assertCurrent()
+        read.assertCurrent()
+        return new PrivateFreeResponse(
+          project(parsed.data),
+          parsed.data,
+          capturedUser,
+          started,
+          read,
+          assertCurrent,
+          () => {
+            caller()
+            return clock()
+          },
+        )
+      } catch (error) {
+        caller()
+        if (!received && signal.aborted) throw new WriteTimeout()
+        if (error instanceof NativeFreeClientError) throw error
         throw new NativeFreeClientUnavailableError()
       }
     }
+    if (operation !== 'reserve' && operation !== 'confirm') return run()
+    caller()
+    const signal = AbortSignal.any([
+      ...(requestSignal ? [requestSignal] : []),
+      ...(callerSignal ? [callerSignal] : []),
+    ])
+    const write = () => sequenceWrite(subject, signal, run)
     try {
-      assertCurrent()
-      const response = await awaitWithSignal(
-        () =>
-          gateway.gatewayFetchHmac(
-            `/members/internal/free-creations/${namespace}/${paths[operation]}`,
-            {
-              method: 'POST',
-              body,
-              signal,
-              timeoutMs: Math.max(1, Math.ceil(deadline - currentSession())),
-            },
-          ),
-        signal,
-      )
-      assertCurrent()
-      if (response.status !== 200) remoteError(response)
-      const parsed = schema.safeParse(response.body)
-      if (!parsed.success) throw new NativeFreeClientUnavailableError()
-      const read = captureFreeToolAccessRead(
-        parsed.data.readReceipt,
-        capturedUser,
-        selected,
-        started,
-        currentSession,
-      )
-      correlate(parsed.data)
-      assertCurrent()
-      read.assertCurrent()
-      return new PrivateFreeResponse(
-        project(parsed.data),
-        parsed.data,
-        capturedUser,
-        started,
-        read,
-        assertCurrent,
-        () => {
-          caller()
-          return clock()
-        },
-      )
+      return await write()
     } catch (error) {
-      caller()
-      if (error instanceof NativeFreeClientError) throw error
-      throw new NativeFreeClientUnavailableError()
+      if (!(error instanceof WriteTimeout)) throw error
+      // Mesmo comando e mesma prova. O Members confere a intenção/recibo sob
+      // trava. A reserva do Estúdio ainda não tem nonce nem bytes enviados.
+      const reservation = operation === 'reserve' ? (input as NativeFreeInput<'reserve'>) : null
+      const confirmation = operation === 'confirm' ? (input as NativeFreeInput<'confirm'>) : null
+      const studio = reservation?.tool === 'studio' && reservation.studioSeal ? reservation : null
+      if (
+        !studio &&
+        !reservation?.numberedIntent &&
+        !confirmation?.numberedProof &&
+        !confirmation?.studioProof
+      )
+        throw error
+      if (expiresAt - currentSession() < (studio ? 4300 : 2300)) throw error
+      await awaitWithSignal(() => new Promise<void>((resolve) => setTimeout(resolve, 300)), signal)
+      if (studio?.studioSeal) {
+        // Recomeçar como o editor, nunca mudar a base para forçar o envio.
+        // O Members volta a conferir a revisão e a geração sob trava na reserva.
+        const observed = await studioHead(
+          { catalogAudience: studio.catalogAudience, itemId: studio.itemId },
+          { signal },
+        )
+        const head = observed.value.studioHead
+        if (head.adopted && !head.exists)
+          throw new NativeFreeClientError(409, 'CREATION_REOPEN_REQUIRED')
+        if (
+          head.revision !== studio.baseRevision ||
+          head.generation !== studio.studioSeal.baseGeneration
+        )
+          throw new NativeFreeClientError(409, 'CREATION_STALE_BASE', {
+            currentRevision: head.revision,
+          })
+      }
+      // Uma nova leitura de acesso, sem ampliar a validade da sessão nem da prova.
+      return write()
     }
+  }
+  function studioHead(
+    raw: NativeFreeInput<'studioHead'>,
+    call?: Call,
+  ): Promise<NativeFreeResponse<{ studioHead: StudioSealedHead }>> {
+    const input = parse(I.studioHead, raw)
+    return request(
+      'studioHead',
+      input,
+      selection('studio', input.catalogAudience, 'read_own'),
+      R.studioHead,
+      (reply) => reply.result,
+      () => {},
+      call,
+    )
   }
   return {
     inspect(raw: NativeFreeInput<'inspect'>, call?: Call) {
@@ -564,18 +679,7 @@ export function createNativeFreeCreationsClient(
         call,
       )
     },
-    studioHead(raw: NativeFreeInput<'studioHead'>, call?: Call) {
-      const input = parse(I.studioHead, raw)
-      return request(
-        'studioHead',
-        input,
-        selection('studio', input.catalogAudience, 'read_own'),
-        R.studioHead,
-        (reply) => reply.result,
-        () => {},
-        call,
-      )
-    },
+    studioHead,
     studioTicket(raw: NativeFreeInput<'studioTicket'>, call?: Call) {
       const input = parse(I.studioTicket, raw)
       return request(

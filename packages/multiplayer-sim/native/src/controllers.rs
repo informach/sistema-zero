@@ -17,6 +17,14 @@ pub fn direction(mut axes: [f64; 3], used: &[usize]) -> Result<[f64; 3]> {
     }
     Ok(axes)
 }
+/// O que a entrada `control` move, com o controle guardado de um tick para o outro (a velocidade
+/// ou, no corpo de peças, o `TileInput`). Não entram a zona das peças (parada) nem o inimigo da
+/// campanha, que anda sozinho (`tiles2d.rs`).
+pub fn takes_control(controller: b::EntityDefinitionController) -> bool {
+    controller != b::EntityDefinitionController::None
+        && !super::world2d::is_tile_zone(controller)
+        && super::tiles2d::ActorKind::of(controller).is_none()
+}
 pub fn cap(mut velocity: [f64; 3], maximum: f64) -> [f64; 3] {
     let length = libm::sqrt(velocity.iter().map(|v| v * v).sum());
     if length > maximum {

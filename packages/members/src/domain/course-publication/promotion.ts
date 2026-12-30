@@ -2,6 +2,7 @@ import {
   type CourseMediaOrigin,
   remapCourseMedia,
 } from '@sistemazero/core/course/publication-media'
+import type { PintaLessonModel } from '@sistemazero/core/learning/pinta-lesson-model'
 import { zappyVimeoVideoId } from '@sistemazero/core/zappy'
 import type { CourseSnapshot } from './course-sync'
 
@@ -9,6 +10,7 @@ export interface CoursePromotionMedia {
   origin: CourseMediaOrigin
   replacements: Record<string, string>
   videos: Record<string, string>
+  verifiedPintaModels?: readonly PintaLessonModel[]
   salesPageUrl?: string
 }
 

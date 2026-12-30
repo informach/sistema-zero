@@ -675,6 +675,53 @@ describe('repasse do Arquipélago', () => {
     expect(pedidos).toEqual(['/arquipelago/cliente/entrada-abc.js'])
   })
 
+  test('cliente: gzip em fluxo preserva o módulo, o cache e a escolha do navegador', async () => {
+    const fonte = 'export const titulo = "Íris"'.repeat(4096)
+    globalThis.fetch = (async () =>
+      new Response(fonte, {
+        headers: {
+          'cache-control': 'public, max-age=31536000, immutable',
+          etag: '"original"',
+        },
+      })) as unknown as typeof fetch
+    const { routes } = montar({ status: 200, body: {} })
+    const obter = (valor: string, arquivo = 'parte-abc.js') =>
+      routes.arquipelagoCliente.GET(
+        new Request('http://local', { headers: { 'accept-encoding': valor } }),
+        { params: Promise.resolve({ arquivo }) },
+      )
+    for (const arquivo of [
+      'entrada-abc.js',
+      'parte-abc.js',
+      'arquivo-123.json',
+      'arquivo-123.wasm',
+    ]) {
+      const r = await obter('br, GZip; q=0.9', arquivo)
+      expect(r.headers.get('content-encoding')).toBe('gzip')
+      expect(r.headers.get('vary')).toContain('Accept-Encoding')
+      expect(r.headers.get('etag')).toBeNull()
+      expect(r.headers.get('cache-control')).toContain('immutable')
+      const bytes = await r.arrayBuffer()
+      expect(bytes.byteLength).toBeLessThan(fonte.length)
+      expect(new TextDecoder().decode(Bun.gunzipSync(new Uint8Array(bytes)))).toBe(fonte)
+    }
+    for (const valor of [
+      'br',
+      'gzip;q=0, *',
+      'gzip, gzip;q=0',
+      'gzip;q=0.3, identity;q=1',
+      'gzip;q=2',
+    ]) {
+      const r = await obter(valor)
+      expect(r.headers.get('content-encoding')).toBeNull()
+      expect(r.headers.get('vary')).toContain('Accept-Encoding')
+      expect(await r.text()).toBe(fonte)
+    }
+    for (const arquivo of ['manifesto.json', 'foto.webp', 'audio.ogg']) {
+      expect((await obter('gzip', arquivo)).headers.get('content-encoding')).toBeNull()
+    }
+  })
+
   test('desafios: ilha e id conferidos no BFF; conferir com o prazo longo', async () => {
     const chamadas: { caminho: string; opts: Record<string, unknown> }[] = []
     const routes = createArquipelagoRoutes({

@@ -6,12 +6,21 @@
  *
  * Os exemplos são independentes dos cursos (não trocam a Ilha do Farol, a Chave, o Jardim nem o
  * Cadê). Como toda a galeria do Estúdio, aparecem só para a equipe (admin): as crianças não veem
- * exemplos prontos. A arte é só a do próprio motor (formas e cores); nada de imagem nova.
+ * exemplos prontos. A arte é só a do próprio motor (formas e cores); nada de imagem nova. O
+ * Pygame Zero, cujo `Actor` só nasce de uma imagem do projeto, usa o desenho `jogador` que a
+ * galeria já tem (Bolhas que se Dividem), para a criança trocar pelo dela no Pinta.
  */
 import type { EngineId, MultiplayerMode } from '@sistemazero/core/multiplayer'
 import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
+import { BOLHAS_QUE_SE_DIVIDEM_MEDIA } from '../python/bolhasQueSeDividem.media.generated'
+import { pgzeroGameAssets } from '../python/pgzeroGameAssets'
 import { MULTIPLAYER_ENGINE_VERSIONS } from './engineVersions'
-import { type ExampleScene, javascriptProgram, pythonProgram } from './programs'
+import {
+  type ExampleScene,
+  javascriptProgram,
+  pythonProgram,
+  SPACE_SENDS_FIRST_BUTTON,
+} from './programs'
 import {
   actionRules,
   cooperativeRules,
@@ -23,6 +32,14 @@ import {
 } from './rules'
 import { rulesSource } from './source'
 import type { ExampleBlueprint, ExpectedCheck, MultiplayerExample } from './types'
+
+/** O personagem do Pygame Zero: o desenho `jogador` da galeria, a mesma imagem para as vagas. */
+const PGZERO_PLAYER_PATH = 'images/jogador.svg'
+function pgzeroPlayerAssets() {
+  const dataUrl = BOLHAS_QUE_SE_DIVIDEM_MEDIA[PGZERO_PLAYER_PATH]
+  if (!dataUrl) throw new Error(`A galeria do Pygame Zero não tem ${PGZERO_PLAYER_PATH}.`)
+  return pgzeroGameAssets('multiplayer', { [PGZERO_PLAYER_PATH]: dataUrl })
+}
 
 const PYTHON_ENGINES: readonly EngineId[] = [
   'python-turtle',
@@ -321,7 +338,7 @@ function texts(definition: MultiplayerExampleDefinition) {
         summary: `Três partes na mesma sala: a turma abre os baús, cada um escolhe a equipe na vez e as equipes ${sun.label} e ${moon.label} disputam as estrelas.`,
         steps: [
           start,
-          'Parte 1, juntos: chegue perto de um baú e aperte a barra de espaço.',
+          `Parte 1, juntos: chegue perto de um baú e aperte o número dele: ${chestNames(blueprint.theme.chests.length)}.`,
           'Quando todos os baús abrirem, começa a parte 2.',
           `Parte 2, na sua vez: aperte ${sunKey} para a equipe ${sun.label} ou ${moonKey} para a equipe ${moon.label}.`,
           'Quando todos escolherem, começa a parte 3.',
@@ -356,7 +373,14 @@ const JS_RULE_BLOCKS = ['multiplayer_configure', 'multiplayer_define_action_rule
 const PY_RULE_BLOCKS = ['sz_py_multiplayer_configure', 'sz_py_multiplayer_define_action_rule']
 
 /** Os blocos Multiplayer que o exemplo usa, pela forma das regras e da parte local. */
-export function requiredBlocksFor(language: 'javascript' | 'python', blueprint: ExampleBlueprint) {
+export function requiredBlocksFor(
+  language: 'javascript' | 'python',
+  blueprint: ExampleBlueprint,
+  engineId: EngineId,
+) {
+  // Marcar e pegar a bandeira são a ação sem valores: onde o Espaço já é o botão do controle do
+  // personagem, o programa não a pede de novo (`SPACE_SENDS_FIRST_BUTTON`).
+  const ownButton = !SPACE_SENDS_FIRST_BUTTON.has(engineId)
   const has = {
     objective: false,
     turn: false,
@@ -365,9 +389,9 @@ export function requiredBlocksFor(language: 'javascript' | 'python', blueprint: 
     shared: false,
   }
   if (blueprint.kind === 'cooperative' || blueprint.kind === 'drawing') has.objective = true
-  if (blueprint.kind === 'drawing') has.request = true
+  if (blueprint.kind === 'drawing') has.request = ownButton
   if (blueprint.kind === 'turns') has.turn = true
-  if (blueprint.kind === 'action' && blueprint.theme.kind === 'flag') has.request = true
+  if (blueprint.kind === 'action' && blueprint.theme.kind === 'flag') has.request = ownButton
   if (blueprint.kind === 'hybrid') {
     has.objective = true
     has.choice = true
@@ -381,6 +405,13 @@ export function requiredBlocksFor(language: 'javascript' | 'python', blueprint: 
     ...(has.turn ? ['submit_turn', 'is_my_turn'] : []),
     ...(has.choice ? ['submit_turn', 'team_score'] : []),
     ...(has.request ? ['request_action'] : []),
+    // Cada jogador ganha um objeto do motor ligado à partida, e o próprio recebe as setas: só o
+    // objeto que o programa liga e pede recebe os controles (no editor, no Pro e no pacote local).
+    // O Mundo 3D tem uma pessoa a pé só: liga a de quem joga, sem o "para cada jogador".
+    ...(engineId === 'world-3d' ? [] : ['for_each_player']),
+    'bind_player',
+    'my_player',
+    'use_player_controls',
   ]
   const prefix = language === 'python' ? 'sz_py_multiplayer_' : 'multiplayer_'
   return [
@@ -435,7 +466,7 @@ export function buildMultiplayerExample(
     name,
     ...words,
     players: { min: 2, max: 4 },
-    requiredBlocks: requiredBlocksFor(language, blueprint),
+    requiredBlocks: requiredBlocksFor(language, blueprint, engineId),
     expectedChecks: checks,
     space,
     blueprint,
@@ -453,6 +484,7 @@ export function buildMultiplayerExample(
         { id: engineId, version: MULTIPLAYER_ENGINE_VERSIONS[engineId] },
         { id: 'multiplayer', version: MULTIPLAYER_AUTHORING_VERSION },
       ],
+      assets: engineId === 'python-pgzero' ? pgzeroPlayerAssets() : [],
     },
   }
 }
@@ -477,8 +509,15 @@ const RACE_HELP = 'Setas: andar. Chegue primeiro!'
 const FLAG_HELP = 'Setas: andar. Espaço perto da bandeira: pegar.'
 const turnHelp = (maxStep: number, threeD: boolean) =>
   `Na sua vez, aperte ${(threeD ? ['Q', 'E', 'R'] : ['1', '2', '3']).slice(0, maxStep).join(' ou ')}.`
-const hybridHelp = (threeD: boolean) =>
-  `Espaço: abrir baú. ${threeD ? 'Q' : 'S'}: equipe Sol. ${threeD ? 'E' : 'L'}: equipe Lua.`
+/** Os baús do híbrido ficam numa fila, da esquerda para a direita: o número diz qual é. */
+const chestNames = (chests: number) => {
+  const names = (chests === 2 ? ['esquerda', 'direita'] : ['esquerda', 'meio', 'direita']).map(
+    (name, index) => `${index + 1} (${name})`,
+  )
+  return `${names.slice(0, -1).join(', ')} ou ${names.at(-1)}`
+}
+const hybridHelp = (threeD: boolean, chests: number) =>
+  `${chests === 2 ? '1 ou 2' : '1, 2 ou 3'}: abrir o baú. ${threeD ? 'Q' : 'S'}: equipe Sol. ${threeD ? 'E' : 'L'}: equipe Lua.`
 
 const TEAMS = [
   { id: 'sol', label: 'Sol' },
@@ -536,7 +575,7 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
     scene: scene(
       'Festival do Pomar',
       'Abram os baús juntos!',
-      hybridHelp(false),
+      hybridHelp(false, 3),
       '#14532d',
       '#166534',
       { done: 'Baús abertos! Na sua vez, escolha a equipe.' },
@@ -545,9 +584,9 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
       kind: 'hybrid',
       theme: {
         chests: [
-          [-2, 0],
-          [2, 0],
-          [0, -2],
+          [-3, 0],
+          [0, 0],
+          [3, 0],
         ],
         stars: [
           [-5, 1],
@@ -661,7 +700,7 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
     scene: scene(
       'Expedição no Parque',
       'Abram os baús juntos!',
-      hybridHelp(true),
+      hybridHelp(true, 2),
       '#bae6fd',
       '#4ade80',
       { done: 'Baús abertos! Na sua vez, escolha a equipe.' },
@@ -877,7 +916,7 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
     scene: scene(
       'Feira da Vila',
       'Abram os baús juntos!',
-      hybridHelp(false),
+      hybridHelp(false, 3),
       '#1f2937',
       '#4b5563',
       {
@@ -888,9 +927,9 @@ export const MULTIPLAYER_EXAMPLE_DEFINITIONS: readonly MultiplayerExampleDefinit
       kind: 'hybrid',
       theme: {
         chests: [
-          [-2, 0],
-          [2, 0],
-          [0, -2],
+          [-3, 0],
+          [0, 0],
+          [3, 0],
         ],
         stars: [
           [-5, 1],

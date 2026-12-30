@@ -1,4 +1,5 @@
 import type { EngineId, MultiplayerMode } from '@sistemazero/core/multiplayer'
+import type { ProjectAsset } from '../../core/projectAssets'
 import type {
   ActionTheme,
   CooperativeTheme,
@@ -51,6 +52,11 @@ export interface MultiplayerExampleProject {
   readonly files: Readonly<Record<string, string>>
   /** O motor (na versão do catálogo) e o Multiplayer (na versão de autoria). */
   readonly installedExtensions: readonly { readonly id: string; readonly version: string }[]
+  /**
+   * As imagens que o programa usa (só o Pygame Zero: o `Actor` do personagem precisa de um
+   * desenho do projeto). A seção da equipe acrescenta as que o projeto aberto ainda não tem.
+   */
+  readonly assets: readonly ProjectAsset[]
 }
 
 export interface MultiplayerExample {

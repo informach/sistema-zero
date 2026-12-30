@@ -52,6 +52,7 @@ export type MoldaCloudPersistenceEvent =
 
 /** A superfície da `MoldaPersistence` do pacote (espelhada aqui para não importar o barril React). */
 export interface MoldaPersistenceLike {
+  refreshGallery?(background?: boolean): Promise<void>
   loadAll(): Promise<MoldaAsset[]>
   listSummaries?(): Promise<MoldaAssetSummary[]>
   load(id: string): Promise<MoldaAsset | null>
@@ -194,6 +195,7 @@ export function assetFromCloudJson(json: string, expectedId: string): MoldaAsset
 
 export function createCloudMirroredMoldaPersistence(options: {
   local: MoldaPersistenceLike
+  onConflictCopy?: (name: string) => void
   /**
    * ⚠️ A geração seguinte. Uma criação PROMOVIDA sai do inventário v1 e entra neste; sem
    * somar os dois, a reconciliação enxerga a promoção como uma exclusão e apaga o backup
@@ -482,10 +484,10 @@ export function createCloudMirroredMoldaPersistence(options: {
       }
       const taken = new Set((await localSummaries()).map((a) => a.name))
       const copy = await documents.copy(remote, copyName(remote.name, taken))
-      if (copy) {
-        emitChangedSoon([copy.id])
-        enqueue(copy)
-      }
+      if (!copy) throw new Error('Não foi possível separar os dois modelos.')
+      emitChangedSoon([copy.id])
+      enqueue(copy)
+      if (!disposed) options.onConflictCopy?.(copy.name)
       marks.set(id, downloaded.summary.itemUpdatedAt, downloaded.summary.revision)
     }
     const current = await documents.read(id)
@@ -700,7 +702,10 @@ export function createCloudMirroredMoldaPersistence(options: {
         emitChangedSoon([copy.id])
         return {
           // A cópia só entra na fila quando a substituição do original foi confirmada.
-          commit: () => enqueue(copy),
+          commit: () => {
+            enqueue(copy)
+            if (!disposed) options.onConflictCopy?.(copy.name)
+          },
           rollback: async () => {
             if (
               options.isAssetOpen?.(copy.id) ||
@@ -748,20 +753,24 @@ export function createCloudMirroredMoldaPersistence(options: {
   }
 
   /** Dispara uma reconciliação (single-flight) e avisa o pacote do começo e do fim. */
-  function startReconcile(localAssets: MoldaAssetSummary[], queueIfBusy = false): void {
+  function startReconcile(
+    localAssets: MoldaAssetSummary[],
+    queueIfBusy = false,
+    background = false,
+  ): void {
     if (!cloud.supported || disposed) return
     if (reconcileInFlight) {
       if (queueIfBusy) pendingReconcileAssets = localAssets
       return
     }
-    emit({ type: 'sync-start' })
+    if (!background) emit({ type: 'sync-start' })
     reconcileInFlight = perfSpanAsync('kids:molda:reconcile', () => reconcile(localAssets))
       .catch(() => undefined) // nuvem fora do ar: fica com o que há aqui, como sempre
       .finally(() => {
         lastReconcileEndedAt = now()
         reconcileInFlight = null
         flushChanged()
-        emit({ type: 'sync-end' })
+        if (!background) emit({ type: 'sync-end' })
         const pending = pendingReconcileAssets
         pendingReconcileAssets = null
         if (pending) startReconcile(pending)
@@ -803,6 +812,12 @@ export function createCloudMirroredMoldaPersistence(options: {
     }) ?? null
 
   return {
+    async refreshGallery(background = false) {
+      if (disposed || !cloud.supported) return
+      if (background && reconcileInFlight) return reconcileInFlight
+      startReconcile(await localSummaries(), !background, background)
+      await reconcileInFlight
+    },
     async restoreEmptyGallery() {
       if (!cloud.supported) return
       const items = await localSummaries()

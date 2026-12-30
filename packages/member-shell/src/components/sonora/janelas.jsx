@@ -16,7 +16,7 @@ import { BotaoDeOuvir } from './botao-de-ouvir'
 import { Capa, capaDe } from './capa-guardada'
 import { estaSoAqui } from './galeria'
 import { LETRAS } from './lateral'
-import { efeitos } from './motor.js'
+import { canais, efeitos, tipos } from './motor.js'
 import { corDoSom, iconeDoSom } from './pistas'
 
 /** "Sua música ficou pronta!", com a capa dela. Diz a verdade de onde ela está guardada. */
@@ -155,6 +155,25 @@ export function JanelaDeBaixar({ p, faixa, temSom, fx, aoEscolher, aoBaixar, rec
             Baixar música
           </Botao>
         </div>
+        {temSom && (
+          <>
+            <h3 className="kz-nome">Baixar só uma pista</h3>
+            <div className="kz-acoes">
+              {canais.map((nome, i) =>
+                p.seq.some(([c]) => i === c) || p.partes.some((b) => b[tipos[i]].length) ? (
+                  <Botao
+                    key={nome}
+                    papel="outro"
+                    icone={Download}
+                    onClick={() => aoBaixar(undefined, i)}
+                  >
+                    {nome}
+                  </Botao>
+                ) : null,
+              )}
+            </div>
+          </>
+        )}
         <h3 className="kz-nome">Só um efeito, para o seu jogo</h3>
         <div className="son-escolhas" data-efeitos="">
           {efeitos.map((nome, i) => {
@@ -270,11 +289,11 @@ export function ComoUsar({ p, dica, completa, aoFechar }) {
     ? []
     : sequencia
       ? [
-          `Misture até ${sequencia} sons. Para tirar um deles, toque nele na sequência.`,
+          `Cada pista tem ${sequencia} casas. Escolha uma casa e toque em outro som para trocar. Para apagar, escolha Tirar.`,
           'Aperte Tocar para escutar tudo!',
         ]
       : [
-          'Toque de novo numa casa para apagar o som. Toque no número acima dela para começar dali.',
+          'Escolha uma nota e arraste a borda para mudar a duração ou use os botões. Toque em Tirar para apagar. No ritmo e nos efeitos, toque de novo na casa para apagar.',
           'No teclado, as letras de A até K tocam as notas.',
           partes > 1 &&
             `Crie até ${partes} partes. Elas tocam em ordem, de A até ${LETRAS[partes - 1]}.${

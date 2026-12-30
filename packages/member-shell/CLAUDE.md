@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A sala online no Pro (MP-44, 30/12/2026)
+
+`StudioProClient` recebe `multiplayerLab` e `multiplayerRooms` (a página decide, como no Clássico) e
+o `StudioProEditor` repassa os dois e o `multiplayerOnline` ao `StudioEditor`. O adaptador nasce em
+`components/creator/use-host-multiplayer-online.ts` (`useHostMultiplayerOnline`), o MESMO gancho do
+`studio-full-client`: sem laboratório nem salas da criança, nenhum adaptador. O Família não liga o
+laboratório em nenhuma das duas rotas (o `/estudio` passa `multiplayerLab={false}` desde 10/12/2026).
+
 ## A gravação selada do Estúdio não leva a prévia no suporte (29/12/2026)
 
 `routes/studio-sealed-writes.ts` não manda `privileged` em sessão de suporte, nem na de escrita
@@ -1155,7 +1163,10 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
 - MP-45 (23/12): a sessão de ALUNO alcança só as rotas da sala que a criança usa
   (`KIDS_MULTIPLAYER_ROUTES` em `kids-bff-policy.ts`, método a método); suporte nunca; as do
   responsável (`/api/multiplayer/responsavel/*`) nunca. Rotas novas: `cancelAdmission` (POST, sem
-  corpo) e `roster` (GET, os lugares de quem tem lugar).
+  corpo) e `roster` (GET, os lugares de quem tem lugar). ⚠️ Rota nova da sala no app Kids entra
+  também nesta lista: o `como-acabou` (MP-63, a tela de fim) ficou de fora até 30/12/2026, o proxy
+  respondia `KIDS_CONTEXT_FORBIDDEN` e a criança ouvia "quem abriu encerrou" quando a sala fechava
+  pela equipe, pelo responsável ou pela saída do jogo do Mural (achado pelo ensaio do Mural).
 - `lib/multiplayer-online.ts`: o adaptador do Estúdio (`multiplayerOnline`), criado pelo
   `studio-full-client` só com `multiplayerLab`. A `idempotency-key` é a do PEDIDO, que o Estúdio
   repete depois de uma falha; nunca sorteie uma por tentativa.
@@ -7277,6 +7288,9 @@ cor feita à mão. O pedido, a dica, a devolutiva e o Ouvir moram só no balão 
 - **Onde a música está** (`conta.ts`, `EstadoSonora`): `guardado`, `guardando`, `aqui` (ainda não subiu, e "Guardar na conta" tenta de
   novo) e `soAqui` (a conta não guarda músicas: adulto sem o Estúdio, ou perfil sem licença). Em `soAqui` a tela diz que as músicas
   ficam neste computador e **não** oferece "Guardar na conta", que seria recusado.
+- **Nome pedido pela família.** Em Minha família → Criações → Músicas do Sonora, o responsável pode pedir a troca do nome.
+  O Kids espera a sincronização e reserva o pedido por ferramenta e perfil. Só confirma o nome após a gravação na conta.
+  Se o envio falhar ou a música estiver em edição, o pedido continua pendente para uma nova visita.
 - **Tirar:** a criança marca (`SONORA_SONG_MARKS_API`, `/api/criacoes/musicas-do-sonora`), e a música volta por 30 dias (`marcas.ts`); a música tirada some também dos sons que o Estúdio oferece. O
   adulto não tem marcas: a tela pergunta antes e apaga de vez.
 - **Tamanho:** toda casa e toda peça tem 44 px (no celular, dentro da aula, a casa fica com 40 de largura e 44 de altura). Num notebook

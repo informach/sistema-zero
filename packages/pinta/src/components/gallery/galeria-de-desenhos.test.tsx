@@ -619,11 +619,23 @@ describe('as marcas do host', () => {
     const persistence = await galeria([vetor('gato'), cenario('praia')], { drawingMarks })
     clicar('Tirar daqui gato')
     await waitFor(() => expect(temBotao('Abrir gato')).toBe(false))
-    await waitFor(() => expect(gravadas.map(([, nome]) => nome)).toEqual(['gato']), {
-      timeout: 12_000,
-    })
+    expect(gravadas.map(([, nome]) => nome)).toEqual(['gato'])
     expect(await nomes(persistence)).toEqual(['gato', 'praia'])
   }, 15_000)
+
+  test('ao voltar à galeria, reflete a retirada e a restauração de outro aparelho', async () => {
+    const gato = vetor('gato')
+    const removed = [{ id: 'm1', itemId: gato.id, expiresAt: sempre }]
+    const { drawingMarks } = marcas({ removed })
+    await galeria([gato, cenario('praia')], { drawingMarks })
+    await waitFor(() => expect(temBotao('Abrir gato')).toBe(false))
+    const marca = removed.pop()
+    window.dispatchEvent(new Event('focus'))
+    await waitFor(() => expect(temBotao('Abrir gato')).toBe(true))
+    if (marca) removed.push(marca)
+    window.dispatchEvent(new Event('online'))
+    await waitFor(() => expect(temBotao('Abrir gato')).toBe(false))
+  })
 
   test('busca o desenho no primeiro acesso e só confirma o nome com o recibo da conta', async () => {
     const asset = vetor('nuvem')
@@ -741,6 +753,21 @@ describe('as marcas do host', () => {
       ['m2', 'applied'],
     ])
     expect(await nomes(persistence)).toEqual(['gato', 'gato-2'])
+  })
+
+  test('ao receber o prazo vencido, esconde a recuperação mesmo se a limpeza ainda não ocorreu', async () => {
+    const gato = vetor('gato')
+    const estado = {
+      checkedAt: '2027-01-01T12:00:00.000Z',
+      removed: [{ id: 'm1', itemId: gato.id, expiresAt: '2027-01-31T12:00:00.000Z' }],
+    }
+    const { drawingMarks } = marcas(estado)
+    await galeria([gato, cenario('praia')], { drawingMarks })
+    await waitFor(() => expect(temBotao('Ver e trazer de volta')).toBe(true))
+    estado.checkedAt = estado.removed[0]?.expiresAt ?? ''
+    window.dispatchEvent(new Event('focus'))
+    await waitFor(() => expect(temBotao('Ver e trazer de volta')).toBe(false))
+    expect(temBotao('Abrir gato')).toBe(false)
   })
 
   test('sem o relógio do servidor, o vencido só fica escondido', async () => {

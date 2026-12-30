@@ -103,6 +103,7 @@ function BoardWorkspace({
   // Sem o adaptador, nada muda.
   const ideaMarks = usePensaIdeaMarks(adapter.ideaMarks, !state.loading && !state.error, {
     ideas: () => state.items,
+    refresh: state.refresh,
     rename: (id, title) => state.writeById(id, (document) => ({ ...document, title })),
   })
   useEffect(() => {
@@ -423,6 +424,14 @@ function BoardWorkspace({
           quando={state.conflict.updatedAt}
           guardadoEm={ondeGuarda(lesson, adapter.boardStorage)}
           aoFicar={state.resolveConflict}
+          aoGuardarAmbas={
+            !lesson &&
+            adapter.mode === 'kids' &&
+            adapter.boardStorage !== 'temporary' &&
+            !adapter.readOnly
+              ? state.keepBoth
+              : undefined
+          }
           aoBaixar={baixar}
         />
       ) : null}

@@ -128,19 +128,27 @@ export async function storePythonRuntimeDistribution(options: {
   return deployment
 }
 
-const unavailable = () =>
+/**
+ * As recusas das rotas públicas do runtime saem com o mesmo CORS/CORP das respostas boas: o editor
+ * (outra origem) e o quadro (origem `null`) precisam ler o status. Sem isso o navegador só diz
+ * "CORS" e esconde o 404 (staging, 30/12/2026, `docs/qa/multiplayer/FALHAS-STAGING-20261230.md`).
+ */
+const PUBLIC_REFUSAL_HEADERS = {
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+  'Access-Control-Allow-Origin': '*',
+  'Cross-Origin-Resource-Policy': 'cross-origin',
+} as const
+export const unavailablePythonRuntime = () =>
   new Response('Ambiente de execução indisponível.', {
     status: 404,
-    headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+    headers: PUBLIC_REFUSAL_HEADERS,
   })
+const unavailable = unavailablePythonRuntime
 const unacceptable = () =>
   new Response('Nenhuma representação HTTP aceitável.', {
     status: 406,
-    headers: {
-      'Cache-Control': 'no-store',
-      Vary: 'Accept-Encoding',
-      'X-Content-Type-Options': 'nosniff',
-    },
+    headers: { ...PUBLIC_REFUSAL_HEADERS, Vary: 'Accept-Encoding' },
   })
 const mime: Record<string, string> = {
   html: 'text/html; charset=utf-8',

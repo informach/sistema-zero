@@ -48,11 +48,18 @@ export type StudioGameMarkResolution = (typeof STUDIO_GAME_MARK_RESOLUTIONS)[num
  */
 export const STUDIO_GAME_MARK_TOOLS = ['studio', 'pinta', 'molda', 'pensa', 'sonora'] as const
 export type StudioGameMarkTool = (typeof STUDIO_GAME_MARK_TOOLS)[number]
-/**
- * As que o responsável acompanha na página da criança. As músicas do Sonora (29/12/2026) têm só o
- * lado da criança: tirar e trazer de volta.
- */
-export type GuardianGameTool = Exclude<StudioGameMarkTool, 'sonora'>
+export type GuardianGameTool = StudioGameMarkTool
+
+/** O documento do Sonora aceita 120 unidades UTF-16, sem cortar um par substituto. */
+export function sonoraSongName(input: string): string | null {
+  const name = pensaIdeaName(input)
+  return (
+    name
+      ?.slice(0, 120)
+      .replace(/[\uD800-\uDBFF]$/, '')
+      .trim() || null
+  )
+}
 
 /** O teto do nome de um desenho no Pinta (`PINTA_LIMITS.maxNameChars`). */
 export const PINTA_DRAWING_NAME_MAX = 48
@@ -180,6 +187,7 @@ export const GuardianStudioRenameInputSchema = z.strictObject({
 export const GuardianStudioGameActionSchema = z.strictObject({
   id: GuardianCreationItemIdSchema,
   restored: z.boolean().optional(),
+  removed: GuardianStudioRemovedGameSchema.optional(),
   pendingName: z.string().min(1).max(STUDIO_GAME_MARK_NAME_MAX).nullable().optional(),
 })
 export type GuardianStudioGameAction = z.infer<typeof GuardianStudioGameActionSchema>

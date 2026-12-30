@@ -209,7 +209,8 @@ export function ActivitySheet(props: {
     )
   if (!sheet || !home)
     return (
-      <KidsBand tone="creme">
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+        <AltoDaPagina titulo={null} fala={null} voltar={back} />
         <EsperaDaFaixa ferramenta="atividade" />
       </KidsBand>
     )

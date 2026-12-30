@@ -22,7 +22,7 @@ const missoes = (pedido.get('missoes') ?? 'Primeira missão|Segunda missão|Terc
 )
 
 document.documentElement.dataset.band = faixa
-const { desenho, cena } = await lerDesenho({ faixa, materia, nivel } as never)
+const { desenho } = await lerDesenho({ faixa, materia, nivel })
 const quantos = desenho.lugares.flatMap((l) => l.paradas).length
 const daMatematica = (JOGOS_DE_MATEMATICA as Record<string, Record<string, readonly string[]>>)[
   faixa
@@ -42,7 +42,6 @@ if (raiz)
         nivel={nivel}
         titulo={pedido.get('titulo') ?? 'O nome da biblioteca'}
         desenho={comLaboratorio(desenho, { faixa, materia, jogos: quantos, missoes: 3 })}
-        cena={cena}
         jogos={[...jogos, ...paradasDoLaboratorio(doPc, { faixa, materia })]}
         voltar={{ href: '#', label: 'Voltar' }}
         abrir={(jogo) => ({ como: 'a', href: `#${jogo}` })}

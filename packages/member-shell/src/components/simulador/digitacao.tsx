@@ -22,6 +22,7 @@ const som = (f: number) => tocarNotas([{ f, em: 0, dura: 0.1, vol: 0.035, tipo: 
 
 /** O programa na mesa do computador: o treino livre ou a frase que uma missão pede. */
 export function Digitacao({
+  pessoal,
   perfilLivre,
   c,
   s,
@@ -30,13 +31,14 @@ export function Digitacao({
   janela,
   programa,
   bloqueada,
-}: TelaDaPratica) {
+}: TelaDaPratica & { pessoal?: import('react').ComponentProps<typeof DigitacaoDoPc>['pessoal'] }) {
   const pessoa = useLearningEntry()?.viewerId
   const aula = useLearningExecution()
   const perfil = perfilLivre ?? pessoa ?? aula?.viewerId
   const storage = perfil ? `sz:digitacao:1:${faixa}:${perfil}` : undefined
   return (
     <DigitacaoDoPc
+      pessoal={pessoal}
       key={JSON.stringify([storage, faixa, c.id, c.typing])}
       faixa={faixa}
       storage={c.typing?.phrase ? undefined : storage}

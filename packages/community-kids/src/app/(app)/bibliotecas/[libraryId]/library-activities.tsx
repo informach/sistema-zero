@@ -26,11 +26,24 @@ import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
 import type { RoteiroDoMapa } from '@/components/kids/computacao/primeiras-paradas'
 import { enderecoDaAtividade, origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
 
+// No acesso direto, enviar a referência deste módulo no primeiro trecho do
+// HTML, enquanto o servidor ainda confere o acervo. Não iniciar outra leitura.
+export function AberturaDaBiblioteca() {
+  return <EsperaDaFaixa ferramenta="mapa" />
+}
+
+// A lista de reserva da trilha só precisa dos cartões e das estrelas se
+// realmente aparecer. O Next também a renderiza no servidor quando não há mapa.
+export const ListaDaEtapa = dynamic(
+  () => import('@/components/kids/band-tracks/library-step').then((m) => m.LibraryStep),
+  { loading: AberturaDaBiblioteca },
+)
+
 // O Next precisa ver o import aqui para antecipar o JS no HTML da etapa.
 const MapaComputacao = dynamic(
   () => import('@/components/kids/computacao/mapa').then((m) => m.MapaComputacao),
   {
-    loading: () => <EsperaDaFaixa ferramenta="mapa" />,
+    loading: AberturaDaBiblioteca,
   },
 )
 
@@ -38,7 +51,7 @@ const MapaComputacao = dynamic(
 // de Computação. Nas demais bibliotecas o Next antecipa este módulo já no HTML.
 const OutrasBibliotecas = dynamic(
   () => import('./outras-bibliotecas').then((m) => m.OutrasBibliotecas),
-  { loading: () => <EsperaDaFaixa ferramenta="mapa" /> },
+  { loading: AberturaDaBiblioteca },
 )
 
 const activityKey = (item: { activityId: string }) => item.activityId

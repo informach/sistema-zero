@@ -122,7 +122,8 @@ function compilerDocument(example: MultiplayerExample, files: Readonly<Record<st
     name: example.name,
     createdAt: 1,
     updatedAt: 2,
-    assets: [],
+    // As imagens do exemplo (o `jogador` do Pygame Zero) vão junto, como no projeto da equipe.
+    assets: example.project.assets.map((asset) => ({ ...asset })),
     ir: null,
     blocksState: null,
     installedExtensions: example.project.installedExtensions.map((item) => ({

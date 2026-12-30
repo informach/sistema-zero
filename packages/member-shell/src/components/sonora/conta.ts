@@ -11,7 +11,11 @@ import {
   type CreationsCloud,
   messageForError,
 } from '../../lib/creations-cloud'
-import { createStudioGameMarks, SONORA_SONG_MARKS_API } from '../../lib/studio-game-marks'
+import {
+  createStudioGameMarks,
+  creationNameSaved,
+  SONORA_SONG_MARKS_API,
+} from '../../lib/studio-game-marks'
 import { capaEmDados } from './capa'
 import {
   chaveSonora,
@@ -241,6 +245,16 @@ export class ContaSonora {
     if (!p || this.fechada) throw Error('Música indisponível.')
     return p
   }
+  /** Nunca substituir uma edição em andamento ou uma base ainda não sincronizada. */
+  renomearPelaFamilia(id: string, nome: string) {
+    if (this.fechada || this.falha || this.lendo || this.ativo() === id) return false
+    this.renomear(id, nome)
+    return true
+  }
+  async nomeConfirmado(id: string, nome: string) {
+    if (this.fechada) return false
+    return creationNameSaved(this.cloud, id, nome)
+  }
   renomear(id: string, nome: string) {
     this.mudar((db) => {
       this.achar(db, id).nome = nome
@@ -335,11 +349,11 @@ export class ContaSonora {
     this.mudou(db, duplicada ? { original: id, nova: duplicada.id } : undefined)
     if (duplicada) this.enviar(duplicada.id)
   }
-  atualizar() {
+  atualizar(background = false) {
     if (this.lendo) return this.lendo
     this.falha = false
     this.recusada = false
-    this.estado('guardando')
+    if (!background) this.estado('guardando')
     this.lendo = this.conciliar()
       .then(() => !this.falha && !this.fechada)
       .catch((erro) => {

@@ -87,7 +87,8 @@ const SIZE = { turtle: 12, marker: 10 } as const
 const WORLD_COLOR = '#fbbf24'
 const PLAYER_COLOR = '#38bdf8'
 /** As teclas de ação do laboratório, na ordem dos botões (as setas e WASD já movem). */
-const ACTION_KEYS = [' ', 'e'] as const
+export const LAB_PYTHON_ACTION_KEYS = [' ', 'e'] as const
+const ACTION_KEYS = LAB_PYTHON_ACTION_KEYS
 
 const clampSize = (value: number) => Math.max(1, Math.min(64, Math.round(value)))
 

@@ -1,0 +1,167 @@
+# Primeira aventura do Arquipélago
+
+O host Kids informa a faixa efetiva do perfil ao montar o cliente. O jogo usa o mundo anterior quando a página não fornece essa informação. Quem já jogava também pode entrar nesse mundo pelo menu da aventura.
+
+- `index.tsx` integra a tela ao contexto do jogo. Usa as mesmas permissões, revisão de salvamento, recuperação de conflitos, pausa e limite de tempo. O campo opcional `aventura` mantém os lotes da aventura independentes da Morada anterior. O diário grava os animais descobertos. As capturas de tela ficam na sessão.
+- `motor.ts` seleciona a escala macro e reutiliza os módulos de movimento, geografia, pontes, grade e construção. `ilhas.js` mantém a cena, os controles e o editor no escopo de cada montagem. A fachada coordena os módulos descritos abaixo. O AbortSignal encerra os ouvintes, a animação e os recursos gráficos.
+- `faixas.ts` define a proposta de cada faixa. Uma mudança de faixa durante a trilha reinicia as placas sem apagar os lotes ou os baús. A ponte já liberada continua aberta.
+- `avatar.ts` usa as peças do avatar da conta. Se a conexão com o catálogo falhar, continua disponível o personagem de partida.
+- `modelos.json` contém os modelos otimizados da versão 3D aprovada, derivados dos pacotes de informach/artes-3d e dos personagens da plataforma. Cada chave identifica uma malha compactada em gzip, codificada em base64, com dimensões, posições, índices, normais e cores. O build separa o material comum e as duas ilhas, com hash e integridade por arquivo. Não há acesso ao GitHub durante o jogo. Os ícones em `icones.json` vêm do Lucide, com a licença nesta pasta.
+
+## Conferência
+
+Execute os testes do pacote e de arquipelago-contracts e compile o cliente. Em /arquipelago, confira a faixa indicada na barra, abra o livro e teste um erro antes de concluir a rota. Acenda o Farol, atravesse, abra Construir, altere o telhado da cabana e salve. Reabra o mesmo perfil e verifique a cabana, a Morada da Ilha Faísca e o diário. A interface deve continuar permitindo voltar à plataforma e respeitando o limite de tempo.
+
+## Conferência do carregamento
+
+Na primeira visita de um perfil Kids com faixa, confira no painel de rede se a aventura carregou o JSON dos modelos e apenas as peças do avatar usado. A entrada não deve antecipar os oito modelos GLB da cena clássica. Abra o mundo anterior pelo menu e confira se os modelos passam a carregar e se o personagem continua animado. Repita com um perfil sem faixa, que começa no mundo clássico.
+
+## Parque e Castelo do Sol
+
+A Ilha Faísca oferece as mesmas nove atrações às sete faixas desde o início. O mapa leva à praça do parque. Para embarcar, aproxime-se da seta no chão ou escolha uma estação em Brinquedos e use Brincar. No carrossel, escolha a sela. A tecla E ativa a ação principal e sai do brinquedo. Menos movimento mantém a câmera fixa durante os passeios e abre o mirante sem a animação de subida.
+
+No castelo, a porta central dá acesso ao salão. Entre pelas aberturas laterais ou use Salas para visitar o trono, a biblioteca e a escada. Na passarela, use os controles de caminhada ou toque no piso. A estante usa uma sequência por faixa, com dica opcional e tentativa sem perda dos símbolos corretos.
+
+- A ordem de `atracoes` em `passeios.ts` identifica os selos já salvos. Preserve os índices. As chaves opcionais `brinquedos` e `castelo` ficam dentro de `aventura`. Castelo 1 indica a passagem aberta e 2 indica o tesouro encontrado.
+- `brinquedos.js` agrupa as partes rígidas por pivô, separa as cestas do modelo de balões e calcula o ponto do passageiro na mesma curva do veículo. As posições salvas permanecem em terra firme.
+- Rode `bun test tests/parque.test.ts tests/parque-cena.test.js` em packages/arquipelago para verificar as estações, as trajetórias, as duas câmeras, as pistas e a abertura da passagem. No navegador, confira também o desembarque antecipado, o retorno ao perfil, o movimento na torre e o acesso ao Bosque.
+
+## Objetos da horta, dos percursos e do piquenique
+
+Modelos de informach/artes-3d, árvore da biblioteca `727155d0182f4f3899ece1dddef8bb3e7a198c7f`. Os GLB foram convertidos para as mesmas malhas compactadas com cores por vértice de `modelos.json`.
+
+- `rega` — `cidade/fazenda/glb/regador_grande_laranja.glb`
+- `colmeia` — `cidade/fazenda/glb/colmeia_caixa_menta.glb`
+- `aboboras` — `cidade/fazenda/glb/canteiro_abobora_rama.glb`
+- `caixaAboboras` — `cidade/fazenda/glb/caixote_aboboras.glb`
+- `horta` — `cidade/fazenda/glb/moldura_canteiro_vazia.glb`
+- `carrinho` — `cidade/fazenda/glb/carrinho_mao_vermelho.glb`
+- `gancho` — `cidade/fazenda/glb/poste_gancho_lampiao.glb`
+- `setas` — `cidade/props_camping/glb/placa_trilha_setas.glb`
+- `livro` — `moveis/livros/glb/livro_aberto.glb`
+- `cesto` — `cidade/props_praia/glb/cesta_piquenique.glb`
+- `toalha` — `cidade/props_praia/glb/toalha_praia_listras.glb`
+- `lampiao` — `cidade/props_camping/glb/lampiao_camping_azul.glb`
+- `mesaBosque` — `cidade/props_lazer/glb/mesa_piquenique_coberta.glb`
+- `couve` — `cidade/fazenda/glb/canteiro_repolho.glb`
+- `pedestal` — `cidade/parque_construcoes/glb/plataforma_baixa_quadrada.glb`
+- `cenoura` — `moveis/comida/glb/cenoura.glb`
+- `folhas` — `moveis/comida/glb/alface.glb`
+- `suco` — `moveis/comida/glb/copo_suco_laranja.glb`
+- `pao` — `moveis/comida/glb/baguete.glb`
+- `banana` — `moveis/comida/glb/banana.glb`
+
+Os retratos em `retratos.json` foram renderizados em fundo transparente a partir dessas malhas e dos seis animais da aventura. A escolha de sementes e os convites exibem o nome junto da figura.
+
+## Duas ilhas e o Livro Dourado
+
+- O caminho da Capi abre a ponte na primeira visita. Refazer a missão mantém a ponte, os lotes e o diário. A primeira tentativa completa e a rota que funcionou ficam no livro. Os perfis antigos começam a registrar as tentativas na próxima partida.
+- O piquenique usa uma colheita e o registro de um bicho. O diário orienta cada etapa. Há três canteiros independentes, com escolha de cultura e estados de crescimento. O estágio da antiga horta é retomado no primeiro canteiro.
+- O pomar mostra uma maçã de cada vez. Ande ou use a ajuda para chegar até ela. Ao sair, a cesta continua disponível, sem contagem regressiva.
+- Cada pista tem seis saltos, com retomada no último pouso. O salto guiado usa a gravidade e as colisões do jogador. Os controles livres continuam disponíveis. Duas páginas vêm dos percursos e quatro podem ser encontradas seguindo as pistas do livro.
+- Os registros novos ficam no campo opcional `aventura.livro` do salvamento existente. A mudança de faixa só invalida a ordem de convites ainda não concluída e o rascunho da missão em curso. Os convites podem ser refeitos sem desmontar a festa.
+
+Para validar, rode os testes de jornada, parque e contratos, faça a travessia, complete as duas pistas, saia no meio da horta e reabra o mesmo perfil. Confira a cesta, a missão refeita, o acesso ao Bosque e a retomada das construções. Verifique teclado e toque, inclusive com menos movimento.
+
+## Os sinais da Íris
+
+Malhas de `informach/artes-3d`, árvore `727155d0182f4f3899ece1dddef8bb3e7a198c7f`.
+
+- `siri` — `bichos/caranguejo.glb`
+- `estrelaMar` — `bichos/estrela_do_mar.glb`
+- `tartaruga` — `bichos/tartaruga_marinha.glb`
+- `praieira` — `cidade/props_praia/glb/barraca_praia_mesa.glb`
+- `aerostato` — `cidade/aeronaves/glb/dirigivel_arco_iris.glb`
+- `fantasia` — `cidade/fantasia/glb/arvore_fabulosa_pacote.glb`
+- `rodaVento` — `cidade/fazenda/glb/catavento_torre.glb`
+- `girassois` — `cidade/fazenda/glb/talhao_girassol_florido.glb`
+- `pipa` — `cidade/parque_objetos/glb/estatua_crianca_pipa.glb`
+- `casaLilas` — `cidade/predios_magicos/glb/casa_cogumelo_lilas.glb`
+- `lanterna` — `cidade/props_lazer/glb/lanterna_pedra.glb`
+- `lanternas` — `cidade/props_lazer/glb/poste_lanternas_chinesas.glb`
+- `varal` — `cidade/props_lazer/glb/varal_lanternas_7m.glb`
+- `magenta` — `cidade/vegetacao/glb/cogumelo_conico_magenta.glb`
+- `azul` — `cidade/vegetacao/glb/cogumelo_redondo_azul.glb`
+- `sapo` — `bichos/sapo.glb`
+
+### Como jogar e verificar
+
+- Entre por **Diário → Os sinais da Íris**, pelo mapa ou a pé. Os locais 14 e 15 de cada ilha ficam ligados às trilhas. O acesso ao Bosque continua dependendo da ponte.
+- Cada peça avança de 1 a 3 e retorna a 1. Use os controles por toque, clique ou as teclas 1, 2 e 3. Faísca tem indicação permanente e Explorador usa bolinhas. Construtor trabalha com quantidades, Inventor com o ciclo e Arquiteto com o modelo invertido. Visionário liga peças vizinhas e Realizador fecha o ciclo. Em uma nova tentativa, a ordem do desenho muda.
+- O rascunho em `livro.sinais` mantém a regra da faixa em que começou. O próximo desenho usa a faixa atual. `sinais.test.ts` percorre todos os estados dos quatro lugares nas três variações para cada faixa.
+- Depois de resolver, siga a pista até o animal e guarde a lembrança. As quatro lembranças, a bandeira e as seis páginas liberam a carta. A colheita, a missão da Capi e o piquenique continuam independentes.
+- Com os quatro sinais, escolha o desenho e a cor no Farol. Confira a bandeira no Farol, na entrada dos dois lotes e no dirigível. No passeio, experimente as quatro vistas, o pouso, o modo de movimento reduzido e a reabertura do perfil. A posição no ar nunca é gravada.
+
+## Água nas duas primeiras ilhas
+
+No mapa, abra **Porto do Nico**, **Rio das Estrelas** ou **Lago da Lua**. Teste **Nadar**, **Voltar à margem**, a canoa, o controle por toque e as setas. Quem entra a pé pode voltar ao último ponto seguro em terra. No passeio, **Sair** retorna ao ponto de embarque. A opção **Menos movimento** inicia a canoa no modo manual, mantém a orientação da câmera e suspende ondas, balanço, espuma animada e respingos. O percurso guiado segue disponível.
+
+- A origem das artes é a árvore `3c2ccd1583104aab88e0710615388f9b9b666a4a` de `biblioteca_aventura` em `informach/artes-3d`. As texturas `agua_caustica`, `agua_espuma` e `agua_ondas_normal` foram convertidas de PNG para WebP. O casco e o remo vêm de `templo/objetos/glb/canoa.glb` e `templo/objetos/glb/remo_canoa.glb`, com o remo separado para a animação.
+- O avatar usa os clipes do perfil. O nível da água e o leito em `aguas.ts` orientam a flutuação, as cores da superfície, as colisões com o relevo e o calado da canoa. A travessia entre as ilhas continua vinculada à missão da Capi e ao Farol.
+- Rode `bun test tests/aguas.test.ts` no pacote. Verifique também a travessia a pé pela passarela do rio nos dois sentidos, a passagem da canoa sob ela, a saída do lago pela margem e a reabertura do jogo após fechar na água.
+
+## Quintal e câmera
+
+- A casa inicial tem o quarto mobiliado e o terreno livre. Os objetos salvos são do jogador. Em Jardim, Guardar plantas mostra uma prévia e só altera a cópia em edição quando confirmado. Use Desfazer ou saia sem salvar para cancelar.
+- A câmera fica em Câmera. Escolha Mover ou Girar e inclinar e arraste, ou use os botões. Q e E giram 45°, as setas deslocam a vista, + e − mudam o zoom e 0 enquadra a grade. Há zoom de pinça. O segundo dedo cancela o toque de construção até que todos saiam da tela.
+- Passear usa os colisores do rascunho. Voltar a construir mantém a câmera e o histórico da edição. A posição de teste e as alterações só afetam o lote salvo após Salvar.
+- Validar nas duas ilhas com perfil novo e antigo, inclusive uma planta colocada pela criança, troca de faixa, cancelamento da prévia e reabertura após salvar.
+
+## O segundo mapa da Íris
+
+- O Diário abre o acervo, as doze expedições, seis observações de fauna e cinco segredos. A sugestão do dia é opcional. A travessia segue a história da Capi e do Farol. A vista aérea, os atalhos e a retomada também respeitam a ponte.
+- Os IDs em expedicoes.ts são persistentes. Não reordenar a lista. As versões, os rascunhos e os recordes ficam em aventura.mapa. Fotografias não entram no salvamento. A primeira versão recuperável da casa é a que já existia antes da primeira edição com esse recurso. Restaurar só altera o rascunho até Salvar.
+- cenariosMapa.js reúne as praças, as trilhas e os modelos otimizados de informach/artes-3d (biblioteca e biblioteca_aventura). Ao mover uma plataforma, atualizar também o colisor e sincronizar o mundo físico antes de consultar o piso.
+- Rodar bun test tests/segundo-mapa.test.ts. Em cada faixa, retomar uma página, estrear, experimentar outra composição e rever a estreia. Conferir também as duas pistas, o álbum, a irrigação e o retorno da câmera ao sair do mapa.
+
+### Oficinas e continuidade
+
+- `oficinas.js` distribui as ações, ajudas e condições para estrear entre os módulos de oficinas. O painel e os toques no cenário chamam as mesmas ações. `palcos.js` desenha o resultado e `caminhosIris.js` associa os lugares a pistas da história.
+- `autoria.js` reabre as assinaturas de três símbolos dos saves antigos. Ao editar, a página guarda também o desenho detalhado. Preservar a assinatura de estreia mesmo quando ela ainda não tem desenho. A visita em dupla usa uma cópia no mesmo aparelho.
+- No parque, `expositor.js` solicita à plataforma as criações compatíveis com a tela do fliperama. Guardar só o identificador da obra. Testar também sem galeria, com a obra excluída e com a conexão interrompida. O efeito opcional Bolha em `bolha.json` é uma amostra mono de 8 bits a 11.025 Hz do banco de efeitos do Sonora.
+- Rodar `bun test tests/oficinas-iris.test.js`. No jogo, completar as duas rotas de cada pista, testar uma lacuna impossível, reabrir o rascunho e conferir a melhor marca após estrear. Voltar à estreia do rio depois de abrir o Lago da Lua e alternar os pontos de vista do ensaio.
+
+## Responsabilidades e unidades
+
+A entrada pública continua em `montarIlhas`. O host fornece `PerfilAventura`. A sessão mantém o avatar, o sinal de cancelamento, as permissões e o controle de revisão do host. O mundo usa metros, radianos e segundos com eixo Y para cima.
+
+| Módulo | Responsabilidade |
+| --- | --- |
+| `simulacao.ts`, `fisica/comandos.ts`, `interacoes.ts` | Passo fixo de 1/60 s, bordas de entrada, modo de deslocamento, progresso da torre e selos. Uma pausa invalida o saldo. A conta continua a cargo do host. |
+| `fisica/mundo.ts`, `contato.ts`, `fisica/locomocao.ts`, `fisica/navegacao.js` | Formas e filtros, cápsula, degraus, apoio móvel, trajeto livre. Atualizar o índice de estáticos em tempo zero somente depois de mudar os colisores. Corpos dinâmicos da bancada ficam em outro mundo. |
+| `ilhas/` | Coordenadas, montagem e sementes por região. Preservar a ordem de inserção dentro de cada região. As sementes correspondem ao estado antes de cada região no cenário original. |
+| `construcao/`, `oficinas/`, `palcos/` | Catálogo, casa, validação, registros de projetos, regras por família e representação de cada palco. Uma recusa ao guardar precisa restaurar a página anterior. |
+| `apresentacao/`, `interface/` | Câmera, pose interpolada, setores de instâncias e resolução. Diálogos, painel, diário, mapa e missão. Preservar o foco ao atualizar o conteúdo. |
+| `aguas.ts`, `canoa.js`, `lagoParque.js` | Altura por bacia, normal e fluxo. Lago do parque em coordenadas locais. Margens usam nível médio com histerese. A corrente afeta respingos. |
+| `recursos/`, `scripts/arte-da-aventura.ts` | Manifesto de arte, validação de integridade no fetch, preparação limitada e transferência dos buffers. Sem Worker, a página usa o mesmo decodificador. O local do save tem preferência e a entrada aguarda as duas ilhas prontas. |
+
+## Reproduzir as verificações
+
+Dentro de `packages/arquipelago`, use a versão do Bun da CI e instale o Chromium do Playwright. O script aceita CHROME_PATH quando necessário. Todos os dados de conta são sintéticos e a página é servida em memória.
+
+```sh
+bun run typecheck
+bun test tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.js tests/aguas.test.ts
+bun run build
+node node_modules/playwright-core/cli.js install chromium
+ROTA=parque bun run test:aventura
+ROTA=projetos MOBILE=1 bun run test:aventura
+ROTA=controles bun run test:aventura
+ROTA=viagens VIS=1 LIST=construtor bun run test:aventura
+```
+
+Omitir LIST executa as sete faixas. VIS=1 mantém as chamadas de desenho e permite inspecionar capturas. Os ensaios sem VIS verificam ações e estado e não servem para medir fluidez. ANIMAR=1 permite movimento normal. SEM_WORKER=1 exercita o caminho local. DIST aponta para um cliente compilado alternativo. Sem AVATAR_QA_DIR, o ensaio usa o personagem substituto. Para o avatar sintético, a pasta deve conter esqueleto.glb, animacoes-do-jogo.glb, textura.webp e as peças pelo nome sem o sufixo de versão.
+
+A rota de viagens compara os contadores da mesma margem, alterna trinta vezes e força perda e recuperação WebGL. O painel ?depurarIlhas=1, em localhost ou staging, exporta dados locais. Valores ausentes de GPU ficam nulos. Separar as esperas de repouso de quadros lentos. Não transferir informações de contas para o ensaio. Para reverter no staging, restaurar o pacote completo pelo deploy anterior do serviço do jogo. O formato do salvamento não mudou.
+
+### Conferência por versão
+
+- `ROTA=repetir LIST=construtor bun run test:aventura` compara 44 passos duas vezes em cada ilha. O erro máximo permitido é 0,1 mm por coordenada e a primeira divergência interrompe o ensaio. A referência de cenário usa os IDs, ordem de inserção, posição e tamanho em milímetros dos modelos em lote e os volumes estáticos da revisão 8b63300. Para alterações de arte deliberadas, exporte com EVIDENCIAS, compare a seção referencia e confira as âncoras antes de atualizar o hash.
+- `ROTA=viagens VIS=1 MINUTOS=45 LIST=construtor bun run test:aventura` mede por 45 minutos. Compare a mesma margem e observe a memória JS após a coleta de lixo. Registre navegador, GPU e dispositivo separadamente.
+- `node playground/relatorio-aventura.mjs` lista os 34 casos técnicos e os 32 critérios de aceite. A CI anexa ao resumo do job o resultado real de cada bateria. O checklist de hardware continua manual.
+- A opção local `?depurarIlhas=1&registrarCena&seguirModelo=tree:0` inclui o manifesto de posições e monitora o primeiro modelo tree, mesmo quando a posição dele muda no buffer. O tempo de envio de shaders mede chamadas síncronas na CPU, separado da consulta de GPU.
+- A sessão do parque usa `parque/visita.js`, as telas usam `parque/paineis.js` e a pose usa `parque/apresentar.js`. O editor fica em `construcao/editor.js`. O salvamento é confirmado em `construcao/confirmar.js` e a operação local restaura o lote e o diário se o host recusar.
+- `fisica/indice.ts` acelera consultas por setores de 16 m. Um apoio deslocado troca de setor. A substituição de um lote retira apenas seus próprios registros. A consulta final ainda usa as dimensões e o estado de ativação de cada colisor.
+- O arquivo do personagem substituto é baixado apenas quando o avatar da conta ainda não está disponível ao terminar a preparação dos modelos. A animação de partida continua completa quando o catálogo não responde.
+- `ROTA=recuperar LIST=faisca bun run test:aventura` interrompe uma transferência, confirma a tela de erro, tenta novamente e registra um passeio sem duplicar a tela.
+- `ROTA=reversao LIST=visionario DIST_ANTERIOR=/caminho/do/cliente/anterior bun run test:aventura` alterna duas compilações locais no mesmo perfil sintético e confere os lotes e os selos. O utilitário não chama serviços de publicação.

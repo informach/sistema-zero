@@ -22,13 +22,23 @@
  * `packages/multiplayer-python/testes/mac_gl_por_software.py`).
  * Pygame Zero e pygame-ce rodam com o SDL sem janela; Turtle e Raylib precisam de tela (no Linux,
  * `xvfb-run`). Nada aqui é pulado: faltar uma biblioteca ou uma tela reprova.
+ *
+ * MP-51: com `--baixados <pasta> --exemplos`, os zips são os exemplos de referência Python que o
+ * e2e baixou pelo "Baixar o código" (`<pasta>/<navegador>/<exemplo>.zip`, do spec
+ * `e2e-runtime/python-multiplayer-reference-examples.spec.ts`). Cada computador joga o exemplo com
+ * o plano dele (`scripts/multiplayer/exemplos-de-referencia.ts`): o módulo do ensaio
+ * (`packages/multiplayer-python/testes/ensaio_exemplo.py`, só no venv do ensaio) faz as vezes das
+ * mãos (as setas na porta do motor e as teclas do exemplo na biblioteca gráfica), e o fim confere,
+ * nos quatro computadores, a mesma decisão da sala e o resultado que o exemplo promete. Todo
+ * exemplo Python do catálogo precisa ter o seu zip em cada navegador escolhido.
  */
 import { type ChildProcess, spawn, spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { deflateSync } from 'node:zlib'
 import type { PythonMultiplayerEngineId } from '../packages/studio/src/export/pythonMultiplayerLocal'
+import { PLANOS_DOS_EXEMPLOS, type PlanoDoExemplo } from './multiplayer/exemplos-de-referencia'
 import { MODOS, MOTORES, type Modo, montarEnsaio } from './multiplayer/pacote-local'
 import { programaDoEnsaio } from './multiplayer/pacote-local-programas'
 
@@ -46,6 +56,9 @@ const jogadores = Number(argumento('jogadores') ?? '4')
 if (![2, 3, 4].includes(jogadores)) throw new Error('--jogadores aceita 2, 3 ou 4.')
 const quadros = argumento('quadros') ? resolve(argumento('quadros')!) : undefined
 const glPorSoftwareMac = process.argv.includes('--gl-por-software-mac')
+const exemplos = process.argv.includes('--exemplos')
+if (exemplos && !argumento('baixados'))
+  throw new Error('--exemplos joga os zips baixados: use junto com --baixados <pasta>.')
 if (glPorSoftwareMac && process.platform !== 'darwin')
   throw new Error('--gl-por-software-mac só vale no macOS (o runner sem placa de vídeo).')
 const windows = process.platform === 'win32'
@@ -79,17 +92,26 @@ function ambiente(motor: PythonMultiplayerEngineId, pasta: string): string {
   } else if (motor === 'python-pygame') pip('-r', 'requisitos-pygame-ce.txt')
   else if (motor === 'python-raylib-2d' || motor === 'python-raylib-3d')
     pip('-r', 'requisitos-raylib.txt')
-  if (glPorSoftwareMac) {
-    // Só o ambiente do ensaio no runner macOS: o `.pth` carrega o módulo antes do jogo (também
-    // com `python -I`). O pacote baixado não muda.
-    const site = spawnSync(py, ['-c', 'import sysconfig; print(sysconfig.get_path("purelib"))'], {
+  // Só o ambiente do ensaio: o `.pth` carrega o módulo antes do jogo (também com `python -I`). O
+  // pacote baixado não muda.
+  const site = () =>
+    spawnSync(py, ['-c', 'import sysconfig; print(sysconfig.get_path("purelib"))'], {
       encoding: 'utf8',
     }).stdout.trim()
+  if (glPorSoftwareMac) {
     copyFileSync(
       resolve(import.meta.dir, '../packages/multiplayer-python/testes/mac_gl_por_software.py'),
-      join(site, 'mac_gl_por_software.py'),
+      join(site(), 'mac_gl_por_software.py'),
     )
-    writeFileSync(join(site, 'sz_ensaio_gl_por_software.pth'), 'import mac_gl_por_software\n')
+    writeFileSync(join(site(), 'sz_ensaio_gl_por_software.pth'), 'import mac_gl_por_software\n')
+  }
+  if (exemplos) {
+    // MP-51: quem joga os exemplos. Só age com `SZ_ENSAIO_EXEMPLO` (o plano), dado aos computadores.
+    copyFileSync(
+      resolve(import.meta.dir, '../packages/multiplayer-python/testes/ensaio_exemplo.py'),
+      join(site(), 'ensaio_exemplo.py'),
+    )
+    writeFileSync(join(site(), 'sz_ensaio_exemplo.pth'), 'import ensaio_exemplo\n')
   }
   return py
 }
@@ -237,6 +259,7 @@ interface Resultado {
   modo: string
   navegador?: string
   zip?: string
+  exemplo?: string
   relatorios: unknown[]
   quinto: string | null
   segundos: number
@@ -271,6 +294,94 @@ function modoDoZip(zip: string): { motor: PythonMultiplayerEngineId; modo: Modo 
   const partida = JSON.parse(r.stdout)
   return { motor: partida.motor, modo: JSON.parse(partida.regras.texto).mode }
 }
+/** O que a sala decidiu, como cada computador viu no fim (`ensaio_exemplo.py`). */
+interface DecisaoDaSala {
+  tick: number
+  fase: string
+  terminou: boolean
+  vencedor: number | null
+  vez: number | null
+  globais: Record<string, unknown>
+  equipes: Record<string, number>
+  metas: Record<string, [number, boolean]>
+  pontos: Record<string, Record<string, unknown>>
+}
+
+/**
+ * MP-51: os quatro computadores viram a MESMA decisão da sala, e ela é a que o exemplo promete
+ * com o plano jogado: a meta da turma completa (cooperação e desenho), quem chega exatamente no
+ * alvo vence (turnos: todos somam 1, então vence a vaga da última soma), o Jogador 2 vence a
+ * bandeira e a corrida depois de o Jogador 1 pedir longe, o Jogador 1 vence a coleta com os pontos
+ * dele (o 2 tem o seu) e, no híbrido, a equipe do Jogador 2 junta as estrelas.
+ */
+function conferirExemplo(
+  plano: PlanoDoExemplo,
+  relatorios: readonly { exemplo?: string; final?: DecisaoDaSala; vaga: number }[],
+) {
+  const decisoes = relatorios.map((relatorio) => {
+    if (relatorio.exemplo !== plano.id || !relatorio.final)
+      throw new Error(`O computador ${relatorio.vaga} não jogou ${plano.id}: ${relatorio.exemplo}`)
+    return relatorio.final
+  })
+  // Quem fecha o jogo por último pode já não ver os que saíram: os pontos de cada um se comparam
+  // só entre as vagas que todos os computadores ainda viam no fim, e a vez fica de fora (com a
+  // rodada encerrada, a saída de quem tinha a vez passa a vez adiante; não é decisão da partida).
+  const vistas = decisoes.map((decisao) => Object.keys(decisao.pontos))
+  const emTodos = (vistas[0] ?? []).filter((vaga) => vistas.every((vista) => vista.includes(vaga)))
+  const finais = decisoes.map(({ tick: _tick, vez: _vez, pontos, ...decisao }) =>
+    JSON.stringify({
+      ...decisao,
+      pontos: Object.fromEntries(emTodos.map((vaga) => [vaga, pontos[vaga]])),
+    }),
+  )
+  if (new Set(finais).size !== 1)
+    throw new Error(`Os computadores viram decisões diferentes da sala:\n${finais.join('\n')}`)
+  const fim = decisoes[0]
+  if (!fim) throw new Error(`${plano.id}: nenhum computador relatou a partida`)
+  const jogadores = relatorios.length
+  const erro = (motivo: string) =>
+    new Error(`${plano.id}: ${motivo}. A sala decidiu: ${JSON.stringify(fim)}`)
+  if (!fim.terminou) throw erro('a rodada não terminou')
+  const meta = fim.metas.meta
+  switch (plano.tipo) {
+    case 'cooperacao':
+    case 'desenho': {
+      const total = plano.tipo === 'cooperacao' ? plano.itens.length : plano.marcas
+      if (fim.vencedor !== null || !meta || meta[0] !== total || meta[1] !== true)
+        throw erro(`a turma não completou a meta de ${total} junta`)
+      break
+    }
+    case 'turnos': {
+      const ultima = ((plano.alvo - 1) % jogadores) + 1
+      if (fim.globais.total !== plano.alvo || fim.vencedor !== ultima)
+        throw erro(`o total não parou em ${plano.alvo} com a vitória do Jogador ${ultima}`)
+      break
+    }
+    case 'bandeira':
+    case 'corrida':
+      if (fim.vencedor !== 2) throw erro('o Jogador 2 não venceu')
+      break
+    case 'coleta':
+      if (
+        fim.vencedor !== 1 ||
+        fim.pontos['1']?.pontos !== plano.paraVencer ||
+        fim.pontos['2']?.pontos !== 1
+      )
+        throw erro(`o Jogador 1 não venceu com ${plano.paraVencer} e o 2 com 1`)
+      break
+    case 'hibrido': {
+      const [primeira, segunda] = plano.equipes
+      if (
+        fim.vencedor !== 2 ||
+        fim.equipes[segunda!] !== plano.paraVencer ||
+        fim.equipes[primeira!] !== 0
+      )
+        throw erro(`a equipe ${segunda} não venceu com ${plano.paraVencer} estrelas`)
+      break
+    }
+  }
+}
+
 const resultados: Resultado[] = []
 const falhas: { motor: string; modo: string; erro: string }[] = []
 const visual: Record<string, string> = {
@@ -300,11 +411,14 @@ async function ensaiar(
   motor: PythonMultiplayerEngineId,
   modo: Modo,
   origem: { navegador: string; zip: string } | null = null,
+  plano: PlanoDoExemplo | null = null,
 ) {
   const inicio = Date.now()
-  const nome = origem ? `${origem.navegador}-${motor}` : `${motor}-${modo}`
+  const nome = origem ? `${origem.navegador}-${plano ? plano.arquivo : motor}` : `${motor}-${modo}`
   const pasta = join(trabalho, nome)
-  console.log(`\n=== ${origem ? `${origem.navegador} · ` : ''}${motor} · ${modo} ===`)
+  console.log(
+    `\n=== ${origem ? `${origem.navegador} · ` : ''}${plano ? `${plano.id} · ` : ''}${motor} · ${modo} ===`,
+  )
   if (origem) abrirZip(origem.zip, pasta)
   else {
     await montarEnsaio({ motor, modo, programa: programaDoEnsaio(motor, modo), destino: pasta })
@@ -321,6 +435,13 @@ async function ensaiar(
     rmSync(pastaDosQuadros, { recursive: true, force: true })
     mkdirSync(pastaDosQuadros, { recursive: true })
     env.SZ_ENSAIO_QUADROS = pastaDosQuadros
+  }
+  // MP-51: o plano do exemplo, que o módulo do ensaio lê em cada computador (nunca no servidor).
+  const jogo: Record<string, string> = { ...env }
+  if (plano) {
+    const arquivoDoPlano = join(trabalho, `${nome}.plano.json`)
+    writeFileSync(arquivoDoPlano, `${JSON.stringify(plano)}\n`)
+    jogo.SZ_ENSAIO_EXEMPLO = arquivoDoPlano
   }
   const servidor = iniciar(
     `${motor} · ${modo} · servidor`,
@@ -345,7 +466,7 @@ async function ensaiar(
           py,
           ['jogar_em_rede.py', endereco],
           pasta,
-          env,
+          jogo,
         ),
       )
     // No Windows a ordem em que o Python abre as janelas varia. Antes de tentar a quinta
@@ -378,7 +499,7 @@ async function ensaiar(
         py,
         ['jogar_em_rede.py', endereco],
         pasta,
-        env,
+        jogo,
       )
       const codigoDoQuinto = await comPrazo(quinto, 30_000, 'o quinto computador')
       if (codigoDoQuinto !== 2 || !quinto.saida.includes('A sala já tem quatro pessoas'))
@@ -404,6 +525,8 @@ async function ensaiar(
           pixels_do_personagem: number
           janela: boolean
         } | null
+        exemplo?: string
+        final?: DecisaoDaSala
       }
       if (!relatorio.ok || relatorio.comecou !== 1 || relatorio.movidos.join() !== esperadas.join())
         throw new Error(
@@ -426,6 +549,7 @@ async function ensaiar(
     }
     const vagas = relatorios.map((r) => r.vaga).sort()
     if (vagas.join() !== esperadas.join()) throw new Error(`Vagas repetidas: ${vagas.join()}`)
+    if (plano) conferirExemplo(plano, relatorios)
     servidor.filho.stdin!.write('s\n')
     const codigoDoServidor = await comPrazo(servidor, 20_000, 'o servidor')
     if (codigoDoServidor !== 0)
@@ -434,6 +558,7 @@ async function ensaiar(
       motor,
       modo,
       ...(origem ? { navegador: origem.navegador, zip: origem.zip } : {}),
+      ...(plano ? { exemplo: plano.id } : {}),
       relatorios,
       quinto: quinto ? (quinto.saida.trim().split('\n').at(-1) ?? '') : null,
       segundos: Math.round((Date.now() - inicio) / 1000),
@@ -465,7 +590,37 @@ if (baixados) {
     .map((origem) => ({ ...origem, ...modoDoZip(origem.zip) }))
     .filter((origem) => motores.includes(origem.motor))
   if (achados.length === 0) throw new Error(`Nenhum zip baixado em ${baixados}.`)
-  for (const origem of achados) await ensaiar(origem.motor, origem.modo, origem)
+  if (exemplos) {
+    // MP-51: cada zip é um exemplo do catálogo, pelo nome; e nenhum exemplo Python pode faltar.
+    const planos = new Map(
+      PLANOS_DOS_EXEMPLOS.filter((plano) => plano.linguagem === 'python').map((plano) => [
+        plano.arquivo,
+        plano,
+      ]),
+    )
+    for (const navegador of new Set(achados.map((origem) => origem.navegador)))
+      for (const plano of planos.values())
+        if (
+          motores.includes(plano.motor as PythonMultiplayerEngineId) &&
+          !achados.some(
+            (origem) =>
+              origem.navegador === navegador && basename(origem.zip) === `${plano.arquivo}.zip`,
+          )
+        )
+          falhas.push({ motor: plano.motor, modo: plano.id, erro: `sem o zip de ${navegador}` })
+    for (const origem of achados) {
+      const plano = planos.get(basename(origem.zip, '.zip'))
+      if (!plano) {
+        falhas.push({
+          motor: origem.motor,
+          modo: origem.modo,
+          erro: `zip fora do catálogo: ${origem.zip}`,
+        })
+        continue
+      }
+      await ensaiar(origem.motor, origem.modo, origem, plano)
+    }
+  } else for (const origem of achados) await ensaiar(origem.motor, origem.modo, origem)
 }
 for (const motor of baixados ? [] : motores) {
   if (raylibSemJanela && (motor === 'python-raylib-2d' || motor === 'python-raylib-3d')) {

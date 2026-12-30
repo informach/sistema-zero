@@ -63,6 +63,14 @@ const MAX_EDITOR_ROUTE_JS_FILES = 20
  *   Blocos  4 550 926 cru · 1 260 373 gzip · 20 arquivos
  *   Ponte   4 554 358 cru · 1 261 400 gzip · 19 arquivos
  *
+ * Em 29/12/2026 (MP-51) o modo Ponte chegou a passar do teto cru por 975 bytes (4 750 975). Depois
+ * da junção com a staging da MP-58 ele voltou para baixo, e o teto fica onde estava. Medido no CI
+ * (run 52664132162, job `ci-estudio`, que agora mostra a medição de cada modo no log):
+ *
+ *   Blocos  4 729 081 cru · 1 281 081 gzip · 20 arquivos
+ *   Ponte   4 733 629 cru · 1 282 938 gzip · 20 arquivos
+ *   Código  3 130 930 cru ·   892 826 gzip · 20 arquivos
+ *
  * O registro Multiplayer do documento e o esquema do manifesto entram no grupo da validação do
  * documento (`playground/vite.config.ts`); sozinhos, eram dois arquivos a mais em cada modo.
  */
@@ -259,6 +267,17 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
     .flatMap((chunk) => Object.keys(chunk.modules))
     .filter((id) => id.replace(/\\/g, '/').includes('/src/core/course-models/'))
   expect(eagerModels).toEqual([])
+
+  // A medição de cada modo fica no log do CI: quem mexe num teto cita o número medido, não o
+  // de um build local (o build é pesado e só roda no CI).
+  console.info(
+    `[pacote inicial] ${modeMeasurements
+      .map(
+        ({ modeName, files, raw, gzip }) =>
+          `${modeName} ${raw} cru · ${gzip} gzip · ${files.length} arquivos`,
+      )
+      .join(' | ')}`,
+  )
 
   if (process.env.STUDIO_BUNDLE_BENCH_OUTPUT)
     await Bun.write(

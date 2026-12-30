@@ -6,8 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, type Page, test } from '@playwright/test'
 import { unzipSync } from 'fflate'
 import { build, type PreviewServer, preview } from 'vite'
-import { COMMITTED_KERNEL_HASH } from '../../multiplayer-sim/src/committedKernel'
-import { MULTIPLAYER_PYTHON_PACKAGE_FILES } from '../src/export/multiplayerPythonPackage.generated'
+import { conferirPacote } from './fixtures/multiplayer-python-download/conferir'
 
 /**
  * MP-49 (simulado): o botão "Baixar o código" no navegador real, nos três motores de navegador,
@@ -42,7 +41,6 @@ let lancamento: { versao: string; kernel: string; python: { minimo: string } } &
 const esqueletos: Record<string, string> = {}
 
 const sha256 = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex')
-const texto = (bytes: Uint8Array | undefined) => new TextDecoder().decode(bytes)
 
 test.beforeAll(async () => {
   test.setTimeout(300_000)
@@ -108,71 +106,6 @@ async function abrirEditor(page: Page, jogo: Jogo, erros: string[]) {
   })
 }
 
-/** O zip conferido como quem baixou: o jogo, as regras, o kernel e a biblioteca. */
-function conferirPacote(arquivos: Record<string, Uint8Array>, jogo: Jogo) {
-  const partida = JSON.parse(texto(arquivos['sistemazero_multiplayer/partida.json']))
-  expect(partida.formato).toBe(1)
-  expect(partida.motor).toBe(jogo.motor)
-  expect(partida.entrada).toBe('main.py')
-  // As regras que o editor compilou: o hash confere com o texto, e o modo é o do projeto.
-  expect(sha256(partida.regras.texto)).toBe(partida.regras.sha256)
-  expect(JSON.parse(partida.regras.texto).mode).toBe(jogo.modo)
-  // O kernel: o qualificado deste lançamento, no nome, no partida.json, no versao.json e nos bytes.
-  expect(partida.kernel.sha256).toBe(COMMITTED_KERNEL_HASH)
-  expect(lancamento.kernel).toBe(COMMITTED_KERNEL_HASH)
-  const kernel =
-    arquivos[`sistemazero_multiplayer/kernel/multiplayer_sim-${COMMITTED_KERNEL_HASH}.wasm`]
-  expect(kernel, 'o kernel no zip').toBeDefined()
-  expect(sha256(kernel!)).toBe(COMMITTED_KERNEL_HASH)
-  // A identidade do lançamento (versão, protocolo, kernel, Python mínimo e sistemas testados).
-  expect(JSON.parse(texto(arquivos['sistemazero_multiplayer/versao.json']))).toEqual(lancamento)
-  // A fonte da criança é a do editor, e cada .py do zip tem o hash guardado no partida.json.
-  expect(texto(arquivos['main.py']).replaceAll('\r\n', '\n')).toBe(jogo.fonte)
-  const fontes = new Map<string, string>(
-    partida.fontes.map((f: { caminho: string; sha256: string }) => [f.caminho, f.sha256]),
-  )
-  for (const [caminho, esperado] of fontes) {
-    expect(arquivos[caminho], `${caminho} no zip`).toBeDefined()
-    expect(sha256(arquivos[caminho]!), caminho).toBe(esperado)
-  }
-  const biblioteca = new Set(Object.keys(MULTIPLAYER_PYTHON_PACKAGE_FILES))
-  for (const caminho of Object.keys(arquivos))
-    if (caminho.endsWith('.py') && !biblioteca.has(caminho))
-      expect(fontes.has(caminho), `${caminho} sem hash no partida.json`).toBe(true)
-  // A biblioteca da rede de casa é a do lançamento, byte a byte.
-  for (const [caminho, conteudo] of Object.entries(MULTIPLAYER_PYTHON_PACKAGE_FILES))
-    expect(texto(arquivos[caminho]), caminho).toBe(conteudo)
-  // O manifesto da exportação diz o que veio junto: o pacote da rede de casa deste jogo.
-  const manifesto = JSON.parse(texto(arquivos['.sistemazero/export-manifest.json']))
-  expect(manifesto.multiplayerLocal).toEqual({
-    engine: jogo.motor,
-    kernelSha256: COMMITTED_KERNEL_HASH,
-    rulesSha256: partida.regras.sha256,
-    minimumPlayers: partida.minimoDeJogadores,
-    maximumPlayers: 4,
-    requirementsPath: 'requisitos-multiplayer.txt',
-    server: 'servidor_da_sala.py',
-    launcher: 'jogar_em_rede.py',
-    network: 'home-lan-only',
-  })
-  const leiaMe = texto(arquivos['LEIA-ME-Sistema-Zero.txt'])
-  expect(leiaMe).toContain('python servidor_da_sala.py')
-  expect(leiaMe).toContain('python jogar_em_rede.py')
-  expect(leiaMe).toContain('--require-hashes -r requisitos-multiplayer.txt')
-  if (jogo.motor === 'python-pgzero') expect(arquivos['images/nave.png']).toBeDefined()
-  // Nenhum endereço da página que baixou (nem de plataforma nenhuma) foi junto.
-  for (const [caminho, bytes] of Object.entries(arquivos)) {
-    if (caminho.endsWith('.wasm') || caminho.endsWith('.png')) continue
-    expect(texto(bytes), caminho).not.toContain(`127.0.0.1:${benchPort}`)
-    expect(texto(bytes), caminho).not.toContain(probe)
-  }
-  return {
-    regrasSha256: partida.regras.sha256,
-    kernelSha256: partida.kernel.sha256,
-    arquivos: Object.keys(arquivos).length,
-  }
-}
-
 test.describe('Baixar o código de um jogo Python com o Multiplayer', () => {
   for (const motor of [
     'python-turtle',
@@ -202,7 +135,7 @@ test.describe('Baixar o código de um jogo Python com o Multiplayer', () => {
       await expect(
         page.getByText('O pacote para jogar em rede de casa não foi incluído'),
       ).toHaveCount(0)
-      const resumo = conferirPacote(unzipSync(bytes), jogo)
+      const resumo = conferirPacote(unzipSync(bytes), jogo, { lancamento, benchPort, probe })
       const destino = join(baixados!, browserName, `${motor}.zip`)
       await mkdir(dirname(destino), { recursive: true })
       await download.saveAs(destino)

@@ -153,6 +153,12 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   sem isso, `other_family_adult` como antes. O pedido nasce `pending` (espera quem abriu) com
   `guardian_via = 'guardian'` dele mesmo e o rótulo é só o primeiro nome (`actorFirstName`; sem nome,
   `public_nickname_required`). Provas: `tests/db/mp45-46-adulto-e-outro-autor.test.ts`.
+  ⚠️ Na sessão regular do adulto a borda NÃO injeta `x-auth-profile-name` (só na sessão de perfil e
+  na do convidado): o nome vem de `x-auth-user-name` (`actor.accountName`, lido em
+  `interfaces/http/identity.ts`, fora do `edge` do Members). Antes de 30/12/2026 o serviço só lia o
+  primeiro, e todo pedido de adulto de outra família era recusado por falta de nome (visto ao
+  montar o ensaio do Família; `tests/unit/http-api.test.ts`, e o ensaio passa com o conserto). Teste
+  com ator montado à mão precisa dos cabeçalhos que a borda manda de verdade.
 - **Supervisão do responsável (MP-47, `application/supervision/guardian-rooms.service.ts`).** As
   rotas `/v1/guardian/children/:id/rooms[/:roomId/close|remove]` moram em
   `interfaces/http/supervision-api.ts` (montada antes do `createHttpApi`) e entram no roteador do
@@ -618,6 +624,24 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   segunda família (Theo e Nina). `/ensaio/kids/responsavel/tirar-permissao` desliga a chave de entrar
   em salas e manda o aviso imediato às salas (`sendProfileRevocation` com o `REVOCATION_TOKEN`, como
   o `ParentControlsService.save`); `/ensaio/kids/tempo` marca o fim do tempo de hoje de uma criança.
+- Ensaio do Mural e do Família (MP-45, `studio/playwright.multiplayer-online-mural-familia.config.ts`,
+  job `multiplayer-mural-familia`): o modo do Estúdio da criança mais `MP_ONLINE_STACK_MURAL=1` e
+  `MP_ONLINE_STACK_FAMILIA=1`. `tests/e2e/mural-publication.ts` põe o jogo da Lia no Mural: as funções
+  do Worker de publicações (`publicationCommand`, `pinRoomRevision`, `serveRoomSource`,
+  `serveRoomLease`) sobre o balde em memória, no MESMO endereço do studio-runtime do ensaio (o serviço
+  de salas só lê a fonte e o lease na origem de `MP_WORLD_MAP_RUNTIME_URL`); o bucket privado do R2 do
+  app (recibo de propriedade e retrato jogável) no armazenamento selado de mentira
+  (`startSealedStorage` com `privateBucket`, HEAD e GET com a credencial do app); e o Hub de mentira
+  atrás da borda (`HUB_URL`: o servidor `mural-dos-criadores`, o canal `parede`, o post e o
+  `/hub/internal/studio-play/<id>`). O Members responde o autor do post visível pelo
+  `HostedPlayService` de verdade (o Hub do ensaio e o registro dos perfis no Auth). O Família de
+  verdade (build standalone, `familia/scripts/serve-e2e.mjs`) fica atrás da sua porta única
+  (`openAppDoor`, a mesma do Kids). Rotas: `/ensaio/kids/publicar`, `/ensaio/kids/retirar` (o post
+  escondido e o aviso da MP-25 às salas), `/ensaio/kids/responsavel/hospedar`,
+  `/ensaio/kids/salas-do-jogo` (o vínculo e quem abriu, do banco) e `/ensaio/familia/adulto` (a conta
+  do responsável, com o apelido público gravado). ⚠️ A extensão Multiplayer segue na lista das que
+  não saíram (`STUDIO_UNRELEASED_EXTENSION_IDS`): o `/jogar/<id>` recusa o jogo e o "Jogar junto" do
+  player não aparece; o caso abre a sala pelo endereço dela e prova essa trava.
 
 ## Em aberto
 

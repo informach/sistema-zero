@@ -28,7 +28,10 @@ const KIDS_MULTIPLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = 
   },
   {
     method: 'GET',
-    pattern: new RegExp(`^/api/multiplayer/salas/${MP_UUID}/(jogo|pedidos|participantes|lugares)$`),
+    // MP-63: `como-acabou` é a tela de fim de quem teve lugar (a borda já deixa o `outcome`).
+    pattern: new RegExp(
+      `^/api/multiplayer/salas/${MP_UUID}/(jogo|pedidos|participantes|lugares|como-acabou)$`,
+    ),
   },
   {
     method: 'POST',

@@ -159,6 +159,22 @@ type TextFrame =
  * `JSON.stringify`, que não recursa num valor primitivo.
  */
 export function jsonStringify(input: unknown): string | undefined {
+  return stringifyOrdered(input, false)
+}
+
+/** A conta ordena as chaves do JSON. O Blockly escreve as mesmas propriedades em outra
+ * ordem ao abrir o projeto. Só na carga, confirme a igualdade sem alterar a ordem das
+ * listas, as coordenadas ou os identificadores. Mantém a travessia sem recursão. */
+export function sameLoadedBlocks(saved: unknown, opened: unknown, serialized: string): boolean {
+  const original = jsonStringify(saved)
+  return (
+    original === serialized ||
+    (original?.length === serialized.length &&
+      stringifyOrdered(saved, true) === stringifyOrdered(opened, true))
+  )
+}
+
+function stringifyOrdered(input: unknown, sorted: boolean): string | undefined {
   const root = resolve(input, '')
   if (root === OMIT) return undefined
   const out: string[] = []
@@ -177,7 +193,9 @@ export function jsonStringify(input: unknown): string | undefined {
     } else {
       out.push('{')
       const source = value as Record<string, unknown>
-      stack.push({ kind: 'object', source, keys: Object.keys(source), index: 0, wrote: false })
+      const keys = Object.keys(source)
+      if (sorted) keys.sort()
+      stack.push({ kind: 'object', source, keys, index: 0, wrote: false })
     }
   }
   emit(root)

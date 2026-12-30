@@ -39,15 +39,67 @@ export const criar = (band, nome, exemplo = false) => {
     partes: [a],
   }
 }
+// Sem gravar ao abrir, ouvir, baixar ou restaurar uma música antiga.
+export function emPistas(p) {
+  if (!p.seq.length) return p.partes[0]
+  const b = novoCompasso()
+  p.seq.forEach(([c, n], t) => {
+    b[tipos[c]].push(8 * t + n)
+  })
+  return b
+}
+export function preparar(p) {
+  const b = emPistas(p)
+  b.camadas = true
+  p.partes[0] = b
+  p.seq = []
+  return b
+}
+export function copiarPista(origem, destino, c) {
+  const k = tipos[c]
+  destino[k] = [...origem[k]]
+  const lista = [
+    ...(destino.duracoes ?? []).filter(([i]) => i !== c),
+    ...(origem.duracoes ?? []).filter(([i]) => i === c),
+  ]
+  if (lista.length) destino.duracoes = lista
+  else delete destino.duracoes
+}
+export const duracao = (b, c, x) => b.duracoes?.find(([i, y]) => i === c && y === x)?.[2]
+export function duracaoMaxima(b, c, x) {
+  let max = 16 - (x >> 3)
+  for (const y of b[tipos[c]]) if (y > x && y % 8 === x % 8) max = Math.min(max, (y - x) / 8)
+  return max
+}
+export function mudarDuracao(b, c, x, d) {
+  const lista = (b.duracoes ?? []).filter(([i, y]) => i !== c || y !== x)
+  if (d) lista.push([c, x, d])
+  if (lista.length) b.duracoes = lista
+  else delete b.duracoes
+}
+export function segundos(p, b, c, x) {
+  if (c !== 0 && c !== 3) return
+  const d = duracao(b, c, x)
+  if (!d) return
+  const t = x >> 3
+  if (SONORA[p.band].sequencia) return stepSec(p) * (d === 1 ? 0.38 : d === 2 ? 0.68 : 1)
+  return hora(p, t + d) - hora(p, t)
+}
 const t2 = Math.PI * 2,
   sin = (x) => Math.sin(t2 * x)
 const escala = [0, 2, 4, 5, 7, 9, 11, 12]
 const samples = new Map()
-export function sample(p, canal, n) {
+export function sample(p, canal, n, dur) {
   const e = p.fx[n]
-  const key = [canal, n, canal === 0 ? p.som : '', canal === 2 ? JSON.stringify(e) : ''].join('/')
+  const key = [
+    canal,
+    n,
+    dur && Math.ceil(dur * SR),
+    canal === 0 ? p.som : '',
+    canal === 2 ? JSON.stringify(e) : '',
+  ].join('/')
   if (samples.has(key)) return samples.get(key)
-  let len = [1.45, 0.54, 0.57, 1.1][canal]
+  let len = dur ?? [1.45, 0.54, 0.57, 1.1][canal]
   if (canal === 2) len = ([0.38, 0.52, 0.41, 0.28, 0.91, 0.48][n] * e.dur) / 100
   const result = new Float32Array(Math.ceil((len + (canal === 2 && e.eco ? 0.52 : 0)) * SR))
   const hz = 261.625565 * 2 ** (escala[n] / 12) * (canal === 3 ? 0.25 : 1)
@@ -66,7 +118,7 @@ export function sample(p, canal, n) {
     let s = 0,
       attack = 0.004
     if (canal === 0) {
-      const dec = Math.exp(-t * 4)
+      const dec = Math.exp(-(dur ? x * 1.6 : t * 4))
       if (p.som === 0)
         s =
           dec *
@@ -77,7 +129,7 @@ export function sample(p, canal, n) {
             0.07 * sin(f * 5.024) * Math.exp(-10 * t))
       if (p.som === 1)
         s =
-          Math.exp(-3.5 * t) *
+          Math.exp(dur ? -2 * x : -3.5 * t) *
             (0.65 * sin(f) +
               0.32 * sin(2 * f + 0.08) +
               (0.27 * sin(3 * f) + 0.14 * sin(f * 5) + 0.16 * sin(4 * f)) * Math.exp(-4 * t)) +
@@ -85,7 +137,7 @@ export function sample(p, canal, n) {
       if (p.som === 2) {
         attack = 0.001
         s =
-          0.94 * sin(f) * Math.exp(-6 * t) +
+          0.94 * sin(f) * Math.exp(dur ? -3 * x : -6 * t) +
           0.32 * sin(f * 3.98) * Math.exp(-20 * t) +
           0.14 * sin(f * 9) * Math.exp(-30 * t)
       }
@@ -96,10 +148,10 @@ export function sample(p, canal, n) {
             0.37 * sin(f * 1.006) +
             0.2 * sin(2 * f) +
             0.11 * sin(f * 3)) *
-          Math.exp(-3.6 * t)
+          Math.exp(dur ? -1.6 * x : -3.6 * t)
       }
     } else if (canal === 3) {
-      s = (sin(f) + 0.43 * sin(2 * f) + 0.15 * sin(3 * f)) * Math.exp(-5 * t)
+      s = (sin(f) + 0.43 * sin(2 * f) + 0.15 * sin(3 * f)) * Math.exp(dur ? -1.8 * x : -5 * t)
     } else if (canal === 1) {
       attack = 0.001
       if (n === 0)
@@ -154,22 +206,27 @@ export function sample(p, canal, n) {
       for (let k = 1; k <= 3 && k * d <= j; k++)
         result[j] += result[j - k * d] * (e.eco * 0.005) ** k
   }
-  if (samples.size > 64) samples.clear()
+  if (samples.size >= 64) samples.delete(samples.keys().next().value)
   samples.set(key, result)
   return result
 }
 export function eventos(p, step, part = 0) {
-  if (SONORA[p.band].sequencia) return p.seq[step] ? [p.seq[step]] : []
+  if (SONORA[p.band].sequencia && !p.partes[0].camadas) return p.seq[step] ? [p.seq[step]] : []
   return tipos.flatMap((tipo, c) =>
     p.partes[part][tipo].filter((n) => Math.floor(n / 8) === step).map((n) => [c, n % 8]),
   )
 }
-export const tamanho = (p) => (SONORA[p.band].sequencia ? p.seq.length : p.partes.length * 16)
+export const tamanho = (p) =>
+  SONORA[p.band].sequencia
+    ? p.partes[0].camadas
+      ? SONORA[p.band].sequencia
+      : p.seq.length
+    : p.partes.length * 16
 export const stepSec = (p) => (SONORA[p.band].sequencia ? 60 : 15) / p.bpm
 export const hora = (p, s) => stepSec(p) * (s + (s % 2 ? p.swing / 100 : 0))
 export const audivel = (p, c) => !p.mudo[c] && (p.solo < 0 || p.solo === c)
-export const tocarNota = (p, c, n) => ({
-  data: sample(p, c, n),
+export const tocarNota = (p, c, n, dur) => ({
+  data: sample(p, c, n, dur),
   vol: p.vol[c] / 100,
   pan: p.pan[c] / 100,
 })
@@ -177,33 +234,51 @@ function gains(v, pan) {
   return [v * Math.cos(((pan + 1) * Math.PI) / 4), v * Math.sin(((pan + 1) * Math.PI) / 4)]
 }
 export function onda(p, unico = null) {
+  return renderizar(p, unico, -1).mix
+}
+// Uma única fila, mesmo quando o arquivo pedido é só uma pista.
+// Mudo e Solo pertencem à mixagem. Uma pista isolada continua disponível.
+function renderizar(p, unico, pista) {
   const count = unico ? 1 : tamanho(p)
   let total = unico ? 0 : Math.ceil(hora(p, count) * SR)
   const queue = []
   for (let i = 0; i < count; i++) {
     const at = Math.round(hora(p, i) * SR)
     for (const [c, n] of unico ? [unico] : eventos(p, i % 16, Math.floor(i / 16))) {
-      if (!unico && (!audivel(p, c) || !p.vol[c])) continue
-      const sound = tocarNota(p, c, n)
+      if (!unico && pista < 0 && (!audivel(p, c) || !p.vol[c])) continue
+      const sound = tocarNota(
+        p,
+        c,
+        n,
+        unico ? undefined : segundos(p, p.partes[i >> 4], c, (i % 16) * 8 + n),
+      )
       total = Math.max(total, at + sound.data.length)
-      queue.push({ ...sound, at })
+      queue.push({ ...sound, at, c })
     }
   }
-  if (!queue.length) throw Error('Adicione um som ou ative uma pista para baixar.')
+  if (!queue.length || (pista >= 0 && !queue.some((s) => s.c === pista)))
+    throw Error('Adicione um som ou ative uma pista para baixar.')
   const out = [new Float32Array(total), new Float32Array(total)]
-  for (const { data, at, vol, pan } of queue) {
-    const [l, r] = gains(unico ? 0.95 : vol, unico ? 0 : pan)
+  const isolada = pista < 0 ? out : [new Float32Array(total), new Float32Array(total)]
+  for (const { data, at, vol, pan, c } of queue) {
+    const [l, r] = gains(unico ? 0.95 : vol || 0.79, unico ? 0 : pan)
     for (let i = 0; i < data.length; i++) {
       out[0][at + i] += data[i] * l
       out[1][at + i] += data[i] * r
     }
+    if (c === pista)
+      for (let i = 0; i < data.length; i++) {
+        isolada[0][at + i] += data[i] * l
+        isolada[1][at + i] += data[i] * r
+      }
   }
-  return out
+  return { mix: out, tracks: isolada }
 }
 /** @param {number[] | null} solo */
-export function wav(p, solo = null, paraJogo = false) {
-  const tracks = onda(p, solo),
-    // Só as faixas longas passam para 22,05 kHz, ainda em estéreo, para caber no limite do Estúdio.
+export function wav(p, solo = null, paraJogo = false, pista = -1) {
+  // Mesmo relógio e ganho da soma para todas as pistas exportadas.
+  const { mix, tracks } = renderizar(p, solo, pista)
+  const // Só as faixas longas passam para 22,05 kHz, ainda em estéreo, para caber no limite do Estúdio.
     salto = paraJogo && tracks[0].length > 1250000 ? 2 : 1,
     n = Math.ceil(tracks[0].length / salto)
   const v = new DataView(new ArrayBuffer(44 + n * 4))
@@ -225,14 +300,23 @@ export function wav(p, solo = null, paraJogo = false) {
   text(36, 'data')
   u32(40, n * 4)
   let peak = 0.001
-  for (const ch of tracks) for (const x of ch) peak = Math.max(peak, Math.abs(x))
+  for (const ch of mix) for (let i = 0; i < ch.length; i++) peak = Math.max(peak, Math.abs(ch[i]))
   const scale = Math.min(2, 0.86 / peak)
   for (let i = 0; i < n; i++)
     for (let c = 0; c < 2; c++)
       v.setInt16(
         44 + i * 4 + c * 2,
-        Math.round(
-          (tracks[c][i * salto] + (tracks[c][i * salto + salto - 1] ?? 0)) * 0.5 * 32767 * scale,
+        Math.max(
+          -32768,
+          Math.min(
+            32767,
+            Math.round(
+              (tracks[c][i * salto] + (tracks[c][i * salto + salto - 1] ?? 0)) *
+                0.5 *
+                32767 *
+                scale,
+            ),
+          ),
         ),
         true,
       )
@@ -289,9 +373,9 @@ export class AudioSonora {
         pan.pan.setTargetAtTime(p.pan[i] / 100, this.ctx.currentTime, 0.01)
       })
   }
-  nota(p, c, n, at) {
+  nota(p, c, n, at, dur) {
     const ctx = this.iniciar()
-    const data = sample(p, c, n)
+    const data = sample(p, c, n, dur)
     let buf = this.cache.get(data)
     if (!buf) {
       buf = ctx.createBuffer(1, data.length, SR)

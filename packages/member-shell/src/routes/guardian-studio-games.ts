@@ -71,8 +71,8 @@ const FERRAMENTA = {
     este: 'Esta ideia',
     tirado: 'A ideia tirada não foi registrada.',
   },
-  // Só o lado da criança: o responsável não tem a lista das músicas.
   sonora: {
+    parent: 'sonora-songs',
     marks: 'sonora-song-marks',
     os: 'as músicas',
     dos: 'das músicas',
@@ -180,6 +180,7 @@ export function createParentStudioGamesRoutes(
     if (result.status !== 200) return upstreamFailure(result, p)
     const parsed = GuardianStudioGameActionSchema.safeParse(result.body)
     if (!parsed.success || parsed.data.id !== game.gameId) return unavailable()
+    if (suffix === 'remove' && parsed.data.removed?.id !== game.gameId) return unavailable()
     return response(parsed.data)
   }
 
@@ -203,6 +204,10 @@ export function createParentStudioGamesRoutes(
   return {
     list,
     download,
+    remove: {
+      POST: (request: Request, context: { params: Promise<GameParams> }) =>
+        write(request, context, 'POST', 'remove'),
+    },
     restore: {
       POST: (request: Request, context: { params: Promise<GameParams> }) =>
         write(request, context, 'POST', 'restore'),
@@ -220,7 +225,7 @@ export function createParentStudioGamesRoutes(
   }
 }
 
-const pintaResolveInput = z.union([
+const markResolveInput = z.union([
   StudioGameMarkResolveInputSchema,
   z.object({ resolution: z.literal('claim-rename') }).strict(),
 ])
@@ -318,10 +323,7 @@ export function createStudioGameMarksRoutes({
         if (user instanceof Response) return user
         const markId = IdentityUuidSchema.safeParse((await ctx.params).markId)
         const body = await req.json().catch(() => null)
-        const parsed =
-          tool === 'pinta'
-            ? pintaResolveInput.safeParse(body)
-            : StudioGameMarkResolveInputSchema.safeParse(body)
+        const parsed = markResolveInput.safeParse(body)
         if (!markId.success || !parsed.success)
           return fail(400, 'VALIDATION_ERROR', 'Os dados enviados são inválidos.')
         const id = markId.data.toLowerCase()

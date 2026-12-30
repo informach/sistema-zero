@@ -223,7 +223,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'ci-estudio': 60,
     'ci-pacotes': 75,
     'ci-banco': 60,
-    'ci-multiplayer': 40,
+    'ci-multiplayer': 55,
     'ci-sandbox': 40,
     'ci-demais': 30,
     arquipelago: 20,
@@ -232,6 +232,8 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'multiplayer-baixar-fonte': 90,
     'multiplayer-rede-de-casa': 30,
     'multiplayer-raylib-mac': 30,
+    'multiplayer-exemplos': 90,
+    'multiplayer-exemplos-nativo': 60,
     'studio-storage-macos': 15,
     'desktop-windows': 20,
     'community-kids-e2e': 75,
@@ -239,7 +241,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'community-kids-scenes': 65,
     'virada-browser': 15,
     'studio-e2e-chromium': 50,
-    'studio-e2e-firefox': 20,
+    'studio-e2e-firefox': 30,
     'studio-e2e-firefox-required': 5,
     'studio-e2e-firefox-webgl': 20,
     'studio-e2e-webkit': 20,
@@ -250,6 +252,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'members-image': 25,
     'molda-cenarios-e2e': 25,
     'multiplayer-dispositivos': 60,
+    'multiplayer-mural-familia': 75,
   })
   expect(deploy).toContain('needs: [ci, arquipelago, studio-python-extensions,')
   // O WebKit roda em quatro partes de 20 min cada; o deploy espera o job inteiro (todas as partes).
@@ -547,7 +550,7 @@ echo POST-institutions
 test('Firefox preserva todos os casos em duas partes', () => {
   const matrix = jobs['studio-e2e-firefox']!
   expect(matrix.strategy?.matrix?.shard).toEqual([1, 2])
-  expect(matrix['timeout-minutes']).toBe(20)
+  expect(matrix['timeout-minutes']).toBe(30)
   expect(
     matrix.steps
       .filter((step) => step.run?.includes('bunx playwright test --project=firefox'))

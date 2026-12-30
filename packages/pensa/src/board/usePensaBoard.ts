@@ -9,6 +9,8 @@ import {
   type PensaBoardView,
   PensaBoardViewSchema,
 } from '@sistemazero/core/pensa'
+import { watchCreationGallery } from '@sistemazero/ui/kids/galeria/caixa'
+import { nomeLivre } from '@sistemazero/ui/kids/galeria/nomes'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PensaApiError, type PensaTransport } from '../core/types'
 import { guardarNaAba, lerDaAba, tirarDaAba } from './rascunho-da-aba'
@@ -53,6 +55,7 @@ export function usePensaBoard(
   const [listed, setListed] = useState(false)
   /** O endereço pedia um quadro que não existe mais. */
   const [missing, setMissing] = useState(false)
+  const copyAttempt = useRef<{ id: string; input: PensaBoardSave } | null>(null)
   const [conflict, setConflict] = useState<PensaBoardView | null>(null)
   const pending = useRef<{ id: string; input: PensaBoardSave; covered?: boolean } | null>(null),
     active = useRef(true),
@@ -83,13 +86,22 @@ export function usePensaBoard(
     },
     [dono, confirmDocument],
   )
+  const listRequest = useRef(0)
   const refresh = useCallback(async () => {
     if (singleBoard) return
+    const request = ++listRequest.current
     const rows = PensaBoardListSchema.parse(await transport.request('/boards'))
-    if (!active.current) return
-    setItems(rows)
+    if (!active.current || request !== listRequest.current) return
+    setItems((previous) => (JSON.stringify(previous) === JSON.stringify(rows) ? previous : rows))
+    setError((previous) => (previous === LISTA_PARADA ? null : previous))
     setListed(true)
   }, [transport, singleBoard])
+  useEffect(() => {
+    if (singleBoard || readOnly || board || busy || loading || !listed) return
+    return watchCreationGallery(async () => {
+      if (!lock.current && !current.current) await refresh()
+    })
+  }, [board, busy, listed, loading, readOnly, refresh, singleBoard])
   useEffect(() => {
     active.current = true
     let mounted = true
@@ -163,6 +175,7 @@ export function usePensaBoard(
       pending.current = null
       marcarNaAba(false)
       if (result.conflict) {
+        if (dono && attempt.input.baseRevision > 0) guardarNaAba(dono, attempt.id, attempt.input)
         setConflict(result.board)
         return
       }
@@ -391,8 +404,68 @@ export function usePensaBoard(
       return false
     }
   }
+  /** Só para quadros livres. A cópia da edição local nunca escreve no quadro do outro aparelho.
+   * Se a resposta se perder, repetir o mesmo pedido evita criar uma terceira versão. */
+  async function keepBoth() {
+    if (!board || !conflict || singleBoard || readOnly || lock.current) return false
+    lock.current = true
+    setBusy(true)
+    try {
+      if (!copyAttempt.current) {
+        const name = board.document.title
+          .slice(0, 102)
+          .replace(/[\uD800-\uDBFF]$/, '')
+          .trimEnd()
+        const title = nomeLivre(
+          `${name} (cópia)`,
+          [...items.map((item) => item.title), conflict.document.title],
+          120,
+        )
+        const document = PensaBoardDocumentSchema.parse({ ...board.document, title })
+        const cover = await coverFor?.(document).catch(() => null)
+        if (!active.current) return false
+        copyAttempt.current = {
+          id: crypto.randomUUID(),
+          input: {
+            requestId: crypto.randomUUID(),
+            baseRevision: 0,
+            document,
+            ...(cover ? { cover } : {}),
+          },
+        }
+      }
+      const { id, input } = copyAttempt.current
+      const result = PensaBoardSaveResultSchema.parse(
+        await transport.request(`/boards/${id}`, { method: 'PUT', body: input }),
+      )
+      if (
+        !active.current ||
+        result.conflict ||
+        result.board.id !== id ||
+        current.current?.id !== board.id
+      )
+        return false
+      if (dono) tirarDaAba(dono, board.id)
+      copyAttempt.current = null
+      setBoard(result.board)
+      current.current = result.board
+      confirmDocument(JSON.stringify(result.board.document))
+      setConflict(null)
+      setUndo([])
+      setRedo([])
+      setError(null)
+      await refresh().catch(() => {})
+      return true
+    } catch {
+      return false
+    } finally {
+      lock.current = false
+      if (active.current) setBusy(false)
+    }
+  }
   function resolveConflict(keepLocal: boolean) {
-    if (!conflict || !board) return
+    if (!conflict || !board || lock.current) return
+    copyAttempt.current = null
     if (dono && !keepLocal) tirarDaAba(dono, board.id)
     const doc = keepLocal ? board.document : conflict.document
     setBoard({ ...conflict, document: doc })
@@ -446,6 +519,7 @@ export function usePensaBoard(
     read,
     writeById,
     resolveConflict,
+    keepBoth,
     refresh,
   }
 }

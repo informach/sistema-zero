@@ -95,7 +95,7 @@ export function PlacaDoZappy({
           round.onVerdict('certo')
           onSay('Vamos descobrir juntos!')
         }}
-        className="min-h-16 rounded-[1.25rem] bg-white px-4 text-lg font-black text-slate-900 shadow-[0_0_0_3px_#d6deea,0_5px_0_3px_#b9c6d9] transition active:translate-y-1 disabled:opacity-50"
+        className="min-h-16 rounded-[1.25rem] bg-white px-4 text-lg font-black text-slate-900 shadow-[0_0_0_3px_var(--sz-line),0_5px_0_3px_var(--sz-card-step)] transition active:translate-y-1 disabled:opacity-50"
       >
         <span className="flex items-center gap-2">
           <Check className="size-6" strokeWidth={4} aria-hidden="true" /> Está certo
@@ -109,7 +109,7 @@ export function PlacaDoZappy({
           round.onVerdict('errado')
           onSay('Vamos descobrir juntos!')
         }}
-        className="min-h-16 rounded-[1.25rem] bg-white px-4 text-lg font-black text-slate-900 shadow-[0_0_0_3px_#d6deea,0_5px_0_3px_#b9c6d9] transition active:translate-y-1 disabled:opacity-50"
+        className="min-h-16 rounded-[1.25rem] bg-white px-4 text-lg font-black text-slate-900 shadow-[0_0_0_3px_var(--sz-line),0_5px_0_3px_var(--sz-card-step)] transition active:translate-y-1 disabled:opacity-50"
       >
         <span className="flex items-center gap-2">
           <X className="size-6" strokeWidth={4} aria-hidden="true" /> Não está
@@ -164,7 +164,7 @@ export function FileiraDeAchados({
             className={cn(
               'flex min-h-16 min-w-16 items-center justify-center rounded-2xl p-1.5',
               item
-                ? 'bg-white shadow-[0_0_0_3px_var(--fg-ilha-linha,#a7f3d0)]'
+                ? 'bg-white shadow-[0_0_0_3px_var(--fg-ilha-linha,var(--kz-guardado-suave))]'
                 : 'border-[3px] border-dashed border-slate-300 bg-slate-50',
               tremendo && 'fg-wrong',
             )}
@@ -200,7 +200,7 @@ export function BotaoAcheiTodos({
       disabled={disabled}
       onClick={() => round.onDone(play)}
       className={cn(
-        'sz-display min-h-16 rounded-[1.6rem] bg-white px-5 text-2xl text-[var(--fg-ilha-escura,#047857)] shadow-[0_0_0_3px_var(--fg-ilha-linha,#a7f3d0),0_7px_0_3px_var(--fg-ilha-linha,#a7f3d0)] transition active:translate-y-1 disabled:opacity-50 sm:min-h-20 sm:text-[1.75rem]',
+        'sz-display min-h-16 rounded-[1.6rem] bg-white px-5 text-2xl text-[var(--fg-ilha-escura,var(--kz-verde-degrau))] shadow-[0_0_0_3px_var(--fg-ilha-linha,var(--kz-guardado-suave)),0_7px_0_3px_var(--fg-ilha-linha,var(--kz-guardado-suave))] transition active:translate-y-1 disabled:opacity-50 sm:min-h-20 sm:text-[1.75rem]',
         className,
       )}
     >

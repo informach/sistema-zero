@@ -676,8 +676,9 @@ jobs:
     name: ci-multiplayer
     needs: [multiplayer-kernel]
     runs-on: ubuntu-24.04
-    # MP-56: a fundação roda também os dez mil interleavings das salas contra o Postgres.
-    timeout-minutes: 40
+    # Em 52827133646 a medição começou aos 38 min, depois do kernel e dos dez mil
+    # interleavings no Postgres. Reservar tempo para concluir a medição e o fuzz.
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v5
 
@@ -1028,6 +1029,7 @@ jobs:
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/arquipelago_test
       - name: Cliente e recuperação com API e banco
+        id: ensaios
         working-directory: packages/arquipelago
         run: bun test tests
         env:
@@ -1041,6 +1043,37 @@ jobs:
       - name: Instalar Chromium para a prova do jogo
         working-directory: packages/arquipelago
         run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Aventura compilada nas duas ilhas com entrada por teclado e toque
+        id: controles
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: controles
+          LIST: faisca
+      - name: Nove atrações e castelo com decodificação local
+        id: parque
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: parque
+          LIST: visionario
+          SEM_WORKER: '1'
+      - name: Referência espacial e repetição de comandos nas duas ilhas
+        id: repeticao
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: repetir
+          LIST: construtor
+      - name: Relatório de engenharia da aventura
+        if: always()
+        working-directory: packages/arquipelago
+        run: node playground/relatorio-aventura.mjs
+        env:
+          ENSAIOS: ${{ steps.ensaios.outcome }}
+          CONTROLES: ${{ steps.controles.outcome }}
+          PARQUE: ${{ steps.parque.outcome }}
+          REPETICAO: ${{ steps.repeticao.outcome }}
       - name: Recuperação de tempo no navegador
         working-directory: packages/arquipelago
         run: bun run test:tempo-browser
@@ -1437,6 +1470,222 @@ jobs:
         with:
           name: multiplayer-raylib-mac-${{ github.sha }}
           path: .cache/multiplayer-raylib-mac
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # MP-51: a tela de cada exemplo de referência (os 30 exemplos e os três híbridos) no editor de
+  # verdade, pela galeria da equipe (aba "Quatro jogadores", só admin): os 17 JavaScript no
+  # playground e os 16 Python na bancada do editor com a release de QA. Em cada um: as quatro telas
+  # abrem, cada jogador anda só o seu personagem pela seta da tela dele, o Jogador 1 joga o que o
+  # exemplo pede e o placar de cada tela é o que a sala (kernel qualificado) confirmou. Os
+  # exemplos Python saem depois pelo "Baixar o código" do mesmo editor (zips no artefato), e o job
+  # `multiplayer-exemplos-nativo` roda esses zips no pacote local. Três navegadores, cada um em
+  # duas partes (`--shard`), como as outras provas do Multiplayer no navegador.
+  multiplayer-exemplos:
+    name: multiplayer-exemplos-${{ matrix.navegador }}-${{ matrix.parte }}
+    needs: [multiplayer-kernel, ci-sandbox]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        navegador: [chromium, firefox, webkit]
+        parte: [1, 2]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar o navegador do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps ${{ matrix.navegador }}
+
+      # O WebGL dos motores 3D e do Raylib no Firefox e no WebKit do runner sem placa de vídeo: com
+      # janela, no xvfb com o GL do Mesa (docs/qa/multiplayer/WEBKIT-ONLINE-20261223.md).
+      - name: GL por software e tela virtual para o WebGL
+        run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para o laboratório
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      - name: Compilar o playground de produção antes da prontidão do servidor
+        working-directory: packages/studio
+        timeout-minutes: 5
+        env:
+          E2E_PORT: '5197'
+        run: node scripts/serve-e2e.ts --build-only
+
+      - name: Os exemplos JavaScript na galeria da equipe e nas quatro telas
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+          E2E_PORT: '5197'
+          PLAYWRIGHT_WEBGL_WINDOW: '1'
+        run: >-
+          xvfb-run -a -s "-screen 0 1440x1000x24"
+          bunx playwright test --config playwright.multiplayer-reference-examples.config.ts
+          --project=${{ matrix.navegador }} --shard=${{ matrix.parte }}/2
+
+      # O CPython exato do compilador das regras (analisador Python) da bancada.
+      - uses: actions/setup-python@v5
+        if: ${{ !cancelled() }}
+        id: python-analisador
+        with:
+          python-version: '3.14.2'
+
+      - name: Reutilizar o Pyodide verificado nesta execução
+        if: ${{ !cancelled() && needs.ci-sandbox.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: studio-python-vendor-${{ github.sha }}
+          path: .cache/studio-python-runtime/vendor
+
+      - name: Release de QA do Python com o Multiplayer
+        if: ${{ !cancelled() }}
+        working-directory: packages/studio
+        run: |
+          out=$(bun --no-env-file e2e-runtime/fixtures/multiplayer-python-authoring/release.ts | tail -n 1)
+          node -e '
+            const r = JSON.parse(process.argv[1]); const path = require("node:path")
+            const lines = [
+              "PYTHON_PROBE_DISTRIBUTION_DIRECTORY=" + path.resolve(r.directory),
+              "PYTHON_PROBE_DISTRIBUTION_SHA256=" + r.hash,
+              "PYTHON_PROBE_RELEASE_FILE=" + path.resolve(r.release),
+              "PYTHON_PROBE_RELEASE_MANIFEST_SHA256=" + r.releaseHash,
+            ]
+            require("node:fs").appendFileSync(process.env.GITHUB_ENV, lines.join("\n") + "\n")
+          ' "$out"
+
+      - name: Os exemplos Python na galeria da equipe, nas quatro telas e no Baixar o código
+        if: ${{ !cancelled() }}
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+          MP51_BAIXADOS: ${{ github.workspace }}/.cache/mp51-baixados
+          PLAYWRIGHT_WEBGL_WINDOW: '1'
+        run: >-
+          xvfb-run -a -s "-screen 0 1440x1900x24"
+          bunx playwright test --config playwright.python-multiplayer-reference-examples.config.ts
+          --project=${{ matrix.navegador }} --shard=${{ matrix.parte }}/2
+
+      - name: Guardar os zips baixados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mp51-baixados-${{ matrix.navegador }}-${{ matrix.parte }}-${{ github.sha }}
+          path: .cache/mp51-baixados
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Publicar diagnóstico Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-exemplos-${{ matrix.navegador }}-${{ matrix.parte }}
+          path: |
+            packages/studio/.cache/multiplayer-reference-examples-results
+            .cache/python-multiplayer-reference-examples-browser
+          retention-days: 7
+          include-hidden-files: true
+
+  # MP-51: os exemplos de referência Python que o "Baixar o código" entregou, rodando no pacote
+  # local nos três sistemas (como o `multiplayer-pacote-local`): a sala, quatro computadores com o
+  # jogo do exemplo e o quinto recusado. Ninguém aperta teclas: o módulo do ensaio
+  # (`testes/ensaio_exemplo.py`, só no venv do ensaio) põe as setas na porta do motor e as teclas do
+  # exemplo na biblioteca gráfica; o fim confere a mesma decisão da sala nos quatro e o resultado
+  # que o exemplo promete. Ubuntu roda os zips do Chromium; Windows, os do Firefox; o Mac, os do
+  # WebKit (o motor do Safari), com o OpenGL por software da Apple para o Raylib com janela.
+  multiplayer-exemplos-nativo:
+    name: multiplayer-exemplos-nativo-${{ matrix.os }}
+    needs: [multiplayer-exemplos]
+    if: ${{ !cancelled() }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            navegador: chromium
+          - os: windows-latest
+            navegador: firefox
+          - os: macos-latest
+            navegador: webkit
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - name: Usar o diretório temporário dedicado do runner
+        if: runner.os == 'Windows'
+        run: |
+          echo "TEMP=$RUNNER_TEMP" >> "$GITHUB_ENV"
+          echo "TMP=$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - name: Tela virtual e OpenGL por software (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 mesa-utils
+      # O runner Windows não tem placa de vídeo: o Raylib precisa de OpenGL 3.3. Mesa (llvmpipe),
+      # conferido pelo hash, ao lado do python.exe base (o que o venv executa).
+      - name: OpenGL por software no Windows do CI (Mesa llvmpipe)
+        if: runner.os == 'Windows'
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/mesa.7z" https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z
+          echo "c84f03ab5732298821e9d72c9d459f5301a1f1a98ce9a195f0e5fabfc8056d08  $RUNNER_TEMP/mesa.7z" | sha256sum -c -
+          7z x -y -o"$RUNNER_TEMP/mesa" "$RUNNER_TEMP/mesa.7z" > /dev/null
+          base="$(cygpath -u "$(python -c 'import sys; print(sys.base_prefix)')")"
+          cp "$RUNNER_TEMP"/mesa/x64/*.dll "$base/"
+          echo "GALLIUM_DRIVER=llvmpipe" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mp51-baixados-*-${{ github.sha }}
+          merge-multiple: true
+          path: .cache/mp51-baixados
+      - name: Os exemplos Python baixados, com quatro computadores e o quinto recusado
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: python
+        run: |
+          mkdir -p .cache/multiplayer-exemplos-nativo
+          comando=(bun --no-env-file scripts/test-local-multiplayer.ts --python python
+            --baixados .cache/mp51-baixados --navegadores ${{ matrix.navegador }} --exemplos
+            --pasta "$RUNNER_TEMP/mp51" --relatorio ".cache/multiplayer-exemplos-nativo/${{ matrix.os }}.json")
+          # macOS do GitHub sem placa de vídeo: o Raylib abre a janela com o OpenGL por software
+          # da Apple, só no ambiente do ensaio (MP-49 simulado).
+          if [ "$RUNNER_OS" = macOS ]; then comando+=(--gl-por-software-mac); fi
+          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1280x1024x24" "${comando[@]}"; else "${comando[@]}"; fi
+      - name: Guardar o relatório dos exemplos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-exemplos-nativo-${{ matrix.os }}-${{ github.sha }}
+          path: .cache/multiplayer-exemplos-nativo
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
@@ -1941,9 +2190,9 @@ jobs:
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    # The complete suite plus 100 native room restarts exceeded one runner's 20m.
-    # Preserve every case and its deadline; distribute them across isolated runners.
+    # Em 52827133646 a segunda parte atingiu 20 min antes de publicar o diagnóstico.
+    # Manter as duas partes, os prazos do Playwright e as verificações de cada caso.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -2779,12 +3028,115 @@ jobs:
           retention-days: 7
           include-hidden-files: true
 
+  # MP-45: a sala do jogo de outro autor a partir da publicação no Mural e a sala do adulto pelo
+  # convite do Família, no navegador, sobre o ensaio das telas da criança com o Estúdio dela, o Mural
+  # (o serviço de versões do studio-runtime, o bucket privado do R2 e o Hub do ensaio) e o build de
+  # produção do Kids e do Família, nos três navegadores.
+  multiplayer-mural-familia:
+    name: multiplayer-mural-familia
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar Chromium, Firefox e WebKit do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium firefox webkit
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para a sala
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      # O mesmo build do app Kids do ensaio das telas da criança (`multiplayer-online-browser`), com o
+      # Família do ensaio no "É adulto?" do convite.
+      - name: Compilar o app Kids para o ensaio do Mural e do Família
+        working-directory: packages/community-kids
+        timeout-minutes: 15
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          APP_PUBLIC_URL: https://127.0.0.1:5420
+          GATEWAY_URL: http://127.0.0.1:3000
+          JWT_ISSUER: sz-ensaio-auth
+          JWT_AUDIENCE: sz-ensaio
+          JWT_JWKS_URL: http://127.0.0.1:3000/auth/.well-known/jwks.json
+          MEMBER_SHELL_HMAC_SECRET: segredo-hmac-do-member-shell-de-teste-0001
+          CREATION_CLEANUP_CRON_SECRET: segredo-da-limpeza-do-ensaio-das-salas
+          PARENT_GATE_HMAC_SECRET: segredo-do-portao-dos-pais-do-ensaio-das-salas
+          COMMUNITY_URL: https://127.0.0.1:5430
+        run: bun run build
+
+      # O build de produção do Família, com a origem do socket da sala na CSP (a porta única dele).
+      - name: Compilar o app Família para o ensaio do adulto
+        working-directory: packages/familia
+        timeout-minutes: 15
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          APP_PUBLIC_URL: https://127.0.0.1:5430
+          GATEWAY_URL: http://127.0.0.1:3000
+          JWT_ISSUER: sz-ensaio-auth
+          JWT_AUDIENCE: sz-ensaio
+          JWT_JWKS_URL: http://127.0.0.1:3000/auth/.well-known/jwks.json
+          MEMBER_SHELL_HMAC_SECRET: segredo-hmac-do-member-shell-de-teste-0001
+          KIDS_COMMUNITY_URL: https://127.0.0.1:5420
+          MULTIPLAYER_SOCKET_URL: https://127.0.0.1:5430
+        run: bun run build
+
+      # As contas do ensaio são fixas: cada navegador com o seu ensaio, que nasce de novo. Cada
+      # navegador é um passo, com a sua pasta de resultados: a falha de um não esconde os outros.
+      - name: Sala do jogo do Mural e sala do adulto no Chromium
+        working-directory: packages/studio
+        env:
+          PLAYWRIGHT_OUTPUT_DIR: .cache/multiplayer-online-mural-familia-results/chromium
+        run: bunx playwright test --config playwright.multiplayer-online-mural-familia.config.ts --project=chromium
+
+      - name: Sala do jogo do Mural e sala do adulto no Firefox
+        if: ${{ !cancelled() }}
+        working-directory: packages/studio
+        env:
+          PLAYWRIGHT_OUTPUT_DIR: .cache/multiplayer-online-mural-familia-results/firefox
+        run: bunx playwright test --config playwright.multiplayer-online-mural-familia.config.ts --project=firefox
+
+      - name: Sala do jogo do Mural e sala do adulto no WebKit
+        if: ${{ !cancelled() }}
+        working-directory: packages/studio
+        env:
+          PLAYWRIGHT_OUTPUT_DIR: .cache/multiplayer-online-mural-familia-results/webkit
+        run: bunx playwright test --config playwright.multiplayer-online-mural-familia.config.ts --project=webkit
+
+      - name: Publicar diagnóstico Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-mural-familia
+          path: packages/studio/.cache/multiplayer-online-mural-familia-results
+          retention-days: 7
+          include-hidden-files: true
+
   deploy-staging:
     name: deploy-staging
     # MP-60: as provas do Multiplayer que a produção exige (`productionMultiplayerProofs`) também
     # seguram a staging: navegador, modos, Python e aparelhos entram ao lado do pacote local (e do
     # botão Baixar, da rede de casa e do Raylib com janela no Mac, MP-49 simulado).
-    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, multiplayer-baixar-fonte, multiplayer-rede-de-casa, multiplayer-raylib-mac, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, studio-e2e-webkit-required, multiplayer-kernel, members-image, molda-cenarios-e2e, multiplayer-online-browser, multiplayer-online-modos, multiplayer-python-browser, multiplayer-dispositivos]
+    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, multiplayer-baixar-fonte, multiplayer-rede-de-casa, multiplayer-raylib-mac, multiplayer-exemplos, multiplayer-exemplos-nativo, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, studio-e2e-webkit-required, multiplayer-kernel, members-image, molda-cenarios-e2e, multiplayer-online-browser, multiplayer-online-modos, multiplayer-python-browser, multiplayer-dispositivos, multiplayer-mural-familia]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04

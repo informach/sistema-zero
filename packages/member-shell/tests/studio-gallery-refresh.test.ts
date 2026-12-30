@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { watchStudioGallery } from '../src/lib/studio-gallery-refresh'
+import { watchCreationGallery } from '@sistemazero/ui/kids/galeria/caixa'
 
 function setup(pull: () => Promise<void> = async () => {}) {
   let clock = 0
@@ -17,7 +17,7 @@ function setup(pull: () => Promise<void> = async () => {}) {
     },
   })
   const page = Object.assign(new EventTarget(), { visibilityState: 'visible' })
-  const stop = watchStudioGallery(
+  const stop = watchCreationGallery(
     () => {
       calls.push(clock)
       return pull()
@@ -54,14 +54,16 @@ function setup(pull: () => Promise<void> = async () => {}) {
   }
 }
 
-test('preserva a leitura inicial e busca envios tardios sem manter uma consulta periódica', async () => {
+test('continua buscando envios tardios após várias leituras enquanto a galeria está visível', async () => {
   const s = setup()
   expect(s.calls).toEqual([])
   await s.runTimer()
   await s.runTimer()
-  expect(s.calls).toEqual([18000, 78000])
-  expect(s.schedule.size).toBe(0)
+  for (let i = 0; i < 6; i++) await s.runTimer()
+  expect(s.calls).toEqual([12000, 24000, 36000, 48000, 60000, 72000, 84000, 96000])
+  expect(s.schedule.size).toBe(1)
   s.stop()
+  expect(s.schedule.size).toBe(0)
 })
 
 test('ao retornar à galeria, visibilidade e foco juntos geram uma única leitura', async () => {
@@ -91,7 +93,10 @@ test('sem rede não consulta, reconecta e recupera uma leitura que falhou', asyn
   s.fire('online')
   await Promise.resolve()
   await s.runTimer()
-  expect(s.calls).toHaveLength(2)
+  expect(s.calls).toEqual([0, 24000])
+  await s.runTimer()
+  await s.runTimer()
+  expect(s.calls).toEqual([0, 24000, 72000, 132000])
   s.stop()
 })
 

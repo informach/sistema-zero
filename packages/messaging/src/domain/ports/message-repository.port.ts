@@ -32,6 +32,8 @@ export interface MessageRepository {
    * Seguro com várias réplicas. Retorna os agregados em SENDING.
    */
   claimDueEmail(limit: number, now: Date, leaseMs: number): Promise<Message[]>
+  /** Consulta sem reserva. O claim ainda deve disputar a mensagem com outras réplicas. */
+  hasDueWhatsApp(now: Date): Promise<boolean>
   /** Reivindica UMA mensagem de WhatsApp devida (SKIP LOCKED, mesmo lease/reaper). */
   claimNextWhatsApp(now: Date, leaseMs: number): Promise<Message | null>
 

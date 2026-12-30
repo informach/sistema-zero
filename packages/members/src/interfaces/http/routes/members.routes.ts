@@ -421,6 +421,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
   const usageActor = (headers: Record<string, string | undefined>) => ({
     userId: resolveUserId(headers),
     accountId: resolveAccountId(headers),
+    firstClock: () => ownGamification().firstUsageClock(gamificationActor(headers, 'kids')),
     counted: headers['x-auth-kids-context'] === 'student' && !headers['x-auth-impersonator-id'],
   })
   const zappyActorAccess = async (actor: {
