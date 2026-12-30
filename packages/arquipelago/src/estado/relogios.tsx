@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { ALTURA_DA_TERRA, CENTRO_DA_CASA } from '../mundo/medidas'
 import { passarTempoDoBicho } from '../sistemas/bichos'
 import {
@@ -28,9 +28,14 @@ import { PAINEL_DA_MORADA } from './morada'
  * O que corre com o tempo, fora da cena: necessidades (e as do bicho adotado), o cochilo quando a
  * energia acaba, a posição guardada de vez em quando e a conta do tempo livre.
  */
-export function Relogios() {
+export function Relogios({ aventura = false }: { aventura?: boolean } = {}) {
   const { loja, controle, plataforma, rastro, pedidos, gerenteTempo, movimento } = useJogo()
 
+  // A troca de cena não pode encerrar a sessão de tempo do perfil.
+  const naAventura = useRef(aventura)
+  useEffect(() => {
+    naAventura.current = aventura
+  }, [aventura])
   // O fim do tempo no fim da ação (N07): avisa uma vez e encerra quando a ação acaba.
   useEffect(() => {
     let avisou = false
@@ -69,6 +74,11 @@ export function Relogios() {
       if (!ativo) return
       if (gerenteTempo && !gerenteTempo.verificar()) return
       segundos++
+      // As necessidades e a posição do mundo clássico não avançam na aventura.
+      if (naAventura.current) {
+        if (segundos % 10 === 0) gerenteTempo?.pulsar()
+        return
+      }
 
       // Cochilando no lugar: depois de uns segundos, acorda em casa com a energia de volta.
       if (s.cochilando) {

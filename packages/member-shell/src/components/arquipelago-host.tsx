@@ -300,7 +300,7 @@ export function criarPlataformaDoArquipelago(opcoes: {
    */
   versao?: number
   publico: PublicoJogo
-  perfil: { id: string; primeiroNome: string }
+  perfil: Plataforma['perfil']
   voltarPara: string
   abrirFerramenta?: (pedido: PedidoDeFerramenta) => Promise<ResultadoDeFerramenta>
 }): Plataforma {
@@ -393,7 +393,7 @@ export function criarPlataformaDoArquipelago(opcoes: {
  */
 export function ArquipelagoHost(props: {
   publico: PublicoJogo
-  perfil: { id: string; primeiroNome: string }
+  perfil: Plataforma['perfil']
   voltarPara: string
   narrationEnabled?: boolean
   /**
@@ -444,7 +444,7 @@ export function ArquipelagoHost(props: {
   /** A versão combinada com o jogo (a mesma porta para o avatar que volta do "vestir"). */
   const versaoDoJogo = useRef<number | undefined>(undefined)
   const { publico, voltarPara } = props
-  const { id, primeiroNome } = props.perfil
+  const { id, primeiroNome, faixa } = props.perfil
 
   useEffect(() => {
     let vivo = true
@@ -597,7 +597,7 @@ export function ArquipelagoHost(props: {
         criarPlataformaDoArquipelago({
           versao,
           publico,
-          perfil: { id, primeiroNome },
+          perfil: { id, primeiroNome, faixa },
           voltarPara,
           abrirFerramenta,
         }),
@@ -621,7 +621,7 @@ export function ArquipelagoHost(props: {
       pendente.current = null
       montagem?.desmontar()
     }
-  }, [publico, id, primeiroNome, voltarPara])
+  }, [publico, id, primeiroNome, faixa, voltarPara])
 
   return (
     // A moldura usa estilo próprio (não classes): o jogo ocupa a tela em qualquer app que hospede.

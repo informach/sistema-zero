@@ -9,6 +9,7 @@ import {
 } from '@sistemazero/arquipelago-contracts'
 import { Component, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from 'zustand'
+import { Aventura } from './aventura'
 import { criarControle, ligarTeclado } from './controles/controle'
 import { ligarGamepad } from './controles/gamepad'
 import { abrirAbertura, lerAberturaVista } from './estado/abertura'
@@ -185,6 +186,8 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
     pedidos: { teleporte: null, chaoChegando: new Set(), olharPara: null, conversa: null },
     movimento: criarMovimento(),
   }
+  if (plataforma.publico === 'kids' && plataforma.perfil.faixa)
+    return { tipo: 'pronto', contexto, fila }
   // A abertura na primeira vez (uma vez por perfil no aparelho) já abre antes do primeiro quadro:
   // o HUD nem pisca por baixo dela.
   if (
@@ -287,18 +290,25 @@ function JogoPronto({
   const tempoPausado = useStore(contexto.loja, (s) => s.tempoPausado)
   const tempoSincronizando = useStore(contexto.loja, (s) => s.tempoSincronizando)
   const naAbertura = useStore(contexto.loja, (s) => s.painelAberto === PAINEL_DA_ABERTURA)
-  useEffect(() => ligarTeclado(contexto.controle), [contexto])
+  const [classico, abrirClassico] = useState(false)
+  const faixa =
+    contexto.plataforma.publico === 'kids' && !classico
+      ? contexto.plataforma.perfil.faixa
+      : undefined
+  useEffect(() => (faixa ? undefined : ligarTeclado(contexto.controle)), [contexto, faixa])
   // O Start do controle faz o que o Esc faz: fecha o painel aberto, senão abre ou fecha o menu.
   useEffect(
     () =>
-      ligarGamepad(contexto.controle, () => {
-        const s = contexto.loja.getState()
-        if (salvamentoPausado(s.salvamentoSituacao)) return
-        if (s.tempoPausado || s.ferramentaAberta) return
-        if (s.painelAberto !== null) s.abrirPainel(null)
-        else s.abrirMenu(!s.menuAberto)
-      }),
-    [contexto],
+      faixa
+        ? undefined
+        : ligarGamepad(contexto.controle, () => {
+            const s = contexto.loja.getState()
+            if (salvamentoPausado(s.salvamentoSituacao)) return
+            if (s.tempoPausado || s.ferramentaAberta) return
+            if (s.painelAberto !== null) s.abrirPainel(null)
+            else s.abrirMenu(!s.menuAberto)
+          }),
+    [contexto, faixa],
   )
   useEffect(() => {
     if (!fila) return
@@ -315,20 +325,26 @@ function JogoPronto({
   // Com os primeiros passos andando, a boas-vindas é a primeira fala deles.
   useEffect(() => {
     const s = contexto.loja.getState()
-    if (s.painelAberto === PAINEL_DA_ABERTURA) return
+    if (faixa || s.painelAberto === PAINEL_DA_ABERTURA) return
     if (lojaDosPassos(contexto.loja, contexto.plataforma).getState().situacao === 'andando') return
     if (!s.salvamento.casa.portaNova) s.dizer(boasVindas(contexto.plataforma.perfil.primeiroNome))
-  }, [contexto])
+  }, [contexto, faixa])
 
   return (
     <Contexto.Provider value={contexto}>
       <Barreira aoFalhar={aoFalhar}>
-        <Cena aoFalhar={aoFalhar} />
+        {faixa ? (
+          <Aventura faixa={faixa} abrirClassico={abrirClassico} />
+        ) : (
+          <>
+            <Cena aoFalhar={aoFalhar} />
+            <EfeitoDosFantasmas />
+            <EfeitoDasVisitasAdultas />
+            <Hud />
+          </>
+        )}
       </Barreira>
-      <Relogios />
-      <EfeitoDosFantasmas />
-      <EfeitoDasVisitasAdultas />
-      <Hud />
+      <Relogios aventura={!!faixa} />
       {fila ? <SalvamentoDoJogo fila={fila} /> : null}
       {tempoSincronizando && !tempoPausado && !tempoAcabou && !naAbertura ? (
         <div className="arq-dica" role="status" aria-live="polite">
