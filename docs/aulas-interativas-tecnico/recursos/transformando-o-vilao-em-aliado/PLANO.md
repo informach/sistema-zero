@@ -1,6 +1,6 @@
 # Plano Telas Aliadas
 
-[Fundamentação e protocolo de avaliação](../../../aulas-interativas/pais/transformando-o-vilao-em-aliado/pesquisa.md) · [Curso local](../../../aulas-interativas/pais/transformando-o-vilao-em-aliado/index.html#plano)
+[Fundamentação e protocolo de avaliação](../../../aulas-interativas/pais/transformando-o-vilao-em-aliado/pesquisa.md) · [Curso local](../../../aulas-interativas/pais/transformando-o-vilao-em-aliado/index.html#plano) · [Onde, quando e como usar cada ferramenta](FERRAMENTAS.md)
 
 ## Decisões de implementação
 

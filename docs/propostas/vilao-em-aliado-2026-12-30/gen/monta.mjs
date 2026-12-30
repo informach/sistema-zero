@@ -1,0 +1,36 @@
+/** Monta as telas, mede, aponta defeito e fotografa. node gen/monta.mjs [Tela ...] [--abas 2]
+    Com o motor do canvas por perto (support.js, que não vai para o repositório) usa ele; sem ele, a mesma página sem o motor. */
+import { createRequire } from 'node:module'; import { writeFileSync, readFileSync, existsSync, mkdirSync, copyFileSync } from 'node:fs'; import http from 'node:http'
+import { TELAS, ARQ, RAIZ, REPO, doc } from './base.mjs'; import { carrega } from './carrega.mjs'
+await carrega()
+const SUP = [process.env.DC_SUPPORT, ...['docs/propostas/', '.claude/worktrees/fin-faisca-3/docs/propostas/'].map((d) => `${REPO}${d}faisca-uniformizacao-2026-12-24/project/support.js`)].find((f) => f && existsSync(f))
+const a = process.argv.slice(2), i = a.indexOf('--abas'), ABAS = i < 0 ? 2 : +a.splice(i, 2)[1]
+const fila = TELAS.filter((t) => !a.length || a.some((x) => t.arq === x || (x.endsWith('*') && t.arq.startsWith(x.slice(0, -1))))), tot = fila.length
+const O = RAIZ + 'out/project/'; mkdirSync(O, { recursive: true }); mkdirSync(RAIZ + 'shots', { recursive: true }); if (SUP) copyFileSync(SUP, O + 'support.js')
+const TP = { html: 'text/html; charset=utf-8', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png' }
+const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), p = u.includes('/_blob/') ? ARQ[u.split('/_blob/')[1]] : O + u.slice(1); if (!p || !existsSync(p)) return r.writeHead(404).end(); let c = readFileSync(p); if (!SUP && p.endsWith('.dc.html')) c = c.toString().replace(/<script[^>]*support\.js[^>]*><\/script>/, '').replace(/<\/?helmet>/g, ''); r.writeHead(200, { 'content-type': TP[p.split('.').pop()] || 'text/plain', 'cache-control': 'max-age=600' }).end(c) }).listen(0)
+const { chromium } = createRequire(REPO + 'packages/funnel/package.json')('playwright'), b = await chromium.launch(), cx = await b.newContext(), H = existsSync(RAIZ + 'out/alturas.json') ? JSON.parse(readFileSync(RAIZ + 'out/alturas.json', 'utf8')) : {}, ruins = []
+await Promise.all(Array.from({ length: ABAS }, async () => { const pg = await cx.newPage(), err = []
+  pg.on('console', (m) => m.type() === 'error' && err.push(m.text())); pg.on('requestfailed', (r) => err.push('falhou ' + r.url().slice(-60)))
+  for (let t; (t = fila.shift());) { err.length = 0
+    try { const html = t.html(t.w), arq = `${O}${t.arq}.dc.html`, limpo = html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
+      if (/undefined|NaN|\[object/.test(html)) err.push('tem undefined/NaN: ' + (html.match(/.{50}(undefined|NaN|\[object).{20}/s)?.[0] ?? ''))
+      if (/—|–|Vivi|\bpais\b/i.test(limpo)) err.push('palavra proibida ' + limpo.match(/.{20}(—|–|Vivi|\bpais\b)/i)?.[0])
+      writeFileSync(arq, doc(t, html, 900)); await pg.setViewportSize({ width: t.w, height: 700 }); await pg.goto(`http://127.0.0.1:${s.address().port}/${t.arq}.dc.html`)
+      await pg.waitForSelector('.tela', { timeout: 15000 }); await pg.evaluate(() => document.fonts.ready); await pg.waitForLoadState('load')
+      const r = await pg.evaluate(async () => { await Promise.all([...document.images].map((i) => i.decode().catch(() => 0))); const t = document.querySelector('.tela'), W = t.getBoundingClientRect(), ruim = []
+        for (const e of t.querySelectorAll('*')) { if (e.closest('svg') && e.tagName !== 'svg') continue; const c = e.parentElement?.closest('[data-corta]'), q = e.getBoundingClientRect(), tx = (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 34), vis = getComputedStyle(e)
+          if (!q.width || vis.clipPath !== 'none') continue
+          if (!c && (q.right > W.right + 1 || q.left < W.left - 1)) ruim.push('passa: ' + e.tagName + ' ' + tx)
+          if (['BUTTON', 'A', 'H1', 'H2', 'H3', 'H4', 'P', 'SPAN', 'LI', 'B', 'TD', 'SECTION', 'DIV'].includes(e.tagName) && e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 0 && vis.display !== 'inline' && !e.matches('[data-corta]') && !c) ruim.push('estoura: ' + e.tagName + ' ' + tx)
+          if (e.tagName === 'IMG' && !e.naturalWidth) ruim.push('img'); if (['BUTTON', 'A', 'INPUT', 'SELECT'].includes(e.tagName) && vis.display !== 'inline' && (q.height < 43.5 || q.width < 43.5)) ruim.push(`alvo ${Math.round(q.width)}x${Math.round(q.height)}: ` + tx)
+          if (e.children.length === 0 && tx && e.tagName !== 'svg' && parseFloat(vis.fontSize) < 13.5 && !e.closest('[data-mini]')) ruim.push(`letra ${parseFloat(vis.fontSize).toFixed(1)}: ${tx}`)
+          if (e.tagName === 'BUTTON' && e.matches('.btn') && e.scrollWidth > e.clientWidth + 1) ruim.push('botão apertado: ' + tx) }
+        const tw = document.createTreeWalker(t, NodeFilter.SHOW_TEXT); for (let n; (n = tw.nextNode());) { const e = n.parentElement; if (!e || !e.getClientRects().length || e.closest('svg') || getComputedStyle(e).clipPath !== 'none') continue
+          for (const m of n.data.matchAll(/[^\s-]{2,}/g)) { const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].filter((q) => q.width > 0).map((q) => Math.round(q.top))).size > 1) ruim.push('palavra partida: ' + m[0]) } }
+        return { h: Math.ceil(W.height), ruim: [...new Set(ruim)].slice(0, 8), fonte: [...document.fonts].some((x) => x.status === 'loaded') } })
+      H[t.arq] = r.h; writeFileSync(arq, doc(t, html, r.h)); await pg.setViewportSize({ width: t.w, height: Math.min(r.h, 6000) }); await pg.screenshot({ path: `${RAIZ}shots/${t.arq}.png` })
+      const av = [r.fonte ? '' : 'SEM FONTE', ...r.ruim, ...err].filter(Boolean); if (av.length) ruins.push(`${t.arq} ${t.w}x${r.h}: ${av.join(' | ').slice(0, 620)}`)
+    } catch (e) { ruins.push(`${t.arq}: ERRO ${e.stack.split('\n').slice(0, 3).join(' ').slice(0, 300)}`) } } }))
+await b.close(); s.close(); writeFileSync(RAIZ + 'out/alturas.json', JSON.stringify(H))
+console.log(`${tot} telas, ${ruins.length} com aviso${SUP ? '' : ' (sem o motor do canvas)'}`); for (const r of ruins.sort()) console.log(r)
