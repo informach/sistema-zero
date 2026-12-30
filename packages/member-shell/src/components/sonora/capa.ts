@@ -15,7 +15,8 @@ const n = (x: number) => String(Math.round(x * 10) / 10)
 
 /** Os passos que aparecem na capa: a melodia ou, sem ela, a primeira pista que tem som. */
 function passos(p: Arranjo & { band: AgeBand }): (readonly [passo: number, nota: number])[] {
-  if (SONORA[p.band].sequencia) return p.seq.map(([, nota], passo) => [passo, nota])
+  if (SONORA[p.band].sequencia && !p.partes[0]?.camadas)
+    return p.seq.map(([, nota], passo) => [passo, nota])
   for (const pista of ['mel', 'bass', 'bat', 'fx'] as const) {
     const parte = p.partes.find((a) => a[pista].length)
     if (parte) return parte[pista].map((casa) => [Math.floor(casa / 8), casa % 8])

@@ -182,6 +182,93 @@ async function guardarNaoPerde({ novaPagina, origin }) {
   await page.close()
 }
 
+async function editarPistas({ novaPagina, origin }) {
+  const page = await novaPagina()
+  page.setDefaultTimeout(7000)
+  const erros = []
+  page.on('pageerror', (e) => erros.push(e.message))
+  for (const faixa of FAIXAS) {
+    await page.setViewportSize({ width: 1366, height: 650 })
+    await page.goto(`${origin}/?faixa=${faixa}&cena=mesa`)
+    await page.locator('.son-mesa').waitFor()
+    if (PEQUENOS.includes(faixa)) {
+      const casa = (c, i) => page.getByRole('button', { name: new RegExp(`^${c}, casa ${i},`) })
+      const longa = faixa === 'faisca' ? 'Comprida' : 'Longa'
+      await casa('Melodia', 1).click()
+      await botao(page, longa).click()
+      await botao(page, 'Pôr Ré').click()
+      assert.equal(await botao(page, longa).getAttribute('aria-pressed'), 'true')
+      assert.equal(await page.locator('dialog[open],[role=dialog]').count(), 0)
+      await aba('Ritmo')(page)
+      await botao(page, 'Pôr Bumbo').click()
+      await casa('Efeitos', 1).click()
+      await botao(page, 'Pôr Moeda').click()
+      await botao(page, 'Tirar').click()
+      await botao(page, 'Melodia, casa 1, Ré').waitFor()
+      await botao(page, 'Ritmo, casa 1, Bumbo').waitFor()
+      await botao(page, 'Efeitos, casa 1, vazia').waitFor()
+      await casa('Melodia', 1).click()
+      for (const width of [320, 360, 390, 620, 768, 1000, 1024, 1184, 1366]) {
+        await page.setViewportSize({ width, height: width < 1000 ? 844 : 650 })
+        await page.waitForTimeout(110)
+        const quebras = await page
+          .locator('.son-duracao button,.son-escolhas[data-instrumentos] span')
+          .evaluateAll((els) =>
+            els
+              .filter((el) => {
+                const r = document.createRange()
+                r.selectNodeContents(el.lastChild)
+                return r.getClientRects().length > 1 || el.scrollWidth > el.clientWidth + 1
+              })
+              .map((el) => el.innerText),
+          )
+        assert.deepEqual(quebras, [], `${faixa} ${width} ${quebras}`)
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      }
+      await page.setViewportSize({ width: 390, height: 844 })
+      await botao(page, 'Próximas casas').click()
+      await botao(page, 'Casas anteriores').click()
+      await botao(page, 'Melodia, casa 1, Ré').waitFor()
+    } else {
+      await aba('Melodia')(page)
+      const nota = botao(page, 'Dó, passo 1')
+      await nota.click()
+      await botao(page, 'Alongar nota').click()
+      assert.equal(await botao(page, 'Dó, passo 2').getAttribute('aria-pressed'), 'true')
+      const ponta = await botao(page, 'Dó, passo 2').locator('.son-alca').boundingBox()
+      const x = ponta.x + ponta.width / 2,
+        y = ponta.y + ponta.height / 2
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x + 120, y, { steps: 5 })
+      await page.mouse.up()
+      assert.equal(await botao(page, 'Dó, passo 3').getAttribute('aria-pressed'), 'true')
+      await botao(page, 'Desfazer').click()
+      assert.equal(await botao(page, 'Dó, passo 3').getAttribute('aria-pressed'), 'false')
+      if (faixa !== 'construtor') {
+        await botao(page, 'Copiar Melodia para B').click()
+        await botao(page, 'Substituir em B').click()
+        assert.equal(await botao(page, 'Parte B').getAttribute('aria-pressed'), 'true')
+        assert.equal(await botao(page, 'Dó, passo 2').getAttribute('aria-pressed'), 'true')
+      }
+      await aba(
+        faixa === 'construtor'
+          ? 'Juntar'
+          : ['inventor', 'arquiteto'].includes(faixa)
+            ? 'Arranjo'
+            : 'Mixagem',
+      )(page)
+      await botao(page, 'Editar Ritmo, parte A').click()
+      await botao(page, 'Bumbo, passo 1').waitFor()
+    }
+    await botao(page, 'Tocar').click()
+    await botao(page, 'Pausar').waitFor()
+    await botao(page, 'Parar').click()
+  }
+  assert.deepEqual(erros, [])
+  await page.close()
+}
+
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/sonora-browser.tsx',
@@ -191,7 +278,10 @@ await runKidsComponentBrowser(
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
   },
   async (navegador) => {
-    if (!so && !soFaixa) await guardarNaoPerde(navegador)
+    if (!so && !soFaixa) {
+      await guardarNaoPerde(navegador)
+      await editarPistas(navegador)
+    }
     if (process.argv.includes('--sem-telas')) return
     await conferirTelas(navegador, {
       fotos: process.argv.includes('--fotos'),
