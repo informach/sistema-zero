@@ -50,6 +50,7 @@ await runFamiliaComponentBrowser(
     await page.screenshot({ path: join(artifacts, 'confirmar-390.png'), fullPage: true })
     assert.equal(posts.length, 0, 'nada vai ao servidor antes da confirmação')
 
+    await dialog.getByRole('checkbox').check()
     await Promise.all([
       page.waitForURL((url) => url.pathname === '/login/aluno'),
       dialog.getByRole('button', { name: 'Entregar e abrir o Kids de Theo' }).click(),

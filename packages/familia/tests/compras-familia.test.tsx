@@ -130,6 +130,15 @@ describe('Compras: a assinatura da família', () => {
     expect(screen.queryByText('Nova compra')).toBeNull()
     expect(calls.map((c) => c.method)).toEqual(['GET'])
   })
+  test('o pacote anual sem recorrência não oferece um segundo plano', async () => {
+    install({
+      'GET /api/payments/my/subscriptions': () => Response.json({ items: [] }),
+      'GET /api/payments/my/family-subscriptions': () => Response.json({ ...deMariana, items: [] }),
+    })
+    render(<SubscriptionsSection lerFamilia plano={Promise.resolve('active' as const)} />)
+    expect(await screen.findByText('Seu plano está ativo')).toBeTruthy()
+    expect(screen.queryByText('Conhecer os planos')).toBeNull()
+  })
   test('renovação cancelada e primeira cobrança pendente mantêm o histórico sem oferecer outra compra', async () => {
     const cancelada = {
       ...pendente,

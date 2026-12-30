@@ -14,7 +14,7 @@ import {
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Box, Download, Gamepad2, Lightbulb, Palette, Pencil, RotateCcw } from 'lucide-react'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
   acaoDoJogo,
   baixarIdeia,
@@ -50,7 +50,7 @@ const TEXTOS = {
   },
   pinta: {
     secao: 'criacoes-pinta-galeria',
-    titulo: 'Desenhos da galeria do Pinta',
+    titulo: 'Desenhos do Pinta',
     coisas: 'Os desenhos',
     guardados: 'Os desenhos continuam guardados na conta.',
     vazio: 'Ainda não há desenhos do Pinta na conta.',
@@ -64,7 +64,7 @@ const TEXTOS = {
   },
   molda: {
     secao: 'criacoes-molda-galeria',
-    titulo: 'Modelos da galeria do Molda',
+    titulo: 'Criações do Molda',
     coisas: 'Os modelos',
     guardados: 'Os modelos continuam guardados na conta.',
     vazio: 'Ainda não há modelos do Molda na conta.',
@@ -105,12 +105,18 @@ export function JogosDoEstudio({
   decide,
   leitura,
   ferramenta = 'studio',
+  aviso,
+  botoesDeArquivo,
+  extras = [],
 }: {
   profileId: string
   nome: string
   decide: boolean
   leitura: Read<GuardianStudioGames>
   /** Os desenhos do Pinta (19/12/2026): a mesma peça, com as palavras e o endereço dele. */
+  aviso?: string
+  botoesDeArquivo?: (id: string) => ReactNode
+  extras?: ReactNode[]
   ferramenta?: Ferramenta
 }) {
   const t = TEXTOS[ferramenta]
@@ -144,9 +150,10 @@ export function JogosDoEstudio({
             : `${t.coisas} que estão na conta de ${nome}.`
         }
       >
+        {aviso ? <NaoDeuParaLer>{aviso}</NaoDeuParaLer> : null}
         {leitura.state === 'falhou' ? (
           <NaoDeuParaLer>{t.guardados}</NaoDeuParaLer>
-        ) : jogos.length === 0 ? (
+        ) : jogos.length === 0 && extras.length === 0 ? (
           <p className="text-[0.9rem] text-muted-foreground">{t.vazio}</p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2" aria-label={t.titulo}>
@@ -156,10 +163,12 @@ export function JogosDoEstudio({
                 profileId={profileId}
                 jogo={jogo}
                 decide={decide}
+                botoesDeArquivo={botoesDeArquivo?.(jogo.id)}
                 onMudou={mudou}
                 ferramenta={ferramenta}
               />
             ))}
+            {extras}
           </ul>
         )}
       </Secao>
@@ -214,6 +223,7 @@ function Miniatura({ thumb, ferramenta }: { thumb: string | null; ferramenta: Fe
 }
 
 function CartaoDoJogo({
+  botoesDeArquivo,
   profileId,
   jogo,
   decide,
@@ -223,6 +233,7 @@ function CartaoDoJogo({
   profileId: string
   jogo: GuardianStudioGame
   decide: boolean
+  botoesDeArquivo?: ReactNode
   onMudou: (id: string, pendingName: string | null) => void
   ferramenta: Ferramenta
 }) {
@@ -269,6 +280,7 @@ function CartaoDoJogo({
           <span className="text-[0.85rem] text-muted-foreground">{mudouEm(jogo.updatedAt)}</span>
         </div>
       </div>
+      {botoesDeArquivo}
       {jogo.pendingName ? (
         <p className="sz-tag sz-tag-atencao w-fit max-w-full [overflow-wrap:anywhere]">
           Nome novo esperando: {jogo.pendingName}

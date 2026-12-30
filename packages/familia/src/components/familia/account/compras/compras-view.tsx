@@ -27,6 +27,7 @@ import { OrigemDasVagas } from './origem-das-vagas'
  * página inteira (a migalha e o título) mora aqui: a prova de navegador monta o mesmo componente.
  */
 export function ComprasView({
+  plano,
   lotacao,
   vagas,
   contaPropria,
@@ -37,6 +38,7 @@ export function ComprasView({
   escola,
   escolaDepois,
 }: {
+  plano?: Promise<'active' | 'none' | 'unknown'>
   lotacao?: Promise<boolean | undefined>
   vagas?: ReactNode
   /** O `sub` da sessão regular própria; `null` em suporte, perfil e Kids. */
@@ -91,12 +93,15 @@ export function ComprasView({
           ) : null}
         </nav>
       </header>
-      <SubscriptionsSection
-        key={revisao}
-        criancas={criancas}
-        lerFamilia={contaPropria !== null}
-        onDestaque={onDestaque}
-      />
+      <Suspense fallback={<p role="status">Conferindo sua assinatura…</p>}>
+        <SubscriptionsSection
+          plano={plano}
+          key={revisao}
+          criancas={criancas}
+          lerFamilia={contaPropria !== null}
+          onDestaque={onDestaque}
+        />
+      </Suspense>
       {contaPropria ? vagas : null}
       {escola}
       {contaPropria ? (
