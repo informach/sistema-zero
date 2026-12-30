@@ -1,5 +1,5 @@
 import R from '@dimforge/rapier3d-compat'
-import { CORPO, MUNDO } from '../motor'
+import { CORPO, MUNDO, RECUO_OBSTACULO } from '../motor'
 import { camada, grupo } from './camadas'
 
 // As ilhas usam colisores avulsos e o controlador de cápsula. Em Rapier
@@ -47,7 +47,7 @@ export class MundoDasIlhas extends R.World {
       : R.ColliderDesc.cuboid(w / 2, height / 2, d / 2)
     return this.createCollider(
       c
-        .setTranslation(x, base + height / 2 - 0.08, z)
+        .setTranslation(x, base + height / 2 - RECUO_OBSTACULO, z)
         .setRotation({ x: 0, y: Math.sin(ang / 2), z: 0, w: Math.cos(ang / 2) })
         .setCollisionGroups(grupo(home ? camada.casa : camada.mundo)),
     )

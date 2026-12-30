@@ -29,6 +29,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import clipes from './apresentacao/clipes.json'
 import { maosDaCanoa } from './apresentacao/remada'
 import { medirSola } from './apresentacao/sola'
+import { ALTURA_AVATAR } from './motor'
 
 /** Montagem fora do Canvas React. Usa o mesmo catálogo, esqueleto, textura e peças do perfil.
  * A ilha continua disponível com o avatar inicial enquanto as peças estão em trânsito. */
@@ -187,7 +188,7 @@ function animarCorpo(
   const origem = new Vector3(),
     eixo = new Vector3()
   corpo.position.y = -caixa.min.y
-  grupo.scale.setScalar(1.62 / altura)
+  grupo.scale.setScalar(ALTURA_AVATAR / altura)
   liberar.push(() => mixer.stopAllAction())
   signal.addEventListener('abort', soltar, { once: true })
   return {
