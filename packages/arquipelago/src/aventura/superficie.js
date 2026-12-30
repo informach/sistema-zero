@@ -2,7 +2,15 @@ import * as T from 'three'
 import caustica from './agua_caustica.webp'
 import espuma from './agua_espuma.webp'
 import normal from './agua_ondas_normal.webp'
-import { centroDoRio, distanciaDaPassarela, LAGO, MAR, nivel, onda, rio } from './aguas'
+import {
+  amostraDaAgua,
+  centroDoRio,
+  distanciaDaPassarela,
+  LAGO,
+  MAR,
+  perfilDaAgua,
+  rio,
+} from './aguas'
 
 const vertice = `
 uniform float tempo, forca;
@@ -31,7 +39,7 @@ void main(){
  float distancia=length(cameraPosition-mundo);
  vec2 a=texture2D(relevo,p*.078+tempo*vec2(.023,.017)).rg-.5;
  vec2 b=texture2D(relevo,p.yx*.145+tempo*vec2(-.019,.031)).gr-.5;
- vec2 ondula=(a+b)*forca;
+ vec2 ondula=(a+b)*max(.76,forca);
  vec3 n=normalize(vec3(ondula.x*2.7+.042*cos(.46*p.x+.31*p.y+tempo*1.37),1.,ondula.y*2.7));
  float reflexo=pow(1.-max(0.,dot(n,olho)),3.);
  vec3 ceu=vec3(.42,.82,.97);
@@ -42,6 +50,9 @@ void main(){
  float sol=texture2D(fundoLuz,giro+vec2(.02,.015)*tempo).r;
  sol+=texture2D(fundoLuz,giro.yx-vec2(.019,.012)*tempo).g;
  agua+=vec3(.37,.55,.38)*smoothstep(.035,.42,sol)*(1.-smoothstep(1.,5.4,d));
+ // No centro do lago a luz de fundo já se extinguiu. Mantém a leitura da superfície.
+ float crista=.5+.5*sin(1.4*p.x+.74*p.y+tempo*1.64+5.*ondula.y);
+ agua+=vec3(.14,.23,.24)*smoothstep(.16,.64,sol)*(.42+.58*crista);
  agua=mix(agua,ceu,.07+.57*reflexo);
  float brilho=max(0.,dot(n,normalize(olho+normalize(vec3(.48,.76,.41)))));
  agua+=vec3(.95,.94,.63)*pow(brilho,110.);
@@ -54,6 +65,8 @@ void main(){
  float lateral=abs(dot(q,vec2(rastro.w,-rastro.z)));
  float esteira=1.-smoothstep(.035,.32,abs(lateral-(.46+.24*tras)+.25*(ruido-.5)));
  espuma+=esteira*impulso*smoothstep(-.4,1.4,tras)*(1.-smoothstep(1.8,7.,tras))*(.4+ruido);
+ float popa=length(vec2(lateral,tras-1.55));
+ espuma+=.47*impulso*(1.-smoothstep(.017,.164,abs(popa-.75-mod(tempo*1.52,1.65))))*smoothstep(1.,2.2,tras);
  float raio=length(p-anel.xy);
  espuma+=(1.-smoothstep(.016,.094,abs(raio-.32-anel.z*1.85)))*(1.-smoothstep(.2,1.,anel.z));
  // Água em movimento na base das duas quedas.
@@ -213,9 +226,8 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
   let anterior = false,
     passou = -10,
     ultimo = -10
-  function animar({ u, t, reduzir, noite, molhado, barco, velocidade, aerea }) {
+  function animar({ u, t, reduzir, noite, molhado, barco, velocidade, aerea, gotas = 28 }) {
     const agora = reduzir ? 0 : t
-    const lago = nivel(u.x, u.z) === LAGO
     superficies[1].visible = aerea === 1 || Math.hypot(u.x + 92, u.z + 762) < 148
 
     uni.tempo.value = agora
@@ -238,11 +250,13 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     const idade = t - passou
     respingos.visible = !reduzir && (idade < 0.61 || (desliza && velocidade > 0.55))
     if (respingos.visible) {
-      const h = (lago ? LAGO : MAR) + onda(u.x, u.z, t, lago)
+      const agua = amostraDaAgua(perfilDaAgua(u.x, u.z), u.x, u.z, t, u.y)
+      const h = agua.altura
       const entrou = idade < 0.61
       const dx = Math.sin(u.angle),
         dz = Math.cos(u.angle)
-      for (let j = 0; j < 28; j++) {
+      respingos.count = gotas
+      for (let j = 0; j < gotas; j++) {
         const fase = (j * 0.618) % 1
         const k = entrou
           ? Math.max(0, (idade / 0.61 - fase * 0.31) / (1 - fase * 0.31))
@@ -254,7 +268,11 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
         const x = entrou ? r * Math.cos(j * 2.4) : lado * dz - cauda * dx
         const z = entrou ? r * Math.sin(j * 2.4) : -lado * dx - cauda * dz
         const alcance = entrou ? 0.19 + fase * 0.35 : 0.09 + fase * 0.12
-        m.makeTranslation(u.x + x, h + 4 * k * (1 - k) * alcance, u.z + z)
+        m.makeTranslation(
+          u.x + x + k * 0.26 * agua.corrente.x,
+          h + 4 * k * (1 - k) * alcance,
+          u.z + z + k * 0.26 * agua.corrente.z,
+        )
         respingos.setMatrixAt(j, m)
       }
       respingos.instanceMatrix.needsUpdate = true
@@ -277,6 +295,7 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
   }
   return {
     piso,
+    conectarParque: (parque) => parque.mapas(mapas[0], mapas[2]),
     enquadrar,
     animar,
     soltar() {

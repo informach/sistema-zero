@@ -24,8 +24,6 @@ export interface LugarDesenhado {
  * próprio jogo, para o mapa nunca dizer uma coisa e o jogo outra.
  */
 export interface MapaDesenhado {
-  /** O mar já pronto (`public/mapas/<cena>.svg`), quando o nível tem o seu. */
-  cena?: string
   lugares: readonly LugarDesenhado[]
 }
 

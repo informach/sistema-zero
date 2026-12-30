@@ -31,8 +31,9 @@ export interface Trava {
 
 const DO_KIDS = ['packages/community-kids/src', 'packages/member-shell/src']
 const DAS_FERRAMENTAS = ['studio', 'pinta', 'molda', 'pensa', 'ui'].map((p) => `packages/${p}/src`)
-/** As peças; e os jogos das bibliotecas, que entram na trava com o lote deles. */
-const FORA = /^packages\/(?:ui\/src\/kids|member-shell\/src\/components\/activity-library)\//
+/** Só as próprias peças. As bibliotecas têm telas, alternativas e diálogos visíveis no Kids. */
+const FORA = /^packages\/ui\/src\/kids\//
+const BIBLIOTECAS = 'packages/member-shell/src/components/activity-library/'
 
 /**
  * O que abre por cima sem ser a peça `Janela`, com o motivo. Só entra aqui o que a peça não cobre.
@@ -86,7 +87,12 @@ export function contar(): Trava {
     const doKids = DO_KIDS.some((pasta) => nome.startsWith(pasta))
     const contagem: Partial<Record<Desenho, number>> = {}
     for (const [desenho, busca] of Object.entries(DESENHOS) as [Desenho, RegExp][]) {
-      if (desenho === 'controle' && !nome.startsWith('packages/community-kids/src/')) continue
+      if (
+        desenho === 'controle' &&
+        !nome.startsWith('packages/community-kids/src/') &&
+        !nome.startsWith(BIBLIOTECAS)
+      )
+        continue
       if (desenho === 'cor' && !doKids) continue
       if (desenho === 'janela' && PROPRIAS[nome]) continue
       const vezes = texto.match(busca)?.length ?? 0

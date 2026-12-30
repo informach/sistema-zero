@@ -51,8 +51,8 @@ export function prepararRecantos(i, put, safe) {
     put('mesaBosque', 58, 135, 4.1, 0.42, 0.79)
     put('setas', 63, 137, 2.5, 0.37, 0.24)
     for (const lado of [-1, 1]) {
-      put('gancho', 70 + lado * 7, 140, 4, lado > 0 ? Math.PI : 0, 0.4)
-      put('sakura', 70 + lado * 11, 140, 8.5, lado, 0.12)
+      put('gancho', 70 + lado * 7, 134, 4, lado > 0 ? Math.PI : 0, 0.4)
+      put('sakura', 70 + lado * 11, 130, 8.5, lado, 0.12)
       for (let j = 0; j < 6; j++)
         put(j % 2 ? 'pink' : 'daisy', 70 + lado * (7 + j * 0.9), 141 + Math.sin(j), 0.83, j)
     }
@@ -61,6 +61,7 @@ export function prepararRecantos(i, put, safe) {
     put('setas', -92, -35, 2.7, 0.4, 0.36)
     put('setas', -133, -132, 2.7, 0.4, 0.36)
     for (let j = 0; j < 6; j++) {
+      if (j === 3 || j === 4) continue
       put('mush', -27 + j * 7, -132, 1.6, 0)
       put('lampiao', -26 + j * 7, -132, 0.78, 0, 0.52)
     }

@@ -1,6 +1,6 @@
 import * as T from 'three'
+import { LAGO } from './aguas'
 import {
-  especies as bichos,
   pista as circuito,
   concluiuPista,
   desenho,
@@ -10,26 +10,25 @@ import {
   percurso,
   resumo,
 } from './autoria'
-import { caderno, dupla, finais, marcas } from './bilhetes'
+import { marcas } from './bilhetes'
 import { passoSolar, salasDoSol } from './caminhoDoSol'
 import { bilhetes, vinculos } from './caminhosIris'
-import { miniatura } from './cartoes'
 import { montarPracas } from './cenariosMapa'
-import { gravarPagina, locais } from './expedicoes'
+import { producao, trocarAto } from './estreia'
+import { locais } from './expedicoes'
 import { expositor } from './expositor'
+import { cuidadosDoBosque } from './habitats'
+import { diario } from './interface/diario'
 import { cultivar, ponteAberta } from './jornada'
 import { oficina } from './oficinas'
-import { rastros } from './vida'
+import { paginasDoDiario } from './oficinas/paginas'
 
 const ordem = [4, 1, 2, 0, 3, 5]
-const temporadas = ['Luz', 'Vento', 'Jardim', 'Cena']
-const titulo = (id, j, n) => locais[id].grupos[j].split('|')[n + 1]
-const nome = (id, j) => locais[id].grupos[j].split('|')[0]
-const assinatura = (id, v) => v.map((n, j) => titulo(id, j, n)).join(' · ')
 const animal = (id) => id >= 12 && id < 18
 
 export function abrirSegundoMapa({
   perfil,
+  lumi,
   scene,
   parque,
   land,
@@ -63,7 +62,7 @@ export function abrirSegundoMapa({
   const vitrine = expositor(scene, land, perfil, () => {
     if (ativo?.id === 10) desenhar()
   })
-  const pracas = montarPracas({ scene, land, shape, cube, solid, world, g, parque, livro })
+  const pracas = montarPracas({ lumi, scene, land, shape, cube, solid, world, g, parque, livro })
   function passageiro(avatar) {
     const a = ativo
     if (a?.id !== 5 || !a.travessia) return
@@ -102,260 +101,44 @@ export function abrirSegundoMapa({
     tempo = 0,
     passoInicio = 0,
     contar = false
-  const mapa = () => g.mapa ?? { paginas: [] }
-  const pagina = (id) => mapa().paginas.find((s) => s.id === id) ?? { id }
-  const liberado = (id) => locais[id] && (!locais[id].ilha || ponteAberta(g))
-  const concluidas = () => mapa().paginas.filter((p) => p.atual)
-  function guardar(p) {
-    const antes = g.mapa
-    g.mapa = gravarPagina(mapa(), p)
-    if (save()) return true
-    g.mapa = antes
-    return false
-  }
+  const { mapa, pagina, liberado, concluidas, guardar } = paginasDoDiario(g, save)
+  let proximaCena = false
+  const praca = producao({
+    faixa,
+    mapa,
+    pagina,
+    liberado,
+    concluidas,
+    b,
+    go,
+    modal,
+    guardar(praca) {
+      if (leitura) return false
+      const antes = g.mapa
+      g.mapa = { ...mapa(), praca }
+      if (!save()) {
+        g.mapa = antes
+        return false
+      }
+      void perfil.confirmar()
+      return true
+    },
+  })
   let localDeEntrada = ''
-  function previa(p, versao = p.rascunho ? 'rascunho' : 'atual') {
-    if (!p[versao]) return ''
-    const r = versao === 'rascunho'
-    return miniatura(
-      p.id,
-      desenho(
-        p.id,
-        r ? p.rascunho.faixa : faixa,
-        r ? p.rascunho.pecas : p[versao],
-        p.desenhos?.[versao],
-      ),
-    )
-  }
-  function registro(j) {
-    const p = pagina(j + 12),
-      d = p.desenhos?.atual
-    const lugar = ['Lago', 'Casa na árvore', 'Vila', 'Clareira', 'Bosque Rosa', 'Piquenique'][j]
-    const notas = rastros[j]
-      .map((texto, i) =>
-        d?.visitasCampo & (1 << i) ? ['Manhã', 'Tarde', 'Noite'][i] + ' · ' + texto : '',
-      )
-      .filter(Boolean)
-    return [
-      lugar,
-      ...(notas.length ? notas : [p.atual ? locais[p.id].resultado : locais[p.id].convite]),
-    ].join('<br>')
-  }
-  function menu(id, row, indice) {
-    if (id === 'bilheteIris' && marcas[indice]) {
-      const mask = mapa().bilhetes,
-        par = dupla(mask, indice)
-      return [
-        marcas[indice][2],
-        '<p>' +
-          marcas[indice][6] +
-          '</p><p>' +
-          (par ? finais[indice % 3] : 'Procure a marca irmã na outra ilha.') +
-          '</p>' +
-          (mask === 63
-            ? '<p>Íris desembrulhou a receita. Bento assinou a carta de Vila Doce!</p>'
-            : '') +
-          row('segredos', 'Ler os bilhetes', 'Diário de Íris', 'book-open'),
-      ]
-    }
-    if (id === 'boasVindas') {
-      const ultima = mapa().ultima,
-        p = ultima === undefined ? null : pagina(ultima)
-      return [
-        'Minha próxima aventura',
-        (p && liberado(ultima)
-          ? '<div class="ultimaObra">' +
-            previa(p) +
-            '<p>Da última vez · ' +
-            locais[ultima].nome +
-            (p.rascunho ? ' · Rascunho' : ' · Estreia guardada') +
-            '</p></div>'
-          : '') +
-          row('abrirProjeto:10', 'Quero brincar', 'Dirigir a festa no parque', 'ferris-wheel') +
-          row('abrirProjeto:0', 'Quero descobrir', 'Seguir o reflexo sob a passarela', 'star') +
-          (p && liberado(ultima)
-            ? row(
-                'abrirProjeto:' + ultima,
-                'Quero terminar o meu',
-                resumo(
-                  ultima,
-                  desenho(
-                    ultima,
-                    p.rascunho?.faixa ?? faixa,
-                    p.rascunho?.pecas ?? p.atual,
-                    p.desenhos?.rascunho ?? p.desenhos?.atual,
-                  ),
-                ),
-                'play',
-              )
-            : row('build', 'Quero construir', 'Abrir minha casa', 'house')) +
-          row('close', 'Explorar livremente', 'Voltar à ilha', 'compass'),
-      ]
-    }
-
-    const final = sinais.lembrancas.length === 4 && livro.paginas.length === 6 && sinais.bandeira
-    const ultima = mapa().ultima
-    const lista = (ids) =>
-      ids
-        .map((j) => {
-          const l = locais[j],
-            a = pagina(j)
-          return liberado(j)
-            ? row(
-                'abrirProjeto:' + j,
-                previa(a, id === 'museu' ? 'atual' : undefined) + l.nome,
-                (a.rascunho ? 'Continuar · ' : a.atual ? 'Rever · ' : '') +
-                  (l.ilha ? 'Bosque' : 'Faísca'),
-                l.icone,
-                !!a.atual,
-              )
-            : b('bloqueio', l.nome + ' · Acenda o Farol', 'lock-keyhole')
-        })
-        .join('')
-    if (id === 'segundoMapa') {
-      let html = '<p>Íris deixou dois desenhos do mesmo caminho. Descubra por quê.</p>'
-      const recomendados = locais.map((l, i) => i).filter(liberado)
-      const escolha = recomendados[Math.floor(Date.now() / 86400000) % recomendados.length]
-      html += row(
-        'abrirProjeto:' + escolha,
-        'Ideia de hoje',
-        locais[escolha].nome,
-        locais[escolha].icone,
-      )
-      if (ultima !== undefined && liberado(ultima)) {
-        const p = pagina(ultima)
-        html += row(
-          'abrirProjeto:' + ultima,
-          previa(p) + 'Continuar · ' + locais[ultima].nome,
-          p.desenhos?.rascunho || p.desenhos?.atual
-            ? resumo(ultima, desenho(ultima, faixa, null, p.desenhos.rascunho ?? p.desenhos.atual))
-            : assinatura(ultima, p.rascunho?.pecas ?? p.atual ?? locais[ultima].desejo),
-          'play',
-        )
-      }
-      html +=
-        row('boasVindas', 'Escolher meu passeio', 'Brincar, descobrir ou continuar', 'compass') +
-        row('ano', 'As doze aventuras', 'Luz, vento, jardim e cena', 'sun') +
-        row(
-          'bestiario',
-          'Álbum de campo',
-          bichos.filter((_, j) => pagina(j + 12).atual).length + ' de 6 comportamentos',
-          'paw-print',
-        ) +
-        row('segredos', 'Caminhos secretos', 'Pegadas, ruínas e o palco do Sol', 'footprints') +
-        row('museu', 'Meu acervo', concluidas().length + ' criações · Rever e refazer', 'house') +
-        row(
-          'cartasIris',
-          'O segundo mapa',
-          final ? 'Ler a continuação' : 'Depois da carta inteira da Íris',
-          'notebook-pen',
-        ) +
-        row('book', 'Diário de aventuras', '', 'book-open')
-      return ['O segundo mapa da Íris', html]
-    }
-    if (id === 'ano')
-      return [
-        'As doze aventuras',
-        '<p>Comece por onde quiser. Todas as edições ficam aqui.</p>' +
-          temporadas
-            .map((n, k) => '<h3>' + n + '</h3>' + lista([k * 3, k * 3 + 1, k * 3 + 2]))
-            .join('') +
-          row('segundoMapa', 'Voltar', '', 'arrow-left'),
-      ]
-    if (id === 'bestiario')
-      return [
-        'Álbum de campo',
-        bichos
-          .map((n, j) =>
-            row(
-              'abrirProjeto:' + (12 + j),
-              previa(pagina(j + 12)) + n,
-              registro(j),
-              locais[12 + j].icone,
-              !!pagina(12 + j).atual,
-            ),
-          )
-          .join('') + row('segundoMapa', 'Voltar', '', 'arrow-left'),
-      ]
-    if (id === 'segredos')
-      return [
-        'Caminhos secretos',
-        '<p>Procure os sinais nos caminhos mais longos. Use as pistas ou visite os lugares diretamente.</p>' +
-          lista([18, 19, 20, 21, 22]) +
-          caderno(mapa().bilhetes ?? 0, faixa) +
-          row('segundoMapa', 'Voltar', '', 'arrow-left'),
-      ]
-    if (id === 'museu') {
-      const ids = concluidas().map((s) => s.id)
-      return [
-        'Meu acervo',
-        (ids.length
-          ? '<p>Escolha uma criação para rever a estreia ou criar outra versão.</p>' + lista(ids)
-          : '<p>Suas estreias ficarão aqui. A primeira versão de cada projeto é preservada.</p>') +
-          row('abrirProjeto:11', 'Montar minha exposição', 'Escolher obras e versões', 'palette') +
-          row('ano', 'Brincar nas ilhas', '', 'sparkles') +
-          row('segundoMapa', 'Voltar', '', 'arrow-left'),
-      ]
-    }
-    if (id === 'cartasIris') {
-      if (!final)
-        return [
-          'O primeiro mapa',
-          '<p>Reúna as seis páginas, as quatro lembranças e a bandeira para ler a história desde o início. Você já pode brincar nas duas margens assim que abrir a ponte.</p>' +
-            row('sinais', 'Os sinais da Íris', '', 'book-open') +
-            row('segundoMapa', 'Voltar', '', 'arrow-left'),
-        ]
-      const capitulos = [
-        [
-          0,
-          'A carta molhada',
-          'Búzio trouxe um papel que parecia em branco. Quando o barco entrou na sombra, vi a minha estrela torta. Eu tinha desenhado uma seta embaixo dela. Para onde será que apontava?',
-        ],
-        [
-          1,
-          'Onde a luz não chega',
-          'Pitanga iluminou o caminho inteiro. Nada de sapo. Ipê cobriu uma lanterna com a folha e uma pegada apareceu. O sapo precisava da sombra para chegar ao lago.',
-        ],
-        [
-          2,
-          'Duas respostas',
-          'Estrelinha queria uma festa. Búzio queria sossego. Sobrepus os papéis. Por cima, as luzes. Por baixo, um abrigo. O Cinza diminuiu quando deixei as duas respostas na mesma página.',
-        ],
-        [
-          11,
-          'A próxima página',
-          'Vi seu símbolo no Farol e deixei meu lápis aqui. Este segundo mapa é seu. Quando voltar, desenhe outra vez por cima de uma cópia. Eu quero lembrar como começou. — Íris',
-        ],
-      ]
-      let html = ''
-      for (const [j, h, texto] of capitulos) {
-        if (!pagina(j).atual) {
-          html += row('abrirProjeto:' + j, h, locais[j].convite, locais[j].icone)
-          break
-        }
-        html += '<h3>' + h + '</h3>' + previa(pagina(j), 'atual') + '<p>' + texto + '</p>'
-        html += row(
-          'abrirProjeto:' + j,
-          'Revisitar · ' + locais[j].nome,
-          [
-            'Seu percurso está no cais e chegou à festa das margens.',
-            'As folhas que você escolheu dão sombra ao caminho do sapo.',
-            'As lanternas da praça repetem a sua escolha.',
-            'Sua exposição também aparece nas duas casas.',
-          ][[0, 1, 2, 11].indexOf(j)],
-          locais[j].icone,
-        )
-      }
-      return ['Uma carta da Íris', html + row('segundoMapa', 'Voltar', '', 'arrow-left')]
-    }
-    if (id === 'bloqueio')
-      return [
-        'O Bosque dos Bichos',
-        '<p>Leve o filhote ao abrigo e acenda o Farol para abrir a ponte.</p>' +
-          row('mission', 'Ajudar a Capi', '', 'paw-print') +
-          row('segundoMapa', 'Voltar', '', 'arrow-left'),
-      ]
-  }
+  const { previa, menu } = diario({
+    praca,
+    faixa,
+    mapa,
+    pagina,
+    liberado,
+    concluidas,
+    g,
+    livro,
+    sinais,
+    b,
+    go,
+    leitura,
+  })
   function abrir(id, versao, original) {
     if (!liberado(id)) {
       modal('bloqueio')
@@ -468,6 +251,7 @@ export function abrirSegundoMapa({
     const p = pagina(a.id),
       d = { ...a.d },
       antes = [...g.pets]
+    if (animal(a.id) && d.protecao) d.manejo = cuidadosDoBosque[a.id - 12][3]
     if (animal(a.id) && !g.pets.includes(ordem[a.id - 12])) g.pets.push(ordem[a.id - 12])
     const assinatura = emblemas(a.id, d)
     const igual =
@@ -498,8 +282,20 @@ export function abrirSegundoMapa({
     if (guardar(novo)) {
       a.concluido = false
       a.revendo = true
+      a.campo = false
+      a.ensaioCampo = false
       a.recado =
-        (animal(a.id) ? 'Descoberta no álbum. ' : 'Criação guardada. ') + locais[a.id].resultado
+        (animal(a.id) ? 'Descoberta no álbum. ' : 'Criação guardada. ') +
+        (animal(a.id) && d.protecao
+          ? cuidadosDoBosque[a.id - 12][4] + '. Procure seu visitante na praça da Faísca.'
+          : a.id === 1 && d.tracoIris
+            ? 'As pegadas levam ao lago e à Festa das margens.'
+            : ({
+                0: 'Procure a curva do barquinho no Lago da Lua e no Vale.',
+                3: 'Sua fita mostra o vento do Mirante até o primeiro salto.',
+                9: 'As pedras mostram o caminho do parque até a torre.',
+                20: 'Veja a cobertura que cresceu na Vila Cogumelo.',
+              }[a.id] ?? locais[a.id].resultado))
       a.mudou = false
     } else {
       g.pets = antes
@@ -508,6 +304,7 @@ export function abrirSegundoMapa({
   }
   function contexto() {
     return {
+      rioGuardado: pagina(0).desenhos?.atual,
       externo: (linha, botao) => vitrine.botoes(ativo, linha, botao),
       livro,
       paginas: concluidas(),
@@ -570,6 +367,7 @@ export function abrirSegundoMapa({
       return
     }
     if (!ativo) return
+    if (ativo.programa) return praca.painel(ativo, trilhas, opts.reduce)
     const a = ativo,
       id = a.id,
       p = pagina(id)
@@ -736,6 +534,32 @@ export function abrirSegundoMapa({
     desenhar()
   }
   function acao(id, v) {
+    if (ativo?.programa) {
+      if (['sairProjeto', 'pause', 'montarPraca', 'voltarMapa'].includes(id)) {
+        sair()
+        if (id === 'montarPraca') modal(id)
+      } else {
+        if (id === 'outraCena') trocarAto(ativo.programa, +v)
+        if (id === 'vistaLumis') ativo.visor = (ativo.visor + 1) % 3
+        if (id === 'pausarLumis') ativo.pausa = !ativo.pausa
+        if (id === 'avancarLumis' && ++ativo.programa.passo === 4) trocarAto(ativo.programa, 1)
+        desenhar()
+      }
+      return true
+    }
+    if (
+      !ativo &&
+      praca.acao(id, v, (programa) => {
+        parar()
+        ativo = { programa, passo: -1, id: -1, tempo: 0, visor: 0 }
+        container.classList.add('emProjeto')
+        dica.hidden = true
+        trilhas.hidden = false
+        trilhas.scrollTop = 0
+        desenhar()
+      })
+    )
+      return true
     if (id === 'lerEco') {
       const j = Number(v)
       if (perto !== 'eco' + j || !marcas[j] || leitura || ativo) return true
@@ -946,7 +770,7 @@ export function abrirSegundoMapa({
   }
   function tocar(ev, view) {
     const a = ativo
-    if (!a || a.sair || a.passo >= 0 || ev.button !== 0) return
+    if (!a || a.programa || a.sair || a.passo >= 0 || ev.button !== 0) return
     const r = view.getBoundingClientRect()
     const p = new T.Vector2(
       ((ev.clientX - r.left) / r.width) * 2 - 1,
@@ -1049,6 +873,16 @@ export function abrirSegundoMapa({
       }
       return
     }
+    if (Math.hypot(u.x - 13, u.z - 32.8) < 8.8) {
+      dica.hidden = false
+      if (perto !== 'praca') {
+        perto = 'praca'
+        dica.innerHTML =
+          b('montarPraca', 'Estreia dos Lumis', 'sparkles') +
+          b('abrirProjeto:2', 'Festa das margens', 'star')
+      }
+      return
+    }
     let r = Infinity,
       j = -1
     for (const [i, l] of locais.entries()) {
@@ -1063,8 +897,9 @@ export function abrirSegundoMapa({
     const casa = local === '0:0' || local === '1:0'
     const porLocal = j < 0 && vinculo !== undefined && liberado(vinculo)
     if (porLocal) j = vinculo
-    const chave = local + '/' + j + '/' + porLocal
-    dica.hidden = j < 0 && !casa
+    const dobra = (local === '1:2' || local === '1:9') && !!pagina(0).atual && liberado(1)
+    const chave = local + '/' + j + '/' + porLocal + dobra
+    dica.hidden = j < 0 && !casa && !dobra
     if (chave !== perto) {
       perto = chave
       localDeEntrada = local
@@ -1079,6 +914,7 @@ export function abrirSegundoMapa({
         : j < 0
           ? ''
           : b((porLocal ? 'pistaLocal:' : 'abrirProjeto:') + j, locais[j].nome, locais[j].icone)
+      if (dobra) dica.innerHTML += b('abrirProjeto:1', 'Dobra de Íris', 'star')
     }
   }
   function atualizar(u, dt, t, piso) {
@@ -1137,7 +973,27 @@ export function abrirSegundoMapa({
         a.fotoPendente = null
       }
     }
-    pracas.atualizar(u, opts.reduce ? 0.4 : ativo ? ativo.tempo : t, ativo, area >= 0, opts.reduce)
+    if (ativo?.programa && !opts.reduce && !ativo.pausa) {
+      const p = ativo.programa
+      p.tempo += dt
+      if (p.tempo >= 12) {
+        trocarAto(p, 1)
+        desenhar()
+      } else if (Math.floor(p.tempo / 3) !== p.fala) desenhar()
+    }
+    proximaCena =
+      !ativo &&
+      area < 0 &&
+      (Math.hypot(u.x - 13, u.z - 32.8) < 28 ||
+        locais.some((l, i) => i >= 12 && i <= 17 && Math.hypot(u.x - l.x, u.z - l.z) < 21))
+    pracas.atualizar(
+      u,
+      opts.reduce ? 0.4 : ativo ? ativo.tempo : t,
+      ativo,
+      area >= 0,
+      opts.reduce,
+      praca.cartaz,
+    )
   }
   function camera(w, h) {
     if (area >= 0) {
@@ -1161,6 +1017,19 @@ export function abrirSegundoMapa({
       l = locais[id]
     const lateral = matchMedia('(max-height:520px) and (min-width:560px)').matches
     const util = lateral ? h : Math.max(95, h - trilhas.offsetHeight - 25)
+    if (ativo.programa) {
+      const a = [0, 0.48, 0][visor],
+        e = [0.2, 0.49, 1.17][visor],
+        r = Math.max((10 * h) / util, (13 * h) / (lateral ? w * 0.55 : w))
+      cam.aspect = w / h
+      const y = land(13, 32.8) + 1.91
+      cam.position.set(13 + sin(a) * r * cos(e), y + r * sin(e), 32.8 + cos(a) * r * cos(e))
+      cam.lookAt(13, y, 32.8)
+      cam.setViewOffset(w, h, lateral ? w * 0.21 : 0, (h - util) / 2, w, h)
+      cam.updateProjectionMatrix()
+      cam.updateMatrixWorld()
+      return cam
+    }
     const ang = [0, 0.79, -0.89][visor],
       elev = id === 10 ? 0.82 : visor === 1 ? 1.12 : circuito(id) ? 0.98 : 0.58
     const raio = circuito(id)
@@ -1186,6 +1055,25 @@ export function abrirSegundoMapa({
     const olhar = (a, b, c, x, y, z) => {
       cam.position.set(a, b, c)
       cam.lookAt(x, y, z)
+    }
+    if (animal(id)) {
+      const az = [0, 0.2, -0.43][visor],
+        el = [0.34, 1.11, 0.19][visor]
+      const r = Math.max(
+        ((id === 13 ? 9.3 : 7.8) * h) / util,
+        (12.55 * h) / (lateral ? w * 0.55 : w),
+      )
+      const foco =
+        id === 12 ? LAGO + 0.67 : land(l.x, l.z) + (id === 13 ? 1.37 + ativo.d.altura * 1.46 : 1.05)
+      const centro = id === 12 ? l.z - 6.36 : l.z
+      olhar(
+        l.x + sin(az) * r * cos(el),
+        foco + r * sin(el),
+        centro + cos(az) * r * cos(el),
+        l.x,
+        foco,
+        centro,
+      )
     }
     if (id === 0 && visor === 2) olhar(-41, 2.36, 190, -52, 1, 186)
     if (id === 5 && ativo.chegou && visor === 2)
@@ -1235,6 +1123,9 @@ export function abrirSegundoMapa({
     get transicao() {
       return !!ativo?.travessia && !ativo.chegou
     },
+    get horario() {
+      return ativo && animal(ativo.id) && ativo.d.visitasCampo ? ativo.d.rotina : -1
+    },
     get entardecer() {
       return ativo?.id === 10 && ativo.d.dia === 1
     },
@@ -1251,6 +1142,9 @@ export function abrirSegundoMapa({
     },
     get aerea() {
       return area
+    },
+    get pertoDeCena() {
+      return proximaCena
     },
     get animar() {
       return !!ativo && !ativo.pausa

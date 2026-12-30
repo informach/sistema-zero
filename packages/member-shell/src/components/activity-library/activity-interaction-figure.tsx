@@ -1,6 +1,7 @@
 'use client'
 
 import type { ActivityInteractionFigure } from '@sistemazero/core/activity-interactions'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { useId } from 'react'
 import { ExploradorFigura } from './explorador-simulado/figuras'
 
@@ -13,9 +14,18 @@ export function ActivityInteractionFigureView({
   figure,
 }: Readonly<{ figure: ActivityInteractionFigure }>) {
   const id = useId()
+  const kids = usePecasDoKids()
   return (
-    <figure className="space-y-4 rounded-3xl border-2 border-border bg-card p-4 sm:p-5">
-      <figcaption className="sz-display text-xl font-semibold">{figure.title}</figcaption>
+    <figure
+      className={
+        kids
+          ? 'kz-figura-da-atividade'
+          : 'space-y-4 rounded-3xl border-2 border-border bg-card p-4 sm:p-5'
+      }
+    >
+      <figcaption className={kids ? 'kz-titulo' : 'sz-display text-xl font-semibold'}>
+        {figure.title}
+      </figcaption>
       {figure.kind === 'explorador' ? (
         <div className="mx-auto aspect-[520/300] w-full max-w-2xl">
           <ExploradorFigura figure={figure} />
@@ -74,15 +84,15 @@ export function ActivityInteractionFigureView({
 }
 
 const illustrationColors = {
-  ink: '#20334b',
-  primary: 'var(--primary)',
-  teal: '#0b6b74',
-  amber: '#a34a00',
-  blue: '#1b5cf3',
-  violet: '#7036a7',
-  green: '#0b7a3e',
-  red: '#a3271f',
-  paper: '#fafbf7',
+  ink: 'var(--sz-ink)',
+  primary: 'var(--sz-action)',
+  teal: 'var(--kz-teal)',
+  amber: 'var(--kz-laranja)',
+  blue: 'var(--kz-azul)',
+  violet: 'var(--kz-roxo)',
+  green: 'var(--kz-verde)',
+  red: 'var(--kz-vermelho)',
+  paper: 'var(--sz-card)',
 } as const
 
 function Illustration({
@@ -95,7 +105,7 @@ function Illustration({
         viewBox={`0 0 ${figure.width} ${figure.height}`}
         role="img"
         aria-labelledby={`${id}-title ${id}-description`}
-        className="mx-auto block w-full max-w-3xl overflow-hidden rounded-2xl bg-[#fafbf7]"
+        className="mx-auto block w-full max-w-3xl overflow-hidden rounded-2xl bg-[var(--sz-card)]"
       >
         <title id={`${id}-title`}>{figure.title}</title>
         <desc id={`${id}-description`}>{figure.description}</desc>
@@ -163,7 +173,7 @@ function Illustration({
       </svg>
       <details className="rounded-2xl border border-border p-3 text-sm">
         <summary className="min-h-11 cursor-pointer content-center font-semibold focus-visible:outline-2 focus-visible:outline-ring">
-          Ou ler a descrição do desenho
+          Ler a descrição do desenho
         </summary>
         <p className="mt-2 whitespace-pre-line leading-relaxed">{figure.description}</p>
       </details>

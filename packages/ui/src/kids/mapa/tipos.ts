@@ -47,8 +47,6 @@ export interface PedidoDoMapa {
   agora: number | 'fim' | null
   /** No celular, as ilhas abertas além da de agora (posição em `lugares`). */
   abertos?: readonly number[]
-  /** O mar inteiro já desenhado, de 1200 por 600 (Computação da Faísca, onde cada nível tem o seu). */
-  cena?: string
   /** As medidas da faixa, em px. Vêm da tela, para acompanhar "Botões maiores". */
   medidas?: MedidasDoMapa
 }

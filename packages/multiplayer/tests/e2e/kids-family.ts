@@ -27,6 +27,7 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { PUBLICATION_AUTHOR_PATH } from '@sistemazero/core/multiplayer/hosted-play'
 import { HOSTING_DECISIONS_PATH } from '@sistemazero/core/multiplayer/hosting-decision'
 import { PLAY_PEOPLE_PATH } from '@sistemazero/core/multiplayer/invitation'
 import type { UsageStatus } from '@sistemazero/core/usage-time'
@@ -40,6 +41,7 @@ import { profiles } from '../../../auth/src/infrastructure/persistence/drizzle/s
 import { DrizzleUserRepository } from '../../../auth/src/infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from '../../../auth/src/infrastructure/security/bun-password-hasher'
 import { AuthorizeMultiplayerRoomRuntimeService } from '../../../members/src/application/studio/authorize-multiplayer-room-runtime.service'
+import type { HostedPlayService } from '../../../members/src/application/studio/hosted-play.service'
 import { MultiplayerHostingService } from '../../../members/src/application/studio/multiplayer-hosting.service'
 import { MultiplayerPlayPeopleService } from '../../../members/src/application/studio/multiplayer-play-people.service'
 import { AccessDeniedError } from '../../../members/src/domain/entitlement/entitlement.errors'
@@ -57,6 +59,9 @@ export const AUTH_ISSUER = 'sz-ensaio-auth'
 export const AUTH_AUDIENCE = 'sz-ensaio'
 const AUTH_DIR = resolve(import.meta.dir, '../../../auth')
 const KIDS_DIR = resolve(import.meta.dir, '../../../community-kids')
+const FAMILIA_DIR = resolve(import.meta.dir, '../../../familia')
+/** A credencial do R2 do app Kids no armazenamento selado de mentira (`sealedUgc`). */
+export const KIDS_R2_ACCESS_KEY_ID = 'chave-do-ensaio'
 
 async function waitFor(url: string, what: string, child: { exitCode: number | null }, ms: number) {
   const deadline = Date.now() + ms
@@ -81,6 +86,11 @@ export interface AuthService extends GatewayAuth {
   }>
   /** O perfil de uma criança da conta, pronto e com apelido público. */
   child(input: { accountId: string; name: string; publicNickname: string }): Promise<string>
+  /**
+   * MP-45 (ensaio do Mural): a conta dona de cada perfil, lida no banco do Auth (o registro dos
+   * perfis Kids que o Members consulta para comprovar o autor de uma publicação).
+   */
+  owners(ids: readonly string[]): Promise<readonly { userId: string; accountId: string | null }[]>
   stop(): Promise<void>
 }
 
@@ -127,6 +137,8 @@ export async function startAuth(adminDatabaseUrl: string): Promise<AuthService> 
   }
 
   const connection = createDbConnection(databaseUrl, { max: 2 })
+  // A leitura do registro dos perfis (`owners`), direto no banco do Auth.
+  const registry = postgres(databaseUrl, { max: 1, onnotice() {} })
   const users = new DrizzleUserRepository(connection.db)
   const hasher = createBunPasswordHasher()
   return {
@@ -167,10 +179,17 @@ export async function startAuth(adminDatabaseUrl: string): Promise<AuthService> 
         .values({ ...profile.toSnapshot(), admissionState: 'ready' })
       return profile.id
     },
+    async owners(ids) {
+      if (!ids.length) return []
+      const rows = await registry<{ id: string; account_user_id: string | null }[]>`
+        select id, account_user_id from auth.profiles where id = any(${[...ids]}::uuid[])`
+      return rows.map((row) => ({ userId: row.id, accountId: row.account_user_id }))
+    },
     async stop() {
       child.kill('SIGTERM')
       await child.exited
       await connection.close()
+      await registry.end({ timeout: 5 })
     },
   }
 }
@@ -310,6 +329,11 @@ export async function startPlayMembers(
   auth: AuthService,
   runtimePolicy?: StudioRuntimePolicy,
   play?: KidsPlay,
+  /**
+   * MP-45 (ensaio do Mural): o autor da publicação visível no Mural (`PUBLICATION_AUTHOR_PATH`),
+   * pelo `HostedPlayService` do Members com o Hub do ensaio (`mural-publication.ts`).
+   */
+  publicationAuthor?: Pick<HostedPlayService, 'publicationAuthor'>,
 ): Promise<PlayMembers> {
   const token = `token-da-regra-do-editor-do-ensaio-${randomUUID()}`
   const internalToken = `token-interno-do-members-do-ensaio-${randomUUID()}`
@@ -366,6 +390,7 @@ export async function startPlayMembers(
       publicNicknames: proof.publicNicknames,
       standing: proof.standing,
     }),
+    ...(publicationAuthor ? { publicationAuthor } : {}),
   })
   const server = Bun.serve({
     port: 0,
@@ -385,7 +410,11 @@ export async function startPlayMembers(
         body,
       })
       const path = new URL(request.url).pathname
-      if (path === HOSTING_DECISIONS_PATH || path === PLAY_PEOPLE_PATH)
+      if (
+        path === HOSTING_DECISIONS_PATH ||
+        path === PLAY_PEOPLE_PATH ||
+        (publicationAuthor && path === PUBLICATION_AUTHOR_PATH)
+      )
         return routes.handle(request)
       // As leituras do app Kids passam pela borda, que injeta o token interno do Members.
       if (play && request.headers.get('x-internal-token') === internalToken) {
@@ -538,6 +567,18 @@ export async function startKidsApp(input: {
    * leitura dela para a sala, e o serviço de salas só lê desse endereço.
    */
   readonly sealedUgc?: { readonly endpoint: string; readonly bucket: string }
+  /**
+   * MP-45 (ensaio do Mural): a publicação no Mural. O studio-runtime do ensaio (o serviço de
+   * versões, `STUDIO_PRO_RUNTIME_URL`) e o bucket PRIVADO do R2 (`R2_PRIVATE_BUCKET`, no mesmo
+   * armazenamento selado de mentira), onde moram o recibo de propriedade e o retrato jogável.
+   */
+  readonly publications?: {
+    readonly runtimeUrl: string
+    readonly runtimeToken: string
+    readonly privateBucket: string
+  }
+  /** MP-45: a origem do app Família do ensaio (`COMMUNITY_URL`: o "É adulto?" do convite). */
+  readonly familiaOrigin?: string
 }): Promise<KidsApp> {
   const origin = `https://127.0.0.1:${input.publicPort}`
   const port = await availablePort()
@@ -559,8 +600,8 @@ export async function startKidsApp(input: {
       MEMBER_SHELL_HMAC_SECRET: input.memberShellSecret,
       CREATION_CLEANUP_CRON_SECRET: 'segredo-da-limpeza-do-ensaio-das-salas',
       PARENT_GATE_HMAC_SECRET: 'segredo-do-portao-dos-pais-do-ensaio-das-salas',
-      // O Família não existe no ensaio: nada responde nesta porta.
-      COMMUNITY_URL: 'http://127.0.0.1:3999',
+      // Sem o Família no ensaio, nada responde nesta porta.
+      COMMUNITY_URL: input.familiaOrigin ?? 'http://127.0.0.1:3999',
       MULTIPLAYER_FAMILY_CONTROLS: 'on',
       // O socket sai pela porta única (a mesma origem das páginas).
       MULTIPLAYER_SOCKET_URL: origin,
@@ -577,12 +618,19 @@ export async function startKidsApp(input: {
         : input.sealedUgc
           ? {
               R2_ACCOUNT_ID: 'ensaio',
-              R2_ACCESS_KEY_ID: 'chave-do-ensaio',
+              R2_ACCESS_KEY_ID: KIDS_R2_ACCESS_KEY_ID,
               R2_SECRET_ACCESS_KEY: 'segredo-do-ensaio',
               R2_UGC_BUCKET: input.sealedUgc.bucket,
               R2_S3_ENDPOINT: input.sealedUgc.endpoint,
             }
           : {}),
+      ...(input.publications
+        ? {
+            STUDIO_PRO_RUNTIME_URL: input.publications.runtimeUrl,
+            STUDIO_PRO_RUNTIME_TOKEN: input.publications.runtimeToken,
+            R2_PRIVATE_BUCKET: input.publications.privateBucket,
+          }
+        : {}),
       ...(input.pythonFrameOrigins?.length
         ? { STUDIO_PYTHON_FRAME_ORIGINS: JSON.stringify(input.pythonFrameOrigins) }
         : {}),
@@ -591,9 +639,43 @@ export async function startKidsApp(input: {
     stderr: 'inherit',
   })
   const inner = `http://127.0.0.1:${port}`
-  const gatewaySocket = input.gatewayUrl.replace(/^http/, 'ws')
+  const door = openAppDoor({
+    publicPort: input.publicPort,
+    inner,
+    gatewayUrl: input.gatewayUrl,
+    ...(input.storage ? { storage: input.storage } : {}),
+  })
+  try {
+    await waitFor(`${inner}/convidado`, 'O app Kids', app, 120_000)
+  } catch (error) {
+    door.stop(true)
+    app.kill()
+    throw error
+  }
+  return {
+    origin,
+    async stop() {
+      door.stop(true)
+      app.kill('SIGTERM')
+      await app.exited
+    },
+  }
+}
 
-  const door = Bun.serve<Tunnel, never>({
+/**
+ * A porta única de um app do ensaio (o Kids e, no ensaio do Mural, o Família), em HTTPS com o
+ * certificado do ensaio: as páginas e o BFF vão ao app (`inner`); o socket da sala vai à borda. O
+ * túnel só abre o lado do navegador depois que a borda aceitou.
+ */
+function openAppDoor(input: {
+  readonly publicPort: number
+  readonly inner: string
+  readonly gatewayUrl: string
+  readonly storage?: S3Storage
+}) {
+  const { inner } = input
+  const gatewaySocket = input.gatewayUrl.replace(/^http/, 'ws')
+  return Bun.serve<Tunnel, never>({
     port: input.publicPort,
     hostname: '127.0.0.1',
     tls: loopbackCertificate(),
@@ -663,8 +745,55 @@ export async function startKidsApp(input: {
       },
     },
   })
+}
+
+export interface FamiliaApp {
+  /** A origem do app Família no navegador (a porta única dele). */
+  readonly origin: string
+  stop(): Promise<void>
+}
+
+/**
+ * MP-45 (ensaio do Mural): o app Família de verdade (o build standalone, `familia/scripts/
+ * serve-e2e.mjs`) atrás da porta única `publicPort`, como o Kids: a sessão regular do adulto sai do
+ * Auth pela borda (o login da página), e o socket da sala sai pela mesma origem.
+ */
+export async function startFamiliaApp(input: {
+  readonly publicPort: number
+  readonly gatewayUrl: string
+  readonly auth: AuthService
+  readonly memberShellSecret: string
+  /** A origem do app Kids do ensaio (`KIDS_COMMUNITY_URL`: o convite do Kids). */
+  readonly kidsOrigin: string
+}): Promise<FamiliaApp> {
+  const origin = `https://127.0.0.1:${input.publicPort}`
+  const port = await availablePort()
+  const app = Bun.spawn(['node', 'scripts/serve-e2e.mjs'], {
+    cwd: FAMILIA_DIR,
+    env: {
+      PATH: process.env.PATH ?? '',
+      ...(process.env.HOME ? { HOME: process.env.HOME } : {}),
+      NODE_ENV: 'production',
+      NEXT_TELEMETRY_DISABLED: '1',
+      HOSTNAME: '127.0.0.1',
+      PORT: String(port),
+      APP_PUBLIC_URL: origin,
+      GATEWAY_URL: input.gatewayUrl,
+      JWT_JWKS_URL: `${input.gatewayUrl}/auth/.well-known/jwks.json`,
+      JWT_ISSUER: input.auth.issuer,
+      JWT_AUDIENCE: input.auth.audience,
+      MEMBER_SHELL_HMAC_SECRET: input.memberShellSecret,
+      KIDS_COMMUNITY_URL: input.kidsOrigin,
+      MULTIPLAYER_FAMILY_CONTROLS: 'on',
+      MULTIPLAYER_SOCKET_URL: origin,
+    },
+    stdout: 'inherit',
+    stderr: 'inherit',
+  })
+  const inner = `http://127.0.0.1:${port}`
+  const door = openAppDoor({ publicPort: input.publicPort, inner, gatewayUrl: input.gatewayUrl })
   try {
-    await waitFor(`${inner}/convidado`, 'O app Kids', app, 120_000)
+    await waitFor(`${inner}/login`, 'O app Família', app, 120_000)
   } catch (error) {
     door.stop(true)
     app.kill()
@@ -678,6 +807,26 @@ export async function startKidsApp(input: {
       await app.exited
     },
   }
+}
+
+/**
+ * MP-45 (ensaio do Mural): o apelido público do adulto no Família (`PUT /auth/me/public-identity`,
+ * pela borda, com a sessão regular dele), como quem já passou pelas boas-vindas: o login volta direto
+ * ao destino pedido.
+ */
+export async function adultPublicNickname(
+  gatewayUrl: string,
+  account: { email: string; password: string },
+  nickname: string,
+): Promise<void> {
+  const { accessToken } = await login(gatewayUrl, account, 'familia')
+  const saved = await viaGateway(gatewayUrl, '/auth/me/public-identity', {
+    method: 'PUT',
+    bearer: accessToken,
+    body: { nickname, expectedVersion: 0, requestId: randomUUID() },
+  })
+  if (saved.status !== 200)
+    throw new Error(`apelido do adulto recusado (${saved.status}): ${JSON.stringify(saved.body)}`)
 }
 
 /** Uma ida à borda (como o app faria), com o Bearer de quem pede. */

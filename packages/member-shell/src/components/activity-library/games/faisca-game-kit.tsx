@@ -209,7 +209,7 @@ export function AnswerCards({
               aria-label={`${option}`}
               onClick={() => onPick(option)}
               className={cn(
-                'fg-card flex min-h-24 min-w-20 flex-col items-center justify-center gap-2 rounded-2xl border-4 bg-white px-3 py-2 text-sky-700 shadow-[0_5px_0_#bae6fd] transition',
+                'fg-card flex min-h-24 min-w-20 flex-col items-center justify-center gap-2 rounded-2xl border-4 bg-white px-3 py-2 text-sky-700 shadow-[0_5px_0_var(--sz-card-step)] transition',
                 chosen ? 'border-sky-500 bg-sky-50' : 'border-sky-100',
                 chosen && marks.has(`carta-${option}`) && 'fg-wrong border-rose-400',
               )}
@@ -247,13 +247,13 @@ export function GameButton({
   style?: CSSProperties
 }>) {
   const tones = {
-    sky: 'bg-sky-500 shadow-[0_5px_0_#0369a1]',
-    amber: 'bg-amber-400 shadow-[0_5px_0_#b45309] text-amber-950',
-    green: 'bg-emerald-500 shadow-[0_5px_0_#047857]',
-    rose: 'bg-rose-500 shadow-[0_5px_0_#be123c]',
-    violet: 'bg-violet-500 shadow-[0_5px_0_#5b21b6]',
+    sky: 'bg-sky-500 shadow-[0_5px_0_var(--kz-azul-degrau)]',
+    amber: 'bg-amber-400 shadow-[0_5px_0_var(--kz-amarelo-degrau)] text-amber-950',
+    green: 'bg-emerald-500 shadow-[0_5px_0_var(--kz-verde-degrau)]',
+    rose: 'bg-rose-500 shadow-[0_5px_0_var(--kz-rosa-degrau)]',
+    violet: 'bg-violet-500 shadow-[0_5px_0_var(--kz-roxo-degrau)]',
     // A cor da ilha da tela de jogo (o host põe as variáveis); sem elas, o verde de sempre.
-    ilha: 'bg-[var(--fg-ilha,#10b981)] shadow-[0_8px_0_var(--fg-ilha-escura,#047857)]',
+    ilha: 'bg-[var(--fg-ilha,var(--kz-verde))] shadow-[0_8px_0_var(--fg-ilha-escura,var(--kz-verde-degrau))]',
   }
   return (
     <button

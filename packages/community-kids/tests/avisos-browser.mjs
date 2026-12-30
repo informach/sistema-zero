@@ -90,9 +90,17 @@ await runKidsComponentBrowser(
       if (!certo) falhas.push(recado)
     }
     const conferir = async (nome, largura) => {
-      const medida = await page.evaluate(() => {
+      const medida = await page.evaluate(async () => {
         const janela = document.querySelector('dialog[open]')
         const palco = janela ?? document.body
+        // Mesmo com movimento reduzido, a troca de largura e de tamanho dos controles
+        // dispara transições de 0,01 ms. Meça o título e o X no mesmo layout final.
+        if (janela?.classList.contains('kz-ajuda--aula')) {
+          const transicoes = janela
+            .getAnimations({ subtree: true })
+            .filter((animacao) => animacao instanceof CSSTransition)
+          await Promise.allSettled(transicoes.map((transicao) => transicao.finished))
+        }
         const rola = [
           janela,
           janela?.querySelector('.kz-festa'),

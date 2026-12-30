@@ -90,7 +90,7 @@ function AsaPintada({ config, play, disabled, marks, onPlay, onSay }: FaiscaGame
           {/* O corpo da borboleta e a linha do espelho, que brilha. */}
           <span className="absolute -top-4 h-4 w-7 rounded-t-full border-x-2 border-t-2 border-violet-400" />
           <span className="absolute inset-y-0 w-3 rounded-full bg-violet-300/60" />
-          <span className="absolute inset-y-0 border-l-4 border-dashed border-sky-400 drop-shadow-[0_0_6px_#38bdf8]" />
+          <span className="absolute inset-y-0 border-l-4 border-dashed border-sky-400 drop-shadow-[0_0_6px_var(--kz-azul)]" />
         </div>
         <fieldset
           className="grid shrink-0 gap-0.5 rounded-2xl bg-white/70 p-0.5 sm:gap-1 sm:p-1.5"
