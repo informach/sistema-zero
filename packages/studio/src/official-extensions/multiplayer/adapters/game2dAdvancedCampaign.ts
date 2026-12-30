@@ -1203,7 +1203,18 @@ export async function withCampaignStages(
   initial.push(...ground.value.initialState)
 
   // As ações da aventura.
-  const heroTarget = (slotIndex: number) => fixed(heroIds[slotIndex]!)
+  /**
+   * O herói da vaga, pela vaga (o personagem ligado a ela), e não pelo id do começo: a vaga sem
+   * ninguém não tem herói (o kernel só cria o personagem de quem entra) e quem sai e volta ganha
+   * outra geração. Ler a posição ou um campo, ou mover, o herói de uma vaga vazia recusa a regra
+   * inteira naquele tick: essas partes só rodam com o herói presente (`heroHere`).
+   */
+  const heroTarget = (slotIndex: number) => ({
+    kind: 'player',
+    definitionId: CAMPAIGN_HERO_DEFINITION,
+    player: lit({ kind: 'player-ref', slot: slotIndex + 1 }),
+  })
+  const heroHere = (slotIndex: number) => ({ kind: 'exists', target: heroTarget(slotIndex) })
   const field = (target: unknown, fieldId: string) => ({ kind: 'entity-field', target, fieldId })
   const setField = (target: unknown, fieldId: string, value: unknown) => ({
     kind: 'set-entity',
@@ -1309,19 +1320,24 @@ export async function withCampaignStages(
       fields: enemy.fields.map(({ fieldId, value }) => ({ fieldId, value: lit(value) })),
       bindPlayer: false,
     })),
-    ...heroIds.flatMap((_, slotIndex) => {
+    ...heroIds.map((_, slotIndex) => {
       const spawn = layout.spawns[slotIndex]!
-      return [
-        setField(heroTarget(slotIndex), CAMPAIGN_RETURN_X, lit(spawn[0])),
-        setField(heroTarget(slotIndex), CAMPAIGN_RETURN_Y, lit(spawn[1])),
-        // A fase nova começa sem o pisca nem a estrela (`proLoadStage`); a forma fica.
-        ...(forms ? [setField(heroTarget(slotIndex), CAMPAIGN_SHIELD_FIELD, lit(0))] : []),
-        {
-          kind: 'transform',
-          target: heroTarget(slotIndex),
-          position: [lit(spawn[0]), lit(spawn[1]), lit(0)],
-        },
-      ]
+      return {
+        kind: 'if',
+        condition: heroHere(slotIndex),
+        onTrue: [
+          setField(heroTarget(slotIndex), CAMPAIGN_RETURN_X, lit(spawn[0])),
+          setField(heroTarget(slotIndex), CAMPAIGN_RETURN_Y, lit(spawn[1])),
+          // A fase nova começa sem o pisca nem a estrela (`proLoadStage`); a forma fica.
+          ...(forms ? [setField(heroTarget(slotIndex), CAMPAIGN_SHIELD_FIELD, lit(0))] : []),
+          {
+            kind: 'transform',
+            target: heroTarget(slotIndex),
+            position: [lit(spawn[0]), lit(spawn[1]), lit(0)],
+          },
+        ],
+        onFalse: [],
+      }
     }),
   ]
   const argument = (argumentId: string) => ({ kind: 'argument', argumentId })
@@ -1363,15 +1379,18 @@ export async function withCampaignStages(
     condition: lit(true),
     effects: heroIds.map((_, slotIndex) => ({
       kind: 'if',
-      condition: or([
-        {
-          kind: 'binary',
-          op: 'lt',
-          left: { kind: 'position', target: heroTarget(slotIndex), axis: 1 },
-          right: lit(fallLimit),
-        },
-        ...spikeIds.map((id) => touching(heroTarget(slotIndex), fixed(id))),
-      ]),
+      condition: and(
+        heroHere(slotIndex),
+        or([
+          {
+            kind: 'binary',
+            op: 'lt',
+            left: { kind: 'position', target: heroTarget(slotIndex), axis: 1 },
+            right: lit(fallLimit),
+          },
+          ...spikeIds.map((id) => touching(heroTarget(slotIndex), fixed(id))),
+        ]),
+      ),
       onTrue: hurt(slotIndex),
       onFalse: [],
     })),
@@ -1814,7 +1833,12 @@ export async function withCampaignStages(
           },
           right: lit(ticks - 1),
         },
-        onTrue: heroIds.flatMap((_, slotIndex) => hurt(slotIndex)),
+        onTrue: heroIds.map((_, slotIndex) => ({
+          kind: 'if',
+          condition: heroHere(slotIndex),
+          onTrue: hurt(slotIndex),
+          onFalse: [],
+        })),
         onFalse: [],
       })
     }
