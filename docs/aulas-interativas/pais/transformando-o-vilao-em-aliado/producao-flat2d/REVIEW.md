@@ -1,4 +1,6 @@
-# Revisão da preparação de 29/12/2026
+# Revisão da preparação
+
+Atualizada em 30/12/2026.
 
 [Percurso](percurso.html) · [Leitura](../leitura.html) · [Critérios por aula](ALINHAMENTO.md) · [Pesquisa](../pesquisa.md)
 
@@ -15,6 +17,18 @@ A aula 3 começa retomando as habilidades que crianças e adolescentes precisam 
 Na aula 1, Júlio e Dedé comparam as janelinhas e a conversa volta mesmo depois de guardar o celular. A mesma história mostra por que conhecer um interesse ajuda a conversar e a fazer um convite que tenha sentido para o filho. Helena sugere lembrar do último “Vem cá, olha isso!” e encerra com o pedido de registrar interesses e usos da tela. A retomada vem só na aula 2. Duas perguntas levam ao resumo. O adulto pode alternar entre os temas escolhidos, acompanhar a conversa e ver como voltar ao assunto no dia seguinte. Os usos marcados ajudam a escolher o momento da conversa. As 420 sugestões completas ficam no banco da aula 10.
 
 A porta para conversar sobre outros assuntos continua no relato de Helena sobre o André. A chamada da avó traz uma segunda possibilidade. A distância dá um motivo real para usar a tecnologia na comunicação. A investigação com aviões de papel começa na curiosidade, usa um exemplo simulado e termina com um teste fora da tela. As aulas 8 e 9 mantêm o lugar da criação e o exemplo breve do Kids.
+
+## O que mudou na revisão de 30/12/2026
+
+* Aulas 1 a 3. Quatro ajustes de fala. O cumprimento serve para qualquer responsável e a escolha de uma atividade orientada explica por que ela ajuda nos dias corridos.
+* Aula 4. Entraram a abertura com a razão da aula, a cena dos vídeos em sequência, a diferença entre informação, opinião e propaganda e o jeito de escolher um vídeo que dá tempo de pensar.
+* Aula 5. A primeira parte passou a responder o que cada tipo de jogo exercita. “Criar um jogo” foi para o fim, antes da prática.
+* Aula 6. Entrou a razão de a chamada ajudar a contar melhor e a cena da mensagem que pareceu briga.
+* Aula 7. A inteligência artificial ganhou uma cena com o trabalho da escola e três pedidos que ajudam a pensar.
+* Aula 8. Entraram a pergunta que separa tocar de criar, o exemplo do filho mais velho e o caminho de uma ideia.
+* Aula 9. A aula percorre todos os passos de quem cria um jogo e termina com quatro sinais de uma boa orientação.
+* Aula 10. Um plano de exemplo com cinco perguntas, uma atividade só e o reencontro com a primeira cena.
+* Nenhuma fala cita número de página. As fichas continuam ligadas às aulas pelo material.
 
 ## Como validar com uma situação inédita
 

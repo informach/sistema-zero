@@ -93,7 +93,7 @@ def publicar(ensaios, prod, fontes, put):
     mostrar('O que fica por conta do filho?',f1='subida')
     cenas3['O que fica por conta do filho?'][1]['objeto']='desenho'
     mostrar('Como isso cabe na minha casa?',f1='dedos dedo dica',f2='dedos dedo')
-    recado=next(c['falas'] for c in ensaios[5]['cenas'] if c['texto']=='Quando a pessoa não vê')
+    recado=next(c['falas'] for c in ensaios[5]['cenas'] if c['texto']=='Uma brincadeira que orienta')
     for fala in recado:
         if 'dois desenhos' in fala['texto'] or 'gato amarelo' in fala['texto']:
             fala['painel']=['gatoFora','gato']
@@ -101,7 +101,7 @@ def publicar(ensaios, prod, fontes, put):
     jogo[1]['painel']=['quadrodez']
     jogo[2]['painel']=['sobrou']
     jogo[3]['jogoCasa']=True
-    for f in ensaios[8]['cenas'][-1]['falas'][:4]:
+    for f in next(c['falas'] for c in ensaios[8]['cenas'] if c['texto']=='Quem já preparou o caminho'):
         f['objeto']='esconde'
     artes['ambiente']=imagem('art/aulas/estudio/jantar-casa.svg')
     for n, aula in enumerate(ensaios,1):

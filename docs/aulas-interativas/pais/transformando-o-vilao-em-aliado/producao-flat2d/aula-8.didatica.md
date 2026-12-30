@@ -1,16 +1,28 @@
 # Aula 8 · Uma ideia que é dele
 
-Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade.
+Partir do que seu filho gosta de fazer, ajudar a ideia a sair da cabeça e deixar que ele decida, teste e mude.
 
 [Ensaiar a aula](ensaio.html#8)
 
-## 1. Dinossauro de novo?
+## 1. Meu filho só assiste
 
-Parte 1 · Situação · [Ensaiar](ensaio.html#8-1)
+Parte 1 · Pergunta · [Ensaiar](ensaio.html#8-1)
 
 **Helena**
 
-“Helena, meu filho só assiste. Ele nunca chega dizendo que quer criar alguma coisa.” Pode ser que ele já invente um monte de coisa longe da tela. Olha o que a Debinha fez com o dinossauro dela.
+“Helena, meu filho só assiste. Ele nunca chega dizendo que quer criar alguma coisa.” Pode ser que ele já invente um monte de coisa longe da tela. E é dali que a gente vai partir hoje.
+
+**Helena**
+
+Quando seu filho cria, ninguém entrega a resposta pronta. É ele que imagina, decide por onde começar, faz, olha o que saiu e muda o que não gostou. Dá pra praticar tudo isso de uma vez.
+
+## 2. Dinossauro de novo?
+
+Parte 1 · Situação · [Ensaiar](ensaio.html#8-2)
+
+**Helena narra**
+
+Olha o que a Debinha fez com o dinossauro dela.
 
 **Debinha**
 
@@ -26,7 +38,7 @@ Não. Ele abre pra assustar os grandões!
 
 **Helena**
 
-Uma outra criança talvez quisesse construir uma caverna pro boneco caber. Outra ia adorar gravar uma explicação sobre os dentes de um tiranossauro.
+Uma outra criança talvez quisesse construir uma caverna pro boneco caber. Outra ia adorar gravar uma explicação sobre os dentes de um tiranossauro. O assunto é o mesmo. A vontade é outra.
 
 **Helena**
 
@@ -34,13 +46,13 @@ Quando seu filho se interessa muito por um assunto, o que ele gosta de fazer com
 
 Esperar 5 segundos em silêncio.
 
-## 2. Olhe o que ele faz
+## 3. Olhe o que ele faz
 
-Parte 1 · Resposta · [Ensaiar](ensaio.html#8-2)
+Parte 1 · Resposta · [Ensaiar](ensaio.html#8-3)
 
 **Helena**
 
-Se ela desenha no papel, você pode oferecer uma foto do desenho pra ela testar outra cor na tela, sem perder o original. Se gosta de montar coisas, pode girar um modelo digital pra ver o outro lado. E se adora explicar, que tal gravar a própria voz, só pra família?
+Se ele desenha no papel, você pode oferecer uma foto do desenho pra testar outra cor na tela, sem perder o original. Se gosta de montar coisas, pode girar um modelo digital pra ver o outro lado. E se adora explicar, que tal gravar a própria voz, só pra família?
 
 **Helena**
 
@@ -48,23 +60,39 @@ Agora, se a Debinha tá feliz pintando no papel, deixa pintar. Se bater a dúvid
 
 **Helena**
 
-Tem aplicativo em que a criança só toca e a asa já vem pronta. Em outro, dá pra experimentar, desfazer e comparar duas versões. Se ela quer inventar uma asa, qual deles deixa mais espaço pra ideia dela?
+É nessa hora que a tela ajuda de verdade. No papel, pintou, tá pintado. Na tela, ela guarda a primeira versão, testa outra, compara e volta atrás se quiser. Quando errar não estraga nada, dá coragem de experimentar.
+
+## 4. A ideia é de quem?
+
+Parte 1 · Explicação · [Ensaiar](ensaio.html#8-4)
 
 **Helena**
 
-Você pode ajudar a salvar o primeiro desenho e combinar “Quando você escolher qual ficou mais assustadora, me mostra!” Aí, quando ela te chamar, dá pra perguntar o que ela mudou. A decisão ficou com ela.
+Só que nem todo aplicativo de criar deixa criar. Tem aquele em que a criança toca e a asa já vem pronta. Pra descobrir, eu uso uma pergunta. “Se outra criança usasse esse aplicativo, ia sair igualzinho?” Se a resposta for sim, a ideia não é do seu filho. É de quem fez o aplicativo.
 
 **Helena**
 
-E se ela quiser aprender a desenhar uma asa que pareça aberta? Dá pra escolher uma aula que mostre como fazer a dobra da asa e depois convide a criança a inventar outro jeito de abrir. A aula ensina uma técnica. Pra que serve a asa e que bicho vai usar, quem decide é ela.
+E você pode participar dos três jeitos. Dá pra inventar junto. Dá pra deixar uma pista e voltar depois. “Quando você escolher qual ficou mais assustadora, me mostra!”
 
 **Helena**
 
-Na página doze da apostila, tem ideias pra experimentar até com papel e lápis. Aqui no curso, você também pode explorar o Ateliê de ideias.
+E, se ela quiser aprender a desenhar uma asa que pareça aberta, dá pra escolher uma aula que ensine a dobra e depois convide a criança a inventar outro jeito de abrir. A aula ensina a técnica. Pra que serve a asa e que bicho vai usar, quem decide é ela.
 
-## 3. Cadê a entrada?
+## 5. E o adolescente?
 
-Parte 2 · Situação · [Ensaiar](ensaio.html#8-3)
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#8-5)
+
+**Helena**
+
+Com um filho mais velho, criar às vezes tem outra cara. É o vídeo que ele edita, a batida que ele monta, a casa que ele constrói no jogo. Experimenta perguntar “Como é que você fez essa parte?” e deixa ele te ensinar.
+
+**Helena**
+
+Pra dar o primeiro passo, eu deixei junto desta aula umas ideias que funcionam até com papel e lápis. E o Ateliê de ideias ajuda você a montar uma proposta com o que o seu filho já gosta.
+
+## 6. Cadê a entrada?
+
+Parte 2 · Situação · [Ensaiar](ensaio.html#8-6)
 
 **Júlio**
 
@@ -88,9 +116,9 @@ Se você pudesse acrescentar uma coisa nesse desenho, o que colocaria?
 
 Esperar 5 segundos em silêncio.
 
-## 4. Testar com outra pessoa
+## 7. Testar com outra pessoa
 
-Parte 2 · Resposta · [Ensaiar](ensaio.html#8-4)
+Parte 2 · Resposta · [Ensaiar](ensaio.html#8-7)
 
 **Dedé**
 
@@ -118,19 +146,19 @@ Dois pesquisadores, Seymour Papert e Idit Harel, explicaram como a gente aprende
 
 **Helena**
 
-Aqui o Júlio trouxe o problema e o Dedé teve uma ideia. Pra dar uma pista, bastou a irmã mostrar por onde entraria. É um jeito de participar que cabe em poucos segundos. Quem criou e revisou o mapa foi o Dedé.
+Repara também no Júlio. Ele trouxe um problema de verdade e pediu ajuda. Não precisou ensinar nada. Quem criou, testou e corrigiu o mapa foi o Dedé.
 
-## 5. E na escola?
+## 8. E na escola?
 
-Parte 2 · Aplicação · [Ensaiar](ensaio.html#8-5)
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#8-8)
 
 **Helena**
 
-Se seu filho escreveu uma instrução pra um trabalho, experimente fazer o que você entendeu. Se achou que era pra recortar quando era pra dobrar, conte isso pra ele. Deixe que ele escolha qual palavra ou desenho quer mudar. Na página catorze tem exemplos com texto, conta e pesquisa.
+Isso serve direitinho pra escola. Se seu filho escreveu uma instrução pra um trabalho, experimente fazer exatamente o que você entendeu. Se você dobrou quando era pra recortar, conte isso pra ele. Aí é ele que escolhe qual palavra ou desenho vai mudar.
 
-## 6. O gato desapareceu
+## 9. O gato desapareceu
 
-Parte 3 · Situação · [Ensaiar](ensaio.html#8-6)
+Parte 3 · Situação · [Ensaiar](ensaio.html#8-9)
 
 **Helena**
 
@@ -154,9 +182,9 @@ Como você faria o gato sumir sem aparecer a mão de ninguém?
 
 Esperar 4 segundos em silêncio.
 
-## 7. Na primeira tentativa
+## 10. Na primeira tentativa
 
-Parte 3 · Resposta · [Ensaiar](ensaio.html#8-7)
+Parte 3 · Resposta · [Ensaiar](ensaio.html#8-10)
 
 **Dedé**
 
@@ -172,19 +200,39 @@ Ah, eu tirei antes! Me avisa quando parar.
 
 **Helena narra**
 
-Agora o pai avisa, o Dedé tira o gato e só então o pai volta a gravar. Pronto! Se o aparelho não deixa pausar, façam duas fotos e passem de uma pra outra. O Dedé precisou decidir a ordem e depois segurar a vontade de tirar o gato antes do aviso.
+Agora o pai avisa, o Dedé tira o gato e só então o pai volta a gravar. Pronto, sumiu! Se o aparelho não deixa pausar, façam duas fotos e passem de uma pra outra.
 
-## 8. Só pra vocês
+## 11. O caminho de uma ideia
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#8-8)
-
-**Helena**
-
-Na página treze, tem o truque desenhado. Antes de usar a câmera, confiram se não aparece ninguém, nem nome, uniforme, endereço ou reflexo. Dá pra assistir juntos e apagar depois. A graça pode ficar ali mesmo no sofá.
+Parte 3 · Explicação · [Ensaiar](ensaio.html#8-11)
 
 **Helena**
 
-Desenhar, montar uma coisa em três dimensões ou gravar um truque já são projetos inteiros. Na próxima aula, a gente vai conversar sobre o que acontece quando seu filho inventa um jogo e outra pessoa vai jogar. Agora, faça a atividade “Ateliê de ideias”.
+Olha o caminho que essa ideia fez. O Dedé imaginou o gato sumindo. Planejou a ordem. Gravou. Viu a mão aparecendo. Mudou uma coisa e gravou de novo.
+
+**Helena**
+
+Imaginar, planejar, fazer, olhar e ajustar. É o mesmo caminho de uma redação, de uma maquete, de uma receita nova. Só que muita criança acha que tem que sair perfeito de primeira. Quando ela vê a própria ideia melhorar na segunda tentativa, descobre que não precisa.
+
+**Helena**
+
+E a sua parte, qual foi? Segurar o celular e mostrar o cantinho. O Júlio não disse “você tirou antes da hora”. Ele mostrou a imagem e o filho descobriu.
+
+## 12. Só pra vocês
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#8-12)
+
+**Helena**
+
+Junto desta aula, tem o truque desenhado, passo a passo. Antes de usar a câmera, confiram se não aparece ninguém, nem nome, uniforme, endereço ou reflexo. E não precisa postar. Dá pra assistir juntos e apagar depois. A graça pode ficar ali mesmo no sofá.
+
+**Helena**
+
+Um desenho, um recado e um truque de quinze segundos. Seu filho não precisa de um projeto enorme pra criar. Ele precisa de uma ideia que seja dele e de alguém que queira ver.
+
+**Helena**
+
+Na próxima aula, a gente vai descobrir o que acontece quando seu filho inventa um jogo e outra pessoa vai jogar. Agora, faça a atividade “Ateliê de ideias”.
 
 [Prática · Ateliê de ideias](../index.html#8)
 

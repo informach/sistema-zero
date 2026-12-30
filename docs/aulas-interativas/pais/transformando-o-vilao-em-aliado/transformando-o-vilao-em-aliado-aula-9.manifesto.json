@@ -10,11 +10,11 @@
     },
     {
       "key": "video-a9-pistas",
-      "plannedVideo": "Título: Mudar uma coisa e conferir\n\nContrastar acertar uma vez com testar se as pistas distinguem uma resposta. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 2."
+      "plannedVideo": "Título: Mudar uma coisa e conferir\n\nPrever, testar, encontrar o problema e corrigir uma pista. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 2."
     },
     {
       "key": "video-a9-instrucoes",
-      "plannedVideo": "Título: O que a tela acrescenta?\n\nEntender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 3."
+      "plannedVideo": "Título: O que a tela acrescenta?\n\nEntender a utilidade de instruções precisas, experimentar o ciclo de criação e reconhecer uma atividade bem orientada. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-9.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a9",
@@ -74,7 +74,7 @@
     {
       "key": "pistas",
       "title": "Mudar uma coisa e conferir",
-      "objective": "Contrastar acertar uma vez com testar se as pistas distinguem uma resposta.",
+      "objective": "Prever, testar, encontrar o problema e corrigir uma pista.",
       "intent": "explanation",
       "blockKeys": [
         "video-a9-pistas"
@@ -92,7 +92,7 @@
     {
       "key": "instrucoes",
       "title": "O que a tela acrescenta?",
-      "objective": "Entender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar.",
+      "objective": "Entender a utilidade de instruções precisas, experimentar o ciclo de criação e reconhecer uma atividade bem orientada.",
       "intent": "explanation",
       "blockKeys": [
         "video-a9-instrucoes",

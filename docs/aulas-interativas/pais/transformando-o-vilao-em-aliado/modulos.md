@@ -24,28 +24,28 @@ Conheça três jeitos de participar e veja como alternar entre eles conforme a r
 
 ### Aula 4. Quando ele diz “vem ver esse vídeo”
 
-Acompanhar o que a criança viu, encontrar uma abertura mesmo sem convite e perceber quando é hora de escutar. [Abrir aula](transformando-o-vilao-em-aliado-aula-4.md)
+Aproveitar um vídeo que seu filho já assiste pra ele observar, comparar, prever e desconfiar. Entrar na conversa mesmo sem convite. [Abrir aula](transformando-o-vilao-em-aliado-aula-4.md)
 
 ### Aula 5. Como acompanhar sem pegar o controle?
 
-Escolher um jogo, reconhecer o que seu filho testa e decidir quando ajudar. Se quiser, montar uma partida pra ele. [Abrir aula](transformando-o-vilao-em-aliado-aula-5.md)
+Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentativa pra outra e decidir quando ajudar. [Abrir aula](transformando-o-vilao-em-aliado-aula-5.md)
 
 ### Aula 6. Quando a conversa acontece pela tela
 
-Dar espaço para seu filho contar, ouvir e perceber o que a outra pessoa ainda não entendeu. [Abrir aula](transformando-o-vilao-em-aliado-aula-6.md)
+Aproveitar chamadas, áudios e mensagens pra seu filho organizar o que quer contar, escutar e pensar em quem tá do outro lado. [Abrir aula](transformando-o-vilao-em-aliado-aula-6.md)
 
 ### Aula 7. Como descobrir se a resposta faz sentido?
 
-Ajudar a transformar uma curiosidade em pergunta, conferir uma fonte e reconhecer o que falta saber. [Abrir aula](transformando-o-vilao-em-aliado-aula-7.md)
+Transformar uma curiosidade em pergunta, comparar o que cada fonte mostra, testar um palpite e usar a inteligência artificial sem entregar o pensamento pra ela. [Abrir aula](transformando-o-vilao-em-aliado-aula-7.md)
 
 ### Aula 8. Uma ideia que é dele
 
-Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade. [Abrir aula](transformando-o-vilao-em-aliado-aula-8.md)
+Partir do que seu filho gosta de fazer, ajudar a ideia a sair da cabeça e deixar que ele decida, teste e mude. [Abrir aula](transformando-o-vilao-em-aliado-aula-8.md)
 
 ### Aula 9. O que a criança descobre quando alguém joga?
 
-Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas. [Abrir aula](transformando-o-vilao-em-aliado-aula-9.md)
+Percorrer o caminho de quem cria um jogo, da ideia à correção, e reconhecer o que uma boa orientação oferece. O jogo cabe em quatro cartas. [Abrir aula](transformando-o-vilao-em-aliado-aula-9.md)
 
 ### Aula 10. E na minha casa, por onde eu começo?
 
-Montar um plano possível, ajustar a ajuda à idade e voltar a uma cena real para decidir o que manter. [Abrir aula](transformando-o-vilao-em-aliado-aula-10.md)
+Escolher um momento que já existe na rotina, montar o convite com a cara do seu filho e saber o que ajustar depois de tentar. [Abrir aula](transformando-o-vilao-em-aliado-aula-10.md)

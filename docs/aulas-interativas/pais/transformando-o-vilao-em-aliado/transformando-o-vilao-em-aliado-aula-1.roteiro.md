@@ -16,9 +16,9 @@ Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com
 
 [warmly] Pode, filho. Quando o jantar ficar pronto, eu te chamo.
 
-[upbeat, welcoming voice] Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o Vilão em Aliado.
+[upbeat, welcoming voice] Oi, eu sou a Helena. Que bom ter você no curso Transformando o Vilão em Aliado.
 
-[warmly] Você já ouviu dizer que as telas são as grandes vilãs da infância e da adolescência? Talvez você mesmo já tenha pensado Será que meu filho tá ficando tempo demais no celular?
+[warmly] Você já ouviu dizer que as telas são as grandes vilãs da infância e da adolescência? Talvez você também já tenha pensado Será que meu filho tá ficando tempo demais no celular?
 
 [interested, animated voice] Agora, se as telas são mesmo as vilãs dessa história, será que dá pra tirar as telas de vez da vida dos nossos filhos? Vamos fazer uma experiência.
 

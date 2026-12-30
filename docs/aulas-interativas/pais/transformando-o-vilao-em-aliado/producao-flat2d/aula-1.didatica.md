@@ -22,7 +22,7 @@ Parte 1 · Pergunta · [Ensaiar](ensaio.html#1-2)
 
 **Helena**
 
-Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o Vilão em Aliado.
+Oi, eu sou a Helena. Que bom ter você no curso Transformando o Vilão em Aliado.
 
 **Só na imagem, durante os primeiros 5 segundos da fala de Helena**
 
@@ -30,7 +30,7 @@ Helena Oliveira<br>Educadora e engenheira de software
 
 **Helena**
 
-Você já ouviu dizer que as telas são as grandes vilãs da infância e da adolescência? Talvez você mesmo já tenha pensado “Será que meu filho tá ficando tempo demais no celular?”
+Você já ouviu dizer que as telas são as grandes vilãs da infância e da adolescência? Talvez você também já tenha pensado “Será que meu filho tá ficando tempo demais no celular?”
 
 ## 3. Um dia sem telas
 

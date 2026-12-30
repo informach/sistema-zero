@@ -252,7 +252,7 @@ E isso vale até pra uma aula de desenho. A professora ensina a desenhar o rosto
 
 **Helena**
 
-Na página cinco da apostila, tem duas perguntas que ajudam nessa escolha. O que meu filho quer conseguir fazer? E que parte eu posso deixar com ele?
+E esse jeito salva os dias corridos. Alguém já pensou na ordem dos desafios, nas pistas e na hora de deixar seu filho tentar. A sua parte é escolher bem. Duas perguntas ajudam nessa escolha. O que meu filho quer conseguir fazer? E que parte eu posso deixar com ele?
 
 ## 11. Como isso cabe na minha casa?
 

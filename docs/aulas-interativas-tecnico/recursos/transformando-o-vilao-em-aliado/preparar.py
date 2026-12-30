@@ -243,7 +243,7 @@ def generate():
                     recursos[len(reading)]='<a href="index.html#5-jogo">Criar um jogo</a>'
                 if n==3 and 'O que seu filho precisa descobrir?' in sentence:
                     recursos[len(reading)]='<a href="index.html#3-perguntas">Cinco perguntas</a>'
-                if any(x in sentence for x in ('Ela é uma ferramenta.','três das mais importantes','Quando seu filho conta uma coisa','se a resposta vier de uma inteligência artificial','UNESCO','dezessete estudos','chateado antes de jogar','Seymour Papert','você tá programando')):
+                if any(x in sentence for x in ('Ela é uma ferramenta.','três das mais importantes','Quando seu filho conta uma coisa','E ela também erra','UNESCO','dezessete estudos','chateado antes de jogar','Seymour Papert','você tá programando')):
                     rotulo={1:'Cuidados com as telas e escolhas da família',2:'Organização, flexibilidade e raciocínio',3:'O relatório da UNESCO',4:'O que os estudos mostram',5:'O que já vinha acontecendo antes do jogo?',6:'Conversa em família',7:'Como conferir uma resposta',8:'A ideia de Papert e Harel',9:'O que sabemos sobre aprender a programar'}[n]
                     recursos[len(reading)]=f'<div class="referencia"><a href="pesquisa.html#fonte{n}" target="_blank" rel="noopener">{rotulo}</a></div>'
                 reading.append(f'{character} pergunta “{sentence}”' if character and sentence.endswith('?') else f'{character} diz “{sentence}”' if character else sentence)

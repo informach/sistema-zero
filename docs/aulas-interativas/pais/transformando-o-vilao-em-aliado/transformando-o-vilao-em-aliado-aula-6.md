@@ -1,14 +1,14 @@
 # Aula 6. Quando a conversa acontece pela tela
 
-Dar espaço para seu filho contar, ouvir e perceber o que a outra pessoa ainda não entendeu.
+Aproveitar chamadas, áudios e mensagens pra seu filho organizar o que quer contar, escutar e pensar em quem tá do outro lado.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#6)
 
 | Parte | O que você vai experimentar |
 |---|---|
 | 1. Quem é o Pedro? | Ajudar o filho a perceber o que o outro ainda não sabe, sem contar por ele. |
-| 2. Ouvir também faz parte | Perceber quando esperar, retomar um detalhe e deixar espaço para a resposta do outro. |
-| 3. Um recado do jeito dele | Experimentar uma conversa por áudio e respeitar a vontade de participar. |
+| 2. Ouvir também faz parte | Perceber quando esperar, retomar um detalhe e se interessar pela história do outro. |
+| 3. Um recado do jeito dele | Experimentar um áudio, reler uma mensagem com os olhos de quem recebe e respeitar a vontade de participar. |
 
 Apostila para baixar na aula 1. Pág. 10 • Quem tá do outro lado?
 

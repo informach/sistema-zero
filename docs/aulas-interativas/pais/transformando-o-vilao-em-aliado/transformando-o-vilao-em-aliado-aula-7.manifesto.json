@@ -14,7 +14,7 @@
     },
     {
       "key": "video-a7-testar",
-      "plannedVideo": "Título: Hora de conferir\n\nUsar o que encontrou para testar uma hipótese e explicar a conclusão com as próprias palavras. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-7.roteiro.md, parte 3."
+      "plannedVideo": "Título: Hora de conferir\n\nTestar o palpite, explicar a conclusão com as próprias palavras e usar a inteligência artificial como ajuda. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-7.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a7",
@@ -92,7 +92,7 @@
     {
       "key": "testar",
       "title": "Hora de conferir",
-      "objective": "Usar o que encontrou para testar uma hipótese e explicar a conclusão com as próprias palavras.",
+      "objective": "Testar o palpite, explicar a conclusão com as próprias palavras e usar a inteligência artificial como ajuda.",
       "intent": "explanation",
       "blockKeys": [
         "video-a7-testar",

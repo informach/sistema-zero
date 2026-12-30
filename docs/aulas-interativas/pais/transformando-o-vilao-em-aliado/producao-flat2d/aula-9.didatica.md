@@ -1,6 +1,6 @@
 # Aula 9 · O que a criança descobre quando alguém joga?
 
-Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas.
+Percorrer o caminho de quem cria um jogo, da ideia à correção, e reconhecer o que uma boa orientação oferece. O jogo cabe em quatro cartas.
 
 [Ensaiar a aula](ensaio.html#9)
 
@@ -14,7 +14,11 @@ Quando o André era pequeno, gostava muito de jogar. Um dia, o Júlio e eu resol
 
 **Helena**
 
-Lembra da seta que o Dedé desenhou? Pra ele tava claro onde era a entrada. Foi a Debinha que mostrou que dava pra entender de outro jeito. Inventar um jogo dá essa mesma oportunidade. Só que agora a criança também decide as regras. Olha a brincadeira que a Debinha inventou.
+Lembra da seta que o Dedé desenhou? Pra ele tava claro onde era a entrada. Foi a Debinha que mostrou que dava pra entender de outro jeito. Inventar um jogo dá essa mesma oportunidade, o tempo todo. Porque um jogo só existe quando alguém joga.
+
+**Helena**
+
+E criar um jogo junta quase tudo o que a gente viu até aqui. Seu filho imagina, inventa as regras, explica pra alguém, tenta prever o que vai acontecer, testa, descobre o que deu errado, corrige e tenta de novo. Vamos fazer esse caminho juntos, com quatro cartas.
 
 ## 2. Quatro lugares pra procurar
 
@@ -56,7 +60,11 @@ Ah, eu esqueci! Ele tá atrás de uma árvore!
 
 **Helena**
 
-Você precisou guardar a primeira pista enquanto usava a segunda. É a memória de trabalho de novo. Chegou a uma resposta só. Agora olha a diferença entre o que você fez e o que a Debinha fez.
+Pra achar o filhote, você precisou guardar a primeira pista enquanto usava a segunda. É a memória de trabalho de novo.
+
+**Helena**
+
+E a Debinha? Ela imaginou o esconderijo, fez a regra e explicou do jeito dela. Foi vendo o pai em dúvida entre duas cartas que ela descobriu o que faltou. Ninguém precisou dizer que a pista tava incompleta. O jogo mostrou.
 
 ## 4. Ele acertou por sorte?
 
@@ -64,11 +72,11 @@ Parte 2 · Impasse · [Ensaiar](ensaio.html#9-4)
 
 **Helena**
 
-Se a brincadeira fosse adivinhar, duas respostas possíveis até podiam deixar o jogo mais divertido. Só que a Debinha quer que dê pra descobrir o esconderijo pelas pistas. Se o pai acerta de primeira por sorte, como é que ela vai perceber que faltou uma informação?
+Agora imagina que o Júlio tivesse acertado de primeira, só por sorte. Como é que a Debinha ia perceber que faltava uma informação? Por isso, quem cria um jogo não testa uma vez só.
 
 **Helena**
 
-Agora você vai escolher uma pista. A primeira continua sendo “perto da água”. O filhote continua atrás da árvore lá de cima. Você quer que sobre um lugar só.
+Vamos consertar essa pista? A primeira continua sendo “perto da água”. O filhote continua atrás da árvore lá de cima. Você quer que sobre um lugar só.
 
 **Helena**
 
@@ -86,27 +94,31 @@ A fileira de cima tem os mesmos dois lugares perto da água. Essa pista repete o
 
 **Helena**
 
-Por isso eu gosto tanto de ensinar a criar jogos. Quem inventou sabe a resposta. Agora precisa imaginar o que o outro vai entender, esperar a jogada e, às vezes, mudar de ideia. Lembra da piscina que fechou? É a flexibilidade aparecendo de novo, agora na hora de rever uma regra.
+Reparou no que você acabou de fazer? Você previu o que cada pista ia causar, testou e ficou com a que funcionou. É o que a Debinha faz cada vez que conserta o jogo dela.
+
+## 6. Quanta coisa cabe em quatro cartas
+
+Parte 2 · Explicação · [Ensaiar](ensaio.html#9-6)
 
 **Helena**
 
-Agora pensa em quanta coisa coube nesse jogo de quatro cartas. Pra planejar as pistas, a Debinha teve que manter o esconderijo na cabeça. Pra saber se a regra funcionava, precisou segurar a vontade de dar a resposta e esperar o pai jogar.
+Agora dá pra enxergar as habilidades em cada decisão. Pra planejar as pistas, ela manteve o esconderijo na cabeça. Pra saber se a regra funcionava, segurou a vontade de dar a resposta e esperou o pai jogar. E, quando sobraram duas cartas, precisou comparar e inventar uma pista melhor.
 
 **Helena**
 
-E quando sobraram duas respostas? Ela precisou comparar, entender por que as duas serviam e inventar uma pista melhor. Memória de trabalho, controle inibitório, raciocínio e criatividade. Dá pra enxergar cada um deles numa decisão que ela tomou.
+Por isso eu gosto tanto de ensinar a criar jogos. Quem joga procura a resposta. Quem cria precisa imaginar o que o outro vai entender. E, quando o outro entende diferente, volta e muda a regra. Lembra da piscina que fechou? É a flexibilidade de novo.
 
-## 6. O teste no papel
+## 7. O teste no papel
 
-Parte 2 · Aplicação · [Ensaiar](ensaio.html#9-6)
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#9-7)
 
 **Helena**
 
-Na página quinze da apostila estão as quatro cartas. Escolha um esconderijo sem contar, invente uma pista e deixe a outra pessoa mostrar todos os lugares possíveis. Se ela apontar dois, antes de ajudar, tente entender por que os dois servem.
+As quatro cartas estão junto desta aula, prontas pra imprimir. Escolha um esconderijo sem contar, invente uma pista e deixe a outra pessoa mostrar todos os lugares possíveis. Se ela apontar dois, segura a resposta. Tente entender primeiro por que os dois servem.
 
-## 7. Uma regra na tela
+## 8. Uma regra na tela
 
-Parte 3 · Explicação · [Ensaiar](ensaio.html#9-7)
+Parte 3 · Explicação · [Ensaiar](ensaio.html#9-8)
 
 **Helena**
 
@@ -114,7 +126,7 @@ Na mesa, dá pra cobrir as cartas com a mão. Na tela, o computador pode fazer i
 
 **Helena**
 
-Quando você escreve as instruções que o computador vai seguir, você tá programando. Eu já deixei as instruções prontas pra você trocar as pistas. Vamos fazer uma previsão antes de ver o resultado?
+Quando você escreve as instruções que o computador vai seguir, você tá programando. O computador não adivinha o que você quis dizer. Ele faz exatamente o que tá escrito. Eu já deixei as instruções prontas pra você trocar as pistas. Vamos fazer uma previsão?
 
 **Helena**
 
@@ -122,25 +134,25 @@ Se eu pedir uma carta com árvore e com pedra ao mesmo tempo, quantas vão servi
 
 Esperar 4 segundos em silêncio.
 
-## 8. Nenhuma também ensina
+## 9. Nenhuma também ensina
 
-Parte 3 · Resposta · [Ensaiar](ensaio.html#9-8)
-
-**Helena**
-
-Nenhuma! Olha o que aconteceu. A primeira pista deixou as duas árvores. A segunda pediu uma pedra. Nenhuma das duas tem pedra. Qual pista você mudaria pra salvar a rodada?
+Parte 3 · Resposta · [Ensaiar](ensaio.html#9-9)
 
 **Helena**
 
-Nas cartas, a gente já viu como uma pista pode deixar duas respostas. Agora imagina que seu filho queira inventar um jogo no computador. “Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso pra ele?”
-
-## 9. Quem decide o próximo teste?
-
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#9-9)
+Nenhuma! Olha o que aconteceu. A primeira pista deixou as duas árvores. A segunda pediu uma pedra. E nenhuma das duas tem pedra. A tela mostrou na hora, sem bronca e sem nota. Agora é só escolher qual pista você mudaria pra salvar a rodada.
 
 **Helena**
 
-Tem atividades em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.
+Agora imagina que seu filho queira inventar um jogo no computador. “Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso pra ele?”
+
+## 10. Quem já preparou o caminho
+
+Parte 3 · Explicação · [Ensaiar](ensaio.html#9-10)
+
+**Helena**
+
+Você não precisa ensinar. Lembra do terceiro jeito de participar? É escolher uma atividade em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.
 
 **Helena**
 
@@ -152,15 +164,31 @@ Ela monta, roda o jogo e vê o que aconteceu. Se precisar, pode conferir o proje
 
 **Helena**
 
-E você pode entrar na hora em que ela te chama. “Pai, vem jogar!” Se você disser “Ué, eu nem vi ele sumir”, já deu uma informação preciosa pra quem fez o jogo. O que ela vai fazer com essa informação? Aí é com ela.
+Repara no que essa aula fez. Mostrou uma coisa de cada vez. Deixou a criança decidir. Deu o resultado na hora. E, quando faltou alguma coisa, ofereceu uma pista em vez da resposta. Procure esses quatro sinais em qualquer atividade que você for escolher, de qualquer lugar.
+
+## 11. E você, onde entra?
+
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#9-11)
 
 **Helena**
 
-Nas cartas foi a mesma coisa. Você mostrou que ainda tinha dois esconderijos possíveis. Dá pra participar como jogador, sem ter que preparar a aula ou saber programar. E o quanto você vai ficar junto depende da idade e da ajuda de que seu filho precisa.
+Você entra na hora em que ela te chama. “Pai, vem jogar!” Se você disser “Ué, eu nem vi ele sumir”, já deu uma informação preciosa pra quem fez o jogo. O que ela vai fazer com essa informação? Aí é com ela.
 
 **Helena**
 
-Agora, faça a atividade “O esconderijo do filhote”.
+Nas cartas foi a mesma coisa. Você mostrou que ainda tinha dois esconderijos possíveis. Dá pra participar como jogador, sem preparar aula e sem saber programar.
+
+## 12. O valor de uma boa orientação
+
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#9-12)
+
+**Helena**
+
+Hoje você passou por todo o caminho de quem cria um jogo. E viu uma coisa importante. Quando alguém já pensou na ordem dos passos e na hora de dar cada pista, seu filho avança mais sozinho. E sobra pra você a parte mais gostosa, que é jogar com ele.
+
+**Helena**
+
+Agora a gente tem as peças todas. Na última aula, você vai juntar tudo num plano pra sua casa. Antes, faça a atividade “O esconderijo do filhote”.
 
 [Prática · O esconderijo do filhote](../index.html#9)
 

@@ -70,7 +70,7 @@
 
 [long pause]
 
-[thoughtful] Aqui, ó. Esse tem dois motores desse lado. O outro só tinha um.
+[thoughtful] Peraí que eu volto. Esse tem dois motores desse lado. O outro só tinha um.
 
 [long pause]
 
@@ -79,6 +79,10 @@
 [long pause]
 
 [thoughtful] Peraí, vou voltar. Olha o gato entrando no tênis!
+
+[long pause]
+
+[thoughtful] Hum... Teve um de skate que era muito bom. Deixa eu achar!
 
 [long pause]
 
@@ -142,6 +146,22 @@
 
 [long pause]
 
+[curious] Ela gostou, vó? Ela tem lugar pra pôr?
+
+[long pause]
+
+[thoughtful] Pai, o Léo perguntou se eu tô bravo com ele. Eu nem tô bravo!
+
+[long pause]
+
+[thoughtful] Ih... Parece que eu briguei com ele. Eu só tô com dor de cabeça!
+
+[long pause]
+
+[thoughtful] Vou escrever isso pra ele.
+
+[long pause]
+
 [curious] Pai, qual desses dois é melhor?
 
 [long pause]
@@ -159,6 +179,18 @@
 [long pause]
 
 [thoughtful] Pai, o amarelo ganhou a primeira. Nas outras duas foi o azul!
+
+[long pause]
+
+[thoughtful] Pai, já acabei! A inteligência artificial fez tudo rapidinho.
+
+[long pause]
+
+[thoughtful] Hum... Tá escrito aqui, ó.
+
+[long pause]
+
+[thoughtful] Ih, pai. Eu não sei.
 
 [long pause]
 
@@ -186,6 +218,10 @@
 
 [long pause]
 
+[thoughtful] Fácil, pai! Na janta eu te mostro!
+
+[long pause]
+
 [thoughtful] Tá. É o do gato que eu salvei pra te mostrar.
 
 [long pause]
@@ -199,3 +235,11 @@
 [long pause]
 
 [thoughtful] Pai, o Léo finalmente passou daquela parte!
+
+[long pause]
+
+[curious] Pai, posso assistir mais um pouquinho?
+
+[long pause]
+
+[curious] Um avião que pousa na água! Quer ver?

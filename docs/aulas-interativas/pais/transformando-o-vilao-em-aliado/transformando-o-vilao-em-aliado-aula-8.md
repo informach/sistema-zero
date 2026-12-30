@@ -1,6 +1,6 @@
 # Aula 8. Uma ideia que é dele
 
-Partir do que a criança gosta de fazer. Oferecer uma criação simples e deixar que ela tome uma decisão de verdade.
+Partir do que seu filho gosta de fazer, ajudar a ideia a sair da cabeça e deixar que ele decida, teste e mude.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#8)
 

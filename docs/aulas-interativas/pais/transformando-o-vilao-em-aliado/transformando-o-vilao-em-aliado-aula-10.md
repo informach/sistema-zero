@@ -1,14 +1,14 @@
 # Aula 10. E na minha casa, por onde eu começo?
 
-Montar um plano possível, ajustar a ajuda à idade e voltar a uma cena real para decidir o que manter.
+Escolher um momento que já existe na rotina, montar o convite com a cara do seu filho e saber o que ajustar depois de tentar.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#10)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Voltar à cena que você escolheu | Escolher uma situação entre os cinco usos e proteger o que importa na rotina. |
-| 2. Se a resposta for não | Ajustar a presença do adulto à idade, à disponibilidade e ao desejo de ajuda. |
-| 3. Um teste que cabe na semana | Preparar o convite e revisar uma experiência por uma evidência pequena, com alternativa para quem não puder participar. |
+| 1. Um plano pra uma tarde comum | Montar um plano completo com o Dedé e reconhecer o primeiro momento da própria casa. |
+| 2. Se a resposta for não | Proteger o que importa na rotina, manter o convite de pé e descobrir de que ajuda o filho precisa. |
+| 3. Um teste que cabe na semana | Escolher a primeira frase, observar o que o filho fez, ajustar e perceber o que mudou desde a primeira aula. |
 
 Apostila para baixar na aula 1. Pág. 16 • Um detalhe pra amanhã • Pág. 17 • Meu combinado da semana • Pág. 18 • O que aconteceu na nossa casa?
 

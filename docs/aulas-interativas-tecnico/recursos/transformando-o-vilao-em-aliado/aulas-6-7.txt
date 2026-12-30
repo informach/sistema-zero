@@ -1,4 +1,4 @@
-# Quando a conversa acontece pela tela|Dar espaço para seu filho contar, ouvir e perceber o que a outra pessoa ainda não entendeu.|Quem tá do outro lado?|Experimente duas maneiras de ajudar na chamada. Depois, pense em alguém conhecido com quem seu filho gosta de conversar.
+# Quando a conversa acontece pela tela|Aproveitar chamadas, áudios e mensagens pra seu filho organizar o que quer contar, escutar e pensar em quem tá do outro lado.|Quem tá do outro lado?|Experimente duas maneiras de ajudar na chamada. Depois, pense em alguém conhecido com quem seu filho gosta de conversar.
 ## Quem é o Pedro?|Ajudar o filho a perceber o que o outro ainda não sabe, sem contar por ele.|sala|celular
 >Situação|Depois dos parabéns|chamada|Dedé
 w@c Lembra do aniversário da avó do Dedé? O Júlio já ia desligar quando o Dedé lembrou de uma coisa que queria contar pra ela.|Voltar ao mesmo bolo da primeira aula. Celular apoiado. Pai ao lado.
@@ -13,34 +13,52 @@ d@p Teve amigo secreto na escola, vó! E eu tirei meu melhor amigo, o Pedro!|Ded
 >Explicação|A parte que faltava|fala|Helena
 p@m Agora até eu fiquei curiosa pra saber que presente ele vai escolher. Você percebeu o que faltava? O Dedé começou a história pelo pedaço que mais animou ele. A avó nem sabia que tinha tido um sorteio.|Primeiro o resultado, depois recuperar o começo que faltava.
 c@m Quando seu filho conta uma coisa, ele precisa escolher por onde começar, lembrar do que aconteceu e imaginar o que a outra pessoa já sabe. O Júlio ajudou com uma pergunta e deixou a história nas mãos de quem viveu aquilo.|Desenho de um bilhete dobrado, depois dois amigos. Voltar a Helena.
-## Ouvir também faz parte|Perceber quando esperar, retomar um detalhe e deixar espaço para a resposta do outro.|sala|celular
+i@m E olha que curioso. Em casa, todo mundo já sabia do sorteio. O Dedé podia falar pela metade que a gente entendia. A avó, do outro lado da tela, não sabia de nada. Foi por isso que ele precisou explicar direito. A distância deu um motivo pra ele caprichar na história.|Dedé e Júlio de um lado, a avó na chamada do outro. O bilhete aparece só do lado da casa.
+w@m E ele vai precisar disso a vida inteira. Pra explicar pro médico onde dói. Pra escrever um texto que a professora entenda. Pra apresentar um trabalho, pra contar uma ideia numa entrevista de emprego.|Mostrar uma situação por vez, na ordem da fala. Sem trocar o elenco.
+## Ouvir também faz parte|Perceber quando esperar, retomar um detalhe e se interessar pela história do outro.|sala|celular
 >Situação|E o que a avó contou?|chamada|Dedé
 i@c A avó começa a contar que também tirou uma amiga num sorteio. O Dedé já quer falar do presente dele. Só que a imagem congela.|Segurar o quadro dentro do aparelho, sem encerrar a chamada.
 d@p Vó? Vó, tá me ouvindo?|Dedé se aproxima do celular. Conexão volta.
 j@p Opa, voltou. Acho que a vó tava no meio da história, filho.|Pai aponta a tela e espera.
 d@p Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.|Reabrir a chamada. Dedé espera pela avó.
+i@c A avó conta que deu um vaso de planta pra amiga.|Um vaso aparece na imagem da chamada. Dedé escuta.
+d@p Ela gostou, vó? Ela tem lugar pra pôr?|Dedé se inclina para a tela, curioso.
 >Explicação|Até onde eu ouvi?|fala|Helena
 w@m Ele lembrou do último pedaço que ouviu, esperou e pediu pra avó continuar dali. Lembra da memória de trabalho e daquele freio que ajuda a esperar a vez? Aqui dá pra ver os dois em ação.|Repetir apenas o trecho lembrado. Evitar dois rótulos simultâneos.
+p@m E aí vem a parte de que eu mais gosto. “Ela gostou, vó?” O Dedé tava doido pra falar do presente dele e se interessou pela história da avó. Se colocar no lugar do outro também se aprende assim, numa conversa comum.|Voltar ao rosto do Dedé ouvindo. O vaso continua na tela.
+>Aplicação|E se a resposta é sempre “foi boa”?|tenis|Helena
 ?4@m E se, na sua casa, toda vez que alguém liga e pergunta “Como foi a escola?”, a resposta é sempre “Foi boa”?|Helena deixa a frase no ar.
 p@m Às vezes eu conto primeiro uma coisa minha. “Hoje molhei o pé inteiro numa poça na saída. Você viu o tamanho daquela poça?” Pode vir uma história, uma risada ou só um “vi”. E a gente pode deixar por aí.|Um sapato molhado perto da porta. Sem insistir em perguntas.
-## Um recado do jeito dele|Experimentar uma conversa por áudio e respeitar a vontade de participar.|sala|celular
+i@m Outra ideia é dar um motivo pra conversa. A avó pode pedir ajuda pra escolher a cor da parede. O tio pode mostrar uma ferramenta e perguntar “Pra que você acha que serve isso?” É mais fácil conversar quando tem alguma coisa acontecendo.|Duas cores na parede dentro da chamada. Depois uma ferramenta simples, sem ponta à mostra.
+## Um recado do jeito dele|Experimentar um áudio, reler uma mensagem com os olhos de quem recebe e respeitar a vontade de participar.|sala|celular
 >Aplicação|Quando a pessoa não vê|convite|Helena
 i@m E se a família costuma mandar áudio? Seu filho quer chamar a tia pra assistir à apresentação da escola. Ele grava “Tia, você vem amanhã? É aqui, ó!” e aponta pro convite.|Mostrar o rascunho pausado. Convite sem dados reais.
 ?4@m Antes de mandar, o que vocês poderiam fazer pra descobrir se a tia vai entender?|Manter o convite virado para baixo.
-w@m Ouçam juntos, sem olhar pro papel. “Filho, será que a tia vai saber onde é?” Deixa ele decidir o que quer acrescentar. Vocês podem até brincar de fazer isso na sala, um de costas pro outro, sem gravar nada.|Virar de costas e escutar. Não simular envio.
-w@m Se ele já consegue gravar e ouvir o próprio áudio, uma pista pode bastar. “Filho, ouve aí como se você fosse a tia.” Às vezes ele mesmo percebe que apontou pro papel e esqueceu de dizer o lugar.|O filho escuta o rascunho. Celular sem contatos ou endereços reais.
+w@m Ouçam juntos, sem olhar pro papel. “Filho, será que a tia vai saber onde é?” Deixa ele decidir o que quer acrescentar.|Virar de costas e escutar. Não simular envio.
+c@m Isso só dá pra fazer porque ficou gravado. Numa conversa frente a frente, falou, já foi. No áudio, ele pode se ouvir, perceber o que faltou e gravar de novo antes de mandar.|A onda do áudio volta ao começo. O trecho novo entra no fim.
+>Situação|Ficou bravo comigo?|fala|Dedé
+w@m E quando a conversa é por escrito? O Léo chamou o Dedé pra jogar. Ele respondeu “Não vou.” Só isso. E mandou.|Mensagem fictícia no celular do Dedé. Sem nome de aplicativo.
+d@p Pai, o Léo perguntou se eu tô bravo com ele. Eu nem tô bravo!|Dedé mostra a tela ao pai, sem entender.
+j@p Lê de novo, como se você fosse o Léo. O que dá pra entender?|Júlio não pega o aparelho. Espera.
+d@p Ih... Parece que eu briguei com ele. Eu só tô com dor de cabeça!|Dedé relê e muda de expressão.
+d@p Vou escrever isso pra ele.|Dedé volta a digitar. A mensagem nova não fica legível.
+w@m Numa mensagem não aparece a voz nem a cara de quem escreveu. Foi só o Dedé ler no lugar do Léo que ele mesmo achou o que faltava. O Júlio deu uma pista e o filho resolveu.|Comparar a primeira mensagem com o rosto do Dedé na hora em que escreveu.
+c@m Com um filho mais velho, que vive de mensagem, essa pergunta vale ouro. “Se você recebesse isso, o que ia pensar?” Ler antes de mandar é aquele freio de novo, o controle inibitório.|O dedo para antes de enviar. A mensagem continua ali, esperando.
+>Aplicação|Uma brincadeira que orienta|gato|Helena
 i@m E dá pra escolher uma brincadeira que já oriente essa conversa. Imagina uma atividade com dois desenhos. Seu filho vê um, grava uma pista e outra pessoa tenta descobrir qual é, só de ouvir.|Mostrar dois gatos amarelos. Só um está dentro de uma caixa. A criança escolhe esse em segredo. Simular uma atividade local, sem envio.
 p@m Se ele disser “É o gato amarelo” e os dois forem amarelos, como é que você vai saber? Quando vê que as duas respostas servem, ele pode ouvir de novo e completar “É o que tá dentro da caixa!” Olha o tanto que ele precisou pensar em quem ia ouvir.|Mostrar as duas opções e depois a diferença. Ouvir, revisar e testar sem revelar a escolha antes da resposta.
-p@m E tem dia em que vocês nem estão livres na mesma hora. Se o seu filho já consegue mandar um recado pra você com segurança, dá pra ouvir quando sair do trabalho e perguntar “Filho, e aí? Deu certo o ensaio?” A conversa continua porque você guardou um detalhe que ele contou.|Recado privado para o responsável, sem dados reais.
 >Prática|A conversa é dele|fala|Helena
-c@m Com os pequenos, você escolhe com quem falar, acompanha e cuida do que pode ser compartilhado. Se ele só quiser dar tchau, tudo bem. Com os maiores, pergunte se querem ajuda antes de entrar na conversa.|Contato familiar conhecido. Sem mostrar conversa privada ou dados da escola.
-w@m Na página dez da apostila dá pra guardar um assunto que seu filho queira retomar com alguém.|Apoio 10. Registro sem nomes.
->Fechamento|Uma dúvida de verdade|busca|Helena
-e@m Agora você já viu como a tela pode aproximar duas pessoas. E quando o filho faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse “não sei” pra pesquisar com ele.|Um avião de papel pousa ao lado do telefone desligado.
+c@m Com os pequenos, você escolhe com quem falar, acompanha e cuida do que pode ser compartilhado. Se ele só quiser dar tchau, tudo bem. Com os maiores, pergunte se querem ajuda antes de entrar na conversa.|Apoio 10. Contato familiar conhecido. Sem mostrar conversa privada ou dados da escola.
+>Fechamento|Uma simples conversa|coracao|Helena
+w@m Uma ligação pra avó parece uma coisa tão pequena, né? E olha quanta coisa seu filho pode exercitar ali. Organizar as ideias, escutar, esperar a vez, pensar em quem tá do outro lado. E ainda deixa mais perto quem mora longe.|Voltar ao bolo, à avó e ao vaso. A tela fica pequena no quadro.
+e@m E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse “não sei” pra pesquisar com ele.|Um avião de papel pousa ao lado do telefone desligado.
 p@m Agora, faça a atividade “Quem tá do outro lado?”|Encerrar na prática da conversa.
 
-# Como descobrir se a resposta faz sentido?|Ajudar a transformar uma curiosidade em pergunta, conferir uma fonte e reconhecer o que falta saber.|Dá pra concluir isso?|Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine um jeito de conferir em casa.
+# Como descobrir se a resposta faz sentido?|Transformar uma curiosidade em pergunta, comparar o que cada fonte mostra, testar um palpite e usar a inteligência artificial sem entregar o pensamento pra ela.|Dá pra concluir isso?|Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine um jeito de conferir em casa.
 ## Qual vai mais longe?|Trocar uma pergunta vaga por outra que dê para investigar.|sala|caderno
+>Pergunta|Resposta não falta|busca|Helena
+w@m Hoje, qualquer pergunta tem resposta em dois segundos. É só digitar. O difícil é outra coisa. Descobrir se aquela resposta faz sentido.|Muitas respostas aparecem de uma vez, ilegíveis. Depois só uma fica.
+i@m E ninguém nasce sabendo fazer isso. Seu filho aprende praticando, com as perguntas que ele já faz. Olha a do Dedé.|Helena passa a vez para a sala. Dois aviões de papel ainda fora de quadro.
 >Situação|Dois aviões de papel|dobras|Dedé
 w@c O Dedé gosta de avião de verdade e de avião de papel também. Hoje ele e o Júlio fizeram dois com folhas iguais. Um ficou com o bico fino. O outro, com a asa bem larga.|Modelo amarelo de bico fino e azul de asa larga. Folhas de mesmo tamanho.
 d@p Pai, qual desses dois é melhor?|Dedé segura os aviões um ao lado do outro.
@@ -48,11 +66,12 @@ j@p Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?|Pai olha a 
 d@p Pra ir mais longe! Acho que é esse fininho aqui. Vamos ver se tem vídeo?|Dedé escolhe o amarelo. Mostrar que ainda é um palpite.
 >Explicação|Melhor pra quê?|busca|Helena
 i@m Repara como a pergunta mudou. Se eu digitar “melhor avião de papel”, posso encontrar até um que faz pirueta. O Dedé quer saber qual vai mais longe. E já tem um palpite.|Trocar a busca genérica por uma pergunta de distância.
+c@m Essa é a primeira ajuda. O Júlio não respondeu. Ele fez uma pergunta que ajudou o filho a descobrir o que queria saber. Serve pra trabalho da escola também. “Falar sobre os animais” é enorme. “O que a coruja faz de noite?” já dá pra procurar.|Uma folha de escola com um tema enorme. O tema encolhe até virar uma pergunta.
 ?4@m O que você procuraria num vídeo pra saber se o palpite dele faz sentido?|Sem mostrar os resultados.
 p@m Eu ia querer ver os dois modelos voando e até onde cada um chegou. Com uma criança pequena, eu mesma procuro e escolho o que abrir. Com uma maior, dá pra pensar juntos nas palavras da busca. “Avião de papel, asa larga, bico fino, distância.”|Adulto pesquisa. Sem navegação real, conta ou dados da criança.
 ## Quem mostrou e como sabe?|Comparar uma afirmação e um registro, identificando o que cada um sustenta.|sala|tablet
 >Situação|O campeão do vídeo|filme|Dedé
-i@c Imagina que vocês acharam dois resultados. No primeiro, a pessoa que vende o molde diz que aquele avião é imbatível. Ela lança o de bico fino e ele atravessa a sala.|Exemplo fictício. Marcar molde à venda. Apenas o amarelo voa.
+i@c Eles acharam dois resultados. No primeiro, a pessoa que vende o molde diz que aquele avião é imbatível. Ela lança o de bico fino e ele atravessa a sala.|Exemplo fictício. Marcar molde à venda. Apenas o amarelo voa.
 d@p Viu, pai? Falei que era o fininho!|Dedé aponta a chegada.
 j@p Foi longe mesmo! E o de asa larga foi até onde?|Júlio aguarda sem corrigir.
 d@p Ih, esse ele nem jogou.|Voltar à mesa. Azul continua parado.
@@ -60,20 +79,29 @@ d@p Ih, esse ele nem jogou.|Voltar à mesa. Azul continua parado.
 w@m O vídeo mostra que o avião de bico fino foi longe. Mas será que foi mais longe do que o de asa larga? Quem fez esse vídeo tá vendendo o molde. Isso, sozinho, não diz se ele tem razão. O que faltou aqui foi a comparação.|Manter separados autor, interesse e demonstração.
 i@m Agora olha o segundo resultado. Uma turma mostrou as dobras dos dois modelos e marcou no chão onde cada avião pousou. A mesma pessoa lançou os dois da mesma linha. O amarelo chegou a quatro metros e o azul, a três. Foi uma tentativa de cada.|Exemplo didático. Uma linha comum, régua de zero a quatro, amarelo no quatro e azul no três.
 ?5@m Agora dá pra dizer que o de bico fino sempre vai mais longe?|Repetir o registro sem marcar resposta.
-p@m Dá pra dizer que, nessa tentativa, o amarelo foi mais longe. E se um deles pegou mais impulso? E se as dobras dos nossos forem diferentes? Pra descobrir o que acontece com os nossos, a gente pode testar.|Enquadrar a expressão nessa tentativa. Voltar às duas folhas da casa.
-## Hora de conferir|Usar o que encontrou para testar uma hipótese e explicar a conclusão com as próprias palavras.|sala|caderno
+p@m Dá pra dizer que, nessa tentativa, o amarelo foi mais longe. E se um deles pegou mais impulso? E se as dobras dos nossos forem diferentes? Uma tentativa é uma pista. Ainda não é uma certeza.|Enquadrar a expressão nessa tentativa. Voltar às duas folhas da casa.
+c@m São três perguntas que cabem em qualquer pesquisa. Quem tá dizendo isso? O que essa pessoa mostrou? E o que ainda falta saber? Com elas, seu filho exercita a análise e o pensamento crítico, que ele vai usar em Ciências, em História e na hora de desconfiar de uma notícia.|Revelar uma pergunta por vez, apontando para o vendedor, a régua e o espaço vazio.
+## Hora de conferir|Testar o palpite, explicar a conclusão com as próprias palavras e usar a inteligência artificial como ajuda.|sala|caderno
 >Aplicação|E com os nossos?|dobras|Dedé
 j@p Vamos fazer três lançamentos com cada um? Eu marco onde caiu e você lança.|Área livre, longe do rosto. Pai marca o chão, sem medir a criança.
 d@p Pai, o amarelo ganhou a primeira. Nas outras duas foi o azul!|Três pares de marcas com formas diferentes. Amarelo à frente uma vez, azul duas.
-i@m Olha que legal. O Dedé foi procurar uma resposta na tela e voltou pro corredor com uma ideia de como conferir. Agora, se alguém perguntar, ele tem uma história pra contar.|Rever o palpite e o resultado lado a lado.
+i@m Olha que legal. O Dedé foi procurar uma resposta na tela e voltou pro corredor com uma ideia de como conferir. E o palpite dele nem ganhou.|Rever o palpite e o resultado lado a lado.
 ?4@m Se fosse seu filho, como você ajudaria ele a explicar o que descobriu?|Helena espera, sem completar a frase.
 w@m Eu começaria com “Você achava que o amarelo ia ganhar. E aí, o que aconteceu?” Se ele disser “O azul é o melhor”, dá pra perguntar “Foi em todas?” e olhar as marcas com ele. Mudar de ideia quando aparece uma pista nova também faz parte de pensar.|Mostrar as três marcas. Manter a que contraria a primeira conclusão.
-w@m No começo, dá pra fazer essa comparação juntos. Depois, em outra pesquisa, você pode separar dois materiais adequados pra idade dele. “Filho, quando você descobrir, me mostra onde achou?”|O adulto seleciona as fontes e mantém a pergunta visível.
-i@m Outra opção é procurar uma pesquisa guiada. No caso dos aviões, imagina uma atividade que mostra os dois modelos, pede um palpite e deixa seu filho voltar ao ponto em que cada avião caiu. Depois ele confere as distâncias na régua. É a atividade que organiza a investigação. Tirar a conclusão fica com ele.|A mesma linha de lançamento e o mesmo registro da turma. Ocultar as medidas até o palpite. Revelar quatro e três metros, sem afirmar qual é melhor.
-p@m Se ele já consegue conferir por conta própria, deixa ele te mostrar o caminho que fez. Com os menores, você continua junto. A criança pode apontar, por exemplo, qual vídeo mostrou os dois aviões.|Separar a escolha das fontes da interpretação. Sem busca aberta para os pequenos.
->Prática|Onde dá pra conferir?|busca|Helena
-c@m E se a resposta vier de uma inteligência artificial? Ela pode escrever com toda a segurança e errar. Antes de usar a resposta, abra com seu filho a fonte indicada. Quem escreveu? Onde diz isso? Se o link nem abre, vocês ainda precisam conferir em outro lugar.|Adulto conduz. Exemplo inventado, sem inserir dados pessoais ou exigir conta.
-w@m Na página onze da apostila, use uma pergunta do seu filho. Pode ser sobre qualquer coisa que ele adore. Guardem o que descobriram e o que ainda ficou em aberto.|Apoio 11. Mostrar pergunta, pista e dúvida.
->Fechamento|Quando a ideia é dele|desenho|Helena
-p@m Às vezes a curiosidade termina numa boa resposta. Outras vezes, a criança olha pro que encontrou e diz “Eu faria de outro jeito”. É aí que começa a próxima aula. Como dar espaço pra ela criar uma coisa do jeito dela?|Apagar o registro. Um dinossauro desenhado no papel abre a próxima aula.
+>Situação|Já acabei, pai|robo|Dedé
+i@m E quando a resposta vem prontinha, de uma inteligência artificial? Olha o que aconteceu com um trabalho da escola.|Outro dia. Tela com um texto pronto e ilegível. Sem marca de produto.
+d@p Pai, já acabei! A inteligência artificial fez tudo rapidinho.|Dedé mostra a tela, satisfeito.
+j@p Ah é? Então me explica. O que faz o avião subir?|Júlio pergunta com curiosidade, sem cobrança.
+d@p Hum... Tá escrito aqui, ó.|Dedé procura a linha no texto.
+j@p E do seu jeito, como você ia contar pra vó?|Júlio abaixa o texto com calma.
+d@p Ih, pai. Eu não sei.|Dedé olha para o pai. Sem expressão de vergonha.
+c@m O trabalho ficou pronto. Só que o Dedé não aprendeu. A máquina fez justamente a parte em que ele ia pensar.|O texto pronto de um lado, o caderno do Dedé em branco do outro.
+i@m E não precisa proibir. Dá pra mudar o pedido. Em vez de “faz pra mim”, vocês podem pedir “me explica com um exemplo”, “me dá uma pista” ou “faz três perguntas pra ver se eu entendi”. Aí ela vira ajuda, e quem pensa continua sendo ele.|O pedido antigo sai. Os três novos entram um por vez, na ordem da fala.
+w@m E ela também erra, com toda a segurança do mundo. Então valem as mesmas três perguntas. Quem disse isso? Onde tá escrito? O que falta conferir? Se vocês não acharem a fonte, ainda não dá pra confiar.|Adulto conduz. Exemplo inventado, sem inserir dados pessoais ou exigir conta.
+c@m Confira também a idade mínima do aplicativo. Com os menores, quem usa é você, com seu filho do lado.|O aparelho fica com o adulto. A criança aponta.
+>Aplicação|Quando ele pesquisa sozinho|livro|Helena
+w@m No começo, dá pra comparar juntos. Depois, você pode separar dois materiais adequados pra idade dele e deixar uma pista. “Filho, quando você descobrir, me mostra onde achou?” E tem pesquisa guiada, que pede um palpite, mostra os dados e deixa ele voltar pra conferir.|Apoio 11. Rever o Júlio junto, a pista falada e uma atividade com o palpite antes da medida.
+>Fechamento|Como é que a gente descobre?|coracao|Helena
+c@m Percebeu que você não precisou saber nada sobre avião de papel? Quando seu filho perguntar uma coisa que você não sabe, dá pra responder com uma pergunta ótima. “Não sei, filho. Como é que a gente descobre?”|Júlio e Dedé no corredor, agachados perto das marcas.
+p@m Às vezes a curiosidade termina numa boa resposta. Outras vezes, a criança olha pro que encontrou e diz “Eu faria de outro jeito”. É aí que começa a próxima aula, quando a ideia é dele.|Apagar o registro. Um dinossauro desenhado no papel abre a próxima aula.
 i@m Agora, faça a atividade “Dá pra concluir isso?”|Fechar na prática. Não revelar o resultado.

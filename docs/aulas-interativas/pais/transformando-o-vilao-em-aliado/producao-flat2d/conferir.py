@@ -41,7 +41,7 @@ for n in range(1,11):
     assert edition['pausaEntrePartes']['alvoDeEdicaoSegundos']==3
     marks=[m for c in cs for m in c['marcos']]
     assert not any(c['transicoes'] for c in cs)
-    assert len(marks)==[13,14,11,9,9,8,7,8,9,8][n-1] and marks[-1]['funcao']=='Fechamento'
+    assert len(marks)==[13,14,11,13,13,11,9,12,12,12][n-1] and marks[-1]['funcao']=='Fechamento'
     assert all(mark['texto'] and 'segundos' not in mark and 'tipo' not in mark for mark in marks)
     assert not re.search('(?:Transição|Faixa) “',story+script)
     assert len(cs)==(2 if n<=2 else 3)
@@ -156,20 +156,22 @@ for n in range(1,11):
         assert all(x in practice['activity']['html'] for x in ['Criar um jogo','Tentar de cabeça','Quero ver o quadro'])
     if n==10:
         assert 'Quanto consigo acompanhar' in practice['activity']['html']
+    assert not re.search(r'página (cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito) ',fala),n
+    if n==10: assert 'meu combinado da semana' not in fala
     if n==7:
         assert 'lembra do tubarão' not in fala
         assert 'tubarão-azul' in practice['activity']['html']
     objetivos=[
       ['posso assistir','quando o jantar','oi, eu sou a helena','tempo demais','vamos fazer uma experiência','documentário','tablet','lanchonete','avó','conviver com essa vilã','ferramenta muito poderosa','cozinha','fogo','parabéns','desenvolvimento','assistir, jogar, se comunicar, pesquisar e criar','por dois motivos','interessa ao nosso filho','vídeo de bicho','bem diferente','todos iguais','janelinhas','exercitando a comunicação','as janelinhas','assunto em comum','o que deixou seu filho curioso','o que ele queria te mostrar','mapa de interesses','ficar guardado','abre o mapa'],
       ['toalha','memória de trabalho','na escola','controle inibitório','regulação emocional','flexibilidade cognitiva','criatividade','funções executivas','planejamento','o que entrou em ação','primeira parte desta aula','toalha certa','organizar o pensamento','cabana','filma','apaga','empurrei a cadeira','quer ver antes de apagar','pontinha','dos dois lados','deu certo','hipótese','lógica','fez o teste','celular','o que mudou foi o uso','funções executivas e o raciocínio','vida inteira','precisam ser exercitadas','planejar','resolver problemas','aliada','interesses do seu filho','recursos da tecnologia','na próxima aula'],
-      ['três jeitos','mesmo jogo','fazer junto','grama','bandeirinha','com o dedo','escolheu a peça','planejamento','dar uma pista','um minutinho','qual dessas','bandeirinha','chinelos','a primeira pista','unesco','duas versões','peça certa já vem marcada','o próprio jogo','uma rodada','autonomia','página cinco','assistindo, jogando, se comunicando, pesquisando ou criando','três jeitos de participar'],
-      ['avião','motores','meia','quero ouvir','dezessete estudos','até seis anos','pequena vantagem','ainda falta um tempão','sem convite','guia de bolso','parceria paga','escolha do vídeo','assiste comigo'],
-      ['partida','dá pra parar','completar dez','criar um jogo','outra','placa','estratégia','meu número','denúncia','falava pouco','uma rodada do seu lado'],
-      ['avó','pedro','amigo secreto','memória de trabalho','áudio','página dez','quem tá do outro lado'],
-      ['avião','palpite','vende o molde','comparação','nessa tentativa','inteligência artificial','página onze'],
-      ['dinossauro','ateliê de ideias','portão','seta','seymour papert','idit harel','página catorze','pelúcia','página treze'],
-      ['jogos','seta','filhote','água','fileira de cima','página quinze','programando','plataforma kids','passarinho','uma dica','nas cartas','o esconderijo do filhote'],
-      ['primeira aula','vamos descer','partida ao vivo','hoje não','depois você me chama','plano telas aliadas','dezessete','dezoito','meu combinado da semana','certificado','abra o plano telas aliadas']
+      ['três jeitos','mesmo jogo','fazer junto','grama','bandeirinha','com o dedo','escolheu a peça','planejamento','dar uma pista','um minutinho','qual dessas','bandeirinha','chinelos','a primeira pista','unesco','duas versões','peça certa já vem marcada','o próprio jogo','uma rodada','autonomia','dias corridos','assistindo, jogando, se comunicando, pesquisando ou criando','três jeitos de participar'],
+      ['três jeitos','desconfiar','avião','dois motores','lembrar e comparar','meia','interpretação','quero ouvir','dezessete estudos','até seis anos','pequena vantagem','mesmo sem convite','ainda falta um tempão','qual você escolheria','guia de bolso','parceria paga','informação','opinião','propaganda','pensamento crítico','terceiro jeito','próximo vídeo automático','nenhum minuto a mais de tela','assiste comigo'],
+      ['partida','dá pra parar','planejamento','proteja as compras','quebra-cabeça','três perguntas','outra','placa','estratégia','flexibilidade cognitiva','os três jeitos','chateado antes de jogar','meu número','denúncia','falava pouco','completar dez','criar um jogo','uma rodada do seu lado'],
+      ['avó','pedro','amigo secreto','a distância deu um motivo','entrevista de emprego','memória de trabalho','no lugar do outro','áudio','ficou gravado','não vou','lê de novo','controle inibitório','dois desenhos','quem tá do outro lado'],
+      ['avião','melhor pra quê','palpite','vende o molde','comparação','nessa tentativa','são três perguntas','pensamento crítico','inteligência artificial','o dedé não aprendeu','me dá uma pista','ela também erra','idade mínima','como é que a gente descobre','dá pra concluir isso'],
+      ['meu filho só assiste','dinossauro','ia sair igualzinho','três jeitos','filho mais velho','ateliê de ideias','portão','seta','seymour papert','idit harel','pra escola','pelúcia','imaginar, planejar, fazer, olhar e ajustar','não precisa postar','faça a atividade ateliê de ideias'],
+      ['jogos','seta','quatro cartas','filhote','água','memória de trabalho','fileira de cima','você previu','flexibilidade','programando','terceiro jeito','plataforma kids','passarinho','uma dica','esses quatro sinais','nas cartas','cada pista','o esconderijo do filhote'],
+      ['primeira aula','não começa do zero','são cinco perguntas','avião','explicação','vai ser uma pista','adolescente','vamos descer','partida ao vivo','hoje não','depois você me chama','aqueles quatro sinais','plano telas aliadas','mudo uma coisa só','pediatra','mais um pouquinho','mesmo pedido','certificado','abra o plano telas aliadas']
     ][n-1]
     pos=-1
     for acao in objetivos:

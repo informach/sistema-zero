@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-a5-antes",
-      "plannedVideo": "Título: Antes de entrar na partida\n\nVerificar se o jogo é adequado e combinar um ponto de parada realista. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 1."
+      "plannedVideo": "Título: Antes de entrar na partida\n\nCombinar uma parada possível, conferir a segurança e descobrir o que o jogo pede da criança. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 1."
     },
     {
       "key": "video-a5-rodada",
@@ -14,7 +14,7 @@
     },
     {
       "key": "video-a5-vinculo",
-      "plannedVideo": "Título: Quando o jogo vira assunto\n\nAbrir espaço para um relato espontâneo e agir diante de um contato estranho. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 3."
+      "plannedVideo": "Título: Quando o jogo vira assunto\n\nAgir diante de um contato estranho, abrir espaço para o relato do filho e, se quiser, montar um jogo pra ele. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-5.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a5",
@@ -56,7 +56,7 @@
     {
       "key": "antes",
       "title": "Antes de entrar na partida",
-      "objective": "Verificar se o jogo é adequado e combinar um ponto de parada realista.",
+      "objective": "Combinar uma parada possível, conferir a segurança e descobrir o que o jogo pede da criança.",
       "intent": "explanation",
       "blockKeys": [
         "video-a5-antes"
@@ -92,7 +92,7 @@
     {
       "key": "vinculo",
       "title": "Quando o jogo vira assunto",
-      "objective": "Abrir espaço para um relato espontâneo e agir diante de um contato estranho.",
+      "objective": "Agir diante de um contato estranho, abrir espaço para o relato do filho e, se quiser, montar um jogo pra ele.",
       "intent": "explanation",
       "blockKeys": [
         "video-a5-vinculo",

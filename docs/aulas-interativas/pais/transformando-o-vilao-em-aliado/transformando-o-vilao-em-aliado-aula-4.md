@@ -1,14 +1,14 @@
 # Aula 4. Quando ele diz “vem ver esse vídeo”
 
-Acompanhar o que a criança viu, encontrar uma abertura mesmo sem convite e perceber quando é hora de escutar.
+Aproveitar um vídeo que seu filho já assiste pra ele observar, comparar, prever e desconfiar. Entrar na conversa mesmo sem convite.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#4)
 
 | Parte | O que você vai experimentar |
 |---|---|
-| 1. Olha o motor, pai | Demonstrar curiosidade genuína e deixar a criança ensinar inclusive por gestos. |
-| 2. Uma pausa que cabe na história | Experimentar uma previsão, recuperar uma pista e reconhecer uma recusa. |
-| 3. Quem ganha com essa indicação? | Distinguir interesse, opinião, evidência e anúncio. Escolher um conteúdo com um final claro. |
+| 1. Olha o motor, pai | Entrar na conversa pelo que o filho viu e reconhecer o que ele exercitou ao comparar e explicar. |
+| 2. Uma pausa que cabe na história | Dar espaço pra uma previsão, reconhecer quando a criança só quer ouvir e se aproximar sem convite. |
+| 3. Quem escolheu esse vídeo? | Perceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e procurar conteúdos que deixem a criança participar. |
 
 Apostila para baixar na aula 1. Pág. 6 • Assistir junto, sem interrogatório • Pág. 7 • Foi mostrado ou foi prometido?
 

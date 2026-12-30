@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-a10-rotina",
-      "plannedVideo": "Título: Voltar à cena que você escolheu\n\nEscolher uma situação entre os cinco usos e proteger o que importa na rotina. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 1."
+      "plannedVideo": "Título: Um plano pra uma tarde comum\n\nMontar um plano completo com o Dedé e reconhecer o primeiro momento da própria casa. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 1."
     },
     {
       "key": "video-a10-convite",
-      "plannedVideo": "Título: Se a resposta for não\n\nAjustar a presença do adulto à idade, à disponibilidade e ao desejo de ajuda. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 2."
+      "plannedVideo": "Título: Se a resposta for não\n\nProteger o que importa na rotina, manter o convite de pé e descobrir de que ajuda o filho precisa. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 2."
     },
     {
       "key": "video-a10-semana",
-      "plannedVideo": "Título: Um teste que cabe na semana\n\nPreparar o convite e revisar uma experiência por uma evidência pequena, com alternativa para quem não puder participar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 3."
+      "plannedVideo": "Título: Um teste que cabe na semana\n\nEscolher a primeira frase, observar o que o filho fez, ajustar e perceber o que mudou desde a primeira aula. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-10.roteiro.md, parte 3."
     },
     {
       "key": "plano-a10",
@@ -94,8 +94,8 @@
   "sections": [
     {
       "key": "rotina",
-      "title": "Voltar à cena que você escolheu",
-      "objective": "Escolher uma situação entre os cinco usos e proteger o que importa na rotina.",
+      "title": "Um plano pra uma tarde comum",
+      "objective": "Montar um plano completo com o Dedé e reconhecer o primeiro momento da própria casa.",
       "intent": "explanation",
       "blockKeys": [
         "video-a10-rotina"
@@ -113,7 +113,7 @@
     {
       "key": "convite",
       "title": "Se a resposta for não",
-      "objective": "Ajustar a presença do adulto à idade, à disponibilidade e ao desejo de ajuda.",
+      "objective": "Proteger o que importa na rotina, manter o convite de pé e descobrir de que ajuda o filho precisa.",
       "intent": "explanation",
       "blockKeys": [
         "video-a10-convite"
@@ -131,7 +131,7 @@
     {
       "key": "semana",
       "title": "Um teste que cabe na semana",
-      "objective": "Preparar o convite e revisar uma experiência por uma evidência pequena, com alternativa para quem não puder participar.",
+      "objective": "Escolher a primeira frase, observar o que o filho fez, ajustar e perceber o que mudou desde a primeira aula.",
       "intent": "delivery",
       "blockKeys": [
         "video-a10-semana",

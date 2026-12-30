@@ -6,15 +6,15 @@
   "blocks": [
     {
       "key": "video-a4-avioes",
-      "plannedVideo": "Título: Olha o motor, pai\n\nDemonstrar curiosidade genuína e deixar a criança ensinar inclusive por gestos. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 1."
+      "plannedVideo": "Título: Olha o motor, pai\n\nEntrar na conversa pelo que o filho viu e reconhecer o que ele exercitou ao comparar e explicar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 1."
     },
     {
       "key": "video-a4-historia",
-      "plannedVideo": "Título: Uma pausa que cabe na história\n\nExperimentar uma previsão, recuperar uma pista e reconhecer uma recusa. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 2."
+      "plannedVideo": "Título: Uma pausa que cabe na história\n\nDar espaço pra uma previsão, reconhecer quando a criança só quer ouvir e se aproximar sem convite. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 2."
     },
     {
       "key": "video-a4-conferir",
-      "plannedVideo": "Título: Quem ganha com essa indicação?\n\nDistinguir interesse, opinião, evidência e anúncio. Escolher um conteúdo com um final claro. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 3."
+      "plannedVideo": "Título: Quem escolheu esse vídeo?\n\nPerceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e procurar conteúdos que deixem a criança participar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a4",
@@ -56,7 +56,7 @@
     {
       "key": "avioes",
       "title": "Olha o motor, pai",
-      "objective": "Demonstrar curiosidade genuína e deixar a criança ensinar inclusive por gestos.",
+      "objective": "Entrar na conversa pelo que o filho viu e reconhecer o que ele exercitou ao comparar e explicar.",
       "intent": "explanation",
       "blockKeys": [
         "video-a4-avioes"
@@ -74,7 +74,7 @@
     {
       "key": "historia",
       "title": "Uma pausa que cabe na história",
-      "objective": "Experimentar uma previsão, recuperar uma pista e reconhecer uma recusa.",
+      "objective": "Dar espaço pra uma previsão, reconhecer quando a criança só quer ouvir e se aproximar sem convite.",
       "intent": "explanation",
       "blockKeys": [
         "video-a4-historia"
@@ -91,8 +91,8 @@
     },
     {
       "key": "conferir",
-      "title": "Quem ganha com essa indicação?",
-      "objective": "Distinguir interesse, opinião, evidência e anúncio. Escolher um conteúdo com um final claro.",
+      "title": "Quem escolheu esse vídeo?",
+      "objective": "Perceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e procurar conteúdos que deixem a criança participar.",
       "intent": "explanation",
       "blockKeys": [
         "video-a4-conferir",

@@ -1,8 +1,9 @@
-# O que a criança descobre quando alguém joga?|Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas.|O esconderijo do filhote|Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu.
+# O que a criança descobre quando alguém joga?|Percorrer o caminho de quem cria um jogo, da ideia à correção, e reconhecer o que uma boa orientação oferece. O jogo cabe em quatro cartas.|O esconderijo do filhote|Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu.
 ## A ideia nasceu de um interesse|Reconhecer por que alguém pode gostar de criar um jogo mesmo sem experiência técnica.|sala|caderno
 >Situação|A vez de inventar|jogar|Helena
 w@m Quando o André era pequeno, gostava muito de jogar. Um dia, o Júlio e eu resolvemos ensinar ele a fazer os próprios jogos. O que eu mais lembro daquele primeiro jogo é a alegria dele de mostrar pra gente.|Helena conta a lembrança em primeira pessoa. Retomar uma experiência de autoria sem projetar resultados profissionais.
-i@m Lembra da seta que o Dedé desenhou? Pra ele tava claro onde era a entrada. Foi a Debinha que mostrou que dava pra entender de outro jeito. Inventar um jogo dá essa mesma oportunidade. Só que agora a criança também decide as regras. Olha a brincadeira que a Debinha inventou.|Helena vira as quatro cartas para baixo.
+i@m Lembra da seta que o Dedé desenhou? Pra ele tava claro onde era a entrada. Foi a Debinha que mostrou que dava pra entender de outro jeito. Inventar um jogo dá essa mesma oportunidade, o tempo todo. Porque um jogo só existe quando alguém joga.|Rever a seta no meio e depois no portão azul.
+c@m E criar um jogo junta quase tudo o que a gente viu até aqui. Seu filho imagina, inventa as regras, explica pra alguém, tenta prever o que vai acontecer, testa, descobre o que deu errado, corrige e tenta de novo. Vamos fazer esse caminho juntos, com quatro cartas.|Helena vira as quatro cartas para baixo, uma a uma.
 >Situação|Quatro lugares pra procurar|dino|Debinha
 b@p Pai, acha o filhote pela pista. Não vale chutar!|Debinha convida Júlio para uma brincadeira de esconder, situação ilustrativa distinta do relato de Helena.
 e@s Vamos jogar do jeito que a Debinha inventou? Tem quatro lugares. Uma árvore junto da água, outra longe da água, uma pedra junto da água e outra longe da água. O filhote tá escondido em um deles.|Grade fixa. Árvore e pedra na primeira linha, ambas com água. Mesma ordem embaixo, sem água. Filhote oculto.
@@ -12,80 +13,106 @@ i@s Agora é a sua vez de olhar as quatro cartas.|Voltar à grade completa.
 >Resposta|Duas respostas servem|agua|Debinha
 j@p Eu posso ir na pedra ou na árvore. As duas tão perto da água.|Marcar toda a linha de cima.
 b@p Ah, eu esqueci! Ele tá atrás de uma árvore!|Cruzar as cartas das árvores com as da água. Abrir só a de cima à esquerda.
-p@m Você precisou guardar a primeira pista enquanto usava a segunda. É a memória de trabalho de novo. Chegou a uma resposta só. Agora olha a diferença entre o que você fez e o que a Debinha fez.|Helena ao lado do resultado, sem trocar cartas.
-## Mudar uma coisa e conferir|Contrastar acertar uma vez com testar se as pistas distinguem uma resposta.|sala|caderno
+p@m Pra achar o filhote, você precisou guardar a primeira pista enquanto usava a segunda. É a memória de trabalho de novo.|Helena ao lado do resultado, sem trocar cartas.
+w@m E a Debinha? Ela imaginou o esconderijo, fez a regra e explicou do jeito dela. Foi vendo o pai em dúvida entre duas cartas que ela descobriu o que faltou. Ninguém precisou dizer que a pista tava incompleta. O jogo mostrou.|Voltar às duas cartas possíveis e ao rosto da menina ao perceber.
+## Mudar uma coisa e conferir|Prever, testar, encontrar o problema e corrigir uma pista.|sala|caderno
 >Impasse|Ele acertou por sorte?|busca|Helena
-t@m Se a brincadeira fosse adivinhar, duas respostas possíveis até podiam deixar o jogo mais divertido. Só que a Debinha quer que dê pra descobrir o esconderijo pelas pistas. Se o pai acerta de primeira por sorte, como é que ela vai perceber que faltou uma informação?|Mostrar por um instante as duas cartas válidas. A escolha da regra continua com a autora. Voltar à grade completa.
-i@s Agora você vai escolher uma pista. A primeira continua sendo “perto da água”. O filhote continua atrás da árvore lá de cima. Você quer que sobre um lugar só.|Exibir na visão de autor uma estrela discreta na árvore de cima e manter a grade.
+t@m Agora imagina que o Júlio tivesse acertado de primeira, só por sorte. Como é que a Debinha ia perceber que faltava uma informação? Por isso, quem cria um jogo não testa uma vez só.|Mostrar por um instante as duas cartas válidas. A escolha da regra continua com a autora. Voltar à grade completa.
+i@s Vamos consertar essa pista? A primeira continua sendo “perto da água”. O filhote continua atrás da árvore lá de cima. Você quer que sobre um lugar só.|Exibir na visão de autor uma estrela discreta na árvore de cima e manter a grade.
 ?6@s O que você acrescenta? “Na fileira de cima” ou “atrás de uma árvore”?|Mostrar as duas opções equivalentes. Não antecipar a eliminação.
 >Resposta|O que a pista muda?|agua|Helena
 c@s A fileira de cima tem os mesmos dois lugares perto da água. Essa pista repete o que eu já sei. Atrás de uma árvore elimina a pedra. Sobra só um lugar. Dá pra conferir cobrindo com a mão as cartas que não combinam.|Mostrar os dois testes em sequência. Apagar a seleção anterior antes de cada teste.
-e@m Por isso eu gosto tanto de ensinar a criar jogos. Quem inventou sabe a resposta. Agora precisa imaginar o que o outro vai entender, esperar a jogada e, às vezes, mudar de ideia. Lembra da piscina que fechou? É a flexibilidade aparecendo de novo, agora na hora de rever uma regra.|Alternar planejar, esperar, rever. Um verbo por ação.
-w@m Agora pensa em quanta coisa coube nesse jogo de quatro cartas. Pra planejar as pistas, a Debinha teve que manter o esconderijo na cabeça. Pra saber se a regra funcionava, precisou segurar a vontade de dar a resposta e esperar o pai jogar.|Mostrar o esconderijo reservado à autora e o pai comparando as cartas.
-i@m E quando sobraram duas respostas? Ela precisou comparar, entender por que as duas serviam e inventar uma pista melhor. Memória de trabalho, controle inibitório, raciocínio e criatividade. Dá pra enxergar cada um deles numa decisão que ela tomou.|Mostrar as duas cartas e a pista revista, sem escrever os termos na imagem.
+w@m Reparou no que você acabou de fazer? Você previu o que cada pista ia causar, testou e ficou com a que funcionou. É o que a Debinha faz cada vez que conserta o jogo dela.|Voltar às quatro cartas, com a árvore de cima à vista.
+>Explicação|Quanta coisa cabe em quatro cartas|coracao|Helena
+c@m Agora dá pra enxergar as habilidades em cada decisão. Pra planejar as pistas, ela manteve o esconderijo na cabeça. Pra saber se a regra funcionava, segurou a vontade de dar a resposta e esperou o pai jogar. E, quando sobraram duas cartas, precisou comparar e inventar uma pista melhor.|Mostrar o esconderijo reservado à autora, o pai comparando e a pista revista. Um momento por vez.
+e@m Por isso eu gosto tanto de ensinar a criar jogos. Quem joga procura a resposta. Quem cria precisa imaginar o que o outro vai entender. E, quando o outro entende diferente, volta e muda a regra. Lembra da piscina que fechou? É a flexibilidade de novo.|Alternar planejar, esperar, rever. Um verbo por ação.
 >Aplicação|O teste no papel|livro|Helena
-i@m Na página quinze da apostila estão as quatro cartas. Escolha um esconderijo sem contar, invente uma pista e deixe a outra pessoa mostrar todos os lugares possíveis. Se ela apontar dois, antes de ajudar, tente entender por que os dois servem.|Apoio 15. Separar visão de autor da visão de jogador.
-## O que a tela acrescenta?|Entender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar.|sala|controle
+i@m As quatro cartas estão junto desta aula, prontas pra imprimir. Escolha um esconderijo sem contar, invente uma pista e deixe a outra pessoa mostrar todos os lugares possíveis. Se ela apontar dois, segura a resposta. Tente entender primeiro por que os dois servem.|Apoio 15. Separar visão de autor da visão de jogador.
+## O que a tela acrescenta?|Entender a utilidade de instruções precisas, experimentar o ciclo de criação e reconhecer uma atividade bem orientada.|sala|controle
 >Explicação|Uma regra na tela|blocos|Helena
 c@m Na mesa, dá pra cobrir as cartas com a mão. Na tela, o computador pode fazer isso pra gente. Olha a regra que eu dei pra ele. A carta tem água? Se tem, ainda falta conferir uma coisa. Tem árvore também? Só fica à vista a carta que tem as duas.|Mostrar a mesma grade de quatro cartas. No bloco da água sobram as duas de cima. No bloco da árvore sobra a da esquerda em cima. Manter as posições e marcar o que saiu.
-t@m Quando você escreve as instruções que o computador vai seguir, você tá programando. Eu já deixei as instruções prontas pra você trocar as pistas. Vamos fazer uma previsão antes de ver o resultado?|Apontar os dois espaços para pistas. Restaurar todas as cartas antes de trocar as condições. Não mostrar a resposta.
+t@m Quando você escreve as instruções que o computador vai seguir, você tá programando. O computador não adivinha o que você quis dizer. Ele faz exatamente o que tá escrito. Eu já deixei as instruções prontas pra você trocar as pistas. Vamos fazer uma previsão?|Apontar os dois espaços para pistas. Restaurar todas as cartas antes de trocar as condições. Não mostrar a resposta.
 ?4@m Se eu pedir uma carta com árvore e com pedra ao mesmo tempo, quantas vão servir?|Manter a grade, sem resultado.
 >Resposta|Nenhuma também ensina|dino|Helena
-p@m Nenhuma! Olha o que aconteceu. A primeira pista deixou as duas árvores. A segunda pediu uma pedra. Nenhuma das duas tem pedra. Qual pista você mudaria pra salvar a rodada?|As duas árvores recebem uma marca, seguida das duas exclusões. Nenhuma carta muda de posição. Voltar aos campos editáveis.
-w@m Nas cartas, a gente já viu como uma pista pode deixar duas respostas. Agora imagina que seu filho queira inventar um jogo no computador. “Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso pra ele?”|Helena interpreta a dúvida de um responsável. Não atribuir essa fala a Júlio.
->Fechamento|Quem decide o próximo teste?|fala|Helena
-i@m Tem atividades em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.|Usar o projeto Cadê o pássaro? da faixa Explorador, aula 2. Sem anúncio, preço ou convite comercial.
+p@m Nenhuma! Olha o que aconteceu. A primeira pista deixou as duas árvores. A segunda pediu uma pedra. E nenhuma das duas tem pedra. A tela mostrou na hora, sem bronca e sem nota. Agora é só escolher qual pista você mudaria pra salvar a rodada.|As duas árvores recebem uma marca, seguida das duas exclusões. Nenhuma carta muda de posição. Voltar aos campos editáveis.
+w@m Agora imagina que seu filho queira inventar um jogo no computador. “Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso pra ele?”|Helena interpreta a dúvida de um responsável. Não atribuir essa fala a Júlio.
+>Explicação|Quem já preparou o caminho|estrela|Helena
+i@m Você não precisa ensinar. Lembra do terceiro jeito de participar? É escolher uma atividade em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.|Usar o projeto Cadê o pássaro? da faixa Explorador, aula 2. Sem anúncio, preço ou convite comercial.
 w@m Primeiro, ela faz o passarinho sumir. Se ele aparecer na mesma hora, quem tá jogando nem percebe que ele se escondeu. Então eu mostro como colocar uma espera entre o sumir e o aparecer. Aí é a vez dela.|No Estúdio, mostrar Começar, Sumir, Esperar e Aparecer no grupo do pássaro. Voltar à vez da criança.
 p@m Ela monta, roda o jogo e vê o que aconteceu. Se precisar, pode conferir o projeto e ver uma dica do que faltou. Agora, quanto tempo o passarinho vai ficar escondido? Isso ela pode escolher, testar e mudar.|Mostrar Rodar e Verificar projeto. Dica somente no exemplo com bloco ausente. Depois mostrar a criança ajustando a espera.
-w@m E você pode entrar na hora em que ela te chama. “Pai, vem jogar!” Se você disser “Ué, eu nem vi ele sumir”, já deu uma informação preciosa pra quem fez o jogo. O que ela vai fazer com essa informação? Aí é com ela.|Mostrar a reação de quem joga. Não apontar a duração a escolher.
-p@m Nas cartas foi a mesma coisa. Você mostrou que ainda tinha dois esconderijos possíveis. Dá pra participar como jogador, sem ter que preparar a aula ou saber programar. E o quanto você vai ficar junto depende da idade e da ajuda de que seu filho precisa.|Retomar as duas cartas com água. Sem nova menção à plataforma.
-w@m Agora, faça a atividade “O esconderijo do filhote”.|Encerrar na prática. Sem antecipar as pistas.
+c@m Repara no que essa aula fez. Mostrou uma coisa de cada vez. Deixou a criança decidir. Deu o resultado na hora. E, quando faltou alguma coisa, ofereceu uma pista em vez da resposta. Procure esses quatro sinais em qualquer atividade que você for escolher, de qualquer lugar.|Rever os quatro momentos, um por sinal. Sem nova menção à plataforma.
+>Aplicação|E você, onde entra?|fala|Helena
+w@m Você entra na hora em que ela te chama. “Pai, vem jogar!” Se você disser “Ué, eu nem vi ele sumir”, já deu uma informação preciosa pra quem fez o jogo. O que ela vai fazer com essa informação? Aí é com ela.|Mostrar a reação de quem joga. Não apontar a duração a escolher.
+p@m Nas cartas foi a mesma coisa. Você mostrou que ainda tinha dois esconderijos possíveis. Dá pra participar como jogador, sem preparar aula e sem saber programar.|Retomar as duas cartas com água.
+>Fechamento|O valor de uma boa orientação|coracao|Helena
+w@m Hoje você passou por todo o caminho de quem cria um jogo. E viu uma coisa importante. Quando alguém já pensou na ordem dos passos e na hora de dar cada pista, seu filho avança mais sozinho. E sobra pra você a parte mais gostosa, que é jogar com ele.|Rever as cartas, a pista corrigida e o convite pra jogar. Sem marca em quadro.
+i@m Agora a gente tem as peças todas. Na última aula, você vai juntar tudo num plano pra sua casa. Antes, faça a atividade “O esconderijo do filhote”.|Encerrar na prática. Sem antecipar as pistas.
 
-# E na minha casa, por onde eu começo?|Montar um plano possível, ajustar a ajuda à idade e voltar a uma cena real para decidir o que manter.|Meu combinado da semana|Escolha uma situação, o que deseja proteger e quanto tempo consegue acompanhar. Adapte o convite e faça uma revisão depois de experimentar.
-## Voltar à cena que você escolheu|Escolher uma situação entre os cinco usos e proteger o que importa na rotina.|sala|caderno
->Situação|Volte àquela tarde|relogio|Helena
-w@m Lembra da conversa que a gente propôs na primeira aula? Se você anotou o que seu filho fez ou disse, dá uma olhada na página três. Se não, lembra de uma situação que aconteceu aí na sua casa. O que você percebe hoje que talvez tivesse passado despercebido naquele dia? E o que você faria diferente agora?|Mostrar uma anotação sem nome. Deixar tempo para localizar a ficha.
-?6@m Se fosse experimentar uma única mudança nessa semana, qual você escolheria?|Sem sugerir uma opção durante a pausa.
->Resposta|O passeio veio primeiro|casa|Dedé
-j@p Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.|Júlio pega o capacete, ainda de dia. Aguardar Dedé concordar.
+# E na minha casa, por onde eu começo?|Escolher um momento que já existe na rotina, montar o convite com a cara do seu filho e saber o que ajustar depois de tentar.|Meu combinado da semana|Escolha uma situação, o que deseja proteger e quanto tempo consegue acompanhar. Adapte o convite e faça uma revisão depois de experimentar.
+## Um plano pra uma tarde comum|Montar um plano completo com o Dedé e reconhecer o primeiro momento da própria casa.|sala|caderno
+>Pergunta|A pergunta que a gente trocou|busca|Helena
+w@m Na primeira aula, a gente trocou uma pergunta. Em vez de “Como é que eu tiro meu filho dessa tela?”, a gente passou a pensar “Como é que eu posso usar as telas pra ajudar meu filho a se desenvolver?” Hoje você vai responder isso do seu jeito, pra sua casa.|Retomar as duas perguntas. A segunda permanece.
+i@m E você não começa do zero. Ao longo do curso, você foi marcando do que seu filho gosta, o que ele costuma fazer nas telas e onde ele mais precisa da sua ajuda. Agora essas respostas vão trabalhar pra você.|Folhas com ícones sem nome se juntam na mesa.
+>Situação|O plano do Dedé|aviao|Dedé
+w@m Vamos montar um plano juntos, usando o Dedé de exemplo. São cinco perguntas.|Abrir a cozinha ao entardecer. A mesma panela azul da primeira aula.
+i@c A primeira. Em que momento a tela já aparece? O Dedé assiste a um vídeo quase toda tarde, enquanto o Júlio faz o jantar. O Júlio não precisa inventar um horário novo. Vai aproveitar esse.|Dedé no sofá com o celular. Júlio ao fogão. Sem relógio em destaque.
+i@c A segunda. Do que ele gosta? Essa você já sabe. Avião.|A asa do avião aparece na tela do filho.
+c@c A terceira. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e trava na hora de explicar como chegou nela. Então o Júlio quer que ele pratique a explicação.|Caderno do Dedé com uma conta certa e a linha da explicação vazia.
+c@c A quarta. De que jeito dá pra participar hoje? Com a panela no fogo, não dá pra sentar do lado. Vai ser uma pista.|Júlio mexe a panela e olha na direção da sala.
+i@c E a quinta. O que ele vai dizer?|Manter os dois no mesmo quadro.
+j@p Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual?|Júlio fala da porta da cozinha, sem interromper o vídeo.
+d@p Fácil, pai! Na janta eu te mostro!|Dedé responde sem tirar os olhos da tela.
+>Explicação|Um minuto do Júlio|relogio|Helena
+w@m Quanto custou esse plano pro Júlio? Uma frase. O jantar saiu na hora, o tempo de tela foi o mesmo de sempre e, na mesa, o Dedé tinha uma coisa pra explicar pro pai.|Os dois à mesa, sem aparelhos. Dedé desenha uma asa no ar com a mão.
+?6@m Agora pensa na sua casa. Em que momento do dia a tela já aparece e daria pra você entrar com uma frase?|Sem sugerir uma opção durante a pausa.
+>Aplicação|Cada idade, um convite|convite|Helena
+w@m Se o seu filho é pequeno, esse momento pede companhia. O plano pode ser sentar junto e dizer “Vamos achar onde o cachorro se escondeu?” Com um adolescente, pode ser uma mensagem no meio da tarde. “Me conta a melhor jogada de hoje?” O caminho é o mesmo. O que muda é o convite.|Um convite de cada vez. Sem associar uma idade ao Dedé.
+c@m E escolhe uma coisa só. Quem resolve mudar tudo na segunda-feira costuma desistir na quarta. Uma frase que acontece vale mais do que dez que ficam na intenção.|Várias folhas saem da mesa. Fica uma.
+## Se a resposta for não|Proteger o que importa na rotina, manter o convite de pé e descobrir de que ajuda o filho precisa.|sala|fala
+>Situação|O passeio veio primeiro|casa|Dedé
+w@m Um plano bom também protege o que não pode faltar. O sono, a escola, a brincadeira lá fora, o tempo com a família. Olha essa outra tarde.|Ainda é dia. O capacete perto da porta.
+j@p Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.|Júlio pega o capacete. Aguardar Dedé concordar.
 d@p Tá. É o do gato que eu salvei pra te mostrar.|O filho guarda o celular e pega a bicicleta. Corte para depois do passeio.
-i@c Na volta do passeio, o Júlio guarda o capacete. Dessa vez é o pai que lembra do vídeo e chama o filho.|Volta ao mesmo gancho. O segundo vídeo do mesmo gato está salvo. Indicar outro dia pela camiseta dos dois.
+i@c Na volta do passeio, é o pai que lembra do vídeo e chama o filho.|Capacete no gancho. O segundo vídeo do mesmo gato está salvo.
 j@p E aí, filho? Onde foi que ele se escondeu hoje?|Júlio aguarda. A tela fica com Dedé.
 d@p Dentro da mochila, pai! Olha a orelha dele saindo!|Gato deitado dentro de uma mochila aberta no vídeo. O tênis fica fora da tela. Os dois riem e guardam o aparelho.
-w@m Repara que o pai também se aproximou pra ouvir. O passeio aconteceu e o pai também voltou pra ver o que o filho queria mostrar. Agora, será que a bicicleta precisa vir primeiro todo dia?|Voltar à Helena depois da cena resolvida.
-t@m Agora, e se a gente mudar um detalhe? Imagina que amanhã o Dedé combinou de assistir a uma partida ao vivo com o avô, bem na hora de sair de bicicleta.|Ilustrar os dois compromissos sem dar uma solução.
+p@m O passeio aconteceu e o vídeo também. O Júlio cumpriu a parte dele do combinado, que era voltar pra ver.|Voltar à Helena depois da cena resolvida.
+t@m E às vezes a vida muda o combinado. Imagina que amanhã o Dedé vai assistir a uma partida ao vivo com o avô, bem na hora da bicicleta.|Ilustrar os dois compromissos sem dar uma solução.
 ?6@m O que você manteria do combinado e o que mudaria dessa vez?|Aguardar sem assinalar uma resposta.
-p@m Dessa vez não dá pra guardar a partida pra depois e ainda torcer junto com o avô. Se couber, eu adiantaria o passeio. E, se for tarde demais pra assistir até o fim, dá pra combinar com o avô de ver só o começo. O que eu quis proteger foi o tempo de brincar, o sono e o encontro dos dois.|Mostrar uma mudança por vez. A ocasião mudou. O adulto preserva o que é importante.
-## Se a resposta for não|Ajustar a presença do adulto à idade, à disponibilidade e ao desejo de ajuda.|sala|fala
+p@m Se couber, eu adiantaria o passeio. Se ficar tarde demais pra ver até o fim, dá pra combinar com o avô de assistir só o começo. O horário mudou. O que eu quis proteger continua lá, o tempo de brincar, o sono e o encontro dos dois.|Mostrar uma mudança por vez. A ocasião mudou. O adulto preserva o que é importante.
 >Impasse|Agora não, pai|fala|Dedé
 j@p Quando acabar, me mostra a fase que você falou ontem?|Pai pede licença de fora da área do controle.
 d@p Hoje não, pai. Tô com o pessoal.|Dedé olha para a partida com amigos. Nenhum nome ou chat visível.
-i@m Com um filho mais velho, pedir licença pra entrar na conversa pode fazer uma diferença enorme. O que vocês combinaram sobre o horário continua valendo.|Helena retoma o combinado em quadro.
-?4@m Como você deixaria o convite de pé sem insistir agora?|Manter Julio esperando sem tocar no controle.
+i@m Isso vai acontecer. E não quer dizer que o seu plano deu errado. O que vocês combinaram sobre o horário continua valendo.|Helena retoma o combinado em quadro.
+?4@m Como você deixaria o convite de pé sem insistir agora?|Manter Júlio esperando sem tocar no controle.
 >Resposta|Depois você me chama|coracao|Dedé
 j@p Tá bom. Se der vontade, depois você me chama.|Júlio volta ao que estava fazendo.
 e@c Outro dia, é ele que chega com uma novidade.|Passagem de dia clara. A partida terminou.
 d@p Pai, o Léo finalmente passou daquela parte!|Dedé procura o pai por iniciativa própria.
 j@p Daquela que vocês ficaram tentando ontem? Como é que ele fez?|Júlio larga o próprio aparelho e escuta.
-p@m O pai guardou um detalhe. Na página dezesseis da apostila você pode guardar um também. Com os menores, um gesto já pode ser um convite. Se a criança apontar, acompanhe o dedo. Se quiser brincar junto, ofereça duas opções que você pode cumprir.|Apoio 16. Quadrinhos mostram dias diferentes e uma opção sem fala.
+p@m O pai guardou um detalhe e, quando o filho voltou, tinha assunto. Com os pequenos, um gesto já pode ser um convite. Se a criança apontar, acompanhe o dedo. Se quiser brincar junto, ofereça duas opções que você consegue cumprir.|Apoio 16. Quadrinhos mostram dias diferentes e uma opção sem fala.
 >Aplicação|Faz pra mim?|desenho|Debinha
 b@p Pai, eu não consigo fazer essa asa. Faz pra mim?|Debinha com o desenho do dinossauro da aula oito.
 j@p Quer que eu te mostre no meu ou quer que eu segure a folha?|Pai mantém as mãos fora do desenho.
 b@p Segura aqui que eu vou tentar.|Pai segura só a borda. Debinha escolhe a cor e fecha o contorno.
-w@m Ela sabia o que queria desenhar. O papel é que tava escorregando. Antes de explicar um monte de coisa, descubra de que ajuda seu filho precisa. Pode ser um apoio, um exemplo, uma pausa ou só companhia.|Helena deixa a mão da menina em evidência.
-w@m A gente também pode escolher como participar. Lembra da estrada do Dedé? A mesma criança, no mesmo desafio, podia precisar de companhia, de uma pista ou só de uma atividade que ajudasse a testar a ideia. O que o seu filho já consegue fazer e em que parte ele ainda precisa de você?|Retomar as três situações sem placas de texto. Voltar à rotina da família.
-w@m E tem outra coisa que faz diferença. Quanto tempo você tem hoje? Tem dia em que dá pra sentar junto e fazer uma coisa do começo ao fim. Em outros, dá pra ajudar a começar e voltar depois pra ver o que ele tentou.|Mostrar a mesma família em dois momentos.
-p@m Você também pode escolher um desafio que mostre como começar, deixe seu filho decidir e dê uma pista se ele precisar. Com os pequenos, vocês continuam juntos. Se ele ainda precisa de você e hoje não dá, vale guardar a ideia pra outra hora.|Retomar a pista da estrada e o adulto por perto.
-## Um teste que cabe na semana|Preparar o convite e revisar uma experiência por uma evidência pequena, com alternativa para quem não puder participar.|sala|caderno
->Aplicação|O próximo encontro|convite|Helena
-e@m Lembra do que você marcou sobre o seu filho? No Plano Telas Aliadas, a gente juntou essas respostas. Vamos supor que ele adore aviões, assista a vídeos e você tenha só um minutinho. Como dá pra aproveitar esse minuto?|Retomar o avião e a rotina da família, sem demonstrar o preenchimento.
-w@m Se a ideia é exercitar a atenção, eu posso dizer “Filho, quando terminar, me mostra como você sabe qual é qual? Pra mim esses aviões são iguaizinhos”. Eu posso voltar mais tarde. O importante é voltar. Na página dezessete, dá pra anotar quando vai ser.|Apoio 17. Mostrar a escolha do horário no plano, sem novo personagem. Na cena da casa, Júlio volta e escuta Dedé.
+w@m Ela sabia o que queria desenhar. O papel é que tava escorregando. Quando você não souber se é hora de fazer junto, de dar uma pista ou de deixar com a atividade, pergunte. Muitas vezes seu filho sabe de que ajuda precisa.|Helena deixa a mão da menina em evidência.
+i@m E naqueles dias em que não sobra nem um minuto? É aí que uma atividade bem orientada vale ouro. Você escolhe com calma no fim de semana, usando aqueles quatro sinais, e ela já fica pronta pra terça-feira corrida. Com os pequenos, deixe pra uma hora em que você possa ficar perto.|Adulto separa uma atividade no domingo. Na terça, o filho abre a mesma atividade.
+## Um teste que cabe na semana|Escolher a primeira frase, observar o que o filho fez, ajustar e perceber o que mudou desde a primeira aula.|sala|caderno
+>Aplicação|A sua primeira frase|convite|Helena
+e@m Lembra das cinco perguntas que a gente fez com o Dedé? O Plano Telas Aliadas faz esse caminho com você. Ele junta o que você marcou desde a primeira aula e sugere por onde começar, com o assunto do seu filho, a habilidade que você quer que ele pratique e um jeito de participar.|Apoio 17. Retomar o avião, a explicação e a pista. Sem demonstrar o preenchimento.
+w@m Ele traz até uma sugestão do que dizer. Só que quem conhece o seu filho é você. Se a frase não tiver a sua cara, mude. Pode ser mais curta, mais engraçada, do jeito que vocês falam em casa.|Uma frase escrita à mão é riscada e refeita, sem texto legível.
 ?6@m Pense na primeira frase que você diria pro seu filho. Ela tem a sua cara?|Campo livre, sem preencher na pausa.
 >Aplicação|O que aconteceu de verdade?|livro|Helena
-i@m Depois, o que eu quero saber é o que ele fez. “Ele me mostrou a diferença entre os motores.” Olha aí, ele encontrou um detalhe que ajuda a comparar. E se eu perguntar bem na hora do pouso e ele pedir silêncio? Da próxima vez, eu espero o vídeo terminar. Na página dezoito tem espaço pra anotar o que aconteceu.|Apoio 18. Colocar o plano ao lado do fato observado. Marcar só o horário que muda.
-w@m Depois de experimentar em casa, vale voltar ao plano e pensar no que você quer mudar. Se quiser ensaiar antes, faça a atividade “Meu combinado da semana”.|Distinguir o ensaio da tentativa em casa. Manter o foco na família, sem demonstrar controles.
-c@m E se a melhor escolha da semana foi deixar a tela desligada? “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Às vezes era desse tempo que vocês precisavam. Se o uso continuar atrapalhando o sono, a escola ou a convivência, converse com o pediatra.|Helena com a cena da mochila ao fundo. Os dois na varanda sem tela. Voltar à câmera antes da orientação.
+i@m Depois de tentar, repara no que ele fez. “Ele me mostrou a diferença entre os motores.” Olha aí, ele comparou e explicou. E se eu perguntei bem na hora do pouso e ele pediu silêncio? Eu não preciso jogar o plano fora. Mudo uma coisa só. Da próxima vez, espero o vídeo terminar.|Apoio 18. Colocar o plano ao lado do fato observado. Marcar só o horário que muda.
+c@m Percebe que é o mesmo caminho que o Dedé fez com o carrinho e a Debinha fez com a cabana? Tentar, olhar o que aconteceu, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.|Rever a curva e a cabana por um instante. Voltar ao plano com uma linha alterada.
+w@m E se a melhor escolha da semana foi deixar a tela desligada? “Ele chegou triste, a gente sentou um pouco na varanda e ele me contou do recreio.” Às vezes era desse tempo que vocês precisavam. Se o uso continuar atrapalhando o sono, a escola ou a convivência, converse com o pediatra.|Helena com a cena da mochila ao fundo. Os dois na varanda sem tela. Voltar à câmera antes da orientação.
+>Situação|A mesma cozinha|panela|Dedé
+w@m Pra terminar, eu queria voltar com você pra cozinha do Júlio.|Mesmo enquadramento da abertura do curso. Panela azul no fogão.
+d@p Pai, posso assistir mais um pouquinho?|Dedé à porta da cozinha, celular na mão, como na primeira cena.
+j@p Pode, filho. Hoje você vai ver o quê?|Júlio se vira para o filho e espera.
+d@p Um avião que pousa na água! Quer ver?|Dedé inclina a tela na direção do pai.
+j@p Na água? Essa eu quero que você me explique!|Júlio baixa o fogo e se aproxima. Os dois riem.
 >Fechamento|Uma aliada na sua casa|coracao|Helena
-w@m Sabe o que eu levaria dessas histórias? Quando o Dedé quis mostrar o avião, o Júlio deixou o filho ensinar. Na corrida, percebeu o que ele tentou mudar. Na ligação, deu tempo pro filho explicar. Na pesquisa, os dois foram conferir uma ideia. No mapa, a Debinha mostrou o que entendeu e o Dedé pôde corrigir a seta.|Cinco momentos. Asa, placa, chamada, aviões de papel, seta do mapa. Uma cena por vez.
-e@m Você não precisa fazer tudo isso toda vez que seu filho pegar o celular. Às vezes vai participar, às vezes vai dar uma pista. Outras vezes, seu papel vai ser escolher uma boa atividade e deixar espaço pra ele pensar. A tela pode ser uma aliada nos três casos.|Retomar o adulto junto, a ajuda curta e a escolha de uma atividade orientada.
-p@m Quando ele vier te mostrar o que conseguiu fazer, aproveita. “Filho, me mostra como você fez isso?” Quem sabe é aí que começa uma daquelas conversas que a gente adora ter com os filhos. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, abra o Plano Telas Aliadas e escolha uma ideia pra experimentar com seu filho.|Encerrar com a escolha de uma ideia do plano. Sem chamada comercial nem outra instrução depois do plano.
+w@m É a mesma cozinha, o mesmo celular e o mesmo pedido da primeira aula. O que mudou foi o que o Júlio enxerga. E eu espero que tenha mudado aí também.|Comparar a primeira cena e a de agora, no mesmo quadro.
+c@m Lá no começo, talvez você visse só a tela. Agora você consegue olhar o que seu filho tá fazendo com ela, reconhecer o que ele tá exercitando e escolher a hora de entrar, de dar uma pista ou de deixar uma boa atividade orientar.|Cinco momentos rápidos. Asa, placa, chamada, aviões de papel, seta do mapa.
+p@m Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, abra o Plano Telas Aliadas e escolha a primeira ideia pra experimentar com seu filho.|Encerrar com a escolha de uma ideia do plano. Sem chamada comercial nem outra instrução depois do plano.

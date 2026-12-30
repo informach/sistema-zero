@@ -1,14 +1,14 @@
 # Aula 9. O que a criança descobre quando alguém joga?
 
-Experimentar uma regra, prever o resultado e revisar as pistas. O jogo cabe em quatro cartas.
+Percorrer o caminho de quem cria um jogo, da ideia à correção, e reconhecer o que uma boa orientação oferece. O jogo cabe em quatro cartas.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#9)
 
 | Parte | O que você vai experimentar |
 |---|---|
 | 1. A ideia nasceu de um interesse | Reconhecer por que alguém pode gostar de criar um jogo mesmo sem experiência técnica. |
-| 2. Mudar uma coisa e conferir | Contrastar acertar uma vez com testar se as pistas distinguem uma resposta. |
-| 3. O que a tela acrescenta? | Entender a utilidade de instruções precisas e experimentar o ciclo de criação sem programar. |
+| 2. Mudar uma coisa e conferir | Prever, testar, encontrar o problema e corrigir uma pista. |
+| 3. O que a tela acrescenta? | Entender a utilidade de instruções precisas, experimentar o ciclo de criação e reconhecer uma atividade bem orientada. |
 
 Apostila para baixar na aula 1. Pág. 15 • O esconderijo do filhote
 

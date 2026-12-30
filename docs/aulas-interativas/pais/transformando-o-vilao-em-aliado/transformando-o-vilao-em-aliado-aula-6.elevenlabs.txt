@@ -18,6 +18,10 @@
 
 [confident, clear, unhurried voice] Quando seu filho conta uma coisa, ele precisa escolher por onde começar, lembrar do que aconteceu e imaginar o que a outra pessoa já sabe. O Júlio ajudou com uma pergunta e deixou a história nas mãos de quem viveu aquilo.
 
+[interested, animated voice] E olha que curioso. Em casa, todo mundo já sabia do sorteio. O Dedé podia falar pela metade que a gente entendia. A avó, do outro lado da tela, não sabia de nada. Foi por isso que ele precisou explicar direito. A distância deu um motivo pra ele caprichar na história.
+
+[warmly] E ele vai precisar disso a vida inteira. Pra explicar pro médico onde dói. Pra escrever um texto que a professora entenda. Pra apresentar um trabalho, pra contar uma ideia numa entrevista de emprego.
+
 [long pause]
 
 [interested, animated voice] A avó começa a contar que também tirou uma amiga num sorteio. O Dedé já quer falar do presente dele. Só que a imagem congela.
@@ -28,11 +32,19 @@
 
 [thoughtful] Vó, repete? Eu só ouvi até a parte que você tirou a sua amiga.
 
+[interested, animated voice] A avó conta que deu um vaso de planta pra amiga.
+
+[curious] Ela gostou, vó? Ela tem lugar pra pôr?
+
 [warmly] Ele lembrou do último pedaço que ouviu, esperou e pediu pra avó continuar dali. Lembra da memória de trabalho e daquele freio que ajuda a esperar a vez? Aqui dá pra ver os dois em ação.
+
+[pleased, lively voice] E aí vem a parte de que eu mais gosto. Ela gostou, vó? O Dedé tava doido pra falar do presente dele e se interessou pela história da avó. Se colocar no lugar do outro também se aprende assim, numa conversa comum.
 
 [curious] E se, na sua casa, toda vez que alguém liga e pergunta Como foi a escola?, a resposta é sempre Foi boa? [short pause]
 
 [pleased, lively voice] Às vezes eu conto primeiro uma coisa minha. Hoje molhei o pé inteiro numa poça na saída. Você viu o tamanho daquela poça? Pode vir uma história, uma risada ou só um vi. E a gente pode deixar por aí.
+
+[interested, animated voice] Outra ideia é dar um motivo pra conversa. A avó pode pedir ajuda pra escolher a cor da parede. O tio pode mostrar uma ferramenta e perguntar Pra que você acha que serve isso? É mais fácil conversar quando tem alguma coisa acontecendo.
 
 [long pause]
 
@@ -40,20 +52,32 @@
 
 [curious] Antes de mandar, o que vocês poderiam fazer pra descobrir se a tia vai entender? [short pause]
 
-[warmly] Ouçam juntos, sem olhar pro papel. Filho, será que a tia vai saber onde é? Deixa ele decidir o que quer acrescentar. Vocês podem até brincar de fazer isso na sala, um de costas pro outro, sem gravar nada.
+[warmly] Ouçam juntos, sem olhar pro papel. Filho, será que a tia vai saber onde é? Deixa ele decidir o que quer acrescentar.
 
-[warmly] Se ele já consegue gravar e ouvir o próprio áudio, uma pista pode bastar. Filho, ouve aí como se você fosse a tia. Às vezes ele mesmo percebe que apontou pro papel e esqueceu de dizer o lugar.
+[confident, clear, unhurried voice] Isso só dá pra fazer porque ficou gravado. Numa conversa frente a frente, falou, já foi. No áudio, ele pode se ouvir, perceber o que faltou e gravar de novo antes de mandar.
+
+[warmly] E quando a conversa é por escrito? O Léo chamou o Dedé pra jogar. Ele respondeu Não vou. Só isso. E mandou.
+
+[thoughtful] Pai, o Léo perguntou se eu tô bravo com ele. Eu nem tô bravo!
+
+[curious] Lê de novo, como se você fosse o Léo. O que dá pra entender?
+
+[thoughtful] Ih... Parece que eu briguei com ele. Eu só tô com dor de cabeça!
+
+[thoughtful] Vou escrever isso pra ele.
+
+[warmly] Numa mensagem não aparece a voz nem a cara de quem escreveu. Foi só o Dedé ler no lugar do Léo que ele mesmo achou o que faltava. O Júlio deu uma pista e o filho resolveu.
+
+[confident, clear, unhurried voice] Com um filho mais velho, que vive de mensagem, essa pergunta vale ouro. Se você recebesse isso, o que ia pensar? Ler antes de mandar é aquele freio de novo, o controle inibitório.
 
 [interested, animated voice] E dá pra escolher uma brincadeira que já oriente essa conversa. Imagina uma atividade com dois desenhos. Seu filho vê um, grava uma pista e outra pessoa tenta descobrir qual é, só de ouvir.
 
 [pleased, lively voice] Se ele disser É o gato amarelo e os dois forem amarelos, como é que você vai saber? Quando vê que as duas respostas servem, ele pode ouvir de novo e completar É o que tá dentro da caixa! Olha o tanto que ele precisou pensar em quem ia ouvir.
 
-[pleased, lively voice] E tem dia em que vocês nem estão livres na mesma hora. Se o seu filho já consegue mandar um recado pra você com segurança, dá pra ouvir quando sair do trabalho e perguntar Filho, e aí? Deu certo o ensaio? A conversa continua porque você guardou um detalhe que ele contou.
-
 [confident, clear, unhurried voice] Com os pequenos, você escolhe com quem falar, acompanha e cuida do que pode ser compartilhado. Se ele só quiser dar tchau, tudo bem. Com os maiores, pergunte se querem ajuda antes de entrar na conversa.
 
-[warmly] Na página dez da apostila dá pra guardar um assunto que seu filho queira retomar com alguém.
+[warmly] Uma ligação pra avó parece uma coisa tão pequena, né? E olha quanta coisa seu filho pode exercitar ali. Organizar as ideias, escutar, esperar a vez, pensar em quem tá do outro lado. E ainda deixa mais perto quem mora longe.
 
-[engaging, energetic, conversational voice] Agora você já viu como a tela pode aproximar duas pessoas. E quando o filho faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse não sei pra pesquisar com ele.
+[engaging, energetic, conversational voice] E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse não sei pra pesquisar com ele.
 
 [pleased, lively voice] Agora, faça a atividade Quem tá do outro lado?

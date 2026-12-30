@@ -1,6 +1,6 @@
 # Aula 7. Como descobrir se a resposta faz sentido?
 
-Ajudar a transformar uma curiosidade em pergunta, conferir uma fonte e reconhecer o que falta saber.
+Transformar uma curiosidade em pergunta, comparar o que cada fonte mostra, testar um palpite e usar a inteligência artificial sem entregar o pensamento pra ela.
 
 [Percorrer as cenas](producao-flat2d/ensaio.html#7)
 
@@ -8,7 +8,7 @@ Ajudar a transformar uma curiosidade em pergunta, conferir uma fonte e reconhece
 |---|---|
 | 1. Qual vai mais longe? | Trocar uma pergunta vaga por outra que dê para investigar. |
 | 2. Quem mostrou e como sabe? | Comparar uma afirmação e um registro, identificando o que cada um sustenta. |
-| 3. Hora de conferir | Usar o que encontrou para testar uma hipótese e explicar a conclusão com as próprias palavras. |
+| 3. Hora de conferir | Testar o palpite, explicar a conclusão com as próprias palavras e usar a inteligência artificial como ajuda. |
 
 Apostila para baixar na aula 1. Pág. 11 • Dá pra concluir isso?
 

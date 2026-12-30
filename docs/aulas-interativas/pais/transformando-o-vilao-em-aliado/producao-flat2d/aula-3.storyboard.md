@@ -98,7 +98,7 @@ Identificar o impasse, oferecer uma pista útil e deixar a criança testar. Reco
 
 ## video-a3-escolhas · Escolher uma atividade que orienta
 
-Comparar uma indicação pronta e um desafio com pistas, retorno e novas tentativas. Escolher o apoio adequado à criança. Cerca de 229 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
+Comparar uma indicação pronta e um desafio com pistas, retorno e novas tentativas. Escolher o apoio adequado à criança. Cerca de 237 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -116,7 +116,7 @@ Comparar uma indicação pronta e um desafio com pistas, retorno e novas tentati
 | 12 | “Percebeu? Ele planejou o caminho antes de testar.” | medio-da-professora | Voltar à decisão do filho antes do encaixe. Mostrar o destino e a possibilidade de nova tentativa, sem pontuação. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 | 13 | “E isso vale até pra uma aula de desenho.” | medio-da-professora | Na tela do celular, mostrar o contorno de um rosto e a escolha da expressão. Nunca revelar um desenho pronto antes da escolha. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 | 14 | “É isso que dá mais autonomia pro seu filho.” | medio-da-professora | Júlio ouve a explicação do filho com atenção. Não mostrar criança pequena desacompanhada. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 15 | “Na página cinco da apostila, tem duas perguntas que ajudam nessa escolha.” | medio-da-professora | Apoio 5. Mostrar as duas perguntas e as três formas de participação. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
+| 15 | “E esse jeito salva os dias corridos.” | medio-da-professora | Apoio 5. Mostrar as duas perguntas e as três formas de participação. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
 | 16 | “Então, como escolher? Se ele precisa de companhia pra começar, vocês podem fazer junto.” | medio-da-professora | Rever em sequência os dois dedos, a pista falada e a trilha destacada pelo jogo. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
 | 17 | “E dá pra mudar até no meio da brincadeira.” | medio-da-professora | Mostrar Júlio recuando a mão. Dedé escolhe e testa a peça no celular. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 18 | “Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos quando seu filho tá assistindo, jogando, se comunicando, pesquisando ou criando.” | medio-da-professora | Mostrar um uso de cada vez, sem cartela de texto. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |

@@ -10,11 +10,11 @@
     },
     {
       "key": "video-a6-escuta",
-      "plannedVideo": "Título: Ouvir também faz parte\n\nPerceber quando esperar, retomar um detalhe e deixar espaço para a resposta do outro. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 2."
+      "plannedVideo": "Título: Ouvir também faz parte\n\nPerceber quando esperar, retomar um detalhe e se interessar pela história do outro. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 2."
     },
     {
       "key": "video-a6-audio",
-      "plannedVideo": "Título: Um recado do jeito dele\n\nExperimentar uma conversa por áudio e respeitar a vontade de participar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 3."
+      "plannedVideo": "Título: Um recado do jeito dele\n\nExperimentar um áudio, reler uma mensagem com os olhos de quem recebe e respeitar a vontade de participar. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-6.roteiro.md, parte 3."
     },
     {
       "key": "pratica-a6",
@@ -74,7 +74,7 @@
     {
       "key": "escuta",
       "title": "Ouvir também faz parte",
-      "objective": "Perceber quando esperar, retomar um detalhe e deixar espaço para a resposta do outro.",
+      "objective": "Perceber quando esperar, retomar um detalhe e se interessar pela história do outro.",
       "intent": "explanation",
       "blockKeys": [
         "video-a6-escuta"
@@ -92,7 +92,7 @@
     {
       "key": "audio",
       "title": "Um recado do jeito dele",
-      "objective": "Experimentar uma conversa por áudio e respeitar a vontade de participar.",
+      "objective": "Experimentar um áudio, reler uma mensagem com os olhos de quem recebe e respeitar a vontade de participar.",
       "intent": "explanation",
       "blockKeys": [
         "video-a6-audio",

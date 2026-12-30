@@ -122,7 +122,15 @@
 
 [long pause]
 
+[warmly] Eu acho que foi o cachorro, hein? Depois me conta se eu acertei!
+
+[long pause]
+
 [curious] Eu sei, filho. Eu ouvi você rindo lá da cozinha. Posso ver também?
+
+[long pause]
+
+[curious] Filho, de todos esses que você viu agora, qual você escolheria pra me mostrar?
 
 [long pause]
 
@@ -170,6 +178,10 @@
 
 [long pause]
 
+[curious] Lê de novo, como se você fosse o Léo. O que dá pra entender?
+
+[long pause]
+
 [curious] Melhor pra quê? Pra dar volta ou pra ir lá no fim do corredor?
 
 [long pause]
@@ -179,6 +191,14 @@
 [long pause]
 
 [warmly] Vamos fazer três lançamentos com cada um? Eu marco onde caiu e você lança.
+
+[long pause]
+
+[curious] Ah é? Então me explica. O que faz o avião subir?
+
+[long pause]
+
+[curious] E do seu jeito, como você ia contar pra vó?
 
 [long pause]
 
@@ -206,6 +226,10 @@
 
 [long pause]
 
+[curious] Filho, quando esse vídeo acabar, me explica como é que você sabe qual avião é qual?
+
+[long pause]
+
 [warmly] Filho, vamos descer agora que ainda tá claro? Depois você me mostra o vídeo.
 
 [long pause]
@@ -227,3 +251,11 @@
 [long pause]
 
 [curious] Quer que eu te mostre no meu ou quer que eu segure a folha?
+
+[long pause]
+
+[curious] Pode, filho. Hoje você vai ver o quê?
+
+[long pause]
+
+[warmly] Na água? Essa eu quero que você me explique!

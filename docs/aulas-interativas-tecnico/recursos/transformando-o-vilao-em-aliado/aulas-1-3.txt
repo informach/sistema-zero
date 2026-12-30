@@ -4,8 +4,8 @@
 d@p Pai, posso assistir mais um pouquinho?|Dedé à porta da cozinha, celular na mão. Sem fone. Júlio no fogão, panela azul no queimador.
 j@p Pode, filho. Quando o jantar ficar pronto, eu te chamo.|Júlio olha para o filho e volta a mexer a panela. Sem celular junto à chama.
 >Pergunta|A tela é mesmo a vilã?|busca|Helena
-o@m Oi, eu sou a Helena. Seja bem-vindo ao curso Transformando o Vilão em Aliado.|Cortar para Helena. Identificação de engenheira de software e educadora apenas na entrada dela.
-w@m Você já ouviu dizer que as telas são as grandes vilãs da infância e da adolescência? Talvez você mesmo já tenha pensado “Será que meu filho tá ficando tempo demais no celular?”|Helena dirige a pergunta ao adulto. Sem relógio ou alerta.
+o@m Oi, eu sou a Helena. Que bom ter você no curso Transformando o Vilão em Aliado.|Cortar para Helena. Identificação de engenheira de software e educadora apenas na entrada dela.
+w@m Você já ouviu dizer que as telas são as grandes vilãs da infância e da adolescência? Talvez você também já tenha pensado “Será que meu filho tá ficando tempo demais no celular?”|Helena dirige a pergunta ao adulto. Sem relógio ou alerta.
 >Experiência|Um dia sem telas|mochila|Helena
 i@m Agora, se as telas são mesmo as vilãs dessa história, será que dá pra tirar as telas de vez da vida dos nossos filhos? Vamos fazer uma experiência.|Anunciar a experiência. Manter as telas da escola fora do quadro.
 ?4@m Imagina que amanhã o celular do seu filho fica guardado, a TV fica desligada e nada de videogame. Seu filho sai pra escola. Quanto tempo você acha que vai levar até aparecer a primeira tela?|Guardar o telefone, desligar TV e videogame. Parar na porta da escola.
@@ -81,7 +81,7 @@ b@p Pai, a minha toalha tá molhada!|Toalha listrada úmida no varal. Debinha to
 j@p Tem uma seca na gaveta de baixo.|Júlio aponta a gaveta de baixo.
 ?4@p Ela vai até a gaveta, acha uma toalha enorme, dobra uma vez, dobra de novo, faz caber e fecha a mochila. E aí, dá pra ir? O que ficou faltando?|Toalha lisa seca dobrada e mochila fechada. Não revelar o item ausente.
 >Explicação|O que ficou faltando?|mochila|Debinha
-i@c Os chinelos! Você lembrou? Ou ficou tão preocupado com a toalha que esqueceu dos chinelos também?|Revelar enfim os chinelos do lado de fora.
+i@c Os chinelos! Você lembrou? Ou a toalha deu tanto trabalho que você esqueceu dos chinelos também?|Revelar enfim os chinelos do lado de fora.
 c@x Pra resolver o problema da toalha sem esquecer dos chinelos, ela precisava manter na cabeça a outra parte do pedido. Essa capacidade de guardar uma informação por um tempinho e usar essa informação enquanto faz outra coisa é a memória de trabalho.|Pedido em duas imagens. Manter os chinelos visíveis enquanto se dobra a toalha.
 w@m É aquela hora em que a gente pensa “Mas eu acabei de te pedir isso, filha!” Só que olha quanta coisa aconteceu entre o pedido e a hora de fechar a mochila.|Retomar a sequência de pequenos obstáculos.
 b@p Peraí, pai! A toalha tá aqui... Ih, esqueci os chinelos!|A menina repassa o pedido, vê o par ao lado da porta e o guarda. A toalha lisa continua na mochila.
@@ -228,7 +228,7 @@ d@p Opa! Agora eu tenho que virar pra cima!|Dedé observa a nova chegada e apont
 w@m Percebeu? Ele planejou o caminho antes de testar. Quando você for escolher uma atividade, experimente uma rodada. O que seu filho precisa descobrir? Se ele errar, dá pra entender o que aconteceu e tentar de novo?|Voltar à decisão do filho antes do encaixe. Mostrar o destino e a possibilidade de nova tentativa, sem pontuação.
 i@m E isso vale até pra uma aula de desenho. A professora ensina a desenhar o rosto e pergunta “Como você faria uma cara de susto?” Seu filho pode mexer na sobrancelha, mudar a boca e olhar o resultado. A professora orienta e ele testa as ideias dele.|Na tela do celular, mostrar o contorno de um rosto e a escolha da expressão. Nunca revelar um desenho pronto antes da escolha.
 w@m É isso que dá mais autonomia pro seu filho. Escolha uma atividade adequada pra idade dele e fique por perto se ele precisar de ajuda. Com os pequenos, fique junto. Se ele já consegue seguir sozinho, combine de voltar pra ver como foi.|Júlio ouve a explicação do filho com atenção. Não mostrar criança pequena desacompanhada.
-p@m Na página cinco da apostila, tem duas perguntas que ajudam nessa escolha. O que meu filho quer conseguir fazer? E que parte eu posso deixar com ele?|Apoio 5. Mostrar as duas perguntas e as três formas de participação.
+p@m E esse jeito salva os dias corridos. Alguém já pensou na ordem dos desafios, nas pistas e na hora de deixar seu filho tentar. A sua parte é escolher bem. Duas perguntas ajudam nessa escolha. O que meu filho quer conseguir fazer? E que parte eu posso deixar com ele?|Apoio 5. Mostrar as duas perguntas e as três formas de participação.
 >Fechamento|Como isso cabe na minha casa?|coracao|Helena
 c@m Então, como escolher? Se ele precisa de companhia pra começar, vocês podem fazer junto. Se travou num detalhe, dê uma pista e espere. Se a atividade já dá as pistas de que ele precisa, dá pra deixar ele experimentar com mais autonomia.|Rever em sequência os dois dedos, a pista falada e a trilha destacada pelo jogo.
 w@m E dá pra mudar até no meio da brincadeira. Você começa junto. Daí seu filho fala “Agora deixa comigo”. Você dá um tempo. Se ele pedir ajuda de novo, pode ser que uma pista já resolva. E quem escolhe a peça e testa a ideia continua sendo ele.|Mostrar Júlio recuando a mão. Dedé escolhe e testa a peça no celular.

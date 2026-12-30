@@ -70,7 +70,7 @@ Parte 1 · Explicação · [Ensaiar](ensaio.html#2-3)
 
 **Helena narra**
 
-Os chinelos! Você lembrou? Ou ficou tão preocupado com a toalha que esqueceu dos chinelos também?
+Os chinelos! Você lembrou? Ou a toalha deu tanto trabalho que você esqueceu dos chinelos também?
 
 **Helena narra**
 

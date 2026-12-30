@@ -16,7 +16,7 @@ Se você tem mais de um filho, use **Outro filho** e **Adicionar outro filho** p
 
 Na segunda aula, escolha até duas situações de casa. Na terceira, indique o que cabe hoje. Você pode combinar os três jeitos na mesma brincadeira. Da quarta à nona, vale registrar os formatos que fazem sentido para o seu filho. O que você escolhe no lugar de Júlio nas cenas serve só para ensaiar.
 
-Na décima aula, escolha um momento e uma ideia. A partir dos sete anos, você pode comparar as três formas de participar no plano sem alterar o que marcou na aula 3. Você pode voltar às respostas, guardar o plano como página para usar sem internet ou imprimir em PDF. Depois de experimentar, use **Contar como foi**. O plano guarda as dez respostas mais recentes daquele filho. O [combinado da semana](index.html#10) é um ensaio opcional.
+Na décima aula, escolha um momento e uma ideia. A partir dos sete anos, você pode comparar as três formas de participar no plano sem alterar o que marcou na aula 3. Você pode voltar às respostas, guardar o plano como página para usar sem internet ou imprimir em PDF. Depois de experimentar, use **Contar como foi**. O plano guarda as dez respostas mais recentes daquele filho. O [combinado da semana](index.html#10) é um ensaio opcional, que a aula não cita na fala.
 
 Na prévia, abra sempre o mesmo arquivo no mesmo navegador. A cópia que você baixar serve para consulta. Para editar, volte às respostas no curso. Se o navegador bloquear o armazenamento, mantenha a página aberta e baixe o plano antes de sair. Apagar as respostas de um filho e apagar o mapa são ações separadas. Quem usa o mesmo navegador pode ver os registros. Na sala do curso, as escolhas acompanham o progresso da conta do responsável.
 
@@ -71,7 +71,7 @@ A [apostila para celular](apostila.html) permite baixar anotações e recuperá-
 
 A carga cadastrada de **duas horas** vem do [registro de 30/11](../../../qa/certificados-2026-11-30/vilao-producao.json). O manifesto conserva o fundo e as referências de assinatura de Júlio Felipe pela Informach e de Helena Oliveira, ministrante e engenheira de software. A prévia usa os nomes e o fundo local, sem imagens de assinatura, emissão ou código de validação. Conferir o [histórico da configuração](../../../plans/2026-11-30-certificados-producao.md) se o ambiente divergir.
 
-[Modelo de conferência](certificado-modelo.pdf). Os textos somam cerca de 73 minutos previstos com as pausas para pensar. Uma experiência de duas horas pode incluir 73 minutos de aula, 19 de prática, 8 de consulta e registro, 15 de aplicação na rotina e 5 de revisão. Estimativa editorial a conferir em uso. A participação nas práticas é opcional.
+[Modelo de conferência](certificado-modelo.pdf). Os textos somam cerca de 84 minutos previstos com as pausas para pensar. Uma experiência de duas horas pode incluir 84 minutos de aula, 15 de prática, 6 de consulta e registro, 10 de aplicação na rotina e 5 de revisão. Estimativa editorial a conferir em uso. A participação nas práticas é opcional.
 
 ## Para a equipe
 

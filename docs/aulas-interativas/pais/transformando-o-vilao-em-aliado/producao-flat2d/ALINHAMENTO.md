@@ -65,6 +65,20 @@ Assistir, jogar, comunicar, pesquisar e criar são ações. Estudo e trabalho po
 
 Na atividade Duas pistas, o objetivo é ligar o carro à bandeira. Primeiro o adulto segue uma peça indicada. Depois a bandeira muda de posição e a indicação some. O adulto pode antecipar o encaixe, experimentar e corrigir. A mesma ajuda que ensina a usar os comandos pode retirar a decisão que se queria praticar. O responsável escolhe entre mostrar a peça e chamar a atenção para a posição da bandeira. Ao voltar ao jogo que o filho já usa, pode perguntar a si mesmo o que ele teve que decidir ali.
 
+### O que as aulas 4 a 10 têm em comum desde a revisão de 30/12/2026
+
+Cada aula abre pela razão de ela existir, nomeia a habilidade depois da cena, diz onde o filho vai precisar dela na escola ou na vida e mostra o que a tela acrescentou ali. Os três jeitos de participar da aula 3 voltam com esse nome em todas elas. Há sempre um exemplo para filho mais velho. O número da página da apostila saiu da fala. A ficha aparece junto da aula, e a apostila pode mudar sem nova gravação.
+
+| Aula | Por que vale a pena | O que a tela acrescenta | Os três jeitos | Filho mais velho |
+| --- | --- | --- | --- | --- |
+| 4 | Lembrar, comparar e interpretar o que não foi dito | Voltar e pausar no detalhe | Olhar junto, deixar um palpite, escolher um vídeo que dá tempo de pensar | “Me manda o melhor vídeo que você viu hoje” |
+| 5 | Planejar, decidir e trocar de estratégia depois de não dar certo | Ver a consequência na hora e tentar de novo | Ficar ao lado, apontar a placa, usar o jogo que mostra a volta anterior | Jogo em equipe e combinar com os outros |
+| 6 | Contar com começo e pensar em quem ouve | A distância dá um motivo para explicar. O áudio e a mensagem podem ser revistos | Esperar na chamada, perguntar o que o outro entendeu, brincar de descrever um desenho | Reler a mensagem no lugar do amigo |
+| 7 | Analisar, conferir e mudar de ideia | Comparar fontes e registros | Comparar junto, separar materiais e deixar uma pista, usar pesquisa guiada | Trocar “faz pra mim” por “me dá uma pista” |
+| 8 | Imaginar, planejar, fazer, olhar e ajustar | Guardar a primeira versão e testar outra | Inventar junto, pedir para ver depois, escolher uma aula que ensina a técnica | Vídeo editado, música, construção no jogo |
+| 9 | Prever o que o outro vai entender | O computador segue a regra ao pé da letra e mostra o resultado | Jogar, apontar onde ficou em dúvida, escolher uma aula que orienta | O caminho serve para qualquer idade que leia as pistas |
+| 10 | Escolher uma coisa só e fazer acontecer | O plano guarda as respostas e ajuda a rever | O plano sugere o jeito que cabe no dia | Mensagem no meio da tarde |
+
 ### Aula 4. A conversa que nasce do interesse
 
 Júlio tem as mãos molhadas, pede um tempo e volta. Ele realmente não distinguiu os aviões. Dedé compara um lado de cada um e aponta os motores. Se o adulto perguntar o nome do avião e o filho não souber, pode voltar à diferença que o menino queria mostrar. Acolher um gesto já é uma maneira de prosseguir. A meia que some dá espaço para uma previsão, a interrupção da fala do pai mostra a hora de recuar e o anúncio propõe conferir uma afirmação. O diálogo pode ser breve, inclusive por gesto. O guia por idade serve para adaptar a situação à própria casa.
@@ -73,7 +87,11 @@ O celular que vibra é do pai. Guardá-lo e cumprir o que combinou mostra algo q
 
 A cena Sem convite dá uma segunda oportunidade a quem costuma se aproximar só na hora de desligar. O adulto pode reparar uma resposta defensiva ou acolher um pedido de silêncio. No roteiro, Dedé aceita rever o trecho. Na prática, ele prefere assistir sozinho. As duas respostas têm lugar no curso.
 
+A terceira parte começa pelos vídeos curtos em sequência. Escolher um para mostrar ao pai faz o filho parar, lembrar e comparar. Depois vem o anúncio do fone, com três coisas no mesmo vídeo. O que dá para conferir, o que é opinião e o que é propaganda. Os dezessete estudos ficam ao lado da cena em que a menina pede silêncio, porque a companhia importa mais do que a quantidade de perguntas.
+
 ### Aula 5. Antes e durante a partida
+
+A primeira parte junta o combinado de horário com a pergunta que dá sentido à aula. O que esse jogo pede dele? Cada tipo de jogo exercita uma coisa, e três perguntas servem para qualquer um. O que ele decide, o que aconteceu por causa disso e se dá para tentar de outro jeito. A proposta de montar um jogo foi para o fim da terceira parte, logo antes da prática, e não interrompe mais a escolha da partida.
 
 Oferecer três opções sem ordem de preferência. Observar um jogo que o filho já conhece, escolher um pronto pelo tipo de decisão ou adaptar uma partida de matemática. Em Criar um jogo, a família define figura, total e apoio inicial. Mesmo no modo de cálculo mental, a criança pode abrir o quadro e observar as peças. As três rodadas deixam a criança escolher como completar o quadro, receber uma pista pelo que sobra ou falta e tentar de novo. O objetivo é praticar a composição de uma quantidade. Acertar uma rodada não mede desenvolvimento geral.
 
@@ -85,17 +103,23 @@ A mochila é a pista de que se trata de outra tarde. A frase “nem me escolhera
 
 O interesse da família pelo jogo abriu espaço para o Dedé conversar. A ligação com a avó tem outra função. É a tela que permite a troca entre os dois. O adulto experimenta quando esperar, oferecer o começo ou ceder a vez. Testar um áudio sem o gesto torna visível a necessidade de pensar em quem ouve. A criança pode recusar.
 
+A mensagem “Não vou.” mostra o que se perde por escrito. O Léo achou que o Dedé estava bravo. O pai só pede que ele leia como se fosse o amigo, e o menino descobre o que faltou.
+
 ### Aula 7. O que falta conferir?
 
 O tubarão-azul fica na opção “Pesquisa da escola” da prática. Na aula, a turma testou ambos os modelos e o vendedor mostrou apenas um. O pai ajuda o filho a perguntar qual comparação sustenta a resposta. Em casa, repetir o teste pode contrariar o palpite. Há também caminhos para a pesquisa escolar e para uma resposta de IA sem fonte verificável. Os exemplos de distância são fictícios.
+
+A inteligência artificial ganhou uma cena própria. O trabalho ficou pronto e o Dedé não sabe explicar o assunto com as palavras dele. A saída não é proibir. É mudar o pedido, conferir a fonte e respeitar a idade mínima do aplicativo. Com os menores, quem usa é o adulto.
 
 ### Aula 8. Dar uma escolha de verdade
 
 O assunto preferido é apenas o começo. A prática cruza quatro temas e quatro ações, incluindo a possibilidade de usar outro interesse. Um filho pode desenhar as asas, modelar o abrigo, fotografar uma sequência ou explicar uma ideia. A seta do mapa é um teste de comunicação. A tela do visitante esconde o destino e aceita inclusive “Fiquei em dúvida”. No teste individual há uma leitura possível. Se outra pessoa participar, o retorno reflete o que ela escolheu. A escolha do convidado não é gravada no progresso. O truque do gato é um teste de planejamento. Na escola, o responsável pode ler uma instrução e relatar onde se confundiu. Ele deixa a decisão de corrigir com a criança.
 
-A tela entra quando resolve um problema concreto, como comparar duas cores sem perder a primeira versão em papel. A criança pode preferir continuar no papel.
+A tela entra quando resolve um problema concreto, como comparar duas cores sem perder a primeira versão em papel. A criança pode preferir continuar no papel. Para saber se um aplicativo deixa criar, uma pergunta basta. Se outra criança usasse, ia sair igualzinho?
 
 ### Aula 9. O que inventar um jogo acrescenta
+
+A aula percorre o caminho inteiro de quem cria. Imaginar, inventar as regras, explicar, prever, testar, descobrir o que deu errado, corrigir e tentar de novo. No exemplo do passarinho, quatro sinais mostram uma boa orientação. Uma coisa de cada vez, decisão com a criança, resultado na hora e pista em vez de resposta. Os sinais servem para escolher qualquer atividade, de qualquer lugar.
 
 Na aula 5 o adulto monta uma brincadeira para o filho. Aqui a autoria é da criança. Em Cadê o pássaro?, a aula orienta a sequência de blocos e o projeto dá retorno. A criança escolhe e testa o tempo de espera. O adulto pode ser jogador. O curso continua inteiramente praticável com as cartas e a atividade que já acompanham a aula.
 
@@ -110,6 +134,8 @@ Aqui a autora escolheu uma brincadeira de dedução. Se a intenção fosse um jo
 O computador aplica duas condições à mesma carta. O resultado marca em qual das duas verificações cada carta saiu. Essa informação permite rever só a pista que afastou o esconderijo. A criança escolhe as condições, prevê, espera o teste e pode mudar uma delas. É uma primeira experiência de criação de jogos que funciona com o curso aberto ou com os quatro desenhos da apostila. A brincadeira é uma possibilidade completa e opcional.
 
 ### Aula 10. Voltar à própria família
+
+A aula monta um plano completo com o Dedé antes de pedir o do responsável. São cinco perguntas. Quando a tela já aparece, do que ele gosta, o que vale exercitar, de que jeito dá para participar e o que dizer. A fala chama uma atividade só, o Plano Telas Aliadas. O curso termina na cozinha da primeira cena, com o mesmo pedido e outra resposta do pai.
 
 Na aula 4, o gato entrou no tênis. Em outra tarde, a bicicleta veio primeiro e o pai retomou o assunto. No vídeo novo, a orelha do gato aparece na mochila. O que ele guardou da conversa é um começo de assunto longe da tela. Em outra, talvez a decisão certa seja só garantir a hora do banho. A prática devolve a cena da página 3 à memória do responsável. Ele escolhe a situação, a ocasião, um limite, a forma de participar e quanto consegue acompanhar, edita uma frase e revisa a tentativa. Cada combinação produz um cartão. A sugestão considera o tipo de atividade e uma de cinco disponibilidades do responsável. Um horário apertado não significa que a criança já pode ficar sozinha. O adulto pode adaptar o que vai dizer e observar como a criança respondeu. Quando volta ao plano, escolhe um de seis desfechos. O exemplo de ajuda depende da situação. Se precisar de uma pista na corrida, deixe o controle na mão do jogador. Se quiser apoio ao desenhar, descubra se segurar a folha já resolve. A página 18 aceita como resultado “ele não quis”, “não coube” ou “ficamos sem tela”. O plano tem utilidade mesmo se a criança não quiser jogar ou criar.
 
