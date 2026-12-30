@@ -28,7 +28,8 @@ function pagina(pathname = `/bibliotecas/${id}`) {
     dados,
     falha,
     navegacao,
-    tentar: () => recuperarMapa(dados as unknown as Window, versao),
+    tentar: () =>
+      recuperarMapa(dados as unknown as Window, versao, [falha as PerformanceResourceTiming]),
     vezes: () => n,
   }
 }
