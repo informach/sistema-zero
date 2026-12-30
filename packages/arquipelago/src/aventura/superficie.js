@@ -31,7 +31,7 @@ void main(){
  float distancia=length(cameraPosition-mundo);
  vec2 a=texture2D(relevo,p*.078+tempo*vec2(.023,.017)).rg-.5;
  vec2 b=texture2D(relevo,p.yx*.145+tempo*vec2(-.019,.031)).gr-.5;
- vec2 ondula=(a+b)*forca;
+ vec2 ondula=(a+b)*max(.76,forca);
  vec3 n=normalize(vec3(ondula.x*2.7+.042*cos(.46*p.x+.31*p.y+tempo*1.37),1.,ondula.y*2.7));
  float reflexo=pow(1.-max(0.,dot(n,olho)),3.);
  vec3 ceu=vec3(.42,.82,.97);
@@ -42,6 +42,9 @@ void main(){
  float sol=texture2D(fundoLuz,giro+vec2(.02,.015)*tempo).r;
  sol+=texture2D(fundoLuz,giro.yx-vec2(.019,.012)*tempo).g;
  agua+=vec3(.37,.55,.38)*smoothstep(.035,.42,sol)*(1.-smoothstep(1.,5.4,d));
+ // No centro do lago a luz de fundo já se extinguiu. Mantém a leitura da superfície.
+ float crista=.5+.5*sin(1.4*p.x+.74*p.y+tempo*1.64+5.*ondula.y);
+ agua+=vec3(.14,.23,.24)*smoothstep(.16,.64,sol)*(.42+.58*crista);
  agua=mix(agua,ceu,.07+.57*reflexo);
  float brilho=max(0.,dot(n,normalize(olho+normalize(vec3(.48,.76,.41)))));
  agua+=vec3(.95,.94,.63)*pow(brilho,110.);
@@ -54,6 +57,8 @@ void main(){
  float lateral=abs(dot(q,vec2(rastro.w,-rastro.z)));
  float esteira=1.-smoothstep(.035,.32,abs(lateral-(.46+.24*tras)+.25*(ruido-.5)));
  espuma+=esteira*impulso*smoothstep(-.4,1.4,tras)*(1.-smoothstep(1.8,7.,tras))*(.4+ruido);
+ float popa=length(vec2(lateral,tras-1.55));
+ espuma+=.47*impulso*(1.-smoothstep(.017,.164,abs(popa-.75-mod(tempo*1.52,1.65))))*smoothstep(1.,2.2,tras);
  float raio=length(p-anel.xy);
  espuma+=(1.-smoothstep(.016,.094,abs(raio-.32-anel.z*1.85)))*(1.-smoothstep(.2,1.,anel.z));
  // Água em movimento na base das duas quedas.
@@ -278,6 +283,7 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
   }
   return {
     piso,
+    conectarParque: (parque) => parque.mapas(mapas[0], mapas[2]),
     enquadrar,
     animar,
     soltar() {

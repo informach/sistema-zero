@@ -21,6 +21,7 @@ import {
   SkinnedMesh,
   SRGBColorSpace,
   TextureLoader,
+  Vector3,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
@@ -95,6 +96,9 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
           'andar_frente',
           'correr_frente',
           'pulo_no_ar',
+          'pulo_inicio',
+          'pulo_fim',
+          'cair',
           'sentado',
           'deitado',
           'dancar',
@@ -121,12 +125,38 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
     if (!(altura > 0)) throw Error('Avatar indisponível')
     const grupo = new Group()
     grupo.add(corpo)
+    // Guarda somente vértices próximos à sola na pose de referência. Medir a caixa
+    // inteira em todos os quadros incluiria mochila, cabelo e acessórios.
+    const amostra = new Vector3()
+    const solas: Array<[SkinnedMesh, number[]]> = []
+    corpo.traverse((o) => {
+      if (!(o instanceof SkinnedMesh)) return
+      const indices: number[] = []
+      const pos = o.geometry.getAttribute('position')
+      for (let j = 0; j < pos.count; j++) {
+        const y = o.getVertexPosition(j, amostra).applyMatrix4(o.matrixWorld).y
+        if (y <= caixa.min.y + altura * 0.085) indices.push(j)
+      }
+      if (indices.length) solas.push([o, indices])
+    })
     corpo.position.y = -caixa.min.y
     grupo.scale.setScalar(1.62 / altura)
     liberar.push(() => mixer.stopAllAction())
     signal.addEventListener('abort', soltar, { once: true })
     return {
       grupo,
+      alturaDaSola() {
+        grupo.updateMatrixWorld(true)
+        let minimo = Infinity
+        for (const [malha, indices] of solas)
+          for (const j of indices) {
+            minimo = Math.min(
+              minimo,
+              malha.getVertexPosition(j, amostra).applyMatrix4(malha.matrixWorld).y,
+            )
+          }
+        return Number.isFinite(minimo) ? minimo - grupo.position.y : 0
+      },
       flutuacao() {
         const peso = (nome: string) => {
           const acao = acoes.get(nome)
