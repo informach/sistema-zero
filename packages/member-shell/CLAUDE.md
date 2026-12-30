@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A sala online no Pro (MP-44, 30/12/2026)
+
+`StudioProClient` recebe `multiplayerLab` e `multiplayerRooms` (a página decide, como no Clássico) e
+o `StudioProEditor` repassa os dois e o `multiplayerOnline` ao `StudioEditor`. O adaptador nasce em
+`components/creator/use-host-multiplayer-online.ts` (`useHostMultiplayerOnline`), o MESMO gancho do
+`studio-full-client`: sem laboratório nem salas da criança, nenhum adaptador. O Família não liga o
+laboratório em nenhuma das duas rotas (o `/estudio` passa `multiplayerLab={false}` desde 10/12/2026).
+
 ## A gravação selada do Estúdio não leva a prévia no suporte (29/12/2026)
 
 `routes/studio-sealed-writes.ts` não manda `privileged` em sessão de suporte, nem na de escrita
