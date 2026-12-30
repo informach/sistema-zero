@@ -145,34 +145,25 @@ export function KidsHandoffButton({
             </button>
             <button
               type="button"
-              className="sz-btn"
+              className="sz-btn min-w-0 max-w-full whitespace-normal py-2 [overflow-wrap:anywhere]"
               disabled={busy || !pronto}
               onClick={() => void handOff()}
             >
-              {busy
-                ? 'Abrindo…'
-                : childName
-                  ? `Entregar e abrir o Kids de ${childName}`
-                  : 'Entregar e abrir o Kids'}
+              {busy ? 'Abrindo…' : 'Entregar e abrir o Kids'}
             </button>
           </>
         }
       >
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <p>
-              Na primeira vez, você precisa de um código para abrir o Kids. Gere o código no Família
-              e anote antes de sair. Se o aparelho já está autorizado, pode seguir.
-            </p>
+            <p>Primeira vez neste aparelho? Gere o código e anote antes de sair do Família.</p>
             <a
               className="sz-link inline-flex min-h-11 items-center self-start"
               href={
                 profileId ? `${childHref(profileId, 'limites')}#tempo-e-aparelhos` : familyHref()
               }
             >
-              {profileId
-                ? 'Preparar o acesso em Tempo e aparelhos'
-                : 'Escolher a criança e autorizar o aparelho'}
+              {profileId ? 'Preparar o acesso' : 'Escolher a criança e autorizar o aparelho'}
             </a>
             <label className="flex min-h-11 cursor-pointer items-center gap-3 font-bold">
               <input
@@ -187,17 +178,16 @@ export function KidsHandoffButton({
           </div>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             <Linha icon={<LockKeyhole aria-hidden />}>
-              Sua sessão do Família será encerrada <b>neste aparelho</b> e em todas as abas abertas
-              nele.
+              Você sai do Família em todas as abas <b>deste aparelho</b>.
             </Linha>
             <Linha icon={<KeyRound aria-hidden />}>
-              Para voltar, você entra de novo com a sua senha ou com um código no seu e-mail.
+              Para voltar, use a senha ou o código enviado por e-mail.
             </Linha>
             {childName ? (
               <Linha icon={<Clock aria-hidden />}>
                 {restante
-                  ? `Os limites de ${childName} continuam valendo: ${restante}.`
-                  : `Os limites de ${childName} continuam valendo.`}
+                  ? `Limites de tempo · ${restante}.`
+                  : 'Os limites de tempo continuam valendo.'}
               </Linha>
             ) : null}
           </ul>
