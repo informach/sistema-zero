@@ -76,7 +76,7 @@ export class R2CheckpointStore implements CheckpointBlobStore, CheckpointBlobLis
 
   async put(key: string, bytes: Uint8Array): Promise<void> {
     const response = await this.#request('PUT', objectPath(key), {
-      body: bytes,
+      body: sendable(bytes),
       headers: { 'content-type': 'application/octet-stream' },
     })
     await expectOk(response, 'PUT')
@@ -121,7 +121,11 @@ export class R2CheckpointStore implements CheckpointBlobStore, CheckpointBlobLis
   async #request(
     method: 'PUT' | 'GET' | 'DELETE',
     path: string,
-    init: { body?: Uint8Array; headers?: Record<string, string>; query?: [string, string][] } = {},
+    init: {
+      body?: Uint8Array<ArrayBuffer>
+      headers?: Record<string, string>
+      query?: [string, string][]
+    } = {},
   ): Promise<Response> {
     const search = (init.query ?? [])
       .map(([name, value]) => `${encodeRfc3986(name)}=${encodeRfc3986(value)}`)
@@ -139,6 +143,18 @@ export class R2CheckpointStore implements CheckpointBlobStore, CheckpointBlobLis
     )
     return fetch(url, { method, headers, body: init.body, redirect: 'manual' })
   }
+}
+
+/**
+ * O `fetch` só manda bytes de um `ArrayBuffer` comum. Os checkpoints já vêm assim (a cifra da
+ * aplicação); um `SharedArrayBuffer` seria copiado, nunca enviado pela metade.
+ */
+function sendable(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
+  return isArrayBufferBacked(bytes) ? bytes : new Uint8Array(bytes)
+}
+
+function isArrayBufferBacked(bytes: Uint8Array): bytes is Uint8Array<ArrayBuffer> {
+  return bytes.buffer instanceof ArrayBuffer
 }
 
 /** `/<chave>` com cada trecho no RFC 3986 (a chave já passou por `assertBlobKey`). */

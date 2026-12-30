@@ -78,7 +78,7 @@ interface Seen {
 function fakeR2(secretAccessKey: string) {
   const bucket = 'sz-checkpoints'
   const accessKeyId = 'chave-do-teste'
-  const objects = new Map<string, Uint8Array>()
+  const objects = new Map<string, Uint8Array<ArrayBuffer>>()
   const seen: Seen[] = []
   /** A próxima resposta forçada (status e código S3), para provar a falha. */
   let failNext: { status: number; code: string } | null = null
