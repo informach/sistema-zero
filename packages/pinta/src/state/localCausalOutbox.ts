@@ -899,6 +899,7 @@ export function installLocalCausalPull<Asset extends PintaWorkshopAsset>(
   }
   const returned = new Set(localRemovalsReturnedByPull(state, pull).map(({ id }) => id))
   let copies: Asset[] = []
+  let uploadCopy: Asset | undefined
   let moved = new Set<string>()
   const snapshot = write((before) => {
     const impact = localCausalPullImpact(pull, state, before)
@@ -936,6 +937,36 @@ export function installLocalCausalPull<Asset extends PintaWorkshopAsset>(
     if (!recovery) throw new PintaCausalPullDeferred()
     const retained = copyArchivedRecovery(archive, recovery.catalog)
     if (!retained) throw new PintaCausalPullDeferred()
+    // Duas edições do mesmo desenho já publicado. Enviar apenas a cópia atual,
+    // com identidade nova. Arquivos antigos, remoções e grafos com dependências
+    // continuam na recuperação local, sem ressuscitar itens da conta.
+    const copy = recovery.copies[0]
+    const edit = terminal?.size === 1 ? [...terminal.values()][0] : undefined
+    if (
+      edit?.action === 'put' &&
+      moved.size === 1 &&
+      moved.has(edit.itemId) &&
+      recovery.copies.length === 1 &&
+      copy &&
+      !state.unbased &&
+      (copy.kind === 'pixel-sprite' ||
+        copy.kind === 'pixel-background' ||
+        copy.kind === 'vector-sprite' ||
+        copy.kind === 'vector-background')
+    ) {
+      const prior = state.confirmed.get(edit.itemId)
+      const change = pull.transitions.find(({ id }) => id === edit.itemId)
+      if (
+        prior &&
+        !prior.deleted &&
+        change?.remote &&
+        change.remote.revision > prior.revision &&
+        change.beforeRevision === edit.localRevision &&
+        change.after?.kind === copy.kind &&
+        !state.confirmed.has(copy.id)
+      )
+        uploadCopy = copy
+    }
     copies = [...recovery.copies, ...retained.copies]
     return [...recovery.writes, ...retained.writes]
   })
@@ -1004,6 +1035,28 @@ export function installLocalCausalPull<Asset extends PintaWorkshopAsset>(
       records.delete(localPreparedKey(unbased.opId))
     }
   }
+  // A fila e a troca do original são confirmadas na mesma transação.
+  const retry: PintaCausalPending[] = []
+  if (uploadCopy) {
+    const id = uploadCopy.id
+    const localRevision = recovered.get(id)
+    if (localRevision && !confirmed.has(id)) {
+      const create = prepareUnbasedCreates(
+        {
+          opId: crypto.randomUUID(),
+          members: [{ itemId: id, localRevision, deleted: false }],
+          readSet: [],
+        },
+        pull,
+        snapshot,
+        confirmed,
+      )
+      if (create?.members.length) {
+        retry.push(create)
+        recovered.delete(id)
+      }
+    }
+  }
   saveState(records, {
     ...account,
     ...(state.shadows ? { shadows: terminal ? new Map() : shadows } : {}),
@@ -1013,7 +1066,7 @@ export function installLocalCausalPull<Asset extends PintaWorkshopAsset>(
     confirmed,
     ...(recovered.size || state.recovered ? { recovered } : {}),
     ...(local?.members.length ? { pending: [...state.pending, local] } : {}),
-    ...(terminal ? { pending: [], sealed: null, prepared: new Map() } : {}),
+    ...(terminal ? { pending: retry, sealed: null, prepared: new Map() } : {}),
   })
   if (terminal) {
     records.delete(PINTA_CAUSAL_BLOBS_KEY)
