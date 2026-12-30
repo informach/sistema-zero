@@ -383,6 +383,19 @@ const querer = depois(
   (p) => p.getByRole('button', { name: /^Quero por / }).click(),
   (p) => p.getByRole('dialog').waitFor(),
 )
+const conferirNomes = (seletor) => async (page) => {
+  const conferir = async () => {
+    const escolhas = page.locator(seletor)
+    assert.ok((await escolhas.count()) > 0)
+    const cabe = await escolhas.evaluateAll((botoes) =>
+      botoes.every((botao) => botao.scrollWidth <= botao.clientWidth + 1),
+    )
+    assert.ok(cabe, 'o nome da opção do personagem sai do cartão')
+  }
+  await conferir()
+  await comApoiosAmpliados(page, conferir)
+}
+
 const PERSONAGEM = [
   ['personagem', 'abrindo', 'PersonagemAbrindo', esperar('Chamando o seu personagem')],
   [
@@ -398,15 +411,39 @@ const PERSONAGEM = [
     'PersonagemRoupa',
     depois(montado, tocar('Roupa'), conferirMesaDoPersonagem),
   ],
-  ['personagem', 'cheia', 'PersonagemProva', experimentar],
+  [
+    'personagem',
+    'cheia',
+    'PersonagemProva',
+    depois(experimentar, async (page) => {
+      if (page.viewportSize().width >= 416 || page.viewportSize().height >= 672) return
+      await comApoiosAmpliados(page, async () => {
+        const opcoes = page.locator('.kz-montar__painel .kz-familias button')
+        for (const opcao of await opcoes.all()) {
+          await opcao.click({ trial: true })
+        }
+      })
+    }),
+  ],
   ['personagem', 'cheia', 'PersonagemQuer', querer],
   ['personagem', 'sem-moedas', 'PersonagemMoedas', querer],
-  ['personagem', 'vazia', 'PersonagemPecas', (p) => p.getByRole('dialog').waitFor()],
+  [
+    'personagem',
+    'vazia',
+    'PersonagemPecas',
+    depois((p) => p.getByRole('dialog').waitFor(), conferirNomes('dialog[open] .kz-escolha')),
+  ],
   [
     'personagem',
     'cheia',
     'PersonagemFoto',
-    depois(montado, tocar('Tirar foto'), esperar('Faça uma pose!'), (p) => p.waitForTimeout(700)),
+    depois(
+      montado,
+      tocar('Tirar foto'),
+      esperar('Faça uma pose!'),
+      (p) => p.waitForTimeout(700),
+      conferirNomes('.kz-familias--poses > .kz-escolha'),
+    ),
   ],
   [
     'personagem',

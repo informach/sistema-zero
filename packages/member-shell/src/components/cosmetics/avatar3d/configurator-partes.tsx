@@ -337,6 +337,7 @@ export function Foto({
       </div>
       <Familias
         rotulo="A pose"
+        className="kz-familias--poses"
         itens={avatarPoses(editor.catalog).map(({ id, label }) => ({
           id,
           nome: label,
