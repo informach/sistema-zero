@@ -10,7 +10,7 @@ Descobrir o que um jogo exercita, reconhecer o que seu filho muda de uma tentati
 | 2. O que mudou de uma tentativa pra outra? | Reconhecer uma mudança de estratégia e regular a ajuda quando a criança se frustra. |
 | 3. Quando o jogo vira assunto | Agir diante de um contato estranho, abrir espaço para o relato do filho e, se quiser, montar um jogo pra ele. |
 
-Apostila para baixar na aula 1. Pág. 8 • Uma rodada do lado dele • Pág. 9 • Cuidados com um jogo novo
+Apostila para baixar na aula 1. Pág. 33 • Uma rodada do lado dele • Pág. 34 • Cuidados com um jogo novo
 
 ### Uma rodada do seu lado
 

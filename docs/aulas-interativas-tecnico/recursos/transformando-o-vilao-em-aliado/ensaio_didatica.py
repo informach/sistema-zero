@@ -45,7 +45,14 @@ def publicar(ensaios, prod, fontes, put):
     for nome,svg in quadros_estrada():
         desenho=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')
         artes[nome]='data:image/svg+xml;base64,'+b64encode(desenho.encode()).decode()
-    for nome in sorted({'blocos','desenho','tablet','livro','mapa'} | set(AULA_DOIS) | set(APOIOS) | {'volta','casa','aviao2','arvorerio','pedrario','arvore','pedra'} | {c['arte'] for a in ensaios for c in a['cenas']}):
+    # A marca e as telas do aplicativo que a aula 3 mostra como exemplo.
+    marca=imagem('packages/community-kids/public/marca/sistema-zero-kids-horizontal-fundo-claro.svg')
+    logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#fff"/><image href="'+marca+'" x="350" y="330" width="900" height="240"/></svg>'
+    artes['kids-marca']=marca
+    artes['kids-logo']='data:image/svg+xml;base64,'+b64encode(logo.encode()).decode()
+    for tela in sorted(Path(__file__).with_name('telas').glob('*.webp')):
+        artes[tela.stem]='data:image/webp;base64,'+b64encode(tela.read_bytes()).decode()
+    for nome in sorted({'blocos','desenho','tablet','livro','mapa','loja','relogio','fala','coracao'} | set(AULA_DOIS) | set(APOIOS) | {'volta','casa','aviao2','arvorerio','pedrario','arvore','pedra'} | {c['arte'] for a in ensaios for c in a['cenas']}):
         if nome in artes: continue
         desenho=icone(nome).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')
         artes[nome]='data:image/svg+xml;base64,'+b64encode(desenho.encode()).decode()
@@ -77,22 +84,43 @@ def publicar(ensaios, prod, fontes, put):
     def mostrar(titulo,**itens):
         for n,imagens in itens.items():
             cenas3[titulo][int(n[1:])-1]['painel']=imagens.split()
-    cenas3['Como ajudar meu filho a praticar?'][1]['objeto']='blocos'
-    cenas3['Como ajudar meu filho a praticar?'][2]['objeto']='tablet'
-    cenas3['Como ajudar meu filho a praticar?'][3]['objeto']='relogio'
+    def objetos(titulo,**itens):
+        for n,nome in itens.items():
+            assert nome in artes,nome
+            cenas3[titulo][int(n[1:])-1]['objeto']=nome
+    objetos('Como ajudar meu filho a praticar?',f2='blocos',f3='tablet',f4='relogio')
     mostrar('Como ajudar meu filho a praticar?',f6='reta')
+    mostrar('O que é fazer junto?',f1='dedos')
+    objetos('O que é fazer junto?',f2='tablet')
     mostrar('O pedaço que falta',f1='reta',f2='reta',f3='estrada',f4='estrada',f5='estrada')
     mostrar('Cada um segue uma ponta',f1='estrada',f2='dedos',f3='chegada')
-    mostrar('O que cada um fez?',f1='dedos chegada',f3='tablet',f4='chegada')
-    mostrar('Só um minutinho',f2='reta',f3='estrada',f4='estrada',f5='estrada')
-    mostrar('Uma pista pra começar',f2='dedo',f3='curvaErrada chegada')
-    mostrar('Uma pista de cada vez',f1='dedo chegada',f8='dedo')
-    cenas3['Uma pista de cada vez'][5]['objeto']='chinelos'
-    mostrar('O que a atividade ensina?',f4='indicada estrada',f5='indicada estrada')
-    mostrar('O que acontece depois do erro?',f1='reta',f2='reta',f3='dica',f4='chegada',f5='subida',f6='subida')
-    mostrar('O que fica por conta do filho?',f1='subida')
-    cenas3['O que fica por conta do filho?'][1]['objeto']='desenho'
-    mostrar('Como isso cabe na minha casa?',f1='dedos dedo dica',f2='dedos dedo')
+    mostrar('O que cada um fez?',f1='dedos chegada',f2='chegada')
+    mostrar('Fazer junto ou fazer por ele?',f1='estrada',f2='estrada')
+    objetos('Fazer junto ou fazer por ele?',f3='coracao')
+    mostrar('Como fazer junto na sua casa?',f1='fala',f2='dedos',f3='chegada')
+    mostrar('Fazer junto, em poucas palavras',f1='dedos chegada')
+    objetos('O que é dar uma pista?',f2='relogio')
+    mostrar('Só um minutinho',f1='reta',f2='estrada',f3='estrada',f4='estrada')
+    mostrar('Uma pista pra começar',f2='dedo',f3='dedo',f4='curvaErrada chegada')
+    mostrar('Pista ou resposta?',f1='dedo',f2='curvaErrada chegada',f3='curvaErrada')
+    objetos('Uma pista de cada vez',f5='chinelos')
+    mostrar('Uma pista de cada vez',f6='chinelos')
+    mostrar('Como dar uma boa pista?',f1='fala',f2='dedo')
+    objetos('Como dar uma boa pista?',f3='relogio',f4='chinelos')
+    mostrar('Dar uma pista, em poucas palavras',f1='dedo')
+    objetos('O que é uma atividade que orienta?',f2='relogio')
+    mostrar('Qual deles faz pensar?',f1='indicada estrada',f2='indicada estrada',f3='estrada',f4='reta',f5='dica',f6='chegada',f7='dedo dica')
+    objetos('O que eu quero que ele desenvolva?',f1='loja',f3='blocos')
+    # As telas são fotos do aplicativo. A narração não diz o nome: só a marca aparece.
+    for n,tela in enumerate(['kids-logo','carta-comeco','carta-plano','carta-parou','carta-parou','carta-parou','carta-parou','carta-dica','carta-trocou','carta-chegou','carta-chegou']):
+        cenas3['Um aplicativo feito pra isso'][n]['painel']=tela
+        if n: cenas3['Um aplicativo feito pra isso'][n]['marca']='kids-marca'
+    mostrar('O que ela exercitou ali?',f1='carta-parou carta-chegou',f3='mapa-matematica mapa-financas mapa-computacao',f4='jogo-rodando jogo-pronto')
+    mostrar('O que olhar antes de escolher?',f2='indicada carta-comeco')
+    cenas3['O que olhar antes de escolher?'][2]['painel']='carta-parou'
+    cenas3['O que olhar antes de escolher?'][3]['painel']='carta-dica'
+    mostrar('Atividade que orienta, em poucas palavras',f1='carta-parou carta-dica')
+    mostrar('Como isso cabe na minha casa?',f1='dedos dedo dica',f3='chegada carta-chegou')
     recado=next(c['falas'] for c in ensaios[5]['cenas'] if c['texto']=='Uma brincadeira que orienta')
     for fala in recado:
         if 'dois desenhos' in fala['texto'] or 'gato amarelo' in fala['texto']:

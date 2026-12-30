@@ -10,7 +10,7 @@ Parte 1 · Pergunta · [Ensaiar](ensaio.html#4-1)
 
 **Helena**
 
-Na aula passada, a gente viu três jeitos de participar. Fazer junto, dar uma pista e escolher uma atividade que orienta. Hoje a gente vai usar os três numa coisa que acontece em quase toda casa. Assistir a um vídeo.
+Na aula passada, a gente viu três jeitos de ajudar. Fazer junto, dar uma pista e escolher uma atividade que orienta. Hoje a gente vai usar os três numa coisa que acontece em quase toda casa. Assistir a um vídeo.
 
 **Helena**
 

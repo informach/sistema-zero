@@ -10,7 +10,7 @@ Aproveitar chamadas, áudios e mensagens pra seu filho organizar o que quer cont
 | 2. Ouvir também faz parte | Perceber quando esperar, retomar um detalhe e se interessar pela história do outro. |
 | 3. Um recado do jeito dele | Experimentar um áudio, reler uma mensagem com os olhos de quem recebe e respeitar a vontade de participar. |
 
-Apostila para baixar na aula 1. Pág. 10 • Quem tá do outro lado?
+Apostila para baixar na aula 1. Pág. 35 • Quem tá do outro lado?
 
 ### Quem tá do outro lado?
 

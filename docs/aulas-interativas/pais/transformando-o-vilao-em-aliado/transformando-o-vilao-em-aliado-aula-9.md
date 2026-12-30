@@ -10,7 +10,7 @@ Percorrer o caminho de quem cria um jogo, da ideia à correção, e reconhecer o
 | 2. Mudar uma coisa e conferir | Prever, testar, encontrar o problema e corrigir uma pista. |
 | 3. O que a tela acrescenta? | Entender a utilidade de instruções precisas, experimentar o ciclo de criação e reconhecer uma atividade bem orientada. |
 
-Apostila para baixar na aula 1. Pág. 15 • O esconderijo do filhote
+Apostila para baixar na aula 1. Pág. 40 • O esconderijo do filhote
 
 ### O esconderijo do filhote
 

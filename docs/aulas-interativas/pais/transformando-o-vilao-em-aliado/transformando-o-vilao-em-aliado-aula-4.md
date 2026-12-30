@@ -10,7 +10,7 @@ Aproveitar um vídeo que seu filho já assiste pra ele observar, comparar, preve
 | 2. Uma pausa que cabe na história | Dar espaço pra uma previsão, reconhecer quando a criança só quer ouvir e se aproximar sem convite. |
 | 3. Quem escolheu esse vídeo? | Perceber quem escolhe o próximo vídeo, separar informação, opinião e propaganda e procurar conteúdos que deixem a criança participar. |
 
-Apostila para baixar na aula 1. Pág. 6 • Assistir junto, sem interrogatório • Pág. 7 • Foi mostrado ou foi prometido?
+Apostila para baixar na aula 1. Pág. 31 • Assistir junto, sem interrogatório • Pág. 32 • Foi mostrado ou foi prometido?
 
 ### Assiste comigo?
 

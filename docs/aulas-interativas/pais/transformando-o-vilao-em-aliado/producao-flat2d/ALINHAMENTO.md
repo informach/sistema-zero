@@ -14,7 +14,7 @@ O pedido do Dedé abre espaço para quem se preocupa com a tela e para quem a v�
 | [2. Entender o contexto](ensaio.html#1-3) | “Como seria um dia sem telas?” | Escola, lanche e videochamada têm finalidades distintas. A ideia de ter que conviver com uma vilã leva à cozinha. |
 | [3. Enxergar a ferramenta](ensaio.html#1-5) | “O fogo é bom ou é ruim?” | A finalidade e os cuidados importam. A escolha da família também inclui como participar. Dedé participa de uma festa à distância. |
 | [4. O que meu filho precisa desenvolver?](ensaio.html#2) | “Como ele usa essas habilidades na vida?” | Na mochila, na escola e na cabana, localizar o esforço. Rever a queda permite conferir um palpite e testar uma solução. |
-| [5. Como posso participar?](ensaio.html#3) | “Preciso estar do lado o tempo todo?” | A mesma estrada mostra três formas de apoio. Nas aulas 4 a 8 cada uso ganha exemplos próprios. A 9 reúne as habilidades na criação de jogos e a 10 devolve a escolha à família. |
+| [5. Como posso participar?](ensaio.html#3) | “Preciso estar do lado o tempo todo?” | A mesma estrada mostra três jeitos de ajudar. Nas aulas 4 a 8 cada uso ganha exemplos próprios. A 9 reúne as habilidades na criação de jogos e a 10 devolve a escolha à família. |
 
 ## Como o perfil Realizador orienta esta edição
 
@@ -55,11 +55,22 @@ A criança é o foco da observação. O pai reconhece o que foi preciso manter n
 
 A segunda parte volta à mochila para ouvir como a Debinha escolheu a toalha. A chuva muda o destino dessa toalha. Na cabana, a menina quer mostrar a brincadeira à avó e pede ao pai que filme. Só depois que o teto cai aparece uma razão para rever a gravação. De dentro da cabana, ela não via as duas pontas. De fora, pode verificar se a cadeira se moveu, comparar as pontas e testar como distribuir a toalha. O pai ajuda a executar a solução que a filha propôs. No fim, ligar o que ela fez às decisões que precisará tomar na vida, à necessidade de praticar e às possibilidades da tecnologia quando o assunto interessa à criança. A pergunta sobre a disponibilidade do responsável prepara os três exemplos da aula 3. Helena encerra convidando o adulto a registrar em que situação o filho precisa de ajuda. O exemplo de preenchimento fica na própria atividade.
 
-### Aula 3. Como posso participar?
+### Aula 3. Como eu posso ajudar?
 
-A abertura retoma por que as crianças e os adolescentes precisam exercitar essas habilidades para a escola e para a vida. A situação da família orienta a escolha. Cada parte começa nomeando e explicando um jeito de participar antes da cena que o ilustra. Fazer junto, dar uma pista ou escolher uma experiência que oriente sem decidir pela criança. A escolha depende da necessidade do filho e da disponibilidade de quem cuida. Em Cinco perguntas, o responsável olha uma atividade real e encontra uma sugestão para pensar, decidir, tentar de novo, conferir ou inventar. Não somar pontos nem classificar a criança. A experiência da pista mostra que a mesma indicação pode ajudar a aprender os comandos e, depois, deixar pouca escolha para quem já sabe usá-los.
+A abertura retoma por que as crianças e os adolescentes precisam treinar essas habilidades. São três jeitos de usar as telas como aliadas pra **ajudar o filho a treinar**. Nunca dizer que ele já faz na tela tudo o que precisa: se fizesse, não precisaria do curso.
 
-Em cada parte, voltar ao mesmo impasse. Primeiro, Júlio e Dedé seguem as duas pontas e o filho escolhe o encaixe. Depois Júlio indica um ponto de partida e espera. Reencontrar a mochila em “Uma pista de cada vez” permite transferir essa forma de ajudar para outra situação. Por fim, o próprio jogo orienta. O carro para, há uma pista opcional, o menino pode testar outra peça e a chegada muda. A criança pode precisar de mais apoio em outro momento. As três formas se combinam.
+Os três jeitos têm a mesma estrutura, e cada parte fecha antes de a seguinte começar:
+
+1. O que é e quando ajuda, com palavras simples, antes da cena.
+2. A cena da estrada, com pausa para quem assiste responder.
+3. O que cada um fez, que habilidade o Dedé usou e o que a tela permitiu.
+4. A armadilha: fazer por ele, dar a resposta pronta ou escolher um jogo que só manda tocar.
+5. Como fazer em casa, em três passos com frases prontas, e um exemplo com filho maior.
+6. “Então, guarda assim.” O jeito em uma frase, a sua parte, a parte dele e como perceber que deu certo.
+
+A aula fala com quem é pai ou mãe. Não usar “aluno” nem citar a UNESCO: a orientação de começar pelo que se quer desenvolver, e só depois escolher a tecnologia, virou a pergunta “O que eu quero ajudar meu filho a desenvolver?”. A fonte fica em [pesquisa](../pesquisa.md).
+
+**O aplicativo de exemplo.** Na terceira parte entram telas de verdade do Sistema Zero Kids. A Helena diz “existem aplicativos feitos pra isso, olha esse aqui, por exemplo”. A marca aparece na imagem e ninguém diz que é da casa. O que ela narra é o que o aplicativo faz de fato: mostra onde a carta parou, marca o caminho, não aponta a seta errada, dá uma dica e deixa a escolha com a criança. As fotos estão em `recursos/transformando-o-vilao-em-aliado/telas/`. Se o jogo mudar, refazer as fotos e conferir a fala.
 
 Assistir, jogar, comunicar, pesquisar e criar são ações. Estudo e trabalho podem combinar essas ações. Cada uma tem valor próprio e elas podem se sobrepor. O exemplo da apresentação mostra como participar com um adolescente deixando a decisão sobre os slides com ele. Observar o que a criança fez antes de supor o que aprendeu.
 
@@ -67,7 +78,7 @@ Na atividade Duas pistas, o objetivo é ligar o carro à bandeira. Primeiro o ad
 
 ### O que as aulas 4 a 10 têm em comum desde a revisão de 30/12/2026
 
-Cada aula abre pela razão de ela existir, nomeia a habilidade depois da cena, diz onde o filho vai precisar dela na escola ou na vida e mostra o que a tela acrescentou ali. Os três jeitos de participar da aula 3 voltam com esse nome em todas elas. Há sempre um exemplo para filho mais velho. O número da página da apostila saiu da fala. A ficha aparece junto da aula, e a apostila pode mudar sem nova gravação.
+Cada aula abre pela razão de ela existir, nomeia a habilidade depois da cena, diz onde o filho vai precisar dela na escola ou na vida e mostra o que a tela acrescentou ali. Os três jeitos de ajudar da aula 3 voltam com esse nome em todas elas. Há sempre um exemplo para filho mais velho. O número da página da apostila saiu da fala. A ficha aparece junto da aula, e a apostila pode mudar sem nova gravação.
 
 | Aula | Por que vale a pena | O que a tela acrescenta | Os três jeitos | Filho mais velho |
 | --- | --- | --- | --- | --- |

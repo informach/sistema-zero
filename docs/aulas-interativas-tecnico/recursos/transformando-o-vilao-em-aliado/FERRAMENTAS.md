@@ -74,7 +74,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **O que fica guardado:** A situação em que ele mais precisa de ajuda.
 - **Pra onde vai:** Pergunta 3 do plano.
 
-### Aula 3. Três jeitos de participar
+### Aula 3. Três jeitos de ajudar
 
 - **Pra quê:** Escolher a ajuda que faz a tela trabalhar a favor do seu filho, no tempo que você tem.
 - **Uso da tela:** Jogar e criar
@@ -83,7 +83,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **Onde isso ajuda:** Descobrir onde errou uma conta sem esperar alguém corrigir.
 - **O caso:** Uma semana comum: no ônibus, terminando o jantar, em reunião e num sábado livre.
 - **Onde:** Aula 3, na última parte.
-- **Deixa no vídeo:** “Agora, faça a atividade ‘Três jeitos de participar’.”
+- **Deixa no vídeo:** “Agora, faça a atividade ‘Três jeitos de ajudar’.”
 - **Quando:** Depois das cenas da estrada, em que os três jeitos aparecem.
 - **Quando voltar:** Quando estiver em dúvida entre ajudar e esperar.
 - **Como:**
@@ -348,7 +348,7 @@ Esse curso precisa de duas liberações: o Estúdio aberto na conta do adulto qu
 |---|---|---|
 | 1. Mapa de interesses do meu filho | Marque os assuntos de que seu filho gosta e o que ele costuma fazer nas telas. Se ainda estiver em dúvida, vale observar e voltar ao mapa depois. | Diga quem é seu filho, marque os assuntos de que ele gosta e veja como a tela pode ajudar com cada um. |
 | 2. O que entrou em ação? | Experimente lembrar de um pedido enquanto resolve outra coisa. Depois, observe o que muda quando a criança precisa esperar, mudar de plano ou organizar uma tarefa. | Quatro cenas de crianças usando a tela. Descubra a habilidade que cada uma exercita e onde ela vai precisar disso. |
-| 3. Três jeitos de participar | Na estrada do Dedé, escolha o que você diria e repare no que ele ainda precisa decidir. Experimente os três jeitos e compare. | Quatro momentos de uma semana comum. Escolha como você entraria em cada um e veja quanto da ideia ficou com seu filho. |
+| 3. Três jeitos de ajudar | Na estrada do Dedé, escolha o que você diria e repare no que ele ainda precisa decidir. Experimente os três jeitos e compare. | Quatro momentos de uma semana comum. Escolha como você entraria em cada um e veja quanto da ideia ficou com seu filho. |
 | 4. Assiste comigo? | Escolha um vídeo, uma história ou uma propaganda. Se seu filho quase nunca chama, comece por “Sem convite”. | Veja um desenho de um minuto com a Debinha. Volte na hora da pista e veja o que ela descobre sozinha. |
 | 5. Uma rodada do seu lado | Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo. | O Dedé joga três rodadas, e você só olha. Descubra o que ele mudou em cada uma e leve as três perguntas pro jogo do seu filho. |
 | 6. Quem tá do outro lado? | Experimente duas maneiras de ajudar na chamada. Depois, pense em alguém conhecido com quem seu filho gosta de conversar. | A Debinha tem uma novidade, e a avó entendeu outra coisa. Escolha como ajudar sem contar a história por ela. |

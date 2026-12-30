@@ -1,132 +1,1721 @@
 [
   {
-    "id": "limites",
-    "title": "Uma ferramenta, muitos usos",
-    "n": 1,
-    "icon": "panela",
-    "lead": "O fogo prepara o jantar. O celular pode render uma boa conversa. Pra que a sua família quer usar essa ferramenta?",
-    "items": [
-      [
-        "chamada",
-        "O que mudou?",
-        "Um vídeo emenda no outro. No mesmo celular, Dedé participa do aniversário da avó. O que a tela tornou possível na sua casa?"
-      ],
-      [
-        "janelas",
-        "O que chamou a atenção dele?",
-        "Dedé adora aviões. Quando o pai chega mais perto, descobre um detalhe que tinha passado batido."
-      ],
-      [
-        "relogio",
-        "Referências de tempo diário",
-        "A SBP orienta evitar passar de 30 a 60 minutos dos 3 aos 6 anos. Aos 6, usamos aqui a orientação de primeira infância. Dos 7 aos 10, o limite geral é de 1 a 2 horas. Dos 11 aos 17, de 2 a 3 horas. Se o uso atrapalhar o sono, a escola ou a convivência, converse com o pediatra."
-      ]
+    "id": "indice",
+    "n": 0,
+    "title": "Como usar esta apostila",
+    "lead": "Cada capítulo acompanha uma aula. Leia na ordem ou vá direto no que você precisa hoje.",
+    "blocos": [
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [
+            "livro",
+            "Entenda",
+            "A família do Dedé e da Debinha mostra cada ideia numa situação do dia a dia."
+          ],
+          [
+            "estrela",
+            "Experimente",
+            "As caixas amarelas trazem um teste rapidinho pra fazer em casa."
+          ],
+          ["folha", "Anote", "No fim do capítulo, tem espaço pra escrever sobre o seu filho."]
+        ]
+      },
+      {
+        "t": "indice"
+      }
     ],
+    "fields": [],
+    "letra": 18
+  },
+  {
+    "id": "cap1",
+    "n": 1,
+    "title": "A tela é mesmo a vilã?",
+    "abertura": {
+      "cena": {
+        "fundo": "casa",
+        "bonecos": [["dede-chama", 1, 34], ["julio-fala", 48, 54]],
+        "objeto": ["panela", 46, 15]
+      },
+      "vai": [
+        "Por que a tela é uma ferramenta, e não uma vilã",
+        "O que a tecnologia permite fazer que antes não dava",
+        "Por que o melhor começo é aquilo de que seu filho já gosta"
+      ]
+    },
     "fields": []
   },
   {
-    "id": "a1",
-    "title": "Mapa de interesses do meu filho",
+    "id": "c1-ferramenta",
     "n": 1,
-    "icon": "mapa",
-    "lead": "Guarde o mapa com um símbolo para seu filho. Na aula 10, suas respostas vão orientar o Plano Telas Aliadas. O que seu filho queria mostrar?",
-    "items": [
-      [
-        "fala",
-        "Dê a vez a ele",
-        "“Ué, filho, pra mim são iguais. O que você viu?” Espere. Vale explicar, apontar as janelinhas ou só olhar junto."
-      ],
-      [
-        "coracao",
-        "Puxe o assunto outro dia",
-        "“Vi um avião hoje e lembrei de você. Fui logo olhar as janelinhas!” É um jeito de mostrar que você ouviu."
-      ],
-      [
-        "busca",
-        "Se nada vier à cabeça",
-        "Lembre do último “Vem cá, olha isso!” O que ele queria mostrar? Repare também no que escolhe nas brincadeiras."
-      ],
-      [
-        "mapa",
-        "Registre no mapa",
-        "Marque os assuntos de que ele gosta e o que costuma fazer nas telas. Você pode rever essas escolhas mais pra frente."
-      ]
+    "title": "A tela é uma ferramenta",
+    "lead": "Tem dia que a tela parece a vilã da casa. Antes de decidir isso, vamos olhar pro que ela faz.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Dá pra viver um dia sem tela?"
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Imagina que amanhã o celular do seu filho fica guardado. A TV fica desligada e ninguém liga o videogame. Mesmo assim, olha onde a tela aparece."
+        ]
+      },
+      {
+        "t": "cartoes",
+        "colunas": "dois",
+        "itens": [
+          [
+            "livro",
+            "Na aula",
+            "Tem um trecho de documentário em História. Em Matemática, a turma usa o tablet."
+          ],
+          ["totem", "No recreio", "O lanche é pedido naquela tela grandona da lanchonete."],
+          ["tablet", "Em casa", "A atividade tá na plataforma da escola."],
+          [
+            "chamada",
+            "De noite",
+            "É aniversário da avó, que mora longe. Os parabéns vão por vídeo."
+          ]
+        ],
+        "largo": true
+      },
+      {
+        "t": "texto",
+        "p": [
+          "As telas já fazem parte da vida dos nossos filhos. E vão continuar com eles na hora de estudar, de trabalhar e de conversar com as pessoas. Então, o que mais ajuda é aprender a usar bem."
+        ]
+      },
+      {
+        "t": "guarda",
+        "texto": "A tela é uma ferramenta. E uma ferramenta poderosa. O resultado depende do uso que a gente faz dela."
+      },
+      {
+        "t": "helena",
+        "texto": "Você vai ver como a tela pode ajudar seu filho a pensar, a criar e a resolver problemas. E como você pode participar disso do seu jeito, na sua rotina.",
+        "pose": "helena-fala"
+      },
+      {
+        "t": "dica",
+        "titulo": "Pra experimentar hoje",
+        "texto": "Repare no seu dia. Quantas vezes a tela apareceu? E o que ela permitiu que vocês fizessem?",
+        "icone": "estrela"
+      }
+    ],
+    "fields": [],
+    "letra": 18
+  },
+  {
+    "id": "c1-fogo",
+    "n": 1,
+    "title": "O mesmo fogo, o mesmo celular",
+    "lead": "Um jeito simples de entender por que a tela, sozinha, não é boa nem ruim.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Pensa no fogo da cozinha"
+      },
+      {
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "Pode machucar",
+            "icone": "chama",
+            "texto": "Causa queimadura. Um incêndio destrói uma casa e até uma floresta inteira."
+          },
+          {
+            "selo": "Pode ajudar",
+            "icone": "panela",
+            "texto": "Faz o jantar, ferve a água do café, assa o bolo de aniversário.",
+            "bom": true
+          }
+        ]
+      },
+      {
+        "t": "texto",
+        "p": ["Ninguém joga o fogão fora por causa disso. A gente aprende a usar e toma cuidado."]
+      },
+      {
+        "t": "titulo",
+        "texto": "Agora pensa no celular"
+      },
+      {
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "O celular escolhe por ele",
+            "icone": "filme",
+            "texto": "Um vídeo emenda no outro. O Dedé nem escolheu o que tá vendo."
+          },
+          {
+            "selo": "O celular serve ao que ele quer",
+            "icone": "chamada",
+            "texto": "O Dedé quer cantar parabéns pra avó que mora longe. A tela torna isso possível.",
+            "bom": true
+          }
+        ]
+      },
+      {
+        "t": "texto",
+        "p": ["É o mesmo aparelho. O que mudou foi **pra que** ele serviu."]
+      },
+      {
+        "t": "tabela",
+        "cab": ["A mesma tela", "Quando a tela decide", "Quando seu filho decide"],
+        "linhas": [
+          ["#filme Vídeo", "Emenda um no outro", "Ele escolhe, assiste e te conta o que viu"],
+          ["#jogar Jogo", "É só tocar no que pisca", "Ele pensa, testa e tenta de novo"],
+          ["#busca Pesquisa", "A primeira resposta já serve", "Ele compara e vê qual faz sentido"]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "A pergunta que muda tudo"
+      },
+      {
+        "t": "troca",
+        "de": "Como é que eu tiro meu filho dessa tela?",
+        "para": "Como é que eu posso usar a tela pra ajudar meu filho a se desenvolver?"
+      },
+      {
+        "t": "dica",
+        "titulo": "Pra experimentar hoje",
+        "texto": "Escolha um momento em que seu filho já usa a tela. Olhe um pouquinho e se pergunte “O que ela tá permitindo que ele faça aqui?”",
+        "icone": "estrela"
+      }
+    ],
+    "fields": [],
+    "letra": 16.2
+  },
+  {
+    "id": "c1-poderosa",
+    "n": 1,
+    "title": "Por que ela é tão poderosa?",
+    "lead": "Duas coisas se juntam. A vontade que seu filho já tem e tudo o que a tecnologia deixa fazer.",
+    "blocos": [
+      {
+        "t": "cartoes",
+        "colunas": "dois",
+        "itens": [
+          [
+            "dede-festa",
+            "1. A vontade já existe",
+            "Ninguém precisou convencer o Dedé a assistir. Foi ele que pediu mais um pouquinho."
+          ],
+          [
+            "debinha-ideia",
+            "2. Dá pra fazer coisas novas",
+            "A Debinha testa uma ideia, vê o que aconteceu, muda alguma coisa e tenta de novo na mesma hora."
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "O que a tela permite fazer"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Com a tela dá pra", "Por exemplo", "E isso treina"],
+        "linhas": [
+          ["#volta Ver de novo, devagar", "Descobrir por que a cabana caiu", "Observar e comparar"],
+          [
+            "#busca Testar e mudar",
+            "Trocar a peça e ver o carro andar",
+            "Planejar e resolver problemas"
+          ],
+          [
+            "#chamada Falar com quem tá longe",
+            "Contar pra avó como foi o dia",
+            "Explicar e escutar"
+          ],
+          [
+            "#livro Descobrir o que não sabe",
+            "Procurar como um avião sobe",
+            "Pesquisar e conferir"
+          ],
+          ["#desenho Dar vida a uma ideia", "Fazer um desenho se mexer", "Imaginar e criar"]
+        ]
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Assistir, jogar, conversar, pesquisar e criar. Mais pra frente, cada um desses usos ganha uma aula só dele."
+        ]
+      },
+      {
+        "t": "guarda",
+        "texto": "Seu filho já tem a vontade. A tecnologia traz as possibilidades. Quando você participa, essas duas coisas trabalham juntas."
+      }
+    ],
+    "fields": [],
+    "letra": 17.6
+  },
+  {
+    "id": "c1-interesse",
+    "n": 1,
+    "title": "Comece pelo que ele gosta",
+    "lead": "Pra tela trabalhar a nosso favor, o primeiro passo é descobrir o que interessa ao seu filho.",
+    "blocos": [
+      {
+        "t": "quadrinhos",
+        "colunas": "dois",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-mostra", -2, 43], ["julio-ouve", 57, 44]],
+            "falas": [
+              [
+                "Dedé",
+                "Pai, olha! Esse avião é bem diferente daquele que eu te mostrei ontem!",
+                "e"
+              ]
+            ],
+            "objeto": ["janelas", 46, 21]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-chama", 1, 34], ["julio-fala", 48, 54]],
+            "falas": [
+              ["Júlio", "Pra mim eles parecem todos iguais! Como é que você sabe? Me mostra!", "d"]
+            ]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-mostra", -2, 43], ["julio-ouve", 57, 44]],
+            "falas": [["Dedé", "Tá vendo essas janelinhas? O outro quase não tinha!", "e"]],
+            "objeto": ["poucas", 46, 21]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-feliz", 1, 34], ["julio-surpreso", 57, 44]],
+            "falas": [["Júlio", "Ah, agora eu vi! Eu nem tinha reparado nisso!", "d"]],
+            "objeto": ["janelas", 46, 19]
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Quem ensinou quem?"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          ["busca", "Ele observou", "Percebeu um detalhe que o pai não tinha visto."],
+          ["fala", "Ele explicou", "Organizou o que queria dizer e mostrou onde olhar."],
+          ["coracao", "Ele ensinou", "O Júlio não sabia nada de avião. E nem precisou saber."]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Você não precisa entender do assunto",
+        "texto": "Quando você fala “Me mostra”, é seu filho que vai ter que explicar. E explicar faz pensar.",
+        "icone": "estrela"
+      }
+    ],
+    "fields": [],
+    "letra": 15.6
+  },
+  {
+    "id": "c1-conversa",
+    "n": 1,
+    "title": "Como entrar no assunto dele",
+    "lead": "Três passos simples. Você não precisa entender do assunto.",
+    "blocos": [
+      {
+        "t": "passos",
+        "itens": [
+          [
+            "busca",
+            "Repare no que ele procura",
+            "Quando ele pega o celular, o que vai ver? Que assunto sempre volta nas brincadeiras?"
+          ],
+          [
+            "fala",
+            "Peça pra ele te mostrar",
+            "Pergunte com vontade de saber. Depois, espere. Ele pode explicar, apontar ou só virar a tela pra você."
+          ],
+          [
+            "coracao",
+            "Volte ao assunto outro dia",
+            "“Passou um avião lá perto do meu trabalho. Adivinha a primeira coisa que eu fui olhar!” Assim o Dedé descobriu que o pai lembrou dele."
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Frases que você pode usar"
+      },
+      {
+        "t": "frases",
+        "itens": [
+          "Me mostra como é!",
+          "Como é que você sabe?",
+          "O que mudou desde ontem?",
+          "Qual é a parte mais legal?",
+          "Não entendi. Me explica de novo?"
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Muda com a idade"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Idade", "Como ele mostra", "O que você pode fazer"],
+        "linhas": [
+          [
+            "Até 6 anos",
+            "Aponta, repete, quer ver de novo",
+            "Fique junto e converse sobre o que ele aponta"
+          ],
+          [
+            "7 a 10 anos",
+            "Conta tudo, cheio de detalhes",
+            "Escolha um detalhe e pergunte mais sobre ele"
+          ],
+          [
+            "11 anos ou mais",
+            "Fala pouco, manda um vídeo, comenta de passagem",
+            "Responda ao que ele mandou e volte nisso mais tarde"
+          ]
+        ]
+      },
+      {
+        "t": "texto",
+        "p": ["E se ele não quiser mostrar? Tudo bem. Tenta de novo outro dia."]
+      }
+    ],
+    "fields": [],
+    "letra": 18
+  },
+  {
+    "id": "a1",
+    "n": 1,
+    "title": "Mapa de interesses do meu filho",
+    "lead": "Esta página é sobre o seu filho. O que você marcar no mapa da aula 1 ajuda a montar o Plano Telas Aliadas, na aula 10.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Do interesse à tela"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Se ele gosta de", "Olha o que a tela permite"],
+        "linhas": [
+          ["#bola Futebol", "Rever o lance em câmera lenta e descobrir por que a bola não entrou"],
+          ["#gato Bichos", "Pesquisar onde eles vivem e contar a descoberta pra alguém da família"],
+          ["#musica Música", "Gravar, ouvir de novo e mudar o que não ficou bom"],
+          ["#desenho Desenhar", "Fotografar cada desenho e montar uma animação"]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Se nada vier à cabeça",
+        "texto": "Lembre da última vez que ele falou “Vem cá, olha isso!” O que ele queria te mostrar?",
+        "icone": "mapa"
+      },
+      {
+        "t": "interesses"
+      }
     ],
     "fields": [
       "Que assunto apareceu? O que meu filho fez ou disse?",
       "O que meu filho costuma fazer nas telas?"
-    ]
+    ],
+    "fim": [
+      {
+        "t": "guarda",
+        "texto": "Quando a gente conhece o interesse do filho, já sabe por onde começar.",
+        "sua": "Reparar no que chama a atenção dele e pedir pra ele mostrar.",
+        "dele": "Escolher, observar e explicar do jeito dele."
+      }
+    ],
+    "letra": 17.2
+  },
+  {
+    "id": "cap2",
+    "n": 2,
+    "title": "O que meu filho precisa desenvolver?",
+    "abertura": {
+      "cena": {
+        "fundo": "casa",
+        "bonecos": [["debinha-pensa", 1, 34], ["julio-fala", 48, 54]],
+        "objeto": ["mochila", 46, 16]
+      },
+      "vai": [
+        "Que habilidades ajudam seu filho a lembrar, esperar e se organizar",
+        "Como elas aparecem em casa, na escola e na tela",
+        "Como ele usa a lógica pra resolver um problema"
+      ]
+    },
+    "fields": []
+  },
+  {
+    "id": "c2-visao",
+    "n": 2,
+    "title": "O que tem por trás do “presta atenção”",
+    "lead": "Quando a gente pede “presta atenção” ou “pensa antes de fazer”, tá pedindo várias habilidades de uma vez.",
+    "blocos": [
+      {
+        "t": "texto",
+        "p": [
+          "Essas habilidades têm um nome, **funções executivas**. São elas que ajudam a gente a começar uma tarefa, manter o foco e chegar até o fim."
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "As três principais"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          ["chinelos", "Memória de trabalho", "Guardar uma informação enquanto faz outra coisa."],
+          ["fala", "Controle inibitório", "Segurar um impulso. É o nosso freio."],
+          ["chuva", "Flexibilidade cognitiva", "Mudar de caminho quando a situação muda."]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "E as que trabalham junto com elas"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          ["relogio", "Planejamento e organização", "Pensar nos passos e separar o que vai usar."],
+          ["coracao", "Regulação emocional", "Lidar com o que sente, mesmo precisando de ajuda."],
+          ["revercabana", "Lógica e raciocínio", "Ligar uma coisa à outra e tirar uma conclusão."]
+        ]
+      },
+      {
+        "t": "helena",
+        "texto": "Tudo isso se desenvolve aos poucos, da infância até o começo da vida adulta. E precisa de treino. Um esquecimento, sozinho, diz bem pouco sobre o que seu filho consegue fazer.",
+        "pose": "helena-fala"
+      },
+      {
+        "t": "dica",
+        "titulo": "Pra experimentar hoje",
+        "texto": "Escute o que você mais repete em casa. “Espera!” “Presta atenção!” “Já falei três vezes!” Cada frase dessas aponta uma habilidade que seu filho ainda tá treinando.",
+        "icone": "estrela"
+      }
+    ],
+    "fields": [],
+    "letra": 18
+  },
+  {
+    "id": "c2-memoria",
+    "n": 2,
+    "title": "Memória de trabalho",
+    "lead": "É guardar uma informação por um tempinho e usar essa informação enquanto faz outra coisa.",
+    "blocos": [
+      {
+        "t": "quadrinhos",
+        "colunas": "dois",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-fala", 1, 34], ["julio-fala", 48, 54]],
+            "falas": [["Júlio", "Põe a toalha e os chinelos na mochila, por favor.", "d"]],
+            "objeto": ["mochila", 46, 18]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-fala", 1, 34], ["julio-fala", 48, 54]],
+            "falas": [["Debinha", "Pai, a minha toalha tá molhada!", "e"]],
+            "objeto": ["molhada", 46, 18]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-pensa", 12, 38]],
+            "falas": [],
+            "objeto": ["seca", 68, 28],
+            "legenda": "Ela pega uma seca na gaveta, dobra uma vez, dobra de novo e faz caber."
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-surpresa", 12, 38]],
+            "falas": [["Debinha", "Ih, esqueci os chinelos!", "e"]],
+            "objeto": ["chinelos", 68, 28]
+          }
+        ]
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Entre o pedido e a mochila fechada, aconteceu muita coisa. Aí o segundo item escapou."
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Onde isso aparece"
+      },
+      {
+        "t": "onde",
+        "itens": [
+          "Ir buscar duas coisas e voltar com as duas.",
+          "Procurar a página sem esquecer o que era pra fazer nela.",
+          "Lembrar da regra do jogo enquanto escolhe a jogada."
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Como você ajuda"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [null, "Fale em partes", "“Primeiro a toalha. Depois eu te falo o resto.”"],
+          [
+            null,
+            "Peça pra ele repetir",
+            "“O que você vai buscar mesmo?” Falar em voz alta ajuda a guardar."
+          ],
+          [null, "Dê uma pista", "“Eram duas coisas. Qual falta?” Assim, quem lembra é ele."]
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 14.8
+  },
+  {
+    "id": "c2-freio",
+    "n": 2,
+    "title": "Controle inibitório",
+    "lead": "É o freio que a gente usa pra esperar a vez, parar e pensar antes de agir.",
+    "blocos": [
+      {
+        "t": "quadrinhos",
+        "colunas": "dois",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-fala", 1, 34], ["julio-espera", 57, 44]],
+            "falas": [["Debinha", "Pai, pai! Eu aprendi a...", "e"]],
+            "objeto": ["telefone", 46, 17]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-segura", 1, 34], ["julio-fala", 48, 54]],
+            "falas": [
+              [
+                "Júlio",
+                "Eu quero saber, filha. Só um pouquinho que a vó tá terminando de falar.",
+                "d"
+              ]
+            ]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-segura", 1, 34], ["julio-feliz", 57, 44]],
+            "falas": [["Júlio", "Pronto, filha. O que você ia me contar?", "d"]]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-festa", -2, 43], ["julio-surpreso", 57, 44]],
+            "falas": [["Debinha", "Eu já consigo mergulhar sem tampar o nariz!", "e"]]
+          }
+        ]
+      },
+      {
+        "t": "texto",
+        "p": [
+          "A Debinha sabia direitinho o que queria dizer. O esforço foi **segurar a vontade** de falar naquele instante. E o Júlio ajudou. Avisou que ia ouvir e cumpriu."
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Onde isso aparece"
+      },
+      {
+        "t": "onde",
+        "itens": [
+          "Esperar o outro terminar de falar.",
+          "Ler a pergunta até o fim antes de responder.",
+          "Reler a mensagem antes de mandar."
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Como você ajuda"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [null, "Diga quando vai ser", "“Quando eu desligar, é a sua vez.”"],
+          [null, "Cumpra o combinado", "Ele descobre que valeu a pena esperar."],
+          [
+            null,
+            "Brinque de parar",
+            "Estátua, vivo ou morto e jogos em que é preciso esperar o sinal."
+          ]
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 14.6
+  },
+  {
+    "id": "c2-flex",
+    "n": 2,
+    "title": "Flexibilidade e criatividade",
+    "lead": "Mudar de caminho quando a situação muda. E inventar um caminho que ninguém tinha pensado.",
+    "blocos": [
+      {
+        "t": "quadrinhos",
+        "colunas": "dois",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-triste", 12, 38]],
+            "falas": [["Debinha", "Ah, pai… Eu queria tanto ir!", "e"]],
+            "objeto": ["chuva", 68, 28],
+            "legenda": "Caiu uma chuva daquelas. A piscina fechou."
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-triste", 1, 34], ["julio-fala", 48, 54]],
+            "falas": [
+              ["Júlio", "Eu também, filha. Quer que eu fique aqui com você um pouco?", "d"]
+            ],
+            "legenda": "Ela fica triste. Aos poucos, vai se acalmando."
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-ideia", 1, 34], ["julio-surpreso", 57, 44]],
+            "falas": [["Debinha", "Pai, e se a gente fizer uma cabana com as toalhas?", "e"]],
+            "objeto": ["seca", 46, 17]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-festa", 4, 44]],
+            "falas": [["Debinha", "Olha a minha cabana!", "e"]],
+            "objeto": ["cabana", 72, 40]
+          }
+        ]
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [
+            "coracao",
+            "1. Se acalmar",
+            "Com o pai por perto, ela foi se acalmando. Isso é **regulação emocional**."
+          ],
+          [
+            "chuva",
+            "2. Mudar de plano",
+            "A piscina fechou. O que mais dá pra fazer? Isso é **flexibilidade**."
+          ],
+          ["cabana", "3. Inventar", "A toalha virou teto. Isso é **criatividade**."]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Onde isso aparece"
+      },
+      {
+        "t": "onde",
+        "itens": [
+          "Faltou um ingrediente. O que dá pra usar no lugar?",
+          "A conta não deu certo. Tentar de outro jeito.",
+          "O caminho do jogo fechou. Procurar outra saída."
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 14.4
+  },
+  {
+    "id": "c2-plano",
+    "n": 2,
+    "title": "Planejamento e organização",
+    "lead": "Planejar é pensar nos passos antes de começar. Organizar é juntar o que precisa e ir conferindo o que falta.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Pense de trás pra frente"
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Seu filho tem uma apresentação na sexta. Se ele deixar pra quinta à noite, vai descobrir tarde demais que precisava entrevistar alguém. Comece pela sexta e venha voltando. Pra apresentar, ele precisa dos slides. Pra montar os slides, precisa da entrevista. E, pra entrevistar, precisa combinar com a pessoa."
+        ]
+      },
+      {
+        "t": "semana",
+        "itens": [
+          ["Terça", "Falar com a pessoa", "fala"],
+          ["Quarta", "Fazer a entrevista", "fone"],
+          ["Quinta", "Montar os slides", "tablet"],
+          ["Sexta", "Apresentar", "estrela"]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Três perguntas que ajudam"
+      },
+      {
+        "t": "passos",
+        "itens": [
+          ["estrela", "O que precisa ficar pronto?", "Imaginem como vai estar quando acabar."],
+          [
+            "folha",
+            "O que vem antes?",
+            "Quais são os passos? O que precisa separar? Quem faz o quê?"
+          ],
+          [
+            "busca",
+            "O que ainda falta?",
+            "Confiram no meio do caminho. Se alguma coisa mudou, o plano muda junto."
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Onde isso aparece"
+      },
+      {
+        "t": "onde",
+        "itens": [
+          "Arrumar a mochila de uma viagem.",
+          "Dividir um trabalho em grupo.",
+          "Pensar no caminho inteiro antes de mexer na primeira peça."
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Pra experimentar",
+        "texto": "Deixe alguma coisa pra ele planejar. “Sábado a gente vai ao parque. O que a gente precisa levar?”",
+        "icone": "estrela"
+      }
+    ],
+    "fields": [],
+    "letra": 17.4
+  },
+  {
+    "id": "c2-logica",
+    "n": 2,
+    "title": "Lógica e raciocínio",
+    "lead": "É ligar uma coisa à outra pra entender o que aconteceu e descobrir o que fazer.",
+    "blocos": [
+      {
+        "t": "quadrinhos",
+        "colunas": "dois",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-surpresa", 1, 34], ["julio-surpreso", 57, 44]],
+            "falas": [
+              ["Debinha", "Ah, pai! Caiu tudo!", "e"],
+              ["Júlio", "Ué, o que será que aconteceu?", "d"]
+            ],
+            "objeto": ["cabanacaiu", 46, 20]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-pensa", 1, 34], ["julio-ouve", 57, 44]],
+            "falas": [
+              ["Debinha", "Acho que eu empurrei a cadeira.", "e"],
+              ["Júlio", "Eu tava filmando! Quer ver a hora que caiu?", "d"]
+            ]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-mostra", 2, 44]],
+            "falas": [
+              [
+                "Debinha",
+                "Ó, a cadeira nem mexeu! Foi a toalha. Desse lado só tinha uma pontinha!",
+                "e"
+              ]
+            ],
+            "objeto": ["pontacabana", 72, 38]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["debinha-festa", 4, 44]],
+            "falas": [["Debinha", "Puxa pra cá! Deu certo!", "e"]],
+            "objeto": ["cabanafirme", 72, 40]
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "O caminho que ela fez"
+      },
+      {
+        "t": "ciclo",
+        "itens": [
+          ["Palpite", "“Acho que eu empurrei a cadeira.”"],
+          ["Conferir", "No vídeo, a cadeira ficou parada. A toalha escorregou."],
+          ["Mudar", "Deixar sobrar toalha dos dois lados."],
+          ["Testar", "Ela entra de novo e o teto fica no lugar."]
+        ]
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Um palpite que a gente ainda precisa conferir se chama **hipótese**. E foi a tela que deixou a Debinha conferir. Lá de dentro da cabana, ela não via a toalha escorregar."
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Frases que você pode usar"
+      },
+      {
+        "t": "frases",
+        "itens": [
+          "O que você acha que aconteceu?",
+          "O que a gente precisa ver pra saber?",
+          "E se mudar só isso?"
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 14.2
+  },
+  {
+    "id": "c2-idade",
+    "n": 2,
+    "title": "O que esperar em cada idade",
+    "lead": "Cada criança tem o seu ritmo. Use esta página pra ajustar o tamanho do pedido e da ajuda.",
+    "blocos": [
+      {
+        "t": "tabela",
+        "cab": ["Idade", "O que ele costuma conseguir", "Como você ajuda"],
+        "linhas": [
+          [
+            "3 a 6 anos",
+            "Segue um pedido curto. Espera um pouquinho, com você por perto. Repete a mesma brincadeira muitas vezes.",
+            "Um pedido de cada vez. Mostre, faça junto e comemore a tentativa."
+          ],
+          [
+            "7 a 10 anos",
+            "Guarda mais de um passo e já explica por que escolheu. Se perde quando tem muita coisa ao mesmo tempo.",
+            "Pergunte “O que vem antes?” Deixe uma lista à vista. Dê uma pista antes da resposta."
+          ],
+          [
+            "11 a 14 anos",
+            "Planeja alguns dias, com ajuda. Entende mais de um lado da história. O impulso ainda ganha muitas vezes.",
+            "Combine os prazos e confira no meio do caminho. Peça a opinião dele."
+          ],
+          [
+            "15 a 17 anos",
+            "Organiza projetos maiores e testa ideias sozinho. Com sono ou com pressa, tudo fica mais difícil.",
+            "Dê espaço pra ele decidir. Fique disponível pra ouvir e pensar junto."
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Na tela, um bom começo"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Idade", "O que procurar"],
+        "linhas": [
+          ["3 a 6 anos", "Uma brincadeira curta, com uma regra só, e você do lado"],
+          ["7 a 10 anos", "Um desafio que dá pista e deixa tentar de novo"],
+          ["11 a 14 anos", "Criar um jogo, um vídeo ou uma apresentação"],
+          ["15 a 17 anos", "Um projeto que ele planeja do começo ao fim"]
+        ]
+      },
+      {
+        "t": "helena",
+        "texto": "Seu filho não vai encaixar certinho numa linha dessas, e tudo bem. Comece pelo que ele já faz e peça só um passinho a mais.",
+        "pose": "helena-feliz"
+      },
+      {
+        "t": "dica",
+        "titulo": "Quando vale procurar ajuda",
+        "texto": "Se uma dificuldade aparece sempre, em casa e na escola, e atrapalha o dia a dia dele, converse com a escola e com o pediatra.",
+        "icone": "escudo"
+      }
+    ],
+    "fields": [],
+    "letra": 16.2
   },
   {
     "id": "a2",
-    "title": "O que entrou em ação?",
     "n": 2,
-    "icon": "mochila",
-    "lead": "Quando seu filho mais precisa de ajuda? Registre isso na aula 2.",
-    "items": [
-      [
-        "chinelos",
-        "Memória de trabalho",
-        "Lembrar dos chinelos enquanto procura uma toalha. Na escola, manter a pergunta em mente enquanto lê."
-      ],
-      [
-        "fala",
-        "Controle inibitório",
-        "Segurar a vontade de interromper a avó. Mais tarde, pode ser parar e reler uma mensagem antes de enviar."
-      ],
-      [
-        "chuva",
-        "Emoção, flexibilidade e criatividade",
-        "Debinha se acalmou, mudou de plano e inventou um uso pra toalha. Agora ela é o teto da cabana."
-      ],
-      [
-        "livro",
-        "Planejamento e organização",
-        "Pra apresentar na sexta, quando marcar a entrevista? É preciso prever os passos, dividir as tarefas e conferir o que falta."
-      ],
-      [
-        "revercabana",
-        "Raciocínio e solução de problemas",
-        "Foi a cadeira? No vídeo, só a toalha escorregou. Debinha comparou os lados, ajustou as pontas e testou."
-      ]
+    "title": "O que entrou em ação?",
+    "lead": "Lembre de uma situação de hoje e descubra que habilidade seu filho usou.",
+    "blocos": [
+      {
+        "t": "tabela",
+        "cab": ["Quando ele precisa", "Ele treina", "Um exemplo na tela"],
+        "linhas": [
+          [
+            "#chinelos Lembrar do pedido",
+            "Memória de trabalho",
+            "Lembrar onde estava cada carta no jogo da memória"
+          ],
+          ["#fala Esperar ou parar", "Controle inibitório", "Esperar o sinal antes de pular"],
+          ["#chuva Mudar de plano", "Flexibilidade", "Procurar outro caminho quando a ponte cai"],
+          [
+            "#relogio Pensar nos passos",
+            "Planejamento",
+            "Decidir a ordem das peças antes de montar"
+          ],
+          [
+            "#revercabana Descobrir o motivo",
+            "Raciocínio",
+            "Rever a jogada e achar o que deu errado"
+          ]
+        ]
+      }
     ],
     "fields": [
       "Que habilidade meu filho usou hoje? Em que situação?",
       "O que a tela permitiu observar ou testar?"
-    ]
+    ],
+    "fim": [
+      {
+        "t": "guarda",
+        "texto": "Pra aprender a decidir, ele precisa ter a chance de decidir. Pra aprender a planejar, precisa ter alguma coisa pra planejar.",
+        "sua": "Abrir espaço pra ele tentar e ajudar só no tamanho que ele precisa.",
+        "dele": "Tentar, ver o que aconteceu, mudar alguma coisa e tentar de novo."
+      }
+    ],
+    "letra": 18
+  },
+  {
+    "id": "cap3",
+    "n": 3,
+    "title": "Como ajudar meu filho a desenvolver essas habilidades?",
+    "abertura": {
+      "cena": {
+        "fundo": "sala",
+        "bonecos": [["julio-aponta", 48, 54], ["dede-pensa", 1, 34]],
+        "objeto": ["dedos", 46, 22]
+      },
+      "vai": [
+        "Os três jeitos de ajudar seu filho a treinar e como cada um funciona",
+        "Qual é a sua parte e qual é a parte do seu filho",
+        "Como escolher um jogo ou aplicativo que faz pensar"
+      ]
+    },
+    "fields": []
+  },
+  {
+    "id": "c3-visao",
+    "n": 3,
+    "title": "Como eu posso ajudar?",
+    "lead": "Se a gente sempre diz o que fazer, o filho não tem a chance de pensar. Com estes três jeitos, você ajuda e ele continua pensando.",
+    "blocos": [
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [
+            "julio-aponta",
+            "1. Fazer junto",
+            "Vocês dividem o desafio. Cada um cuida de um pedaço e quem decide é ele."
+          ],
+          [
+            "julio-espera",
+            "2. Dar uma pista e esperar",
+            "Você mostra onde olhar e dá tempo pra ele pensar."
+          ],
+          [
+            "dede-feliz",
+            "3. Escolher uma atividade que orienta",
+            "Um jogo ou aplicativo que ajuda ele a pensar, sem dar a resposta."
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Qual deles cabe agora?"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Na sua casa, neste momento", "Um bom começo"],
+        "linhas": [
+          ["#fala Dá pra sentar do lado dele", "Fazer junto"],
+          ["#panela Você tá fazendo o jantar e ele travou", "Dar uma pista e esperar"],
+          [
+            "#relogio Você não pode parar agora",
+            "Deixar um jogo que você já testou, daqueles que dão pista"
+          ],
+          [
+            "#coracao Ele falou “Deixa que eu tento sozinho”",
+            "Só ficar por perto. Isso também é ajudar."
+          ]
+        ]
+      },
+      {
+        "t": "guarda",
+        "titulo": "O que não muda",
+        "texto": "Nos três jeitos, quem pensa, escolhe e testa é o seu filho."
+      },
+      {
+        "t": "helena",
+        "texto": "Você não precisa escolher um só. Dá pra mudar no meio da brincadeira. Começa junto e, quando ele pegar o jeito, deixa ele seguir.",
+        "pose": "helena-fala"
+      }
+    ],
+    "fields": [],
+    "letra": 17
+  },
+  {
+    "id": "c3-junto",
+    "n": 3,
+    "title": "Jeito 1 · Fazer junto",
+    "curto": "Jeito 1 · Fazer junto",
+    "lead": "É entrar na brincadeira como parceiro. Você cuida de um pedaço, ele cuida de outro, e quem decide é ele.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Quando esse jeito ajuda"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "dois",
+        "itens": [
+          [
+            "coracao",
+            "Ele quer companhia",
+            "Chamou você pra ver, pra jogar ou só pra ficar do lado."
+          ],
+          ["busca", "A coisa é nova ou difícil", "Ele ainda não sabe por onde começar."]
+        ],
+        "largo": true
+      },
+      {
+        "t": "titulo",
+        "texto": "Olha como funciona"
+      },
+      {
+        "t": "quadrinhos",
+        "colunas": "dois",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-chama", 1, 34], ["julio-ouve", 57, 44]],
+            "falas": [
+              ["Dedé", "Pai, vem cá. Eu ponho a estrada e o carro vai parar na grama!", "e"]
+            ],
+            "objeto": ["reta", 45, 30]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-pensa", 1, 34], ["julio-aponta", 48, 54]],
+            "falas": [
+              ["Júlio", "Eu venho com o dedo daqui do carro e você vem de lá da bandeira.", "d"]
+            ],
+            "objeto": ["dedos", 45, 30]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-pensa", 1, 34], ["julio-espera", 57, 44]],
+            "falas": [["Dedé", "O meu parou aqui embaixo. O seu tá do lado... Já sei, pai!", "e"]],
+            "objeto": ["dedos", 45, 30]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-festa", -2, 43], ["julio-feliz", 57, 44]],
+            "falas": [["Dedé", "Tem que virar pra cá! Olha, chegou!", "e"]],
+            "objeto": ["chegada", 45, 30]
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "O que cada um fez"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [null, "O Júlio", "Seguiu o caminho do carro. Não disse qual era a peça."],
+          [null, "O Dedé", "Pensou no caminho inteiro e escolheu a peça. Isso é **planejamento**."],
+          [null, "A tela", "Deixou testar na mesma hora e mostrou o carro andando."]
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 14.4
+  },
+  {
+    "id": "c3-junto-casa",
+    "n": 3,
+    "title": "Fazer junto na sua casa",
+    "lead": "Três passos que servem pra jogo, desenho, pesquisa ou tarefa da escola.",
+    "blocos": [
+      {
+        "t": "passos",
+        "itens": [
+          [
+            "fala",
+            "Peça pra ele explicar o desafio",
+            "“Me mostra. O que você tem que conseguir aqui?” Enquanto explica, ele já começa a pensar."
+          ],
+          [
+            "blocos",
+            "Divida o trabalho",
+            "“Eu olho desse lado e você olha do outro.” Cada um cuida de um pedaço."
+          ],
+          [
+            "coracao",
+            "Na hora de decidir, tire a mão da tela",
+            "“Qual você acha que é?” Se ele errar, tudo bem. No jogo, é só tentar de novo."
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Fazer junto ou fazer por ele?"
+      },
+      {
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "Fazer por ele",
+            "texto": "“Põe essa aqui, filho.” O carro até chega. Só que quem pensou no caminho foi você."
+          },
+          {
+            "selo": "Fazer junto",
+            "texto": "“Eu venho do carro e você vem da bandeira.” Quem descobre a peça é ele.",
+            "bom": true
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Exemplos pra cada idade"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Idade", "O que vocês estão fazendo", "Como dividir"],
+        "linhas": [
+          [
+            "Até 6 anos",
+            "Um jogo de montar caminho",
+            "“Eu mostro onde ele tem que chegar. Você escolhe por onde ele vai. Vamos testar?”"
+          ],
+          [
+            "7 a 10 anos",
+            "Uma pesquisa sobre tubarões",
+            "“Você escolhe o que quer descobrir e as palavras da busca. Eu te ajudo a ler o que aparecer.”"
+          ],
+          [
+            "11 anos ou mais",
+            "Uma apresentação da escola",
+            "“Faz de conta que eu sou da sua turma.” Conte onde se perdeu. Ele resolve o que mudar."
+          ]
+        ]
+      },
+      {
+        "t": "guarda",
+        "texto": "Fazer junto é dividir o desafio com seu filho e deixar a decisão com ele.",
+        "sua": "Entrar na brincadeira, cuidar de um pedaço e perguntar o que ele acha.",
+        "dele": "Pensar, escolher e testar.",
+        "sinal": "Deu certo quando ele sai contando “Fui eu que descobri!”, mesmo com você do lado o tempo todo."
+      }
+    ],
+    "fields": [],
+    "letra": 14.2
+  },
+  {
+    "id": "c3-pista",
+    "n": 3,
+    "title": "Jeito 2 · Dar uma pista e esperar",
+    "curto": "Jeito 2 · Dar uma pista e esperar",
+    "lead": "São duas partes. A pista mostra onde olhar. A espera dá tempo pra ele pensar no que viu.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Quando esse jeito ajuda"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "dois",
+        "itens": [
+          ["busca", "Ele travou num detalhe", "Já faz quase tudo sozinho, mas empacou num pedaço."],
+          ["relogio", "Você só tem um minutinho", "A pista é rapidinha e cabe até na correria."]
+        ],
+        "largo": true
+      },
+      {
+        "t": "titulo",
+        "texto": "Olha como funciona"
+      },
+      {
+        "t": "quadrinhos",
+        "colunas": "dois",
+        "quadros": [
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-preocupado", 1, 34], ["julio-ouve", 57, 44]],
+            "falas": [
+              ["Dedé", "Pai, qual dessas eu ponho? Eu já tentei essa aqui e não deu.", "e"]
+            ],
+            "objeto": ["reta", 45, 30]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-chama", 1, 34], ["julio-aponta", 48, 54]],
+            "falas": [
+              [
+                "Júlio",
+                "Começa lá na bandeirinha e vem voltando com o dedo. Vê onde a estrada acaba.",
+                "d"
+              ]
+            ],
+            "objeto": ["dedo", 45, 30]
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-pensa", 8, 38]],
+            "falas": [["Dedé", "Opa! Essa vai pra cima.", "e"]],
+            "objeto": ["curvaErrada", 70, 36],
+            "legenda": "Ele testa uma curva, percebe o erro e troca pela outra."
+          },
+          {
+            "fundo": "casa",
+            "bonecos": [["dede-festa", 4, 44]],
+            "falas": [["Dedé", "Pai, deu certo! Eu tava olhando só pro carro!", "e"]],
+            "objeto": ["chegada", 70, 36]
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "O que cada um fez"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [null, "O Júlio", "Mostrou onde olhar e esperou."],
+          [null, "O Dedé", "Percebeu o erro e mudou de ideia. Isso é **flexibilidade**."],
+          [null, "A tela", "Mostrou na hora que o carro foi pro lado errado."]
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 14
+  },
+  {
+    "id": "c3-pista-casa",
+    "n": 3,
+    "title": "Uma boa pista na sua casa",
+    "lead": "Uma boa pista é pequena. Ela deixa a melhor parte pra ele descobrir.",
+    "blocos": [
+      {
+        "t": "passos",
+        "itens": [
+          [
+            "busca",
+            "Descubra onde ele travou",
+            "“Me mostra até onde você chegou.” Às vezes, só de explicar, ele já acha a saída."
+          ],
+          [
+            "fala",
+            "Dê uma pista só",
+            "Pode ser um lugar pra olhar ou uma pergunta. “O que mudou da outra vez pra essa?”"
+          ],
+          ["relogio", "Espere", "Conte até dez por dentro. Aquele silêncio é ele pensando."]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "E se a primeira pista não resolver?"
+      },
+      {
+        "t": "escada",
+        "itens": [
+          ["Primeira pista.", "“Eram duas coisas. A toalha já foi. Lembra da outra?”"],
+          ["Outra, mais perto.", "“Quando você sai da água, o que põe no pé?”"],
+          ["Faça junto.", "“Vamos conferir a mochila juntos?”"],
+          [
+            "Vocês estão atrasados?",
+            "“Filha, pega os chinelos.” Tudo bem. Vai ter outra oportunidade."
+          ]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "A espera também é ajuda",
+        "texto": "Quando a gente responde rápido demais, o filho para de procurar. Aqueles dez segundos são dele.",
+        "icone": "relogio"
+      },
+      {
+        "t": "titulo",
+        "texto": "Uma pista pra cada idade"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Idade", "Ele travou aqui", "Uma pista"],
+        "linhas": [
+          [
+            "Até 6 anos",
+            "Não acha onde encaixar a peça",
+            "“Olha a cor da pontinha dela. Onde tem essa cor?”"
+          ],
+          [
+            "7 a 10 anos",
+            "Perde sempre na mesma fase",
+            "“O que acontece logo antes de você perder?”"
+          ],
+          [
+            "11 anos ou mais",
+            "O jogo que ele criou não funciona",
+            "“Qual foi a última coisa que você mudou?”"
+          ]
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 16.2
+  },
+  {
+    "id": "c3-pista-frases",
+    "n": 3,
+    "title": "Pista ou resposta?",
+    "lead": "As duas ajudam o jogo a andar. Só uma delas faz seu filho pensar.",
+    "blocos": [
+      {
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "Resposta",
+            "texto": "“É a curva que desce.” Ele obedece e o carro chega. Quem pensou foi você."
+          },
+          {
+            "selo": "Pista",
+            "texto": "“Começa lá na bandeirinha.” Ele olha, escolhe e descobre. Quem pensou foi ele.",
+            "bom": true
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Troque a resposta por uma pista"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Em vez de", "Experimente"],
+        "linhas": [
+          ["“Falta o chinelo!”", "“Eram duas coisas. Qual falta?”"],
+          [
+            "“Essa conta tá errada.”",
+            "“Confere essa parte aqui de novo. O que você fez primeiro?”"
+          ],
+          ["“Pula agora!”", "“O que acontece logo antes de você cair?”"],
+          ["“Procura nesse site aqui.”", "“Que palavras você usou na busca?”"]
+        ],
+        "trocar": true
+      },
+      {
+        "t": "dica",
+        "titulo": "E quando ele pesquisa pra escola?",
+        "texto": "Se ele reclamar “Não tem nada sobre isso na internet”, pergunte que palavras ele usou. Ele troca uma palavra e tenta de novo. Da próxima vez, já sabe o que fazer.",
+        "icone": "busca"
+      },
+      {
+        "t": "guarda",
+        "texto": "Dar uma pista é mostrar onde olhar e deixar que seu filho encontre a resposta.",
+        "sua": "Descobrir onde ele travou, dar uma ajuda pequena e esperar.",
+        "dele": "Olhar de novo, escolher e testar.",
+        "sinal": "Deu certo quando ele fala “Ah, já sei!” e volta pro jogo sem precisar de você."
+      }
+    ],
+    "fields": [],
+    "letra": 18
+  },
+  {
+    "id": "c3-orienta",
+    "n": 3,
+    "title": "Jeito 3 · Escolher uma atividade que orienta",
+    "curto": "Jeito 3 · Uma atividade que orienta",
+    "lead": "É um jogo ou um aplicativo que já ajuda seu filho a pensar. Quando ele erra, o jogo mostra o que aconteceu e deixa tentar de novo. Quando ele trava, dá uma pista, sem entregar a resposta.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "Quando esse jeito ajuda"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "dois",
+        "itens": [
+          [
+            "relogio",
+            "Nos dias corridos",
+            "A sua parte vem antes. Num dia mais calmo, você escolhe e experimenta. Quando a correria chegar, o jogo já tá ali."
+          ],
+          [
+            "estrela",
+            "Quando você não pode sentar junto",
+            "O jogo dá a pista e a descoberta é dele."
+          ]
+        ],
+        "largo": true
+      },
+      {
+        "t": "titulo",
+        "texto": "Qual dos dois faz pensar?"
+      },
+      {
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "Só manda tocar",
+            "desenho": "indicada",
+            "texto": "A peça certa já vem marcada. Isso ajuda a aprender a mexer no jogo, mas ele não precisa pensar no caminho."
+          },
+          {
+            "selo": "Faz pensar",
+            "desenho": "dica",
+            "texto": "Ele escolhe a peça e vê onde o carro parou. A pista mostra onde olhar. A escolha continua com ele.",
+            "bom": true
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Comece pelo seu filho"
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Antes de procurar um jogo, se pergunte “O que eu quero ajudar meu filho a desenvolver?”"
+        ]
+      },
+      {
+        "t": "tabela",
+        "cab": ["Se ele", "Procure uma atividade em que ele"],
+        "linhas": [
+          ["#relogio Se enrola pra planejar", "Pense no caminho antes de fazer"],
+          ["#volta Desiste quando erra", "Veja o que aconteceu e tente de novo"],
+          ["#fala Responde no impulso", "Observe e espere a hora certa"],
+          ["#desenho Vive inventando coisa", "Crie do jeito dele"]
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 16.2
+  },
+  {
+    "id": "c3-exemplo",
+    "n": 3,
+    "title": "Um aplicativo feito pra isso",
+    "lead": "A Debinha precisa levar uma carta até a casa que tem o sino. Olha como esse aplicativo ajuda sem dar a resposta.",
+    "blocos": [
+      {
+        "t": "marca"
+      },
+      {
+        "t": "telas",
+        "itens": [
+          [
+            "carta-plano",
+            "Ela monta um plano",
+            "São três setas. A carta só anda quando ela aperta em Testar."
+          ],
+          [
+            "carta-parou",
+            "A carta não chegou",
+            "O aplicativo mostra onde ela parou e marca o caminho com bolinhas. Ele não diz qual seta tá errada."
+          ],
+          [
+            "carta-dica",
+            "Ela pede uma dica",
+            "“Conte os quadrinhos até o sino.” É uma pista. O resto do caminho é com ela."
+          ],
+          [
+            "carta-chegou",
+            "Ela troca uma seta e consegue",
+            "E ainda vem uma pergunta. “Será que outra ordem de setas também funciona?”"
+          ]
+        ]
+      },
+      {
+        "t": "onde",
+        "itens": [
+          "Montou o caminho inteiro antes de testar.",
+          "Não deu certo e ela mudou só o que precisava.",
+          "Comparou onde a carta parou com o lugar do sino."
+        ],
+        "rotulos": ["Planejamento", "Flexibilidade", "Raciocínio"]
+      }
+    ],
+    "fields": [],
+    "letra": 17
+  },
+  {
+    "id": "c3-exemplo2",
+    "n": 3,
+    "title": "O que mais dá pra treinar assim",
+    "lead": "Tem atividade assim em vários assuntos. E, conforme a criança cresce, dá pra ir mais longe.",
+    "blocos": [
+      {
+        "t": "fotos",
+        "colunas": "tres",
+        "itens": [
+          ["mapa-matematica", "Matemática", "Contar, comparar, medir e resolver problemas."],
+          ["mapa-financas", "Educação financeira", "Escolher, guardar e planejar uma compra."],
+          ["mapa-computacao", "Programação", "Dar comandos na ordem certa e achar o erro."]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Quando ela cria o próprio jogo"
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Nesse outro desafio, a Debinha monta um jogo em que o robô precisa chegar até o foguete."
+        ]
+      },
+      {
+        "t": "fotos",
+        "colunas": "dois",
+        "itens": [
+          [
+            "jogo-rodando",
+            "Ela monta e testa",
+            "O robô segue os comandos na ordem e as bolinhas mostram por onde ele passou. Se parar no lugar errado, ela vê onde foi."
+          ],
+          [
+            "jogo-pronto",
+            "O robô chegou!",
+            "Quando ela pede pra conferir, o aplicativo marca o que já deu certo e mostra o que ainda falta."
+          ]
+        ]
+      },
+      {
+        "t": "cartoes",
+        "colunas": "tres",
+        "itens": [
+          [null, "Ela decide", "Escolhe os personagens, as regras e a ordem dos comandos."],
+          [null, "Ela testa", "Roda, vê o que aconteceu e muda um pedaço de cada vez."],
+          [null, "Ela mostra", "Convida alguém pra jogar e explica como fez."]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "E pra um filho adolescente?"
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Procure um programa de editar vídeo, de fazer música ou de criar jogo que venha com um passo a passo. Ele aprende uma parte, faz do jeito dele, vê como ficou e muda o que não gostou. No fim, pergunte “O que você mudou da primeira versão pra essa?”"
+        ]
+      },
+      {
+        "t": "helena",
+        "texto": "Reparou? O aplicativo faz o que o Júlio fez lá na estrada. Mostra onde olhar e deixa a escolha com a criança.",
+        "pose": "helena-fala"
+      }
+    ],
+    "fields": [],
+    "letra": 15.2
+  },
+  {
+    "id": "c3-escolher",
+    "n": 3,
+    "title": "Como escolher uma boa atividade",
+    "lead": "Antes de entregar o aparelho, jogue uma rodada você mesmo. E olhe três coisas.",
+    "blocos": [
+      {
+        "t": "pergunta",
+        "itens": [
+          [
+            "1. O que ele precisa descobrir?",
+            "Ele escolhe, monta, compara ou decide a ordem.",
+            "É só tocar no que tá piscando."
+          ],
+          [
+            "2. O que acontece quando ele erra?",
+            "O jogo mostra o que aconteceu e deixa tentar de outro jeito.",
+            "Só aparece “errado” e o jogo segue."
+          ],
+          [
+            "3. O que aparece quando ele pede ajuda?",
+            "Uma pista, que faz ele olhar de novo.",
+            "A resposta pronta, que é só copiar."
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "A sua parte continua"
+      },
+      {
+        "t": "onde",
+        "itens": [
+          "Jogue uma rodada. Veja se é pra idade dele, se tem anúncio, compra ou conversa com estranhos.",
+          "Fique por perto. Com os pequenos, fique junto.",
+          "“Me mostra como você fez?” Pra explicar, ele lembra do caminho e organiza as ideias."
+        ],
+        "rotulos": ["Antes", "Durante", "Depois"]
+      },
+      {
+        "t": "dica",
+        "titulo": "Pra experimentar",
+        "texto": "Escolha um jogo que seu filho já usa e faça as três perguntas. Pode ser que ele já tenha um bom aliado em casa.",
+        "icone": "estrela"
+      },
+      {
+        "t": "guarda",
+        "texto": "Escolher uma atividade que orienta é achar um jogo ou um aplicativo que ajuda seu filho a pensar, sem dar a resposta pra ele.",
+        "sua": "Escolher, experimentar e depois querer saber como foi.",
+        "dele": "Pensar, errar e tentar de novo.",
+        "sinal": "Deu certo quando ele vem te contar como descobriu, e não só quantos pontos fez."
+      }
+    ],
+    "fields": [],
+    "letra": 16.4
   },
   {
     "id": "a3",
-    "title": "Três jeitos de participar",
     "n": 3,
-    "icon": "busca",
-    "lead": "Na estrada do Dedé, quem escolheu a peça? Sua ajuda pode mudar até na mesma brincadeira. O que cabe hoje?",
-    "items": [
-      [
-        "fala",
-        "Fazer junto",
-        "“Eu sigo daqui do carro e você vem da bandeira.” Os dois investigam e a criança escolhe a peça."
-      ],
-      [
-        "busca",
-        "Dar uma pista",
-        "“Tenta começar pela bandeira.” Espere. Se ainda estiver difícil, mude a pista ou façam juntos."
-      ],
-      [
-        "jogar",
-        "Escolher uma atividade que oriente",
-        "A marca ajuda a aprender os comandos. Pra exercitar o planejamento, procure uma fase que deixe escolher, conferir onde parou e tentar de novo."
-      ],
-      [
-        "coracao",
-        "O que cabe hoje?",
-        "Você pode combinar os três jeitos. Acompanhe de perto conforme a idade, a segurança e a ajuda que seu filho precisa."
-      ]
+    "title": "Três jeitos de ajudar",
+    "lead": "Seu filho chamou? Siga este caminho. Depois, escreva o que cabe na sua casa.",
+    "blocos": [
+      {
+        "t": "caminho",
+        "itens": [
+          [
+            "Ele quer companhia ou não sabe por onde começar?",
+            "Faça junto",
+            "Divida o desafio e deixe a decisão com ele."
+          ],
+          ["Ele travou num detalhe?", "Dê uma pista e espere", "Mostre onde olhar. Conte até dez."],
+          [
+            "Você não pode parar agora?",
+            "Deixe um jogo que você já testou",
+            "Daqueles que dão pista. Depois, peça pra ele mostrar como fez."
+          ]
+        ]
+      },
+      {
+        "t": "texto",
+        "p": [
+          "Não é nenhum desses? Se ele tá indo bem, fique por perto e aproveite pra ver ele jogar. Se ele se irritou, façam uma pausa e voltem depois."
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Dá pra mudar no meio",
+        "texto": "Você começa junto e ele fala “Agora deixa comigo”. Dê um tempo. Se ele chamar de novo, talvez uma pista já resolva.",
+        "icone": "volta"
+      }
     ],
     "fields": [
       "O que meu filho quer conseguir fazer?",
-      "Como vou participar? Que parte posso deixar com ele?"
-    ]
+      "Como eu vou ajudar? Que parte posso deixar com ele?"
+    ],
+    "letra": 18
   },
   {
     "id": "a4",
@@ -501,5 +2090,71 @@
       "O que eu tentei? O que eu vi ou ouvi?",
       "Em outra situação, o que manteria ou mudaria? Por quê?"
     ]
+  },
+  {
+    "id": "consultar",
+    "n": 0,
+    "title": "Pra consultar quando precisar",
+    "lead": "Uma página de apoio pra tirar dúvida rápida.",
+    "blocos": [
+      {
+        "t": "titulo",
+        "texto": "E o tempo de tela?"
+      },
+      {
+        "t": "texto",
+        "p": [
+          "O curso olha pro que seu filho faz na tela. O tempo também conta, porque ele precisa dormir bem, estudar, se mexer e conviver. Estes são os limites por dia que a Sociedade Brasileira de Pediatria sugere. Pra quem tem 6 anos, ela traz duas faixas. Aqui tá a mais cuidadosa."
+        ]
+      },
+      {
+        "t": "tabela",
+        "cab": ["Idade", "Tempo por dia"],
+        "linhas": [
+          ["3 a 6 anos", "De 30 minutos a 1 hora, sempre com um adulto"],
+          ["7 a 10 anos", "De 1 a 2 horas, com um adulto por perto"],
+          ["11 a 17 anos", "De 2 a 3 horas, sem virar a noite"]
+        ]
+      },
+      {
+        "t": "texto",
+        "p": ["Se o uso atrapalhar o sono, a escola ou a convivência, converse com o pediatra."]
+      },
+      {
+        "t": "titulo",
+        "texto": "Onde achar ajuda na apostila"
+      },
+      {
+        "t": "cartoes",
+        "colunas": "dois",
+        "itens": [
+          [
+            "escudo",
+            "Jogo ou aplicativo novo",
+            "Veja os cuidados com contatos, compras e conteúdo na página {pag:seguranca}."
+          ],
+          ["livro", "Tarefa da escola", "Veja exemplos de cada matéria na página {pag:escola}."],
+          [
+            "busca",
+            "Notícia, anúncio ou promessa",
+            "Veja como conferir na página {pag:propaganda}."
+          ],
+          ["convite", "Combinado da semana", "Monte o seu na página {pag:plano}."]
+        ],
+        "largo": true
+      },
+      {
+        "t": "titulo",
+        "texto": "De onde vêm as ideias do curso"
+      },
+      {
+        "t": "texto",
+        "p": [
+          "As orientações de tempo e de cuidado seguem a Sociedade Brasileira de Pediatria (2024 e 2025), o guia do governo federal sobre telas (2025) e a Academia Americana de Pediatria (2026). As habilidades seguem o Centro da Criança em Desenvolvimento, de Harvard. A ideia de aprender criando vem de Seymour Papert e Idit Harel (1991). No curso, cada aula tem a sua lista de fontes."
+        ]
+      }
+    ],
+    "fields": [],
+    "letra": 18
   }
 ]

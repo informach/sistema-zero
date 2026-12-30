@@ -10,7 +10,7 @@ Transformar uma curiosidade em pergunta, comparar o que cada fonte mostra, testa
 | 2. Quem mostrou e como sabe? | Comparar uma afirmação e um registro, identificando o que cada um sustenta. |
 | 3. Hora de conferir | Testar o palpite, explicar a conclusão com as próprias palavras e usar a inteligência artificial como ajuda. |
 
-Apostila para baixar na aula 1. Pág. 11 • Dá pra concluir isso?
+Apostila para baixar na aula 1. Pág. 36 • Dá pra concluir isso?
 
 ### Dá pra concluir isso?
 

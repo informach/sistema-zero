@@ -336,11 +336,12 @@ with sync_playwright() as pw:
         if file=='pesquisa.html':
             assert page.locator('h3[id^="fonte"]').count()==10
             assert page.evaluate('document.body.scrollWidth <= innerWidth')
-            assert page.locator('main ol li').count()==6
+            # Duas listas: o que testar antes de gravar e o que muda com cada resposta.
+            assert page.locator('main ol').count()==2 and page.locator('main ol li').count()==12
         if file=='leitura.html':
             assert page.locator('a[href^="pesquisa.html#fonte"]').count()==9
             texto=page.locator('main').inner_text()
-            assert texto.count('plataforma Kids')==1 and 'Seymour Papert' in texto and 'UNESCO' in texto
+            assert texto.count('plataforma Kids')==1 and 'Seymour Papert' in texto and 'UNESCO' not in texto and 'aluno' not in texto
         if file=='guia.html':
             assert page.locator('section:visible').count()==21
             for x in range(7):
@@ -351,7 +352,9 @@ with sync_playwright() as pw:
         if file=='apostila.html':
             fields=page.locator('textarea')
             assert fields.count()==28
-            assert page.locator('#a3 .circuito').count()==2 and page.locator('#a3 .minipecas span').count()==3
+            # Os três jeitos aparecem na mesma estrada do vídeo, e o aplicativo de exemplo, nas telas de verdade.
+            assert page.locator('#c3-junto .quadro .circuito').count()==4 and page.locator('#c3-pista .quadro .circuito').count()==4
+            assert page.locator('#c3-exemplo .tela img').count()==4 and page.locator('#c3-exemplo .marca-do-app').count()==1
             for i in range(28):fields.nth(i).fill(f'Olha a curva! {i}\nAção')
             with page.expect_download() as data:page.locator('#salvar').click()
             arq=qa/'anotacoes.txt'
@@ -374,9 +377,9 @@ with sync_playwright() as pw:
             assert all(not f.input_value() for f in fields.all())
             page.locator('#arquivo').set_input_files(dict(name='anterior.txt',mimeType='text/plain',buffer='\n'.join(antigo).encode()))
             page.locator('#aviso',has_text='24 respostas').wait_for()
-            assert not page.locator('#campo10_0').input_value() and not page.locator('#campo11_0').input_value()
-            assert page.locator('#campo12_0').input_value()=='Ficha antiga 10.0'
-            assert page.locator('#campo18_1').input_value()=='Ficha antiga 16.1'
+            assert not page.locator('#a6_0').input_value() and not page.locator('#a7_0').input_value()
+            assert page.locator('#a8_0').input_value()=='Ficha antiga 10.0'
+            assert page.locator('#revisao_1').input_value()=='Ficha antiga 16.1'
         assert not errors,(file,errors)
     browser.close()
     print('Materiais, filtros e páginas de leitura OK')

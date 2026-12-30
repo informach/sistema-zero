@@ -46,7 +46,7 @@ Prever, testar, encontrar o problema e corrigir uma pista. Cerca de 123 s com as
 | 5 | “Reparou no que você acabou de fazer?” | medio-da-professora | Voltar às quatro cartas, com a árvore de cima à vista. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
 | 6 | “Agora dá pra enxergar as habilidades em cada decisão.” | medio-da-professora | Mostrar o esconderijo reservado à autora, o pai comparando e a pista revista. Um momento por vez. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
 | 7 | “Por isso eu gosto tanto de ensinar a criar jogos.” | medio-da-professora | Alternar planejar, esperar, rever. Um verbo por ação. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 8 | “As quatro cartas estão junto desta aula, prontas pra imprimir.” | medio-da-professora | Apoio 15. Separar visão de autor da visão de jogador. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 8 | “As quatro cartas estão junto desta aula, prontas pra imprimir.” | medio-da-professora | Apoio a9. Separar visão de autor da visão de jogador. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
@@ -54,7 +54,7 @@ Prever, testar, encontrar o problema e corrigir uma pista. Cerca de 123 s com as
 - Linha 3. “Na fileira de cima”
 - Linha 3. “atrás de uma árvore”
 
-**Último quadro.** Apoio 15. Separar visão de autor da visão de jogador.
+**Último quadro.** Apoio a9. Separar visão de autor da visão de jogador.
 
 ## video-a9-instrucoes · O que a tela acrescenta?
 

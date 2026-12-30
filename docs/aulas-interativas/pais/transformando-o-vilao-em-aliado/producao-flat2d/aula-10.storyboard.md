@@ -62,7 +62,7 @@ Encaixar o plano na vida da casa, manter o convite de pé e descobrir de que aju
 | 15 | “Outro dia, é ele que chega com uma novidade.” | conjunto | Passagem de dia clara. A partida terminou. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Resposta |
 | 16 | “Pai, o Léo finalmente passou daquela parte!” | proximo | Dedé procura o pai por iniciativa própria. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
 | 17 | “Daquela que vocês ficaram tentando ontem? Como é que ele fez?” | proximo | Júlio larga o próprio aparelho e escuta. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 18 | “O pai guardou um detalhe e, quando o filho voltou, tinha assunto.” | medio-da-professora | Apoio 16. Quadrinhos mostram dias diferentes e uma opção sem fala. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Resposta |
+| 18 | “O pai guardou um detalhe e, quando o filho voltou, tinha assunto.” | medio-da-professora | Apoio conversa. Quadrinhos mostram dias diferentes e uma opção sem fala. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Resposta |
 | 19 | “Pai, eu não consigo fazer essa asa. Faz pra mim?” | proximo | Debinha com o desenho do dinossauro da aula oito. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
 | 20 | “Quer que eu te mostre no meu ou quer que eu segure a folha?” | proximo | Pai mantém as mãos fora do desenho. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
 | 21 | “Segura aqui que eu vou tentar.” | proximo | Pai segura só a borda. Debinha escolhe a cor e fecha o contorno. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
@@ -105,10 +105,10 @@ Escolher a primeira frase, observar o que o filho fez, ajustar e perceber o que 
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Lembra das cinco perguntas que a gente fez com o Dedé?” | medio-da-professora | Apoio 17. Retomar o avião, a explicação e a pista. Sem demonstrar o preenchimento. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 1 | “Lembra das cinco perguntas que a gente fez com o Dedé?” | medio-da-professora | Apoio plano. Retomar o avião, a explicação e a pista. Sem demonstrar o preenchimento. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 | 2 | “Ele traz até uma sugestão do que dizer.” | medio-da-professora | Uma frase escrita à mão é riscada e refeita, sem texto legível. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 | 3 | “Pense na primeira frase que você diria pro seu filho. Ela tem a sua cara?” | medio-da-professora | Campo livre, sem preencher na pausa. Pausa de 6 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Aplicação |
-| 4 | “Depois de tentar, repara no que ele fez.” | medio-da-professora | Apoio 18. Colocar o plano ao lado do fato observado. Marcar só o horário que muda. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 4 | “Depois de tentar, repara no que ele fez.” | medio-da-professora | Apoio revisao. Colocar o plano ao lado do fato observado. Marcar só o horário que muda. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 | 5 | “Percebe que é o mesmo caminho que o Dedé fez com o carrinho e a Debinha fez com a cabana?” | medio-da-professora | Rever a curva e a cabana por um instante. Voltar ao plano com uma linha alterada. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Aplicação |
 | 6 | “E tem dia em que o plano espera.” | medio-da-professora | Helena com a cena da mochila ao fundo. Os dois na varanda, sem tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
 | 7 | “Pra terminar, eu queria voltar com você pra cozinha do Júlio.” | medio-da-professora | Mesmo enquadramento da abertura do curso. Panela azul no fogão. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Situação |

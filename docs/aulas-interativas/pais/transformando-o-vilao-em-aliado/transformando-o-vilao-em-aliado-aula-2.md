@@ -9,7 +9,7 @@ Reconheça as habilidades que seu filho usa para se organizar, pensar e resolver
 | 1. As funções executivas | Entender como a criança mantém um objetivo em mente, segura um impulso, muda de plano e organiza os próprios passos. |
 | 2. Lógica e raciocínio | Entender como a criança compara, explica, investiga uma causa e testa uma ideia. Descobrir o que o celular acrescentou à investigação. |
 
-Apostila para baixar na aula 1. Pág. 4 • O que entrou em ação?
+Apostila para baixar na aula 1. Pág. 10 • O que meu filho precisa desenvolver? • Pág. 18 • O que entrou em ação?
 
 ### O que entrou em ação? · Após a parte 1
 

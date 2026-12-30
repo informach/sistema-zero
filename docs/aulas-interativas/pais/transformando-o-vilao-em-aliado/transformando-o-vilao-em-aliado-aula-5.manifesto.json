@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Uma rodada do seu lado",
-        "instructions": "Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo. Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso. Prática opcional, sem nota. Apostila para baixar na aula 1. Pág. 8 • Uma rodada do lado dele • Pág. 9 • Cuidados com um jogo novo",
+        "instructions": "Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo. Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso. Prática opcional, sem nota. Apostila para baixar na aula 1. Pág. 33 • Uma rodada do lado dele • Pág. 34 • Cuidados com um jogo novo",
         "hints": [],
         "required": false,
         "activity": {
@@ -48,7 +48,7 @@
       "key": "resumo-a5",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nConfira idade, contatos e compras. Comparem duas jogadas, ofereça uma referência como a placa da curva ou escolha um jogo que permita rever as tentativas. Você também pode montar uma partida em Criar um jogo.\n\n**Apostila para baixar na aula 1. Pág. 8 • Uma rodada do lado dele • Pág. 9 • Cuidados com um jogo novo**"
+        "markdown": "## Para experimentar em casa\n\nConfira idade, contatos e compras. Comparem duas jogadas, ofereça uma referência como a placa da curva ou escolha um jogo que permita rever as tentativas. Você também pode montar uma partida em Criar um jogo.\n\n**Apostila para baixar na aula 1. Pág. 33 • Uma rodada do lado dele • Pág. 34 • Cuidados com um jogo novo**"
       }
     }
   ],

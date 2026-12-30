@@ -10,7 +10,7 @@ Partir do que seu filho gosta de fazer, ajudar a ideia a sair da cabeça e deixa
 | 2. Um recado que dá pra testar | Ajudar a criança a planejar para outra pessoa, experimentar uma solução e melhorar a clareza. |
 | 3. Um truque com o celular | Planejar uma sequência curta, rever o resultado e manter a experiência privada. |
 
-Apostila para baixar na aula 1. Pág. 12 • Do interesse à primeira ideia • Pág. 13 • O sumiço do gato • Pág. 14 • A mesma ajuda na escola
+Apostila para baixar na aula 1. Pág. 37 • Do interesse à primeira ideia • Pág. 38 • O sumiço do gato • Pág. 39 • A mesma ajuda na escola
 
 ### Ateliê de ideias
 

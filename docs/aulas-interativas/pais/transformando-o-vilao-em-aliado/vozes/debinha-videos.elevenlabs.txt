@@ -78,6 +78,26 @@
 
 [long pause]
 
+[excited] Pra cima, pra cima e pro lado. Vai, cartinha!
+
+[long pause]
+
+[excited] Ué! Não chegou no sino!
+
+[long pause]
+
+[excited] Hum... Vou pedir uma dica.
+
+[long pause]
+
+[excited] Um pra cima... e dois pro lado! Já sei!
+
+[long pause]
+
+[excited] Será? Deixa eu ver!
+
+[long pause]
+
 [excited] Pai, olha o cachorro!
 
 [long pause]

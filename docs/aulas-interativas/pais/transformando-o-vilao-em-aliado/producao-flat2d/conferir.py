@@ -41,7 +41,7 @@ for n in range(1,11):
     assert edition['pausaEntrePartes']['alvoDeEdicaoSegundos']==3
     marks=[m for c in cs for m in c['marcos']]
     assert not any(c['transicoes'] for c in cs)
-    assert len(marks)==[13,14,11,13,13,11,9,12,12,12][n-1] and marks[-1]['funcao']=='Fechamento'
+    assert len(marks)==[13,14,27,13,13,11,9,12,12,12][n-1] and marks[-1]['funcao']=='Fechamento'
     assert all(mark['texto'] and 'segundos' not in mark and 'tipo' not in mark for mark in marks)
     assert not re.search('(?:Transição|Faixa) “',story+script)
     assert len(cs)==(2 if n<=2 else 3)
@@ -144,11 +144,16 @@ for n in range(1,11):
         assert all('bandeir' in t.casefold() for t in texts)
         assert 'cabana' not in texts[0].casefold() and 'debinha' not in texts[0].casefold()
         assert all(x in texts[0].casefold() for x in ['as crianças e os adolescentes','da escola e da vida','habilidades precisam de treino','a gente vai conversar','rotina de vocês'])
+        # Fala de mãe pra mãe: sem termo de escola e sem citar a fonte. O aplicativo aparece pela marca, na imagem.
+        assert not re.search(r'\b(alunos?|unesco|sistema zero|nossa plataforma|nosso aplicativo)\b',fala)
+        # Cada jeito diz o que é, como se faz em casa, a parte de cada um e como saber se deu certo.
+        for texto in texts:
+            assert all(x in texto for x in ['Esse jeito' if texto!=texts[2] else 'esse jeito','Então, guarda assim.','A sua parte é','A parte dele é','E sabe como você percebe que']),texto[:80]
         assert 'não precisa escolher um só' in texts[0] and 'até no meio da brincadeira' in texts[2]
-        for texto,jeito in zip(texts, ['o primeiro jeito é fazer junto','o segundo jeito é dar uma pista e esperar','o terceiro jeito é escolher uma atividade que já oriente'],strict=True):
+        for texto,jeito in zip(texts, ['o primeiro jeito é fazer junto','o segundo jeito é dar uma pista e esperar','o terceiro jeito é escolher uma atividade que orienta'],strict=True):
             assert jeito in texto.casefold()
         assert 'o segundo jeito' not in texts[0].lower() and 'o terceiro jeito' not in texts[1].lower()
-        assert texts[2].strip().endswith('Agora, faça a atividade Três jeitos de participar.')
+        assert texts[2].strip().endswith('Agora, faça a atividade Três jeitos de ajudar.')
         assert 'o que você põe no pé' in texts[1].lower() and 'essa mesma ideia funciona fora da tela' in texts[1].lower()
     if 3 <= n <= 9:
         assert fala.rstrip('.').endswith('faça a atividade '+practice['title'].casefold().rstrip('.')),n
@@ -164,7 +169,7 @@ for n in range(1,11):
     objetivos=[
       ['posso assistir','quando o jantar','oi, eu sou a helena','tempo demais','vamos fazer uma experiência','documentário','tablet','lanchonete','avó','conviver com essa vilã','ferramenta muito poderosa','cozinha','fogo','parabéns','desenvolvimento','assistir, jogar, se comunicar, pesquisar e criar','por dois motivos','interessa ao nosso filho','vídeo de bicho','bem diferente','todos iguais','janelinhas','exercitando a comunicação','as janelinhas','assunto em comum','o que deixou seu filho curioso','o que ele queria te mostrar','mapa de interesses','ficar guardado','abre o mapa'],
       ['toalha','memória de trabalho','na escola','controle inibitório','regulação emocional','flexibilidade cognitiva','criatividade','funções executivas','planejamento','o que entrou em ação','primeira parte desta aula','toalha certa','organizar o pensamento','cabana','filma','apaga','empurrei a cadeira','quer ver antes de apagar','pontinha','dos dois lados','deu certo','hipótese','lógica','fez o teste','celular','o que mudou foi o uso','funções executivas e o raciocínio','vida inteira','precisam ser exercitadas','planejar','resolver problemas','aliada','interesses do seu filho','recursos da tecnologia','na próxima aula'],
-      ['três jeitos','mesmo jogo','fazer junto','grama','bandeirinha','com o dedo','escolheu a peça','planejamento','dar uma pista','um minutinho','qual dessas','bandeirinha','chinelos','a primeira pista','unesco','duas versões','peça certa já vem marcada','o próprio jogo','uma rodada','autonomia','dias corridos','assistindo, jogando, se comunicando, pesquisando ou criando','três jeitos de participar'],
+      ['três jeitos','mesmo desafio','fazer junto','grama','bandeirinha','com o dedo','escolheu a peça','planejamento','fazer por ele','qual você acha que é','foi ele que descobriu','dar uma pista','um minutinho','qual dessas','bandeirinha','já era a resposta','flexibilidade','chinelos','a primeira pista','contar até dez','ah, já sei','sem entregar a resposta','dias corridos','dois de montar estrada','peça certa já vem marcada','o próprio jogo','o que eu quero ajudar meu filho a desenvolver','existem aplicativos feitos pra isso','a casa que tem o sino','que seta você trocaria','outra ordem de setas','joga uma rodada','o que seu filho precisa descobrir','o que acontece quando ele erra','quando ele pede ajuda','um filho adolescente','me mostra como você fez','até no meio da brincadeira','vira uma aliada','assistindo, jogando, se comunicando, pesquisando ou criando','três jeitos de ajudar'],
       ['três jeitos','desconfiar','avião','dois motores','lembrar e comparar','meia','interpretação','quero ouvir','dezessete estudos','até seis anos','pequena vantagem','mesmo sem convite','não cabe ali','argumentar','qual você escolheria','guia de bolso','parceria paga','informação','opinião','propaganda','pensamento crítico','terceiro jeito','próximo vídeo automático','deixou voltar, parar','assiste comigo'],
       ['segura melhor na curva','planejamento','errar custe tão pouco','quebra-cabeça','três perguntas','idade indicada','placa','estratégia','flexibilidade cognitiva','os três jeitos','chateado antes de jogar','meu número','denúncia','falava pouco','completar dez','criar um jogo','uma rodada do seu lado'],
       ['avó','pedro','amigo secreto','a distância deu um motivo','entrevista de emprego','memória de trabalho','no lugar do outro','áudio','ficou gravado','não vou','lê de novo','controle inibitório','dois desenhos','quem tá do outro lado'],
@@ -193,8 +198,18 @@ for n in range(1,11):
     assert not re.search(r'\b(de da|da de|de de|uma uma|o o|ele ele)\b',fala)
 recursos=root/'docs/aulas-interativas-tecnico/recursos'/slug
 paginas=load(recursos/'caderno-conteudo.json')
-assert len(paginas)==17 and sum(len(p['fields']) for p in paginas)==28
-assert [p['id'] for p in paginas]==['limites','a1','a2','a3','a4','propaganda','a5','seguranca','a6','a7','a8','truque','escola','a9','conversa','plano','revisao']
+assert sum(len(p['fields']) for p in paginas)==28
+# Os capítulos prontos abrem com a cena, explicam com páginas próprias e fecham com o que o adulto anota.
+ids=[p['id'] for p in paginas]
+capitulos=[p for p in paginas if 'abertura' in p]
+assert ids[0]=='indice' and ids[-1]=='consultar' and [p['n'] for p in capitulos]==[1,2,3]
+for capitulo in capitulos:
+    do_capitulo=[p for p in paginas if p['n']==capitulo['n']]
+    assert do_capitulo[0] is capitulo and do_capitulo[-1]['id']==f"a{capitulo['n']}" and len(do_capitulo)>=7
+    assert any(b['t']=='quadrinhos' for p in do_capitulo for b in p.get('blocos',[]))
+apostila_texto=json.dumps(paginas,ensure_ascii=False)
+assert not re.search('[–—]',apostila_texto) and not re.search(r'\b(alunos?|unesco|pais)\b',apostila_texto,re.I)
+assert [i for i in ids if not re.match('c(ap)?[0-9]',i) and i not in ('indice','consultar')]==['a1','a2','a3','a4','propaganda','a5','seguranca','a6','a7','a8','truque','escola','a9','conversa','plano','revisao']
 for p in paginas:
     assert 'id="'+p['id']+'"' in read(course/'apostila.html'),p['id']
 leitura=read(course/'leitura.md')

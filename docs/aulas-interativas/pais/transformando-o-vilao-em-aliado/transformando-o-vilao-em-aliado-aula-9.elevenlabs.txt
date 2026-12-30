@@ -52,7 +52,7 @@
 
 [warmly] Agora imagina que seu filho queira inventar um jogo no computador. Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso pra ele?
 
-[interested, animated voice] Você não precisa ensinar. Lembra do terceiro jeito de participar? É escolher uma atividade em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.
+[interested, animated voice] Você não precisa ensinar. Lembra do terceiro jeito de ajudar? É escolher uma atividade em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.
 
 [warmly] Primeiro, ela faz o passarinho sumir. Se ele aparecer na mesma hora, quem tá jogando nem percebe que ele se escondeu. Então eu mostro como colocar uma espera entre o sumir e o aparecer. Aí é a vez dela.
 

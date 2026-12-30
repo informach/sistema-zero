@@ -10,7 +10,7 @@ Escolher um momento que já existe na rotina, montar o convite com a cara do seu
 | 2. Se a resposta for não | Encaixar o plano na vida da casa, manter o convite de pé e descobrir de que ajuda o filho precisa. |
 | 3. Um teste que cabe na semana | Escolher a primeira frase, observar o que o filho fez, ajustar e perceber o que mudou desde a primeira aula. |
 
-Apostila para baixar na aula 1. Pág. 16 • Um detalhe pra amanhã • Pág. 17 • Meu combinado da semana • Pág. 18 • O que aconteceu na nossa casa?
+Apostila para baixar na aula 1. Pág. 41 • Um detalhe pra amanhã • Pág. 42 • Meu combinado da semana • Pág. 43 • O que aconteceu na nossa casa?
 
 ### Meu combinado da semana
 

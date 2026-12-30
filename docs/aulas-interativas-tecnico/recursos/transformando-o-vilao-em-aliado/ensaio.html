@@ -115,7 +115,12 @@ function quadro(c,f){
    stage.className='explica'
    if(typeof f.painel==='string'){
      showImage(f.painel,'room')
-     Object.assign(stage.lastChild.style,{inset:'0',position:'absolute',height:'100%',width:'100%'})
+     Object.assign(stage.lastChild.style,{inset:'0',position:'absolute',height:'100%',width:'100%',objectFit:'contain',objectPosition:f.marca?'left center':'center'})
+     // A marca do aplicativo fica pequena ao lado da tela durante a demonstração.
+     if(f.marca){
+       showImage(f.marca,'room')
+       Object.assign(stage.lastChild.style,{position:'absolute',inset:'auto 1.5% 6% auto',width:'17%',height:'auto'})
+     }
    }else{
      const fila=document.createElement('div')
      fila.style.cssText='width:100%;display:flex;gap:2%;align-items:center;justify-content:center'
@@ -125,7 +130,7 @@ function quadro(c,f){
        const total=f.painel.length
        const largura=total===1?69:total===2?47:89/total
        const altura=total===1?54:total===2?44:30
-       icon.style.cssText='position:static;background:white;border-radius:3cqw;padding:1%;width:'+largura+'%;height:'+altura+'cqw'
+       icon.style.cssText='position:static;background:white;border-radius:3cqw;padding:1%;width:'+largura+'%;height:'+(art[k].startsWith('data:image/webp')?'auto':altura+'cqw')
        fila.append(icon)
      }
      stage.append(fila)

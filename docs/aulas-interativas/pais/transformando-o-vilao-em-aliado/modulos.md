@@ -8,7 +8,7 @@
 
 ## Módulo 1 · As telas na nossa rotina
 
-**Resumo:** Descubra o que interessa ao seu filho, entenda o que ele precisa exercitar e experimente três formas de participar. As práticas e a apostila acompanham o curso.
+**Resumo:** Descubra o que interessa ao seu filho, entenda o que ele precisa exercitar e experimente três jeitos de ajudar. As práticas e a apostila acompanham o curso.
 
 ### Aula 1. A tela é mesmo a vilã?
 
@@ -20,7 +20,7 @@ Reconheça as habilidades que seu filho usa para se organizar, pensar e resolver
 
 ### Aula 3. Como ajudar meu filho a desenvolver essas habilidades?
 
-Conheça três jeitos de participar e veja como alternar entre eles conforme a rotina da família e a ajuda de que seu filho precisa em cada momento. [Abrir aula](transformando-o-vilao-em-aliado-aula-3.md)
+Conheça três jeitos de usar as telas como aliadas pra ajudar seu filho a treinar essas habilidades. Entenda como cada um funciona e quando usar. [Abrir aula](transformando-o-vilao-em-aliado-aula-3.md)
 
 ### Aula 4. Quando ele diz “vem ver esse vídeo”
 

@@ -152,7 +152,7 @@ Parte 3 · Explicação · [Ensaiar](ensaio.html#9-10)
 
 **Helena**
 
-Você não precisa ensinar. Lembra do terceiro jeito de participar? É escolher uma atividade em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.
+Você não precisa ensinar. Lembra do terceiro jeito de ajudar? É escolher uma atividade em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.
 
 **Helena**
 

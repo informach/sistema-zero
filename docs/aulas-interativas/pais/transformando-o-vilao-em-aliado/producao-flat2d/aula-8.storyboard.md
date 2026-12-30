@@ -25,7 +25,7 @@ Perceber se o filho prefere desenhar, montar, explicar ou contar histórias ante
 | 13 | “E você pode participar dos três jeitos.” | medio-da-professora | Mesma asa de borboleta. Preservar o original no aparelho, sem postagem. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
 | 14 | “E, se ela quiser aprender a desenhar uma asa que pareça aberta, dá pra escolher uma aula que ensine a dobra e depois convide a criança a inventar outro jeito de abrir.” | medio-da-professora | No aplicativo de desenho, mostrar a mesma asa dobrada e aberta. Surgem duas soluções com contornos diferentes. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
 | 15 | “Com um filho mais velho, criar às vezes tem outra cara.” | medio-da-professora | Três telas fictícias, uma por vez. O adulto se aproxima e escuta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 16 | “Pra dar o primeiro passo, eu deixei junto desta aula umas ideias que funcionam até com papel e lápis.” | medio-da-professora | Apoio 12. Mostrar uma sugestão da ficha, sem a interface da atividade. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
+| 16 | “Pra dar o primeiro passo, eu deixei junto desta aula umas ideias que funcionam até com papel e lápis.” | medio-da-professora | Apoio a8. Mostrar uma sugestão da ficha, sem a interface da atividade. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Aplicação |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
@@ -41,7 +41,7 @@ Perceber se o filho prefere desenhar, montar, explicar ou contar histórias ante
 
 **Debinha** “Não. Ele abre pra assustar os grandões!”
 
-**Último quadro.** Apoio 12. Mostrar uma sugestão da ficha, sem a interface da atividade.
+**Último quadro.** Apoio a8. Mostrar uma sugestão da ficha, sem a interface da atividade.
 
 ## video-a8-recado · Um recado que dá pra testar
 
@@ -61,7 +61,7 @@ Ajudar a criança a planejar para outra pessoa, experimentar uma solução e mel
 | 10 | “O Dedé sabia qual era o portão.” | medio-da-professora | Mostrar a primeira posição ambígua e depois a corrigida. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
 | 11 | “Dois pesquisadores, Seymour Papert e Idit Harel, explicaram como a gente aprende fazendo algo que outra pessoa também pode experimentar.” | medio-da-professora | Crédito discreto. Seymour Papert e Idit Harel, 1991. Manter o mapa. Não exibir retratos, marcas ou citação literal. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
 | 12 | “Repara também no Júlio.” | medio-da-professora | Manter o mapa corrigido. Não acrescentar outra seta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 13 | “Isso serve direitinho pra escola.” | medio-da-professora | Apoio 14. Um papel inteiro e uma dobra, sem tesoura em movimento. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Aplicação |
+| 13 | “Isso serve direitinho pra escola.” | medio-da-professora | Apoio escola. Um papel inteiro e uma dobra, sem tesoura em movimento. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Aplicação |
 
 **Júlio** “Ih, o pessoal entrou pelos fundos de novo. E eu mandei o mapa!”
 
@@ -77,7 +77,7 @@ Ajudar a criança a planejar para outra pessoa, experimentar uma solução e mel
 
 **Debinha** “Ah, o do lado da árvore!”
 
-**Último quadro.** Apoio 14. Um papel inteiro e uma dobra, sem tesoura em movimento.
+**Último quadro.** Apoio escola. Um papel inteiro e uma dobra, sem tesoura em movimento.
 
 ## video-a8-truque · Um truque com o celular
 
@@ -97,7 +97,7 @@ Planejar uma sequência curta, rever o resultado e manter a experiência privada
 | 10 | “Olha o caminho que essa ideia fez.” | medio-da-professora | Rever os cinco momentos do truque, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
 | 11 | “Imaginar, planejar, fazer, olhar e ajustar.” | medio-da-professora | Um rascunho riscado, uma maquete torta e um bolo baixo ganham uma segunda versão. Sem tom de lição. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
 | 12 | “E a sua parte, qual foi?” | medio-da-professora | Voltar ao quadro congelado com a ponta da mão. Júlio espera. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 13 | “Junto desta aula, tem o truque desenhado, passo a passo.” | medio-da-professora | Apoio 13. Mostrar dois quadros em sequência e legenda de privacidade. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 13 | “Junto desta aula, tem o truque desenhado, passo a passo.” | medio-da-professora | Apoio truque. Mostrar dois quadros em sequência e legenda de privacidade. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 14 | “Um desenho, um recado e um truque de quinze segundos.” | medio-da-professora | Voltar ao dinossauro de asas, à seta e ao gato, uma imagem por vez. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
 | 15 | “Na próxima aula, a gente vai descobrir o que acontece quando seu filho inventa um jogo e outra pessoa vai jogar.” | medio-da-professora | Helena encerra. Voltar à professora para o convite. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 

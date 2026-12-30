@@ -131,7 +131,7 @@ function show(){
  document.getElementById('ler').href='leitura.html#a'+(n+1)
  document.getElementById('folha').href='apostila.html#'+fichas[porAula[n][0]].id
  const material=document.getElementById('materiais')
- material.innerHTML='<b>Apostila</b>'+porAula[n].map(p=>'<a target="_blank" rel="noopener" href="apostila.html#'+fichas[p].id+'">Pág. '+p+' • '+fichas[p].titulo+'</a>').join('')
+ material.innerHTML='<b>Apostila</b>'+porAula[n].map(p=>'<a target="_blank" rel="noopener" href="apostila.html#'+fichas[p].id+'">Pág. '+fichas[p].pagina+' • '+fichas[p].titulo+'</a>').join('')
  if(n===0)material.insertAdjacentHTML('beforeend','<a href="mapa-de-interesses.pdf" target="_blank" rel="noopener">Ver os 84 interesses para imprimir</a>')
  if(!planejando&&!banco&&n===9)material.insertAdjacentHTML('afterbegin','<a href="#plano">Abrir meu plano</a>')
  if(planejando)material.innerHTML='<a href="#'+(n+1)+'">Voltar à prática da aula '+(n+1)+'</a>'+(n<9?'<b>Respostas da família · Aula '+(n+1)+'</b>':'<a href="#banco">Banco de ideias da família</a>')

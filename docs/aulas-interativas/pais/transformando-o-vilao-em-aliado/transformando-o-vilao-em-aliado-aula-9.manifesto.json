@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "O esconderijo do filhote",
-        "instructions": "Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu. Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso. Prática opcional, sem nota. Apostila para baixar na aula 1. Pág. 15 • O esconderijo do filhote",
+        "instructions": "Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu. Depois da primeira tentativa, toque em “E se a situação mudar?” para experimentar outro caso. Prática opcional, sem nota. Apostila para baixar na aula 1. Pág. 40 • O esconderijo do filhote",
         "hints": [],
         "required": false,
         "activity": {
@@ -48,7 +48,7 @@
       "key": "resumo-a9",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nEscolha um esconderijo e teste duas pistas. Ouça por que o outro jogador escolheu aquela carta antes de mudar a regra.\n\n**Apostila para baixar na aula 1. Pág. 15 • O esconderijo do filhote**"
+        "markdown": "## Para experimentar em casa\n\nEscolha um esconderijo e teste duas pistas. Ouça por que o outro jogador escolheu aquela carta antes de mudar a regra.\n\n**Apostila para baixar na aula 1. Pág. 40 • O esconderijo do filhote**"
       }
     }
   ],

@@ -16,7 +16,7 @@ Se você tem mais de um filho, use **Outro filho** e **Adicionar outro filho** p
 
 Na segunda aula, escolha até duas situações de casa. Na terceira, indique o que cabe hoje. Você pode combinar os três jeitos na mesma brincadeira. Da quarta à nona, vale registrar os formatos que fazem sentido para o seu filho. O que você escolhe no lugar de Júlio nas cenas serve só para ensaiar.
 
-Na décima aula, escolha um momento e uma ideia. A partir dos sete anos, você pode comparar as três formas de participar no plano sem alterar o que marcou na aula 3. Você pode voltar às respostas, guardar o plano como página para usar sem internet ou imprimir em PDF. Depois de experimentar, use **Contar como foi**. O plano guarda as dez respostas mais recentes daquele filho. O [combinado da semana](index.html#10) é um ensaio opcional, que a aula não cita na fala.
+Na décima aula, escolha um momento e uma ideia. A partir dos sete anos, você pode comparar os três jeitos de ajudar no plano sem alterar o que marcou na aula 3. Você pode voltar às respostas, guardar o plano como página para usar sem internet ou imprimir em PDF. Depois de experimentar, use **Contar como foi**. O plano guarda as dez respostas mais recentes daquele filho. O [combinado da semana](index.html#10) é um ensaio opcional, que a aula não cita na fala.
 
 Na prévia, abra sempre o mesmo arquivo no mesmo navegador. A cópia que você baixar serve para consulta. Para editar, volte às respostas no curso. Se o navegador bloquear o armazenamento, mantenha a página aberta e baixe o plano antes de sair. Apagar as respostas de um filho e apagar o mapa são ações separadas. Quem usa o mesmo navegador pode ver os registros. Na sala do curso, as escolhas acompanham o progresso da conta do responsável.
 
@@ -24,20 +24,20 @@ Na prévia, abra sempre o mesmo arquivo no mesmo navegador. A cópia que você b
 
 Dedé pede pra assistir um pouco enquanto Júlio prepara o jantar. Helena parte de uma situação comum nas famílias e volta à cozinha para perguntar se o fogo é vilão ou aliado. No mesmo celular, o menino pode ver vídeos em sequência e participar do aniversário da avó. Helena relaciona o interesse da criança às possibilidades da tecnologia. A pergunta para a família é “Como eu posso usar as telas pra ajudar meu filho a se desenvolver?”
 
-A primeira aula parte do que desperta a curiosidade do filho. Na segunda, o adulto descobre que habilidades entram em ação na rotina. Na terceira, experimenta fazer junto, dar uma pista e escolher uma atividade que orienta. Depois, vê como aplicar esses três jeitos de participar quando o filho assiste, joga, conversa, pesquisa e cria. Pode experimentar tudo sem comprar outro curso, publicar ou cadastrar a criança.
+A primeira aula parte do que desperta a curiosidade do filho. Na segunda, o adulto descobre que habilidades entram em ação na rotina. Na terceira, experimenta fazer junto, dar uma pista e escolher uma atividade que orienta. Depois, vê como aplicar esses três jeitos de ajudar quando o filho assiste, joga, conversa, pesquisa e cria. Pode experimentar tudo sem comprar outro curso, publicar ou cadastrar a criança.
 
 | Aula | O que a família vai praticar | Material |
 | --- | --- | --- |
-| [1. A tela é mesmo a vilã?](leitura.html#a1) | [Registrar os interesses e os usos da tela no mapa](index.html#1) | [Páginas 2 e 3](apostila.html#limites) |
-| [2. O que meu filho precisa desenvolver?](leitura.html#a2) | [Guardar um pedido e reconhecer o que cada cena exige](index.html#2) | [Página 4](apostila.html#a2) |
-| [3. Como ajudar meu filho a desenvolver essas habilidades?](leitura.html#a3) | [Experimentar três jeitos de participar](index.html#3) | [Página 5](apostila.html#a3) |
-| [4. Quando ele diz “vem ver esse vídeo”](leitura.html#a4) | [Se aproximar mesmo sem convite e respeitar quando a criança quer silêncio](index.html#4) | [Páginas 6 e 7](apostila.html#a4) |
-| [5. Como acompanhar sem pegar o controle?](leitura.html#a5) | [Observar a partida ou criar um jogo de completar quantidades](index.html#5) | [Páginas 8 e 9](apostila.html#a5) |
-| [6. Quando a conversa acontece pela tela](leitura.html#a6) | [Ajudar o filho a se fazer entender e ouvir quem está do outro lado](index.html#6) | [Página 10](apostila.html#a6) |
-| [7. Como descobrir se a resposta faz sentido?](leitura.html#a7) | [Comparar duas fontes e descobrir o que ainda falta conferir](index.html#7) | [Página 11](apostila.html#a7) |
-| [8. Uma ideia que é dele](leitura.html#a8) | [Testar uma ideia no mapa, com ou sem convidado](index.html#8) | [Páginas 12 a 14](apostila.html#a8) |
-| [9. O que a criança descobre quando alguém joga?](leitura.html#a9) | [Prever, testar as pistas e rever uma regra](index.html#9) | [Página 15](apostila.html#a9) |
-| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | [Montar um plano que caiba no tempo da família](index.html#plano) | [Páginas 16 a 18](apostila.html#conversa) |
+| [1. A tela é mesmo a vilã?](leitura.html#a1) | [Registrar os interesses e os usos da tela no mapa](index.html#1) | [Páginas 3 a 9](apostila.html#cap1) |
+| [2. O que meu filho precisa desenvolver?](leitura.html#a2) | [Guardar um pedido e reconhecer o que cada cena exige](index.html#2) | [Páginas 10 a 18](apostila.html#cap2) |
+| [3. Como ajudar meu filho a desenvolver essas habilidades?](leitura.html#a3) | [Experimentar três jeitos de ajudar](index.html#3) | [Páginas 19 a 30](apostila.html#cap3) |
+| [4. Quando ele diz “vem ver esse vídeo”](leitura.html#a4) | [Se aproximar mesmo sem convite e respeitar quando a criança quer silêncio](index.html#4) | [Páginas 31 e 32](apostila.html#a4) |
+| [5. Como acompanhar sem pegar o controle?](leitura.html#a5) | [Observar a partida ou criar um jogo de completar quantidades](index.html#5) | [Páginas 33 e 34](apostila.html#a5) |
+| [6. Quando a conversa acontece pela tela](leitura.html#a6) | [Ajudar o filho a se fazer entender e ouvir quem está do outro lado](index.html#6) | [Página 35](apostila.html#a6) |
+| [7. Como descobrir se a resposta faz sentido?](leitura.html#a7) | [Comparar duas fontes e descobrir o que ainda falta conferir](index.html#7) | [Página 36](apostila.html#a7) |
+| [8. Uma ideia que é dele](leitura.html#a8) | [Testar uma ideia no mapa, com ou sem convidado](index.html#8) | [Páginas 37 a 39](apostila.html#a8) |
+| [9. O que a criança descobre quando alguém joga?](leitura.html#a9) | [Prever, testar as pistas e rever uma regra](index.html#9) | [Página 40](apostila.html#a9) |
+| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | [Montar um plano que caiba no tempo da família](index.html#plano) | [Páginas 41 a 43](apostila.html#conversa) |
 
 ## Como usar o curso quando há pouco tempo
 
@@ -57,7 +57,7 @@ Nas aulas 2 e 3, volte à sua anotação. Na plataforma, as escolhas do mapa fic
 
 A leitura liga cada cena à sua fonte. Você pode consultar [limites e os 5 Cs](pesquisa.html#fonte1), [funções executivas e contexto escolar](pesquisa.html#fonte2), [o relatório da UNESCO](pesquisa.html#fonte3), [uso acompanhado](pesquisa.html#fonte4), [emoções e jogos](pesquisa.html#fonte5), [trocas na conversa](pesquisa.html#fonte6), [fontes e IA](pesquisa.html#fonte7), [Seymour Papert e Idit Harel](pesquisa.html#fonte8), [programação](pesquisa.html#fonte9) e [aplicação em casa](pesquisa.html#fonte10).
 
-Se uma atividade tem a etiqueta “educativo”, abra [Três jeitos de participar](index.html#3), escolha **Jogo orientado** e experimente as duas pistas. Em uma, a marca ensina onde tocar. Na outra, é você que descobre a direção. A página 5 também permite fazer a comparação no papel. Use [Cinco perguntas](index.html#3-perguntas) para identificar uma oportunidade de escolha, sem dar nota à atividade.
+Se uma atividade tem a etiqueta “educativo”, abra [Três jeitos de ajudar](index.html#3), escolha **Jogo orientado** e experimente as duas pistas. Em uma, a marca ensina onde tocar. Na outra, é você que descobre a direção. A página 5 também permite fazer a comparação no papel. Use [Cinco perguntas](index.html#3-perguntas) para identificar uma oportunidade de escolha, sem dar nota à atividade.
 
 Na aula 5, [Criar um jogo](index.html#5-jogo) permite montar três rodadas de completar quantidades. Escolha um tema, um total de 5, 10 ou 20 e se a criança começa com os espaços à vista ou tenta de cabeça. Não precisa instalar nada. Na [aula 10](index.html#10), a disponibilidade da semana muda o plano. O apoio continua dependendo do que seu filho precisa.
 
@@ -65,7 +65,7 @@ Quando a dúvida é como se aproximar, abra [Assiste comigo?](index.html#4) e es
 
 ## Materiais da família
 
-A [apostila para celular](apostila.html) permite baixar anotações e recuperá-las no próprio aparelho. A [versão em PDF](apostila.pdf) tem 18 páginas, índice clicável e 28 campos preenchíveis. O caderno digital também lê anotações salvas na edição anterior. Salve uma cópia preenchida num leitor compatível. A [consulta rápida](guia.html) reúne 21 situações, também acessíveis no fim de cada prática. Não escreva nomes ou informações pessoais nas anotações. O texto livre do plano só aparece na tela da prática. Para guardá-lo, faça uma captura do cartão, copie o texto ou anote na página 17. Volte à prática depois de experimentar em casa. Entre os seis retornos possíveis estão “Pediu ajuda” e “Ficamos sem tela”. O próximo passo sugerido leva em conta o que você tentou.
+A [apostila para celular](apostila.html) permite baixar anotações e recuperá-las no próprio aparelho. A [versão em PDF](apostila.pdf) tem 44 páginas, índice clicável e 28 campos preenchíveis. Os capítulos 1, 2 e 3 explicam a aula inteira com quadrinhos, passos, exemplos por idade e um resumo no fim. Os capítulos 4 a 10 ainda são fichas curtas e crescem junto com a revisão de cada aula. O caderno digital também lê anotações salvas nas edições anteriores. Salve uma cópia preenchida num leitor compatível. A [consulta rápida](guia.html) reúne 21 situações, também acessíveis no fim de cada prática. Não escreva nomes ou informações pessoais nas anotações. O texto livre do plano só aparece na tela da prática. Para guardá-lo, faça uma captura do cartão, copie o texto ou anote na página 17. Volte à prática depois de experimentar em casa. Entre os seis retornos possíveis estão “Pediu ajuda” e “Ficamos sem tela”. O próximo passo sugerido leva em conta o que você tentou.
 
 ## Certificado e duração
 

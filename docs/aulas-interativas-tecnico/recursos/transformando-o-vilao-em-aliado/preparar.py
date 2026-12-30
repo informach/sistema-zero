@@ -68,7 +68,7 @@ GUEST = {'j':'julio','b':'debinha-crianca','d':'dede-inventor','z':'zappy'}
 REMIND = [
     'Se não souber o que marcar, lembre do último “Vem cá, olha isso!” do seu filho. Você pode voltar ao mapa e completar as respostas depois.',
     'Planejar, decidir e resolver problemas são habilidades que seu filho usa na escola e na vida. Ele precisa de oportunidades pra praticar. Ao rever o vídeo, a Debinha percebeu por que a cabana caiu e pôde testar uma ideia dela.',
-    'Se ele precisa de companhia, façam juntos. Se travou num detalhe, dê uma pista e espere. Se já consegue seguir por conta própria, escolha uma atividade que oriente e deixe espaço pra ele decidir. Vocês podem combinar os três jeitos.',
+    'Se ele quer companhia ou não sabe por onde começar, façam juntos. Se travou num detalhe, dê uma pista e espere. Se a atividade já orienta, deixe ele experimentar e depois peça pra ele mostrar como fez. Nos três jeitos, quem pensa, escolhe e testa é o seu filho.',
     'No vídeo, olhem juntos o detalhe que ele viu. Se precisar sair, deixe um palpite pra ele conferir. Ao escolher uma história, veja se há tempo pra imaginar o que vem antes da resposta.',
     'Confira idade, contatos e compras. Comparem duas jogadas, ofereça uma referência como a placa da curva ou escolha um jogo que permita rever as tentativas. Você também pode montar uma partida em Criar um jogo.',
     'Escutem um áudio sem ver o gesto. Uma pista possível é “Ouve como se você fosse a tia”. Também dá pra brincar de adivinhar um desenho só pela descrição.',
@@ -178,11 +178,11 @@ def scene(n, j, cid, part):
            *linha_da_voz(events),'**Último quadro.** '+clip['terminaEm']]
     return clip,script,story,goal,speech
 
-FICHAS={n:{'pagina':n,'id':pg['id'],'titulo':pg['title']} for n,pg in enumerate(json.loads((HERE/'caderno-conteudo.json').read_text(encoding='utf8')),2)}
-MATERIAIS=[[2,3],[4],[5],[6,7],[8,9],[10],[11],[12,13,14],[15],[16,17,18]]
+FICHAS={pg['id']:{'pagina':n,'id':pg['id'],'titulo':pg['title']} for n,pg in enumerate(json.loads((HERE/'caderno-conteudo.json').read_text(encoding='utf8')),2)}
+# As páginas da apostila que cada aula abre, pelo nome: o número muda quando um capítulo cresce.
+MATERIAIS=[['cap1','a1'],['cap2','a2'],['cap3','c3-junto-casa','c3-pista-casa','c3-escolher','a3'],['a4','propaganda'],['a5','seguranca'],['a6'],['a7'],['a8','truque','escola'],['a9'],['conversa','plano','revisao']]
 def material(numero):
-    refs=[str(k) for k in MATERIAIS[numero-1]]
-    return ('Apostila para baixar na aula 1. '+ ' • '.join('Pág. '+str(k)+' • '+FICHAS[int(k)]['titulo'] for k in refs))
+    return ('Apostila para baixar na aula 1. '+ ' • '.join('Pág. '+str(FICHAS[k]['pagina'])+' • '+FICHAS[k]['titulo'] for k in MATERIAIS[numero-1]))
 def acesso(ficha):
     return ('<div class="referencia"><a target="_blank" rel="noopener" href="apostila.html#'+ficha['id']+'">Pág. '+str(ficha['pagina'])+' • '+escape(ficha['titulo'])+'</a>'
             '<a href="apostila.pdf" download target="_blank" rel="noopener">Baixar apostila</a></div>')
@@ -197,7 +197,7 @@ def generate():
         '**Descrição curta:** Entenda os riscos e descubra como apoiar o pensamento do seu filho quando ele assiste, joga, se comunica, pesquisa e cria.',
         '**Descrição longa:** Seu filho está na tela. O que ele está fazendo ali? Em dez aulas, Helena mostra como conversar sobre um vídeo, acompanhar uma partida, dar espaço ao filho numa conversa, conferir fontes e apoiar ideias da criança. Experimente na hora e escolha o que funciona na sua família.',
         '## Módulo 1 · As telas na nossa rotina',
-        '**Resumo:** Descubra o que interessa ao seu filho, entenda o que ele precisa exercitar e experimente três formas de participar. As práticas e a apostila acompanham o curso.']
+        '**Resumo:** Descubra o que interessa ao seu filho, entenda o que ele precisa exercitar e experimente três jeitos de ajudar. As práticas e a apostila acompanham o curso.']
     clips=[]; index=[]; reading=['# '+TITLE,'Versão de leitura. As perguntas são convites para pensar. Para testar cada ideia, abra as [práticas](index.html) ou use a [apostila](apostila.pdf).']
     ensaios=[]
     for n,lesson in enumerate(course,1):
@@ -232,9 +232,9 @@ def generate():
                 em_quadro=character or ('Helena' if line.split('|')[0].split(' ')[0].endswith('@m') else beat['foco'])
                 beat['falas'].append(dict(quem=character or 'Helena',foco=em_quadro,texto=sentence,
                     gesto=line.split('|')[1],pausa=int(line.split('@')[0][1:]) if line.startswith('?') else 0))
-                sinal=re.match(r'Apoio (\d+)\. ',line.split('|')[1])
+                sinal=re.match(r'Apoio ([\w-]+)\. ',line.split('|')[1])
                 if sinal:
-                    numero=int(sinal[1])
+                    numero=sinal[1]
                     assert numero in MATERIAIS[n-1] and numero not in chamadas,(n,numero)
                     chamadas.add(numero)
                     beat['falas'][-1]['ficha']=FICHAS[numero]
@@ -245,8 +245,8 @@ def generate():
                     recursos[len(reading)]='<a href="index.html#5-jogo">Criar um jogo</a>'
                 if n==3 and 'O que seu filho precisa descobrir?' in sentence:
                     recursos[len(reading)]='<a href="index.html#3-perguntas">Cinco perguntas</a>'
-                if any(x in sentence for x in ('Ela é uma ferramenta.','três das mais importantes','Quando seu filho conta uma coisa','E ela também erra','UNESCO','dezessete estudos','chateado antes de jogar','Seymour Papert','você tá programando')):
-                    rotulo={1:'Cuidados com as telas e escolhas da família',2:'Organização, flexibilidade e raciocínio',3:'O relatório da UNESCO',4:'O que os estudos mostram',5:'O que já vinha acontecendo antes do jogo?',6:'Conversa em família',7:'Como conferir uma resposta',8:'A ideia de Papert e Harel',9:'O que sabemos sobre aprender a programar'}[n]
+                if any(x in sentence for x in ('Ela é uma ferramenta.','três das mais importantes','Quando seu filho conta uma coisa','E ela também erra','O que eu quero ajudar meu filho a desenvolver?','dezessete estudos','chateado antes de jogar','Seymour Papert','você tá programando')):
+                    rotulo={1:'Cuidados com as telas e escolhas da família',2:'Organização, flexibilidade e raciocínio',3:'De onde vem essa ideia de começar pelo filho',4:'O que os estudos mostram',5:'O que já vinha acontecendo antes do jogo?',6:'Conversa em família',7:'Como conferir uma resposta',8:'A ideia de Papert e Harel',9:'O que sabemos sobre aprender a programar'}[n]
                     recursos[len(reading)]=f'<div class="referencia"><a href="pesquisa.html#fonte{n}" target="_blank" rel="noopener">{rotulo}</a></div>'
                 reading.append(f'{character} pergunta “{sentence}”' if character and sentence.endswith('?') else f'{character} diz “{sentence}”' if character else sentence)
                 if n==2 and j==1 and 'Mapa de Interesses do Meu Filho' in sentence:
@@ -360,7 +360,7 @@ def generate():
         for suffix,lines in [('.md',desc),('.roteiro.md',script)]: put(OUT/(slug+suffix),'\n\n'.join(lines))
         put(PROD/f'aula-{n}.storyboard.md','\n\n'.join(story))
         put(OUT/(slug+'.manifesto.json'),manifest)
-    assert chamadas==set(range(5,19)),chamadas
+    assert chamadas=={k for lista in MATERIAIS[2:] for k in lista if not k.startswith('cap')},chamadas
     from ensaio_didatica import publicar
     publicar(ensaios,PROD,FONT,put)
     put(OUT/'modulos.md','\n\n'.join(catalog))

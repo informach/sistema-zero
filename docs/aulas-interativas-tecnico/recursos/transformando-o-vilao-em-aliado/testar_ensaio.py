@@ -1,10 +1,14 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+import json
 import sys
 root=Path(__file__).resolve().parents[4]
 here=root/'tmp/vilao-qa/ensaio'
 here.mkdir(parents=True,exist_ok=True)
 url=(root/'docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/producao-flat2d/ensaio.html').as_uri()
+# As páginas da apostila que cada aula abre, na ordem da fala. `guia` é o guia de bolso.
+numero_da_pagina={x['id']:i for i,x in enumerate(json.loads(Path(__file__).with_name('caderno-conteudo.json').read_text('utf8')),2)}
+chamadas=[[],[],['c3-junto-casa','c3-pista-casa','c3-escolher','a3'],['a4','guia','propaganda'],['a5','seguranca'],['a6'],['a7'],['a8','escola','truque'],['a9'],['conversa','plano','revisao']]
 with sync_playwright() as p:
  for engine in sys.argv[1:] or ['chrome','firefox','webkit']:
   b=p.chromium.launch(channel="chrome") if engine=="chrome" else getattr(p,engine).launch()
@@ -48,13 +52,13 @@ with sync_playwright() as p:
      at=0;draw();return [wrong,ps,steps.length]
     }""")
     assert not bad,(engine,width,number,bad[:6])
-    assert paginas==[[],[],[5],[6,0,7],[8,9],[10],[11],[12,14,13],[15],[16,17,18]][number-1],paginas
+    assert paginas==[numero_da_pagina.get(x,0) for x in chamadas[number-1]],paginas
     assert not errors,errors
     total+=count
     if engine=='chrome' and width==390 and number in (1,4,7):
      if number!=1:tab.evaluate('()=>{at=steps.findIndex(s=>s.f?.pausa);draw()}')
      tab.screenshot(path=here/f'a{number}.jpg',full_page=True)
-   print(engine,width,total,'quadros e 15 chamadas')
+   print(engine,width,total,'quadros e',sum(map(len,chamadas)),'chamadas')
   # A primeira prática abre a aula 2. A segunda devolve a família à parte 2 da mesma aula.
   tab.goto(url+'#2-1-3')
   tab.locator('#mapa a').wait_for()

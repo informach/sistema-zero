@@ -1,5 +1,6 @@
 """A4 com campos privados e índice navegável. Requer Playwright, PyMuPDF e pypdf."""
 import io
+import json
 import sys
 from pathlib import Path
 import pymupdf as pdf
@@ -26,7 +27,8 @@ with sync_playwright() as pw:
       const box=e=>{const r=e.getBoundingClientRect();return [r.left-rect.left,r.top-rect.top,r.right-rect.left,r.bottom-rect.top].map(x=>x*.75)}
       return {title:p.querySelector('h2')?.innerText,
         fields:[...p.querySelectorAll('.blank')].map(e=>[e.previousElementSibling.innerText,box(e)]),
-        links:[...p.querySelectorAll('.mapa-card,[data-destino]')].map(e=>[Number(e.innerText.match(/Página (\d+)/)[1]),box(e)]),
+        links:[...p.querySelectorAll('.mapa-link')].map(e=>[Number(e.dataset.pagina),box(e)]),
+        capitulo:p.classList.contains('abre'),aula:Number(p.querySelector('.kicker')?.innerText.match(/Aula (\d+)/i)?.[1]||0),
         free:p.querySelector('.content')?rect.bottom-p.querySelector('.content').getBoundingClientRect().bottom:100}
     })""")
     print('Margem inferior (px)',[round(p['free']) for p in layout])
@@ -55,7 +57,18 @@ for i,meta in enumerate(layout):
             page.delete_link(link)
     for number,rect in meta['links']:
         page.insert_link({'kind':pdf.LINK_GOTO,'from':pdf.Rect(rect),'page':number-1})
-doc.set_toc([[1,item['title'],i+1] for i,item in enumerate(layout) if i])
+# No leitor de PDF, as páginas de um capítulo ficam dentro dele.
+com_abertura=set()
+sumario=[]
+for i,item in enumerate(layout):
+    if not i:
+        continue
+    if item['capitulo']:
+        com_abertura.add(len(com_abertura)+1)
+    sumario.append([2 if item['aula'] in com_abertura else 1,item['title'],i+1])
+doc.set_toc(sumario)
+# As telas entram como foto comprimida: sem isso o arquivo fica pesado para baixar no celular.
+doc.rewrite_images(dpi_threshold=240,dpi_target=220,quality=86)
 raw=doc.tobytes(garbage=4,deflate=True)
 reader=PdfReader(io.BytesIO(raw))
 def field_name(widget):
@@ -65,7 +78,8 @@ def field_name(widget):
 widgets=[field_name(a.get_object()) for p in reader.pages for a in p.get('/Annots',[]) if a.get_object().get('/Subtype')=='/Widget']
 assert set(reader.get_fields())==set(names)==set(widgets)
 print('Verificação',len(names),len(widgets),len(doc),len(doc[1].get_links()))
-assert len(names)==len(widgets)==28 and len(doc)==18 and len(doc[1].get_links())==len(doc)-2
+paginas=json.loads(Path(__file__).with_name('caderno-conteudo.json').read_text('utf8'))
+assert len(names)==len(widgets)==sum(len(p['fields']) for p in paginas) and len(doc)==len(paginas)+1 and len(doc[1].get_links())==len(doc)-2
 target.write_bytes(raw)
 print(len(doc),'páginas,',len(names),'campos e',len(doc[1].get_links()),'links no índice.')
 doc.close()

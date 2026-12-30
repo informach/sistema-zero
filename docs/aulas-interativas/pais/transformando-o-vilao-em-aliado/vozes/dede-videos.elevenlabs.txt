@@ -42,19 +42,19 @@
 
 [long pause]
 
+[thoughtful] A estrada acaba aqui embaixo... Então tem que ser uma curva!
+
+[long pause]
+
 [thoughtful] Pai, deu certo! Eu tava olhando só pro carro!
 
 [long pause]
 
-[thoughtful] Ih, parou de novo! Peraí, tem uma dica aqui.
+[thoughtful] Ih, foi parar na grama! Peraí, tem uma dica aqui.
 
 [long pause]
 
 [thoughtful] Ah, tá faltando ligar aqui embaixo. Vou testar essa curva!
-
-[long pause]
-
-[thoughtful] Opa! Agora eu tenho que virar pra cima!
 
 [long pause]
 

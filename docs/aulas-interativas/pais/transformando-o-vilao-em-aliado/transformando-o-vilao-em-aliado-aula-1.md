@@ -9,7 +9,7 @@ Entender como a tela pode ajudar no desenvolvimento do seu filho e registrar os 
 | 1. A tela como ferramenta | Distinguir o meio daquilo que a criança faz com ele e imaginar como participar. |
 | 2. Os interesses do seu filho | Identificar o que desperta a curiosidade do seu filho, dar espaço pra ele explicar e registrar esses interesses. |
 
-Apostila para baixar na aula 1. Pág. 2 • Uma ferramenta, muitos usos • Pág. 3 • Mapa de interesses do meu filho
+Apostila para baixar na aula 1. Pág. 3 • A tela é mesmo a vilã? • Pág. 9 • Mapa de interesses do meu filho
 
 ### Mapa de interesses do meu filho
 

@@ -350,7 +350,7 @@ Agora, pense no seu filho e registre em que situação do dia a dia ele mais pre
 
 ## 3. Como ajudar meu filho a desenvolver essas habilidades?
 
-Conheça três jeitos de participar e veja como alternar entre eles conforme a rotina da família e a ajuda de que seu filho precisa em cada momento.
+Conheça três jeitos de usar as telas como aliadas pra ajudar seu filho a treinar essas habilidades. Entenda como cada um funciona e quando usar.
 
 ### Fazer junto
 
@@ -358,17 +358,21 @@ Conheça três jeitos de participar e veja como alternar entre eles conforme a r
 
 Na aula passada, a gente viu que as crianças e os adolescentes precisam desenvolver várias habilidades pra lidar com os desafios da escola e da vida. Planejar, tomar decisões, resolver problemas...
 
-E essas habilidades precisam de treino. Pensa num trabalho da escola. Se a gente sempre diz o que fazer primeiro, o que fazer depois, quando é que o filho vai ter a chance de aprender a planejar?
+E essas habilidades precisam de treino. Pensa num trabalho da escola. Se a gente sempre diz o que fazer primeiro e o que fazer depois, quando é que o filho vai ter a chance de aprender a planejar?
 
-Hoje a gente vai conversar sobre três jeitos de usar as telas como aliadas pra ajudar seu filho a praticar essas habilidades.
+Hoje a gente vai conversar sobre três jeitos de usar as telas como aliadas pra ajudar seu filho a treinar essas habilidades.
 
 Cada família tem a sua rotina. Tem dia que dá pra sentar junto. Tem dia que você tá fazendo o jantar e só tem um minutinho. E tem hora que o próprio filho diz “Deixa que eu tento sozinho”.
 
 Por isso vale a pena conhecer os três jeitos. Você não precisa escolher um só. A cada vez, dá pra ver o que cabe na rotina de vocês e de que ajuda seu filho precisa naquele momento.
 
-Vamos comparar? No mesmo jogo, com o mesmo desafio, olha como o Júlio pode ajudar o Dedé de três jeitos diferentes.
+Um é fazer junto. Outro é dar uma pista. E o terceiro é escolher um jogo que já ajude seu filho a pensar. Vamos comparar? Olha como o Júlio pode ajudar o Dedé de três jeitos no mesmo desafio.
 
-O primeiro jeito é fazer junto. Você entra na brincadeira, escuta o que seu filho já tentou e vocês pensam juntos numa saída. Olha como o Júlio faz isso com o Dedé.
+#### O que é fazer junto?
+
+O primeiro jeito é fazer junto. É entrar na brincadeira como parceiro. Você cuida de um pedaço do desafio, seu filho cuida de outro, e quem decide é ele.
+
+Esse jeito ajuda quando seu filho quer companhia. E também quando aparece uma coisa nova, difícil, e ele ainda não sabe por onde começar. Olha como o Júlio faz com o Dedé.
 
 #### O pedaço que falta
 
@@ -392,27 +396,57 @@ Dedé diz “Tem que virar pra cá! Olha, chegou!”
 
 #### O que cada um fez?
 
-Repara no que o Júlio fez. Ele seguiu o caminho do carro e o Dedé veio da bandeira. Quando os dedos pararam, o Dedé conseguiu imaginar a curva que ligava as duas pontas. E foi ele que escolheu a peça.
+Repara na parte de cada um. O Júlio seguiu o caminho do carro e o Dedé veio da bandeira. Quando os dedos pararam, o Dedé imaginou a curva que ligava as duas pontas. E foi ele que escolheu a peça.
 
-Se o Júlio dissesse “Põe essa aqui, filho”, o carro também ia chegar. Só que, fazendo junto, o Dedé teve a chance de pensar no caminho antes de testar. Foi aí que ele exercitou o planejamento.
+Pra fazer isso, ele precisou pensar no caminho inteiro antes de mexer na peça. Isso é planejamento. E o jogo ajudou, porque deixou ele testar a ideia na mesma hora e ver o carro andar.
 
-E com um filho adolescente? Imagina que ele tá preparando uma apresentação no computador e pede sua opinião. Você pode dizer “Me conta o que você quer explicar. Se eu ficar com alguma dúvida, eu te falo”. Aí ele decide se vale mudar a ordem dos slides. Ele também tá exercitando o planejamento.
+#### Fazer junto ou fazer por ele?
 
-Fazer junto é uma boa escolha quando seu filho quer companhia ou ainda precisa de ajuda pra começar. Vocês dividem o trabalho e ele participa das decisões.
+Agora imagina outra conversa. O Dedé chama e o Júlio fala “Põe essa aqui, filho”. O carro também ia chegar na bandeira.
+
+Só que, desse jeito, quem é que pensou no caminho?
+
+O pai, né? Isso é fazer por ele. E é tão fácil a gente cair nessa! A gente quer ajudar, já sabe a resposta e, quando vê, já falou.
+
+#### Como fazer junto na sua casa?
+
+Como é que você faz isso na sua casa? Primeiro, pede pra ele te explicar o desafio. “Me mostra. O que você tem que conseguir aqui?”
+
+Depois, divide o trabalho. “Eu olho desse lado e você olha do outro.” Cada um cuida de um pedaço.
+
+E, na hora de decidir, tira a mão da tela e pergunta “Qual você acha que é?” Pode ser que ele escolha errado. Tudo bem. No jogo, é só tentar de novo.
+
+#### E com um filho adolescente?
+
+E com um filho adolescente? Imagina que ele tá preparando uma apresentação no computador e pede sua opinião. Você pode falar “Faz de conta que eu sou da sua turma. Apresenta pra mim”.
+
+Você assiste e conta onde se perdeu. “Nessa parte aqui eu não entendi.” Aí ele resolve se muda a ordem dos slides ou se explica de outro jeito. Você fez a parte de quem assiste. Ele fez a parte de quem planeja.
+
+#### Fazer junto, em poucas palavras
+
+Então, guarda assim. Fazer junto é dividir o desafio com seu filho e deixar a decisão com ele.
+
+A sua parte é entrar na brincadeira, cuidar de um pedaço e perguntar o que ele acha. A parte dele é pensar, escolher e testar.
+
+E sabe como você percebe que deu certo? Quando ele sai contando que foi ele que descobriu, mesmo com você do lado o tempo todo.
 
 ### Dar uma pista e esperar
 
+#### O que é dar uma pista?
+
+O segundo jeito é dar uma pista e esperar. São duas partes. A pista mostra pro seu filho onde olhar. E a espera dá tempo pra ele pensar no que viu.
+
+Esse jeito ajuda quando ele já consegue fazer quase tudo sozinho, mas empaca num detalhe. E cabe até na correria, porque é rapidinho.
+
 #### Só um minutinho
 
-O segundo jeito é dar uma pista e esperar. Sabe quando seu filho já consegue fazer quase tudo sozinho, mas empaca num detalhe? Você chama a atenção dele pra uma coisa que ele ainda não percebeu e dá tempo pra ele tentar.
-
-Vamos voltar ao momento em que o carro foi parar na grama. Agora imagina que o Júlio tá terminando de fazer o almoço e só tem um minutinho.
+Vamos voltar ao momento em que o carro foi parar na grama. O desafio é o mesmo. O que mudou foi o tempo do Júlio. Ele tá terminando de fazer o almoço e só tem um minutinho.
 
 Dedé diz “Pai, qual dessas eu ponho? Eu já tentei essa aqui e não deu.”
 
 O Dedé já sabe encaixar as peças. Mas repara como ele tá olhando só pro carro.
 
-Que pista você daria pra ele poder escolher?
+Que pista você daria pra ele descobrir a peça sozinho?
 
 #### Uma pista pra começar
 
@@ -420,15 +454,23 @@ Júlio diz “Filho, começa lá na bandeirinha e vem voltando com o dedo. Vê o
 
 Dedé diz “Tá. Pode ir, pai. Deixa eu tentar.”
 
-O Dedé experimenta uma curva. Opa! Essa vai pra cima. Ele troca pela outra e o carro chega na bandeira.
+Dedé diz “A estrada acaba aqui embaixo... Então tem que ser uma curva!”
+
+São duas curvas. O Dedé experimenta uma. Opa! Essa vai pra cima. Aí ele troca pela outra e o carro chega na bandeira.
 
 Dedé diz “Pai, deu certo! Eu tava olhando só pro carro!”
 
+#### Pista ou resposta?
+
+Olha a diferença. O Júlio falou “Começa lá na bandeirinha”. Ele mostrou onde olhar. Se falasse “É a curva que desce”, aí já era a resposta.
+
+Com a pista, foi o Dedé que descobriu que precisava de uma curva. E, quando a primeira foi pro lado errado, ele percebeu e mudou de ideia. É assim que ele pratica a flexibilidade.
+
+E a tela fez a parte dela. Mostrou na hora que o carro foi pro lado errado e deixou ele trocar a peça sem estragar nada. Errar ali custa bem pouco.
+
 #### Uma pista de cada vez
 
-Dessa vez, o Júlio só deu o ponto de partida. O Dedé escolheu a peça e testou. E quando a primeira curva não funcionou, quem percebeu o erro e mudou de ideia foi o Dedé. É assim que ele pratica a flexibilidade.
-
-Lembra dos chinelos da Debinha? Imagina que o Júlio percebeu que ela ia fechar a mochila sem eles. Olha como essa mesma ideia funciona fora da tela.
+E se a primeira pista não resolver? Lembra dos chinelos da Debinha? Imagina que o Júlio percebeu que ela ia fechar a mochila sem eles. Olha como essa mesma ideia funciona fora da tela.
 
 Júlio pergunta “Filha, eram duas coisas. A toalha já foi. Lembra da outra?”
 
@@ -438,59 +480,141 @@ Júlio pergunta “Quando você sai da água, o que você põe no pé?”
 
 Debinha diz “Ah! Os chinelos!”
 
-A primeira pista não bastou. Com a segunda, ela conseguiu lembrar sozinha. Se o seu filho continuar sem saber o que fazer, você pode dar outra pista ou fazer junto. E, se vocês já estão atrasados, pode falar “Filha, pega os chinelos”. Vai ter outra oportunidade.
+A primeira pista não bastou. Então o Júlio deu outra, um pouco mais perto da resposta. E quem lembrou dos chinelos foi ela.
 
-Uma pista boa dá ao seu filho uma ideia do que tentar. Depois de dar a pista, espera um pouco. Às vezes, a gente faz a pergunta e, antes que o filho tenha tempo de pensar, a gente mesmo responde, né?
+#### Como dar uma boa pista?
+
+E como é que você faz isso no dia a dia? Primeiro, descobre onde ele travou. “Me mostra até onde você chegou.” Às vezes, só de explicar, ele já acha a saída.
+
+Depois, dá uma pista pequena. Pode ser um lugar pra olhar, “Olha lá na chegada”. Ou pode ser uma pergunta, “O que mudou da outra vez pra essa?” Uma só, pra ele não se perder.
+
+Aí vem a parte mais difícil, que é esperar. Às vezes, a gente faz a pergunta e, antes que o filho tenha tempo de pensar, a gente mesmo responde, né? Tenta contar até dez por dentro. Aquele silêncio é ele pensando.
+
+E, se ele continuar sem saber, dá outra pista ou faz junto. Agora, se vocês já estão atrasados, como no dia da piscina, pode dar a resposta. “Filha, pega os chinelos.” Outra hora ela treina.
+
+#### E quando ele pesquisa pra escola?
+
+Com um filho maior, é a mesma coisa. Imagina que ele tá fazendo uma pesquisa pra escola e reclama “Não tem nada sobre isso na internet”. Em vez de procurar por ele, você pergunta “Que palavras você usou na busca?” E espera.
+
+Ele olha o que escreveu, troca uma palavra, tenta de novo. A pesquisa continua sendo dele. E, da próxima vez, ele já sabe o que fazer quando não achar.
+
+#### Dar uma pista, em poucas palavras
+
+Então, guarda assim. Dar uma pista é mostrar onde olhar e deixar que seu filho encontre a resposta.
+
+A sua parte é descobrir onde ele travou, dar uma ajuda pequena e esperar. A parte dele é olhar de novo, escolher e testar.
+
+E sabe como você percebe que a pista foi boa? Quando ele fala “Ah, já sei!” e volta pro jogo sem precisar de você.
 
 ### Escolher uma atividade que orienta
 
-#### O que a atividade ensina?
+#### O que é uma atividade que orienta?
 
-O terceiro jeito é escolher uma atividade que já oriente seu filho. Ela explica o desafio, oferece pistas e dá a ele a chance de tentar de novo. Assim, ele consegue avançar sem ter que chamar você a cada passo.
+O terceiro jeito é escolher uma atividade que orienta. É um jogo ou um aplicativo que já ajuda seu filho a pensar. Quando ele erra, o jogo mostra o que aconteceu e deixa tentar de novo. Quando ele trava, dá uma pista, sem entregar a resposta. A ajuda já vem ali dentro.
 
-Mas como é que você descobre se a atividade faz isso? Imagina que você abriu um jogo e tá escrito lá “educativo”. O que vale a pena olhar antes de escolher?
+E esse jeito ajuda nos dias corridos, porque a sua parte vem antes. Num dia mais calmo, você escolhe e experimenta o jogo. Quando a correria chegar, ele já tá ali.
 
-A UNESCO sugere começar pelo que a gente quer que o aluno aprenda. No caso do Dedé, a gente quer que ele pratique o planejamento, que pense no caminho antes de escolher a peça.
+#### Qual deles faz pensar?
 
-Vamos comparar duas versões do mesmo jogo. Nas duas, o carro precisa chegar à bandeirinha. Na primeira, a peça certa já vem marcada. Na segunda, o Dedé escolhe a peça e vê até onde o carro consegue ir.
+Mas será que todo jogo faz isso? Imagina que o Júlio tá escolhendo um jogo pro Dedé e acha dois de montar estrada. No primeiro, a peça certa já vem marcada. No segundo, o Dedé escolhe a peça, vê até onde o carro vai e pode pedir uma dica.
 
-Se o Dedé já sabe encaixar as peças e quer descobrir o caminho, qual dessas versões dá mais oportunidade pra ele pensar?
+Em qual dos dois ele precisa pensar no caminho?
 
-#### O que acontece depois do erro?
+No segundo, né? No primeiro, é só tocar na peça marcada. Isso até ajuda quem ainda tá aprendendo a mexer no jogo. Só que o Dedé já sabe. Então o Júlio fica com o segundo. Olha o Dedé jogando sozinho.
 
-Na segunda. A marca pode ser uma boa ajuda pra quem ainda tá aprendendo a mexer no jogo. Agora que o Dedé já sabe, olha o que acontece quando ele escolhe a reta.
+Dedé diz “Ih, foi parar na grama! Peraí, tem uma dica aqui.”
 
-Dedé diz “Ih, parou de novo! Peraí, tem uma dica aqui.”
-
-O Dedé pede uma dica. Olha o trecho de estrada que o jogo iluminou, da bandeirinha até a beirada da peça.
+O jogo ilumina um trecho da estrada, da bandeirinha até a beirada da peça.
 
 Dedé diz “Ah, tá faltando ligar aqui embaixo. Vou testar essa curva!”
 
-Dessa vez, quem deu a pista foi o próprio jogo. O Dedé viu onde a estrada acabava e escolheu a curva. Agora olha só. A bandeira mudou de lugar. Se ele repetir a mesma curva, será que o carro chega lá?
+Reconheceu essa pista? É a mesma que o Júlio deu. Só que, dessa vez, quem deu foi o próprio jogo. Ele mostrou onde olhar e deixou a escolha com o Dedé.
 
-Dedé diz “Opa! Agora eu tenho que virar pra cima!”
+#### O que eu quero que ele desenvolva?
 
-#### O que fica por conta do filho?
+Agora pensa na hora de escolher. Você procura “jogo educativo” e aparece um monte de coisa. Tudo colorido, tudo dizendo que ensina. Por onde é que você começa?
 
-Percebeu? Ele planejou o caminho antes de testar. Quando você for escolher uma atividade, experimente uma rodada. O que seu filho precisa descobrir? Se ele errar, dá pra entender o que aconteceu e tentar de novo?
+Começa pelo seu filho. Na aula passada, você registrou em que situação ele mais precisa da sua ajuda. É dali que sai a sua primeira pergunta. O que eu quero ajudar meu filho a desenvolver?
 
-E isso vale até pra uma aula de desenho. A professora ensina a desenhar o rosto e pergunta “Como você faria uma cara de susto?” Seu filho pode mexer na sobrancelha, mudar a boca e olhar o resultado. A professora orienta e ele testa as ideias dele.
+Se ele se enrola pra planejar, procura uma atividade em que ele tenha que pensar antes de fazer. Se ele desiste quando erra, procura uma que mostre o que aconteceu e deixe tentar de novo. E, se ele vive inventando coisa, procura uma em que ele possa criar.
 
-É isso que dá mais autonomia pro seu filho. Escolha uma atividade adequada pra idade dele e fique por perto se ele precisar de ajuda. Com os pequenos, fique junto. Se ele já consegue seguir sozinho, combine de voltar pra ver como foi.
+#### Um aplicativo feito pra isso
 
-E esse jeito salva os dias corridos. Alguém já pensou na ordem dos desafios, nas pistas e na hora de deixar seu filho tentar. A sua parte é escolher bem. Duas perguntas ajudam nessa escolha. O que meu filho quer conseguir fazer? E que parte eu posso deixar com ele?
+E existem aplicativos feitos pra isso. Olha esse aqui, por exemplo.
+
+Nesse desafio, a Debinha precisa levar uma carta até a casa que tem o sino. Só que a carta não sai andando. Primeiro, ela monta um plano com três setas. Depois, aperta em Testar pra ver se o plano funciona.
+
+Debinha diz “Pra cima, pra cima e pro lado. Vai, cartinha!”
+
+Debinha diz “Ué! Não chegou no sino!”
+
+Olha o caminho que a carta fez. Que seta você trocaria?
+
+Repara no que o aplicativo faz. Ele não diz qual seta tá errada. Ele mostra onde a carta parou e deixa o caminho marcado com bolinhas. Quem precisa descobrir o que aconteceu é a Debinha.
+
+Debinha diz “Hum... Vou pedir uma dica.”
+
+A dica fala pra contar os quadrinhos até o sino e diz por onde dá pra começar. É uma pista. O resto do caminho é com ela.
+
+Debinha diz “Um pra cima... e dois pro lado! Já sei!”
+
+Ela troca uma seta só, testa de novo e a carta chega! E o aplicativo ainda deixa uma pergunta no ar. “Será que outra ordem de setas também funciona?”
+
+Debinha diz “Será? Deixa eu ver!”
+
+#### O que ela exercitou ali?
+
+Olha quanta coisa aconteceu numa brincadeira de entregar carta. Ela planejou antes de agir. Viu que não deu certo e, em vez de desistir, foi procurar o motivo. Aí mudou só o que precisava mudar.
+
+Lembra da aula passada? Planejamento, flexibilidade, raciocínio. Tá tudo ali. E foi ela que descobriu que seta precisava trocar, sem ninguém dizer a resposta.
+
+Tem atividade assim de matemática, de educação financeira, de programação. E, conforme a criança cresce, dá pra ir mais longe. Nessa outra aqui, ela monta um jogo. O desafio é fazer o robô chegar até o foguete.
+
+Ela monta os comandos, roda e vê o robô andar. Quando quer saber se tá pronto, pede pra conferir. E o aplicativo mostra o que já deu certo e o que ainda falta.
+
+#### O que olhar antes de escolher?
+
+Então, antes de entregar o aparelho, joga uma rodada você mesmo. E olha três coisas.
+
+A primeira. O que seu filho precisa descobrir? Se é só tocar no que tá piscando, sobra pouco pra ele pensar.
+
+A segunda. O que acontece quando ele erra? Uma boa atividade mostra o que aconteceu e deixa ele tentar de outro jeito. Se só aparece “errado” e o jogo segue, ele não tem de onde tirar uma ideia nova.
+
+E a terceira. Quando ele pede ajuda, o que aparece? Se vem a resposta pronta, ele copia. Se vem uma pista, ele pensa.
+
+#### E pra um filho maior?
+
+E pra um filho adolescente? Vale a mesma ideia. Procura um programa de editar vídeo, de fazer música ou de criar jogo que venha com um passo a passo. Ele aprende uma parte, faz do jeito dele, vê como ficou e muda o que não gostou.
+
+No fim, pede pra ele te mostrar. “O que você mudou da primeira versão pra essa?” O programa ensina a mexer. Quem decide o que ficou bom é ele.
+
+#### E qual é a minha parte?
+
+E escolher uma atividade que orienta não é entregar a tela e sumir. Você escolhe, joga uma rodada antes e fica por perto. Com os pequenos, você fica junto.
+
+E, quando ele terminar, faz um pedido simples. “Me mostra como você fez?” Pra explicar, ele precisa lembrar do caminho e organizar as ideias. É mais um treino. E, de quebra, você descobre como seu filho pensa.
+
+#### Atividade que orienta, em poucas palavras
+
+Então, guarda assim. Escolher uma atividade que orienta é achar um jogo ou um aplicativo que ajuda seu filho a pensar, sem dar a resposta pra ele.
+
+A sua parte é escolher, experimentar e depois querer saber como foi. A parte dele é pensar, errar e tentar de novo.
+
+E sabe como você percebe que escolheu bem? Quando ele vem te contar como descobriu, e não só quantos pontos fez.
 
 #### Como isso cabe na minha casa?
 
-Então, como escolher? Se ele precisa de companhia pra começar, vocês podem fazer junto. Se travou num detalhe, dê uma pista e espere. Se a atividade já dá as pistas de que ele precisa, dá pra deixar ele experimentar com mais autonomia.
+Agora você tem três jeitos de ajudar. Se ele quer companhia ou não sabe por onde começar, faz junto. Se travou num detalhe, dá uma pista e espera. E, se você não pode parar agora, deixa ele com um jogo que você já testou, daqueles que dão pista. Depois, pergunta como foi.
 
-E dá pra mudar até no meio da brincadeira. Você começa junto. Daí seu filho fala “Agora deixa comigo”. Você dá um tempo. Se ele pedir ajuda de novo, pode ser que uma pista já resolva. E quem escolhe a peça e testa a ideia continua sendo ele.
+E dá pra mudar até no meio da brincadeira. Você começa junto. Daí seu filho fala “Agora deixa comigo”. Você dá um tempo. Se ele chamar de novo, pode ser que uma pista já resolva.
+
+Nos três, uma coisa não muda. Quem pensa, escolhe e testa é o seu filho. É assim que a tela vira uma aliada no desenvolvimento dele.
 
 Nas próximas aulas, a gente vai conversar sobre como usar esses três jeitos quando seu filho tá assistindo, jogando, se comunicando, pesquisando ou criando. Vamos começar pelos vídeos.
 
-Agora, faça a atividade “Três jeitos de participar”.
+Agora, faça a atividade “Três jeitos de ajudar”.
 
-[Fazer a atividade Três jeitos de participar](index.html#3)
+[Fazer a atividade Três jeitos de ajudar](index.html#3)
 
 [Registrar minha resposta da aula 3](index.html#plano-3)
 
@@ -502,7 +626,7 @@ Aproveitar um vídeo que seu filho já assiste pra ele observar, comparar, preve
 
 #### O que dá pra aprender assistindo?
 
-Na aula passada, a gente viu três jeitos de participar. Fazer junto, dar uma pista e escolher uma atividade que orienta. Hoje a gente vai usar os três numa coisa que acontece em quase toda casa. Assistir a um vídeo.
+Na aula passada, a gente viu três jeitos de ajudar. Fazer junto, dar uma pista e escolher uma atividade que orienta. Hoje a gente vai usar os três numa coisa que acontece em quase toda casa. Assistir a um vídeo.
 
 De longe, parece que ele tá só parado, olhando pra tela. Às vezes é isso mesmo, ele tá descansando. Só que um vídeo também pode dar um bom trabalho pra cabeça dele.
 
@@ -1240,7 +1364,7 @@ Agora imagina que seu filho queira inventar um jogo no computador. “Mas, Helen
 
 #### Quem já preparou o caminho
 
-Você não precisa ensinar. Lembra do terceiro jeito de participar? É escolher uma atividade em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.
+Você não precisa ensinar. Lembra do terceiro jeito de ajudar? É escolher uma atividade em que a própria aula orienta a criança. Numa aula da nossa plataforma Kids, por exemplo, eu mostro como fazer um passarinho brincar de esconde-esconde.
 
 Primeiro, ela faz o passarinho sumir. Se ele aparecer na mesma hora, quem tá jogando nem percebe que ele se escondeu. Então eu mostro como colocar uma espera entre o sumir e o aparecer. Aí é a vez dela.
 

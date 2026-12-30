@@ -17,7 +17,7 @@
       "content": {
         "kind": "interactive",
         "title": "Mapa de interesses do meu filho",
-        "instructions": "Marque os assuntos de que seu filho gosta e o que ele costuma fazer nas telas. Se ainda estiver em dúvida, vale observar e voltar ao mapa depois. Prática opcional, sem nota. Apostila para baixar na aula 1. Pág. 2 • Uma ferramenta, muitos usos • Pág. 3 • Mapa de interesses do meu filho",
+        "instructions": "Marque os assuntos de que seu filho gosta e o que ele costuma fazer nas telas. Se ainda estiver em dúvida, vale observar e voltar ao mapa depois. Prática opcional, sem nota. Apostila para baixar na aula 1. Pág. 3 • A tela é mesmo a vilã? • Pág. 9 • Mapa de interesses do meu filho",
         "hints": [],
         "required": false,
         "activity": {
@@ -44,7 +44,7 @@
       "key": "resumo-a1",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nSe não souber o que marcar, lembre do último “Vem cá, olha isso!” do seu filho. Você pode voltar ao mapa e completar as respostas depois.\n\n**Apostila para baixar na aula 1. Pág. 2 • Uma ferramenta, muitos usos • Pág. 3 • Mapa de interesses do meu filho**"
+        "markdown": "## Para experimentar em casa\n\nSe não souber o que marcar, lembre do último “Vem cá, olha isso!” do seu filho. Você pode voltar ao mapa e completar as respostas depois.\n\n**Apostila para baixar na aula 1. Pág. 3 • A tela é mesmo a vilã? • Pág. 9 • Mapa de interesses do meu filho**"
       }
     },
     {
