@@ -1,0 +1,1 @@
+ALTER TABLE "members"."studio_game_marks" ADD COLUMN "rename_claimed_until" timestamp with time zone;
