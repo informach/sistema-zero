@@ -67,7 +67,7 @@ export function BarrasDoPc({
   titulo: string
   barras: readonly { nome: string; valor: number }[]
   /** A posição da barra de que a missão fala. */
-  destaque?: number
+  destaque?: number | readonly number[]
   /** Uma marca que atravessa o gráfico: a metade dos votos, a meta. */
   linha?: { valor: number; nome: string }
   /** Mantém a escala enquanto os valores mudam. */
@@ -115,7 +115,12 @@ export function BarrasDoPc({
           const altura = Math.abs(y(b.valor) - base)
           const nomes = duasLinhas(b.nome, Math.floor(passo / (letra * 0.56)))
           return (
-            <g key={b.nome} data-destaque={i === destaque || undefined}>
+            <g
+              key={b.nome}
+              data-destaque={
+                (typeof destaque === 'number' ? i === destaque : destaque?.includes(i)) || undefined
+              }
+            >
               <rect
                 x={x}
                 y={alto}

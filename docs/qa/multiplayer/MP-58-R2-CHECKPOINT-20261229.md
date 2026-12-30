@@ -131,7 +131,7 @@ os dois segmentos de 4 h como no recibo do vazamento, 8 salas do mix, protocolo 
 | antes: 1 (run 52520044728, `S3Client`) | Xeon 6975P-C | 451.749 / 10.411.001 / 0 | +85,7 | (não separado nesse run) | +273 MB | 91 MB | reprova na memória |
 | antes: 2 (run 52520044728, `S3Client`) | EPYC 7763 | 445.443 / 10.489.860 / 0 | +78,8 | (não separado nesse run) | +251 MB | 90 MB | reprova na memória e na CPU |
 | **1 (`fetch`)** | Xeon Platinum 8370C | 445.926 / 10.513.989 / 0 | **+0,8** | +2,3 / −1,5 | **+6 MB** | 88 MB | **passa na memória**; reprova na CPU por tick (2D 3 ms, 3D 7,5 ms) e no laço p99 (33 ms) |
-| 2 (`fetch`) | em andamento no mesmo run (job `soak-2`, depois do primeiro) | | | | | | |
+| **2 (`fetch`)** | AMD EPYC 7763 | 449.971 / 10.592.514 / 0 | **+1,45** | (o avaliador dá só o total) | **+3 MB** (3.223.552 bytes) | cerca de 88 MB | **passa na memória**; reprova na CPU por tick (2D 3 ms, 3D 7,5 ms) e no laço p99 (33 ms), como o segmento 1 |
 
 - **A memória ficou parada em 4 h**: +6 MB no total depois do aquecimento (antes +273 MB no mesmo segmento), o
   serviço com +2,3 MiB/h de inclinação e o kernel com −1,5. O teto do avaliador (5% da base de 1.750 MB) é 88 MB.
