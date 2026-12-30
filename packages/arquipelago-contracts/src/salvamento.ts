@@ -403,6 +403,15 @@ const colecaoDaIlha = (n: number) =>
     .max(n)
     .refine((a) => new Set(a).size === a.length)
 const direcaoDaTrilha = z.int().min(-1).max(1)
+const faixaDaAventura = z.enum([
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+])
 export const AventuraDasIlhasSchema = z.strictObject({
   phase: marcaDaIlha(6),
   houses: z.tuple([casaDaIlha, casaDaIlha]),
@@ -425,17 +434,8 @@ export const AventuraDasIlhasSchema = z.strictObject({
   reduce: z.boolean().optional(),
   fast: z.boolean().optional(),
   etapa: marcaDaIlha(2).optional(),
-  faixaDaTrilha: z
-    .enum([
-      'faisca',
-      'explorador',
-      'construtor',
-      'inventor',
-      'arquiteto',
-      'visionario',
-      'realizador',
-    ])
-    .optional(),
+  faixaDaTrilha: faixaDaAventura.optional(),
+  enigma: z.strictObject({ faixa: faixaDaAventura, acertos: z.int().min(1).max(6) }).optional(),
 })
 export type AventuraDasIlhas = z.infer<typeof AventuraDasIlhasSchema>
 export type Obra = z.infer<typeof ObraDaCasaSchema>

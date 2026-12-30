@@ -145,25 +145,34 @@ export function construirParque({ scene, solid, land, baloes }) {
   bloquear(76, 17, 11.8, 11.8)
   disco(carrossel, 0, 0.27, 0, 6, 0.52, coral)
   disco(carrossel, 0, 0.56, 0, 5.86, 0.09, neve)
-  disco(carrossel, 0, 3, 0, 0.75, 5, mel)
+  const cobertura = grupo(carrossel)
+  disco(cobertura, 0, 3, 0, 0.75, 5, mel)
   for (let i = 0; i < 16; i++) {
     peca(
-      carrossel,
+      cobertura,
       new T.CylinderGeometry(0.22, 6.4, 2.5, 4, 1, true, (i * volta) / 16, volta / 16),
       i % 2 ? coral : neve,
       0,
       6.36,
       0,
     )
-    bola(carrossel, 6.1 * sin((i * volta) / 16), 5.02, 6.1 * cos((i * volta) / 16), 0.21, mel)
+    bola(cobertura, 6.1 * sin((i * volta) / 16), 5.02, 6.1 * cos((i * volta) / 16), 0.21, mel)
   }
-  bola(carrossel, 0, 7.9, 0, 0.45, mel)
+  bola(cobertura, 0, 7.9, 0, 0.45, mel)
   const cavalos = Array.from({ length: 6 }, (_, i) => {
     const a = (i * volta) / 6,
       c = cores[i]
     const p = grupo(carrossel, 4.4 * sin(a), 0, 4.4 * cos(a))
     p.rotation.y = a + PI / 2
-    disco(p, 0, 2, 0.79, 0.068, 6.4, mel)
+    disco(
+      cobertura,
+      4.4 * sin(a) + 0.79 * cos(a),
+      3.25,
+      4.4 * cos(a) - 0.79 * sin(a),
+      0.068,
+      5.38,
+      mel,
+    )
     caixa(p, 0, 0.72, 0, 0.82, 0.64, 1.48, neve)
     caixa(p, 0, 1.08, 0, 0.9, 0.19, 0.81, c)
     caixa(p, 0, 1.21, 0.72, 0.52, 1, 0.48, neve)
@@ -504,6 +513,12 @@ export function construirParque({ scene, solid, land, baloes }) {
     for (let k = 0; k <= 24; k += 2) caixa(adarve, 100 + k, 9.52, z, 0.2, 1, 0.22, sombra)
   }
   for (const x of [100, 124]) caixa(adarve, x, 9.55, -108, 0.21, 1.1, 5, sombra)
+  // Luneta da torre oeste. Fica do lado externo do guarda-corpo, fora do caminho.
+  const luneta = grupo(adarve, 101.5, 9, -105.5)
+  for (const dx of [-0.55, 0.55]) haste(luneta, [dx, 0, 0], [0, 1.52, 0], 0.092, mar)
+  haste(luneta, [0.25, 1.45, -0.62], [-0.49, 1.65, 1.28], 0.24, mel)
+  haste(luneta, [-0.31, 1.6, 0.85], [-0.5, 1.65, 1.35], 0.32, mar)
+  bola(luneta, -0.5, 1.65, 1.37, 0.25, azul)
   for (const [pai, geos] of partes) {
     const malha = new T.Mesh(mergeGeometries(geos), tinta)
     malha.castShadow = malha.receiveShadow = true
@@ -512,6 +527,7 @@ export function construirParque({ scene, solid, land, baloes }) {
   }
   partes.clear()
   function zerar() {
+    cobertura.visible = true
     for (const acao of Object.values(pontos)) acao(0)
   }
   zerar()
@@ -536,45 +552,53 @@ export function construirParque({ scene, solid, land, baloes }) {
       const [x, y, z, a, inclinacao = 0] = pontos[id](f, indice)
       hero.position.set(x, solo + y, z)
       hero.rotation.set(inclinacao, a, 0, 'YXZ')
-      const fator = Math.max(1, (1 / cam.aspect) * 0.68)
+      cobertura.visible = !(fixa && id === 'carrossel')
+      // Na vista fixa, a distância precisa acomodar os dois eixos do trajeto.
+      // A margem vertical mantém o passageiro entre a barra superior e os controles.
       if (fixa) {
-        const vistas = {
-          roda: [57, 12, 4, 36],
-          baloes: [49, 3, 23, 18],
-          carrossel: [76, 3, 17, 19],
-          montanha: [89, 5, -4, 31],
-          trem: [72, 0, 18, 92],
-          balanco: [78, 2, 37, 14],
-          toboga: [93, 2, 26, 15],
-          pulo: [49, 3, 41, 14],
-          barco: [94, 1, 43, 20],
-        }
-        const [cx, cy, cz, d] = vistas[id]
-        cam.position.set(
-          cx + (id === 'toboga' ? d : 0),
-          solo + cy + d * 0.56 * fator,
-          cz + d * fator,
-        )
-        if (id === 'trem') cam.position.set(72, solo + 112 * fator, 35)
+        const [cx, cy, cz, dx, dy, dz] = vistas[id]
+        const escala = Math.min(2.12, Math.max(1, 0.92 / cam.aspect))
+        cam.position.set(cx + dx * escala, solo + cy + dy * escala, cz + dz * escala)
         cam.lookAt(cx, solo + cy, cz)
       } else {
-        const lado = id === 'roda' ? 1.3 : id === 'balanco' || id === 'toboga' ? 6 : 0
-        const dir =
-          id === 'baloes'
-            ? a
-            : id === 'carrossel' || id === 'barco'
-              ? a - PI / 2
-              : id === 'trem' || id === 'montanha'
-                ? a + 0.47
-                : 0
-        const d = id === 'roda' ? 6.8 : 7.2
-        cam.position.set(
-          x + (lado + d * sin(dir)) * fator,
-          solo + y + (id === 'baloes' ? 1.48 : id === 'roda' ? 2 : 3.4) * fator,
-          z + d * cos(dir) * fator,
-        )
+        const [dx, dy, dz] = cameraDoVeiculo(id, a)
+        cam.position.set(x + dx, solo + y + dy, z + dz)
         cam.lookAt(x, solo + y + 0.94, z)
       }
     },
+  }
+}
+
+const vistas = {
+  roda: [57, 12, 6.42, 0, 0, 44],
+  baloes: [49, 3, 23, 0, 5, 18],
+  carrossel: [76, 2.6, 17, 0, 14, 14],
+  montanha: [89, 5, -4, 0, 25, 38],
+  trem: [72, 1, 19, 0, 172, 1],
+  balanco: [78, 2, 37, 0, 5, 14],
+  toboga: [93, 2, 26, 23, 7, -6],
+  pulo: [49, 3, 41, 0, 6, 14],
+  barco: [94, 1, 43, 0, 12, 17],
+}
+
+function cameraDoVeiculo(id, a) {
+  switch (id) {
+    case 'roda':
+      return [1.3, 2, 6.8]
+    case 'balanco':
+      return [1.6, 3.4, 8.2]
+    case 'toboga':
+      return [8, 3, -2.3]
+    case 'baloes':
+      return [6 * sin(a), 1.48, 6 * cos(a)]
+    case 'carrossel':
+    case 'barco':
+      return [-7.2 * cos(a), 3.4, 7.2 * sin(a)]
+    case 'montanha':
+      return [3.8 * sin(a + 1.2), 4, 3.8 * cos(a + 1.2)]
+    case 'trem':
+      return [7 * sin(a + 0.76), 4.6, 7 * cos(a + 0.76)]
+    default:
+      return [0, 3.4, 7.2]
   }
 }

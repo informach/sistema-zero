@@ -59,7 +59,10 @@
 }
 button {
   position: relative;
-  font: 900 var(--m) / 1.16 var(--font-nunito, Nunito);
+  font:
+    900 var(--m) / 1.16 var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   color: var(--ink);
   padding: 8px 16px;
   cursor: pointer;
@@ -305,11 +308,17 @@ header h1 {
   color: #087957;
 }
 .pill small {
-  font: 800 14px var(--font-nunito, Nunito);
+  font:
+    800 14px var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   color: #42557a;
 }
 .pill.r {
-  font: 900 17px var(--font-nunito, Nunito);
+  font:
+    900 17px var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   gap: 7px;
 }
 .pill.r svg:first-child {
@@ -562,7 +571,10 @@ dialog > button span {
   text-align: left;
 }
 small {
-  font: 750 14px / 1.2 var(--font-nunito, Nunito);
+  font:
+    750 14px / 1.2 var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   color: #435576;
   display: block;
   margin-top: 4px;
@@ -1120,7 +1132,10 @@ dialog.map {
 #finder b {
   display: grid;
   place-items: center;
-  font: 900 22px / 1 var(--font-nunito, Nunito);
+  font:
+    900 22px / 1 var(--font-nunito, Nunito),
+    system-ui,
+    sans-serif;
   border-radius: 50%;
   width: 31px;
   height: 31px;
@@ -1235,5 +1250,80 @@ dialog.map {
   }
   .atracoes {
     gap: 9px;
+  }
+}
+#passageiro {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 9px));
+  border-radius: 14px;
+  background: var(--navy);
+  color: white;
+  padding: 4px 10px;
+  font-size: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px white;
+}
+#passageiro::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 7px);
+  border: 7px solid transparent;
+  border-top-color: var(--navy);
+  border-bottom: 0;
+}
+#passageiro.abaixo {
+  transform: translate(-50%, 9px);
+}
+#passageiro.abaixo::after {
+  bottom: 100%;
+  transform: rotate(180deg);
+}
+@media (max-height: 520px) {
+  #passageiro {
+    padding: 2px 7px;
+    font-size: 12px;
+  }
+  .mundo.busy:not(.solving) #dial {
+    max-width: calc(100% - 24px);
+  }
+}
+.selos,
+.passos {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.selos {
+  color: var(--green);
+}
+.passos {
+  margin: 0 0 18px;
+  gap: 4px;
+}
+.passos span {
+  display: grid;
+  place-items: center;
+  width: min(36px, 10vw);
+  aspect-ratio: 1;
+  font-size: 14px;
+  border-radius: 10px;
+  background: #edf3ff;
+  color: #354f7f;
+}
+.passos .feito {
+  background: var(--blue);
+  color: white;
+}
+.mundo.passeando #dial {
+  max-width: calc(100% - 24px);
+}
+@media (max-height: 520px) {
+  .passos {
+    margin-bottom: 9px;
+  }
+  .passos span {
+    width: 28px;
   }
 }
