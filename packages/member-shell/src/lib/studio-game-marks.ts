@@ -15,6 +15,8 @@ export const PENSA_IDEA_MARKS_API = '/api/criacoes/ideias-do-pensa'
 export const SONORA_SONG_MARKS_API = '/api/criacoes/musicas-do-sonora'
 
 export interface StudioGameMarksClient {
+  /** Só o aparelho que reservou o pedido envia a mudança. */
+  claimRename?(markId: string): Promise<boolean>
   /** As marcas abertas do perfil (os jogos tirados e os nomes novos que esperam). */
   list(): Promise<StudioGameMarks & { checkedAt?: string }>
   /** A criança tirou o jogo da galeria (depois do Desfazer). */
@@ -48,8 +50,22 @@ export function createStudioGameMarks(options: {
       signal: AbortSignal.timeout(15_000),
     })
     if (!response.ok) throw new Error(`A marca do jogo não foi gravada (${response.status}).`)
+    return response
   }
   return {
+    ...(base === PINTA_DRAWING_MARKS_API
+      ? {
+          async claimRename(markId: string) {
+            const response = await send(`${base}/${encodeURIComponent(markId)}/resolver`, {
+              resolution: 'claim-rename',
+            })
+            const result = await response.json()
+            if (result?.id !== markId || typeof result.claimed !== 'boolean')
+              throw new Error('Reserva inválida.')
+            return result.claimed
+          },
+        }
+      : {}),
     async list() {
       if (!options.viewerId) return { removed: [], renames: [] }
       const response = await fetcher(base, {
@@ -65,8 +81,11 @@ export function createStudioGameMarks(options: {
         ? { ...parsed.data, checkedAt }
         : parsed.data
     },
-    remove: (itemId, name) => send(`${base}/tirados`, { itemId, name }),
-    resolve: (markId, resolution) =>
-      send(`${base}/${encodeURIComponent(markId)}/resolver`, { resolution }),
+    async remove(itemId, name) {
+      await send(`${base}/tirados`, { itemId, name })
+    },
+    async resolve(markId, resolution) {
+      await send(`${base}/${encodeURIComponent(markId)}/resolver`, { resolution })
+    },
   }
 }

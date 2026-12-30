@@ -625,6 +625,71 @@ describe('as marcas do host', () => {
     expect(await nomes(persistence)).toEqual(['gato', 'praia'])
   }, 15_000)
 
+  test('busca o desenho no primeiro acesso e só confirma o nome com o recibo da conta', async () => {
+    const asset = vetor('nuvem')
+    const persistence = createMemoryPersistence() as PintaPersistence
+    const listeners = new Set<(e: PintaPersistenceEvent) => void>()
+    persistence.subscribe = (fn) => {
+      listeners.add(fn)
+      return () => listeners.delete(fn)
+    }
+    const sync = async (type: 'sync-start' | 'sync-end') =>
+      act(async () => {
+        for (const fn of listeners) fn({ type })
+        await Bun.sleep(0)
+      })
+    const { drawingMarks, resolvidas } = marcas({
+      renames: [{ id: 'm', itemId: asset.id, name: 'Pipa' }],
+    })
+    let claims = 0
+    let saved = false
+    const checks: string[] = []
+    await galeria([], {
+      persistence,
+      drawingMarks: {
+        ...drawingMarks,
+        claimRename: async () => ++claims === 1,
+        renameSaved: async (id, name) => {
+          checks.push(name)
+          return id === asset.id && saved
+        },
+      },
+    })
+    await sync('sync-start')
+    await persistence.persistAsset(asset)
+    await persistence.persistAsset(vetor('pipa'))
+    expect(claims).toBe(0)
+    await sync('sync-end')
+    await waitFor(() => expect(checks).toEqual(['pipa-2']))
+    expect(resolvidas).toEqual([])
+    await sync('sync-start')
+    saved = true
+    await sync('sync-end')
+    await waitFor(() => expect(resolvidas).toEqual([['m', 'applied']]))
+    expect(claims).toBe(1)
+    expect(await nomes(persistence)).toEqual(['pipa', 'pipa-2'])
+  })
+
+  test('outro aparelho já está gravando o nome, então não há segunda gravação', async () => {
+    const asset = vetor('nuvem')
+    const { drawingMarks, resolvidas } = marcas({
+      renames: [{ id: 'm', itemId: asset.id, name: 'Pipa' }],
+    })
+    let claims = 0
+    const persistence = await galeria([asset], {
+      drawingMarks: {
+        ...drawingMarks,
+        claimRename: async () => {
+          claims++
+          return false
+        },
+      },
+    })
+    await waitFor(() => expect(claims).toBe(1))
+    expect(await nomes(persistence)).toEqual(['nuvem'])
+    expect(resolvidas).toEqual([])
+  })
+
   test('o nome de um tirado segue em uso', async () => {
     const original = vetor('meu-personagem')
     const persistence = await galeria([original, vetor('gato')], {

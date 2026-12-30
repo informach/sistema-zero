@@ -287,6 +287,10 @@ function schemaStampOf(asset: PintaWorkshopAsset): number {
 
 /** A superfície do `PintaPersistence` do pacote (espelhada aqui para não importar o barril React). */
 export interface PintaPersistenceLike<Asset extends PintaWorkshopAsset = PintaAsset> {
+  /** Confere a versão na conta, sem iniciar outro envio da fila. */
+  renameSaved?(id: string, name: string): Promise<boolean>
+  /** Busca o que outro aparelho gravou na conta. */
+  refreshGallery?(): void
   readonly nativeWriterVersion?: number
   readonly workshopReader?: true
   persistAsset(asset: Asset, context?: PintaEditorWriteContext): Promise<void>
@@ -2256,6 +2260,29 @@ export function createCloudMirroredPintaPersistence(
         }
       : undefined
   return {
+    refreshGallery() {
+      startReconcile(() => local.listAllAssets())
+    },
+    async renameSaved(id, name) {
+      if (!cloud.supported) return false
+      if (causalLocal && causalCloud) {
+        const { pending, sealed, confirmed } = await causalLocal.inspect()
+        if (
+          pending.some((unit) => unit.members.some((member) => member.itemId === id)) ||
+          sealed?.local.members.some((member) => member.itemId === id)
+        )
+          return false
+        const snapshot = await probeCausal()
+        if (snapshot) {
+          const entry = snapshot.entries.find((item) => item.itemId === id)
+          return (
+            entry?.name === name && !!entry.sha256 && entry.sha256 === confirmed.get(id)?.sha256
+          )
+        }
+      }
+      await cloud.confirm(id, { timeoutMs: 15_000 })
+      return (await cloud.peek(id))?.summary.name === name
+    },
     async restoreEmptyGallery() {
       if (!cloud.supported) return
       const items = await local.listAllAssets()

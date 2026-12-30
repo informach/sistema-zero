@@ -77,7 +77,7 @@ export function createAccessRights(input: {
         },
       }
   const guardian = auth ? createGuardianAuthorizationHttpGateway(auth) : undefined
-  const rights = new DrizzleAccessRightsRepository(db, logger)
+  const rights = new DrizzleAccessRightsRepository(db, logger, input.sql)
   const operations = new DrizzleAccessRightsOperationsRepository(db)
   const ownership = new DrizzleWorkOwnership(db)
   // Apenas a chave técnica de novas linhas de auditoria. A ordem temporal do UUIDv7

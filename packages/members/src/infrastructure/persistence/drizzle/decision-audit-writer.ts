@@ -3,6 +3,7 @@ import type { accessDecisionAudit } from './schema'
 
 type Row = typeof accessDecisionAudit.$inferInsert
 type Pending = {
+  limit: number
   rows: Row[]
   done: {
     promise: Promise<void>
@@ -15,6 +16,10 @@ type Pending = {
 // Uma página qualifica quatro bibliotecas em paralelo. Limitar também as rajadas de outras telas.
 const LIMIT = 4
 const WINDOW_MS = 2
+// Quando o banco ainda está ocupado, não multiplicar commits de quatro
+// linhas na mesma rajada. Não aumentar a espera de 2 ms nem juntar perfis.
+const BUSY_MS = 25
+const BUSY_LIMIT = 16
 // Na listagem e nos clientes que pedem leitura e início em paralelo, as conferências
 // podem terminar alguns milissegundos à parte. O mapa combinado não tem esse par.
 const LIBRARY_WINDOW_MS = 20
@@ -40,7 +45,7 @@ function mapPair(rows: Row[]) {
  */
 export class DecisionAuditWriter {
   private readonly pending = new Map<string, Pending>()
-  private readonly writingMaps = new Map<string, number>()
+  private readonly writingMaps = new Map<string, { count: number; since: number }>()
   private since = performance.now()
   private rows = 0
   private writes = 0
@@ -66,10 +71,12 @@ export class DecisionAuditWriter {
     // A primeira leitura vai direto para o banco. Se o mesmo perfil abrir
     // outras enquanto o INSERT está em voo, juntá-las apenas até ele sair,
     // até quatro linhas ou até o limite curto. Uma listagem segue independente.
-    if (map && !this.writingMaps.has(key)) return this.writeMaps(key, [row])
+    const writing = map ? this.writingMaps.get(key) : undefined
+    if (map && !writing) return this.writeMaps(key, [row])
     let batch = this.pending.get(key)
     if (!batch) {
       batch = {
+        limit: writing && performance.now() - writing.since >= BUSY_MS ? BUSY_LIMIT : LIMIT,
         rows: [],
         done: Promise.withResolvers<void>(),
         timer: setTimeout(
@@ -80,18 +87,19 @@ export class DecisionAuditWriter {
       this.pending.set(key, batch)
     }
     batch.rows.push(row)
-    if (batch.rows.length === LIMIT || mapPair(batch.rows)) this.flush(key, map)
+    if (batch.rows.length === batch.limit || mapPair(batch.rows)) this.flush(key, map)
     return batch.done.promise
   }
 
   private async writeMaps(key: string, rows: Row[]) {
-    this.writingMaps.set(key, (this.writingMaps.get(key) ?? 0) + 1)
+    const active = this.writingMaps.get(key) ?? { count: 0, since: performance.now() }
+    active.count++
+    this.writingMaps.set(key, active)
     try {
       await this.persist(rows, true)
     } finally {
-      const left = this.writingMaps.get(key)! - 1
-      if (left) this.writingMaps.set(key, left)
-      else this.writingMaps.delete(key)
+      active.count--
+      if (!active.count) this.writingMaps.delete(key)
       // Cada lote é independente. Mesmo um erro libera o próximo, sem reenvio.
       this.flush(key, true)
     }

@@ -30,18 +30,23 @@ export function GalleryScreen(): JSX.Element {
         : completos,
     [completos, regionCards],
   )
-  const marcas = usePintaDrawingMarks(adapter.drawingMarks, loaded, {
-    drawings: () => {
-      const { assets, regionCards: cards } = gallery.getState()
-      return [...assets, ...cards]
+  const marcas = usePintaDrawingMarks(
+    adapter.drawingMarks,
+    loaded,
+    {
+      drawings: () => {
+        const { assets, regionCards: cards } = gallery.getState()
+        return [...assets, ...cards]
+      },
+      remove: (id) => gallery.getState().remove(id),
+      // Até o Explorador o nome é livre: o do responsável entra com acento e espaço.
+      rename: (id, name, title) =>
+        desde(faixa, 'construtor')
+          ? gallery.getState().rename(id, name)
+          : gallery.getState().retitle(id, title),
     },
-    remove: (id) => gallery.getState().remove(id),
-    // Até o Explorador o nome é livre: o do responsável entra com acento e espaço.
-    rename: (id, name, title) =>
-      desde(faixa, 'construtor')
-        ? gallery.getState().rename(id, name)
-        : gallery.getState().retitle(id, title),
-  })
+    !syncing && !falhou,
+  )
   const { hidden } = marcas
   const assets = useMemo(
     () => (hidden.size ? todos.filter((entry) => !hidden.has(entry.id)) : todos),

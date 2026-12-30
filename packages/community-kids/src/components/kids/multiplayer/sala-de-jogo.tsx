@@ -13,7 +13,7 @@ import {
 } from '@sistemazero/member-shell/lib/sala-de-jogo'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { createRoomPlayer, PlayerSeal } from '@sistemazero/studio/multiplayer-room'
-import { Botao } from '@sistemazero/ui/kids'
+import { Botao, Interruptor, Lista } from '@sistemazero/ui/kids'
 import { CircleHelp, Clock3, DoorOpen, Flag, LogOut, Wifi } from 'lucide-react'
 import { fraseDaRecusa } from './convite-api'
 import { Apoio, Botoes, Frase, JanelaDaSala, TopoSala, Veu } from './sala-pecas'
@@ -113,7 +113,10 @@ export function SalaDeJogo({
               Quem abriu a sala começa a partida quando todo mundo estiver pronto.
             </p>
             {credito === undefined ? null : (
-              <p className="text-base text-muted-foreground" data-sala-credito="">
+              <p
+                className="max-w-full wrap-anywhere text-base text-muted-foreground"
+                data-sala-credito=""
+              >
                 {credito ? `Jogo criado por ${credito}.` : 'Jogo criado por outra pessoa do Mural.'}
               </p>
             )}
@@ -129,7 +132,7 @@ export function SalaDeJogo({
                   className="flex flex-col items-center gap-2.5 rounded-[20px] border-2 border-border bg-card p-[18px] text-center"
                 >
                   <PlayerSeal slot={slot} size={64} />
-                  <strong className="text-[1.13rem]">{nomeDe(slot)}</strong>
+                  <strong className="w-full wrap-anywhere text-[1.13rem]">{nomeDe(slot)}</strong>
                   <span className="min-h-5 text-[0.88rem] text-muted-foreground">
                     {slot === quemAbriu ? 'abriu a sala' : ''}
                   </span>
@@ -198,7 +201,7 @@ export function SalaDeJogo({
               {ocupados.map((slot) => (
                 <li key={slot} className="flex items-center gap-2.5 text-[0.94rem]">
                   <PlayerSeal slot={slot} size={28} />
-                  <span className="flex-1">{nomeDe(slot)}</span>
+                  <span className="min-w-0 flex-1 wrap-anywhere">{nomeDe(slot)}</span>
                   {reacoes.get(slot) ? (
                     <span className="rounded-xl border-2 border-foreground bg-card px-2.5 py-0.5 font-black">
                       {ROOM_REACTION_TEXT[reacoes.get(slot) as RoomReaction]}
@@ -228,30 +231,14 @@ export function SalaDeJogo({
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-3 pt-1">
-              <span id="mostrar-reacoes" className="flex-1 font-bold text-[0.88rem]">
-                Mostrar as reações dos outros
-              </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={mostrarOutros}
-                aria-labelledby="mostrar-reacoes"
-                onClick={() => setMostrarOutros((valor) => !valor)}
-                className={cn(
-                  'relative h-[26px] w-11 flex-none rounded-full outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring',
-                  mostrarOutros ? 'bg-success' : 'bg-border',
-                )}
-              >
-                <span
-                  className={cn(
-                    'absolute top-[3px] size-5 rounded-full bg-white motion-safe:transition-[left]',
-                    mostrarOutros ? 'left-[21px]' : 'left-[3px]',
-                  )}
-                />
-              </button>
-            </div>
           </section>
+          <Lista>
+            <Interruptor
+              nome="Mostrar as reações dos outros"
+              ligado={mostrarOutros}
+              onMudar={setMostrarOutros}
+            />
+          </Lista>
           <button
             type="button"
             onClick={() => setJanela('denunciar')}
@@ -350,7 +337,7 @@ export function SalaDeJogo({
                     value={valor}
                     checked={motivo === valor}
                     onChange={() => setMotivo(valor)}
-                    className="size-5 accent-[var(--primary)]"
+                    className="size-5 shrink-0 accent-[var(--primary)]"
                   />
                   {texto}
                 </label>
