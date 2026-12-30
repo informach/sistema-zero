@@ -72,6 +72,9 @@ const ptBR = {
   'lab.room.values': 'valores: {list}',
   'lab.room.teams': 'equipes: {list}',
   'lab.room.goals': 'metas: {list}',
+  // MP-58: o laboratório roda, mas a sala online recusaria (a mesma conta do servidor).
+  'lab.notice.output':
+    'Aqui no teste o jogo roda, mas a sala online não abre: tem coisas demais se mexendo ao mesmo tempo. Tire algumas (a que mais pesa: {modelo}) e teste de novo.',
   'lab.screen': 'Tela do Jogador {n}',
   'lab.analysis': 'Leitura das regras do Python',
   'lab.problem.not-installed':
@@ -215,6 +218,8 @@ const ptBR = {
   'online.problem.PLAYER_LIMIT': 'A sala já tem quatro jogadores.',
   'online.problem.RULES_INVALID':
     'As regras do Multiplayer do projeto não compilaram no servidor. Confira os blocos de regra.',
+  'online.problem.ROOM_OUTPUT_EXCEEDED':
+    'A sala online não abre: o jogo tem coisas demais se mexendo ao mesmo tempo para mandar às quatro telas. Tire algumas e salve de novo. Seu projeto foi preservado.',
   'online.problem.ADAPTER_UNSUPPORTED':
     'Este projeto ainda não abre a sala online (o motor ou a extensão não são aceitos).',
   'online.problem.SERVICE_UNAVAILABLE':
@@ -330,6 +335,8 @@ const en: Record<SimulatorCopyKey, string> = {
   'lab.room.values': 'values: {list}',
   'lab.room.teams': 'teams: {list}',
   'lab.room.goals': 'goals: {list}',
+  'lab.notice.output':
+    'The game runs here in the test, but the online room will not open: too many things move at the same time. Remove some (the heaviest: {modelo}) and test again.',
   'lab.screen': 'Player {n} screen',
   'lab.analysis': 'Python rules reader',
   'lab.problem.not-installed': 'Add Multiplayer to the project to test with four players.',
@@ -474,6 +481,8 @@ const en: Record<SimulatorCopyKey, string> = {
   'online.problem.PLAYER_LIMIT': 'The room already has four players.',
   'online.problem.RULES_INVALID':
     'The project Multiplayer rules did not compile on the server. Check the rule blocks.',
+  'online.problem.ROOM_OUTPUT_EXCEEDED':
+    'The online room will not open: the game has too many things moving at the same time to send to the four screens. Remove some and save again. Your project was preserved.',
   'online.problem.ADAPTER_UNSUPPORTED':
     'This project does not open the online room yet (the engine or extension is not accepted).',
   'online.problem.SERVICE_UNAVAILABLE': 'The online room is down right now. Try again soon.',

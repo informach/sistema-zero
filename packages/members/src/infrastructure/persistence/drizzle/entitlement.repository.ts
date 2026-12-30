@@ -193,7 +193,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     userId: string,
     courseRef: string,
     now: Date,
-    opts?: { masterType?: AccessType | null },
+    opts?: { masterType?: AccessType | null; independentOnly?: boolean },
   ): Promise<EntitlementAggregate | null> {
     // Acesso ao curso = matrícula específica (courseRef) OU a chave-mestra da
     // AUDIÊNCIA do curso (`all_courses` p/ adult, `all_kids_courses` p/ kids).
@@ -205,10 +205,19 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     const ownCourse = and(
       eq(entitlements.accessType, 'course'),
       eq(entitlements.courseRef, courseRef),
+      opts?.independentOnly
+        ? and(
+            isNull(entitlements.subscriptionId),
+            ne(entitlements.sourceKind, 'subscription'),
+            lte(entitlements.grantedAt, now),
+            isNull(entitlements.revokedAt),
+          )
+        : undefined,
     )
-    const coverage = opts?.masterType
-      ? or(ownCourse, eq(entitlements.accessType, opts.masterType))
-      : ownCourse
+    const coverage =
+      !opts?.independentOnly && opts?.masterType
+        ? or(ownCourse, eq(entitlements.accessType, opts.masterType))
+        : ownCourse
     const [row] = await this.db
       .select()
       .from(entitlements)

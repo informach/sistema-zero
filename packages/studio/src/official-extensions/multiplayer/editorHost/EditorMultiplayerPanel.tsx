@@ -310,6 +310,17 @@ export function EditorMultiplayerPanel(): JSX.Element {
               <pre className="m-0 whitespace-pre-wrap break-words">{state.problem.detail}</pre>
             </details>
           ) : null}
+          {state.notice && !state.problem ? (
+            <div role="note" data-lab-notice={state.notice.code} className="flex flex-col gap-1">
+              <p className="m-0 text-sm text-sz-fg">
+                {t(`lab.notice.${state.notice.code}`, state.notice.params)}
+              </p>
+              <details className="text-xs">
+                <summary className="cursor-pointer">{t('lab.details')}</summary>
+                <pre className="m-0 whitespace-pre-wrap break-words">{state.notice.detail}</pre>
+              </details>
+            </div>
+          ) : null}
           <LabRoomState snapshot={state.snapshot} />
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {LAB_SLOTS.map((slot) => (

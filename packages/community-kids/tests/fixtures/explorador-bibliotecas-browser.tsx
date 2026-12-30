@@ -4,6 +4,7 @@ import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
 import { LibraryActivities } from '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
+import { vila } from '../../src/components/kids/computacao/catalogo'
 import { ehSimuladoDoExplorador } from '../../src/components/kids/explorador/simulado'
 import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
@@ -68,6 +69,11 @@ async function telaDoSimulado() {
 const conteudo =
   tela === 'mapa' ? (
     <LibraryActivities
+      roteiro={
+        params.has('antecipar')
+          ? { nivel: 'explorador-basico', paradas: vila.map((nome) => ({ nome })) }
+          : undefined
+      }
       subjectKey="11111111-1111-4111-8111-111111111111"
       libraryId={params.get('biblioteca') ?? ''}
       trilhaId={params.get('trilha') ?? undefined}

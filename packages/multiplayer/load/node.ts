@@ -176,6 +176,22 @@ if (controlPort)
       const url = new URL(request.url)
       if (request.method === 'GET' && url.pathname === '/counters')
         return Response.json({ ...counters, faults, pool: app.pool?.stats() ?? null })
+      // O diagnóstico de memória do soak (`--heap-every`): um coletor completo e o que sobra vivo,
+      // por tipo de objeto, mais a memória do processo (o heap do JS e o que fica fora dele).
+      if (request.method === 'GET' && url.pathname === '/heap') {
+        Bun.gc(true)
+        const { heapStats } = await import('bun:jsc')
+        const stats = heapStats()
+        return Response.json({
+          memory: process.memoryUsage(),
+          heapSize: stats.heapSize,
+          heapCapacity: stats.heapCapacity,
+          extraMemorySize: stats.extraMemorySize,
+          objectCount: stats.objectCount,
+          protectedObjectCount: stats.protectedObjectCount,
+          objectTypeCounts: stats.objectTypeCounts,
+        })
+      }
       if (request.method === 'POST' && url.pathname === '/faults') {
         const body = (await request.json()) as Partial<typeof faults>
         Object.assign(faults, body)

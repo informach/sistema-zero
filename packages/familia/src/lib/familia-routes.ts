@@ -53,7 +53,9 @@ export const FAMILIA_ROUTES = {
  */
 export const BOAS_VINDAS_HREF = '/boas-vindas'
 
-/** "Minha lista" em Aprender. */
+/** Filtros de Aprender usados pelos atalhos de outras áreas. */
+export const MEUS_CURSOS_HREF = `${FAMILIA_ROUTES.aprender}?acesso=liberados`
+
 export const MINHA_LISTA_HREF = `${FAMILIA_ROUTES.aprender}?${new URLSearchParams({ aba: 'minha-lista' })}`
 
 const segment = (value: string) => encodeURIComponent(value)

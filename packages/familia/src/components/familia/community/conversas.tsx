@@ -14,6 +14,7 @@ import { Vazio } from '@/components/familia/estados'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import {
+  abrirConversaHref,
   autoria,
   CONVERSA_FILTROS,
   type ConversaFiltro,
@@ -28,7 +29,6 @@ import {
   respostasTexto,
 } from '@/lib/comunidade'
 import { assuntoDoCanal, type ConviteComunidade, lerConvite } from '@/lib/convite-comunidade'
-import { conversaHref } from '@/lib/familia-routes'
 import type { Read } from '@/lib/home-data'
 import type { HubChannelView, HubThreadPage, HubThreadView } from '@/lib/types'
 import { ChannelIcon, channelSubtitle } from './channel-look'
@@ -150,6 +150,7 @@ export function ComunidadeConversas({
                 <ConversaNova
                   canais={dados.canais.filter((c) => c.postingPolicy === 'members')}
                   inicial={escrevendo}
+                  origem={de}
                   convite={contexto}
                   voltar={conversasHref({
                     canal: dados.canal?.slug,
@@ -414,6 +415,7 @@ function ListaDoCanal({
             {conversas.map((conversa) => (
               <LinhaDaConversa
                 key={conversa.id}
+                href={abrirConversaHref(conversa.id, filtro, origem)}
                 conversa={conversa}
                 viewerId={viewerId}
                 agora={agora}
@@ -440,10 +442,12 @@ function ListaDoCanal({
 }
 
 function LinhaDaConversa({
+  href,
   conversa,
   viewerId,
   agora,
 }: {
+  href: string
   conversa: HubThreadView
   viewerId: string
   agora: Date
@@ -454,7 +458,7 @@ function LinhaDaConversa({
   return (
     <li className="border-border border-t first:border-t-[1px]">
       <Link
-        href={conversaHref(conversa.id)}
+        href={href}
         prefetch={false}
         className="block rounded-lg px-1 py-3.5 text-foreground no-underline hover:bg-(--chao) [overflow-wrap:anywhere]"
       >
@@ -495,6 +499,7 @@ function LinhaDaConversa({
 
 /** A conversa nova: o canal, o título e a mensagem, sem anexos. Publicada, abre a página dela. */
 function ConversaNova({
+  origem,
   canais,
   inicial,
   voltar,
@@ -503,6 +508,7 @@ function ConversaNova({
   onRecusaDoCombinado,
 }: {
   canais: readonly HubChannelView[]
+  origem?: string | null
   inicial: HubChannelView
   voltar: string
   convite: ConviteComunidade | null
@@ -540,7 +546,13 @@ function ConversaNova({
         { title: titulo.trim(), body: texto.trim(), attachmentIds: [] },
       )
       if (criada.pending) toast.success('Enviada para a equipe aprovar antes de aparecer.')
-      router.push(conversaHref(criada.id))
+      router.push(
+        abrirConversaHref(
+          criada.id,
+          'recentes',
+          convite && convite.canal === canal?.slug ? origem : null,
+        ),
+      )
     } catch (err) {
       const e = err as ApiError
       if (e.code === 'COMMUNITY_AGREEMENT_REQUIRED' || e.code === 'COMMUNITY_AGREEMENT_CONFLICT')

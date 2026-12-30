@@ -49,7 +49,12 @@ export type FaiscaGameChrome = Readonly<{
    */
   finish: (
     view: ActivityPlayerView,
-    actions: Readonly<{ playAgain: () => void; busy: boolean; error: string | null }>,
+    actions: Readonly<{
+      acabouDeJogar: boolean
+      playAgain: () => void
+      busy: boolean
+      error: string | null
+    }>,
   ) => ReactNode
 }>
 

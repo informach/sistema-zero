@@ -68,7 +68,7 @@ export interface EntitlementRepository {
     userId: string,
     courseRef: string,
     now: Date,
-    opts?: { masterType?: AccessType | null },
+    opts?: { masterType?: AccessType | null; independentOnly?: boolean },
   ): Promise<EntitlementAggregate | null>
   /** Todas as matrículas ATIVAS do aluno (qualquer tipo). */
   listActiveByUser(userId: string, now: Date): Promise<EntitlementAggregate[]>

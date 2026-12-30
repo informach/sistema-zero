@@ -518,6 +518,10 @@ await runFamiliaComponentBrowser(
           )
         }
         if (nome.startsWith('compras')) {
+          assert.equal(
+            await main.getByRole('link', { name: 'Ver meus cursos' }).getAttribute('href'),
+            '/aprender?acesso=liberados',
+          )
           const caminhoDaPagina = main.getByRole('navigation', { name: 'Caminho' })
           assert.equal(
             await caminhoDaPagina.getByRole('link', { name: 'Conta' }).getAttribute('href'),

@@ -1795,6 +1795,10 @@
   @media (width >= 24.375rem) {
     .kids-menu.kz-menu--barra[data-band="faisca"]:where(:has(> :last-child:nth-child(5)))
       .kz-menu__item {
+      /* Ao girar no WebKit, reserve a largura de “Meu espaço” antes de dividir a sobra. */
+      @media (width < 40rem) {
+        min-width: max-content;
+      }
       flex-basis: 0;
       gap: 6px;
       padding-inline: 0;
@@ -2843,5 +2847,35 @@
     & > .kz-secao {
       grid-row: 2;
     }
+  }
+}
+
+/* As três reações da Faísca passam para linhas quando as figuras não cabem lado a lado. */
+@media (width < 23rem) {
+  [data-band="faisca"] [aria-labelledby="o-que-achou"] .kz-escolhas--figura {
+    grid-template-columns: minmax(0, 1fr);
+    & .kz-escolha {
+      flex-direction: row;
+      padding: 0.5em;
+    }
+  }
+}
+
+/* O convite precisa de espaço para a palavra mais comprida entre a figura e Ouvir. */
+@media (width < 64rem) {
+  [data-band="faisca"][data-sz-large-controls="true"] .kz-destaque__sobre {
+    flex-wrap: wrap;
+    & > p {
+      flex: 1 1 min-content;
+      overflow-wrap: break-word;
+    }
+  }
+}
+@media (width < 23rem) {
+  [data-band="faisca"][data-sz-large-controls="true"]
+    .kz-cabecalho--saudacao
+    .kz-cabecalho__titulo
+    > .kz-titulo {
+    flex-basis: 100%;
   }
 }

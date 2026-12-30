@@ -4,6 +4,7 @@ import { jogoMaisRecente } from '@/components/familia/home/jogo-publicado'
 import { SchoolOnlyHome } from '@/components/familia/school/school-only-home'
 import { homeRequest, readHome } from '@/server/home'
 import { kidsBaseUrl } from '@/server/kids-url'
+import { isOwnAdultAccountSession } from '@/server/own-account'
 import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
@@ -33,6 +34,12 @@ export default async function HomePage() {
       ? new URL(`/jogar/${encodeURIComponent(game.playId)}`, origin).toString()
       : null
   return (
-    <Inicio viewerId={user?.id} home={home} now={now} apelido={user?.firstName} playUrl={playUrl} />
+    <Inicio
+      viewerId={isOwnAdultAccountSession(user) ? user?.id : undefined}
+      home={home}
+      now={now}
+      apelido={user?.firstName}
+      playUrl={playUrl}
+    />
   )
 }

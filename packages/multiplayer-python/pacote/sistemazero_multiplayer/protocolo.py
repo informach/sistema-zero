@@ -15,10 +15,18 @@ import struct
 
 from .limites import LIMITES
 
-VERSAO = 1
+VERSAO = 2
 # As versões do protocolo que esta biblioteca entende: a dela e a do lançamento anterior (política
-# N/N-1 do `versao.json`). Outra versão recebe a recusa clara `outra-versao`, não "mensagem fora".
-VERSOES_ACEITAS = frozenset((1,))
+# N/N-1 do `versao.json`). Outra versão na entrada recebe a recusa clara `outra-versao`, não "mensagem
+# fora do protocolo".
+#
+# MP-58: na versão 2 a sala manda o estado em deltas (`mp.delta`, `delta.py`) e o retrato inteiro
+# (`mp.snapshot`) de referência uma vez por segundo, na entrada e na volta. A versão de cada conexão
+# é a do envelope do `oi`: a sala responde na mesma versão, e quem entrou com a 1 (um pacote de um
+# download anterior) recebe o retrato inteiro a cada tick, como antes. O computador com o pacote novo
+# pede a 2; a sala de um download anterior recusa com `outra-versao`, e ele entra de novo com a 1.
+VERSOES_ACEITAS = frozenset((1, 2))
+VERSAO_COM_DELTA = 2
 FRASE_OUTRA_VERSAO = ('Este computador tem outra versão do pacote de rede do Sistema Zero. Baixe o '
                       'mesmo projeto pelo Estúdio em todos os computadores.')
 # O que um jogador pode mandar: o envelope de controle da plataforma (4 KiB).
@@ -27,7 +35,9 @@ LIMITE_DO_JOGADOR = LIMITES['maxControlEnvelopeBytes']
 LIMITE_DA_SALA = 2 * 1024 * 1024 + 4096
 
 TIPOS_DO_JOGADOR = frozenset(('oi', 'mp.input', 'mp.command', 'mp.leave'))
-TIPOS_DA_SALA = frozenset(('bem-vindo', 'recusado', 'mp.room', 'mp.snapshot', 'mp.refused'))
+TIPOS_DA_SALA = frozenset(('bem-vindo', 'recusado', 'mp.room', 'mp.snapshot', 'mp.delta', 'mp.refused'))
+# O que só existe a partir de uma versão: quem entrou com a 1 nunca recebe delta.
+_TIPOS_DESDE = {'mp.delta': VERSAO_COM_DELTA}
 
 _ACAO = re.compile(r'[a-z][a-z0-9_-]*', re.ASCII)
 _OPERACAO = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', re.ASCII)
@@ -96,14 +106,22 @@ def conferir_do_jogador(tipo, dados):
     raise ErroDeProtocolo('tipo')
 
 
-def codificar(tipo, dados):
-    corpo = json.dumps({'v': VERSAO, 'tipo': tipo, 'dados': dados}, ensure_ascii=False,
+def codificar(tipo, dados, versao=VERSAO):
+    if versao not in VERSOES_ACEITAS or _TIPOS_DESDE.get(tipo, 1) > versao:
+        raise ValueError(f'{tipo} não existe na versão {versao} do protocolo')
+    corpo = json.dumps({'v': versao, 'tipo': tipo, 'dados': dados}, ensure_ascii=False,
                        allow_nan=False, separators=(',', ':')).encode('utf-8')
     return _CABECALHO.pack(len(corpo)) + corpo
 
 
 def decodificar(corpo, tipos):
     """Lê o envelope `{v, tipo, dados}`. Versão não aceita ou tipo fora da lista é recusado."""
+    _, tipo, dados = decodificar_com_versao(corpo, tipos)
+    return tipo, dados
+
+
+def decodificar_com_versao(corpo, tipos):
+    """O mesmo, com a versão do envelope (a sala responde na versão do `oi` de cada conexão)."""
     try:
         mensagem = json.loads(corpo.decode('utf-8'), parse_constant=_sem_constante)
     except (UnicodeDecodeError, ValueError, RecursionError):
@@ -114,9 +132,9 @@ def decodificar(corpo, tipos):
         raise ErroDeProtocolo('envelope')
     if mensagem['v'] not in VERSOES_ACEITAS:
         raise VersaoDiferente(f"versão {mensagem['v']}")
-    if mensagem['tipo'] not in tipos:
+    if mensagem['tipo'] not in tipos or _TIPOS_DESDE.get(mensagem['tipo'], 1) > mensagem['v']:
         raise ErroDeProtocolo('envelope')
-    return mensagem['tipo'], mensagem['dados']
+    return mensagem['v'], mensagem['tipo'], mensagem['dados']
 
 
 def _sem_constante(nome):

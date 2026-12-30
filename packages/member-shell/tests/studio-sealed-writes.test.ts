@@ -11,7 +11,14 @@ const { createStudioSealedWrites } = await import('../src/routes/studio-sealed-w
 type Dependencies = Parameters<typeof createStudioSealedWrites>[0]
 
 async function fixture(
-  options: { readonly?: boolean; infrastructure?: boolean; storageOutage?: boolean } = {},
+  options: {
+    readonly?: boolean
+    /** Suporte elevado a escrita (`act.mode: 'write'`). */
+    writeSupport?: boolean
+    role?: SessionUser['role']
+    infrastructure?: boolean
+    storageOutage?: boolean
+  } = {},
 ) {
   const bytes = await studioSealedFixture({ regional: true })
   const owner = bytes.ticket.scope
@@ -21,11 +28,12 @@ async function fixture(
     email: '',
     firstName: '',
     lastName: '',
-    role: 'customer',
+    role: options.role ?? 'customer',
     status: 'active',
     activeProfile: { accountId: owner.accountId },
     kids: { kind: 'student', sessionId, deviceId: randomUUID(), grantId: randomUUID() },
     ...(options.readonly ? { act: { sub: randomUUID(), mode: 'readonly' as const } } : {}),
+    ...(options.writeSupport ? { act: { sub: randomUUID(), mode: 'write' as const } } : {}),
   }
   const calls: Array<{ action: string; body: unknown }> = []
   const signatures: Parameters<NonNullable<Dependencies['storage']>['presignPut']>[0][] = []
@@ -188,6 +196,24 @@ test('deriva ator da sessão, assina apenas staging condicional e confirma os by
   expect(again.status).toBe(200)
   expect(await again.json()).toEqual(first)
   expect(f.created).toHaveLength(2)
+})
+
+test('a prévia da equipe no perfil da própria conta grava como equipe; o suporte nunca', async () => {
+  const reserved = (f: Awaited<ReturnType<typeof fixture>>) =>
+    f.calls.find((call) => call.action === 'reserve')?.body
+  const staff = await fixture({ role: 'admin' })
+  expect((await staff.invoke('reserve', staff.command)).status).toBe(200)
+  expect(reserved(staff)).toMatchObject({ privileged: true, audience: 'kids' })
+  // A sessão de suporte de escrita leva o papel do ALVO (aqui, a equipe): grava sem a prévia.
+  const support = await fixture({ role: 'admin', writeSupport: true })
+  expect((await support.invoke('reserve', support.command)).status).toBe(200)
+  expect(reserved(support)).toMatchObject({ audience: 'kids' })
+  expect(reserved(support)).not.toHaveProperty('privileged')
+  // A criança comum continua sem o campo.
+  const child = await fixture()
+  expect((await child.invoke('reserve', child.command)).status).toBe(200)
+  expect(reserved(child)).toMatchObject({ audience: 'kids' })
+  expect(reserved(child)).not.toHaveProperty('privileged')
 })
 
 test('recusa perfil, público, sessão infantil e suporte readonly antes de assinar', async () => {

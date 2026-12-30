@@ -74,6 +74,10 @@ class Rejected extends Error {
   }
 }
 
+function withoutTeamPreview({ privileged: _, ...actor }: PintaCausalActor): PintaCausalActor {
+  return actor
+}
+
 function owns(ticket: StudioSealedTicket, actor: PintaCausalActor, itemId: string): boolean {
   return (
     ticket.scope.userId === actor.userId &&
@@ -236,7 +240,10 @@ export function createStudioSealedWrites({
           })
           if ('status' in auth)
             return failure(auth.status, auth.reason.toUpperCase().replaceAll('-', '_'))
-          const actor = auth.actor,
+          // A prévia da equipe (29/12/2026) dá ao perfil da própria conta o catálogo inteiro do
+          // Estúdio. A sessão de suporte leva o papel do ALVO e vê o estado real, como na borda do
+          // Members (`resolveKidsStaffPreviewActor`): ela nunca grava como prévia.
+          const actor = auth.support ? withoutTeamPreview(auth.actor) : auth.actor,
             itemId = item.data
           if (operation.data === 'head') {
             const result = StudioSealedHeadResultSchema.parse(

@@ -489,16 +489,20 @@ function entrada(variante: string): HomeData {
     ),
     savedCourses: lido([]),
     vagaParaCrianca: !avulso && !kids,
-    boasVindas:
-      kids || avulso
+    boasVindas: kids
+      ? 'me_and_child_now'
+      : avulso
         ? null
         : variante === 'cadastro'
           ? 'me_and_child_now'
           : variante === 'projeto'
             ? 'child_later'
             : 'just_me',
-    propositos:
-      kids || avulso
+    propositos: kids
+      ? variante === 'pedidos'
+        ? ['acompanhar', 'aprender', 'criar']
+        : ['aprender', 'criar', 'acompanhar']
+      : avulso
         ? undefined
         : variante === 'cadastro'
           ? ['acompanhar']

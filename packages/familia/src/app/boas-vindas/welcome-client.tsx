@@ -31,7 +31,7 @@ import {
 } from '@/components/familia/account/como-prefiro-usar'
 import { cn } from '@/lib/cn'
 import type { boasVindasCurso } from '@/lib/entrada-curso'
-import { proximoPasso } from '@/lib/welcome-next'
+import { type OrigemDaEdicao, proximoPasso, voltaDaEdicao } from '@/lib/welcome-next'
 import { WELCOME_PURPOSE_LABELS } from '@/lib/welcome-purposes'
 
 /**
@@ -98,12 +98,14 @@ export function WelcomeClient({
   firstName: initialFirst,
   lastName: initialLast,
   identity,
+  origem = 'inicio',
   curso = null,
   returnTo = null,
   esperaDoAviso = AVISO_DAS_PREFERENCIAS_MS,
 }: {
   /** Conta que abriu este formulário; o cookie de outra aba não muda o dono do envio. */
   viewerId: string
+  origem?: OrigemDaEdicao
   curso?: ReturnType<typeof boasVindasCurso>
   /** O retorno já conferido pela página tem prioridade sobre as preferências. */
   returnTo?: string | null
@@ -125,7 +127,7 @@ export function WelcomeClient({
   const [later, setLater] = useState(identity?.welcomeAudience === 'child_later')
   const audience = welcomeAudienceForPurposes(purposes, later ? 'child_later' : null)
   const editar = Boolean(identity?.nickname)
-  const { acao, destino } = proximoPasso({ returnTo, editar, purposes, audience })
+  const { acao, destino } = proximoPasso({ origem, returnTo, editar, purposes, audience })
   const assinatura = returnTo?.startsWith('/conta/assinar')
   const primeiroNome = initialFirst.trim().split(/\s+/u)[0]
   function toggle(value: FamilyWelcomePurpose) {
@@ -137,20 +139,25 @@ export function WelcomeClient({
     })
   }
   // As preferências da conta (quem volta às boas-vindas vê o que já escolheu). Sem leitura, os
-  // padrões. Só o que a pessoa mexer aqui é gravado: nada sobrescreve a Conta sem ela tocar.
+  // controles indisponíveis até uma nova tentativa. Só o que a pessoa mexer aqui é gravado: nada sobrescreve a Conta sem ela tocar.
   const [prefs, setPrefs] = useState<PreferenciasDeUso | null>(null)
+  const [falhou, setFalhou] = useState(false)
+  const [tentativa, tentar] = useState(0)
   const mudadas = useRef<PreferenciasDeUso>({})
   useEffect(() => {
     let vivo = true
+    void tentativa
+    setFalhou(false)
     lerPreferenciasDeUso(viewerId).then((lidas) => {
       if (!vivo) return
       if (lidas) aplicarPreferenciasDeUso(lidas)
-      setPrefs(lidas ?? {})
+      setFalhou(!lidas)
+      setPrefs(lidas)
     })
     return () => {
       vivo = false
     }
-  }, [viewerId])
+  }, [viewerId, tentativa])
   function trocarPreferencia(key: PreferenciaDeUso, valor: boolean) {
     const proximas = { ...(prefs ?? {}), [key]: valor }
     mudadas.current = { ...mudadas.current, [key]: valor }
@@ -247,16 +254,33 @@ export function WelcomeClient({
 
   const preferencias = (
     <Passo numero={returnTo ? 2 : 3} titulo="Leitura e vídeos" tituloId={`${ids}-uso`}>
-      <p className="m-0 text-muted-foreground text-xs">
+      <p className="m-0 text-muted-foreground text-[0.85rem]">
         Ative só o que ajudar. Você pode mudar esses ajustes em Conta.
       </p>
-      <PreferenciasDeUsoCampos
-        opcoes={PREFERENCIAS}
-        valores={prefs}
-        onChange={trocarPreferencia}
-        disabled={busy}
-        variante="caixas"
-      />
+      {falhou ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <p role="alert" className="text-[0.9rem]">
+            Não foi possível consultar suas preferências. Você pode continuar e conferir esses
+            ajustes depois em Conta.
+          </p>
+          <button
+            type="button"
+            className="sz-btn-outline min-h-11"
+            disabled={busy}
+            onClick={() => tentar((n) => n + 1)}
+          >
+            Tentar de novo
+          </button>
+        </div>
+      ) : (
+        <PreferenciasDeUsoCampos
+          opcoes={PREFERENCIAS}
+          valores={prefs}
+          onChange={trocarPreferencia}
+          disabled={busy}
+          variante="caixas"
+        />
+      )}
     </Passo>
   )
 
@@ -268,19 +292,29 @@ export function WelcomeClient({
       aria-labelledby={`${ids}-title`}
     >
       <div className="flex flex-col gap-2">
+        {editar && !busy ? (
+          <a
+            className="sz-link inline-flex min-h-11 items-center self-start text-[0.9rem]"
+            href={voltaDaEdicao(origem).destino}
+          >
+            ← Voltar para {voltaDaEdicao(origem).label} sem salvar
+          </a>
+        ) : null}
         <span className="sz-kicker">{editar ? 'Suas preferências' : 'Primeiro acesso'}</span>
         <h1 id={`${ids}-title`} className="sz-h1 max-sm:text-[1.55rem]">
           {editar
-            ? 'Personalize seu Início'
+            ? origem === 'apelido'
+              ? 'Confira seu apelido público'
+              : 'Personalize seu Início'
             : `Boas-vindas${primeiroNome ? `, ${primeiroNome}` : ''}!`}
         </h1>
         {curso ? (
           <div className="mt-2 flex items-center gap-3 rounded-[18px] bg-card p-3 sm:gap-6 sm:p-4">
             <img src={curso.capa} alt="" className="w-20 shrink-0 rounded-xl sm:w-40" />
             <div className="grid gap-1">
-              <span className="sz-kicker">Curso com a {curso.nome}</span>
+              <span className="sz-kicker">Com {curso.nome}</span>
               <h2 className="sz-h2 max-sm:text-base">{curso.titulo}</h2>
-              <p className="m-0 text-muted-foreground text-xs max-sm:hidden">
+              <p className="m-0 text-muted-foreground text-[0.85rem] max-sm:hidden">
                 Confira seus dados para seguir direto para o curso.
               </p>
             </div>
@@ -288,7 +322,9 @@ export function WelcomeClient({
         ) : (
           <p className="sz-lead m-0">
             {editar
-              ? 'Revise seus dados e escolha o que você quer ver primeiro.'
+              ? origem === 'apelido'
+                ? 'Seu apelido identifica você na Comunidade. Ao salvar, você volta à Conta para conferir quem pode ver seu perfil.'
+                : 'Revise seus dados e escolha o que você quer ver primeiro.'
               : assinatura
                 ? 'Confira seus dados para seguir para a assinatura. Você poderá revisar o plano antes de pagar.'
                 : returnTo
@@ -299,8 +335,8 @@ export function WelcomeClient({
       </div>
 
       <Passo numero={1} titulo="Seu nome e seu apelido" tituloId={`${ids}-voce`}>
-        <p className="m-0 text-muted-foreground text-xs">
-          Confira seu nome para os certificados. Na Comunidade, os outros adultos veem apenas seu
+        <p className="m-0 text-muted-foreground text-[0.85rem]">
+          Use o nome que deve aparecer nos certificados. Na Comunidade, você se apresenta pelo
           apelido.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -365,7 +401,7 @@ export function WelcomeClient({
               className={inputClass(!!errors.nickname)}
             />
           </Field>
-          <span id={`${ids}-nickname-nota`} className="text-muted-foreground text-xs">
+          <span id={`${ids}-nickname-nota`} className="text-muted-foreground text-[0.85rem]">
             {!problema && !errors.nickname ? (
               <>
                 Prévia na Comunidade · <strong>{apelido}</strong>
@@ -387,7 +423,7 @@ export function WelcomeClient({
 
       {!returnTo ? (
         <Passo numero={2} titulo="Por onde você quer começar?" tituloId={`${ids}-proposito`} grupo>
-          <p id={`${ids}-proposito-dica`} className="m-0 text-muted-foreground text-xs">
+          <p id={`${ids}-proposito-dica`} className="m-0 text-muted-foreground text-[0.85rem]">
             {editar && identity?.welcomeAudience && !purposes.size
               ? 'Sem uma nova escolha, você mantém as preferências anteriores.'
               : 'Marque quantas opções quiser, em ordem de preferência. Esta etapa é opcional.'}
@@ -495,10 +531,12 @@ export function WelcomeClient({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div
             role="status"
-            className="min-w-0 text-muted-foreground text-xs empty:hidden sm:flex-1"
+            className="min-w-0 text-muted-foreground text-[0.85rem] empty:hidden sm:flex-1"
           >
             {returnTo || editar
-              ? null
+              ? editar
+                ? `Depois de salvar, você volta para ${voltaDaEdicao(origem).label}.`
+                : null
               : audience === 'child_later'
                 ? 'Quando quiser, crie o perfil no Kids em Minha família.'
                 : audience === 'me_and_child_now'

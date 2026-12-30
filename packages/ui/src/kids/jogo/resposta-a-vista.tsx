@@ -11,6 +11,8 @@ export function RespostaAVista({ texto }: { texto: string | null }) {
     if (texto === anterior.current) return
     anterior.current = texto
     const jogo = aqui.current?.closest('.kz-jogo')
+    // Na Digitação, mantenha à vista o próximo passo que acabou de receber o foco.
+    if (jogo?.querySelector('[data-avanco-digitacao]:focus')) return
     if (texto && jogo) mostrarBalao(jogo)
   }, [texto])
   return <span ref={aqui} hidden />

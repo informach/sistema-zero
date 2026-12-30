@@ -14,7 +14,7 @@ import {
   type CriancasNoPlano,
   podeIncluirExtra,
 } from '@/lib/compras'
-import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { FAMILIA_ROUTES, MEUS_CURSOS_HREF } from '@/lib/familia-routes'
 import type { PayerForm } from '@/lib/family-subscribe'
 import { OrigemDasVagas } from './origem-das-vagas'
 
@@ -27,6 +27,7 @@ import { OrigemDasVagas } from './origem-das-vagas'
  * página inteira (a migalha e o título) mora aqui: a prova de navegador monta o mesmo componente.
  */
 export function ComprasView({
+  plano,
   lotacao,
   vagas,
   contaPropria,
@@ -37,6 +38,7 @@ export function ComprasView({
   escola,
   escolaDepois,
 }: {
+  plano?: Promise<'active' | 'none' | 'unknown'>
   lotacao?: Promise<boolean | undefined>
   vagas?: ReactNode
   /** O `sub` da sessão regular própria; `null` em suporte, perfil e Kids. */
@@ -75,10 +77,10 @@ export function ComprasView({
           </a>
           <Link
             className="sz-link inline-flex items-center min-h-11"
-            href={FAMILIA_ROUTES.aprender}
+            href={MEUS_CURSOS_HREF}
             prefetch={false}
           >
-            Ir para Aprender
+            Ver meus cursos
           </Link>
           {contaPropria ? (
             <Link
@@ -91,12 +93,15 @@ export function ComprasView({
           ) : null}
         </nav>
       </header>
-      <SubscriptionsSection
-        key={revisao}
-        criancas={criancas}
-        lerFamilia={contaPropria !== null}
-        onDestaque={onDestaque}
-      />
+      <Suspense fallback={<p role="status">Conferindo sua assinatura…</p>}>
+        <SubscriptionsSection
+          plano={plano}
+          key={revisao}
+          criancas={criancas}
+          lerFamilia={contaPropria !== null}
+          onDestaque={onDestaque}
+        />
+      </Suspense>
       {contaPropria ? vagas : null}
       {escola}
       {contaPropria ? (

@@ -212,6 +212,37 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
     expect(rows.map((row) => row.decision.status).sort()).toEqual(['allowed', 'denied'])
   })
 
+  test('leituras simultâneas de mapa têm uma linha para cada decisão e isolam o lote em conflito', async () => {
+    const actorUserId = randomUUID()
+    const record = (id: string) =>
+      repository.recordDecision({
+        id,
+        actorUserId,
+        selection: {
+          profileId,
+          resource: {
+            kind: 'activity_library',
+            libraryId: randomUUID(),
+            catalogAudience: 'family',
+          },
+          action: 'read',
+        },
+        decision: { status: 'denied', reason: 'not_covered' },
+        at: now,
+        dispatch: 'map_read',
+      })
+    const ids = Array.from({ length: 9 }, () => randomUUID())
+    await Promise.all(ids.map(record))
+    const next = randomUUID()
+    const results = await Promise.allSettled([record(next), record(randomUUID()), record(ids[0]!)])
+    expect(results.map((r) => r.status)).toEqual(['fulfilled', 'rejected', 'rejected'])
+    const rows = await current()
+      .db.select()
+      .from(accessDecisionAudit)
+      .where(eq(accessDecisionAudit.actorUserId, actorUserId))
+    expect(rows.map((row) => row.id).sort()).toEqual([...ids, next].sort())
+  })
+
   test('auditoria concorrente confirma as linhas juntas e não faz gravação parcial em conflito', async () => {
     const actorUserId = randomUUID()
     const record = (id: string) =>

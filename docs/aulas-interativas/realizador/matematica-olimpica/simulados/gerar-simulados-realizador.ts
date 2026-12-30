@@ -41,6 +41,7 @@ import {
   toActivityAssessmentReview,
   toLearnerActivityContent,
 } from '../../../../../packages/core/src/activity-library/learner'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { materializeActivityManifestContent } from '../../../../../packages/core/src/activity-manifests/conversion'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests/schemas'
 import { ABERTA } from './provas/aberta'
@@ -561,7 +562,8 @@ function identidade(arquivo: string, olimpica: boolean) {
     molde: {
       ...molde,
       key: slug,
-      library: { ...molde.library, slug },
+      // O nome que a pessoa lê é o da prova, e não o do molde.
+      library: { ...molde.library, slug, learner: libraryLearnerName(slug) },
       activities: [{ ...molde.activities[0], key: `exam.mo.realizador.${arquivo}` }],
     } as Molde,
     versao: 1,

@@ -51,6 +51,17 @@ MP-49) e a revisão de 07/12/2026 no topo do plano. Recibo: `docs/qa/multiplayer
 - **Protocolo:** `protocolo.VERSOES_ACEITAS` acompanha `acceptedProtocolVersions.local` do
   lançamento; outra versão na entrada recebe a recusa `outra-versao` (frase própria), não "mensagem
   fora do protocolo".
+- ⚠️ **Protocolo 2: o estado em deltas (MP-58, 29/12/2026).** A versão de cada conexão é a do
+  envelope do `oi`: a sala responde nela e, na 2, manda o delta (`mp.delta`, `delta.py`, o MESMO
+  formato do Core `snapshot-delta.ts`) sobre a última entrega daquela conexão e o retrato inteiro de
+  referência a cada segundo, na entrada e na volta; na 1 (um download anterior), o retrato a cada
+  tick, como antes. O `Conexao.entrar` pede a 2; a sala de um download anterior recusa com
+  `outra-versao` (dita por ela, `pela_sala`) e ele entra de novo com a 1. Trocar de versão no meio da
+  conexão é fora do protocolo. Provas (`testes/test_deltas.py`): o `delta.py` com os casos que o Core
+  escreveu (`testes/deltas-do-core.generated.json`, gerado pelo `gerar.ts` a partir de
+  `scripts/deltas-do-core.ts`), o 2 e o 1 na mesma sala com o mesmo estado, e o pacote novo com a sala
+  e o cliente do lançamento anterior (`testes/protocolo1/`, os arquivos do protocolo 1 como saíram:
+  não edite).
 - **Testes:** `bun test tests` (sem Python). Com o CPython 3.14.2 e o wasmtime:
   `bun scripts/testar-nativo.ts --python <exe>` (servidor, `sz`, paridade) e, na raiz,
   `bun scripts/test-local-multiplayer.ts` (os cinco motores e os três modos, um venv por motor

@@ -187,7 +187,17 @@ const nextConfig: NextConfig = {
   // O acesso direto ao Estúdio em rede de alta latência esperava dezenas de
   // arquivos em sequência. Agrupe os menores sem antecipar o editor ou os modos.
   experimental: {
-    turbopackChunking: { minChunkSize: 220_000, maxMergeChunkSize: 700_000 },
+    turbopackChunking: {
+      minChunkSize: 220_000,
+      maxMergeChunkSize: 700_000,
+      // Nos links diretos do mapa, o último script pode esperar mais de 1 s na fila.
+      // Dar prioridade à primeira carga só nessas entradas, mantendo a divisão por faixa.
+      priorityRoutes: [
+        /\/bibliotecas\/\[libraryId\](?:\/page)?$/,
+        /\/trilhas\/\[id\]\/biblioteca\/\[libraryId\](?:\/page)?$/,
+      ],
+      priorityBoost: 3,
+    },
   },
   turbopack: {
     // Turbopack no Windows ainda não aceita um caminho absoluto `C:\...` no

@@ -12,6 +12,7 @@ import {
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { Download, Link2, Star } from 'lucide-react'
+import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { Vazio } from '@/components/familia/estados'
@@ -378,7 +379,14 @@ function Previa({ certificado }: { certificado: CertificadoDaLista }) {
         </div>
       </div>
       <figcaption className="px-1 pt-2 text-[0.85rem] text-muted-foreground">
-        Prévia do PDF. O nome completo vai no certificado; nas publicações aparece só o apelido.
+        O certificado usa seu nome completo. Na Comunidade, você usa seu apelido.{' '}
+        <Link
+          href="/conta#dados"
+          prefetch={false}
+          className="sz-link inline-flex items-center min-h-11"
+        >
+          Conferir meus dados
+        </Link>
       </figcaption>
     </figure>
   )

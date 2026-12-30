@@ -452,7 +452,7 @@ function DesafioEmDestaque({
       <ComoFunciona faixa="arquiteto" />
       {outros.length ? (
         <Parte id="desafio-outros" titulo="Outros desafios">
-          <Lista>
+          <Lista className="kz-outros-desafios">
             {outros.map((outro) => {
               const link = itemHref(outro, FROM_CHALLENGES)
               const area = areaDo(outro)

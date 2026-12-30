@@ -270,6 +270,17 @@ test('a lista inicial não pré-carrega o editor nem os catálogos pesados', asy
     .filter((id) => id.replace(/\\/g, '/').includes('/src/core/course-models/'))
   expect(eagerModels).toEqual([])
 
+  // A medição de cada modo fica no log do CI: quem mexe num teto cita o número medido, não o
+  // de um build local (o build é pesado e só roda no CI).
+  console.info(
+    `[pacote inicial] ${modeMeasurements
+      .map(
+        ({ modeName, files, raw, gzip }) =>
+          `${modeName} ${raw} cru · ${gzip} gzip · ${files.length} arquivos`,
+      )
+      .join(' | ')}`,
+  )
+
   if (process.env.STUDIO_BUNDLE_BENCH_OUTPUT)
     await Bun.write(
       process.env.STUDIO_BUNDLE_BENCH_OUTPUT,

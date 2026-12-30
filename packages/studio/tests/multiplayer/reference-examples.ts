@@ -30,6 +30,7 @@ import {
   type PublicState,
   validateRules,
 } from '@sistemazero/core/multiplayer'
+import { projectRoomOutput } from '@sistemazero/core/multiplayer/output-projection'
 import { unzipSync } from 'fflate'
 import type { SZIRV2 } from '#ir'
 import { compiledMultiplayerRecord } from '../../src/core/multiplayerProject'
@@ -1025,6 +1026,18 @@ export async function runReferenceExample(
     () =>
       `regras iguais ${sameRules}; modo ${compiled.manifest.mode}; modos ` +
       `${compiled.manifest.enabledModes.join(',')}`,
+  )
+  // MP-58: a sala online abre o exemplo (a saída projetada com deltas cabe no teto; o servidor
+  // recusa a publicação que passa dele com `ROOM_OUTPUT_EXCEEDED`).
+  const output = projectRoomOutput(compiled.rules)
+  ledger.expect(
+    'saida-da-sala',
+    output.fits,
+    () =>
+      `${Math.ceil(output.bytesPerSecond / 1024)} KiB/s (teto ${Math.ceil(output.limitBytesPerSecond / 1024)}): ${output.definitions
+        .slice(0, 3)
+        .map((share) => `${share.definitionId} ${Math.ceil(share.bytesPerSecond / 1024)}`)
+        .join(', ')}`,
   )
   // 3. A partida.
   try {
