@@ -18,6 +18,7 @@ assert.ok(
     'projetos',
     'controles',
     'viagens',
+    'canoa',
     'repetir',
     'recuperar',
     'reversao',
@@ -86,7 +87,9 @@ const bandas = [
       }
       return r.fulfill({ path: dist + f })
     })
-    const diagnostico = ['controles', 'viagens', 'repetir', 'destinos', 'poses'].includes(modo)
+    const diagnostico = ['controles', 'canoa', 'viagens', 'repetir', 'destinos', 'poses'].includes(
+      modo,
+    )
     await p.goto(
       'http://localhost/' +
         (diagnostico
@@ -544,7 +547,39 @@ const bandas = [
             replay = JSON.parse(fs.readFileSync(await d.path()))
           return replay
         }
-        if (modo === 'destinos') {
+        if (modo === 'canoa') {
+          for (const local of ['0:5', '1:2', '0:15']) {
+            const [ilha, lugar] = local.split(':')
+            await seq(`map mapTab:${ilha} place:${lugar} activity`)
+            if (await p.locator('[data-id="remar"]').count()) await click('remar')
+            // A canoa independe do controlador da cápsula. Medir a trajetória
+            // exibida durante a remada e a volta ao roteiro automático.
+            const posicao = async () => {
+              await quadros()
+              const { trilha } = await coletar()
+              const ponto = trilha.at(-1)
+              assert.equal(ponto[6], 'sail')
+              assert.ok(ponto.slice(0, 6).every(Number.isFinite))
+              return ponto
+            }
+            const distancia = (a, b) => Math.hypot(b[0] - a[0], b[2] - a[2])
+            const inicio = await posicao()
+            await p.keyboard.down('d')
+            await quadros()
+            await p.waitForTimeout(420)
+            await p.keyboard.up('d')
+            const remada = await posicao()
+            assert.ok(distancia(inicio, remada) > 0.05, local + ' • remada')
+            await click('guiar')
+            await p.waitForTimeout(380)
+            const guia = await posicao()
+            assert.ok(distancia(remada, guia) > 0.05, local + ' • guia')
+            await click('exitride')
+            await quadros()
+            assert.equal(await p.locator('[data-id="remar"],[data-id="guiar"]').count(), 0)
+            console.log('OK canoa', f, local)
+          }
+        } else if (modo === 'destinos') {
           const tamanho = p.viewportSize()
           const alvos = async (seletor) => {
             const pequenos = await p.locator(seletor).evaluateAll((els) =>

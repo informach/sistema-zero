@@ -3065,7 +3065,15 @@ export async function montarIlhas(el, perfil) {
       }
       if (ride.tipoParque && quadroLocal()) return
       if (ride?.type === 'sail')
-        canoa.apresentar({ u, hero, cam, ride, t: time, reduzir: opts.reduce })
+        canoa.apresentar({
+          u,
+          hero,
+          cam,
+          ride,
+          t: time,
+          reduzir: opts.reduce,
+          maos: personalizado?.maos,
+        })
       if (ride?.type === 'night') {
         cam.position.set(-102, land(-102, -636) + 1, -636)
         cam.lookAt(-101, land(-102, -636) + 6, -646)
