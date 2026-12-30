@@ -12,6 +12,7 @@ import {
 import { Button } from '@sistemazero/ui/button'
 import { formatTelefone } from '@sistemazero/ui/phone'
 import { Users } from 'lucide-react'
+import Link from 'next/link'
 import {
   type FormEvent,
   type ReactNode,
@@ -24,6 +25,7 @@ import {
 } from 'react'
 import { apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
   acceptancesOf,
   type CourseCreditOption,
@@ -276,6 +278,17 @@ function AccountSubscribeClient({
 
   if (orderId) return <OrderProgress kind="subscription" checkout={{ ...checkout, orderId }} />
 
+  // A cotação também cobre links antigos e um plano contratado em outra aba.
+  if (quoteState.kind === 'error' && quoteState.message.startsWith('A família já tem um plano'))
+    return (
+      <section className="sz-card flex flex-col gap-3 p-6" role="status">
+        <h1 className="sz-h2">Sua família já tem um plano</h1>
+        <p>Confira seu acesso e os pagamentos em Compras e assinatura.</p>
+        <Link href={FAMILIA_ROUTES.compras} prefetch={false} className="sz-btn self-start min-h-11">
+          Ver meu plano
+        </Link>
+      </section>
+    )
   // Mudar o pedido depois de uma falha sem resposta: o corpo guardado deixa de valer (um pedido
   // já feito recusa o novo pelo "pedido aberto"; nada é cobrado duas vezes).
   const locked = pending !== null

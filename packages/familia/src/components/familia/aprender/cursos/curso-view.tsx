@@ -94,7 +94,7 @@ export function CursoView({
           <div className="flex flex-wrap gap-2">
             <span className="sz-tag bg-(--pen-cartao) text-(--escuro)">
               {entrada
-                ? `Curso com a ${entrada.name}`
+                ? `Com ${entrada.name}`
                 : courseKicker({ ...course, forParents: data.parents })}
             </span>
             <span className="sz-tag bg-(--topo-vidro) text-(--texto-claro)">
@@ -224,20 +224,20 @@ export function CursoView({
             <aside className="sz-cartao-parte sz-parte-criar mt-3 flex flex-col items-start gap-2 p-4">
               <b>Experimente uma ideia do curso</b>
               <p className="text-[0.9rem]">
-                {entrada.name === 'Vivi'
+                {entrada.ideia === 'vivi'
                   ? 'Desenhe o que acontece agora e o que vem depois para preparar uma mudança de atividade.'
                   : 'Invente uma porta que só abre com a chave e teste a regra. Até onde o personagem chega sem ela?'}
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <Link
-                  href={`${FAMILIA_ROUTES.criar}?ideia=${entrada.name === 'Vivi' ? 'vivi' : 'helena'}`}
+                  href={`${FAMILIA_ROUTES.criar}?ideia=${entrada.ideia}`}
                   prefetch={false}
                   className="sz-btn-outline min-h-11"
                 >
                   Ver a ideia em Criar
                 </Link>
                 <Link
-                  href={conviteHref(entrada.name === 'Vivi' ? 'vivi' : 'helena')}
+                  href={conviteHref(entrada.ideia)}
                   className="sz-link inline-flex min-h-11 items-center text-[0.9rem]"
                   prefetch={false}
                 >

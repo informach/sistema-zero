@@ -45,12 +45,20 @@ export default async function PurchasesPage({
   // leitura começa aqui e NÃO é esperada: as duas seções a esperam dentro do Suspense.
   const schoolAccess = readChildrenSchoolAccessReadonly(session).catch(() => null)
   const vagas = contaPropria ? lerVagasDoPacote(session) : null
+  const plano = vagas?.then(async (pacote) => {
+    if (pacote?.kind === 'pacote') return 'active' as const
+    return shell.familyPlans
+      .readFamilyPlan()
+      .then((p) => p.state)
+      .catch(() => 'unknown' as const)
+  })
   const [familia, buyer] = await Promise.all([
     criancasDaFamilia(session).catch(() => null),
     contaPropria ? readOwnCheckout().catch(() => null) : null,
   ])
   return (
     <ComprasView
+      plano={plano}
       contaPropria={contaPropria}
       lotacao={vagas?.then((v) => (v?.kind === 'pacote' ? pacoteLotado(v) : undefined))}
       vagas={

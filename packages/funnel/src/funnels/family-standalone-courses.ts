@@ -1,4 +1,4 @@
-import { FAMILY_STANDALONE_COURSES } from '@sistemazero/core/course/family-standalone-courses'
+import { FAMILY_COURSE_RECORDS } from '@sistemazero/core/course/family-standalone-courses'
 import { termosCursoAvulso } from '../content/legal/termos-guia-pais'
 import { AUTISMO_FRUSTRACOES } from './autismo-frustracoes'
 import type { FunnelDef } from './registry'
@@ -6,7 +6,7 @@ import { VILAO_EM_ALIADO } from './vilao-em-aliado'
 
 const custom = [VILAO_EM_ALIADO.parentsCourseSlug, AUTISMO_FRUSTRACOES.parentsCourseSlug]
 export const standaloneCourseFunnels: Record<string, FunnelDef> = Object.fromEntries(
-  FAMILY_STANDALONE_COURSES.filter((c) => !custom.includes(c.slug)).map(
+  FAMILY_COURSE_RECORDS.filter((c) => !custom.includes(c.slug)).map(
     ({ slug, title, intro, price }) => {
       const key = `kids/${slug}`
       const course: FunnelDef = {

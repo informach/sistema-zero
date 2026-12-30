@@ -59,7 +59,7 @@ export function CursoFamilia({
           ) : (
             <>
               <BookOpen aria-hidden className="size-4 shrink-0" />
-              {curso ? `Curso com a ${curso.name}` : 'Seu curso'}
+              {curso ? `Com ${curso.name}` : 'Seu curso'}
             </>
           )}
           {capa.aulas ? ` · ${capa.aulas} ${capa.aulas === 1 ? 'aula' : 'aulas'}` : null}

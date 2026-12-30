@@ -533,9 +533,7 @@ await runFamiliaComponentBrowser(
         }
         if (nome === 'conversa-curso') {
           assert.equal(
-            await main
-              .getByRole('link', { name: 'Voltar ao curso da Helena' })
-              .getAttribute('href'),
+            await main.getByRole('link', { name: 'Voltar ao curso' }).getAttribute('href'),
             '/cursos/transformando-o-vilao-em-aliado',
           )
           assert.equal(

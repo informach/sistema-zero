@@ -16,7 +16,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Check, CreditCard, Pause, Receipt, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { use, useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useAssinaturaDaFamilia } from '@/components/familia/account/use-assinatura-da-familia'
 import {
@@ -151,10 +151,12 @@ type AvisoDaAcao = { texto: string; reauth: boolean; ok?: boolean }
  * assinaturas da própria conta, como antes. Some sem assinatura nenhuma.
  */
 export function SubscriptionsSection({
+  plano: consultaPlano,
   criancas = null,
   lerFamilia = false,
   onDestaque,
 }: {
+  plano?: Promise<'active' | 'none' | 'unknown'>
   /** Quantas crianças a família usa, o teto do plano e os nomes (lidos no servidor). */
   criancas?: CriancasNoPlano | null
   /** A conta adulta própria: lê a assinatura da família também. */
@@ -288,12 +290,37 @@ export function SubscriptionsSection({
         <FalhaParcial parte="as suas assinaturas" onTentar={() => void load()} />
       </div>
     )
+  const plano = consultaPlano ? use(consultaPlano) : 'none'
+  // O anual pago de uma vez dá acesso sem criar uma assinatura recorrente.
+  if (
+    lerFamilia &&
+    plano === 'active' &&
+    (!destaque || ['EXPIRED', 'CANCELED'].includes(destaque.status))
+  )
+    return (
+      <section className="sz-card flex flex-col gap-3 p-5 md:p-7" aria-labelledby="plano-ativo">
+        <h2 id="plano-ativo" className="sz-h2">
+          Seu plano está ativo
+        </h2>
+        <p>
+          Você já pode estudar, criar e participar da Comunidade. O Kids está incluído para quando
+          quiser usar.
+        </p>
+        <Link
+          href={FAMILIA_ROUTES.aprender}
+          prefetch={false}
+          className="sz-btn-outline self-start min-h-11"
+        >
+          Ir para Aprender
+        </Link>
+      </section>
+    )
   if (!destaque)
     return leitura.kind === 'falhou' ? (
       <div role="alert" className="sz-card p-6">
         <FalhaParcial parte="a assinatura da família" onTentar={() => void load()} />
       </div>
-    ) : lerFamilia && !error ? (
+    ) : lerFamilia && !error && plano === 'none' ? (
       <section className="sz-card flex flex-col gap-3 p-5 md:p-7" aria-labelledby="conta-avulso">
         <h2 id="conta-avulso" className="sz-h2">
           Cursos avulsos e assinatura

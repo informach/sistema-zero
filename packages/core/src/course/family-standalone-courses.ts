@@ -1,5 +1,5 @@
-/** Cursos do Família com oferta individual. A matrícula e o preço vigente vêm dos serviços de acesso e de vendas. */
-export const FAMILY_STANDALONE_COURSES = [
+/** Cursos do Família com oferta individual atual ou anterior. A matrícula e o preço vigente vêm dos serviços de acesso e de vendas. */
+export const FAMILY_COURSE_RECORDS = [
   {
     slug: 'transformando-o-vilao-em-aliado',
     path: 'vilao-em-aliado',
@@ -53,6 +53,14 @@ export const FAMILY_STANDALONE_COURSES = [
     topics: ['Aprender ao longo da vida', 'Escolha de fontes', 'Projetos em família'],
   },
 ] as const
+// Manter os registros históricos para termos, recibos e redirecionamentos.
+// Só esta seleção autoriza venda, prévia pública ou convite a comprar.
+export const FAMILY_STANDALONE_COURSES: readonly (typeof FAMILY_COURSE_RECORDS)[number][] =
+  FAMILY_COURSE_RECORDS.filter(
+    ({ slug }) =>
+      slug === 'transformando-o-vilao-em-aliado' ||
+      slug === 'como-ajudar-seu-filho-autista-nas-frustracoes',
+  )
 export function standaloneFamilyCourse(slug: string) {
   return FAMILY_STANDALONE_COURSES.find((c) => c.slug === slug)
 }
