@@ -91,3 +91,11 @@ Malhas de `informach/artes-3d`, árvore `727155d0182f4f3899ece1dddef8bb3e7a198c7
 - O rascunho em `livro.sinais` mantém a regra da faixa em que começou. O próximo desenho usa a faixa atual. `sinais.test.ts` percorre todos os estados dos quatro lugares nas três variações para cada faixa.
 - Depois de resolver, siga a pista até o animal e guarde a lembrança. As quatro lembranças, a bandeira e as seis páginas liberam a carta. A colheita, a missão da Capi e o piquenique continuam independentes.
 - Com os quatro sinais, escolha o desenho e a cor no Farol. Confira a bandeira no Farol, na entrada dos dois lotes e no dirigível. No passeio, experimente as quatro vistas, o pouso, o modo de movimento reduzido e a reabertura do perfil. A posição no ar nunca é gravada.
+
+## Água nas duas primeiras ilhas
+
+No mapa, abra **Porto do Nico**, **Rio das Estrelas** ou **Lago da Lua**. Teste **Nadar**, **Voltar à margem**, a canoa, o controle por toque e as setas. Quem entra a pé pode voltar ao último ponto seguro em terra. No passeio, **Sair** retorna ao ponto de embarque. A opção **Menos movimento** inicia a canoa no modo manual, mantém a orientação da câmera e suspende ondas, balanço, espuma animada e respingos. O percurso guiado segue disponível.
+
+- A origem das artes é a árvore `3c2ccd1583104aab88e0710615388f9b9b666a4a` de `biblioteca_aventura` em `informach/artes-3d`. As texturas `agua_caustica`, `agua_espuma` e `agua_ondas_normal` foram convertidas de PNG para WebP. O casco e o remo vêm de `templo/objetos/glb/canoa.glb` e `templo/objetos/glb/remo_canoa.glb`, com o remo separado para a animação.
+- O avatar usa os clipes do perfil. O nível da água e o leito em `aguas.ts` orientam a flutuação, as cores da superfície, as colisões com o relevo e o calado da canoa. A travessia entre as ilhas continua vinculada à missão da Capi e ao Farol.
+- Rode `bun test tests/aguas.test.ts` no pacote. Verifique também a travessia a pé pela passarela do rio nos dois sentidos, a passagem da canoa sob ela, a saída do lago pela margem e a reabertura do jogo após fechar na água.
