@@ -98,3 +98,16 @@ Com o Kids `fab9c059520` e o Members `29b04446c7e`, abriram-se os três níveis 
 Em `e3b22a9b552`, na série de referência de 18 aberturas, as medianas iniciais foram 2.372 ms na biblioteca e 2.473 ms na etapa da trilha. Com cache, foram 1.561 e 1.468 ms. As amostras são pequenas e a fila de scripts variou. O benefício observado com o arquivo do jogo retido não garante redução da mediana de uma abertura sem cache.
 
 Às 00h37 UTC, com o mesmo Members e o Kids intermediário `1e858b865ee`, uma leitura isolada aguardou 5.016 ms pelo INSERT. A autorização venceu e o navegador recuperou o acervo. O mapa levou 8.786 ms. Na janela de auditoria encerrada às 00h41min39s, 23 leituras de mapa corresponderam a 23 INSERTs e o pico foi 927 ms. Para repetir a análise, correlacionar as janelas de `access.audit.writes` e `access.decision.expired_before_delivery` com as respostas do documento, do acervo e dos níveis vizinhos, que podem se sobrepor.
+
+#### Segunda medição em 30/12, UTC
+
+Com o Kids `0fd2cd0ab14` e o Members `ec5a89e0be9`, repetiram-se os acessos por endereço nas mesmas larguras. Das 60 aberturas, 20 foram do Básico, 20 do Intermediário e 20 do Avançado. Cada uma recebeu somente a moldura da Faísca e o arquivo do nível solicitado. As 30 consultas dos atalhos de nível voltaram com 200. Não houve erro de página, estouro horizontal nem início de partida. A prova separada com a moldura retida confirmou seis jogos e três links de laboratório nos três níveis, com os mesmos nomes antes e depois da resposta.
+
+| Endereço | Mediana inicial | Máximo inicial | Mediana com cache | Máximo com cache |
+| --- | ---: | ---: | ---: | ---: |
+| Biblioteca | 2.354 ms | 4.995 ms | 1.283 ms | 2.776 ms |
+| Etapa da trilha | 2.380 ms | 4.068 ms | 1.233 ms | 5.434 ms |
+
+Cada mediana inclui 15 aberturas. Durante parte da primeira série de 36, o computador de teste também executava verificações locais. Na repetição isolada de 24 aberturas, as medianas iniciais foram 2.154 e 2.172 ms. Com cache, 1.150 e 1.218 ms. A prioridade das rotas no agrupamento do Turbopack alterou a distribuição dos scripts, de 15 para 16 na mediana sem cache. O volume de JavaScript permaneceu próximo de 434 kB. As diferenças de rede e de carga impedem atribuir a variação de tempo apenas ao agrupamento.
+
+Entre 01h35min10s e 01h35min26s, o Members registrou duas expirações antes da entrega. O pico de gravação de auditoria do mapa chegou a 2.483 ms. A resposta completa do documento da trilha levou 4.540 ms no Railway e houve três chamadas de registro de uso acima de dois segundos no mesmo intervalo. Para investigar, comparar o tempo até o primeiro byte com o fim do documento e a chegada dos scripts. O primeiro byte sozinho não indica se o mapa já pode ser usado.
