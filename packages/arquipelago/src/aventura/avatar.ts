@@ -27,6 +27,7 @@ import {
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import clipes from './apresentacao/clipes.json'
+import { medirSola } from './apresentacao/sola'
 
 /** Montagem fora do Canvas React. Usa o mesmo catálogo, esqueleto, textura e peças do perfil.
  * A ilha continua disponível com o avatar inicial enquanto as peças estão em trânsito. */
@@ -166,7 +167,7 @@ function animarCorpo(
   // Guarda somente vértices próximos à sola na pose de referência. Medir a caixa
   // inteira em todos os quadros incluiria mochila, cabelo e acessórios.
   const amostra = new Vector3()
-  const solas: Array<[SkinnedMesh, number[]]> = []
+  const solas: Array<() => number> = []
   corpo.traverse((o) => {
     if (!(o instanceof SkinnedMesh)) return
     const indices: number[] = []
@@ -175,7 +176,7 @@ function animarCorpo(
       const y = o.getVertexPosition(j, amostra).applyMatrix4(o.matrixWorld).y
       if (y <= caixa.min.y + altura * 0.085) indices.push(j)
     }
-    if (indices.length) solas.push([o, indices])
+    if (indices.length) solas.push(medirSola(o, indices))
   })
   const quadril = rig.ossos.get('Hips'),
     pescoco = rig.ossos.get('Neck')
@@ -225,13 +226,7 @@ function animarCorpo(
     alturaDaSola() {
       grupo.updateMatrixWorld(true)
       let minimo = Infinity
-      for (const [malha, indices] of solas)
-        for (const j of indices) {
-          minimo = Math.min(
-            minimo,
-            malha.getVertexPosition(j, amostra).applyMatrix4(malha.matrixWorld).y,
-          )
-        }
+      for (const medir of solas) minimo = Math.min(minimo, medir())
       return Number.isFinite(minimo) ? minimo - grupo.position.y : 0
     },
     flutuacao() {

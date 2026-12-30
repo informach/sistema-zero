@@ -4,7 +4,8 @@ import fs from 'node:fs'
 import { resolve } from 'node:path'
 export async function poses(p, seq, faixa, pasta, modelo) {
   const pausar = p.getByText('Pausar', { exact: true })
-  await pausar.evaluate((b) => b.click())
+  // A primeira compilação de shaders pode bloquear a fila de entrada no renderizador por software.
+  await pausar.evaluate((b) => b.click(), undefined, { timeout: 180000 })
   const diretorio = resolve(pasta, faixa, modelo)
   fs.mkdirSync(diretorio, { recursive: true })
   const foto = async (nome, modo, acao, n = 15) => {
