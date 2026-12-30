@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Três lugares. Somar três preços. Mostre o bloco Faça você. Some duas frutas primeiro. Reserve moedas para a terceira. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Três lugares. Somar três preços. São três lugares no estojo. Se o primeiro lápis levar todas as moedas, como entram os outros dois? Reserve uma moeda por espaço antes de testar um item mais caro. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. Junte os preços aos poucos. Dois mais dois dão quatro. Com outra peça de três, dá sete. Pagando com oito, volta uma moeda de troco. Se pedirem dois tipos, uma peça precisa ser diferente. Demonstre os gestos nesta ordem, com outros dados. Quantas moedas? Ajuste a pilha. Quantas moedas? Ajuste a pilha. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Some duas frutas primeiro. Reserve moedas para a terceira."
+        "text": "Junte os preços aos poucos. Dois mais dois dão quatro. Com outra peça de três, dá sete. Pagando com oito, volta uma moeda de troco. Se pedirem dois tipos, uma peça precisa ser diferente."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+              "title": "Entenda o pedido",
+              "rever": "Junte dois preços. Depois, some o último.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Some duas frutas primeiro. Reserve moedas para a terceira."],
+                "prompt": "Quantas moedas? Ajuste a pilha.",
+                "hints": ["Junte dois preços. Depois, some o último."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s4-1",
                   "band": "explorador",
                   "title": "Três lugares",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                  "goal": "Quantas moedas? Ajuste a pilha.",
+                  "help": "Junte dois preços. Depois, some o último.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Três lugares",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                      "say": "Quantas moedas? Ajuste a pilha.",
+                      "tip": "Junte dois preços. Depois, some o último.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Junte dois preços. Depois, some o último."
                     }
                   ],
-                  "example": [["oficina", "maçã,uva,uva"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "7"]],
+                  "explanation": "A pilha mostra a quantidade certa de moedas."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+              "title": "Teste uma escolha",
+              "rever": "Tire um preço por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Some duas frutas primeiro. Reserve moedas para a terceira."],
+                "prompt": "Quantas moedas? Ajuste a pilha.",
+                "hints": ["Tire um preço por vez."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s4-2",
                   "band": "explorador",
                   "title": "Três lugares",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                  "goal": "Quantas moedas? Ajuste a pilha.",
+                  "help": "Tire um preço por vez.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Três lugares",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                      "say": "Quantas moedas? Ajuste a pilha.",
+                      "tip": "Tire um preço por vez.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,23 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Tire um preço por vez."
                     }
                   ],
-                  "example": [["oficina", "banana,uva,uva"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "3"]],
+                  "explanation": "A pilha mostra a quantidade certa de moedas."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+              "title": "Confira o resultado",
+              "rever": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Some duas frutas primeiro. Reserve moedas para a terceira."],
+                "hints": ["Inclua pelo menos dois tipos na cesta. O total precisa ser exato."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +159,7 @@
                   "band": "explorador",
                   "title": "Três lugares",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                  "help": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +172,7 @@
                       "title": "Três lugares",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                      "tip": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +192,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato."
                     }
                   ],
                   "example": [["oficina", "maçã,maçã,uva"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

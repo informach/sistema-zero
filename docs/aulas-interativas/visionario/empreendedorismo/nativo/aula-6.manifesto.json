@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Vale divulgar?. Avaliar o retorno da campanha. Mostre o bloco Faça você. Compare o custo de divulgar com o ganho dos aluguéis adicionais. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Vale divulgar?. Avaliar o retorno da campanha. Uma campanha custa 30. Se só houver espaço para mais quatro aluguéis a cinco, a receita extra não cobre a divulgação. Compare uma rodada com campanha e outra sem, mantendo preço e capacidade. Realce apenas o ganho adicional. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Experimento de divulgação”. Explique com este exemplo antes de pedir a tentativa. Desconte as vendas que já ocorreriam. Se passam de dez para treze e cada uso extra deixa R$ 4 depois dos custos variáveis, o ganho adicional é R$ 12. Um anúncio de R$ 16 exige quatro usos extras. Confira se há vagas. Demonstre os gestos nesta ordem, com outros dados. Qual é a receita extra máxima? Organize a decisão de divulgação. Calcule o ganho adicional da campanha."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Compare o custo de divulgar com o ganho dos aluguéis adicionais."
+        "text": "Desconte as vendas que já ocorreriam. Se passam de dez para treze e cada uso extra deixa R$ 4 depois dos custos variáveis, o ganho adicional é R$ 12. Um anúncio de R$ 16 exige quatro usos extras. Confira se há vagas."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+              "title": "Entenda o pedido",
+              "rever": "Multiplique as vagas livres pelo preço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare o custo de divulgar com o ganho dos aluguéis adicionais."],
+                "prompt": "Qual é a receita extra máxima?",
+                "hints": ["Multiplique as vagas livres pelo preço."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s6-1",
                   "band": "visionario",
                   "title": "Vale divulgar?",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                  "goal": "Qual é a receita extra máxima?",
+                  "help": "Multiplique as vagas livres pelo preço.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Vale divulgar?",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                      "say": "Qual é a receita extra máxima?",
+                      "tip": "Multiplique as vagas livres pelo preço.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Multiplique as vagas livres pelo preço."
                     }
                   ],
-                  "example": [["oficina", "50,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1"]],
+                  "explanation": "Mesmo com lotação total, o ganho extra não cobriria a campanha."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+              "title": "Teste uma escolha",
+              "rever": "Calcule o que cabe antes de estimar o retorno.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare o custo de divulgar com o ganho dos aluguéis adicionais."],
+                "prompt": "Organize a decisão de divulgação.",
+                "hints": ["Calcule o que cabe antes de estimar o retorno."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s6-2",
                   "band": "visionario",
                   "title": "Vale divulgar?",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                  "goal": "Organize a decisão de divulgação.",
+                  "help": "Calcule o que cabe antes de estimar o retorno.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Vale divulgar?",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                      "say": "Organize a decisão de divulgação.",
+                      "tip": "Calcule o que cabe antes de estimar o retorno.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Calcule o que cabe antes de estimar o retorno."
                     }
                   ],
-                  "example": [["oficina", "70,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "O custo da campanha deve ser comparado ao efeito adicional."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+              "title": "Confira o resultado",
+              "rever": "Desconte o anúncio da receita adicional.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare o custo de divulgar com o ganho dos aluguéis adicionais."],
+                "prompt": "Calcule o ganho adicional da campanha.",
+                "hints": ["Desconte o anúncio da receita adicional."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s6-3",
                   "band": "visionario",
                   "title": "Vale divulgar?",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                  "goal": "Calcule o ganho adicional da campanha.",
+                  "help": "Desconte o anúncio da receita adicional.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Vale divulgar?",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare o custo de divulgar com o ganho dos aluguéis adicionais.",
+                      "say": "Calcule o ganho adicional da campanha.",
+                      "tip": "Desconte o anúncio da receita adicional.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,115 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Desconte o anúncio da receita adicional."
                     }
                   ],
-                  "example": [["oficina", "90,5,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "2"]],
+                  "explanation": "O retorno paga o anúncio e ainda há ganho."
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Experimento de divulgação",
+              "rever": "Desconte as vendas que ocorreriam de qualquer maneira.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. Cada venda adicional deixa 7 reais após custos variáveis. A ação custa 35. Registre o critério para recuperar o investimento.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-visionario-6",
+                  "band": "visionario",
+                  "title": "Experimento de divulgação",
+                  "goal": "Abra Texto. Cada venda adicional deixa 7 reais após custos variáveis. A ação custa 35. Registre o critério para recuperar o investimento.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Se quatro vendas já ocorreriam sem a campanha e houve oito no total, quanto ela gerou de contribuição adicional?",
+                      "choices": ["R$ 56", "R$ 28"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "Cada venda adicional deixa 7 reais após custos variáveis. A ação custa 35. Registre o critério para recuperar o investimento.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 6 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Desconte as vendas que ocorreriam de qualquer maneira.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Experimento de divulgação",
+                    "lines": ["Registro:"],
+                    "name": "Registro 6"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-visionario-6",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["R$ 28"],
+                      "hint": "Desconte as vendas que ocorreriam de qualquer maneira."
+                    }
+                  ],
+                  "example": [
+                    ["rascunho:Texto", "Registro:Obter cinco vendas adicionais."],
+                    ["salvar:pc", "texto|Registro 6|Registro:Obter cinco vendas adicionais."],
+                    ["campo:fim", "R$ 28"]
+                  ],
+                  "explanation": "Desconte as vendas que ocorreriam de qualquer maneira."
                 }
               }
             }

@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-construtor-basico",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-construtor-basico",
     "title": "Empreendedorismo · Construtor · Básico",
-    "description": "Venda a quantidade pedida sem sobras e com lucro.",
+    "description": "Estime a procura, escolha o lote e calcule a receita.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "Barraca de limonada",
-      "invitation": "Venda a quantidade pedida sem sobras e com lucro.",
+      "invitation": "Estime a procura, escolha o lote e calcule a receita.",
       "label": "Oficina de Ideias"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ct.oficina.1",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Barraca de limonada",
-        "description": "Venda a quantidade pedida sem sobras e com lucro.",
+        "description": "Estimar quantos copos vender.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Venda a quantidade pedida sem sobras e com lucro.",
+            "observableResult": "Estimar quantos copos vender.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Qual grupo orienta o preparo?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Organize o teste da barraca.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Quantos comprariam ao todo?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF04MA25",
@@ -69,11 +75,11 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Consulte a previsão do dia e compare o preço com o custo de cada copo."
-        ],
+        "homeGuidance": ["Mostre em que ponto se esgotam copos ou clientes."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Consulte a previsão do dia e compare o preço com o custo de cada copo.",
+          "Compara a procura prevista com o lote preparado.",
+          "Mostre em que ponto se esgotam copos ou clientes.",
+          "Compare as estratégias usadas nas três rodadas. Veja quantas pessoas comprariam um copo pelo preço de referência.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -94,8 +100,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Consulte a previsão do dia e compare o preço com o custo de cada copo."
+              "Quem aceitou o preço?",
+              "Para saber se alguém pagaria, primeiro mostre o preço.",
+              "Junte as duas filas."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,18 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Consulte a previsão do dia e compare o preço com o custo de cada copo."
-                    ],
+                    "prompt": "Qual grupo orienta o preparo?",
+                    "hints": ["Quem aceitou o preço?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-1",
                       "band": "construtor",
                       "title": "Barraca de limonada",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Consulte a previsão do dia e compare o preço com o custo de cada copo.",
+                      "goal": "Qual grupo orienta o preparo?",
+                      "help": "Quem aceitou o preço?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -131,8 +136,8 @@
                         {
                           "title": "Barraca de limonada",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Consulte a previsão do dia e compare o preço com o custo de cada copo.",
+                          "say": "Qual grupo orienta o preparo?",
+                          "tip": "Quem aceitou o preço?",
                           "done": [
                             {
                               "key": "oficina"
@@ -141,7 +146,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 1
+                        "round": 1,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -151,11 +157,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Quem aceitou o preço?"
                         }
                       ],
-                      "example": [["oficina", "10,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2"]],
+                      "explanation": "Passar pela banca não garante uma compra."
                     }
                   }
                 },
@@ -178,18 +184,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Consulte a previsão do dia e compare o preço com o custo de cada copo."
-                    ],
+                    "prompt": "Organize o teste da barraca.",
+                    "hints": ["Para saber se alguém pagaria, primeiro mostre o preço."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-2",
                       "band": "construtor",
                       "title": "Barraca de limonada",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Consulte a previsão do dia e compare o preço com o custo de cada copo.",
+                      "goal": "Organize o teste da barraca.",
+                      "help": "Para saber se alguém pagaria, primeiro mostre o preço.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -201,8 +205,8 @@
                         {
                           "title": "Barraca de limonada",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Consulte a previsão do dia e compare o preço com o custo de cada copo.",
+                          "say": "Organize o teste da barraca.",
+                          "tip": "Para saber se alguém pagaria, primeiro mostre o preço.",
                           "done": [
                             {
                               "key": "oficina"
@@ -211,7 +215,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 2
+                        "round": 2,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -221,11 +226,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Para saber se alguém pagaria, primeiro mostre o preço."
                         }
                       ],
-                      "example": [["oficina", "6,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "Você estimou a procura antes de preparar."
                     }
                   }
                 },
@@ -248,18 +253,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Consulte a previsão do dia e compare o preço com o custo de cada copo."
-                    ],
+                    "prompt": "Quantos comprariam ao todo?",
+                    "hints": ["Junte as duas filas."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-3",
                       "band": "construtor",
                       "title": "Barraca de limonada",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Consulte a previsão do dia e compare o preço com o custo de cada copo.",
+                      "goal": "Quantos comprariam ao todo?",
+                      "help": "Junte as duas filas.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -271,8 +274,8 @@
                         {
                           "title": "Barraca de limonada",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Consulte a previsão do dia e compare o preço com o custo de cada copo.",
+                          "say": "Quantos comprariam ao todo?",
+                          "tip": "Junte as duas filas.",
                           "done": [
                             {
                               "key": "oficina"
@@ -281,7 +284,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 3
+                        "round": 3,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -291,11 +295,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Junte as duas filas."
                         }
                       ],
-                      "example": [["oficina", "12,3,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "11"]],
+                      "explanation": "A previsão usa os dois turnos."
                     }
                   }
                 },
@@ -333,12 +337,13 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Venda a quantidade pedida sem sobras e com lucro.",
-              "objective": "Venda a quantidade pedida sem sobras e com lucro.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Estimar quantos copos vender.",
+              "objective": "Estimar quantos copos vender.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Consulte a previsão do dia e compare o preço com o custo de cada copo."
+                "Quem aceitou o preço?",
+                "Para saber se alguém pagaria, primeiro mostre o preço.",
+                "Junte as duas filas."
               ],
               "rubricVersion": 1
             }
@@ -363,7 +368,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ct.oficina.2",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Jarra na medida",
         "description": "Escolher o tamanho do lote.",
@@ -377,7 +382,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Quantos copos dá para vender?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -385,7 +390,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Quantos copos sobraram?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -393,7 +398,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Ajuste o lote para atender a fila sem sobra.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -402,6 +407,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF04MA25",
@@ -413,10 +424,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Compare o que vai preparar com a fila prevista."
-        ],
+        "homeGuidance": ["Mostre em que ponto se esgotam copos ou clientes."],
         "professionalGuidance": [
+          "Compara a procura prevista com o lote preparado.",
+          "Mostre em que ponto se esgotam copos ou clientes.",
           "Compare as estratégias usadas nas três rodadas. Compare o que vai preparar com a fila prevista.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -438,8 +449,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Compare o que vai preparar com a fila prevista."
+              "Uma venda consome um copo.",
+              "Retire do preparo os que saíram.",
+              "Quem desistiu saiu da fila."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -452,16 +464,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Compare o que vai preparar com a fila prevista."],
+                    "prompt": "Quantos copos dá para vender?",
+                    "hints": ["Uma venda consome um copo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s10-1",
                       "band": "construtor",
                       "title": "Jarra na medida",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare o que vai preparar com a fila prevista.",
+                      "goal": "Quantos copos dá para vender?",
+                      "help": "Uma venda consome um copo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -473,8 +485,8 @@
                         {
                           "title": "Jarra na medida",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare o que vai preparar com a fila prevista.",
+                          "say": "Quantos copos dá para vender?",
+                          "tip": "Uma venda consome um copo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -484,7 +496,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -494,11 +507,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Uma venda consome um copo."
                         }
                       ],
-                      "example": [["oficina", "15,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "8"]],
+                      "explanation": "O estoque limita as vendas, mesmo com fila."
                     }
                   }
                 },
@@ -521,16 +534,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Compare o que vai preparar com a fila prevista."],
+                    "prompt": "Quantos copos sobraram?",
+                    "hints": ["Retire do preparo os que saíram."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s10-2",
                       "band": "construtor",
                       "title": "Jarra na medida",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare o que vai preparar com a fila prevista.",
+                      "goal": "Quantos copos sobraram?",
+                      "help": "Retire do preparo os que saíram.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -542,8 +555,8 @@
                         {
                           "title": "Jarra na medida",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare o que vai preparar com a fila prevista.",
+                          "say": "Quantos copos sobraram?",
+                          "tip": "Retire do preparo os que saíram.",
                           "done": [
                             {
                               "key": "oficina"
@@ -553,7 +566,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -563,11 +577,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Retire do preparo os que saíram."
                         }
                       ],
-                      "example": [["oficina", "9,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2"]],
+                      "explanation": "A sobra é o que foi preparado e não saiu."
                     }
                   }
                 },
@@ -590,16 +604,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Compare o que vai preparar com a fila prevista."],
+                    "prompt": "Ajuste o lote para atender a fila sem sobra.",
+                    "hints": ["Quem desistiu saiu da fila."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s10-3",
                       "band": "construtor",
                       "title": "Jarra na medida",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Compare o que vai preparar com a fila prevista.",
+                      "goal": "Ajuste o lote para atender a fila sem sobra.",
+                      "help": "Quem desistiu saiu da fila.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -611,8 +625,8 @@
                         {
                           "title": "Jarra na medida",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Compare o que vai preparar com a fila prevista.",
+                          "say": "Ajuste o lote para atender a fila sem sobra.",
+                          "tip": "Quem desistiu saiu da fila.",
                           "done": [
                             {
                               "key": "oficina"
@@ -622,7 +636,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -632,11 +647,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Quem desistiu saiu da fila."
                         }
                       ],
-                      "example": [["oficina", "14,3,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "8"]],
+                      "explanation": "Cada pessoa que ficou terá um copo."
                     }
                   }
                 },
@@ -678,8 +693,9 @@
               "objective": "Escolher o tamanho do lote.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Compare o que vai preparar com a fila prevista."
+                "Uma venda consome um copo.",
+                "Retire do preparo os que saíram.",
+                "Quem desistiu saiu da fila."
               ],
               "rubricVersion": 1
             }
@@ -704,7 +720,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ct.oficina.3",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Moedas no balcão",
         "description": "Calcular a receita das vendas.",
@@ -718,7 +734,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Registre a receita.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -726,7 +742,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Separe as entradas e saídas.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -734,7 +750,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Quanto entrou no caixa?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -743,6 +759,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF04MA25",
@@ -754,10 +776,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Multiplique a quantidade vendida pelo preço de cada copo."
-        ],
+        "homeGuidance": ["Mostre em que ponto se esgotam copos ou clientes."],
         "professionalGuidance": [
+          "Compara a procura prevista com o lote preparado.",
+          "Mostre em que ponto se esgotam copos ou clientes.",
           "Compare as estratégias usadas nas três rodadas. Multiplique a quantidade vendida pelo preço de cada copo.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -779,8 +801,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Multiplique a quantidade vendida pelo preço de cada copo."
+              "Multiplique o número de vendas pelo preço.",
+              "Quem paga em cada situação?",
+              "Conte só os copos vendidos."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -793,16 +816,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Multiplique a quantidade vendida pelo preço de cada copo."],
+                    "prompt": "Registre a receita.",
+                    "hints": ["Multiplique o número de vendas pelo preço."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s11-1",
                       "band": "construtor",
                       "title": "Moedas no balcão",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                      "goal": "Registre a receita.",
+                      "help": "Multiplique o número de vendas pelo preço.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -814,8 +837,8 @@
                         {
                           "title": "Moedas no balcão",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                          "say": "Registre a receita.",
+                          "tip": "Multiplique o número de vendas pelo preço.",
                           "done": [
                             {
                               "key": "oficina"
@@ -825,7 +848,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -835,11 +859,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Multiplique o número de vendas pelo preço."
                         }
                       ],
-                      "example": [["oficina", "9,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "30"]],
+                      "explanation": "Receita é o dinheiro das vendas, antes dos gastos."
                     }
                   }
                 },
@@ -862,16 +886,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Multiplique a quantidade vendida pelo preço de cada copo."],
+                    "prompt": "Separe as entradas e saídas.",
+                    "hints": ["Quem paga em cada situação?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s11-2",
                       "band": "construtor",
                       "title": "Moedas no balcão",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                      "goal": "Separe as entradas e saídas.",
+                      "help": "Quem paga em cada situação?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -883,8 +907,8 @@
                         {
                           "title": "Moedas no balcão",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                          "say": "Separe as entradas e saídas.",
+                          "tip": "Quem paga em cada situação?",
                           "done": [
                             {
                               "key": "oficina"
@@ -894,7 +918,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -904,11 +929,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Quem paga em cada situação?"
                         }
                       ],
-                      "example": [["oficina", "14,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,1"]],
+                      "explanation": "Você distinguiu venda de gasto."
                     }
                   }
                 },
@@ -931,16 +956,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Multiplique a quantidade vendida pelo preço de cada copo."],
+                    "prompt": "Quanto entrou no caixa?",
+                    "hints": ["Conte só os copos vendidos."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s11-3",
                       "band": "construtor",
                       "title": "Moedas no balcão",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                      "goal": "Quanto entrou no caixa?",
+                      "help": "Conte só os copos vendidos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -952,8 +977,8 @@
                         {
                           "title": "Moedas no balcão",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Multiplique a quantidade vendida pelo preço de cada copo.",
+                          "say": "Quanto entrou no caixa?",
+                          "tip": "Conte só os copos vendidos.",
                           "done": [
                             {
                               "key": "oficina"
@@ -963,7 +988,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -973,11 +999,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Conte só os copos vendidos."
                         }
                       ],
-                      "example": [["oficina", "8,3,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "1"]],
+                      "explanation": "O copo que sobrou não trouxe dinheiro."
                     }
                   }
                 },
@@ -1019,8 +1045,9 @@
               "objective": "Calcular a receita das vendas.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Multiplique a quantidade vendida pelo preço de cada copo."
+                "Multiplique o número de vendas pelo preço.",
+                "Quem paga em cada situação?",
+                "Conte só os copos vendidos."
               ],
               "rubricVersion": 1
             }

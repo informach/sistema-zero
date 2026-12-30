@@ -2,9 +2,8 @@
 
 import type { DesenhoDaPergunta } from '@sistemazero/core/activity-games'
 import { ArrowRight, X } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
-import { cn } from '../../../../lib/cn'
-import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
+import type { ReactNode } from 'react'
+import { CartasDaHistoria } from '../../atividade/cartas-da-historia'
 import { SaquinhoArte } from '../faisca-arte'
 import { Dots, FAISCA_DAY_STYLE, FaiscaAlgarismos } from '../faisca-game-kit'
 import { BALOO, COR } from './m1-pecas'
@@ -278,7 +277,7 @@ function Desenho({
     case 'grafico':
       return (
         <span
-          className="flex items-end gap-4 border-[var(--sz-line,#d6deea)] border-b-4 px-4"
+          className="flex items-end gap-4 border-[var(--sz-line)] border-b-4 px-4"
           aria-hidden="true"
         >
           {d.colunas.map(({ figura, quantas }) => (
@@ -335,12 +334,7 @@ function CenaDaPergunta({
   ))
   if (cena.falta)
     quadros.push(
-      <span
-        key="falta"
-        className="flex size-24 shrink-0 items-center justify-center rounded-3xl border-4 border-[var(--sz-card-step,#b9c6d9)] border-dashed text-[var(--sz-ink-muted,#46536e)]"
-        style={{ ...BALOO, fontSize: 60 }}
-        aria-hidden="true"
-      >
+      <span key="falta" className="kz-lacuna" style={{ ...BALOO, fontSize: 60 }} aria-hidden="true">
         ?
       </span>,
     )
@@ -351,7 +345,7 @@ function CenaDaPergunta({
         <span key={i} className="flex items-center gap-3">
           {i > 0 && cena.setas ? (
             <ArrowRight
-              className="size-9 text-[var(--sz-action,#1b5cf3)]"
+              className="size-9 text-[var(--sz-action)]"
               strokeWidth={4}
               aria-hidden="true"
             />
@@ -376,50 +370,21 @@ export function Pergunta({
   onPlay,
   onDecide,
 }: ExploradorGameProps<'pergunta'>) {
-  const [ouvida, setOuvida] = useState<number | null>(null)
   return (
     <div className="flex flex-col items-center gap-5">
       <CenaDaPergunta cena={config.cena} />
       {mode === 'still' ? null : (
-        <div className="grid w-full grid-cols-3 gap-3" role="group" aria-label="Cartas">
-          {config.cartas.map(({ fala, desenho }, i) => {
-            const escolhida = play.carta === i
-            return (
-              <div
-                key={fala}
-                className="fg-carta-historia relative flex min-w-0 flex-col items-center gap-2"
-              >
-                <button
-                  type="button"
-                  aria-pressed={escolhida}
-                  aria-label={fala}
-                  disabled={disabled}
-                  onClick={() => (onDecide ?? onPlay)({ ...play, carta: i })}
-                  className={cn(
-                    'fg-card flex min-h-40 w-full min-w-0 items-center justify-center rounded-3xl border-4 bg-white p-2 shadow-[0_5px_0_var(--sz-card-step,#b9c6d9)] transition',
-                    escolhida || ouvida === i
-                      ? 'border-[var(--sz-action,#1b5cf3)] bg-[var(--kz-acao-suave,#e1ebff)]'
-                      : 'border-[var(--sz-line,#d6deea)]',
-                    escolhida && marks.has(`carta-${i}`) && 'fg-wrong border-rose-400',
-                  )}
-                >
-                  <span className="fg-desenho-historia contents">
-                    <Desenho d={desenho} carta />
-                  </span>
-                  <span className="fg-legenda-historia hidden">{fala}</span>
-                </button>
-                <span onClickCapture={() => setOuvida(i)}>
-                  <ZappyOuvirButton
-                    textos={[fala]}
-                    rotulo={`Ouvir a carta: ${fala}`}
-                    compacto
-                    className="size-14"
-                  />
-                </span>
-              </div>
-            )
-          })}
-        </div>
+        <CartasDaHistoria
+          cartas={config.cartas.map(({ fala, desenho }, i) => ({
+            id: String(i),
+            fala,
+            desenho: <Desenho d={desenho} carta />,
+            escolhida: play.carta === i,
+            rever: marks.has(`carta-${i}`),
+          }))}
+          disabled={disabled}
+          onEscolher={(i) => (onDecide ?? onPlay)({ ...play, carta: i })}
+        />
       )}
     </div>
   )

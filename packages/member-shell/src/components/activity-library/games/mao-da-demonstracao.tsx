@@ -10,7 +10,7 @@ export function MaoDaDemonstracao({ className }: Readonly<{ className?: string }
       viewBox="0 0 24 24"
       aria-hidden="true"
       data-mao-demo=""
-      className={cn('text-[#0f1a33]', className)}
+      className={cn('text-[var(--sz-ink)]', className)}
       stroke="currentColor"
       strokeWidth={1.6}
       strokeLinecap="round"

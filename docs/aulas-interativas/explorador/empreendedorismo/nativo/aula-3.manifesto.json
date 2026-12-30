@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Respeitar preferências. Atender ao gosto do cliente. Mostre o bloco Faça você. Leia se a pessoa quer frutas iguais ou de tipos diferentes. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Respeitar preferências. Atender ao gosto do cliente. Duas pessoas têm o mesmo dinheiro. Uma quer dois sabores iguais. A outra prefere provar sabores diferentes. Compare dois pares de sorvetes. Confira primeiro o pedido e depois a soma. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. Dois iguais repetem o mesmo produto. Dois diferentes mudam o tipo. Se cada pão custa uma moeda, dois pães custam duas. Confira também o gosto de quem pediu. Demonstre os gestos nesta ordem, com outros dados. Separe os pedidos. Escolha uma peça e toque no cliente. Monte um par de produtos iguais. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Leia se a pessoa quer frutas iguais ou de tipos diferentes."
+        "text": "Dois iguais repetem o mesmo produto. Dois diferentes mudam o tipo. Se cada pão custa uma moeda, dois pães custam duas. Confira também o gosto de quem pediu."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+              "title": "Entenda o pedido",
+              "rever": "Cada cliente mostra o que quer receber.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Leia se a pessoa quer frutas iguais ou de tipos diferentes."],
+                "prompt": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                "hints": ["Cada cliente mostra o que quer receber."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s3-1",
                   "band": "explorador",
                   "title": "Respeitar preferências",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                  "goal": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                  "help": "Cada cliente mostra o que quer receber.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Respeitar preferências",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                      "say": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                      "tip": "Cada cliente mostra o que quer receber.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Cada cliente mostra o que quer receber."
                     }
                   ],
-                  "example": [["oficina", "banana,banana"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1,0"]],
+                  "explanation": "As duas entregas combinaram com os pedidos."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+              "title": "Teste uma escolha",
+              "rever": "Some duas vezes o preço do mesmo produto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Leia se a pessoa quer frutas iguais ou de tipos diferentes."],
+                "prompt": "Monte um par de produtos iguais.",
+                "hints": ["Some duas vezes o preço do mesmo produto."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s3-2",
                   "band": "explorador",
                   "title": "Respeitar preferências",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                  "goal": "Monte um par de produtos iguais.",
+                  "help": "Some duas vezes o preço do mesmo produto.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Respeitar preferências",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                      "say": "Monte um par de produtos iguais.",
+                      "tip": "Some duas vezes o preço do mesmo produto.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Some duas vezes o preço do mesmo produto."
                     }
                   ],
-                  "example": [["oficina", "banana,uva"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,2"]],
+                  "explanation": "Você respeitou o par e o preço."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+              "title": "Confira o resultado",
+              "rever": "Escolha um tipo só. Conte o preço a cada toque. O total precisa ser exato.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Leia se a pessoa quer frutas iguais ou de tipos diferentes."],
+                "hints": [
+                  "Escolha um tipo só. Conte o preço a cada toque. O total precisa ser exato."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "explorador",
                   "title": "Respeitar preferências",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                  "help": "Escolha um tipo só. Conte o preço a cada toque. O total precisa ser exato.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Respeitar preferências",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                      "tip": "Escolha um tipo só. Conte o preço a cada toque. O total precisa ser exato.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Escolha um tipo só. Conte o preço a cada toque. O total precisa ser exato."
                     }
                   ],
                   "example": [["oficina", "uva,uva"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

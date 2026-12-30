@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Mudar o preço. Atingir mais pessoas sem perder margem. Mostre o bloco Faça você. Compare reduzir o preço com divulgar o serviço para ampliar a procura. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Mudar o preço. Atingir mais pessoas sem perder margem. Diminuir o preço muda a receita de todos os aluguéis. Divulgar altera o gasto. Para comparar, escolha uma referência comum. Teste uma alteração por vez. Compare público atendido e lucro em relação ao mesmo ponto de partida. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Teste preços mantendo campanha e público iguais. Um lote de R$ 180 com 50 usos a R$ 4 deixa R$ 20. Com 60 a R$ 3, empata. Na simulação, cada real a menos atrai dez usos e a campanha acrescenta vinte, até o limite do público. Demonstre os gestos nesta ordem, com outros dados. Escolha dois cenários para medir só o efeito do preço. Ajuste o lote à procura prevista. Qual plano amplia o uso com resultado positivo?"
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Compare reduzir o preço com divulgar o serviço para ampliar a procura."
+        "text": "Teste preços mantendo campanha e público iguais. Um lote de R$ 180 com 50 usos a R$ 4 deixa R$ 20. Com 60 a R$ 3, empata. Na simulação, cada real a menos atrai dez usos e a campanha acrescenta vinte, até o limite do público."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+              "title": "Entenda o pedido",
+              "rever": "Mude uma variável por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare reduzir o preço com divulgar o serviço para ampliar a procura."],
+                "prompt": "Escolha dois cenários para medir só o efeito do preço.",
+                "hints": ["Mude uma variável por vez."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s7-1",
                   "band": "visionario",
                   "title": "Mudar o preço",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                  "goal": "Escolha dois cenários para medir só o efeito do preço.",
+                  "help": "Mude uma variável por vez.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Mudar o preço",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                      "say": "Escolha dois cenários para medir só o efeito do preço.",
+                      "tip": "Mude uma variável por vez.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 7
+                    "scenario": 7,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Mude uma variável por vez."
                     }
                   ],
-                  "example": [["oficina", "80,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,1"]],
+                  "explanation": "O par escolhido isola a mudança de preço."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+              "title": "Teste uma escolha",
+              "rever": "Cada toque muda o lote em dez copos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare reduzir o preço com divulgar o serviço para ampliar a procura."],
+                "prompt": "Ajuste o lote à procura prevista.",
+                "hints": ["Cada toque muda o lote em dez copos."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s7-2",
                   "band": "visionario",
                   "title": "Mudar o preço",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                  "goal": "Ajuste o lote à procura prevista.",
+                  "help": "Cada toque muda o lote em dez copos.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Mudar o preço",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                      "say": "Ajuste o lote à procura prevista.",
+                      "tip": "Cada toque muda o lote em dez copos.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 7
+                    "scenario": 7,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Cada toque muda o lote em dez copos."
                     }
                   ],
-                  "example": [["oficina", "110,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "7"]],
+                  "explanation": "A quantidade planejada coincide com a previsão."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+              "title": "Confira o resultado",
+              "rever": "Exija aumento de uso e receita acima do custo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare reduzir o preço com divulgar o serviço para ampliar a procura."],
+                "prompt": "Qual plano amplia o uso com resultado positivo?",
+                "hints": ["Exija aumento de uso e receita acima do custo."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s7-3",
                   "band": "visionario",
                   "title": "Mudar o preço",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                  "goal": "Qual plano amplia o uso com resultado positivo?",
+                  "help": "Exija aumento de uso e receita acima do custo.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Mudar o preço",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare reduzir o preço com divulgar o serviço para ampliar a procura.",
+                      "say": "Qual plano amplia o uso com resultado positivo?",
+                      "tip": "Exija aumento de uso e receita acima do custo.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 7
+                    "scenario": 7,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Exija aumento de uso e receita acima do custo."
                     }
                   ],
-                  "example": [["oficina", "70,5,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "2"]],
+                  "explanation": "O preço cobre os gastos sem perder o alcance."
                 }
               }
             }

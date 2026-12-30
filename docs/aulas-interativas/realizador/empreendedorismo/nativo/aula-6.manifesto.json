@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um projeto viável. Distinguir liquidez de rentabilidade. Mostre o bloco Faça você. Mesmo uma proposta lucrativa pode deixar o caixa negativo no início. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Um projeto viável. Distinguir liquidez de rentabilidade. O serviço promete lucro, mas o fornecedor recebe antes do cliente pagar. Em qual dia faltariam recursos? Compare o saldo ao iniciar com o resultado final. Mostre um projeto lucrativo e inviável no início. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Caixa antes da entrega”. Explique com este exemplo antes de pedir a tentativa. Liquidez é conseguir pagar na data certa. Rentabilidade considera o resultado do projeto. Receber R$ 950 depois de gastar R$ 700 deixa R$ 250. Com apenas R$ 500 hoje, negocie pelo menos R$ 200 adiantados antes de iniciar. Demonstre os gestos nesta ordem, com outros dados. Localize o primeiro problema de caixa. Ajuste a reserva adicional para cobrir a falta exata. Identifique a situação."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início."
+        "text": "Liquidez é conseguir pagar na data certa. Rentabilidade considera o resultado do projeto. Receber R$ 950 depois de gastar R$ 700 deixa R$ 250. Com apenas R$ 500 hoje, negocie pelo menos R$ 200 adiantados antes de iniciar."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início.",
+              "title": "Entenda o pedido",
+              "rever": "Calcule após cada movimento, em ordem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Mesmo uma proposta lucrativa pode deixar o caixa negativo no início."],
+                "prompt": "Localize o primeiro problema de caixa.",
+                "hints": ["Calcule após cada movimento, em ordem."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s6-1",
                   "band": "realizador",
                   "title": "Um projeto viável",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início.",
+                  "goal": "Localize o primeiro problema de caixa.",
+                  "help": "Calcule após cada movimento, em ordem.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Um projeto viável",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início.",
+                      "say": "Localize o primeiro problema de caixa.",
+                      "tip": "Calcule após cada movimento, em ordem.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Calcule após cada movimento, em ordem."
                     }
                   ],
-                  "example": [["oficina", "0,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1"]],
+                  "explanation": "Na terça falta dinheiro, apesar do saldo positivo na sexta."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início.",
+              "title": "Teste uma escolha",
+              "rever": "Some saldo e sinal. Compare com a despesa inicial.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Mesmo uma proposta lucrativa pode deixar o caixa negativo no início."],
+                "prompt": "Ajuste a reserva adicional para cobrir a falta exata.",
+                "hints": ["Some saldo e sinal. Compare com a despesa inicial."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s6-2",
                   "band": "realizador",
                   "title": "Um projeto viável",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início.",
+                  "goal": "Ajuste a reserva adicional para cobrir a falta exata.",
+                  "help": "Some saldo e sinal. Compare com a despesa inicial.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Um projeto viável",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início.",
+                      "say": "Ajuste a reserva adicional para cobrir a falta exata.",
+                      "tip": "Some saldo e sinal. Compare com a despesa inicial.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Some saldo e sinal. Compare com a despesa inicial."
                     }
                   ],
-                  "example": [["oficina", "1,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "4"]],
+                  "explanation": "Com mais R$ 40 o serviço começa sem saldo negativo."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início.",
+              "title": "Confira o resultado",
+              "rever": "Compare as datas antes de somar tudo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Mesmo uma proposta lucrativa pode deixar o caixa negativo no início."],
+                "prompt": "Identifique a situação.",
+                "hints": ["Compare as datas antes de somar tudo."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s6-3",
                   "band": "realizador",
                   "title": "Um projeto viável",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início.",
+                  "goal": "Identifique a situação.",
+                  "help": "Compare as datas antes de somar tudo.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Um projeto viável",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Mesmo uma proposta lucrativa pode deixar o caixa negativo no início.",
+                      "say": "Identifique a situação.",
+                      "tip": "Compare as datas antes de somar tudo.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,121 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare as datas antes de somar tudo."
                     }
                   ],
-                  "example": [["oficina", "2,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "1"]],
+                  "explanation": "Há ganho de R$ 100 no fim, mas falta financiar o início."
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Caixa antes da entrega",
+              "rever": "O sinal antecipa parte da receita combinada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. É preciso gastar R$ 600 antes de começar o serviço. Há R$ 350 disponíveis. O cliente vai pagar após a entrega. Proponha uma condição que viabilize o início sem crédito.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-realizador-6",
+                  "band": "realizador",
+                  "title": "Caixa antes da entrega",
+                  "goal": "Abra Texto. É preciso gastar R$ 600 antes de começar o serviço. Há R$ 350 disponíveis. O cliente vai pagar após a entrega. Proponha uma condição que viabilize o início sem crédito.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Se o preço for 900 e o sinal 300, quanto resta receber?",
+                      "choices": ["600", "900"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "É preciso gastar R$ 600 antes de começar o serviço. Há R$ 350 disponíveis. O cliente vai pagar após a entrega. Proponha uma condição que viabilize o início sem crédito.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 6 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "O sinal antecipa parte da receita combinada.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Caixa antes da entrega",
+                    "lines": ["Registro:"],
+                    "name": "Registro 6"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-realizador-6",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["600"],
+                      "hint": "O sinal antecipa parte da receita combinada."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "rascunho:Texto",
+                      "Registro:Negociar pelo menos 250 de sinal antes da compra."
+                    ],
+                    [
+                      "salvar:pc",
+                      "texto|Registro 6|Registro:Negociar pelo menos 250 de sinal antes da compra."
+                    ],
+                    ["campo:fim", "600"]
+                  ],
+                  "explanation": "O sinal antecipa parte da receita combinada."
                 }
               }
             }

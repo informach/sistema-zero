@@ -79,3 +79,23 @@ test('antes da confirmação a janela antecipa só a arte da etapa, sem jogo ou 
     globalThis.fetch = anterior
   }
 })
+
+test('o mapa recupera uma falha transitória na arte sem duplicar a abertura', async () => {
+  const alvo = { faixa: 'inventor', materia: 'matematica', nivel: 'intermediario' } as const
+  const carregar = MAPAS.inventor.matematica
+  let chamadas = 0
+  try {
+    Object.assign(MAPAS.inventor, {
+      matematica: async () => {
+        if (++chamadas === 1) throw new Error('download interrompido')
+        return carregar()
+      },
+    })
+    const primeiro = lerDesenho(alvo)
+    expect(lerDesenho(alvo)).toBe(primeiro)
+    expect((await primeiro).desenho).toBe((await carregar()).default.intermediario)
+    expect(chamadas).toBe(2)
+  } finally {
+    Object.assign(MAPAS.inventor, { matematica: carregar })
+  }
+})

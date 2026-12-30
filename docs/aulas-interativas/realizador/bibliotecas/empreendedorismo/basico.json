@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-realizador-basico",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-realizador-basico",
     "title": "Empreendedorismo · Realizador · Básico",
-    "description": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+    "description": "Confira as condições, os custos e a entrada de um serviço.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "Proposta de serviço",
-      "invitation": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+      "invitation": "Confira as condições, os custos e a entrada de um serviço.",
       "label": "Oficina de Ideias"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "rl.oficina.1",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Proposta de serviço",
-        "description": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+        "description": "Identificar os limites da negociação.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+            "observableResult": "Identificar os limites da negociação.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Selecione uma proposta aceitável.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Organize o fluxo do serviço.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Que ponto precisa ser renegociado?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -69,11 +75,11 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
-        ],
+        "homeGuidance": ["Separe valor para o cliente do custo para quem entrega."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+          "Avalia a viabilidade da proposta sob limites de preço.",
+          "Separe valor para o cliente do custo para quem entrega.",
+          "Compare as estratégias usadas nas três rodadas. Separe o preço máximo da porcentagem que o cliente aceita adiantar.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -94,8 +100,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+              "Verifique os dois limites separadamente.",
+              "Diferencie o que precisa acontecer antes e depois da entrega.",
+              "Confira valor e data separadamente."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,18 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
-                    ],
+                    "prompt": "Selecione uma proposta aceitável.",
+                    "hints": ["Verifique os dois limites separadamente."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-1",
                       "band": "realizador",
                       "title": "Proposta de serviço",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                      "goal": "Selecione uma proposta aceitável.",
+                      "help": "Verifique os dois limites separadamente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -131,8 +136,8 @@
                         {
                           "title": "Proposta de serviço",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                          "say": "Selecione uma proposta aceitável.",
+                          "tip": "Verifique os dois limites separadamente.",
                           "done": [
                             {
                               "key": "oficina"
@@ -141,7 +146,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 1
+                        "round": 1,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -151,11 +157,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Verifique os dois limites separadamente."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0"]],
+                      "explanation": "Preço e sinal respeitam o acordo."
                     }
                   }
                 },
@@ -178,18 +184,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
-                    ],
+                    "prompt": "Organize o fluxo do serviço.",
+                    "hints": ["Diferencie o que precisa acontecer antes e depois da entrega."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-2",
                       "band": "realizador",
                       "title": "Proposta de serviço",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                      "goal": "Organize o fluxo do serviço.",
+                      "help": "Diferencie o que precisa acontecer antes e depois da entrega.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -201,8 +205,8 @@
                         {
                           "title": "Proposta de serviço",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                          "say": "Organize o fluxo do serviço.",
+                          "tip": "Diferencie o que precisa acontecer antes e depois da entrega.",
                           "done": [
                             {
                               "key": "oficina"
@@ -211,7 +215,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 2
+                        "round": 2,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -221,11 +226,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Diferencie o que precisa acontecer antes e depois da entrega."
                         }
                       ],
-                      "example": [["oficina", "2,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "A sequência de recebimentos ficou explícita."
                     }
                   }
                 },
@@ -248,18 +253,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
-                    ],
+                    "prompt": "Que ponto precisa ser renegociado?",
+                    "hints": ["Confira valor e data separadamente."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-3",
                       "band": "realizador",
                       "title": "Proposta de serviço",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                      "goal": "Que ponto precisa ser renegociado?",
+                      "help": "Confira valor e data separadamente.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -271,8 +274,8 @@
                         {
                           "title": "Proposta de serviço",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento.",
+                          "say": "Que ponto precisa ser renegociado?",
+                          "tip": "Confira valor e data separadamente.",
                           "done": [
                             {
                               "key": "oficina"
@@ -281,7 +284,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 3
+                        "round": 3,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -291,11 +295,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Confira valor e data separadamente."
                         }
                       ],
-                      "example": [["oficina", "2,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "0"]],
+                      "explanation": "A proposta cabe no orçamento, mas chega tarde."
                     }
                   }
                 },
@@ -330,12 +334,13 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
-              "objective": "Combine preço e entrada para cobrir os gastos e respeitar o orçamento do cliente.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Identificar os limites da negociação.",
+              "objective": "Identificar os limites da negociação.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Confira o dinheiro disponível antes da entrega e o lucro depois do pagamento."
+                "Verifique os dois limites separadamente.",
+                "Diferencie o que precisa acontecer antes e depois da entrega.",
+                "Confira valor e data separadamente."
               ],
               "rubricVersion": 1
             }
@@ -360,7 +365,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "rl.oficina.2",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Preço negociado",
         "description": "Comparar preços e custos.",
@@ -374,7 +379,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Marque as despesas omitidas.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -382,7 +387,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Atualize o custo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,7 +395,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Quanto resta após os custos?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -399,6 +404,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -410,10 +421,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Some os gastos iniciais aos da entrega antes de propor um valor."
-        ],
+        "homeGuidance": ["Separe valor para o cliente do custo para quem entrega."],
         "professionalGuidance": [
+          "Avalia a viabilidade da proposta sob limites de preço.",
+          "Separe valor para o cliente do custo para quem entrega.",
           "Compare as estratégias usadas nas três rodadas. Some os gastos iniciais aos da entrega antes de propor um valor.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -435,8 +446,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Some os gastos iniciais aos da entrega antes de propor um valor."
+              "Selecione apenas o que ficou fora da conta.",
+              "Inclua o tempo e a visita.",
+              "Inclua o trabalho no custo."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -449,16 +461,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some os gastos iniciais aos da entrega antes de propor um valor."],
+                    "prompt": "Marque as despesas omitidas.",
+                    "hints": ["Selecione apenas o que ficou fora da conta."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s10-1",
                       "band": "realizador",
                       "title": "Preço negociado",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                      "goal": "Marque as despesas omitidas.",
+                      "help": "Selecione apenas o que ficou fora da conta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -470,8 +482,8 @@
                         {
                           "title": "Preço negociado",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                          "say": "Marque as despesas omitidas.",
+                          "tip": "Selecione apenas o que ficou fora da conta.",
                           "done": [
                             {
                               "key": "oficina"
@@ -481,7 +493,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -491,11 +504,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Selecione apenas o que ficou fora da conta."
                         }
                       ],
-                      "example": [["oficina", "0,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,3"]],
+                      "explanation": "Agora deslocamento e tempo de trabalho entram no custo."
                     }
                   }
                 },
@@ -518,16 +531,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some os gastos iniciais aos da entrega antes de propor um valor."],
+                    "prompt": "Atualize o custo.",
+                    "hints": ["Inclua o tempo e a visita."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s10-2",
                       "band": "realizador",
                       "title": "Preço negociado",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                      "goal": "Atualize o custo.",
+                      "help": "Inclua o tempo e a visita.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -539,8 +552,8 @@
                         {
                           "title": "Preço negociado",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                          "say": "Atualize o custo.",
+                          "tip": "Inclua o tempo e a visita.",
                           "done": [
                             {
                               "key": "oficina"
@@ -550,7 +563,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -560,11 +574,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Inclua o tempo e a visita."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0"]],
+                      "explanation": "A revisão acrescenta R$ 190."
                     }
                   }
                 },
@@ -587,16 +601,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some os gastos iniciais aos da entrega antes de propor um valor."],
+                    "prompt": "Quanto resta após os custos?",
+                    "hints": ["Inclua o trabalho no custo."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s10-3",
                       "band": "realizador",
                       "title": "Preço negociado",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                      "goal": "Quanto resta após os custos?",
+                      "help": "Inclua o trabalho no custo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -608,8 +622,8 @@
                         {
                           "title": "Preço negociado",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some os gastos iniciais aos da entrega antes de propor um valor.",
+                          "say": "Quanto resta após os custos?",
+                          "tip": "Inclua o trabalho no custo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -619,7 +633,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -629,11 +644,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Inclua o trabalho no custo."
                         }
                       ],
-                      "example": [["oficina", "2,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "0"]],
+                      "explanation": "A estimativa remunera as horas antes de calcular o resultado."
                     }
                   }
                 },
@@ -672,8 +687,9 @@
               "objective": "Comparar preços e custos.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Some os gastos iniciais aos da entrega antes de propor um valor."
+                "Selecione apenas o que ficou fora da conta.",
+                "Inclua o tempo e a visita.",
+                "Inclua o trabalho no custo."
               ],
               "rubricVersion": 1
             }
@@ -698,7 +714,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "rl.oficina.3",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Termos do contrato",
         "description": "Calcular o adiantamento.",
@@ -712,7 +728,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Associe cada valor ao contrato.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -720,7 +736,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Qual é a nova entrada?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -728,7 +744,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Qual o sinal máximo?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -737,6 +753,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -748,10 +770,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Multiplique o preço pela fração negociada como entrada."
-        ],
+        "homeGuidance": ["Separe valor para o cliente do custo para quem entrega."],
         "professionalGuidance": [
+          "Avalia a viabilidade da proposta sob limites de preço.",
+          "Separe valor para o cliente do custo para quem entrega.",
           "Compare as estratégias usadas nas três rodadas. Multiplique o preço pela fração negociada como entrada.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -773,8 +795,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Multiplique o preço pela fração negociada como entrada."
+              "O sinal é parte do preço. Subtraia-o do total.",
+              "Use um quarto do novo preço.",
+              "Cinquenta por cento é metade."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -787,16 +810,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Multiplique o preço pela fração negociada como entrada."],
+                    "prompt": "Associe cada valor ao contrato.",
+                    "hints": ["O sinal é parte do preço. Subtraia-o do total."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s11-1",
                       "band": "realizador",
                       "title": "Termos do contrato",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Multiplique o preço pela fração negociada como entrada.",
+                      "goal": "Associe cada valor ao contrato.",
+                      "help": "O sinal é parte do preço. Subtraia-o do total.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -808,8 +831,8 @@
                         {
                           "title": "Termos do contrato",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Multiplique o preço pela fração negociada como entrada.",
+                          "say": "Associe cada valor ao contrato.",
+                          "tip": "O sinal é parte do preço. Subtraia-o do total.",
                           "done": [
                             {
                               "key": "oficina"
@@ -819,7 +842,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -829,11 +853,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "O sinal é parte do preço. Subtraia-o do total."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,0,2"]],
+                      "explanation": "As duas parcelas recompõem o preço."
                     }
                   }
                 },
@@ -856,16 +880,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Multiplique o preço pela fração negociada como entrada."],
+                    "prompt": "Qual é a nova entrada?",
+                    "hints": ["Use um quarto do novo preço."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s11-2",
                       "band": "realizador",
                       "title": "Termos do contrato",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Multiplique o preço pela fração negociada como entrada.",
+                      "goal": "Qual é a nova entrada?",
+                      "help": "Use um quarto do novo preço.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -877,8 +901,8 @@
                         {
                           "title": "Termos do contrato",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Multiplique o preço pela fração negociada como entrada.",
+                          "say": "Qual é a nova entrada?",
+                          "tip": "Use um quarto do novo preço.",
                           "done": [
                             {
                               "key": "oficina"
@@ -888,7 +912,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -898,11 +923,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Use um quarto do novo preço."
                         }
                       ],
-                      "example": [["oficina", "2,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0"]],
+                      "explanation": "O percentual é o mesmo. O sinal cresceu R$ 50."
                     }
                   }
                 },
@@ -925,16 +950,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Multiplique o preço pela fração negociada como entrada."],
+                    "prompt": "Qual o sinal máximo?",
+                    "hints": ["Cinquenta por cento é metade."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s11-3",
                       "band": "realizador",
                       "title": "Termos do contrato",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Multiplique o preço pela fração negociada como entrada.",
+                      "goal": "Qual o sinal máximo?",
+                      "help": "Cinquenta por cento é metade.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -946,8 +971,8 @@
                         {
                           "title": "Termos do contrato",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Multiplique o preço pela fração negociada como entrada.",
+                          "say": "Qual o sinal máximo?",
+                          "tip": "Cinquenta por cento é metade.",
                           "done": [
                             {
                               "key": "oficina"
@@ -957,7 +982,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -967,11 +993,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Cinquenta por cento é metade."
                         }
                       ],
-                      "example": [["oficina", "0,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "1"]],
+                      "explanation": "Só metade pode entrar antes da entrega."
                     }
                   }
                 },
@@ -1010,8 +1036,9 @@
               "objective": "Calcular o adiantamento.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Multiplique o preço pela fração negociada como entrada."
+                "O sinal é parte do preço. Subtraia-o do total.",
+                "Use um quarto do novo preço.",
+                "Cinquenta por cento é metade."
               ],
               "rubricVersion": 1
             }

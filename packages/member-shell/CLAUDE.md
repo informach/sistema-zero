@@ -1163,7 +1163,10 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
 - MP-45 (23/12): a sessão de ALUNO alcança só as rotas da sala que a criança usa
   (`KIDS_MULTIPLAYER_ROUTES` em `kids-bff-policy.ts`, método a método); suporte nunca; as do
   responsável (`/api/multiplayer/responsavel/*`) nunca. Rotas novas: `cancelAdmission` (POST, sem
-  corpo) e `roster` (GET, os lugares de quem tem lugar).
+  corpo) e `roster` (GET, os lugares de quem tem lugar). ⚠️ Rota nova da sala no app Kids entra
+  também nesta lista: o `como-acabou` (MP-63, a tela de fim) ficou de fora até 30/12/2026, o proxy
+  respondia `KIDS_CONTEXT_FORBIDDEN` e a criança ouvia "quem abriu encerrou" quando a sala fechava
+  pela equipe, pelo responsável ou pela saída do jogo do Mural (achado pelo ensaio do Mural).
 - `lib/multiplayer-online.ts`: o adaptador do Estúdio (`multiplayerOnline`), criado pelo
   `studio-full-client` só com `multiplayerLab`. A `idempotency-key` é a do PEDIDO, que o Estúdio
   repete depois de uma falha; nunca sorteie uma por tentativa.

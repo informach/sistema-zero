@@ -1,20 +1,25 @@
-// Metros, segundos, radianos. Rapier e a raiz da cena usam Y para cima.
-// Bits altos identificam a família, bits baixos os pares aceitos.
-export const camada = {
-  mundo: 1,
-  corpo: 2,
-  casa: 4,
-  apoio: 8,
-  veiculo: 16,
-  camera: 32,
-  sensor: 64,
-  agua: 128,
-  animal: 256,
-}
-export const grupo = (familia, aceita = 0xffff) => (familia << 16) | aceita
+import type R from '@dimforge/rapier3d-compat'
+import type { PerspectiveCamera } from 'three'
+import type { Pose } from './simulacao'
+
+type Ponto = Pick<Pose, 'x' | 'z'>
+type Personagem = Pose & { vy: number }
+
+import { camada, grupo } from './fisica/camadas'
+
+export { camada, grupo }
+
 const solidos = camada.mundo | camada.casa | camada.apoio | camada.veiculo
 const identidade = { x: 0, y: 0, z: 0, w: 1 }
-export function moverCapsula(controller, body, user, velocity, dt, altura, apoio) {
+export function moverCapsula(
+  controller: R.KinematicCharacterController,
+  body: R.Collider,
+  user: Personagem,
+  velocity: Ponto,
+  dt: number,
+  altura: number,
+  apoio?: ReturnType<typeof apoioMovel>,
+) {
   body.setTranslation({ x: user.x, y: user.y + altura, z: user.z })
   const transporte = apoio?.deslocar(user)
   if (transporte) user.angle += transporte.angulo
@@ -31,7 +36,7 @@ export function moverCapsula(controller, body, user, velocity, dt, altura, apoio
   const delta = controller.computedMovement()
   if (user.vy > 0 && delta.y < user.vy * dt - 0.0001) {
     for (let i = 0; i < controller.numComputedCollisions(); i++) {
-      if (controller.computedCollision(i).normal1.y < -0.35) {
+      if (controller.computedCollision(i)!.normal1.y < -0.35) {
         user.vy = 0
         break
       }
@@ -40,12 +45,17 @@ export function moverCapsula(controller, body, user, velocity, dt, altura, apoio
   apoio?.registrar(controller)
   return delta
 }
-export function noChao(controller, u, piso, antes) {
+export function noChao(
+  controller: R.KinematicCharacterController,
+  u: Personagem,
+  piso: number,
+  antes: boolean,
+) {
   if (u.vy > 0) return false
   return controller.computedGrounded() || u.y - piso < (antes ? 0.045 : 0.022)
 }
-export function bracoCamera(R, world, body) {
-  const esfera = new R.Ball(0.2)
+export function bracoCamera(Rapier: typeof R, world: R.World, body: R.Collider) {
+  const esfera = new Rapier.Ball(0.2)
   let distancia = Infinity
   const origem = { x: 0, y: 0, z: 0 },
     vetor = { x: 0, y: 0, z: 0 }
@@ -53,7 +63,7 @@ export function bracoCamera(R, world, body) {
     reset() {
       distancia = Infinity
     },
-    ajustar(camera, u, altura, dt) {
+    ajustar(camera: PerspectiveCamera, u: Pose, altura: number, dt: number) {
       const p = camera.position
       origem.x = u.x
       origem.y = u.y + altura
@@ -71,7 +81,7 @@ export function bracoCamera(R, world, body) {
         0.025,
         1,
         false,
-        R.QueryFilterFlags.EXCLUDE_SENSORS,
+        Rapier.QueryFilterFlags.EXCLUDE_SENSORS,
         grupo(camada.camera, solidos),
         body,
       )
@@ -89,17 +99,23 @@ export function bracoCamera(R, world, body) {
     },
   }
 }
-export function acessoMovel(R, world, body, user, ponto) {
+export function acessoMovel(
+  Rapier: typeof R,
+  world: R.World,
+  body: R.Collider,
+  user: Pose,
+  ponto: R.Vector,
+) {
   const origem = { x: user.x, y: user.y + 1.22, z: user.z }
   const delta = { x: ponto.x - origem.x, y: ponto.y - origem.y, z: ponto.z - origem.z }
   const d = Math.hypot(delta.x, delta.y, delta.z)
   if (d > 4.5) return false
   if (d < 0.1) return true
   const hit = world.castRay(
-    new R.Ray(origem, delta),
+    new Rapier.Ray(origem, delta),
     1,
     true,
-    R.QueryFilterFlags.EXCLUDE_SENSORS,
+    Rapier.QueryFilterFlags.EXCLUDE_SENSORS,
     grupo(camada.corpo, solidos),
     body,
     undefined,
@@ -111,16 +127,23 @@ export function acessoMovel(R, world, body, user, ponto) {
 // O apoio registrado vale só enquanto houver contato pela face de cima.
 // Transporta o ponto dos pés, sem somar duas vezes a velocidade da plataforma.
 export function apoioMovel() {
-  let contato, anterior, angulo
+  let contato: R.Collider | null = null,
+    anterior: R.Vector,
+    angulo: number
   return {
     reset() {
       contato = null
     },
-    registrar(motor) {
+    registrar(motor: R.KinematicCharacterController) {
       contato = null
       for (let j = 0; j < motor.numComputedCollisions(); j++) {
         const c = motor.computedCollision(j)
-        if (c.normal1.y < 0.62 || c.collider?.funcao !== 'apoio') continue
+        if (
+          !c?.collider ||
+          c.normal1.y < 0.62 ||
+          (c.collider as R.Collider & { funcao?: string }).funcao !== 'apoio'
+        )
+          continue
         contato = c.collider
         anterior = contato.translation()
         const q = contato.rotation()
@@ -128,8 +151,11 @@ export function apoioMovel() {
         break
       }
     },
-    deslocar(u) {
-      if (!contato?.isEnabled()) return
+    deslocar(u: Ponto) {
+      if (!contato || (contato.isValid && !contato.isValid()) || !contato.isEnabled()) {
+        contato = null
+        return
+      }
       const p = contato.translation(),
         q = contato.rotation()
       const a = 2 * Math.atan2(q.y, q.w) - angulo

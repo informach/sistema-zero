@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Esperar pelo fornecedor. Contar o prazo de transporte. Mostre o bloco Faça você. Some o tempo de entrega do material aos dias de trabalho. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Esperar pelo fornecedor. Contar o prazo de transporte. O fornecedor leva dois dias e produzir leva três. Se o trabalho depende do papel, esses prazos se somam. Monte uma linha de tempo sem sobreposição. Aponte a primeira data possível. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Sem sobreposição, some espera e trabalho. Dois dias de frete e quatro de produção ocupam seis dias. Com prazo de sete, sobra um de folga. Um fornecedor mais barato pode consumir toda a folga. Demonstre os gestos nesta ordem, com outros dados. Organize o prazo deste pedido. Marque o dia da entrega. Quantos dias podem ser usados para o transporte?"
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Some o tempo de entrega do material aos dias de trabalho."
+        "text": "Sem sobreposição, some espera e trabalho. Dois dias de frete e quatro de produção ocupam seis dias. Com prazo de sete, sobra um de folga. Um fornecedor mais barato pode consumir toda a folga."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Some o tempo de entrega do material aos dias de trabalho.",
+              "title": "Entenda o pedido",
+              "rever": "Qual etapa fornece o insumo da próxima?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Some o tempo de entrega do material aos dias de trabalho."],
+                "prompt": "Organize o prazo deste pedido.",
+                "hints": ["Qual etapa fornece o insumo da próxima?"],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s4-1",
                   "band": "arquiteto",
                   "title": "Esperar pelo fornecedor",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Some o tempo de entrega do material aos dias de trabalho.",
+                  "goal": "Organize o prazo deste pedido.",
+                  "help": "Qual etapa fornece o insumo da próxima?",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Esperar pelo fornecedor",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Some o tempo de entrega do material aos dias de trabalho.",
+                      "say": "Organize o prazo deste pedido.",
+                      "tip": "Qual etapa fornece o insumo da próxima?",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Qual etapa fornece o insumo da próxima?"
                     }
                   ],
-                  "example": [["oficina", "0,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "O calendário precisa incluir a espera do papel."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Some o tempo de entrega do material aos dias de trabalho.",
+              "title": "Teste uma escolha",
+              "rever": "Some espera e produção. Não há trabalho antes do papel.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Some o tempo de entrega do material aos dias de trabalho."],
+                "prompt": "Marque o dia da entrega.",
+                "hints": ["Some espera e produção. Não há trabalho antes do papel."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s4-2",
                   "band": "arquiteto",
                   "title": "Esperar pelo fornecedor",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Some o tempo de entrega do material aos dias de trabalho.",
+                  "goal": "Marque o dia da entrega.",
+                  "help": "Some espera e produção. Não há trabalho antes do papel.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Esperar pelo fornecedor",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Some o tempo de entrega do material aos dias de trabalho.",
+                      "say": "Marque o dia da entrega.",
+                      "tip": "Some espera e produção. Não há trabalho antes do papel.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Some espera e produção. Não há trabalho antes do papel."
                     }
                   ],
-                  "example": [["oficina", "1,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "5"]],
+                  "explanation": "O planejamento reserva os dias necessários."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Some o tempo de entrega do material aos dias de trabalho.",
+              "title": "Confira o resultado",
+              "rever": "Reserve primeiro o tempo de produção.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Some o tempo de entrega do material aos dias de trabalho."],
+                "prompt": "Quantos dias podem ser usados para o transporte?",
+                "hints": ["Reserve primeiro o tempo de produção."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s4-3",
                   "band": "arquiteto",
                   "title": "Esperar pelo fornecedor",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Some o tempo de entrega do material aos dias de trabalho.",
+                  "goal": "Quantos dias podem ser usados para o transporte?",
+                  "help": "Reserve primeiro o tempo de produção.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Esperar pelo fornecedor",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Some o tempo de entrega do material aos dias de trabalho.",
+                      "say": "Quantos dias podem ser usados para o transporte?",
+                      "tip": "Reserve primeiro o tempo de produção.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Reserve primeiro o tempo de produção."
                     }
                   ],
-                  "example": [["oficina", "0,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "2"]],
+                  "explanation": "A espera cabe no tempo restante."
                 }
               }
             }

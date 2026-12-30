@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Impacto com lucro. Conciliar reutilização e resultado. Mostre o bloco Faça você. Use os aluguéis como medida de impacto e confira o lucro e as sobras. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Impacto com lucro. Conciliar reutilização e resultado. Aluguéis indicam uso. Para estimar impacto ambiental, ainda seria preciso observar devoluções, lavagens e descartes evitados. Apresente o indicador da simulação e explicite o que ele não mede. Confira também caixa e resultado. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Impacto ou volume”. Explique com este exemplo antes de pedir a tentativa. Divida devoluções por aluguéis. Retornar 36 de 40 dá 90%. Compare eventos equivalentes e registre os descartáveis evitados, o transporte e a lavagem. A simulação mede usos e resultado financeiro. O impacto depende também desses outros dados. Demonstre os gestos nesta ordem, com outros dados. Marque duas medidas que faltam. Corrija o indicador de retorno. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Use os aluguéis como medida de impacto e confira o lucro e as sobras."
+        "text": "Divida devoluções por aluguéis. Retornar 36 de 40 dá 90%. Compare eventos equivalentes e registre os descartáveis evitados, o transporte e a lavagem. A simulação mede usos e resultado financeiro. O impacto depende também desses outros dados."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+              "title": "Entenda o pedido",
+              "rever": "Procure evidências de uso e descarte.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Use os aluguéis como medida de impacto e confira o lucro e as sobras."],
+                "prompt": "Marque duas medidas que faltam.",
+                "hints": ["Procure evidências de uso e descarte."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s9-1",
                   "band": "visionario",
                   "title": "Impacto com lucro",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                  "goal": "Marque duas medidas que faltam.",
+                  "help": "Procure evidências de uso e descarte.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Impacto com lucro",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                      "say": "Marque duas medidas que faltam.",
+                      "tip": "Procure evidências de uso e descarte.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Procure evidências de uso e descarte."
                     }
                   ],
-                  "example": [["oficina", "80,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0,2"]],
+                  "explanation": "Esses dados ajudam a avaliar o impacto. Falta considerar a lavagem."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+              "title": "Teste uma escolha",
+              "rever": "Compare cada indicador com seu registro de origem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Use os aluguéis como medida de impacto e confira o lucro e as sobras."],
+                "prompt": "Corrija o indicador de retorno.",
+                "hints": ["Compare cada indicador com seu registro de origem."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s9-2",
                   "band": "visionario",
                   "title": "Impacto com lucro",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                  "goal": "Corrija o indicador de retorno.",
+                  "help": "Compare cada indicador com seu registro de origem.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Impacto com lucro",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                      "say": "Corrija o indicador de retorno.",
+                      "tip": "Compare cada indicador com seu registro de origem.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare cada indicador com seu registro de origem."
                     }
                   ],
-                  "example": [["oficina", "110,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "Você separou uso de devolução."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+              "title": "Confira o resultado",
+              "rever": "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Use os aluguéis como medida de impacto e confira o lucro e as sobras."],
+                "hints": [
+                  "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "visionario",
                   "title": "Impacto com lucro",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                  "help": "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Impacto com lucro",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
+                      "tip": "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,121 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare a despesa inicial com o caixa e o uso com a meta. Use os aluguéis como medida de impacto e confira o lucro e as sobras."
                     }
                   ],
                   "example": [["oficina", "70,5,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Impacto ou volume",
+              "rever": "A taxa de retorno é uma parte do impacto. Verifique também o processo de reutilização.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. A iniciativa recuperou 60 de 80 caixas. Outra recuperou 45 de 50. Explique qual teve maior taxa de retorno.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-visionario-9",
+                  "band": "visionario",
+                  "title": "Impacto ou volume",
+                  "goal": "Abra Texto. A iniciativa recuperou 60 de 80 caixas. Outra recuperou 45 de 50. Explique qual teve maior taxa de retorno.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que ainda falta para comparar impacto ambiental?",
+                      "choices": [
+                        "Custo de transporte e recursos usados na limpeza",
+                        "Somente o nome da iniciativa"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "A iniciativa recuperou 60 de 80 caixas. Outra recuperou 45 de 50. Explique qual teve maior taxa de retorno.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 9 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "A taxa de retorno é uma parte do impacto. Verifique também o processo de reutilização.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Impacto ou volume",
+                    "lines": ["Registro:"],
+                    "name": "Registro 9"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-visionario-9",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Custo de transporte e recursos usados na limpeza"],
+                      "hint": "A taxa de retorno é uma parte do impacto. Verifique também o processo de reutilização."
+                    }
+                  ],
+                  "example": [
+                    ["rascunho:Texto", "Registro:A segunda recuperou 90% contra 75% da primeira."],
+                    [
+                      "salvar:pc",
+                      "texto|Registro 9|Registro:A segunda recuperou 90% contra 75% da primeira."
+                    ],
+                    ["campo:fim", "Custo de transporte e recursos usados na limpeza"]
+                  ],
+                  "explanation": "A taxa de retorno é uma parte do impacto. Verifique também o processo de reutilização."
                 }
               }
             }

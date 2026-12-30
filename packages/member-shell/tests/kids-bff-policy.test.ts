@@ -40,6 +40,9 @@ describe('MP-45: a sala de jogo da criança, só as rotas que ela usa', () => {
     ['GET', `/api/multiplayer/salas/${ROOM}/participantes`],
     ['POST', `/api/multiplayer/salas/${ROOM}/participantes/${REQ}/expulsar`],
     ['GET', `/api/multiplayer/salas/${ROOM}/lugares`],
+    // MP-63: como a sala acabou (a tela de fim). Sem ela, a criança ouvia "quem abriu encerrou"
+    // quando a equipe, o responsável ou a saída do jogo do Mural fechava a sala (ensaio do Mural).
+    ['GET', `/api/multiplayer/salas/${ROOM}/como-acabou`],
     ['POST', `/api/multiplayer/salas/${ROOM}/denuncia`],
     ['POST', `/api/multiplayer/salas/${ROOM}/ambiente-python`],
     ['POST', `/api/multiplayer/salas/${ROOM}/jogo-pro`],
@@ -66,6 +69,7 @@ describe('MP-45: a sala de jogo da criança, só as rotas que ela usa', () => {
       ['POST', `/api/multiplayer/salas/${ROOM}/jogo`],
       ['GET', `/api/multiplayer/salas/${ROOM}/entrada`],
       ['POST', `/api/multiplayer/salas/${ROOM}/lugares`],
+      ['POST', `/api/multiplayer/salas/${ROOM}/como-acabou`],
       ['GET', `/api/multiplayer/pedidos/${REQ}/cancelar`],
       ['POST', `/api/multiplayer/salas/${ROOM}/pedidos/${REQ}/aprovar-tudo`],
       ['POST', '/api/multiplayer/salas/nao-e-uuid/entrada'],

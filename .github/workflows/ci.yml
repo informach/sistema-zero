@@ -1028,6 +1028,7 @@ jobs:
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/arquipelago_test
       - name: Cliente e recuperação com API e banco
+        id: ensaios
         working-directory: packages/arquipelago
         run: bun test tests
         env:
@@ -1041,6 +1042,45 @@ jobs:
       - name: Instalar Chromium para a prova do jogo
         working-directory: packages/arquipelago
         run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Aventura compilada nas duas ilhas com entrada por teclado e toque
+        id: controles
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: controles
+          LIST: faisca
+      - name: Nove atrações e castelo com decodificação local
+        id: parque
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: parque
+          LIST: visionario
+          SEM_WORKER: '1'
+      - name: Referência espacial e repetição de comandos nas duas ilhas
+        id: repeticao
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: repetir
+          LIST: construtor
+      - name: Destinos, foco, editor e giro completo nas duas orientações
+        id: destinos
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: destinos
+          LIST: explorador
+      - name: Relatório de engenharia da aventura
+        if: always()
+        working-directory: packages/arquipelago
+        run: node playground/relatorio-aventura.mjs
+        env:
+          ENSAIOS: ${{ steps.ensaios.outcome }}
+          CONTROLES: ${{ steps.controles.outcome }}
+          PARQUE: ${{ steps.parque.outcome }}
+          REPETICAO: ${{ steps.repeticao.outcome }}
+          DESTINOS: ${{ steps.destinos.outcome }}
       - name: Recuperação de tempo no navegador
         working-directory: packages/arquipelago
         run: bun run test:tempo-browser
@@ -2995,12 +3035,115 @@ jobs:
           retention-days: 7
           include-hidden-files: true
 
+  # MP-45: a sala do jogo de outro autor a partir da publicação no Mural e a sala do adulto pelo
+  # convite do Família, no navegador, sobre o ensaio das telas da criança com o Estúdio dela, o Mural
+  # (o serviço de versões do studio-runtime, o bucket privado do R2 e o Hub do ensaio) e o build de
+  # produção do Kids e do Família, nos três navegadores.
+  multiplayer-mural-familia:
+    name: multiplayer-mural-familia
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar Chromium, Firefox e WebKit do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium firefox webkit
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para a sala
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      # O mesmo build do app Kids do ensaio das telas da criança (`multiplayer-online-browser`), com o
+      # Família do ensaio no "É adulto?" do convite.
+      - name: Compilar o app Kids para o ensaio do Mural e do Família
+        working-directory: packages/community-kids
+        timeout-minutes: 15
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          APP_PUBLIC_URL: https://127.0.0.1:5420
+          GATEWAY_URL: http://127.0.0.1:3000
+          JWT_ISSUER: sz-ensaio-auth
+          JWT_AUDIENCE: sz-ensaio
+          JWT_JWKS_URL: http://127.0.0.1:3000/auth/.well-known/jwks.json
+          MEMBER_SHELL_HMAC_SECRET: segredo-hmac-do-member-shell-de-teste-0001
+          CREATION_CLEANUP_CRON_SECRET: segredo-da-limpeza-do-ensaio-das-salas
+          PARENT_GATE_HMAC_SECRET: segredo-do-portao-dos-pais-do-ensaio-das-salas
+          COMMUNITY_URL: https://127.0.0.1:5430
+        run: bun run build
+
+      # O build de produção do Família, com a origem do socket da sala na CSP (a porta única dele).
+      - name: Compilar o app Família para o ensaio do adulto
+        working-directory: packages/familia
+        timeout-minutes: 15
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          APP_PUBLIC_URL: https://127.0.0.1:5430
+          GATEWAY_URL: http://127.0.0.1:3000
+          JWT_ISSUER: sz-ensaio-auth
+          JWT_AUDIENCE: sz-ensaio
+          JWT_JWKS_URL: http://127.0.0.1:3000/auth/.well-known/jwks.json
+          MEMBER_SHELL_HMAC_SECRET: segredo-hmac-do-member-shell-de-teste-0001
+          KIDS_COMMUNITY_URL: https://127.0.0.1:5420
+          MULTIPLAYER_SOCKET_URL: https://127.0.0.1:5430
+        run: bun run build
+
+      # As contas do ensaio são fixas: cada navegador com o seu ensaio, que nasce de novo. Cada
+      # navegador é um passo, com a sua pasta de resultados: a falha de um não esconde os outros.
+      - name: Sala do jogo do Mural e sala do adulto no Chromium
+        working-directory: packages/studio
+        env:
+          PLAYWRIGHT_OUTPUT_DIR: .cache/multiplayer-online-mural-familia-results/chromium
+        run: bunx playwright test --config playwright.multiplayer-online-mural-familia.config.ts --project=chromium
+
+      - name: Sala do jogo do Mural e sala do adulto no Firefox
+        if: ${{ !cancelled() }}
+        working-directory: packages/studio
+        env:
+          PLAYWRIGHT_OUTPUT_DIR: .cache/multiplayer-online-mural-familia-results/firefox
+        run: bunx playwright test --config playwright.multiplayer-online-mural-familia.config.ts --project=firefox
+
+      - name: Sala do jogo do Mural e sala do adulto no WebKit
+        if: ${{ !cancelled() }}
+        working-directory: packages/studio
+        env:
+          PLAYWRIGHT_OUTPUT_DIR: .cache/multiplayer-online-mural-familia-results/webkit
+        run: bunx playwright test --config playwright.multiplayer-online-mural-familia.config.ts --project=webkit
+
+      - name: Publicar diagnóstico Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-mural-familia
+          path: packages/studio/.cache/multiplayer-online-mural-familia-results
+          retention-days: 7
+          include-hidden-files: true
+
   deploy-staging:
     name: deploy-staging
     # MP-60: as provas do Multiplayer que a produção exige (`productionMultiplayerProofs`) também
     # seguram a staging: navegador, modos, Python e aparelhos entram ao lado do pacote local (e do
     # botão Baixar, da rede de casa e do Raylib com janela no Mac, MP-49 simulado).
-    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, multiplayer-baixar-fonte, multiplayer-rede-de-casa, multiplayer-raylib-mac, multiplayer-exemplos, multiplayer-exemplos-nativo, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, studio-e2e-webkit-required, multiplayer-kernel, members-image, molda-cenarios-e2e, multiplayer-online-browser, multiplayer-online-modos, multiplayer-python-browser, multiplayer-dispositivos]
+    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, multiplayer-baixar-fonte, multiplayer-rede-de-casa, multiplayer-raylib-mac, multiplayer-exemplos, multiplayer-exemplos-nativo, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, studio-e2e-webkit-required, multiplayer-kernel, members-image, molda-cenarios-e2e, multiplayer-online-browser, multiplayer-online-modos, multiplayer-python-browser, multiplayer-dispositivos, multiplayer-mural-familia]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04

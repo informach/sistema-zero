@@ -138,7 +138,20 @@ export function savedProjectRequest(
  */
 export function startSealedStorage(
   objects: Map<string, Uint8Array>,
-  options: { readonly presigned?: boolean } = {},
+  options: {
+    readonly presigned?: boolean
+    /**
+     * MP-45 (ensaio do Mural): o bucket PRIVADO do R2 do app (`R2_PRIVATE_BUCKET`) no mesmo
+     * endereço (o app tem um `R2_S3_ENDPOINT` só), em `/<name>/<chave>`: o recibo de propriedade e
+     * o retrato jogável da publicação. Só HEAD e GET, com a assinatura SigV4 no cabeçalho da
+     * credencial do app (`accessKeyId`), como o cliente S3 do member-shell manda.
+     */
+    readonly privateBucket?: {
+      readonly name: string
+      readonly accessKeyId: string
+      readonly objects: Map<string, Uint8Array>
+    }
+  } = {},
 ) {
   const reads: string[] = []
   const server = Bun.serve({
@@ -146,6 +159,9 @@ export function startSealedStorage(
     hostname: '127.0.0.1',
     fetch(request) {
       const url = new URL(request.url)
+      const privado = options.privateBucket
+      if (privado && url.pathname.startsWith(`/${privado.name}/`))
+        return privateObject(request, url, privado)
       const key = decodeURIComponent(url.pathname.replace(/^\/bucket\//, ''))
       reads.push(key)
       const signed =
@@ -165,6 +181,40 @@ export function startSealedStorage(
       await server.stop(true)
     },
   }
+}
+
+/** O erro do S3 em XML (o cliente lê o `Code`: `NoSuchKey`, `AccessDenied`). */
+function s3Error(status: number, code: string, head: boolean): Response {
+  return new Response(
+    head ? null : `<?xml version="1.0" encoding="UTF-8"?><Error><Code>${code}</Code></Error>`,
+    { status, headers: { 'content-type': 'application/xml' } },
+  )
+}
+
+/** Um objeto do bucket privado do ensaio (HEAD e GET assinados pela credencial do app). */
+function privateObject(
+  request: Request,
+  url: URL,
+  bucket: {
+    readonly name: string
+    readonly accessKeyId: string
+    readonly objects: Map<string, Uint8Array>
+  },
+): Response {
+  const head = request.method === 'HEAD'
+  if (!head && request.method !== 'GET') return s3Error(405, 'MethodNotAllowed', false)
+  const authorization = request.headers.get('authorization') ?? ''
+  if (!authorization.startsWith(`AWS4-HMAC-SHA256 Credential=${bucket.accessKeyId}/`))
+    return s3Error(403, 'AccessDenied', head)
+  const key = decodeURIComponent(url.pathname.slice(bucket.name.length + 2))
+  const bytes = bucket.objects.get(key)
+  if (!bytes) return s3Error(404, 'NoSuchKey', head)
+  const headers = {
+    'content-type': 'application/json',
+    'content-length': String(bytes.byteLength),
+    etag: `"${sha256(bytes)}"`,
+  }
+  return new Response(head ? null : new Uint8Array(bytes), { headers })
 }
 
 /**

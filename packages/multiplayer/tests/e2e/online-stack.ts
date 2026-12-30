@@ -43,6 +43,15 @@
  * BFF REAL do tablet (`member-shell/src/routes/school-multiplayer.ts`), com a cópia selada do
  * rascunho do bloco da aula; os colegas usam as páginas REAIS do tablet no app Kids.
  *
+ * O jogo de outro autor no Mural e o adulto pelo Família (`MP_ONLINE_STACK_MURAL=1` e
+ * `MP_ONLINE_STACK_FAMILIA=1`, MP-45, junto do Estúdio da criança): o jogo da Lia publicado no Mural
+ * (`mural-publication.ts`: o serviço de versões do studio-runtime no mesmo endereço do runtime do
+ * ensaio, o bucket privado do R2 do app e o Hub de mentira atrás da borda), o Members respondendo
+ * quem é o autor do post visível pelo `HostedPlayService` de verdade, e o app Família de verdade (o
+ * build de produção) atrás da sua porta única `MP_ONLINE_STACK_FAMILIA_PORT`. As rotas
+ * `/ensaio/kids/publicar`, `/ensaio/kids/retirar`, `/ensaio/kids/responsavel/hospedar`,
+ * `/ensaio/kids/salas-do-jogo` e `/ensaio/familia/adulto` servem a esses casos.
+ *
  * Uso: `bun --no-env-file packages/multiplayer/tests/e2e/online-stack.ts`, com
  * `MP_ONLINE_STACK_PORT` (porta do BFF) e `MP_ONLINE_STACK_ORIGIN` (a origem do editor). Sem
  * `MP_TEST_DATABASE_URL`, sobe Postgres e Redis descartáveis (Docker) e os apaga ao sair.
@@ -60,6 +69,7 @@ import { sendProfileRevocation } from '@sistemazero/core/multiplayer/profile-rev
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { createDisposableServices } from '../../../../scripts/multiplayer/disposable-services'
 import type { CallOpts, GatewayResponse } from '../../../member-shell/src/server/gateway'
+import { HostedPlayService } from '../../../members/src/application/studio/hosted-play.service'
 import { labProject } from '../../../studio/e2e/fixtures/multiplayer-editor-lab/labProject'
 import { gameTwoDManifest } from '../../../studio/src/official-extensions/game-2d/manifest'
 import {
@@ -92,17 +102,21 @@ import {
 } from '../helpers/sealed-project'
 import {
   type AuthService,
+  adultPublicNickname,
   guardianApproves,
   guestCode,
   guestNewCode,
+  KIDS_R2_ACCESS_KEY_ID,
   type KidsPlay,
   login,
   startAuth,
+  startFamiliaApp,
   startKidsApp,
   startPlayMembers,
   studyCode,
 } from './kids-family'
 import { kidsPythonInputs, startKidsPythonRuntime } from './kids-python'
+import { createMuralPublications } from './mural-publication'
 import { startS3Storage } from './s3-storage'
 import {
   type SchoolInstitutions,
@@ -134,6 +148,19 @@ const kidsPort = Number(process.env.MP_ONLINE_STACK_KIDS_PORT ?? 5420)
 const kidsOrigin = `https://127.0.0.1:${kidsPort}`
 /** A criança abre a sala pelo app Kids (MP-57, parte 2): o Estúdio dela e a segunda família. */
 const KIDS_STUDIO = KIDS && process.env.MP_ONLINE_STACK_KIDS_STUDIO === '1'
+/**
+ * MP-45: o jogo da Lia publicado no Mural, para a sala do jogo de outro autor (o serviço de versões,
+ * o bucket privado do R2 e o Hub do ensaio, `mural-publication.ts`).
+ */
+const MURAL = KIDS_STUDIO && process.env.MP_ONLINE_STACK_MURAL === '1'
+/** MP-45: o app Família de verdade, para o adulto entrar na sala de outra pessoa pelo convite. */
+const FAMILIA = KIDS_STUDIO && process.env.MP_ONLINE_STACK_FAMILIA === '1'
+const familiaPort = Number(process.env.MP_ONLINE_STACK_FAMILIA_PORT ?? 5430)
+const familiaOrigin = `https://127.0.0.1:${familiaPort}`
+/** O token do studio-runtime do ensaio (o `INTERNAL_TOKEN` do Worker, que assina as capacidades). */
+const RUNTIME_TOKEN = `token-do-studio-runtime-do-ensaio-${crypto.randomUUID()}`
+/** O bucket privado do R2 do app Kids no ensaio do Mural. */
+const PRIVATE_BUCKET = 'privado'
 /** O Multiplayer na escola: os alunos do crachá, as turmas e a sala da turma (`school-class.ts`). */
 const SCHOOL = KIDS && process.env.MP_ONLINE_STACK_SCHOOL === '1'
 /** A aula e o bloco do Estúdio do rascunho da autora (o editor do ensaio os recebe na URL). */
@@ -180,6 +207,8 @@ if (!process.env.MP_TEST_DATABASE_URL) {
  * assinador real, com uma chave de teste sorteada a cada ensaio.
  */
 const WORLD_MAP_SECRET = `segredo-do-ensaio-${crypto.randomUUID()}`
+/** MP-45: a publicação no Mural (o serviço de versões mora no mesmo endereço do runtime). */
+const mural = MURAL ? createMuralPublications() : null
 const worldDriver = fileURLToPath(
   new URL('../../../studio-runtime/runtime/world3d-map.mjs', import.meta.url),
 )
@@ -189,6 +218,8 @@ const worldRuntime = Bun.serve({
   idleTimeout: 120,
   async fetch(request) {
     const url = new URL(request.url)
+    const publication = mural ? await mural.runtimeFetch(request, RUNTIME_TOKEN) : null
+    if (publication) return publication
     if (url.pathname !== WORLD3D_MAP_ROUTE || request.method !== 'POST')
       return new Response('rota', { status: 404 })
     if (
@@ -265,7 +296,19 @@ RoomAuthority.prototype.receiveInput = function (this: RoomAuthority, slot, seat
 /** O R2 de mentira: as cópias seladas entram aqui quando o editor pede a sala. */
 const objects = new Map<string, Uint8Array>()
 // A criança no app Kids: a leitura da cópia dela vem assinada pelo R2 do app.
-const storage = startSealedStorage(objects, { presigned: KIDS_STUDIO })
+const storage = startSealedStorage(objects, {
+  presigned: KIDS_STUDIO,
+  // MP-45: o bucket privado do R2 do app (o recibo de propriedade e o retrato jogável).
+  ...(mural
+    ? {
+        privateBucket: {
+          name: PRIVATE_BUCKET,
+          accessKeyId: KIDS_R2_ACCESS_KEY_ID,
+          objects: mural.privateObjects,
+        },
+      }
+    : {}),
+})
 cleanups.push(() => storage.stop())
 // O Python do analisador (MP-22), quando o ensaio é de um projeto Python.
 const pythonExecutable = process.env.STUDIO_MULTIPLAYER_PYTHON || undefined
@@ -303,7 +346,24 @@ if (KIDS) {
     const python = kidsPython
     cleanups.push(() => python.stop())
   }
-  members = await startPlayMembers(auth, kidsPython?.policy, kidsPlay ?? undefined)
+  // MP-45: quem é o autor do post visível no Mural, pelo serviço do Members (o Hub do ensaio e o
+  // registro dos perfis no Auth); o resto do serviço não é usado por esta pergunta.
+  const registry = auth
+  members = await startPlayMembers(
+    auth,
+    kidsPython?.policy,
+    kidsPlay ?? undefined,
+    mural
+      ? new HostedPlayService({
+          hub: mural.authorLookup,
+          kidsRegistry: { owners: (ids) => registry.owners(ids) },
+          entitlements: { listByUserId: async () => [] },
+          profileEvidence: async () => [],
+          clock: () => new Date(),
+          rule: 'observed',
+        })
+      : undefined,
+  )
   const play = members
   cleanups.push(() => play.stop())
 }
@@ -368,8 +428,18 @@ const rooms = await startRooms({
 cleanups.push(() => rooms.dispose())
 schoolInstitutions?.connect(rooms.endpoint)
 const gatewayAuth: GatewayAuth | undefined = auth ?? undefined
+// MP-45: o Hub do ensaio atrás da borda (as leituras do Mural e o link público do jogo).
+const HUB_INTERNAL_TOKEN = `token-interno-do-hub-do-ensaio-${crypto.randomUUID()}`
+const hub = mural ? mural.startHub(HUB_INTERNAL_TOKEN) : null
+if (hub) {
+  const started = hub
+  cleanups.push(() => started.stop())
+}
 const gatewayOptions = {
-  socketOrigins: KIDS ? [editorOrigin, kidsOrigin] : [editorOrigin],
+  socketOrigins: KIDS
+    ? [editorOrigin, kidsOrigin, ...(FAMILIA ? [familiaOrigin] : [])]
+    : [editorOrigin],
+  ...(hub ? { env: { HUB_URL: hub.url, HUB_INTERNAL_TOKEN } } : {}),
   ...(gatewayAuth ? { auth: gatewayAuth } : {}),
   // Na aula do tablet, as rotas `/members/*` da borda vão ao Members real das aulas.
   ...(lessonMembers
@@ -665,7 +735,9 @@ async function seedFamily(service: AuthService) {
  */
 const family2 = KIDS_STUDIO && auth ? await seedSecondFamily(auth) : null
 async function seedSecondFamily(service: AuthService) {
-  const guardian = await service.account({ role: 'customer', firstName: 'Responsável' })
+  // MP-45: o responsável do Theo e da Nina tem um nome de verdade (o adulto que entra na sala de
+  // outra família pelo Família aparece para os outros só com o primeiro nome).
+  const guardian = await service.account({ role: 'customer', firstName: 'Marcos' })
   const theo = await service.child({
     accountId: guardian.id,
     name: 'Theo',
@@ -713,8 +785,33 @@ if (KIDS && auth) {
       : KIDS_STUDIO
         ? { sealedUgc: { endpoint: new URL(storage.base).origin, bucket: 'bucket' } }
         : {}),
+    ...(mural
+      ? {
+          publications: {
+            runtimeUrl: worldRuntime.url.origin,
+            runtimeToken: RUNTIME_TOKEN,
+            privateBucket: PRIVATE_BUCKET,
+          },
+        }
+      : {}),
+    ...(FAMILIA ? { familiaOrigin } : {}),
   })
   const app = kids
+  cleanups.push(() => app.stop())
+}
+/** MP-45: o app Família de verdade (o adulto entra na sala de outra pessoa pelo convite). */
+const familiaApp =
+  FAMILIA && auth
+    ? await startFamiliaApp({
+        publicPort: familiaPort,
+        gatewayUrl: gateway.url,
+        auth,
+        memberShellSecret: MEMBER_SHELL_SECRET,
+        kidsOrigin,
+      })
+    : null
+if (familiaApp) {
+  const app = familiaApp
   cleanups.push(() => app.stop())
 }
 
@@ -1048,6 +1145,35 @@ async function schoolRoute(url: URL, request: Request): Promise<Response> {
   return new Response('rota', { status: 404 })
 }
 
+/**
+ * MP-45: o adulto do Família, o responsável de uma criança do ensaio (`quem`): a conta dele (o
+ * e-mail e a senha que ele digita no login da página) e o apelido público, gravado uma vez, como
+ * quem já passou pelas boas-vindas do Família.
+ */
+const adultNicknames = new Set<string>()
+async function familiaRoute(url: URL): Promise<Response> {
+  if (!familiaApp || !family) return new Response('sem o Família', { status: 404 })
+  try {
+    if (url.pathname === '/ensaio/familia/adulto') {
+      const child = childNamed(url.searchParams.get('quem'))
+      if (!child) return new Response('quem', { status: 400 })
+      if (!adultNicknames.has(child.guardian.id)) {
+        await adultPublicNickname(gateway.url, child.guardian, `Familia ${child.nickname}`)
+        adultNicknames.add(child.guardian.id)
+      }
+      return Response.json({
+        origin: familiaApp.origin,
+        email: child.guardian.email,
+        password: child.guardian.password,
+      })
+    }
+  } catch (error) {
+    console.error('[ensaio online] a rota do Família falhou', error)
+    return Response.json({ error: String(error) }, { status: 500 })
+  }
+  return new Response('rota', { status: 404 })
+}
+
 /** As rotas do ensaio das telas da criança (chamadas pelo teste, nunca pelo navegador). */
 async function kidsRoute(url: URL): Promise<Response> {
   if (!family || !kids) return new Response('sem as telas da criança', { status: 404 })
@@ -1111,6 +1237,66 @@ async function kidsRoute(url: URL): Promise<Response> {
       if (!notified) throw new Error('O aviso imediato às salas não saiu.')
       return Response.json({ notified })
     }
+    // MP-45: a criança publica o jogo dela no Mural (o projeto do laboratório, com o Multiplayer),
+    // como o BFF grava depois de o Hub aceitar. Devolve o id público do jogo.
+    if (url.pathname === '/ensaio/kids/publicar' && mural) {
+      const child = childNamed(url.searchParams.get('quem'))
+      if (!child) return new Response('quem', { status: 400 })
+      const published = await mural.publish({
+        author: { profileId: child.id, accountId: child.guardian.id, nickname: child.nickname },
+        project: { ...labProject(), id: crypto.randomUUID(), name: `O jogo de ${child.nickname}` },
+        appOrigin: kids.origin,
+      })
+      return Response.json({ ...published, origin: kids.origin })
+    }
+    // MP-45: o jogo sai do Mural (a moderação no Hub) e as salas abertas com ele ouvem o aviso.
+    if (url.pathname === '/ensaio/kids/retirar' && mural) {
+      const playId = url.searchParams.get('jogo') ?? ''
+      const notified = await mural.withdraw(playId, {
+        url: rooms.endpoint,
+        token: REVOCATION_TOKEN,
+      })
+      if (!notified) throw new Error('O aviso da publicação retirada não chegou às salas.')
+      return Response.json({ notified })
+    }
+    // MP-45: o responsável liga ou desliga a chave "Abrir salas de jogo" de uma criança.
+    if (url.pathname === '/ensaio/kids/responsavel/hospedar' && kidsPlay) {
+      const child = childNamed(url.searchParams.get('quem'))
+      const on = url.searchParams.get('ligado')
+      if (!child || (on !== '0' && on !== '1'))
+        return new Response('quem ou ligado', { status: 400 })
+      if (on === '1') kidsPlay.hosts.add(child.id.toLowerCase())
+      else kidsPlay.hosts.delete(child.id.toLowerCase())
+      return Response.json({ host: on === '1' })
+    }
+    // MP-45: as salas do jogo publicado, como o banco do serviço de salas as guarda (o vínculo do
+    // autor, quem abriu, o estado e o motivo do fim), e os perfis das crianças do ensaio.
+    if (url.pathname === '/ensaio/kids/salas-do-jogo' && mural) {
+      const playId = url.searchParams.get('jogo') ?? ''
+      if (!/^[0-9a-f-]{36}$/i.test(playId)) return new Response('jogo', { status: 400 })
+      const found = await rooms.rig.db.sql<
+        {
+          id: string
+          author_profile_id: string
+          author_account_id: string
+          opener_profile_id: string | null
+          opener_account_id: string | null
+          host_profile_id: string
+          status: string
+          close_reason: string | null
+        }[]
+      >`select id, author_profile_id, author_account_id, opener_profile_id, opener_account_id,
+          host_profile_id, status, close_reason
+        from multiplayer.rooms where publication_id = ${playId.toLowerCase()}
+        order by created_at`
+      const people = Object.fromEntries(
+        (['lia', 'theo', 'nina'] as const).flatMap((who) => {
+          const child = childNamed(who)
+          return child ? [[who, { profileId: child.id, accountId: child.guardian.id }]] : []
+        }),
+      )
+      return Response.json({ rooms: found, people })
+    }
     // MP-57 (parte 2): o tempo de hoje da criança acaba daqui a `segundos` (o relógio do Members).
     if (url.pathname === '/ensaio/kids/tempo' && kidsPlay) {
       const child = childNamed(url.searchParams.get('quem'))
@@ -1163,6 +1349,8 @@ const server = Bun.serve({
     if (url.pathname === '/ensaio/borda' && request.method === 'GET')
       return new Response(outage ? 'fora' : 'no-ar')
     if (url.pathname.startsWith('/ensaio/kids/') && request.method === 'POST') return kidsRoute(url)
+    if (url.pathname.startsWith('/ensaio/familia/') && request.method === 'POST')
+      return familiaRoute(url)
     if (url.pathname.startsWith('/ensaio/escola/') && request.method === 'POST')
       return schoolRoute(url, request)
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
@@ -1253,5 +1441,5 @@ cleanups.push(async () => {
 process.off('uncaughtException', failedToStart)
 process.off('unhandledRejection', failedToStart)
 console.log(
-  `[ensaio online] BFF em http://127.0.0.1:${port}, borda em ${gateway.url}${kids ? `, app Kids em ${kids.origin}` : ''}`,
+  `[ensaio online] BFF em http://127.0.0.1:${port}, borda em ${gateway.url}${kids ? `, app Kids em ${kids.origin}` : ''}${familiaApp ? `, app Família em ${familiaApp.origin}` : ''}`,
 )

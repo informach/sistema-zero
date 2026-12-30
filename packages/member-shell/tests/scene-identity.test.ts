@@ -188,13 +188,14 @@ describe('cromo é do app, mundo é da cena', () => {
     }
   })
 
-  test('⚠️⚠️ o controle da cena é o Button do app, e não um <button> com classes próprias', () => {
-    // É o seletor `button[data-slot="button"]` que dá a TODO controle do kids o relevo 3D do
-    // Brilliant. Sem ele, os botões da cena eram os únicos chapados da tela — e isso lê como
-    // "outro aplicativo" mais do que qualquer cor.
+  test('o controle usa o Botao do Kids e o Button da casa nos demais aplicativos', () => {
     const palco = fonte('exploration-stage.tsx')
-    const trecho = palco.slice(palco.indexOf('export function SceneButton'))
-    expect(trecho.slice(0, 900)).toContain('<Button')
+    const trecho = palco.slice(
+      palco.indexOf('export function SceneButton'),
+      palco.indexOf('type ExplorationStageProps'),
+    )
+    expect(trecho).toContain('<Botao')
+    expect(trecho).toContain('<Button')
     // E o TOM entra por variante, nunca por uma classe de fundo no call site: o `cn` é
     // tailwind-merge, então `bg-primary` escrito lá APAGA a classe da variante — e com ela o
     // seletor que o app usa para dar o relevo.

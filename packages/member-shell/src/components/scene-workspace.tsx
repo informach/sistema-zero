@@ -1,5 +1,6 @@
 'use client'
 
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { Maximize2, Minimize2 } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
@@ -20,6 +21,7 @@ export function SceneWorkspace({
   children: ReactNode
 }) {
   const { voltarDaAmpliacao } = useLessonCopy()
+  const kids = usePecasDoKids()
   const presentation = useLearningPresentation()
   // Reserva o lugar na aula enquanto a experiência ocupa a janela.
   const [inlineHeight, setInlineHeight] = useState<number | null>(null)
@@ -36,6 +38,7 @@ export function SceneWorkspace({
   return (
     <div className="sz-scene-workspace-slot" style={{ minHeight: inlineHeight ?? undefined }}>
       <section
+        data-cena-kids={kids || undefined}
         ref={workspaceRef}
         {...(expanded ? { role: 'dialog', 'aria-modal': true, tabIndex: -1 } : {})}
         aria-labelledby={labelledBy}

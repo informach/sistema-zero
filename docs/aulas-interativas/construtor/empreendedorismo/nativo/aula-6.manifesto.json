@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que fica na barraca. Distinguir lucro e receita. Mostre o bloco Faça você. Tire o gasto com todos os copos do dinheiro recebido. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: O que fica na barraca. Distinguir lucro e receita. Entraram 24 reais e preparar tudo custou 18. A diferença de seis é o lucro desse dia na barraca simulada. Retire os gastos da receita e depois mostre o que acontece se os gastos passarem dela. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “O custo escondido”. Explique com este exemplo antes de pedir a tentativa. Lucro é a receita menos todos os gastos. Cinco copos a R$ 2 custam R$ 10. Vendendo quatro a R$ 3, entram R$ 12 e sobram R$ 2. Com R$ 10 só paga o gasto. Com menos, há prejuízo. Prepare só o que cabe no caixa. Demonstre os gestos nesta ordem, com outros dados. Ligue cada valor à linha do caixa. Registre o lucro. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Tire o gasto com todos os copos do dinheiro recebido."
+        "text": "Lucro é a receita menos todos os gastos. Cinco copos a R$ 2 custam R$ 10. Vendendo quatro a R$ 3, entram R$ 12 e sobram R$ 2. Com R$ 10 só paga o gasto. Com menos, há prejuízo. Prepare só o que cabe no caixa."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Tire o gasto com todos os copos do dinheiro recebido.",
+              "title": "Entenda o pedido",
+              "rever": "Entram as vendas. Sai o custo de todo o lote.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Tire o gasto com todos os copos do dinheiro recebido."],
+                "prompt": "Ligue cada valor à linha do caixa.",
+                "hints": ["Entram as vendas. Sai o custo de todo o lote."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s6-1",
                   "band": "construtor",
                   "title": "O que fica na barraca",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Tire o gasto com todos os copos do dinheiro recebido.",
+                  "goal": "Ligue cada valor à linha do caixa.",
+                  "help": "Entram as vendas. Sai o custo de todo o lote.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "O que fica na barraca",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Tire o gasto com todos os copos do dinheiro recebido.",
+                      "say": "Ligue cada valor à linha do caixa.",
+                      "tip": "Entram as vendas. Sai o custo de todo o lote.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Entram as vendas. Sai o custo de todo o lote."
                     }
                   ],
-                  "example": [["oficina", "13,3,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1,2,0"]],
+                  "explanation": "O caixa mostra o que entrou, o que saiu e o que sobrou."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Tire o gasto com todos os copos do dinheiro recebido.",
+              "title": "Teste uma escolha",
+              "rever": "Desconte o lote todo da receita.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Tire o gasto com todos os copos do dinheiro recebido."],
+                "prompt": "Registre o lucro.",
+                "hints": ["Desconte o lote todo da receita."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s6-2",
                   "band": "construtor",
                   "title": "O que fica na barraca",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Tire o gasto com todos os copos do dinheiro recebido.",
+                  "goal": "Registre o lucro.",
+                  "help": "Desconte o lote todo da receita.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "O que fica na barraca",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Tire o gasto com todos os copos do dinheiro recebido.",
+                      "say": "Registre o lucro.",
+                      "tip": "Desconte o lote todo da receita.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Desconte o lote todo da receita."
                     }
                   ],
-                  "example": [["oficina", "7,3,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "4"]],
+                  "explanation": "O resultado positivo é o lucro."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Tire o gasto com todos os copos do dinheiro recebido.",
+              "title": "Confira o resultado",
+              "rever": "Compare venda, sobra e lucro com a meta. Tire o gasto com todos os copos do dinheiro recebido.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Tire o gasto com todos os copos do dinheiro recebido."],
+                "hints": [
+                  "Compare venda, sobra e lucro com a meta. Tire o gasto com todos os copos do dinheiro recebido."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "construtor",
                   "title": "O que fica na barraca",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Tire o gasto com todos os copos do dinheiro recebido.",
+                  "help": "Compare venda, sobra e lucro com a meta. Tire o gasto com todos os copos do dinheiro recebido.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "O que fica na barraca",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Tire o gasto com todos os copos do dinheiro recebido.",
+                      "tip": "Compare venda, sobra e lucro com a meta. Tire o gasto com todos os copos do dinheiro recebido.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,115 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare venda, sobra e lucro com a meta. Tire o gasto com todos os copos do dinheiro recebido."
                     }
                   ],
                   "example": [["oficina", "12,3,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "O custo escondido",
+              "rever": "Some tudo o que sai para entregar uma unidade. Compare com o valor recebido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. Uma lembrança custa quatro reais para fazer e um para embalar. Explique o que acontece ao vender por cinco.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-construtor-6",
+                  "band": "construtor",
+                  "title": "O custo escondido",
+                  "goal": "Abra Texto. Uma lembrança custa quatro reais para fazer e um para embalar. Explique o que acontece ao vender por cinco.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Se a embalagem passar a dois reais e o preço ficar igual, o que ocorre?",
+                      "choices": ["Sobra um real por venda", "Falta um real por venda"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "Uma lembrança custa quatro reais para fazer e um para embalar. Explique o que acontece ao vender por cinco.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 6 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Some tudo o que sai para entregar uma unidade. Compare com o valor recebido.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "O custo escondido",
+                    "lines": ["Registro:"],
+                    "name": "Registro 6"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-construtor-6",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Falta um real por venda"],
+                      "hint": "Some tudo o que sai para entregar uma unidade. Compare com o valor recebido."
+                    }
+                  ],
+                  "example": [
+                    ["rascunho:Texto", "Registro:A venda só paga os gastos."],
+                    ["salvar:pc", "texto|Registro 6|Registro:A venda só paga os gastos."],
+                    ["campo:fim", "Falta um real por venda"]
+                  ],
+                  "explanation": "Some tudo o que sai para entregar uma unidade. Compare com o valor recebido."
                 }
               }
             }

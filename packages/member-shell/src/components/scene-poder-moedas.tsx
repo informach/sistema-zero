@@ -11,11 +11,11 @@ import { useEffect, useRef, useState } from 'react'
 import { SONS } from '../lib/scene-sons'
 import { CoinCounterStage, MOEDAS_DA_CENA } from './scene-coin-counter'
 import {
-  BotaoGrande,
   type Cartao,
   type FotoDe,
   Frame,
   Interruptor,
+  JogarDeNovo,
   Modulo,
   semNoSeuJogo,
   useFotinhos,
@@ -211,12 +211,10 @@ export function MoedasLivre() {
             />
           </Modulo>
           <Modulo compacto titulo="Partida" icone="🔄" dica="As moedas voltam e o número vai a 0.">
-            <BotaoGrande
+            <JogarDeNovo
               pulsar={f('kept') && !f('below-goal') && c.moedas >= COIN_COUNTER.goal}
               onClick={jogarDeNovo}
-            >
-              <span aria-hidden>🔄</span> Jogar de novo
-            </BotaoGrande>
+            />
           </Modulo>
         </>
       }

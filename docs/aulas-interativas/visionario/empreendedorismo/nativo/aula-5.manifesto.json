@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Ponto de equilíbrio. Determinar o volume que paga os custos. Mostre o bloco Faça você. Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Ponto de equilíbrio. Determinar o volume que paga os custos. Se o lote custa 94 reais e o aluguel rende seis, 15 usos trazem 90. O próximo cobre o gasto e deixa dois reais. Mostre o cruzamento da receita com o gasto. Diferencie empatar de obter lucro e confira a capacidade. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Com o lote pago, divida o gasto total pelo aluguel e arredonde para cima para cobrir o custo. Se R$ 96 forem pagos com usos de R$ 8, doze empatam. Só o décimo terceiro gera lucro. Demonstre os gestos nesta ordem, com outros dados. Quantos aluguéis são necessários para cobrir o gasto? Qual é o resultado no ponto de equilíbrio? Quantos usos deixam o saldo exatamente em zero?"
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo."
+        "text": "Com o lote pago, divida o gasto total pelo aluguel e arredonde para cima para cobrir o custo. Se R$ 96 forem pagos com usos de R$ 8, doze empatam. Só o décimo terceiro gera lucro."
       }
     },
     {
@@ -29,23 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo.",
+              "title": "Entenda o pedido",
+              "rever": "Multiplique a quantidade pelo preço e compare com o gasto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo."
-                ],
+                "prompt": "Quantos aluguéis são necessários para cobrir o gasto?",
+                "hints": ["Multiplique a quantidade pelo preço e compare com o gasto."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s5-1",
                   "band": "visionario",
                   "title": "Ponto de equilíbrio",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo.",
+                  "goal": "Quantos aluguéis são necessários para cobrir o gasto?",
+                  "help": "Multiplique a quantidade pelo preço e compare com o gasto.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -57,8 +55,8 @@
                     {
                       "title": "Ponto de equilíbrio",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo.",
+                      "say": "Quantos aluguéis são necessários para cobrir o gasto?",
+                      "tip": "Multiplique a quantidade pelo preço e compare com o gasto.",
                       "done": [
                         {
                           "key": "oficina"
@@ -68,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -78,33 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Multiplique a quantidade pelo preço e compare com o gasto."
                     }
                   ],
-                  "example": [["oficina", "80,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "17"]],
+                  "explanation": "Dezesseis ainda deixam R$ 2 por cobrir. O próximo gera lucro."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo.",
+              "title": "Teste uma escolha",
+              "rever": "Compare custo e receita.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo."
-                ],
+                "prompt": "Qual é o resultado no ponto de equilíbrio?",
+                "hints": ["Compare custo e receita."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s5-2",
                   "band": "visionario",
                   "title": "Ponto de equilíbrio",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo.",
+                  "goal": "Qual é o resultado no ponto de equilíbrio?",
+                  "help": "Compare custo e receita.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -116,8 +113,8 @@
                     {
                       "title": "Ponto de equilíbrio",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo.",
+                      "say": "Qual é o resultado no ponto de equilíbrio?",
+                      "tip": "Compare custo e receita.",
                       "done": [
                         {
                           "key": "oficina"
@@ -127,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -137,33 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare custo e receita."
                     }
                   ],
-                  "example": [["oficina", "100,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1"]],
+                  "explanation": "A receita cobriu exatamente o custo."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo.",
+              "title": "Confira o resultado",
+              "rever": "Divida o custo pelo preço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo."
-                ],
+                "prompt": "Quantos usos deixam o saldo exatamente em zero?",
+                "hints": ["Divida o custo pelo preço."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s5-3",
                   "band": "visionario",
                   "title": "Ponto de equilíbrio",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo.",
+                  "goal": "Quantos usos deixam o saldo exatamente em zero?",
+                  "help": "Divida o custo pelo preço.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -175,8 +171,8 @@
                     {
                       "title": "Ponto de equilíbrio",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Divida o custo pelo preço. Para ter lucro, a receita precisa superar o custo.",
+                      "say": "Quantos usos deixam o saldo exatamente em zero?",
+                      "tip": "Divida o custo pelo preço.",
                       "done": [
                         {
                           "key": "oficina"
@@ -186,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -196,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Divida o custo pelo preço."
                     }
                   ],
-                  "example": [["oficina", "60,5,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "7"]],
+                  "explanation": "Nesse ponto o lote se paga. O próximo uso gera ganho."
                 }
               }
             }

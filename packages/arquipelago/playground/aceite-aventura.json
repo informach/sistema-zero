@@ -1,0 +1,115 @@
+{
+  "casos": [
+    [
+      "F01",
+      "Personagem caminha contra uma parede",
+      "Movimento bloqueado sem atravessamento persistente"
+    ],
+    ["F02", "Objeto rápido contra parede fina", "Colisão detectada dentro dos limites definidos"],
+    ["F03", "Personagem salta contra teto", "Movimento ascendente interrompido"],
+    [
+      "F04",
+      "Personagem colide lateralmente no ar",
+      "Colisão resolvida sem perder indevidamente o movimento tangencial"
+    ],
+    ["F05", "Descida de escada", "Movimento contínuo sem saltos artificiais"],
+    ["F06", "Subida de degrau permitido", "Subida sem travamento"],
+    ["F07", "Rampa muito inclinada", "Subida impedida ou deslizamento conforme configuração"],
+    ["F08", "Plataforma móvel", "Personagem acompanha a plataforma"],
+    ["F09", "Plataforma giratória", "Movimento de apoio coerente"],
+    ["F10", "Objeto empurrado", "Resposta compatível com massa e atrito"],
+    ["F11", "Objeto carregado próximo à parede", "Não atravessa a parede"],
+    ["F12", "Corpos empilhados", "Estabilidade após período de acomodação"],
+    ["F13", "Objeto menos denso que a água", "Flutuação coerente"],
+    ["F14", "Objeto mais denso que a água", "Afundamento coerente"],
+    ["F15", "Entrada e saída da água", "Estado muda sem alternância excessiva"],
+    ["F16", "Corpo removido durante interação", "Nenhuma referência inválida"],
+    ["F17", "Teleporte autorizado", "Destino validado e estados sincronizados"],
+    ["F18", "Desempenho gráfico reduzido", "Comportamento físico essencial preservado"],
+    ["F19", "Mudança de FPS", "Velocidade e altura de salto consistentes"],
+    ["F20", "Suspensão e retorno da aba", "Sem salto temporal ou avanço descontrolado"],
+    ["R01", "Movimento rápido da câmera", "Sem cintilação indevida"],
+    ["R02", "Aproximação de superfícies", "Sem z-fighting"],
+    ["R03", "Câmera próxima de uma parede", "Sem atravessamento significativo"],
+    ["R04", "Mudança de LOD", "Sem transições excessivamente bruscas"],
+    ["R05", "Sol em movimento", "Sombras coerentes"],
+    ["R06", "Personagem saltando", "Referência espacial visual adequada"],
+    ["R07", "Água e objetos flutuantes", "Coerência visual e física"],
+    ["R08", "Modelos transparentes", "Ordenação aceitável"],
+    ["R09", "Alteração de resolução", "Imagem proporcional, sem deformação"],
+    ["R10", "Entrada em região nova", "Sem travamentos graves de carregamento"],
+    ["R11", "Descarregamento de região", "Recursos liberados corretamente"],
+    ["R12", "Perda e restauração gráfica", "Recuperação controlada"],
+    ["R13", "Sessão prolongada", "Sem crescimento contínuo injustificado de memória"],
+    ["R14", "Perfil gráfico econômico", "Preservação da legibilidade e da interação"]
+  ],
+  "criterios": [
+    [
+      "Arquitetura",
+      [
+        "Game Loop com passo físico fixo",
+        "Responsabilidades separadas entre Three.js e Rapier",
+        "Sincronização e interpolação corretas",
+        "Escala e unidades consistentes"
+      ]
+    ],
+    [
+      "Física",
+      [
+        "Colliders alinhados e otimizados",
+        "CCD seletivo e testes de atravessamento",
+        "Grupos de colisão configurados",
+        "Massas, atritos e forças coerentes",
+        "Corpos inativos tratados adequadamente"
+      ]
+    ],
+    [
+      "Movimentação",
+      [
+        "Detecção confiável do chão",
+        "Colisões no ar e no teto",
+        "Rampas, escadas e plataformas estáveis",
+        "Interação com objetos respeita colisões",
+        "Câmera com prevenção de atravessamento"
+      ]
+    ],
+    [
+      "Ambiente",
+      [
+        "Empuxo e arrasto quando existe água",
+        "Transição entre terra e água estável",
+        "Forças ambientais sem instabilidades"
+      ]
+    ],
+    [
+      "Renderização",
+      [
+        "Materiais e espaços de cor corretos",
+        "Iluminação e sombras estáveis",
+        "Sem z-fighting indevido",
+        "Animações com transições coerentes",
+        "LOD e culling adequados"
+      ]
+    ],
+    [
+      "Desempenho",
+      [
+        "Perfis gráficos configuráveis",
+        "Métricas de CPU, GPU e física registradas",
+        "Sem vazamentos relevantes de memória",
+        "Carregamento assíncrono e otimizado",
+        "Testado em diferentes dispositivos"
+      ]
+    ],
+    [
+      "Validação",
+      [
+        "Laboratório físico testado",
+        "Testes de regressão executados",
+        "Sessões prolongadas verificadas",
+        "Suspensão, pausa e retomada testadas",
+        "Erros críticos corrigidos"
+      ]
+    ]
+  ]
+}

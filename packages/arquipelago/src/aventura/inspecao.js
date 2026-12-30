@@ -1,7 +1,15 @@
 import * as T from 'three'
+import { acompanhar, referencia } from './diagnostico/cenario'
+import { amostras, distribuicao } from './diagnostico/medidas'
+import { registrarPose } from './diagnostico/poses'
+import { sementes } from './ilhas/sementes'
 
 // Coleta por adesão. O arquivo fica no aparelho e contém só comandos e coordenadas.
 export function inspecao({
+  origemCarga,
+  batch,
+  solids,
+  visibilidade,
   scene,
   world,
   renderer,
@@ -11,6 +19,7 @@ export function inspecao({
   body,
   sim,
   faixa,
+  carga,
 }) {
   if (
     ![
@@ -22,6 +31,10 @@ export function inspecao({
     new URLSearchParams(location.search).get('depurarIlhas') !== '1'
   )
     return
+  const parametros = new URLSearchParams(location.search)
+  const item = acompanhar(batch, parametros.get('seguirModelo'))
+  visibilidade.observar(item)
+  const referenciaInicial = parametros.has('registrarCena') ? referencia(batch, solids) : undefined
   const painel = document.createElement('div')
   painel.style.cssText =
     'position:absolute;left:8px;top:62px;z-index:90;padding:8px;border-radius:12px;background:#082254ed;color:white;font:12px monospace;pointer-events:auto'
@@ -35,8 +48,9 @@ export function inspecao({
     painel.append(b)
     return b
   }
-  const origem = performance.now()
-  let pausado = false,
+  const origem = origemCarga
+  let atualizar = true,
+    pausado = false,
     um = false,
     ultimo = 0,
     base = 0,
@@ -47,10 +61,52 @@ export function inspecao({
     consulta,
     entrada = 0
   const gl = renderer.getContext()
+  // Cronometrar apenas a parte síncrona da submissão de shaders na CPU.
+  // O tempo de execução da GPU vem de uma consulta distinta, se suportada.
+  const shaders = { compilar: 0, vincular: 0, programas: 0 }
+  for (const [nome, campo] of [
+    ['compileShader', 'compilar'],
+    ['linkProgram', 'vincular'],
+  ]) {
+    const original = gl[nome]
+    const medir = (alvo) => {
+      const inicio = performance.now()
+      try {
+        return original.call(gl, alvo)
+      } finally {
+        shaders[campo] += performance.now() - inicio
+        if (campo === 'vincular') shaders.programas++
+      }
+    }
+    try {
+      gl[nome] = medir
+    } catch {
+      continue
+    }
+    signal.addEventListener(
+      'abort',
+      () => {
+        if (gl[nome] === medir) gl[nome] = original
+      },
+      { once: true },
+    )
+  }
   let timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
   const trilha = [],
     tempos = [],
-    registros = []
+    registros = amostras(3600),
+    custos = amostras(1800)
+  const quadros = distribuicao(),
+    apresentados = distribuicao()
+  let anterior,
+    esperas = 0,
+    primeiraImagem,
+    primeiraEntrada
+  const medirEntrada = () => {
+    primeiraEntrada ??= performance.now() - origem
+  }
+  for (const evento of ['keydown', 'pointerdown'])
+    window.addEventListener(evento, medirEntrada, { signal, once: true })
   const pausa = botao('Pausar', () => {
     pausado = !pausado
     pausa.textContent = pausado ? 'Retomar' : 'Pausar'
@@ -74,8 +130,17 @@ export function inspecao({
   const eixo = new T.AxesHelper(1.6)
   scene.add(linhas, eixo)
   botao('Formas', () => {
+    atualizar = true
     eixo.visible = linhas.visible = !linhas.visible
   })
+  let modelo, enquadramento
+  if (parametros.has('poses')) {
+    linhas.visible = eixo.visible = false
+    botao('Fotos da pose', () => {
+      if (modelo && enquadramento && !renderer.getContext().isContextLost())
+        registrarPose(renderer, scene, enquadramento, modelo, sim.tick, modo)
+    })
+  }
   botao('Exportar', () => {
     const link = document.createElement('a')
     link.download = 'arquipelago-ensaio.json'
@@ -83,16 +148,35 @@ export function inspecao({
       new Blob(
         [
           JSON.stringify({
-            versao: 1,
+            versao: 3,
+            referencia: referenciaInicial,
+            objeto: item?.exportar(),
+            cliente: import.meta.url.split('/').pop().split('?')[0],
+            carga,
+            shaders,
+            primeiraImagem,
+            primeiraEntrada,
+            esperas,
+            motor: { three: T.REVISION, rapier: '0.19.2' },
+            quadros: quadros.resumo(),
+            apresentados: apresentados.resumo(),
+            descartados: sim.perdidos,
+            recursos: {
+              ...renderer.info.memory,
+              programas: renderer.info.programs?.length,
+              formas: world.colliders.len(),
+            },
+            custos: custos.valores(),
             faixa,
             passo: 1 / 60,
-            semente: 724298,
+            semente: sementes.ceu,
+            sementes,
             piores: tempos
               .slice()
               .sort((a, b) => b - a)
               .slice(0, 5),
             tela: [innerWidth, innerHeight, renderer.getPixelRatio()],
-            registros,
+            registros: registros.valores(),
             trilha,
             tempos,
           }),
@@ -119,8 +203,14 @@ export function inspecao({
     get parado() {
       return pausado && !um
     },
+    redesenhar() {
+      const pediu = atualizar
+      atualizar = false
+      return pediu
+    },
     tempo(dt) {
       if (!um) return dt
+      atualizar = true
       um = false
       sim.pausar()
       return 1 / 60
@@ -130,7 +220,12 @@ export function inspecao({
       entrada = 0
       timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
     },
-    iniciar() {
+    repouso() {
+      esperas++
+      anterior = undefined
+    },
+    iniciar(dt) {
+      if (dt) quadros.adicionar(dt * 1000)
       base = performance.now()
       fisica = 0
     },
@@ -141,7 +236,7 @@ export function inspecao({
         const c = controller.computedCollision(i)
         contatos.push([...xyz(c.witness1), ...xyz(c.normal1)])
       }
-      registros.push({
+      registros.adicionar({
         tick: sim.tick,
         p: xyz(u),
         v: [v.x, u.vy, v.z],
@@ -152,10 +247,12 @@ export function inspecao({
         apoio,
         contatos: contatos.slice(),
       })
-      if (registros.length > 1800) registros.shift()
     },
     antes(hero, camera, estado) {
+      modelo = hero
+      enquadramento = camera
       modo = estado
+      item?.registrar(sim.tick, camera)
       hero.getWorldPosition(pos)
       eixo.position.copy(pos)
       hero.getWorldQuaternion(eixo.quaternion)
@@ -187,6 +284,7 @@ export function inspecao({
         linhas.geometry.setAttribute('color', new T.Float32BufferAttribute(cores, 4))
       }
       logica = performance.now() - base - fisica
+      gpu = 0
       if (timer) {
         if (consulta && gl.getQueryParameter(consulta, gl.QUERY_RESULT_AVAILABLE)) {
           if (!gl.getParameter(timer.GPU_DISJOINT_EXT))
@@ -209,6 +307,19 @@ export function inspecao({
       }
       desenho = performance.now() - base
       const agora = performance.now()
+      primeiraImagem ??= agora - origem
+      if (anterior !== undefined && dt) apresentados.adicionar(agora - anterior)
+      anterior = agora
+      custos.adicionar({
+        passo: sim.tick,
+        modo,
+        fisica,
+        logica,
+        desenho,
+        gpu: gpu || null,
+        chamadas: renderer.info.render.calls,
+        triangulos: renderer.info.render.triangles,
+      })
       if (dt) tempos.push(dt * 1000)
       if (tempos.length > 600) tempos.shift()
       if (agora - ultimo < 300 && !pausado) return
@@ -216,7 +327,7 @@ export function inspecao({
       const t = tempos.slice().sort((a, b) => a - b)
       const p = (q) => (t[Math.floor(t.length * q)] || 0).toFixed(1)
       const { render, memory } = renderer.info
-      const r = registros.at(-1)
+      const r = registros.ultimo()
       dados.textContent = [
         modo + ' · ' + sim.tick + ' · descartados ' + sim.perdidos,
         'FPS ' +

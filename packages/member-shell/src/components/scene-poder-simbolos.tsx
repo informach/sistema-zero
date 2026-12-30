@@ -10,10 +10,10 @@ import { FAROL_LAYOUT } from '@sistemazero/studio/arte'
 import { useEffect, useRef } from 'react'
 import { SONS } from '../lib/scene-sons'
 import {
-  BotaoGrande,
   type Cartao,
   type FotoDe,
   Frame,
+  JogarDeNovo,
   Modulo,
   semNoSeuJogo,
   useFotinhos,
@@ -173,12 +173,10 @@ export function SimbolosLivre() {
             icone="🔄"
             dica="Os símbolos apagam e o passo volta a 0."
           >
-            <BotaoGrande
+            <JogarDeNovo
               pulsar={q.chest === 'open' || (f('out-of-turn') && !f('middle-start'))}
               onClick={jogarDeNovo}
-            >
-              <span aria-hidden>🔄</span> Jogar de novo
-            </BotaoGrande>
+            />
           </Modulo>
         </>
       }
