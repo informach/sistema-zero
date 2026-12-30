@@ -50,7 +50,8 @@ const { values: args } = parseArgs({
     borda: { type: 'string' },
     /**
      * Os valores do `move` das regras do jogo: `2d` (padrão) manda `[x, y]`; `3d` manda
-     * `[x, z, false]` (o `move` dos jogos 3D tem o pulo como terceiro argumento).
+     * `[x, z, 0]` (o `move` dos jogos 3D tem o pulo como terceiro argumento; a ponte só leva
+     * números, e o "verdadeiro ou falso" vai como 1 ou 0).
      */
     movimento: { type: 'string', default: '2d' },
   },
@@ -473,7 +474,7 @@ const stepper = setInterval(() => {
     const session = player.session
     if (session?.status !== 'connected' || !session.latest) continue
     const direction = directions[tickOfStep % directions.length] ?? [0, 0]
-    const values = args.movimento === '3d' ? [...direction, false] : direction
+    const values: number[] = args.movimento === '3d' ? [...direction, 0] : [...direction]
     const seqBefore = session.latest.privateState.lastInputSeq ?? 0
     if (session.bridge.sendInput({ action: 'move', values: [...values] } as never)) {
       player.sent++

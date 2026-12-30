@@ -124,6 +124,26 @@ function limpar(texto: string) {
     .replace(/[0-9A-HJKMNP-TV-Z]{26}/g, '«id»')
 }
 
+/**
+ * O código de acesso do aparelho pelo Auth; quando o Auth responde que a autoridade de estudo está
+ * fora do ar agora (`STUDY_AUTHORITY_UNAVAILABLE`), pede de novo uma vez depois de 15 s.
+ */
+async function codigoComNovaTentativa(
+  contas: Contas,
+  token: string,
+  perfil: Contas['adminPerfil'],
+  quem: string,
+) {
+  try {
+    return await codigoDeAcesso(contas, token, perfil, quem)
+  } catch (erro) {
+    if (!String(erro).includes('STUDY_AUTHORITY_UNAVAILABLE')) throw erro
+    registrar('codigo-de-novo', { quem, erro: limpar(String(erro)).slice(0, 200) })
+    await new Promise((ok) => setTimeout(ok, 15_000))
+    return codigoDeAcesso(contas, token, perfil, quem)
+  }
+}
+
 /** O perfil Kids da equipe (a prévia da equipe na staging), entrando pelo código de acesso. */
 async function equipeNoKids(browser: Browser, quem = 'equipe') {
   const { contas, admin } = await entrar()
@@ -133,7 +153,11 @@ async function equipeNoKids(browser: Browser, quem = 'equipe') {
   })
   vigiarRede(pessoa)
   const entrarDeNovo = async () =>
-    entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, admin, contas.adminPerfil, quem))
+    entrarNoKids(
+      contas,
+      pessoa,
+      await codigoComNovaTentativa(contas, admin, contas.adminPerfil, quem),
+    )
   relogar.set(pessoa.page, entrarDeNovo)
   await entrarDeNovo()
   return pessoa
@@ -147,7 +171,7 @@ async function convidadaNoKids(browser: Browser) {
   const pessoa = await novaPessoa(browser, 'convidada')
   vigiarRede(pessoa)
   const entrarDeNovo = async () =>
-    entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, familia, perfil, 'convidada'))
+    entrarNoKids(contas, pessoa, await codigoComNovaTentativa(contas, familia, perfil, 'convidada'))
   relogar.set(pessoa.page, entrarDeNovo)
   await entrarDeNovo()
   return pessoa
@@ -320,7 +344,16 @@ async function abrirEstudio(page: Page, kids: string) {
   await page.goto(`${kids}/estudio`)
   const novo = page.getByRole('button', { name: 'Novo projeto' })
   const entrada = page.getByRole('textbox', { name: 'Código de acesso' })
-  await expect(novo.or(entrada).first()).toBeVisible({ timeout: 90_000 })
+  const naoAbriu = page.getByText('O Estúdio não abriu agora')
+  // "O Estúdio não abriu agora" (a leitura do acesso falhou no servidor): "Tentar de novo", como a
+  // criança, até duas vezes; cada vez fica no registro.
+  for (let tentativa = 0; ; tentativa++) {
+    await expect(novo.or(entrada).or(naoAbriu).first()).toBeVisible({ timeout: 90_000 })
+    if (!(await naoAbriu.isVisible().catch(() => false)) || tentativa >= 2) break
+    registrar('estudio-nao-abriu', { tentativa: tentativa + 1 })
+    await page.waitForTimeout(10_000)
+    await page.getByRole('button', { name: 'Tentar de novo' }).first().click()
+  }
   // A sessão da criança caiu (as contas de teste são de todos os aceites): entra de novo pelo
   // código, uma vez, e o registro guarda que caiu.
   const refazer = relogar.get(page)
