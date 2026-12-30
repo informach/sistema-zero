@@ -1,13 +1,10 @@
 import * as T from 'three'
+import { alturaDaAgua } from './aguas'
 
 // Coordenadas do espelho d'água relativas ao centro da bacia.
 // A CPU lê o mesmo campo de alturas que desloca os vértices.
 export function alturaLago(x, z, t) {
-  return (
-    0.64 +
-    0.058 * Math.sin(1.3 * x + 0.78 * z + 1.81 * t) +
-    0.039 * Math.sin(2.16 * z - 0.54 * x - 1.28 * t)
-  )
+  return alturaDaAgua('parque', x, z, t)
 }
 export function lagoDoBarco(parque, barco) {
   const uni = {
