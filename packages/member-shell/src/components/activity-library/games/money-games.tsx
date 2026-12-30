@@ -228,7 +228,7 @@ export function MercadoGame({
                   onClick={drag.tap(() => add(item.id))}
                   {...handlers}
                   className={cn(
-                    'flex min-h-28 w-24 touch-none flex-col items-center justify-between gap-1 rounded-2xl border-4 bg-white p-2 shadow-[0_5px_0_#cbd5e1] transition',
+                    'flex min-h-28 w-24 touch-none flex-col items-center justify-between gap-1 rounded-2xl border-4 bg-white p-2 shadow-[0_5px_0_var(--sz-card-step)] transition',
                     unique && chosen ? 'border-sky-500' : 'border-white',
                   )}
                   data-fg-item={item.id}
@@ -372,7 +372,7 @@ export function MochilaGame({
               onClick={drag.tap(() => toggle(item.id))}
               {...drag.bind(item.id, disabled)}
               className={cn(
-                'flex min-h-24 w-24 touch-none flex-col items-center justify-center gap-1 rounded-2xl border-4 bg-white p-2 shadow-[0_5px_0_#cbd5e1] transition',
+                'flex min-h-24 w-24 touch-none flex-col items-center justify-center gap-1 rounded-2xl border-4 bg-white p-2 shadow-[0_5px_0_var(--sz-card-step)] transition',
                 chosen ? 'border-sky-500 opacity-60' : 'border-white',
                 chosen && marks.has(item.id) && 'fg-wrong border-rose-400 opacity-100',
               )}
@@ -546,7 +546,7 @@ export function CofrinhoGame({
                 aria-label={`Comprar ${productName(item.product)}, ${coinWord(item.price)}`}
                 onClick={() => buy(item.id)}
                 className={cn(
-                  'flex min-h-24 w-24 flex-col items-center justify-center gap-1 rounded-2xl border-4 border-white bg-white p-2 shadow-[0_5px_0_#cbd5e1] disabled:opacity-50',
+                  'flex min-h-24 w-24 flex-col items-center justify-center gap-1 rounded-2xl border-4 border-white bg-white p-2 shadow-[0_5px_0_var(--sz-card-step)] disabled:opacity-50',
                   marks.has(item.id) && 'fg-wrong border-rose-400',
                 )}
                 data-fg-item={item.id}

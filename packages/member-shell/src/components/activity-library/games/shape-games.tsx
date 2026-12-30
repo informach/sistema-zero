@@ -843,7 +843,7 @@ function SnakesMedir({
                         }
                       />
                       {aligned ? (
-                        <span className="fg-pop absolute inset-x-0 -bottom-3 mx-auto flex size-6 items-center justify-center rounded-full bg-[#16213f] font-black text-[0.8rem] text-white">
+                        <span className="fg-pop absolute inset-x-0 -bottom-3 mx-auto flex size-6 items-center justify-center rounded-full bg-[var(--sz-ink)] font-black text-[0.8rem] text-white">
                           {block + 1}
                         </span>
                       ) : null}
@@ -1155,7 +1155,7 @@ function UnitsMedir({
                         aria-label={`Pôr um bloco ${style.word} na fita ${TAPE_NAME[slot]}`}
                         {...drag.bind(`bloco-${index}`, disabled)}
                         onClick={drag.tap(() => setFilled(slot, count + 1))}
-                        className="flex min-h-14 touch-none items-center gap-2 rounded-2xl bg-white px-3 shadow-[0_4px_0_#e2e8f0] disabled:opacity-50"
+                        className="flex min-h-14 touch-none items-center gap-2 rounded-2xl bg-white px-3 shadow-[0_4px_0_var(--sz-card-step)] disabled:opacity-50"
                       >
                         <Plus className="size-6 text-slate-600" aria-hidden="true" />
                         <span

@@ -62,7 +62,7 @@ export function SequenciaGame({
           setPicked(picked === id ? null : id)
         })}
         className={cn(
-          'fg-pop flex size-24 touch-none items-center justify-center rounded-2xl border-4 border-white bg-white shadow-[0_5px_0_#e2e8f0]',
+          'fg-pop flex size-24 touch-none items-center justify-center rounded-2xl border-4 border-white bg-white shadow-[0_5px_0_var(--sz-card-step)]',
           picked === id && 'ring-4 ring-sky-400',
           inSlot && marks.has(id) && 'fg-wrong border-rose-400',
         )}
@@ -260,7 +260,7 @@ export function PistasGame({
                 onPlay({ ...play, crossed: [...play.crossed, monster.id], useless: null })
               }}
               className={cn(
-                'relative flex size-28 items-center justify-center rounded-3xl bg-white shadow-[0_5px_0_#e2e8f0]',
+                'relative flex size-28 items-center justify-center rounded-3xl bg-white shadow-[0_5px_0_var(--sz-card-step)]',
                 crossed && 'opacity-40',
                 marks.has(monster.id) && 'fg-wrong ring-4 ring-rose-400',
               )}
@@ -382,7 +382,7 @@ function SaquinhoPerguntas({
           <div
             role="group"
             aria-label="Fora do saquinho"
-            className="flex min-h-40 w-56 flex-wrap content-center items-center justify-center gap-2 rounded-3xl border-4 border-[#b9c6da] border-dashed bg-white/60 p-3"
+            className="flex min-h-40 w-56 flex-wrap content-center items-center justify-center gap-2 rounded-3xl border-4 border-[var(--sz-card-step)] border-dashed bg-white/60 p-3"
           >
             {config.bag.map((item, index) => (play.kept[index] ? null : peca(item, index)))}
           </div>
@@ -429,8 +429,8 @@ function SaquinhoPerguntas({
                   className={cn(
                     'flex size-16 items-center justify-center rounded-full',
                     item
-                      ? 'fg-pop bg-white shadow-[0_4px_0_#dfe6f0]'
-                      : 'border-4 border-[#b9c6da] border-dashed',
+                      ? 'fg-pop bg-white shadow-[0_4px_0_var(--sz-card-step)]'
+                      : 'border-4 border-[var(--sz-card-step)] border-dashed',
                   )}
                   role="img"
                   aria-label={item ? nome(item) : 'Ainda não saiu'}
@@ -546,8 +546,8 @@ function DoisSaquinhos({
   }
   return (
     <div className="flex flex-wrap items-start justify-center gap-x-10 gap-y-5">
-      <p className="m-0 flex basis-full items-center justify-center gap-3 font-black text-2xl text-[#16213f]">
-        <span className="flex items-center gap-3 rounded-3xl bg-white px-5 py-2 shadow-[0_4px_0_#dfe6f0]">
+      <p className="m-0 flex basis-full items-center justify-center gap-3 font-black text-2xl text-[var(--sz-ink)]">
+        <span className="flex items-center gap-3 rounded-3xl bg-white px-5 py-2 shadow-[0_4px_0_var(--sz-card-step)]">
           Onde é mais fácil sair <ChanceIcon item="estrela" className="size-12" />?
         </span>
       </p>
@@ -580,7 +580,7 @@ function DoisSaquinhos({
                 ))}
               </Saco>
               <span
-                className="absolute top-3 left-3 flex size-11 items-center justify-center rounded-full border-4 border-white bg-[#16213f] font-black text-white text-xl"
+                className="absolute top-3 left-3 flex size-11 items-center justify-center rounded-full border-4 border-white bg-[var(--sz-ink)] font-black text-white text-xl"
                 aria-hidden="true"
               >
                 {letter}

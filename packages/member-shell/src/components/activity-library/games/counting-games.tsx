@@ -311,7 +311,7 @@ function AppleButton({ label, ...rest }: Readonly<{ label: string } & Record<str
 function TravessaDaBalanca() {
   return (
     <span
-      className="absolute inset-x-12 bottom-0 h-4 rounded-full bg-[#5d6b88] before:absolute before:-top-4 before:left-5 before:h-5 before:w-3 before:bg-[#5d6b88] after:absolute after:-top-4 after:right-5 after:h-5 after:w-3 after:bg-[#5d6b88]"
+      className="absolute inset-x-12 bottom-0 h-4 rounded-full bg-[var(--sz-ink-muted)] before:absolute before:-top-4 before:left-5 before:h-5 before:w-3 before:bg-[var(--sz-ink-muted)] after:absolute after:-top-4 after:right-5 after:h-5 after:w-3 after:bg-[var(--sz-ink-muted)]"
       aria-hidden="true"
     />
   )
@@ -1014,7 +1014,7 @@ function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps
       >
         <TravessaDaBalanca />
         <div
-          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-[#e0a312] bg-[#ffe7a8] p-2"
+          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-[var(--kz-amarelo-degrau)] bg-[var(--kz-quase-suave)] p-2"
           role="img"
           aria-label={`Prato da esquerda: ${melons.count} ${melons.count === 1 ? 'melancia' : 'melancias'}${config.left ? ` e ${config.left} maçãs` : ''}`}
         >
@@ -1026,7 +1026,7 @@ function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps
         </div>
         <div
           data-fg-drop="right"
-          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-[#e0a312] bg-[#ffe7a8] p-2"
+          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-[var(--kz-amarelo-degrau)] bg-[var(--kz-quase-suave)] p-2"
           role="group"
           aria-label={`Prato da direita: ${play.right} maçãs`}
         >
@@ -1331,7 +1331,7 @@ function TremGame({
                 aria-label={`Figura ${TRAIN_NAMES[color as TrainColor] ?? color}`}
                 onClick={() => onPlay({ ...play, flag: color })}
                 className={cn(
-                  'fg-card flex size-24 items-center justify-center rounded-3xl border-4 bg-white shadow-[0_5px_0_#bae6fd]',
+                  'fg-card flex size-24 items-center justify-center rounded-3xl border-4 bg-white shadow-[0_5px_0_var(--sz-card-step)]',
                   play.flag === color ? 'border-sky-500 bg-sky-50' : 'border-sky-100',
                   play.flag === color && marks.has(`figura-${color}`) && 'fg-wrong border-rose-400',
                 )}
