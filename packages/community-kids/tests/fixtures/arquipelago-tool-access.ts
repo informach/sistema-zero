@@ -6,6 +6,9 @@ import { kidsTools, kidsToolsInBand } from '../learner-tools-fixtures'
 
 let perfil = true
 let suporte = false
+// A equipe no perfil da própria conta (a prévia da equipe só vale na staging).
+let equipe = false
+const portaDoEstudio: Array<{ catalog: string }> = []
 let learner: ReturnType<typeof kidsTools> | null = null
 // Uma criança com o Molda básico: o intermediário e o profissional chegam em faixas à frente.
 const comMoldaBasico = kidsTools(['studio', 'pinta', 'molda'])
@@ -17,8 +20,10 @@ mock.module('@/server/session', () => ({
   getSession: async () =>
     perfil
       ? {
-          activeProfile: { id: 'crianca' },
+          activeProfile: { id: 'crianca', accountId: 'conta' },
           id: 'crianca',
+          role: equipe ? 'staff' : 'customer',
+          status: 'active',
           kids: { kind: 'student' },
           ...(suporte ? { act: { sub: 'equipe', mode: 'write' } } : {}),
         }
@@ -33,9 +38,17 @@ mock.module('@/server/creative-tools', () => ({
 }))
 mock.module('@/server/members', () => ({
   getStudioUnlocksReadonly: async () => ({ status: 200, body: { blocks: [] } }),
+  // O Members só marca a prévia para a equipe (o `free-options` dela).
+  studioFreeOptionsReadonly: async () => ({
+    status: 200,
+    body: equipe ? { teamPreview: true } : {},
+  }),
 }))
 mock.module('@/server/studio-gate', () => ({
-  studioGate: () => ({ kind: 'open', tier: { freeStudio: true } }),
+  studioGate: (tools: { catalog: string }) => {
+    portaDoEstudio.push({ catalog: tools.catalog })
+    return { kind: 'open', tier: { freeStudio: true } }
+  },
 }))
 mock.module('@/server/studio-services', () => ({
   // A regra real do gravador sobre o que a rota repassa (a sessão e a gamificação).
@@ -134,4 +147,30 @@ test('respeita as ferramentas da faixa, o produto, a paleta e a indisponibilidad
   suporte = true
   expect(await (await requisitar('pinta')).json()).toEqual({ situacao: 'bloqueada' })
   suporte = false
+})
+test('a equipe no perfil da própria conta abre o Estúdio do jogo inteiro na staging; a criança não', async () => {
+  const antes = process.env.RAILWAY_ENVIRONMENT_NAME
+  process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+  try {
+    tools = [{ id: 'estudio-completo', state: 'available', studioCurriculum: 'ready' }]
+    learner = kidsTools(['studio', 'pinta'])
+    portaDoEstudio.length = 0
+    equipe = true
+    expect(await (await requisitar('estudio')).json()).toMatchObject({
+      situacao: 'disponivel',
+      studioConfig: { showExamples: true, showPythonCreation: true },
+    })
+    expect(portaDoEstudio).toEqual([{ catalog: 'all' }])
+    // A criança de qualquer família segue com as conquistas dela (sem Python conquistado).
+    equipe = false
+    expect(await (await requisitar('estudio')).json()).toMatchObject({
+      studioConfig: { showExamples: false, showPythonCreation: false },
+    })
+    expect(portaDoEstudio.at(-1)).toEqual({ catalog: 'earned' })
+  } finally {
+    equipe = false
+    learner = null
+    if (antes === undefined) delete process.env.RAILWAY_ENVIRONMENT_NAME
+    else process.env.RAILWAY_ENVIRONMENT_NAME = antes
+  }
 })

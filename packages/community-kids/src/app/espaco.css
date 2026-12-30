@@ -2144,6 +2144,16 @@
     line-height: 1.08;
   }
 }
+/* Na menor largura com três portas lado a lado, "personagem" cabe inteira ao lado da mão, também
+   com os botões maiores. */
+@media (80rem <= width < 85rem) {
+  [data-band="faisca"] .kz-grade .kz-porta--mao {
+    column-gap: calc(var(--fx-vao) * 0.25);
+    & .kz-porta__texto > .kz-nome {
+      font-size: calc(var(--fx-secao) * 0.78);
+    }
+  }
+}
 
 /* Com o palco acima da lista, só uma peça em prova pede ações presas à janela. */
 @container kz-montar (width < 56rem) {
