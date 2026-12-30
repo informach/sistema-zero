@@ -174,7 +174,8 @@ test('MP-45: a sala do jogo de outro autor abre a partir da publicação visíve
 
   // A Nina não tem a chave: o endereço da sala a leva de volta ao jogo.
   const nina = await abrir(browser, 'Nina')
-  await criancaEntra(nina, 'nina')
+  // O apelido público da Nina: é o nome que quem abre a sala vê no pedido dela.
+  const { nickname: apelidoDaNina } = await criancaEntra(nina, 'nina')
   await nina.goto(`${doJogo}/sala`)
   await nina.waitForURL(doJogo, { timeout: 30_000 })
 
@@ -224,7 +225,7 @@ test('MP-45: a sala do jogo de outro autor abre a partir da publicação visíve
 
   // A Nina, da família de quem abriu, entra pelo convite e vê o crédito da autora.
   await criancaPede(nina, kids, convite, 'Seu responsável deixou')
-  await aprova(theo, 'Nina')
+  await aprova(theo, apelidoDaNina)
   await nina.waitForURL(/\/sala\/[0-9a-f-]{36}\?g=\d+$/, { timeout: 60_000 })
   await expect(nina.getByRole('heading', { name: 'Você está na sala' })).toBeVisible({
     timeout: 60_000,
