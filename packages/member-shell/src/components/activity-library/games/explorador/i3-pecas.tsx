@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 import { cn } from '../../../../lib/cn'
-import { FaiscaEscala } from '../faisca-game-kit'
+import { ControleDoJogo, FaiscaEscala } from '../faisca-game-kit'
 import { em, useRetrato } from './m1-pecas'
 import { M3_ANEL_CERTO, M3_ANEL_ERRO, M3_COR, M3_NUNITO, M3_TEXTO, M3Estilos } from './m3-pecas'
 
@@ -178,7 +178,9 @@ export function I3Cartas({
         const ruim = on && marks.has(`carta-${option}`)
         const ok = on && certo
         return (
-          <button
+          <ControleDoJogo
+            errado={ruim}
+            certo={ok}
             key={option}
             type="button"
             aria-label={String(option)}
@@ -205,7 +207,7 @@ export function I3Cartas({
             }}
           >
             {option}
-          </button>
+          </ControleDoJogo>
         )
       })}
     </fieldset>
@@ -233,7 +235,8 @@ export function I3Botao({
   fonte?: number
 }>) {
   return (
-    <button
+    <ControleDoJogo
+      tom={branco ? 'branco' : 'ilha'}
       type="button"
       aria-label={label}
       disabled={disabled}
@@ -257,7 +260,7 @@ export function I3Botao({
       }}
     >
       {children}
-    </button>
+    </ControleDoJogo>
   )
 }
 

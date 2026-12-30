@@ -1,8 +1,8 @@
 /** Adaptado de informach-apps/apps/missao-saber math-answer.tsx; fonte e26917c48774e10cd3587b060056de831790f597. Interface com componentes e tokens do Sistema Zero. */
 'use client'
 import type { AnswerKey } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
 import { useRef } from 'react'
+import { BotaoDaBancada } from './botao-da-bancada'
 
 const symbols: Record<AnswerKey, { text: string; label: string; insert: string; inside?: number }> =
   {
@@ -62,7 +62,7 @@ export function MathAnswer({
         <fieldset aria-label="Símbolos para esta resposta" className="mt-2 flex flex-wrap gap-2">
           <legend className="sr-only">Símbolos para esta resposta</legend>
           {[...new Set(keys)].map((key) => (
-            <Button
+            <BotaoDaBancada
               variant="outline"
               type="button"
               key={key}
@@ -86,7 +86,7 @@ export function MathAnswer({
               }}
             >
               {symbols[key].text}
-            </Button>
+            </BotaoDaBancada>
           ))}
         </fieldset>
       )}

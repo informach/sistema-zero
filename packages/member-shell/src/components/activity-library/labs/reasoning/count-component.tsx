@@ -9,7 +9,7 @@ import {
 } from '@sistemazero/core/activity-labs/client/reasoning/combinatorics'
 import { enumerationTool } from '@sistemazero/core/activity-labs/client/reasoning/enumeration'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, Controls, NumberField, panelClass, Stat, Toggle } from './controls'
 import { EnumerationTool } from './enumeration-component'
 import { LaboratorioDoInventor } from './inventor-component'
@@ -126,7 +126,7 @@ export function CountTool({ launch, state: raw, onChange, hideResults = false }:
         </details>
         {!hideResults && (
           <>
-            <Button
+            <BotaoDaBancada
               variant="outline"
               className={buttonClass}
               type="button"
@@ -138,7 +138,7 @@ export function CountTool({ launch, state: raw, onChange, hideResults = false }:
               }
             >
               Distribuir da forma mais equilibrada
-            </Button>
+            </BotaoDaBancada>
             <Stat>
               A média é {state.positions.length}/{state.boxes}. A caixa mais cheia da montagem tem{' '}
               {Math.max(
@@ -336,7 +336,7 @@ export function CountTool({ launch, state: raw, onChange, hideResults = false }:
       <fieldset className="grid max-h-80 grid-cols-2 gap-2 overflow-auto p-1 sm:grid-cols-4">
         <legend className="sr-only">Casos enumerados</legend>
         {cases.map((item) => (
-          <Button
+          <BotaoDaBancada
             variant="outline"
             type="button"
             key={item.id}
@@ -348,7 +348,7 @@ export function CountTool({ launch, state: raw, onChange, hideResults = false }:
             <span className="block text-xs">
               {state.selected.includes(item.id) ? 'Marcado' : 'Não marcado'}
             </span>
-          </Button>
+          </BotaoDaBancada>
         ))}
       </fieldset>
       {!hideResults && (

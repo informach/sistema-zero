@@ -9,8 +9,8 @@ import {
   parseData,
 } from '@sistemazero/core/activity-labs/client/reasoning/data'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
 import { useId } from 'react'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, NumberField, panelClass, Stat } from './controls'
 
 export function DataTool({ launch, state: raw, onChange, hideResults = false }: LabToolProps) {
@@ -34,7 +34,7 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
               <th className="p-2">Dia</th>
               {dataColumnNames.map((name, column) => (
                 <th className="p-2" key={name}>
-                  <Button
+                  <BotaoDaBancada
                     variant="outline"
                     type="button"
                     className={buttonClass}
@@ -42,7 +42,7 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
                     onClick={() => onChange({ ...state, column })}
                   >
                     {name}
-                  </Button>
+                  </BotaoDaBancada>
                 </th>
               ))}
               {(!hideResults || definition.target === 'missing') && <th className="p-2">Total</th>}
@@ -52,7 +52,7 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
             {dataRowNames.map((name, row) => (
               <tr key={name} className="border-t border-border">
                 <th className="p-2">
-                  <Button
+                  <BotaoDaBancada
                     variant="outline"
                     type="button"
                     aria-pressed={state.row === row}
@@ -63,7 +63,7 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
                     }}
                   >
                     {name}
-                  </Button>
+                  </BotaoDaBancada>
                 </th>
                 {dataColumnNames.map((columnName, column) => {
                   const index = row * 2 + column
@@ -131,7 +131,7 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
         </table>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button
+        <BotaoDaBancada
           variant="outline"
           type="button"
           className={buttonClass}
@@ -139,9 +139,9 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
           onClick={() => onChange({ ...state, chart: 'bars' })}
         >
           Ver barras
-        </Button>
+        </BotaoDaBancada>
         {launch.grade > 3 && (
-          <Button
+          <BotaoDaBancada
             variant="outline"
             type="button"
             className={buttonClass}
@@ -149,10 +149,10 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
             onClick={() => onChange({ ...state, chart: 'line' })}
           >
             Ver linhas ao longo dos dias
-          </Button>
+          </BotaoDaBancada>
         )}
         {definition.target === 'graph' && (
-          <Button
+          <BotaoDaBancada
             variant="outline"
             type="button"
             className={buttonClass}
@@ -160,7 +160,7 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
             onClick={() => onChange({ ...state, baseline: state.baseline === 0 ? 5 : 0 })}
           >
             Eixo começa em {state.baseline === 0 ? '0. Mudar para 5' : '5. Voltar a 0'}
-          </Button>
+          </BotaoDaBancada>
         )}
       </div>
       <div className={panelClass}>

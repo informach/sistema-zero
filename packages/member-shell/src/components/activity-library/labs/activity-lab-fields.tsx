@@ -2,10 +2,11 @@
 
 import type { ActivityLabConfig, ActivityLabState } from '@sistemazero/core/activity-labs'
 import type { ToolState } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import { ArrowLeft, ArrowRight, RotateCcw, Undo2 } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
+import { BotaoDaBancada } from './botao-da-bancada'
 import { MathAnswer } from './math-answer'
 import { ToolFrame } from './tool-frame'
 
@@ -43,6 +44,8 @@ function ActivityLabSession({
   hideResults = false,
   onChange,
 }: ActivityLabFieldsProps) {
+  const kids = usePecasDoKids()
+  const passos = useRef<HTMLElement>(null)
   const [history, setHistory] = useState<ToolState[]>([])
   const transfer = state.stage === 'transfer'
   const activity = transfer ? config.transfer.activity : config.activity
@@ -66,17 +69,31 @@ function ActivityLabSession({
     edit(transfer ? { transferState: next } : { toolState: next })
   }
   function go(stage: ActivityLabState['stage']) {
+    if (kids && stage === state.stage) return
     setHistory([])
     edit({ stage })
+    if (kids) {
+      // Na bancada comprida, o próximo momento começa fora do campo de visão.
+      requestAnimationFrame(() => {
+        const atual = passos.current?.querySelector<HTMLButtonElement>('[aria-current="step"]')
+        atual?.focus({ preventScroll: true })
+        passos.current?.scrollIntoView({ block: 'nearest' })
+      })
+    }
   }
   return (
-    <fieldset disabled={disabled} className="min-w-0 space-y-5">
+    <fieldset disabled={disabled} className={kids ? 'kz-laboratorio min-w-0' : 'min-w-0 space-y-5'}>
       <legend className="sr-only">Laboratório: prever, experimentar e explicar</legend>
-      <nav aria-label="Momentos da investigação">
+      <nav ref={passos} aria-label="Momentos da investigação">
+        {kids && (
+          <p className="kz-lab-atual">
+            Etapa {position + 1} de {STAGES.length} · {STAGES[position]?.label}
+          </p>
+        )}
         <ol className="flex flex-wrap gap-2">
           {STAGES.map((stage, index) => (
             <li key={stage.id}>
-              <Button
+              <BotaoDaBancada
                 type="button"
                 variant={state.stage === stage.id ? 'default' : 'outline'}
                 className="min-h-11 rounded-full px-4"
@@ -86,8 +103,8 @@ function ActivityLabSession({
                 <span className="text-xs" aria-hidden="true">
                   {index + 1}
                 </span>{' '}
-                {stage.label}
-              </Button>
+                <span className="sz-lab-etapa">{stage.label}</span>
+              </BotaoDaBancada>
             </li>
           ))}
         </ol>
@@ -105,8 +122,8 @@ function ActivityLabSession({
             {activity.prediction}
           </label>
           <p className="text-sm text-muted-foreground">
-            Antes de mexer na montagem, conte o que você imagina que vai acontecer. Depois você pode
-            comparar sua ideia com o que observar.
+            Antes de experimentar, escreva o que você acha que vai acontecer. Depois, compare com o
+            que você observou.
           </p>
           <ZappyOuvirButton textos={[activity.prediction]} rotulo="Ouvir a pergunta de previsão" />
           <textarea
@@ -124,10 +141,10 @@ function ActivityLabSession({
             className="min-w-0 space-y-4 rounded-3xl border-2 border-border bg-card p-4 sm:p-5"
             aria-label="Montagem do laboratório"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="sz-lab-topo flex flex-wrap items-center justify-between gap-3">
               <h3 className="sz-display text-xl font-semibold">{activity.title}</h3>
               <div className="flex flex-wrap gap-2">
-                <Button
+                <BotaoDaBancada
                   type="button"
                   variant="outline"
                   className="min-h-11 rounded-full"
@@ -140,8 +157,8 @@ function ActivityLabSession({
                   }}
                 >
                   <Undo2 className="size-4" aria-hidden="true" /> Desfazer mudança
-                </Button>
-                <Button
+                </BotaoDaBancada>
+                <BotaoDaBancada
                   type="button"
                   variant="ghost"
                   className="min-h-11 rounded-full"
@@ -154,7 +171,7 @@ function ActivityLabSession({
                   }
                 >
                   <RotateCcw className="size-4" aria-hidden="true" /> Recomeçar montagem
-                </Button>
+                </BotaoDaBancada>
               </div>
             </div>
             <ToolFrame
@@ -283,8 +300,8 @@ function ActivityLabSession({
           ) : null}
         </>
       )}
-      <div className="flex flex-wrap justify-between gap-3">
-        <Button
+      <div className="sz-lab-rodape flex flex-wrap justify-between gap-3">
+        <BotaoDaBancada
           type="button"
           variant="outline"
           className="min-h-11 rounded-full"
@@ -295,9 +312,9 @@ function ActivityLabSession({
           }}
         >
           <ArrowLeft className="size-4" aria-hidden="true" /> Voltar um momento
-        </Button>
+        </BotaoDaBancada>
         {position < STAGES.length - 1 ? (
-          <Button
+          <BotaoDaBancada
             type="button"
             className="min-h-11 rounded-full"
             onClick={() => {
@@ -306,7 +323,7 @@ function ActivityLabSession({
             }}
           >
             Continuar a investigação <ArrowRight className="size-4" aria-hidden="true" />
-          </Button>
+          </BotaoDaBancada>
         ) : null}
       </div>
       {transfer ? (

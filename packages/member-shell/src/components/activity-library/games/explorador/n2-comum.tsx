@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
+import { ControleDoJogo } from '../faisca-game-kit'
 import { pos } from './a3-comum'
 import { type Teclado, TecladoAula, type TemaAula } from './kit-aulas'
 import { BALOO, NUNITO } from './m1-pecas'
@@ -101,7 +102,8 @@ export function BotaoN2({
   style?: CSSProperties
 }>) {
   return (
-    <button
+    <ControleDoJogo
+      tom={cheio ? 'ilha' : 'contorno'}
       type="button"
       aria-label={rotulo}
       disabled={disabled}
@@ -127,7 +129,7 @@ export function BotaoN2({
       }}
     >
       {children}
-    </button>
+    </ControleDoJogo>
   )
 }
 

@@ -2,6 +2,7 @@
 
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { ControleDoJogo } from '../faisca-game-kit'
 
 /**
  * Peças comuns dos jogos E05–E08 do Explorador (acampamento 2, verde), com o visual dos protótipos
@@ -123,7 +124,8 @@ export function Botao({
     azulado: { background: '#0f9a55', color: '#fff', boxShadow: '0 7px 0 #0a6e3c' },
   }
   return (
-    <button
+    <ControleDoJogo
+      tom={tom}
       type="button"
       aria-label={label}
       aria-pressed={pressed}
@@ -137,7 +139,7 @@ export function Botao({
       style={{ ...tons[tom], ...style }}
     >
       {children}
-    </button>
+    </ControleDoJogo>
   )
 }
 
@@ -177,7 +179,9 @@ export function Cartas({
         const ruim = on && (marks.has(`carta-${option}`) || errada === option)
         const ok = on && Boolean(passou)
         return (
-          <button
+          <ControleDoJogo
+            errado={ruim}
+            certo={ok}
             key={option}
             type="button"
             aria-label={`${option}`}
@@ -195,7 +199,7 @@ export function Cartas({
             }}
           >
             {option}
-          </button>
+          </ControleDoJogo>
         )
       })}
     </fieldset>

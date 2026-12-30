@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
+import { ControleDoJogo } from '../faisca-game-kit'
 
 /**
  * Peças de desenho do acampamento 5 do Explorador (E17–E18, vinho), com as cores e medidas dos
@@ -123,7 +124,8 @@ export function CartaM5({
   className?: string
 }>) {
   return (
-    <button
+    <ControleDoJogo
+      errado={wrong}
       type="button"
       aria-label={label}
       aria-pressed={chosen}
@@ -150,7 +152,7 @@ export function CartaM5({
       }}
     >
       {children}
-    </button>
+    </ControleDoJogo>
   )
 }
 

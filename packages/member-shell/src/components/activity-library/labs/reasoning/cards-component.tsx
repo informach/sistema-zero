@@ -9,7 +9,7 @@ import {
 } from '@sistemazero/core/activity-labs/client/reasoning/cards'
 import { fraction } from '@sistemazero/core/activity-labs/client/reasoning/common'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, NumberField, Stat } from './controls'
 
 export function CardsTool({ launch, state: raw, onChange, hideResults = false }: LabToolProps) {
@@ -28,7 +28,7 @@ export function CardsTool({ launch, state: raw, onChange, hideResults = false }:
       <fieldset className="grid gap-2">
         <legend className="mb-2 font-semibold">Evento que queremos observar</legend>
         {cardEvents.map((event) => (
-          <Button
+          <BotaoDaBancada
             variant="outline"
             key={event.id}
             className={`${buttonClass} text-left`}
@@ -37,13 +37,13 @@ export function CardsTool({ launch, state: raw, onChange, hideResults = false }:
             onClick={() => onChange({ ...state, event: event.id, selected: [] })}
           >
             {event.label}
-          </Button>
+          </BotaoDaBancada>
         ))}
       </fieldset>
       <fieldset className="grid gap-2">
         <legend className="mb-2 font-semibold">Informação conhecida sobre a carta retirada</legend>
         {cardConditions.map((condition) => (
-          <Button
+          <BotaoDaBancada
             variant="outline"
             key={condition.id}
             className={`${buttonClass} text-left`}
@@ -52,7 +52,7 @@ export function CardsTool({ launch, state: raw, onChange, hideResults = false }:
             onClick={() => onChange({ ...state, given: condition.id, selected: [] })}
           >
             {condition.label}
-          </Button>
+          </BotaoDaBancada>
         ))}
       </fieldset>
       <p className="text-sm">
@@ -62,7 +62,7 @@ export function CardsTool({ launch, state: raw, onChange, hideResults = false }:
       <fieldset className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <legend className="sr-only">Cartas do baralho didático</legend>
         {cards.map((card) => (
-          <Button
+          <BotaoDaBancada
             variant="outline"
             key={card.id}
             className={`${buttonClass} ${state.selected.includes(card.id) ? 'bg-muted/40 ring-2 ring-primary' : ''}`}
@@ -88,7 +88,7 @@ export function CardsTool({ launch, state: raw, onChange, hideResults = false }:
             <span className="block text-xs">
               {state.selected.includes(card.id) ? 'Marcada' : 'Não marcada'}
             </span>
-          </Button>
+          </BotaoDaBancada>
         ))}
       </fieldset>
       {!hideResults && (
