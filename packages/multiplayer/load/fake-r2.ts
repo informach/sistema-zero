@@ -1,13 +1,14 @@
 /**
  * MP-58: um "R2 falso" local para a carga: um servidor HTTP que fala o pedaço da API S3 que o
- * `R2CheckpointStore` usa (PUT, GET, HEAD, DELETE e a listagem v2 por prefixo, no estilo de
- * caminho). O nó fala com ele pelo MESMO cliente S3 do Bun que fala com o R2 em produção; só o
- * endereço muda. Nenhum custo no R2 de verdade. A assinatura não é conferida (o ensaio não prova
- * credencial; a prova de assinatura do S3 é a do ensaio das aulas, com o VersityGW).
+ * `R2CheckpointStore` usa (PUT, GET, DELETE e a listagem v2 por prefixo, no estilo de caminho; o
+ * HEAD ficou do cliente antigo). O nó fala com ele pelo MESMO `R2CheckpointStore` (`fetch` com a
+ * assinatura SigV4) que fala com o R2 em produção; só o endereço muda. Nenhum custo no R2 de
+ * verdade. A assinatura não é conferida aqui (o ensaio não prova credencial; a assinatura é provada
+ * contra o VersityGW em `tests/integration/r2-checkpoint-store-versitygw.test.ts`).
  *
- * O contêiner VersityGW foi a primeira escolha, mas o cliente S3 do Bun 1.3.11 recebeu
- * `ConnectionClosed` dele em todo pedido (runs do recibo da MP-58); o servidor próprio tira essa
- * variável da medição.
+ * O contêiner VersityGW foi a primeira escolha da carga, mas o `S3Client` do Bun 1.3.11 (o cliente
+ * de antes) recebeu `ConnectionClosed` dele em todo pedido (runs do recibo da MP-58); o servidor
+ * próprio tira essa variável da medição e segue o mesmo nas comparações de memória.
  */
 export interface FakeR2 {
   endpoint: string

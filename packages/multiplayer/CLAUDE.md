@@ -562,19 +562,24 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   admissão nova (se a sala acabou, a admissão diz).
 
 - **Carga, soak e caos (MP-58, `load/`).** `scripts/multiplayer/test-load.ts` (só Linux, workflow
-  manual `multiplayer-carga.yml`): Postgres, Redis e S3 local (VersityGW) em contêineres, nós
+  manual `multiplayer-carga.yml`): Postgres e Redis em contêineres, um S3 local (`load/fake-r2.ts`), nós
   (`load/node.ts`, o serviço de verdade com as falhas do caos num invólucro e a capacidade do
   ensaio por `overrides.capacity`) e bordas de verdade (com `TRUST_PROXY`: cada jogador simulado tem
   o próprio `x-forwarded-for`). O avaliador (`load/report.ts`) calcula os percentis das amostras
   brutas com falha e prazo vencido no denominador. Métricas novas: `mp_kernel_work_ms{dimension}`
   (a CPU por tick) e `mp_event_loop_lag_ms`.
-- ⚠️ **A memória do serviço cresce com o `S3Client` do Bun (MP-58, 29/12/2026).** O soak de 8 h reprova
-  no crescimento da memória (~40 a 50 MiB/h por nó com 4 salas). O heap do JS depois de um coletor
-  completo fica parado, o kernel fica parado, o protocolo 1 cresce igual, e com os checkpoints num
-  diretório (sem o `S3Client` do `R2CheckpointStore`) o crescimento some: é memória nativa do cliente
-  S3 do Bun 1.3.11. Diagnóstico no workflow: cada amostra do soak separa o serviço do kernel; refs com
-  `-protocolo1-`, `-heap-` (heap por nó a cada 10 min) e `-arquivo-` (sem S3). Recibo:
-  `docs/qa/multiplayer/MP-58-DELTAS-SOAK-20261229.md`.
+- ⚠️ **Nunca o `S3Client` do Bun no serviço (MP-58, 29/12/2026).** No Bun 1.3.11 ele vaza memória
+  nativa a cada pedido: com ele nos checkpoints, o soak de 8 h reprovou (~40 a 50 MiB/h por nó com 4
+  salas; o heap do JS e o kernel parados; com os checkpoints num diretório o crescimento sumia). O
+  `R2CheckpointStore` fala a API S3 do R2 por `fetch` com a assinatura SigV4 do próprio serviço
+  (`infrastructure/storage/s3-sigv4.ts`, conferida contra os exemplos da AWS em
+  `tests/unit/r2-checkpoint-store-sigv4.test.ts` e contra o VersityGW em
+  `tests/integration/r2-checkpoint-store-versitygw.test.ts`). GET é um pedido só; 404 `NoSuchKey` é
+  ausência e qualquer outro 404 (bucket errado) é erro (`R2RequestError` com `status` e `code`). Outro
+  objeto no R2 usa este caminho, não o `Bun.S3Client`. Diagnóstico no workflow: cada amostra do soak
+  separa o serviço do kernel; refs com `-protocolo1-`, `-heap-` (heap por nó a cada 10 min) e
+  `-arquivo-` (sem S3). Recibos: `docs/qa/multiplayer/MP-58-DELTAS-SOAK-20261229.md` (o vazamento) e
+  `docs/qa/multiplayer/MP-58-R2-CHECKPOINT-20261229.md` (a troca e o soak depois dela).
 
 ## Testes
 

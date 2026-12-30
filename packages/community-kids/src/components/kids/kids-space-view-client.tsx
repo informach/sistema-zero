@@ -17,7 +17,7 @@ import type {
 import { Espaco } from './convivio/espaco'
 import type { ConvivioComum, ConvivioDoMural, EstadoDoEspaco } from './convivio/tipos'
 import { useCrianca, useFaixa } from './moldura/faixa'
-import { pickInitialChannel } from './space-channel'
+import { canaisVisiveis, pickInitialChannel } from './space-channel'
 import { useKidsSpaceReport } from './use-kids-space-report'
 import { useKidsStudioRemix } from './use-kids-studio-remix'
 import { useSpaceReactions } from './use-space-reactions'
@@ -42,6 +42,7 @@ export function KidsSpaceViewClient({
   viewerId,
   mode = 'forum',
   isStaff = false,
+  podeVerFotos = false,
   lockedView,
   remixTier = null,
   challenge = null,
@@ -54,6 +55,7 @@ export function KidsSpaceViewClient({
   mode?: SpaceViewMode
   /** Viewer é da EQUIPE (superadmin/admin/staff) → pode escrever nos canais `staff_only`. */
   isStaff?: boolean
+  podeVerFotos?: boolean
   /**
    * O que a pessoa pode copiar para o Estúdio dela ("Fazer a minha versão"). `null` = sem o Estúdio:
    * o botão nem aparece. Quando o jogo usa o que ela ainda não tem, o botão fica com o cadeado (a
@@ -179,8 +181,9 @@ export function KidsSpaceViewClient({
           `/api/hub/spaces/${enc(slug)}/channels`,
         )
         if (!alive) return
-        setChannels(ch.items)
-        selectChannel(pickInitialChannel(ch.items, mode))
+        const visiveis = canaisVisiveis(ch.items, slug, podeVerFotos)
+        setChannels(visiveis)
+        selectChannel(pickInitialChannel(visiveis, mode))
       } catch (err) {
         if (!alive) return
         const e = err as ApiError
@@ -206,7 +209,7 @@ export function KidsSpaceViewClient({
     return () => {
       alive = false
     }
-  }, [slug, mode, reloadNonce, selectChannel])
+  }, [slug, mode, reloadNonce, selectChannel, podeVerFotos])
 
   // Retry da tela de indisponível: re-roda a carga (volta ao skeleton e refaz o
   // fetch). `router.refresh()` não serviria — preserva o estado deste client.
@@ -343,6 +346,8 @@ export function KidsSpaceViewClient({
   async function openThreadById(id: string) {
     try {
       const t = await apiGet<HubThreadView>(`/api/hub/threads/${enc(id)}`)
+      if (slug === 'clube-dos-criadores' && !channels.some((item) => item.id === t.channelId))
+        return
       await openThread(t)
     } catch (err) {
       toast.error((err as ApiError).message ?? 'Não consegui abrir a conversa.')

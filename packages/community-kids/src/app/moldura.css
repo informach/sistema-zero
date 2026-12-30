@@ -1913,6 +1913,11 @@
       .kz-janela--apoios:not([data-sz-large-controls="true"] *) {
       container: apoios / inline-size;
     }
+    /* A pergunta do Explorador conserva duas linhas curtas ao mudar a largura
+       ou a barra de rolagem, mesmo se o título descer para baixo dos botões. */
+    [data-band="explorador"] .kz-janela--apoios .kz-janela__titulo > .kz-secao {
+      max-inline-size: 7em;
+    }
     /* O espaço útil desconta margens e a barra de rolagem. No Explorador,
        cabem duas palavras por linha. Com botões ampliados, o título fica abaixo. */
     @container apoios (width >= 19.5rem) {

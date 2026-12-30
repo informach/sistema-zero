@@ -328,7 +328,8 @@ test('quem reabre uma partida pausada pode tentar retomar após indisponibilidad
   })
   render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
   await screen.findByText('Não deu para retomar.')
-  fireEvent.click(screen.getByRole('button', { name: 'Voltar a jogar' }))
+  // O aviso chega antes de a janela de retomada abrir e entregar o foco.
+  fireEvent.click(await screen.findByRole('button', { name: 'Voltar a jogar' }))
   await waitFor(() => expect(screen.queryByText('O jogo está descansando')).toBeNull())
   expect(resumes).toBe(2)
   expect(screen.getByRole('button', { current: 'step' }).getAttribute('aria-label')).toBe(

@@ -5,6 +5,8 @@ import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-to
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
+import { MeuComputadorNaoAbriu } from '@/components/kids/moldura/nao-abriu'
+import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { getGamificationReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 
@@ -17,7 +19,7 @@ export default async function MeuComputadorPage() {
   if (!session.activeProfile || isReadonlyImpersonation(session)) redirect('/perfis')
   const gam = await getGamificationReadonly().catch(() => null)
   const faixa = gam?.status === 200 ? learnerToolsForSession(gam.body, session)?.band : null
-  if (!faixa) return <p role="status">Não foi possível carregar a sua faixa. Tente novamente.</p>
+  if (!faixa) return <ToolRouteRecado screen={<MeuComputadorNaoAbriu />} />
   return (
     <MeuComputador
       faixa={faixa}
