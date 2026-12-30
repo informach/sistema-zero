@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { encodeSnapshotDelta } from '@sistemazero/core/multiplayer/snapshot-delta'
 import {
   browserPageLifecycle,
   createHostSession,
@@ -9,6 +10,7 @@ import {
 import {
   ROOM_CLIENT_MESSAGES,
   ROOM_CLOSE_CODES,
+  ROOM_PROTOCOL_VERSION,
   ROOM_SERVER_MESSAGES,
   type RoomInfoMessage,
 } from '../src/room-protocol'
@@ -699,5 +701,80 @@ describe('host do navegador (MP-21): suspensão e volta da aba', () => {
     expect(listeners.size).toBe(0)
     // Fora do navegador (sem `window`), nada a escutar.
     expect(() => browserPageLifecycle(null).subscribe(() => {})()).not.toThrow()
+  })
+})
+
+describe('host do navegador (MP-58): o estado em deltas', () => {
+  test('pede deltas só à sala que disse que sabe; a sala antiga segue com o retrato inteiro', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    const room = r.connections[0]!
+    // A sala de antes da atualização não diz a versão: nada de pedir.
+    room.emit(ROOM_SERVER_MESSAGES.room, info)
+    expect(room.ofType(ROOM_CLIENT_MESSAGES.protocol)).toEqual([])
+    room.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 10, revision: 1 }))
+    expect(session.latest?.publicState.tick).toBe(10)
+    // A sala nova diz a versão dela: o host pede uma vez por conexão.
+    room.emit(ROOM_SERVER_MESSAGES.room, { ...info, protocol: ROOM_PROTOCOL_VERSION })
+    room.emit(ROOM_SERVER_MESSAGES.room, { ...info, protocol: ROOM_PROTOCOL_VERSION })
+    expect(room.ofType(ROOM_CLIENT_MESSAGES.protocol)).toEqual([{ version: 2 }])
+    // Uma sala de uma versão futura recebe o pedido da versão deste host.
+    const next = rig()
+    await createHostSession(next.config)
+    next.connections[0]!.emit(ROOM_SERVER_MESSAGES.room, { ...info, protocol: 9 })
+    expect(next.connections[0]!.ofType(ROOM_CLIENT_MESSAGES.protocol)).toEqual([
+      { version: ROOM_PROTOCOL_VERSION },
+    ])
+    await session.close()
+  })
+
+  test('o delta aplicado sobre o retrato vira o estado de todos os observadores; o de outra base é descartado', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    const room = r.connections[0]!
+    const seen: number[] = []
+    session.bridge.subscribeState((snapshot) => seen.push(snapshot.publicState.tick))
+    const base = confirmedSnapshot({ tick: 10, revision: 1, lastInputSeq: 3 })
+    const second = confirmedSnapshot({ tick: 12, revision: 2, lastInputSeq: 4 })
+    const third = confirmedSnapshot({ tick: 14, revision: 2, lastInputSeq: 5 })
+    // Delta antes de qualquer retrato (sem base): nada muda.
+    room.emit(ROOM_SERVER_MESSAGES.delta, encodeSnapshotDelta(base, second))
+    expect(session.latest).toBeNull()
+    room.emit(ROOM_SERVER_MESSAGES.snapshot, base)
+    room.emit(ROOM_SERVER_MESSAGES.delta, encodeSnapshotDelta(base, second))
+    expect(JSON.stringify(session.latest)).toBe(JSON.stringify(second))
+    // O delta de outra base (perdido no meio) não muda o estado; o próximo que casa, sim.
+    room.emit(ROOM_SERVER_MESSAGES.delta, encodeSnapshotDelta(base, third))
+    expect(session.latest?.publicState.tick).toBe(12)
+    room.emit(ROOM_SERVER_MESSAGES.delta, encodeSnapshotDelta(second, third))
+    expect(JSON.stringify(session.latest)).toBe(JSON.stringify(third))
+    expect(seen).toEqual([10, 12, 14])
+    // O controle sai com a sequência e o tick do estado montado pelo delta.
+    session.bridge.sendInput({ action: 'move', values: [1, 0] })
+    expect(room.ofType(ROOM_CLIENT_MESSAGES.input)).toEqual([
+      { seq: 6, tick: 14, action: 'move', values: [1, 0] },
+    ])
+    await session.close()
+  })
+
+  test('a conexão nova não aplica delta sobre a base da conexão antiga', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    const first = r.connections[0]!
+    const base = confirmedSnapshot({ tick: 10, revision: 1 })
+    first.emit(ROOM_SERVER_MESSAGES.snapshot, base)
+    first.drop(1006)
+    await settle()
+    await settle()
+    expect(r.connections.length).toBe(2)
+    const second = r.connections[1]!
+    second.emit(
+      ROOM_SERVER_MESSAGES.delta,
+      encodeSnapshotDelta(base, confirmedSnapshot({ tick: 12 })),
+    )
+    expect(session.latest?.publicState.tick).toBe(10)
+    second.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 20, revision: 4 }))
+    expect(session.latest?.publicState.tick).toBe(20)
+    await session.close()
   })
 })

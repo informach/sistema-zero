@@ -17,6 +17,7 @@ import threading
 import time
 
 from . import protocolo
+from .delta import Destinatario
 from .limites import LIMITES
 
 # A sala guarda o lugar de quem caiu por 60 s (o mesmo prazo da sala online). Nesse prazo, a volta
@@ -37,9 +38,12 @@ LIMITE_DA_FILA = 900  # 30 s de estados a 30 por segundo
 class RecusaDaConexao(RuntimeError):
     """A sala recusou a entrada (cheia, outro jogo, fora da rede de casa...)."""
 
-    def __init__(self, motivo, mensagem):
+    def __init__(self, motivo, mensagem, pela_sala=False):
         super().__init__(mensagem)
         self.motivo = motivo
+        # A sala respondeu a recusa numa versão que esta biblioteca lê (não foi a resposta de outra
+        # versão que ela não entende).
+        self.pela_sala = pela_sala
 
 
 class SilencioDaSala(OSError):
@@ -114,10 +118,30 @@ class Conexao:
         # pausa ou esperando a próxima rodada, a sala fica calada sem a rede ter caído.
         self._ultimo_sinal = time.monotonic()
         self._estados_nesta_conexao = False
+        # MP-58: a versão do protocolo desta partida (a 2, com deltas; a 1 com a sala de um download
+        # anterior) e o estado em deltas da conexão atual.
+        self.versao = protocolo.VERSAO
+        self._deltas = Destinatario()
 
     # ------------------------------------------------------------- entrada
     def entrar(self, tempo=10):
-        """Conecta e espera a resposta da sala. Lança RecusaDaConexao com a frase da sala."""
+        """Conecta e espera a resposta da sala. Lança RecusaDaConexao com a frase da sala.
+
+        Pede a versão mais nova do protocolo; a sala de um download anterior recusa com
+        `outra-versao`, e a entrada se repete com a versão de antes (o retrato inteiro a cada tick).
+        """
+        versoes = sorted(protocolo.VERSOES_ACEITAS, reverse=True)
+        for versao in versoes:
+            self.versao = versao
+            try:
+                return self._entrar(tempo)
+            except RecusaDaConexao as recusa:
+                # Só a recusa `outra-versao` dita pela sala (a de um download anterior) leva à versão
+                # de antes; a sala que responde numa versão que esta biblioteca não lê é de outra.
+                if not (recusa.motivo == 'outra-versao' and recusa.pela_sala) or versao == versoes[-1]:
+                    raise
+
+    def _entrar(self, tempo):
         sock, arquivo = self._abrir(tempo)
         try:
             tipo, dados = self._ler(arquivo)
@@ -130,7 +154,8 @@ class Conexao:
             raise
         if tipo == 'recusado':
             sock.close()
-            raise RecusaDaConexao(dados.get('motivo'), dados.get('mensagem') or 'A sala recusou a entrada.')
+            raise RecusaDaConexao(dados.get('motivo'), dados.get('mensagem') or 'A sala recusou a entrada.',
+                                  pela_sala=True)
         if tipo != 'bem-vindo' or type(dados) is not dict or dados.get('vaga') not in (1, 2, 3, 4):
             sock.close()
             raise RecusaDaConexao('protocolo', 'A sala respondeu fora do protocolo.')
@@ -149,6 +174,8 @@ class Conexao:
             self._sala = sala
             self._ultimo_sinal = time.monotonic()
             self._estados_nesta_conexao = False
+            # Conexão nova, base nova: os deltas esperam o retrato inteiro desta conexão.
+            self._deltas = Destinatario()
             self._mudou.notify_all()
         leitor = _Leitor(sock, ao_receber=self._sinal, calada=self._calada)
         threading.Thread(target=self._receber, args=(sock, leitor), daemon=True,
@@ -160,17 +187,20 @@ class Conexao:
         try:
             sock.settimeout(None)
             sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-            sock.sendall(protocolo.codificar('oi', self._oi))
+            sock.sendall(protocolo.codificar('oi', self._oi, self.versao))
         except OSError:
             sock.close()
             raise
         prazo = time.monotonic() + tempo
         return sock, _Leitor(sock, ao_receber=lambda: None, calada=lambda: time.monotonic() > prazo)
 
-    @staticmethod
-    def _ler(arquivo):
+    def _ler(self, arquivo):
         corpo = protocolo.ler_do_socket(arquivo, protocolo.LIMITE_DA_SALA)
-        return protocolo.decodificar(corpo, protocolo.TIPOS_DA_SALA)
+        versao, tipo, dados = protocolo.decodificar_com_versao(corpo, protocolo.TIPOS_DA_SALA)
+        if versao != self.versao and tipo != 'recusado':
+            # A sala responde na versão do `oi`; outra versão no meio é outra sala.
+            raise protocolo.ErroDeProtocolo('versao')
+        return tipo, dados
 
     def _sinal(self):
         with self._trava:
@@ -189,10 +219,17 @@ class Conexao:
                 tipo, dados = self._ler(arquivo)
             except (OSError, EOFError, protocolo.ErroDeProtocolo):
                 break
-            if tipo != 'mp.snapshot' and type(dados) is not dict:
+            if type(dados) is not dict:
                 break
             with self._trava:
-                if tipo == 'mp.snapshot':
+                if tipo in ('mp.snapshot', 'mp.delta'):
+                    # MP-58: o retrato vira a base; o delta aplicado sobre ela é o estado seguinte. O
+                    # delta que não casa (de outra base) fica de fora até o retrato de referência.
+                    dados = (self._deltas.retrato(dados) if tipo == 'mp.snapshot'
+                             else self._deltas.delta(dados))
+                    if dados is None:
+                        self._mudou.notify_all()
+                        continue
                     if self.registro is not None:
                         self._registrar(dados)
                     if len(self._fila) >= LIMITE_DA_FILA:
@@ -319,7 +356,7 @@ class Conexao:
     # ------------------------------------------------------------ o jogo manda
     def enviar(self, tipo, dados):
         """Manda uma mensagem. Sem conexão no momento (voltando), não manda e devolve False."""
-        corpo = protocolo.codificar(tipo, dados)
+        corpo = protocolo.codificar(tipo, dados, self.versao)
         with self._trava:
             sock = self._sock
             if sock is None or self._fim is not None:
@@ -342,7 +379,7 @@ class Conexao:
         if sock is not None:
             try:
                 if avisar:
-                    sock.sendall(protocolo.codificar('mp.leave', {}))
+                    sock.sendall(protocolo.codificar('mp.leave', {}, self.versao))
             except OSError:
                 pass
             try:

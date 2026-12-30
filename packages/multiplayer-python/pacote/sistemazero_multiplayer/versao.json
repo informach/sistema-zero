@@ -1,8 +1,9 @@
 {
   "versao": "1.0.0",
-  "protocoloLocal": 1,
+  "protocoloLocal": 2,
   "protocolosLocaisAceitos": [
-    1
+    1,
+    2
   ],
   "kernel": "01e42e168a05d594c6b685e5912c2984b816f6a678a1918186e018bd2bffb99f",
   "python": {

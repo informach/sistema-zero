@@ -232,6 +232,36 @@ describe('laboratório do Multiplayer: sessão do editor', () => {
     await h.session.stop()
   })
 
+  test('MP-58: o jogo que a sala online recusaria pela saída roda aqui e avisa', async () => {
+    // As mesmas regras com moedas demais se mexendo (o servidor recusaria: ROOM_OUTPUT_EXCEEDED).
+    const heavy = rules()
+    const crowded: RulesArtifact = {
+      ...heavy,
+      entities: heavy.entities.map((definition) =>
+        definition.owner === 'world'
+          ? { ...definition, bodyKind: 'dynamic', maxInstances: 64 }
+          : definition,
+      ),
+    }
+    const h = harness({
+      async compile() {
+        return { rules: crowded, declarationRules: {}, rulesHash: RULES_HASH }
+      },
+    })
+    await h.session.start()
+    // Só aviso: as quatro telas jogam.
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.session.state.problem).toBeNull()
+    expect(h.session.state.notice?.code).toBe('output')
+    expect(h.session.state.notice?.detail).toContain('KiB/s')
+    await h.session.stop()
+    // O jogo que cabe não avisa.
+    const fine = harness()
+    await fine.session.start()
+    expect(fine.session.state.notice ?? null).toBeNull()
+    await fine.session.stop()
+  })
+
   test('regras com problema não abrem a sala', async () => {
     const h = harness({
       async compile() {

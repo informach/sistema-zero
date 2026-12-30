@@ -14,9 +14,12 @@
  */
 import { randomUUID } from 'node:crypto'
 import { writeFile } from 'node:fs/promises'
+import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
+import { SnapshotDeltaReceiver } from '@sistemazero/core/multiplayer/snapshot-delta'
 import {
   ROOM_CLIENT_MESSAGES,
   ROOM_CLOSE_CODES,
+  ROOM_DELTA_PROTOCOL_VERSION,
   ROOM_SERVER_MESSAGES,
   type RoomInfoMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
@@ -40,6 +43,11 @@ export interface WorkerConfig {
   outFile: string
   /** Quantas salas abrem ao mesmo tempo (a rampa). */
   concurrency: number
+  /**
+   * MP-58: o protocolo dos jogadores: 2 pede deltas à sala (como o SDK novo), 1 recebe o retrato
+   * inteiro em toda entrega (como a página de antes da atualização). Padrão 2.
+   */
+  protocol?: 1 | 2
 }
 
 /** Os buckets do intervalo entre estados (ms): 15 Hz é ~67 ms. */
@@ -69,6 +77,8 @@ export interface WorkerResult {
   /** Pausas longas sem estado (> 1 s) por sala: o orquestrador cruza com a hora da falha. */
   stalls: { roomId: string; from: number; to: number }[]
   cpuSeconds: number
+  /** MP-58: as mensagens de estado recebidas (retratos inteiros e deltas) e os deltas descartados. */
+  states?: { full: number; delta: number; discarded: number }
 }
 
 const HTTP_TIMEOUT_MS = 10_000
@@ -90,6 +100,9 @@ export class LoadPlayer {
   backAt: number | null = null
   /** A última admissão (o caos repete o bilhete dela para provar que não abre de novo). */
   lastAdmission: GatewayAdmission | null = null
+  /** MP-58: o protocolo deste jogador e o que chegou de cada tipo. */
+  protocol: 1 | 2 = 2
+  readonly states = { full: 0, delta: 0, discarded: 0 }
 
   constructor(
     public gateway: string,
@@ -161,20 +174,39 @@ export class LoadPlayer {
     const room = await joinThroughGateway(this.gateway, connected.body, {
       headers: { origin: GATEWAY_ORIGIN, 'x-forwarded-for': this.ip },
     })
+    // MP-58: com o protocolo 2, o jogador pede deltas quando a sala diz que sabe e aplica cada um
+    // sobre o estado que tem (como o host do navegador); o retrato inteiro é a base.
+    const deltas = new SnapshotDeltaReceiver()
+    let asked = false
+    const confirmed = (snapshot: { publicState: { tick: number; revision: number } }) => {
+      const at = performance.now()
+      if (this.lastSnapshotAt) this.onSnapshot(this, at - this.lastSnapshotAt)
+      this.lastSnapshotAt = at
+      this.tick = snapshot.publicState.tick
+      this.revision = snapshot.publicState.revision
+      this.snapshots++
+    }
     room.onMessage(ROOM_SERVER_MESSAGES.room, (message: RoomInfoMessage) => {
       this.info = message
+      if (
+        this.protocol >= ROOM_DELTA_PROTOCOL_VERSION &&
+        !asked &&
+        (message.protocol ?? 1) >= ROOM_DELTA_PROTOCOL_VERSION
+      ) {
+        asked = true
+        room.send(ROOM_CLIENT_MESSAGES.protocol, { version: ROOM_DELTA_PROTOCOL_VERSION })
+      }
     })
-    room.onMessage(
-      ROOM_SERVER_MESSAGES.snapshot,
-      (snapshot: { publicState: { tick: number; revision: number } }) => {
-        const at = performance.now()
-        if (this.lastSnapshotAt) this.onSnapshot(this, at - this.lastSnapshotAt)
-        this.lastSnapshotAt = at
-        this.tick = snapshot.publicState.tick
-        this.revision = snapshot.publicState.revision
-        this.snapshots++
-      },
-    )
+    room.onMessage(ROOM_SERVER_MESSAGES.snapshot, (snapshot: ConfirmedSnapshot) => {
+      this.states.full++
+      confirmed(deltas.full(snapshot))
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.delta, (delta: unknown) => {
+      this.states.delta++
+      const snapshot = deltas.delta(delta)
+      if (snapshot) confirmed(snapshot)
+      else this.states.discarded++
+    })
     room.onMessage(ROOM_SERVER_MESSAGES.ack, (ack: { operationId: string }) =>
       this.onAck(this, ack.operationId),
     )
@@ -235,6 +267,7 @@ async function run(config: WorkerConfig): Promise<WorkerResult> {
   let failed = 0
 
   const roomOf = new Map<LoadPlayer, LoadRoom>()
+  const allPlayers: LoadPlayer[] = []
   const onSnapshot = (player: LoadPlayer, gap: number) => {
     if (player.backAt !== null) {
       const room = roomOf.get(player)
@@ -307,9 +340,12 @@ async function run(config: WorkerConfig): Promise<WorkerResult> {
   async function open(spec: WorkerConfig['rooms'][number], slot: number) {
     const scenario = scenarios[spec.scenario]
     const gateway = config.gateways[(spec.gateway ?? slot) % config.gateways.length]!
-    const players = [0, 1, 2, 3].map(
-      () => new LoadPlayer(gateway, playerIndex++, onSnapshot, onAck, onClose),
-    )
+    const players = [0, 1, 2, 3].map(() => {
+      const player = new LoadPlayer(gateway, playerIndex++, onSnapshot, onAck, onClose)
+      player.protocol = config.protocol ?? 2
+      allPlayers.push(player)
+      return player
+    })
     const host = players[0]!
     let created: { roomId: string; generation: number }
     try {
@@ -472,6 +508,14 @@ async function run(config: WorkerConfig): Promise<WorkerResult> {
     })),
     stalls,
     cpuSeconds: (cpu.user + cpu.system) / 1e6,
+    states: allPlayers.reduce(
+      (total, player) => ({
+        full: total.full + player.states.full,
+        delta: total.delta + player.states.delta,
+        discarded: total.discarded + player.states.discarded,
+      }),
+      { full: 0, delta: 0, discarded: 0 },
+    ),
   }
 }
 

@@ -1,13 +1,15 @@
 {
   "formatVersion": 1,
   "version": "1.0.0",
-  "protocolVersion": 1,
-  "localProtocolVersion": 1,
+  "protocolVersion": 2,
+  "localProtocolVersion": 2,
   "acceptedProtocolVersions": {
     "room": [
+      2,
       1
     ],
     "local": [
+      2,
       1
     ]
   },
@@ -64,14 +66,14 @@
     {
       "target": "navegador",
       "url": "navegador/sistemazero-multiplayer-navegador-1.0.0.zip",
-      "sha256": "23a80113bc0087d20782eb39013d2ae9b1784006e8e0311e827088f9bb3d514f",
-      "bytes": 5750395
+      "sha256": "9e0121c213d30347597a5e9ec8aebfae6901671c6a183485de05411eab208b73",
+      "bytes": 5757732
     },
     {
       "target": "pacote-local",
       "url": "pacote-local/sistemazero-multiplayer-pacote-local-1.0.0.zip",
-      "sha256": "be562f31d62c15d2804366eafd8621c229cebaabb0b2871ee33e75211510d1d3",
-      "bytes": 5344461
+      "sha256": "c778eaa7edd6c6f328533c6394c6308744bac1a7be33fb9681fb9208ee1c3c59",
+      "bytes": 5362114
     }
   ]
 }

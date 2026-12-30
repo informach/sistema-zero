@@ -3,7 +3,8 @@
  * "quando o jogo entrar no estado jogando" vira o jogador pelo vínculo nativo, nas quatro telas do
  * laboratório. O menu passa direto para o jogo (é a criança quem decide isso no projeto).
  */
-import { familyProject } from '../../../tests/multiplayer/fixtures'
+// MP-58: a coleta que abre a sala online (em 3D, com 4 faíscas: a de 8 passa do teto de saída).
+import { onlineFamilyProject as familyProject } from '../../../tests/multiplayer/fixtures'
 import { labModeFromArgs } from '../multiplayer-editor-lab/mode'
 
 const project = familyProject(labModeFromArgs(), 'game-3d-advanced')

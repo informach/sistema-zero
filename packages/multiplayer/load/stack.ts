@@ -1,7 +1,7 @@
 /**
  * MP-58: a pilha da certificação de carga, montada do zero em cada execução (só no Linux do CI):
  * Postgres e Redis descartáveis em contêineres, um R2 falso local (`fake-r2.ts`, falado pelo mesmo
- * R2CheckpointStore que fala com o R2), dois ou mais nós do serviço em processos próprios e uma borda de verdade
+ * `R2CheckpointStore` que fala com o R2), dois ou mais nós do serviço em processos próprios e uma borda de verdade
  * (`api-gateway`) na frente de cada nó. Nada fala com a staging, o Railway ou o R2 de verdade.
  */
 import { randomBytes, randomUUID } from 'node:crypto'
@@ -254,6 +254,16 @@ export class LoadStack {
     )
   }
 
+  /** O diagnóstico de memória do nó (só o ensaio): depois de um coletor completo. */
+  async heap(name: string): Promise<unknown> {
+    const node = this.nodes.get(name)
+    if (!node) return null
+    return fetch(`${node.controlUrl}/heap`).then(
+      (response) => response.json() as Promise<unknown>,
+      () => null,
+    )
+  }
+
   async status(name: string): Promise<{ rooms: string[]; binding: string | null } | null> {
     const node = this.nodes.get(name)
     if (!node) return null
@@ -294,22 +304,34 @@ export class LoadStack {
     return pids
   }
 
-  /** Memória residente e CPU somadas dos processos de todos os nós. */
-  async usage(): Promise<{ rssBytes: number; cpuSeconds: number }> {
+  /**
+   * Memória residente e CPU somadas dos processos de todos os nós. `serviceRssBytes` é a do processo
+   * de cada nó (o serviço) e `childRssBytes` a dos processos que ele abriu (o kernel): o soak separa
+   * as duas para saber de onde vem um crescimento.
+   */
+  async usage(): Promise<{
+    rssBytes: number
+    serviceRssBytes: number
+    childRssBytes: number
+    cpuSeconds: number
+  }> {
     let rssBytes = 0
+    let serviceRssBytes = 0
     let cpuSeconds = 0
     for (const name of this.nodes.keys())
-      for (const pid of await this.processTree(name)) {
+      for (const [index, pid] of (await this.processTree(name)).entries()) {
         const status = await readFile(`/proc/${pid}/status`, 'utf8').catch(() => '')
         const rss = status.split('\n').find((line) => line.startsWith('VmRSS:'))
-        rssBytes += Number(rss?.replace(/\D+/g, '') ?? 0) * 1024
+        const bytes = Number(rss?.replace(/\D+/g, '') ?? 0) * 1024
+        rssBytes += bytes
+        if (index === 0) serviceRssBytes += bytes
         const stat = await readFile(`/proc/${pid}/stat`, 'utf8').catch(() => '')
         if (stat) {
           const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ')
           cpuSeconds += (Number(fields[11]) + Number(fields[12])) / 100
         }
       }
-    return { rssBytes, cpuSeconds }
+    return { rssBytes, serviceRssBytes, childRssBytes: rssBytes - serviceRssBytes, cpuSeconds }
   }
 
   async walBytes(): Promise<number> {
