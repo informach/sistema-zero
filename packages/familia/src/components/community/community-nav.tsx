@@ -7,8 +7,8 @@ import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-ta
 import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { CircleHelp, Mail, X } from 'lucide-react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { type CSSProperties, useRef } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
+import { type CSSProperties, useEffect, useRef } from 'react'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { ChildAvatar } from '@/components/familia/child-tone'
 import { cn } from '@/lib/cn'
@@ -248,6 +248,13 @@ export function CommunityTopBar({
   const pathname = usePathname() ?? ''
   const recadosActive = pathname === '/recados' || pathname.startsWith('/recados/')
   const maisActive = pathname === FAMILIA_ROUTES.mais
+  // Só volte no histórico se esta barra abriu a página na mesma aba. Uma entrada
+  // direta ou um recarregamento continua oferecendo uma saída segura para o Início.
+  const router = useRouter()
+  const abriuAqui = useRef(false)
+  useEffect(() => {
+    if (!maisActive) abriuAqui.current = false
+  }, [maisActive])
   const gamification = useAdultGamification()
   if (lesson)
     return (
@@ -276,7 +283,7 @@ export function CommunityTopBar({
         <Link
           href="/ajuda"
           prefetch={false}
-          aria-label="Como fazer"
+          aria-label="Ajuda"
           className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-muted hover:text-foreground"
         >
           <CircleHelp className="size-4" aria-hidden />
@@ -312,6 +319,21 @@ export function CommunityTopBar({
               href="/"
               prefetch={false}
               aria-label="Fechar"
+              replace
+              onClick={(event) => {
+                if (
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.altKey ||
+                  event.shiftKey ||
+                  event.button !== 0
+                )
+                  return
+                if (abriuAqui.current) {
+                  event.preventDefault()
+                  router.back()
+                }
+              }}
               className="grid size-[2.45rem] place-items-center rounded-[12px] bg-(--carta) text-(--menu-ativo)"
             >
               <X className="size-[1.3rem]" aria-hidden />
@@ -356,6 +378,19 @@ export function CommunityTopBar({
               ) : (
                 <Link
                   href={FAMILIA_ROUTES.mais}
+                  onClick={(event) => {
+                    if (
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.altKey ||
+                      event.shiftKey ||
+                      event.button !== 0
+                    )
+                      return
+                    event.preventDefault()
+                    abriuAqui.current = true
+                    router.push(FAMILIA_ROUTES.mais)
+                  }}
                   prefetch={false}
                   aria-label="Você: conta, ajuda e mais"
                   className="grid size-[2.45rem] place-items-center rounded-full"

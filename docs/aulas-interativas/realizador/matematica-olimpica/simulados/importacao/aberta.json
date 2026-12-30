@@ -10,9 +10,9 @@
     "description": "A questão aberta da prova intermediária: uma decisão com números, em itens a e b (resposta em número) e c (a recomendação em três partes, com o que ainda falta saber), escrita, desenhada ou falada. Calculadora e consulta à mão. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
     "curriculumFramework": null,
     "learner": {
-      "title": "Simulado da OBMEP nível 3 · 1ª fase",
-      "invitation": "20 questões, com pausa quando você quiser e a correção no final.",
-      "label": "Simulado · Ensino Médio"
+      "title": "Questão aberta: uma decisão com números",
+      "invitation": "Uma situação só, para calcular e explicar.",
+      "label": "Matemática · simulado"
     }
   },
   "activities": [

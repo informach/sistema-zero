@@ -127,6 +127,11 @@ const TELAS_DA_PROVA = [
   ['conversa-nova', '/comunidade?nova=1', 'Comunidade'],
   ['conversa', '/comunidade/conversas/t1', 'Como vocês combinam o fim do tempo de tela sem briga?'],
   [
+    'conversa-curso',
+    '/comunidade/conversas/t1?filtro=minhas&de=helena',
+    'Como vocês combinam o fim do tempo de tela sem briga?',
+  ],
+  [
     'conversa-falha',
     '/comunidade/conversas/t1?variacao=falha',
     'Como vocês combinam o fim do tempo de tela sem briga?',
@@ -525,6 +530,20 @@ await runFamiliaComponentBrowser(
             await page.waitForTimeout(200)
             assert.equal(escritas.includes('nova:Primeira vez na Comunidade'), true)
           }
+        }
+        if (nome === 'conversa-curso') {
+          assert.equal(
+            await main
+              .getByRole('link', { name: 'Voltar ao curso da Helena' })
+              .getAttribute('href'),
+            '/cursos/transformando-o-vilao-em-aliado',
+          )
+          assert.equal(
+            await main
+              .getByRole('link', { name: 'Telas e aparelhos · Minhas' })
+              .getAttribute('href'),
+            '/comunidade?canal=telas-e-aparelhos&filtro=minhas&de=helena',
+          )
         }
         if (nome === 'conversa') {
           const migalha = main.getByRole('navigation', { name: 'Você está em' })

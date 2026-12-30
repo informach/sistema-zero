@@ -71,6 +71,11 @@ describe('Salas da turma no tablet', () => {
       tick()
       expect(chamadas).toBe(1)
       resposta.resolve(Response.json({ enabled: false }))
+      // A cada passo entre a resposta e a troca da tela: nenhum deles pode consultar de novo.
+      for (let passo = 0; passo < 50; passo++) {
+        tick()
+        await Promise.resolve()
+      }
       await screen.findByText('As salas de jogo da turma estão desligadas')
       document.dispatchEvent(new Event('visibilitychange'))
       tick()
@@ -133,11 +138,17 @@ describe('Salas da turma no tablet', () => {
         body: { request: { id: REQ, status: 'approved', room: { roomId: ROOM, generation: 3 } } },
       },
     })
+    // A aprovação espera a janela ser lida: na hora, ela às vezes fecharia antes da conferência.
+    const lida = Promise.withResolvers<void>()
     render(
       <SchoolClassRoomsView
         className="5º A"
         rooms={salas}
-        buscar={fn}
+        buscar={async (input, init) => {
+          const resposta = await fn(input, init)
+          if (input.includes('/pedidos/')) await lida.promise
+          return resposta
+        }}
         navigate={(href) => indo.push(href)}
       />,
     )
@@ -148,6 +159,7 @@ describe('Salas da turma no tablet', () => {
         'Agora quem abriu a sala precisa abrir a porta da sala. Quando abrir, o jogo começa aqui.',
       ) !== null,
     ).toBe(true)
+    lida.resolve()
     await waitFor(() => expect(indo).toEqual([`/escola/sala/${ROOM}?g=3`]))
     expect(chamadas[0]).toEqual({ url: `/api/escola/salas/${ROOM}/pedir`, method: 'POST' })
     expect(chamadas.some((chamada) => chamada.url === `/api/escola/pedidos/${REQ}`)).toBe(true)

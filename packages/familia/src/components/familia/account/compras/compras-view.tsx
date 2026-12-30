@@ -14,7 +14,7 @@ import {
   type CriancasNoPlano,
   podeIncluirExtra,
 } from '@/lib/compras'
-import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { FAMILIA_ROUTES, MEUS_CURSOS_HREF } from '@/lib/familia-routes'
 import type { PayerForm } from '@/lib/family-subscribe'
 import { OrigemDasVagas } from './origem-das-vagas'
 
@@ -75,10 +75,10 @@ export function ComprasView({
           </a>
           <Link
             className="sz-link inline-flex items-center min-h-11"
-            href={FAMILIA_ROUTES.aprender}
+            href={MEUS_CURSOS_HREF}
             prefetch={false}
           >
-            Ir para Aprender
+            Ver meus cursos
           </Link>
           {contaPropria ? (
             <Link

@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A gravação selada do Estúdio não leva a prévia no suporte (29/12/2026)
+
+`routes/studio-sealed-writes.ts` não manda `privileged` em sessão de suporte, nem na de escrita
+(`authorizePintaActor` devolve `support`): o suporte leva o papel do ALVO e, na staging, o Members
+daria a ele a prévia da equipe (as provas do Auth olham a conta, não quem está no suporte). Teste:
+`tests/studio-sealed-writes.test.ts`.
+
 ## A sala de quem entra, comum ao Kids e ao Família (MP-45/MP-46, 28/12/2026)
 
 - `lib/sala-de-jogo.ts` (`useSalaDeJogo`): a lógica da sala de quem entra pelo convite (o jogador

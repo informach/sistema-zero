@@ -1,6 +1,6 @@
 import { normalizeHelpText } from '@sistemazero/core/help'
 import { hrefDoAberto } from '@/lib/ajuda'
-import { FAMILIA_ROUTES as rotas } from '@/lib/familia-routes'
+import { MEUS_CURSOS_HREF, FAMILIA_ROUTES as rotas } from '@/lib/familia-routes'
 
 interface Resposta {
   title: string
@@ -12,13 +12,39 @@ interface Resposta {
 
 const respostas: Resposta[] = [
   {
+    destaque: 'busca',
+    title: 'Como mudo o que aparece no Início?',
+    termos:
+      'inicio prioridade preferencias escolhas personalizar ordem primeiro acesso acompanhar depois',
+    summary:
+      'Em Conta, abra Meu Início e toque em “Mudar minhas escolhas”. Marque os interesses na ordem que preferir. Você pode voltar a estudar ou criar sem cadastrar uma criança.',
+    links: [['Ver minhas escolhas', `${rotas.conta}#voce`]],
+  },
+  {
+    destaque: 'busca',
+    title: 'Como ajusto a leitura, as legendas e o movimento?',
+    termos:
+      'acessibilidade leitura letras tamanho maior ouvir ditado voz microfone legenda video animacao movimento',
+    summary:
+      'Em Como prefiro usar, ajuste o tamanho do texto, a leitura em voz alta, as legendas e o movimento. Cada ajuste é salvo na sua conta. O acesso das crianças continua com as próprias configurações.',
+    links: [['Abrir preferências', `${rotas.conta}#como-prefiro-usar`]],
+  },
+  {
+    destaque: 'busca',
+    title: 'Quem vê meu perfil na Comunidade?',
+    termos: 'perfil publico apelido visibilidade ocultar privacidade identidade avatar colega',
+    summary:
+      'Na Conta, você escolhe se quer mostrar seu perfil aos outros membros. Se ocultá-lo, você aparece como “Colega” nas conversas. Seu telefone e seu e-mail ficam privados.',
+    links: [['Revisar visibilidade', `${rotas.conta}#identidade`]],
+  },
+  {
     title: 'Onde encontro o curso que comprei?',
     termos:
       'avulso acesso nao aparece sumiu comprei meu curso email entrar compra paguei pago pagamento',
     summary:
       'Entre com o e-mail da compra. Em Aprender, procure o curso em Meus cursos. Se ele não aparecer, confira o pagamento e a data de acesso em Compras e assinatura.',
     links: [
-      ['Ver meus cursos', rotas.aprender],
+      ['Ver meus cursos', MEUS_CURSOS_HREF],
       ['Conferir a compra', rotas.compras],
     ],
   },
@@ -29,7 +55,7 @@ const respostas: Resposta[] = [
       'Na parte em que surgiu a dúvida, toque em “Preciso de ajuda”. A equipe recebe a referência da aula e responde em Recados. Por lá, você pode continuar a conversa e voltar à aula.',
     links: [
       ['Ir para Aprender', rotas.aprender],
-      ['Ler meus recados', rotas.recados],
+      ['Ver recados das minhas aulas', `${rotas.recados}?de=voce&assunto=lesson_section`],
     ],
   },
   {
@@ -105,7 +131,10 @@ const respostas: Resposta[] = [
     termos: 'certificados certificado nome baixar curso concluido conclusao aulas',
     summary:
       'Em Aprender, abra Certificados. Confira os cursos que você já concluiu e os que ainda estão em andamento.',
-    links: [['Ver certificados', rotas.certificados]],
+    links: [
+      ['Ver certificados', rotas.certificados],
+      ['Conferir meu nome', `${rotas.conta}#dados`],
+    ],
   },
   {
     destaque: 'busca',

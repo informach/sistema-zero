@@ -71,12 +71,14 @@ export function useQuadro() {
   }, [tela, coberta, pedido])
 
   /** A porta do jogo que acabou de abrir, ou `null` quando ele sai. */
-  const ligar = useCallback((nova: MessagePort | null) => {
+  const antecipada = useRef(false)
+  const ligar = useCallback((nova: MessagePort | null, inicio?: ContaDoJogo) => {
     porta.current = nova
     cancelado.current = false
     pedir(null)
-    anterior.current = null
-    setConta(null)
+    antecipada.current = !!inicio
+    anterior.current = inicio ?? null
+    setConta(inicio ?? null)
     setTela('mapa')
     setCoberta(false)
     setTerminou(false)
@@ -86,6 +88,14 @@ export function useQuadro() {
   const receber = useCallback((dados: unknown): boolean => {
     const recado = lerRecado(dados)
     if (!recado) return false
+    // A primeira confirmação do quadro não é uma volta ao mapa. Preservar
+    // a parada, o cancelamento ou a janela que já foi pedida durante a carga.
+    if (recado.type === 'mapa' && antecipada.current) {
+      antecipada.current = false
+      anterior.current = recado
+      setConta(recado)
+      return true
+    }
     if (recado.type === 'jogo') {
       if (cancelado.current) return true
       pedir(null)

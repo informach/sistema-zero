@@ -62,6 +62,7 @@ import {
   listSavedCoursesReadonly,
   listTeacherThreadsReadonly,
 } from '@/server/members'
+import { isOwnAdultAccountSession } from '@/server/own-account'
 import { requireParentGateAccountOnly } from '@/server/parent-gate'
 import { lerRota, readPendingDecisions } from '@/server/pending-decisions'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
@@ -455,6 +456,7 @@ export async function readHome(
     reportPrefs,
     workshops,
     vagaParaCrianca,
+    identidade,
     semCrianca,
     muralSemCurso,
     [threads, unread, adultCatalog, saved, rhythm, community, decisions, parentCatalog],
@@ -521,7 +523,11 @@ export async function readHome(
                 ),
           )
           .catch(() => false),
-    // Sem perfil de criança: a resposta das boas-vindas, o jogo em andamento e o Mural.
+    // A escolha é do adulto e continua valendo depois de incluir o primeiro perfil.
+    directory !== null && isOwnAdultAccountSession(session)
+      ? readPublicIdentityReadonly().catch(() => null)
+      : null,
+    // Sem perfil de criança: o jogo em andamento e o Mural.
     temCrianca || directory === null ? Promise.resolve(null) : readSemCrianca(session, now),
     // Com criança e sem curso em andamento, "No Mural" ocupa o lugar do "Para você"
     // (prancha InicioSemCurso); só então o Mural é lido.
@@ -562,8 +568,8 @@ export async function readHome(
     semPlanoConfirmado,
     cursosParaPaisFalharam: parents === null,
     diretorioFalhou: directory === null,
-    propositos: semCrianca?.propositos,
-    boasVindas: semCrianca?.boasVindas ?? null,
+    propositos: identidade?.welcomePurposes,
+    boasVindas: identidade?.welcomeAudience ?? null,
     criacao: semCrianca?.criacao ?? null,
     mural: semCrianca?.mural ?? muralSemCurso,
     escola:
@@ -576,14 +582,11 @@ export async function readHome(
 
 /** O que só o Início sem criança lê, em paralelo e cada um em melhor esforço. */
 async function readSemCrianca(session: SessionUser | null, now: Date) {
-  const [identity, criacao, mural] = await Promise.all([
-    readPublicIdentityReadonly().catch(() => null),
+  const [criacao, mural] = await Promise.all([
     readCreation(session).catch(() => FALHOU),
     readMural(session?.id ?? null, now).catch(() => FALHOU),
   ])
   return {
-    boasVindas: identity?.welcomeAudience ?? null,
-    propositos: identity?.welcomePurposes,
     criacao,
     mural,
   }
