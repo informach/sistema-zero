@@ -77,6 +77,10 @@ export function desenho(id, faixa, p, salvo) {
     case 4:
     case 21:
       d = {
+        nivelA: 0,
+        nivelB: 0,
+        passoA: 0,
+        passoB: 0,
         p0: 2,
         p1: a + 1,
         p2: a + 1,
@@ -97,16 +101,50 @@ export function desenho(id, faixa, p, salvo) {
     case 6:
       d = { semente: a, calha: 0, fluxo: 0, agua: 0, cesta: 0, destino: c }
       break
-    case 7:
     case 8:
+      d = {
+        cesta: b,
+        bancaA: 1,
+        bancaB: 0,
+        bancaC: 2,
+        turno: 0,
+        fila: 0,
+        pedidos: 0,
+        guia: 0,
+        festa: 0,
+        ensaio: 0,
+      }
+      break
+    case 7:
       d = { cesta: b, entrada: 0, saida: 0, festa: 0, mesa: 1, tema: 0, ensaio: 0 }
       break
     case 9:
     case 22:
-      d = { angulo: p ? 1 : 0, molde: p ? b : 0, torre: 0, janela: 0, etapa: 0 }
+      d = {
+        achados: 0,
+        finale: 0,
+        angulo: p ? 1 : 0,
+        molde: p ? b : 0,
+        torre: 0,
+        janela: 0,
+        etapa: 0,
+      }
       break
     case 10:
-      d = { efeito: 0, ceu: a, ritmo: b, fim: c, ordem: 0, dia: 0, pulso: 1, fontes: 7, ensaio: 0 }
+      d = {
+        plateia: 2,
+        intervalo: 1,
+        finale: 0,
+        efeito: 0,
+        ceu: a,
+        ritmo: b,
+        fim: c,
+        ordem: 0,
+        dia: 0,
+        pulso: 1,
+        fontes: 7,
+        ensaio: 0,
+      }
       break
     case 11:
       d = { quadro0: 0, quadro1: 1, quadro2: 2, parede: 0, ensaio: 0 }
@@ -134,12 +172,15 @@ export function desenho(id, faixa, p, salvo) {
       d = { banco: 0, angulo: 0, lua: 0 }
       break
   }
+  if (id >= 12 && id <= 17) Object.assign(d, { rotina: 0, abrigo: 1, visitasCampo: 0 })
   // Dados de uma versão futura não controlam índices de cenas antigas.
   for (const k of Object.keys(d))
     if (Number.isInteger(salvo?.[k]) && salvo[k] >= 0 && salvo[k] <= limite(k)) d[k] = salvo[k]
   return d
 }
 function limite(k) {
+  if (/^(nivel|passo)[AB]$/.test(k)) return k.endsWith('A') ? 80 : 26
+  if (['achados', 'pedidos'].includes(k)) return 255
   if (/^p[0-6]$/.test(k)) return 4
   if (k.startsWith('quadro')) return 22
   if (k === 'ordem') return 5
@@ -155,6 +196,7 @@ function limite(k) {
       'fontes',
       'telhado',
       'tabuas',
+      'visitasCampo',
       'cesta',
     ].includes(k)
   )
@@ -174,7 +216,7 @@ export function emblemas(id, d) {
     [d.altura, d.cipo, 2],
     [d.semente, primeiro(d.fluxo), d.destino],
     [d.entrada, d.cesta, d.mesa],
-    [d.cesta, d.tema, d.mesa],
+    [d.cesta, d.bancaA, d.bancaC],
     [d.angulo, d.molde, d.janela],
     [d.ceu, d.ritmo, d.fim],
     [d.quadro0, d.quadro1, d.quadro2],
@@ -194,21 +236,31 @@ export function emblemas(id, d) {
 }
 export const primeiro = (m) => (tem(m, 0) ? 0 : tem(m, 1) ? 1 : 2)
 export const proxima = (d) => [d.ceu, d.ritmo, d.fim].map((v, i) => familias[i][v])
+
+import { formaDaPeca } from './percursoLivre'
 export function percurso(id, d, vento = d.vento) {
   const { x, z } = locais[id]
+  let deslocamento = 12
   return passos.map((_, i) => {
     const lado = d['p' + i] - 2
-    const h = i === 3 ? [0.28, 0.66, 1.02][d.obstaculo] : i % 2 ? 0.58 : 0.16
+    const { h, compr } = formaDaPeca(d, i)
+    if (i) deslocamento -= compr
     return {
       x: x + lado * 1.7 + (id === 4 && i === 3 ? (vento - 1) * 0.62 : 0),
-      z: z + 12 - i * 4,
+      z: z + deslocamento,
       h,
     }
   })
 }
 export function falhaPista(id, d, vento = d.vento) {
   const s = percurso(id, d, vento)
-  return s.findIndex((p, i) => i && Math.abs(p.x - s[i - 1].x) > 3.6)
+  return s.findIndex(
+    (p, i) =>
+      i &&
+      (Math.abs(p.x - s[i - 1].x) > 3.6 ||
+        Math.hypot(p.x - s[i - 1].x, p.z - s[i - 1].z) > 5.49 ||
+        p.h - s[i - 1].h > 1.1),
+  )
 }
 export function trecho(d, n) {
   if (!tem(d.marcas, 0) || d.sinal !== 0) return 0
@@ -324,6 +376,8 @@ export function resumo(id, d) {
         ' · ' +
         ['Rampa', 'Tronco', 'Degrau'][d.obstaculo]
       )
+    case 8:
+      return [d.bancaA, d.bancaB, d.bancaC].map((i) => ['Horta', 'Sucos', 'Flores'][i]).join(' → ')
     case 10:
       return sequencia(d)
         .map((i) => atracoes[i].nome)
