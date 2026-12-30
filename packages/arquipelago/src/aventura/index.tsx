@@ -120,7 +120,18 @@ export function Aventura({
         <div>
           <h1>Não foi possível abrir as ilhas</h1>
           <p>Confira sua conexão e se o navegador permite gráficos 3D.</p>
-          <button className="arq-botao" type="button" onClick={() => abrirClassico(true)}>
+          <button
+            className="arq-botao"
+            type="button"
+            onClick={() => {
+              iniciou(false)
+              reabrir((atual) => atual + 1)
+              falhou(false)
+            }}
+          >
+            Tentar de novo
+          </button>
+          <button className="arq-botao leve" type="button" onClick={() => abrirClassico(true)}>
             Abrir o mundo anterior
           </button>
           <button
