@@ -4,12 +4,12 @@ import * as T from 'three'
 // compartilham a mesma altura. No voo, gravidade constante e lona livre.
 const nivel = 1.07,
   g = 9.81
-const suave = (t) => t * t * (3 - 2 * t)
-export function saltoNaLona(f) {
+const suave = (t: number) => t * t * (3 - 2 * t)
+export function saltoNaLona(f: number) {
   const ciclo = Math.min(5.999999999, Math.max(0, f) * 6),
     n = Math.floor(ciclo),
     t = (ciclo - n) * 2
-  const contato = [0.36, 0.29, 0.24, 0.19, 0.24, 0.29][n]
+  const contato = [0.36, 0.29, 0.24, 0.19, 0.24, 0.29][n]!
   const pouso = n === 5 ? 1.65 : 2 - contato
   const duracao = pouso - contato,
     v = (g * duracao) / 2
@@ -26,7 +26,7 @@ export function saltoNaLona(f) {
   const sai = t < contato
   const inicio = n === 0 ? 0.18 : 0,
     fim = n === 5 ? 1.82 : 2
-  let carga
+  let carga: number
   if (sai && t < inicio) carga = suave(t / inicio)
   else if (!sai && t > fim) carga = 1 - suave((t - fim) / (2 - fim))
   else {
@@ -38,12 +38,12 @@ export function saltoNaLona(f) {
   const y = nivel - profundidade * carga
   return { lona: y, pe: y, pose: sai ? 'pulo_inicio' : 'pulo_fim', contato: true }
 }
-export function montarLona(parque) {
+export function montarLona(parque: T.Object3D) {
   const segmentos = 48,
     aneis = 12,
     vertices = [],
     triangulos = [],
-    pesos = [],
+    pesos: number[] = [],
     cores = []
   const cor = new T.Color()
   for (let j = 0; j <= aneis; j++) {
@@ -77,12 +77,12 @@ export function montarLona(parque) {
     new T.MeshBasicMaterial({ color: 0x061d6a, transparent: true, depthWrite: false }),
   )
   parque.add(sombra)
-  let anterior
-  return (f) => {
+  let anterior: number | undefined
+  return (f: number) => {
     const estado = saltoNaLona(f)
     if (anterior !== estado.lona) {
       anterior = estado.lona
-      for (let i = 0; i < pos.count; i++) pos.setY(i, (estado.lona - nivel) * pesos[i])
+      for (let i = 0; i < pos.count; i++) pos.setY(i, (estado.lona - nivel) * pesos[i]!)
       pos.needsUpdate = true
       forma.computeVertexNormals()
     }

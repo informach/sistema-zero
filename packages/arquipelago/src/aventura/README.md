@@ -3,10 +3,10 @@
 O host Kids informa a faixa efetiva do perfil ao montar o cliente. O jogo usa o mundo anterior quando a página não fornece essa informação. Quem já jogava também pode entrar nesse mundo pelo menu da aventura.
 
 - `index.tsx` integra a tela ao contexto do jogo. Usa as mesmas permissões, revisão de salvamento, recuperação de conflitos, pausa e limite de tempo. O campo opcional `aventura` mantém os lotes da aventura independentes da Morada anterior. O diário grava os animais descobertos. As capturas de tela ficam na sessão.
-- `motor.ts` seleciona a escala macro e reutiliza os módulos de movimento, geografia, pontes, grade e construção. `ilhas.js` mantém a cena, os controles e o editor no escopo de cada montagem. O AbortSignal encerra os ouvintes, a animação e os recursos gráficos.
+- `motor.ts` seleciona a escala macro e reutiliza os módulos de movimento, geografia, pontes, grade e construção. `ilhas.js` mantém a cena, os controles e o editor no escopo de cada montagem. A fachada coordena os módulos descritos abaixo. O AbortSignal encerra os ouvintes, a animação e os recursos gráficos.
 - `faixas.ts` define a proposta de cada faixa. Uma mudança de faixa durante a trilha reinicia as placas sem apagar os lotes ou os baús. A ponte já liberada continua aberta.
 - `avatar.ts` usa as peças do avatar da conta. Se a conexão com o catálogo falhar, continua disponível o personagem de partida.
-- `modelos.json` contém os modelos otimizados da versão 3D aprovada, derivados dos pacotes de informach/artes-3d e dos personagens da plataforma. Cada chave identifica uma malha compactada em gzip, codificada em base64, com dimensões, posições, índices, normais e cores. O build publica esse arquivo com hash. Não há acesso ao GitHub durante o jogo. Os ícones em `icones.json` vêm do Lucide, com a licença nesta pasta.
+- `modelos.json` contém os modelos otimizados da versão 3D aprovada, derivados dos pacotes de informach/artes-3d e dos personagens da plataforma. Cada chave identifica uma malha compactada em gzip, codificada em base64, com dimensões, posições, índices, normais e cores. O build separa o material comum e as duas ilhas, com hash e integridade por arquivo. Não há acesso ao GitHub durante o jogo. Os ícones em `icones.json` vêm do Lucide, com a licença nesta pasta.
 
 ## Conferência
 
@@ -116,7 +116,40 @@ No mapa, abra **Porto do Nico**, **Rio das Estrelas** ou **Lago da Lua**. Teste 
 
 ### Oficinas e continuidade
 
-- `oficinas.js` define as ações, as ajudas e as condições para estrear. O painel e os toques no cenário chamam as mesmas ações. `palcos.js` desenha o resultado e `caminhosIris.js` associa os lugares a pistas da história.
+- `oficinas.js` distribui as ações, ajudas e condições para estrear entre os módulos de oficinas. O painel e os toques no cenário chamam as mesmas ações. `palcos.js` desenha o resultado e `caminhosIris.js` associa os lugares a pistas da história.
 - `autoria.js` reabre as assinaturas de três símbolos dos saves antigos. Ao editar, a página guarda também o desenho detalhado. Preservar a assinatura de estreia mesmo quando ela ainda não tem desenho. A visita em dupla usa uma cópia no mesmo aparelho.
 - No parque, `expositor.js` solicita à plataforma as criações compatíveis com a tela do fliperama. Guardar só o identificador da obra. Testar também sem galeria, com a obra excluída e com a conexão interrompida. O efeito opcional Bolha em `bolha.json` é uma amostra mono de 8 bits a 11.025 Hz do banco de efeitos do Sonora.
 - Rodar `bun test tests/oficinas-iris.test.js`. No jogo, completar as duas rotas de cada pista, testar uma lacuna impossível, reabrir o rascunho e conferir a melhor marca após estrear. Voltar à estreia do rio depois de abrir o Lago da Lua e alternar os pontos de vista do ensaio.
+
+## Responsabilidades e unidades
+
+A entrada pública continua em `montarIlhas`. O host fornece `PerfilAventura`. A sessão mantém o avatar, o sinal de cancelamento, as permissões e o controle de revisão do host. O mundo usa metros, radianos e segundos com eixo Y para cima.
+
+| Módulo | Responsabilidade |
+| --- | --- |
+| `simulacao.ts`, `fisica/comandos.ts`, `interacoes.ts` | Passo fixo de 1/60 s, bordas de entrada, modo de deslocamento, progresso da torre e selos. Uma pausa invalida o saldo. A conta continua a cargo do host. |
+| `fisica/mundo.ts`, `contato.ts`, `fisica/locomocao.ts`, `fisica/navegacao.js` | Formas e filtros, cápsula, degraus, apoio móvel, trajeto livre. Atualizar o índice de estáticos em tempo zero somente depois de mudar os colisores. Corpos dinâmicos da bancada ficam em outro mundo. |
+| `ilhas/` | Coordenadas, montagem e sementes por região. Preservar a ordem de inserção dentro de cada região. As sementes correspondem ao estado antes de cada região no cenário original. |
+| `construcao/`, `oficinas/`, `palcos/` | Catálogo, casa, validação, registros de projetos, regras por família e representação de cada palco. Uma recusa ao guardar precisa restaurar a página anterior. |
+| `apresentacao/`, `interface/` | Câmera, pose interpolada, setores de instâncias e resolução. Diálogos, painel, diário, mapa e missão. Preservar o foco ao atualizar o conteúdo. |
+| `aguas.ts`, `canoa.js`, `lagoParque.js` | Altura por bacia, normal e fluxo. Lago do parque em coordenadas locais. Margens usam nível médio com histerese. A corrente afeta respingos. |
+| `recursos/`, `scripts/arte-da-aventura.ts` | Manifesto de arte, validação de integridade no fetch, preparação limitada e transferência dos buffers. Sem Worker, a página usa o mesmo decodificador. O local do save tem preferência e a entrada aguarda as duas ilhas prontas. |
+
+## Reproduzir as verificações
+
+Dentro de `packages/arquipelago`, use a versão do Bun da CI e instale o Chromium do Playwright. O script aceita CHROME_PATH quando necessário. Todos os dados de conta são sintéticos e a página é servida em memória.
+
+```sh
+bun run typecheck
+bun test tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.js tests/aguas.test.ts
+bun run build
+node node_modules/playwright-core/cli.js install chromium
+ROTA=parque bun run test:aventura
+ROTA=projetos MOBILE=1 bun run test:aventura
+ROTA=controles bun run test:aventura
+ROTA=viagens VIS=1 LIST=construtor bun run test:aventura
+```
+
+Omitir LIST executa as sete faixas. VIS=1 mantém as chamadas de desenho e permite inspecionar capturas. Os ensaios sem VIS verificam ações e estado e não servem para medir fluidez. ANIMAR=1 permite movimento normal. SEM_WORKER=1 exercita o caminho local. DIST aponta para um cliente compilado alternativo. Sem AVATAR_QA_DIR, o ensaio usa o personagem substituto. Para o avatar sintético, a pasta deve conter esqueleto.glb, animacoes-do-jogo.glb, textura.webp e as peças pelo nome sem o sufixo de versão.
+
+A rota de viagens compara os contadores da mesma margem, alterna trinta vezes e força perda e recuperação WebGL. O painel ?depurarIlhas=1, em localhost ou staging, exporta dados locais. Valores ausentes de GPU ficam nulos. Separar as esperas de repouso de quadros lentos. Não transferir informações de contas para o ensaio. Para reverter no staging, restaurar o pacote completo pelo deploy anterior do serviço do jogo. O formato do salvamento não mudou.
