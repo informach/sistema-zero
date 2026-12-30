@@ -188,6 +188,10 @@ const nextConfig: NextConfig = {
   // arquivos em sequência. Agrupe os menores sem antecipar o editor ou os modos.
   experimental: {
     turbopackChunking: {
+      // Limitar a fila na entrada a frio. Cada grupo mantém seus imports dinâmicos,
+      // inclusive o desenho escolhido por faixa e os editores abertos sob demanda.
+      maxChunkCountPerGroup: 8,
+      requestCost: 400_000,
       minChunkSize: 220_000,
       maxMergeChunkSize: 700_000,
       // Nos links diretos do mapa, o último script pode esperar mais de 1 s na fila.
