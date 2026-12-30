@@ -9,6 +9,7 @@ export function montarIlhas(
     falhaAvatar: (e: unknown) => void
     estado?: AventuraDasIlhas
     pausa: () => boolean
+    cabe?: (dados: AventuraDasIlhas) => boolean
     guardar: (dados: AventuraDasIlhas) => boolean
     confirmar: () => Promise<boolean>
     sair: (classico: boolean) => Promise<void>
