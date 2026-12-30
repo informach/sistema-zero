@@ -62,3 +62,32 @@ Os retratos em `retratos.json` foram renderizados em fundo transparente a partir
 - Os registros novos ficam no campo opcional `aventura.livro` do salvamento existente. A mudança de faixa só invalida a ordem de convites ainda não concluída e o rascunho da missão em curso. Os convites podem ser refeitos sem desmontar a festa.
 
 Para validar, rode os testes de jornada, parque e contratos, faça a travessia, complete as duas pistas, saia no meio da horta e reabra o mesmo perfil. Confira a cesta, a missão refeita, o acesso ao Bosque e a retomada das construções. Verifique teclado e toque, inclusive com menos movimento.
+
+## Os sinais da Íris
+
+Malhas de `informach/artes-3d`, árvore `727155d0182f4f3899ece1dddef8bb3e7a198c7f`.
+
+- `siri` — `bichos/caranguejo.glb`
+- `estrelaMar` — `bichos/estrela_do_mar.glb`
+- `tartaruga` — `bichos/tartaruga_marinha.glb`
+- `praieira` — `cidade/props_praia/glb/barraca_praia_mesa.glb`
+- `aerostato` — `cidade/aeronaves/glb/dirigivel_arco_iris.glb`
+- `fantasia` — `cidade/fantasia/glb/arvore_fabulosa_pacote.glb`
+- `rodaVento` — `cidade/fazenda/glb/catavento_torre.glb`
+- `girassois` — `cidade/fazenda/glb/talhao_girassol_florido.glb`
+- `pipa` — `cidade/parque_objetos/glb/estatua_crianca_pipa.glb`
+- `casaLilas` — `cidade/predios_magicos/glb/casa_cogumelo_lilas.glb`
+- `lanterna` — `cidade/props_lazer/glb/lanterna_pedra.glb`
+- `lanternas` — `cidade/props_lazer/glb/poste_lanternas_chinesas.glb`
+- `varal` — `cidade/props_lazer/glb/varal_lanternas_7m.glb`
+- `magenta` — `cidade/vegetacao/glb/cogumelo_conico_magenta.glb`
+- `azul` — `cidade/vegetacao/glb/cogumelo_redondo_azul.glb`
+- `sapo` — `bichos/sapo.glb`
+
+### Como jogar e verificar
+
+- Entre por **Diário → Os sinais da Íris**, pelo mapa ou a pé. Os locais 14 e 15 de cada ilha ficam ligados às trilhas. O acesso ao Bosque continua dependendo da ponte.
+- Cada peça avança de 1 a 3 e retorna a 1. Use os controles por toque, clique ou as teclas 1, 2 e 3. Faísca tem indicação permanente e Explorador usa bolinhas. Construtor trabalha com quantidades, Inventor com o ciclo e Arquiteto com o modelo invertido. Visionário liga peças vizinhas e Realizador fecha o ciclo. Em uma nova tentativa, a ordem do desenho muda.
+- O rascunho em `livro.sinais` mantém a regra da faixa em que começou. O próximo desenho usa a faixa atual. `sinais.test.ts` percorre todos os estados dos quatro lugares nas três variações para cada faixa.
+- Depois de resolver, siga a pista até o animal e guarde a lembrança. As quatro lembranças, a bandeira e as seis páginas liberam a carta. A colheita, a missão da Capi e o piquenique continuam independentes.
+- Com os quatro sinais, escolha o desenho e a cor no Farol. Confira a bandeira no Farol, na entrada dos dois lotes e no dirigível. No passeio, experimente as quatro vistas, o pouso, o modo de movimento reduzido e a reabertura do perfil. A posição no ar nunca é gravada.
