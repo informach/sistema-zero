@@ -3,8 +3,8 @@ import { type AventuraDasIlhas, criarSalvamentoInicial } from '@sistemazero/arqu
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
 import { RepositorioEmMemoria } from '../fakes/memoria'
 
-const inicio = new Date('2026-12-30T15:04:36Z')
-const antes = new Date(inicio.getTime() - 1)
+const antes = new Date('2025-01-01T00:00:00Z')
+const depois = new Date('2027-01-01T00:00:00Z')
 const politica = {
   modo: 'aberto' as const,
   publicos: new Set(['kids' as const, 'adulto' as const]),
@@ -41,7 +41,7 @@ const aventura: AventuraDasIlhas = {
 }
 for (const publico of ['kids', 'adulto'] as const) {
   test(
-    'Nova partida das ilhas em staging mantém revisão, demais dados e progresso novo de ' + publico,
+    'As ilhas conservam a aventura antiga ao abrir e resolver um conflito de ' + publico,
     async () => {
       const repo = new RepositorioEmMemoria()
       const jogador = {
@@ -52,29 +52,23 @@ for (const publico of ['kids', 'adulto'] as const) {
         somenteLeitura: false,
       }
       const base = criarSalvamentoInicial(antes)
-      const normal = new ServicoDoJogo(repo, politica, () => antes)
-      const teste = new ServicoDoJogo(
-        repo,
-        politica,
-        () => inicio,
-        undefined,
-        undefined,
-        undefined,
-        inicio,
-      )
+      const antigo = new ServicoDoJogo(repo, politica, () => antes)
+      const atual = new ServicoDoJogo(repo, politica, () => depois)
       const lote = { ...base, aventura }
-      await normal.gravarSalvamento(jogador, { revisaoBase: 0, salvamento: lote })
-      const limpa = await teste.lerSalvamento(jogador)
-      expect(limpa.revisao).toBe(1)
-      expect(limpa.salvamento).toEqual(base)
-      expect((await normal.lerSalvamento(jogador)).salvamento).toEqual(lote)
-      const conflito = await teste.gravarSalvamento(jogador, { revisaoBase: 0, salvamento: lote })
-      expect(conflito).toEqual({ ok: false, atual: limpa })
-      const nova = { ...lote, aventura: { ...aventura, phase: 1, rides: 0, pets: [] } }
-      expect((await teste.gravarSalvamento(jogador, { revisaoBase: 1, salvamento: nova })).ok).toBe(
-        true,
-      )
-      expect((await teste.lerSalvamento(jogador)).salvamento).toEqual(nova)
+      await antigo.gravarSalvamento(jogador, { revisaoBase: 0, salvamento: lote })
+
+      const salvo = await atual.lerSalvamento(jogador)
+      expect(salvo.revisao).toBe(1)
+      expect(salvo.salvamento).toEqual(lote)
+      const conflito = await atual.gravarSalvamento(jogador, { revisaoBase: 0, salvamento: base })
+      expect(conflito).toEqual({ ok: false, atual: salvo })
+
+      const nova = { ...lote, aventura: { ...aventura, rides: aventura.rides + 1 } }
+      const resultado = await atual.gravarSalvamento(jogador, { revisaoBase: 1, salvamento: nova })
+      expect(resultado.ok).toBe(true)
+      const relido = await atual.lerSalvamento(jogador)
+      expect(relido.revisao).toBe(2)
+      expect(relido.salvamento).toEqual(nova)
     },
   )
 }
