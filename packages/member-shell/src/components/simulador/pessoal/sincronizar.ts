@@ -28,6 +28,8 @@ export function sincronizador(
   let carregando = true
   let antigoInvalido = false
   let cache: Disco = vazio
+  let mudancas: Disco | null = null
+  let ultimaTentativa: Disco | null = null
   function lerAntigo() {
     try {
       return importar(config, localStorage.getItem(chave))
@@ -78,6 +80,7 @@ export function sincronizador(
     agendar(0)
   }
   function editar(antes: Disco, depois: Disco) {
+    mudancas = depois
     const n = ++alteracao
     status(navigator.onLine ? pendente : offline)
     let conflitos = new Map<string, string>()
@@ -86,6 +89,7 @@ export function sincronizador(
       conflitos = resultado.conflitos
       return { ...resultado.disco, conta: d.conta ?? vazio }
     }).then((d) => {
+      if (n === alteracao) mudancas = conteudo(d)
       mostrar(d, n, conflitos)
       if (!encerrado) agendar(850)
     })
@@ -116,6 +120,7 @@ export function sincronizador(
     revisao = tag ?? revisao
     mostrar(atual, n, conflitos)
     const envio = conteudo(atual)
+    if (n === alteracao) mudancas = envio
     if (!equivalentes(envio, conta)) {
       const json = JSON.stringify(envio)
       const zip = typeof CompressionStream !== 'undefined'
@@ -134,7 +139,8 @@ export function sincronizador(
         signal: AbortSignal.timeout(30000),
       })
       if (gravado.status !== 204) throw gravado.status
-      revisao = ''
+      revisao = gravado.headers.get('x-sz-revisao') ?? ''
+      cache = envio
       await aplicar((d) => ({ ...d, conta: envio }))
       if (encerrado) local.fechar()
     }
@@ -143,6 +149,7 @@ export function sincronizador(
       refazer = true
       return
     }
+    mudancas = null
     status(salvo)
   }
   async function sincronizar() {
@@ -189,10 +196,26 @@ export function sincronizador(
   function desconectar() {
     status(offline)
   }
+  // Na saída não há tempo garantido para um GET e a compressão. A última
+  // revisão recebida ainda protege o PUT. Sem confirmação, o disco local
+  // continua pendente e a próxima abertura confere o que chegou à conta.
+  function enviarAoSair() {
+    if (!mudancas || mudancas === ultimaTentativa || !revisao || !navigator.onLine) return false
+    const body = new Blob([JSON.stringify(mudancas)], { type: 'application/json' })
+    if (body.size > 60000) return false
+    ultimaTentativa = mudancas
+    void fetch(rota, {
+      method: 'PUT',
+      headers: { ...headers, 'x-sz-revisao': revisao },
+      body,
+      keepalive: true,
+    }).catch(() => {})
+    return true
+  }
   function pausar() {
     if (document.hidden) {
       clearTimeout(timer)
-      if (!equivalentes(registro, registro.conta ?? vazio)) void sincronizar()
+      if (!enviarAoSair() && !equivalentes(registro, registro.conta ?? vazio)) void sincronizar()
     } else retomar()
   }
   window.addEventListener('online', retomar)
@@ -204,6 +227,7 @@ export function sincronizador(
     editar,
     atualizar: () => agendar(0),
     fechar() {
+      enviarAoSair()
       encerrado = true
       window.removeEventListener('online', retomar)
       window.removeEventListener('offline', desconectar)

@@ -177,8 +177,13 @@ export function rotaDoDisco(
       }
       const body = gzipSync(JSON.stringify(disco))
       if (body.length > maxZip) return resposta(413)
-      const ok = await storage.gravar({ key, body, contentType: 'application/gzip' }, atual.versao)
-      return resposta(ok ? 204 : 409)
+      const confirmacao = new Headers(headers)
+      const ok = await storage.gravar(
+        { key, body, contentType: 'application/gzip' },
+        atual.versao,
+        (tag) => confirmacao.set('x-sz-revisao', tag),
+      )
+      return ok ? new Response(null, { status: 204, headers: confirmacao }) : resposta(409)
     } catch {
       return resposta(503)
     }
