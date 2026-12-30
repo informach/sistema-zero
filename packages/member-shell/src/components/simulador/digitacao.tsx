@@ -77,12 +77,15 @@ export function Digitacao({
  * ficam a frase e o teclado, que continuam na tela depois de certos.
  */
 export function RodadaDaDigitacao({
+  id,
   config: c,
   play,
   onPlay,
   onSay,
   disabled,
-}: Pick<ExploradorGameProps<'simulador'>, 'config' | 'play' | 'onPlay' | 'onSay' | 'disabled'>) {
+}: Pick<ExploradorGameProps<'simulador'>, 'config' | 'play' | 'onPlay' | 'onSay' | 'disabled'> & {
+  id?: string
+}) {
   const { ajuda, repetindo, aoTerminar } = useContext(RodadaDoPrograma)
   const s = useMemo(() => reproduzir(c, play.steps), [c, play.steps])
   const feita = s?.values.digitou === 'sim' && !repetindo
@@ -97,6 +100,7 @@ export function RodadaDaDigitacao({
       frase={frase}
       pista={pistaDe(c)}
       ativo={!disabled || feita}
+      demonstracao={id === 'demonstracao'}
       feita={feita}
       ajuda={ajuda}
       som={som}

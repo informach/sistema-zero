@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Mais uma igual. Separar duas frutas iguais. Mostre o bloco Faça você. Toque uma vez. Toque de novo na mesma fruta. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Mais uma igual. Separar duas peças iguais. Um para cada pata. Uma cereja só deixa uma pata vazia. Onde tem outra igual? Coloque uma cereja em cada pata. Conte um e dois. Mostre como tocar duas vezes no mesmo produto. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. Um par tem dois. Para dar duas estrelas iguais, toque na estrela uma vez e mais uma. Uma, duas! Demonstre os gestos nesta ordem, com outros dados. Qual aparece duas vezes? Toque nele. Monte o pedido. Toque uma vez para cada desenho. Tem uma troca! Toque no produto certo e depois no que veio errado."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Toque uma vez. Toque de novo na mesma fruta."
+        "text": "Um par tem dois. Para dar duas estrelas iguais, toque na estrela uma vez e mais uma. Uma, duas!"
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Monte a cesta e toque em Conferir.",
+        "instructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Toque uma vez. Toque de novo na mesma fruta.",
+              "title": "Entenda o pedido",
+              "rever": "Ache os dois desenhos iguais.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Toque uma vez. Toque de novo na mesma fruta."],
+                "prompt": "Qual aparece duas vezes? Toque nele.",
+                "hints": ["Ache os dois desenhos iguais."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s2-1",
                   "band": "faisca",
                   "title": "Mais uma igual",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Toque uma vez. Toque de novo na mesma fruta.",
+                  "goal": "Qual aparece duas vezes? Toque nele.",
+                  "help": "Ache os dois desenhos iguais.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Mais uma igual",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Toque uma vez. Toque de novo na mesma fruta.",
+                      "say": "Qual aparece duas vezes? Toque nele.",
+                      "tip": "Ache os dois desenhos iguais.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 2
+                    "scenario": 2,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Ache os dois desenhos iguais."
                     }
                   ],
-                  "example": [["oficina", "maçã,maçã"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "0"]],
+                  "explanation": "Você achou o que se repete!"
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Toque uma vez. Toque de novo na mesma fruta.",
+              "title": "Teste uma escolha",
+              "rever": "Olhe um desenho de cada vez. O que falta?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Toque uma vez. Toque de novo na mesma fruta."],
+                "prompt": "Monte o pedido. Toque uma vez para cada desenho.",
+                "hints": ["Olhe um desenho de cada vez. O que falta?"],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s2-2",
                   "band": "faisca",
                   "title": "Mais uma igual",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Toque uma vez. Toque de novo na mesma fruta.",
+                  "goal": "Monte o pedido. Toque uma vez para cada desenho.",
+                  "help": "Olhe um desenho de cada vez. O que falta?",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Mais uma igual",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Toque uma vez. Toque de novo na mesma fruta.",
+                      "say": "Monte o pedido. Toque uma vez para cada desenho.",
+                      "tip": "Olhe um desenho de cada vez. O que falta?",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 2
+                    "scenario": 2,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe um desenho de cada vez. O que falta?"
                     }
                   ],
-                  "example": [["oficina", "uva,uva"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "1,1"]],
+                  "explanation": "O pedido ficou completo!"
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Toque uma vez. Toque de novo na mesma fruta.",
+              "title": "Confira o resultado",
+              "rever": "Compare o de cima com o de baixo. Troque só o diferente.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Toque uma vez. Toque de novo na mesma fruta."],
+                "prompt": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                "hints": ["Compare o de cima com o de baixo. Troque só o diferente."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s2-3",
                   "band": "faisca",
                   "title": "Mais uma igual",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Toque uma vez. Toque de novo na mesma fruta.",
+                  "goal": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                  "help": "Compare o de cima com o de baixo. Troque só o diferente.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Mais uma igual",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Toque uma vez. Toque de novo na mesma fruta.",
+                      "say": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                      "tip": "Compare o de cima com o de baixo. Troque só o diferente.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 2
+                    "scenario": 2,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare o de cima com o de baixo. Troque só o diferente."
                     }
                   ],
-                  "example": [["oficina", "banana,banana"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "0,0"]],
+                  "explanation": "Você consertou o pedido sem mexer no que estava certo!"
                 }
               }
             }
@@ -207,7 +210,7 @@
     {
       "key": "faca-voce",
       "title": "Oficina de Ideias",
-      "objective": "Separar duas frutas iguais.",
+      "objective": "Separar duas peças iguais.",
       "intent": "application",
       "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,

@@ -6,21 +6,21 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Quanto custa?. Ler o preço de uma fruta. Mostre o bloco Faça você. Compare as moedas do pedido com o preço de cada fruta. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Quanto custa?. Ler o preço de uma fruta. Uma muda custa duas moedas. Separe uma moeda para cada bolinha do preço. O que sobrou? Mostre três moedas e retire duas. Passe para os preços da banca. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. A etiqueta diz quantas moedas dar. Uma peça de quatro moedas cabe numa mão com quatro. Com três, falta uma. Use mais para juntar moedas e menos para tirar. Demonstre os gestos nesta ordem, com outros dados. O que dá para levar? Quantas moedas? Ajuste a pilha. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Compare as moedas do pedido com o preço de cada fruta."
+        "text": "A etiqueta diz quantas moedas dar. Uma peça de quatro moedas cabe numa mão com quatro. Com três, falta uma. Use mais para juntar moedas e menos para tirar."
       }
     },
     {
       "key": "caderno",
       "content": {
         "kind": "materials",
-        "title": "Passo a passo do projeto · Empreendedorismo",
+        "title": "Caderno do aluno",
         "bookPreview": false,
         "items": []
       }
@@ -38,21 +38,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Compare as moedas do pedido com o preço de cada fruta.",
+              "title": "Entenda o pedido",
+              "rever": "Compare cada preço com o que você tem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare as moedas do pedido com o preço de cada fruta."],
+                "prompt": "O que dá para levar?",
+                "hints": ["Compare cada preço com o que você tem."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s1-1",
                   "band": "explorador",
                   "title": "Quanto custa?",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare as moedas do pedido com o preço de cada fruta.",
+                  "goal": "O que dá para levar?",
+                  "help": "Compare cada preço com o que você tem.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -64,8 +64,8 @@
                     {
                       "title": "Quanto custa?",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare as moedas do pedido com o preço de cada fruta.",
+                      "say": "O que dá para levar?",
+                      "tip": "Compare cada preço com o que você tem.",
                       "done": [
                         {
                           "key": "oficina"
@@ -75,7 +75,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -85,31 +86,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare cada preço com o que você tem."
                     }
                   ],
-                  "example": [["oficina", "maçã"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0"]],
+                  "explanation": "O preço coube no bolso!"
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Compare as moedas do pedido com o preço de cada fruta.",
+              "title": "Teste uma escolha",
+              "rever": "Use uma moeda por vez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare as moedas do pedido com o preço de cada fruta."],
+                "prompt": "Quantas moedas? Ajuste a pilha.",
+                "hints": ["Use uma moeda por vez."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s1-2",
                   "band": "explorador",
                   "title": "Quanto custa?",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare as moedas do pedido com o preço de cada fruta.",
+                  "goal": "Quantas moedas? Ajuste a pilha.",
+                  "help": "Use uma moeda por vez.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -121,8 +122,8 @@
                     {
                       "title": "Quanto custa?",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare as moedas do pedido com o preço de cada fruta.",
+                      "say": "Quantas moedas? Ajuste a pilha.",
+                      "tip": "Use uma moeda por vez.",
                       "done": [
                         {
                           "key": "oficina"
@@ -132,7 +133,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -142,23 +144,23 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Use uma moeda por vez."
                     }
                   ],
-                  "example": [["oficina", "banana"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2"]],
+                  "explanation": "A pilha mostra a quantidade certa de moedas."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Compare as moedas do pedido com o preço de cada fruta.",
+              "title": "Confira o resultado",
+              "rever": "Conte o preço de cada fruta uma só vez. O total precisa ser exato.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare as moedas do pedido com o preço de cada fruta."],
+                "hints": ["Conte o preço de cada fruta uma só vez. O total precisa ser exato."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -166,7 +168,7 @@
                   "band": "explorador",
                   "title": "Quanto custa?",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare as moedas do pedido com o preço de cada fruta.",
+                  "help": "Conte o preço de cada fruta uma só vez. O total precisa ser exato.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -179,7 +181,7 @@
                       "title": "Quanto custa?",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare as moedas do pedido com o preço de cada fruta.",
+                      "tip": "Conte o preço de cada fruta uma só vez. O total precisa ser exato.",
                       "done": [
                         {
                           "key": "oficina"
@@ -199,11 +201,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Conte o preço de cada fruta uma só vez. O total precisa ser exato."
                     }
                   ],
                   "example": [["oficina", "uva"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

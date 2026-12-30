@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Lanche sem surpresas. Testar uma combinação de recursos. Mostre o bloco Faça você. Decida o que vai dentro da lancheira e como ela deve funcionar por fora. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Lanche sem surpresas. Testar uma combinação de recursos. O estojo não abre na mochila, mas as pontas dos lápis continuam quebrando. O que faltou testar? Compare o fecho e o apoio de espuma depois do mesmo percurso. Mostre um teste que protege a ponta mas deixa os lápis caírem. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Escuta antes da ideia”. Explique com este exemplo antes de pedir a tentativa. Protótipo é uma versão simples para testar. Em vez de perguntar se todos adorariam um estojo novo, pergunte o que aconteceu no último trajeto. Se os lápis caem e se misturam, teste fecho e divisórias. Confira as duas falhas após o percurso. Demonstre os gestos nesta ordem, com outros dados. Organize o experimento. Que limite do teste precisa ser investigado? Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
+        "text": "Protótipo é uma versão simples para testar. Em vez de perguntar se todos adorariam um estojo novo, pergunte o que aconteceu no último trajeto. Se os lápis caem e se misturam, teste fecho e divisórias. Confira as duas falhas após o percurso."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,23 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+              "title": "Entenda o pedido",
+              "rever": "Para comparar, registre primeiro como está hoje.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
-                ],
+                "prompt": "Organize o experimento.",
+                "hints": ["Para comparar, registre primeiro como está hoje."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s3-1",
                   "band": "inventor",
                   "title": "Lanche sem surpresas",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                  "goal": "Organize o experimento.",
+                  "help": "Para comparar, registre primeiro como está hoje.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -57,8 +55,8 @@
                     {
                       "title": "Lanche sem surpresas",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                      "say": "Organize o experimento.",
+                      "tip": "Para comparar, registre primeiro como está hoje.",
                       "done": [
                         {
                           "key": "oficina"
@@ -68,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -78,33 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Para comparar, registre primeiro como está hoje."
                     }
                   ],
-                  "example": [["oficina", "0,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "O teste fica entre duas observações comparáveis."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+              "title": "Teste uma escolha",
+              "rever": "Imagine a pessoa tentando usar a proposta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": [
-                  "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
-                ],
+                "prompt": "Que limite do teste precisa ser investigado?",
+                "hints": ["Imagine a pessoa tentando usar a proposta."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s3-2",
                   "band": "inventor",
                   "title": "Lanche sem surpresas",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                  "goal": "Que limite do teste precisa ser investigado?",
+                  "help": "Imagine a pessoa tentando usar a proposta.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -116,8 +113,8 @@
                     {
                       "title": "Lanche sem surpresas",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                      "say": "Que limite do teste precisa ser investigado?",
+                      "tip": "Imagine a pessoa tentando usar a proposta.",
                       "done": [
                         {
                           "key": "oficina"
@@ -127,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -137,24 +135,24 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Imagine a pessoa tentando usar a proposta."
                     }
                   ],
-                  "example": [["oficina", "1,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0"]],
+                  "explanation": "O próximo teste precisa verificar esse risco."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+              "title": "Confira o resultado",
+              "rever": "Teste o conjunto contra as duas condições. Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                 "hints": [
-                  "Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
+                  "Teste o conjunto contra as duas condições. Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
                 ],
                 "config": {
                   "mechanic": "simulador",
@@ -163,7 +161,7 @@
                   "band": "inventor",
                   "title": "Lanche sem surpresas",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                  "help": "Teste o conjunto contra as duas condições. Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -176,7 +174,7 @@
                       "title": "Lanche sem surpresas",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
+                      "tip": "Teste o conjunto contra as duas condições. Decida o que vai dentro da lancheira e como ela deve funcionar por fora.",
                       "done": [
                         {
                           "key": "oficina"
@@ -196,11 +194,121 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Teste o conjunto contra as duas condições. Decida o que vai dentro da lancheira e como ela deve funcionar por fora."
                     }
                   ],
                   "example": [["oficina", "2,2"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Escuta antes da ideia",
+              "rever": "Evite sugerir a resposta. Procure o que aconteceu na última tentativa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. O clube recebe pedidos de um aplicativo. O relato é “não sei se ainda há vagas”. Descreva o problema sem escolher tecnologia.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-inventor-3",
+                  "band": "inventor",
+                  "title": "Escuta antes da ideia",
+                  "goal": "Abra Texto. O clube recebe pedidos de um aplicativo. O relato é “não sei se ainda há vagas”. Descreva o problema sem escolher tecnologia.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual pergunta traz uma experiência concreta?",
+                      "choices": [
+                        "Como você descobriu a última vaga?",
+                        "Você adoraria um aplicativo novo?"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "O clube recebe pedidos de um aplicativo. O relato é “não sei se ainda há vagas”. Descreva o problema sem escolher tecnologia.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 3 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Evite sugerir a resposta. Procure o que aconteceu na última tentativa.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Escuta antes da ideia",
+                    "lines": ["Registro:"],
+                    "name": "Registro 3"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-inventor-3",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Como você descobriu a última vaga?"],
+                      "hint": "Evite sugerir a resposta. Procure o que aconteceu na última tentativa."
+                    }
+                  ],
+                  "example": [
+                    ["rascunho:Texto", "Registro:Falta informação atual sobre as vagas."],
+                    [
+                      "salvar:pc",
+                      "texto|Registro 3|Registro:Falta informação atual sobre as vagas."
+                    ],
+                    ["campo:fim", "Como você descobriu a última vaga?"]
+                  ],
+                  "explanation": "Evite sugerir a resposta. Procure o que aconteceu na última tentativa."
                 }
               }
             }

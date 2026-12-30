@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-inventor-avancado",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-inventor-avancado",
     "title": "Empreendedorismo · Inventor · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "iv.oficina.7",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Uma vaga na equipe",
         "description": "Conciliar inscrição e confirmação.",
@@ -33,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Selecione um teste e uma medida útil.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Que limite do teste precisa ser investigado?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Conciliar inscrição e confirmação.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF06CO05",
@@ -69,10 +75,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. A pessoa consegue usar o canal escolhido para receber o comprovante?"
-        ],
+        "homeGuidance": ["Procure um segundo uso ou ajuste mantendo o requisito central."],
         "professionalGuidance": [
+          "Combina componentes para dar continuidade à solução.",
+          "Procure um segundo uso ou ajuste mantendo o requisito central.",
           "Compare as estratégias usadas nas três rodadas. A pessoa consegue usar o canal escolhido para receber o comprovante?",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +100,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "A pessoa consegue usar o canal escolhido para receber o comprovante?"
+              "Escolha uma ação e algo que possa ser observado.",
+              "Imagine a pessoa tentando usar a proposta.",
+              "Teste o conjunto contra as duas condições. A pessoa consegue usar o canal escolhido para receber o comprovante?"
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,18 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "A pessoa consegue usar o canal escolhido para receber o comprovante?"
-                    ],
+                    "prompt": "Selecione um teste e uma medida útil.",
+                    "hints": ["Escolha uma ação e algo que possa ser observado."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s15-1",
                       "band": "inventor",
                       "title": "Uma vaga na equipe",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "A pessoa consegue usar o canal escolhido para receber o comprovante?",
+                      "goal": "Selecione um teste e uma medida útil.",
+                      "help": "Escolha uma ação e algo que possa ser observado.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -131,8 +136,8 @@
                         {
                           "title": "Uma vaga na equipe",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "A pessoa consegue usar o canal escolhido para receber o comprovante?",
+                          "say": "Selecione um teste e uma medida útil.",
+                          "tip": "Escolha uma ação e algo que possa ser observado.",
                           "done": [
                             {
                               "key": "oficina"
@@ -142,7 +147,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -152,11 +158,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Escolha uma ação e algo que possa ser observado."
                         }
                       ],
-                      "example": [["oficina", "2,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "3,1"]],
+                      "explanation": "Agora há uma forma de verificar a mudança."
                     }
                   }
                 },
@@ -179,18 +185,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "A pessoa consegue usar o canal escolhido para receber o comprovante?"
-                    ],
+                    "prompt": "Que limite do teste precisa ser investigado?",
+                    "hints": ["Imagine a pessoa tentando usar a proposta."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s15-2",
                       "band": "inventor",
                       "title": "Uma vaga na equipe",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "A pessoa consegue usar o canal escolhido para receber o comprovante?",
+                      "goal": "Que limite do teste precisa ser investigado?",
+                      "help": "Imagine a pessoa tentando usar a proposta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -202,8 +206,8 @@
                         {
                           "title": "Uma vaga na equipe",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "A pessoa consegue usar o canal escolhido para receber o comprovante?",
+                          "say": "Que limite do teste precisa ser investigado?",
+                          "tip": "Imagine a pessoa tentando usar a proposta.",
                           "done": [
                             {
                               "key": "oficina"
@@ -213,7 +217,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -223,11 +228,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Imagine a pessoa tentando usar a proposta."
                         }
                       ],
-                      "example": [["oficina", "0,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "O próximo teste precisa verificar esse risco."
                     }
                   }
                 },
@@ -252,7 +257,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "A pessoa consegue usar o canal escolhido para receber o comprovante?"
+                      "Teste o conjunto contra as duas condições. A pessoa consegue usar o canal escolhido para receber o comprovante?"
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -261,7 +266,7 @@
                       "band": "inventor",
                       "title": "Uma vaga na equipe",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "A pessoa consegue usar o canal escolhido para receber o comprovante?",
+                      "help": "Teste o conjunto contra as duas condições. A pessoa consegue usar o canal escolhido para receber o comprovante?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -274,7 +279,7 @@
                           "title": "Uma vaga na equipe",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "A pessoa consegue usar o canal escolhido para receber o comprovante?",
+                          "tip": "Teste o conjunto contra as duas condições. A pessoa consegue usar o canal escolhido para receber o comprovante?",
                           "done": [
                             {
                               "key": "oficina"
@@ -294,11 +299,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Teste o conjunto contra as duas condições. A pessoa consegue usar o canal escolhido para receber o comprovante?"
                         }
                       ],
                       "example": [["oficina", "1,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -340,8 +345,9 @@
               "objective": "Conciliar inscrição e confirmação.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "A pessoa consegue usar o canal escolhido para receber o comprovante?"
+                "Escolha uma ação e algo que possa ser observado.",
+                "Imagine a pessoa tentando usar a proposta.",
+                "Teste o conjunto contra as duas condições. A pessoa consegue usar o canal escolhido para receber o comprovante?"
               ],
               "rubricVersion": 1
             }
@@ -366,7 +372,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "iv.oficina.8",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Clube de trocas",
         "description": "Facilitar a reutilização.",
@@ -380,7 +386,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Organize o experimento.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -388,7 +394,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "O que testar primeiro?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -396,7 +402,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Facilitar a reutilização.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -405,6 +411,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF06CO05",
@@ -416,10 +428,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Separe o modo de procurar o objeto da forma de reaproveitá-lo."
-        ],
+        "homeGuidance": ["Procure um segundo uso ou ajuste mantendo o requisito central."],
         "professionalGuidance": [
+          "Combina componentes para dar continuidade à solução.",
+          "Procure um segundo uso ou ajuste mantendo o requisito central.",
           "Compare as estratégias usadas nas três rodadas. Separe o modo de procurar o objeto da forma de reaproveitá-lo.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -441,8 +453,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Separe o modo de procurar o objeto da forma de reaproveitá-lo."
+              "Para comparar, registre primeiro como está hoje.",
+              "Escolha algo que afete diretamente a dificuldade.",
+              "Teste o conjunto contra as duas condições. Separe o modo de procurar o objeto da forma de reaproveitá-lo."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -455,16 +468,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Separe o modo de procurar o objeto da forma de reaproveitá-lo."],
+                    "prompt": "Organize o experimento.",
+                    "hints": ["Para comparar, registre primeiro como está hoje."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s16-1",
                       "band": "inventor",
                       "title": "Clube de trocas",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Separe o modo de procurar o objeto da forma de reaproveitá-lo.",
+                      "goal": "Organize o experimento.",
+                      "help": "Para comparar, registre primeiro como está hoje.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -476,8 +489,8 @@
                         {
                           "title": "Clube de trocas",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Separe o modo de procurar o objeto da forma de reaproveitá-lo.",
+                          "say": "Organize o experimento.",
+                          "tip": "Para comparar, registre primeiro como está hoje.",
                           "done": [
                             {
                               "key": "oficina"
@@ -487,7 +500,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -497,11 +511,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Para comparar, registre primeiro como está hoje."
                         }
                       ],
-                      "example": [["oficina", "0,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2,0,1"]],
+                      "explanation": "O teste fica entre duas observações comparáveis."
                     }
                   }
                 },
@@ -524,16 +538,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Separe o modo de procurar o objeto da forma de reaproveitá-lo."],
+                    "prompt": "O que testar primeiro?",
+                    "hints": ["Escolha algo que afete diretamente a dificuldade."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s16-2",
                       "band": "inventor",
                       "title": "Clube de trocas",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Separe o modo de procurar o objeto da forma de reaproveitá-lo.",
+                      "goal": "O que testar primeiro?",
+                      "help": "Escolha algo que afete diretamente a dificuldade.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -545,8 +559,8 @@
                         {
                           "title": "Clube de trocas",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Separe o modo de procurar o objeto da forma de reaproveitá-lo.",
+                          "say": "O que testar primeiro?",
+                          "tip": "Escolha algo que afete diretamente a dificuldade.",
                           "done": [
                             {
                               "key": "oficina"
@@ -556,7 +570,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -566,11 +581,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Escolha algo que afete diretamente a dificuldade."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "Potes que permanecem fechados é um sinal para acompanhar."
                     }
                   }
                 },
@@ -594,7 +609,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Separe o modo de procurar o objeto da forma de reaproveitá-lo."],
+                    "hints": [
+                      "Teste o conjunto contra as duas condições. Separe o modo de procurar o objeto da forma de reaproveitá-lo."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -602,7 +619,7 @@
                       "band": "inventor",
                       "title": "Clube de trocas",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Separe o modo de procurar o objeto da forma de reaproveitá-lo.",
+                      "help": "Teste o conjunto contra as duas condições. Separe o modo de procurar o objeto da forma de reaproveitá-lo.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -615,7 +632,7 @@
                           "title": "Clube de trocas",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Separe o modo de procurar o objeto da forma de reaproveitá-lo.",
+                          "tip": "Teste o conjunto contra as duas condições. Separe o modo de procurar o objeto da forma de reaproveitá-lo.",
                           "done": [
                             {
                               "key": "oficina"
@@ -635,11 +652,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Teste o conjunto contra as duas condições. Separe o modo de procurar o objeto da forma de reaproveitá-lo."
                         }
                       ],
                       "example": [["oficina", "2,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -681,8 +698,9 @@
               "objective": "Facilitar a reutilização.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Separe o modo de procurar o objeto da forma de reaproveitá-lo."
+                "Para comparar, registre primeiro como está hoje.",
+                "Escolha algo que afete diretamente a dificuldade.",
+                "Teste o conjunto contra as duas condições. Separe o modo de procurar o objeto da forma de reaproveitá-lo."
               ],
               "rubricVersion": 1
             }
@@ -707,7 +725,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "iv.oficina.9",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Vaga segura",
         "description": "Testar a solução completa.",
@@ -721,7 +739,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Associe a necessidade, o teste e a medida.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -729,7 +747,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Selecione um teste e uma medida útil.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -737,7 +755,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Testar a solução completa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -746,6 +764,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF06CO05",
@@ -757,10 +781,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
-        ],
+        "homeGuidance": ["Procure um segundo uso ou ajuste mantendo o requisito central."],
         "professionalGuidance": [
+          "Combina componentes para dar continuidade à solução.",
+          "Procure um segundo uso ou ajuste mantendo o requisito central.",
           "Compare as estratégias usadas nas três rodadas. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -782,8 +806,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
+              "Separe o que a pessoa precisa da ação e do que será observado.",
+              "Escolha uma ação e algo que possa ser observado.",
+              "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -796,18 +821,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
-                    ],
+                    "prompt": "Associe a necessidade, o teste e a medida.",
+                    "hints": ["Separe o que a pessoa precisa da ação e do que será observado."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s17-1",
                       "band": "inventor",
                       "title": "Vaga segura",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                      "goal": "Associe a necessidade, o teste e a medida.",
+                      "help": "Separe o que a pessoa precisa da ação e do que será observado.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -819,8 +842,8 @@
                         {
                           "title": "Vaga segura",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                          "say": "Associe a necessidade, o teste e a medida.",
+                          "tip": "Separe o que a pessoa precisa da ação e do que será observado.",
                           "done": [
                             {
                               "key": "oficina"
@@ -830,7 +853,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -840,11 +864,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe o que a pessoa precisa da ação e do que será observado."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,1,2"]],
+                      "explanation": "Assim é possível comparar o antes e o depois."
                     }
                   }
                 },
@@ -867,18 +891,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
-                    ],
+                    "prompt": "Selecione um teste e uma medida útil.",
+                    "hints": ["Escolha uma ação e algo que possa ser observado."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s17-2",
                       "band": "inventor",
                       "title": "Vaga segura",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                      "goal": "Selecione um teste e uma medida útil.",
+                      "help": "Escolha uma ação e algo que possa ser observado.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -890,8 +912,8 @@
                         {
                           "title": "Vaga segura",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                          "say": "Selecione um teste e uma medida útil.",
+                          "tip": "Escolha uma ação e algo que possa ser observado.",
                           "done": [
                             {
                               "key": "oficina"
@@ -901,7 +923,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -911,11 +934,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Escolha uma ação e algo que possa ser observado."
                         }
                       ],
-                      "example": [["oficina", "2,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,2"]],
+                      "explanation": "Agora há uma forma de verificar a mudança."
                     }
                   }
                 },
@@ -940,7 +963,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
+                      "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -949,7 +972,7 @@
                       "band": "inventor",
                       "title": "Vaga segura",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                      "help": "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -962,7 +985,7 @@
                           "title": "Vaga segura",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                          "tip": "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
                           "done": [
                             {
                               "key": "oficina"
@@ -982,11 +1005,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
                         }
                       ],
                       "example": [["oficina", "0,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -1028,8 +1051,9 @@
               "objective": "Testar a solução completa.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
+                "Separe o que a pessoa precisa da ação e do que será observado.",
+                "Escolha uma ação e algo que possa ser observado.",
+                "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
               ],
               "rubricVersion": 1
             }

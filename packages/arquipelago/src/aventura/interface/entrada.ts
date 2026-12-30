@@ -49,6 +49,8 @@ export function acionarBotao(
   const b = alvo.closest<HTMLButtonElement>('button[data-id]')
   const acao = b?.dataset.id
   if (!b || b.disabled || !acao) return
-  const [id, valor] = acao.split(':')
+  const separador = acao.indexOf(':')
+  const id = separador < 0 ? acao : acao.slice(0, separador)
+  const valor = separador < 0 ? undefined : acao.slice(separador + 1)
   if (id) executar(id, valor)
 }

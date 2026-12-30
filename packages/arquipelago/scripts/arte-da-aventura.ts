@@ -24,12 +24,19 @@ export async function arteDaAventura(destino: string) {
     join(import.meta.dir, '../src/aventura/modelos.json'),
   ).json()
   for (const [id, modelo] of Object.entries(dados)) {
+    if (id === 'hero') continue
     const { d, v, n } = JSON.parse(gunzipSync(Buffer.from(modelo, 'base64')).toString())
     if (d.length !== 3 || !d.every(Number.isFinite) || !v.length || v.length !== n.length)
       throw Error('Modelo inválido ' + id)
-    grupos[
-      id === 'hero' ? 'substituto' : faisca.has(id) ? 'faisca' : bosque.has(id) ? 'bosque' : 'comum'
-    ]![id] = modelo
+    grupos[faisca.has(id) ? 'faisca' : bosque.has(id) ? 'bosque' : 'comum']![id] = modelo
+  }
+  // Os nove quadros estáticos do protótipo não entram na distribuição.
+  grupos.substituto = {
+    reserva: Buffer.from(
+      await Bun.file(
+        join(import.meta.dir, '../src/aventura/recursos/reserva.glb.gz'),
+      ).arrayBuffer(),
+    ).toString('base64'),
   }
   const pacotes = []
   for (const [setor, modelos] of Object.entries(grupos)) {

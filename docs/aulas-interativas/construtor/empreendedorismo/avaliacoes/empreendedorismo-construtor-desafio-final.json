@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-construtor-desafio-final",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-construtor-desafio-final",
     "title": "Empreendedorismo · Construtor · Desafio final",
-    "description": "Planeje três vendas com custos e públicos diferentes.",
+    "description": "Revise as vendas, feche o caixa e planeje o próximo lote.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "O festival de limonada",
-      "invitation": "Planeje três vendas com custos e públicos diferentes.",
+      "invitation": "Revise as vendas, feche o caixa e planeje o próximo lote.",
       "label": "Oficina de Ideias · desafio final"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ct.oficina.10",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "O festival de limonada",
-        "description": "Planeje três vendas com custos e públicos diferentes.",
+        "description": "Revise as vendas, feche o caixa e planeje o próximo lote.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Planeje três vendas com custos e públicos diferentes.",
+            "observableResult": "Revise as vendas, feche o caixa e planeje o próximo lote.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Quantos copos foram vendidos?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Ligue cada valor à linha do caixa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Revise as vendas, feche o caixa e planeje o próximo lote.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,24 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "3.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "2.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "3.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF04MA25",
@@ -69,10 +87,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
-        ],
+        "homeGuidance": ["Altere só uma condição antes de comparar os planos."],
         "professionalGuidance": [
+          "Revê o preço após observar sobras e resultado.",
+          "Altere só uma condição antes de comparar os planos.",
           "Compare as estratégias usadas nas três rodadas. Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +112,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
+              "Conte grupos de cinco.",
+              "Entram as vendas. Sai o custo de todo o lote.",
+              "Compare venda, sobra e lucro com a meta. Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,18 +127,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
-                    ],
+                    "prompt": "Quantos copos foram vendidos?",
+                    "hints": ["Conte grupos de cinco."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s18-1",
                       "band": "construtor",
                       "title": "O festival de limonada",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras.",
+                      "goal": "Quantos copos foram vendidos?",
+                      "help": "Conte grupos de cinco.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -131,8 +148,8 @@
                         {
                           "title": "O festival de limonada",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras.",
+                          "say": "Quantos copos foram vendidos?",
+                          "tip": "Conte grupos de cinco.",
                           "done": [
                             {
                               "key": "oficina"
@@ -142,7 +159,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -152,11 +170,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Conte grupos de cinco."
                         }
                       ],
-                      "example": [["oficina", "11,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "7"]],
+                      "explanation": "A divisão recupera a quantidade."
                     }
                   }
                 },
@@ -179,18 +197,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
-                    ],
+                    "prompt": "Ligue cada valor à linha do caixa.",
+                    "hints": ["Entram as vendas. Sai o custo de todo o lote."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ct-s18-2",
                       "band": "construtor",
                       "title": "O festival de limonada",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras.",
+                      "goal": "Ligue cada valor à linha do caixa.",
+                      "help": "Entram as vendas. Sai o custo de todo o lote.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -202,8 +218,8 @@
                         {
                           "title": "O festival de limonada",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras.",
+                          "say": "Ligue cada valor à linha do caixa.",
+                          "tip": "Entram as vendas. Sai o custo de todo o lote.",
                           "done": [
                             {
                               "key": "oficina"
@@ -213,7 +229,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -223,11 +240,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Entram as vendas. Sai o custo de todo o lote."
                         }
                       ],
-                      "example": [["oficina", "5,3,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "O caixa mostra o que entrou, o que saiu e o que sobrou."
                     }
                   }
                 },
@@ -252,7 +269,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
+                      "Compare venda, sobra e lucro com a meta. Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -261,7 +278,7 @@
                       "band": "construtor",
                       "title": "O festival de limonada",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras.",
+                      "help": "Compare venda, sobra e lucro com a meta. Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -274,7 +291,7 @@
                           "title": "O festival de limonada",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras.",
+                          "tip": "Compare venda, sobra e lucro com a meta. Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras.",
                           "done": [
                             {
                               "key": "oficina"
@@ -294,11 +311,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare venda, sobra e lucro com a meta. Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
                         }
                       ],
                       "example": [["oficina", "10,3,0"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -336,12 +353,13 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Planeje três vendas com custos e públicos diferentes.",
-              "objective": "Planeje três vendas com custos e públicos diferentes.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Revise as vendas, feche o caixa e planeje o próximo lote.",
+              "objective": "Revise as vendas, feche o caixa e planeje o próximo lote.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
+                "Conte grupos de cinco.",
+                "Entram as vendas. Sai o custo de todo o lote.",
+                "Compare venda, sobra e lucro com a meta. Escolha preço e quantidade em conjunto. Cada lote deve dar lucro sem sobras."
               ],
               "rubricVersion": 1
             }

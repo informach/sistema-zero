@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Antes de começar. Calcular o saldo inicial disponível. Mostre o bloco Faça você. Some a entrada ao caixa e desconte os gastos que vêm antes da entrega. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Antes de começar. Calcular o saldo inicial disponível. Antes do serviço entram os recursos disponíveis e o sinal. Se o primeiro gasto for maior, é preciso rever o compromisso. Exiba um saldo inicial insuficiente. Mude apenas o percentual dentro do limite. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Caixa inicial mais sinal define o valor disponível hoje. Com R$ 90 e sinal de R$ 180, há R$ 270. Se o início custa R$ 300, faltam R$ 30, ou três dezenas. Confira quando cada pagamento entra. Demonstre os gestos nesta ordem, com outros dados. Ajuste a reserva adicional para cobrir a falta exata. Associe cada movimento ao momento correto. Quanto pode gastar hoje?"
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega."
+        "text": "Caixa inicial mais sinal define o valor disponível hoje. Com R$ 90 e sinal de R$ 180, há R$ 270. Se o início custa R$ 300, faltam R$ 30, ou três dezenas. Confira quando cada pagamento entra."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega.",
+              "title": "Entenda o pedido",
+              "rever": "Some saldo e sinal. Compare com a despesa inicial.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Some a entrada ao caixa e desconte os gastos que vêm antes da entrega."],
+                "prompt": "Ajuste a reserva adicional para cobrir a falta exata.",
+                "hints": ["Some saldo e sinal. Compare com a despesa inicial."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s4-1",
                   "band": "realizador",
                   "title": "Antes de começar",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega.",
+                  "goal": "Ajuste a reserva adicional para cobrir a falta exata.",
+                  "help": "Some saldo e sinal. Compare com a despesa inicial.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Antes de começar",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega.",
+                      "say": "Ajuste a reserva adicional para cobrir a falta exata.",
+                      "tip": "Some saldo e sinal. Compare com a despesa inicial.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Some saldo e sinal. Compare com a despesa inicial."
                     }
                   ],
-                  "example": [["oficina", "1,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "4"]],
+                  "explanation": "Com mais R$ 40 o serviço começa sem saldo negativo."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega.",
+              "title": "Teste uma escolha",
+              "rever": "A primeira parcela corresponde a um quarto do preço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Some a entrada ao caixa e desconte os gastos que vêm antes da entrega."],
+                "prompt": "Associe cada movimento ao momento correto.",
+                "hints": ["A primeira parcela corresponde a um quarto do preço."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s4-2",
                   "band": "realizador",
                   "title": "Antes de começar",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega.",
+                  "goal": "Associe cada movimento ao momento correto.",
+                  "help": "A primeira parcela corresponde a um quarto do preço.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Antes de começar",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega.",
+                      "say": "Associe cada movimento ao momento correto.",
+                      "tip": "A primeira parcela corresponde a um quarto do preço.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "A primeira parcela corresponde a um quarto do preço."
                     }
                   ],
-                  "example": [["oficina", "2,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0,1"]],
+                  "explanation": "A previsão considera a data de cada recebimento."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega.",
+              "title": "Confira o resultado",
+              "rever": "Inclua o caixa e o que entrou.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Some a entrada ao caixa e desconte os gastos que vêm antes da entrega."],
+                "prompt": "Quanto pode gastar hoje?",
+                "hints": ["Inclua o caixa e o que entrou."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s4-3",
                   "band": "realizador",
                   "title": "Antes de começar",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega.",
+                  "goal": "Quanto pode gastar hoje?",
+                  "help": "Inclua o caixa e o que entrou.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Antes de começar",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Some a entrada ao caixa e desconte os gastos que vêm antes da entrega.",
+                      "say": "Quanto pode gastar hoje?",
+                      "tip": "Inclua o caixa e o que entrou.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 4
+                    "scenario": 4,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Inclua o caixa e o que entrou."
                     }
                   ],
-                  "example": [["oficina", "0,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "0"]],
+                  "explanation": "O valor a receber ficou fora do saldo de hoje."
                 }
               }
             }

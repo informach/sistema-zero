@@ -6,21 +6,21 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O tamanho do lote. Ler quantidade e prazo. Mostre o bloco Faça você. Divida o pedido pela produção diária e arredonde os dias para cima. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: O tamanho do lote. Ler quantidade e prazo. O pedido é de 42 peças e cada lote comporta 20. A última dupla exige a abertura de um terceiro lote. Preencha dois lotes e deixe duas peças visíveis. Diferencie capacidade de produção efetiva. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Separe quantidade total, tamanho de cada lote e prazo. Para 26 unidades em grupos de 6, quatro grupos levam 24. As duas restantes exigem um quinto grupo. A entrega só termina com o último grupo. Demonstre os gestos nesta ordem, com outros dados. Reserve os lotes necessários. Quantos vão no último lote? Registre o pedido."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Divida o pedido pela produção diária e arredonde os dias para cima."
+        "text": "Separe quantidade total, tamanho de cada lote e prazo. Para 26 unidades em grupos de 6, quatro grupos levam 24. As duas restantes exigem um quinto grupo. A entrega só termina com o último grupo."
       }
     },
     {
       "key": "caderno",
       "content": {
         "kind": "materials",
-        "title": "Passo a passo do projeto · Empreendedorismo",
+        "title": "Caderno do aluno",
         "bookPreview": false,
         "items": []
       }
@@ -38,21 +38,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Divida o pedido pela produção diária e arredonde os dias para cima.",
+              "title": "Entenda o pedido",
+              "rever": "Um lote incompleto também ocupa espaço.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Divida o pedido pela produção diária e arredonde os dias para cima."],
+                "prompt": "Reserve os lotes necessários.",
+                "hints": ["Um lote incompleto também ocupa espaço."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s1-1",
                   "band": "arquiteto",
                   "title": "O tamanho do lote",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Divida o pedido pela produção diária e arredonde os dias para cima.",
+                  "goal": "Reserve os lotes necessários.",
+                  "help": "Um lote incompleto também ocupa espaço.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -64,8 +64,8 @@
                     {
                       "title": "O tamanho do lote",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Divida o pedido pela produção diária e arredonde os dias para cima.",
+                      "say": "Reserve os lotes necessários.",
+                      "tip": "Um lote incompleto também ocupa espaço.",
                       "done": [
                         {
                           "key": "oficina"
@@ -75,7 +75,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -85,31 +86,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Um lote incompleto também ocupa espaço."
                     }
                   ],
-                  "example": [["oficina", "1,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "3"]],
+                  "explanation": "O planejamento reserva os lotes necessários."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Divida o pedido pela produção diária e arredonde os dias para cima.",
+              "title": "Teste uma escolha",
+              "rever": "Desconte os lotes completos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Divida o pedido pela produção diária e arredonde os dias para cima."],
+                "prompt": "Quantos vão no último lote?",
+                "hints": ["Desconte os lotes completos."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s1-2",
                   "band": "arquiteto",
                   "title": "O tamanho do lote",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Divida o pedido pela produção diária e arredonde os dias para cima.",
+                  "goal": "Quantos vão no último lote?",
+                  "help": "Desconte os lotes completos.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -121,8 +122,8 @@
                     {
                       "title": "O tamanho do lote",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Divida o pedido pela produção diária e arredonde os dias para cima.",
+                      "say": "Quantos vão no último lote?",
+                      "tip": "Desconte os lotes completos.",
                       "done": [
                         {
                           "key": "oficina"
@@ -132,7 +133,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -142,31 +144,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Desconte os lotes completos."
                     }
                   ],
-                  "example": [["oficina", "1,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2"]],
+                  "explanation": "A última parte também precisa de produção."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Divida o pedido pela produção diária e arredonde os dias para cima.",
+              "title": "Confira o resultado",
+              "rever": "Separe tamanho da caixa e tamanho do pedido.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Divida o pedido pela produção diária e arredonde os dias para cima."],
+                "prompt": "Registre o pedido.",
+                "hints": ["Separe tamanho da caixa e tamanho do pedido."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s1-3",
                   "band": "arquiteto",
                   "title": "O tamanho do lote",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Divida o pedido pela produção diária e arredonde os dias para cima.",
+                  "goal": "Registre o pedido.",
+                  "help": "Separe tamanho da caixa e tamanho do pedido.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -178,8 +180,8 @@
                     {
                       "title": "O tamanho do lote",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Divida o pedido pela produção diária e arredonde os dias para cima.",
+                      "say": "Registre o pedido.",
+                      "tip": "Separe tamanho da caixa e tamanho do pedido.",
                       "done": [
                         {
                           "key": "oficina"
@@ -189,7 +191,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -199,11 +202,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe tamanho da caixa e tamanho do pedido."
                     }
                   ],
-                  "example": [["oficina", "0,2"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "1,0"]],
+                  "explanation": "O plano parte da quantidade total e da data limite."
                 }
               }
             }

@@ -1,4 +1,10 @@
 'use client'
+import {
+  type SceneAction,
+  type SceneActivity,
+  type SceneState,
+  sceneTargets,
+} from '@sistemazero/core/learning/scene'
 /**
  * ⭐⭐ A MOLDURA das experiências livres (08/11/2026, proposta aprovada por ela no Canvas
  * "Experiências do Cadê e do Farol"). Vale para TODAS as telas livres (`setup.freeExploration`):
@@ -18,13 +24,18 @@
  * e a ideia é a fala de conclusão que a tela já tinha. As 7 telas do Cadê e do Farol passam os
  * campos novos (`cartoes`, `ideia`, `ponte`, `fotos`, `controles`…).
  */
+import { Botao, usePecasDoKids } from '@sistemazero/ui/kids'
 import {
-  type SceneAction,
-  type SceneActivity,
-  type SceneState,
-  sceneTargets,
-} from '@sistemazero/core/learning/scene'
-import { RotateCcw, Sparkles, Star, Volume2, VolumeX } from 'lucide-react'
+  Check,
+  CircleHelp,
+  Hand,
+  Pencil,
+  RotateCcw,
+  Sparkles,
+  Star,
+  Volume2,
+  VolumeX,
+} from 'lucide-react'
 import {
   type CSSProperties,
   type PointerEvent,
@@ -369,7 +380,8 @@ export function Frame({
 }) {
   const proprio = useRef<HTMLDivElement>(null)
   const moldura = raiz ?? proprio
-  const estreito = useEstreito(moldura, arranjo === 'faisca')
+  const kids = usePecasDoKids()
+  const estreito = useEstreito(moldura, kids || arranjo === 'faisca')
   useAlturaDaCenaNoCelular(moldura, arranjo === 'faisca' && estreito)
   const context = useDiscovery()
   const feitas = state.evidence.discoveries
@@ -420,10 +432,12 @@ export function Frame({
     setConfirmando(false)
     reset()
   }
+  // A conquista do leitor fica na faixa. Sobre o palco ela taparia a frase em edição.
+  const avisoNaFaixa = kids && activity.scene === 'screen-reader'
   const cartaoNovo = lista.find((c) => c.id === nova)
 
   // Os pedaços da tela, montados uma vez e distribuídos pelo arranjo.
-  const faixaDoZappy = (
+  const faixaDoZappy = kids ? null : (
     <p className="sz-discovery-fala-celular" aria-hidden>
       <span className="sz-discovery-fala-celular-z">Z</span>
       {falaAgora}
@@ -431,8 +445,12 @@ export function Frame({
   )
   const linhaDeCima = (
     <div className="sz-discovery-hud">
-      <span className="sz-scene-placa sz-scene-momento">
-        {todas ? 'Você descobriu!' : 'Sua vez'}
+      <span
+        className="sz-scene-placa sz-scene-momento"
+        aria-live={avisoNaFaixa ? 'polite' : undefined}
+        data-momento={todas || (avisoNaFaixa && cartaoNovo) ? 'descobriu' : undefined}
+      >
+        {todas || (avisoNaFaixa && cartaoNovo) ? 'Você descobriu!' : 'Sua vez'}
       </span>
       <span className="sz-discovery-contagem">
         <span className="sr-only">
@@ -496,7 +514,7 @@ export function Frame({
         {pulso ? <span className="sz-discovery-pulso" aria-hidden style={pulso} /> : null}
         {noPalco}
         {sobrePalco ? <div className="sz-discovery-sobre">{sobrePalco}</div> : null}
-        {cartaoNovo ? (
+        {cartaoNovo && !avisoNaFaixa ? (
           <div className="sz-discovery-selo" role="status">
             <span className="sz-discovery-selo-brilho" aria-hidden>
               ✦ ✧ ✦
@@ -553,7 +571,8 @@ export function Frame({
               >
                 <div className="sz-discovery-cartao-botao">
                   <span className="sz-discovery-cartao-emoji" aria-hidden>
-                    {c.emoji ?? (c.feito ? '✅' : '❓')}
+                    {c.emoji ??
+                      (kids ? c.feito ? <Check /> : <CircleHelp /> : c.feito ? '✅' : '❓')}
                   </span>
                   <span className="sz-discovery-cartao-texto">
                     <strong>{c.pergunta}</strong>
@@ -669,8 +688,8 @@ export function Frame({
     >
       <SceneConsole>
         <ConsoleVisual>
-          {/* No celular a fala vem depois dos controles: uma linha dela fica acima da cena. */}
-          {faixaDoZappy}
+          {/* Em coluna única, uma só fala com Ouvir antes da cena, sem repetir o texto na bancada. */}
+          {kids && estreito ? fala : faixaDoZappy}
           {linhaDeCima}
           {hud ? (
             <div className="sz-discovery-simple-hud">{hud}</div>
@@ -689,7 +708,7 @@ export function Frame({
           {controles ? <div className="sz-discovery-deck">{controles}</div> : null}
         </ConsoleVisual>
         <ConsoleActions>
-          {fala}
+          {kids && estreito ? null : fala}
           {/* ⚠️ Os controles das telas antigas ficam na coluna das ações, como antes: embaixo da cena
               eles empurravam o palco para fora da tela ampliada (e2e `scene-workspace`). */}
           {children ? <ConsolePrancha>{children}</ConsolePrancha> : null}
@@ -935,7 +954,7 @@ export function TeclaDeSeta({
       </span>
       {mao ? (
         <span className="sz-discovery-mao" aria-hidden>
-          👆
+          <Hand size="1em" fill="var(--szd-sol)" />
         </span>
       ) : null}
     </button>
@@ -1081,7 +1100,7 @@ export function Caderninho({ sim, lapis }: { sim: boolean; lapis?: boolean }) {
     <div className="sz-discovery-caderno" data-lapis={lapis}>
       {lapis !== undefined ? (
         <span className="sz-discovery-lapis" aria-hidden>
-          ✏️
+          <Pencil size="1em" fill="var(--szd-sol)" />
         </span>
       ) : null}
       <span className="sz-discovery-caderno-titulo">Caderninho do jogo</span>
@@ -1103,9 +1122,42 @@ export function BotaoGrande({
   onClick: () => void
   pulsar?: boolean
 }) {
+  if (usePecasDoKids()) {
+    return (
+      <SceneButton
+        tom="gesto"
+        className="sz-discovery-botao"
+        data-pulsar={pulsar}
+        onClick={onClick}
+      >
+        {children}
+      </SceneButton>
+    )
+  }
   return (
     <button type="button" className="sz-discovery-botao" data-pulsar={pulsar} onClick={onClick}>
       {children}
     </button>
+  )
+}
+
+/** Partida nova é uma repetição, distinta do gesto que faz a cena avançar. */
+export function JogarDeNovo({ pulsar, onClick }: { pulsar?: boolean; onClick: () => void }) {
+  if (usePecasDoKids()) {
+    return (
+      <Botao
+        papel="denovo"
+        className="sz-discovery-botao kz-cena-repetir"
+        data-pulsar={pulsar}
+        onClick={onClick}
+      >
+        Jogar de novo
+      </Botao>
+    )
+  }
+  return (
+    <BotaoGrande pulsar={pulsar} onClick={onClick}>
+      <span aria-hidden>🔄</span> Jogar de novo
+    </BotaoGrande>
   )
 }

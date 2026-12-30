@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Muitas cores. Entregar três tipos de fruta. Mostre o bloco Faça você. Procure a maçã, a banana e a uva. Pegue uma de cada. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Muitas cores. Entregar três produtos diferentes. A feira tem três flores diferentes. Uma de cada faz um buquê. Já tem essa flor? Procure outra. Mostre três flores pela forma e pela cor. Faça cada uma ganhar um lugar. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. Olhe o pedido. Um sol, uma lua e uma estrela. A nuvem ficou de fora. Pegue um de cada desenho pedido. Demonstre os gestos nesta ordem, com outros dados. Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora? Monte o pedido. Toque uma vez para cada desenho. Toque num produto. Depois, toque no amigo que pediu."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Procure a maçã, a banana e a uva. Pegue uma de cada."
+        "text": "Olhe o pedido. Um sol, uma lua e uma estrela. A nuvem ficou de fora. Pegue um de cada desenho pedido."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Monte a cesta e toque em Conferir.",
+        "instructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+              "title": "Entenda o pedido",
+              "rever": "Compare com o pedido. Um desenho não aparece lá.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Procure a maçã, a banana e a uva. Pegue uma de cada."],
+                "prompt": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
+                "hints": ["Compare com o pedido. Um desenho não aparece lá."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s6-1",
                   "band": "faisca",
                   "title": "Muitas cores",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                  "goal": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
+                  "help": "Compare com o pedido. Um desenho não aparece lá.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Muitas cores",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                      "say": "Olhe o pedido lá em cima. Qual dos três de baixo ficou de fora?",
+                      "tip": "Compare com o pedido. Um desenho não aparece lá.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare com o pedido. Um desenho não aparece lá."
                     }
                   ],
-                  "example": [["oficina", "maçã,banana,uva"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "2"]],
+                  "explanation": "Você achou o que estava sobrando!"
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+              "title": "Teste uma escolha",
+              "rever": "Olhe um desenho de cada vez. O que falta?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Procure a maçã, a banana e a uva. Pegue uma de cada."],
+                "prompt": "Monte o pedido. Toque uma vez para cada desenho.",
+                "hints": ["Olhe um desenho de cada vez. O que falta?"],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s6-2",
                   "band": "faisca",
                   "title": "Muitas cores",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                  "goal": "Monte o pedido. Toque uma vez para cada desenho.",
+                  "help": "Olhe um desenho de cada vez. O que falta?",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Muitas cores",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                      "say": "Monte o pedido. Toque uma vez para cada desenho.",
+                      "tip": "Olhe um desenho de cada vez. O que falta?",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe um desenho de cada vez. O que falta?"
                     }
                   ],
-                  "example": [["oficina", "maçã,banana,uva"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "0,2,1"]],
+                  "explanation": "O pedido ficou completo!"
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+              "title": "Confira o resultado",
+              "rever": "Olhe o pedido ao lado de cada amigo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Procure a maçã, a banana e a uva. Pegue uma de cada."],
+                "prompt": "Toque num produto. Depois, toque no amigo que pediu.",
+                "hints": ["Olhe o pedido ao lado de cada amigo."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s6-3",
                   "band": "faisca",
                   "title": "Muitas cores",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                  "goal": "Toque num produto. Depois, toque no amigo que pediu.",
+                  "help": "Olhe o pedido ao lado de cada amigo.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Muitas cores",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Procure a maçã, a banana e a uva. Pegue uma de cada.",
+                      "say": "Toque num produto. Depois, toque no amigo que pediu.",
+                      "tip": "Olhe o pedido ao lado de cada amigo.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe o pedido ao lado de cada amigo."
                     }
                   ],
-                  "example": [["oficina", "maçã,banana,uva"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "1,2,0"]],
+                  "explanation": "Cada amigo recebeu o que pediu!"
                 }
               }
             }
@@ -207,7 +210,7 @@
     {
       "key": "faca-voce",
       "title": "Oficina de Ideias",
-      "objective": "Entregar três tipos de fruta.",
+      "objective": "Entregar três produtos diferentes.",
       "intent": "application",
       "blockKeys": ["video-1", "orientacao", "faca-voce"],
       "workspaceKey": null,

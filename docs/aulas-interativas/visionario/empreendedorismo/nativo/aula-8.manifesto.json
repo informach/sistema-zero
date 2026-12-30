@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O limite de caixa. Respeitar o capital disponível. Mostre o bloco Faça você. Confira se o gasto cabe no caixa antes de simular o evento. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: O limite de caixa. Respeitar o capital disponível. Uma despesa de 260 não cabe num caixa de 220, mesmo que a previsão de receita seja 400. A ordem dos movimentos importa. Desenhe a linha do tempo com desembolso antes do evento e recebimento depois. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Some preparo, transporte e divulgação antes de contar receita. Com R$ 250 em caixa e R$ 270 de saída faltam R$ 20. Simule um lote menor, confira a meta de uso e veja se a receita supera o gasto sem sobras. Demonstre os gestos nesta ordem, com outros dados. O preparo pode começar? Reserve o máximo de dezenas para anúncios. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Confira se o gasto cabe no caixa antes de simular o evento."
+        "text": "Some preparo, transporte e divulgação antes de contar receita. Com R$ 250 em caixa e R$ 270 de saída faltam R$ 20. Simule um lote menor, confira a meta de uso e veja se a receita supera o gasto sem sobras."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Confira se o gasto cabe no caixa antes de simular o evento.",
+              "title": "Entenda o pedido",
+              "rever": "Receita futura ainda não entrou no caixa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira se o gasto cabe no caixa antes de simular o evento."],
+                "prompt": "O preparo pode começar?",
+                "hints": ["Receita futura ainda não entrou no caixa."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s8-1",
                   "band": "visionario",
                   "title": "O limite de caixa",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                  "goal": "O preparo pode começar?",
+                  "help": "Receita futura ainda não entrou no caixa.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "O limite de caixa",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                      "say": "O preparo pode começar?",
+                      "tip": "Receita futura ainda não entrou no caixa.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 8
+                    "scenario": 8,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Receita futura ainda não entrou no caixa."
                     }
                   ],
-                  "example": [["oficina", "50,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2"]],
+                  "explanation": "É preciso cobrir a falta antes de começar."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Confira se o gasto cabe no caixa antes de simular o evento.",
+              "title": "Teste uma escolha",
+              "rever": "Desconte o preparo. Divida o restante por dez.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira se o gasto cabe no caixa antes de simular o evento."],
+                "prompt": "Reserve o máximo de dezenas para anúncios.",
+                "hints": ["Desconte o preparo. Divida o restante por dez."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s8-2",
                   "band": "visionario",
                   "title": "O limite de caixa",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                  "goal": "Reserve o máximo de dezenas para anúncios.",
+                  "help": "Desconte o preparo. Divida o restante por dez.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "O limite de caixa",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                      "say": "Reserve o máximo de dezenas para anúncios.",
+                      "tip": "Desconte o preparo. Divida o restante por dez.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 8
+                    "scenario": 8,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Desconte o preparo. Divida o restante por dez."
                     }
                   ],
-                  "example": [["oficina", "80,5,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "6"]],
+                  "explanation": "O gasto total cabe no caixa."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Confira se o gasto cabe no caixa antes de simular o evento.",
+              "title": "Confira o resultado",
+              "rever": "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira se o gasto cabe no caixa antes de simular o evento."],
+                "hints": [
+                  "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "visionario",
                   "title": "O limite de caixa",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                  "help": "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "O limite de caixa",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira se o gasto cabe no caixa antes de simular o evento.",
+                      "tip": "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare a despesa inicial com o caixa e o uso com a meta. Confira se o gasto cabe no caixa antes de simular o evento."
                     }
                   ],
                   "example": [["oficina", "100,5,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

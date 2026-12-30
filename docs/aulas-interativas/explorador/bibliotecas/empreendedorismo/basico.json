@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-explorador-basico",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-explorador-basico",
     "title": "Empreendedorismo · Explorador · Básico",
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ex.oficina.1",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Minha quitanda",
-        "description": "Atenda cada pedido pelo valor combinado.",
+        "description": "Ler o preço de uma fruta.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Atenda cada pedido pelo valor combinado.",
+            "observableResult": "Ler o preço de uma fruta.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "O que dá para levar?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Quantas moedas? Ajuste a pilha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Escolha a fruta da etiqueta.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.1",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF02MA20",
@@ -69,11 +75,11 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Some os preços das frutas e confira as moedas disponíveis."
-        ],
+        "homeGuidance": ["Compare primeiro os tipos, depois a quantia."],
         "professionalGuidance": [
-          "Compare as estratégias usadas nas três rodadas. Some os preços das frutas e confira as moedas disponíveis.",
+          "Combina preferência com uma quantidade de moedas.",
+          "Compare primeiro os tipos, depois a quantia.",
+          "Compare as estratégias usadas nas três rodadas. Compare as moedas do pedido com o preço de cada fruta.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
         "variants": [
@@ -94,8 +100,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Some os preços das frutas e confira as moedas disponíveis."
+              "Compare cada preço com o que você tem.",
+              "Use uma moeda por vez.",
+              "Confira o número embaixo de cada fruta."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some os preços das frutas e confira as moedas disponíveis."],
+                    "prompt": "O que dá para levar?",
+                    "hints": ["Compare cada preço com o que você tem."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-1",
                       "band": "explorador",
                       "title": "Minha quitanda",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some os preços das frutas e confira as moedas disponíveis.",
+                      "goal": "O que dá para levar?",
+                      "help": "Compare cada preço com o que você tem.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +136,8 @@
                         {
                           "title": "Minha quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some os preços das frutas e confira as moedas disponíveis.",
+                          "say": "O que dá para levar?",
+                          "tip": "Compare cada preço com o que você tem.",
                           "done": [
                             {
                               "key": "oficina"
@@ -139,7 +146,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 1
+                        "round": 1,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -149,11 +157,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare cada preço com o que você tem."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2"]],
+                      "explanation": "O preço coube no bolso!"
                     }
                   }
                 },
@@ -176,16 +184,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some os preços das frutas e confira as moedas disponíveis."],
+                    "prompt": "Quantas moedas? Ajuste a pilha.",
+                    "hints": ["Use uma moeda por vez."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-2",
                       "band": "explorador",
                       "title": "Minha quitanda",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some os preços das frutas e confira as moedas disponíveis.",
+                      "goal": "Quantas moedas? Ajuste a pilha.",
+                      "help": "Use uma moeda por vez.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -197,8 +205,8 @@
                         {
                           "title": "Minha quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some os preços das frutas e confira as moedas disponíveis.",
+                          "say": "Quantas moedas? Ajuste a pilha.",
+                          "tip": "Use uma moeda por vez.",
                           "done": [
                             {
                               "key": "oficina"
@@ -207,7 +215,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 2
+                        "round": 2,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -217,11 +226,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Use uma moeda por vez."
                         }
                       ],
-                      "example": [["oficina", "banana,banana"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "3"]],
+                      "explanation": "A pilha mostra a quantidade certa de moedas."
                     }
                   }
                 },
@@ -244,16 +253,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some os preços das frutas e confira as moedas disponíveis."],
+                    "prompt": "Escolha a fruta da etiqueta.",
+                    "hints": ["Confira o número embaixo de cada fruta."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-3",
                       "band": "explorador",
                       "title": "Minha quitanda",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some os preços das frutas e confira as moedas disponíveis.",
+                      "goal": "Escolha a fruta da etiqueta.",
+                      "help": "Confira o número embaixo de cada fruta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -265,8 +274,8 @@
                         {
                           "title": "Minha quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some os preços das frutas e confira as moedas disponíveis.",
+                          "say": "Escolha a fruta da etiqueta.",
+                          "tip": "Confira o número embaixo de cada fruta.",
                           "done": [
                             {
                               "key": "oficina"
@@ -275,7 +284,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 3
+                        "round": 3,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -285,11 +295,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Confira o número embaixo de cada fruta."
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,uva"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "0"]],
+                      "explanation": "O preço da fruta é o da etiqueta."
                     }
                   }
                 },
@@ -327,12 +337,13 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Atenda cada pedido pelo valor combinado.",
-              "objective": "Atenda cada pedido pelo valor combinado.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Ler o preço de uma fruta.",
+              "objective": "Ler o preço de uma fruta.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Some os preços das frutas e confira as moedas disponíveis."
+                "Compare cada preço com o que você tem.",
+                "Use uma moeda por vez.",
+                "Confira o número embaixo de cada fruta."
               ],
               "rubricVersion": 1
             }
@@ -357,7 +368,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ex.oficina.2",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Dois preços",
         "description": "Somar dois valores.",
@@ -371,7 +382,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Quantas moedas? Ajuste a pilha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -379,7 +390,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Toque do menor preço para o maior.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -387,7 +398,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Separe duas frutas diferentes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -396,6 +407,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.1",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF02MA20",
@@ -407,10 +424,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Escolha uma fruta. Quanto ainda falta para chegar ao total?"
-        ],
+        "homeGuidance": ["Compare primeiro os tipos, depois a quantia."],
         "professionalGuidance": [
+          "Combina preferência com uma quantidade de moedas.",
+          "Compare primeiro os tipos, depois a quantia.",
           "Compare as estratégias usadas nas três rodadas. Escolha uma fruta. Quanto ainda falta para chegar ao total?",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -432,8 +449,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Escolha uma fruta. Quanto ainda falta para chegar ao total?"
+              "Comece com um montinho. Acrescente o outro.",
+              "Procure primeiro o menor preço.",
+              "Escolha uma e conte quanto falta para cinco."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -446,16 +464,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Escolha uma fruta. Quanto ainda falta para chegar ao total?"],
+                    "prompt": "Quantas moedas? Ajuste a pilha.",
+                    "hints": ["Comece com um montinho. Acrescente o outro."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s10-1",
                       "band": "explorador",
                       "title": "Dois preços",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
+                      "goal": "Quantas moedas? Ajuste a pilha.",
+                      "help": "Comece com um montinho. Acrescente o outro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -467,8 +485,8 @@
                         {
                           "title": "Dois preços",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
+                          "say": "Quantas moedas? Ajuste a pilha.",
+                          "tip": "Comece com um montinho. Acrescente o outro.",
                           "done": [
                             {
                               "key": "oficina"
@@ -478,7 +496,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -488,11 +507,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Comece com um montinho. Acrescente o outro."
                         }
                       ],
-                      "example": [["oficina", "banana,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "5"]],
+                      "explanation": "A pilha mostra a quantidade certa de moedas."
                     }
                   }
                 },
@@ -515,16 +534,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Escolha uma fruta. Quanto ainda falta para chegar ao total?"],
+                    "prompt": "Toque do menor preço para o maior.",
+                    "hints": ["Procure primeiro o menor preço."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s10-2",
                       "band": "explorador",
                       "title": "Dois preços",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
+                      "goal": "Toque do menor preço para o maior.",
+                      "help": "Procure primeiro o menor preço.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -536,8 +555,8 @@
                         {
                           "title": "Dois preços",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
+                          "say": "Toque do menor preço para o maior.",
+                          "tip": "Procure primeiro o menor preço.",
                           "done": [
                             {
                               "key": "oficina"
@@ -547,7 +566,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -557,11 +577,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Procure primeiro o menor preço."
                         }
                       ],
-                      "example": [["oficina", "uva,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "Agora fica fácil comparar os preços."
                     }
                   }
                 },
@@ -584,16 +604,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Escolha uma fruta. Quanto ainda falta para chegar ao total?"],
+                    "prompt": "Separe duas frutas diferentes.",
+                    "hints": ["Escolha uma e conte quanto falta para cinco."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s10-3",
                       "band": "explorador",
                       "title": "Dois preços",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
+                      "goal": "Separe duas frutas diferentes.",
+                      "help": "Escolha uma e conte quanto falta para cinco.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -605,8 +625,8 @@
                         {
                           "title": "Dois preços",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Escolha uma fruta. Quanto ainda falta para chegar ao total?",
+                          "say": "Separe duas frutas diferentes.",
+                          "tip": "Escolha uma e conte quanto falta para cinco.",
                           "done": [
                             {
                               "key": "oficina"
@@ -616,7 +636,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -626,11 +647,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Escolha uma e conte quanto falta para cinco."
                         }
                       ],
-                      "example": [["oficina", "maçã,uva"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "example": [["oficina", "2,0"]],
+                      "explanation": "A soma dos dois preços bateu com a etiqueta."
                     }
                   }
                 },
@@ -672,8 +693,9 @@
               "objective": "Somar dois valores.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Escolha uma fruta. Quanto ainda falta para chegar ao total?"
+                "Comece com um montinho. Acrescente o outro.",
+                "Procure primeiro o menor preço.",
+                "Escolha uma e conte quanto falta para cinco."
               ],
               "rubricVersion": 1
             }
@@ -698,7 +720,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ex.oficina.3",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Iguais ou diferentes",
         "description": "Atender ao gosto do cliente.",
@@ -712,7 +734,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Separe os pedidos. Escolha uma peça e toque no cliente.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -720,7 +742,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Monte um par de produtos iguais.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -728,7 +750,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Atender ao gosto do cliente.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -737,6 +759,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.1",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF02MA20",
@@ -748,10 +776,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Leia se a pessoa quer frutas iguais ou de tipos diferentes."
-        ],
+        "homeGuidance": ["Compare primeiro os tipos, depois a quantia."],
         "professionalGuidance": [
+          "Combina preferência com uma quantidade de moedas.",
+          "Compare primeiro os tipos, depois a quantia.",
           "Compare as estratégias usadas nas três rodadas. Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -773,8 +801,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Leia se a pessoa quer frutas iguais ou de tipos diferentes."
+              "Cada cliente mostra o que quer receber.",
+              "Some duas vezes o preço do mesmo produto.",
+              "Inclua pelo menos dois tipos na cesta. O total precisa ser exato."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -787,16 +816,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Leia se a pessoa quer frutas iguais ou de tipos diferentes."],
+                    "prompt": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                    "hints": ["Cada cliente mostra o que quer receber."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s11-1",
                       "band": "explorador",
                       "title": "Iguais ou diferentes",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                      "goal": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                      "help": "Cada cliente mostra o que quer receber.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -808,8 +837,8 @@
                         {
                           "title": "Iguais ou diferentes",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                          "say": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                          "tip": "Cada cliente mostra o que quer receber.",
                           "done": [
                             {
                               "key": "oficina"
@@ -819,7 +848,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -829,11 +859,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Cada cliente mostra o que quer receber."
                         }
                       ],
-                      "example": [["oficina", "maçã,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,0"]],
+                      "explanation": "As duas entregas combinaram com os pedidos."
                     }
                   }
                 },
@@ -856,16 +886,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Leia se a pessoa quer frutas iguais ou de tipos diferentes."],
+                    "prompt": "Monte um par de produtos iguais.",
+                    "hints": ["Some duas vezes o preço do mesmo produto."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s11-2",
                       "band": "explorador",
                       "title": "Iguais ou diferentes",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                      "goal": "Monte um par de produtos iguais.",
+                      "help": "Some duas vezes o preço do mesmo produto.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -877,8 +907,8 @@
                         {
                           "title": "Iguais ou diferentes",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                          "say": "Monte um par de produtos iguais.",
+                          "tip": "Some duas vezes o preço do mesmo produto.",
                           "done": [
                             {
                               "key": "oficina"
@@ -888,7 +918,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 11
+                        "scenario": 11,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -898,11 +929,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Some duas vezes o preço do mesmo produto."
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,1"]],
+                      "explanation": "Você respeitou o par e o preço."
                     }
                   }
                 },
@@ -926,7 +957,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Leia se a pessoa quer frutas iguais ou de tipos diferentes."],
+                    "hints": ["Inclua pelo menos dois tipos na cesta. O total precisa ser exato."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -934,7 +965,7 @@
                       "band": "explorador",
                       "title": "Iguais ou diferentes",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                      "help": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -947,7 +978,7 @@
                           "title": "Iguais ou diferentes",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Leia se a pessoa quer frutas iguais ou de tipos diferentes.",
+                          "tip": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato.",
                           "done": [
                             {
                               "key": "oficina"
@@ -967,11 +998,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato."
                         }
                       ],
                       "example": [["oficina", "maçã,banana"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -1013,8 +1044,9 @@
               "objective": "Atender ao gosto do cliente.",
               "prerequisites": ["Pode começar com as orientações do Zappy."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Leia se a pessoa quer frutas iguais ou de tipos diferentes."
+                "Cada cliente mostra o que quer receber.",
+                "Some duas vezes o preço do mesmo produto.",
+                "Inclua pelo menos dois tipos na cesta. O total precisa ser exato."
               ],
               "rubricVersion": 1
             }

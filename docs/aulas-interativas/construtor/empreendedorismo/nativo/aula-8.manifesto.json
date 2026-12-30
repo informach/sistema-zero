@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Nem falta, nem sobra. Ajustar a produção à demanda. Mostre o bloco Faça você. Ao mudar o preço, conte de novo quantos copos a fila pode comprar. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Nem falta, nem sobra. Ajustar a produção à demanda. A barraca preparou dez e vendeu seis. Antes de fazer outra promoção, será que vale reduzir o lote? Compare uma produção menor com o mesmo preço. Mantenha as sobras na tela. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Se preparei dez e vendi sete, três sobraram. Mantendo a procura, preparo sete. Se acabou tudo, confira se ainda havia fila antes de repetir o lote. Na simulação, compare procura, vendas e custo antes de confirmar. Demonstre os gestos nesta ordem, com outros dados. Planeje o novo lote sem sobras. Corrija a linha errada. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
+        "text": "Se preparei dez e vendi sete, três sobraram. Mantendo a procura, preparo sete. Se acabou tudo, confira se ainda havia fila antes de repetir o lote. Na simulação, compare procura, vendas e custo antes de confirmar."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+              "title": "Entenda o pedido",
+              "rever": "Use as vendas como previsão.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Ao mudar o preço, conte de novo quantos copos a fila pode comprar."],
+                "prompt": "Planeje o novo lote sem sobras.",
+                "hints": ["Use as vendas como previsão."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s8-1",
                   "band": "construtor",
                   "title": "Nem falta, nem sobra",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                  "goal": "Planeje o novo lote sem sobras.",
+                  "help": "Use as vendas como previsão.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Nem falta, nem sobra",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                      "say": "Planeje o novo lote sem sobras.",
+                      "tip": "Use as vendas como previsão.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 8
+                    "scenario": 8,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Use as vendas como previsão."
                     }
                   ],
-                  "example": [["oficina", "12,3,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "4"]],
+                  "explanation": "Ajustar o lote evita gasto com sobras."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+              "title": "Teste uma escolha",
+              "rever": "Compare o que entrou e o que saiu do estoque.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Ao mudar o preço, conte de novo quantos copos a fila pode comprar."],
+                "prompt": "Corrija a linha errada.",
+                "hints": ["Compare o que entrou e o que saiu do estoque."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s8-2",
                   "band": "construtor",
                   "title": "Nem falta, nem sobra",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                  "goal": "Corrija a linha errada.",
+                  "help": "Compare o que entrou e o que saiu do estoque.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Nem falta, nem sobra",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                      "say": "Corrija a linha errada.",
+                      "tip": "Compare o que entrou e o que saiu do estoque.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 8
+                    "scenario": 8,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare o que entrou e o que saiu do estoque."
                     }
                   ],
-                  "example": [["oficina", "6,3,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1,2,0"]],
+                  "explanation": "Agora vendidos e sobra somam o lote."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+              "title": "Confira o resultado",
+              "rever": "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Ao mudar o preço, conte de novo quantos copos a fila pode comprar."],
+                "hints": [
+                  "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "construtor",
                   "title": "Nem falta, nem sobra",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                  "help": "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Nem falta, nem sobra",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
+                      "tip": "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare venda, sobra e lucro com a meta. Ao mudar o preço, conte de novo quantos copos a fila pode comprar."
                     }
                   ],
                   "example": [["oficina", "11,3,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

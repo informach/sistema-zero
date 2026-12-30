@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-realizador-desafio-final",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-realizador-desafio-final",
     "title": "Empreendedorismo · Realizador · Desafio final",
-    "description": "Feche três propostas com lucro sem ficar sem caixa.",
+    "description": "Revise a reserva, o aceite e o resultado de uma proposta.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "A carteira de clientes",
-      "invitation": "Feche três propostas com lucro sem ficar sem caixa.",
+      "invitation": "Revise a reserva, o aceite e o resultado de uma proposta.",
       "label": "Oficina de Ideias · desafio final"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "rl.oficina.10",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "A carteira de clientes",
-        "description": "Feche três propostas com lucro sem ficar sem caixa.",
+        "description": "Revise a reserva, o aceite e o resultado de uma proposta.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Feche três propostas com lucro sem ficar sem caixa.",
+            "observableResult": "Revise a reserva, o aceite e o resultado de uma proposta.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Ajuste a reserva adicional para cobrir a falta exata.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Prepare o aceite.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Revise a reserva, o aceite e o resultado de uma proposta.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,24 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "2.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "3.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EM13MAT203",
@@ -69,10 +87,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
-        ],
+        "homeGuidance": ["Explicite a condição que precisa mudar antes de assumir o compromisso."],
         "professionalGuidance": [
+          "Negocia uma condição de entrega que respeite caixa e resultado.",
+          "Explicite a condição que precisa mudar antes de assumir o compromisso.",
           "Compare as estratégias usadas nas três rodadas. Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +112,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
+              "Some saldo e sinal. Compare com a despesa inicial.",
+              "O critério precede o teste.",
+              "Separe dinheiro disponível hoje de lucro na entrega. Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,18 +127,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
-                    ],
+                    "prompt": "Ajuste a reserva adicional para cobrir a falta exata.",
+                    "hints": ["Some saldo e sinal. Compare com a despesa inicial."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s18-1",
                       "band": "realizador",
                       "title": "A carteira de clientes",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador.",
+                      "goal": "Ajuste a reserva adicional para cobrir a falta exata.",
+                      "help": "Some saldo e sinal. Compare com a despesa inicial.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -131,8 +148,8 @@
                         {
                           "title": "A carteira de clientes",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador.",
+                          "say": "Ajuste a reserva adicional para cobrir a falta exata.",
+                          "tip": "Some saldo e sinal. Compare com a despesa inicial.",
                           "done": [
                             {
                               "key": "oficina"
@@ -142,7 +159,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -152,11 +170,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Some saldo e sinal. Compare com a despesa inicial."
                         }
                       ],
-                      "example": [["oficina", "2,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "4"]],
+                      "explanation": "Com mais R$ 40 o serviço começa sem saldo negativo."
                     }
                   }
                 },
@@ -179,18 +197,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
-                    ],
+                    "prompt": "Prepare o aceite.",
+                    "hints": ["O critério precede o teste."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-rl-s18-2",
                       "band": "realizador",
                       "title": "A carteira de clientes",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador.",
+                      "goal": "Prepare o aceite.",
+                      "help": "O critério precede o teste.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -202,8 +218,8 @@
                         {
                           "title": "A carteira de clientes",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador.",
+                          "say": "Prepare o aceite.",
+                          "tip": "O critério precede o teste.",
                           "done": [
                             {
                               "key": "oficina"
@@ -213,7 +229,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -223,11 +240,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "O critério precede o teste."
                         }
                       ],
-                      "example": [["oficina", "0,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "Há um registro verificável do que foi aceito."
                     }
                   }
                 },
@@ -252,7 +269,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
+                      "Separe dinheiro disponível hoje de lucro na entrega. Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -261,7 +278,7 @@
                       "band": "realizador",
                       "title": "A carteira de clientes",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador.",
+                      "help": "Separe dinheiro disponível hoje de lucro na entrega. Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -274,7 +291,7 @@
                           "title": "A carteira de clientes",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador.",
+                          "tip": "Separe dinheiro disponível hoje de lucro na entrega. Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador.",
                           "done": [
                             {
                               "key": "oficina"
@@ -294,11 +311,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe dinheiro disponível hoje de lucro na entrega. Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
                         }
                       ],
                       "example": [["oficina", "1,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -333,12 +350,13 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Feche três propostas com lucro sem ficar sem caixa.",
-              "objective": "Feche três propostas com lucro sem ficar sem caixa.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Revise a reserva, o aceite e o resultado de uma proposta.",
+              "objective": "Revise a reserva, o aceite e o resultado de uma proposta.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
+                "Some saldo e sinal. Compare com a despesa inicial.",
+                "O critério precede o teste.",
+                "Separe dinheiro disponível hoje de lucro na entrega. Reveja cada proposta pelo ponto de vista do cliente e pelo caixa do prestador."
               ],
               "rubricVersion": 1
             }

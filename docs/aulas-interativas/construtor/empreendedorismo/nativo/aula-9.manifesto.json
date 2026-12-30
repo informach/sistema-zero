@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Fechar o caixa. Equilibrar vendas, lucro e sobras. Mostre o bloco Faça você. Confira a meta de clientes, as sobras e o lucro na mesma rodada. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Fechar o caixa. Equilibrar vendas, lucro e sobras. Um bom fechamento mostra quantos foram atendidos, o que sobrou e o ganho. Uma conta sozinha pode enganar. Exiba dois planos. Compare as três condições e mude só o item que impede o resultado. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “O que fazer com a sobra”. Explique com este exemplo antes de pedir a tentativa. R$ 24 em vendas a R$ 4 significam seis copos pagos. Se o lote custou R$ 16, o lucro foi R$ 8. Confira a meta de vendas, o caixa e as sobras. Guardar um item que ainda serve evita desperdício, mas não gera receita agora. Demonstre os gestos nesta ordem, com outros dados. Ligue cada valor à linha do caixa. Monte a conta do resultado. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Confira a meta de clientes, as sobras e o lucro na mesma rodada."
+        "text": "R$ 24 em vendas a R$ 4 significam seis copos pagos. Se o lote custou R$ 16, o lucro foi R$ 8. Confira a meta de vendas, o caixa e as sobras. Guardar um item que ainda serve evita desperdício, mas não gera receita agora."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+              "title": "Entenda o pedido",
+              "rever": "Entram as vendas. Sai o custo de todo o lote.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira a meta de clientes, as sobras e o lucro na mesma rodada."],
+                "prompt": "Ligue cada valor à linha do caixa.",
+                "hints": ["Entram as vendas. Sai o custo de todo o lote."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s9-1",
                   "band": "construtor",
                   "title": "Fechar o caixa",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                  "goal": "Ligue cada valor à linha do caixa.",
+                  "help": "Entram as vendas. Sai o custo de todo o lote.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Fechar o caixa",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                      "say": "Ligue cada valor à linha do caixa.",
+                      "tip": "Entram as vendas. Sai o custo de todo o lote.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Entram as vendas. Sai o custo de todo o lote."
                     }
                   ],
-                  "example": [["oficina", "6,3,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1,2,0"]],
+                  "explanation": "O caixa mostra o que entrou, o que saiu e o que sobrou."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+              "title": "Teste uma escolha",
+              "rever": "A receita depende de quantos compraram.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira a meta de clientes, as sobras e o lucro na mesma rodada."],
+                "prompt": "Monte a conta do resultado.",
+                "hints": ["A receita depende de quantos compraram."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ct-s9-2",
                   "band": "construtor",
                   "title": "Fechar o caixa",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                  "goal": "Monte a conta do resultado.",
+                  "help": "A receita depende de quantos compraram.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Fechar o caixa",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                      "say": "Monte a conta do resultado.",
+                      "tip": "A receita depende de quantos compraram.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "A receita depende de quantos compraram."
                     }
                   ],
-                  "example": [["oficina", "13,2,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "O resultado considera entradas e saídas."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+              "title": "Confira o resultado",
+              "rever": "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira a meta de clientes, as sobras e o lucro na mesma rodada."],
+                "hints": [
+                  "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "construtor",
                   "title": "Fechar o caixa",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                  "help": "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Fechar o caixa",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
+                      "tip": "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,118 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare venda, sobra e lucro com a meta. Confira a meta de clientes, as sobras e o lucro na mesma rodada."
                     }
                   ],
                   "example": [["oficina", "5,3,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "O que fazer com a sobra",
+              "rever": "Um kit pronto ainda não é dinheiro recebido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. A banca preparou oito kits e vendeu seis. Os seis foram pagos na hora. Proponha um uso para os dois que ainda servem.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-construtor-9",
+                  "band": "construtor",
+                  "title": "O que fazer com a sobra",
+                  "goal": "Abra Texto. A banca preparou oito kits e vendeu seis. Os seis foram pagos na hora. Proponha um uso para os dois que ainda servem.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "O que já entrou no caixa?",
+                      "choices": [
+                        "O valor dos seis vendidos e pagos à vista",
+                        "O preço dos oito preparados"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "A banca preparou oito kits e vendeu seis. Os seis foram pagos na hora. Proponha um uso para os dois que ainda servem.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 9 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "Um kit pronto ainda não é dinheiro recebido.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "O que fazer com a sobra",
+                    "lines": ["Registro:"],
+                    "name": "Registro 9"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-construtor-9",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["O valor dos seis vendidos e pagos à vista"],
+                      "hint": "Um kit pronto ainda não é dinheiro recebido."
+                    }
+                  ],
+                  "example": [
+                    ["rascunho:Texto", "Registro:Guardar para os próximos pedidos."],
+                    ["salvar:pc", "texto|Registro 9|Registro:Guardar para os próximos pedidos."],
+                    ["campo:fim", "O valor dos seis vendidos e pagos à vista"]
+                  ],
+                  "explanation": "Um kit pronto ainda não é dinheiro recebido."
                 }
               }
             }

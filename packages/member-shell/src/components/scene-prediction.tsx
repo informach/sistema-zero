@@ -7,6 +7,7 @@ import { type ReactNode, type RefObject, useId } from 'react'
 import type { DialogueSpeech } from './dialogue-block'
 import { SceneButton } from './exploration-stage'
 import { LugarReservado } from './scene-lugar-reservado'
+import { OpcaoDaCena } from './scene-pieces'
 
 /**
  * O PALPITE, nos tempos em que ele aparece: aberto, congelado e retomado.
@@ -257,7 +258,7 @@ export function PalpiteOpcoes({
         {prediction.choices.map((choice) => {
           const atual = choice.id === escolha
           return (
-            <button
+            <OpcaoDaCena
               key={choice.id}
               id={`${id}-${choice.id}`}
               type="button"
@@ -272,7 +273,7 @@ export function PalpiteOpcoes({
               } ${bloqueado ? 'cursor-not-allowed opacity-60' : ''}`}
             >
               {choice.label}
-            </button>
+            </OpcaoDaCena>
           )
         })}
       </div>

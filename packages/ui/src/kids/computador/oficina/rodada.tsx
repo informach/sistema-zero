@@ -6,11 +6,13 @@ import {
   frutaDaDica,
   inicioDaOficina,
   lerEscolhas,
+  praticaDaOficina,
 } from '@sistemazero/core/activity-games/oficina'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { Quitanda } from './feira'
 import { CopoCircular, Limonada } from './negocios'
 import type { PropsDoQuadro } from './pecas'
+import { Pratica } from './pratica'
 import { Fabrica, Laboratorio, Proposta } from './projetos'
 
 /** O Zappy que atende na barraca. */
@@ -47,6 +49,22 @@ export function RodadaDaOficina({
   imagens: ZappyDaBarraca
   onEscolher: (valor: string) => void
 }) {
+  const tarefa = praticaDaOficina(faixa, dia)
+  if (tarefa)
+    return (
+      <div className="kz-ofi" data-faixa={faixa} data-no-programa={noPrograma || undefined}>
+        <Pratica
+          key={dia}
+          t={tarefa}
+          pequeno={faixa === 'faisca'}
+          valor={valor}
+          ajuda={ajuda}
+          parada={parada}
+          resultado={resultado}
+          onEscolher={onEscolher}
+        />
+      </div>
+    )
   const lidas = lerEscolhas(faixa, dia, valor)
   const usadas = lidas ? valor : inicioDaOficina(faixa, dia)
   const escolhas = lidas ?? lerEscolhas(faixa, dia, usadas)

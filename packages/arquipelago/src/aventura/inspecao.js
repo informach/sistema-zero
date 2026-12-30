@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { acompanhar, referencia } from './diagnostico/cenario'
 import { amostras, distribuicao } from './diagnostico/medidas'
+import { registrarPose } from './diagnostico/poses'
 import { sementes } from './ilhas/sementes'
 
 // Coleta por adesão. O arquivo fica no aparelho e contém só comandos e coordenadas.
@@ -132,6 +133,14 @@ export function inspecao({
     atualizar = true
     eixo.visible = linhas.visible = !linhas.visible
   })
+  let modelo, enquadramento
+  if (parametros.has('poses')) {
+    linhas.visible = eixo.visible = false
+    botao('Fotos da pose', () => {
+      if (modelo && enquadramento && !renderer.getContext().isContextLost())
+        registrarPose(renderer, scene, enquadramento, modelo, sim.tick, modo)
+    })
+  }
   botao('Exportar', () => {
     const link = document.createElement('a')
     link.download = 'arquipelago-ensaio.json'
@@ -240,6 +249,8 @@ export function inspecao({
       })
     },
     antes(hero, camera, estado) {
+      modelo = hero
+      enquadramento = camera
       modo = estado
       item?.registrar(sim.tick, camera)
       hero.getWorldPosition(pos)

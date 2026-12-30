@@ -6,13 +6,24 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
+import { poses } from './fotos-aventura.mjs'
 
 const dist = `${resolve(process.env.DIST || 'dist/cliente')}/`
 const modo = process.env.ROTA ?? 'parque'
 const anterior = process.env.DIST_ANTERIOR && resolve(process.env.DIST_ANTERIOR) + '/'
 if (modo === 'reversao') assert.ok(anterior, 'Informe o pacote anterior em DIST_ANTERIOR')
 assert.ok(
-  ['parque', 'projetos', 'controles', 'viagens', 'repetir', 'recuperar', 'reversao'].includes(modo),
+  [
+    'parque',
+    'projetos',
+    'controles',
+    'viagens',
+    'repetir',
+    'recuperar',
+    'reversao',
+    'destinos',
+    'poses',
+  ].includes(modo),
 )
 const { entrada } = JSON.parse(fs.readFileSync(`${dist}manifesto.json`))
 const bandas = [
@@ -75,11 +86,16 @@ const bandas = [
       }
       return r.fulfill({ path: dist + f })
     })
-    const diagnostico = ['controles', 'viagens', 'repetir'].includes(modo)
+    const diagnostico = ['controles', 'viagens', 'repetir', 'destinos', 'poses'].includes(modo)
     await p.goto(
       'http://localhost/' +
         (diagnostico
-          ? '?depurarIlhas=1' + (modo === 'repetir' ? '&registrarCena&seguirModelo=tree:0' : '')
+          ? '?depurarIlhas=1' +
+            (modo === 'repetir'
+              ? '&registrarCena&seguirModelo=tree:0'
+              : modo === 'poses'
+                ? '&poses'
+                : '')
           : ''),
     )
     await p.evaluate(
@@ -229,7 +245,16 @@ const bandas = [
         })
       }
 
-      if (modo === 'parque') {
+      if (modo === 'poses') {
+        assert.ok(vis && process.env.ANIMAR && process.env.PICS, 'Use VIS=1 ANIMAR=1 PICS=<pasta>')
+        await poses(
+          p,
+          seq,
+          f,
+          process.env.PICS,
+          process.env.AVATAR_QA_DIR ? 'personalizado' : 'substituto',
+        )
+      } else if (modo === 'parque') {
         const brinquedos = 'roda carrossel montanha trem balanco toboga pulo barco baloes'.split(
           ' ',
         )
@@ -519,7 +544,142 @@ const bandas = [
             replay = JSON.parse(fs.readFileSync(await d.path()))
           return replay
         }
-        if (modo === 'repetir') {
+        if (modo === 'destinos') {
+          const tamanho = p.viewportSize()
+          const alvos = async (seletor) => {
+            const pequenos = await p.locator(seletor).evaluateAll((els) =>
+              els.flatMap((el) => {
+                const { width, height } = el.getBoundingClientRect()
+                if (
+                  (!width && !height) ||
+                  el.disabled ||
+                  getComputedStyle(el).visibility === 'hidden'
+                )
+                  return []
+                return width < 43.99 || height < 43.99
+                  ? [[el.dataset.id ?? el.id, width, height]]
+                  : []
+              }),
+            )
+            assert.deepEqual(pequenos, [], seletor + ' • ' + f + ' • ' + JSON.stringify(pequenos))
+          }
+          for (const [width, height] of [
+            [390, 844],
+            [844, 390],
+          ]) {
+            await p.setViewportSize({ width, height })
+            await p.emulateMedia({ forcedColors: width === 390 ? 'active' : 'none' })
+            await quadros()
+            await alvos('#hud button')
+            await click('help')
+            await alvos('dialog[open] button')
+            for (const id of [
+              'qualidade',
+              'efeitos',
+              'reduce',
+              'reduce',
+              'efeitos',
+              'qualidade',
+              'qualidade',
+            ]) {
+              const botao = p.locator('dialog[open] [data-id="' + id + '"]')
+              await botao.press('Enter', { timeout: 5000 })
+              assert.ok(
+                await botao.evaluate((el) => el.getRootNode().activeElement === el),
+                'Foco perdido • ' + id,
+              )
+            }
+            await click('close')
+            await click('map')
+            await alvos('dialog[open] button')
+            await seq('mapTab:' + (width === 390 ? 0 : 1) + ' place:0 build')
+            await alvos('#edit button')
+            await click('cameraLote')
+            await alvos('#edit button')
+            await click('cancel')
+          }
+          await p.emulateMedia({ forcedColors: 'none' })
+          await p.setViewportSize(tamanho)
+          await quadros()
+
+          await p.getByText('Pausar', { exact: true }).evaluate((el) => el.click())
+          const destinos = JSON.parse(
+            fs.readFileSync(new URL('./destinos-aventura.json', import.meta.url)),
+          )
+          let conta = 0
+          for (const [i, lista] of destinos.entries()) {
+            for (const [j, ponto] of lista.entries()) {
+              await seq('map mapTab:' + i + ' place:' + j)
+              await p.getByText('+1 passo', { exact: true }).evaluate((el) => el.click())
+              await quadros()
+              conta++
+            }
+          }
+          const dados = await coletar()
+          const tr = dados.registros.slice(-conta)
+          assert.equal(tr.length, conta)
+          destinos.flat().forEach((ponto, n) => {
+            const [x, y, z] = tr[n].p
+            const delta = Math.hypot(x - ponto.x, z - ponto.z)
+            console.log(f, ponto.id, x, z, delta.toFixed(2))
+            assert.ok(delta <= 0.5, 'Desvio do desembarque ' + ponto.id + ' • ' + f + ' • ' + delta)
+          })
+          // A câmera segue a entrada do controle, mesmo sem um controle físico conectado.
+          // A aceitação da oclusão em cada ângulo exige também a leitura das imagens.
+          const locais = [
+            [0, 0],
+            [0, 9],
+            [0, 10],
+            [1, 0],
+            [1, 1],
+            [1, 4],
+            [1, 6],
+          ]
+          for (const [i, indice] of [0, 1].entries()) {
+            const [ilha, local] = locais[(bandas.indexOf(f) + indice * 3) % locais.length]
+            const [width, height] = i ? [844, 390] : [390, 844]
+            await p.setViewportSize({ width, height })
+            await seq('map mapTab:' + ilha + ' place:' + local)
+            await p.evaluate(async () => {
+              const raiz = [...document.querySelectorAll('#game *')].find((el) =>
+                el.shadowRoot?.querySelector('#dial'),
+              ).shadowRoot
+              const passo = [...raiz.querySelectorAll('button')].find(
+                (b) => b.textContent === '+1 passo',
+              )
+              const pad = { axes: [0, 0, -1, 0], buttons: [] }
+              Object.defineProperty(navigator, 'getGamepads', {
+                configurable: true,
+                value: () => [pad],
+              })
+              try {
+                for (let k = 0; k < 192; k++) {
+                  if (k === 191) delete navigator.getGamepads
+                  passo.click()
+                  await new Promise((ok) => requestAnimationFrame(ok))
+                }
+              } finally {
+                delete navigator.getGamepads
+              }
+            })
+            const giro = await coletar()
+            const passos = giro.registros.slice(-192),
+              imagens = giro.trilha.slice(-192)
+            assert.equal(imagens.length, 192)
+            assert.equal(passos.length, 192)
+            const arco = passos.at(-1).yaw - passos[0].yaw
+            assert.ok(Math.abs(arco - 190 / 30) < 1e-5, 'Giro incompleto ' + arco)
+            assert.equal(passos.at(-1).yaw, passos.at(-2).yaw)
+            assert.ok(imagens.every((a) => a.slice(0, 6).every(Number.isFinite)))
+            const raios = imagens.map(([x, y, z, cx, cy, cz]) => Math.hypot(x - cx, y - cy, z - cz))
+            assert.ok(Math.min(...raios) > 0.1)
+            assert.ok(
+              Math.max(...imagens.map((a) => a[3])) - Math.min(...imagens.map((a) => a[3])) > 1,
+            )
+            console.log('OK giro', f, ilha, local, width, arco, Math.min(...raios).toFixed(2))
+          }
+          console.log('OK destinos', f, conta)
+        } else if (modo === 'repetir') {
           await p.getByText('Pausar', { exact: true }).evaluate((el) => el.click())
           for (const ilha of [0, 1]) {
             let referencia

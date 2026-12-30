@@ -2,6 +2,7 @@ import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { percorrerEscorregador, rampa } from './escorregador'
 import { lagoDoBarco } from './lagoParque'
+import { apoioLocal } from './parque/referencial'
 import { atracoes } from './passeios'
 import { montarLona } from './pulaPula'
 
@@ -24,7 +25,13 @@ function grupo(pai, x = 0, y = 0, z = 0) {
 }
 
 // Cada parte rígida vira uma malha. Cabines, carrinhos e rodas preservam seus próprios pivôs.
-export function construirParque({ scene, solid, land, baloes }) {
+export function construirParque({
+  scene,
+  solid,
+  land,
+  baloes,
+  origem = { x: 0, z: 0, angulo: 0 },
+}) {
   const tinta = new T.MeshLambertMaterial({ vertexColors: true })
   const partes = new Map()
   function peca(pai, g, c, x, y, z, q) {
@@ -64,8 +71,20 @@ export function construirParque({ scene, solid, land, baloes }) {
     caixa(p, 0, 0.83, -0.4, w, 0.8, 0.14, c)
     caixa(p, 0, 0.59, 0, w - 0.08, 0.07, 0.65, neve)
   }
-  const solo = land(62, 24),
-    parque = grupo(scene, 0, solo, 0)
+  const c = cos(origem.angulo),
+    s = sin(origem.angulo)
+  const eixoX = (x, z) => origem.x + x * c + z * s
+  const eixoZ = (x, z) => origem.z - x * s + z * c
+  const solo = land(eixoX(62, 24), eixoZ(62, 24))
+  const parque = grupo(scene, origem.x, solo, origem.z)
+  parque.rotation.y = origem.angulo
+  const volume = (x, z, w, d, a, h, circular = false) =>
+    solid(eixoX(x, z), eixoZ(x, z), w, d, a + origem.angulo, false, solo, h, circular)
+  function aplicarOrigem(obj) {
+    obj.position.applyQuaternion(parque.quaternion).add(parque.position)
+    obj.quaternion.premultiply(parque.quaternion)
+  }
+  const centro = new V()
   const pontos = {}
   function encaixar(pai, x, y, z, giro = 0) {
     const p = grupo(pai, x, y, z)
@@ -75,10 +94,9 @@ export function construirParque({ scene, solid, land, baloes }) {
       rot = new T.Quaternion(),
       dir = new V()
     return () => {
-      p.getWorldPosition(pos)
-      p.getWorldQuaternion(rot)
+      apoioLocal(parque, p, pos, rot)
       dir.set(0, 0, 1).applyQuaternion(rot)
-      return [pos.x, pos.y - solo, pos.z, Math.atan2(dir.x, dir.z), 0, rot]
+      return [pos.x, pos.y, pos.z, Math.atan2(dir.x, dir.z), 0, rot]
     }
   }
   for (const [i, a] of atracoes.entries()) {
@@ -88,7 +106,7 @@ export function construirParque({ scene, solid, land, baloes }) {
       haste(parque, [a.x + s * 0.53, 0.13, a.z + 0.25], [a.x, 0.13, a.z - 0.32], 0.1, neve)
   }
   function bloquear(x, z, w, d, h = 5, circular = false) {
-    const hit = solid(x, z, w, d, 0, false, solo, h, circular)
+    const hit = volume(x, z, w, d, 0, h, circular)
     if (hit) hit.funcao = 'atração'
   }
   // Roda vertical. A rotação oposta de cada cabine mantém o piso horizontal.
@@ -299,7 +317,7 @@ export function construirParque({ scene, solid, land, baloes }) {
         const t = T.MathUtils.euclideanModulo(((1 - j) * 3.22) / comprimento, 1)
         const p = curva.getPointAt(t)
         const dir = curva.getTangentAt(t)
-        solid(p.x, p.z, 2, 2.78, Math.atan2(dir.x, dir.z), false, solo, j === 0 ? 2.82 : 1.5)
+        volume(p.x, p.z, 2, 2.78, Math.atan2(dir.x, dir.z), j === 0 ? 2.82 : 1.5)
       }
     function frente(p, c) {
       caixa(p, 0, 0.89, 1.27, 1.82, 0.84, 0.29, c)
@@ -315,10 +333,9 @@ export function construirParque({ scene, solid, land, baloes }) {
         curva.getTangentAt(t, tangente)
         o.quaternion.setFromRotationMatrix(base.lookAt(tangente, origem, vertical))
       })
-      encaixe.getWorldPosition(banco)
-      encaixe.getWorldQuaternion(orientacao)
+      apoioLocal(parque, encaixe, banco, orientacao)
       tangente.set(0, 0, 1).applyQuaternion(orientacao)
-      return [banco.x, banco.y - solo, banco.z, Math.atan2(tangente.x, tangente.z), 0, orientacao]
+      return [banco.x, banco.y, banco.z, Math.atan2(tangente.x, tangente.z), 0, orientacao]
     }
   }
   bloquear(89, -4, 26, 18, 11)
@@ -576,7 +593,7 @@ export function construirParque({ scene, solid, land, baloes }) {
     },
     ensaiar(id, f) {
       const [x, y, z] = pontos[id](f, 0)
-      return [x, solo + y, z]
+      return new V(x, y, z).applyQuaternion(parque.quaternion).add(parque.position).toArray()
     },
     piso,
     abrir(aberto, descoberto = false) {
@@ -587,7 +604,9 @@ export function construirParque({ scene, solid, land, baloes }) {
     },
     mostrar(user, torre, ilhaAerea = -1) {
       // A vista geral pode estar a uma ilha de distância do avatar.
-      parque.visible = ilhaAerea >= 0 ? ilhaAerea === 0 : Math.hypot(user.x - 70, user.z - 18) < 184
+      centro.set(70, 0, 18).applyQuaternion(parque.quaternion).add(parque.position)
+      parque.visible =
+        ilhaAerea >= 0 ? ilhaAerea === 0 : Math.hypot(user.x - centro.x, user.z - centro.z) < 184
       castelo.visible =
         ilhaAerea >= 0 ? ilhaAerea === 0 : Math.hypot(user.x - 112, user.z + 102) < 187
       if (ilhaAerea >= 0) torre = false
@@ -601,27 +620,30 @@ export function construirParque({ scene, solid, land, baloes }) {
         id === 'barco' && t !== undefined
           ? lago.navegar(f, t, fixa, lento ? 0.68 : 1)
           : pontos[id](f, indice)
-      hero.position.set(x, solo + y, z)
+      hero.position.set(x, y, z)
       if (orientacao) hero.quaternion.copy(orientacao)
       else hero.rotation.set(inclinacao, a, 0, 'YXZ')
+      aplicarOrigem(hero)
       cobertura.visible = !(fixa && id === 'carrossel')
       // Na vista fixa, a distância precisa acomodar os dois eixos do trajeto.
       // A margem vertical mantém o passageiro entre a barra superior e os controles.
       if (fixa) {
         const [cx, cy, cz, dx, dy, dz] = vistas[id]
         const escala = Math.min(2.12, Math.max(1, 0.92 / cam.aspect))
-        cam.position.set(cx + dx * escala, solo + cy + dy * escala, cz + dz * escala)
-        cam.lookAt(cx, solo + cy, cz)
+        cam.position.set(cx + dx * escala, cy + dy * escala, cz + dz * escala)
+        cam.lookAt(cx, cy, cz)
       } else {
         const [dx, dy, dz] = cameraDoVeiculo(id, a)
         if (id === 'pulo') {
-          cam.position.set(x + 2.5, solo + 4.9, z + 8.7)
-          cam.lookAt(x, solo + 2.35 + 0.28 * y, z)
+          cam.position.set(x + 2.5, 4.9, z + 8.7)
+          cam.lookAt(x, 2.35 + 0.28 * y, z)
+          aplicarOrigem(cam)
           return
         }
-        cam.position.set(x + dx, solo + y + dy, z + dz)
-        cam.lookAt(x, solo + y + 0.94, z)
+        cam.position.set(x + dx, y + dy, z + dz)
+        cam.lookAt(x, y + 0.94, z)
       }
+      aplicarOrigem(cam)
     },
   }
 }

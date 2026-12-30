@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Hora de entregar. Conferir antes da entrega. Mostre o bloco Faça você. Conte as frutas e olhe os tipos. Depois, toque em Conferir. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Hora de entregar. Conferir antes da entrega. O pacote vai sair! Tem tudo que o cliente pediu? Tem alguma coisa a mais? Mostre um objeto a mais e retire só esse. Depois aponte Conferir no jogo e aguarde o resultado. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. Olhe cada amigo. Quem pediu a meia ganhou a meia? E quem pediu o sapato? Confira os dois antes de entregar. Demonstre os gestos nesta ordem, com outros dados. Falta um! Toque nele e depois no lugar vazio. Tem uma troca! Toque no produto certo e depois no que veio errado. Toque num produto. Depois, toque no amigo que pediu."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Conte as frutas e olhe os tipos. Depois, toque em Conferir."
+        "text": "Olhe cada amigo. Quem pediu a meia ganhou a meia? E quem pediu o sapato? Confira os dois antes de entregar."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Monte a cesta e toque em Conferir.",
+        "instructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+              "title": "Entenda o pedido",
+              "rever": "Olhe um desenho de cada vez. O que falta?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Conte as frutas e olhe os tipos. Depois, toque em Conferir."],
+                "prompt": "Falta um! Toque nele e depois no lugar vazio.",
+                "hints": ["Olhe um desenho de cada vez. O que falta?"],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s9-1",
                   "band": "faisca",
                   "title": "Hora de entregar",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                  "goal": "Falta um! Toque nele e depois no lugar vazio.",
+                  "help": "Olhe um desenho de cada vez. O que falta?",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Hora de entregar",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                      "say": "Falta um! Toque nele e depois no lugar vazio.",
+                      "tip": "Olhe um desenho de cada vez. O que falta?",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe um desenho de cada vez. O que falta?"
                     }
                   ],
-                  "example": [["oficina", "banana,uva,uva"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "Agora não falta nada!"
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+              "title": "Teste uma escolha",
+              "rever": "Compare o de cima com o de baixo. Troque só o diferente.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Conte as frutas e olhe os tipos. Depois, toque em Conferir."],
+                "prompt": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                "hints": ["Compare o de cima com o de baixo. Troque só o diferente."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s9-2",
                   "band": "faisca",
                   "title": "Hora de entregar",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                  "goal": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                  "help": "Compare o de cima com o de baixo. Troque só o diferente.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Hora de entregar",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                      "say": "Tem uma troca! Toque no produto certo e depois no que veio errado.",
+                      "tip": "Compare o de cima com o de baixo. Troque só o diferente.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Compare o de cima com o de baixo. Troque só o diferente."
                     }
                   ],
-                  "example": [["oficina", "maçã,banana,banana"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "0,1,0"]],
+                  "explanation": "Você consertou o pedido sem mexer no que estava certo!"
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+              "title": "Confira o resultado",
+              "rever": "Olhe o pedido ao lado de cada amigo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Conte as frutas e olhe os tipos. Depois, toque em Conferir."],
+                "prompt": "Toque num produto. Depois, toque no amigo que pediu.",
+                "hints": ["Olhe o pedido ao lado de cada amigo."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s9-3",
                   "band": "faisca",
                   "title": "Hora de entregar",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                  "goal": "Toque num produto. Depois, toque no amigo que pediu.",
+                  "help": "Olhe o pedido ao lado de cada amigo.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Hora de entregar",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Conte as frutas e olhe os tipos. Depois, toque em Conferir.",
+                      "say": "Toque num produto. Depois, toque no amigo que pediu.",
+                      "tip": "Olhe o pedido ao lado de cada amigo.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe o pedido ao lado de cada amigo."
                     }
                   ],
-                  "example": [["oficina", "maçã,maçã,banana"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "Cada amigo recebeu o que pediu!"
                 }
               }
             }

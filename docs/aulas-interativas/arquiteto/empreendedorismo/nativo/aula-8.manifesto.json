@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O limite de gasto. Determinar o custo máximo. Mostre o bloco Faça você. Subtraia o lucro mínimo da receita para obter o limite de gastos. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: O limite de gasto. Determinar o custo máximo. Para reservar 80 de lucro em uma receita de 380, o total de gastos pode chegar a 300. O que ainda falta incluir? Monte o teto de gastos com duas parcelas. Teste uma opção exatamente no limite. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Para preservar R$ 90 de lucro em uma venda de R$ 550, o teto de gasto é R$ 460. Compare com a soma de papel, transporte e diárias. Refaça o cronograma se mudar de fornecedor. Demonstre os gestos nesta ordem, com outros dados. Defina o teto dos gastos. Distribua os valores no orçamento. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Subtraia o lucro mínimo da receita para obter o limite de gastos."
+        "text": "Para preservar R$ 90 de lucro em uma venda de R$ 550, o teto de gasto é R$ 460. Compare com a soma de papel, transporte e diárias. Refaça o cronograma se mudar de fornecedor."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+              "title": "Entenda o pedido",
+              "rever": "Reserve o lucro antes de contratar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Subtraia o lucro mínimo da receita para obter o limite de gastos."],
+                "prompt": "Defina o teto dos gastos.",
+                "hints": ["Reserve o lucro antes de contratar."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s8-1",
                   "band": "arquiteto",
                   "title": "O limite de gasto",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                  "goal": "Defina o teto dos gastos.",
+                  "help": "Reserve o lucro antes de contratar.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "O limite de gasto",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                      "say": "Defina o teto dos gastos.",
+                      "tip": "Reserve o lucro antes de contratar.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 8
+                    "scenario": 8,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Reserve o lucro antes de contratar."
                     }
                   ],
-                  "example": [["oficina", "0,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2"]],
+                  "explanation": "Acima desse teto o ganho ficaria menor que R$ 60."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+              "title": "Teste uma escolha",
+              "rever": "Papel por unidade e equipe por dia inteiro.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Subtraia o lucro mínimo da receita para obter o limite de gastos."],
+                "prompt": "Distribua os valores no orçamento.",
+                "hints": ["Papel por unidade e equipe por dia inteiro."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s8-2",
                   "band": "arquiteto",
                   "title": "O limite de gasto",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                  "goal": "Distribua os valores no orçamento.",
+                  "help": "Papel por unidade e equipe por dia inteiro.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "O limite de gasto",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                      "say": "Distribua os valores no orçamento.",
+                      "tip": "Papel por unidade e equipe por dia inteiro.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 8
+                    "scenario": 8,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Papel por unidade e equipe por dia inteiro."
                     }
                   ],
-                  "example": [["oficina", "0,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "O orçamento inclui material e todas as diárias."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+              "title": "Confira o resultado",
+              "rever": "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Subtraia o lucro mínimo da receita para obter o limite de gastos."],
+                "hints": [
+                  "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "arquiteto",
                   "title": "O limite de gasto",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                  "help": "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "O limite de gasto",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                      "tip": "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos."
                     }
                   ],
                   "example": [["oficina", "1,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

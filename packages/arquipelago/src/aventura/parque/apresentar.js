@@ -35,7 +35,8 @@ export function apresentarPasseio({
     cam.position.set(101, parque.piso + 13, -104)
     cam.lookAt(68, 11, 14)
   } else if (ride.type === 'trono') {
-    hero.position.set(112, parque.piso + 0.85, -108.32)
+    hero.position.set(112, parque.piso + 1.01, -108.4)
+    personalizado?.sentarNaSuperficie()
     hero.rotation.y = 0
     cam.position.set(113, parque.piso + 3.25, -103.8)
     cam.lookAt(112, parque.piso + 1.6, -109)

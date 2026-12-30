@@ -126,6 +126,7 @@ export function RodadaDeDigitacao({
   pista,
   pedido: outroPedido,
   ativo,
+  demonstracao = false,
   feita = false,
   ajuda = false,
   noPrograma = false,
@@ -144,6 +145,8 @@ export function RodadaDeDigitacao({
   pedido?: Fala
   /** Desligada enquanto outra janela está na frente. */
   ativo: boolean
+  /** A mãozinha joga na prévia sem capturar o teclado, mudar o foco ou registrar o treino. */
+  demonstracao?: boolean
   /** Já terminou antes: a aula reaberta mostra a frase completa. */
   feita?: boolean
   /** A Dica revela a tecla e o dedo em qualquer nível. */
@@ -168,7 +171,7 @@ export function RodadaDeDigitacao({
   const sobraDoAcento = useRef(false)
   const pelasTeclas = useRef(false)
   const [tocada, tocar] = useState('')
-  const [sons, ligarSons] = useState(comSom)
+  const [sons, ligarSons] = useState(!demonstracao && comSom)
   const [pausa, marcarPausa] = useState<string | null>(null)
 
   const inicio = faixa === 'faisca'
@@ -263,7 +266,7 @@ export function RodadaDeDigitacao({
     const certa = frase[s.pos]
     if (certa === undefined) return
     let c = escrito
-    if (raiz.current) ultimaUsada = raiz.current
+    if (!demonstracao && raiz.current) ultimaUsada = raiz.current
     contar.current.onResposta(null)
     const passou = ultimoToque.current ? performance.now() - ultimoToque.current : 0
     ultimoToque.current = performance.now()
@@ -312,7 +315,7 @@ export function RodadaDeDigitacao({
               caps: s.caps,
             }),
       )
-    if (acabou) {
+    if (acabou && !demonstracao) {
       // A resposta pode vir só depois do salvamento. Até lá o foco fica nesta rodada.
       raiz.current?.focus({ preventScroll: true })
       contar.current.onFim({
@@ -395,7 +398,7 @@ export function RodadaDeDigitacao({
   // biome-ignore lint/correctness/useExhaustiveDependencies: o ouvinte entra uma vez e lê das refs
   useEffect(() => {
     const el = raiz.current
-    if (!ativo || fim || !el) return
+    if (demonstracao || !ativo || fim || !el) return
     rodadas.add(el)
     const desce = (e: KeyboardEvent) => ouvirTecla.current(e)
     const sobe = (e: KeyboardEvent) => {
@@ -422,9 +425,9 @@ export function RodadaDeDigitacao({
       window.removeEventListener('pointerdown', peloDedo, true)
       window.removeEventListener('blur', saiu)
     }
-  }, [ativo, fim])
+  }, [ativo, fim, demonstracao])
 
-  const botaoDosSons = (
+  const botaoDosSons = !demonstracao && (
     <BotaoDeDesenho
       menor
       icone={sons ? Music : VolumeX}

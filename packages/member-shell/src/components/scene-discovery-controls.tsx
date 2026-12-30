@@ -18,6 +18,7 @@ import {
   type FotoDe,
   Frame,
   Interruptor,
+  JogarDeNovo,
   Modulo,
   Note,
   Redondo,
@@ -501,9 +502,7 @@ export function Memory() {
             />
           </Modulo>
           <Modulo compacto titulo="Partida" icone="🔄" dica="A chave volta para o chão.">
-            <BotaoGrande pulsar={gesto === 'recomecar'} onClick={jogarDeNovo}>
-              <span aria-hidden>🔄</span> Jogar de novo
-            </BotaoGrande>
+            <JogarDeNovo pulsar={gesto === 'recomecar'} onClick={jogarDeNovo} />
           </Modulo>
         </>
       }
@@ -635,12 +634,10 @@ export function Door() {
             <Caderninho sim={l.hasKey} />
           </Modulo>
           <Modulo compacto titulo="Partida" icone="🔄" dica="A chave volta para o chão.">
-            <BotaoGrande
+            <JogarDeNovo
               pulsar={testou && l.door === 'open' && !f('locked-without-key')}
               onClick={jogarDeNovo}
-            >
-              <span aria-hidden>🔄</span> Jogar de novo
-            </BotaoGrande>
+            />
           </Modulo>
         </>
       }

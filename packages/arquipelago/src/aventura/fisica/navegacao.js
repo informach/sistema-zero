@@ -1,5 +1,6 @@
 import { sobrePassarela } from '../aguas'
 import * as A from '../motor'
+import { intercepta, protegerHabitat } from './fauna'
 import { indiceDeFormas } from './indice'
 
 const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
@@ -29,28 +30,17 @@ export function navegacao({ agua, land, dry, mix }) {
           (!caminhada ||
             (a.base < land(a.x, a.z) + 1.64 && a.base + a.height > land(a.x, a.z) + 0.22)),
       )
-      .map((a) => ({ ...a, s: sin(a.ang), c: cos(a.ang) }))
   }
   function openAt(x, z, list, pad = A.CORPO.raio + 0.1) {
-    return (
-      (dry(x, z) || sobrePassarela(x, z, -pad)) &&
-      !list.some((b) => {
-        const dx = x - b.x,
-          dz = z - b.z
-        if (b.circular) return dx * dx + dz * dz < (b.w * 0.5 + pad) ** 2
-        return (
-          abs(dx * b.c - dz * b.s) < b.w * 0.5 + pad && abs(dx * b.s + dz * b.c) < b.d * 0.5 + pad
-        )
-      })
-    )
+    return (dry(x, z) || sobrePassarela(x, z, -pad)) && !list.some((b) => intercepta(b, x, z, pad))
   }
-  function nearestDry(x, z, list, r = 7) {
-    if (openAt(x, z, list)) return { x, z }
+  function nearestDry(x, z, list, r = 7, permitido = Number.isFinite) {
+    if (permitido(z) && openAt(x, z, list)) return { x, z }
     for (let j = 0.4; j <= r; j += 0.4)
       for (let k = 0; k < TAU; k += 0.32 / j) {
         const a = x + j * sin(k),
           b = z + j * cos(k)
-        if (openAt(a, b, list)) return { x: a, z: b }
+        if (permitido(b) && openAt(a, b, list)) return { x: a, z: b }
       }
   }
 
@@ -114,23 +104,33 @@ export function navegacao({ agua, land, dry, mix }) {
     return { ...end, path, best: Infinity, stall: 0 }
   }
   let ultima
+  // Uma escolha do mapa deve chegar ao distrito pedido ou manter a
+  // posição anterior. Apenas a recuperação automática usa outro distrito.
+  function destinoLivre(x, z, liberada, alcance = 20) {
+    if (![x, z, alcance].every(Number.isFinite) || alcance < 0 || !liberada(z)) return null
+    const p = nearestDry(x, z, obstacles(x, z, alcance + 2), alcance, liberada)
+    if (!p) return null
+    ultima = p
+    return p
+  }
   function chegada(x, z, liberada) {
     const alternativas = [{ x, z }, ultima, { x: 11, z: 30 }, { x: -4.8, z: 46.4 }]
     for (const alvo of alternativas) {
       if (!alvo || !liberada(alvo.z)) continue
-      const p = nearestDry(alvo.x, alvo.z, obstacles(alvo.x, alvo.z, 22), 20)
-      if (!p) continue
-      ultima = p
-      return p
+      const p = destinoLivre(alvo.x, alvo.z, liberada)
+      if (p) return p
     }
     return null
   }
   return {
+    habitat: (grupo) =>
+      protegerHabitat(grupo.position, grupo.children, indice.observar, () => agua()?.piso),
     obstacles,
     nearestDry,
     openAt,
     rota,
     chegada,
+    destinoLivre,
     inserir: indice.inserir,
     mover,
     atualizarLote,

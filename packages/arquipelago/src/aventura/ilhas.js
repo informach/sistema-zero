@@ -19,7 +19,7 @@ import { enquadrar } from './apresentacao/camera'
 import { instancias } from './apresentacao/instancias'
 import { poseDoAvatar } from './apresentacao/pose'
 import { controleResolucao } from './apresentacao/resolucao'
-import { vestirAvatar } from './avatar'
+import { vestirAvatar, vestirReserva } from './avatar'
 import { construirParque } from './brinquedos'
 import { invadeLote } from './cameraDoLote'
 import { criarCanoa } from './canoa'
@@ -40,11 +40,13 @@ import { navegacao } from './fisica/navegacao'
 import feliz from './happy.webp'
 import { historia } from './historia'
 import glyphs from './icones.json'
-import { gems, sites } from './ilhas/geografia'
+import { destino, gems, sites } from './ilhas/geografia'
 import { montarIlha } from './ilhas/montagem'
 import { sorteio } from './ilhas/sementes'
 import { inspecao } from './inspecao'
 import { modoAventura, modos, proximaFracao } from './interacoes'
+import { acaoLocal, encaminhar } from './interface/acoes'
+import { atualizarTrecho } from './interface/conteudo'
 import { mostrarDialogo } from './interface/dialogos'
 import { acionarBotao, interpretar } from './interface/entrada'
 import { desenharAtlas } from './interface/mapa'
@@ -279,7 +281,7 @@ export async function montarIlhas(el, perfil) {
     circular = false,
   ) {
     const hit = world.criarObstaculo(x, z, w, d, ang, home, base, height, circular)
-    const dados = { x, z, w, d, ang, hit, base, height, circular }
+    const dados = { x, z, w, d, ang, c: cos(ang), s: sin(ang), hit, base, height, circular }
     hit.funcao = home ? 'morada' : 'sólido'
     hit.moverPara = (pos) => {
       navegante.mover(dados, pos.x, pos.z)
@@ -1020,80 +1022,40 @@ export async function montarIlhas(el, perfil) {
     world.sincronizar()
     camDirty = true
   }
+  function chegar(x, z, alcance = 20) {
+    const i = island(z)
+    const p = navegante.destinoLivre(
+      x,
+      z,
+      (b) => island(b) === i && (!i || ponteAberta(g)),
+      alcance,
+    )
+    if (!p) toast('Procure um ponto livre no mapa.')
+    return p
+  }
   function visit(i, j) {
     if (i && !ponteAberta(g)) return toast('Ajude a Capi e acenda o Farol para abrir a ponte.')
     if (ride || running) return
-    naTorre = false
+    const vista = destino(i, j, offset(i), cam.aspect, sinais.bandeira)
+    if (!vista) return
+    const p = chegar(vista.x, vista.z)
+    if (!p) return
     mission = false
     quiet = g.free = g.phase === 3
     feedback = ''
-    const [, x, z] = sites[i][j]
-    place(x, z + offset(i), j === 0 ? -0.38 : 0)
-    if (i && j === 2) place(-88, -735, 0)
-    if (i === 0 && j === 2) {
-      place(62, 28, 0)
-      zoom = 15
-      pitch = 0.33
+    place(p.x, p.z, vista.rumo)
+    if (p.x === vista.x && p.z === vista.z) {
+      zoom = vista.zoom
+      pitch = vista.inclinacao
+      user.angle = vista.olhar
     }
-    if (!i && j === 1) place(11, 30, 0.18)
-    if (!i && j === 15) {
-      mov.yaw = 1.25
-      user.angle = -1.6
-    }
-    if (j >= 13) {
-      zoom = cam.aspect < 0.75 ? 16 : 9
-      pitch = 0.29
-    }
-    if (j === 12) {
-      pitch = 0.5
-      zoom = 8
-    }
-    if (!i && j === 3) {
-      pitch = 0.5
-      zoom = 9
-    }
-    if (i && j === 10) {
-      place(70, -562)
-      pitch = 0.52
-      zoom = cam.aspect < 0.8 ? 15 : 10
-    }
-    if (i && j === 7) place(11, -669, 0)
-    if (i && j === 2) {
-      pitch = 0.41
-      mov.yaw = 0.15
-      user.angle = mov.yaw + 0.25
-    }
-    if (!i && j === 5) {
-      mov.yaw = PI - 0.19
-      zoom = 13
-      pitch = 0.32
-      user.angle = mov.yaw + 0.23
-    }
-    if (!i && j === 9) {
-      pitch = 0.21
-      zoom = 25
-    }
-    if (!i && j === 8) {
-      place(10, -13)
-      zoom = 14
-      if (sinais.bandeira) {
-        pitch = 0.13
-        zoom = 19
-      }
-    }
-    if (i && j === 5) {
-      place(153, -619)
-      zoom = 17
-      pitch = 0.17
-    }
-    if (i && j === 8) place(10, -706)
     if (i && g.phase === 5) g.phase = 6
     if (!challenge) atualizarPomar()
-    safeLanding()
     proximity(true)
     g.pos = [user.x, user.z, mov.yaw]
     save()
     renderHUD()
+    return true
   }
   function goQuest() {
     switch (g.phase) {
@@ -1371,8 +1333,9 @@ export async function montarIlhas(el, perfil) {
     visitaParque.desembarcar()
   }
   function levar(x, z) {
-    place(x, z)
-    safeLanding()
+    const p = chegar(x, z)
+    if (!p) return
+    place(p.x, p.z)
     proximity(true)
     remember()
   }
@@ -1901,7 +1864,16 @@ export async function montarIlhas(el, perfil) {
       click,
     })
   }
-  function click(id, v) {
+  function click(chave, valor) {
+    const acao = acaoLocal(chave, valor, {
+      ilha: activeMap,
+      distritos: sites,
+      animais: animal.length,
+      pistas: lugares.length,
+    })
+    if (acao) return encaminhar(acao, executarAcao)
+  }
+  function executarAcao(id, v) {
     if (editor.visitandoObra) {
       if (id === 'voltarObra' || id === 'pause') editor.visitarObra(false)
       if (id === 'jump') mov.tapJump = true
@@ -1909,7 +1881,19 @@ export async function montarIlhas(el, perfil) {
     }
     if (
       dlg.open &&
-      !['incluirPlanta', 'simbolo', 'pista', 'chamar', 'ajudaFila', 'desenho', 'tinta'].includes(id)
+      ![
+        'qualidade',
+        'efeitos',
+        'reduce',
+        'mapTab',
+        'incluirPlanta',
+        'simbolo',
+        'pista',
+        'chamar',
+        'ajudaFila',
+        'desenho',
+        'tinta',
+      ].includes(id)
     )
       dlg.close()
     camDirty = true
@@ -2102,15 +2086,17 @@ export async function montarIlhas(el, perfil) {
     if (id === 'animal' && fotos[v]) {
       dlg.className = ''
       dlg.setAttribute('aria-label', animal[v])
-      dlg.innerHTML =
+      atualizarTrecho(
+        dlg,
         '<div class="row"><h2>' +
-        animal[v] +
-        '</h2>' +
-        b('close', '', 'x', 'square', 'aria-label="Fechar"') +
-        '</div><img style="width:100%;border-radius:14px" src="' +
-        fotos[v] +
-        '">' +
-        go('book', 'Meu diário', 'book-open')
+          animal[v] +
+          '</h2>' +
+          b('close', '', 'x', 'square', 'aria-label="Fechar"') +
+          '</div><img style="width:100%;border-radius:14px" src="' +
+          fotos[v] +
+          '">' +
+          go('book', 'Meu diário', 'book-open'),
+      )
       dlg.showModal()
       return
     }
@@ -2152,13 +2138,14 @@ export async function montarIlhas(el, perfil) {
       // Ao escolher outro destino, encerra o deslocamento antes de visitar.
       if (ride?.type === 'cross' || ride?.type === 'sail') click('exitride')
       if (running || ride) return toast('Termine o passeio primeiro.')
-      if (mission) {
-        puzzleSigns()
-        $('#view').classList.remove('grayscale')
-      }
+      const anterior = challenge
+      const emMissao = mission
       challenge = 0
-      visit(activeMap, +v)
-      proximity(true)
+      if (!visit(activeMap, +v)) {
+        challenge = anterior
+        return
+      }
+      if (emMissao) $('#view').classList.remove('grayscale')
       puzzleSigns()
       return
     }
@@ -2247,8 +2234,9 @@ export async function montarIlhas(el, perfil) {
         pet = pals[n],
         owner = g
 
-      place(pet.x + 0.55, pet.z + 4, 0)
-      safeLanding()
+      const foto = chegar(pet.x + 0.55, pet.z + 4, 4)
+      if (!foto) return
+      place(foto.x, foto.z, 0)
       pitch = 0.14
       zoom = 5.5
       snapshot = () => {
@@ -2271,7 +2259,7 @@ export async function montarIlhas(el, perfil) {
       }
       return
     }
-    if (id === 'jump' && !mov.salto && !mov.molhado && !ride) mov.tapJump = true
+    if (id === 'jump') executarEntrada({ tipo: 'pular' })
     if (id === 'speed') {
       opts.fast = !opts.fast
       save()
@@ -2325,6 +2313,7 @@ export async function montarIlhas(el, perfil) {
         entradas.receber(evento.tecla, true)
         break
       case 'pular':
+        if (naTorre || mov.salto || mov.molhado || ride || !modos[modoAtual()].andar) return false
         mov.tapJump = true
         break
       default:
@@ -2623,6 +2612,7 @@ export async function montarIlhas(el, perfil) {
     })
     initExtra()
     projetos = abrirSegundoMapa({
+      navegante,
       lumi,
       perfil,
       parque,
@@ -2829,8 +2819,7 @@ export async function montarIlhas(el, perfil) {
       executarEntrada(ride ? { tipo: 'botao', id: 'exitride' } : { tipo: 'interagir' })
       return
     }
-    if (controle.pulo && !naTorre && !mov.salto && !mov.molhado && !ride)
-      executarEntrada({ tipo: 'pular' })
+    if (controle.pulo) executarEntrada({ tipo: 'pular' })
     if (controle.x || controle.z) mov.goal = null
     const moving =
       controle.x ||
@@ -3126,6 +3115,8 @@ export async function montarIlhas(el, perfil) {
       shadow.visible = false
       hero.position.set(x, y, z)
       hero.rotation.y = a + (jeito === 'comer' ? PI : 0)
+      if (jeito === 'sentar' && !uso.livre && uso.id !== 'parasol')
+        personalizado?.sentarNaSuperficie()
       const lado =
         a + (jeito === 'deitar' ? 0.7 : jeito === 'comer' ? 1.23 : uso.id === 'bear' ? -0.95 : 0.24)
       const recuo = innerWidth < 500 ? 3.8 : 2.85
@@ -3259,6 +3250,7 @@ export async function montarIlhas(el, perfil) {
   vestirAvatar(perfil.avatar, signal)
     .then((avatar) => {
       if (signal.aborted) return
+      personalizado?.soltar()
       personalizado = avatar
       if (!hero) return
       hero.removeFromParent()
@@ -3275,7 +3267,18 @@ export async function montarIlhas(el, perfil) {
   const [lumi, , carga] = await Promise.all([
     carregarLumis(signal),
     rapier,
-    carregarAcervo(files, signal, island(g.pos?.[1]), url(pacote), () => personalizado !== null),
+    carregarAcervo(
+      files,
+      signal,
+      island(g.pos?.[1]),
+      url(pacote),
+      () => personalizado !== null,
+      async (dados) => {
+        const reserva = await vestirReserva(dados, signal)
+        if (personalizado || signal.aborted) reserva.soltar()
+        else personalizado = reserva
+      },
+    ),
   ])
   if (!signal.aborted) init(carga)
 }

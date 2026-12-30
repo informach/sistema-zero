@@ -165,3 +165,32 @@ A rota de viagens compara os contadores da mesma margem, alterna trinta vezes e 
 - O arquivo do personagem substituto é baixado apenas quando o avatar da conta ainda não está disponível ao terminar a preparação dos modelos. A animação de partida continua completa quando o catálogo não responde.
 - `ROTA=recuperar LIST=faisca bun run test:aventura` interrompe uma transferência, confirma a tela de erro, tenta novamente e registra um passeio sem duplicar a tela.
 - `ROTA=reversao LIST=visionario DIST_ANTERIOR=/caminho/do/cliente/anterior bun run test:aventura` alterna duas compilações locais no mesmo perfil sintético e confere os lotes e os selos. O utilitário não chama serviços de publicação.
+
+### Distritos e deslocamentos
+
+Os índices do mapa pertencem às missões. Manter a ordem de `ilhas/geografia.ts`. A posição de chegada usa coordenadas locais da ilha e só recebe o deslocamento do mundo ao consultar `ilhas/distritos.ts`. Uma vista sem distrito ou duas âncoras com o mesmo nome na mesma ilha invalidam a montagem. O mapa, os habitats e os atalhos da jornada usam o mesmo catálogo.
+
+1. Validar o botão antes de sair do passeio. Preservar os argumentos das ações de extensão do editor e dos projetos.
+2. Consultar o índice de navegação com os colisores atuais. Validar a ilha em cada tentativa. Para a foto, limitar a busca à vizinhança do animal.
+3. Só depois mover, mudar o enquadramento e gravar. A visita solicitada não usa o ponto de emergência de outra região. A rotina de recuperação automática pode recorrer à posição segura anterior.
+
+Para uma futura avaliação no Estúdio, os módulos independentes da interface são o relógio de `simulacao.ts`, o índice espacial de `fisica/indice.ts`, os limites de setores de `apresentacao/setores.ts` e as séries de `diagnostico/medidas.ts`. Conservar os dados narrativos, os destinos, as regras específicas de faixa e o salvamento dentro da aventura. Não há importação entre os dois clientes.
+
+### Geometria, fauna e entradas
+
+- As passagens de montagem em `ilhas/faisca.js` e `ilhas/bosque.js` seguem a ordem histórica de consumo das sementes. Um distrito pode ter mais de uma passagem. Os pontos de visita ficam em `ilhas/geografia.ts`. As coordenadas do Bosque são locais até a conversão para o mundo.
+- Um animal usa os limites da sua espécie. `fisica/fauna.ts` varre o segmento entre posições, preserva o piso do habitat e tenta deslizar pela face livre do obstáculo. Inserir, remover ou mover um volume invalida a consulta das células atingidas. A decisão de animar cada bicho permanece com o roteiro.
+- Os encaixes do parque são locais à raiz. Rotação e translação do conjunto devem transformar o avatar, a câmera e os obstáculos juntos. O quadril sentado se apoia na altura do móvel. O pivô da malha e a sola têm funções distintas.
+- Registre as extensões de comando em `interface/catalogo.ts`. Para alterar uma opção sem fechar o diálogo, inclua a ação na lista de opções que o mantêm aberto e teste o foco. Os argumentos após o primeiro separador pertencem à extensão.
+
+### Perfil e reserva animada
+
+A montagem publicada solicita a reserva somente se o avatar ainda não ficou pronto. O pacote de reserva comprimido inclui o personagem de referência do Sistema Zero com cores nos vértices, oito peças, um esqueleto e os 20 movimentos de `apresentacao/clipes.json`. O adaptador do perfil e a reserva compartilham a mistura de animações, o alinhamento dos pés e o apoio do quadril. Se o perfil chegar depois, ele assume a vez e a reserva libera seus recursos. O arquivo original de nove quadros de desenvolvimento fica fora dos pacotes publicados.
+
+Para regenerar a reserva, execute `node scripts/gerar-reserva.mjs <pasta>` com as oito peças GLB do avatar de referência e o arquivo `animacoes-do-jogo.glb` do catálogo na mesma pasta. O script usa Sharp apenas durante a preparação da arte. Rode `bun test tests/avatar-reserva.test.ts` e confira as poses antes de atualizar o pacote.
+
+### Reprodução no cliente compilado
+
+- Execute `bun run build` e instale o Chromium do Playwright. Em `ROTA=destinos bun run test:aventura`, mantenha a lista de faixas completa para percorrer 217 chegadas. O teste compara cada desembarque com o arquivo de referência, verifica o foco usando Enter, mede os alvos de toque e simula o controle analógico em duas orientações. A rotação cobre os dois lotes, as duas margens da ponte, o castelo e setores do Bosque. Alterar os destinos requer revisar a referência.
+- Use `VIS=1 ANIMAR=1 ROTA=poses LIST=construtor PICS=<pasta> bun run test:aventura` com e sem `AVATAR_QA_DIR`. As respostas 404 do catálogo são deliberadas na segunda execução. O modo de diagnóstico com `?depurarIlhas=1&poses` registra frente, perfil e costas do mesmo instante. A ação de captura faz desenhos adicionais. Exclua esses quadros das medições de desempenho.
+- A verificação com dados de ensaio prepara a ponte aberta para alcançar o Bosque. Os resultados de navegador não atestam fluidez de GPU física, conforto ou compreensão por uma criança.
