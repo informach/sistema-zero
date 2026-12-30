@@ -142,3 +142,62 @@ test('apenas os modos com controle livre integram o passo do avatar', () => {
     expect(modos[atual].andar).toBe(['livre', 'nadar', 'corrida'].includes(esperado))
   }
 })
+
+import { catalogar } from '../src/aventura/ilhas/distritos'
+import { destino, sites } from '../src/aventura/ilhas/geografia'
+import { acaoLocal } from '../src/aventura/interface/acoes'
+import { locaisDosBichos } from '../src/aventura/jornada'
+
+test('cada distrito e cada habitat têm âncora, câmera e posição qualificadas pela ilha', () => {
+  const vistos = new Set()
+  for (const [i, lista] of sites.entries()) {
+    for (const [j, [nome]] of lista.entries()) {
+      const p = destino(i, j, i ? -700 : 0, 1.6, false)
+      expect(p.id).toBe(i + ':' + j)
+      expect(vistos.has(p.id)).toBe(false)
+      vistos.add(p.id)
+      expect([p.x, p.z, p.olhar, p.inclinacao, p.zoom, p.rumo].every(Number.isFinite)).toBe(true)
+      expect(p.z < -323).toBe(i === 1)
+      expect(nome.length).toBeGreaterThan(0)
+    }
+  }
+  expect(vistos.size).toBe(31)
+  for (const j of locaisDosBichos) expect(vistos.has('1:' + j)).toBe(true)
+  expect(destino(0, 8, 0, 1, true).zoom).toBe(19)
+  expect(destino(0, 8, 0, 1, false).zoom).toBe(14)
+  expect(destino(1, 10, -700, 0.7, false)).toMatchObject({ x: 70, z: -562, zoom: 15 })
+  expect(destino(0, 15, 0, 0.6, false)).toMatchObject({ rumo: 1.25, zoom: 16 })
+  expect(destino(1, 15, -700, 1, false)).toBeUndefined()
+  const a = ['Porto', 1, 1, 'anchor']
+  expect(() => catalogar([[a, a]], {})).toThrow('repetido')
+  expect(() => catalogar([[a]], { '0:1': {} })).toThrow('sem distrito')
+})
+test('botões de destino malformados não cancelam uma missão ou desembarcam o avatar', () => {
+  const c = { ilha: 1, distritos: sites, animais: 6, pistas: 4 }
+  for (const id of ['mapTab', 'place', 'animal', 'seguirBicho']) {
+    for (const v of [undefined, '', '-1', ' 0', '1.0', 'Infinity', '16', '0x1'])
+      expect(acaoLocal(id, v, c)).toBeUndefined()
+    expect(acaoLocal(id, '0', c)).toEqual({ tipo: 'destino', id, indice: 0 })
+  }
+  expect(acaoLocal('place', '15', c)).toBeUndefined()
+  expect(acaoLocal('place', '15', { ...c, ilha: 0 }).indice).toBe(15)
+  expect(acaoLocal('animal', '6', c)).toBeUndefined()
+  expect(acaoLocal('oficina', '0', c)).toEqual({ tipo: 'extensao', id: 'oficina', valor: '0' })
+})
+test('uma chegada bloqueada não troca de ilha, não perde o retorno e respeita o limite a cada passo', () => {
+  let seco = (x, z) => x === 11 && z === 30
+  const n = navegacao({
+    agua: () => ({}),
+    land: () => 2,
+    dry: (x, z) => seco(x, z),
+    mix: (a, b, t) => a + (b - a) * t,
+  })
+  const livre = () => true
+  expect(n.destinoLivre(11, 30, livre)).toEqual({ x: 11, z: 30 })
+  expect(n.destinoLivre(93, -750, livre, 4)).toBeNull()
+  expect(n.chegada(93, -750, livre)).toEqual({ x: 11, z: 30 })
+  seco = (_, z) => z < 30
+  expect(n.destinoLivre(11, 30, (z) => z >= 30, 2)).toBeNull()
+  expect(n.destinoLivre(11, 30, livre, 2).z).toBeLessThan(30)
+  expect(n.destinoLivre(NaN, 0, livre)).toBeNull()
+})

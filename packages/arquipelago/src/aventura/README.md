@@ -165,3 +165,13 @@ A rota de viagens compara os contadores da mesma margem, alterna trinta vezes e 
 - O arquivo do personagem substituto é baixado apenas quando o avatar da conta ainda não está disponível ao terminar a preparação dos modelos. A animação de partida continua completa quando o catálogo não responde.
 - `ROTA=recuperar LIST=faisca bun run test:aventura` interrompe uma transferência, confirma a tela de erro, tenta novamente e registra um passeio sem duplicar a tela.
 - `ROTA=reversao LIST=visionario DIST_ANTERIOR=/caminho/do/cliente/anterior bun run test:aventura` alterna duas compilações locais no mesmo perfil sintético e confere os lotes e os selos. O utilitário não chama serviços de publicação.
+
+### Distritos e deslocamentos
+
+Os índices do mapa pertencem às missões. Manter a ordem de `ilhas/geografia.ts`. A posição de chegada usa coordenadas locais da ilha e só recebe o deslocamento do mundo ao consultar `ilhas/distritos.ts`. Uma vista sem distrito ou duas âncoras com o mesmo nome na mesma ilha invalidam a montagem. O mapa, os habitats e os atalhos da jornada usam o mesmo catálogo.
+
+1. Validar o botão antes de sair do passeio. Preservar os argumentos das ações de extensão do editor e dos projetos.
+2. Consultar o índice de navegação com os colisores atuais. Validar a ilha em cada tentativa. Para a foto, limitar a busca à vizinhança do animal.
+3. Só depois mover, mudar o enquadramento e gravar. A visita solicitada não usa o ponto de emergência de outra região. A rotina de recuperação automática pode recorrer à posição segura anterior.
+
+Para uma futura avaliação no Estúdio, os módulos independentes da interface são o relógio de `simulacao.ts`, o índice espacial de `fisica/indice.ts`, os limites de setores de `apresentacao/setores.ts` e as séries de `diagnostico/medidas.ts`. Conservar os dados narrativos, os destinos, as regras específicas de faixa e o salvamento dentro da aventura. Não há importação entre os dois clientes.

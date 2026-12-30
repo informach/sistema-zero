@@ -1,5 +1,6 @@
 import { lugares } from '../sinais'
-export const sites = [
+import { catalogar } from './distritos'
+export const sites: [string, number, number, string][][] = [
   [
     ['Morada', -7, 45, 'house'],
     ['Praça da Capi', 13, 26, 'paw-print'],
@@ -14,7 +15,9 @@ export const sites = [
     ['Ponte', 0, -200, 'route'],
     ['Mirante', -151, -119, 'mountain'],
     ['Parkour', -136, 51, 'footprints'],
-    ...lugares.slice(0, 2).map((l) => [l.nome, l.x, l.z, l.icone]),
+    ...lugares
+      .slice(0, 2)
+      .map((l): [string, number, number, string] => [l.nome, l.x, l.z, l.icone]),
     ['Rio das Estrelas', -34, 149, 'waves'],
   ],
   [
@@ -31,9 +34,12 @@ export const sites = [
     ['Piquenique', 72, 137, 'apple'],
     ['Bosque Rosa', 104, -154, 'flower-2'],
     ['Parkour', -109, -117, 'footprints'],
-    ...lugares.slice(2, 4).map((l) => [l.nome, l.x, l.z, l.icone]),
+    ...lugares
+      .slice(2, 4)
+      .map((l): [string, number, number, string] => [l.nome, l.x, l.z, l.icone]),
   ],
 ]
+export const destino = catalogar(sites)
 export const tracks = [
   [
     [
