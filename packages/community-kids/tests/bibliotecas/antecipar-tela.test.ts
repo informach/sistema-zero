@@ -96,6 +96,11 @@ test('os retratos e a celebração são lidos uma vez por nível, com ou sem ant
         expect(caminhos).toHaveLength(new Set(caminhos).size)
         const Recursos = recursosDaEtapa({ default: niveis })
         const html = renderToStaticMarkup(createElement(Recursos, { nivel, tela: chave }))
+        const comRoteiro = renderToStaticMarkup(
+          createElement(Recursos, { nivel, tela: chave, comRoteiro: true }),
+        )
+        expect(comRoteiro).not.toContain('/computacao-mapas/')
+        if (cena) expect(comRoteiro).toContain(`/mapas/${cena}.svg`)
         const links = Array.from(html.matchAll(/href="([^"]+)"/g), (m) => m[1])
         expect(links).toEqual([
           ...(process.env.NODE_ENV === 'production' ? Object.values(pacotesDaTela(chave)) : []),

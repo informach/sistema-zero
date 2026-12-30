@@ -1,9 +1,10 @@
 import { Canvas } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { lojaDaAbertura, useAbertura } from '../estado/abertura'
 import { useEstado, useJogo } from '../estado/contexto'
 import { casaMoradaStore, useCasaMorada } from '../estado/morada'
+import { carregarClipesDoJogo } from '../personagem/avatar-do-jogo'
 import { Camera } from '../personagem/camera'
 import { Personagem } from '../personagem/personagem'
 import { Zappy } from '../personagem/zappy'
@@ -55,11 +56,14 @@ import { SegredoNoAlto } from './segredos-das-ilhas'
 /** O segredo da sua ilha (N12): o baú no alto do vento. */
 const SEGREDO_DA_SUA_ILHA = segredoObrigatorio('sua-ilha')
 
-// Os modelos do mundo começam a baixar junto com o jogo (cada peça mostra a forma simples até chegar).
-carregarModelos()
-
 /** A cena 3D inteira. A física (Rapier) roda dentro dela. */
 export function Cena({ aoFalhar }: { aoFalhar: (e: unknown) => void }) {
+  // A aventura tem modelos próprios e monta o avatar com outro carregador.
+  // Só antecipar estes arquivos quando o mundo clássico estiver em uso.
+  useEffect(() => {
+    carregarModelos()
+    carregarClipesDoJogo()
+  }, [])
   return (
     <QualidadeDaCena>
       <CenaComQualidade aoFalhar={aoFalhar} />

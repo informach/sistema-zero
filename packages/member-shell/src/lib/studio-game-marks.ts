@@ -2,6 +2,7 @@ import {
   type StudioGameMarks,
   StudioGameMarksSchema,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
+import type { CreationsCloud } from './creations-cloud'
 import { sessionFetch } from './session-fetch'
 
 /** Onde mora o BFF das marcas no Kids. */
@@ -53,19 +54,15 @@ export function createStudioGameMarks(options: {
     return response
   }
   return {
-    ...(base === PINTA_DRAWING_MARKS_API
-      ? {
-          async claimRename(markId: string) {
-            const response = await send(`${base}/${encodeURIComponent(markId)}/resolver`, {
-              resolution: 'claim-rename',
-            })
-            const result = await response.json()
-            if (result?.id !== markId || typeof result.claimed !== 'boolean')
-              throw new Error('Reserva inválida.')
-            return result.claimed
-          },
-        }
-      : {}),
+    async claimRename(markId: string) {
+      const response = await send(`${base}/${encodeURIComponent(markId)}/resolver`, {
+        resolution: 'claim-rename',
+      })
+      const result = await response.json()
+      if (result?.id !== markId || typeof result.claimed !== 'boolean')
+        throw new Error('Reserva inválida.')
+      return result.claimed
+    },
     async list() {
       if (!options.viewerId) return { removed: [], renames: [] }
       const response = await fetcher(base, {
@@ -88,4 +85,11 @@ export function createStudioGameMarks(options: {
       await send(`${base}/${encodeURIComponent(markId)}/resolver`, { resolution })
     },
   }
+}
+
+/** O recibo é da criação certa, com o nome pedido. Uma cópia de conflito não serve. */
+export async function creationNameSaved(cloud: CreationsCloud, id: string, name: string) {
+  await cloud.confirm(id, { timeoutMs: 15_000 })
+  const saved = await cloud.peek(id)
+  return saved?.summary.itemId === id && saved.summary.name === name && !saved.summary.deletedAt
 }

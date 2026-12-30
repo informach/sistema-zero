@@ -127,6 +127,11 @@ export const parentMoldaModels = createParentStudioGamesRoutes(
   shell.gateway.gatewayFetch,
   'molda',
 )
+export const parentSonoraSongs = createParentStudioGamesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+  'sonora',
+)
 export const parentPensaIdeas = createParentStudioGamesRoutes(
   shell.session,
   shell.gateway.gatewayFetch,

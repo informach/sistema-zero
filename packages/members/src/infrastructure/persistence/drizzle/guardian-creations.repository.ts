@@ -12,6 +12,7 @@ import {
   CreationDropSoDaCriancaError,
   GuardianCreationDropInvalidError,
   GuardianCreationDropsFullError,
+  StudioGameMarkNotFoundError,
   StudioGameRemovedFullError,
 } from '../../../domain/guardians/guardian-creations.errors'
 import type {
@@ -433,6 +434,21 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
       this.db.transaction(async (tx) => {
         await openLearnerProfile(tx, input.profileId)
         await tx.execute(markLock(input.profileId))
+        const [removed] = await tx
+          .select({ id: studioGameMarks.id })
+          .from(studioGameMarks)
+          .where(
+            and(
+              eq(studioGameMarks.profileId, input.profileId),
+              eq(studioGameMarks.tool, this.tool),
+              eq(studioGameMarks.itemId, input.itemId),
+              eq(studioGameMarks.kind, 'removed'),
+              isNull(studioGameMarks.resolvedAt),
+            ),
+          )
+          .limit(1)
+        if (removed)
+          throw new StudioGameMarkNotFoundError('Traga a criação de volta antes de mudar o nome.')
         await tx
           .update(studioGameMarks)
           .set({ resolvedAt: input.at, resolution: 'replaced' })
@@ -510,51 +526,90 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
         await budget()
         await tx.execute(markLock(profileId))
         await budget()
-        const [already] = await tx
-          .select(markColumns)
-          .from(studioGameMarks)
-          .where(
-            and(
-              eq(studioGameMarks.profileId, profileId),
-              eq(studioGameMarks.tool, this.tool),
-              eq(studioGameMarks.itemId, input.itemId),
-              eq(studioGameMarks.kind, 'removed'),
-              isNull(studioGameMarks.resolvedAt),
-            ),
-          )
-          .limit(1)
-        if (already) return already as StudioGameMarkRow
-        await budget()
-        const [count] = await tx
-          .select({ n: sql<number>`count(*)::int` })
-          .from(studioGameMarks)
-          .where(
-            and(
-              eq(studioGameMarks.profileId, profileId),
-              eq(studioGameMarks.tool, this.tool),
-              eq(studioGameMarks.kind, 'removed'),
-              isNull(studioGameMarks.resolvedAt),
-            ),
-          )
-        if ((count?.n ?? 0) >= max) throw new StudioGameRemovedFullError(max)
-        await budget()
-        const [row] = await tx
-          .insert(studioGameMarks)
-          .values({
-            id: input.id,
-            profileId,
-            tool: this.tool,
-            itemId: input.itemId,
-            kind: 'removed',
-            name: input.name,
-            createdBy: profileId,
-            createdAt: at,
-          })
-          .returning(markColumns)
-        if (!row) throw new Error('A marca do jogo tirado não foi gravada.')
-        return row as StudioGameMarkRow
+        return this.removeLocked(tx, profileId, profileId, input, at, max, budget)
       },
     )
+  }
+
+  removeForGuardian(
+    input: Parameters<StudioGameMarksRepository['removeForGuardian']>[0],
+    max: number,
+  ) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        await openLearnerProfile(tx, input.profileId)
+        await tx.execute(markLock(input.profileId))
+        return this.removeLocked(tx, input.profileId, input.createdBy, input, input.at, max)
+      }),
+    )
+  }
+
+  private async removeLocked(
+    tx: Tx,
+    profileId: string,
+    createdBy: string,
+    input: { id: string; itemId: string; name: string },
+    at: Date,
+    max: number,
+    budget: () => Promise<unknown> = async () => undefined,
+  ) {
+    const [already] = await tx
+      .select(markColumns)
+      .from(studioGameMarks)
+      .where(
+        and(
+          eq(studioGameMarks.profileId, profileId),
+          eq(studioGameMarks.tool, this.tool),
+          eq(studioGameMarks.itemId, input.itemId),
+          eq(studioGameMarks.kind, 'removed'),
+          isNull(studioGameMarks.resolvedAt),
+        ),
+      )
+      .limit(1)
+    if (already) return already as StudioGameMarkRow
+    await budget()
+    const [count] = await tx
+      .select({ n: sql<number>`count(*)::int` })
+      .from(studioGameMarks)
+      .where(
+        and(
+          eq(studioGameMarks.profileId, profileId),
+          eq(studioGameMarks.tool, this.tool),
+          eq(studioGameMarks.kind, 'removed'),
+          isNull(studioGameMarks.resolvedAt),
+        ),
+      )
+    if ((count?.n ?? 0) >= max) throw new StudioGameRemovedFullError(max)
+    await budget()
+    // A retirada cancela pedidos de nome ainda pendentes, mesmo em outro aparelho.
+    await tx
+      .update(studioGameMarks)
+      .set({ resolvedAt: at, resolution: 'canceled' })
+      .where(
+        and(
+          eq(studioGameMarks.profileId, profileId),
+          eq(studioGameMarks.tool, this.tool),
+          eq(studioGameMarks.itemId, input.itemId),
+          eq(studioGameMarks.kind, 'rename'),
+          isNull(studioGameMarks.resolvedAt),
+        ),
+      )
+    await budget()
+    const [row] = await tx
+      .insert(studioGameMarks)
+      .values({
+        id: input.id,
+        profileId,
+        tool: this.tool,
+        itemId: input.itemId,
+        kind: 'removed',
+        name: input.name,
+        createdBy,
+        createdAt: at,
+      })
+      .returning(markColumns)
+    if (!row) throw new Error('A marca do jogo tirado não foi gravada.')
+    return row as StudioGameMarkRow
   }
 
   claimRenameForChild(
@@ -566,13 +621,12 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
       context,
       this.clock,
       async (tx, identity, at, budget) => {
-        if (identity.kind !== 'learner_profile' || this.tool !== 'pinta')
-          throw new CreationDropSoDaCriancaError()
+        if (identity.kind !== 'learner_profile') throw new CreationDropSoDaCriancaError()
         const profileId = identity.profileId
         await budget()
         await tx.execute(markLock(profileId))
         await budget()
-        // Se o aparelho fechar antes de enviar o desenho, outro poderá retomar o pedido.
+        // Se o aparelho fechar antes de enviar a criação, outro poderá retomar o pedido.
         const rows = await tx
           .update(studioGameMarks)
           .set({ renameClaimedUntil: new Date(at.getTime() + 30_000) })

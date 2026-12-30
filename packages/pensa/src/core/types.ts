@@ -5,6 +5,7 @@ import type {
   PensaNarratableRef,
 } from '@sistemazero/core/pensa'
 import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
+import type { ReservaDeNome } from '@sistemazero/ui/kids/galeria/caixa'
 import type { ReactNode } from 'react'
 
 export interface PensaTransport {
@@ -146,7 +147,7 @@ export interface PensaHostAdapter {
 }
 
 /** As marcas das ideias (`PensaHostAdapter.ideaMarks`). */
-export interface PensaIdeaMarks {
+export interface PensaIdeaMarks extends ReservaDeNome {
   list(): Promise<{
     checkedAt?: string
     removed: readonly { id: string; itemId: string; expiresAt: string }[]

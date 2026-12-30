@@ -1,0 +1,129 @@
+import {
+  type AventuraDasIlhas,
+  AventuraDasIlhasSchema,
+  SALVAMENTO_MAX_BYTES,
+} from '@sistemazero/arquipelago-contracts'
+import { useEffect, useRef, useState } from 'react'
+import { useJogo } from '../estado/contexto'
+import { TelaCarregando } from '../interface/telas'
+import { salvamentoPausado } from '../sistemas/pausa'
+import type { Faixa } from './faixas'
+
+export function Aventura({
+  faixa,
+  abrirClassico,
+}: {
+  faixa: Faixa
+  abrirClassico: (v: boolean) => void
+}) {
+  const { loja, plataforma, fila } = useJogo()
+  const raiz = useRef<HTMLDivElement>(null)
+  const [erro, falhou] = useState(false)
+  const [pronto, iniciou] = useState(false)
+  const [sessao, reabrir] = useState(0)
+  useEffect(() => {
+    if (erro) return
+    const el = raiz.current
+    if (!el) return
+    const controller = new AbortController()
+    const { signal } = controller
+    let ultima = loja.getState().salvamento.aventura
+    let descartado = false
+    const off = loja.subscribe((s) => {
+      // Uma escolha de versão após conflito substitui a simulação inteira, inclusive o editor.
+      if (s.salvamento.aventura !== ultima && !descartado) {
+        descartado = true
+        controller.abort()
+        iniciou(false)
+        reabrir(sessao + 1)
+      }
+    })
+    function pausa() {
+      const s = loja.getState()
+      return (
+        s.tempoPausado ||
+        s.tempoAcabou ||
+        s.tempoSincronizando ||
+        salvamentoPausado(s.salvamentoSituacao)
+      )
+    }
+    function guardar(dados: AventuraDasIlhas) {
+      if (signal.aborted || pausa() || !fila) return false
+      const lido = AventuraDasIlhasSchema.safeParse(dados)
+      if (!lido.success) {
+        plataforma.relatarErro(lido.error, 'aventura')
+        return false
+      }
+      const s = loja.getState()
+      const proximo = { ...s.salvamento, aventura: lido.data }
+      if (new TextEncoder().encode(JSON.stringify(proximo)).length > SALVAMENTO_MAX_BYTES)
+        return false
+      ultima = lido.data
+      s.mudar(() => proximo)
+      return loja.getState().salvamento.aventura === ultima
+    }
+    async function confirmar() {
+      if (!fila) return false
+      await fila.salvarAgora()
+      return !signal.aborted && !fila.temPendente() && loja.getState().salvamentoSituacao === 'ok'
+    }
+    async function sair(classico: boolean) {
+      if (fila) await fila.salvarAgora()
+      if (signal.aborted || salvamentoPausado(loja.getState().salvamentoSituacao)) return
+      if (classico) abrirClassico(true)
+      else plataforma.voltarParaPlataforma()
+    }
+    void import('./ilhas.js')
+      .then(async ({ montarIlhas }) => {
+        if (signal.aborted) return
+        await montarIlhas(el, {
+          faixa,
+          signal,
+          estado: ultima,
+          avatar: loja.getState().avatar,
+          falhaAvatar: (e) => plataforma.relatarErro(e, 'avatar'),
+          pausa,
+          guardar,
+          confirmar,
+          sair,
+          somenteLeitura: !fila,
+        })
+        if (!signal.aborted) iniciou(true)
+      })
+      .catch((e) => {
+        if (signal.aborted) return
+        controller.abort()
+        plataforma.relatarErro(e, 'aventura')
+        falhou(true)
+      })
+    return () => {
+      off()
+      controller.abort()
+    }
+  }, [loja, plataforma, fila, faixa, abrirClassico, sessao, erro])
+  if (erro)
+    return (
+      <div className="arq-tela">
+        <div>
+          <h1>Não foi possível abrir as ilhas</h1>
+          <p>Confira sua conexão e se o navegador permite gráficos 3D.</p>
+          <button className="arq-botao" type="button" onClick={() => abrirClassico(true)}>
+            Abrir o mundo anterior
+          </button>
+          <button
+            className="arq-botao leve"
+            type="button"
+            onClick={() => plataforma.voltarParaPlataforma()}
+          >
+            Voltar
+          </button>
+        </div>
+      </div>
+    )
+  return (
+    <>
+      <div ref={raiz} key={sessao} style={{ position: 'absolute', inset: 0 }} />
+      {!pronto && <TelaCarregando />}
+    </>
+  )
+}

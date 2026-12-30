@@ -1,0 +1,132 @@
+import type { AvatarDoJogo } from '@sistemazero/arquipelago-contracts'
+import { measureCharacter } from '@sistemazero/avatar-quarto/avatar/measure'
+import {
+  AVATAR_CATALOG,
+  avatarDoPack,
+  avatarFileUrl,
+  withBaseBottom,
+} from '@sistemazero/avatar-quarto/avatar/pack-catalog'
+import { semDeslocamento } from '@sistemazero/avatar-quarto/avatar/pack-clips'
+import {
+  copiarEsqueletoDoPack,
+  ossosComOsDoObjeto,
+  prepararPecaDoPack,
+} from '@sistemazero/avatar-quarto/avatar/pack-instance'
+import { camadaDoEncaixe } from '@sistemazero/avatar-quarto/avatar/pack-rig'
+import {
+  type AnimationAction,
+  AnimationMixer,
+  Box3,
+  Group,
+  SkinnedMesh,
+  SRGBColorSpace,
+  TextureLoader,
+} from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+
+/** Montagem fora do Canvas React. Usa o mesmo catálogo, esqueleto, textura e peças do perfil.
+ * A ilha continua disponível com o avatar inicial enquanto as peças estão em trânsito. */
+export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
+  const catalogo = AVATAR_CATALOG
+  const slots = withBaseBottom(catalogo, avatarDoPack(avatar.slots))
+  const loader = new GLTFLoader()
+  const ler = (f: string) => loader.loadAsync(avatarFileUrl(f))
+  const liberar: Array<() => void> = []
+  function soltar() {
+    for (const limpar of liberar.splice(0)) limpar()
+  }
+  try {
+    const [base, animacoes, texturas, modelos] = await Promise.all([
+      ler(catalogo.base.skeleton.file),
+      ler(catalogo.base.skeleton.game.file),
+      Promise.all(
+        Object.entries(catalogo.base.textures).map(async ([id, file]) => {
+          const t = await new TextureLoader().loadAsync(avatarFileUrl(file))
+          t.flipY = false
+          t.colorSpace = SRGBColorSpace
+          liberar.push(() => t.dispose())
+          return [id, t] as const
+        }),
+      ),
+      Promise.all(
+        Object.entries(slots).map(async ([encaixe, id]) => {
+          const parte = catalogo.parts[id]
+          if (!parte) throw Error('Peça de avatar ausente')
+          const { scene } = await ler(parte.file)
+          return { encaixe, scene }
+        }),
+      ),
+    ])
+    signal.throwIfAborted()
+    const rig = copiarEsqueletoDoPack(base.scene)
+    const corpo = new Group()
+    corpo.add(rig.cena)
+    const mapas = new Map(texturas)
+    for (const { encaixe, scene } of modelos) {
+      const ossos = ossosComOsDoObjeto(scene, rig.ossos, (n) => n.startsWith('Roda_'))
+      const modelo = prepararPecaDoPack(
+        scene,
+        ossos.ossos,
+        mapas,
+        undefined,
+        camadaDoEncaixe(encaixe),
+      )
+      liberar.push(
+        () => modelo.soltar(),
+        () => ossos.soltar(),
+      )
+      if (modelo.faltando.length) throw Error('Peça incompatível com o esqueleto')
+      for (const parte of modelo.pecas) {
+        const mesh = new SkinnedMesh(parte.geometry, parte.material)
+        mesh.bind(parte.skeleton, mesh.bindMatrix)
+        mesh.morphTargetDictionary = parte.morphTargetDictionary
+        mesh.morphTargetInfluences = parte.morphTargetInfluences
+        mesh.frustumCulled = false
+        mesh.castShadow = true
+        corpo.add(mesh)
+      }
+    }
+    const mixer = new AnimationMixer(rig.cena)
+    const acoes = new Map<string, AnimationAction>()
+    for (const clip of animacoes.animations) {
+      if (['parado_relaxado', 'andar_frente', 'correr_frente', 'pulo_no_ar'].includes(clip.name))
+        acoes.set(clip.name, mixer.clipAction(semDeslocamento(clip, clip.name)))
+    }
+    const repouso = acoes.get('parado_relaxado')
+    if (!repouso) throw Error('Pose inicial ausente')
+    let atual = repouso.play()
+    mixer.update(0)
+    const caixa = measureCharacter(corpo, new Box3())
+    const altura = caixa.max.y - caixa.min.y
+    if (!(altura > 0)) throw Error('Avatar indisponível')
+    const grupo = new Group()
+    grupo.add(corpo)
+    corpo.position.y = -caixa.min.y
+    grupo.scale.setScalar(1.62 / altura)
+    liberar.push(() => mixer.stopAllAction())
+    signal.addEventListener('abort', soltar, { once: true })
+    return {
+      grupo,
+      animar(movendo: boolean, correndo: boolean, noAr: boolean, dt: number) {
+        const proxima =
+          acoes.get(
+            noAr
+              ? 'pulo_no_ar'
+              : movendo
+                ? correndo
+                  ? 'correr_frente'
+                  : 'andar_frente'
+                : 'parado_relaxado',
+          ) ?? repouso
+        if (proxima !== atual) {
+          atual.fadeOut(0.12)
+          atual = proxima.reset().fadeIn(0.12).play()
+        }
+        mixer.update(dt)
+      },
+    }
+  } catch (e) {
+    soltar()
+    throw e
+  }
+}

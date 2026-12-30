@@ -4,7 +4,13 @@ import {
   GuardianCreationDownloadSchema,
   type GuardianCreationTool,
 } from '@sistemazero/core/parent-controls/guardian-creations'
-import { GuardianPensaIdeaDownloadSchema } from '@sistemazero/core/parent-controls/guardian-studio-games'
+import {
+  type GuardianGameTool,
+  GuardianPensaIdeaDownloadSchema,
+  GuardianStudioGameActionSchema,
+  GuardianStudioGamesSchema,
+  type GuardianStudioRemovedGame,
+} from '@sistemazero/core/parent-controls/guardian-studio-games'
 
 /**
  * A aba Criações da página da criança (16/12/2026): regras puras e as idas ao BFF que o navegador
@@ -178,24 +184,45 @@ export function prazoDoJogoTirado(removedAt: string, expiresAt: string, agora = 
   return `Tirado em ${diaCurto(removedAt, agora)}. Pode voltar até ${diaCurto(expiresAt, agora)}.`
 }
 
-/** Os jogos do Estúdio (18/12/2026): trazer de volta, o nome novo e desistir dele. */
-export async function acaoDoJogo(
-  fetcher: (input: string, init?: RequestInit) => Promise<Response>,
-  profileId: string,
-  gameId: string,
-  acao: { tipo: 'trazer' } | { tipo: 'nome'; nome: string } | { tipo: 'desistir' },
-  /** O Pinta, o Molda e o Pensa (19/12/2026) usam as mesmas ações, no endereço deles. */
-  ferramenta: 'studio' | 'pinta' | 'molda' | 'pensa' = 'studio',
-): Promise<{ ok: true } | { ok: false; frase: string }> {
+function pastaDaGaleria(profileId: string, ferramenta: GuardianGameTool) {
   const pasta = {
     studio: 'studio-games',
     pinta: 'pinta-drawings',
     molda: 'molda-models',
     pensa: 'pensa-ideas',
+    sonora: 'sonora-songs',
   }[ferramenta]
-  const base = `/api/familia/children/${encodeURIComponent(profileId)}/${pasta}/${encodeURIComponent(gameId)}`
-  const response = await fetcher(acao.tipo === 'trazer' ? `${base}/restore` : `${base}/name`, {
-    method: acao.tipo === 'trazer' ? 'POST' : acao.tipo === 'nome' ? 'PUT' : 'DELETE',
+  return `/api/familia/children/${encodeURIComponent(profileId)}/${pasta}`
+}
+
+export async function relerGaleria(
+  fetcher: (input: string, init?: RequestInit) => Promise<Response>,
+  profileId: string,
+  ferramenta: GuardianGameTool,
+  signal: AbortSignal,
+) {
+  const r = await fetcher(pastaDaGaleria(profileId, ferramenta), { cache: 'no-store', signal })
+  if (!r.ok) return null
+  const parsed = GuardianStudioGamesSchema.safeParse(await r.json())
+  return parsed.success && parsed.data.profileId === profileId ? parsed.data : null
+}
+
+export async function acaoDoJogo(
+  fetcher: (input: string, init?: RequestInit) => Promise<Response>,
+  profileId: string,
+  gameId: string,
+  acao:
+    | { tipo: 'tirar' }
+    | { tipo: 'trazer' }
+    | { tipo: 'nome'; nome: string }
+    | { tipo: 'desistir' },
+  /** O Pinta, o Molda e o Pensa (19/12/2026) usam as mesmas ações, no endereço deles. */
+  ferramenta: 'studio' | 'pinta' | 'molda' | 'pensa' | 'sonora' = 'studio',
+): Promise<{ ok: true; removed?: GuardianStudioRemovedGame } | { ok: false; frase: string }> {
+  const base = `${pastaDaGaleria(profileId, ferramenta)}/${encodeURIComponent(gameId)}`
+  const rota = acao.tipo === 'tirar' ? 'remove' : acao.tipo === 'trazer' ? 'restore' : 'name'
+  const response = await fetcher(`${base}/${rota}`, {
+    method: rota !== 'name' ? 'POST' : acao.tipo === 'nome' ? 'PUT' : 'DELETE',
     cache: 'no-store',
     ...(acao.tipo === 'nome'
       ? {
@@ -204,6 +231,15 @@ export async function acaoDoJogo(
         }
       : {}),
   }).catch(() => null)
+  if (response?.ok && acao.tipo === 'tirar') {
+    const parsed = GuardianStudioGameActionSchema.safeParse(await response.json().catch(() => null))
+    if (parsed.success && parsed.data.id === gameId && parsed.data.removed?.id === gameId)
+      return { ok: true, removed: parsed.data.removed }
+    return {
+      ok: false,
+      frase: 'Não foi possível confirmar a retirada. Atualize a página para conferir.',
+    }
+  }
   if (response?.ok) return { ok: true }
   const erro = (
     (await response?.json().catch(() => null)) as {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 /** Uma criação que a criança tirou da galeria e ainda pode voltar. `id` = a marca no servidor. */
 export interface MarcaTirada {
@@ -61,4 +61,155 @@ export function useCaixaDosTirados(adapter: LeitorDeMarcas | undefined) {
     [adapter],
   )
   return { tirados, hidden, ler, guardar, trazer: adapter ? trazer : null }
+}
+
+type PedidoDeNome = { id: string; itemId: string; name: string }
+
+export interface ReservaDeNome {
+  claimRename?(markId: string): Promise<boolean>
+  renameSaved?(itemId: string, name: string): Promise<boolean>
+  refreshGallery?(): Promise<unknown>
+}
+
+interface MarcasDaConta extends LeitorDeMarcas, ReservaDeNome {
+  list(): Promise<{
+    checkedAt?: string
+    removed: readonly { id: string; itemId: string; expiresAt: string }[]
+    renames: readonly PedidoDeNome[]
+  }>
+  remove(id: string, name: string): Promise<void>
+}
+
+interface GaleriaDaConta {
+  items(): readonly { id: string; name: string }[]
+  target?(mark: PedidoDeNome): string | null
+  rename(id: string, name: string): Promise<boolean>
+  purge?(id: string): Promise<boolean>
+  refresh?(): Promise<unknown>
+  saved?(id: string, name: string): Promise<boolean>
+}
+
+/**
+ * O aparelho lê a caixa desde a entrada, mas só altera a galeria após receber o inventário.
+ * Há uma reserva de 30 s por pedido no servidor. O aparelho que não a obteve volta a buscar
+ * a criação, inclusive se o pedido sumir entre a leitura do inventário e a da caixa.
+ */
+export function useSyncedCreationMarks(
+  adapter: MarcasDaConta | undefined,
+  ready: boolean,
+  gallery: GaleriaDaConta,
+) {
+  const { hidden, tirados, ler, guardar, trazer } = useCaixaDosTirados(adapter)
+  const current = useRef(gallery)
+  current.current = gallery
+  const session = useMemo(
+    () => ({ adapter, pending: new Map<string, PedidoDeNome>(), retries: 0 }),
+    [adapter],
+  )
+
+  useEffect(() => {
+    const { adapter, pending } = session
+    if (!adapter) return
+    let alive = true
+    let timer: ReturnType<typeof setTimeout> | undefined
+    function retry() {
+      // Inclui tempo para outro aparelho terminar ou para a reserva vencer. Sem laço offline.
+      if (!alive || !ready || timer || session.retries >= 10) return
+      session.retries++
+      timer = setTimeout(
+        async () => {
+          if (!alive) return
+          try {
+            const refresh = current.current.refresh ?? adapter?.refreshGallery
+            await refresh?.()
+          } catch {
+            // A próxima leitura ainda pode recuperar a resposta perdida.
+          }
+          timer = undefined
+          if (alive) void sync().catch(retry)
+        },
+        Math.min(7000, 2500 + session.retries * 500),
+      )
+    }
+
+    const sync = async () => {
+      const marks = await adapter.list()
+      if (!alive) return
+      ler(marks.removed)
+      const open = new Set(marks.renames.map((mark) => mark.id))
+      for (const mark of marks.renames) pending.set(mark.id, mark)
+      if (!ready) return
+      const here = new Map(current.current.items().map((item) => [item.id, item.name]))
+      for (const [id, mark] of pending) {
+        if (open.has(id)) continue
+        pending.delete(id)
+        if (here.get(mark.itemId) !== mark.name) retry()
+      }
+      // Nunca usar o relógio do aparelho para uma exclusão definitiva.
+      const now = Date.parse(marks.checkedAt ?? '')
+      for (const mark of marks.removed) {
+        if (!alive) return
+        if (!here.has(mark.itemId) || !(Date.parse(mark.expiresAt) <= now)) continue
+        try {
+          if (await current.current.purge?.(mark.itemId)) await adapter.resolve(mark.id, 'deleted')
+        } catch {
+          // Mantém o item escondido até a próxima visita.
+        }
+      }
+      for (const mark of marks.renames) {
+        if (!alive) return
+        const id = mark.itemId
+        const previous = here.get(id)
+        if (previous === undefined) {
+          // O Estúdio publica os cartões por lotes, logo após a descida.
+          if (adapter.claimRename) retry()
+          continue
+        }
+        const name = current.current.target ? current.current.target(mark) : mark.name.trim()
+        if (!name) continue
+        try {
+          if (previous !== name) {
+            if (adapter.claimRename && !(await adapter.claimRename(mark.id))) {
+              retry()
+              continue
+            }
+            if (!alive) return
+            if (
+              current.current.items().find((item) => item.id === id)?.name !== previous ||
+              !(await current.current.rename(id, name))
+            ) {
+              retry()
+              continue
+            }
+          }
+          const saved = current.current.saved ?? adapter.renameSaved
+          if (saved && !(await saved(id, name))) {
+            retry()
+            continue
+          }
+          if (!alive) return
+          await adapter.resolve(mark.id, 'applied')
+          pending.delete(mark.id)
+        } catch {
+          retry()
+        }
+      }
+      if (alive && !timer) session.retries = 0
+    }
+    void sync().catch(retry)
+    return () => {
+      alive = false
+      clearTimeout(timer)
+    }
+  }, [session, ready, ler])
+
+  const remove = useCallback(
+    async (itemId: string, name: string) => {
+      if (!adapter) return
+      await adapter.remove(itemId, name)
+      guardar(itemId)
+    },
+    [adapter, guardar],
+  )
+  return { hidden, tirados, remove: adapter ? remove : null, restore: trazer }
 }

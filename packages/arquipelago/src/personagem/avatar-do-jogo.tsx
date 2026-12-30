@@ -510,4 +510,6 @@ function AvatarComClipes(props: Omit<ComponentProps<typeof PackAvatarRig>, 'extr
   return <PackAvatarRig {...props} extraClips={useClipesDoJogo()} />
 }
 
-useGLTF.preload(CLIPES_URL, false, false)
+export function carregarClipesDoJogo() {
+  useGLTF.preload(CLIPES_URL, false, false)
+}
