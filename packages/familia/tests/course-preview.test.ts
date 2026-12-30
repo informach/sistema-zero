@@ -70,7 +70,7 @@ test('a oferta, o catálogo e a aula usam o mesmo título sem alterar a matrícu
 
 test('só as duas ofertas de lançamento têm preço e prévia comercial', () => {
   expect(FAMILY_STANDALONE_COURSES.map(({ slug, price }) => [slug, price])).toEqual([
-    ['transformando-o-vilao-em-aliado', 47],
+    ['transformando-o-vilao-em-aliado', 67],
     ['como-ajudar-seu-filho-autista-nas-frustracoes', 67],
   ])
   for (const slug of [

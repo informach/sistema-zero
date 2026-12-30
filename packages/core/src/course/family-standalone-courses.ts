@@ -4,7 +4,7 @@ export const FAMILY_COURSE_RECORDS = [
     slug: 'transformando-o-vilao-em-aliado',
     path: 'vilao-em-aliado',
     title: 'Transformando o vilão em aliado',
-    price: 47,
+    price: 67,
     intro: 'Como transformar parte do tempo de tela em uma experiência de criação em família.',
     topics: ['Assistir, jogar e criar', 'Os primeiros passos na programação', 'Como nasce um jogo'],
   },
