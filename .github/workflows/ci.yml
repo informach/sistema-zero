@@ -1041,6 +1041,19 @@ jobs:
       - name: Instalar Chromium para a prova do jogo
         working-directory: packages/arquipelago
         run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Aventura compilada nas duas ilhas com entrada por teclado e toque
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: controles
+          LIST: faisca
+      - name: Nove atrações e castelo com decodificação local
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: parque
+          LIST: visionario
+          SEM_WORKER: '1'
       - name: Recuperação de tempo no navegador
         working-directory: packages/arquipelago
         run: bun run test:tempo-browser

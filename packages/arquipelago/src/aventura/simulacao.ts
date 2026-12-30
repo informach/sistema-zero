@@ -2,27 +2,32 @@
 export const passo = 1 / 60
 const maximo = 5
 export function relogio() {
+  let epoca = 0
   let saldo = 0,
-    anterior = null
+    anterior: number | null = null
   return {
     perdidos: 0,
     tick: 0,
     pausar() {
+      epoca++
       saldo = 0
       anterior = null
     },
-    quadro(agora) {
+    intervalo: 0,
+    quadro(agora: number) {
       const tempo = anterior === null ? 0 : Math.max(0, (agora - anterior) / 1000)
       anterior = agora
       this.intervalo = tempo
       return Math.min(0.125, tempo)
     },
-    avancar(dt, simular) {
+    avancar(dt: number, simular: (dt: number) => void) {
       saldo += dt
       const n = Math.floor((saldo + 1e-10) / passo)
       saldo = Math.max(0, saldo - n * passo)
+      const geracao = epoca
       this.perdidos += Math.max(0, n - maximo)
       for (let i = 0; i < Math.min(maximo, n); i++) {
+        if (geracao !== epoca) break
         this.tick++
         simular(passo)
       }
@@ -30,18 +35,25 @@ export function relogio() {
     },
   }
 }
+export interface Pose {
+  x: number
+  y: number
+  z: number
+  angle: number
+}
+const origem = (): Pose => ({ x: 0, y: 0, z: 0, angle: 0 })
 export function poseVisual() {
-  const antes = {},
-    depois = {},
-    vista = {}
+  const antes = origem(),
+    depois = origem(),
+    vista = origem()
   let valida = false
-  const copiar = (p, u) => {
+  const copiar = (p: Pose, u: Pose) => {
     p.x = u.x
     p.y = u.y
     p.z = u.z
     p.angle = u.angle
   }
-  function confere(u) {
+  function confere(u: Pose) {
     return (
       valida && u.x === depois.x && u.y === depois.y && u.z === depois.z && u.angle === depois.angle
     )
@@ -50,14 +62,14 @@ export function poseVisual() {
     reset() {
       valida = false
     },
-    antes(u) {
+    antes(u: Pose) {
       copiar(antes, u)
     },
-    depois(u) {
+    depois(u: Pose) {
       copiar(depois, u)
       valida = true
     },
-    ler(u, t) {
+    ler(u: Pose, t: number) {
       if (!confere(u) || Math.hypot(u.x - antes.x, u.z - antes.z, u.y - antes.y) > 1) return u
       vista.x = antes.x + (u.x - antes.x) * t
       vista.y = antes.y + (u.y - antes.y) * t
@@ -78,7 +90,7 @@ export function controleAnalogico() {
     giro: 0,
     pulo: false,
     acao: false,
-    atualizar(pad) {
+    atualizar(pad?: Pick<Gamepad, 'axes' | 'buttons'> | null) {
       const x = pad?.axes[0] || 0,
         y = pad?.axes[1] || 0,
         r = Math.hypot(x, y)

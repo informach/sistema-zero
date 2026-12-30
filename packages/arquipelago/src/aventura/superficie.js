@@ -2,7 +2,15 @@ import * as T from 'three'
 import caustica from './agua_caustica.webp'
 import espuma from './agua_espuma.webp'
 import normal from './agua_ondas_normal.webp'
-import { centroDoRio, distanciaDaPassarela, LAGO, MAR, nivel, onda, rio } from './aguas'
+import {
+  amostraDaAgua,
+  centroDoRio,
+  distanciaDaPassarela,
+  LAGO,
+  MAR,
+  perfilDaAgua,
+  rio,
+} from './aguas'
 
 const vertice = `
 uniform float tempo, forca;
@@ -220,7 +228,6 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     ultimo = -10
   function animar({ u, t, reduzir, noite, molhado, barco, velocidade, aerea, gotas = 28 }) {
     const agora = reduzir ? 0 : t
-    const lago = nivel(u.x, u.z) === LAGO
     superficies[1].visible = aerea === 1 || Math.hypot(u.x + 92, u.z + 762) < 148
 
     uni.tempo.value = agora
@@ -243,7 +250,8 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     const idade = t - passou
     respingos.visible = !reduzir && (idade < 0.61 || (desliza && velocidade > 0.55))
     if (respingos.visible) {
-      const h = (lago ? LAGO : MAR) + onda(u.x, u.z, t, lago)
+      const agua = amostraDaAgua(perfilDaAgua(u.x, u.z), u.x, u.z, t, u.y)
+      const h = agua.altura
       const entrou = idade < 0.61
       const dx = Math.sin(u.angle),
         dz = Math.cos(u.angle)
@@ -260,7 +268,11 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
         const x = entrou ? r * Math.cos(j * 2.4) : lado * dz - cauda * dx
         const z = entrou ? r * Math.sin(j * 2.4) : -lado * dx - cauda * dz
         const alcance = entrou ? 0.19 + fase * 0.35 : 0.09 + fase * 0.12
-        m.makeTranslation(u.x + x, h + 4 * k * (1 - k) * alcance, u.z + z)
+        m.makeTranslation(
+          u.x + x + k * 0.26 * agua.corrente.x,
+          h + 4 * k * (1 - k) * alcance,
+          u.z + z + k * 0.26 * agua.corrente.z,
+        )
         respingos.setMatrixAt(j, m)
       }
       respingos.instanceMatrix.needsUpdate = true
