@@ -199,6 +199,7 @@
       background: var(--sz-ground);
     }
     .kz-pc-tabela th {
+      white-space: nowrap;
       position: sticky;
       left: 0;
       z-index: 1;
@@ -208,6 +209,9 @@
       position: sticky;
       top: 0;
       z-index: 2;
+    }
+    .kz-pc-tabela tr:first-child > th {
+      z-index: 3;
     }
     .kz-pc-tabela .kz-pc-celula {
       min-width: 8.5rem;

@@ -125,6 +125,25 @@ async function abrirPessoal(page, nome) {
   await page.getByRole('button', { name: 'Programas', exact: true }).click()
   await page.locator('.kz-programas--menu').getByRole('button', { name: nome, exact: true }).click()
 }
+async function conferirPlanilha(page) {
+  await abrirPessoal(page, 'Planilha')
+  const cabecalho = page.locator('.kz-pc-tabela th').first()
+  await cabecalho.waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const fixo = await cabecalho.evaluate(async (th) => {
+    const grade = th.closest('.kz-pc-tabela')
+    const texto = document.createRange()
+    texto.selectNodeContents(th)
+    if (texto.getClientRects().length !== 1) return false
+    th.scrollIntoView({ block: 'center' })
+    grade.scrollLeft = grade.scrollWidth
+    grade.scrollTop = grade.scrollHeight
+    await new Promise(requestAnimationFrame)
+    const r = th.getBoundingClientRect()
+    return th.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+  })
+  assert.ok(fixo, 'o nome da coluna precisa ficar inteiro e visível durante a rolagem')
+}
 async function conferirGeometria(page) {
   await abrirPessoal(page, 'Geometria')
   const letras = page.locator('.kz-plano text')
@@ -158,6 +177,12 @@ await runKidsComponentBrowser(
       roteiros: FAIXAS.filter((faixa) => !soFaixa || faixa === soFaixa).flatMap((faixa) => [
         ...(FAIXAS.indexOf(faixa) >= 3
           ? [
+              {
+                nome: `PcPlanilha-${faixa}`,
+                endereco: `faixa=${faixa}`,
+                toques: conferirPlanilha,
+                larguras: [1440, 834, 390, '320x568'],
+              },
               {
                 nome: `PcGeometria-${faixa}`,
                 endereco: `faixa=${faixa}`,
