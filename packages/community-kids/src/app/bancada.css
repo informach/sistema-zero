@@ -1,0 +1,298 @@
+/* A bancada também cabe na coluna da aula. É a largura da ferramenta que
+   decide a composição, independentemente da orientação do aparelho. */
+.kz-laboratorio {
+  --lab-vao: max(0.65rem, calc(var(--fx-vao) * 0.5));
+  --lab-alvo: max(2.75rem, var(--fx-toque));
+  container: bancada / inline-size;
+  min-inline-size: 0;
+  color: var(--sz-ink);
+  font-size: var(--fx-apoio);
+  overflow-wrap: anywhere;
+}
+.kz-laboratorio > :not(legend) + * {
+  margin-block-start: calc(var(--lab-vao) * 1.6);
+}
+.kz-laboratorio > nav {
+  scroll-margin: var(--lab-vao);
+}
+.kz-laboratorio nav ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: min(2cqi, var(--lab-vao));
+}
+.kz-lab-atual {
+  display: none;
+}
+.kz-laboratorio nav .kz-bancada-acao {
+  width: 100%;
+  height: 100%;
+  padding-inline: 0.2em;
+}
+.kz-laboratorio nav .kz-bancada-acao[aria-current] {
+  background: var(--sz-action);
+  color: var(--kz-branco);
+  box-shadow: 0 var(--fx-relevo) 0 var(--sz-action-step);
+}
+.kz-laboratorio nav span[aria-hidden] {
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--kz-acao-suave);
+  color: var(--sz-action);
+  font-size: inherit;
+}
+.kz-laboratorio nav [aria-current] span[aria-hidden] {
+  background: var(--kz-branco);
+}
+.kz-laboratorio > :is(section, div:not(.sz-lab-rodape)) {
+  border: 0;
+  padding: 0;
+}
+.kz-laboratorio :is(h3, .sz-display, legend:not(.sr-only)) {
+  color: var(--sz-ink);
+  font-size: var(--fx-letra-g);
+  line-height: 1.22;
+  font-weight: 900;
+}
+.kz-laboratorio :is(p, label, .text-sm, .text-base) {
+  font-size: var(--fx-apoio);
+}
+.kz-laboratorio :is(.sz-lab-painel, details, fieldset:has(> legend:not(.sr-only))) {
+  min-width: 0;
+  border: var(--fx-contorno) solid var(--sz-line);
+  border-radius: var(--fx-raio-carta);
+  padding: var(--lab-vao);
+  background: var(--sz-card);
+}
+.kz-laboratorio :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  accent-color: var(--sz-action);
+}
+.kz-laboratorio
+  :is(input:not([type="radio"], [type="checkbox"], [type="range"]), select, textarea) {
+  min-height: var(--lab-alvo);
+  font: inherit;
+  font-size: max(1rem, var(--fx-apoio));
+  color: var(--sz-ink);
+  border: var(--fx-contorno) solid var(--sz-line);
+  background: var(--sz-card);
+  border-radius: var(--fx-raio);
+}
+.kz-laboratorio input[type="range"] {
+  min-height: var(--lab-alvo);
+}
+.kz-laboratorio label:has(input[type="radio"]) {
+  min-height: var(--lab-alvo);
+  border-radius: var(--fx-raio);
+}
+.kz-laboratorio label:has(input[type="radio"]:checked) {
+  border-color: var(--sz-action);
+  background: var(--kz-acao-suave);
+}
+.kz-botao.kz-bancada-acao {
+  min-height: var(--lab-alvo);
+  min-width: min(100%, var(--lab-alvo));
+  padding: 0.4em 0.78em;
+  font-size: var(--fx-apoio);
+  font-weight: 850;
+  color: var(--kz-tinta);
+  background: var(--kz-cor);
+  border-radius: var(--fx-raio);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.kz-botao.kz-bancada-acao > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.42em;
+  min-width: 0;
+}
+.kz-bancada-acao svg {
+  width: 1.18em;
+  height: 1.18em;
+}
+.kz-bancada-acao[aria-pressed="true"] {
+  color: var(--sz-action);
+  background: var(--kz-acao-suave);
+  border-color: var(--sz-action);
+  box-shadow: inset 0 0 0 var(--fx-contorno) var(--sz-action);
+}
+.kz-bancada-acao:disabled {
+  opacity: 0.54;
+  cursor: not-allowed;
+}
+.kz-laboratorio :is(button, input, select, summary, textarea):focus-visible {
+  outline: 3px solid var(--sz-action);
+  outline-offset: 2px;
+}
+.kz-laboratorio :is(.sz-lab-topo, .sz-lab-rodape) {
+  gap: var(--lab-vao);
+  padding-bottom: var(--fx-relevo);
+  border: 0;
+}
+@container bancada (width < 56rem) {
+  .kz-lab-atual {
+    display: block;
+    margin-bottom: var(--lab-vao);
+    font-weight: 850;
+    color: var(--sz-action);
+  }
+  .sz-lab-etapa {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+  .kz-laboratorio nav span[aria-hidden] {
+    background: transparent;
+    color: inherit;
+    font-size: var(--fx-letra);
+    width: auto;
+  }
+  .kz-laboratorio nav [aria-current] span[aria-hidden] {
+    background: transparent;
+  }
+}
+@container bancada (width < 32rem) {
+  .sz-lab-topo > div,
+  .sz-lab-rodape {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sz-lab-topo .kz-bancada-acao > span {
+    flex-direction: column;
+  }
+  .sz-lab-topo .kz-bancada-acao,
+  .sz-lab-rodape .kz-bancada-acao {
+    padding-inline: 0.25em;
+  }
+  .sz-lab-rodape {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kz-laboratorio .grid:is(.sm\:grid-cols-2, .sm\:grid-cols-3, .md\:grid-cols-2) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* As cartas usam o mesmo relevo e os mesmos estados das escolhas no Kids.
+   A arte e a área de toque da peça continuam no espaço medido do tabuleiro. */
+.kz-carta.kz-jogo-acao {
+  --jogo-fundo: var(--sz-card);
+  --jogo-tinta: var(--sz-ink);
+  --jogo-degrau: var(--sz-card-step);
+  --jogo-borda: var(--sz-line);
+  --jogo-aro: var(--fx-contorno);
+  background: var(--jogo-fundo);
+  color: var(--jogo-tinta);
+  border-color: transparent;
+  border-radius: var(--fx-raio);
+  box-shadow:
+    0 0 0 var(--jogo-aro) var(--jogo-borda),
+    0 var(--fx-relevo) 0 var(--jogo-aro) var(--jogo-degrau);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.kz-jogo-acao[data-tom]:where(:not([data-tom="branco"], [data-tom="contorno"])) {
+  --jogo-aro: 0px;
+  --jogo-tinta: var(--kz-branco);
+}
+.kz-jogo-acao[data-tom="ilha"] {
+  --jogo-fundo: var(--fg-ilha, var(--sz-action));
+  --jogo-degrau: var(--fg-ilha-escura, var(--sz-action-step));
+}
+.kz-jogo-acao[data-tom="azul"] {
+  --jogo-fundo: var(--sz-action);
+  --jogo-degrau: var(--sz-action-step);
+}
+.kz-jogo-acao:is([data-tom="verde"], [data-tom="azulado"]) {
+  --jogo-fundo: var(--kz-verde);
+  --jogo-degrau: var(--kz-verde-degrau);
+}
+.kz-jogo-acao[data-tom="amarelo"] {
+  --jogo-fundo: var(--kz-amarelo);
+  --jogo-tinta: var(--kz-noite);
+  --jogo-degrau: var(--kz-amarelo-degrau);
+}
+.kz-jogo-acao[data-tom="roxo"] {
+  --jogo-fundo: var(--kz-roxo);
+  --jogo-degrau: var(--kz-roxo-degrau);
+}
+.kz-jogo-acao[data-tom="rosa"] {
+  --jogo-fundo: var(--kz-rosa);
+  --jogo-degrau: var(--kz-rosa-degrau);
+}
+.kz-jogo-acao[data-tom="laranja"] {
+  --jogo-fundo: var(--kz-laranja);
+  --jogo-degrau: var(--kz-laranja-degrau);
+}
+.kz-jogo-acao[data-tom="cinza"] {
+  --jogo-fundo: var(--sz-ink-muted);
+  --jogo-degrau: var(--sz-ink);
+}
+.kz-jogo-acao[data-tom="contorno"] {
+  --jogo-tinta: var(--sz-action);
+  --jogo-borda: var(--sz-action);
+}
+.kz-carta.kz-jogo-acao[aria-pressed="true"] {
+  --jogo-fundo: var(--kz-acao-suave);
+  --jogo-tinta: var(--sz-ink);
+  --jogo-borda: var(--sz-action);
+  --jogo-degrau: var(--sz-action-step);
+  --jogo-aro: calc(var(--fx-contorno) + 2px);
+}
+.kz-carta.kz-jogo-acao[data-resultado="certo"] {
+  --jogo-fundo: var(--kz-guardado-suave);
+  --jogo-tinta: var(--kz-guardado-texto);
+  --jogo-borda: var(--kz-verde);
+  --jogo-degrau: var(--kz-verde-degrau);
+  --jogo-aro: calc(var(--fx-contorno) + 2px);
+}
+.kz-carta.kz-jogo-acao:is([data-resultado="quase"], .fg-wrong) {
+  --jogo-fundo: var(--kz-quase-suave);
+  --jogo-tinta: var(--kz-quase-texto);
+  --jogo-borda: var(--kz-laranja);
+  --jogo-degrau: var(--kz-laranja-degrau);
+  --jogo-aro: calc(var(--fx-contorno) + 2px);
+}
+.kz-jogo-acao:disabled {
+  cursor: default;
+}
+.kz-jogo-acao:focus-visible,
+.kz-jogo .fg-stage button:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: calc(var(--fx-contorno) + 4px);
+}
+/* Compensa a escala do palco apenas nos comandos em fluxo. Em particular,
+   um teclado com posições absolutas não pode crescer por cima da próxima tecla. */
+.kz-jogo-acao[data-fluido] {
+  --jogo-escala: calc(var(--fg-escala, 1) * var(--fg-quadro, 1));
+  min-height: max(var(--fx-toque), calc(2.875rem / var(--jogo-escala)));
+  min-width: max(var(--fx-toque), calc(2.75rem / var(--jogo-escala)));
+  font-size: max(var(--fx-letra), calc(1rem / var(--jogo-escala)));
+}
+
+/* Nos quadros de coordenadas fixas, reservar altura para o desenho inteiro
+   mantém os comandos separados ao girar o aparelho. */
+@media (orientation: portrait) and (max-width: 36rem) {
+  .kz-palco:has(.sz-robo-direcao) {
+    min-height: 34rem;
+  }
+  .kz-palco:has([data-fg-quadro] .kz-jogo-acao) {
+    min-height: 30rem;
+  }
+}
+.kz-jogo-acao.sz-robo-direcao > span {
+  width: max(2.5rem, calc(2rem / var(--jogo-escala)));
+  height: max(2.5rem, calc(2rem / var(--jogo-escala)));
+}
+.kz-jogo-acao.sz-robo-direcao > span svg {
+  width: 80%;
+  height: 80%;
+}

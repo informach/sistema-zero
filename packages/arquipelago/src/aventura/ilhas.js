@@ -285,7 +285,7 @@ export async function montarIlhas(el, perfil) {
     hit.funcao = home ? 'morada' : 'sólido'
     hit.moverPara = (pos) => {
       navegante.mover(dados, pos.x, pos.z)
-      dados.base = pos.y - height / 2 + 0.08
+      dados.base = pos.y - height / 2 + A.RECUO_OBSTACULO
       hit.funcao = 'apoio'
       hit.setTranslation(pos)
       hit.setCollisionGroups(grupos(camada.apoio))
@@ -503,7 +503,7 @@ export async function montarIlhas(el, perfil) {
     if (personalizado) {
       hero = personalizado.grupo
       scene.add(hero)
-    } else hero = actor('hero', 1.62)
+    } else hero = actor('hero', A.ALTURA_AVATAR)
     capi = actor('capi', 1.67)
     pup = actor('dog', 0.8)
   }
@@ -3065,7 +3065,15 @@ export async function montarIlhas(el, perfil) {
       }
       if (ride.tipoParque && quadroLocal()) return
       if (ride?.type === 'sail')
-        canoa.apresentar({ u, hero, cam, ride, t: time, reduzir: opts.reduce })
+        canoa.apresentar({
+          u,
+          hero,
+          cam,
+          ride,
+          t: time,
+          reduzir: opts.reduce,
+          maos: personalizado?.maos,
+        })
       if (ride?.type === 'night') {
         cam.position.set(-102, land(-102, -636) + 1, -636)
         cam.lookAt(-101, land(-102, -636) + 6, -646)

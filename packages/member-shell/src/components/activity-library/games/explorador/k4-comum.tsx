@@ -4,6 +4,7 @@ import { k4TecladoMax } from '@sistemazero/core/activity-games/explorador/k4'
 import type { CSSProperties, ReactNode } from 'react'
 import { useEffect, useRef } from 'react'
 import { cn } from '../../../../lib/cn'
+import { ControleDoJogo } from '../faisca-game-kit'
 import { CORES, pos } from './a3-comum'
 import { LacunaAula, registroCom, type Teclado, type TemaAula, useTeclado } from './kit-aulas'
 import { BALOO, NUNITO } from './m1-pecas'
@@ -262,7 +263,10 @@ export function BotaoK4({
   children: ReactNode
 }>) {
   return (
-    <button
+    <ControleDoJogo
+      certo={estado === 'certo'}
+      errado={estado === 'errado'}
+      tom={estado === 'alvo' ? 'amarelo' : 'branco'}
       type="button"
       aria-label={label}
       disabled={disabled}
@@ -294,6 +298,6 @@ export function BotaoK4({
       }}
     >
       {children}
-    </button>
+    </ControleDoJogo>
   )
 }

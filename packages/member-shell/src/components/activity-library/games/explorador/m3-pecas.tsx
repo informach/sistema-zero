@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 import { cn } from '../../../../lib/cn'
-import { FaiscaEscala } from '../faisca-game-kit'
+import { ControleDoJogo, FaiscaEscala } from '../faisca-game-kit'
 
 /**
  * Peças de desenho do acampamento 3 do Explorador (E09–E12, roxo), com as cores e medidas dos
@@ -284,7 +284,9 @@ export function M3Cartas({
         const ok = on && certo
         const ruim = on && errado
         return (
-          <button
+          <ControleDoJogo
+            errado={ruim}
+            certo={ok}
             key={option}
             type="button"
             aria-label={`${option}`}
@@ -313,7 +315,7 @@ export function M3Cartas({
             }}
           >
             {option}
-          </button>
+          </ControleDoJogo>
         )
       })}
     </fieldset>

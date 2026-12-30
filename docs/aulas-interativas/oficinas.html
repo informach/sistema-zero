@@ -26,8 +26,8 @@ aside details>div{overflow:auto}button:hover,.links a:hover{box-shadow:0 2px 9px
 </style>
 <main><div class="top"><small>Sistema Zero · Equipe pedagógica</small><a href="#estudo">Estudo e fontes ↓</a></div>
 <h1>Oficinas por faixa</h1>
-<nav aria-label="Disciplina"><button aria-pressed="true">Digitação</button><button aria-pressed="false">Empreendedorismo</button></nav>
-<nav aria-label="Faixa"><button aria-pressed="true">Faísca</button><button aria-pressed="false">Explorador</button><button aria-pressed="false">Construtor</button><button aria-pressed="false">Inventor</button><button aria-pressed="false">Arquiteto</button><button aria-pressed="false">Visionário</button><button aria-pressed="false">Realizador</button></nav>
+<nav aria-label="Disciplina"><button type="button" aria-pressed="true">Digitação</button><button type="button" aria-pressed="false">Empreendedorismo</button></nav>
+<nav aria-label="Faixa"><button type="button" aria-pressed="true">Faísca</button><button type="button" aria-pressed="false">Explorador</button><button type="button" aria-pressed="false">Construtor</button><button type="button" aria-pressed="false">Inventor</button><button type="button" aria-pressed="false">Arquiteto</button><button type="button" aria-pressed="false">Visionário</button><button type="button" aria-pressed="false">Realizador</button></nav>
 <div aria-live="polite"><div class="book" data-band="0" data-area="digitacao" >
  <header><img loading="lazy" alt="Ilustração do curso de Digitação" src="faisca/digitacao/nativo/capa.jpg">
  <div><small>Faísca — 5–6 anos · 27 páginas</small>
@@ -663,11 +663,11 @@ aside details>div{overflow:auto}button:hover,.links a:hover{box-shadow:0 2px 9px
 </div></details></aside>
 </main><script>
 const navs=[...document.querySelectorAll('nav')],state=[0,0];
-navs.forEach((nav,i)=>[...nav.children].forEach((btn,n)=>btn.onclick=()=>{
+for(const [i,nav] of navs.entries())for(const [n,btn] of [...nav.children].entries())btn.onclick=()=>{
  state[i]=n;
  for(const item of nav.children)item.setAttribute('aria-pressed',String(item===btn));
- document.querySelectorAll('.book').forEach(b=>b.hidden=Number(b.dataset.band)!==state[1]||b.dataset.area!==['digitacao','empreendedorismo'][state[0]]);
-}));
+ for(const b of document.querySelectorAll('.book'))b.hidden=Number(b.dataset.band)!==state[1]||b.dataset.area!==['digitacao','empreendedorismo'][state[0]];
+};
 if(location.hash==='#empreendedorismo')navs[0].children[1].click();
 const study=document.querySelector('aside details');
 if(location.hash==='#estudo')study.open=true;

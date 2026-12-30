@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { alturaDaAgua, navegavel, passeio, perfilDaAgua } from './aguas'
+import { montarRemo } from './apresentacao/remada'
 import { direcao } from './interacoes'
 
 export function trajetoLivre(u, x, z, i, land) {
@@ -12,7 +13,7 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
   const casco = new T.Group()
   scene.add(casco)
   shape('casco', 0, 0, 0, 0.86, 0, casco)
-  const remo = shape('remoTemplo', 0.66, 0.73, 0.25, 0.1, 0, casco)
+  const remar = montarRemo(shape('remoTemplo', 0, 0, 0, 0.1, 0, casco))
   const banco = new T.Vector3()
   const eixo = new T.Vector3()
   casco.visible = false
@@ -126,7 +127,7 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
     if (reduzir) ride.camera = 0
     ride.altura += ((ride.guiado && !reduzir ? 3.85 : 5.4) - ride.altura) * Math.min(1, dt * 5)
   }
-  function apresentar({ u, hero, cam, ride, t, reduzir }) {
+  function apresentar({ u, hero, cam, ride, t, reduzir, maos }) {
     const tipo = perfilDaAgua(u.x, u.z)
     const tempo = reduzir ? 0 : t
     const dx = Math.sin(ride.rumo),
@@ -146,12 +147,11 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
       reduzir ? 0 : Math.atan2(esquerda - direita, 1.1) - 0.11 * curva,
       'YXZ',
     )
-    remo.rotation.x = ride.vel > 0.15 ? -0.69 + Math.sin(tempo * 4) * 0.55 : 0
-    remo.rotation.y = ride.vel > 0.15 ? 0.25 * Math.cos(tempo * 4) : 0
     // Assento dianteiro no sistema local do casco. Inclinação e movimento juntos.
     banco.set(0, 0.506, -0.85).applyQuaternion(casco.quaternion).add(casco.position)
     hero.position.copy(banco)
     hero.quaternion.copy(casco.quaternion).multiply(eixoQuat)
+    remar(tempo, ride.vel, reduzir, maos)
     const recuo = cam.aspect < 0.84 ? 10.8 : 8.5
     eixo.set(Math.sin(ride.camera) * recuo, ride.altura, Math.cos(ride.camera) * recuo)
     cam.position.copy(eixo).add(casco.position)

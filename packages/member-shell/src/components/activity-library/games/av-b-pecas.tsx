@@ -4,6 +4,7 @@ import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { CasaArte, Encaixada, PedraArte } from './faisca-arte'
+import { ControleDoJogo } from './faisca-game-kit'
 
 /**
  * Peças de desenho dos jogos 05–08 do Faísca Avançado (grupo B), com o visual dos protótipos do
@@ -402,7 +403,9 @@ export function CartasDoCanvas({
         const ruim = on && marks.has(`carta-${option}`)
         const ok = on && passou
         return (
-          <button
+          <ControleDoJogo
+            errado={ruim}
+            certo={ok}
             key={option}
             type="button"
             aria-label={`${option}`}
@@ -436,7 +439,7 @@ export function CartasDoCanvas({
             >
               {option}
             </span>
-          </button>
+          </ControleDoJogo>
         )
       })}
     </fieldset>

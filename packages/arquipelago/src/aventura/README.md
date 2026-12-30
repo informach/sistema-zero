@@ -145,6 +145,8 @@ bun test tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/ap
 bun run build
 node node_modules/playwright-core/cli.js install chromium
 ROTA=parque bun run test:aventura
+ROTA=canoa bun run test:aventura
+ROTA=canoa ANIMAR=1 bun run test:aventura
 ROTA=projetos MOBILE=1 bun run test:aventura
 ROTA=controles bun run test:aventura
 ROTA=viagens VIS=1 LIST=construtor bun run test:aventura
@@ -194,3 +196,16 @@ Para regenerar a reserva, execute `node scripts/gerar-reserva.mjs <pasta>` com a
 - Execute `bun run build` e instale o Chromium do Playwright. Em `ROTA=destinos bun run test:aventura`, mantenha a lista de faixas completa para percorrer 217 chegadas. O teste compara cada desembarque com o arquivo de referência, verifica o foco usando Enter, mede os alvos de toque e simula o controle analógico em duas orientações. A rotação cobre os dois lotes, as duas margens da ponte, o castelo e setores do Bosque. Alterar os destinos requer revisar a referência.
 - Use `VIS=1 ANIMAR=1 ROTA=poses LIST=construtor PICS=<pasta> bun run test:aventura` com e sem `AVATAR_QA_DIR`. As respostas 404 do catálogo são deliberadas na segunda execução. O modo de diagnóstico com `?depurarIlhas=1&poses` registra frente, perfil e costas do mesmo instante. A ação de captura faz desenhos adicionais. Exclua esses quadros das medições de desempenho.
 - A verificação com dados de ensaio prepara a ponte aberta para alcançar o Bosque. Os resultados de navegador não atestam fluidez de GPU física, conforto ou compreensão por uma criança.
+
+### Remada
+
+O casco calcula o movimento e a câmera. O módulo `apresentacao/remada.ts` orienta a pá e posiciona os braços nos encaixes da haste usando os comprimentos reais do esqueleto. A correção é visual e é retirada antes de cada atualização da animação. O modo de movimento reduzido mantém a pegada em repouso. Se a arte do remo mudar, rever o eixo, o centro, a folga no casco e os alcances em `tests/remada.test.ts`. O ensaio `ROTA=canoa` mede a mudança da posição do avatar no modo manual e na retomada do passeio guiado nos três pontos de embarque.
+
+### Conferência antes da homologação em aparelhos
+
+- A unidade de altura do personagem na aventura é o metro. Use `ALTURA_AVATAR` para os dois modelos e para a cápsula. A distância do pé ao centro inclui a semiesfera. `RECUO_OBSTACULO` é quanto a base do obstáculo entra no solo. Compense o recuo nos objetos que começam acima da cabeça. O construtor usa o diâmetro com a folga de contato ao conferir passagem entre móveis. Verifique os vãos e os quatro giros em `tests/medidas-das-ilhas.test.js`.
+- A câmera pode girar até o limite de atualização do descarte de instâncias. A margem de segurança depende da distância ao objeto e do arco desse giro. Mudança de projeção exige atualização imediata. `tests/visibilidade-camera.test.js` cobre a borda distante, a inclinação lateral e a orientação da tela.
+- `ROTA=nado bun run test:aventura` confere a passagem para água profunda e a volta a pé em cada margem, no modo inicial e após alternar a redução de movimento. Em `ROTA=controles`, cada combinação precisa produzir deslocamento próprio. A última entrada válida de uma combinação anterior não serve de prova.
+- `ROTA=recuperar` cancela uma sessão durante duas leituras em paralelo e simula um arquivo ausente na tentativa seguinte. Confira a retomada e a gravação de um único passeio. A mensagem de erro de integridade é esperada na simulação da resposta 404.
+- Para medir retenção, use `ROTA=viagens MEMORIA=1 VIS=1 MINUTOS=45 LIST=explorador bun run test:aventura`. A cada cinco viagens, o navegador força coleta e registra memória, nós, documentos e ouvintes. Compare a mesma ilha nas viagens 5/15/25 ou 10/20/30. Exclua esse ensaio da avaliação de FPS.
+- Preserve o pacote anterior até concluir a comparação em aparelhos e o teste de progresso entre dispositivos. Use o perfil de homologação autorizado. Registre compilação, faixa, aparelho, navegador, roteiro, resultado e evidências sem dados pessoais.

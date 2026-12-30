@@ -7,7 +7,7 @@ import {
   parseDice,
 } from '@sistemazero/core/activity-labs/client/reasoning/dice'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, Controls, NumberField, panelClass, Stat } from './controls'
 export function DiceTool({ launch, state: raw, onChange, hideResults = false }: LabToolProps) {
   const state = parseDice(launch, raw)
@@ -90,14 +90,14 @@ export function DiceTool({ launch, state: raw, onChange, hideResults = false }: 
           max={1000}
           onChange={(trials) => onChange({ ...state, trials })}
         />
-        <Button
+        <BotaoDaBancada
           variant="outline"
           className={buttonClass}
           type="button"
           onClick={() => onChange({ ...state, seed: (state.seed % 2147483645) + 1 })}
         >
           Gerar outra amostra com o mesmo tamanho
-        </Button>
+        </BotaoDaBancada>
       </Controls>
       <Stat>
         A soma {state.sum} apareceu {metrics.observed} vezes em {state.trials} rodadas.

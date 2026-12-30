@@ -18,6 +18,8 @@ assert.ok(
     'projetos',
     'controles',
     'viagens',
+    'canoa',
+    'nado',
     'repetir',
     'recuperar',
     'reversao',
@@ -86,7 +88,15 @@ const bandas = [
       }
       return r.fulfill({ path: dist + f })
     })
-    const diagnostico = ['controles', 'viagens', 'repetir', 'destinos', 'poses'].includes(modo)
+    const diagnostico = [
+      'controles',
+      'canoa',
+      'nado',
+      'viagens',
+      'repetir',
+      'destinos',
+      'poses',
+    ].includes(modo)
     await p.goto(
       'http://localhost/' +
         (diagnostico
@@ -212,7 +222,31 @@ const bandas = [
         console.log('OK reversão', f)
         continue
       }
-      if (modo === 'recuperar') falhar = true
+      if (modo === 'recuperar') {
+        // Interrompa a sessão com as duas transferências bloqueadas. Nenhuma
+        // delas pode chegar à montagem, mesmo que uma nova sessão já exista.
+        await p.evaluate(() => {
+          const buscar = window.fetch
+          window.pendentes = []
+          window.fetch = (url, init) => {
+            if (!/arquivo-[a-z0-9]+\.json$/.test(String(url))) return buscar(url, init)
+            window.pendentes.push(init.signal)
+            if (window.pendentes.length === 2) window.fetch = buscar
+            return new Promise((_, reject) => {
+              init.signal.addEventListener('abort', () => reject(init.signal.reason), {
+                once: true,
+              })
+            })
+          }
+        })
+        await p.evaluate((f) => start(f), f)
+        await p.waitForFunction(() => pendentes.length === 2, null, { timeout: 90000 })
+        assert.equal(await p.locator('#dial button').count(), 0)
+        await p.evaluate(() => running.desmontar())
+        await p.waitForFunction(() => pendentes.every((s) => s.aborted), null, { timeout: 5000 })
+        console.log('OK cancelamento', f)
+        falhar = true
+      }
       await p.evaluate((f) => start(f), f)
       if (modo === 'recuperar') {
         const tentar = p.getByRole('button', { name: 'Tentar de novo', exact: true })
@@ -544,7 +578,63 @@ const bandas = [
             replay = JSON.parse(fs.readFileSync(await d.path()))
           return replay
         }
-        if (modo === 'destinos') {
+        if (modo === 'nado') {
+          const conferir = async (estado) => {
+            await quadros()
+            const { trilha } = await coletar()
+            const ponto = trilha.at(-1)
+            assert.ok(ponto.slice(0, 6).every(Number.isFinite))
+            assert.equal(ponto[6], estado)
+            return ponto
+          }
+          for (const alternar of [false, true]) {
+            if (alternar) await seq('help reduce close')
+            for (const local of ['0:5', '1:2', '0:15']) {
+              const [ilha, lugar] = local.split(':')
+              await seq(`map mapTab:${ilha} place:${lugar} nadar`)
+              await p.locator('#dial').getByText('Nadando').waitFor({ timeout: 60000 })
+              const agua = await conferir('nadar')
+              await click('margem')
+              await p.locator('[data-id="margem"]').waitFor({ state: 'detached' })
+              const terra = await conferir('livre')
+              assert.ok(Math.hypot(agua[0] - terra[0], agua[2] - terra[2]) > 0.1)
+              assert.equal(terra[2] < -300, ilha === '1')
+              console.log('OK nado', f, local, alternar ? 'alternado' : 'inicial')
+            }
+          }
+        } else if (modo === 'canoa') {
+          for (const local of ['0:5', '1:2', '0:15']) {
+            const [ilha, lugar] = local.split(':')
+            await seq(`map mapTab:${ilha} place:${lugar} activity`)
+            if (await p.locator('[data-id="remar"]').count()) await click('remar')
+            // A canoa independe do controlador da cápsula. Medir a trajetória
+            // exibida durante a remada e a volta ao roteiro automático.
+            const posicao = async () => {
+              await quadros()
+              const { trilha } = await coletar()
+              const ponto = trilha.at(-1)
+              assert.equal(ponto[6], 'sail')
+              assert.ok(ponto.slice(0, 6).every(Number.isFinite))
+              return ponto
+            }
+            const distancia = (a, b) => Math.hypot(b[0] - a[0], b[2] - a[2])
+            const inicio = await posicao()
+            await p.keyboard.down('d')
+            await quadros()
+            await p.waitForTimeout(420)
+            await p.keyboard.up('d')
+            const remada = await posicao()
+            assert.ok(distancia(inicio, remada) > 0.05, local + ' • remada')
+            await click('guiar')
+            await p.waitForTimeout(380)
+            const guia = await posicao()
+            assert.ok(distancia(remada, guia) > 0.05, local + ' • guia')
+            await click('exitride')
+            await quadros()
+            assert.equal(await p.locator('[data-id="remar"],[data-id="guiar"]').count(), 0)
+            console.log('OK canoa', f, local)
+          }
+        } else if (modo === 'destinos') {
           const tamanho = p.viewportSize()
           const alvos = async (seletor) => {
             const pequenos = await p.locator(seletor).evaluateAll((els) =>
@@ -771,6 +861,8 @@ const bandas = [
           assert.ok(Number.isFinite(duracao) && duracao >= 0)
           const inicio = performance.now()
           await c.send('Performance.enable')
+          if (process.env.MEMORIA)
+            await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
           for (let i = 0; i < 30; i++) {
             await seq(`map mapTab:${i % 2} place:0`)
             await quadros()
@@ -800,6 +892,21 @@ const bandas = [
             if (i % 5 === 4) {
               const dados = await coletar()
               pontos.push(dados.recursos)
+              if (process.env.MEMORIA) {
+                // A coleta forçada altera o tempo do quadro. Separar do ensaio de fluidez.
+                await c.send('HeapProfiler.collectGarbage')
+                const info = await c.send('Runtime.getHeapUsage')
+                const dom = await c.send('Memory.getDOMCounters')
+                console.log(
+                  'retido',
+                  i + 1,
+                  JSON.stringify({
+                    js: info.usedSize,
+                    buffers: info.backingStorageSize,
+                    ...dom,
+                  }),
+                )
+              }
               console.log('viagem', f, i + 1, JSON.stringify(dados.recursos))
             }
           }
@@ -857,6 +964,7 @@ const bandas = [
           )
           console.log('recuperou', f, JSON.stringify(rec.recursos))
         } else {
+          let ultimoPasso = 0
           for (let nivel = 0; nivel < 3; nivel++) {
             await click('help qualidade')
             const qualidade = await p.locator('[data-id=qualidade]').textContent()
@@ -890,22 +998,24 @@ const bandas = [
                   else await p.keyboard.up('w')
                   await quadros()
                   assert.ok(diag.includes('livre'))
+                  const { registros } = await coletar()
+                  assert.ok(
+                    registros.some(
+                      (a) =>
+                        a.tick > ultimoPasso &&
+                        a.p[2] < -323 === Boolean(ilha) &&
+                        Math.hypot(a.v[0], a.v[2]) > 0.01 &&
+                        (touch ? a.joy[0] > 0.05 : a.teclas.includes('w')),
+                    ),
+                    'Sem deslocamento • ' + [f, reduce, ilha, touch, qualidade].join('/'),
+                  )
+                  ultimoPasso = registros.at(-1).tick
                   console.log('controle', f, reduce, ilha, touch, qualidade, diag.split('\n')[6])
                 }
               }
             }
             await click('help reduce close')
             const replay = await coletar()
-            const mov = replay.registros.filter((a) => Math.hypot(a.v[0], a.v[2]) > 0.01)
-            for (const bosque of [true, false])
-              for (const toque of [true, false])
-                assert.ok(
-                  mov.some(
-                    (a) =>
-                      a.p[2] < -323 === bosque &&
-                      (toque ? a.joy[0] > 0.05 : a.teclas.includes('w')),
-                  ),
-                )
             console.log('OK', f, qualidade, replay.registros.length, JSON.stringify(replay.carga))
           }
         }

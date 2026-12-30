@@ -6,7 +6,7 @@ import { type ReactNode, useId, useState } from 'react'
 export const fieldClass =
   'min-h-11 rounded-2xl border-2 border-border bg-card px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 export const buttonClass = `${fieldClass} min-h-11 font-semibold disabled:opacity-50`
-export const panelClass = 'rounded-3xl border-2 border-border bg-card p-4'
+export const panelClass = 'sz-lab-painel rounded-3xl border-2 border-border bg-card p-4'
 
 export function NumberField({
   label,

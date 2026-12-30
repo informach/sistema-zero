@@ -3,6 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { useCallback, useContext, useState } from 'react'
 import { cn } from '../../../../lib/cn'
+import { ControleDoJogo } from '../faisca-game-kit'
 import { FormatoDoPalco } from '../formato-do-palco'
 import { BALOO, COR, NUNITO, Quadro, useRetrato } from './m1-pecas'
 
@@ -1581,7 +1582,8 @@ export function TecladoAula({
 }>) {
   if (!teclado.alvo || disabled) return null
   const tecla = (conteudo: ReactNode, rotulo: string, acao: () => void, tipo?: 'ok' | 'apaga') => (
-    <button
+    <ControleDoJogo
+      tom={tipo === 'ok' ? 'verde' : 'branco'}
       key={rotulo}
       type="button"
       aria-label={rotulo}
@@ -1603,7 +1605,7 @@ export function TecladoAula({
       }}
     >
       {conteudo}
-    </button>
+    </ControleDoJogo>
   )
   return (
     <div
