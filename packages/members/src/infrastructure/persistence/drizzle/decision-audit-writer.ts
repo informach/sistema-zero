@@ -40,6 +40,7 @@ function mapPair(rows: Row[]) {
  */
 export class DecisionAuditWriter {
   private readonly pending = new Map<string, Pending>()
+  private readonly writingMaps = new Map<string, number>()
   private since = performance.now()
   private rows = 0
   private writes = 0
@@ -49,6 +50,7 @@ export class DecisionAuditWriter {
   private slowLibraryReads = 0
   private peakLibraryRead = 0
   private mapReads = 0
+  private mapInserts = 0
   private slowMapReads = 0
   private peakMapRead = 0
 
@@ -58,38 +60,50 @@ export class DecisionAuditWriter {
   ) {}
 
   append(row: Row, dispatch?: 'map_read'): Promise<void> {
-    // A tela aguarda uma única leitura. Não pagar 20 ms para formar um lote
-    // inexistente, nem fragmentar uma listagem que por acaso esteja em curso.
-    if (
-      dispatch === 'map_read' &&
-      row.resource.kind === 'activity_library' &&
-      row.action === 'read'
-    )
-      return this.persist([row], true)
-    const key = `${row.actorUserId}:${row.profileId}`
+    const map =
+      dispatch === 'map_read' && row.resource.kind === 'activity_library' && row.action === 'read'
+    const key = `${map ? 'map' : 'page'}:${row.actorUserId}:${row.profileId}`
+    // A primeira leitura vai direto para o banco. Se o mesmo perfil abrir
+    // outras enquanto o INSERT está em voo, juntá-las apenas até ele sair,
+    // até quatro linhas ou até o limite curto. Uma listagem segue independente.
+    if (map && !this.writingMaps.has(key)) return this.writeMaps(key, [row])
     let batch = this.pending.get(key)
     if (!batch) {
       batch = {
         rows: [],
         done: Promise.withResolvers<void>(),
         timer: setTimeout(
-          () => this.flush(key),
-          row.resource.kind === 'activity_library' ? LIBRARY_WINDOW_MS : WINDOW_MS,
+          () => this.flush(key, map),
+          !map && row.resource.kind === 'activity_library' ? LIBRARY_WINDOW_MS : WINDOW_MS,
         ),
       }
       this.pending.set(key, batch)
     }
     batch.rows.push(row)
-    if (batch.rows.length === LIMIT || mapPair(batch.rows)) this.flush(key)
+    if (batch.rows.length === LIMIT || mapPair(batch.rows)) this.flush(key, map)
     return batch.done.promise
   }
 
-  private flush(key: string) {
+  private async writeMaps(key: string, rows: Row[]) {
+    this.writingMaps.set(key, (this.writingMaps.get(key) ?? 0) + 1)
+    try {
+      await this.persist(rows, true)
+    } finally {
+      const left = this.writingMaps.get(key)! - 1
+      if (left) this.writingMaps.set(key, left)
+      else this.writingMaps.delete(key)
+      // Cada lote é independente. Mesmo um erro libera o próximo, sem reenvio.
+      this.flush(key, true)
+    }
+  }
+
+  private flush(key: string, map: boolean) {
     const batch = this.pending.get(key)
     if (!batch) return
     this.pending.delete(key)
     clearTimeout(batch.timer)
-    void this.persist(batch.rows).then(batch.done.resolve, batch.done.reject)
+    const write = map ? this.writeMaps(key, batch.rows) : this.persist(batch.rows)
+    void write.then(batch.done.resolve, batch.done.reject)
   }
 
   private async persist(rows: Row[], map = false) {
@@ -100,8 +114,9 @@ export class DecisionAuditWriter {
     const end = performance.now()
     const elapsed = end - start
     if (map) {
-      this.mapReads++
-      if (elapsed >= 500) this.slowMapReads++
+      this.mapInserts++
+      this.mapReads += rows.length
+      if (elapsed >= 500) this.slowMapReads += rows.length
       this.peakMapRead = Math.max(this.peakMapRead, elapsed)
     }
     this.rows += rows.length
@@ -126,12 +141,13 @@ export class DecisionAuditWriter {
       slowLibraryReads: this.slowLibraryReads,
       peakLibraryReadMs: Math.round(this.peakLibraryRead),
       mapReads: this.mapReads,
+      mapInserts: this.mapInserts,
       slowMapReads: this.slowMapReads,
       peakMapReadMs: Math.round(this.peakMapRead),
     })
     this.rows = this.writes = this.slow = this.peak = 0
     this.libraryReads = this.slowLibraryReads = this.peakLibraryRead = 0
-    this.mapReads = this.slowMapReads = this.peakMapRead = 0
+    this.mapInserts = this.mapReads = this.slowMapReads = this.peakMapRead = 0
     this.since = end
   }
 }

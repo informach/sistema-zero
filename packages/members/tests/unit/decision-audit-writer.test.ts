@@ -173,3 +173,72 @@ test('a leitura imediata propaga erro de gravação sem repetir', async () => {
   await expect(writer.append({ ...row(), resource }, 'map_read')).rejects.toThrow('SQL')
   expect(count).toBe(1)
 })
+
+const mapRead = (actor = actorUserId, profile = profileId) => ({
+  ...row(actor, profile),
+  resource: {
+    kind: 'activity_library',
+    libraryId: randomUUID(),
+    catalogAudience: 'family',
+  } as const,
+})
+
+test('rajada de mapas mantém todas as decisões, perfis e confirmações independentes', async () => {
+  const first = Promise.withResolvers<void>()
+  const second = Promise.withResolvers<void>()
+  const writes: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((r) => r.id))
+    if (writes.length === 1) await first.promise
+    if (writes.length === 2) await second.promise
+  })
+  const maps = Array.from({ length: 5 }, () => mapRead())
+  let count = 0
+  const pending = maps.map((m) => writer.append(m, 'map_read').then(() => count++))
+  const other = mapRead(randomUUID()),
+    child = mapRead(actorUserId, randomUUID())
+  await Promise.all([other, child].map((m) => writer.append(m, 'map_read')))
+  expect(writes).toEqual([[maps[0]!.id], maps.slice(1).map((m) => m.id), [other.id], [child.id]])
+  expect(count).toBe(0)
+  second.resolve()
+  await Promise.all(pending.slice(1))
+  expect(count).toBe(4)
+  first.resolve()
+  await pending[0]
+  expect(count).toBe(5)
+})
+
+test('um mapa isolado não fica atrás de um INSERT travado e a falha não repete nem prende o próximo', async () => {
+  const slow = Promise.withResolvers<void>()
+  const writes: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((r) => r.id))
+    if (writes.length === 1) await slow.promise
+  })
+  const [first, next, after] = [mapRead(), mapRead(), mapRead()] as const
+  const old = writer.append(first, 'map_read')
+  await writer.append(next, 'map_read')
+  expect(writes).toEqual([[first.id], [next.id]])
+  slow.reject(new Error('indeterminado'))
+  await expect(old).rejects.toThrow('indeterminado')
+  const last = writer.append(after, 'map_read')
+  expect(writes.at(-1)).toEqual([after.id])
+  await last
+  expect(writes).toHaveLength(3)
+})
+
+test('erro do lote de mapas não desfaz o primeiro nem confirma uma parte do lote', async () => {
+  const commit = Promise.withResolvers<void>()
+  const writes: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.map((r) => r.id))
+    if (writes.length === 1) await commit.promise
+    else throw new Error('falha')
+  })
+  const pending = Promise.allSettled(
+    [mapRead(), mapRead(), mapRead()].map((m) => writer.append(m, 'map_read')),
+  )
+  commit.resolve()
+  expect((await pending).map((r) => r.status)).toEqual(['fulfilled', 'rejected', 'rejected'])
+  expect(writes.map((r) => r.length)).toEqual([1, 2])
+})
