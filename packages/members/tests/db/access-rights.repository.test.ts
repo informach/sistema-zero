@@ -179,7 +179,7 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
     }
     await migrate(connection.db, options)
     await migrate(connection.db, options)
-    repository = new DrizzleAccessRightsRepository(connection.db)
+    repository = new DrizzleAccessRightsRepository(connection.db, undefined, connection.sql)
   }, 60_000)
 
   afterAll(async () => {
@@ -270,6 +270,27 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
           r.decision.status === 'denied',
       ),
     ).toBe(true)
+  })
+
+  test('a gravação preparada preserva exatamente os valores da gravação do Drizzle', async () => {
+    const owner = randomUUID()
+    const txRepository = new DrizzleAccessRightsRepository(current().db)
+    const input = {
+      actorUserId: owner,
+      selection: { profileId, resource: game, action: 'read' as const },
+      decision: { status: 'denied' as const, reason: 'not_covered' as const },
+      at: new Date('2026-12-30T02:17:43.123-03:00'),
+    }
+    const ids = [randomUUID(), randomUUID()]
+    await Promise.all(
+      [repository, txRepository].map((repo, i) => repo.recordDecision({ ...input, id: ids[i]! })),
+    )
+    const rows = await current()
+      .db.select()
+      .from(accessDecisionAudit)
+      .where(eq(accessDecisionAudit.actorUserId, owner))
+    expect(rows.map((r) => r.id).sort()).toEqual(ids.sort())
+    expect(rows[0]).toEqual({ ...rows[1]!, id: rows[0]!.id })
   })
 
   test('retry é idempotente, mudança de payload não reaproveita a mesma operação', async () => {

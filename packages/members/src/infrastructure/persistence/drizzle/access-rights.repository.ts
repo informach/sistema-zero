@@ -30,7 +30,7 @@ import {
   replay,
   sourceKey,
 } from './access-source-ledger'
-import type { Database } from './db'
+import type { Database, PgClient } from './db'
 import { DecisionAuditWriter } from './decision-audit-writer'
 import { legacySourceCurrentPredicate } from './legacy-access-source-state'
 import { allocateProfileInSource, endProfileAllocation } from './profile-allocation-state'
@@ -55,9 +55,30 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
   constructor(
     private readonly db: Database,
     logger?: Logger,
+    pool?: PgClient,
   ) {
     this.audit = new DecisionAuditWriter(async (rows) => {
-      await this.db.insert(accessDecisionAudit).values(rows)
+      // Só a composição dona do pool prepara o INSERT recorrente. Quem recebeu
+      // uma transação mantém a gravação nela, inclusive no rollback.
+      if (!pool) {
+        await this.db.insert(accessDecisionAudit).values(rows)
+        return
+      }
+      // Os valores são parâmetros. O adaptador do Drizzle entrega JSON e datas
+      // como texto ao postgres.js. O mesmo formato vale para cada linha do lote.
+      await pool`insert into members.access_decision_audit
+        (id, actor_user_id, profile_id, resource, action, decision, decided_at)
+        values ${pool(
+          rows.map((r) => [
+            r.id,
+            r.actorUserId,
+            r.profileId,
+            JSON.stringify(r.resource),
+            r.action,
+            JSON.stringify(r.decision),
+            r.decidedAt.toISOString(),
+          ]),
+        )}`
     }, logger)
   }
 
