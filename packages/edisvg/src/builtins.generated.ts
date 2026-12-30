@@ -18,9 +18,9 @@ export const BUILTIN_ART = {
     "format": "edi-animation",
     "version": 1,
     "title": "celebrando · Celebrar",
-    "url": "/edisvg/celebrating.c140905e2063.edi-animation.json",
-    "sha256": "c140905e206310626d3361d30aff132a62199e283844572df4692182be847575",
-    "bytes": 68813,
+    "url": "/edisvg/celebrating.9d520e9b6a99.edi-animation.json",
+    "sha256": "9d520e9b6a99502be76c7a8214186c3d476dee47aafcb77b7f504517b5c7e0e6",
+    "bytes": 85611,
     "poster": {
       "url": "/edisvg/celebrating.8d9847e81192.webp",
       "width": 512,
