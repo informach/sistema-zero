@@ -147,6 +147,19 @@ async function avaliarCurso(page, faixa, foto) {
     await clicar('Gostei muito')
     await clicar('Pronto!')
   } else {
+    const conferirEstrelas = async () => {
+      const medidas = await janela.locator('.kz-nota-em-estrelas button').evaluateAll((botoes) =>
+        botoes.map((botao) => {
+          const { left, right, width } = botao.getBoundingClientRect()
+          const caixa = botao.closest('dialog').getBoundingClientRect()
+          return left >= caixa.left && right <= caixa.right && width >= 40
+        }),
+      )
+      assert.equal(medidas.length, 5)
+      assert.ok(medidas.every(Boolean), 'as cinco estrelas devem caber na janela de avaliação')
+    }
+    await conferirEstrelas()
+    await comApoiosAmpliados(page, conferirEstrelas)
     await clicar(/^4 estrelas/)
     const explorador = faixa === 'explorador'
     if (explorador) {
@@ -221,6 +234,41 @@ await runKidsComponentBrowser(
               .waitFor()
             // A espera só aparece depois de 0,4 s.
             await page.waitForTimeout(tela === 'retomada' ? 900 : 250)
+            if (nome === 'ProjetoIsso' || nome === 'ProjetoFalta') {
+              await comApoiosAmpliados(page, async () => {
+                const resposta = page.locator('.kz-aula-resposta')
+                await resposta.waitFor()
+                await page.waitForFunction(() => {
+                  const aula = document.querySelector('.kids-aula')
+                  const faixa = document.querySelector('.kz-aula-resposta')
+                  return parseFloat(getComputedStyle(aula).paddingBottom) >= faixa.offsetHeight
+                })
+              })
+            }
+            if (tela === 'desafio' && faixa === 'arquiteto') {
+              const conferirOutros = async () => {
+                const textos = page.locator('.kz-outros-desafios .kz-apoio')
+                assert.ok((await textos.count()) > 0)
+                assert.ok(
+                  await textos.evaluateAll((itens) =>
+                    itens.every((el) => el.scrollWidth <= el.clientWidth + 1),
+                  ),
+                  'o selo da matéria espreme a descrição do desafio',
+                )
+              }
+              await conferirOutros()
+              await comApoiosAmpliados(page, conferirOutros)
+            }
+            if (tela === 'curso' && largura <= 368) {
+              await comApoiosAmpliados(page, async () => {
+                const cabe = await page
+                  .locator('.kz-aula-agora .kz-apoio')
+                  .evaluateAll((tempos) =>
+                    tempos.every((tempo) => tempo.scrollWidth <= tempo.clientWidth + 1),
+                  )
+                assert.ok(cabe, 'a duração da aula não cabe entre o número e o selo')
+              })
+            }
             if (
               faixa === 'faisca' &&
               ['InicioPrimeira', 'Aprender', 'ParaFazer', 'ParaFazerNao'].includes(nome)

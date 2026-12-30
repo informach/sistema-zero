@@ -22,13 +22,14 @@ export function partidaDoJogo(
     onExit: sair,
     exemplo: jogo.faixa === 'faisca' ? undefined : exemploDaRodada,
     adult: ({ done }) => <AdultoDoJogo content={view.content} mecanica={mecanica} feitas={done} />,
-    finish: (_, { busy, playAgain, error }) => (
+    finish: (_, { busy, playAgain, error, acabouDeJogar }) => (
       <FimDoJogoDaTrilha
         content={view.content}
         mecanica={mecanica}
         libraryId={view.attempt.libraryId}
         de={de}
         voltar={voltar}
+        acabouDeJogar={acabouDeJogar}
         ocupado={busy}
         erro={error}
         onJogarDeNovo={playAgain}

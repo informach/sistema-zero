@@ -1650,6 +1650,9 @@
         & .kz-montar__mesa {
           padding: 1.5rem 1.75rem;
         }
+        & .kz-montar__mesa:has(.kz-setas, fieldset.kz-dois) {
+          scroll-padding-block-start: 32.5rem;
+        }
         & .kz-montar__palco:not(:has(.kz-lembrete)) {
           height: auto;
           padding: 1.125rem;
@@ -1727,9 +1730,15 @@
       [data-band]:not([data-band="faisca"]) .kz-montar[data-montando="personagem"] {
         & .kz-montar__mesa {
           padding: 1.5rem 1.75rem;
+          /* Ao focar uma peça, deixe-a na área livre entre o personagem e os botões. */
+          --kz-altura-personagem: 32.5rem;
+          scroll-padding-block-start: var(--kz-altura-personagem);
+          &:has(.kz-montar__pe[data-preso]) {
+            scroll-padding-block-end: calc(var(--fx-toque-g) + var(--fx-vao));
+          }
         }
         & .kz-montar__palco {
-          height: 32.5rem;
+          height: var(--kz-altura-personagem);
           padding: 1.125rem;
         }
         & .kz-montar__painel {
@@ -2375,6 +2384,36 @@
     > .kz-botao:last-child
     > svg {
     display: none;
+  }
+}
+
+/* Ao navegar com foco, a cena fixa não deve cobrir os controles do móvel. */
+@media (height >= 32rem) {
+  @container kz-montar (width < 40rem) {
+    [data-montando="quarto"] .kz-montar__mesa:has(.kz-setas, fieldset.kz-dois) {
+      scroll-padding-block-start: clamp(17rem, 50dvh, 36rem);
+    }
+  }
+}
+
+/* As quatro ações da peça de parede continuam em duas colunas no celular. */
+@container kz-montar (width < 23rem) {
+  [data-montando="quarto"] fieldset.kz-dois > .kz-botao {
+    flex-direction: column;
+    gap: 0.25em;
+    padding: 0.5em 0.25em;
+  }
+}
+
+/* Com os dois botões da prova em coluna, mantenha a lista acessível entre a cena e o rodapé. */
+@media (height < 42rem) {
+  @container kz-montar (width < 26rem) {
+    [data-montando="personagem"]
+      .kz-montar__mesa:has(.kz-montar__pe[data-preso])
+      .kz-montar__palco {
+      position: relative;
+      top: auto;
+    }
   }
 }
 

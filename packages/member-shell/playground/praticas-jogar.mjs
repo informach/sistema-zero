@@ -167,6 +167,9 @@ async function digitacao(pg, m, erro) {
   if ((await feitas()) !== letras.length) erro('faltou letra')
   const { botoes } = await olhar(pg)
   if (botoes.includes('Conferir')) erro('tem Conferir')
+  if (lugar === 'bib') {
+    await pg.locator('[data-avanco-digitacao]:focus').waitFor({ timeout: 3000 })
+  }
   for (const x of await medir(pg, '.kz-dig', m.faixa)) erro(`fim: ${x}`)
   if (!(await apertar(pg, 'Fazer de novo'))) return erro('sem Fazer de novo')
   await pg.waitForFunction(
