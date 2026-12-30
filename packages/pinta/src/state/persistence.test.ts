@@ -44,6 +44,79 @@ beforeEach(() => {
 })
 
 describe('authority of the causal gallery', () => {
+  it('envia uma única cópia quando dois aparelhos editam um desenho já guardado', async () => {
+    const local = createPintaCausalPersistence({ namespace: 'edicao-concorrente' })
+    const { causal } = local
+    const first = createPixelSpriteAsset({ name: 'pipa', frameSize: 8 })
+    const id = first.id
+    const remote = { revision: 1, layoutRevision: null, sha256: 'a'.repeat(64) }
+    expect(
+      await causal.applyPull(
+        {
+          fromEpoch: null,
+          epoch: '1',
+          transitions: [{ id, before: null, beforeRevision: null, after: first, remote }],
+        },
+        () => true,
+      ),
+    ).toBe(true)
+    const [base] = await causal.capture([id])
+    if (!base?.before) throw Error('fixture')
+    const after = { ...base.before, name: 'pipa-local' }
+    const opId = crypto.randomUUID()
+    const intentHash = 'b'.repeat(64)
+    const shadow = await causal.encodeCandidates([after], new AbortController().signal)
+    const queued = await causal.stage({
+      opId,
+      baseEpoch: '1',
+      shadow,
+      readSet: [],
+      transitions: [{ ...base, after, baseRevision: 1, operation: { type: 'update' } }],
+    })
+    const intent: PintaCausalIntent = {
+      protocol: 1,
+      reader: 7,
+      baseEpoch: '1',
+      opId,
+      readSet: [],
+      members: [
+        { ...shadow.puts[0]!, action: 'put', baseRevision: 1, operation: { type: 'update' } },
+      ],
+    }
+    expect(await causal.seal(queued.preparation, intent, intentHash, shadow.blobs)).toBeTruthy()
+    const [edited] = await causal.capture([id])
+    if (!edited?.before) throw Error('fixture')
+    const pull = {
+      fromEpoch: '1',
+      epoch: '2',
+      recoverInitial: true as const,
+      recoverDiverged: true as const,
+      transitions: [
+        {
+          ...edited,
+          after: { ...first, name: 'pipa-conta' },
+          remote: { ...remote, revision: 2, sha256: 'c'.repeat(64) },
+        },
+      ],
+      recoverUnit: { opId, intentHash, pending: [], terminal: 'unknown' as const },
+    }
+    const impact = await causal.pullImpact(pull)
+    expect(await causal.applyPull({ ...pull, coveredIds: impact.ids }, () => true)).toBe(true)
+    const assets = await local.listAllAssets()
+    expect(assets).toHaveLength(2)
+    expect(assets.find((a) => a.id === id)?.name).toBe('pipa-conta')
+    const copy = assets.find((a) => a.id !== id)!
+    const next = await causal.inspect()
+    expect(next.pending).toHaveLength(1)
+    expect(next.pending[0]?.members[0]).toMatchObject({
+      itemId: copy.id,
+      baseRevision: 0,
+      operation: { type: 'create' },
+    })
+    expect(next.recovered?.has(copy.id) ?? false).toBe(false)
+    expect(await causal.applyPull({ ...pull, coveredIds: impact.ids }, () => true)).toBe(false)
+    expect((await causal.inspect()).pending).toHaveLength(1)
+  })
   it('keeps the resource revision actually observed even after the editable lineage advances', async () => {
     const local = createPintaCausalPersistence({ namespace: 'revision-observada' })
     const created = createTilesetAsset({ name: 'pecas', tileSize: 16 })
