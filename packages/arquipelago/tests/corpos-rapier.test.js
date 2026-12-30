@@ -90,3 +90,69 @@ for (const densidade of [0.65, 1.2])
     }
     assert(Math.abs(o.translation().y - (densidade < 1 ? -0.15 : -2.5)) < 0.025)
   })
+
+for (const atrito of [0.05, 0.8]) {
+  mundo('F12 atrito, interrupção e retomada • ' + atrito, (w, caixa, fixo) => {
+    const piso = fixo(0, -0.5, 0, 80, 1, 4)
+    piso.setFriction(atrito)
+    const a = caixa(2, 0, 0.25, 0)
+    a.collider(0).setFriction(atrito)
+    a.lockRotations(true, true)
+    a.setLinvel({ x: 4, y: 0, z: 0 }, true)
+    for (let i = 0; i < 60; i++) w.step()
+    const x = a.translation().x
+    assert(atrito > 0.5 ? x < 1.3 : x > 3)
+    const foto = w.takeSnapshot()
+    const outro = R.World.restoreSnapshot(foto)
+    try {
+      const b = outro.getRigidBody(a.handle)
+      for (let i = 0; i < 180; i++) {
+        w.step()
+        outro.step()
+      }
+      assert(Math.abs(a.translation().x - b.translation().x) < 1e-4)
+      assert(Math.abs(b.translation().y - 0.25) < 0.01)
+      if (atrito > 0.5) assert(b.isSleeping())
+    } finally {
+      outro.free()
+    }
+  })
+}
+
+mundo('F08 F16 junta com carga, impulso e remoção no fim do passo', (w, caixa) => {
+  const zero = { x: 0, y: 0, z: 0 }
+  const teto = w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(0, 5, 0))
+  const banco = caixa(3, 0, 3, 0)
+  const junta = w.createImpulseJoint(
+    R.JointData.spherical(zero, { x: 0, y: 2, z: 0 }),
+    teto,
+    banco,
+    true,
+  )
+  w.step()
+  banco.applyImpulse({ x: 4, y: 0, z: 0 }, true)
+  for (let i = 0; i < 180; i++) {
+    w.step()
+    const p = banco.translation()
+    assert(Math.abs(Math.hypot(p.x, p.y - 5, p.z) - 2) < 0.02)
+  }
+  w.removeImpulseJoint(junta, true)
+  assert(!junta.isValid())
+  const altura = banco.translation().y
+  for (let i = 0; i < 60; i++) w.step()
+  assert(banco.translation().y < altura - 1)
+  w.removeRigidBody(banco)
+  w.step()
+  assert(!banco.isValid())
+})
+
+mundo('F10 força contínua não reaparece ao retomarmos o movimento', (w, caixa) => {
+  const b = caixa(2, 0, 10, 0)
+  w.step()
+  b.addForce({ x: 4, y: 0, z: 0 }, true)
+  for (let i = 0; i < 30; i++) w.step()
+  const v = b.linvel().x
+  b.resetForces(true)
+  for (let i = 0; i < 90; i++) w.step()
+  assert(Math.abs(v - 1) < 0.001 && Math.abs(b.linvel().x - v) < 0.001)
+})
