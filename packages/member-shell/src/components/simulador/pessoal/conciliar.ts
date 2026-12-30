@@ -1,3 +1,5 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { catalogo } from './catalogo'
 import type { Arquivo, Disco } from './modelo'
 
 export const vazio: Disco = { arquivos: [], pastas: [] }
@@ -38,4 +40,22 @@ export function conciliar(base: Disco, local: Disco, conta: Disco) {
   arquivos.unshift(...remotos.values())
   const pastas = [...new Set([...conta.pastas, ...local.pastas])]
   return { disco: { arquivos, pastas }, conflitos }
+}
+
+/** O perfil tem um só disco. Um ajuste de idade pode retirar temporariamente um
+ * editor da mesa, mas nunca deve retirar seus documentos do armazenamento. */
+export function disponivel(disco: Disco, faixa: AgeBand): Disco {
+  const apps = catalogo(faixa)
+  return { pastas: disco.pastas, arquivos: disco.arquivos.filter((f) => apps.includes(f.tipo)) }
+}
+
+export function preservarOcultos(anterior: Disco, visivel: Disco, faixa: AgeBand): Disco {
+  const apps = catalogo(faixa)
+  const ocultos = anterior.arquivos.filter((f) => !apps.includes(f.tipo))
+  return ocultos.length ? { ...visivel, arquivos: [...visivel.arquivos, ...ocultos] } : visivel
+}
+
+/** As faixas antigas são independentes. Nunca mesclar por nome ou descartar a lixeira. */
+export function reunir(discos: Disco[]): Disco {
+  return discos.reduce((todos, d) => conciliar(vazio, d, todos).disco, vazio)
 }

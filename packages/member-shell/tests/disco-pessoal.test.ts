@@ -56,7 +56,13 @@ function montar(banda: AgeBand = 'realizador', usuario: SessionUser | null = alu
     })
     return rotas[metodo](req)
   }
-  return { objetos, pedir }
+  return {
+    objetos,
+    pedir,
+    mudar: (f: AgeBand) => {
+      banda = f
+    },
+  }
 }
 for (const banda of AGE_BANDS)
   test('Gravação e leitura privada por perfil em ' + banda, async () => {
@@ -119,4 +125,66 @@ test('Discos antigos diferentes se somam e os vínculos persistem. A lixeira nã
   expect(r.disco.pastas).toEqual(['B', 'A'])
   const conta = { ...disco, arquivos: [{ ...desenho, lixo: true }] }
   expect(conciliar(disco, disco, conta).disco).toEqual(conta)
+})
+
+test('A mesma criança avança pelas sete faixas, sem trocar o disco nem perder a lixeira e o histórico', async () => {
+  const { pedir, objetos, mudar } = montar('faisca')
+  const documento = { ...desenho, versoes: [{ data: 1, dados: desenho.dados }] }
+  const guardado: Disco = {
+    arquivos: [documento, { ...criar('Desenho', []), lixo: true }],
+    pastas: ['Arte'],
+  }
+  expect((await pedir(guardado)).status).toBe(204)
+  for (const f of AGE_BANDS) {
+    mudar(f)
+    const leitura = await pedir()
+    expect(await leitura.json()).toEqual(guardado)
+    const novo = criar('Desenho', guardado.arquivos)
+    guardado.arquivos.push(novo)
+    expect((await pedir(guardado, leitura.headers.get('x-sz-revisao')!)).status).toBe(204)
+  }
+  expect(objetos.size).toBe(1)
+  expect(await (await pedir()).json()).toEqual(guardado)
+})
+
+test('Migra todas as faixas uma vez, até quando dois dispositivos chegam juntos. Mantém os originais e os vínculos', async () => {
+  const { pedir, objetos, mudar } = montar('inventor')
+  const texto = criar('Texto', [], { imagem: desenho.id, texto: 'Meu desenho' })
+  const outras = { arquivos: [texto], pastas: ['B'] }
+  const caminho = (f: string) =>
+    `meu-computador/v1/${process.env.RAILWAY_ENVIRONMENT_ID ?? 'local'}/kids/${aluno.id}/${f}.json.gz`
+  for (const [f, d] of [
+    ['faisca', disco],
+    ['explorador', outras],
+  ] as const)
+    objetos.set(caminho(f), { versao: '"abc"', bytes: gzipSync(JSON.stringify(d)) })
+  const originais = new Map(objetos)
+  const leituras = await Promise.all([pedir(), pedir()])
+  const junto = { arquivos: [desenho, texto], pastas: ['A', 'B'] }
+  for (const r of leituras) expect(await r.json()).toEqual(junto)
+  expect(objetos.size).toBe(3)
+  mudar('faisca')
+  const reduzido = await pedir()
+  expect(await reduzido.json()).toEqual({ ...disco, pastas: junto.pastas })
+  const tag = reduzido.headers.get('x-sz-revisao')!
+  expect((await pedir(junto, tag)).status).toBe(422)
+  expect(
+    (await pedir({ arquivos: [{ ...desenho, id: texto.id }, desenho], pastas: junto.pastas }, tag))
+      .status,
+  ).toBe(422)
+  const editado = { ...desenho, nome: 'Arte revisada' }
+  expect((await pedir({ arquivos: [editado], pastas: junto.pastas }, tag)).status).toBe(204)
+  mudar('realizador')
+  expect(await (await pedir()).json()).toEqual({ ...junto, arquivos: [editado, texto] })
+  for (const [k, v] of originais) expect(objetos.get(k)).toEqual(v)
+})
+test('Uma falha em origem antiga impede consolidar só parte do acervo', async () => {
+  const { pedir, objetos } = montar('explorador')
+  objetos.set(
+    `meu-computador/v1/${process.env.RAILWAY_ENVIRONMENT_ID ?? 'local'}/kids/${aluno.id}/faisca.json.gz`,
+    { versao: '"abc"', bytes: Buffer.from('interrompido') },
+  )
+  expect((await pedir()).status).toBe(503)
+  expect((await pedir(disco)).status).toBe(503)
+  expect(objetos.size).toBe(1)
 })

@@ -1,5 +1,7 @@
-import type { SimConfig } from '@sistemazero/core/activity-games/simulador'
+import { type SimConfig, simConfig } from '@sistemazero/core/activity-games/simulador'
 import { sessionFetch } from '../../../lib/session-fetch'
+import ambientes from '../ambientes.json'
+import { chaveLivre } from '../livre'
 import { conciliar, equivalentes, iguais, vazio } from './conciliar'
 import { discoLocal, importar, type Registro } from './disco'
 import type { Disco } from './modelo'
@@ -13,12 +15,23 @@ const conteudo = ({ arquivos, pastas }: Disco): Disco => ({ arquivos, pastas })
 export function sincronizador(
   config: SimConfig,
   perfil: string,
-  chave: string,
+  chaveAnterior: string,
   exibir: (d: Disco, conflitos: Map<string, string>) => void,
   status: (s: string) => void,
   erro: (s: string) => void,
 ) {
-  const local = discoLocal(chave)
+  const adulto = perfil.startsWith('adult:')
+  const chave = adulto ? chaveAnterior : `sz:meu-computador:2:${perfil}`
+  const local = discoLocal(
+    chave,
+    adulto
+      ? undefined
+      : {
+          perfil,
+          faixa: config.band,
+          legado: lerAntigo,
+        },
+  )
   const headers = { 'x-sz-viewer': perfil.replace(/^adult:/, ''), 'x-sz-faixa': config.band }
   let revisao = '',
     encerrado = false,
@@ -31,9 +44,14 @@ export function sincronizador(
   let cache: Disco = vazio
   let mudancas: Disco | null = null
   let ultimaTentativa: Disco | null = null
-  function lerAntigo() {
+  function lerAntigo(faixa = config.band) {
     try {
-      return importar(config, localStorage.getItem(chave))
+      const salvo = localStorage.getItem(chaveLivre(perfil, faixa))
+      if (!salvo) return vazio
+      return importar(
+        faixa === config.band ? config : simConfig.parse(ambientes[faixa].base),
+        salvo,
+      )
     } catch {
       antigoInvalido = true
       return vazio

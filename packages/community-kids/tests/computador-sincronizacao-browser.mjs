@@ -9,12 +9,13 @@ let disco = { arquivos: [], pastas: [] }
 let revisao = 'novo'
 let perderResposta = true
 let recusas = 0
+let faixaAtiva = 'realizador'
 async function api(req, url, send) {
   if (url.pathname !== '/api/meu-computador') return send({}, 404)
   if (
     req.headers['x-sz-session'] !== viewer ||
     req.headers['x-sz-viewer'] !== viewer ||
-    req.headers['x-sz-faixa'] !== 'realizador'
+    req.headers['x-sz-faixa'] !== faixaAtiva
   )
     return send({}, 403)
   const tag = req.headers['x-sz-revisao']
@@ -123,5 +124,71 @@ await runKidsComponentBrowser(
     for (let i = 0; i < 60 && !disco.arquivos.some((f) => f.dados.texto === 'Fechei a página'); i++)
       await tablet.waitForTimeout(100)
     assert.ok(disco.arquivos.some((f) => f.dados.texto === 'Fechei a página'))
+
+    // Um aparelho que só tem o desenho da Faísca, ainda fora da conta, abre
+    // pela primeira vez na faixa Explorador. Outros aparelhos já têm textos.
+    const desenho = {
+      id: crypto.randomUUID(),
+      nome: 'Desenho antigo',
+      tipo: 'Desenho',
+      data: 1,
+      pasta: 'Arte',
+      dados: { marcas: [] },
+      versoes: [{ data: 1, dados: { marcas: [] } }],
+    }
+    const chave = `sz:meu-computador:1:faisca:${viewer}`
+    const antigo = { arquivos: [desenho], pastas: ['Arte'] }
+    const ler = (p, key) =>
+      p.evaluate(async (key) => {
+        const db = await new Promise((ok, erro) => {
+          const pedido = indexedDB.open('sz-kids-computador', 1)
+          pedido.onupgradeneeded = () => pedido.result.createObjectStore('perfis')
+          pedido.onsuccess = () => ok(pedido.result)
+          pedido.onerror = () => erro(pedido.error)
+        })
+        try {
+          return await new Promise((ok, erro) => {
+            const t = db.transaction('perfis', 'readwrite')
+            const store = t.objectStore('perfis')
+            const r = store.get(key)
+            t.oncomplete = () => ok(r.result)
+            t.onabort = () => erro(t.error)
+          })
+        } finally {
+          db.close()
+        }
+      }, key)
+    const migracao = await novaPagina()
+    await migracao.addInitScript(
+      ({ chave, antigo }) => {
+        if (!location.search.includes('faixa=explorador')) return
+        const r = indexedDB.open('sz-kids-computador', 1)
+        r.onupgradeneeded = () => r.result.createObjectStore('perfis')
+        r.onsuccess = () => {
+          const t = r.result.transaction('perfis', 'readwrite')
+          t.objectStore('perfis').put(antigo, chave)
+          t.oncomplete = () => r.result.close()
+        }
+      },
+      { chave, antigo },
+    )
+    const esperados = [...disco.arquivos, desenho]
+    for (const faixa of [
+      'explorador',
+      'construtor',
+      'inventor',
+      'arquiteto',
+      'visionario',
+      'realizador',
+    ]) {
+      faixaAtiva = faixa
+      await migracao.goto(origin + '/?faixa=' + faixa)
+      await abrir(migracao, 'Arquivos')
+      await sincronizado(migracao)
+      assert.equal(await migracao.locator('article').count(), esperados.length)
+      assert.deepEqual(disco.arquivos, esperados)
+      assert.deepEqual(disco.pastas, ['Arte'])
+      assert.deepEqual(await ler(migracao, chave), antigo)
+    }
   },
 )
