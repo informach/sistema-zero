@@ -12,6 +12,7 @@ import {
   LearningShowcaseRequestSchema,
   type LearningShowcaseSource,
   LearningShowcaseSourceSchema,
+  type LearningStorageContext,
 } from '@sistemazero/core/learning-identity'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import {
@@ -32,6 +33,7 @@ import type { LearningProgressInput } from '../../domain/learning/activity-prepa
 import { captureLearningEventLifecycle } from '../../domain/learning/learning-event-lifecycle'
 import {
   LearningIdentityUnavailableError,
+  LearningNavigationConfirmationExpiredError,
   LearningProgressConfirmationExpiredError,
 } from '../../domain/learning/learning-identity.errors'
 import {
@@ -982,17 +984,40 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     sectionId: string,
     opening = false,
   ) {
-    const scope = await this.writable(request, lessonId, 'continue')
+    const scope = await this.authorizeProgress(request, lessonId, 'continue')
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não grava navegação do aluno.')
-    const result = await this.deps.activities.navigate(
-      scope.context,
-      scope.lesson,
-      sectionId,
-      opening,
-    )
-    scope.assertCurrent()
-    return result
+    try {
+      const result = await this.deps.activities.navigate(
+        scope.context,
+        scope.lesson,
+        sectionId,
+        opening,
+      )
+      scope.assertCurrent()
+      return result
+    } catch (error) {
+      if (!(error instanceof LearningNavigationConfirmationExpiredError)) throw error
+      const fresh = await this.recheckConfirmedWrite(
+        request,
+        lessonId,
+        'continue',
+        scope.context,
+        error,
+      )
+      const { facts } = await this.deps.sections.assertSectionReadOnly(
+        fresh.context,
+        fresh.lesson,
+        sectionId,
+      )
+      if (
+        facts.learning.sectionId !== sectionId ||
+        canonicalJson(facts.publication) !== canonicalJson(error.publication)
+      )
+        throw error
+      fresh.assertCurrent()
+      return { ok: true as const }
+    }
   }
 
   private canRecheckProgress(request: LearningExecutionRequest) {
@@ -1008,8 +1033,12 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   /** A prova do perfil pode vencer enquanto o banco confirma a auditoria. Antes de
    * gravar, uma única reconferência completa pelo mesmo provider (que fixa a identidade).
    * Não renovar decisões, repetir o salvamento ou tentar de novo após um commit incerto. */
-  private async authorizeProgress(request: LearningExecutionRequest, lessonId: string) {
-    const check = () => this.writable(request, lessonId, 'execute')
+  private async authorizeProgress(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    action: 'continue' | 'execute',
+  ) {
+    const check = () => this.writable(request, lessonId, action)
     if (!this.canRecheckProgress(request)) return check()
     const start = this.deps.clock().getTime()
     try {
@@ -1023,6 +1052,34 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     }
   }
 
+  private async recheckConfirmedWrite(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    action: 'continue' | 'execute',
+    original: LearningStorageContext,
+    error: LearningProgressConfirmationExpiredError | LearningNavigationConfirmationExpiredError,
+  ) {
+    if (
+      original.kind !== 'learner_profile' ||
+      !('actor' in original.scope) ||
+      !this.canRecheckProgress(request)
+    )
+      throw error
+    const fresh = await this.writable(request, lessonId, action)
+    const context = fresh.context
+    if (
+      fresh.privileged ||
+      context.kind !== 'learner_profile' ||
+      !('actor' in context.scope) ||
+      canonicalJson(original.scope.actor) !== canonicalJson(context.scope.actor) ||
+      canonicalJson(original.scope.identity) !== canonicalJson(context.scope.identity) ||
+      original.scope.authorizationVersion !== context.scope.authorizationVersion ||
+      original.scope.verifiedActor.familyId !== context.scope.verifiedActor.familyId
+    )
+      throw error
+    return fresh
+  }
+
   async save(
     request: LearningExecutionRequest,
     lessonId: string,
@@ -1030,7 +1087,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     command: LearningProgressInput,
   ) {
     const captured = structuredClone(command)
-    const scope = await this.authorizeProgress(request, lessonId)
+    const scope = await this.authorizeProgress(request, lessonId, 'execute')
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não grava progresso do aluno.')
     try {
@@ -1040,26 +1097,15 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     } catch (error) {
       // Não repetir a gravação. Se o COMMIT foi confirmado, só uma nova leitura
       // autorizada pode dizer se aquela mesma edição continua disponível.
-      const original = scope.context
-      if (
-        !(error instanceof LearningProgressConfirmationExpiredError) ||
-        original.kind !== 'learner_profile' ||
-        !('actor' in original.scope) ||
-        !this.canRecheckProgress(request)
+      if (!(error instanceof LearningProgressConfirmationExpiredError)) throw error
+      const fresh = await this.recheckConfirmedWrite(
+        request,
+        lessonId,
+        'execute',
+        scope.context,
+        error,
       )
-        throw error
-      const fresh = await this.writable(request, lessonId, 'execute')
       const context = fresh.context
-      if (
-        fresh.privileged ||
-        context.kind !== 'learner_profile' ||
-        !('actor' in context.scope) ||
-        canonicalJson(original.scope.actor) !== canonicalJson(context.scope.actor) ||
-        canonicalJson(original.scope.identity) !== canonicalJson(context.scope.identity) ||
-        original.scope.authorizationVersion !== context.scope.authorizationVersion ||
-        original.scope.verifiedActor.familyId !== context.scope.verifiedActor.familyId
-      )
-        throw error
       const { facts } = await this.deps.sections.assertBlockReadOnly(context, fresh.lesson, blockId)
       const saved = facts.learning.blocks.find((b) => b.blockId === blockId)
       if (

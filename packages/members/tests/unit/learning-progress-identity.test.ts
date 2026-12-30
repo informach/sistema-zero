@@ -4,6 +4,7 @@ import { LearningExecutionService } from '../../src/application/learning/learnin
 import type { LearningExecutionRequest } from '../../src/application/learning/learning-execution-request'
 import {
   LearningIdentityUnavailableError,
+  LearningNavigationConfirmationExpiredError,
   LearningProgressConfirmationExpiredError,
 } from '../../src/domain/learning/learning-identity.errors'
 
@@ -18,6 +19,13 @@ function scenario(
   let reads = 0
   let profileId = 'profile'
   const updatedAt = new Date(0).toISOString()
+  const publication = {
+    courseId: 'course',
+    modality: 'recorded' as const,
+    structureRevision: 'v1',
+    blocks: [],
+  }
+  const navigation = { sectionId: 'one', publication: { ...publication } }
   const stored = {
     blockId: 'block',
     revision: 'v1',
@@ -70,12 +78,27 @@ function scenario(
       },
     },
     sections: {
+      async assertSectionReadOnly() {
+        reads++
+        return {
+          facts: {
+            learning: { sectionId: navigation.sectionId },
+            publication: navigation.publication,
+          },
+        }
+      },
       async assertBlockReadOnly() {
         reads++
         return { facts: { learning: { blocks: [stored] } } }
       },
     },
     activities: {
+      async navigate() {
+        writes++
+        if (phase === 'confirmed') throw new LearningNavigationConfirmationExpiredError(publication)
+        if (phase === 'save') throw new LearningIdentityUnavailableError()
+        return { ok: true }
+      },
       async save() {
         writes++
         if (phase === 'confirmed') throw new LearningProgressConfirmationExpiredError(updatedAt)
@@ -99,6 +122,8 @@ function scenario(
     writes: () => writes,
     stored,
     reads: () => reads,
+    navigation,
+    navigate: () => service.navigate(request, 'lesson', 'one'),
     switchProfile: () => {
       profileId = 'other'
     },
@@ -176,5 +201,41 @@ test('confirmação tardia não lê o bloco após revogação ou troca do perfil
     await expect(f.run()).rejects.toThrow()
     expect(f.reads()).toBe(0)
     expect(f.writes()).toBe(1)
+  }
+})
+
+test('navegação: uma autorização nova antes da escrita ou uma releitura após commit confirmado', async () => {
+  for (const phase of ['before', 'confirmed'] as const) {
+    const f = scenario(2808, phase)
+    expect(await f.navigate()).toEqual({ ok: true })
+    expect(f.checks).toHaveLength(2)
+    expect(f.writes()).toBe(1)
+    expect(f.reads()).toBe(phase === 'confirmed' ? 1 : 0)
+  }
+})
+
+test('navegação: commit incerto, autorização trocada e prévia nunca são reconciliados', async () => {
+  const changed = scenario(2808, 'confirmed')
+  changed.switchProfile()
+  const preview = scenario(2808, 'confirmed')
+  preview.request.actor.contentPreview = true
+  for (const f of [scenario(2808, 'save'), scenario(2808, 'after'), changed, preview]) {
+    await expect(f.navigate()).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+    expect(f.writes()).toBe(1)
+    expect(f.reads()).toBe(0)
+  }
+  const revoked = scenario(2808, 'confirmed', true)
+  await expect(revoked.navigate()).rejects.toBeInstanceOf(ForbiddenError)
+  expect(revoked.reads()).toBe(0)
+})
+test('navegação: só confirma a mesma seção da mesma publicação', async () => {
+  const otherSection = scenario(2808, 'confirmed')
+  otherSection.navigation.sectionId = 'two'
+  const otherPublication = scenario(2808, 'confirmed')
+  otherPublication.navigation.publication.structureRevision = 'v2'
+  for (const f of [otherSection, otherPublication]) {
+    await expect(f.navigate()).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+    expect(f.writes()).toBe(1)
+    expect(f.reads()).toBe(1)
   }
 })

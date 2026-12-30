@@ -55,6 +55,7 @@ describe('crédito do curso na Conta', () => {
     install({ otherAdult: true, courses: [course] })
     render(<CourseCreditsSection viewerId={viewer} />)
     expect(await screen.findByText('Crédito de curso')).toBeTruthy()
+    expect(screen.getByText(/O desconto não se aplica às renovações/)).toBeTruthy()
     expect(screen.getByText('Crédito não compartilhado')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Autorizar' }))
     const dialog = await screen.findByRole('dialog')
