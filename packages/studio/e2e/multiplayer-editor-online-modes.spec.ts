@@ -601,20 +601,33 @@ test('2D Avançado: a aventura com inimigos na sala online, com os avisos da cam
       }
       return count
     }, color)
+  /**
+   * O que cada pessoa vê na própria tela: a janela dela na frente (o Chromium sem janela para de
+   * pintar a janela coberta pela outra) e os pixels do jogo com a cor pedida.
+   */
   const shown = async (
     what: string,
     color: readonly [number, number, number],
     present: boolean,
   ) => {
-    for (const frame of [screenA, screenB])
+    for (const [person, frame] of [
+      [a, screenA],
+      [b, screenB],
+    ] as const) {
+      await person.page.bringToFront()
       await expect
-        .poll(async () => (await pixels(frame, color)) > 50, { timeout: 30_000, message: what })
+        .poll(async () => (await pixels(frame, color)) > 50, {
+          timeout: 30_000,
+          message: `${what} (${person.name})`,
+        })
         .toBe(present)
+    }
   }
   // As cores da campanha (`CAMPAIGN_APPEARANCE`): o guardião e o terrestre.
   const BOSS = [0x8e, 0x3b, 0x9c] as const
   const WALKER = [0x7a, 0x4c, 0x2a] as const
   const pressing = async (page: Page, key: string, until: () => Promise<void>) => {
+    await page.bringToFront()
     await page.keyboard.down(key)
     try {
       await until()
