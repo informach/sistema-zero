@@ -1,6 +1,7 @@
 import { ClubeDesligado, ClubeFechado } from '@/components/kids/convivio/fechado'
 import { abrirDoEndereco } from '@/components/kids/convivio/tipos'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
+import { podeVerFotosDoArquipelago } from '@/components/kids/space-channel'
 import { vozDaCrianca } from '@/server/convivio'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -43,6 +44,7 @@ export default async function ClubePage({
       slug={CLUBE}
       viewerId={session?.id ?? ''}
       mode="forum"
+      podeVerFotos={podeVerFotosDoArquipelago(session)}
       isStaff={Boolean(session && !session.kids && EQUIPE.has(session.role ?? ''))}
       lockedView={<ClubeFechado />}
       parentOffView={<ClubeDesligado />}
