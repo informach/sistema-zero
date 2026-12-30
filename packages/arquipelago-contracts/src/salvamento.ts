@@ -473,6 +473,10 @@ const planoDaIlha = z
       'rotina',
       'abrigo',
       'visitasCampo',
+      'manejo',
+      'testesCampo',
+      'protecao',
+      'tracoIris',
       'versoes',
       'sinal',
       'cais',
@@ -589,6 +593,17 @@ const paginaDoMapa = z.strictObject({
 })
 const vasosDaCasa = z.array(marcaDaIlha(30).refine((v) => (v & 7) !== 7)).max(120)
 const segundoMapa = z.strictObject({
+  praca: z
+    .array(
+      z.strictObject({
+        id: marcaDaIlha(22),
+        versao: marcaDaIlha(2),
+        pecas: composicao,
+        plano: planoDaIlha,
+      }),
+    )
+    .max(3)
+    .optional(),
   vasos: z.tuple([vasosDaCasa, vasosDaCasa]).optional(),
   bilhetes: marcaDaIlha(63).optional(),
   paginas: z

@@ -1553,6 +1553,12 @@ dialog.map {
 .mundo.visitandoObra :is(#hud, #pin, #bar button) {
   visibility: hidden;
 }
+#pistaIris:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
 #pistaIris {
   position: absolute;
   top: 84px;
@@ -1922,4 +1928,29 @@ dialog.map {
   .mundo #pistaIris .postal {
     width: 47px;
   }
+}
+.mundo .atoDaPraca,
+.mundo .obraPraca {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 2px;
+  border-bottom: 2px solid #e3ecfa;
+}
+.mundo .obraPraca {
+  flex-wrap: wrap;
+}
+.mundo .atoDaPraca strong,
+.mundo .obraPraca strong {
+  flex: 1;
+  min-width: 80px;
+}
+.mundo .atoDaPraca .postal,
+.mundo .obraPraca .postal {
+  width: 84px;
+  margin: 0;
+}
+.mundo .atoDaPraca small {
+  display: block;
+  color: #49597a;
 }

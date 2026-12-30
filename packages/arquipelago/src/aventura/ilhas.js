@@ -48,6 +48,7 @@ import {
   tarefa,
 } from './jornada'
 import { menuDoLivro } from './livro'
+import { carregarLumis } from './lumisDaPraca'
 import pacote from './modelos.json' with { type: 'file' }
 import * as A from './motor'
 import {
@@ -348,7 +349,16 @@ export async function montarIlhas(el, perfil) {
   let lastX = 9e5,
     lastZ = 9e5,
     lastAngle = 0
+  let ultimoEnquadramento = ''
   function updateBatches(cam) {
+    const enquadramento =
+      projetos?.ocupado && !projetos?.correndo
+        ? [projetos.atual, cam.position.x, cam.position.y, cam.position.z].join('/')
+        : ''
+    if (ultimoEnquadramento !== enquadramento) {
+      camDirty = true
+      ultimoEnquadramento = enquadramento
+    }
     if (
       !camDirty &&
       abs(user.x - lastX) + abs(user.z - lastZ) < 0.65 &&
@@ -385,6 +395,17 @@ export async function montarIlhas(el, perfil) {
         sphere.center.set(a.x, a.y + a.h * 0.5, a.z)
         sphere.radius = max(a.w, a.h, a.d) * 0.8 + 1.9
         if (d > 380 && !view.intersectsSphere(sphere)) continue
+        if (projetos?.atual >= 12 && projetos.atual <= 17 && a.h > 2.5) {
+          // O visor pode ficar atrás de uma copa. Não altere a colisão no passeio a pé.
+          const p = sphere.center.applyMatrix4(cam.matrixWorldInverse)
+          if (
+            p.z < Math.max(a.w, a.d) &&
+            p.z > -6.5 &&
+            Math.abs(p.x) < Math.max(a.w, a.d) * 0.62 + 3.2 &&
+            Math.abs(p.y) < a.h * 0.8 + 1.55
+          )
+            continue
+        }
         if (projetos?.aerea < 0 && !editing && !mission && d < 1300) {
           const dx = cam.position.x - user.x,
             dz = cam.position.z - user.z,
@@ -1772,7 +1793,7 @@ export async function montarIlhas(el, perfil) {
       main('light2', 10, -23, 24, 0, 0.67)
       for (let j = 0; j < 14; j++) {
         const a = j * 0.46
-        if (cos(a) < 0.8)
+        if (cos(a) < 0.8 && !(sin(a) > 0.26 && cos(a) > -0.42))
           putL('rock', 10 + sin(a) * 6, -23 + cos(a) * 6, between(1.4, 3.5), a, 0.44, -0.32)
       }
       main('home', 4, 8, 11, 0.4)
@@ -1781,12 +1802,13 @@ export async function montarIlhas(el, perfil) {
       main('house', 27, 39, 10, -1.99)
       main('market', 21, 28, 3.9, -1.27)
       main('market', 22, 21, 3.9, -1.64)
+      safe.push([13, 33, 8])
       main('well', 13, 22, 4)
       main('board', 10, 26, 2.68, 0.48)
       main('bench', 6, 30, 1.16, 1.11, 0.54)
-      main('parasol', 17, 34, 3.85, 0, 0.4)
+      main('parasol', 20.6, 36, 3.85, 0, 0.4)
       for (const [x, z] of [
-        [7, 34],
+        [5, 35],
         [8, 16],
         [19, 18],
         [20, 34],
@@ -1803,7 +1825,7 @@ export async function montarIlhas(el, perfil) {
         [-1, 34, 5.1],
         [25, 20, 7.8],
         [34, 37, 10],
-        [17, 39, 6.7],
+        [22, 43, 6.7],
         [-18, 17, 10],
         [-14, 22, 8],
         [30, 3, 9],
@@ -5545,6 +5567,7 @@ export async function montarIlhas(el, perfil) {
     parque.abrir(!!g.castelo, g.castelo === 2)
     initExtra()
     projetos = abrirSegundoMapa({
+      lumi,
       perfil,
       parque,
       scene,
@@ -5728,7 +5751,8 @@ export async function montarIlhas(el, perfil) {
         user.y < 3 ||
         hypot(user.x, user.z - offset(island())) > 170 ||
         (localSinal >= 0 && sinais.acesos.includes(localSinal)) ||
-        (atSite === '0:8' && sinais.bandeira))
+        (atSite === '0:8' && sinais.bandeira) ||
+        projetos?.pertoDeCena)
     if (
       !redraw &&
       t - lastPaint < (editing || opts.reduce ? 20000 : animar ? 42 : 900) &&
@@ -5814,8 +5838,8 @@ export async function montarIlhas(el, perfil) {
     if (hunting && !editing && !mission && !ride && nearToken < 0 && !(u.z < bz && u.z > ez)) {
       let dst = Infinity,
         heading
-      for (const t of tokens) {
-        if (!t.o.visible || island(t.z) !== i) continue
+      for (const [indice, t] of tokens.entries()) {
+        if (g.found.includes(indice) || island(t.z) !== i) continue
         const dx = t.x - u.x,
           dz = t.z - u.z,
           r = hypot(dx, dz)
@@ -6034,13 +6058,25 @@ export async function montarIlhas(el, perfil) {
       }
     }
     const vistaProjeto = projetos.camera(innerWidth, alturaDaCena)
+    for (const p of pals) p.o.visible = !vistaProjeto
+    for (const [j, t] of tokens.entries())
+      t.o.visible = t.j.visible = (!vistaProjeto || projetos.aerea >= 0) && !g.found.includes(j)
     if (vistaProjeto) {
       visibleCam = vistaProjeto
       scene.fog.density = projetos.aerea >= 0 ? 0.00006 : 0.0022
       sky.visible = false
       hero.visible = shadow.visible = false
       projetos.passageiro(hero)
-      scene.background.set(projetos.entardecer ? 0xffab89 : 0x82d9fe)
+      const hora = projetos.horario
+      scene.background.set(
+        hora === 2 ? 0x213458 : projetos.entardecer || hora === 1 ? 0xffab89 : 0x82d9fe,
+      )
+      if (hora >= 0) {
+        scene.fog.color.copy(scene.background)
+        sun.intensity = [2.28, 1.72, 0.54][hora]
+        ambiente.intensity = hora === 2 ? 1.02 : 1.54
+        stars.visible = hora === 2
+      }
     }
     // Em telas baixas, reserve a faixa do mapa e a dos controles do passeio.
     const fixa = ride?.atracao && opts.reduce
@@ -6134,6 +6170,6 @@ export async function montarIlhas(el, perfil) {
   )
   $('#zappy').src = raw.happy
   rapier ??= R.init()
-  await Promise.all([rapier, unpack()])
+  const [lumi] = await Promise.all([carregarLumis(signal), rapier, unpack()])
   if (!signal.aborted) init()
 }
