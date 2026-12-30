@@ -144,7 +144,8 @@ export function naTela(tela: Tela, f: MachineFile, escolhidos: readonly string[]
   return {
     id: f.id,
     nome: f.name,
-    tipo: f.kind,
+    // Quem ainda não lê distingue o passarinho do violão pelo desenho, não pela nota musical.
+    tipo: faixa === 'faisca' && f.kind === 'som' && f.art ? 'imagem' : f.kind,
     imagem: imagemDe(f, tintasDe(tela.c.draw?.colors ?? ['verde', 'azul', 'amarelo'])),
     nota:
       (mexeu ? undefined : f.note) ??

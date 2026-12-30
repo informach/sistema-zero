@@ -201,7 +201,12 @@ function Mesa({
   // diz qual abrir, e a barra o mostra.
   const daVez = s && !duasJanelas && !disabled ? passosDaMissao(c, s).passo : undefined
   const chamar = !emPratica && daVez?.app && daVez.app !== emUso ? daVez.app : undefined
-  const convite = chamar && daVez ? convitePara(faixa, chamar, daVez.title) : null
+  const convite =
+    chamar && daVez
+      ? faixa === 'faisca' && chamar === 'Ajustes' && daVez.done.some(({ key }) => key === 'saida')
+        ? 'Toque no desenho roxo do alto-falante para abrir o Som.'
+        : convitePara(faixa, chamar, daVez.title)
+      : null
   usePedidoDaVez(convite)
 
   if (!s)
@@ -249,7 +254,18 @@ function Mesa({
     }
     if (!guardar({ ...play, steps: comMaisUma(c, play.steps, acao) })) return false
     // Quando a ação cumpre o passo, o próximo pedido já é a resposta dela.
-    if (feito && passosDaMissao(c, depois).atual === passosDaMissao(c, s).atual) dizer(feito)
+    const proximo = passosDaMissao(c, depois)
+    if (feito && proximo.atual === atual) dizer(feito)
+    // Na Faísca, terminar uma etapa volta à mesa se for preciso trocar de programa.
+    // O ícone pedido pelo Zappy fica à vista. A janela anterior continua na barra.
+    if (
+      faixa === 'faisca' &&
+      proximo.atual > atual &&
+      proximo.passo?.app &&
+      proximo.passo.app !== emUso
+    ) {
+      setFrente([])
+    }
     return true
   }
 
@@ -336,7 +352,11 @@ function Mesa({
         barra={
           <BarraDoComputador
             programas={menuProgramas}
-            abertos={abertos}
+            abertos={
+              faixa === 'faisca' && emUso && chamar && !abertos.includes(chamar)
+                ? [...abertos, chamar]
+                : abertos
+            }
             atual={emUso}
             sugerido={emUso ? chamar : undefined}
             onAbrir={(app) => (soltas && app === emUso ? esconder(app) : abrir(app))}
