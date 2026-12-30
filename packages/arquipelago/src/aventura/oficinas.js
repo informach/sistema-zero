@@ -628,7 +628,7 @@ function jardim({
             'apple',
           ),
         ]),
-    botao('estufa', 'Ir à estufa', () => projeto(6), false, 'sprout'),
+    !e.visitante && botao('estufa', 'Ir à estufa', () => projeto(6), false, 'sprout'),
   )
   linha(
     botao(
@@ -942,6 +942,7 @@ function cena({
   const atual = d['quadro' + e.selecionado]
   linha(
     obras.length < 3 &&
+      !e.visitante &&
       botao(
         'criar',
         'Criar uma obra',
@@ -949,7 +950,8 @@ function cena({
         false,
         'plus',
       ),
-    tem(d.ensaio, e.selecionado) &&
+    !e.visitante &&
+      tem(d.ensaio, e.selecionado) &&
       botao('comparar', 'Ver antes e depois', () => expor(atual), false, 'eye'),
     botao(
       'bandeira',

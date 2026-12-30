@@ -9,16 +9,34 @@ const cor = [0x1980ff, 0xffbf24, 0xff497e, 0x21ccb1]
 const lista = (q, fn) => Array.from({ length: q }, (_, i) => fn(i))
 const avanco = (a, duracao = 5) =>
   a && !a.rodar ? 0 : a?.reduzir ? 1 : Math.min(1, (a?.tempo ?? 0) / duracao)
+const direcao = new T.Vector3(),
+  eixoZ = new T.Vector3(0, 0, 1)
 function segmento(o, x, y, z, x1, y1, z1) {
-  const v = new T.Vector3(x1 - x, y1 - y, z1 - z)
+  const v = direcao.set(x1 - x, y1 - y, z1 - z)
   o.position.set((x + x1) / 2, (y + y1) / 2, (z + z1) / 2)
   o.scale.z = v.length()
-  o.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), v.normalize())
+  o.quaternion.setFromUnitVectors(eixoZ, v.normalize())
 }
 // Cada instalação é montada uma vez. Os marcadores são visuais e não entram
 // na física da canoa nem nas rotas dos brinquedos.
 export function palco(c) {
-  const { id, grupo, bloco, obj, luz, bola, emblema, material, x, z, y, land, livro, g, parque } = c
+  const {
+    id,
+    grupo,
+    bloco,
+    obj,
+    luz,
+    bola,
+    emblema,
+    material,
+    x,
+    z,
+    y,
+    land,
+    livro,
+    porId,
+    parque,
+  } = c
   const marca = (a, h, b, j, r) => emblema(grupo, a, h, b, j, r)
   const ponto = (a, h, b, r, k) => {
     const m = bola(grupo, a, h, b, r, k)
@@ -302,7 +320,7 @@ export function palco(c) {
     })
     return (d) =>
       molduras.forEach((f, i) => {
-        const obra = g.mapa?.paginas.find((p) => p.id === d['quadro' + i])
+        const obra = porId[d['quadro' + i]]
         f(obra?.atual && tem(d.ensaio, i) ? obra.atual[1] : -1)
       })
   }
@@ -328,20 +346,30 @@ function montarPista({ id, x, y, z, bloco, obj, solid, land, world, grupo, mater
   const rastro = new T.Float32BufferAttribute(new Float32Array(90 * 3), 3)
   linha.geometry.setAttribute('position', rastro)
   linha.frustumCulled = false
-  let anterior = ''
+  let anterior, ultimaAmostra
+  const pecas = ['p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'obstaculo', 'vento']
   return (d, t, a) => {
-    const atual = [d.p0, d.p1, d.p2, d.p3, d.p4, d.p5, d.p6, d.obstaculo, d.vento].join('')
+    // Cada peça assume um valor de 0 a 4. Evita criar e concatenar strings a cada quadro.
+    let atual = 0
+    for (const k of pecas) atual = atual * 5 + d[k]
     pads.forEach(({ fita, foco }, j) => {
       foco.visible = (a?.passo >= 0 ? a.passo : a?.selecionado) === j
       fita.rotation.z = 0.14 * sin(4 * t + j) + (folhas ? 0.05 : (d.vento - 1) * 0.23)
     })
-    const caminho = a?.rastro ?? []
-    linha.visible = caminho.length > 1
-    caminho.forEach((p, j) => {
-      rastro.setXYZ(j, p.x - x, p.y - y + 0.11, p.z - z)
-    })
-    linha.geometry.setDrawRange(0, caminho.length)
-    rastro.needsUpdate = true
+    const caminho = a?.rastro
+    const tamanho = caminho?.length ?? 0
+    linha.visible = tamanho > 1
+    // A fila troca a última amostra mesmo quando já atingiu o limite de 90.
+    const amostra = caminho?.[tamanho - 1]
+    if (ultimaAmostra !== amostra) {
+      ultimaAmostra = amostra
+      for (let j = 0; j < tamanho; j++) {
+        const p = caminho[j]
+        rastro.setXYZ(j, p.x - x, p.y - y + 0.11, p.z - z)
+      }
+      linha.geometry.setDrawRange(0, tamanho)
+      if (tamanho) rastro.needsUpdate = true
+    }
     if (atual === anterior) return
     anterior = atual
     const pontos = percurso(id, d)

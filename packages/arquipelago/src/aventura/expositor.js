@@ -16,9 +16,15 @@ export function expositor(scene, land, perfil, atualizar) {
     carregando = false,
     geracao = 0,
     recurso = null,
-    som = null
+    som = null,
+    bolha = null
   const sinal = perfil.signal
   function retirar() {
+    lista = null
+    removerObra()
+  }
+  function removerObra() {
+    carregando = false
     geracao++
     recurso?.raiz.removeFromParent()
     recurso?.liberar()
@@ -36,7 +42,7 @@ export function expositor(scene, land, perfil, atualizar) {
     { once: true },
   )
   async function mostrar(e) {
-    retirar()
+    removerObra()
     if (!e.arte || !perfil.lerAparencia) return
     const vez = geracao
     const resultado = await carregarAparencia(perfil.lerAparencia, e.arte, molde, tela, sinal)
@@ -59,19 +65,25 @@ export function expositor(scene, land, perfil, atualizar) {
   }
   async function listar(e) {
     if (carregando) return
+    const vez = geracao
+    lista = null
     carregando = true
     e.recado = 'Buscando suas criações compatíveis…'
     try {
       const r = await perfil.listarCriacoesQueCabem(molde, sinal)
+      if (sinal.aborted || vez !== geracao) return
       lista = r.filter((item) => CriacaoQueCabeSchema.safeParse(item).success).slice(0, 24)
       e.recado = lista.length
         ? 'Escolha uma peça para o centro da festa.'
         : 'Você pode usar uma imagem do Pinta no molde da tela ou um objeto pequeno do Molda.'
     } catch {
+      if (sinal.aborted || vez !== geracao) return
       e.recado = 'Sem conexão com a galeria. Os símbolos da ilha continuam disponíveis.'
     } finally {
-      carregando = false
-      if (!sinal.aborted) atualizar()
+      if (!sinal.aborted && vez === geracao) {
+        carregando = false
+        atualizar()
+      }
     }
   }
   function tocar(e) {
@@ -80,12 +92,15 @@ export function expositor(scene, land, perfil, atualizar) {
     try {
       som ??= new AudioContext()
       void som.resume().catch(() => {})
-      const pcm = atob(amostra),
-        b = som.createBuffer(1, pcm.length, 11025)
-      const canal = b.getChannelData(0)
-      for (let i = 0; i < pcm.length; i++) canal[i] = (pcm.charCodeAt(i) - 128) / 430
+      if (!bolha) {
+        const pcm = atob(amostra),
+          b = som.createBuffer(1, pcm.length, 11025)
+        const canal = b.getChannelData(0)
+        for (let i = 0; i < pcm.length; i++) canal[i] = (pcm.charCodeAt(i) - 128) / 430
+        bolha = b
+      }
       const src = som.createBufferSource()
-      src.buffer = b
+      src.buffer = bolha
       src.connect(som.destination)
       src.start()
     } catch {
@@ -93,7 +108,7 @@ export function expositor(scene, land, perfil, atualizar) {
     }
   }
   function botoes(e, linha, botao) {
-    if (!e.mais) return
+    if (!e.mais || e.visitante) return
     linha(
       perfil.listarCriacoesQueCabem &&
         botao(
@@ -119,7 +134,7 @@ export function expositor(scene, land, perfil, atualizar) {
         botao('limparArte', 'Usar símbolos', () => {
           e.arte = null
           e.mudou = true
-          retirar()
+          removerObra()
         }),
     )
     if (lista?.length)

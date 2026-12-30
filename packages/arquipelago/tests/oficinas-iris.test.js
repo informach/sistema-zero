@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { AventuraDasIlhasSchema } from '@sistemazero/arquipelago-contracts'
+import { Scene } from 'three'
 import {
   desenho,
   emblemas,
@@ -9,6 +10,7 @@ import {
   sequencia,
 } from '../src/aventura/autoria'
 import { niveis } from '../src/aventura/expedicoes'
+import { expositor } from '../src/aventura/expositor'
 import { cultivar } from '../src/aventura/jornada'
 import { oficina } from '../src/aventura/oficinas'
 
@@ -163,5 +165,74 @@ test('Sem colheita indevida, sem passagem por vão, sem abrir caminho por uma a�
           for (let k = 1; k < 7; k++)
             expect(Math.hypot(s[k].x - s[k - 1].x, s[k].z - s[k - 1].z)).toBeLessThan(5.5)
         }
+  }
+})
+
+test('o rascunho da pista mantém as rotas válidas e uma edição exige novo teste', () => {
+  for (const [faixa, nivel] of Object.entries(niveis)) {
+    for (const id of [4, 21]) {
+      for (const ensaio of [0, 1, 2, 3]) {
+        const salvo = { ...desenho(id, faixa), ensaio }
+        const pecas = emblemas(id, salvo)
+        const e = novaOficina(id, faixa, pecas, salvo, true)
+        expect(e.concluido).toBe(nivel < 4 ? ensaio !== 0 : ensaio === 3)
+        expect(novaOficina(id, faixa, pecas, salvo).concluido).toBe(false)
+        oficina(e, {}).acoes.get('dir')()
+        expect(e.concluido).toBe(false)
+        expect(e.d.ensaio).toBe(0)
+      }
+    }
+  }
+})
+
+test('a dupla não abre a estufa nem troca de projeto pela exposição', () => {
+  for (const id of [7, 8, 11]) {
+    const { e, livro } = criar(id, 'faisca')
+    e.visitante = true
+    const { acoes } = oficina(e, { livro, paginas: [] })
+    for (const botao of ['estufa', 'criar', 'comparar']) expect(acoes.has(botao)).toBe(false)
+  }
+})
+
+test('uma resposta atrasada do Pinta não reaparece em outra festa nem no turno da dupla', async () => {
+  const vida = new AbortController()
+  const pendentes = []
+  let atualizacoes = 0
+  const vitrine = expositor(
+    new Scene(),
+    () => 0,
+    {
+      signal: vida.signal,
+      listarCriacoesQueCabem: () => new Promise((resolve) => pendentes.push(resolve)),
+    },
+    () => atualizacoes++,
+  )
+  function menu(visitante = false) {
+    const botoes = new Map()
+    vitrine.botoes(
+      { mais: true, visitante, d: {} },
+      () => {},
+      (id, texto, executar) => {
+        botoes.set(id, { texto, executar })
+      },
+    )
+    return botoes
+  }
+  const obra = (nome) => ({ ferramenta: 'pinta', nome, id: nome, miniatura: null })
+  try {
+    menu().get('galeria').executar()
+    vitrine.retirar()
+    expect(menu(true).size).toBe(0)
+    menu().get('galeria').executar()
+    pendentes[1]([obra('Atual')])
+    await Promise.resolve()
+    pendentes[0]([obra('Antiga')])
+    await Promise.resolve()
+    expect(atualizacoes).toBe(1)
+    expect(menu().get('obra0').texto).toContain('Atual')
+    vitrine.retirar()
+    expect(menu().has('obra0')).toBe(false)
+  } finally {
+    vida.abort()
   }
 })

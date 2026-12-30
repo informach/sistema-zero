@@ -227,7 +227,10 @@ export function rotaRio(d, t) {
     f = k - i
   return (rota[i] + (rota[i + 1] - rota[i]) * f * f * (3 - 2 * f) - 1) * 3.2
 }
-export function novaOficina(id, faixa, p, salvo) {
+export function concluiuPista(n, rotas) {
+  return n < 4 ? (rotas & 3) !== 0 : (rotas & 3) === 3
+}
+export function novaOficina(id, faixa, p, salvo, rascunho = false) {
   const d = desenho(id, faixa, p, salvo)
   return {
     id,
@@ -238,7 +241,7 @@ export function novaOficina(id, faixa, p, salvo) {
     etapa: 0,
     tempo: 0,
     rodar: false,
-    concluido: false,
+    concluido: rascunho && pista(id) && concluiuPista(niveis[faixa], d.ensaio),
     recado: '',
     dica: niveis[faixa] < 2,
     visitante: false,

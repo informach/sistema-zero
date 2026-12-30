@@ -1,6 +1,8 @@
 import * as T from 'three'
 import {
   especies as bichos,
+  pista as circuito,
+  concluiuPista,
   desenho,
   emblemas,
   falhaPista,
@@ -21,7 +23,6 @@ const titulo = (id, j, n) => locais[id].grupos[j].split('|')[n + 1]
 const nome = (id, j) => locais[id].grupos[j].split('|')[0]
 const assinatura = (id, v) => v.map((n, j) => titulo(id, j, n)).join(' · ')
 const animal = (id) => id >= 12 && id < 18
-const circuito = (id) => id === 4 || id === 21
 
 export function abrirSegundoMapa({
   perfil,
@@ -280,7 +281,7 @@ export function abrirSegundoMapa({
           row('segundoMapa', 'Voltar', '', 'arrow-left'),
       ]
   }
-  function abrir(id, versao) {
+  function abrir(id, versao, original) {
     if (!liberado(id)) {
       modal('bloqueio')
       return
@@ -297,7 +298,7 @@ export function abrirSegundoMapa({
     const qual = versao ?? (p.rascunho ? 'rascunho' : 'atual')
     const f = qual === 'rascunho' ? p.rascunho.faixa : faixa
     const assinatura = qual === 'rascunho' ? p.rascunho.pecas : p[qual]
-    const oficinaAtual = novaOficina(id, f, assinatura, p.desenhos?.[qual])
+    const oficinaAtual = novaOficina(id, f, assinatura, p.desenhos?.[qual], qual === 'rascunho')
     const d = oficinaAtual.d
     if (!assinatura && id === 4) d.vento = pagina(3).desenhos?.atual?.vento ?? 1
     if (!assinatura && (id === 7 || id === 8)) {
@@ -322,6 +323,14 @@ export function abrirSegundoMapa({
       oficinaAtual.revendo = true
     }
     ativo = { ...oficinaAtual, passo: -1, pecas: emblemas(id, d), solo: -1 }
+    if (original) {
+      ativo.visitante = true
+      if (circuito(id)) ativo.d.ensaio = 0
+      ativo.original = original
+      ativo.recado = circuito(id)
+        ? 'Passe o controle. Chegue pelo outro caminho.'
+        : 'Passe o controle. Refaça a descoberta sem consultar a dica.'
+    }
     if (id === 10) {
       ativo.arte = p.obras?.[qual]
       void vitrine.mostrar(ativo)
@@ -337,6 +346,7 @@ export function abrirSegundoMapa({
     container.classList.add('emProjeto')
     dica.hidden = true
     trilhas.hidden = false
+    trilhas.scrollTop = 0
     desenhar()
   }
   function sair(voltar = false) {
@@ -362,6 +372,8 @@ export function abrirSegundoMapa({
     if (a.visitante) return false
     const novo = {
       ...p,
+      recorde: a.recorde ?? p.recorde,
+      visitas: a.visitas ?? p.visitas,
       rascunho: { faixa: a.faixa, pecas: emblemas(a.id, a.d), desvio: !!a.d.ensaio },
       obras: a.id === 10 ? { ...p.obras, rascunho: a.arte ?? undefined } : undefined,
       desenhos: { ...p.desenhos, rascunho: { ...a.d } },
@@ -423,7 +435,7 @@ export function abrirSegundoMapa({
       paginas: concluidas(),
       correr: corrida,
       projeto(id) {
-        if (!ativo.mudou || rascunho()) abrir(id)
+        if (!ativo.visitante && (!ativo.mudou || rascunho())) abrir(id)
       },
       expor(id) {
         ativo.exposicao = ativo.exposicao === id ? null : id
@@ -539,16 +551,15 @@ export function abrirSegundoMapa({
       return
     }
     const avancar = id < 11 ? id + 1 : id === 11 ? 0 : id === 17 ? 18 : id === 22 ? 10 : id + 1
-    const extras =
-      (animal(id) ? b('fotoMapa', 'Fotografar', 'camera') : '') +
-      (p.primeira ? b('versaoMapa:primeira', 'Estreia', 'star') : '') +
-      (p.anterior ? b('versaoMapa:anterior', 'Anterior', 'undo-2') : '') +
-      (p.atual ? b('versaoMapa:atual', 'Atual', 'play') : '') +
-      (p.atual && id !== 6
-        ? b('familia', a.visitante ? 'Meu desenho' : 'Jogar em dupla', 'users')
-        : '') +
-      b('refazerMapa', 'Recomeçar', 'rotate-ccw') +
-      (liberado(avancar) ? b('abrirProjeto:' + avancar, 'Próxima aventura', 'chevron-right') : '')
+    const extras = a.visitante
+      ? ''
+      : (animal(id) ? b('fotoMapa', 'Fotografar', 'camera') : '') +
+        (p.primeira ? b('versaoMapa:primeira', 'Estreia', 'star') : '') +
+        (p.anterior ? b('versaoMapa:anterior', 'Anterior', 'undo-2') : '') +
+        (p.atual ? b('versaoMapa:atual', 'Atual', 'play') : '') +
+        (p.atual && id !== 6 ? b('familia', 'Jogar em dupla', 'users') : '') +
+        b('refazerMapa', 'Recomeçar', 'rotate-ccw') +
+        (liberado(avancar) ? b('abrirProjeto:' + avancar, 'Próxima aventura', 'chevron-right') : '')
     const antes = trilhas.getRootNode().activeElement?.dataset?.id
     trilhas.innerHTML =
       '<div class="topProjeto">' +
@@ -573,7 +584,9 @@ export function abrirSegundoMapa({
       (a.concluido && !a.visitante
         ? go('estrearMapa', animal(id) ? 'Registrar' : 'Estrear', 'check')
         : '') +
-      b('dicaMapa', a.dica ? 'Ocultar dica' : 'Dica', 'lightbulb') +
+      (a.visitante
+        ? b('familia', 'Meu desenho', 'users')
+        : b('dicaMapa', a.dica ? 'Ocultar dica' : 'Dica', 'lightbulb')) +
       b('vistaMapa', 'Outra vista', 'eye') +
       (!a.visitante ? b('rascunhoMapa', 'Guardar e sair', 'notebook-pen') : '') +
       b('maisMapa', a.mais ? 'Menos' : 'Mais', 'more-horizontal') +
@@ -743,14 +756,18 @@ export function abrirSegundoMapa({
         return true
       }
       const alvo = id === 'quadro' ? a.exposicao : a.id
-      abrir(alvo, id === 'familia' ? 'atual' : id === 'refazerMapa' ? 'novo' : v)
-      if (id === 'familia' && !a.visitante) {
-        ativo.visitante = true
-        ativo.recado = circuito(alvo)
-          ? 'Passe o controle. Chegue pelo outro caminho.'
-          : 'Passe o controle. Refaça a descoberta sem consultar a dica.'
+      if (a.visitante) {
+        if (id !== 'familia') return true
+        // A dupla usa uma cópia. Devolver o controle restaura até a seleção e o ensaio.
+        ativo = a.original
         ativo.mais = false
-      }
+        if (ativo.id === 10) {
+          parque.zerar()
+          void vitrine.mostrar(ativo)
+        }
+        trilhas.scrollTop = 0
+      } else if (id === 'familia') abrir(alvo, 'atual', a)
+      else abrir(alvo, id === 'refazerMapa' ? 'novo' : v)
     }
     if (id === 'oficina') {
       if (v.startsWith('pad')) a.rastro = []
@@ -868,14 +885,18 @@ export function abrirSegundoMapa({
           a.inverterVento = a.id === 4
           const passadas = (a.d.ensaio ?? 0) | (a.chao ? 1 : 2)
           a.d.ensaio = passadas
-          a.concluido = a.n < 4 || passadas === 3
+          a.concluido = concluiuPista(a.n, passadas)
           if (!a.visitante) {
             a.mudou = true
             a.recorde = recorde
             a.visitas = visitas
           }
           a.recado =
-            (a.concluido ? 'Chegou! Passe o controle ou estreie.' : 'Agora teste a outra rota.') +
+            (a.concluido
+              ? a.visitante
+                ? 'Chegou! Devolva o controle.'
+                : 'Chegou! Passe o controle ou estreie.'
+              : 'Agora teste a outra rota.') +
             (contar ? ' Tempo ' + (ms / 1000).toFixed(1) + ' s.' : '')
           voltarPista()
         } else desenhar()
@@ -898,7 +919,7 @@ export function abrirSegundoMapa({
       if (a.travessia && (opts.reduce || a.tempo >= 7)) a.chegou = true
       a.elevador = a.travessia === 'copa' ? Math.min(1, opts.reduce ? 1 : a.tempo / 7) : null
       if (a.fotoPendente != null) {
-        foto(a.fotoPendente)
+        if (!a.visitante) foto(a.fotoPendente)
         a.fotoPendente = null
       }
     }

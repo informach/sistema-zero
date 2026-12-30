@@ -158,7 +158,7 @@ export function comporCaminhos(i, put) {
 }
 
 // As pequenas maquetes usam os parâmetros da edição escolhida no Diário.
-export function ecos({ scene, land, g, emblema, shape, cube, luz }) {
+export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
   const areas = []
   const preparar = (x, z, criar) => {
     const obj = new T.Group()
@@ -167,7 +167,7 @@ export function ecos({ scene, land, g, emblema, shape, cube, luz }) {
     const atualizar = criar(obj)
     areas.push({ obj, x, z, atualizar })
   }
-  const p = (id) => g.mapa?.paginas.find((a) => a.id === id)
+  const p = (id) => porId[id]
   for (const [x, z] of [
     [-16, 62],
     [10, -13],
@@ -234,7 +234,7 @@ export function ecos({ scene, land, g, emblema, shape, cube, luz }) {
   })
   return (u, t, ativo) => {
     for (const a of areas) {
-      a.obj.visible = !ativo && Math.hypot(a.x - u.x, a.z - u.z) < 70
+      a.obj.visible = !ativo && (a.x - u.x) ** 2 + (a.z - u.z) ** 2 < 70 ** 2
       if (a.obj.visible) a.atualizar(t)
     }
   }

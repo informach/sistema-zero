@@ -165,9 +165,16 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
     p.add(o)
     return o
   }
-  function alvo(id) {
-    return g.mapa?.paginas.find((a) => a.id === id)?.atual
+  // gravarPagina substitui a lista inteira, inclusive ao desfazer um salvamento.
+  const porId = new Array(locais.length)
+  let paginas
+  function indexar() {
+    if (paginas === g.mapa?.paginas) return
+    paginas = g.mapa?.paginas
+    porId.fill(undefined)
+    if (paginas) for (const p of paginas) porId[p.id] = p
   }
+  indexar()
   for (const [id, l] of locais.entries()) {
     const { x, z } = l,
       y = id === 0 || id === 2 ? 0.04 : land(x, z)
@@ -260,14 +267,14 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
         y,
         land,
         livro,
-        g,
+        porId,
         parque,
         solid,
         world,
       })
     let pg, versao
     function ver(t, a, reduzir) {
-      const atual = g.mapa?.paginas.find((p) => p.id === id)
+      const atual = porId[id]
       if (!versao || pg !== atual) {
         pg = atual
         versao = desenho(id, 'construtor', pg?.atual, pg?.desenhos?.atual)
@@ -279,7 +286,7 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
     if (trilha.includes(id) || id === 5 || id === 13) ver(0, null, false)
     vistas.push({ grupo, ver })
   }
-  const efeitos = ecos({ scene, land, g, emblema, shape, cube, luz })
+  const efeitos = ecos({ scene, land, porId, emblema, shape, cube, luz })
   const recordacoes = []
   // A mesma lembrança acompanha o jogador em lugares que já conhece.
   for (const [j, x, z, h] of [
@@ -298,18 +305,20 @@ export function montarPracas({ scene, land, shape, cube, solid, world, g, parque
   }
   return {
     atualizar(u, t, ativo, longe, reduzir) {
+      indexar()
       efeitos(u, t, ativo)
       for (const { id, x, z, opcoes } of recordacoes) {
-        const p = alvo(id)
-        for (const [k, m] of opcoes.entries())
-          m.visible = !!p && p[1] === k && (longe || Math.hypot(u.x - x, u.z - z) < 70)
+        const k = porId[id]?.atual?.[1]
+        const perto = k != null && (longe || (u.x - x) ** 2 + (u.z - z) ** 2 < 70 ** 2)
+        for (let i = 0; i < opcoes.length; i++) opcoes[i].visible = perto && i === k
       }
-      for (const [j, v] of vistas.entries()) {
-        const l = locais[j],
-          perto = Math.hypot(l.x - u.x, l.z - u.z) < 75
+      for (let j = 0; j < vistas.length; j++) {
+        const v = vistas[j],
+          l = locais[j]
         const aqui = ativo?.id === j
         const castelo = (ativo?.id === 22 || ativo?.id === 9) && j === 10
-        const mostrar = longe || aqui || castelo || (!ativo && perto)
+        const mostrar =
+          longe || aqui || castelo || (!ativo && (l.x - u.x) ** 2 + (l.z - u.z) ** 2 < 75 ** 2)
         // Não mover o veículo em que a criança embarcou fora do ensaio.
         if (j === 10 && !aqui) {
           v.grupo.visible = false
