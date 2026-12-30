@@ -9,6 +9,21 @@ import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-tel
  * Construtor em diante, no Chromium. Confere o de sempre (`fixtures/percorrer-telas.mjs`) e, com
  * `--fotos`, guarda tudo em `.cache/fase1-familias/convivio/`.
  */
+async function conferirOrigemDoRecado(page) {
+  const conferir = async () => {
+    const titulo = page
+      .getByRole('link', { name: /^(Abrir o jogo|Abrir a aula|Voltar à parte)$/ })
+      .first()
+      .locator('..')
+      .locator('b.kz-nome')
+    await titulo.waitFor()
+    const largura = await titulo.evaluate((el) => el.clientWidth)
+    assert.ok(largura >= 96, 'o botão do recado espreme o título da aula ou do jogo')
+  }
+  await conferir()
+  await comApoiosAmpliados(page, conferir)
+}
+
 const combinados = depois(
   esperar('Meu peixe não para de pular!'),
   tocar('Combinados'),
@@ -232,7 +247,17 @@ const RECADOS = ({ assunto, campo, contar, obrigado }) => {
       ? tocar(assunto)
       : escrever(campo ?? 'Conte o que aconteceu', 'O gato pula duas vezes.'),
   )
-  const relatar = depois(tocar(/^Algo me incomodou/), contar)
+  const relatar = depois(tocar(/^Algo me incomodou/), contar, async (page) => {
+    const opcoes = page.locator('dialog[open] .kz-escolha')
+    const conferir = async () => {
+      const cabem = await opcoes.evaluateAll((itens) =>
+        itens.every((el) => el.scrollWidth <= el.clientWidth + 1),
+      )
+      assert.ok(cabem, 'o texto ficou fora da opção em Algo me incomodou')
+    }
+    await conferir()
+    await comApoiosAmpliados(page, conferir)
+  })
   return [
     ['recados', 'cheia', 'Recados'],
     [
@@ -279,8 +304,13 @@ const RECADOS = ({ assunto, campo, contar, obrigado }) => {
       'IncomodouNao',
       depois(relatar, tocar('Enviar'), esperar(/Não deu para enviar agora/)),
     ],
-    ['recado', 'cheia', 'RecadoJogo', esperar(/Um som curto/)],
-    ['recado', 'aula', 'Recado', esperar(/Tire um e teste de novo/)],
+    ['recado', 'cheia', 'RecadoJogo', depois(esperar(/Um som curto/), conferirOrigemDoRecado)],
+    [
+      'recado',
+      'aula',
+      'Recado',
+      depois(esperar(/Tire um e teste de novo/), conferirOrigemDoRecado),
+    ],
     ['recado', 'sumiu', 'RecadoNao', esperar('Ver meus recados')],
     ['recado', 'falha', 'RecadoFalha', esperar('O recado não abriu agora')],
   ]
@@ -434,6 +464,7 @@ for (const [faixa, lista] of Object.entries(ROTEIROS)) {
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/convivio-browser.tsx',
+    cacheEstatico: true,
     artifacts: 'convivio',
     sessionId: '00000000-0000-4000-8000-0000000000aa',
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),

@@ -554,6 +554,9 @@
   }
   /* A nota: cinco quadrados iguais, que encolhem juntos no celular. */
   .kz-nota-em-estrelas {
+    /* O mínimo nativo do fieldset e a proporção dos botões com altura ampliada
+       não podem empurrar as estrelas das pontas para fora da janela. */
+    min-width: 0;
     display: flex;
     justify-content: center;
     gap: calc(var(--fx-vao) * 0.4);
@@ -563,6 +566,7 @@
     border: 0;
   }
   .kz-nota-em-estrelas > .kz-quadrado {
+    min-width: 0;
     flex: 0 1 var(--fx-toque-g);
     width: auto;
     height: auto;
@@ -5856,6 +5860,10 @@
   .kz-familias {
     gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.35);
   }
+  /* Deixe uma coluna inteira para cada nome, mesmo com o painel estreito. */
+  .kz-familias.kz-familias--poses {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  }
   [data-montando="personagem"] .kz-familias > .kz-em-pe {
     line-height: normal;
   }
@@ -6247,6 +6255,15 @@
     justify-content: center;
     padding: calc(var(--fx-vao) * 0.6) 0.4em;
     text-align: center;
+  }
+  @media (width < 23rem) {
+    .kz-escolhas .kz-escolha:has(.kz-escolha__rostos) {
+      padding-inline: 0;
+      font-size: var(--fx-apoio);
+    }
+    .kz-escolhas .kz-escolha__rostos {
+      --kz-rosto: min(var(--fx-toque), 11vw);
+    }
   }
   .kz-escolha__rostos {
     --kz-rosto: min(calc(var(--fx-toque) * 1.65), 13.5vw);

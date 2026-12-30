@@ -179,8 +179,7 @@ await runFamiliaComponentBrowser(
             await main.getByText('Músicas neste aparelho', { exact: true }).waitFor()
             await main
               .getByRole('link', {
-                name:
-                  nome === 'criar-avulso' ? 'Voltar ao curso da Vivi' : 'Voltar ao curso da Helena',
+                name: 'Voltar ao curso',
               })
               .waitFor()
           }

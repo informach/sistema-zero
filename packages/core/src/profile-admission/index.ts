@@ -252,12 +252,15 @@ export function familyProfileSourcesPosition(cursor: string) {
 }
 export const FamilyProfileSourcesQuerySchema = z
   .strictObject({
+    withPaidPackage: z.literal('true').optional(),
     cursor: FamilyProfileSourcesCursorSchema.nullable().default(null),
     limit: z.coerce.number().int().min(1).max(100).default(50),
   })
   .readonly()
 export type FamilyProfileSourcesQuery = z.infer<typeof FamilyProfileSourcesQuerySchema>
 const FamilyProfileSourcesPageFields = {
+  /** Informativo, na primeira página de Compras. Ausente se não solicitado, null sem pacote pago. */
+  paidPackageUntil: InstantSchema.nullable().optional(),
   sources: z.array(FamilyProfileSourceViewSchema).max(100).readonly(),
   page: z
     .strictObject({

@@ -3,6 +3,7 @@ import type { CourseAudience } from '../../domain/course/course'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import {
   independentCourseAccessReason,
+  independentEnrollment,
   parentsCourseAccessReason,
 } from '../../domain/entitlement/independent-course-access'
 import {
@@ -34,7 +35,8 @@ export class ListCatalogService {
     private readonly courses: Pick<
       CourseRepository,
       'listPublishedCourses' | 'countPublishedLessonsByCourseIds' | 'adultJourneyReading'
-    >,
+    > &
+      Partial<Pick<CourseRepository, 'findAccessibleCoursesBySlugs'>>,
     private readonly entitlements: Pick<EntitlementRepository, 'listActiveByUser'>,
     private readonly gamification: Pick<GamificationRepository, 'listCourseMilestones'>,
     private readonly clock: () => Date,
@@ -69,10 +71,41 @@ export class ListCatalogService {
     ])
     // O catálogo adulto também inclui a formação exclusiva do Escola. Uma oferta
     // do Família não a abre, portanto não a ofereça na página de assinatura.
-    const published =
+    const visible =
       audience === 'adult' && session?.app === 'familia'
         ? catalogue.filter((course) => courseServesSession(course, session))
         : catalogue
+    const published = [...visible]
+    // A vitrine não conhece a matrícula. Reúna somente arquivos do próprio adulto
+    // com direito independente ainda vigente. Nunca recupere pela chave geral ou por um alias.
+    if (
+      (parents || (familyAdultSession(session) && audience === 'adult')) &&
+      userId === accountId &&
+      this.courses.findAccessibleCoursesBySlugs
+    ) {
+      const at = this.clock()
+      const missing = new Set(
+        active.filter((e) => independentEnrollment(e, at)).map((e) => e.courseRef),
+      )
+      for (const course of visible) missing.delete(course.slug)
+      const slugs = [...missing].filter((slug): slug is string => !!slug)
+      if (slugs.length) {
+        const archived = await this.courses.findAccessibleCoursesBySlugs(slugs, learner)
+        for (const course of archived) {
+          if (
+            course.status !== 'archived' ||
+            course.destination !== 'familia' ||
+            course.audience !== audience ||
+            course.learner !== learner ||
+            course.modality !== 'recorded' ||
+            !missing.has(course.slug)
+          )
+            continue
+          published.push(course)
+          missing.delete(course.slug)
+        }
+      }
+    }
     // O curso da Jornada vale para o adulto pela compra da cópia ou pela chave-mestra dele; a
     // compra do Kids pelo slug do canônico não conta (J7).
     const sharedForAdult = (course: { origin?: string | null }) =>

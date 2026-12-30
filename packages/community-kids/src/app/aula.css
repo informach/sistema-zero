@@ -2353,7 +2353,9 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
 /* Com o celular deitado, a navegação de duas linhas pode cobrir o vídeo inteiro.
    Na oficina a sala reserva a altura das barras da chamada separadamente. */
 @media (height < 30rem) {
-  .kids-aula:has(.sz-lesson-nav-immersive):not(.kz-oficina):not(:has(.sz-live-controls)) {
+  .kids-aula:has(.sz-lesson-nav-immersive):not(.kz-oficina):not(
+    :has(.sz-live-controls, .kz-aula-resposta)
+  ) {
     padding-bottom: var(--sz-lesson-tabs-height, 0px);
     & .sz-lesson-nav-immersive {
       position: static;
@@ -2361,6 +2363,20 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
       max-height: none;
       margin-inline: calc(-1 * var(--kids-lesson-gutter));
     }
+  }
+}
+
+/* Quando a resposta substitui o rodapé, ela pode ocupar mais linhas que a navegação. */
+.kids-aula:has(.kz-aula-resposta) {
+  padding-bottom: calc(var(--kz-altura-resposta, 7rem) + 1.5rem);
+}
+@media (width < 48rem) {
+  .kids-aula:has(.kz-aula-resposta) {
+    padding-bottom: calc(
+      var(--kz-altura-resposta, 7rem) +
+      var(--sz-lesson-tabs-height, calc(3.5rem + env(safe-area-inset-bottom))) +
+      1.5rem
+    );
   }
 }
 

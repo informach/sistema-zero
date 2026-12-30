@@ -111,7 +111,13 @@ export function JanelaMeIncomodou({ onFechar }: { onFechar: () => void }) {
         escolhidas={quem ? [quem] : []}
         onEscolher={setQuem}
         desligada={enviando}
-        className={crianca ? 'w-full grid-cols-2 sm:grid-cols-4' : 'w-full sm:grid-cols-2'}
+        className={
+          crianca
+            ? 'w-full grid-cols-2 sm:grid-cols-4'
+            : jovem
+              ? 'w-full grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] sm:grid-cols-2'
+              : 'w-full sm:grid-cols-2'
+        }
       />
       {faisca ? (
         <p className="kz-janela__frase w-full text-center">{protegido}</p>

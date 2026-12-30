@@ -86,6 +86,14 @@ await runKidsComponentBrowser(
             ),
           )
           await conferirNomes(nomes)
+          if (faixa === 'faisca' && largura >= 390 && largura < 640) {
+            const cabem = await page
+              .locator('.kids-menu.kz-menu--barra .kz-menu__item')
+              .evaluateAll((itens) =>
+                itens.every((item) => item.scrollWidth <= item.clientWidth + 1),
+              )
+            assert.ok(cabem, 'o nome de cada atalho deve caber no botão da barra')
+          }
         }
         if (recolhido) {
           await page.getByRole('button', { name: 'Mostrar menu' }).waitFor()
