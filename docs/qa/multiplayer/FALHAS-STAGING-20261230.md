@@ -195,6 +195,13 @@ com a frase da criança. Se esses jogos precisarem abrir na produção, é decis
 
 ## Outros pontos vistos
 
+- **Ponto aberto da MP-58, passado pela frente da MP-51 (não medido aqui):** depois de juntar a
+  staging com a MP-58, o e2e das quatro telas do Pygame Zero no WebKit passou a ver a soltura da seta
+  chegar cerca de 1 s atrasada (refs `qa/multiplayer-mp51-20261229-o` e `-p` reprovaram nisso; `-k`
+  e `-m`, antes da junção, passaram). A suspeita é custo por quadro maior no navegador com o
+  protocolo 2. Não é a recusa do item 4 e não foi conferido neste recibo: precisa de medida no
+  navegador (no GitHub), comparando o mesmo e2e com e sem a MP-58.
+
 - O autorizador das publicações do Worker (`studio-runtime/src/publications.ts:1073`,
   `createPublicationAuthorizer`) também guarda promessas de `fetch` em andamento num `Map` do
   isolado: é o mesmo risco do item 1a, em `/v1/published/`. Não houve falha medida; fica para
