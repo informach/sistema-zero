@@ -10,10 +10,11 @@ import {
   PINTA_DRAWING_NAME_MAX,
   pensaIdeaName,
   pintaDrawingName,
+  sonoraSongName,
   studioGameName,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Box, Download, Gamepad2, Lightbulb, Palette, Pencil, RotateCcw } from 'lucide-react'
+import { Box, Download, Gamepad2, Lightbulb, Music, Palette, Pencil, RotateCcw } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import {
   acaoDoJogo,
@@ -75,6 +76,20 @@ const TEXTOS = {
     max: MOLDA_MODEL_NAME_MAX,
     regua: moldaModelName,
     previa: 'Fica assim no Molda:',
+  },
+  sonora: {
+    secao: 'criacoes-sonora',
+    titulo: 'Músicas do Sonora',
+    coisas: 'As músicas',
+    guardados: 'As músicas continuam guardadas na conta.',
+    vazio: 'Ainda não há músicas do Sonora na conta.',
+    ferramenta: 'o Sonora',
+    tiradosTitulo: 'Músicas tiradas',
+    tiradoFrase:
+      'tira uma música da galeria, ela fica guardada aqui por 30 dias. Depois disso, ela sai de vez.',
+    max: 120,
+    regua: sonoraSongName,
+    previa: null,
   },
   pensa: {
     secao: 'criacoes-pensa',
@@ -213,6 +228,8 @@ function Miniatura({ thumb, ferramenta }: { thumb: string | null; ferramenta: Fe
         <Palette className="size-7" />
       ) : ferramenta === 'molda' ? (
         <Box className="size-7" />
+      ) : ferramenta === 'sonora' ? (
+        <Music className="size-7" />
       ) : ferramenta === 'pensa' ? (
         <Lightbulb className="size-7" />
       ) : (

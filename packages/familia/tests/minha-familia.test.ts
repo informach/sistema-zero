@@ -99,7 +99,7 @@ describe('os ladrilhos das abas', () => {
   test('quem tem tudo vê as quatro abas e Permissões diz quantas mudaram', () => {
     expect(ladrilhosDaCrianca(sofia(), lido(DECISOES))).toEqual([
       { aba: 'semana', titulo: 'Semana', apoio: 'Atividades e descobertas' },
-      { aba: 'criacoes', titulo: 'Criações', apoio: 'Desenhos, modelos e jogos' },
+      { aba: 'criacoes', titulo: 'Criações', apoio: 'Desenhos, jogos, ideias, modelos e músicas' },
       { aba: 'autorizacoes', titulo: 'Permissões', apoio: '1 autorização para rever' },
       { aba: 'perfil', titulo: 'Perfil', apoio: 'Nome, apelido, faixa' },
     ])

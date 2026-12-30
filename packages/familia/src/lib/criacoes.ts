@@ -185,13 +185,14 @@ export async function acaoDoJogo(
   gameId: string,
   acao: { tipo: 'trazer' } | { tipo: 'nome'; nome: string } | { tipo: 'desistir' },
   /** O Pinta, o Molda e o Pensa (19/12/2026) usam as mesmas ações, no endereço deles. */
-  ferramenta: 'studio' | 'pinta' | 'molda' | 'pensa' = 'studio',
+  ferramenta: 'studio' | 'pinta' | 'molda' | 'pensa' | 'sonora' = 'studio',
 ): Promise<{ ok: true } | { ok: false; frase: string }> {
   const pasta = {
     studio: 'studio-games',
     pinta: 'pinta-drawings',
     molda: 'molda-models',
     pensa: 'pensa-ideas',
+    sonora: 'sonora-songs',
   }[ferramenta]
   const base = `/api/familia/children/${encodeURIComponent(profileId)}/${pasta}/${encodeURIComponent(gameId)}`
   const response = await fetcher(acao.tipo === 'trazer' ? `${base}/restore` : `${base}/name`, {

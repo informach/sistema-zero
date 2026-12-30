@@ -125,12 +125,17 @@ test('os desenhos do Pinta (19/12/2026): o responsável pela sessão dele, a cri
 
 test('os modelos do Molda e as ideias do Pensa (19/12/2026): o responsável pela sessão dele, a criança só as marcas', () => {
   const models = `/members/parents/children/${ID}/molda-models`
+  const songs = `/members/parents/children/${ID}/sonora-songs`
   const ideas = `/members/parents/children/${ID}/pensa-ideas`
   for (const [method, path, id] of [
     ['GET', models, 'members-guardian-molda-models'],
+    ['GET', songs, 'members-guardian-sonora-songs'],
     ['POST', `${models}/m1/restore`, 'members-guardian-molda-model-restore'],
+    ['POST', `${songs}/m1/restore`, 'members-guardian-sonora-song-restore'],
     ['PUT', `${models}/m1/name`, 'members-guardian-molda-model-name'],
+    ['PUT', `${songs}/m1/name`, 'members-guardian-sonora-song-name'],
     ['DELETE', `${models}/m1/name`, 'members-guardian-molda-model-name'],
+    ['DELETE', `${songs}/m1/name`, 'members-guardian-sonora-song-name'],
     ['GET', ideas, 'members-guardian-pensa-ideas'],
     ['POST', `${ideas}/${DROP}/restore`, 'members-guardian-pensa-idea-restore'],
     ['PUT', `${ideas}/${DROP}/name`, 'members-guardian-pensa-idea-name'],
@@ -153,6 +158,7 @@ test('os modelos do Molda e as ideias do Pensa (19/12/2026): o responsável pela
   }
   for (const claim of [student, support, school]) {
     expect(kidsMayAccess(claim, models, 'GET', ID)).toBe(false)
+    expect(kidsMayAccess(claim, songs, 'GET', ID)).toBe(false)
     expect(kidsMayAccess(claim, `${ideas}/${DROP}/download`, 'GET', ID)).toBe(false)
     expect(kidsMayAccess(claim, `${ideas}/${DROP}/restore`, 'POST', ID)).toBe(false)
   }

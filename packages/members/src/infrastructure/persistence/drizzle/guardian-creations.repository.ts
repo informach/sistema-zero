@@ -566,13 +566,12 @@ export class DrizzleStudioGameMarksRepository implements StudioGameMarksReposito
       context,
       this.clock,
       async (tx, identity, at, budget) => {
-        if (identity.kind !== 'learner_profile' || this.tool !== 'pinta')
-          throw new CreationDropSoDaCriancaError()
+        if (identity.kind !== 'learner_profile') throw new CreationDropSoDaCriancaError()
         const profileId = identity.profileId
         await budget()
         await tx.execute(markLock(profileId))
         await budget()
-        // Se o aparelho fechar antes de enviar o desenho, outro poderá retomar o pedido.
+        // Se o aparelho fechar antes de enviar a criação, outro poderá retomar o pedido.
         const rows = await tx
           .update(studioGameMarks)
           .set({ renameClaimedUntil: new Date(at.getTime() + 30_000) })

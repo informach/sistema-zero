@@ -53,19 +53,15 @@ export function createStudioGameMarks(options: {
     return response
   }
   return {
-    ...(base === PINTA_DRAWING_MARKS_API
-      ? {
-          async claimRename(markId: string) {
-            const response = await send(`${base}/${encodeURIComponent(markId)}/resolver`, {
-              resolution: 'claim-rename',
-            })
-            const result = await response.json()
-            if (result?.id !== markId || typeof result.claimed !== 'boolean')
-              throw new Error('Reserva inválida.')
-            return result.claimed
-          },
-        }
-      : {}),
+    async claimRename(markId: string) {
+      const response = await send(`${base}/${encodeURIComponent(markId)}/resolver`, {
+        resolution: 'claim-rename',
+      })
+      const result = await response.json()
+      if (result?.id !== markId || typeof result.claimed !== 'boolean')
+        throw new Error('Reserva inválida.')
+      return result.claimed
+    },
     async list() {
       if (!options.viewerId) return { removed: [], renames: [] }
       const response = await fetcher(base, {

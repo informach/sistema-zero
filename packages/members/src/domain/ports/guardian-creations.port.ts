@@ -9,7 +9,7 @@ import type {
  * A ferramenta que o leitor das criações lê: as da aba Criações, o Estúdio (os jogos) e, desde
  * 19/12/2026, o Pensa (as ideias, que moram em `pensa_boards`, com leitor próprio).
  */
-export type GuardianReadableTool = GuardianCreationTool | 'studio' | 'pensa'
+export type GuardianReadableTool = GuardianCreationTool | 'studio' | 'pensa' | 'sonora'
 
 /** Uma criação viva da criança, lida pela mesma fonte da galeria dela. */
 export interface GuardianCreationRow {

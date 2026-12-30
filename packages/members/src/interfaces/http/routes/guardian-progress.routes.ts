@@ -34,6 +34,7 @@ export function guardianProgressRoutes(deps: {
   pintaDrawings?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
   /** Os modelos do Molda (19/12/2026): o mesmo serviço, com a ferramenta `molda`. */
   moldaModels?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
+  sonoraSongs?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
   /** As ideias do Pensa (19/12/2026): o mesmo serviço, com a ferramenta `pensa`. */
   pensaIdeas?: Pick<GuardianStudioGamesService, 'list' | 'restore' | 'rename' | 'cancelRename'>
   /** A baixa de uma ideia do Pensa (19/12/2026): o documento do quadro. */
@@ -55,6 +56,10 @@ export function guardianProgressRoutes(deps: {
   const moldaModels = () => {
     if (!deps.moldaModels) throw new ParentAuthorityUnavailableError()
     return deps.moldaModels
+  }
+  const sonoraSongs = () => {
+    if (!deps.sonoraSongs) throw new ParentAuthorityUnavailableError()
+    return deps.sonoraSongs
   }
   const pensaIdeas = () => {
     if (!deps.pensaIdeas) throw new ParentAuthorityUnavailableError()
@@ -291,6 +296,53 @@ export function guardianProgressRoutes(deps: {
           const actor = resolveParentActor(headers)
           noQuery(request, 'Desistir do nome não aceita filtros.')
           return moldaModels().cancelRename(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      // As músicas do Sonora: as mesmas regras dos jogos.
+      .get(
+        '/members/parents/children/:profileId/sonora-songs',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'A consulta das músicas não aceita filtros.')
+          return sonoraSongs().list(actor, params.profileId)
+        },
+        {
+          params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      .post(
+        '/members/parents/children/:profileId/sonora-songs/:gameId/restore',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Trazer de volta não aceita filtros.')
+          return sonoraSongs().restore(actor, params.profileId, params.gameId)
+        },
+        { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
+      )
+      .put(
+        '/members/parents/children/:profileId/sonora-songs/:gameId/name',
+        ({ headers, params, body, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'O nome novo não aceita filtros.')
+          return sonoraSongs().rename(actor, params.profileId, params.gameId, body)
+        },
+        {
+          params: gameParams,
+          query: t.Object({}, { additionalProperties: false }),
+          body: t.Object(
+            { name: t.String({ minLength: 1, maxLength: 200 }) },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .delete(
+        '/members/parents/children/:profileId/sonora-songs/:gameId/name',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'Desistir do nome não aceita filtros.')
+          return sonoraSongs().cancelRename(actor, params.profileId, params.gameId)
         },
         { params: gameParams, query: t.Object({}, { additionalProperties: false }) },
       )

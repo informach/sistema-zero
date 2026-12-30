@@ -127,7 +127,7 @@ const jogo = (itemId: string, name: string, dia: number): GuardianCreationRow =>
 
 function setup(
   rows = [jogo('nave', 'Nave', 17), jogo('praia', 'Zappy na praia', 16)],
-  tool: 'studio' | 'pinta' | 'molda' | 'pensa' = 'studio',
+  tool: 'studio' | 'pinta' | 'molda' | 'pensa' | 'sonora' = 'studio',
 ) {
   const marks = new InMemoryMarks()
   const requests: string[] = []
@@ -327,6 +327,29 @@ describe('os modelos do Molda e as ideias do Pensa para o responsável (19/12/20
     ...jogo(itemId, name, dia),
     kind: 'pensa',
     bytes: 0,
+  })
+
+  test('o Sonora preserva acentos, separa tiradas e permite cancelar o pedido', async () => {
+    now = new Date('2026-12-18T15:00:00.000Z')
+    const { guardian, kid } = setup(
+      [
+        { ...jogo('s1', 'Mar', 17), kind: 'sonora-construtor' },
+        { ...jogo('s2', 'Céu', 16), kind: 'sonora-construtor' },
+      ],
+      'sonora',
+    )
+    await kid.remove(child, { itemId: 's2', name: 'Céu' })
+    expect((await guardian.list(actor, PERFIL)).items.map((item) => item.id)).toEqual(['s1'])
+    expect(await guardian.rename(actor, PERFIL, 's1', { name: '  Canção  do mar  ' })).toEqual({
+      id: 's1',
+      pendingName: 'Canção do mar',
+    })
+    expect((await kid.list(child)).renames[0]?.name).toBe('Canção do mar')
+    await guardian.cancelRename(actor, PERFIL, 's1')
+    expect((await kid.list(child)).renames).toEqual([])
+    await expect(guardian.rename(actor, PERFIL, 's2', { name: 'Novo' })).rejects.toThrow(
+      'Traga a música de volta antes de mudar o nome.',
+    )
   })
 
   test('o Molda lê as criações do Molda e o nome novo segue a régua dele', async () => {

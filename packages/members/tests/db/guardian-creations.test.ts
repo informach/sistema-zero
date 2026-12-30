@@ -110,46 +110,55 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await reader.document(profileId, id)).toBeNull()
     })
 
-    test('Pinta mantém a troca de nome aberta enquanto apenas um aparelho a reserva', async () => {
-      let now = at(0).getTime()
-      const clock = () => new Date(now)
-      const marks = new DrizzleStudioGameMarksRepository(db(), clock, 'pinta')
-      const child = {
-        kind: 'learner_profile' as const,
-        profileId: randomUUID(),
-        creatorAccountSnapshotId: conta,
-        authorizerAccountId: responsavel,
-        familyId: randomUUID(),
-        financialOriginAccountId: null,
-        clock,
-        authCreatedAtUTC6: '2026-11-01T12:00:00.123456Z',
-      }
-      const context = () => learningCreationContextFixture(child).storage
-      const id = randomUUID()
-      await db().insert(studioGameMarks).values({
-        id,
-        profileId: child.profileId,
-        tool: 'pinta',
-        kind: 'rename',
-        itemId: 'casa',
-        name: 'Minha casa',
-        createdBy: responsavel,
-        createdAt: clock(),
-      })
-      const sibling = learningCreationContextFixture({ ...child, profileId: randomUUID() }).storage
-      expect(await marks.claimRenameForChild(sibling, id)).toBeFalse()
-      const claim = () => marks.claimRenameForChild(context(), id)
-      expect((await Promise.all([claim(), claim()])).sort()).toEqual([false, true])
-      expect((await marks.openForChild(context())).map((m) => m.id)).toEqual([id])
-      now += 29999
-      expect(await claim()).toBeFalse()
-      now++
-      expect(await claim()).toBeTrue()
-      expect(await marks.resolveForChild(context(), id, 'applied')).toBe('resolved')
-      expect(await claim()).toBeFalse()
-    })
-
     for (const tool of ['studio', 'pinta', 'molda', 'pensa', 'sonora'] as const) {
+      test(`${tool} mantém a troca de nome aberta enquanto apenas um aparelho a reserva`, async () => {
+        let now = at(0).getTime()
+        const clock = () => new Date(now)
+        const marks = new DrizzleStudioGameMarksRepository(db(), clock, tool)
+        const child = {
+          kind: 'learner_profile' as const,
+          profileId: randomUUID(),
+          creatorAccountSnapshotId: conta,
+          authorizerAccountId: responsavel,
+          familyId: randomUUID(),
+          financialOriginAccountId: null,
+          clock,
+          authCreatedAtUTC6: '2026-11-01T12:00:00.123456Z',
+        }
+        const context = () => learningCreationContextFixture(child).storage
+        const id = randomUUID()
+        await db().insert(studioGameMarks).values({
+          id,
+          profileId: child.profileId,
+          tool,
+          kind: 'rename',
+          itemId: 'casa',
+          name: 'Minha casa',
+          createdBy: responsavel,
+          createdAt: clock(),
+        })
+        const sibling = learningCreationContextFixture({
+          ...child,
+          profileId: randomUUID(),
+        }).storage
+        expect(await marks.claimRenameForChild(sibling, id)).toBeFalse()
+        const otherTool = new DrizzleStudioGameMarksRepository(
+          db(),
+          clock,
+          tool === 'studio' ? 'molda' : 'studio',
+        )
+        expect(await otherTool.claimRenameForChild(context(), id)).toBeFalse()
+        const claim = () => marks.claimRenameForChild(context(), id)
+        expect((await Promise.all([claim(), claim()])).sort()).toEqual([false, true])
+        expect((await marks.openForChild(context())).map((m) => m.id)).toEqual([id])
+        now += 29999
+        expect(await claim()).toBeFalse()
+        now++
+        expect(await claim()).toBeTrue()
+        expect(await marks.resolveForChild(context(), id, 'applied')).toBe('resolved')
+        expect(await claim()).toBeFalse()
+      })
+
       test(`${tool} só apaga a partir dos 30 dias e de forma idempotente`, async () => {
         let now = at(0).getTime()
         const clock = () => new Date(now)

@@ -15,6 +15,7 @@ import {
   moldaModelName,
   pensaIdeaName,
   pintaDrawingName,
+  sonoraSongName,
   studioGameName,
   studioGameRemovedExpiresAt,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
@@ -56,6 +57,10 @@ const TOOL_RULES: Record<
   molda: {
     name: moldaModelName,
     bringBackFirst: 'Traga o modelo de volta antes de mudar o nome.',
+  },
+  sonora: {
+    name: sonoraSongName,
+    bringBackFirst: 'Traga a música de volta antes de mudar o nome.',
   },
   pensa: { name: pensaIdeaName, bringBackFirst: 'Traga a ideia de volta antes de mudar o nome.' },
 }
