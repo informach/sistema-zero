@@ -15,3 +15,13 @@ Execute os testes do pacote e de arquipelago-contracts e compile o cliente. Em /
 ## Conferência do carregamento
 
 Na primeira visita de um perfil Kids com faixa, confira no painel de rede se a aventura carregou o JSON dos modelos e apenas as peças do avatar usado. A entrada não deve antecipar os oito modelos GLB da cena clássica. Abra o mundo anterior pelo menu e confira se os modelos passam a carregar e se o personagem continua animado. Repita com um perfil sem faixa, que começa no mundo clássico.
+
+## Parque e Castelo do Sol
+
+A Ilha Faísca oferece as mesmas nove atrações às sete faixas desde o início. O mapa leva à praça do parque. Para embarcar, aproxime-se da seta no chão ou escolha uma estação em Brinquedos e use Brincar. No carrossel, escolha a sela. A tecla E ativa a ação principal e sai do brinquedo. Menos movimento mantém a câmera fixa durante os passeios e abre o mirante sem a animação de subida.
+
+No castelo, a porta central dá acesso ao salão. Entre pelas aberturas laterais ou use Salas para visitar o trono, a biblioteca e a escada. Na passarela, use os controles de caminhada ou toque no piso. A estante usa uma sequência por faixa, com dica opcional e tentativa sem perda dos símbolos corretos.
+
+- A ordem de `atracoes` em `passeios.ts` identifica os selos já salvos. Preserve os índices. As chaves opcionais `brinquedos` e `castelo` ficam dentro de `aventura`. Castelo 1 indica a passagem aberta e 2 indica o tesouro encontrado.
+- `brinquedos.js` agrupa as partes rígidas por pivô, separa as cestas do modelo de balões e calcula o ponto do passageiro na mesma curva do veículo. As posições salvas permanecem em terra firme.
+- Rode `bun test tests/parque.test.ts tests/parque-cena.test.js` em packages/arquipelago para verificar as estações, as trajetórias, as duas câmeras, as pistas e a abertura da passagem. No navegador, confira também o desembarque antecipado, o retorno ao perfil, o movimento na torre e o acesso ao Bosque.

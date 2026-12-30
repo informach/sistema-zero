@@ -414,6 +414,8 @@ export const AventuraDasIlhasSchema = z.strictObject({
   farm: marcaDaIlha(2),
   fruit: marcaDaIlha(6),
   rides: z.int().nonnegative(),
+  brinquedos: colecaoDaIlha(9).optional(),
+  castelo: marcaDaIlha(2).optional(),
   dirs: z.tuple([direcaoDaTrilha, direcaoDaTrilha]),
   weather: z.boolean(),
   mark: marcaDaIlha(2),

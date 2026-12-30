@@ -2,6 +2,7 @@ import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { vestirAvatar } from './avatar'
+import { construirParque } from './brinquedos'
 import celebrando from './celebrating.webp'
 import css from './estilos.css' with { type: 'text' }
 import { avaliarRota, propostas } from './faixas'
@@ -9,6 +10,7 @@ import feliz from './happy.webp'
 import glyphs from './icones.json'
 import pacote from './modelos.json' with { type: 'file' }
 import * as A from './motor'
+import { atracoes, pontoDeVisita, simbolos, testarSequencia, visitas } from './passeios'
 import tela from './tela.html' with { type: 'text' }
 
 const url = (path) => new URL(path, import.meta.url).href
@@ -111,6 +113,10 @@ export async function montarIlhas(el, perfil) {
       const d = hypot(x - f.x, v - f.z)
       h = mix(f.h, h, smooth((d - f.r) / 8))
     }
+    if (!i) {
+      const borda = max(abs(x - 72) - 38, abs(z - 19) - 39)
+      if (borda < 6) h = mix(6.2, h, smooth(borda / 6))
+    }
     if (i) {
       const r = hypot((x + 92) * 0.78, v + 62)
       h = mix(14, h, smooth((r - 25) / 15))
@@ -195,7 +201,13 @@ export async function montarIlhas(el, perfil) {
     ultimoQuadro = 0
   function stepAnim(o, moving) {
     if (personalizado && o === hero) {
-      personalizado.animar(moving, opts.fast, !onGround && !ride, min(0.1, time - ultimoQuadro))
+      personalizado.animar(
+        moving,
+        opts.fast,
+        !onGround && !ride,
+        min(0.1, time - ultimoQuadro),
+        poseDoPasseio(),
+      )
       ultimoQuadro = time
       return
     }
@@ -502,6 +514,19 @@ export async function montarIlhas(el, perfil) {
   }
   let beacon
   function pointWalk() {
+    if (naTorre) {
+      const ponto = caster.ray.intersectPlane(
+        new T.Plane(new V(0, 1, 0), -parque.piso - 9.06),
+        new V(),
+      )
+      if (ponto)
+        goal = {
+          path: [{ x: clamp(ponto.x, 100.6, 123.4), z: clamp(ponto.z, -109.88, -106.12) }],
+          best: Infinity,
+          stall: 0,
+        }
+      return
+    }
     let a = caster.intersectObjects(ground, false).find((r) => r.point.y > 0.1)?.point
     if (g.phase >= 5) {
       const slope = (bridge.origem.y - bridge.destino.y) / (bz - ez)
@@ -1010,6 +1035,7 @@ export async function montarIlhas(el, perfil) {
     return true
   }
   function place(x, z, view = 0) {
+    naTorre = false
     jump = A.criarPulo()
     accum = 0
     user.x = x
@@ -1029,7 +1055,7 @@ export async function montarIlhas(el, perfil) {
   }
 
   // Distribuição das trilhas e dos modelos
-  let trunk, alternate, wheel, sailing, stars, orchardPrize
+  let trunk, alternate, parque, sailing, stars, orchardPrize
   const sites = [
     [
       ['Morada', -7, 45, 'house'],
@@ -1265,7 +1291,6 @@ export async function montarIlhas(el, perfil) {
           [70, 132, 12],
         ]
       : [
-          [62, 17, 33],
           [114, -97, 28],
           [-78, 7, 29],
           [-139, 65, 8],
@@ -1355,6 +1380,17 @@ export async function montarIlhas(el, perfil) {
       const w = label === 'Parque' ? 23 : label.startsWith('Praça') ? 13 : 5.2
       dot(x, z, w, w, '#f0bd69')
       dot(x, z, w - 0.45, w - 0.45, '#ffe2a3')
+    }
+    if (!i) {
+      q.strokeStyle = '#ffdfa2'
+      q.lineWidth = 4.8
+      for (const { x, z } of atracoes) {
+        q.beginPath()
+        q.moveTo(62, 28)
+        q.lineTo(x, z)
+        q.stroke()
+        dot(x, z, 3.2, 3.2, '#ffe2a3')
+      }
     }
     const floor = i ? 50 : 40
     q.fillStyle = i ? '#85c459' : '#a5d95d'
@@ -1449,23 +1485,10 @@ export async function montarIlhas(el, perfil) {
       }
       for (const [x, z] of [
         [32, 26],
-        [37, 37],
-        [49, 13],
-        [76, 32],
-        [64, 45],
-        [70, 42],
-        [81, 26],
-        [85, 20],
         [38, 8],
       ]) {
         putL('flowers', x, z, 0.72, 0.3)
         putL('post', x - 1, z - 0.65, 3.2, 0.3)
-      }
-      for (let j = 0; j < 12; j++) {
-        const a = (j * TAU) / 12,
-          x = 62 + cos(a) * 13,
-          z = 20 + sin(a) * 13
-        if (j % 3 !== 0) putL('seat', x, z, 1.04, -PI * 0.5 - a)
       }
       for (const [x, z] of [
         [-21, 12],
@@ -1473,9 +1496,9 @@ export async function montarIlhas(el, perfil) {
         [8, 39],
         [11, 40],
         [31, 31],
-        [41, 18],
+        [39, 17],
         [26, 8],
-        [48, 31],
+        [54, 33],
         [29, 35],
       ]) {
         putL('bush', x, z, 1.1, 0.3)
@@ -1488,21 +1511,15 @@ export async function montarIlhas(el, perfil) {
             j,
           )
       }
-      main('park', 64, -1, 33, -0.22, 0.56)
-      main('castle', 114, -101, 25)
-      main('coaster', 95, -76, 7, 0, 0.87)
-      main('pop', 46, 24, 4, 1)
-      main('ice', 80, 36, 9, -0.68)
-      main('baloes', 81, 9, 9)
-      main('train', 50, 3, 3.2)
-      main('seat', 64, 35, 1, PI)
-      main('bouncy', 47, 43, 2.9, 0, 0.32)
-      wheel = shape('circus', 61, land(61, 17), 17, 9)
-      solid(61, 17, 11, 11)
+      safe.push([72, 19, 53], [112, -100, 24])
+      main('pop', 68, 33, 4, 1)
+      main('ice', 101, 15, 6, -0.68)
+      // Os balões usam o modelo original, agora com a base fixa e as cestas móveis.
+      main('seat', 56, 36, 1, PI)
       main('fountain', 118, -81, 3, 0, 0.55)
       for (let j = 0; j < 14; j++) {
         const a = (j * TAU) / 14
-        putL('flag2', 62 + sin(a) * 24, 24 + cos(a) * 22, 4.2, a)
+        putL('flag2', 72 + sin(a) * 39, 19 + cos(a) * 41, 4.2, a)
       }
       for (const [x, z, h] of [
         [-79, -2, 10],
@@ -2296,7 +2313,7 @@ export async function montarIlhas(el, perfil) {
     quiet = false
   const gems = [
     [-16, 16],
-    [44, 31],
+    [40, 34],
     [-62, 16],
     [-138, 80],
     [19, 195],
@@ -2414,13 +2431,18 @@ export async function montarIlhas(el, perfil) {
   function visit(i, j) {
     if (i && g.phase < 5) return toast('Ajude a Capi e acenda o Farol para abrir a ponte.')
     if (ride || running) return
+    naTorre = false
     mission = false
     quiet = g.free = g.phase === 3
     feedback = ''
     const [, x, z] = sites[i][j]
     place(x, z + offset(i), j === 0 ? -0.38 : 0)
     if (i && j === 2) place(-88, -735, 0)
-    if (i === 0 && j === 2) place(62, 28, 0)
+    if (i === 0 && j === 2) {
+      place(62, 28, 0)
+      zoom = 15
+      pitch = 0.33
+    }
     if (!i && j === 1) place(11, 30, 0.18)
     if (i && j === 7) place(11, -669, 0)
     if (i && j === 2) {
@@ -2435,8 +2457,8 @@ export async function montarIlhas(el, perfil) {
       user.angle = yaw + 0.23
     }
     if (!i && j === 9) {
-      pitch = 0.36
-      zoom = 16
+      pitch = 0.21
+      zoom = 25
     }
     if (!i && j === 8) {
       place(10, -13)
@@ -2798,6 +2820,269 @@ export async function montarIlhas(el, perfil) {
     save()
     renderHUD()
   }
+  let naTorre = false,
+    localAtual = '',
+    sequencia = '',
+    aviso = ''
+  const visita = visitas[faixa]
+  const salas = {
+    patio: ['Salão real', 112, -96, 'castle'],
+    biblioteca: ['Biblioteca', 102, -103, 'book-open'],
+    escada: ['Torre do sol', 122, -102, 'chevrons-up'],
+    real: ['Trono', 112, -106, 'star'],
+    passagem: ['Passagem secreta', 102, -110, 'gem'],
+    saida: ['Sair do castelo', 112, -82, 'door-open'],
+  }
+  function painelLocal() {
+    const atracao = atracoes.find((a) => a.id === localAtual)
+    const mais = b('parque', 'Parque', 'ferris-wheel')
+    if (atracao)
+      return [
+        atracao.nome,
+        band === 0 ? 'Toque em Brincar.' : '',
+        go('embarcar', 'Brincar', 'play') + mais,
+      ]
+    const salasBtn = b('castelo', 'Salas', 'castle')
+    switch (localAtual) {
+      case 'parque':
+        return [
+          'Parque de diversões',
+          (g.brinquedos?.length ?? 0) + ' de ' + atracoes.length + ' brinquedos',
+          go('parque', 'Brinquedos', 'ticket'),
+        ]
+      case 'castelo':
+        return ['Castelo do Sol', '', go('sala:patio', 'Entrar', 'door-open')]
+      case 'trono':
+        return ['Trono real', '', go('sentar', 'Sentar', 'star') + salasBtn]
+      case 'torre':
+        return ['Torre do Sol', '', go('subir', 'Subir', 'chevrons-up') + salasBtn]
+      case 'passarela':
+        return [
+          'Passarela das torres',
+          'Ande até a outra torre.',
+          go('descer', 'Descer', 'arrow-down'),
+        ]
+      case 'livros':
+        return [
+          'Biblioteca',
+          g.castelo ? 'A estante se abriu.' : 'Há um segredo nos livros.',
+          (g.castelo ? go('sala:passagem', 'Passar') : go('enigma', 'Investigar', 'book-open')) +
+            salasBtn,
+        ]
+      case 'tesouro':
+        return [
+          g.castelo === 2 ? 'Tesouro encontrado!' : 'Tesouro do castelo',
+          '',
+          (g.castelo === 2 ? '' : go('tesouro', 'Abrir', 'gift')) + salasBtn,
+        ]
+      default:
+        return [
+          'Salão real',
+          'Explore as salas e procure a passagem.',
+          go('castelo', 'Salas', 'castle'),
+        ]
+    }
+  }
+  function menuLocal(id, row) {
+    if (id === 'parque')
+      return [
+        'Parque de diversões',
+        '<p>' +
+          visita.ajuda +
+          '</p><div class="atracoes">' +
+          atracoes
+            .map((a, i) =>
+              b(
+                'estacao:' + a.id,
+                a.nome,
+                g.brinquedos?.includes(i) ? 'circle-check' : a.icone,
+                g.brinquedos?.includes(i) ? 'selected' : '',
+              ),
+            )
+            .join('') +
+          '</div>',
+      ]
+    if (id === 'cavalos')
+      return [
+        'Escolha um cavalinho',
+        '<div class="atracoes">' +
+          ['Coral', 'Dourado', 'Verde', 'Azul', 'Violeta', 'Rosa']
+            .map((cor, i) => b('cavalo:' + i, '<i class="sela"></i>' + cor))
+            .join('') +
+          '</div>',
+      ]
+    if (id === 'castelo')
+      return [
+        'Castelo do Sol',
+        Object.entries(salas)
+          .map(([k, [nome, , , ic]]) =>
+            k === 'passagem' && !g.castelo ? '' : row('sala:' + k, nome, '', ic),
+          )
+          .join(''),
+      ]
+    return [
+      'O segredo da estante',
+      '<p>' +
+        visita.pista +
+        '</p><p role="status">' +
+        (aviso || 'Escolha os símbolos na ordem.') +
+        '</p><div class="simbolos">' +
+        simbolos.map((n, i) => b('simbolo:' + i, n, ['sun', 'moon', 'star'][i])).join('') +
+        '</div><p>' +
+        sequencia.length +
+        ' de ' +
+        visita.codigo.length +
+        ' · ' +
+        sequencia
+          .split('')
+          .map((n) => simbolos[n])
+          .join(' → ') +
+        '</p>' +
+        row('pista', 'Ver sequência', '', 'lightbulb'),
+    ]
+  }
+  function levar(x, z) {
+    place(x, z)
+    safeLanding()
+    proximity(true)
+    remember()
+  }
+  function iniciar(tipo, titulo, atracao, indice = 0) {
+    remember()
+    ride = {
+      type: tipo,
+      tipoParque: true,
+      titulo,
+      atracao,
+      indice,
+      fracao: 0,
+      lento: opts.reduce,
+      t: time,
+    }
+    io = {}
+    velocity = { x: 0, z: 0 }
+    goal = null
+    joy = [0, 0]
+    if (atracao) {
+      g.rides++
+      g.brinquedos ??= []
+      const i = atracoes.indexOf(atracao)
+      const novo = !g.brinquedos.includes(i)
+      if (novo) g.brinquedos.push(i)
+      if (save() && novo) void perfil.confirmar()
+    }
+    renderHUD()
+  }
+  function acaoLocal(id, v) {
+    if (ride?.tipoParque && id === 'ritmo') {
+      ride.lento = !ride.lento
+      renderHUD()
+      return true
+    }
+    if (ride || mission || running) return false
+    const a = atracoes.find((a) => a.id === localAtual)
+    if (id === 'parque' || id === 'castelo' || id === 'enigma') {
+      sequencia = aviso = ''
+      modal(id)
+    } else if (id === 'portao') visit(0, 9)
+    else if (id === 'estacao') {
+      const destino = atracoes.find((item) => item.id === v)
+      if (destino) {
+        challenge = 0
+        levar(destino.x, destino.z)
+        zoom = destino.id === 'roda' ? 17 : 11
+        pitch = 0.26
+      }
+    } else if (id === 'embarcar' && a) {
+      if (a.id === 'carrossel') modal('cavalos')
+      else iniciar(a.id, a.nome, a)
+    } else if (id === 'cavalo' && a?.id === 'carrossel') iniciar(a.id, a.nome, a, +v)
+    else if (id === 'sala' && salas[v]) {
+      if (v === 'passagem' && !g.castelo) return true
+      const [, x, z] = salas[v]
+      levar(x, z)
+    } else if (id === 'sentar' && localAtual === 'trono') iniciar('trono', 'Trono real')
+    else if (id === 'subir' && localAtual === 'torre') iniciar('escada', 'Subindo a torre')
+    else if (id === 'descer' && naTorre) levar(122, -102)
+    else if (id === 'pista') {
+      aviso = visita.codigo
+        .split('')
+        .map((n) => simbolos[n])
+        .join(' → ')
+      modal('enigma')
+    } else if (id === 'simbolo' && localAtual === 'livros' && !g.castelo) {
+      const resposta = testarSequencia(faixa, sequencia, v)
+      sequencia = resposta.atual
+      aviso = resposta.erro ? 'Tente outro símbolo. Mantive os acertos.' : 'Muito bem! Continue.'
+      if (resposta.abriu) {
+        g.castelo = 1
+        parque.abrir(true)
+        world.step()
+        if (save()) void perfil.confirmar()
+        renderHUD()
+        toast('Você abriu a passagem secreta!')
+      } else modal('enigma')
+    } else if (id === 'tesouro' && localAtual === 'tesouro' && g.castelo === 1) {
+      g.castelo = 2
+      parque.abrir(true, true)
+      if (save()) void perfil.confirmar()
+      renderHUD()
+      toast('Tesouro do Sol registrado no diário!')
+    } else return false
+    return true
+  }
+  function desembarcar() {
+    const a = ride.atracao
+    ride = null
+    parque.zerar()
+    if (a) levar(a.x, a.z)
+    else levar(localAtual === 'trono' ? 112 : 122, localAtual === 'trono' ? -106 : -102)
+  }
+  function poseDoPasseio() {
+    if (!ride?.tipoParque) return
+    if (ride.type === 'escada') return 'subir_escada'
+    if (ride.type === 'baloes') return 'parado_relaxado'
+    if (ride.type === 'pulo') return 'pulo_no_ar'
+    if (ride.type === 'toboga')
+      return ride.fracao < 0.42
+        ? 'subir_escada'
+        : ride.fracao < 0.58
+          ? 'andar_frente'
+          : 'escorregar'
+    return 'sentado'
+  }
+  function quadroLocal(dt) {
+    if (ride.atracao) {
+      ride.fracao = min(1, ride.fracao + dt / (ride.atracao.segundos * (ride.lento ? 1.55 : 1)))
+      if (ride.fracao >= 1) {
+        desembarcar()
+        return true
+      }
+      parque.animar(ride.type, ride.fracao, ride.indice, hero, cam, opts.reduce)
+    } else if (ride.type === 'trono') {
+      hero.position.set(112, parque.piso + 0.85, -108.32)
+      hero.rotation.y = 0
+      cam.position.set(113, parque.piso + 3.25, -103.8)
+      cam.lookAt(112, parque.piso + 1.6, -109)
+    } else {
+      const f = opts.reduce ? 1 : min(1, (time - ride.t) / 3.3)
+      hero.position.set(122, parque.piso + f * 9.1, -104.5)
+      hero.rotation.y = PI
+      cam.position.set(118, parque.piso + 7, -96)
+      cam.lookAt(122, parque.piso + 5, -105)
+      if (f === 1) {
+        ride = null
+        place(122, -108, PI)
+        naTorre = true
+        user.y = parque.piso + 9.06
+        pitch = 0.33
+        proximity(true)
+        return true
+      }
+    }
+    return false
+  }
+
   function activity() {
     const [i, j] = atSite.split(':').map(Number)
     if (challenge) {
@@ -2815,11 +3100,6 @@ export async function montarIlhas(el, perfil) {
       save()
       renderHUD()
       return
-    }
-    if (i === 0 && j === 2) {
-      ride = { type: 'carousel', t: time }
-      g.rides++
-      place(61, 25)
     }
     if (i === 0 && j === 3) {
       g.farm = (g.farm + 1) % 3
@@ -2923,6 +3203,14 @@ export async function montarIlhas(el, perfil) {
     pals.forEach(({ x, z }, j) => {
       if (hypot(x - user.x, z - user.z) < 10) pet = j
     })
+    const local = naTorre ? 'passarela' : pontoDeVisita(user.x, user.z, !!g.castelo)
+    if (local) {
+      label = local === 'parque' || atracoes.some((a) => a.id === local) ? 'Parque' : 'Castelo'
+    }
+    if (local !== localAtual) {
+      localAtual = local
+      force = true
+    }
     if (force || site !== atSite || label !== nearLabel || tok !== nearToken || pet !== nearPet) {
       nearLabel = label
       atSite = site
@@ -2958,6 +3246,7 @@ export async function montarIlhas(el, perfil) {
     $('#motion').innerHTML =
       b('speed', opts.fast ? 'Correr' : 'Andar', 'footprints', opts.fast ? 'selected' : '') +
       b('jump', 'Pular', 'arrow-up')
+    if (naTorre) $('#motion').innerHTML = b('speed', opts.fast ? 'Correr' : 'Andar', 'footprints')
     container.classList.toggle('busy', !!(mission || ride))
     container.classList.toggle('solving', !!mission)
     if (mission) $('#note').hidden = true
@@ -2970,7 +3259,7 @@ export async function montarIlhas(el, perfil) {
       h = {
         bridge: 'A ponte está pronta!',
         cross: 'Travessia do Bosque',
-        carousel: 'Carrossel da praça',
+
         sail: 'Passeio de barco',
         night: 'Noite no acampamento',
         look: 'Mirante da árvore',
@@ -2984,6 +3273,11 @@ export async function montarIlhas(el, perfil) {
             : 'Voltar',
       )
       face = 'celebrating'
+      if (ride.tipoParque) {
+        h = ride.titulo
+        a = go('exitride', 'Sair', 'door-open')
+        if (ride.atracao) a += b('ritmo', ride.lento ? 'Normal' : 'Devagar', 'wind')
+      }
     } else if (mission) {
       ;[h, d, a] = missionUI()
       special = true
@@ -3001,9 +3295,8 @@ export async function montarIlhas(el, perfil) {
         ? 'Você já conhece este bichinho.'
         : 'Adicione uma imagem ao seu diário.'
       a = go('photo', 'Fotografar', 'camera')
-    } else if (atSite === '0:2') {
-      h = 'Parque de diversões'
-      a = go('activity', 'Andar no carrossel', 'ferris-wheel')
+    } else if (localAtual) {
+      ;[h, d, a] = painelLocal()
     } else if (atSite === '0:3') {
       h = 'Horta da Íris'
       d = ['Prepare o canteiro.', 'As sementes precisam de água.', 'As cenouras cresceram!'][g.farm]
@@ -3082,7 +3375,9 @@ export async function montarIlhas(el, perfil) {
           ic,
           active ? 'selected' : '',
         )
-    if (id === 'map') {
+    if (['parque', 'cavalos', 'castelo', 'enigma'].includes(id)) {
+      ;[title, html] = menuLocal(id, row)
+    } else if (id === 'map') {
       title = 'Mapa do Arquipélago'
       html =
         '<div class="seg">' +
@@ -3117,6 +3412,24 @@ export async function montarIlhas(el, perfil) {
           g.phase >= 5 ? 'Ponte reconstruída' : 'Continuar a aventura',
           'flag',
         ) +
+        (!mission && !ride
+          ? row(
+              'parque',
+              'Parque de diversões',
+              (g.brinquedos?.length ?? 0) + ' de ' + atracoes.length + ' brinquedos',
+              'ferris-wheel',
+            ) +
+            row(
+              'portao',
+              'Castelo',
+              g.castelo === 2
+                ? 'Tesouro encontrado'
+                : g.castelo
+                  ? 'Passagem aberta'
+                  : 'Descubra a passagem',
+              'castle',
+            )
+          : '') +
         '<p>' +
         g.found.length +
         ' de 20 baús encontrados · ' +
@@ -3283,6 +3596,7 @@ export async function montarIlhas(el, perfil) {
       editorAction(id, v)
       return
     }
+    if (acaoLocal(id, v)) return
     if (id === 'mapTab') {
       activeMap = +v
       modal('map')
@@ -3414,6 +3728,7 @@ export async function montarIlhas(el, perfil) {
       activity()
       return
     }
+    if (id === 'exitride' && ride?.tipoParque) return desembarcar()
     if (id === 'exitride' && ride) {
       const type = ride.type
       ride = null
@@ -3427,8 +3742,7 @@ export async function montarIlhas(el, perfil) {
         g.phase = 6
         visit(1, 6)
         toast('O Bosque está aberto para explorar!')
-      } else if (type === 'carousel') visit(0, 2)
-      else if (type === 'sail') visit(island(), island() ? 2 : 5)
+      } else if (type === 'sail') visit(island(), island() ? 2 : 5)
       else if (type === 'night') visit(1, 1)
       else if (type === 'look') visit(1, 5)
       proximity(true)
@@ -3482,6 +3796,8 @@ export async function montarIlhas(el, perfil) {
     if (btn && !btn.disabled) click(...btn.dataset.id.split(':'))
   })
   function loadProfile() {
+    naTorre = false
+    parque.zerar()
     hunting = false
     quiet = !!g.free
     challenge = 0
@@ -3596,6 +3912,10 @@ export async function montarIlhas(el, perfil) {
       if (perfil.pausa()) return
       if (dlg.open || !loaded || e.ctrlKey || e.metaKey || e.altKey) return
       const k = e.key.toLowerCase()
+      if (ride?.tipoParque && (k === 'e' || k === 'escape') && !e.repeat) {
+        click('exitride')
+        return
+      }
       if (k === 'escape') {
         click(editing ? 'cancel' : 'pause')
         return
@@ -3604,7 +3924,7 @@ export async function montarIlhas(el, perfil) {
       if (mission && k !== 'e' && k !== 'm') return
       if (k === 'm') click('map')
       if (k === 'e' && !e.repeat) $('#dial button:not(:disabled)')?.click()
-      if (k === ' ') {
+      if (k === ' ' && !naTorre) {
         e.preventDefault()
         if (!e.repeat) tapJump = true
       }
@@ -3640,7 +3960,7 @@ export async function montarIlhas(el, perfil) {
     ouvir(window, 'pagehide', remember)
   }
   function remember() {
-    if (loaded && !editing && !mission && !ride) {
+    if (loaded && !editing && !mission && !ride && !naTorre) {
       const p = [user.x, user.z, yaw].map((n) => Math.round(n * 100) / 100)
       if (g.pos?.every((n, j) => n === p[j])) return
       g.pos = p
@@ -3693,6 +4013,14 @@ export async function montarIlhas(el, perfil) {
       onGround ? A.PERFIS.chao : A.PERFIS.ar,
       dt,
     )
+    if (naTorre) {
+      user.x = clamp(user.x + velocity.x * dt, 100.6, 123.4)
+      user.z = clamp(user.z + velocity.z * dt, -109.88, -106.12)
+      user.y = parque.piso + 9.06
+      if (hypot(vx, vz) > 0.07) user.angle = atan2(vx, vz)
+      tapJump = false
+      return
+    }
     if (A.passoDoPulo(jump, onGround, tapJump, dt)) user.vy = A.MUNDO.pulo
     tapJump = false
     user.vy -= A.MUNDO.gravidade * dt
@@ -3730,6 +4058,8 @@ export async function montarIlhas(el, perfil) {
     setup()
     decorate(0)
     decorate(1)
+    parque = construirParque({ scene, land, solid, baloes: files.baloes.frames[0] })
+    parque.abrir(!!g.castelo, g.castelo === 2)
     initExtra()
     makeBatches()
     input()
@@ -3815,7 +4145,10 @@ export async function montarIlhas(el, perfil) {
     let u = user,
       visibleCam = cam
     hero.position.set(u.x, u.y, u.z)
-    hero.rotation.y = u.angle
+    hero.rotation.set(0, u.angle, 0, 'YXZ')
+    if (!ride && !naTorre && u.x > 97 && u.x < 127 && u.z < -89 && u.z > -115) {
+      hero.position.y += abs(u.x - 112) < 2.35 ? 0.16 : 0.09
+    }
     stepAnim(hero, !editing && !mission && hypot(velocity.x, velocity.z) > 0.14)
     shadow.position.set(u.x, terrain(u.x, u.z) + 0.093, u.z)
     const i = island(),
@@ -3845,9 +4178,13 @@ export async function montarIlhas(el, perfil) {
       }
     }
     if (beacon) beacon.visible = !!goal && !mission && !ride && !editing
-    const dst = (inHome ? 6.5 : zoom) * (cam.aspect < 0.88 ? 1.19 : 1),
-      tilt = inHome ? max(0.61, pitch) : pitch
-    const high = cam.aspect < 0.88 ? 1 : 1.38
+    const dentroCastelo = !ride && u.x > 96 && u.x < 128 && u.z < -87 && u.z > -117
+    parque.mostrar(u, naTorre || ride?.type === 'escada')
+    const dst =
+        (dentroCastelo ? (naTorre ? 10 : 12.8) : inHome ? 6.5 : zoom) *
+        (cam.aspect < 0.88 ? 1.19 : 1),
+      tilt = dentroCastelo ? max(0.75, pitch) : inHome ? max(0.61, pitch) : pitch
+    const high = localAtual === 'castelo' && zoom > 20 ? 5.8 : cam.aspect < 0.88 ? 1 : 1.38
     cam.position.set(
       u.x + dst * sin(yaw) * cos(tilt),
       u.y + high + dst * sin(tilt),
@@ -3914,7 +4251,7 @@ export async function montarIlhas(el, perfil) {
       hero.rotation.y = PI
     }
     sailing.visible = ride?.type === 'sail'
-    shadow.visible = !editing && !ride
+    shadow.visible = !editing && !ride && !naTorre
     if (!mission) trail.visible = !editing && island() === 1
     else trail.visible = true
     stars.visible = ride?.type === 'night'
@@ -3937,18 +4274,7 @@ export async function montarIlhas(el, perfil) {
           return
         }
       }
-      if (ride?.type === 'carousel') {
-        const a = opts.reduce ? 0.45 : f * 0.73
-        wheel.rotation.y = a
-        hero.position.set(
-          61 + sin(a) * 5.65,
-          wheel.position.y + 1.04 + 0.17 * sin(a * 3),
-          17 + cos(a) * 5.65,
-        )
-        hero.rotation.y = a + PI / 2
-        cam.position.set(61 + sin(a + 0.39) * 14, u.y + 5, 17 + cos(a + 0.39) * 14)
-        cam.lookAt(hero.position.x, hero.position.y + 1, hero.position.z)
-      }
+      if (ride.tipoParque && quadroLocal(dt)) return
       if (ride?.type === 'sail') {
         const a = opts.reduce ? 0 : f * 0.38,
           lake = ride.i === 1,
@@ -3995,6 +4321,7 @@ export async function montarIlhas(el, perfil) {
       !editing &&
       !ride &&
       !quiet &&
+      !localAtual &&
       g.phase < 2 &&
       atSite !== '0:1' &&
       nearToken < 0
@@ -4009,7 +4336,7 @@ export async function montarIlhas(el, perfil) {
     if (
       camDirty ||
       abs(user.x - lastX) + abs(user.z - lastZ) > 1.6 ||
-      (moving && t - lastShadow > 1200)
+      ((moving || ride?.tipoParque) && t - lastShadow > 450)
     ) {
       sun.position.set(u.x + 23, u.y + 37, u.z + 18)
       sun.target.position.set(u.x, u.y, u.z)
