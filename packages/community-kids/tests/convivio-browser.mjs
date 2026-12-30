@@ -247,7 +247,17 @@ const RECADOS = ({ assunto, campo, contar, obrigado }) => {
       ? tocar(assunto)
       : escrever(campo ?? 'Conte o que aconteceu', 'O gato pula duas vezes.'),
   )
-  const relatar = depois(tocar(/^Algo me incomodou/), contar)
+  const relatar = depois(tocar(/^Algo me incomodou/), contar, async (page) => {
+    const opcoes = page.locator('dialog[open] .kz-escolha')
+    const conferir = async () => {
+      const cabem = await opcoes.evaluateAll((itens) =>
+        itens.every((el) => el.scrollWidth <= el.clientWidth + 1),
+      )
+      assert.ok(cabem, 'o texto ficou fora da opção em Algo me incomodou')
+    }
+    await conferir()
+    await comApoiosAmpliados(page, conferir)
+  })
   return [
     ['recados', 'cheia', 'Recados'],
     [
