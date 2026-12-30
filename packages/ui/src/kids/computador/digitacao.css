@@ -929,6 +929,15 @@
   }
 
   /* ── No Meu Computador ── */
+  /* A folha e o som ficam no treino, abaixo dos botões fixos da janela. */
+  .kz-programa .kz-dig[data-fim] {
+    isolation: isolate;
+  }
+  @container kz-janela (width < 19rem) {
+    .kz-abas-do-programa > button {
+      font-size: 0.9375rem;
+    }
+  }
   .kz-abas-do-programa {
     flex: 1;
   }
@@ -961,7 +970,7 @@
   }
   /* O teclado ocupa várias linhas na janela estreita. A folha fica à vista quando
      ainda sobra altura para tocar nas teclas abaixo dela. */
-  .kz-dig-folha[data-fixa] {
+  .kz-dig:not([data-fim]) .kz-dig-folha[data-fixa] {
     position: sticky;
     top: 0.25rem;
     z-index: 3;
