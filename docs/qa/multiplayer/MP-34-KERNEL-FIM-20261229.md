@@ -84,8 +84,40 @@ artefato candidato de `7983372465`, `sourceHash` `ed2578bf…`, rustc 1.100.1, d
 idênticas; antes `01e42e16…`). Trocados `kernel/`, o `wasmHash` do `compatibility.lock.json` e
 `committedKernel.ts`.
 
-<!-- LANCAMENTO -->
+## Lançamento 1.1.0 (política N/N-1 da MP-53)
 
-<!-- GERADOS -->
+O kernel `01e42e16…` do lançamento 1.0.0 já roda na produção (a `main` tem o mesmo manifesto e o
+mesmo kernel). Por isso o kernel novo não regrava o 1.0.0: corta o **1.1.0**
+(`packages/multiplayer-sim/releases/1.1.0.json`), como manda o `docs/operacao/multiplayer/pacote-local.md`
+e o `successor` do `tests/sdk-release.test.ts`:
+
+- `previous`: 1.0.0 (o manifesto já com a MP-58: protocolo 2, aceita 1), com o SHA-256 dele
+  (`39c38dc4…`), o kernel `01e42e16…` e os dois protocolos;
+- `kernelHashes`: atual `0528cb4c…`, **retido `01e42e16…`** (o arquivo em
+  `packages/multiplayer-sim/kernel/retidos/`);
+- protocolos iguais aos do 1.0.0 (sala 2, local 2; aceitos 1 e 2);
+- os zips com `-1.1.0` no nome; SHA-256, tamanho e o lock regravados pelo `release-artifacts --gravar`
+  no CI (o zip do navegador leva os dois kernels: 10.589.370 bytes).
+
+O `sync-kernel.mjs` dos apps copia o atual e o retido para `public/multiplayer/`: a página aberta antes
+do deploy continua carregando o kernel dela. O pacote local diz `versao` 1.1.0 e o kernel novo.
+
+
+## Arquivos gerados
+
+Gravados no GitHub (nada pesado aqui), pelo workflow temporário `tmp-mp34-gerados` na ref
+`qa/multiplayer-kernel-fim-gerar-a` (run [52751187226](https://github.com/informach/sistema-zero/actions/runs/52751187226),
+já com a origin/staging `810656c18b` juntada, com a MP-58 e a MP-51; o workflow só existiu na ref,
+apagada depois), com o kernel compilado duas vezes da fonte: `gerar.ts` do pacote local
+(`versao.json`, `DEPENDENCIAS.json`, `LICENCAS.txt`, `multiplayerPythonPackage.generated.ts`), o
+`gen:adapter-support` (dez motores, três modos, aprovados; a evidência leva o kernel novo) e o
+`release-artifacts --gravar` (CPython 3.14.2). Os bootstraps, as cópias do Pro
+(`pro-multiplayer-loaders.generated.json`) e o `validation-profile.json` foram gerados de novo e
+**não mudaram** (as conferências passaram no mesmo run). Aqui só se aplicou o patch.
+
+## Mudanças no Core
+
+Nenhuma.
+
 
 <!-- CI -->
