@@ -108,8 +108,17 @@ async function aprova(page: Page, nome: string) {
   await expect(pedidos).not.toContainText(nome, { timeout: 30_000 })
 }
 
-/** A criança abre o convite do Kids com a sessão dela e pede para entrar. */
-async function criancaPede(page: Page, origin: string, convite: string) {
+/**
+ * A criança abre o convite do Kids com a sessão dela e pede para entrar. Da família de quem abriu a
+ * sala, o pedido já sai com o sim do responsável ("Seu responsável deixou"); de outra família, espera
+ * o responsável ("Pedido enviado").
+ */
+async function criancaPede(
+  page: Page,
+  origin: string,
+  convite: string,
+  espera: 'Pedido enviado' | 'Seu responsável deixou',
+) {
   await page.goto(`${origin}/sala#${convite}`)
   await expect(
     page.getByRole('heading', { name: 'Você recebeu um convite para jogar' }),
@@ -117,9 +126,7 @@ async function criancaPede(page: Page, origin: string, convite: string) {
   const pedir = page.getByRole('button', { name: 'Pedir para entrar' })
   await expect(pedir).toBeEnabled({ timeout: 30_000 })
   await pedir.click()
-  await expect(page.getByRole('heading', { name: 'Pedido enviado' })).toBeVisible({
-    timeout: 30_000,
-  })
+  await expect(page.getByRole('heading', { name: espera })).toBeVisible({ timeout: 30_000 })
 }
 
 /** O convite do painel (o link `/sala#<código>` que a pessoa copia e manda). */
@@ -216,7 +223,7 @@ test('MP-45: a sala do jogo de outro autor abre a partir da publicação visíve
   expect(sala.status).not.toBe('closed')
 
   // A Nina, da família de quem abriu, entra pelo convite e vê o crédito da autora.
-  await criancaPede(nina, kids, convite)
+  await criancaPede(nina, kids, convite, 'Seu responsável deixou')
   await aprova(theo, 'Nina')
   await nina.waitForURL(/\/sala\/[0-9a-f-]{36}\?g=\d+$/, { timeout: 60_000 })
   await expect(nina.getByRole('heading', { name: 'Você está na sala' })).toBeVisible({
@@ -314,7 +321,7 @@ test('MP-45: o adulto entra na sala de outra pessoa pelo convite do Família, co
   // O Theo entra (o responsável dele deixa e a Lia aprova).
   const theo = await abrir(browser, 'Theo')
   await criancaEntra(theo, 'theo')
-  await criancaPede(theo, kids, convite)
+  await criancaPede(theo, kids, convite, 'Pedido enviado')
   await ensaio('/ensaio/kids/responsavel/aprovar?quem=theo')
   await aprova(lia, 'cometa')
   await theo.waitForURL(/\/sala\/[0-9a-f-]{36}\?g=\d+$/, { timeout: 60_000 })
