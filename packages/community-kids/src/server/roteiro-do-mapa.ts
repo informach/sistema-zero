@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import type { DesenhoDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import { arquivosDaTela } from '@/components/kids/computacao/arquivos'
 import { type Nivel, nivelDeComputacao } from '@/components/kids/computacao/catalogo'
@@ -19,7 +19,10 @@ type Jogo = {
 // standalone. Nunca guardar ids, sessão ou progresso no cache dos 21 roteiros.
 const roteiros = new Map<Nivel, Promise<RoteiroDoMapa | undefined>>()
 async function ler(nivel: Nivel) {
-  const caminho = join(process.cwd(), 'public', arquivosDaTela(nivel).arquivos.roteiro)
+  // O Next standalone inicia no pacote. A bateria do monorepo também roda a partir da raiz.
+  const cwd = process.cwd()
+  const app = basename(cwd) === 'community-kids' ? cwd : join(cwd, 'packages', 'community-kids')
+  const caminho = join(app, 'public', arquivosDaTela(nivel).arquivos.roteiro)
   const json = await readFile(/* turbopackIgnore: true */ caminho, 'utf8')
   const { games }: { games: Jogo[] } = JSON.parse(json)
   const realizador = nivel.startsWith('realizador-')
