@@ -106,3 +106,10 @@ No mapa, abra **Porto do Nico**, **Rio das Estrelas** ou **Lago da Lua**. Teste 
 - A câmera fica em Câmera. Escolha Mover ou Girar e inclinar e arraste, ou use os botões. Q e E giram 45°, as setas deslocam a vista, + e − mudam o zoom e 0 enquadra a grade. Há zoom de pinça. O segundo dedo cancela o toque de construção até que todos saiam da tela.
 - Passear usa os colisores do rascunho. Voltar a construir mantém a câmera e o histórico da edição. A posição de teste e as alterações só afetam o lote salvo após Salvar.
 - Validar nas duas ilhas com perfil novo e antigo, inclusive uma planta colocada pela criança, troca de faixa, cancelamento da prévia e reabertura após salvar.
+
+## O segundo mapa da Íris
+
+- O Diário abre o acervo, as doze expedições, seis observações de fauna e cinco segredos. A sugestão do dia é opcional. A travessia segue a história da Capi e do Farol. A vista aérea, os atalhos e a retomada também respeitam a ponte.
+- Os IDs em expedicoes.ts são persistentes. Não reordenar a lista. As versões, os rascunhos e os recordes ficam em aventura.mapa. Fotografias não entram no salvamento. A primeira versão recuperável da casa é a que já existia antes da primeira edição com esse recurso. Restaurar só altera o rascunho até Salvar.
+- cenariosMapa.js reúne as praças, as trilhas e os modelos otimizados de informach/artes-3d (biblioteca e biblioteca_aventura). Ao mover uma plataforma, atualizar também o colisor e sincronizar o mundo físico antes de consultar o piso.
+- Rodar bun test tests/segundo-mapa.test.ts. Em cada faixa, retomar uma página, estrear, experimentar outra composição e rever a estreia. Conferir também as duas pistas, o álbum, a irrigação e o retorno da câmera ao sair do mapa.

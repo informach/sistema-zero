@@ -22,6 +22,7 @@ import { construirParque } from './brinquedos'
 import { cameraDoLote, invadeLote, planta } from './cameraDoLote'
 import { criarCanoa } from './canoa'
 import celebrando from './celebrating.webp'
+import { decorarPracas, matizesDaIlha, prepararPracas } from './cenariosMapa'
 import { jardins, montarSinais } from './cenariosSinais'
 import css from './estilos.css' with { type: 'text' }
 import { avaliarRota, propostas } from './faixas'
@@ -55,6 +56,7 @@ import {
   visitas,
 } from './passeios'
 import { montarRecantos, prepararRecantos } from './recantos'
+import { abrirSegundoMapa } from './segundoMapa'
 import { abrirSinais, lugares } from './sinais'
 import { montarAgua } from './superficie'
 import tela from './tela.html' with { type: 'text' }
@@ -369,7 +371,13 @@ export async function montarIlhas(el, perfil) {
         )
           continue
         const d = (a.x - user.x) ** 2 + (a.z - user.z) ** 2
-        if ((!mission && d > a.dist * a.dist) || (editing && d > 2300) || (mission && d > 3900))
+        if (projetos?.aerea >= 0) {
+          if (island(a.z) !== projetos.aerea || a.h < 1.05) continue
+        } else if (
+          (!mission && d > a.dist * a.dist) ||
+          (editing && d > 2300) ||
+          (mission && d > 3900)
+        )
           continue
         sphere.center.set(a.x, a.y + a.h * 0.5, a.z)
         sphere.radius = max(a.w, a.h, a.d) * 0.8 + 1.9
@@ -1094,6 +1102,7 @@ export async function montarIlhas(el, perfil) {
   let cenario,
     localSinal = -1,
     lembrancaPerto = -1
+  let projetos
   let recantos,
     pagina = 0,
     paginaPerto = -1,
@@ -1415,6 +1424,7 @@ export async function montarIlhas(el, perfil) {
       flats.push({ i, x, z: z - 4, r: 13, h: land(x, Z + z - 4) })
       safe.push([...segredo, 2])
     }
+    prepararPracas(i, flats, land)
     const pista = percursos[i]
     flats.push({ i, x: pista.x, z: pista.z - 12, r: 18, h: land(pista.x, Z + pista.z - 12) })
     const acesso = i
@@ -1516,6 +1526,7 @@ export async function montarIlhas(el, perfil) {
         between(0.06, 0.21),
         pick(['#fff99066', '#2e8d3535']),
       )
+    matizesDaIlha(i, q)
     q.lineCap = q.lineJoin = 'round'
     for (let j = 0; j < 3; j++)
       for (const [p, pts] of paths.entries()) {
@@ -1843,6 +1854,7 @@ export async function montarIlhas(el, perfil) {
       safe.push([23, 223, 6])
     }
     prepararRecantos(i, putL, safe)
+    decorarPracas(i, safe, putL, solid, land)
     for (let j = 0; j < (i ? 3350 : 1900); j++) {
       const x = between(-288, 288),
         z = between(-288, 288),
@@ -2088,12 +2100,32 @@ export async function montarIlhas(el, perfil) {
     editDraw()
   }
   function endBuild(commit) {
+    let semCopia = false
     if (commit) {
       if (!accessible(temp, buildings[editI].plan))
         return toast('Um cômodo ficou sem acesso. Coloque uma porta ou libere a passagem.')
       const anterior = g.houses[editI]
+      const mapaAntes = g.mapa
+      const mudou = JSON.stringify(anterior) !== JSON.stringify(temp)
       g.houses[editI] = temp
+      if (mudou) {
+        const anteriores = [...(g.mapa?.anteriores ?? [null, null])]
+        const primeiras = [...(g.mapa?.primeiras ?? [null, null])]
+        primeiras[editI] ??= anteriores[editI] ?? anterior
+        anteriores[editI] = anterior
+        const comAnterior = { ...g.mapa, paginas: g.mapa?.paginas ?? [], anteriores }
+        g.mapa = { ...comAnterior, primeiras }
+        // Nunca descartar cópias existentes para abrir espaço para uma nova.
+        if (perfil.cabe && !perfil.cabe(g)) {
+          g.mapa = comAnterior
+          if (!perfil.cabe(g)) {
+            g.mapa = mapaAntes
+            semCopia = true
+          }
+        }
+      }
       if (!save()) {
+        g.mapa = mapaAntes
         g.houses[editI] = anterior
         return
       }
@@ -2118,7 +2150,13 @@ export async function montarIlhas(el, perfil) {
         .confirmar()
         .then((ok) => {
           if (!signal.aborted)
-            toast(ok ? 'Casa salva no seu perfil.' : 'Aguardando sincronização da casa.')
+            toast(
+              ok
+                ? semCopia
+                  ? 'Casa salva. Sem espaço para mais uma cópia.'
+                  : 'Casa salva no seu perfil.'
+                : 'Aguardando sincronização da casa.',
+            )
         })
         .catch(() => toast('Aguardando sincronização da casa.'))
     } else if (history.length) toast('Você saiu sem salvar as mudanças.')
@@ -2155,6 +2193,8 @@ export async function montarIlhas(el, perfil) {
         b('vista:girar', 'Girar e inclinar', 'move-3d', vista.girando ? 'selected' : '') +
         b('vista:inicio', 'Enquadrar', 'maximize') +
         b('visitarObra', 'Passear', 'footprints') +
+        (g.mapa?.primeiras?.[editI] ? b('obraInicial', 'Primeira versão', 'star') : '') +
+        (g.mapa?.anteriores?.[editI] ? b('obraAnterior', 'Versão anterior', 'undo-2') : '') +
         b('vista:cima', 'De cima', 'grid-3x3') +
         b('vista:q', '45°', 'rotate-ccw', '', 'aria-label="Girar à esquerda"') +
         b('vista:e', '45°', 'rotate-cw', '', 'aria-label="Girar à direita"') +
@@ -2317,6 +2357,17 @@ export async function montarIlhas(el, perfil) {
     if (id === 'guardarPlantas') {
       previaPlantas = false
       mutate({ ...temp, decor: temp.decor.filter(([tipo]) => !planta(tipo)) })
+      return
+    }
+    if (id === 'obraAnterior' || id === 'obraInicial') {
+      const antiga = g.mapa?.[id === 'obraInicial' ? 'primeiras' : 'anteriores']?.[editI]
+      if (antiga) {
+        picked = -1
+        mark = null
+        tool = 'move'
+        mutate(structuredClone(antiga))
+        toast('Versão recuperada. Use Desfazer para voltar.')
+      }
       return
     }
     if (id === 'cancel') {
@@ -3834,7 +3885,7 @@ export async function montarIlhas(el, perfil) {
     toast,
   })
   function renderHUD() {
-    if (editing || visitandoObra) return
+    if (editing || visitandoObra || projetos?.ocupado) return
     camDirty = true
     container.dataset.band = band
     const u = island(),
@@ -4118,6 +4169,7 @@ export async function montarIlhas(el, perfil) {
           active ? 'selected' : '',
         )
     const menuLivro =
+      projetos?.menu(id, row) ??
       roteiro.menu(id, indice ?? (id === 'lembranca' ? lembrancaPerto : localSinal), row) ??
       menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, dica })
     if (menuLivro) {
@@ -4133,6 +4185,7 @@ export async function montarIlhas(el, perfil) {
             b('mapTab:' + i, v, i ? 'trees' : 'house', i === activeMap ? 'selected' : ''),
           )
           .join('') +
+        (!mission && !ride ? b('vooMapa:' + activeMap, 'Vista aérea', 'eye') : '') +
         '</div><div id="atlas"><canvas width="510" height="510"></canvas><div class="places">' +
         sites[activeMap]
           .map(([n, x, z, ic], i) =>
@@ -4153,6 +4206,16 @@ export async function montarIlhas(el, perfil) {
     } else if (id === 'book') {
       title = 'Meu diário'
       html =
+        (!ride && !mission
+          ? row(
+              'segundoMapa',
+              'O segundo mapa da Íris',
+              g.mapa?.ultima !== undefined
+                ? 'Continuar, explorar ou rever'
+                : 'Aventuras, pistas e criações',
+              'map-pinned',
+            )
+          : '') +
         row(
           g.phase >= 5 && !ride ? 'caminho' : 'mission',
           'O caminho da Capi',
@@ -4442,6 +4505,7 @@ export async function montarIlhas(el, perfil) {
       editorAction(id, v)
       return
     }
+    if (!ride && !mission && projetos?.acao(id, v)) return
     if (
       ride?.tipoParque &&
       ((id === 'place' && (!activeMap || ponteAberta(g))) ||
@@ -4789,6 +4853,7 @@ export async function montarIlhas(el, perfil) {
       $('#knob').style.transform = ''
     }
     view.onpointerdown = (e) => {
+      if (projetos?.ocupado && !projetos.correndo) return
       if (editing) {
         ghost.visible = false
         vista.iniciar(e.pointerId, e.clientX, e.clientY)
@@ -4889,6 +4954,7 @@ export async function montarIlhas(el, perfil) {
         click(editing ? 'cancel' : 'pause')
         return
       }
+      if (projetos?.ocupado && !projetos.correndo) return
       if (editing && vista.acao(k)) {
         camDirty = true
         ghost.visible = false
@@ -4937,7 +5003,7 @@ export async function montarIlhas(el, perfil) {
     ouvir(window, 'pagehide', remember)
   }
   function remember() {
-    if (visitandoObra) return
+    if (visitandoObra || projetos?.ocupado) return
     if (
       loaded &&
       !editing &&
@@ -5104,6 +5170,93 @@ export async function montarIlhas(el, perfil) {
     parque = construirParque({ scene, land, solid, baloes: files.baloes.frames[0] })
     parque.abrir(!!g.castelo, g.castelo === 2)
     initExtra()
+    projetos = abrirSegundoMapa({
+      scene,
+      land,
+      shape,
+      cube,
+      solid,
+      world,
+      g,
+      livro,
+      sinais,
+      faixa,
+      b,
+      go,
+      $,
+      container,
+      modal,
+      save,
+      toast,
+      place,
+      safeLanding,
+      opts,
+      leitura: perfil.somenteLeitura,
+      foto(n) {
+        snapshot = () => {
+          if (!projetos.ocupado) return
+          const c = document.createElement('canvas'),
+            v = renderer.domElement
+          c.width = 440
+          c.height = 248
+          const w = min(v.width, (v.height * 440) / 248),
+            h = (w * 248) / 440
+          c.getContext('2d').drawImage(
+            v,
+            (v.width - w) / 2,
+            max(0, (v.height - h) / 2 - v.height * 0.14),
+            w,
+            h,
+            0,
+            0,
+            440,
+            248,
+          )
+          fotos[n] = c.toDataURL('image/jpeg', 0.85)
+          toast('Foto no Diário durante esta sessão.')
+        }
+      },
+      parar() {
+        io = {}
+        joy = [0, 0]
+        pointer = goal = salto = null
+        tapJump = false
+        velocity = { x: 0, z: 0 }
+        camDirty = true
+      },
+      retomar() {
+        safeLanding()
+        proximity(true)
+        remember()
+      },
+      atualizarHorta() {
+        recantos.atualizar()
+      },
+      guiar(p, como) {
+        if (como === 'inicio') {
+          user.y = p.y + 0.04
+          pitch = 0.52
+          zoom = 8
+          return
+        }
+        if (como === 'andar') {
+          goal = { path: [p], best: Infinity, stall: 0 }
+          return
+        }
+        if (!onGround || salto) return
+        const v = A.MUNDO.pulo,
+          grav = A.MUNDO.gravidade
+        const d = v * v - 2 * grav * (p.y - user.y)
+        if (d < 0 || hypot(user.x - p.x, user.z - p.z) > 6) {
+          toast('Use Retomar para voltar à última plataforma.')
+          return
+        }
+        const duracao = (v + Math.sqrt(d)) / grav
+        salto = { vx: (p.x - user.x) / duracao, vz: (p.z - user.z) / duracao, tempo: 0 }
+        tapJump = true
+        goal = null
+      },
+    })
     makeBatches()
     input()
     loadProfile()
@@ -5153,7 +5306,13 @@ export async function montarIlhas(el, perfil) {
       joy[0] ||
       joy[1]
     const redraw =
-      camDirty || moving || running || ride || (g.phase === 5 && time - started < 9) || snapshot
+      camDirty ||
+      moving ||
+      running ||
+      ride ||
+      (projetos?.animar && !opts.reduce) ||
+      (g.phase === 5 && time - started < 9) ||
+      snapshot
 
     const dt = min(0.125, (t - t0) / 1000)
     time += t0 ? min(0.48, (t - t0) / 1000) : 0
@@ -5174,13 +5333,13 @@ export async function montarIlhas(el, perfil) {
     )
       return
     lastPaint = t
-    if (!editing && !mission && !ride) {
+    if (!editing && !mission && !ride && (!projetos.ocupado || projetos.correndo)) {
       accum += dt
       while (accum >= 1 / 60) {
         physics(1 / 60)
         accum -= 1 / 60
       }
-      if (!visitandoObra) proximity()
+      if (!visitandoObra && !projetos?.ocupado) proximity()
       if (time - updated > 1) {
         if (time - ultimaPosicao > 6) {
           remember()
@@ -5189,6 +5348,11 @@ export async function montarIlhas(el, perfil) {
         updated = time
       }
     }
+    projetos.proximidade(
+      user,
+      !ride && !mission && !editing && !visitandoObra && !molhado && !naTorre,
+    )
+    projetos.atualizar(user, dt, time, onGround)
     recantos.mostrar(user.x, user.z)
     cenario.mostrar(user, time, opts.reduce)
     walkMission()
@@ -5403,6 +5567,7 @@ export async function montarIlhas(el, perfil) {
     scene.fog.color.set(night ? 0x213458 : 0xbeeafa)
     ambiente.intensity = mix(1.54, 0.8, intensidade)
     aguas.animar({
+      aerea: projetos.aerea,
       u,
       t: time,
       reduzir: opts.reduce,
@@ -5418,6 +5583,15 @@ export async function montarIlhas(el, perfil) {
     const panoramica = ride?.type === 'mirante' || (ride?.atracao && opts.reduce)
     scene.fog.density = panoramica ? 0.0018 : editing ? 0.0019 : mission ? 0.0046 : 0.0103
     if (editing) visibleCam = editView()
+    const vistaProjeto = projetos.camera(innerWidth, alturaDaCena)
+    if (vistaProjeto) {
+      visibleCam = vistaProjeto
+      scene.fog.density = projetos.aerea >= 0 ? 0.00006 : 0.0022
+      sky.visible = false
+      hero.visible = shadow.visible = false
+      projetos.passageiro(hero)
+      scene.background.set(0x82d9fe)
+    }
     // Em telas baixas, reserve a faixa do mapa e a dos controles do passeio.
     const fixa = ride?.atracao && opts.reduce
     const escala = fixa ? clamp((alturaDaCena - 185) / (alturaDaCena * 0.6), 0.48, 1) : 1
