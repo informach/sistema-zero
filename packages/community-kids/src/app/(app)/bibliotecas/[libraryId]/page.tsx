@@ -49,11 +49,12 @@ export default async function BibliotecaPage({
 async function BibliotecaInicial({ leitura, jogo }: { leitura: MapaInicial; jogo: number | null }) {
   const resposta = await leitura.dados
   const desenho = desenhoDoDocumento(resposta && 'page' in resposta ? resposta.page : undefined)
+  const roteiro = jogo === null ? await roteiroDoMapa(desenho) : undefined
   return (
     <>
-      <ArteDoDocumento desenho={desenho} />
+      <ArteDoDocumento desenho={desenho} comRoteiro={!!roteiro} />
       <LibraryActivities
-        roteiro={jogo === null ? await roteiroDoMapa(desenho) : undefined}
+        roteiro={roteiro}
         primeiraLeitura={leitura}
         desenho={desenho}
         subjectKey={leitura.subjectKey}

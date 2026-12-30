@@ -55,12 +55,13 @@ export default async function EtapaBibliotecaPage({
   const mapa = mapaDaEtapa(activities)
   if (!mapa) return lista
   const primeiraLeitura = await mapaInicial(session, libraryId)
+  const roteiro = primeiraLeitura ? await roteiroDoMapa(mapa.desenho) : undefined
   // Somente na primeira resposta privada, depois de conferir a sessão, a trilha e a etapa.
   return (
     <>
-      {primeiraLeitura && <ArteDoDocumento desenho={mapa.desenho} />}
+      {primeiraLeitura && <ArteDoDocumento desenho={mapa.desenho} comRoteiro={!!roteiro} />}
       <LibraryActivities
-        roteiro={primeiraLeitura ? await roteiroDoMapa(mapa.desenho) : undefined}
+        roteiro={roteiro}
         primeiraLeitura={primeiraLeitura}
         subjectKey={session.id}
         desenho={mapa.desenho}
