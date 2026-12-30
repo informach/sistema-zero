@@ -1,4 +1,5 @@
 import type { SimConfig } from '@sistemazero/core/activity-games/simulador'
+import { sessionFetch } from '../../../lib/session-fetch'
 import { conciliar, equivalentes, iguais, vazio } from './conciliar'
 import { discoLocal, importar, type Registro } from './disco'
 import type { Disco } from './modelo'
@@ -97,12 +98,12 @@ export function sincronizador(
   async function trocar() {
     const h = new Headers(headers)
     if (revisao) h.set('x-sz-revisao', revisao)
-    const r = await fetch(rota, {
+    const r = await sessionFetch(rota, {
       headers: h,
       cache: 'no-store',
       signal: AbortSignal.timeout(20000),
     })
-    if (!r.ok) throw r.status
+    if (!r.ok) throw r.status === 409 ? 403 : r.status
     const tag = r.headers.get('x-sz-revisao')
     if (r.status !== 204 && !tag) throw Error('Resposta inválida')
     const conta: Disco = r.status === 204 ? cache : await r.json()
@@ -132,12 +133,17 @@ export function sincronizador(
       if (encerrado) return
       h.set('content-type', zip ? 'application/gzip' : 'application/json')
       h.set('x-sz-revisao', revisao)
-      const gravado = await fetch(rota, {
+      const gravado = await sessionFetch(rota, {
         method: 'PUT',
         headers: h,
         body,
         signal: AbortSignal.timeout(30000),
       })
+      if (
+        gravado.status === 409 &&
+        (await gravado.json().catch(() => null))?.error?.code === 'SESSION_CHANGED'
+      )
+        throw 403
       if (gravado.status !== 204) throw gravado.status
       revisao = gravado.headers.get('x-sz-revisao') ?? ''
       cache = envio
@@ -204,7 +210,7 @@ export function sincronizador(
     const body = new Blob([JSON.stringify(mudancas)], { type: 'application/json' })
     if (body.size > 60000) return false
     ultimaTentativa = mudancas
-    void fetch(rota, {
+    void sessionFetch(rota, {
       method: 'PUT',
       headers: { ...headers, 'x-sz-revisao': revisao },
       body,

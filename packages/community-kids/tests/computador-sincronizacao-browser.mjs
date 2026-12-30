@@ -11,7 +11,11 @@ let perderResposta = true
 let recusas = 0
 async function api(req, url, send) {
   if (url.pathname !== '/api/meu-computador') return send({}, 404)
-  if (req.headers['x-sz-viewer'] !== viewer || req.headers['x-sz-faixa'] !== 'realizador')
+  if (
+    req.headers['x-sz-session'] !== viewer ||
+    req.headers['x-sz-viewer'] !== viewer ||
+    req.headers['x-sz-faixa'] !== 'realizador'
+  )
     return send({}, 403)
   const tag = req.headers['x-sz-revisao']
   if (req.method === 'GET')
