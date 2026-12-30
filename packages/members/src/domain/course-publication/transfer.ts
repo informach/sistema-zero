@@ -109,6 +109,7 @@ export function courseTransferProof(
 ): CoursePromotionMedia {
   const replacements: Record<string, string> = {}
   const videos: Record<string, string> = {}
+  const verifiedPintaModels: PintaLessonModel[] = []
   for (const task of tasks) {
     if (!['r2-copy', 'vimeo-copy'].includes(task.kind)) continue
     if (task.status !== 'completed') throw new Error('A transferência ainda não terminou')
@@ -131,11 +132,13 @@ export function courseTransferProof(
       if (
         result.kind !== 'r2-copy' ||
         result.visibility !== 'private' ||
+        model.storageRef !== `r2priv:${input.key}` ||
         result.destinationKey !== input.key ||
         result.bytes !== model.bytes ||
         result.url !== model.storageRef
       )
         throw Error('A transferência precisa conservar o modelo completo e sua chave canônica.')
+      verifiedPintaModels.push(model)
     }
     const url = result.kind === 'vimeo-copy' ? result.embedUrl : result.url
     if (!Array.isArray(input.sources) || input.sources.some((source) => typeof source !== 'string'))
@@ -151,6 +154,7 @@ export function courseTransferProof(
     origin: context.origin,
     replacements,
     videos,
+    ...(verifiedPintaModels.length ? { verifiedPintaModels } : {}),
     ...(context.salesPageUrl ? { salesPageUrl: context.salesPageUrl } : {}),
   }
 }
