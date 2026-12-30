@@ -118,7 +118,7 @@ ${
   }),
 )
 const buttons = (labels: string[]) =>
-  labels.map((s, i) => `<button aria-pressed="${i === 0}">${h(s)}</button>`).join('')
+  labels.map((s, i) => `<button type="button" aria-pressed="${i === 0}">${h(s)}</button>`).join('')
 writeFileSync(
   resolve(root, 'oficinas.html'),
   `<!doctype html><html lang="pt-BR"><meta charset="utf-8">
@@ -155,11 +155,11 @@ aside details>div{overflow:auto}button:hover,.links a:hover{box-shadow:0 2px 9px
 <aside id="estudo"><details><summary>Estudo, critérios de aprendizagem e fontes</summary><div>${research}</div></details></aside>
 </main><script>
 const navs=[...document.querySelectorAll('nav')],state=[0,0];
-navs.forEach((nav,i)=>[...nav.children].forEach((btn,n)=>btn.onclick=()=>{
+for(const [i,nav] of navs.entries())for(const [n,btn] of [...nav.children].entries())btn.onclick=()=>{
  state[i]=n;
  for(const item of nav.children)item.setAttribute('aria-pressed',String(item===btn));
- document.querySelectorAll('.book').forEach(b=>b.hidden=Number(b.dataset.band)!==state[1]||b.dataset.area!==['digitacao','empreendedorismo'][state[0]]);
-}));
+ for(const b of document.querySelectorAll('.book'))b.hidden=Number(b.dataset.band)!==state[1]||b.dataset.area!==['digitacao','empreendedorismo'][state[0]];
+};
 if(location.hash==='#empreendedorismo')navs[0].children[1].click();
 const study=document.querySelector('aside details');
 if(location.hash==='#estudo')study.open=true;
