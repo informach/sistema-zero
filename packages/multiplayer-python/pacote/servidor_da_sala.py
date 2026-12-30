@@ -40,6 +40,7 @@ if __name__ == '__main__' and not _versao.python_atende():
     sys.exit(2)
 
 from sistemazero_multiplayer import protocolo  # noqa: E402
+from sistemazero_multiplayer.delta import Remetente  # noqa: E402
 from sistemazero_multiplayer.jogo import ErroDoJogo, carregar_jogo  # noqa: E402
 from sistemazero_multiplayer.kernel import ErroDoKernel  # noqa: E402
 from sistemazero_multiplayer.limites import LIMITES  # noqa: E402
@@ -136,6 +137,9 @@ class Lugar:
         self.chave = chave
         self.ocupante = ocupante
         self.escritor = None
+        # MP-58: a versão do protocolo da conexão atual (a do `oi`) e, na 2, os deltas dela.
+        self.versao = 1
+        self.remetente = None
         self.caiu_em = None
         self.controles = Balde(LIMITES['inputsPerPlayerPerSecond'], LIMITES['inputBurst'])
         self.acoes = Balde(LIMITES['controlActionsPerSecond'], LIMITES['controlActionBurst'])
@@ -195,8 +199,9 @@ class Servidor:
         if escritor.transport.get_write_buffer_size() > LIMITE_DE_ENVIO:
             # Quem não acompanha perde a conexão (e volta pela chave), nunca trava a sala.
             self._cair(lugar, 'lenta')
-            return
-        escritor.write(protocolo.codificar(tipo, dados))
+            return False
+        escritor.write(protocolo.codificar(tipo, dados, lugar.versao))
+        return True
 
     def avisar_todos(self):
         for vaga, lugar in self.lugares.items():
@@ -207,7 +212,8 @@ class Servidor:
         if escritor is not None:
             if motivo is not None and not escritor.is_closing():
                 escritor.write(protocolo.codificar('recusado', {'motivo': motivo,
-                                                                'mensagem': MENSAGENS[motivo]}))
+                                                                'mensagem': MENSAGENS[motivo]},
+                                                   lugar.versao))
             escritor.close()
         if lugar.caiu_em is None:
             lugar.caiu_em = time.monotonic()
@@ -245,36 +251,45 @@ class Servidor:
             escritor.close()
             return
         lugar = None
+        versao = 1
         try:
-            tipo, dados = protocolo.decodificar(
+            versao, tipo, dados = protocolo.decodificar_com_versao(
                 await asyncio.wait_for(protocolo.ler(leitor, protocolo.LIMITE_DO_JOGADOR), 10),
                 protocolo.TIPOS_DO_JOGADOR)
             if tipo != 'oi':
                 raise protocolo.ErroDeProtocolo('oi')
             protocolo.conferir_do_jogador(tipo, dados)
             if dados['jogo'] != self.jogo.regras_hash or dados['kernel'] != self.jogo.kernel_hash:
-                return self._recusar(escritor, 'outro-jogo')
+                return self._recusar(escritor, 'outro-jogo', versao)
             if dados['chave'] is None:
                 raise protocolo.ErroDeProtocolo('chave')
             lugar = self._lugar_para(dados['chave'])
             if lugar is None:
-                return self._recusar(escritor, 'cheia' if not self._fechada.is_set() else 'fechada')
+                return self._recusar(escritor, 'cheia' if not self._fechada.is_set() else 'fechada',
+                                     versao)
             if lugar.escritor is not None:
                 # A mesma chave numa conexão nova: a antiga sai (troca de conexão, não de pessoa).
                 lugar.escritor.close()
             lugar.escritor = escritor
             lugar.caiu_em = None
+            # A conexão nova fala a versão do `oi` dela; com deltas, a próxima entrega é o retrato
+            # inteiro (a base).
+            lugar.versao = versao
+            lugar.remetente = (Remetente() if versao >= protocolo.VERSAO_COM_DELTA else None)
             if self.registro is not None:
                 self.registro.escrever(entrou=lugar.vaga, de=str(par[0]))
             escritor.write(protocolo.codificar('bem-vindo', {
                 'vaga': lugar.vaga, 'endereco': self.texto_do_endereco,
-                'sala': self._sala_para(lugar.vaga)}))
+                'sala': self._sala_para(lugar.vaga)}, versao))
             self.mostrar(f'Jogador {lugar.vaga} na sala ({len(self.lugares)} de 4).')
             self.avisar_todos()
             self._talvez_comecar()
             while True:
-                tipo, dados = protocolo.decodificar(
+                versao_da_mensagem, tipo, dados = protocolo.decodificar_com_versao(
                     await protocolo.ler(leitor, protocolo.LIMITE_DO_JOGADOR), protocolo.TIPOS_DO_JOGADOR)
+                if versao_da_mensagem != versao:
+                    # Trocar de versão no meio da conexão está fora do protocolo.
+                    raise protocolo.ErroDeProtocolo('versao trocada')
                 dados = protocolo.conferir_do_jogador(tipo, dados)
                 if lugar.escritor is not escritor:
                     return
@@ -295,7 +310,7 @@ class Servidor:
             if lugar is not None and lugar.escritor is escritor:
                 self._cair(lugar, 'protocolo')
             else:
-                self._recusar(escritor, 'protocolo')
+                self._recusar(escritor, 'protocolo', versao)
         except (asyncio.IncompleteReadError, asyncio.TimeoutError, ConnectionError, OSError):
             pass
         finally:
@@ -304,8 +319,10 @@ class Servidor:
             if not escritor.is_closing():
                 escritor.close()
 
-    def _recusar(self, escritor, motivo):
-        escritor.write(protocolo.codificar('recusado', {'motivo': motivo, 'mensagem': MENSAGENS[motivo]}))
+    def _recusar(self, escritor, motivo, versao=1):
+        # A recusa sai na versão do `oi` (quem pediu outra versão recebe na 1, que todos leem).
+        escritor.write(protocolo.codificar('recusado', {'motivo': motivo, 'mensagem': MENSAGENS[motivo]},
+                                           versao))
         escritor.close()
 
     def _lugar_para(self, chave):
@@ -393,8 +410,14 @@ class Servidor:
             self.registro.escrever(tick=resultado['publicState']['tick'], hash=resultado['publicHash'])
         for vaga, _epoca, visao, _urgente in relatorio['entregas']:
             lugar = self.lugares.get(vaga)
-            if lugar is not None:
-                self._mandar(lugar, 'mp.snapshot', visao)
+            if lugar is None:
+                continue
+            # MP-58: na versão 2, o delta sobre a entrega anterior desta conexão (e o retrato
+            # inteiro de referência a cada segundo); na 1, o retrato inteiro, como antes.
+            remetente = lugar.remetente
+            tipo, dados = remetente.planejar(visao) if remetente is not None else ('mp.snapshot', visao)
+            if self._mandar(lugar, tipo, dados) and remetente is not None:
+                remetente.enviado(visao, tipo)
 
     def _vencer_quedas(self):
         agora = time.monotonic()

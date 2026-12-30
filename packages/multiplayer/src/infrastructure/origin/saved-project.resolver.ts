@@ -231,7 +231,8 @@ export async function compileSealedOrigin(
 /**
  * O desfecho do compilador que não abre sala, o mesmo para o projeto salvo e a publicação (MP-27).
  * O mapa do Mundo 3D (studio-runtime): em preparo, a criação é repetida depois; fora do ar, falha
- * fechada; o mundo recusado é das regras, com a dica para a tela.
+ * fechada; o mundo recusado é das regras, com a dica para a tela. O jogo que manda demais às telas
+ * (MP-58, a projeção de saída com deltas) volta `ROOM_OUTPUT_EXCEEDED`.
  */
 export function compiledRefusal(
   compiled: Extract<SavedProjectRules, { ok: false }>,
@@ -246,6 +247,8 @@ export function compiledRefusal(
             ? { retryAfterMs: compiled.retryAfterMs }
             : {}),
         }
+  // MP-58: o jogo que projeta passar do teto de saída da sala (com deltas) não abre sala.
+  if (compiled.reason === 'output') return refused('ROOM_OUTPUT_EXCEEDED')
   return compiled.reason === 'rules'
     ? compiled.hint
       ? // MP-38: o mundo grande demais tem a frase com a sugestão de simplificar.

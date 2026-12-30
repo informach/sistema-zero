@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { isDeepStrictEqual as same } from 'node:util'
 import { sharedApplicationIds, uuidPattern } from '../release/kids-journey-targets.mjs'
-import { validatePinnedPlan } from './railway-config.mjs'
+import { onlyUnmanagedStagingQa, validatePinnedPlan } from './railway-config.mjs'
 import { reconcileStagingConfigPatch, runStagingConfigPatch } from './staging-config-patch.mjs'
 
 const definitions = Object.freeze({
@@ -47,6 +47,7 @@ function approved(name, env) {
 
 /** Só startCommand auditado, no ambiente e árvore pinados. Nenhum apply ou deployment é disparado. */
 export function launchCommandsPatch(plan, config, tree, env = process.env) {
+  if (onlyUnmanagedStagingQa(plan, tree)) return { services: {} }
   validatePinnedPlan(plan, 'staging', tree)
   const services = {}
   for (const change of plan.changeSet.changes) {

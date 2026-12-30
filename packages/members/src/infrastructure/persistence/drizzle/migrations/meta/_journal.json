@@ -2493,6 +2493,13 @@
       "when": 1798566934350,
       "tag": "0355_sonora_song_marks",
       "breakpoints": true
+    },
+    {
+      "idx": 356,
+      "version": "7",
+      "when": 1798621084598,
+      "tag": "0356_pinta_rename_claim",
+      "breakpoints": true
     }
   ]
 }

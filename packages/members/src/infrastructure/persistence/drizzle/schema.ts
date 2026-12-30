@@ -9135,6 +9135,7 @@ export const studioGameMarks = members.table(
     createdBy: uuid('created_by').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    renameClaimedUntil: timestamp('rename_claimed_until', { withTimezone: true }),
     resolution: text('resolution').$type<StudioGameMarkResolution>(),
   },
   (t) => [

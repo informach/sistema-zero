@@ -12,7 +12,10 @@
  *   (`packages/multiplayer-sim/releases/`), a lista de dependências e as licenças do que vai no
  *   kernel, do mesmo lock dos artefatos do lançamento (`scripts/multiplayer/sdk-release-deps.ts`);
  * - `packages/studio/src/export/multiplayerPythonPackage.generated.ts`: os arquivos do pacote,
- *   em texto LF, para o "Baixar fonte".
+ *   em texto LF, para o "Baixar fonte";
+ * - `testes/deltas-do-core.generated.json` (MP-58): casos do delta do estado escritos pelo Core
+ *   (`snapshot-delta.ts`), que o `delta.py` do pacote tem de aplicar e refazer igual
+ *   (`testes/test_deltas.py`).
  *
  * `--check` só confere e reprova quando alguém esqueceu de gerar.
  */
@@ -28,6 +31,7 @@ import {
   localPackageVersion,
   readLock,
 } from '../../../scripts/multiplayer/sdk-release-deps'
+import { casosDeDelta } from './deltas-do-core'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const pacote = join(root, 'packages/multiplayer-python/pacote')
@@ -71,6 +75,7 @@ const USED = [
   'maxUint32',
   'playersPerRoom',
   'reconnectMs',
+  'referenceSnapshotHz',
 ] as const satisfies readonly (keyof typeof MULTIPLAYER_LIMITS_V1)[]
 // Os mesmos números de PYTHON_MULTIPLAYER_LIMITS (studio/src/runtime/python/multiplayer/backend.ts);
 // o teste do Estúdio confere os dois.
@@ -135,6 +140,12 @@ await write(
 await write(
   join(pacote, 'sistemazero_multiplayer/LICENCAS.txt'),
   licensesText(release, lock, { python: true }),
+)
+
+// MP-58: os casos do delta do Core para o `delta.py` (fora do zip: só os testes do pacote leem).
+await write(
+  join(root, 'packages/multiplayer-python/testes/deltas-do-core.generated.json'),
+  `${JSON.stringify(casosDeDelta())}\n`,
 )
 
 function files(directory: string): string[] {

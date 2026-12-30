@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 import { sharedApplicationIds } from '../release/kids-journey-targets.mjs'
-import { validatePinnedPlan } from './railway-config.mjs'
+import { onlyUnmanagedStagingQa, validatePinnedPlan } from './railway-config.mjs'
 import {
   reconcileStagingConfigPatch,
   runStagingConfigPatch,
@@ -49,6 +49,7 @@ function approvedBuild(address) {
 
 /** Só caminhos de build aprovados no tree pinado; nunca builder, source, segredos ou deploy. */
 export function buildPathsPatch(plan, config, tree) {
+  if (onlyUnmanagedStagingQa(plan, tree)) return { services: {} }
   validatePinnedPlan(plan, 'staging', tree)
   const services = {}
   for (const change of plan.changeSet.changes) {

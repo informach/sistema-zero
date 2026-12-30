@@ -22,6 +22,10 @@ export interface MemorySample {
   atSeconds: number
   /** Memória residente somada dos processos do serviço (nós e processos do kernel). */
   bytes: number
+  /** A parte dos processos dos nós (o serviço), sem os processos que eles abriram. */
+  serviceBytes?: number
+  /** A parte dos processos que os nós abriram (o kernel). */
+  childBytes?: number
 }
 
 export interface ChaosResult {

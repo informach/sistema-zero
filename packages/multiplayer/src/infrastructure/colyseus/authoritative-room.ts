@@ -8,10 +8,16 @@ import { type RoomReactionEvent, reactionAllowedAt } from '@sistemazero/core/mul
 import type { RoomCloseReason } from '@sistemazero/core/multiplayer/room-close-reasons'
 import { roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
 import {
+  type SnapshotDelivery,
+  SnapshotDeltaSender,
+} from '@sistemazero/core/multiplayer/snapshot-delta'
+import {
   parseRoomClientMessage,
   ROOM_CLIENT_MESSAGES,
   ROOM_CLOSE_CODES,
+  ROOM_DELTA_PROTOCOL_VERSION,
   ROOM_JOIN_REFUSED_CODE,
+  ROOM_PROTOCOL_VERSION,
   ROOM_SERVER_MESSAGES,
   type RoomInfoMessage,
   type RoomRefusedMessage,
@@ -51,7 +57,8 @@ export { ROOM_CLOSE_CODES }
 const TICK_MS = 1000 / limits.authoritativeHz
 /**
  * Estado confirmado no ritmo dos deltas (15 Hz); efeito ou resultado próprio vai na hora. A medição
- * de capacidade (MP-54) usa o mesmo ritmo.
+ * de capacidade (MP-54) usa o mesmo ritmo. MP-58: a quem pediu o protocolo 2, a entrega é o delta
+ * sobre a anterior (`SnapshotDeltaSender`), com o retrato inteiro de referência a cada segundo.
  */
 export const DELIVERY_EVERY_TICKS = Math.max(1, Math.round(limits.authoritativeHz / limits.deltaHz))
 const PLAYER_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
@@ -125,8 +132,8 @@ export interface RoomObserver {
   ack?(ms: number): void
   /** Da queda da conexão à volta da mesma pessoa (ms). */
   reconnect?(ms: number): void
-  /** Bytes de um estado enviado a uma tela. */
-  snapshotSent?(bytes: number): void
+  /** Bytes de um estado enviado a uma tela (o retrato inteiro ou o delta, no JSON do teto). */
+  snapshotSent?(bytes: number, kind?: 'full' | 'delta'): void
   /**
    * MP-25: do aviso imediato (revogação ou publicação retirada) ao fechamento que ele causou, a
    * sala inteira ou o lugar de alguém (ms).
@@ -148,6 +155,11 @@ interface Binding {
   identity: string
   budget: ConnectionBudget
   needsSnapshot: boolean
+  /**
+   * MP-58: os deltas desta conexão, depois que ela pediu o protocolo 2 (`mp.protocol`); `null` é
+   * o protocolo 1 (o retrato inteiro em toda entrega, como a página de antes da atualização).
+   */
+  deltas: SnapshotDeltaSender | null
   consented: boolean
 }
 
@@ -441,6 +453,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         identity,
         budget: new ConnectionBudget(now()),
         needsSnapshot: true,
+        deltas: null,
         consented: false,
       })
       this.#bySession.set(client.sessionId, seat.profileId)
@@ -718,6 +731,14 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           case ROOM_CLIENT_MESSAGES.leave:
             binding.consented = true
             client.leave(CloseCode.CONSENTED)
+            return
+          case ROOM_CLIENT_MESSAGES.protocol:
+            // MP-58: a conexão escolhe o protocolo. Com deltas, a próxima entrega é o retrato
+            // inteiro (a base) e as seguintes, o delta sobre a anterior.
+            if (message.value.version >= ROOM_DELTA_PROTOCOL_VERSION)
+              binding.deltas ??= new SnapshotDeltaSender()
+            else binding.deltas = null
+            binding.needsSnapshot = true
             return
           case ROOM_CLIENT_MESSAGES.start:
           case ROOM_CLIENT_MESSAGES.pause:
@@ -998,7 +1019,12 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         const due =
           delivery.urgent || binding.needsSnapshot || report.tick % DELIVERY_EVERY_TICKS === 0
         if (!due) continue
-        const bytes = encoder.encode(JSON.stringify(delivery.snapshot)).length
+        // O que vai: o retrato inteiro (protocolo 1, a base, a referência de cada segundo) ou o
+        // delta sobre a entrega anterior desta conexão.
+        const outgoing: SnapshotDelivery = binding.deltas
+          ? binding.deltas.plan(delivery.snapshot)
+          : { kind: 'full', body: delivery.snapshot }
+        const bytes = encoder.encode(JSON.stringify(outgoing.body)).length
         const plan = planDelivery({
           bytes,
           queue: binding.budget.sendQueue(bufferedBytes(binding.client), at),
@@ -1013,12 +1039,16 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           continue
         }
         if (plan === 'skip') {
+          // O que não saiu não vira base: o próximo delta continua sobre o que a pessoa recebeu.
           binding.needsSnapshot = true
           continue
         }
-        binding.client.send(ROOM_SERVER_MESSAGES.snapshot, delivery.snapshot)
+        if (outgoing.kind === 'full')
+          binding.client.send(ROOM_SERVER_MESSAGES.snapshot, delivery.snapshot)
+        else binding.client.send(ROOM_SERVER_MESSAGES.delta, outgoing.body)
+        binding.deltas?.sent(delivery.snapshot, outgoing)
         binding.needsSnapshot = false
-        observe.snapshotSent?.(bytes)
+        observe.snapshotSent?.(bytes, outgoing.kind)
       }
     }
 
@@ -1056,6 +1086,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
             slot,
             seatEpoch: authority.seatOf(binding.identity)?.seatEpoch ?? binding.seat.seatEpoch,
           },
+          // MP-58: a sala sabe delta; quem também sabe pede (`mp.protocol`).
+          protocol: ROOM_PROTOCOL_VERSION,
         }
         binding.client.send(ROOM_SERVER_MESSAGES.room, info)
       }
@@ -1215,7 +1247,10 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         runtime.authority = restored
         await lost.dispose().catch(() => undefined)
         this.#lastCheckpointSeq = restored.seq
-        for (const binding of this.#bindings.values()) binding.needsSnapshot = true
+        for (const binding of this.#bindings.values()) {
+          binding.needsSnapshot = true
+          binding.deltas?.reset()
+        }
         log('room.kernel_recovered', { roomId: this.roomId, seq: restored.seq })
         this.#broadcastInfo()
       } catch (error) {

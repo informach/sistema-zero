@@ -416,13 +416,17 @@ describe('Explorador: a ideia vira jogo', () => {
   afterAll(() => {
     globalThis.IntersectionObserver = observador
   })
-  const lida = () =>
-    waitFor(() => expect(document.querySelector('.pz-tres .pz-cena') !== null).toBe(true))
+  // A história de exemplo já tem cenas antes da leitura. Esperar a capa da ideia testada.
+  const lida = (nome: string) =>
+    waitFor(() => {
+      const capa = screen.getByRole('button', { name: `Abrir ${nome}` })
+      expect(capa.querySelector('.pz-tres .pz-cena')).toBeTruthy()
+    })
 
   test('com os três quadros prontos, a galeria pergunta o que vem agora', async () => {
     const onOpenStudio = mock(async () => {})
     montar('explorador', { documento: PRONTA, onOpenStudio })
-    await lida()
+    await lida('Aventura')
     await tocar('Continuar')
     const pergunta = await janela('Sua ideia está pronta!')
     fireEvent.click(within(pergunta).getByRole('button', { name: 'Fazer no Estúdio' }))
@@ -434,7 +438,7 @@ describe('Explorador: a ideia vira jogo', () => {
     if (!historia) throw new Error('sem histórias')
     const onOpenStudio = mock(async () => {})
     montar('explorador', { documento: ideiaDaHistoria(historia, 'O sapo'), onOpenStudio })
-    await lida()
+    await lida('Castelo')
     await tocar('Mais opções de Castelo')
     await tocar(/^Fazer no Estúdio/)
     await janela('Falta desenhar o que acontece')
@@ -449,7 +453,7 @@ describe('Explorador: a ideia vira jogo', () => {
       if (fora) throw new Error('fora do ar')
     })
     montar('explorador', { documento: PRONTA, onOpenStudio })
-    await lida()
+    await lida('Castelo')
     await tocar('Mais opções de Castelo')
     await tocar(/^Fazer no Estúdio/)
     await janela('O Estúdio não abriu agora')

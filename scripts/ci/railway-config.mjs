@@ -46,7 +46,7 @@ const applicationNames = new Set([
   'referrals',
 ])
 
-export function validatePinnedPlan(plan, environment, tree) {
+function validatePlanHeader(plan, environment, tree) {
   if (!Object.hasOwn(railwayEnvironments, environment)) throw new Error('Ambiente desconhecido')
   if (
     plan.kind !== 'railway.config.plan' ||
@@ -62,6 +62,30 @@ export function validatePinnedPlan(plan, environment, tree) {
   if (!plan.configEtag || !plan.changeSetHash || !Array.isArray(plan.changeSet?.changes)) {
     throw new Error('Plano incompleto')
   }
+}
+
+// Funções temporárias que não pertencem à IaC. Nunca editar o plano assinado,
+// executar apply nele nem permitir que uma atualização se misture às exclusões.
+const stagingQa = new Set(['service.qa-retencao-6ce6dc', 'service.kids-qa-perfis-temporarios'])
+
+export function onlyUnmanagedStagingQa(plan, tree) {
+  validatePlanHeader(plan, 'staging', tree)
+  const { changes, partial } = plan.changeSet
+  return (
+    plan.destructive === true &&
+    !partial &&
+    changes.length > 0 &&
+    changes.length <= stagingQa.size &&
+    changes.every(
+      (c) =>
+        c?.kind === 'resource.delete' && c.severity === 'destructive' && stagingQa.has(c.address),
+    ) &&
+    new Set(changes.map((c) => c.address)).size === changes.length
+  )
+}
+
+export function validatePinnedPlan(plan, environment, tree) {
+  validatePlanHeader(plan, environment, tree)
   // A CLI marca claim também para a definição única do projeto, sem mudanças.
   // Partials nomeadas não fazem parte deste repositório.
   if (plan.destructive || plan.changeSet.partial)
@@ -172,6 +196,23 @@ export function runConfig(command, environment, planPath, exec = execFileSync) {
   if (command === 'plan') railway('config', 'plan', '--out', planPath)
   const plan = JSON.parse(readFileSync(planPath, 'utf8'))
   validateStagingGatedPlan(plan, gates)
+  if (environment === 'staging' && onlyUnmanagedStagingQa(plan, tree)) {
+    console.warn(
+      'staging: preservando funções temporárias de QA. Plano somente para leitura, sem apply.',
+    )
+    if (command !== 'plan') {
+      const freshPath = `${planPath}.check`
+      railway('config', 'plan', '--out', freshPath)
+      const fresh = JSON.parse(readFileSync(freshPath, 'utf8'))
+      if (
+        !onlyUnmanagedStagingQa(fresh, tree) ||
+        fresh.configEtag !== plan.configEtag ||
+        fresh.changeSetHash !== plan.changeSetHash
+      )
+        throw new Error('Divergência na reconferência das funções temporárias de staging')
+    }
+    return
+  }
   const changes = validatePinnedPlan(plan, environment, tree)
   if (environment === 'production' && command !== 'plan') validateProductionRolloutPlan(plan)
   console.log(`${environment}: plano validado, ${changes} alterações, árvore ${tree}`)

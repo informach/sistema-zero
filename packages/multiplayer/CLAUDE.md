@@ -185,14 +185,29 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   painel em `GET /v1/admin/capacity`. Tudo em `docs/operacao/multiplayer/capacidade-e-custos.md`.
   Teste novo de `RoomService` usa `testCapacity()` (`tests/helpers/room-service.ts`); o de
   capacidade usa banco isolado (a contagem é global).
-- ⚠️ **A saída de um jogo pelas regras (MP-58, 29/12/2026).** `projectRoomOutput`
-  (`@sistemazero/core/multiplayer/output-projection`) calcula, das regras, a saída da sala no ritmo
-  normal (15 Hz, quatro pessoas, todas as instâncias vivas) no mesmo JSON que o `RoomOutputBudget`
-  conta; `multiplayer-sim/tests/output-projection.test.ts` prova com o kernel que ela nunca fica
-  abaixo do retrato real. Com o retrato INTEIRO a cada entrega, quase todos os jogos das fixtures
-  passam de 256 KiB/s (a corrida 2D real já manda 251 KiB/s; a 3D, 326): a recusa na publicação
-  ainda não existe e espera a decisão da dona (`docs/qa/multiplayer/MP-58-RECUSA-E-VOLTA-20261229.md`).
-  Não ligue a recusa sem essa decisão: ela recusaria a família, o Turtle, o Pygame Zero e os 3D.
+- ⚠️ **O estado em deltas (MP-58, 29/12/2026, protocolo 2).** A quem pediu o protocolo 2, a sala
+  manda o delta do estado sobre a ÚLTIMA entrega daquela conexão (`mp.delta`,
+  `@sistemazero/core/multiplayer/snapshot-delta`) no ritmo de 15 Hz e o retrato inteiro
+  (`mp.snapshot`) de referência a cada segundo (`REFERENCE_SNAPSHOT_TICKS`), na entrada e na volta;
+  ao protocolo 1 (a página de antes da atualização), o retrato inteiro em toda entrega, como antes.
+  Negociação: o `mp.room` diz `protocol` (a versão da sala; a sala antiga não diz) e o cliente pede
+  `mp.protocol { version }` só quando a sala disse ≥ 2; cada `Binding` guarda o seu
+  `SnapshotDeltaSender` (`deltas`, `null` = protocolo 1). A base só muda depois do envio de verdade
+  (`sent`): a entrega que o teto de saída segura (`skip`) não vira base. Kernel retomado zera as
+  bases (`reset`). Quem recebe descarta o delta que não casa e espera a referência. Provas:
+  `multiplayer-sim/tests/snapshot-delta.test.ts` (o estado aplicado igual ao do kernel, byte a byte,
+  com perda, atraso, repetição, ordem trocada, geração nova e volta) e
+  `tests/integration/snapshot-delta.test.ts` (o protocolo 2 e o 1 na mesma sala, o mesmo estado). O
+  `Player` dos testes fala o protocolo 1 por padrão (`{ deltas: true }` pede o 2).
+- ⚠️ **A recusa na publicação pela saída (MP-58, 29/12/2026).** `projectRoomOutput`
+  (`@sistemazero/core/multiplayer/output-projection`) calcula, das regras, a saída da sala com deltas
+  no pior segundo (quatro pessoas, todas as instâncias vivas, um retrato de referência e 14 deltas
+  com tudo o que as regras deixam mudar) no mesmo JSON que o `RoomOutputBudget` conta;
+  `multiplayer-sim/tests/output-projection.test.ts` prova com o kernel, segundo a segundo, que ela
+  nunca fica abaixo do que a sala manda. O jogo que passa de 256 KiB/s não abre sala:
+  `compileSavedMultiplayerProject` devolve `reason: 'output'` e o `compiledRefusal` responde
+  `ROOM_OUTPUT_EXCEEDED`. Não suba o teto nem afrouxe a conta para um jogo caber: o jogo que não
+  cabe é relatado (`docs/qa/multiplayer/MP-58-DELTAS-SOAK-20261229.md`).
 - ⚠️ **O certificado de carga tem escopo (MP-60).** `CapacityCertificate.scope` guarda o kernel
   (`COMMITTED_KERNEL_HASH`), os processos por nó (`KERNEL_PROCESSES_PER_NODE`, `process-pool.ts`),
   as réplicas e o `limitOverride` de `.railway/staging-services/multiplayer.json`. Mudou um deles
@@ -547,12 +562,24 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   admissão nova (se a sala acabou, a admissão diz).
 
 - **Carga, soak e caos (MP-58, `load/`).** `scripts/multiplayer/test-load.ts` (só Linux, workflow
-  manual `multiplayer-carga.yml`): Postgres, Redis e S3 local (VersityGW) em contêineres, nós
+  manual `multiplayer-carga.yml`): Postgres e Redis em contêineres, um S3 local (`load/fake-r2.ts`), nós
   (`load/node.ts`, o serviço de verdade com as falhas do caos num invólucro e a capacidade do
   ensaio por `overrides.capacity`) e bordas de verdade (com `TRUST_PROXY`: cada jogador simulado tem
   o próprio `x-forwarded-for`). O avaliador (`load/report.ts`) calcula os percentis das amostras
   brutas com falha e prazo vencido no denominador. Métricas novas: `mp_kernel_work_ms{dimension}`
   (a CPU por tick) e `mp_event_loop_lag_ms`.
+- ⚠️ **Nunca o `S3Client` do Bun no serviço (MP-58, 29/12/2026).** No Bun 1.3.11 ele vaza memória
+  nativa a cada pedido: com ele nos checkpoints, o soak de 8 h reprovou (~40 a 50 MiB/h por nó com 4
+  salas; o heap do JS e o kernel parados; com os checkpoints num diretório o crescimento sumia). O
+  `R2CheckpointStore` fala a API S3 do R2 por `fetch` com a assinatura SigV4 do próprio serviço
+  (`infrastructure/storage/s3-sigv4.ts`, conferida contra os exemplos da AWS em
+  `tests/unit/r2-checkpoint-store-sigv4.test.ts` e contra o VersityGW em
+  `tests/integration/r2-checkpoint-store-versitygw.test.ts`). GET é um pedido só; 404 `NoSuchKey` é
+  ausência e qualquer outro 404 (bucket errado) é erro (`R2RequestError` com `status` e `code`). Outro
+  objeto no R2 usa este caminho, não o `Bun.S3Client`. Diagnóstico no workflow: cada amostra do soak
+  separa o serviço do kernel; refs com `-protocolo1-`, `-heap-` (heap por nó a cada 10 min) e
+  `-arquivo-` (sem S3). Recibos: `docs/qa/multiplayer/MP-58-DELTAS-SOAK-20261229.md` (o vazamento) e
+  `docs/qa/multiplayer/MP-58-R2-CHECKPOINT-20261229.md` (a troca e o soak depois dela).
 
 ## Testes
 

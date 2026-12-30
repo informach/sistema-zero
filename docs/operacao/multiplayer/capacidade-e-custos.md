@@ -129,13 +129,22 @@ ambiente staging):
 ```
 metric railway.cpu.time{service=multiplayer} | sum
 metric railway.memory.byte_seconds{service=multiplayer} | sum
-metric railway.network.tx{service=multiplayer} | sum
+metric railway.network.private.tx{service=multiplayer} | sum
+metric railway.network.tx{service=api-gateway} | sum
 ```
 
 contra `select sum(cpu_seconds), sum(memory_gb_seconds), sum(egress_snapshot_bytes +
 egress_artifact_bytes) from multiplayer.capacity_usage_hourly where hour >= ... and hour < ...`. A
 memória do provedor está em byte-segundo (divida por 10^9). O Redis (`redis-multiplayer`) e a parte
 do Postgres compartilhado só aparecem no provedor.
+
+A sala não sai do `multiplayer` direto para as telas: o navegador fala com o `api-gateway`, e o
+gateway fala com o serviço pela rede privada. Por isso a saída das salas se compara com a rede
+privada do `multiplayer`, e a saída que o provedor cobra aparece no `api-gateway`; a saída pública do
+`multiplayer` (`railway.network.tx`) quase não mexe com sala aberta. O registro conta o tamanho do
+estado antes da moldura e da compressão do WebSocket, então fica de 17% a 22% acima da rede privada
+(medido em 29/12/2026, [recibo](../../qa/multiplayer/MP-54-PROVEDOR-20261229.md)). A CPU bate em 1% e a memória
+em 3% na maioria das horas.
 
 ## Variáveis
 

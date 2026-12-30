@@ -30,6 +30,9 @@ const PLAY_TOGETHER = {
     'O seu tempo de hoje acabou. A sala fechou, e seu projeto foi preservado.',
   'problem.SPACE_FORBIDDEN': 'Esta sala não está aberta para você agora.',
   'problem.FORBIDDEN': 'Só a sua conta abre salas com os seus jogos.',
+  // MP-58: a frase do Core para a criança (`ROOM_OUTPUT_EXCEEDED`).
+  'problem.ROOM_OUTPUT_EXCEEDED':
+    'Este jogo tem coisas demais se mexendo ao mesmo tempo para jogar online. Tire algumas e tente de novo. Seu projeto está guardado.',
   'problem.transport': 'A conexão com a sala caiu e não voltou. Abra a sala de novo.',
   'problem.protocol': 'A sala recusou uma mensagem desta tela. Abra a sala de novo.',
 } as const
@@ -73,6 +76,8 @@ const PLAY_WITH_CLASS = {
   'problem.SPACE_FORBIDDEN':
     'As salas de jogo da sua turma não estão abertas agora. Seu projeto foi preservado.',
   'problem.ACCESS_ENDED': 'O tempo do tablet acabou. A sala fechou, e seu projeto foi preservado.',
+  'problem.ROOM_OUTPUT_EXCEEDED':
+    'Este jogo tem coisas demais se mexendo ao mesmo tempo para jogar com a turma. Tire algumas e tente de novo. Seu projeto está guardado.',
   'problem.OWNERSHIP_UNRESOLVED':
     'Não deu para conferir a última versão salva do seu jogo. Espere guardar e tente de novo.',
   'problem.SCHOOL_ROOM_NOT_SAVED':

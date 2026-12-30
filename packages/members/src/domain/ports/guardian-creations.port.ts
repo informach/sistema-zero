@@ -154,6 +154,8 @@ export interface StudioGameMarksRepository {
     input: { id: string; itemId: string; name: string },
     max: number,
   ): Promise<StudioGameMarkRow>
+  /** Reserva temporária para um aparelho gravar o nome. Mantém a marca aberta. */
+  claimRenameForChild?(context: LearningStorageContext, markId: string): Promise<boolean>
   /**
    * O aparelho da criança fez o que a marca pedia. `resolved` na primeira vez, `already` quando
    * já estava resolvida assim, `null` quando não é dela ou o tipo não combina. `restored` (a criança
