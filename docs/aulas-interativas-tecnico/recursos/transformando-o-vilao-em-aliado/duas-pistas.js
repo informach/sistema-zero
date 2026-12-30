@@ -18,7 +18,7 @@ function pedaco(i) {
     '</svg>'
   )
 }
-function circuito(segunda, peca, dica=false) {
+function circuito(segunda, peca, dica = false) {
   const alvo = segunda ? 2 : 0,
     ligada = peca === alvo
   const destino = segunda ? 'embaixo' : 'em cima'
@@ -50,11 +50,26 @@ function circuito(segunda, peca, dica=false) {
     (segunda ? 192 : 24) +
     ')"><rect x="-17" y="-6" width="34" height="12" fill="white"/><path fill="#101c35" d="M-17 -6h7v6h-7Zm14 0h7v6h-7Zm14 0h6v6h-6ZM-10 0h7v6h-7ZM4 0h7v6H4Z"/><path d="M19 15v-33" stroke="#0a2952" stroke-width="3"/><path d="M20 -18h25l-6 7 6 7H20Z" fill="#fdcc43" stroke="#0a2952" stroke-width="2"/></g>'
   // Centro e direção do carro, da largada até a ponta da peça ou a bandeira.
-  const [x,y,angulo] = peca === undefined ? [49,105,0]
-    : ligada ? (segunda ? [160,173,90] : [160,37,-90])
-    : [[160,73,-90],[194,105,0],[160,137,90]][peca]
+  const [x, y, angulo] =
+    peca === undefined
+      ? [49, 105, 0]
+      : ligada
+        ? segunda
+          ? [160, 173, 90]
+          : [160, 37, -90]
+        : [
+            [160, 73, -90],
+            [194, 105, 0],
+            [160, 137, 90],
+          ][peca]
   const carro =
-    '<g transform="translate('+x+' '+y+') rotate('+angulo+')" stroke="#122846" stroke-width="2.6"><rect x="-14" y="-16" width="10" height="32" fill="#122846" rx="3"/><rect x="6" y="-16" width="10" height="32" fill="#122846" rx="3"/><rect x="-23" y="-11" width="46" height="22" rx="6" fill="#ffcd47"/><path d="M4 -8h8v16H4Z" fill="#b7ecff"/><path d="M-14 -7v14" stroke-width="4"/></g>'
+    '<g transform="translate(' +
+    x +
+    ' ' +
+    y +
+    ') rotate(' +
+    angulo +
+    ')" stroke="#122846" stroke-width="2.6"><rect x="-14" y="-16" width="10" height="32" fill="#122846" rx="3"/><rect x="6" y="-16" width="10" height="32" fill="#122846" rx="3"/><rect x="-23" y="-11" width="46" height="22" rx="6" fill="#ffcd47"/><path d="M4 -8h8v16H4Z" fill="#b7ecff"/><path d="M-14 -7v14" stroke-width="4"/></g>'
   return (
     '<svg class="circuito" viewBox="0 0 320 210" role="img" aria-label="' +
     desc +
@@ -71,7 +86,9 @@ function circuito(segunda, peca, dica=false) {
     '<g transform="translate(116 61)">' +
     trecho +
     '</g>' +
-    (dica && segunda ? '<circle cx="160" cy="149" r="21" fill="#fff8ba" stroke="#0b3158" stroke-width="4"/><path d="M160 178V141m-11 12l11-12 11 12" stroke="#102e55" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M160 178V141m-11 12l11-12 11 12" stroke="#ffce33" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>' : '') +
+    (dica && segunda
+      ? '<circle cx="160" cy="149" r="21" fill="#fff8ba" stroke="#0b3158" stroke-width="4"/><path d="M160 178V141m-11 12l11-12 11 12" stroke="#102e55" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M160 178V141m-11 12l11-12 11 12" stroke="#ffce33" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>'
+      : '') +
     bandeira +
     carro +
     '<path d="M82 99l8 6-8 6" fill="none" stroke="#ffcf45" stroke-width="4" stroke-linecap="round"/></svg>'
@@ -108,8 +125,14 @@ function duasPistas() {
     '</legend><div class="pecas">' +
     pecas +
     '</div></fieldset>'
-  if(segunda && !acertou)
-    h+=s.dicaJogo?nota('Volte a partir da bandeira','Olhe a seta amarela. A estrada precisa se ligar à parte de baixo do espaço vazio. Qual peça faz isso?','fala'):btn('dicaJogo',1,'Quero uma pista',false)
+  if (segunda && !acertou)
+    h += s.dicaJogo
+      ? nota(
+          'Volte a partir da bandeira',
+          'Olhe a seta amarela. A estrada precisa se ligar à parte de baixo do espaço vazio. Qual peça faz isso?',
+          'fala',
+        )
+      : btn('dicaJogo', 1, 'Quero uma pista', false)
   if (escolhaAtual !== undefined && !acertou) {
     h += nota(
       'Ficou uma ponta solta',
@@ -145,7 +168,7 @@ function duasPistas() {
   }
   return (
     h +
-    (s.pecaB===2 ? abrirPainel() : '') +
+    (s.pecaB === 2 ? abrirPainel() : '') +
     '<div class="botoes">' +
     (segunda ? btn('rodada', 0, 'Refazer as duas', false) : '') +
     btn('montar', 0, 'Voltar às cenas', false) +

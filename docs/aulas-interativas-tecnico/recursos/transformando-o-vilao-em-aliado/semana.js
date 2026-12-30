@@ -58,8 +58,9 @@ const respostasDaSemana = [
   ],
 ]
 function apoioNaRotina(cena) {
-  if(!mostrar('s4')) return ajuda('Em Rever escolhas, você pode adaptar este plano ao tempo que tem.')
-  const juntos=[
+  if (!mostrar('s4'))
+    return ajuda('Em Rever escolhas, você pode adaptar este plano ao tempo que tem.')
+  const juntos = [
     'Combinem a hora de guardar. Você avisa quando chegar e ajuda a encerrar.',
     'Vejam um trecho juntos. Espere pra descobrir o que chamou a atenção dele.',
     'Acompanhe uma rodada. Deixe que ele escolha quando mudar de estratégia.',
@@ -67,7 +68,7 @@ function apoioNaRotina(cena) {
     'Olhem duas fontes juntos. Deixe que ele aponte qual responde à dúvida.',
     'Façam versões diferentes da mesma ideia e mostrem um pro outro.',
   ][cena]
-  const parte=[
+  const parte = [
     'Escolha um ponto de parada e esteja presente pra ajudar a desligar.',
     'Separe um trecho adequado que dê tempo de pensar antes de mostrar a resposta.',
     'Escolha uma rodada curta em que dê pra mudar uma jogada e ver o resultado.',
@@ -75,16 +76,25 @@ function apoioNaRotina(cena) {
     'Separe duas fontes adequadas. Peça que ele mostre onde encontrou a resposta.',
     'Escolha um desafio com exemplo, espaço pra inventar e um jeito de testar a ideia.',
   ][cena]
-  const momentos=[
+  const momentos = [
     juntos,
-    parte+' Reserve um momento pra ouvir o que ele percebeu.',
-    parte+' Ajude a começar ou combine uma hora pra ele mostrar uma tentativa.',
-    'Se der tempo, façam juntos. Se o dia apertar, guarde esta ideia pra outra hora. '+parte,
-    'Se hoje só der pra uma coisa, comece por aqui. '+parte+' Se faltar tempo, deixe pra outro dia.',
+    parte + ' Reserve um momento pra ouvir o que ele percebeu.',
+    parte + ' Ajude a começar ou combine uma hora pra ele mostrar uma tentativa.',
+    'Se der tempo, façam juntos. Se o dia apertar, guarde esta ideia pra outra hora. ' + parte,
+    'Se hoje só der pra uma coisa, comece por aqui. ' +
+      parte +
+      ' Se faltar tempo, deixe pra outro dia.',
   ]
-  const tempo=roteiro[4][1][s.s4]
-  return '<div class="tempo-familia"><strong>'+tempo+'</strong><p>'+momentos[s.s4]+'</p>'+
-    (s.s4===0?'':ajuda('Com os menores ou se ele precisar de você, fiquem juntos.'))+'</div>'
+  const tempo = roteiro[4][1][s.s4]
+  return (
+    '<div class="tempo-familia"><strong>' +
+    tempo +
+    '</strong><p>' +
+    momentos[s.s4] +
+    '</p>' +
+    (s.s4 === 0 ? '' : ajuda('Com os menores ou se ele precisar de você, fiquem juntos.')) +
+    '</div>'
+  )
 }
 function cartaoDaSemana() {
   const [cena, hora, limite, apoio] = [s.s0, s.s1, s.s2, s.s3]
@@ -126,8 +136,16 @@ function cartaoDaSemana() {
       'Comentar uma tentativa no intervalo.',
       'Descobrir se ele quer uma pista.',
     ],
-    ['Esperar a vez dele.', 'Lembrar o que o outro não viu.', 'Deixar que ele escolha como participar.'],
-    ['Acompanhar a busca.', 'Comentar o que faltou na comparação.', 'Oferecer duas maneiras de conferir.'],
+    [
+      'Esperar a vez dele.',
+      'Lembrar o que o outro não viu.',
+      'Deixar que ele escolha como participar.',
+    ],
+    [
+      'Acompanhar a busca.',
+      'Comentar o que faltou na comparação.',
+      'Oferecer duas maneiras de conferir.',
+    ],
     [
       'Esperar que ele queira mostrar.',
       'Contar o que entendi do desenho ou projeto.',
@@ -149,7 +167,8 @@ function cartaoDaSemana() {
     cuidado +
     '</p>' +
     apoioNaRotina(cena) +
-    '<p>'+acaoDoAdulto +
+    '<p>' +
+    acaoDoAdulto +
     '</p><p id="minhafala"></p><p><b>Pra observar</b><br>' +
     observar +
     '</p></div>' +

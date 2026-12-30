@@ -2,6 +2,8 @@
 import json
 from base64 import b64encode
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from html import escape
@@ -399,6 +401,9 @@ def generate():
     put(OUT/'leitura.html','\n'.join(chunks+['</main></html>']))
     from percurso import montar
     montar(PROD,ensaios,clips,FONT,logo,svg('art/aulas/flat-2d/edisvg/dede-inventor-preview.svg'),put)
+    # O Biome da esteira confere estes arquivos: saem daqui já no formato dele.
+    biome=shutil.which('biome',path=str(ROOT/'node_modules/.bin'))
+    if biome: subprocess.run([biome,'format','--write',*map(str,[*OUT.glob('*.manifesto.json'),HERE/'caderno-conteudo.json',PROD/'cenas.json'])],check=True,capture_output=True)
     print('Preparação local:',len(clips),'clipes,',sum(c['duracaoEstimadaS'] for c in clips),'s estimados.')
 
 def frame(code):

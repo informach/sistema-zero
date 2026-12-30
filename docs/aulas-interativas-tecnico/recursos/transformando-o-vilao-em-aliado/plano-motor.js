@@ -32,7 +32,8 @@ function limpar(raw) {
   for (let i = 0; i < 8; i++) {
     const p = raw['f' + i]
     if (!p || typeof p !== 'object' || Array.isArray(p)) continue
-    const f = (d['f' + i] = {})
+    const f = {}
+    d['f' + i] = f
     for (const [k, n] of Object.entries(limites)) if (faixa(p[k], n)) f[k] = p[k]
     if (!f.foco || marcados(f.foco, 8).length > 2) delete f.foco
     if (!f.usos) delete f.usos

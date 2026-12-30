@@ -89,7 +89,7 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 
 - O mapa, o nome, menino ou menina e a idade passam a chegar em todas as atividades. Hoje só o plano e o banco de ideias recebem o mapa.
 - Todo texto que fala do filho tem a versão com “ele” e a versão com “ela”.
-- As 425 ideias passam a dizer o que a tela permite. As que dispensam a tela são trocadas.
+- As 425 ideias já estão revisadas em \`interesses.txt\`: o último campo diz o que a tela permite. \`ideias.ts\` lê o arquivo e faz a versão com “ela”; o sinal ~ marca o “ele” que não é o filho. “Onde isso ajuda” vem do texto por habilidade que já existe em \`mapa-interesses.js\`.
 - A aula 1 ganha uma parte antes do primeiro vídeo (“Antes de começar”), e a aula 10, uma parte no fim (“Antes de ir”).
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.

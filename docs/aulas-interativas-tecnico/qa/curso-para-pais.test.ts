@@ -9,6 +9,7 @@ import { resolve } from 'node:path'
 import { parentsLessonIssues } from '../../../packages/core/src/course/learner'
 import { isLearningManifest } from '../../../packages/core/src/learning'
 import { isSectionCompletion } from '../../../packages/core/src/learning/section-progression'
+import { comPronome, lerIdeias } from '../recursos/transformando-o-vilao-em-aliado/ideias'
 import { PASTA_CURSOS } from './caminhos'
 
 const PASTA_PAIS = resolve(PASTA_CURSOS, 'pais')
@@ -188,5 +189,39 @@ describe('Aula 10 do Vilão encerra a aprendizagem em família', () => {
     expect(fala).not.toContain('Meu combinado da semana')
     expect(fala).toContain('emitir o seu certificado')
     expect(fala).not.toMatch(/ativar|presente|resgatar|assinar/i)
+  })
+})
+
+describe('Banco de ideias do Vilão', () => {
+  const ideias = lerIdeias()
+
+  test('cada ideia diz o que a tela permite, sem repetir outra', () => {
+    expect(ideias.length).toBe(425)
+    for (const campo of ['fala', 'fazer', 'sinal', 'permite'] as const) {
+      expect({ campo, vazias: ideias.filter((i) => !i[campo]).length }).toEqual({
+        campo,
+        vazias: 0,
+      })
+      expect({ campo, distintas: new Set(ideias.map((i) => i[campo])).size }).toEqual({
+        campo,
+        distintas: 425,
+      })
+    }
+  })
+
+  test('a versão com “ela” muda o filho e deixa o resto como está', () => {
+    expect(comPronome('Ele vê o gato e aposta que ~ele vai pular.', 'ela')).toBe(
+      'Ela vê o gato e aposta que ele vai pular.',
+    )
+    expect(comPronome('Seu filho junta com a dele.', 'ela')).toBe('Sua filha junta com a dela.')
+    for (const { fala, fazer, sinal, permite } of ideias) {
+      expect(fala).not.toContain('~')
+      // O sinal é sempre sobre a criança: começa com “Ele” e vira “Ela”.
+      expect(sinal.startsWith('Ele ')).toBe(true)
+      for (const texto of [fazer, sinal, permite]) {
+        expect(comPronome(texto, 'ela')).not.toMatch(/~|\bseu filho\b/i)
+        expect(texto).not.toMatch(/\ba criança\b/)
+      }
+    }
   })
 })

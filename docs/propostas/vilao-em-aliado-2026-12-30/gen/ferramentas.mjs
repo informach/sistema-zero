@@ -34,7 +34,7 @@ export const CASA = [
 /** O que a casa já tem e onde entra. [peça, desenho, onde entra, o que falta fazer] */
 export const REUSO = [
   ['Jogo de Treino, do Estúdio', 'puzzle', '“Criar um jogo”, na aula 5 e na página do curso', 'Rodar o motor dentro da atividade, com os desenhos do curso. Mostrar o avião que sobra quando a resposta passa de dez.'],
-  ['As 425 ideias por assunto', 'magica', 'As frases do fim de cada atividade, “Ideia pra agora” e o plano', 'Levar o mapa, o nome e a idade pra todas as atividades. Acrescentar em cada ideia o que a tela permite, trocar as que dispensam a tela e escrever a versão com “ela”.'],
+  ['As 425 ideias por assunto', 'magica', 'As frases do fim de cada atividade, “Ideia pra agora” e o plano', 'Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto: cada ideia diz o que a tela permite e sai com “ele” ou com “ela”.'],
   ['Plano Telas Aliadas', 'folha', 'Aula 10 e página do curso', 'Virar tela da plataforma, pra guardar a frase da pessoa e lembrar por e-mail.'],
   ['As cinco perguntas, os quatro sinais e os cuidados', 'busca', '“O que isso exercita?”', 'Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança.'],
   ['O lugar da prática no curso de finanças', 'lar', 'As quatro ferramentas na página do curso', 'Usar o mesmo espaço, entre o cabeçalho e as aulas.'],

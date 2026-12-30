@@ -115,14 +115,15 @@ def recursos():
         if linha.startswith('# '):
             grupos.append(linha[2:])
         elif linha.startswith('@'):
-            k,nome,termos,observar,lembranca = linha[1:].split('|')
+            k,nome,termos,observar,lembranca = linha[1:].replace('~','').split('|')
             assert k not in linhas and k in galeria,k
             assert k in chaves,k
             linhas[k] = [nome,k,-1 if k=='coracao' else len(grupos)-1,termos,observar,None,[None]*5,lembranca]
         elif linha:
-            uso,fala,acao,habilidade,sinal = linha.split('|')
+            # O último campo diz o que a tela permite. A atividade de hoje ainda não mostra; ver ideias.ts.
+            uso,fala,acao,habilidade,sinal,permite = linha.replace('~','').split('|')
             j = usos.index(uso.lstrip('*'))
-            assert all([fala,acao,habilidade,sinal]) and linhas[k][6][j] is None,k
+            assert all([fala,acao,habilidade,sinal,permite]) and linhas[k][6][j] is None,k
             linhas[k][6][j] = [fala,acao,habilidade,sinal]
             if uso.startswith('*'):
                 assert linhas[k][5] is None,k

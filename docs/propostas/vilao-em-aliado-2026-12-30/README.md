@@ -8,7 +8,7 @@ tecnologia ajudando em casa. A segunda versão reviu cada atividade e cada ferra
 **O foco do curso:** a pessoa passa a enxergar a tela como uma ferramenta poderosa e sabe usar essa ferramenta no desenvolvimento do
 filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, mede ou aconselha sobre horário, limite ou hora de parar.
 
-**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (61 pranchas em 8 páginas; as artes enviadas estão em `gen/blobs.json`).
+**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (65 pranchas em 8 páginas; as artes enviadas estão em `gen/blobs.json`).
 
 **Guia de onde, quando e como usar:** [`FERRAMENTAS.md`](../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), na pasta do curso.
 
@@ -31,7 +31,8 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
 - Guardar as respostas do começo e do fim, com botão para apagar, e o resumo somado para a equipe.
 - O filho com nome e menino ou menina (o Kids também não guarda essa informação), mais de um filho no mapa e o mapa chegando em todas as
   atividades. Hoje só o plano e o banco de ideias recebem.
-- Os textos com “ele” e com “ela”, e o que a tela permite em cada uma das 425 ideias.
+- Mostrar, na ferramenta, o que a tela permite em cada ideia. O texto das 425 já está pronto em `interesses.txt`, com a versão “ela” em
+  `ideias.ts`.
 - “Criar um jogo” fora do Estúdio, com o avião que sobra quando a resposta passa de dez.
 - A frase da semana, o “Como foi?” e o lembrete por e-mail.
 - Para o curso à parte: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
@@ -54,4 +55,5 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
 - `node gen/monta.mjs [Tela ...]` monta, mede e fotografa em `out/` e `shots/` (fora do repositório).
 - `node gen/canvas.mjs` arruma as páginas e os post-its em `out/canvas/project`.
 - `node gen/vista.mjs <página> <saida.jpg> [escala]` mostra uma página do canvas arrumada.
+- `node gen/ideias.mjs` monta a página de conferência das 425 ideias em `out/ideias`.
 - `node gen/documento.mjs` escreve o `FERRAMENTAS.md`. O texto das atividades e ferramentas mora só em `gen/ferramentas.mjs`.

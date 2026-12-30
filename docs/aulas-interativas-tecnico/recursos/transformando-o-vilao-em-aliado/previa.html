@@ -56,7 +56,7 @@ if(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.host
  const repor=state=>frames[0].contentWindow.postMessage({type:'repor-mapa',state},'*')
  const campos=({passo,tema,segundo,terceiro,usos}={})=>Object.fromEntries(
    Object.entries({passo,tema,segundo,terceiro,usos}).filter(([,v])=>Number.isInteger(v)))
- function indicar(salvo){
+ const indicar=(salvo)=>{
    aviso.textContent=salvo?'As opções do mapa ficam neste navegador. Os textos digitados ficam só na página.':'As escolhas ficam nesta página enquanto ela estiver aberta.'
    apagar.hidden=!salvo
  }
