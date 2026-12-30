@@ -6,7 +6,8 @@ import { appendFileSync, readFileSync } from 'node:fs'
 const { casos, criterios } = JSON.parse(
   readFileSync(new URL('./aceite-aventura.json', import.meta.url), 'utf8'),
 )
-const { GITHUB_SHA, GITHUB_STEP_SUMMARY, ENSAIOS, CONTROLES, PARQUE, REPETICAO } = process.env
+const { GITHUB_SHA, GITHUB_STEP_SUMMARY, ENSAIOS, CONTROLES, PARQUE, REPETICAO, DESTINOS } =
+  process.env
 assert.equal(casos.length, 34)
 assert.equal(new Set(casos.map((c) => c[0])).size, 34)
 assert.equal(criterios.flatMap((c) => c[1]).length, 32)
@@ -34,6 +35,7 @@ for (const [nome, v] of [
   ['Teclado, toque e qualidade', CONTROLES],
   ['Parque, castelo e alternativa sem Worker', PARQUE],
   ['Referência das ilhas e repetição do movimento', REPETICAO],
+  ['31 destinos, foco e rotação da câmera em Explorador', DESTINOS],
 ])
   linha('| ' + nome + ' | ' + resultado(v) + ' |')
 linha()

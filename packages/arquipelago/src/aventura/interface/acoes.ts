@@ -1,3 +1,5 @@
+import { type Extensao, extensao } from './catalogo'
+
 // Extensões (oficinas, livro e editor) interpretam os próprios argumentos.
 // Índices de destinos devem ser válidos antes de sair do passeio ou fechar
 // a janela. Nunca converter uma string vazia para o primeiro destino.
@@ -13,7 +15,7 @@ export type AcaoLocal =
       tipo: 'controle'
       id: 'jump' | 'activity' | 'map' | 'quest' | 'exitride' | 'pause' | 'build' | 'levantar'
     }
-  | { tipo: 'extensao'; id: string; valor?: string }
+  | { tipo: 'extensao'; id: Extensao; valor?: string }
 
 export function acaoLocal(
   id: string,
@@ -46,6 +48,21 @@ export function acaoLocal(
     case 'levantar':
       return { tipo: 'controle', id }
     default:
+      if (!extensao(id)) return
       return { tipo: 'extensao', id, valor }
+  }
+}
+
+export function encaminhar(
+  acao: AcaoLocal,
+  executar: (id: AcaoLocal['id'], valor?: string) => void,
+) {
+  switch (acao.tipo) {
+    case 'controle':
+      return executar(acao.id)
+    case 'destino':
+      return executar(acao.id, String(acao.indice))
+    case 'extensao':
+      return executar(acao.id, acao.valor)
   }
 }

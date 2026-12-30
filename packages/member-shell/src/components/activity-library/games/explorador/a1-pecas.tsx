@@ -2,7 +2,7 @@
 
 import { type CSSProperties, useContext, useEffect, useState } from 'react'
 import { cn } from '../../../../lib/cn'
-import { FaiscaAlgarismos } from '../faisca-game-kit'
+import { ControleDoJogo, FaiscaAlgarismos } from '../faisca-game-kit'
 import { BALOO, COR } from './m1-pecas'
 
 /**
@@ -122,7 +122,9 @@ export function CartasAula({
         const ruim = on && marks.has(`carta-${n}`)
         const boa = on && certa
         return (
-          <button
+          <ControleDoJogo
+            errado={ruim}
+            certo={boa}
             key={n}
             type="button"
             aria-label={String(n)}
@@ -173,7 +175,7 @@ export function CartasAula({
                 </span>
               </>
             )}
-          </button>
+          </ControleDoJogo>
         )
       })}
     </div>

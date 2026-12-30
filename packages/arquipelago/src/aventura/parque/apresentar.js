@@ -35,17 +35,22 @@ export function apresentarPasseio({
     cam.position.set(101, parque.piso + 13, -104)
     cam.lookAt(68, 11, 14)
   } else if (ride.type === 'trono') {
-    hero.position.set(112, parque.piso + 0.85, -108.32)
+    hero.position.set(112, parque.piso + 1.01, -108.4)
+    personalizado?.sentarNaSuperficie()
     hero.rotation.y = 0
     cam.position.set(113, parque.piso + 3.25, -103.8)
     cam.lookAt(112, parque.piso + 1.6, -109)
   } else {
     const f = progressoTorre(time - ride.t, ride.cansado, opts.reduce)
-    hero.position.set(122, parque.piso + f * 9.1, -104.5)
+    const altura = parque.piso + f * 9.1
+    hero.position.set(122, altura, -104.5)
     hero.rotation.y = PI
     personalizado?.subirDegraus(f * 21, -1, 0.15)
-    cam.position.set(118, parque.piso + 7, -96)
-    cam.lookAt(122, parque.piso + 5, -105)
+    // Siga o avanço da subida, sem copiar o balanço de cada passada.
+    // Afastar em telas baixas preserva os pés acima do cartão de saída.
+    const recuo = Math.min(8.5, 6.2 + Math.max(0, cam.aspect - 1.3) * 4)
+    cam.position.set(118, altura + 2.4, -104.5 + recuo)
+    cam.lookAt(122, altura + 0.78, -104.5)
     if (f === 1) {
       chegarNaTorre()
       return true

@@ -510,7 +510,7 @@ function Bairro({
       label={NOME[command]}
       disabled={travado}
       onClick={() => add(command)}
-      className="min-h-[76px] flex-col gap-0.5 px-1.5 py-1 text-[16px] leading-[1.05] @min-[44rem]:flex-row @min-[44rem]:justify-start @min-[44rem]:gap-3 @min-[44rem]:px-3 @min-[44rem]:text-[28px]"
+      className="sz-robo-direcao min-h-[76px] flex-col gap-0.5 px-1.5 py-1 text-[16px] leading-[1.05] @min-[44rem]:flex-row @min-[44rem]:justify-start @min-[44rem]:gap-3 @min-[44rem]:px-3 @min-[44rem]:text-[28px]"
     >
       <span className="grid size-[40px] shrink-0 place-items-center rounded-[14px] bg-white/20 @min-[44rem]:size-[52px] @min-[44rem]:rounded-[16px]">
         <Icone command={command} size={32} />

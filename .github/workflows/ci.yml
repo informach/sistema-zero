@@ -676,8 +676,9 @@ jobs:
     name: ci-multiplayer
     needs: [multiplayer-kernel]
     runs-on: ubuntu-24.04
-    # MP-56: a fundação roda também os dez mil interleavings das salas contra o Postgres.
-    timeout-minutes: 40
+    # Em 52827133646 a medição começou aos 38 min, depois do kernel e dos dez mil
+    # interleavings no Postgres. Reservar tempo para concluir a medição e o fuzz.
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v5
 
@@ -1064,6 +1065,13 @@ jobs:
         env:
           ROTA: repetir
           LIST: construtor
+      - name: Destinos, foco, editor e giro completo nas duas orientações
+        id: destinos
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: destinos
+          LIST: explorador
       - name: Relatório de engenharia da aventura
         if: always()
         working-directory: packages/arquipelago
@@ -1073,6 +1081,7 @@ jobs:
           CONTROLES: ${{ steps.controles.outcome }}
           PARQUE: ${{ steps.parque.outcome }}
           REPETICAO: ${{ steps.repeticao.outcome }}
+          DESTINOS: ${{ steps.destinos.outcome }}
       - name: Recuperação de tempo no navegador
         working-directory: packages/arquipelago
         run: bun run test:tempo-browser
@@ -2189,9 +2198,9 @@ jobs:
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    # The complete suite plus 100 native room restarts exceeded one runner's 20m.
-    # Preserve every case and its deadline; distribute them across isolated runners.
+    # Em 52827133646 a segunda parte atingiu 20 min antes de publicar o diagnóstico.
+    # Manter as duas partes, os prazos do Playwright e as verificações de cada caso.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:

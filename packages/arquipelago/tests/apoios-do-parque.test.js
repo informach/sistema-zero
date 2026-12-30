@@ -112,3 +112,59 @@ test('a câmera da escada mantém a visão fora do quiosque e do carrossel', () 
     }
   }
 })
+
+test('nove atrações preservam pivô, enquadramento e obstáculos ao girar e deslocar a implantação', () => {
+  const angulo = 1.13
+  const origem = { x: -175, z: -642, angulo }
+  const criar = (origem, h) => {
+    const volumes = []
+    const parque = construirParque({
+      scene: new Scene(),
+      origem,
+      land: () => h,
+      baloes: new BoxGeometry(1, 1, 1),
+      solid: (x, z, w, d, a, _, base) => {
+        if (base === h && volumes.length < 1000) volumes.push({ x, z, w, d, a })
+        return { setEnabled() {} }
+      },
+    })
+    return { parque, volumes, hero: new Group(), cam: new PerspectiveCamera(47, 1, 0.09, 480) }
+  }
+  const a = criar(undefined, 6),
+    b = criar(origem, 11)
+  const eixo = new Vector3(0, 1, 0),
+    dist = new Vector3(origem.x, 5, origem.z)
+  const transformar = (v) => v.clone().applyAxisAngle(eixo, angulo).add(dist)
+  const giro = new Group()
+  giro.rotation.y = angulo
+  const preparado = a.volumes.filter((v) => v.z > -30)
+  expect(preparado.length).toBeGreaterThan(9)
+  for (const [j, v] of preparado.entries()) {
+    const u = b.volumes[j]
+    const centro = transformar(new Vector3(v.x, 6, v.z))
+    expect(Math.hypot(centro.x - u.x, centro.z - u.z)).toBeLessThan(1e-6)
+    expect(Math.abs(u.a - v.a - angulo)).toBeLessThan(1e-6)
+  }
+  for (const id of [
+    'roda',
+    'carrossel',
+    'montanha',
+    'trem',
+    'balanco',
+    'toboga',
+    'pulo',
+    'barco',
+    'baloes',
+  ]) {
+    for (const fixa of [true, false])
+      for (let j = 0; j <= 120; j++) {
+        for (const e of [a, b]) e.parque.animar(id, j / 120, 0, e.hero, e.cam, fixa, j / 60)
+        for (const k of ['hero', 'cam']) {
+          expect(transformar(a[k].position).distanceTo(b[k].position)).toBeLessThan(1e-5)
+          expect(
+            a[k].quaternion.clone().premultiply(giro.quaternion).angleTo(b[k].quaternion),
+          ).toBeLessThan(1e-5)
+        }
+      }
+  }
+})

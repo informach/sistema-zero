@@ -1069,6 +1069,7 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
 /* O aviso define a altura enquanto a atividade está bloqueada. O editor permanece
    montado e recupera a altura natural quando o vídeo libera a atividade. */
 .kids-aula .sz-lesson-video-gate-host > [inert] {
+  visibility: hidden;
   contain: size;
   overflow: clip;
   min-height: 0;

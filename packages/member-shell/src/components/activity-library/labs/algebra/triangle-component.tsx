@@ -9,8 +9,8 @@ import {
   triangleSummary,
 } from '@sistemazero/core/activity-labs/client/algebra/triangles'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
 import { useId } from 'react'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { button, Frame, panel, Select, Slider, useTool } from './controls'
 export function TriangleTool(props: LabToolProps) {
   const { state: s, update, error } = useTool(props, parseTriangle)
@@ -301,7 +301,7 @@ export function TriangleTool(props: LabToolProps) {
             <p className="mb-2 text-sm font-semibold">Ângulo</p>
             <div className="flex gap-2">
               {[30, 45, 60].map((angle) => (
-                <Button
+                <BotaoDaBancada
                   variant="outline"
                   key={angle}
                   type="button"
@@ -310,7 +310,7 @@ export function TriangleTool(props: LabToolProps) {
                   onClick={() => update({ angle })}
                 >
                   {angle}°
-                </Button>
+                </BotaoDaBancada>
               ))}
             </div>
           </div>

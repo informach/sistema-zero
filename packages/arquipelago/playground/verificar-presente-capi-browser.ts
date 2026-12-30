@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:net'
-import { ilha } from '@sistemazero/arquipelago-contracts'
+import { ilha, VERSAO_SALVAMENTO } from '@sistemazero/arquipelago-contracts'
 import { chromium, type Page } from 'playwright-core'
 import { centroNoAnel, giroDaIlha } from '../src/mundo/medidas'
 
@@ -86,22 +86,29 @@ try {
     assert.match(primeira.at(-1) ?? '', /Preparei uma salada/)
     const repetida = await conversar(page)
     assert(!repetida.some((f) => f.includes('Preparei uma salada')))
-    await page.waitForFunction(() => {
-      const s = JSON.parse(localStorage.getItem('arquipelago-playground') ?? 'null')?.salvamento
-      return s?.versao === 5 && s.presenteDosBichosEntregue === true && s.inventario.salada === 1
-    })
+    const conferirPresente = async () => {
+      await page.waitForFunction(() => {
+        const salvo = JSON.parse(
+          localStorage.getItem('arquipelago-playground') ?? 'null',
+        )?.salvamento
+        return salvo?.presenteDosBichosEntregue === true
+      })
+      const presente = await page.evaluate(() => {
+        const s = JSON.parse(localStorage.getItem('arquipelago-playground') ?? 'null').salvamento
+        return { versao: s.versao, saladas: s.inventario.salada }
+      })
+      assert.deepEqual(presente, { versao: VERSAO_SALVAMENTO, saladas: 1 })
+    }
+    await conferirPresente()
     // Remove em/novo: esses parâmetros começam outra partida. Mantém o atalho de bichos
     // para provar que ele preserva a entrega ao carregar a partida já salva.
     await page.goto(`${baseURL}/?publico=${publico}&bichos=achados`)
     const reaberta = await conversar(page)
     assert(!reaberta.some((f) => f.includes('Preparei uma salada')))
-    await page.waitForFunction(() => {
-      const s = JSON.parse(localStorage.getItem('arquipelago-playground') ?? 'null')?.salvamento
-      return s?.presenteDosBichosEntregue === true && s.inventario.salada === 1
-    })
+    await conferirPresente()
     assert.deepEqual(erros, [])
     console.log(
-      `PASS ${publico}: conversa real, falas finais, salada única, V5 salvo e reabertura sem duplicação`,
+      `PASS ${publico}: conversa real, falas finais, salada única, V${VERSAO_SALVAMENTO} salvo e reabertura sem duplicação`,
     )
     await context.close()
   }

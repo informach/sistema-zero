@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
+import { ControleDoJogo } from '../faisca-game-kit'
 import { CORES } from './a3-comum'
 import { BALOO, NUNITO, Quadro } from './m1-pecas'
 
@@ -156,7 +157,9 @@ export function CartasX4({
         const ruim = on && marks.has(`carta-${n}`)
         const boa = on && certa
         return (
-          <button
+          <ControleDoJogo
+            errado={ruim}
+            certo={boa}
             key={n}
             type="button"
             aria-label={String(n)}
@@ -191,7 +194,7 @@ export function CartasX4({
             }}
           >
             {n}
-          </button>
+          </ControleDoJogo>
         )
       })}
     </div>

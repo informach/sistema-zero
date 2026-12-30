@@ -12,7 +12,7 @@ import {
 import { decimal, money } from '@sistemazero/core/activity-labs/client/reasoning/common'
 import { consumerTool } from '@sistemazero/core/activity-labs/client/reasoning/consumer'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { ConsumerTool } from './consumer-component'
 import {
   buttonClass,
@@ -43,7 +43,7 @@ export function BudgetTool({ launch, state: raw, onChange, hideResults = false }
               </div>
               <p className="my-2 text-center">{state.counts[index]} moedas</p>
               <div className="flex justify-center gap-2">
-                <Button
+                <BotaoDaBancada
                   variant="outline"
                   className={buttonClass}
                   type="button"
@@ -57,8 +57,8 @@ export function BudgetTool({ launch, state: raw, onChange, hideResults = false }
                   }
                 >
                   −
-                </Button>
-                <Button
+                </BotaoDaBancada>
+                <BotaoDaBancada
                   variant="outline"
                   className={buttonClass}
                   type="button"
@@ -72,7 +72,7 @@ export function BudgetTool({ launch, state: raw, onChange, hideResults = false }
                   }
                 >
                   +
-                </Button>
+                </BotaoDaBancada>
               </div>
             </div>
           ))}

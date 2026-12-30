@@ -5,15 +5,17 @@ const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
 
 import R from '@dimforge/rapier3d-compat'
-import { centroDoRio, LAGO } from '../aguas'
+import { centroDoRio } from '../aguas'
 import { decorarPracas, matizesDaIlha, prepararPracas } from '../cenariosMapa'
 import { jardins } from '../cenariosSinais'
 import { camada, grupo } from '../fisica/camadas'
-import { percursos } from '../jornada'
+import { locaisDosBichos, percursos } from '../jornada'
 import { atracoes } from '../passeios'
 import { prepararRecantos } from '../recantos'
 import { lugares } from '../sinais'
-import { gems, sites, tracks } from './geografia'
+import { bosque, moradores } from './bosque'
+import { faisca } from './faisca'
+import { gems, patamares, sites, tracks } from './geografia'
 import { sorteio } from './sementes'
 
 const V = T.Vector3
@@ -38,7 +40,7 @@ export function montarIlha(
   },
 ) {
   const { between, pick, rnd } = sorteio(i ? 'bosque' : 'faisca')
-  let trunk, alternate
+  const portoes = {}
   const Z = offset(i),
     paths = [],
     safe = [],
@@ -71,25 +73,7 @@ export function montarIlha(
     )
     if (rnd() < 0.68) putL('bush', x + 1, z + 0.83, h * 0.16, rnd() * TAU, 0, -0.1, 46)
   }
-  for (const [x, z, r] of i
-    ? [
-        [-103, 60, 15],
-        [-8, -128, 24],
-        [153, 73, 12],
-        [-144, -140, 16],
-        [70, 132, 12],
-      ]
-    : [
-        [114, -97, 28],
-        [-78, 7, 29],
-        [-139, 65, 8],
-        [124, 126, 8],
-        [-93, -78, 16],
-        [10, -23, 9],
-        [38, 198, 6],
-        [26, 33, 12],
-      ])
-    flats.push({ i, x, z, r, h: land(x, z + Z) })
+  for (const [x, z, r] of patamares[i]) flats.push({ i, x, z, r, h: land(x, z + Z) })
   for (const { x, z, segredo } of lugares.slice(i * 2, i * 2 + 2)) {
     flats.push({ i, x, z: z - 4, r: 13, h: land(x, Z + z - 4) })
     safe.push([...segredo, 2])
@@ -279,249 +263,18 @@ export function montarIlha(
     [-5, floor - 18, 8],
   ])
     grove(x, z, h, i ? 1 : 0)
-  if (!i) {
-    main('light2', 10, -23, 24, 0, 0.67)
-    for (let j = 0; j < 14; j++) {
-      const a = j * 0.46
-      if (cos(a) < 0.8 && !(sin(a) > 0.26 && cos(a) > -0.42))
-        putL('rock', 10 + sin(a) * 6, -23 + cos(a) * 6, between(1.4, 3.5), a, 0.44, -0.32)
-    }
-    main('home', 4, 8, 11, 0.4)
-    main('shop', 23, 11, 10, -0.45)
-    main('villa', -9, 8, 9, 0.4)
-    main('house', 27, 39, 10, -1.99)
-    main('market', 21, 28, 3.9, -1.27)
-    main('market', 22, 21, 3.9, -1.64)
-    safe.push([13, 33, 8])
-    main('well', 13, 22, 4)
-    main('board', 10, 26, 2.68, 0.48)
-    main('bench', 6, 30, 1.16, 1.11, 0.54)
-    main('parasol', 20.6, 36, 3.85, 0, 0.4)
-    for (const [x, z] of [
-      [5, 35],
-      [8, 16],
-      [19, 18],
-      [20, 34],
-      [-4, 18],
-      [25, 29],
-      [-2, 27],
-      [33, 15],
-    ])
-      putL('lamp', x, z, 4.15, 0, 0.15)
-    for (const [x, z, h] of [
-      [-9, 21, 6],
-      [2, 24, 6],
-      [3, 15, 7],
-      [-1, 34, 5.1],
-      [25, 20, 7.8],
-      [34, 37, 10],
-      [22, 43, 6.7],
-      [-18, 17, 10],
-      [-14, 22, 8],
-      [30, 3, 9],
-      [-30, 7, 9],
-      [29, 49, 6],
-      [24, 55, 8],
-      [10, 53, 6],
-    ])
-      grove(x, z, h)
-    for (const [x, z] of [
-      [6.9, 38],
-      [4, 21],
-      [22, 36],
-      [24, 15],
-      [2, 19],
-      [31, 41],
-      [-15, 19],
-      [-20, 23],
-    ]) {
-      putL('bush', x, z, 1.15, 0)
-      putL('flowers', x, z + 1.2, 0.62, 0.18)
-    }
-    for (const [x, z] of [
-      [32, 26],
-      [38, 8],
-    ]) {
-      putL('flowers', x, z, 0.72, 0.3)
-      putL('post', x - 1, z - 0.65, 3.2, 0.3)
-    }
-    for (const [x, z] of [
-      [-21, 12],
-      [-18, 10],
-      [8, 39],
-      [11, 40],
-      [31, 31],
-      [39, 17],
-      [26, 8],
-      [54, 33],
-      [29, 35],
-    ]) {
-      putL('bush', x, z, 1.1, 0.3)
-      for (let j = 0; j < 6; j++)
-        putL(
-          ['tulip', 'pink', 'red', 'daisy'][j % 4],
-          x + j * 0.32 - 1,
-          z + 1,
-          0.54 + (j % 3) * 0.11,
-          j,
-        )
-    }
-    safe.push([72, 19, 53], [112, -100, 24])
-    main('pop', 68, 33, 4, 1)
-    main('ice', 101, 15, 6, -0.68)
-    // Os balões usam o modelo original, agora com a base fixa e as cestas móveis.
-    main('seat', 56, 36, 1, PI)
-    main('fountain', 118, -81, 3, 0, 0.55)
-    for (let j = 0; j < 14; j++) {
-      const a = (j * TAU) / 14
-      putL('flag2', 72 + sin(a) * 39, 19 + cos(a) * 41, 4.2, a)
-    }
-    for (const [x, z, h] of [
-      [-79, -7, 10],
-      [-102, 9, 7],
-      [-63, -11, 8],
-    ])
-      main(x === -79 ? 'barn' : x === -102 ? 'farm' : 'green', x, z, h)
-    main('mill', -139, 65, 17)
-    main('cart', -70, 16, 2)
-    main('pit', -87, 16, 3)
-    for (let j = 0; j < 4; j++)
-      for (let l = 0; l < 4; l++)
-        putL(j < 2 ? 'tomato' : 'carrots', -88 + j * 5, 24 + l * 2, j < 2 ? 1.4 : 0.76, 0)
-    for (let j = 0; j < 9; j++) {
-      putL('sunflower', -61, j * 2, 1.7)
-      putL('wheat', -114 + j * 2, 65, 1.4)
-    }
-    for (let j = 0; j < 5; j++)
-      for (let l = 0; l < 4; l++) putL('orchard', -113 + j * 6, -76 - l * 7, 4.2, rnd() * TAU, 0.22)
-    for (let j = 0; j < 6; j++) putL('sheep', -96 + rnd() * 14, 44 + rnd() * 12, 1.25, rnd() * TAU)
-    main('sakura', -151, -127, 16, 0, 0.13)
-    main('arch', -151, -117, 5, 0, 0)
-    main('surf', 124, 126, 7)
-    main('lighthouse', 38, 198, 18)
-    putL('ship', 11, 261, 13, 0.92, 0.74, -0.23 - land(11, 261), 132)
-    for (let j = 0; j < 7; j++) {
-      putL('umb', 92 + j * 5, 156 - j * 3, 3.4, j)
-      grove(110 + 4 * j, 146 - 4 * j, 7, 2)
-    }
-    for (let j = 0; j < 6; j++) {
-      const x = 25 + j * 6,
-        z = 264 + rnd() * 4
-      putL('boat', x, z, 4, rnd() * 2, 0.84, -0.12 - land(x, z), 88)
-    }
-  } else {
-    main('cabin', 10, -16, 7.5)
-    for (const k of [-1, 1]) {
-      for (let j = 0; j < 16; j++) {
-        const x = 10 + k * (16 + sin(j) * 3.8),
-          z = -21 + j * 3.14
-        if (abs(z - 2) > 4 && !(k === -1 && z > 16)) grove(x, z, between(6, 11), 1)
-      }
-      for (let j = 0; j < 7; j++) {
-        const a = -7 + j * 4
-        putL('bush', 10 + k * 11, a, between(1, 2.3))
-        putL('flowers', 10 + k * 11, a + 1, 0.68, 0.5)
-      }
-      for (let j = 0; j < 4; j++) putL('fence', 10 + k * 3.25, 5.6 + j * 3.54, 0.94, PI / 2, 0.65)
-      for (let j = 0; j < 26; j++) {
-        const x = 10 + k * between(2.8, 4.8),
-          z = between(-5, 19)
-        putL(pick(['pink', 'red', 'tulip', 'daisy']), x, z, 0.84, rnd() * 6)
-      }
-      for (let j = 0; j < 5; j++) {
-        putL('stone', 10 + k * between(13, 17), between(-12, -8), between(2, 4), j)
-      }
-      putL('post', 10 + k * 3.6, -8, 3.4, k > 0 ? PI : 0)
-    }
-    main('mushhouse', -16, -16, 10)
-    main('treehouse', 36, -18, 13, 0, 0.37)
-    main('treehouse', 153, 70, 19)
-    main('zoo', 10, 46, 5, 0, 0)
-    main('log', -7, -1, 3, 0, 0.64)
-    main('rock', 28, 2, 4)
-    trunk = main('rock', 17, 11, 3.4, 0, 0.63)
-    alternate = main('rock', 3, 11, 3.4, 0, 0.63)
-    for (const [x, z] of [
-      [-10, 13],
-      [31, 15],
-      [19, -8],
-      [1, -7],
-      [4, 29],
-      [20, 30],
-      [-13, 6],
-      [29, 30],
-      [23, -17],
-      [-12, -12],
-    ])
-      grove(x, z, between(7, 14), 1)
-    for (let j = 0; j < 12; j++) {
-      const a = (j * TAU) / 12
-      putL('mush', 10 + cos(a) * 2.35, 11 + sin(a) * 5, between(0.44, 1.44), j)
-    }
-    for (let j = 0; j < 4; j++) {
-      main('mushhouse', -29 + 13 * j, -142 + abs(j - 1) * 5, 9.5)
-      main('cap', -21 + j * 11, -116, 6, 0, 0.24)
-    }
-    for (let j = 0; j < 7; j++)
-      putL('tent', -107 + sin(j) * 10, 60 + cos(j) * 10, 3.2, j + PI, 0.58)
-    main('fire', -103, 57, 0.88)
-    main('treehouse', -131, 75, 17, 0, 0.48)
-    main('arch', -141, -138, 7, 0, 0)
-    main('castle2', -152, -146, 12)
-    main('castle2', -129, -147, 9)
-    for (let j = 0; j < 12; j++)
-      grove(104 + cos(j * 0.53) * 17, -154 + sin(j * 0.53) * 13, between(6, 11), 3)
-    for (let j = 0; j < 4; j++) putL('parasol', 62 + j * 6, 130, 3.3, j)
-    for (let j = 0; j < 16; j++) {
-      if (j === 4) continue
-      const a = (j * TAU) / 16
-      putL('rock', -92 + 31 * cos(a), -62 + 23 * sin(a), j > 8 ? between(5, 15) : 2, a, 0.48)
-    }
-    for (let j = 0; j < 4; j++)
-      putL('duck', -94 + sin(j) * 6, -62 + cos(j) * 5, 0.95, j, 0, LAGO - 10.7 - 0.14, 84)
-    for (const [id, x, z, h] of [
-      ['deer', 117, -49, 2.8],
-      ['squirrel', 149, 77, 1.2],
-      ['bunny', -7, -130, 1.3],
-      ['panda', 103, -157, 2],
-      ['duck', -86, -40, 1.2],
-      ['sheep', 73, 135, 1.6],
-    ]) {
+  const recursos = { main, grove, safe, putL, between, pick, rnd, land, portoes }
+  for (const [j, compor] of i ? bosque : faisca) {
+    if (!sites[i][j]) throw Error('Distrito inexistente ' + i + ':' + j)
+    compor(recursos)
+  }
+  if (i)
+    for (const [k, [id, x, z, h]] of moradores.entries()) {
+      const distrito = locaisDosBichos[k]
       const o = shape(id, x, land(x, z + Z), z + Z, h, 0.25)
-      pals.push({ id, x, z: z + Z, o, h })
+      pals.push({ id, x, z: z + Z, o, h, distrito })
       solid(x, z + Z, h * 0.48, h * 0.48, 0.25, false, land(x, z + Z), h)
     }
-  }
-  if (!i) {
-    for (const lado of [-1, 1]) {
-      for (let j = 0; j < 29; j++) {
-        const z = 119 + j * 3.62 + lado * 1.4
-        if (Math.abs(z - 186) < 9 || Math.abs(z - 149) < 5) continue
-        const x = centroDoRio(z) + lado * (11.9 + Math.sin(j * 1.7))
-        if (land(x, z) < 0.35) continue
-        putL(j % 4 === 0 ? 'stone' : 'grass', x, z, j % 4 === 0 ? 1.22 : 0.85, j, 0, -0.17)
-        putL(j % 2 ? 'bush' : 'daisy', x + lado * 1.2, z - 0.65, 0.72, j, 0, -0.06)
-        if (j % 3 === 0 && Math.abs(z - 149) > 9)
-          putL(
-            z > 194 ? 'palm' : j % 2 ? 'oak' : 'sakura',
-            x + lado * 5,
-            z,
-            6.8 + (j % 4),
-            j,
-            0.14,
-            -0.35,
-            108,
-          )
-      }
-      for (let j = 0; j < 4; j++) {
-        const x = centroDoRio(119) + lado * (5 + j * 2.7)
-        putL('rock', x, 115 + j, 4.6 - j * 0.77, j, 0.42, -0.64)
-        putL(j % 2 ? 'oak' : 'tree', x + lado * 1.6, 112 + j, 7 + j, j, 0.14, -0.18)
-      }
-    }
-    for (let z = 116; z < 246; z += 8) safe.push([centroDoRio(z), z, 16])
-    safe.push([23, 223, 6])
-  }
   prepararRecantos(i, putL, safe)
   decorarPracas(i, safe, putL, solid, land)
   for (let j = 0; j < (i ? 3350 : 1900); j++) {
@@ -671,5 +424,5 @@ export function montarIlha(
     }
   const col = R.ColliderDesc.trimesh(pos.array, geom.index.array).setTranslation(0, 0, Z)
   world.createCollider(col.setCollisionGroups(grupo(camada.mundo)))
-  return { trunk, alternate }
+  return portoes
 }

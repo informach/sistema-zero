@@ -225,3 +225,24 @@ export const gems = [
   [-19, -708],
   [0, -494],
 ]
+
+// Patamares em coordenadas locais. As alturas são amostradas na ordem de construção.
+export const patamares = [
+  [
+    [114, -97, 28],
+    [-78, 7, 29],
+    [-139, 65, 8],
+    [124, 126, 8],
+    [-93, -78, 16],
+    [10, -23, 9],
+    [38, 198, 6],
+    [26, 33, 12],
+  ],
+  [
+    [-103, 60, 15],
+    [-8, -128, 24],
+    [153, 73, 12],
+    [-144, -140, 16],
+    [70, 132, 12],
+  ],
+] as const

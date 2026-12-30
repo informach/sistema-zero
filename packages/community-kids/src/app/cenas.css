@@ -424,3 +424,33 @@
   font-size: max(0.875rem, calc(var(--fx-apoio) * 0.9));
   line-height: 1.35;
 }
+
+/* No Farol, as estrelas e os comandos podem ocupar linhas distintas.
+   Reserve espaço para quatro ferramentas sem comprimir o seletor de velocidade. */
+@container scene-workspace (width < 32rem) {
+  [data-cena-kids] .sz-discovery-moldura[data-arranjo="faisca"] .sz-discovery-hud {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  [data-cena-kids]
+    .sz-discovery-moldura[data-arranjo="faisca"]
+    .sz-discovery-hud:not(:has(.sz-discovery-confirma))
+    .sz-discovery-ferramentas {
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  [data-cena-kids]
+    .sz-discovery-moldura[data-arranjo="faisca"]
+    .sz-discovery-hud
+    .sz-discovery-redondo {
+    --alvo-ferramenta: clamp(2.75rem, calc(25cqi - 1.4rem), var(--cena-alvo));
+    min-width: var(--alvo-ferramenta);
+    min-height: var(--alvo-ferramenta);
+  }
+  [data-cena-kids]
+    .sz-discovery-moldura[data-arranjo="faisca"]
+    .sz-discovery-painel:has(.sz-discovery-velocidade:not(.sz-discovery-livre-camera)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+}

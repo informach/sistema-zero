@@ -9,7 +9,7 @@ import {
   validMatching,
 } from '@sistemazero/core/activity-labs/client/reasoning/matching'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, Stat } from './controls'
 export function MatchingTool({ launch, state: raw, onChange, hideResults = false }: LabToolProps) {
   const state = parseMatching(launch, raw)
@@ -42,7 +42,7 @@ export function MatchingTool({ launch, state: raw, onChange, hideResults = false
                 <th className="p-2">{person}</th>
                 {animals.map((animal, column) => (
                   <td key={animal} className="p-2">
-                    <Button
+                    <BotaoDaBancada
                       variant="outline"
                       className={buttonClass}
                       type="button"
@@ -59,8 +59,8 @@ export function MatchingTool({ launch, state: raw, onChange, hideResults = false
                       }}
                     >
                       {state.pets[row] === animal ? 'Tem ✓' : 'Associar'}
-                    </Button>
-                    <Button
+                    </BotaoDaBancada>
+                    <BotaoDaBancada
                       variant="outline"
                       className={`${buttonClass} mt-1 text-xs`}
                       type="button"
@@ -77,7 +77,7 @@ export function MatchingTool({ launch, state: raw, onChange, hideResults = false
                       }}
                     >
                       {state.eliminated.includes(row * 3 + column) ? 'Riscado ×' : 'Riscar'}
-                    </Button>
+                    </BotaoDaBancada>
                   </td>
                 ))}
               </tr>

@@ -2,6 +2,7 @@ import * as T from 'three'
 import { desenho, emblemas, percurso, rotaRio, sequencia, tem } from './autoria'
 import { miniatura, moldura } from './cartoes'
 import { locais, niveis } from './expedicoes'
+import { atualizarTrecho } from './interface/conteudo'
 
 export const versoes = ['atual', 'primeira', 'anterior']
 const nomes = ['Atual', 'Estreia', 'Anterior']
@@ -331,25 +332,27 @@ export function producao({ faixa, mapa, pagina, liberado, concluidas, b, go, mod
       'Os quatro Lumis celebram sua criação!',
     ][k]
     const foco = trilhas.querySelector(':focus')?.dataset.id
-    trilhas.innerHTML =
+    atualizarTrecho(
+      trilhas,
       '<h2>' +
-      (p.indice + 1) +
-      ' / ' +
-      p.lista.length +
-      ' · ' +
-      locais[atual.id].nome +
-      '</h2><p>' +
-      fala +
-      '</p><div class="linhaProjeto atelier">' +
-      b('outraCena:-1', 'Anterior', 'arrow-left') +
-      (reduzir
-        ? go('avancarLumis', 'Avançar etapa', 'footprints')
-        : go('pausarLumis', a.pausa ? 'Continuar' : 'Pausar', a.pausa ? 'play' : 'hand')) +
-      b('outraCena:1', 'Próxima', 'arrow-right') +
-      b('vistaLumis', 'Outra vista', 'eye') +
-      b('montarPraca', 'Editar cenas', 'notebook-pen') +
-      b('sairProjeto', 'Voltar', 'door-open') +
-      '</div>'
+        (p.indice + 1) +
+        ' / ' +
+        p.lista.length +
+        ' · ' +
+        locais[atual.id].nome +
+        '</h2><p>' +
+        fala +
+        '</p><div class="linhaProjeto atelier">' +
+        b('outraCena:-1', 'Anterior', 'arrow-left') +
+        (reduzir
+          ? go('avancarLumis', 'Avançar etapa', 'footprints')
+          : go('pausarLumis', a.pausa ? 'Continuar' : 'Pausar', a.pausa ? 'play' : 'hand')) +
+        b('outraCena:1', 'Próxima', 'arrow-right') +
+        b('vistaLumis', 'Outra vista', 'eye') +
+        b('montarPraca', 'Editar cenas', 'notebook-pen') +
+        b('sairProjeto', 'Voltar', 'door-open') +
+        '</div>',
+    )
     p.fala = k
     if (foco) trilhas.querySelector('[data-id="' + foco + '"]')?.focus({ preventScroll: true })
   }

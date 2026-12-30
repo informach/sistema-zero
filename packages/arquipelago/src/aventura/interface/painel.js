@@ -326,14 +326,17 @@ export function atualizarPainel({
   if (uso?.id === 'pot') {
     const painel = $('#dial')
     painel.className = 'cultivo'
-    painel.innerHTML = painelEstufa(
-      uso,
-      g.mapa?.vasos?.[u] ?? [],
-      livro.colheitas,
-      buildings[u].vasos.locais.length,
-      faixa,
-      b,
-      go,
+    atualizarTrecho(
+      painel,
+      painelEstufa(
+        uso,
+        g.mapa?.vasos?.[u] ?? [],
+        livro.colheitas,
+        buildings[u].vasos.locais.length,
+        faixa,
+        b,
+        go,
+      ),
     )
     return
   }

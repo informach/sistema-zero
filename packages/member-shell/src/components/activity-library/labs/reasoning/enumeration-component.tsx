@@ -5,7 +5,7 @@ import {
   parseEnumeration,
 } from '@sistemazero/core/activity-labs/client/reasoning/enumeration'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, Controls, NumberField, panelClass, Stat, Toggle } from './controls'
 export function EnumerationTool({
   launch,
@@ -46,14 +46,14 @@ export function EnumerationTool({
             </div>
           ))}
         </div>
-        <Button
+        <BotaoDaBancada
           variant="outline"
           className={buttonClass}
           type="button"
           onClick={() => onChange({ ...state, extra: !state.extra })}
         >
           {state.extra ? 'Retirar a ficha extra' : 'Acrescentar uma ficha depois do pior caso'}
-        </Button>
+        </BotaoDaBancada>
         {!hideResults && (
           <Stat>
             Sem atingir a cota em nenhuma caixa: {state.boxes} × {state.quota - 1} ={' '}
@@ -91,7 +91,7 @@ export function EnumerationTool({
                   const index = row * 4 + column
                   return (
                     <td className="p-2" key={club}>
-                      <Button
+                      <BotaoDaBancada
                         variant="outline"
                         className={buttonClass}
                         type="button"
@@ -107,7 +107,7 @@ export function EnumerationTool({
                         }
                       >
                         {state.links[index] ? 'Sim' : 'Não'}
-                      </Button>
+                      </BotaoDaBancada>
                     </td>
                   )
                 })}
@@ -273,7 +273,7 @@ export function EnumerationTool({
       <div className="grid max-h-80 grid-cols-2 gap-2 overflow-auto p-1 sm:grid-cols-4">
         {cases.map((item) =>
           'selected' in state ? (
-            <Button
+            <BotaoDaBancada
               variant="outline"
               type="button"
               className={`${buttonClass} ${state.selected.includes(item) ? 'bg-muted/40' : ''}`}
@@ -289,7 +289,7 @@ export function EnumerationTool({
               }
             >
               {item === '∅' ? '∅ (nenhum)' : item}
-            </Button>
+            </BotaoDaBancada>
           ) : (
             <div key={item} className={`${panelClass} text-sm`}>
               {item}

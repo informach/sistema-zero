@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../../lib/cn'
+import { ControleDoJogo } from '../faisca-game-kit'
 import { BALOO, COR, em, NUNITO, Tela, TINTA, VERDE } from './i2-comum'
 import { PainelPorque, porqueAberto } from './porque'
 
@@ -201,7 +202,9 @@ export function CartasV({
       {options.map((option) => {
         const t = tom(option)
         return (
-          <button
+          <ControleDoJogo
+            certo={t === 'ok' || t === 'achou'}
+            errado={t === 'ruim'}
             key={option}
             type="button"
             aria-label={String(option)}
@@ -241,7 +244,7 @@ export function CartasV({
             }}
           >
             {option}
-          </button>
+          </ControleDoJogo>
         )
       })}
     </fieldset>
@@ -269,7 +272,8 @@ export function AcaoV({
   pressionado?: boolean
 }>) {
   return (
-    <button
+    <ControleDoJogo
+      tom={primario ? 'ilha' : 'branco'}
       type="button"
       aria-label={label}
       aria-pressed={pressionado}
@@ -296,7 +300,7 @@ export function AcaoV({
       }}
     >
       {children ?? label}
-    </button>
+    </ControleDoJogo>
   )
 }
 

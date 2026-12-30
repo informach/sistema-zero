@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+import { CONTROLES_DO_PALCO } from '@sistemazero/member-shell/lib/controles-do-palco'
 import { CODIGO_DA_MOLDURA } from '@sistemazero/ui/kids/moldura/codigo'
 import { REGRAS_DA_MOLDURA } from '@sistemazero/ui/kids/moldura/regras'
 
@@ -71,5 +72,6 @@ export function documentoDoJogo({
 @layer jogo {
 ${css}
 }
-${REGRAS_DA_MOLDURA}</style></head><body data-sz-kids="">${corpo}<script>${CODIGO_DA_MOLDURA}</script><script>${codigo}</script></body></html>`
+${REGRAS_DA_MOLDURA}
+@layer components {${CONTROLES_DO_PALCO}}</style></head><body data-sz-kids="">${corpo}<script>${CODIGO_DA_MOLDURA}</script><script>${codigo}</script></body></html>`
 }

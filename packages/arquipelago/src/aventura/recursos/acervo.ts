@@ -64,6 +64,7 @@ export async function carregarAcervo(
   ilha: number,
   arquivoLocal: string,
   temAvatar: () => boolean = () => false,
+  reserva?: (dados: string) => Promise<void>,
 ) {
   const manifesto = typeof ARQUIPELAGO_ARTE === 'undefined' ? null : ARQUIPELAGO_ARTE
   const pacotes: Pacote[] = manifesto
@@ -125,25 +126,31 @@ export async function carregarAcervo(
       const instalar = (m: Malha) => {
         if (!signal.aborted && !Object.hasOwn(destino, m.id)) destino[m.id] = montarGeometrias(m)
       }
-      if (worker) {
-        try {
-          await noWorker(worker, dados, signal, instalar)
-        } catch {
-          worker.terminate()
-          worker = undefined
-          signal.throwIfAborted()
+      if (pacote.setor === 'substituto' && dados.reserva) {
+        if (!reserva) throw Error('Montagem do avatar indisponível')
+        if (!temAvatar()) await reserva(dados.reserva)
+        signal.throwIfAborted()
+      } else {
+        if (worker) {
+          try {
+            await noWorker(worker, dados, signal, instalar)
+          } catch {
+            worker.terminate()
+            worker = undefined
+            signal.throwIfAborted()
+          }
         }
+        if (!worker) await preparar(dados, 2, instalar, signal)
+        if (Object.keys(dados).some((id) => !Object.hasOwn(destino, id)))
+          throw Error('Modelo ausente')
       }
-      if (!worker) await preparar(dados, 2, instalar, signal)
-      if (Object.keys(dados).some((id) => !Object.hasOwn(destino, id)))
-        throw Error('Modelo ausente')
       tempos.push({
         arquivo: pacotes[i]!.arquivo,
         integridade: pacotes[i]!.integridade,
         setor: pacotes[i]!.setor,
         rede,
         preparacao: performance.now() - t,
-        worker: !!worker,
+        worker: !!worker && !dados.reserva,
       })
     }
     return { tempos, total: performance.now() - inicio }

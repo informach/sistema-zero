@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { alturaDaAgua } from './aguas'
+import { apoioLocal } from './parque/referencial'
 
 // Coordenadas do espelho d'água relativas ao centro da bacia.
 // A CPU lê o mesmo campo de alturas que desloca os vértices.
@@ -89,9 +90,8 @@ export function lagoDoBarco(parque, barco) {
     uni.tempo.value = tempo
     uni.sulco.value.set(x, z, dx, dz)
     uni.intensidade.value = reduzir ? 0 : velocidade
-    banco.getWorldPosition(pos)
-    banco.getWorldQuaternion(rot)
-    return [pos.x, pos.y - parque.position.y, pos.z, a + Math.PI / 2, 0, rot]
+    apoioLocal(parque, banco, pos, rot)
+    return [pos.x, pos.y, pos.z, a + Math.PI / 2, 0, rot]
   }
   return {
     navegar,
