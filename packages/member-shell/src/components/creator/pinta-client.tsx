@@ -171,15 +171,6 @@ export function PintaClient({
     () => (audience === 'kids' && viewerId ? quietGuardianInbox('pinta', viewerId) : undefined),
     [audience, viewerId],
   )
-  // As marcas dos desenhos (galeria do Pinta da Faísca, 19/12/2026): o "Tirar daqui" esconde por
-  // 30 dias e o nome novo do responsável é aplicado aqui. Só o perfil da criança no Kids.
-  const drawingMarks = useMemo(
-    () =>
-      audience === 'kids' && viewerId
-        ? createStudioGameMarks({ viewerId, basePath: PINTA_DRAWING_MARKS_API })
-        : undefined,
-    [audience, viewerId],
-  )
   // A conta do Pinta (fila causal e paletas negociadas) vale para todo aluno desde 23/11/2026, sem
   // flag: o escopo vem do servidor (`PintaAccountSession`) e cobre também o Pinta do Arquipélago.
   const { presentation, controls: presentationControls } = useCreatorPresentationState({
@@ -207,6 +198,19 @@ export function PintaClient({
   const mod = session?.mod ?? null
   const cloud = session?.cloud ?? null
   const persistence = session?.persistence ?? null
+  // As marcas dos desenhos (galeria do Pinta da Faísca, 19/12/2026): o "Tirar daqui" esconde por
+  // 30 dias e o nome novo do responsável é aplicado aqui. Só o perfil da criança no Kids.
+  const drawingMarks = useMemo(
+    () =>
+      audience === 'kids' && viewerId && persistence
+        ? {
+            ...createStudioGameMarks({ viewerId, basePath: PINTA_DRAWING_MARKS_API }),
+            renameSaved: persistence.renameSaved ?? (async () => false),
+            refreshGallery: persistence.refreshGallery,
+          }
+        : undefined,
+    [audience, viewerId, persistence],
+  )
   const pintaControl = useRef<PintaCompletionControl | null>(null)
   const registrarControle = useCallback((controle: PintaCompletionControl | null) => {
     pintaControl.current = controle

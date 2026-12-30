@@ -303,6 +303,12 @@ export interface PintaVoiceInputProps {
 
 /** As marcas dos desenhos (`PintaHostAdapter.drawingMarks`), o mesmo contrato do Estúdio. */
 export interface PintaDrawingMarks {
+  /** Confere a versão na conta, sem iniciar outro envio da fila. */
+  renameSaved?(id: string, name: string): Promise<boolean>
+  /** Busca o que outro aparelho gravou na conta. */
+  refreshGallery?(): void
+  /** Só o aparelho que reservou o pedido envia a mudança. */
+  claimRename?(markId: string): Promise<boolean>
   list(): Promise<{
     /** Instante da consulta no servidor. Sem ele só escondemos (nunca o relógio do aparelho). */
     checkedAt?: string

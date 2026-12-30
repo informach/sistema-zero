@@ -13,6 +13,7 @@ import {
   StudioGameRemoveInputSchema,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { NextResponse } from 'next/server'
+import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
 import { isSameOriginRequest } from '../lib/csrf'
 import type { CallOpts, GatewayResponse } from '../server/gateway'
@@ -219,6 +220,12 @@ export function createParentStudioGamesRoutes(
   }
 }
 
+const pintaResolveInput = z.union([
+  StudioGameMarkResolveInputSchema,
+  z.object({ resolution: z.literal('claim-rename') }).strict(),
+])
+const claimRenameResult = z.object({ id: IdentityUuidSchema, claimed: z.boolean() }).strict()
+
 /**
  * As marcas dos jogos do Estúdio, o lado da criança (Kids, 18/12/2026): o host do Estúdio lê as
  * abertas (`list.GET`), grava o "Tirar daqui" (`remove.POST`, `{itemId, name}`) e confirma o que fez
@@ -310,9 +317,11 @@ export function createStudioGameMarksRoutes({
         const user = await viewer(req, true)
         if (user instanceof Response) return user
         const markId = IdentityUuidSchema.safeParse((await ctx.params).markId)
-        const parsed = StudioGameMarkResolveInputSchema.safeParse(
-          await req.json().catch(() => null),
-        )
+        const body = await req.json().catch(() => null)
+        const parsed =
+          tool === 'pinta'
+            ? pintaResolveInput.safeParse(body)
+            : StudioGameMarkResolveInputSchema.safeParse(body)
         if (!markId.success || !parsed.success)
           return fail(400, 'VALIDATION_ERROR', 'Os dados enviados são inválidos.')
         const id = markId.data.toLowerCase()
@@ -321,6 +330,12 @@ export function createStudioGameMarksRoutes({
         })
         if (!result) return fail(502, 'UPSTREAM_ERROR', 'Não foi possível confirmar agora.')
         if (result.status !== 200) return upstream(result)
+        if (parsed.data.resolution === 'claim-rename') {
+          const claim = claimRenameResult.safeParse(result.body)
+          if (!claim.success || claim.data.id !== id)
+            return fail(502, 'UPSTREAM_ERROR', 'Não foi possível reservar a troca de nome.')
+          return NextResponse.json(claim.data, { headers })
+        }
         const done = StudioGameMarkResolvedSchema.safeParse(result.body)
         if (!done.success || done.data.id !== id || !done.data.resolved)
           return fail(502, 'UPSTREAM_ERROR', 'A confirmação não foi registrada.')
