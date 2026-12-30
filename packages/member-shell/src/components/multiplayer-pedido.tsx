@@ -4,6 +4,7 @@ import {
   type AdmissionRequestView,
   AdmissionRequestViewSchema,
 } from '@sistemazero/core/multiplayer/invitation'
+import { Botao, classeDaJanela, MioloDaJanela } from '@sistemazero/ui/kids'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { Gamepad2 } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
@@ -138,7 +139,7 @@ export function JanelaDoPedidoDeJogo({
     escola && janela !== 'esperando-responsavel' ? TEXTOS_DA_ESCOLA[janela] : TEXTOS[janela]
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-6"
+      className="fixed inset-0 z-50 grid place-items-center bg-(--kz-janela-veu) p-3.5"
       role="presentation"
       data-sz-pedido-de-jogo={janela}
     >
@@ -148,25 +149,34 @@ export function JanelaDoPedidoDeJogo({
         role="dialog"
         aria-modal="true"
         aria-labelledby={tituloId}
-        className="flex w-full max-w-[32.5rem] flex-col items-center gap-3.5 rounded-3xl border-2 border-border bg-card p-8 text-center text-card-foreground shadow-[0_6px_0_#cbd5e1] outline-none max-sm:p-6"
+        className={classeDaJanela('comum', 'max-w-full min-w-0')}
       >
-        <span className={cn('grid size-[4.5rem] place-items-center rounded-full', texto.cor)}>
-          <Gamepad2 className="size-9" aria-hidden />
-        </span>
-        <h2 id={tituloId} className="font-black text-[1.75rem] leading-tight tracking-tight">
-          {texto.titulo}
-        </h2>
-        <p className="text-[1.19rem] leading-normal">{texto.frase}</p>
-        <p className="text-[1rem] text-muted-foreground leading-normal">{texto.apoio}</p>
-        <button
-          type="button"
-          className="mt-1.5 min-h-[3.25rem] rounded-2xl border-2 border-border bg-card px-6 font-extrabold text-[1.06rem] shadow-[0_4px_0_#cbd5e1] focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2 active:translate-y-0.5 active:shadow-none disabled:opacity-60 motion-reduce:active:translate-y-0"
-          onClick={onBotao}
-          disabled={ocupado}
-          aria-busy={ocupado || undefined}
+        <MioloDaJanela
+          id={tituloId}
+          titulo={texto.titulo}
+          figuraEhZappy={false}
+          figura={
+            <span
+              className={cn('grid size-(--fx-zappy) place-items-center rounded-full', texto.cor)}
+            >
+              <Gamepad2 className="size-9" aria-hidden />
+            </span>
+          }
+          frase={texto.frase}
+          acoes={
+            <Botao
+              type="button"
+              papel="outro"
+              onClick={onBotao}
+              disabled={ocupado}
+              aria-busy={ocupado || undefined}
+            >
+              {texto.botao}
+            </Botao>
+          }
         >
-          {texto.botao}
-        </button>
+          <p className="kz-apoio text-muted-foreground">{texto.apoio}</p>
+        </MioloDaJanela>
       </div>
     </div>
   )

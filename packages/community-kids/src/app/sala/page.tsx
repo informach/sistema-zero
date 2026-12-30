@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ConviteDaSala } from '@/components/kids/multiplayer/convite-da-sala'
+import { PlatformFrame } from '@/components/kids/platform-frame'
 import { SessionBoundary } from '@/components/kids/session-boundary'
 import { familiaBaseUrl } from '@/server/familia-url'
 import { hasGuestCookie } from '@/server/guest-play-routes'
@@ -27,18 +28,18 @@ export default async function SalaConvitePage() {
   const session = await getSession().catch(() => null)
   const child = session?.kids?.kind === 'student' ? session.kids : null
   const guest = !child && (await hasGuestCookie())
+  const convite = (
+    <ConviteDaSala
+      convidado={guest}
+      familiaOrigem={child || guest ? null : (familiaBaseUrl()?.origin ?? null)}
+    />
+  )
+  if (!child) return convite
   return (
     <>
-      {child ? (
-        <>
-          <meta name="sz-session" content={child.sessionId} />
-          <SessionBoundary />
-        </>
-      ) : null}
-      <ConviteDaSala
-        convidado={guest}
-        familiaOrigem={child || guest ? null : (familiaBaseUrl()?.origin ?? null)}
-      />
+      <meta name="sz-session" content={child.sessionId} />
+      <SessionBoundary />
+      <PlatformFrame salaDeJogo>{convite}</PlatformFrame>
     </>
   )
 }
