@@ -194,6 +194,10 @@ export class InMemoryMessageRepository implements MessageRepository {
       .map((m) => this.claim(m, now, leaseMs))
   }
 
+  async hasDueWhatsApp(now: Date): Promise<boolean> {
+    return this.due('whatsapp', now).length > 0
+  }
+
   async claimNextWhatsApp(now: Date, leaseMs: number): Promise<Message | null> {
     const next = this.due('whatsapp', now)[0]
     if (!next) return null

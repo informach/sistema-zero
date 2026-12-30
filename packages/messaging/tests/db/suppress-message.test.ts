@@ -89,7 +89,10 @@ describe.skipIf(!databaseUrl)('Retirada de mensagem — PostgreSQL real', () => 
           nextAttemptAt: now,
         })),
       )
+      expect(await restricted.hasDueWhatsApp(now)).toBe(true)
       expect((await restricted.claimNextWhatsApp(now, 30000))?.id).toBe(ids[1])
+      expect(await restricted.hasDueWhatsApp(now)).toBe(false)
+      expect(await repository.hasDueWhatsApp(now)).toBe(true)
       expect(await restricted.claimNextWhatsApp(now, 30000)).toBeNull()
       const [other] = await connection.db.select().from(messages).where(eq(messages.id, ids[0]!))
       expect(other).toMatchObject({ status: 'QUEUED', attempts: 0, laneId: null })

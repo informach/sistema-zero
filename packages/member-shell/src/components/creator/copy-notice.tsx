@@ -19,8 +19,8 @@ export function CopyNotice({
   close: () => void
 }) {
   return (
-    <div className="fixed inset-x-3 bottom-4 z-50 mx-auto flex w-fit max-w-[min(34rem,calc(100vw-1.5rem))] items-start gap-3 rounded-2xl bg-[#072e64] p-4 text-left text-white shadow-lg">
-      <Copy aria-hidden="true" className="mt-1 size-5 shrink-0 text-[#8ef1d5]" />
+    <div className="fixed inset-x-3 bottom-4 z-50 mx-auto flex w-fit max-w-[min(34rem,calc(100vw-1.5rem))] items-start gap-3 rounded-2xl bg-(--sz-community-blue-deep) p-4 text-left text-white shadow-lg">
+      <Copy aria-hidden="true" className="mt-1 size-5 shrink-0 text-(color:--sz-community-mint)" />
       <div role="status" className="min-w-0 text-sm leading-snug">
         <strong className="block text-base">Duas versões na galeria</strong>
         {tool === 'sonora' ? 'Você continua na sua cópia.' : 'A criação mudou em duas telas.'} Em{' '}

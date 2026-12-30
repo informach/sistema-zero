@@ -62,7 +62,7 @@ void main(){
  espuma+=1.-smoothstep(.65,2.25,queda);
  espuma+=.36*(1.-smoothstep(0.,.26,abs(queda-1.-mod(tempo*1.36,2.))));
  agua=mix(agua,vec3(.87,.985,1.),min(1.,espuma));
- agua=mix(agua,vec3(.48,.81,.94),smoothstep(34.,170.,distancia));
+ agua=mix(agua,vec3(.48,.81,.94),smoothstep(34.,170.,distancia)*(1.-float(isOrthographic)));
  agua*=mix(vec3(1.),vec3(.22,.38,.57),noite);
  gl_FragColor=vec4(agua,.67+.29*smoothstep(.1,1.9,d)+.04*min(1.,espuma));
  #include <colorspace_fragment>
@@ -213,10 +213,10 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
   let anterior = false,
     passou = -10,
     ultimo = -10
-  function animar({ u, t, reduzir, noite, molhado, barco, velocidade }) {
+  function animar({ u, t, reduzir, noite, molhado, barco, velocidade, aerea }) {
     const agora = reduzir ? 0 : t
     const lago = nivel(u.x, u.z) === LAGO
-    superficies[1].visible = Math.hypot(u.x + 92, u.z + 762) < 148
+    superficies[1].visible = aerea === 1 || Math.hypot(u.x + 92, u.z + 762) < 148
 
     uni.tempo.value = agora
     uni.noite.value = +noite

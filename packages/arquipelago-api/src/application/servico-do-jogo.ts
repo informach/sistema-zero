@@ -54,6 +54,8 @@ export class ServicoDoJogo {
      * do jogo passam pela porta da borda HTTP (`exigirDireito`, em `interfaces/http/direito.ts`).
      */
     private readonly direito?: Pick<DireitoAoJogo, 'comDireito' | 'daFamilia'>,
+    /** Somente para a troca da partida de testes das ilhas em homologação. */
+    private readonly inicioDasIlhas?: Date,
   ) {}
 
   async acesso(jogador: Jogador): Promise<Acesso> {
@@ -75,7 +77,7 @@ export class ServicoDoJogo {
     this.exigirLiberado(jogador)
     await this.marcarDia(jogador)
     const linha = await this.repo.lerSalvamento(jogador.id)
-    return linha ? paraGuardado(linha) : NADA_GUARDADO
+    return linha ? paraGuardado(linha, this.inicioDasIlhas) : NADA_GUARDADO
   }
 
   async gravarSalvamento(jogador: Jogador, pedido: GravarSalvamento): Promise<ResultadoDeGravar> {
@@ -97,7 +99,10 @@ export class ServicoDoJogo {
       await this.marcarDia(jogador)
       return { ok: true, guardado: paraGuardado(r.guardado) }
     }
-    return { ok: false, atual: r.atual ? paraGuardado(r.atual) : NADA_GUARDADO }
+    return {
+      ok: false,
+      atual: r.atual ? paraGuardado(r.atual, this.inicioDasIlhas) : NADA_GUARDADO,
+    }
   }
 
   /**
@@ -247,8 +252,21 @@ export class ServicoDoJogo {
   }
 }
 
-function paraGuardado(linha: SalvamentoNoBanco): SalvamentoGuardado {
-  const salvamento = migrarSalvamento(linha.dados)
+function paraGuardado(linha: SalvamentoNoBanco, inicioDasIlhas?: Date): SalvamentoGuardado {
+  // A leitura não escreve no banco. A primeira gravação da nova aventura usa a
+  // mesma revisão, inclusive depois de um conflito entre dois aparelhos.
+  let dados = linha.dados
+  if (
+    inicioDasIlhas &&
+    linha.atualizadoEm < inicioDasIlhas &&
+    dados &&
+    typeof dados === 'object' &&
+    'aventura' in dados
+  ) {
+    const { aventura: _teste, ...resto } = dados
+    dados = resto
+  }
+  const salvamento = migrarSalvamento(dados)
   if (!salvamento) throw new SalvamentoIlegivelError()
   return { revisao: linha.revisao, salvamento, atualizadoEm: linha.atualizadoEm.toISOString() }
 }

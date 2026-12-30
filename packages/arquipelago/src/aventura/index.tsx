@@ -47,7 +47,17 @@ export function Aventura({
         salvamentoPausado(s.salvamentoSituacao)
       )
     }
-    function guardar(dados: AventuraDasIlhas) {
+    function cabe(
+      aventura: AventuraDasIlhas,
+      necessidades = loja.getState().salvamento.necessidades,
+    ) {
+      const proximo = { ...loja.getState().salvamento, aventura, necessidades }
+      return new TextEncoder().encode(JSON.stringify(proximo)).length <= SALVAMENTO_MAX_BYTES
+    }
+    function guardar(
+      dados: AventuraDasIlhas,
+      necessidades = loja.getState().salvamento.necessidades,
+    ) {
       if (signal.aborted || pausa() || !fila) return false
       const lido = AventuraDasIlhasSchema.safeParse(dados)
       if (!lido.success) {
@@ -55,9 +65,8 @@ export function Aventura({
         return false
       }
       const s = loja.getState()
-      const proximo = { ...s.salvamento, aventura: lido.data }
-      if (new TextEncoder().encode(JSON.stringify(proximo)).length > SALVAMENTO_MAX_BYTES)
-        return false
+      const proximo = { ...s.salvamento, aventura: lido.data, necessidades }
+      if (!cabe(lido.data, necessidades)) return false
       ultima = lido.data
       s.mudar(() => proximo)
       return loja.getState().salvamento.aventura === ultima
@@ -77,12 +86,16 @@ export function Aventura({
       .then(async ({ montarIlhas }) => {
         if (signal.aborted) return
         await montarIlhas(el, {
+          necessidades: loja.getState().salvamento.necessidades,
           faixa,
           signal,
           estado: ultima,
+          lerAparencia: plataforma.lerAparencia?.bind(plataforma),
+          listarCriacoesQueCabem: plataforma.listarCriacoesQueCabem?.bind(plataforma),
           avatar: loja.getState().avatar,
           falhaAvatar: (e) => plataforma.relatarErro(e, 'avatar'),
           pausa,
+          cabe,
           guardar,
           confirmar,
           sair,

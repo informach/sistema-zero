@@ -802,6 +802,10 @@ export function createNativeCreationRoutes(deps: {
             ...selection,
             operationId: body.data.operationId,
           })
+          // A primeira confirmação pode ter sido gravada sem a resposta chegar.
+          // O cliente nativo já conferiu sujeito, operação, ferramenta e item.
+          const found = lookup.value
+          if (found.state === 'committed') return ok({ item: found.ack.item })
           const intent = captureNativeNumberedIntent({
             ...lookup.privateRead(),
             expected: { ...selection, operationId: body.data.operationId },

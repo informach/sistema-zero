@@ -325,6 +325,46 @@ describe('virada, lote V6: a paleta, o Estúdio selado e a miniatura no canônic
     parts: [],
   })
 
+  test('a confirmação já gravada devolve só o item da operação solicitada', async () => {
+    const h = harness(kid),
+      operationId = randomUUID()
+    const item = {
+      tool: 'molda',
+      itemId: 'obra',
+      name: 'Obra',
+      kind: 'prop',
+      itemUpdatedAt: new Date(NOW - 3000).toISOString(),
+      revision: 4,
+      formatVersion: 2,
+      bytes: 20,
+      thumb: null,
+      syncedAt: new Date(NOW - 500).toISOString(),
+    }
+    h.answer(() => ({
+      status: 200,
+      body: {
+        readReceipt: receipt('molda', 'read_own'),
+        result: {
+          state: 'committed',
+          ack: { operationId, item, ticketHash: 'b'.repeat(64), proofHash: 'c'.repeat(64) },
+        },
+      },
+    }))
+    const send = (id: string) =>
+      h.routes.nativeFreeNumberedConfirm.POST(
+        request('livres/molda/obra/confirmar', kidHeaders, {
+          method: 'POST',
+          body: JSON.stringify({ operationId: id }),
+        }),
+        itemCtx('molda', 'obra'),
+      )
+    const ack = await send(operationId)
+    expect(ack.status).toBe(200)
+    expect(await ack.json()).toEqual({ item })
+    expect(h.calls).toHaveLength(1)
+    expect(h.calls[0]?.path).toEndWith('/numbered-intent')
+    expect((await send(randomUUID())).status).toBe(503)
+  })
   test('o envio numerado leva a miniatura declarada; a que não bate com o hash não sai', async () => {
     const thumb = 'data:image/png;base64,AAAA'
     const h = harness(kid)

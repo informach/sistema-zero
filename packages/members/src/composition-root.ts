@@ -1410,7 +1410,11 @@ export async function createApplication(env: Env): Promise<Application> {
       multiplayerNotice({ accountId, profileIds: [], reason: 'access_ended' })
   })
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
-  const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)
+  const usageTime = new UsageTimeService(
+    new DrizzleUsageTimeRepository(db, clock),
+    parentControls,
+    clock,
+  )
   // "Guardado na sua conta" (índice das criações do Estúdio Completo/Pinta; blob no R2 via BFF).
   // Nasce aqui porque o "envio em dia" das seções lê os rascunhos da fase.
   const creationsRepo = new DrizzleCreationsRepository(db)
