@@ -357,7 +357,10 @@ export async function levarAte(
         ? 'ArrowUp'
         : 'ArrowDown'
     const falta = Math.abs(deLado ? lado : frente)
-    if (ritmo > 0) tempo = Math.min(400, Math.max(30, (0.6 * falta) / ritmo))
+    // A direção da seta apertada, no plano do kernel.
+    const eixo = deLado ? direita : cima
+    const sinal = (deLado ? lado : frente) > 0 ? 1 : -1
+    if (ritmo > 0) tempo = Math.min(800, Math.max(30, (0.6 * falta) / ritmo))
     await page.keyboard.down(tecla)
     await page.waitForTimeout(tempo)
     await page.keyboard.up(tecla)
@@ -370,9 +373,15 @@ export async function levarAte(
       antes = agora
       if (parado) break
     }
-    const andou = Math.hypot(antes[0] - x, antes[1] - y)
-    if (andou > 1e-6) ritmo = ritmo > 0 ? (ritmo + andou / tempo) / 2 : andou / tempo
-    else tempo = Math.min(400, tempo * 2)
+    // Conta só o que andou PARA O LADO DA SETA: o personagem gira antes de seguir a seta, e um
+    // toque curto depois de trocar de direção ainda o leva para o lado antigo (no Pygame Zero do
+    // WebKit ele chegou a se afastar do alvo a cada toque). Sem avanço, o próximo toque é mais longo.
+    const andou = sinal * ((antes[0] - x) * eixo[0] + (antes[1] - y) * eixo[1])
+    if (andou > 0.05) ritmo = ritmo > 0 ? (ritmo + andou / tempo) / 2 : andou / tempo
+    else {
+      tempo = Math.min(800, tempo * 2)
+      ritmo /= 2
+    }
   }
   const [x, y] = heroi(await sala(page), vaga, vaga, plano)
   throw new Error(
@@ -498,14 +507,7 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
     // O Jogador 1 andou para a esquerda: a seta da direita é o contrário.
     if (vaga === 1) direita = [-vetor[0], -vetor[1]]
   }
-  let cima = await andarSo(page, focar, plano, 1, 'ArrowUp')
-  // No Python as setas seguem o contrato fixo das portas (x para a direita; para cima é +y no
-  // plano e −z no 3D). Medir a direção pela passada não serve ali: no WebKit, com quatro telas
-  // Python, a primeira passada podia sair torta e o Jogador 1 seguia para o lado errado.
-  if (plano.linguagem === 'python') {
-    direita = [1, 0]
-    cima = plano.dimensao === '3d' ? [0, -1] : [0, 1]
-  }
+  const cima = await andarSo(page, focar, plano, 1, 'ArrowUp')
   const alcance = plano.alcance
   switch (plano.tipo) {
     case 'cooperacao': {
