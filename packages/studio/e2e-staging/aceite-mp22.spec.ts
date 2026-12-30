@@ -118,8 +118,9 @@ function limpar(texto: string) {
   let saida = texto
   for (const nome of nomesDosPerfis) if (nome) saida = saida.split(nome).join('«perfil»')
   for (const codigo of codigosDaRodada) if (codigo) saida = saida.split(codigo).join('«código»')
+  // Os hashes de 64 hexadecimais são as releases e os manifestos (públicos): ficam.
   return saida
-    .replace(/[A-Za-z0-9_-]{40,}/g, '«código»')
+    .replace(/[A-Za-z0-9_-]{40,}/g, (t) => (/^[0-9a-f]{64}$/.test(t) ? t : '«código»'))
     .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(\.\d+)?/gi, '«id»')
     .replace(/[0-9A-HJKMNP-TV-Z]{26}/g, '«id»')
 }
@@ -530,6 +531,8 @@ async function sondarWorker(kids: string) {
  */
 async function blocosProntos(pessoa: Pessoa) {
   const { page } = pessoa
+  // A janela das extensões aberta deixa a caixa de blocos por trás: fecha antes de conferir.
+  await fecharExtensoes(page)
   const kids = new URL(page.url()).origin
   const atualizando = page.getByText('Atualizando os blocos a partir do código…').first()
   const demorou = page.getByText('O analisador demorou demais para iniciar.').first()
@@ -2145,6 +2148,11 @@ test('6. laboratório "Quatro jogadores": o Mundo 3D, o Mundo 3D do Pro, o cená
     // compilado no studio-runtime.
     const pelaBorda: Json = {}
     await caso('6e-salas-mundo3d-e-pro-pelo-bff', pelaBorda, async () => {
+      // A sala que a tela abriu e não conseguiu conectar ainda é da equipe: encerra antes.
+      pelaBorda.encerrarAntes = await encerrarUltimaSala(equipe.page).catch((e) =>
+        limpar(String(e)).slice(0, 200),
+      )
+      await equipe.page.waitForTimeout(5_000)
       await abrirEstudio(equipe.page, contas.kids)
       for (const nome of trazidos) {
         const id = await idGuardado(equipe.page, nome)
