@@ -2350,13 +2350,17 @@ export async function montarIlhas(el, perfil) {
       tool = 'move'
       previaPlantas = true
       ghost.visible = false
-      buildHouse(editI, { ...temp, decor: temp.decor.filter(([tipo]) => !planta(tipo)) })
-      modal('plantas')
+      plantasGuardadas.clear()
+      temp.decor.forEach(([tipo], i) => {
+        if (planta(tipo)) plantasGuardadas.add(i)
+      })
+      previewJardim()
       return
     }
     if (id === 'guardarPlantas') {
       previaPlantas = false
-      mutate({ ...temp, decor: temp.decor.filter(([tipo]) => !planta(tipo)) })
+      if (plantasGuardadas.size) mutate(semPlantas())
+      else buildHouse(editI, temp)
       return
     }
     if (id === 'obraAnterior' || id === 'obraInicial') {
@@ -3601,6 +3605,17 @@ export async function montarIlhas(el, perfil) {
       '</button>',
     go = (id, t, ic = 'arrow-right') => b(id, t + ico(ic), '', 'primary')
   const dlg = $('dialog')
+  const plantasGuardadas = new Set()
+  function semPlantas() {
+    return {
+      ...temp,
+      decor: temp.decor.filter((item, i) => !plantasGuardadas.has(i) || !planta(item[0])),
+    }
+  }
+  function previewJardim() {
+    buildHouse(editI, semPlantas())
+    modal('plantas')
+  }
   function cancelarPrevia() {
     if (!previaPlantas || !editing) return
     previaPlantas = false
@@ -4326,14 +4341,24 @@ export async function montarIlhas(el, perfil) {
         go('close', 'Entendi', 'check')
     } else if (id === 'plantas') {
       title = 'Guardar as plantas?'
-      const plantas = temp.decor.filter(([tipo]) => planta(tipo))
-      const tipos = [...new Set(plantas.map(([tipo]) => tipo))]
       html =
-        '<p>Prévia do quintal sem estas peças</p><p>' +
-        tipos
-          .map((t) => furniture[t][1] + ' × ' + plantas.filter(([id]) => id === t).length)
-          .join(' · ') +
-        '</p><p>Você pode desfazer antes de salvar. As peças continuam no Jardim.</p>' +
+        '<p>Confira o quintal. Marque apenas as plantas que quer guardar.</p>' +
+        temp.decor
+          .map(([tipo, x, z], i) =>
+            planta(tipo)
+              ? b(
+                  'incluirPlanta:' + i,
+                  furniture[tipo][1] + ' · ' + x + ', ' + z,
+                  plantasGuardadas.has(i) ? 'check' : 'leaf',
+                  plantasGuardadas.has(i) ? 'selected' : '',
+                  'aria-pressed="' + plantasGuardadas.has(i) + '"',
+                )
+              : '',
+          )
+          .join('') +
+        '<p>' +
+        plantasGuardadas.size +
+        ' selecionadas. Você pode desfazer antes de salvar.</p>' +
         b('close', 'Manter como está', 'undo-2') +
         go('guardarPlantas', 'Guardar plantas', 'leaf')
     } else if (id === 'discard') {
@@ -4490,9 +4515,18 @@ export async function montarIlhas(el, perfil) {
       if (id === 'jump') tapJump = true
       return
     }
-    if (dlg.open && !['simbolo', 'pista', 'chamar', 'ajudaFila', 'desenho', 'tinta'].includes(id))
+    if (
+      dlg.open &&
+      !['incluirPlanta', 'simbolo', 'pista', 'chamar', 'ajudaFila', 'desenho', 'tinta'].includes(id)
+    )
       dlg.close()
     camDirty = true
+    if (previaPlantas && id === 'incluirPlanta') {
+      if (plantasGuardadas.has(+v)) plantasGuardadas.delete(+v)
+      else plantasGuardadas.add(+v)
+      previewJardim()
+      return
+    }
     if (previaPlantas && id !== 'guardarPlantas') cancelarPrevia()
     if (id === 'close') return
     if (id === 'full') {
@@ -4853,7 +4887,11 @@ export async function montarIlhas(el, perfil) {
       $('#knob').style.transform = ''
     }
     view.onpointerdown = (e) => {
-      if (projetos?.ocupado && !projetos.correndo) return
+      if (projetos?.ocupado && !projetos.correndo) {
+        projetos.tocar(e, view)
+        camDirty = true
+        return
+      }
       if (editing) {
         ghost.visible = false
         vista.iniciar(e.pointerId, e.clientX, e.clientY)
@@ -5077,11 +5115,12 @@ export async function montarIlhas(el, perfil) {
     }
     if (salto) {
       // Mesmo impulso, gravidade e colisores do pulo livre. Só a direção é guiada.
-      velocity.x = salto.vx
+      velocity.x = salto.vx + (salto.aceleracao ?? 0) * salto.tempo
       velocity.z = salto.vz
       salto.tempo += dt
     }
-    if (A.passoDoPulo(jump, onGround && !molhado, tapJump && !molhado, dt)) user.vy = A.MUNDO.pulo
+    if (A.passoDoPulo(jump, onGround && !molhado, tapJump && !molhado, dt))
+      user.vy = salto?.impulso ?? A.MUNDO.pulo
     tapJump = false
     user.vy -= A.MUNDO.gravidade * dt
     body.setTranslation({ x: user.x, y: user.y + A.CORPO.doCentroAoPe, z: user.z })
@@ -5171,6 +5210,8 @@ export async function montarIlhas(el, perfil) {
     parque.abrir(!!g.castelo, g.castelo === 2)
     initExtra()
     projetos = abrirSegundoMapa({
+      perfil,
+      parque,
       scene,
       land,
       shape,
@@ -5192,6 +5233,9 @@ export async function montarIlhas(el, perfil) {
       safeLanding,
       opts,
       leitura: perfil.somenteLeitura,
+      invalidar() {
+        camDirty = true
+      },
       foto(n) {
         snapshot = () => {
           if (!projetos.ocupado) return
@@ -5232,7 +5276,7 @@ export async function montarIlhas(el, perfil) {
       atualizarHorta() {
         recantos.atualizar()
       },
-      guiar(p, como) {
+      guiar(p, como, vento = 0) {
         if (como === 'inicio') {
           user.y = p.y + 0.04
           pitch = 0.52
@@ -5244,7 +5288,7 @@ export async function montarIlhas(el, perfil) {
           return
         }
         if (!onGround || salto) return
-        const v = A.MUNDO.pulo,
+        const v = A.MUNDO.pulo * (como === 'cipo' ? 1.18 : como === 'impulso' ? 1.06 : 1),
           grav = A.MUNDO.gravidade
         const d = v * v - 2 * grav * (p.y - user.y)
         if (d < 0 || hypot(user.x - p.x, user.z - p.z) > 6) {
@@ -5252,7 +5296,14 @@ export async function montarIlhas(el, perfil) {
           return
         }
         const duracao = (v + Math.sqrt(d)) / grav
-        salto = { vx: (p.x - user.x) / duracao, vz: (p.z - user.z) / duracao, tempo: 0 }
+        const aceleracao = como === 'impulso' ? vento * 6 : 0
+        salto = {
+          impulso: v,
+          aceleracao,
+          vx: (p.x - user.x) / duracao - aceleracao * duracao * 0.5,
+          vz: (p.z - user.z) / duracao,
+          tempo: 0,
+        }
         tapJump = true
         goal = null
       },
@@ -5311,6 +5362,7 @@ export async function montarIlhas(el, perfil) {
       running ||
       ride ||
       (projetos?.animar && !opts.reduce) ||
+      projetos?.transicao ||
       (g.phase === 5 && time - started < 9) ||
       snapshot
 
@@ -5350,7 +5402,8 @@ export async function montarIlhas(el, perfil) {
     }
     projetos.proximidade(
       user,
-      !ride && !mission && !editing && !visitandoObra && !molhado && !naTorre,
+      !ride && !mission && !editing && !visitandoObra && !molhado && !naTorre && !challenge,
+      atSite,
     )
     projetos.atualizar(user, dt, time, onGround)
     recantos.mostrar(user.x, user.z)
@@ -5410,7 +5463,7 @@ export async function montarIlhas(el, perfil) {
     }
     if (beacon) beacon.visible = !!goal && !mission && !ride && !editing
     const dentroCastelo = !ride && u.x > 96 && u.x < 128 && u.z < -87 && u.z > -117
-    parque.mostrar(u, naTorre || ride?.type === 'escada')
+    parque.mostrar(projetos.visitanteCastelo ?? u, naTorre || ride?.type === 'escada')
     const dst =
         (dentroCastelo ? (naTorre ? 10 : 12.8) : inHome ? 6.5 : zoom) *
         (cam.aspect < 0.88 ? 1.19 : 1),
@@ -5590,7 +5643,7 @@ export async function montarIlhas(el, perfil) {
       sky.visible = false
       hero.visible = shadow.visible = false
       projetos.passageiro(hero)
-      scene.background.set(0x82d9fe)
+      scene.background.set(projetos.entardecer ? 0xffab89 : 0x82d9fe)
     }
     // Em telas baixas, reserve a faixa do mapa e a dos controles do passeio.
     const fixa = ride?.atracao && opts.reduce

@@ -83,6 +83,8 @@ export function Aventura({
           faixa,
           signal,
           estado: ultima,
+          lerAparencia: plataforma.lerAparencia?.bind(plataforma),
+          listarCriacoesQueCabem: plataforma.listarCriacoesQueCabem?.bind(plataforma),
           avatar: loja.getState().avatar,
           falhaAvatar: (e) => plataforma.relatarErro(e, 'avatar'),
           pausa,

@@ -113,3 +113,10 @@ No mapa, abra **Porto do Nico**, **Rio das Estrelas** ou **Lago da Lua**. Teste 
 - Os IDs em expedicoes.ts são persistentes. Não reordenar a lista. As versões, os rascunhos e os recordes ficam em aventura.mapa. Fotografias não entram no salvamento. A primeira versão recuperável da casa é a que já existia antes da primeira edição com esse recurso. Restaurar só altera o rascunho até Salvar.
 - cenariosMapa.js reúne as praças, as trilhas e os modelos otimizados de informach/artes-3d (biblioteca e biblioteca_aventura). Ao mover uma plataforma, atualizar também o colisor e sincronizar o mundo físico antes de consultar o piso.
 - Rodar bun test tests/segundo-mapa.test.ts. Em cada faixa, retomar uma página, estrear, experimentar outra composição e rever a estreia. Conferir também as duas pistas, o álbum, a irrigação e o retorno da câmera ao sair do mapa.
+
+### Oficinas e continuidade
+
+- `oficinas.js` define as ações, as ajudas e as condições para estrear. O painel e os toques no cenário chamam as mesmas ações. `palcos.js` desenha o resultado e `caminhosIris.js` associa os lugares a pistas da história.
+- `autoria.js` reabre as assinaturas de três símbolos dos saves antigos. Ao editar, a página guarda também o desenho detalhado. Preservar a assinatura de estreia mesmo quando ela ainda não tem desenho. A visita em dupla usa uma cópia no mesmo aparelho.
+- No parque, `expositor.js` solicita à plataforma as criações compatíveis com a tela do fliperama. Guardar só o identificador da obra. Testar também sem galeria, com a obra excluída e com a conexão interrompida. O efeito opcional Bolha em `bolha.json` é uma amostra mono de 8 bits a 11.025 Hz do banco de efeitos do Sonora.
+- Rodar `bun test tests/oficinas-iris.test.js`. No jogo, completar as duas rotas de cada pista, testar uma lacuna impossível, reabrir o rascunho e conferir a melhor marca após estrear. Voltar à estreia do rio depois de abrir o Lago da Lua e alternar os pontos de vista do ensaio.

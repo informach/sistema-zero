@@ -533,6 +533,10 @@ export function construirParque({ scene, solid, land, baloes }) {
   zerar()
   return {
     zerar,
+    ensaiar(id, f) {
+      const [x, y, z] = pontos[id](f, 0)
+      return [x, solo + y, z]
+    },
     piso,
     abrir(aberto, descoberto = false) {
       tampa.rotation.x = descoberto ? -1.9 : 0

@@ -1705,3 +1705,95 @@ dialog.map {
     overflow: auto;
   }
 }
+
+/* Oficinas de campo usam as mesmas superfícies, botões e foco do Diário. */
+#projetoIris {
+  max-height: min(54%, 455px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#projetoIris .atelier {
+  flex-wrap: wrap;
+  padding: 3px 2px 5px;
+  justify-content: center;
+}
+#projetoIris .atelier button {
+  white-space: normal;
+  min-width: 40px;
+  max-width: 100%;
+}
+#projetoIris .atelier .escolhida {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 3px var(--navy);
+}
+#projetoIris .atelier button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: -4px;
+}
+#projetoIris .util {
+  border-top: 1px solid #dbe5f5;
+  margin-top: 3px;
+  padding-top: 7px;
+}
+#projetoIris .comparacao {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#projetoIris .comparacao button {
+  display: block;
+  white-space: normal;
+}
+@media (max-width: 620px), (max-height: 520px) {
+  #projetoIris .atelier button {
+    font-size: 14px;
+    min-height: 38px;
+    padding: 5px 9px;
+  }
+  #projetoIris .util button:not(.primary) svg {
+    display: none;
+  }
+  #projetoIris .atelier {
+    gap: 5px;
+  }
+  #projetoIris {
+    max-height: 56%;
+  }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .mundo.emProjeto:not(.emCircuito, .emVoo) #projetoIris {
+    max-height: none;
+  }
+}
+/* Separar a camada de rolagem da textura WebGL em navegadores móveis. */
+#view {
+  isolation: isolate;
+  transform: translateZ(0);
+}
+#projetoIris {
+  transform: translate3d(-50%, 0, 0);
+  contain: paint;
+}
+@media (min-height: 700px) and (min-width: 750px) {
+  .mundo:not(.emCircuito, .emVoo) #projetoIris {
+    width: min(850px, 96%);
+    max-height: 50%;
+  }
+}
+
+#projetoIris {
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  transform: none;
+  contain: none;
+  isolation: isolate;
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .mundo.emProjeto:not(.emCircuito, .emVoo) #projetoIris {
+    margin-inline: 0;
+  }
+}
