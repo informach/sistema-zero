@@ -104,6 +104,29 @@ async function avancarComEnter(page) {
   assert.equal(await page.locator('.kz-dig-letra[data-estado="feita"]').count(), 1)
 }
 
+async function abrirPessoal(page, nome) {
+  await page.getByRole('button', { name: 'Programas', exact: true }).click()
+  await page.locator('.kz-programas--menu').getByRole('button', { name: nome, exact: true }).click()
+}
+async function conferirGeometria(page) {
+  await abrirPessoal(page, 'Geometria')
+  const letras = page.locator('.kz-plano text')
+  await letras.first().waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const alturas = await letras.evaluateAll((ns) => ns.map((n) => n.getBBox().height))
+  assert.ok(
+    alturas.length >= 3 && alturas.every((h) => h > 0 && h < 2),
+    'os rótulos dos vértices devem caber na malha de 16 × 12',
+  )
+}
+async function encerrarSlides(page) {
+  await abrirPessoal(page, 'Slides')
+  await page.getByLabel('Título do slide').fill('Meu projeto')
+  await page.getByRole('button', { name: 'Apresentar', exact: true }).click()
+  await page.getByRole('button', { name: 'Encerrar', exact: true }).click()
+  await page.getByLabel('Título do slide').waitFor()
+  assert.equal(await page.getByLabel('Título do slide').inputValue(), 'Meu projeto')
+}
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/meu-computador-browser.tsx',
@@ -116,6 +139,26 @@ await runKidsComponentBrowser(
       fotos: process.argv.includes('--fotos'),
       aoMesmoTempo: 3,
       roteiros: FAIXAS.filter((faixa) => !soFaixa || faixa === soFaixa).flatMap((faixa) => [
+        ...(FAIXAS.indexOf(faixa) >= 3
+          ? [
+              {
+                nome: `PcGeometria-${faixa}`,
+                endereco: `faixa=${faixa}`,
+                toques: conferirGeometria,
+                larguras: [1440, 834, 390, '320x568'],
+              },
+            ]
+          : []),
+        ...(FAIXAS.indexOf(faixa) >= 2
+          ? [
+              {
+                nome: `PcSlides-${faixa}`,
+                endereco: `faixa=${faixa}`,
+                toques: encerrarSlides,
+                larguras: [1440, 390],
+              },
+            ]
+          : []),
         {
           nome: `PcMesa-${faixa}`,
           endereco: `faixa=${faixa}`,

@@ -38,7 +38,7 @@ export function Matematica({ n, arquivo: f, mudar, tela }: Ferramenta & { tela: 
   }
   return (
     <>
-      <div ref={ref}>
+      <div ref={ref} className={fluxo ? undefined : 'kz-lab'}>
         {fluxo ? (
           <Diagrama key={versao} tela={tela} projeto={{ ...d, mudar }} />
         ) : (

@@ -23,6 +23,10 @@ export function vetor(svg: SVGSVGElement) {
       'font-family',
       'font-weight',
       'stroke-dasharray',
+      'text-anchor',
+      'paint-order',
+      'stroke-linecap',
+      'stroke-linejoin',
     ])
       el.setAttribute(p, estilo.getPropertyValue(p))
   })
