@@ -116,6 +116,19 @@ export class NativeOwnGamificationService {
         source.frames.study.verifiedActor.supportCaseId !== null,
     }
   }
+  /** A abertura do relógio precisa da mesma geração verificada que as demais gravações. */
+  async firstUsageClock(actor: LearningDeliveryActor) {
+    if (actor.kind !== 'learner_profile') throw new NativeOwnGamificationUnavailableError()
+    const { context, supportView } = await this.currentView(actor, 'kids')
+    if (
+      supportView ||
+      context.identity.kind !== 'learner_profile' ||
+      context.identity.profileId !== actor.actor.profileId
+    )
+      throw new NativeOwnGamificationUnavailableError()
+    return context
+  }
+
   /** Apenas contexto de apresentação: não lê XP, não concede ferramentas nem celebra faixa. */
   async platformContext(actor: LearningDeliveryActor): Promise<KidsPlatformContext> {
     const { context } = await this.currentView(actor, 'kids')
