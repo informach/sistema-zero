@@ -63,12 +63,13 @@ export async function carregarAcervo(
   signal: AbortSignal,
   ilha: number,
   arquivoLocal: string,
+  temAvatar: () => boolean = () => false,
 ) {
   const manifesto = typeof ARQUIPELAGO_ARTE === 'undefined' ? null : ARQUIPELAGO_ARTE
   const pacotes: Pacote[] = manifesto
     ? [...manifesto.pacotes]
     : [{ setor: 'comum', arquivo: arquivoLocal }]
-  const ordem = ['comum', ilha ? 'bosque' : 'faisca', ilha ? 'faisca' : 'bosque']
+  const ordem = ['comum', ilha ? 'bosque' : 'faisca', ilha ? 'faisca' : 'bosque', 'substituto']
   pacotes.sort((a, b) => ordem.indexOf(a.setor) - ordem.indexOf(b.setor))
   const inicio = performance.now()
   let worker: Worker | undefined
@@ -80,10 +81,14 @@ export async function carregarAcervo(
     }
   }
   const tempos = []
+  const fila = new AbortController()
+  const cancelar = () => fila.abort(signal.reason)
+  if (signal.aborted) cancelar()
+  else signal.addEventListener('abort', cancelar, { once: true })
   async function buscar(p: Pacote) {
     const t = performance.now()
     const r = await fetch(new URL(p.arquivo, import.meta.url), {
-      signal,
+      signal: fila.signal,
       integrity: p.integridade ?? '',
     })
     if (!r.ok) throw Error('Modelos indisponíveis • ' + p.setor)
@@ -95,17 +100,27 @@ export async function carregarAcervo(
       throw Error('Pacote incompleto • ' + p.setor)
     return { dados, rede: performance.now() - t }
   }
-  // No máximo dois pacotes em trânsito. Enquanto a ilha atual é preparada,
-  // buscar a vizinha. A ativação espera todos os apoios e colisores.
+  // Duas leituras no máximo. Depois de abrir o acervo comum, priorizar
+  // a ilha do save. Não transferir o substituto se o avatar já estiver pronto.
+  const pendentes = new Map<number, ReturnType<typeof buscar>>()
+  function agendar(i: number) {
+    const p = pacotes[i]
+    if (!p || pendentes.has(i) || p.setor === 'substituto') return
+    const leitura = buscar(p)
+    pendentes.set(i, leitura)
+    void leitura.catch(() => {})
+  }
   try {
-    let proximo = buscar(pacotes[0]!)
+    signal.throwIfAborted()
+    agendar(0)
+    agendar(1)
     for (let i = 0; i < pacotes.length; i++) {
-      const { dados, rede } = await proximo
+      const pacote = pacotes[i]!
+      if (pacote.setor === 'substituto' && temAvatar()) continue
+      const { dados, rede } = await (pendentes.get(i) ?? buscar(pacote))
+      pendentes.delete(i)
       signal.throwIfAborted()
-      if (i + 1 < pacotes.length) {
-        proximo = buscar(pacotes[i + 1]!)
-        void proximo.catch(() => {})
-      }
+      agendar(i + 2)
       const t = performance.now()
       const instalar = (m: Malha) => {
         if (!signal.aborted && !Object.hasOwn(destino, m.id)) destino[m.id] = montarGeometrias(m)
@@ -133,6 +148,8 @@ export async function carregarAcervo(
     }
     return { tempos, total: performance.now() - inicio }
   } finally {
+    signal.removeEventListener('abort', cancelar)
+    fila.abort()
     worker?.terminate()
   }
 }

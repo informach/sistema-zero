@@ -1028,6 +1028,7 @@ jobs:
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/arquipelago_test
       - name: Cliente e recuperação com API e banco
+        id: ensaios
         working-directory: packages/arquipelago
         run: bun test tests
         env:
@@ -1042,18 +1043,36 @@ jobs:
         working-directory: packages/arquipelago
         run: node node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Aventura compilada nas duas ilhas com entrada por teclado e toque
+        id: controles
         working-directory: packages/arquipelago
         run: bun run test:aventura
         env:
           ROTA: controles
           LIST: faisca
       - name: Nove atrações e castelo com decodificação local
+        id: parque
         working-directory: packages/arquipelago
         run: bun run test:aventura
         env:
           ROTA: parque
           LIST: visionario
           SEM_WORKER: '1'
+      - name: Referência espacial e repetição de comandos nas duas ilhas
+        id: repeticao
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: repetir
+          LIST: construtor
+      - name: Relatório de engenharia da aventura
+        if: always()
+        working-directory: packages/arquipelago
+        run: node playground/relatorio-aventura.mjs
+        env:
+          ENSAIOS: ${{ steps.ensaios.outcome }}
+          CONTROLES: ${{ steps.controles.outcome }}
+          PARQUE: ${{ steps.parque.outcome }}
+          REPETICAO: ${{ steps.repeticao.outcome }}
       - name: Recuperação de tempo no navegador
         working-directory: packages/arquipelago
         run: bun run test:tempo-browser
