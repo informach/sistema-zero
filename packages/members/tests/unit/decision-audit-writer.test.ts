@@ -242,3 +242,30 @@ test('erro do lote de mapas não desfaz o primeiro nem confirma uma parte do lot
   expect((await pending).map((r) => r.status)).toEqual(['fulfilled', 'rejected', 'rejected'])
   expect(writes.map((r) => r.length)).toEqual([1, 2])
 })
+
+test('banco ocupado limita os commits sem segurar a rajada até o fim da primeira gravação', async () => {
+  const hold = Promise.withResolvers<void>()
+  const batches: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    batches.push(rows.map((r) => r.id))
+    if (batches.length === 1) await hold.promise
+  })
+  const first = writer.append(mapRead(), 'map_read')
+  await Bun.sleep(35)
+  const rows = Array.from({ length: 23 }, () => mapRead())
+  const sibling = mapRead(actorUserId, randomUUID())
+  await Promise.all([...rows, sibling].map((r) => writer.append(r, 'map_read')))
+  expect(
+    batches
+      .slice(1)
+      .map((b) => b.length)
+      .sort((a, b) => a - b),
+  ).toEqual([1, 7, 16])
+  expect(batches).toContainEqual([sibling.id])
+  expect(batches.slice(1).flat().sort()).toEqual([...rows, sibling].map((r) => r.id).sort())
+  hold.resolve()
+  await first
+  const normal = Array.from({ length: 5 }, () => mapRead())
+  await Promise.all(normal.map((r) => writer.append(r, 'map_read')))
+  expect(batches.slice(-2).map((b) => b.length)).toEqual([1, 4])
+})
