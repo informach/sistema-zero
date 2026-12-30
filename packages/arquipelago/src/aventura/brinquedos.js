@@ -645,7 +645,7 @@ function cameraDoVeiculo(id, a) {
     case 'balanco':
       return [1.6, 3.4, 8.2]
     case 'toboga':
-      return [7.6, 2.8, -3.9]
+      return [-6.4, 2.5, -3.2]
     case 'baloes':
       return [6 * sin(a), 1.48, 6 * cos(a)]
     case 'carrossel':
