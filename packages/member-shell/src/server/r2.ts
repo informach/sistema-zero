@@ -435,10 +435,11 @@ async function putRestrictedObject(
   etag?: string,
   signal?: AbortSignal,
   failureScope: 'private' | 'ugc' = 'private',
+  confirmar?: (versao: string) => void,
 ): Promise<boolean> {
   const key = normalizeKey(input.key)
   try {
-    await getClient(cfg).send(
+    const gravado = await getClient(cfg).send(
       new PutObjectCommand({
         Bucket: cfg.bucket,
         Key: key,
@@ -452,6 +453,7 @@ async function putRestrictedObject(
       }),
       { abortSignal: signal },
     )
+    if (gravado.ETag) confirmar?.(gravado.ETag)
     return true
   } catch (error) {
     if (
@@ -867,8 +869,20 @@ export async function lerDiscoUgc(key: string, anterior: string | null, limite: 
     throw e
   }
 }
-export function gravarDiscoUgc(input: R2PutObjectInput, versao: string) {
-  if (versao === 'novo') return r2CreateObjectUgc(input)
-  if (!/^"[a-f0-9-]+"$/i.test(versao)) throw Error('Versão inválida')
-  return putRestrictedObject(requireUgcR2Config(), input, false, versao, undefined, 'ugc')
+export function gravarDiscoUgc(
+  input: R2PutObjectInput,
+  versao: string,
+  confirmar: (versao: string) => void,
+) {
+  const novo = versao === 'novo'
+  if (!novo && !/^"[a-f0-9-]+"$/i.test(versao)) throw Error('Versão inválida')
+  return putRestrictedObject(
+    requireUgcR2Config(),
+    input,
+    novo,
+    novo ? undefined : versao,
+    undefined,
+    'ugc',
+    confirmar,
+  )
 }

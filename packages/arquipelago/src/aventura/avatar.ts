@@ -96,6 +96,12 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
           'correr_frente',
           'pulo_no_ar',
           'sentado',
+          'nadar',
+          'boiar',
+          'entrar_na_agua',
+          'sair_da_agua',
+          'andar_na_agua',
+          'sentado_no_barco',
           'subir_escada',
           'escorregar',
         ].includes(clip.name)
@@ -117,6 +123,13 @@ export async function vestirAvatar(avatar: AvatarDoJogo, signal: AbortSignal) {
     signal.addEventListener('abort', soltar, { once: true })
     return {
       grupo,
+      flutuacao() {
+        const peso = (nome: string) => {
+          const acao = acoes.get(nome)
+          return acao?.isRunning() ? acao.getEffectiveWeight() : 0
+        }
+        return Math.min(0.94, 0.94 * peso('boiar') + 0.82 * peso('nadar'))
+      },
       animar(movendo: boolean, correndo: boolean, noAr: boolean, dt: number, pose?: string) {
         const proxima =
           acoes.get(

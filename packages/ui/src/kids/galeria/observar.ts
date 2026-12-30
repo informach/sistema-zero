@@ -1,7 +1,6 @@
-/** A primeira leitura da galeria pode chegar antes do salvamento no outro aparelho
- * (10 s de espera no Estúdio, mais o envio). Reconfere com folga e para quando
- * a galeria fica ociosa. O editor mantém a revisão que a criança está editando. */
-export function watchStudioGallery(
+/** A primeira leitura pode terminar antes de outro aparelho enviar. Enquanto a galeria
+ * está visível, verifica também os envios tardios. Cada ferramenta preserva seu editor. */
+export function watchCreationGallery(
   pull: () => Promise<void>,
   host: Pick<
     Window,
@@ -10,8 +9,8 @@ export function watchStudioGallery(
   page: Pick<Document, 'visibilityState' | 'addEventListener' | 'removeEventListener'> = document,
   now = Date.now,
 ) {
-  const delays = [18_000, 60_000]
-  let next = 0
+  const interval = 12_000
+  let delay = interval
   let last = -Infinity
   let timer: number | undefined
   let busy = false
@@ -25,12 +24,11 @@ export function watchStudioGallery(
   }
   function schedule() {
     clear()
-    if (!available() || busy || next >= delays.length) return
+    if (!available() || busy) return
     timer = host.setTimeout(() => {
       timer = undefined
-      next++
       void refresh()
-    }, delays[next])
+    }, delay)
   }
   async function refresh() {
     if (busy || !available()) return
@@ -38,8 +36,9 @@ export function watchStudioGallery(
     last = now()
     try {
       await pull()
+      delay = interval
     } catch {
-      // A lista local continua disponível. A próxima leitura usa a mesma fila.
+      delay = Math.min(60_000, delay * 2)
     } finally {
       busy = false
       schedule()
@@ -54,7 +53,7 @@ export function watchStudioGallery(
       if (timer === undefined) schedule()
       return
     }
-    next = 0
+    delay = interval
     clear()
     void refresh()
   }

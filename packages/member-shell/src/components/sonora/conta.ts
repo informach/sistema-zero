@@ -349,11 +349,11 @@ export class ContaSonora {
     this.mudou(db, duplicada ? { original: id, nova: duplicada.id } : undefined)
     if (duplicada) this.enviar(duplicada.id)
   }
-  atualizar() {
+  atualizar(background = false) {
     if (this.lendo) return this.lendo
     this.falha = false
     this.recusada = false
-    this.estado('guardando')
+    if (!background) this.estado('guardando')
     this.lendo = this.conciliar()
       .then(() => !this.falha && !this.fechada)
       .catch((erro) => {

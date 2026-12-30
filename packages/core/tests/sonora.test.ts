@@ -47,6 +47,20 @@ for (const band of AGE_BANDS)
     expect(() =>
       parseFaiscaGameState(atividade.config, { ...estado, play: { ...play, id: 'outro' } }),
     ).toThrow()
+    if (SONORA[band].sequencia) {
+      const camadas = structuredClone(estado)
+      if (camadas.play.mechanic !== 'sonora') throw Error('Mecânica incorreta')
+      const nova = camadas.play.arranjo
+      nova.seq = []
+      nova.partes = [
+        { camadas: true, mel: [0], bat: [1], fx: [0], bass: [], duracoes: [[0, 0, 3]] },
+      ]
+      const avaliar = () =>
+        evaluateLearningNoServidor(bloco, { momento: 0, estado0: JSON.stringify(camadas) }).passed
+      expect(avaliar()).toBe(false)
+      nova.partes[0]?.bat.push(8)
+      expect(avaliar()).toBe(true)
+    }
     const extra = structuredClone(a)
     if (SONORA[band].sequencia) extra.partes[0]?.mel.push(3)
     else extra.seq.push([1, 0])

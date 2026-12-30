@@ -14,7 +14,8 @@ import { GaleriaDeDesenhos } from './galeria-de-desenhos'
  * comum das quatro ferramentas. Sem faixa (a Família, a Escola), vale a do Realizador.
  */
 export function GalleryScreen(): JSX.Element {
-  const { adapter, gallery, takeInitialIntent, initialIntentVersion } = usePintaApp()
+  const { adapter, gallery, persistence, takeInitialIntent, initialIntentVersion } = usePintaApp()
+  useEffect(() => persistence.watchGallery?.(), [persistence])
   const faixa = useCreatorPresentation()?.band ?? 'realizador'
   const completos = usePintaGallery((state) => state.assets)
   const regionCards = usePintaGallery((state) => state.regionCards)

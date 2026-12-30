@@ -185,3 +185,31 @@ describe('chrome do host — editor', () => {
     expect(screen.queryByRole('link', { name: 'Voltar para Criar' })).toBeNull()
   })
 })
+
+it('a galeria observa a conta até abrir o editor, que explica o conflito sem depender do mouse', async () => {
+  const stop = mock(() => {})
+  const watchGallery = mock(() => stop)
+  const persistence = {
+    ...createMemoryPersistence([createPixelSpriteAsset({ name: 'nave', frameSize: 32 })]),
+    watchGallery,
+  }
+  const text = 'Volte à galeria para separar as duas versões.'
+  const { chrome } = chromeWith({
+    status: { tone: 'warn', icon: 'alert', label: 'Duas versões', text },
+  })
+  const { unmount } = render(
+    <PintaHostChromeProvider value={chrome}>
+      <PintaApp persistence={persistence} />
+    </PintaHostChromeProvider>,
+  )
+  await esperarGaleria()
+  expect(watchGallery).toHaveBeenCalledTimes(1)
+  await abrirNave()
+  expect(stop).toHaveBeenCalledTimes(1)
+  expect(screen.getByText(text)).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: COPY.editor.back }))
+  await esperarGaleria()
+  expect(watchGallery).toHaveBeenCalledTimes(2)
+  unmount()
+  expect(stop).toHaveBeenCalledTimes(2)
+})

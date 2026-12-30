@@ -72,7 +72,8 @@ const active = ACTIVITY_REVISION_ACTIVE
 /**
  * A importação do Explorador preserva as revisões anteriores e suas tentativas.
  * Assim que todas as paradas estiverem publicadas uma vez cada, a biblioteca
- * inteira mostra somente a nova composição. Vale antes de paginar e também em
+ * inteira mostra a nova composição e as três missões extras da ilha do Laboratório.
+ * As missões não contam para completar a edição dos jogos. Vale antes de paginar e também em
  * Aprender. Uma atividade avulsa continua acessível pelo próprio id.
  */
 const expedicoes = FAISCA_TRAILS.filter(
@@ -86,7 +87,7 @@ export const LIBRARY_COMPOSITION = sql`case l.slug
         sql`, `,
       )
       return sql`when ${slug} then (
-      r.title in (${titles}) or not exists (
+      r.title in (${titles}) or r.title ~ '^Laboratório [123] · .+' or not exists (
         select 1 from members.activity_libraries edition
         join members.activities a on a.library_id=edition.id
         join members.activity_revisions r on r.id=a.current_revision_id

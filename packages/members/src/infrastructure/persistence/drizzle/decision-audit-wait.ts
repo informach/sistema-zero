@@ -10,12 +10,15 @@ export function observeAuditWait(pool: PgClient, logger: Logger) {
   async function sample() {
     if (busy || performance.now() < next) return
     busy = true
-    next = performance.now() + 30_000
+    const started = performance.now()
+    next = started + 30_000
     try {
       const [counts] = await pool`
         select count(*)::int as active,
           count(*) filter (where wait_event like 'WAL%' or wait_event = 'SyncRep')::int as wal,
-          count(*) filter (where wait_event_type = 'Lock')::int as locks
+          count(*) filter (where wait_event_type = 'Lock')::int as locks,
+          count(*) filter (where wait_event_type = 'IO')::int as io,
+          round(1000 * extract(epoch from clock_timestamp() - min(query_start)))::int as oldest_ms
         from pg_stat_activity
         where datname = current_database() and usename = current_user
           and state = 'active' and pid <> pg_backend_pid()
@@ -25,6 +28,10 @@ export function observeAuditWait(pool: PgClient, logger: Logger) {
           active: counts.active,
           wal: counts.wal,
           locks: counts.locks,
+          io: counts.io,
+          // Separar a duração observada pelo PostgreSQL da espera da própria sonda.
+          oldestStatementMs: counts.oldest_ms,
+          sampleMs: Math.round(performance.now() - started),
         })
     } catch {
       // A amostragem não participa da decisão nem do resultado da gravação.

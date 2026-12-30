@@ -35,7 +35,8 @@ import { musicasProntas } from './prontas'
 const XILOFONE = '/ilustra/explorador/s-xilofone.svg'
 const NESTE_COMPUTADOR = 'Suas músicas estão guardadas só neste computador.'
 const FICAM_AQUI = 'Suas músicas ficam guardadas neste computador.'
-const DUAS_VERSOES = 'Uma música mudou em dois lugares. Guardamos as duas para você escolher.'
+const DUAS_VERSOES =
+  'A música mudou em duas telas. Sua edição está na cópia. A outra ficou na música original.'
 const NAO_ABRIRAM = 'Suas músicas não abriram agora'
 const CONTINUAM_AQUI = 'Elas continuam guardadas neste computador.'
 const ESTADO = {

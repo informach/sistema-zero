@@ -9,6 +9,7 @@ import {
   type PensaBoardView,
   PensaBoardViewSchema,
 } from '@sistemazero/core/pensa'
+import { watchCreationGallery } from '@sistemazero/ui/kids/galeria/caixa'
 import { nomeLivre } from '@sistemazero/ui/kids/galeria/nomes'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PensaApiError, type PensaTransport } from '../core/types'
@@ -85,13 +86,22 @@ export function usePensaBoard(
     },
     [dono, confirmDocument],
   )
+  const listRequest = useRef(0)
   const refresh = useCallback(async () => {
     if (singleBoard) return
+    const request = ++listRequest.current
     const rows = PensaBoardListSchema.parse(await transport.request('/boards'))
-    if (!active.current) return
-    setItems(rows)
+    if (!active.current || request !== listRequest.current) return
+    setItems((previous) => (JSON.stringify(previous) === JSON.stringify(rows) ? previous : rows))
+    setError((previous) => (previous === LISTA_PARADA ? null : previous))
     setListed(true)
   }, [transport, singleBoard])
+  useEffect(() => {
+    if (singleBoard || readOnly || board || busy || loading || !listed) return
+    return watchCreationGallery(async () => {
+      if (!lock.current && !current.current) await refresh()
+    })
+  }, [board, busy, listed, loading, readOnly, refresh, singleBoard])
   useEffect(() => {
     active.current = true
     let mounted = true

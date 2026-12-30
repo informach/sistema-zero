@@ -315,3 +315,27 @@ for (const map of [true, false]) {
     expect(writes).toHaveLength(3)
   })
 }
+
+test('três gravações lentas concentram a fila do perfil, sem bloquear outra criança', async () => {
+  const wait = Promise.withResolvers<void>()
+  const batches: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    batches.push(rows.map((r) => r.id))
+    if (batches.length <= 3) await wait.promise
+  })
+  // Primeiro mapa isolado, lote normal de quatro e lote de dezesseis sob pressão.
+  const pending = Array.from({ length: 21 }, () => writer.append(mapRead(), 'map_read'))
+  expect(batches.map((b) => b.length)).toEqual([1, 4, 16])
+  await Bun.sleep(65)
+  const a = mapRead(),
+    b = mapRead(),
+    other = mapRead(actorUserId, randomUUID())
+  const one = writer.append(a, 'map_read')
+  await writer.append(other, 'map_read')
+  await Bun.sleep(28)
+  const two = writer.append(b, 'map_read')
+  expect(batches.slice(3)).toEqual([[other.id]])
+  wait.resolve()
+  await Promise.all([...pending, one, two])
+  expect(batches.slice(4)).toEqual([[a.id, b.id]])
+})

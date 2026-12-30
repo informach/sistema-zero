@@ -795,6 +795,7 @@ describe('createCloudMirroredMoldaPersistence', () => {
   })
 
   test('base vencida (`onStale`): a versão da nuvem vira cópia, a marca avança e o daqui sobe de novo; versão igual só avança a marca', async () => {
+    const copies: string[] = []
     const mine = model('casa', 2000)
     const theirs: MoldaAsset = { ...mine, updatedAt: 2500 }
     const local = fakeLocal([mine])
@@ -804,6 +805,7 @@ describe('createCloudMirroredMoldaPersistence', () => {
     const { cloud, uploads } = fakeCloud(remote)
     const marks = createMemorySyncedMarks()
     const mirrored = createCloudMirroredMoldaPersistence({
+      onConflictCopy: (name) => copies.push(name),
       local,
       cloud,
       viewerId: 'perfil-1',
@@ -814,6 +816,7 @@ describe('createCloudMirroredMoldaPersistence', () => {
     await uploads.get(mine.id)?.onStale?.({ itemId: mine.id })
     const assets = await local.loadAll()
     expect(assets.map((a) => a.name).sort()).toEqual(['casa', 'casa-copia'])
+    expect(copies).toEqual(['casa-copia'])
     expect(marks.revision(mine.id)).toBe(4)
     expect((await uploads.get(mine.id)?.produce())?.meta?.baseRevision).toBe(4)
 
@@ -827,6 +830,7 @@ describe('createCloudMirroredMoldaPersistence', () => {
     )
     const marks2 = createMemorySyncedMarks()
     const mirrored2 = createCloudMirroredMoldaPersistence({
+      onConflictCopy: (name) => copies.push(name),
       local: local2,
       cloud: cloud2,
       viewerId: 'perfil-1',
@@ -835,6 +839,7 @@ describe('createCloudMirroredMoldaPersistence', () => {
     await mirrored2.save(same)
     await uploads2.get(same.id)?.onStale?.({ itemId: same.id })
     expect((await local2.loadAll()).map((a) => a.name)).toEqual(['ceu'])
+    expect(copies).toHaveLength(1)
     expect(marks2.revision(same.id)).toBe(7)
   })
 

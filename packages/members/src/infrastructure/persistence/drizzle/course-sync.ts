@@ -350,6 +350,10 @@ export async function executeCourseSync(
         current.revision,
         randomUUID(),
         lesson.document,
+        // Só as cópias privadas verificadas pelo Admin podem admitir um modelo novo.
+        promotionSource && request.media.promotion?.verifiedPintaModels
+          ? { verifiedPintaModels: request.media.promotion.verifiedPintaModels }
+          : undefined,
       )
       const issues = await drafts.validate(
         lesson.row.id,

@@ -11,8 +11,9 @@ import {
   RotateCcw,
   Trash2,
 } from 'lucide-react'
+import { useState } from 'react'
 import { Arte, Espaco } from './arte'
-import { efeitos, sample, tambores, timbres } from './motor.js'
+import { canais, copiarPista, efeitos, sample, tambores, timbres, tipos } from './motor.js'
 import { corDoSom, ICONES_DOS_EFEITOS, iconeDoSom, Regua } from './pistas'
 
 export const LETRAS = 'ABCDEFGH'
@@ -62,7 +63,7 @@ function Onda({ p, n }) {
 }
 
 /** O som que a criança escolhe agora: o instrumento, os sons para experimentar ou o efeito. */
-export function Sons({ p, faixa, canal, editar, ouvir, fx, audio, baixarEfeito }) {
+export function Sons({ p, faixa, canal, editar, ouvir, fx, audio, resumo, baixarEfeito }) {
   const sequencia = SONORA[p.band].sequencia > 0
   // Do Arquiteto em diante o Ouvir sai da tela.
   const comOuvir = !desde(faixa, 'arquiteto')
@@ -158,11 +159,13 @@ export function Sons({ p, faixa, canal, editar, ouvir, fx, audio, baixarEfeito }
     )
   }
   return (
-    <Cartao titulo={canal === 3 ? 'Baixo' : 'Mixagem'} className="son-texto">
+    <Cartao titulo={canal === 3 ? 'Baixo' : resumo} className="son-texto">
       <p>
         {canal === 3
           ? 'As notas do baixo soam duas oitavas abaixo da melodia.'
-          : 'Ajuste cada pista. O controle Pan move o som para a esquerda ou para a direita.'}
+          : !SONORA[p.band].mixagem
+            ? 'Toque em uma parte para editar. Use o fone para ouvir só uma pista.'
+            : 'Ajuste cada pista. O controle Pan move o som para a esquerda ou para a direita.'}
       </p>
       {SONORA[p.band].mixagem ? (
         <Botao
@@ -187,7 +190,46 @@ export function Sons({ p, faixa, canal, editar, ouvir, fx, audio, baixarEfeito }
 }
 
 /** As partes da música, do Inventor em diante. */
-export function Partes({ p, parte, irParte, duplicar, remover }) {
+function CopiarPista({ p, parte, canal, editar, irParte }) {
+  const [destino, set] = useState(null)
+  const substituir = destino !== null && p.partes[destino]?.[tipos[canal]].length > 0
+  function copiar(j) {
+    editar((q) => copiarPista(q.partes[parte], q.partes[j], canal))
+    irParte(j)
+  }
+  return (
+    <div className="son-copia">
+      <b>
+        Copiar {canais[canal]} de {LETRAS[parte]} para
+      </b>
+      {substituir ? (
+        <>
+          <Botao papel="outro" onClick={() => copiar(destino)}>
+            Substituir em {LETRAS[destino]}
+          </Botao>
+          <Botao papel="outro" onClick={() => set(null)}>
+            Cancelar
+          </Botao>
+        </>
+      ) : (
+        p.partes.map((_, i) =>
+          i === parte ? null : (
+            <button
+              type="button"
+              className="son-ficha"
+              key={LETRAS[i]}
+              aria-label={`Copiar ${canais[canal]} para ${LETRAS[i]}`}
+              onClick={() => (p.partes[i][tipos[canal]].length ? set(i) : copiar(i))}
+            >
+              {LETRAS[i]}
+            </button>
+          ),
+        )
+      )}
+    </div>
+  )
+}
+export function Partes({ p, parte, irParte, duplicar, remover, canal, editar }) {
   const cabem = SONORA[p.band].partes
   const cheia = p.partes.length >= cabem
   return (
@@ -233,6 +275,12 @@ export function Partes({ p, parte, irParte, duplicar, remover }) {
           onClick={remover}
         />
       </div>
+      {canal !== 4 && p.partes.length > 1 && p.partes[parte][tipos[canal]].length > 0 && (
+        <CopiarPista
+          key={`${canal}-${parte}-${p.partes.length}`}
+          {...{ p, parte, canal, editar, irParte }}
+        />
+      )}
     </Cartao>
   )
 }

@@ -1,5 +1,8 @@
 import { acoesLivres, reproduzir, type SimConfig } from '@sistemazero/core/activity-games/simulador'
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
+import { chaveLivre } from '../livre'
 import { catalogo, type Editor } from './catalogo'
+import { disponivel, preservarOcultos, reunir, vazio } from './conciliar'
 import { type Arquivo, criar, type Dados, type Disco, type Marca, pagina } from './modelo'
 
 const cores: Record<string, string> = {
@@ -65,7 +68,9 @@ export function importar(c: SimConfig, registro: string | null): Disco {
 }
 
 export type Registro = Disco & { conta?: Disco }
-export function discoLocal(chave: string) {
+type Origem = { perfil: string; faixa: AgeBand; legado: (faixa: AgeBand) => Disco }
+
+export function discoLocal(chave: string, origem?: Origem) {
   let banco: Promise<IDBDatabase> | undefined
   function conectar() {
     banco ??= new Promise<IDBDatabase>((ok, erro) => {
@@ -87,15 +92,54 @@ export function discoLocal(chave: string) {
         let valor: Registro
         t.oncomplete = () => ok(valor)
         t.onabort = () => erro(t.error)
-        leitura.onsuccess = () => {
+        function gravar(antes: Registro | undefined, migrando = false) {
           try {
-            const antes: Registro | undefined = leitura.result
-            valor = aplicar(antes)
-            if (antes && !antes.conta) perfis.put(antes, chave + ':antes-da-nuvem')
-            if (valor !== antes) perfis.put(valor, chave)
+            if (!origem || !antes) {
+              valor = aplicar(antes)
+              if (antes && !antes.conta) perfis.put(antes, chave + ':antes-da-nuvem')
+              if (valor !== antes) perfis.put(valor, chave)
+              return
+            }
+            const faixa = origem.faixa
+            const vista = {
+              ...disponivel(antes, faixa),
+              conta: disponivel(antes.conta ?? vazio, faixa),
+            }
+            valor = aplicar(vista)
+            if (migrando || valor !== vista)
+              perfis.put(
+                {
+                  ...preservarOcultos(antes, valor, faixa),
+                  conta: preservarOcultos(antes.conta ?? vazio, valor.conta ?? vazio, faixa),
+                },
+                chave,
+              )
           } catch (e) {
             t.abort()
             erro(e)
+          }
+        }
+        leitura.onsuccess = () => {
+          if (leitura.result || !origem) return gravar(leitura.result)
+          // Ler as origens e criar o disco compartilhado na mesma transação. As
+          // cópias antigas permanecem intactas, mesmo que falte espaço na gravação.
+          const pedidos = AGE_BANDS.map((f) => perfis.get(chaveLivre(origem.perfil, f)))
+          pedidos[pedidos.length - 1]!.onsuccess = () => {
+            try {
+              const registros: Registro[] = pedidos.map(
+                (r, i) => r.result ?? origem.legado(AGE_BANDS[i]!),
+              )
+              gravar(
+                {
+                  ...reunir(registros),
+                  conta: reunir(registros.map((d) => d.conta ?? vazio)),
+                },
+                true,
+              )
+            } catch (e) {
+              t.abort()
+              erro(e)
+            }
           }
         }
       })

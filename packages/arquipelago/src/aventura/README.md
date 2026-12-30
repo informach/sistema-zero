@@ -62,3 +62,54 @@ Os retratos em `retratos.json` foram renderizados em fundo transparente a partir
 - Os registros novos ficam no campo opcional `aventura.livro` do salvamento existente. A mudança de faixa só invalida a ordem de convites ainda não concluída e o rascunho da missão em curso. Os convites podem ser refeitos sem desmontar a festa.
 
 Para validar, rode os testes de jornada, parque e contratos, faça a travessia, complete as duas pistas, saia no meio da horta e reabra o mesmo perfil. Confira a cesta, a missão refeita, o acesso ao Bosque e a retomada das construções. Verifique teclado e toque, inclusive com menos movimento.
+
+## Os sinais da Íris
+
+Malhas de `informach/artes-3d`, árvore `727155d0182f4f3899ece1dddef8bb3e7a198c7f`.
+
+- `siri` — `bichos/caranguejo.glb`
+- `estrelaMar` — `bichos/estrela_do_mar.glb`
+- `tartaruga` — `bichos/tartaruga_marinha.glb`
+- `praieira` — `cidade/props_praia/glb/barraca_praia_mesa.glb`
+- `aerostato` — `cidade/aeronaves/glb/dirigivel_arco_iris.glb`
+- `fantasia` — `cidade/fantasia/glb/arvore_fabulosa_pacote.glb`
+- `rodaVento` — `cidade/fazenda/glb/catavento_torre.glb`
+- `girassois` — `cidade/fazenda/glb/talhao_girassol_florido.glb`
+- `pipa` — `cidade/parque_objetos/glb/estatua_crianca_pipa.glb`
+- `casaLilas` — `cidade/predios_magicos/glb/casa_cogumelo_lilas.glb`
+- `lanterna` — `cidade/props_lazer/glb/lanterna_pedra.glb`
+- `lanternas` — `cidade/props_lazer/glb/poste_lanternas_chinesas.glb`
+- `varal` — `cidade/props_lazer/glb/varal_lanternas_7m.glb`
+- `magenta` — `cidade/vegetacao/glb/cogumelo_conico_magenta.glb`
+- `azul` — `cidade/vegetacao/glb/cogumelo_redondo_azul.glb`
+- `sapo` — `bichos/sapo.glb`
+
+### Como jogar e verificar
+
+- Entre por **Diário → Os sinais da Íris**, pelo mapa ou a pé. Os locais 14 e 15 de cada ilha ficam ligados às trilhas. O acesso ao Bosque continua dependendo da ponte.
+- Cada peça avança de 1 a 3 e retorna a 1. Use os controles por toque, clique ou as teclas 1, 2 e 3. Faísca tem indicação permanente e Explorador usa bolinhas. Construtor trabalha com quantidades, Inventor com o ciclo e Arquiteto com o modelo invertido. Visionário liga peças vizinhas e Realizador fecha o ciclo. Em uma nova tentativa, a ordem do desenho muda.
+- O rascunho em `livro.sinais` mantém a regra da faixa em que começou. O próximo desenho usa a faixa atual. `sinais.test.ts` percorre todos os estados dos quatro lugares nas três variações para cada faixa.
+- Depois de resolver, siga a pista até o animal e guarde a lembrança. As quatro lembranças, a bandeira e as seis páginas liberam a carta. A colheita, a missão da Capi e o piquenique continuam independentes.
+- Com os quatro sinais, escolha o desenho e a cor no Farol. Confira a bandeira no Farol, na entrada dos dois lotes e no dirigível. No passeio, experimente as quatro vistas, o pouso, o modo de movimento reduzido e a reabertura do perfil. A posição no ar nunca é gravada.
+
+## Água nas duas primeiras ilhas
+
+No mapa, abra **Porto do Nico**, **Rio das Estrelas** ou **Lago da Lua**. Teste **Nadar**, **Voltar à margem**, a canoa, o controle por toque e as setas. Quem entra a pé pode voltar ao último ponto seguro em terra. No passeio, **Sair** retorna ao ponto de embarque. A opção **Menos movimento** inicia a canoa no modo manual, mantém a orientação da câmera e suspende ondas, balanço, espuma animada e respingos. O percurso guiado segue disponível.
+
+- A origem das artes é a árvore `3c2ccd1583104aab88e0710615388f9b9b666a4a` de `biblioteca_aventura` em `informach/artes-3d`. As texturas `agua_caustica`, `agua_espuma` e `agua_ondas_normal` foram convertidas de PNG para WebP. O casco e o remo vêm de `templo/objetos/glb/canoa.glb` e `templo/objetos/glb/remo_canoa.glb`, com o remo separado para a animação.
+- O avatar usa os clipes do perfil. O nível da água e o leito em `aguas.ts` orientam a flutuação, as cores da superfície, as colisões com o relevo e o calado da canoa. A travessia entre as ilhas continua vinculada à missão da Capi e ao Farol.
+- Rode `bun test tests/aguas.test.ts` no pacote. Verifique também a travessia a pé pela passarela do rio nos dois sentidos, a passagem da canoa sob ela, a saída do lago pela margem e a reabertura do jogo após fechar na água.
+
+## Quintal e câmera
+
+- A casa inicial tem o quarto mobiliado e o terreno livre. Os objetos salvos são do jogador. Em Jardim, Guardar plantas mostra uma prévia e só altera a cópia em edição quando confirmado. Use Desfazer ou saia sem salvar para cancelar.
+- A câmera fica em Câmera. Escolha Mover ou Girar e inclinar e arraste, ou use os botões. Q e E giram 45°, as setas deslocam a vista, + e − mudam o zoom e 0 enquadra a grade. Há zoom de pinça. O segundo dedo cancela o toque de construção até que todos saiam da tela.
+- Passear usa os colisores do rascunho. Voltar a construir mantém a câmera e o histórico da edição. A posição de teste e as alterações só afetam o lote salvo após Salvar.
+- Validar nas duas ilhas com perfil novo e antigo, inclusive uma planta colocada pela criança, troca de faixa, cancelamento da prévia e reabertura após salvar.
+
+## O segundo mapa da Íris
+
+- O Diário abre o acervo, as doze expedições, seis observações de fauna e cinco segredos. A sugestão do dia é opcional. A travessia segue a história da Capi e do Farol. A vista aérea, os atalhos e a retomada também respeitam a ponte.
+- Os IDs em expedicoes.ts são persistentes. Não reordenar a lista. As versões, os rascunhos e os recordes ficam em aventura.mapa. Fotografias não entram no salvamento. A primeira versão recuperável da casa é a que já existia antes da primeira edição com esse recurso. Restaurar só altera o rascunho até Salvar.
+- cenariosMapa.js reúne as praças, as trilhas e os modelos otimizados de informach/artes-3d (biblioteca e biblioteca_aventura). Ao mover uma plataforma, atualizar também o colisor e sincronizar o mundo físico antes de consultar o piso.
+- Rodar bun test tests/segundo-mapa.test.ts. Em cada faixa, retomar uma página, estrear, experimentar outra composição e rever a estreia. Conferir também as duas pistas, o álbum, a irrigação e o retorno da câmera ao sair do mapa.

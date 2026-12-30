@@ -13,6 +13,7 @@ import type {
 import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
+import { watchCreationGallery } from '@sistemazero/ui/kids/galeria/caixa'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { concluirMolda } from '../../lib/arquipelago-molda'
@@ -39,6 +40,7 @@ import {
 } from '../../lib/studio-game-marks'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
+import { CopyNotice } from './copy-notice'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { ExploradorHostDaFerramenta } from './explorador-host'
 import { quietGuardianInbox } from './faisca-tool-host'
@@ -169,6 +171,7 @@ export function MoldaClient({
   const { setWorkspaceActive } = useFocusMode()
   // A tela da Faísca: o "Me ajuda" na barra e, com a oficina aberta, sem o menu do Kids.
   const [workspaceOpen, setWorkspaceOpen] = useState(false)
+  const [copy, setCopy] = useState<{ owner: typeof cloud; name: string } | null>(null)
   const { askHelp, ajuda } = useAjudaAoLado('molda', presentation?.band, workspaceOpen, viewerId)
   // Os arquivos que o responsável mandou pela aba "Criações" do Família: a galeria importa como
   // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
@@ -217,6 +220,11 @@ export function MoldaClient({
   // resolver tudo liberado no servidor e a oficina trocaria de ferramentas no meio.
   const [previewLevel] = useState(() => searchParams.get('nivel'))
   const handoff = usePensaMissionHandoff(taskId, 'molda', viewerId)
+  useEffect(() => {
+    const refresh = persistence?.refreshGallery
+    if (workspaceOpen || taskId || !cloud?.supported || !refresh) return
+    return watchCreationGallery(() => refresh(true))
+  }, [cloud, persistence, workspaceOpen, taskId])
   // "Continuar no Estúdio" quando a próxima missão é em outra oficina.
   const navigate = useCallback((path: string) => router.push(path), [router])
   const outline = usePensaMissionOutline(handoff.data, viewerId)
@@ -327,6 +335,7 @@ export function MoldaClient({
         setCloud(nextCloud)
         setPersistence(
           createCloudMirroredMoldaPersistence({
+            onConflictCopy: (name) => setCopy({ owner: nextCloud, name }),
             local,
             // A geração seguinte entra no MESMO espelho. Sem ela, uma criação promovida
             // sairia do inventário v1 e a reconciliação a leria como ausente.
@@ -516,6 +525,9 @@ export function MoldaClient({
     // comunidade, e idêntica à da espera anterior — é o que faz a troca ser
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
+      {copy && copy.owner === cloud && (
+        <CopyNotice tool="molda" name={copy.name} close={() => setCopy(null)} />
+      )}
       {loadError ? (
         <FerramentaNaoAbriu ferramenta="molda" tentarDeNovo={() => void loadMolda()} />
       ) : mod === null ? (

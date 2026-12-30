@@ -418,7 +418,7 @@
   isolation: isolate;
   overflow: hidden;
   flex: 1;
-  min-height: 18.75rem;
+  min-height: 13rem;
   border-radius: 1.375rem;
   background: #3437af;
 }
@@ -545,51 +545,172 @@
   display: grid;
   gap: 0.625rem;
 }
-.son-sequencia > ol {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+.son-detalhe.son-cartao {
+  flex: none;
+  gap: 0.75rem;
+}
+.son-duracao,
+.son-copia,
+.son-folhas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.625rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  justify-content: space-between;
 }
-.son-sequencia > ol[data-cabem="12"] {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+.son-copia {
+  justify-content: start;
 }
-.son-sequencia li,
-.son-guardado {
+.son-copia b {
+  flex-basis: 100%;
+}
+.son-folhas {
+  margin-inline-start: auto;
+}
+.son-duracao .son-ficha,
+.son-copia .son-ficha {
+  flex: 1 0 max-content;
+  min-width: 2.75rem;
+  white-space: nowrap;
+  padding-inline: 0.375rem;
+}
+.son-casa > span {
+  position: relative;
+}
+.son-casa[data-continua] > span {
+  margin-left: -6px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.son-casa[data-longa] > span {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.son-casa[data-selecionada] > span {
+  box-shadow:
+    inset 0 -4px var(--sz-ink),
+    inset 0 3px var(--sz-ink);
+}
+.son-alca {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 42%;
+  max-width: 1.5rem;
+  cursor: ew-resize;
+  touch-action: none;
   display: grid;
   place-items: center;
-  width: 100%;
-  height: 3.875rem;
-  border-radius: 1rem;
 }
-.son-vazio {
-  box-sizing: border-box;
-  border: 2.5px dashed #9fb0cc;
+.son-alca::after {
+  content: "";
+  width: 4px;
+  height: 52%;
+  border-radius: 4px;
+  background: #0f1a3399;
+}
+.son-casa:has(.son-alca) svg {
+  margin-right: 24%;
+  width: 1rem;
+}
+.son-camadas {
+  container-type: inline-size;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(4.25rem, 1.65fr) repeat(var(--son-colunas), minmax(2.75rem, 1fr));
+  gap: 0.5rem;
+}
+.son-camadas .son-passo {
+  height: 2.75rem;
+  border-radius: var(--fx-raio);
   color: var(--sz-ink-muted);
-  font-weight: 900;
+}
+.son-camadas .son-passo[data-agora],
+.son-faixa[aria-pressed="true"],
+.sonora :is(.son-camadas, .son-mixagem) .kz-quadrado[aria-pressed="true"] {
+  background: var(--kz-acao-suave);
+  color: var(--sz-action);
+}
+.son-faixa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font: inherit;
+  font-size: 0.94rem;
+  min-height: 2.75rem;
+  color: var(--sz-ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: var(--fx-raio);
+  cursor: pointer;
+}
+.son-faixa svg {
+  color: var(--tom);
+  width: 1.25rem;
 }
 .son-guardado {
-  padding: 0;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 4rem;
+  flex-direction: column;
+  border-radius: var(--fx-raio);
+  padding: 0 0 0.25rem;
   border: 0;
   background: var(--cor);
   box-shadow: inset 0 -5px 0 #0d143c30;
   color: #0f1a33;
   cursor: pointer;
   touch-action: manipulation;
+  font: inherit;
+  line-height: 1.1;
+  font-size: 1rem;
+}
+.son-guardado > i {
+  position: absolute;
+  bottom: 0.5rem;
+  height: 3px;
+  border-radius: 4px;
+  background: currentColor;
+}
+.son-guardado[data-vazio] {
+  background: var(--sz-ground);
+  border: 2px dashed var(--sz-line);
+  box-shadow: none;
+  color: var(--sz-ink-muted);
+}
+.son-guardado[data-alvo] {
+  outline: 3px solid var(--sz-action);
+  outline-offset: 1px;
 }
 .son-guardado[data-agora] {
-  translate: 0 -4px;
-  box-shadow:
-    inset 0 -5px 0 #0d143c30,
-    0 0 0 3px var(--sz-action);
+  box-shadow: inset 0 -6px var(--sz-action);
 }
-.son-sequencia li svg {
-  width: 1.75rem;
-  height: 1.75rem;
+.son-guardado svg {
+  width: 1.375rem;
+  height: 1.375rem;
 }
-
+@container (width < 610px) {
+  .son-faixa {
+    flex-direction: column;
+    font-size: 0.75rem;
+    gap: 0.125rem;
+  }
+}
+@container sonora (width < 50rem) {
+  .son-camadas {
+    grid-template-columns: 4.25rem repeat(var(--son-colunas), minmax(2.75rem, 1fr));
+    gap: 0.375rem;
+  }
+  .son-faixa {
+    flex-direction: column;
+    font-size: 0.75rem;
+    gap: 0.125rem;
+  }
+}
 /* ── A mixagem ── */
 .son-mixagem {
   display: flex;
@@ -599,21 +720,23 @@
 }
 .son-mixagem__pistas {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   flex: 1;
-  gap: 0.875rem;
+  gap: 0.5rem;
 }
 .son-mixagem__pistas > section {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
   min-width: 0;
-  padding: 0.875rem;
+  padding: 0.375rem 0.75rem;
   border-radius: var(--fx-raio-carta);
   background: var(--sz-ground);
-  box-shadow: inset 0 5px 0 var(--cor);
+  box-shadow: inset 5px 0 0 var(--cor);
 }
 .son-mixagem__nome {
+  flex: 0 0 8.625rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -637,23 +760,39 @@
 .son-mixagem__nome > svg:first-child {
   color: var(--cor);
 }
-.son-mixagem__barras {
-  display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
-  flex: 1;
+.son-trechos {
+  display: flex;
+  flex: 1 1 7rem;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.375rem 0.25rem 0.625rem;
+}
+.son-trechos .son-trecho {
+  flex: 1 0 3rem;
+  flex-direction: column;
+  gap: 0;
+  padding: 0.125rem 0.25rem;
+  font-size: 0.875rem;
+}
+.son-trechos .son-trecho[data-agora] {
+  outline: 2px solid var(--sz-action);
+}
+.son-trechos .son-trecho svg {
+  width: 100%;
+  height: 2rem;
+  fill: var(--cor);
+}
+.son-mesa-mix {
+  flex: 0 1 25rem;
+  display: flex;
   align-items: center;
-  gap: 3px;
-  min-height: 2.75rem;
-  max-height: 15.625rem;
-  padding: 0.375rem 0;
+  gap: 0.875rem;
+  flex-wrap: wrap;
 }
-.son-mixagem__barras > i {
-  border-radius: 4px;
-  background: #b9c6d9;
+.son-mesa-mix .son-regua {
+  flex: 1 1 7.5rem;
 }
-.son-mixagem__barras > i[data-som] {
-  background: var(--cor);
-}
+
 .son-mixagem .son-regua b {
   color: inherit;
 }
@@ -667,7 +806,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.625rem;
-  margin-top: auto;
+  flex: 1 1 8rem;
 }
 .son-balanco {
   display: flex;
@@ -817,14 +956,12 @@
       --son-casa: 2.75rem;
     }
     & .son-palco {
-      min-height: 11.875rem;
+      min-height: 9.5rem;
     }
     & .son-sequencia .kz-ouvir {
       display: none;
     }
-    & .son-sequencia :is(li, .son-guardado) {
-      height: 3.25rem;
-    }
+
     & .son-transporte {
       padding-top: 0.375rem;
     }
@@ -898,9 +1035,6 @@
       height: 1.625rem;
     }
   }
-  .son-mixagem__pistas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* Tablet em pé: os sons em cima, o trabalho e, no fim, as partes. */
@@ -950,9 +1084,7 @@
     flex: none;
     height: 20.625rem;
   }
-  .son-sequencia > ol[data-cabem="12"] {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
+
   .sonora[data-sequencia] .son-transporte > fieldset {
     margin-inline: auto;
   }
@@ -1068,17 +1200,7 @@
     width: 1.625rem;
     height: 1.625rem;
   }
-  .son-sequencia > ol[data-cabem] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-  .son-sequencia li,
-  .son-guardado {
-    height: 3.375rem;
-  }
-  .son-mixagem__pistas {
-    grid-template-columns: minmax(0, 1fr);
-  }
+
   .son-tocar {
     flex: 1 1 100%;
     gap: 0.625rem;
@@ -1138,5 +1260,134 @@
   .son-zappy[data-dancando],
   .son-espaco:has([data-dancando]) .son-solta {
     animation: none;
+  }
+}
+.son-folhas {
+  width: 100%;
+}
+.son-duracao .son-ficha {
+  flex-direction: column;
+}
+.son-duracao .son-ficha i {
+  height: 4px;
+  border-radius: 4px;
+  background: currentColor;
+}
+.son-guardado:not([data-vazio]):has(i) svg {
+  height: 1.125rem;
+}
+.son-guardado > i {
+  bottom: 0.45rem;
+}
+.son-detalhe .kz-linha,
+.son-sequencia > .kz-linha {
+  flex-wrap: wrap;
+}
+.son-detalhe .kz-nome,
+.son-sequencia .kz-nome {
+  overflow-wrap: normal;
+}
+.son-acoes .kz-quadrado[aria-pressed="true"] {
+  background: var(--kz-acao-suave);
+  color: var(--sz-action);
+}
+.son-escolhas[data-instrumentos] .son-ficha span {
+  white-space: nowrap;
+}
+@container sonora (62.5rem <= width < 74rem) {
+  .sonora[data-sequencia] .son-mesa.son-mesa {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  .sonora[data-sequencia] .son-cartao {
+    padding-inline: 0.875rem;
+  }
+}
+@container sonora (width < 62.5rem) {
+  .son-trabalho > .son-detalhe {
+    flex-flow: row wrap;
+    align-items: center;
+    padding: 0.375rem 0 0.625rem;
+    box-shadow: none;
+    margin: 0;
+    background: none;
+  }
+  .son-trabalho > .son-detalhe .son-duracao {
+    flex: 1 1 16rem;
+  }
+  .son-trabalho > .son-detalhe .kz-botao {
+    margin: 0 0 0 auto;
+    padding-inline: 0.75rem;
+  }
+}
+@container sonora (width < 40rem) {
+  .son-trabalho > .son-detalhe .son-duracao {
+    order: 2;
+    flex-basis: 100%;
+  }
+  .son-duracao .son-ficha {
+    font-size: 1rem;
+  }
+  .son-sequencia .kz-nome {
+    font-size: 1.125rem;
+  }
+  .son-sequencia .kz-apoio {
+    font-size: 0.875rem;
+  }
+  .sonora[data-sequencia] .son-palco {
+    height: 18rem;
+  }
+  .sonora[data-sequencia] .son-barra {
+    height: 5.5rem;
+  }
+  .son-trabalho .son-trechos {
+    flex: 1 1 100%;
+  }
+}
+@media (height < 52rem) and (width >= 62.5rem) {
+  .sonora[data-sequencia] .son-guardado {
+    height: 2.875rem;
+  }
+  .son-guardado:not([data-vazio]):has(i) svg {
+    display: none;
+  }
+  .sonora[data-sequencia] .son-camadas {
+    row-gap: 0.25rem;
+  }
+  .sonora[data-sequencia] .son-sequencia {
+    gap: 0;
+  }
+  .sonora[data-sequencia] .son-palco {
+    min-height: 9rem;
+  }
+  .sonora[data-sequencia] .son-detalhe {
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+  }
+  .sonora[data-sequencia] .son-cartao .son-instrumento {
+    height: 3rem;
+  }
+  .sonora[data-sequencia] .son-escolhas[data-instrumentos] > .son-ficha {
+    min-height: 4.75rem;
+    gap: 0.125rem;
+  }
+}
+/* Abrir o detalhe não deve deslocar as notas sob o dedo. */
+@container sonora (width >= 62.5rem) {
+  .sonora:not([data-sequencia]) .son-lado:has(.son-partes) {
+    contain: size;
+    overflow-y: auto;
+    margin: -0.5rem;
+    padding: 0.5rem 0.5rem 0.875rem;
+  }
+  .son-lado:has(.son-partes) .son-cartao {
+    flex-shrink: 0;
+  }
+}
+@container sonora (62.5rem <= width < 74rem) {
+  .sonora[data-sequencia] .son-acoes > .kz-botao {
+    padding-inline: 0.625rem;
+  }
+  .sonora[data-sequencia] .son-pistas.kz-abas button {
+    padding-inline: 0.5rem;
   }
 }

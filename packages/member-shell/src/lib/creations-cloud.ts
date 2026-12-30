@@ -91,6 +91,7 @@ export interface CloudSyncState {
   /** Recado na linguagem da criança (nunca a mensagem crua do servidor). */
   lastError: string | null
   deviceOnly?: true
+  pintaConflict?: true
   /**
    * Virada, lote V6: a fonte das criações está em pausa para a virada. O trabalho fica neste
    * aparelho e a fila tenta de novo sozinha; o selo diz isso com calma (`CLOUD_MESSAGES.migrating`).
@@ -196,7 +197,7 @@ export interface CreationsCloud {
   readonly pintaCausal?: PintaCausalCloud
   reportPintaQueue?(
     ids: readonly string[],
-    status: 'saving' | 'offline' | 'error' | 'saved' | 'device-only',
+    status: 'saving' | 'offline' | 'error' | 'saved' | 'device-only' | 'conflict',
     error?: string,
   ): void
   /** A nuvem funciona neste navegador? (`CompressionStream`; sem ele, tudo vira no-op). */
@@ -717,7 +718,7 @@ export function createCreationsCloud(options: {
       }
   const pending = new Map<string, Job>()
   let pintaPending = new Set<string>()
-  let pintaQueueStatus: Pick<CloudSyncState, 'status' | 'lastError'> = {
+  let pintaQueueStatus: Pick<CloudSyncState, 'status' | 'lastError' | 'pintaConflict'> = {
     status: 'idle',
     lastError: null,
   }
@@ -822,6 +823,7 @@ export function createCreationsCloud(options: {
       next.status === state.status &&
       next.pending === state.pending &&
       next.deviceOnly === state.deviceOnly &&
+      next.pintaConflict === state.pintaConflict &&
       next.lastError === state.lastError &&
       next.lastSavedAt === state.lastSavedAt &&
       next.migrating === state.migrating
@@ -1938,7 +1940,7 @@ export function createCreationsCloud(options: {
           pintaCausal,
           reportPintaQueue(
             ids: readonly string[],
-            status: 'saving' | 'offline' | 'error' | 'saved' | 'device-only',
+            status: 'saving' | 'offline' | 'error' | 'saved' | 'device-only' | 'conflict',
             error?: string,
           ) {
             if (
@@ -1948,7 +1950,8 @@ export function createCreationsCloud(options: {
               return
             pintaPending = new Set(ids)
             pintaQueueStatus = {
-              status: status === 'device-only' ? 'idle' : status,
+              status: status === 'device-only' ? 'idle' : status === 'conflict' ? 'error' : status,
+              pintaConflict: status === 'conflict' ? true : undefined,
               lastError: error ?? null,
             }
             for (const id of ids) seen.add(id)

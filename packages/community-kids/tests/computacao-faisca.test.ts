@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { describe, expect, spyOn, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
@@ -408,7 +408,7 @@ test('as seis paradas abrem no convite, passam à rodada e voltam ao mapa, sem v
   }
 })
 
-test('a rodada começada volta como estava, também com o rascunho da versão anterior', async () => {
+describe('a rodada começada volta como estava, também com o rascunho da versão anterior', () => {
   type Caso = [number, number, Record<string, unknown>, Record<string, unknown>]
   const basico: Caso[] = [
     [0, 1, { filled: ['press', null] }, { filled: ['press', null] }],
@@ -440,17 +440,22 @@ test('a rodada começada volta como estava, também com o rascunho da versão an
     [4, 2, { card: 'kite', printed: true }, { mode: '', card: '' }],
     [5, 1, { used: ['ball', 'name'] }, { used: ['name'] }],
   ]
-  for (const [nivel, casos] of Object.entries({ basico, intermediario, avancado }))
-    for (const [jogo, r, guardada, esperada] of casos)
-      for (const draft of [
-        { r, ...guardada },
-        { r, s: guardada },
-      ]) {
-        const inicio = { stars: r, drafts: { [jogo]: draft } }
-        const tela = abrirTela('faisca', nivel as 'basico' | 'intermediario' | 'avancado', inicio)
-        await abrirRodada(tela, 'faisca', jogo)
-        expect(JSON.parse(String(tela.correr('JSON.stringify(s)')))).toMatchObject(esperada)
-      }
+  // Separar níveis e formatos para que 48 telas independentes não dividam um só prazo.
+  const cenarios = { basico, intermediario, avancado }
+  for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
+    for (const anterior of [true, false]) {
+      test(`${nivel} · rascunho ${anterior ? 'anterior' : 'atual'}`, async () => {
+        expect(cenarios[nivel].length).toBeGreaterThan(0)
+        for (const [jogo, r, guardada, esperada] of cenarios[nivel]) {
+          const draft = anterior ? { r, ...guardada } : { r, s: guardada }
+          const inicio = { stars: r, drafts: { [jogo]: draft } }
+          const tela = abrirTela('faisca', nivel, inicio)
+          await abrirRodada(tela, 'faisca', jogo)
+          expect(JSON.parse(String(tela.correr('JSON.stringify(s)')))).toMatchObject(esperada)
+        }
+      })
+    }
+  }
 })
 
 // Os scripts dividem o mesmo escopo: uma função repetida troca a da tela comum sem avisar.
