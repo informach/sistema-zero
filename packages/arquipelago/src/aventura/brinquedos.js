@@ -544,10 +544,13 @@ export function construirParque({ scene, solid, land, baloes }) {
       estante.position.x = aberto ? 99 : 102
       segredo.setEnabled(!aberto)
     },
-    mostrar(user, torre) {
-      parque.visible = Math.hypot(user.x - 70, user.z - 18) < 184
-      castelo.visible = Math.hypot(user.x - 112, user.z + 102) < 187
-      const dentro = user.x > 96 && user.x < 128 && user.z < -87 && user.z > -117
+    mostrar(user, torre, ilhaAerea = -1) {
+      // A vista geral pode estar a uma ilha de distância do avatar.
+      parque.visible = ilhaAerea >= 0 ? ilhaAerea === 0 : Math.hypot(user.x - 70, user.z - 18) < 184
+      castelo.visible =
+        ilhaAerea >= 0 ? ilhaAerea === 0 : Math.hypot(user.x - 112, user.z + 102) < 187
+      if (ilhaAerea >= 0) torre = false
+      const dentro = ilhaAerea < 0 && user.x > 96 && user.x < 128 && user.z < -87 && user.z > -117
       fachada.visible = !dentro
       adarve.visible = torre || !dentro
       alas.visible = !torre
