@@ -12,7 +12,7 @@ Usar um vídeo pra seu filho observar, comparar, descobrir e explicar o que ente
 
 ### Assiste comigo?
 
-Escolha um vídeo, uma história ou uma propaganda. Se seu filho quase nunca chama, comece por “Sem convite”.
+Escolha uma situação e veja o que seu filho pode responder. Se ele quase nunca chama, comece por “Sem convite”.
 
 Quando ele te mostrar um vídeo, conte o que você viu e pergunte onde ele tá olhando. Não dá pra sentar agora? Deixe uma pista, volte pro que tava fazendo e depois peça pra ele contar o que descobriu.
 

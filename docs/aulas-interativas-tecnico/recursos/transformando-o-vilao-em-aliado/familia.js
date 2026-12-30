@@ -117,24 +117,34 @@ const cenas = {
       ],
     ],
     [
-      'Anúncio',
-      'fone',
-      '“Com esse fone você me ouve até no meio do barulho!” O influenciador oferece um cupom. Ele só testou o microfone num quarto quieto.',
-      ['“Esse vídeo tem parceria?”', '“Dá pra ouvir como fica na rua?”', '“Então é tudo mentira.”'],
+      'O polvo',
+      'polvo',
+      'Seu filho viu sozinho um vídeo que mostra como o polvo muda de cor. Agora vocês estão jantando.',
+      [
+        '“O que você aprendeu hoje?”',
+        '“Como é que o polvo muda de cor?”',
+        '“Eu vi que ele tem uns saquinhos de cor na pele.”',
+      ],
       [
         [
-          '“Tem. Tá escrito ali.”',
-          'A relação comercial importa. Ainda é preciso procurar uma demonstração independente.',
+          '“Nada.”',
+          'A pergunta ficou parecendo prova. Pergunte de uma coisa que apareceu no vídeo.',
         ],
         [
-          '“Aqui ele nem saiu de casa.”',
-          'Vocês distinguiram o que foi mostrado do que foi prometido. Procurem um teste comparável sem clicar na oferta.',
+          '“Ele estica uns saquinhos na pele e a cor aparece!”',
+          'Ele lembrou, organizou as ideias e explicou com as palavras dele.',
         ],
         [
-          '“Mas nem viu o vídeo todo!”',
-          'Uma propaganda pode conter dados verdadeiros. Escolham uma afirmação e confiram juntos.',
+          '“É, eu vi também.”',
+          'Dessa vez, quem explicou foi você. Faça uma pergunta e deixe a explicação com ele.',
         ],
       ],
+      ['“Eu também não sei. Vamos procurar no vídeo?”', '“Deixa que eu te conto essa parte.”'],
+      [
+        'Ele volta pro vídeo já sabendo o que procurar. Depois, peça pra explicar tudo do começo.',
+        'Ele fica sabendo, mas não procurou. Se ele topar, achem juntos esse pedaço no vídeo.',
+      ],
+      'E se ele não souber dizer como a cor some?',
     ],
     [
       'Sem convite',

@@ -39,18 +39,18 @@ const variacoes = [
   ],
   [
     'fala',
-    'O vídeo chegou por mensagem',
-    'Seu filho mandou uma gravação de uma manobra de skate. Quando você viu, ele já tinha saído.',
-    'Como retomar sem pedir uma explicação?',
+    'Você não viu o vídeo',
+    'Sua filha viu um vídeo sobre vulcões enquanto você trabalhava. Você não sabe nada do que passou nele.',
+    'Como pedir pra ela te explicar?',
     [
-      '“Eu achei que ele ia cair naquela última!”',
-      '“Vi o vídeo. Quer ver comigo de novo quando chegar?”',
+      '“Eu nunca entendi por que o vulcão explode. Você me explica?”',
+      '“Me conta o vídeo inteiro, do começo.”',
     ],
     [
-      'Um detalhe mostra que você viu de verdade. Deixe que ele decida se quer contar alguma coisa.',
-      'O convite abre outra chance. Se ele preferir seguir o dia, você pode simplesmente guardar o detalhe.',
+      'Você não precisa saber a resposta. Ela ensina, você escuta e pergunta do que ficou curioso.',
+      'Contar tudo de uma vez é difícil. Se ela travar, escolha um pedacinho. “De onde sai a lava?”',
     ],
-    'Que comentário você faria com as suas palavras?',
+    'Que pergunta você faria sobre o último vídeo que seu filho viu?',
   ],
   [
     'jogar',

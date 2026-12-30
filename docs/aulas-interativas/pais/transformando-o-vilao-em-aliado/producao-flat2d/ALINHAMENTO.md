@@ -27,7 +27,7 @@ A primeira e a última aula se encontram na mesma cozinha. O adulto parte de uma
 | 1 | Reconhecer um interesse em uma cena real | A diferença nas janelas vira assunto entre pai e filho no dia seguinte. | Registra no mapa o que já sabe sobre os interesses e os usos da tela. Pode completar depois. |
 | 2 | Manter um pedido em mente diante de um imprevisto | Uma notificação encobre o bilhete com dois pedidos | Percebe que foi preciso lembrar de algo enquanto a atenção se voltava a outra tarefa. |
 | 3 | Experimentar a mesma estrada com três apoios diferentes | A criança vê uma receita e desenha três bolos | Reconhece o que a criança decidiu e que parte da atividade ou da conversa orientou a tentativa. |
-| 4 | Ver um avião ao lado do filho | O vídeo de skate chegou quando o adulto estava ocupado | Retoma um detalhe sem exigir uma explicação. |
+| 4 | Ver um avião ao lado do filho e pedir a explicação do polvo | A filha viu o vídeo dos vulcões enquanto o adulto trabalhava | Pergunta com curiosidade e deixa a explicação com a criança. |
 | 5 | Perceber uma mudança na curva | A partida seguinte é em equipe e já não cabe no horário | Combina uma saída sem abandonar a equipe. |
 | 6 | Dar vez ao filho na chamada | Ele pede ajuda para contar | Oferece uma pista e deixa o filho escolher quanto contar. |
 | 7 | Conferir uma comparação | O resultado do amigo foi diferente | Distingue o que viu em uma tentativa de uma regra para todas. |

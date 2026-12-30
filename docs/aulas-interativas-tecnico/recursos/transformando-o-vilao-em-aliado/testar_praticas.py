@@ -248,6 +248,11 @@ with sync_playwright() as pw:
                 act(['resposta1','depois0'])
                 assert 'Você reconheceu' in frame.locator('#area').inner_text()
                 check()
+                act(['aba2','resposta0'])
+                assert 'parecendo prova' in frame.locator('#area').inner_text()
+                act(['resposta1','depois0'])
+                assert 'já sabendo o que procurar' in frame.locator('#area').inner_text()
+                check()
                 act(['aba0','resposta1','depois1'])
             if n==5:
                 for x,desc in [(0,'logo no começo'),(2,'mais longe'),(1,'completar a curva')]:
