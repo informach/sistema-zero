@@ -1,3 +1,4 @@
+import { JanelaDoPedidoDeJogo } from '@sistemazero/member-shell/components/multiplayer-pedido'
 import type { createRoomPlayer, RoomPlayerState } from '@sistemazero/studio/multiplayer-room'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
@@ -62,8 +63,18 @@ const criarJogador: typeof createRoomPlayer = ({ onChange }) => {
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
+const pedido = new URLSearchParams(location.search).get('pedido')
 createRoot(root).render(
   <PecasDoKids>
-    <SalaDeJogo roomId={roomId} generation={1} buscar={buscar} criarJogador={criarJogador} />
+    {pedido === 'esperando-responsavel' || pedido === 'esperando-sala' || pedido === 'nao-deu' ? (
+      <JanelaDoPedidoDeJogo
+        janela={pedido}
+        onBotao={() => {
+          root.dataset.acionado = 'sim'
+        }}
+      />
+    ) : (
+      <SalaDeJogo roomId={roomId} generation={1} buscar={buscar} criarJogador={criarJogador} />
+    )}
   </PecasDoKids>,
 )

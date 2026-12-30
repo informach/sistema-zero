@@ -86,5 +86,40 @@ await runKidsComponentBrowser(
         }
       }
     }
+
+    // A janela de espera precisa permitir cancelar mesmo com o celular deitado.
+    for (const pedido of ['esperando-responsavel', 'esperando-sala', 'nao-deu']) {
+      await page.goto(origin + '/?pedido=' + pedido)
+      const janela = page.getByRole('dialog')
+      await janela.waitFor()
+      await assertFonts()
+      for (const faixa of faixas) {
+        await page.evaluate((valor) => {
+          document.documentElement.dataset.band = valor
+          document.getElementById('root').removeAttribute('data-acionado')
+        }, faixa)
+        for (const [width, height] of [
+          [320, 568],
+          [568, 320],
+          [834, 1112],
+          [1440, 900],
+        ]) {
+          await page.setViewportSize({ width, height })
+          const onde = [pedido, faixa, width].join('/')
+          await janela.getByRole('button').click({ timeout: 3000 })
+          const caixa = await janela.boundingBox()
+          assert.ok(
+            caixa &&
+              caixa.y >= 0 &&
+              caixa.x >= 0 &&
+              caixa.y + caixa.height <= height &&
+              caixa.x + caixa.width <= width,
+            onde,
+          )
+          assert.equal(await page.locator('#root').getAttribute('data-acionado'), 'sim', onde)
+          await page.locator('#root').evaluate((el) => el.removeAttribute('data-acionado'))
+        }
+      }
+    }
   },
 )
