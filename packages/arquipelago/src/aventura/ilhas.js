@@ -13,6 +13,8 @@ import {
   onda,
   passeio,
   praia,
+  rio,
+  sobrePassarela,
   trecho,
 } from './aguas'
 import { vestirAvatar } from './avatar'
@@ -507,16 +509,20 @@ export async function montarIlhas(el, perfil) {
     marcarDestino(x, z)
     camDirty = true
   }
-  function obstacles(x, z, r) {
+  function obstacles(x, z, r, caminhada = false) {
     return [...solids, ...buildings.flatMap((h) => h.colliders)]
       .filter(
-        (a) => abs(x - a.x) < r + a.w + a.d && abs(z - a.z) < r + a.d + a.w && a.hit.isEnabled(),
+        (a) =>
+          (!caminhada || a.hit !== aguas.piso) &&
+          abs(x - a.x) < r + a.w + a.d &&
+          abs(z - a.z) < r + a.d + a.w &&
+          a.hit.isEnabled(),
       )
       .map((a) => ({ ...a, s: sin(a.ang), c: cos(a.ang) }))
   }
   function openAt(x, z, list, pad = A.CORPO.raio + 0.1) {
     return (
-      dry(x, z) &&
+      (dry(x, z) || sobrePassarela(x, z, -pad)) &&
       !list.some((b) => {
         const dx = x - b.x,
           dz = z - b.z
@@ -569,6 +575,15 @@ export async function montarIlhas(el, perfil) {
       if (q && onDeck(q.x, q.z) && (!a || q.distanceTo(cam.position) < a.distanceTo(cam.position)))
         a = q
     }
+    if (user.y > 3.5) {
+      const p = caster.ray.intersectPlane(new T.Plane(new V(0, 1, 0), -rio.altura), new V())
+      if (
+        p &&
+        sobrePassarela(p.x, p.z) &&
+        (!a || p.distanceTo(cam.position) < a.distanceTo(cam.position))
+      )
+        return routeTo(p.x, p.z)
+    }
     for (const altura of [LAGO, MAR]) {
       const p = caster.ray.intersectPlane(new T.Plane(new V(0, 1, 0), -altura), new V())
       if (
@@ -595,7 +610,7 @@ export async function montarIlhas(el, perfil) {
     camDirty = true
     const dist = hypot(user.x - x, user.z - z)
     if (dist > 100) return toast('Escolha um ponto mais perto ou use o mapa.')
-    const list = obstacles(user.x, user.z, dist + 18),
+    const list = obstacles(user.x, user.z, dist + 18, true),
       end = nearestDry(x, z, list, 3)
     if (!end) return toast('Toque num lugar livre ao lado.')
     function straight(p, q) {
@@ -664,7 +679,11 @@ export async function montarIlhas(el, perfil) {
       beacon.rotation.x = -PI / 2
       beacon.castShadow = false
     }
-    beacon.position.set(x, max(nivel(x, z), terrain(x, z)) + 0.18, z)
+    beacon.position.set(
+      x,
+      (user.y > 3.5 && sobrePassarela(x, z) ? rio.altura : max(nivel(x, z), terrain(x, z))) + 0.18,
+      z,
+    )
   }
 
   // Construção e colisões dos dois lotes
@@ -1098,14 +1117,15 @@ export async function montarIlhas(el, perfil) {
     return true
   }
   let margemSegura = null,
-    entradaGuiada = false
+    entradaGuiada = null
+  let ultimoLimite = -10
   let molhado = false,
     nadando = false,
     mudouAgua = false,
     trocaAgua = -1
   function place(x, z, view = 0) {
     margemSegura = null
-    entradaGuiada = false
+    entradaGuiada = null
     molhado = nadando = false
     trocaAgua = -1
     mudouAgua = true
@@ -1690,7 +1710,7 @@ export async function montarIlhas(el, perfil) {
       main('arch', -151, -117, 5, 0, 0)
       main('surf', 124, 126, 7)
       main('lighthouse', 38, 198, 18)
-      putL('ship', 11, 261, 13, 0.92, 0, -0.23 - land(11, 261), 132)
+      putL('ship', 11, 261, 13, 0.92, 0.74, -0.23 - land(11, 261), 132)
       for (let j = 0; j < 7; j++) {
         putL('umb', 92 + j * 5, 156 - j * 3, 3.4, j)
         grove(110 + 4 * j, 146 - 4 * j, 7, 2)
@@ -1698,7 +1718,7 @@ export async function montarIlhas(el, perfil) {
       for (let j = 0; j < 6; j++) {
         const x = 25 + j * 6,
           z = 264 + rnd() * 4
-        putL('boat', x, z, 4, rnd() * 2, 0, -0.12 - land(x, z), 88)
+        putL('boat', x, z, 4, rnd() * 2, 0.84, -0.12 - land(x, z), 88)
       }
     } else {
       main('cabin', 10, -16, 7.5)
@@ -2525,7 +2545,7 @@ export async function montarIlhas(el, perfil) {
         camDirty = true
       },
     })
-    canoa = criarCanoa({ scene, shape, land })
+    canoa = criarCanoa({ scene, shape, land, enquadrar: aguas.enquadrar })
     const pts = []
     for (let j = 0; j < 900; j++)
       pts.push(-102 + between(-96, 96), land(-102, -636) + between(6, 86), -636 - between(16, 92))
@@ -3368,7 +3388,7 @@ export async function montarIlhas(el, perfil) {
   function embarcar(i) {
     remember()
     ride = canoa.iniciar(i, opts.reduce)
-    const p = passeio(i, 0)
+    const p = passeio(i, ride.fase)
     place(p.x, p.z)
     user.y = nivel(p.x, p.z)
     renderHUD()
@@ -4350,6 +4370,10 @@ export async function montarIlhas(el, perfil) {
     if (id === 'reduce') {
       opts.reduce = !opts.reduce
       if (ride?.atracao && opts.reduce) ride.lento = true
+      if (opts.reduce && ride?.type === 'sail') {
+        ride.camera = 0
+        ride.altura = 5.4
+      }
       if (ride?.atracao) renderHUD()
       save()
       modal('help')
@@ -4440,6 +4464,9 @@ export async function montarIlhas(el, perfil) {
       return
     }
     if (id === 'place') {
+      if (activeMap && !ponteAberta(g)) return
+      // Ao escolher outro destino, encerra o deslocamento antes de visitar.
+      if (ride?.type === 'cross' || ride?.type === 'sail') click('exitride')
       if (running || ride) return toast('Termine o passeio primeiro.')
       if (mission) {
         puzzleSigns()
@@ -4469,11 +4496,10 @@ export async function montarIlhas(el, perfil) {
       return
     }
     if (ride?.type === 'sail' && (id === 'remar' || id === 'guiar')) {
-      if (id === 'guiar') {
-        const i = ride.i
-        embarcar(i)
-        ride.guiado = true
-      } else ride.guiado = false
+      ride.guiado = id === 'guiar'
+      ride.vel = 0
+      io = {}
+      joy = [0, 0]
       renderHUD()
       return
     }
@@ -4482,7 +4508,7 @@ export async function montarIlhas(el, perfil) {
       remember()
       const origem = [praia, margemDoLago, { x: -34, z: 149 }][tipo]
       place(origem.x, origem.z, [PI, 0, PI / 2][tipo])
-      entradaGuiada = true
+      entradaGuiada = tipo
       user.angle = yaw + PI
       if (tipo === 1) irNaAgua(-89, -750)
       else if (tipo === 2) irNaAgua(centroDoRio(149), 149)
@@ -4497,7 +4523,7 @@ export async function montarIlhas(el, perfil) {
         remember()
         return
       }
-      const tipo = trecho(user.x, user.z)
+      const tipo = entradaGuiada ?? trecho(user.x, user.z)
       return visit(island(), tipo === 1 ? 2 : tipo === 2 ? 15 : island() ? 6 : 5)
     }
     if (id === 'exitride' && ride?.tipoParque) return desembarcar()
@@ -4703,7 +4729,7 @@ export async function montarIlhas(el, perfil) {
         click('exitride')
         return
       }
-      if (ride?.tipoParque && k === 'm' && !e.repeat) {
+      if ((ride?.tipoParque || ride?.type === 'sail') && k === 'm' && !e.repeat) {
         click('map')
         return
       }
@@ -4756,7 +4782,16 @@ export async function montarIlhas(el, perfil) {
     ouvir(window, 'pagehide', remember)
   }
   function remember() {
-    if (loaded && !editing && !mission && !ride && !naTorre && !molhado && dry(user.x, user.z)) {
+    if (
+      loaded &&
+      !editing &&
+      !mission &&
+      !ride &&
+      !naTorre &&
+      !molhado &&
+      dry(user.x, user.z) &&
+      !sobrePassarela(user.x, user.z)
+    ) {
       const p = [user.x, user.z, yaw].map((n) => Math.round(n * 100) / 100)
       if (g.pos?.every((n, j) => n === p[j])) return
       g.pos = p
@@ -4838,12 +4873,22 @@ export async function montarIlhas(el, perfil) {
       nz = user.z + delta.z
     if (ponteAberta(g) && nz < bz && nz > ez && abs(user.x) <= 2.18) nx = clamp(nx, -2.17, 2.17)
     if (!permitido(nx, nz)) {
+      if (molhado && time - ultimoLimite > 5) {
+        toast('Fim da área de nado. Vire ou volte à margem.')
+        ultimoLimite = time
+      }
+
       if (permitido(user.x, nz)) nx = user.x
       else if (permitido(nx, user.z)) nz = user.z
       else {
         nx = user.x
         nz = user.z
       }
+    }
+    if (molhado) {
+      // Encostar em um casco ou no limite interrompe a braçada e a esteira.
+      if (Math.abs(nx - user.x) < 0.0001) velocity.x = 0
+      if (Math.abs(nz - user.z) < 0.0001) velocity.z = 0
     }
     user.x = nx
     user.z = nz
@@ -4852,13 +4897,13 @@ export async function montarIlhas(el, perfil) {
     const agua = nivel(nx, nz)
     const flutuar = agua - 0.82 + onda(nx, nz, opts.reduce ? 0 : time, agua === LAGO)
     if (user.y < piso - 0.34) user.y = piso + 0.08
-    if (piso < flutuar && user.y < flutuar) {
+    if (piso < flutuar && (user.y < flutuar || (nadando && user.vy < 0))) {
       user.y = flutuar
       user.vy = 0
     }
     const dentro = user.y < agua - (molhado ? 0.025 : 0.095)
     const fundo = dentro && user.y < agua - (nadando ? 0.54 : 0.65)
-    if (!dentro && molhado) entradaGuiada = false
+    if (!dentro && molhado) entradaGuiada = null
     if (
       !dentro &&
       piso > agua + 0.34 &&
@@ -4867,7 +4912,7 @@ export async function montarIlhas(el, perfil) {
       !onDeck(nx, nz)
     ) {
       if (
-        !entradaGuiada &&
+        entradaGuiada === null &&
         (!margemSegura || hypot(margemSegura.x - nx, margemSegura.z - nz) > 0.8)
       )
         margemSegura = { x: nx, z: nz, yaw }
@@ -4993,20 +5038,21 @@ export async function montarIlhas(el, perfil) {
     let u = user,
       visibleCam = cam
     hero.visible = !editing
-    // Os clipes aquáticos têm a raiz abaixo dos ombros. Mantém a cabeça
-    // acima da superfície sem deslocar a cápsula que colide com o leito.
     hero.position.set(u.x, u.y, u.z)
     hero.rotation.set(0, u.angle, 0, 'YXZ')
     if (!ride && !naTorre && u.x > 97 && u.x < 127 && u.z < -89 && u.z > -115) {
       hero.position.y += abs(u.x - 112) < 2.35 ? 0.16 : 0.09
     }
     stepAnim(hero, !editing && !mission && hypot(velocity.x, velocity.z) > 0.14)
+    // Corrige a altura dos ombros sem deslocar a cápsula que colide com o leito.
     if (personalizado && !ride && !editing && !mission) hero.position.y += personalizado.flutuacao()
     shadow.position.set(
       u.x,
       plataforma >= 0 && emPista >= 0
         ? recantos.pistas[emPista].plataformas[plataforma].y + 0.03
-        : terrain(u.x, u.z) + 0.093,
+        : u.y > 3.5 && sobrePassarela(u.x, u.z)
+          ? rio.altura + 0.035
+          : terrain(u.x, u.z) + 0.093,
       u.z,
     )
     const i = island(),
@@ -5060,6 +5106,7 @@ export async function montarIlhas(el, perfil) {
         const h = terrain(mix(u.x, cam.position.x, k), mix(u.z, cam.position.z, k))
         cam.position.y = max(cam.position.y, u.y + high + (h + 0.58 - u.y - high) / k)
       }
+    if (molhado) aguas.enquadrar(cam, u)
     cam.lookAt(u.x, u.y + high, u.z)
     if (!editing && !mission && !ride && localSinal >= 0) {
       const p = lugares[localSinal]

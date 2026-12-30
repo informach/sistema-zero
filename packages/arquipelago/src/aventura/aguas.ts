@@ -3,7 +3,19 @@ import { ARQUIPELAGO, raioDoContorno } from '../sistemas/geografia-do-arquipelag
 export const MAR = 0.04
 export const LAGO = 12.91
 export const praia = { x: 23, z: 223 }
-export const rio = { x: -52, z: 186 }
+export const rio = { x: -52, z: 186, angulo: -0.21, altura: 4.25 }
+const cos = Math.cos(rio.angulo)
+const sen = Math.sin(rio.angulo)
+export function sobrePassarela(x: number, z: number, folga = 0) {
+  const dx = x - rio.x,
+    dz = z - rio.z
+  return (
+    Math.abs(dx * cos - dz * sen) <= 21.45 + folga && Math.abs(dx * sen + dz * cos) <= 2.15 + folga
+  )
+}
+export function distanciaDaPassarela(x: number, z: number) {
+  return Math.abs((x - rio.x) * sen + (z - rio.z) * cos)
+}
 export const margemDoLago = { x: -89, z: -739 }
 export const nomes = ['Mar da Faísca', 'Lago da Lua', 'Rio das Estrelas']
 export const centroDoRio = (z: number) => rio.x + 5.6 * Math.sin((z - rio.z) / 16)
@@ -46,16 +58,22 @@ export function dentroDaBoia(x: number, z: number, ilha: number) {
   // divisória do arquipélago por baixo ou nadando em volta do portão.
   return Math.hypot(x, v) < raioDoContorno(ARQUIPELAGO[ilha]!, Math.atan2(v, x)) + 38
 }
+// Espaço de giro do casco de 4,33 m, mesmo com a proa virada para a margem.
+const contorno = Array.from({ length: 12 }, (_, i) => {
+  const a = (i * Math.PI) / 6
+  return { x: 2.24 * Math.sin(a), z: 2.24 * Math.cos(a) }
+})
 export function navegavel(
   x: number,
   z: number,
   tipo: number,
   altura: (x: number, z: number) => number,
 ) {
-  if (tipo === 1) return raioDoLago(x, z) < 18.4
-  if (z < 113 || z > 271 || x < -85 || x > 146 || !dentroDaBoia(x, z, 0)) return false
-  if ((x > 20 && x < 61 && z > 259) || Math.hypot(x - 11, z - 261) < 12) return false
-  return altura(x, z) < -1
+  if (tipo === 1) return raioDoLago(x, z) < 17.6 && z > -776.8
+  if (z < 121.6 || z > 271 || x < -85 || x > 146 || !dentroDaBoia(x, z, 0)) return false
+  if ((x > 20 && x < 61 && z > 259) || Math.hypot(x - 11, z - 261) < 12.8) return false
+  if (altura(x, z) > MAR - 1) return false
+  return contorno.every((p) => altura(x + p.x, z + p.z) < MAR - 0.54)
 }
 export function passeio(tipo: number, t: number) {
   if (tipo === 1) return { x: -92 + Math.sin(t * 0.22) * 18, z: -762 + Math.cos(t * 0.22) * 13 }
