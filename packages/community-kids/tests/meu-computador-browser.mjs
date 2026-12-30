@@ -59,16 +59,29 @@ async function abrirDigitacao(page) {
 // No celular, conferir só o tamanho da página não detecta uma mão atrás do alto da janela
 // ou uma tecla encoberta pela folha. Verifique o recorte e o ponto de toque.
 async function conferirGuia(page) {
-  const visiveis = await page.locator('.kz-programa__dentro').evaluate((area) => {
-    const janela = area.getBoundingClientRect()
-    const itens = area.querySelectorAll(
-      '.kz-dig-mao, .kz-dig-frase, button[data-da-vez]:not([data-tecla="Shift"])',
-    )
-    return [...itens].filter((item) => {
-      const r = item.getBoundingClientRect()
-      const centro = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
-      return r.top >= janela.top && r.bottom <= janela.bottom && item.contains(centro)
-    }).length
+  const visiveis = await page.locator('.kz-programa__dentro').evaluate(async (area) => {
+    // O balão da dica muda de altura. O ResizeObserver ajusta a rolagem
+    // em mais de um quadro. Exigir dois quadros inteiros, sem mudar o recorte.
+    function contar() {
+      const janela = area.getBoundingClientRect()
+      const itens = area.querySelectorAll(
+        '.kz-dig-mao, .kz-dig-frase, button[data-da-vez]:not([data-tecla="Shift"])',
+      )
+      return [...itens].filter((item) => {
+        const r = item.getBoundingClientRect()
+        const centro = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return r.top >= janela.top && r.bottom <= janela.bottom && item.contains(centro)
+      }).length
+    }
+    const limite = performance.now() + 500
+    let anterior = 0
+    do {
+      await new Promise(requestAnimationFrame)
+      const agora = contar()
+      if (agora === 4 && anterior === 4) return agora
+      anterior = agora
+    } while (performance.now() < limite)
+    return 0
   })
   assert.equal(visiveis, 4, 'a janela precisa mostrar as duas mãos, a frase e a tecla')
 }
