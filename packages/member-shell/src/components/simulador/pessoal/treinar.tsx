@@ -28,7 +28,11 @@ export function Treinar({
     [digitado, escrever] = useState(''),
     [erros, registrar] = useState(''),
     [comTempo, medir] = useState(false),
-    [meta, objetivo] = useState(90)
+    [meta, objetivo] = useState('90'),
+    [velocidade, metaDeRitmo] = useState('')
+  const metaValida = Number.isInteger(+meta) && +meta >= 1 && +meta <= 100
+  const comMetaDeRitmo = comTempo && velocidade !== ''
+  const ritmoValido = !comMetaDeRitmo || (Number.isInteger(+velocidade) && +velocidade > 0)
   const [inicio, iniciar] = useState(0)
   const chaveRecorde = chave + ':precisao'
   const [melhor, guardar] = useState(() => {
@@ -91,14 +95,30 @@ export function Treinar({
         />
       )}
       {n >= 5 && (
-        <Campo
-          rotulo="Meta de precisão (%)"
-          type="number"
-          min={1}
-          max={100}
-          value={meta}
-          onChange={(e) => objetivo(Math.min(100, Math.max(1, +e.target.value)))}
-        />
+        <div className="kz-pc-linha">
+          <Campo
+            rotulo="Meta de precisão (%)"
+            type="number"
+            min={1}
+            max={100}
+            value={meta}
+            onChange={(e) => objetivo(e.target.value)}
+          />
+          {comTempo && (
+            <Campo
+              rotulo="Meta de ritmo (palavras por minuto)"
+              type="number"
+              min={1}
+              placeholder="Opcional"
+              value={velocidade}
+              onChange={(e) => metaDeRitmo(e.target.value)}
+            />
+          )}
+          {!metaValida && <small>Escolha um número inteiro de 1 a 100 para a precisão.</small>}
+          {!ritmoValido && (
+            <small>Use um número inteiro positivo ou deixe a meta de ritmo em branco.</small>
+          )}
+        </div>
       )}
       <div className="kz-pc-linha">
         <p className="kz-pc-total">
@@ -135,7 +155,11 @@ export function Treinar({
         {fim && comTempo && ` ${ppm} palavras por minuto.`}
         {n >= 5 &&
           fim &&
-          (precisao >= meta ? ' Meta alcançada!' : ' Tente novamente no seu ritmo.')}
+          metaValida &&
+          ritmoValido &&
+          (precisao >= +meta && (!comMetaDeRitmo || ppm >= +velocidade)
+            ? ' Meta alcançada!'
+            : ' Tente novamente no seu ritmo.')}
       </output>
       <div className="kz-pc-linha">
         <Comando

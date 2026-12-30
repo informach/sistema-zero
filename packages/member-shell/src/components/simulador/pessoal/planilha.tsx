@@ -3,7 +3,7 @@ import { ChartColumn, Copy, Download, Plus, Sigma, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Campo, CampoDeLista } from '../../kids'
 import { avaliar, csv, endereco, exibir, importarCSV, letra } from './contas'
-import type { Ferramenta } from './modelo'
+import { criar, type Ferramenta } from './modelo'
 import { baixar } from './saida'
 
 const inicial = () => Array.from({ length: 5 }, () => ['', '', ''])
@@ -43,7 +43,7 @@ export function Grafico({
     </figure>
   )
 }
-export function Planilha({ arquivo: f, n, mudar, avisar }: Ferramenta) {
+export function Planilha({ arquivo: f, arquivos, abrir, n, mudar, avisar }: Ferramenta) {
   const d = f.dados
   const [b, trocar] = useState(false),
     [filtro, filtrar] = useState(''),
@@ -64,12 +64,11 @@ export function Planilha({ arquivo: f, n, mudar, avisar }: Ferramenta) {
   function alterar(i: number, j: number, v: string) {
     atualizar(grade.map((l, k) => (k === i ? l.map((x, q) => (j === q ? v : x)) : l)))
   }
-  function formatar(s: string) {
+  function importar(s: string, nome: string) {
     const g = importarCSV(s)
-    mudar({ grade: g, cenario: undefined, coluna: Math.min(1, g[0]!.length - 1) })
-    trocar(false)
-    filtrar('')
-    informar('')
+    const novo = criar('Planilha', arquivos, { grade: g }, nome)
+    abrir({ ...novo, pasta: f.pasta })
+    avisar('Nova planilha criada. A original continua em Arquivos.')
   }
   return (
     <>
@@ -190,13 +189,14 @@ export function Planilha({ arquivo: f, n, mudar, avisar }: Ferramenta) {
       {n === 6 && (
         <details>
           <summary>Fluxo de caixa e arquivos CSV</summary>
-          <p>O modelo e a importação substituem a grade. Guarde uma versão antes de trocar.</p>
+          <p>O modelo e a importação criam uma nova planilha na mesma pasta.</p>
           <div className="kz-pc-linha">
             <Comando
               icone={Sigma}
               onClick={() =>
-                formatar(
+                importar(
                   'Período;Entradas;Saídas;Resultado;Margem (%)\nMês 1;1000;800;=B1-C1;=D1/B1*100\nMês 2;1200;840;=B2-C2;=D2/B2*100',
+                  'Fluxo de caixa',
                 )
               }
             >
@@ -212,8 +212,10 @@ export function Planilha({ arquivo: f, n, mudar, avisar }: Ferramenta) {
                 if (!arq) return
                 try {
                   if (arq.size > 500000) throw Error('O arquivo excede 500 KB.')
-                  formatar(await arq.text())
-                  avisar('Tabela importada.')
+                  importar(
+                    await arq.text(),
+                    arq.name.replace(/\.csv$/i, '').slice(0, 70) || 'Tabela importada',
+                  )
                 } catch (e) {
                   informar((e as Error).message)
                 }

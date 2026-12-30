@@ -64,8 +64,13 @@ export function Calculadora({ n, ativo }: { n: number; ativo: boolean }) {
   ]
   const unidade = modo.includes(' para ')
   const valido =
-    valor.trim() &&
+    valor.trim() !== '' &&
+    Number.isFinite(v) &&
     Number.isFinite(calculo) &&
+    (modo === 'Parcelamento'
+      ? parcela.trim() !== '' && p >= 0 && v >= 0
+      : unidade || taxa.trim() !== '') &&
+    (modo !== 'Descontos sucessivos' || (r >= 0 && r <= 1)) &&
     (unidade || modo === 'Porcentagem' || (Number.isInteger(t) && t > 0 && t <= 1000))
   const resumo =
     modo === 'Parcelamento'
