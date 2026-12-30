@@ -17,6 +17,7 @@ import {
   sobrePassarela,
   trecho,
 } from './aguas'
+import { projetarAnexo } from './anexos'
 import { vestirAvatar } from './avatar'
 import { construirParque } from './brinquedos'
 import { cameraDoLote, invadeLote, planta } from './cameraDoLote'
@@ -24,7 +25,9 @@ import { criarCanoa } from './canoa'
 import celebrando from './celebrating.webp'
 import { decorarPracas, matizesDaIlha, prepararPracas } from './cenariosMapa'
 import { jardins, montarSinais } from './cenariosSinais'
+import { cuidar, folego, lanche, menuCuidados, motivos, moveis } from './cuidados'
 import css from './estilos.css' with { type: 'text' }
+import { distribuir, montarVasos, painelEstufa, reordenar } from './estufaCasa'
 import { avaliarRota, propostas } from './faixas'
 import feliz from './happy.webp'
 import { historia } from './historia'
@@ -249,7 +252,7 @@ export async function montarIlhas(el, perfil) {
     if (personalizado && o === hero) {
       personalizado.animar(
         moving,
-        opts.fast,
+        correr(),
         !onGround && !ride,
         min(0.1, time - ultimoQuadro),
         poseDoPasseio(),
@@ -382,7 +385,7 @@ export async function montarIlhas(el, perfil) {
         sphere.center.set(a.x, a.y + a.h * 0.5, a.z)
         sphere.radius = max(a.w, a.h, a.d) * 0.8 + 1.9
         if (d > 380 && !view.intersectsSphere(sphere)) continue
-        if (!editing && !mission && d < 1300) {
+        if (projetos?.aerea < 0 && !editing && !mission && d < 1300) {
           const dx = cam.position.x - user.x,
             dz = cam.position.z - user.z,
             t = ((a.x - user.x) * dx + (a.z - user.z) * dz) / (dx * dx + dz * dz)
@@ -415,7 +418,9 @@ export async function montarIlhas(el, perfil) {
       canvas: $('#view'),
       powerPreference: 'high-performance',
     })
-    renderer.setPixelRatio(min(1.6, devicePixelRatio))
+    renderer.setPixelRatio(
+      min(matchMedia('(pointer: coarse)').matches ? 1.25 : 1.6, devicePixelRatio),
+    )
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = T.PCFShadowMap
     renderer.shadowMap.autoUpdate = false
@@ -753,6 +758,7 @@ export async function montarIlhas(el, perfil) {
     parasol: [3.4, 'Guarda-sol'],
     tent: [2.7, 'Barraca'],
     mush: [1.1, 'Cogumelo'],
+    rodaVento: [2.8, 'Cata-vento do Moinho'],
   }
   let buildings = [],
     editing = false,
@@ -965,23 +971,30 @@ export async function montarIlhas(el, perfil) {
       }
     for (const c of obra.caminhos) panel(c.x + 0.5, 0.034, c.z + 0.5, 0.98, 0.064, 0.98, '#e1c7a0')
     if (i === 0) panel(2.5, 0.03, 1, 5, 0.08, 2, '#ca8c4c')
+    const giram = []
     for (const [idx, [id, x, z, dir]] of design.decor.entries()) {
       const size = furniture[id][0]
       const o = shape(id, x, 0.078, z, size, (dir * PI) / 2, lower),
         d = files[id].d
       const w = (size * d[0]) / d[1],
         l = (size * d[2]) / d[1]
+      if (id === 'rodaVento') giram.push([o, dir])
       o.userData.decorIndex = idx
       const f = ['sakura', 'orchard', 'parasol'].includes(id) ? 0.21 : id === 'flowers' ? 0.7 : 0.88
       block(x, z, max(0.2, w * f), max(0.2, l * f), (dir * PI) / 2, size + 0.12)
     }
+    for (const [o] of giram) group.add(o)
     consolidate(lower)
     consolidate(upper)
     upper.visible = !editing
+    const vasos = montarVasos(design.decor, group, shape, cube)
+    vasos.atualizar(ordenarCulturas(i, design))
     buildings[i] = {
+      vasos,
       group,
       upper,
       plan,
+      giram,
       colliders: homeSolids,
       tall: lower.children.filter((o) => ['orchard', 'sakura', 'parasol', 'tent'].includes(o.name)),
     }
@@ -1096,6 +1109,152 @@ export async function montarIlhas(el, perfil) {
   if (g.phase === 3 && g.faixaDaTrilha !== faixa) {
     Object.assign(g, { phase: 2, dirs: [0, 0], mode: '', etapa: 0, weather: false, signal: false })
   }
+  let cuidados = { ...perfil.necessidades },
+    uso = null,
+    ritmo = { esforco: 0, pausa: 0 },
+    tempoCuidado = 0,
+    ultimaAcao = 0
+  const anotarAcao = () => {
+    ultimaAcao = time
+  }
+  for (const evento of ['pointerdown', 'wheel']) ouvir(container, evento, anotarAcao)
+  ouvir(window, 'keydown', anotarAcao)
+  let frutaNaMesa
+  const pertoDaCasa = () => Math.abs(user.x - lotX) < 23 && Math.abs(user.z - lotZ(island())) < 23
+  const livre = () =>
+    !mission &&
+    !ride &&
+    !editing &&
+    !visitandoObra &&
+    !projetos?.ocupado &&
+    !molhado &&
+    !naTorre &&
+    !salto &&
+    emPista < 0
+  const correr = () => opts.fast && (!livre() || !onGround || (cuidados.fome > 20 && !ritmo.pausa))
+  let referencias = [],
+    originais = new WeakMap()
+  function ordenarCulturas(i, design) {
+    const codigos = g.mapa?.vasos?.[i] ?? []
+    return editing && design === temp
+      ? reordenar(
+          referencias,
+          codigos,
+          design.decor.filter((v) => v[0] === 'pot').map((v) => originais.get(v) ?? v),
+        )
+      : codigos
+  }
+  function cultivarEmCasa(id, v) {
+    const i = island(),
+      casa = buildings[i].vasos,
+      n = casa.locais.length
+    if (id === 'vaso-sair') return click('levantar')
+    const sel = id === 'vaso-anterior' ? -1 : id === 'vaso-proximo' ? 1 : 0
+    if (sel) {
+      casa.animar(time, null, true)
+      usarMovel(casa.locais[(uso.vaso + n + sel) % n].idx)
+    } else {
+      const antes = g.mapa,
+        antiga = livro.colheitas,
+        lotes = structuredClone(antes?.vasos ?? [[], []])
+      const r = distribuir(lotes[i], uso.vaso, id.slice(5), +v, n, antiga, cuidados.diversao > 20)
+      if (!r) return
+      lotes[i] = r.vasos
+      g.mapa = { paginas: [], ...antes, vasos: lotes }
+      livro.colheitas = r.cesta
+      if (!save()) {
+        g.mapa = antes
+        livro.colheitas = antiga
+        return
+      }
+      casa.atualizar(r.vasos)
+      uso.texto = r.texto
+      uso.molhados = r.molhados
+      uso.fim = time + 2
+      if (id === 'vaso-colher') void perfil.confirmar()
+      renderHUD()
+    }
+    const painel = $('#dial')
+    ;(
+      painel.querySelector('[data-id="' + id + '"]') ??
+      painel.querySelector(
+        '[data-id="vaso-regar"],[data-id="vaso-colher"],[data-id^="vaso-semear"]',
+      )
+    )?.focus({ preventScroll: true })
+  }
+  function usarMovel(indice) {
+    const i = island(),
+      decor = g.houses[i].decor[indice]
+    if (!livre() || !pertoDaCasa() || !decor || !moveis[decor[0]]) return
+    const [id, x, z, dir] = decor,
+      [acao, jeito, h, frente] = moveis[id],
+      a = (dir * PI) / 2
+    goal = null
+    io = {}
+    joy = [0, 0]
+    tapJump = false
+    velocity = { x: 0, z: 0 }
+    uso = {
+      id,
+      acao,
+      jeito,
+      a,
+      x: lotX + x + sin(a) * frente,
+      y: buildings[i].group.position.y + 0.08 + h,
+      z: lotZ(i) + z + cos(a) * frente,
+    }
+    if (id === 'pot') uso.vaso = buildings[i].vasos.locais.findIndex((o) => o.idx === indice)
+    if (jeito === 'comer') {
+      cuidados = lanche(cuidados, true)
+      if (id === 'desk') {
+        frutaNaMesa ??= shape('berry', 0, 0, 0, 0.38)
+        frutaNaMesa.position.set(lotX + x, uso.y + 1.39, lotZ(i) + z)
+        frutaNaMesa.visible = true
+      }
+    }
+    save()
+    renderHUD()
+  }
+  function atualizarCuidados(dt) {
+    if (
+      !uso &&
+      !ride &&
+      !salto &&
+      !goal &&
+      !joy[0] &&
+      !joy[1] &&
+      !Object.keys(io).length &&
+      time - ultimaAcao > 45
+    )
+      return
+    const antes = motivos(cuidados, ritmo.pausa),
+      estavaEmPausa = ritmo.pausa > 0
+    const correndo = livre() && !uso && correr() && hypot(velocity.x, velocity.z) > 1.5
+    ritmo = folego(cuidados, ritmo, dt, correndo)
+    cuidados = cuidar(
+      cuidados,
+      dt,
+      uso?.jeito,
+      correndo,
+      !!(ride?.atracao || salto || editing || projetos?.ocupado || challenge),
+    )
+    tempoCuidado += dt
+    if (tempoCuidado >= 25 && !editing && !projetos?.ocupado && !mission && !ride) {
+      tempoCuidado = 0
+      save()
+    }
+    const depois = motivos(cuidados, ritmo.pausa)
+    if (antes !== depois && livre() && !uso) {
+      renderHUD()
+      if (depois && !ritmo.pausa && !estavaEmPausa) toast(depois)
+    }
+    if (uso) {
+      const k = uso.jeito === 'brincar' ? 'diversao' : uso.jeito === 'comer' ? 'fome' : 'energia'
+      const medidor = $('#medidorUso'),
+        texto = Math.round(cuidados[k]) + '%'
+      if (medidor && medidor.textContent !== texto) medidor.textContent = texto
+    }
+  }
   const livro = abrirLivro(g)
   g.livro = livro
   const sinais = abrirSinais(livro)
@@ -1125,9 +1284,9 @@ export async function montarIlhas(el, perfil) {
     if (perfil.somenteLeitura || signal.aborted || perfil.pausa()) return false
     g.reduce = opts.reduce
     g.fast = opts.fast
-    const atual = JSON.stringify(g)
+    const atual = JSON.stringify([g, cuidados])
     if (atual === ultimo) return true
-    if (!perfil.guardar(g)) {
+    if (!perfil.guardar(g, { ...cuidados })) {
       toast('Não foi possível guardar. Confira o espaço disponível.')
       return false
     }
@@ -2011,6 +2170,8 @@ export async function montarIlhas(el, perfil) {
   const catalogue = [
     [
       ['room', 'Cômodo', 'square-plus'],
+      ['oficinaLote', 'Oficina 8 × 12', 'hammer'],
+      ['estufaLote', 'Estufa 8 × 12', 'sprout'],
       ['wall', 'Parede', 'panel-top'],
       ['porta', 'Porta', 'door-open'],
       ['janela-grande', 'Janela', 'grid-3x3'],
@@ -2047,6 +2208,7 @@ export async function montarIlhas(el, perfil) {
             'umbrella',
             'tent',
             'sprout',
+            'wind',
           ][j],
         ]),
     ],
@@ -2060,6 +2222,8 @@ export async function montarIlhas(el, perfil) {
     picked = -1
     editing = true
     temp = structuredClone(g.houses[editI])
+    referencias = temp.decor.filter((v) => v[0] === 'pot')
+    originais = new WeakMap()
     history = []
     redo = []
     tab = 0
@@ -2124,6 +2288,11 @@ export async function montarIlhas(el, perfil) {
           }
         }
       }
+      if (mudou && mapaAntes?.vasos) {
+        const lista = structuredClone(mapaAntes.vasos)
+        lista[editI] = ordenarCulturas(editI, temp)
+        g.mapa = { ...g.mapa, vasos: lista }
+      }
       if (!save()) {
         g.mapa = mapaAntes
         g.houses[editI] = anterior
@@ -2164,6 +2333,9 @@ export async function montarIlhas(el, perfil) {
   function editDraw() {
     const hints = {
       move: 'Toque no objeto que quer mover ou girar.',
+      oficinaLote: 'Escolha um lado ou toque no centro da oficina. Inclui porta, janelas e móveis.',
+      estufaLote:
+        'Escolha um lado ou toque no centro da estufa. Mova os vasos e plante no quintal.',
       room: 'Toque em dois cantos opostos de uma área livre para fechar o cômodo.',
       wall: 'Marque as duas pontas da parede.',
       fence: 'Marque as duas pontas da cerca.',
@@ -2174,6 +2346,7 @@ export async function montarIlhas(el, perfil) {
       paint: 'Toque em Cor da casa para mudar o telhado e a fachada.',
     }
     let tools = catalogue[tab]
+      .filter(([id]) => id !== 'rodaVento' || g.mapa?.paginas.some((p) => p.id === 4 && p.atual))
       .map(([id, t, ic]) => b('pick:' + id, t, ic, id === tool ? 'selected' : ''))
       .join('')
     if (tab === 3 && temp.decor.some(([id]) => planta(id)))
@@ -2186,6 +2359,11 @@ export async function montarIlhas(el, perfil) {
         '<div class="spin">' +
         b('rotate', 'Girar ' + Math.round(angle * 90) + '°', 'rotate-cw') +
         '</div>' +
+        tools
+    if (tool === 'oficinaLote' || tool === 'estufaLote')
+      tools =
+        b('anexo:esq', 'À esquerda', 'arrow-left') +
+        b('anexo:dir', 'À direita', 'arrow-right') +
         tools
     if (cameraAberta) {
       tools =
@@ -2317,7 +2495,27 @@ export async function montarIlhas(el, perfil) {
       editDraw()
     }
   }
+  function incluirAnexo(x, z) {
+    const lote = lots[editI]
+    const a = projetarAnexo(temp.obra, lote, x, z, tool === 'estufaLote')
+    if (!a) return toast('Reserve uma área livre de 8 × 12 dentro do lote.')
+    const planta = A.planta(a.obra, lote)
+    const obra = { ...temp, obra: a.obra, decor: temp.decor.slice() }
+    for (const m of a.decor) {
+      if (conflict(m, obra, planta) || obra.decor.length >= 120)
+        return toast('Libere espaço para os móveis do anexo.')
+      obra.decor.push(m)
+    }
+    if (!accessible(obra, planta)) return toast('Mantenha um caminho entre o portão e as portas.')
+    if (mutate(obra)) {
+      tool = 'move'
+      editDraw()
+      toast('Anexo pronto. Use Passear para entrar ou Desfazer para retirar.')
+    }
+  }
   function editorAction(id, v) {
+    if (id === 'anexo' && (tool === 'oficinaLote' || tool === 'estufaLote'))
+      return incluirAnexo(v === 'esq' ? -15 : 7, -10)
     if (id === 'visitarObra') {
       visitarObra(true)
       return
@@ -2350,13 +2548,17 @@ export async function montarIlhas(el, perfil) {
       tool = 'move'
       previaPlantas = true
       ghost.visible = false
-      buildHouse(editI, { ...temp, decor: temp.decor.filter(([tipo]) => !planta(tipo)) })
-      modal('plantas')
+      plantasGuardadas.clear()
+      temp.decor.forEach(([tipo], i) => {
+        if (planta(tipo)) plantasGuardadas.add(i)
+      })
+      previewJardim()
       return
     }
     if (id === 'guardarPlantas') {
       previaPlantas = false
-      mutate({ ...temp, decor: temp.decor.filter(([tipo]) => !planta(tipo)) })
+      if (plantasGuardadas.size) mutate(semPlantas())
+      else buildHouse(editI, temp)
       return
     }
     if (id === 'obraAnterior' || id === 'obraInicial') {
@@ -2477,6 +2679,8 @@ export async function montarIlhas(el, perfil) {
       toast('Escolha um lugar dentro da grade.')
       return
     }
+    if (tool === 'oficinaLote' || tool === 'estufaLote')
+      return incluirAnexo(Math.round(q.x) - 4, Math.round(q.z) - 6)
     if (['room', 'wall', 'fence'].includes(tool)) {
       if (!mark) {
         mark = p
@@ -2566,6 +2770,7 @@ export async function montarIlhas(el, perfil) {
     const decor = temp.decor.slice()
     if (picked < 0) decor.push(item)
     else {
+      if (item[0] === 'pot') originais.set(item, originais.get(decor[picked]) ?? decor[picked])
       decor[picked] = item
       if (!rotate) {
         picked = -1
@@ -3361,6 +3566,7 @@ export async function montarIlhas(el, perfil) {
     ride = {
       type: tipo,
       tipoParque: true,
+      cansado: cuidados.energia <= 20,
       titulo,
       atracao,
       indice,
@@ -3482,6 +3688,10 @@ export async function montarIlhas(el, perfil) {
     else levar(localAtual === 'trono' ? 112 : 122, localAtual === 'trono' ? -106 : -102)
   }
   function poseDoPasseio() {
+    if (uso)
+      return { deitar: 'deitado', sentar: 'sentado', brincar: 'dancar', comer: 'comemorar' }[
+        uso.jeito
+      ]
     if (ride?.type === 'sail') return 'sentado_no_barco'
     if (!ride && !mission && !editing) {
       if (time - trocaAgua < 0.36 && !nadando) return molhado ? 'entrar_na_agua' : 'sair_da_agua'
@@ -3518,7 +3728,9 @@ export async function montarIlhas(el, perfil) {
       cam.position.set(113, parque.piso + 3.25, -103.8)
       cam.lookAt(112, parque.piso + 1.6, -109)
     } else {
-      const f = opts.reduce ? 1 : min(1, (time - ride.t) / 3.3)
+      const duracao = time - ride.t
+      const pausa = ride.cansado ? clamp(duracao - 1.65, 0, 1.45) : 0
+      const f = opts.reduce ? 1 : min(1, (duracao - pausa) / 3.3)
       hero.position.set(122, parque.piso + f * 9.1, -104.5)
       hero.rotation.y = PI
       cam.position.set(118, parque.piso + 7, -96)
@@ -3601,6 +3813,17 @@ export async function montarIlhas(el, perfil) {
       '</button>',
     go = (id, t, ic = 'arrow-right') => b(id, t + ico(ic), '', 'primary')
   const dlg = $('dialog')
+  const plantasGuardadas = new Set()
+  function semPlantas() {
+    return {
+      ...temp,
+      decor: temp.decor.filter((item, i) => !plantasGuardadas.has(i) || !planta(item[0])),
+    }
+  }
+  function previewJardim() {
+    buildHouse(editI, semPlantas())
+    modal('plantas')
+  }
   function cancelarPrevia() {
     if (!previaPlantas || !editing) return
     previaPlantas = false
@@ -3666,7 +3889,8 @@ export async function montarIlhas(el, perfil) {
     }
     if (!challenge && macas.some((o) => o.visible)) atualizarPomar()
     const maca = challenge && macas[g.fruit]?.position
-    const perto = !!maca && hypot(maca.x - user.x, maca.z - user.z) < 2.45
+    const perto =
+      !!maca && hypot(maca.x - user.x, maca.z - user.z) < (cuidados.diversao > 20 ? 3.6 : 2.45)
     if (perto !== frutaPerto) {
       frutaPerto = perto
       force = true
@@ -3791,7 +4015,15 @@ export async function montarIlhas(el, perfil) {
       modal('pagina')
     } else if (id === 'achar' && paginaPerto >= 0) pegarPagina(paginaPerto)
     else if ((plantas.includes(id) || id === 'regar' || id === 'colher') && atSite === '0:3') {
-      const resultado = cultivar(livro, +v, id)
+      const especie = livro.canteiros[+v]?.planta
+      let resultado = cultivar(livro, +v, id)
+      if (resultado && id === 'colher' && cuidados.diversao > 20) {
+        const indice = plantas.indexOf(especie)
+        if (livro.colheitas[indice] < 99) {
+          livro.colheitas[indice]++
+          resultado += ' Bom humor! Mais uma na cesta.'
+        }
+      }
       if (resultado) {
         g.farm = 0
         registrar()
@@ -3905,11 +4137,30 @@ export async function montarIlhas(el, perfil) {
       ico('gem') +
       g.found.length +
       '/20</div>' +
+      (livre()
+        ? b(
+            'cuidados',
+            '<span>Cuidados</span>',
+            'heart',
+            motivos(cuidados) ? 'precisa' : '',
+            'aria-label="Meus cuidados"',
+          )
+        : '') +
       b('book', '<span>Diário</span>', 'book-open', '', 'aria-label="Diário"') +
       b('build', '<span>Construir</span>', 'hammer', 'construct', 'aria-label="Construir"')
     $('#motion').innerHTML =
-      b('speed', opts.fast ? 'Correr' : 'Andar', 'footprints', opts.fast ? 'selected' : '') +
-      b('jump', 'Pular', 'arrow-up')
+      b(
+        'speed',
+        livre() && cuidados.fome <= 20
+          ? 'Comer'
+          : livre() && ritmo.pausa
+            ? 'Respirar'
+            : opts.fast
+              ? 'Correr'
+              : 'Andar',
+        'footprints',
+        correr() ? 'selected' : '',
+      ) + b('jump', 'Pular', 'arrow-up')
     if (naTorre) $('#motion').innerHTML = b('speed', opts.fast ? 'Correr' : 'Andar', 'footprints')
     container.classList.toggle('passeando', !!ride?.tipoParque)
     if (molhado || ride?.type === 'sail') $('#motion').innerHTML = ''
@@ -4141,6 +4392,37 @@ export async function montarIlhas(el, perfil) {
       if (!a.includes('data-id="activity"')) a += b('activity', 'Canoa', 'sailboat')
       a += b('nadar', 'Nadar', 'waves')
     }
+    container.classList.toggle('usando', !!uso)
+    if (uso?.id === 'pot') {
+      const painel = $('#dial')
+      painel.className = 'cultivo'
+      painel.innerHTML = painelEstufa(
+        uso,
+        g.mapa?.vasos?.[u] ?? [],
+        livro.colheitas,
+        buildings[u].vasos.locais.length,
+        faixa,
+        b,
+        go,
+      )
+      return
+    }
+    if (uso) {
+      h = {
+        deitar: 'Dormindo',
+        sentar: 'Sentado',
+        comer: 'Hora do lanche',
+        brincar: 'Hora de dançar',
+      }[uso.jeito]
+      d =
+        (uso.jeito === 'brincar' ? 'Diversão' : uso.jeito === 'comer' ? 'Alimentação' : 'Energia') +
+        ' <strong id="medidorUso"></strong>'
+      a = go(
+        'levantar',
+        ['comer', 'brincar'].includes(uso.jeito) ? 'Continuar' : 'Levantar',
+        'footprints',
+      )
+    }
     $('#dial').className = special ? 'puzzle' : a.includes('data-id="rodar:') ? 'sinal' : ''
     $('#dial').innerHTML =
       '<img alt="Zappy" src="' +
@@ -4169,10 +4451,18 @@ export async function montarIlhas(el, perfil) {
           active ? 'selected' : '',
         )
     const menuLivro =
-      projetos?.menu(id, row) ??
+      projetos?.menu(id, row, indice) ??
       roteiro.menu(id, indice ?? (id === 'lembranca' ? lembrancaPerto : localSinal), row) ??
       menuDoLivro(id, { g, livro, faixa, row, b, go, recado, pagina, dica })
-    if (menuLivro) {
+    if (id === 'cuidados') {
+      ;[title, html] = menuCuidados(
+        row,
+        cuidados,
+        g.houses[island()].decor,
+        furniture,
+        pertoDaCasa(),
+      )
+    } else if (menuLivro) {
       ;[title, html] = menuLivro
     } else if (['parque', 'cavalos', 'castelo', 'enigma'].includes(id)) {
       ;[title, html] = menuLocal(id, row)
@@ -4326,14 +4616,24 @@ export async function montarIlhas(el, perfil) {
         go('close', 'Entendi', 'check')
     } else if (id === 'plantas') {
       title = 'Guardar as plantas?'
-      const plantas = temp.decor.filter(([tipo]) => planta(tipo))
-      const tipos = [...new Set(plantas.map(([tipo]) => tipo))]
       html =
-        '<p>Prévia do quintal sem estas peças</p><p>' +
-        tipos
-          .map((t) => furniture[t][1] + ' × ' + plantas.filter(([id]) => id === t).length)
-          .join(' · ') +
-        '</p><p>Você pode desfazer antes de salvar. As peças continuam no Jardim.</p>' +
+        '<p>Confira o quintal. Marque apenas as plantas que quer guardar.</p>' +
+        temp.decor
+          .map(([tipo, x, z], i) =>
+            planta(tipo)
+              ? b(
+                  'incluirPlanta:' + i,
+                  furniture[tipo][1] + ' · ' + x + ', ' + z,
+                  plantasGuardadas.has(i) ? 'check' : 'leaf',
+                  plantasGuardadas.has(i) ? 'selected' : '',
+                  'aria-pressed="' + plantasGuardadas.has(i) + '"',
+                )
+              : '',
+          )
+          .join('') +
+        '<p>' +
+        plantasGuardadas.size +
+        ' selecionadas. Você pode desfazer antes de salvar.</p>' +
         b('close', 'Manter como está', 'undo-2') +
         go('guardarPlantas', 'Guardar plantas', 'leaf')
     } else if (id === 'discard') {
@@ -4490,9 +4790,18 @@ export async function montarIlhas(el, perfil) {
       if (id === 'jump') tapJump = true
       return
     }
-    if (dlg.open && !['simbolo', 'pista', 'chamar', 'ajudaFila', 'desenho', 'tinta'].includes(id))
+    if (
+      dlg.open &&
+      !['incluirPlanta', 'simbolo', 'pista', 'chamar', 'ajudaFila', 'desenho', 'tinta'].includes(id)
+    )
       dlg.close()
     camDirty = true
+    if (previaPlantas && id === 'incluirPlanta') {
+      if (plantasGuardadas.has(+v)) plantasGuardadas.delete(+v)
+      else plantasGuardadas.add(+v)
+      previewJardim()
+      return
+    }
     if (previaPlantas && id !== 'guardarPlantas') cancelarPrevia()
     if (id === 'close') return
     if (id === 'full') {
@@ -4504,6 +4813,51 @@ export async function montarIlhas(el, perfil) {
       if (id === 'pause' || id === 'band' || id === 'help') return
       editorAction(id, v)
       return
+    }
+    if (uso) {
+      if (uso.id === 'pot' && id.startsWith('vaso-')) return cultivarEmCasa(id, v)
+      if (['levantar', 'pause', 'help'].includes(id)) {
+        if (uso.id === 'pot') buildings[island()].vasos.animar(time, null, true)
+        uso = null
+        if (frutaNaMesa) frutaNaMesa.visible = false
+        save()
+        proximity(true)
+        if (id !== 'levantar') modal(id)
+      }
+      return
+    }
+    if (livre()) {
+      if (id === 'cuidados' || (id === 'speed' && cuidados.fome <= 20)) return modal('cuidados')
+      if (id === 'irCasa') {
+        levar(lotX + 2.5, lotZ(island()) + 3)
+        return modal('cuidados')
+      }
+      if (id === 'descansoLivre' || id === 'dancaLivre') {
+        if (!onGround) return toast('Espere chegar ao chão.')
+        goal = null
+        io = {}
+        joy = [0, 0]
+        tapJump = false
+        velocity = { x: 0, z: 0 }
+        uso = {
+          jeito: id === 'dancaLivre' ? 'brincar' : 'sentar',
+          x: user.x,
+          y: user.y,
+          z: user.z,
+          a: yaw,
+          livre: true,
+        }
+        renderHUD()
+        return
+      }
+      if (id === 'usarMovel') return usarMovel(+v)
+      if (id === 'lanche') {
+        cuidados = lanche(cuidados)
+        save()
+        renderHUD()
+        return toast('Fruta da mochila · alimentação ' + Math.round(cuidados.fome) + '%')
+      }
+      if (id === 'speed' && ritmo.pausa) return toast('Respire um pouco. A corrida já vai voltar.')
     }
     if (!ride && !mission && projetos?.acao(id, v)) return
     if (
@@ -4557,6 +4911,7 @@ export async function montarIlhas(el, perfil) {
     if (id === 'map') activeMap = mission ? 0 : island()
     if (id === 'leave' || id === 'classico') {
       remember()
+      save()
       void perfil.sair(id === 'classico')
       return
     }
@@ -4853,7 +5208,11 @@ export async function montarIlhas(el, perfil) {
       $('#knob').style.transform = ''
     }
     view.onpointerdown = (e) => {
-      if (projetos?.ocupado && !projetos.correndo) return
+      if (projetos?.ocupado && !projetos.correndo) {
+        projetos.tocar(e, view)
+        camDirty = true
+        return
+      }
       if (editing) {
         ghost.visible = false
         vista.iniciar(e.pointerId, e.clientX, e.clientY)
@@ -4915,7 +5274,17 @@ export async function montarIlhas(el, perfil) {
           )
         return
       }
+      if (uso) return
       ray(e)
+      if (livre() && pertoDaCasa()) {
+        const casa = buildings[island()]
+        casa.group.updateMatrixWorld(true)
+        const toque = caster
+          .intersectObject(casa.group, true)
+          .find((h) => h.object.visible && (casa.upper.visible || h.object.parent !== casa.upper))
+        const j = toque?.object.userData.decorIndex
+        if (j != null && moveis[g.houses[island()].decor[j][0]]) return usarMovel(j)
+      }
       pointWalk()
     }
     view.onwheel = (e) => {
@@ -4930,6 +5299,10 @@ export async function montarIlhas(el, perfil) {
       if (perfil.pausa()) return
       if (dlg.open || !loaded || e.ctrlKey || e.metaKey || e.altKey) return
       const k = e.key.toLowerCase()
+      if (uso) {
+        if (k === 'escape' || k === 'e') click('levantar')
+        return
+      }
       if (!e.repeat && /^[123]$/.test(k) && $('#dial').classList.contains('sinal')) {
         click('rodar', String(Number(k) - 1))
         return
@@ -5059,7 +5432,7 @@ export async function montarIlhas(el, perfil) {
       }
     }
     const d = max(1, hypot(vx, vz)),
-      speed = molhado ? 3.65 : opts.fast ? A.MUNDO.correr * 1.68 : A.MUNDO.andar
+      speed = molhado ? 3.65 : correr() ? A.MUNDO.correr * 1.68 : A.MUNDO.andar
     A.aproximarVelocidade(
       velocity,
       (vx / d) * speed,
@@ -5077,11 +5450,12 @@ export async function montarIlhas(el, perfil) {
     }
     if (salto) {
       // Mesmo impulso, gravidade e colisores do pulo livre. Só a direção é guiada.
-      velocity.x = salto.vx
+      velocity.x = salto.vx + (salto.aceleracao ?? 0) * salto.tempo
       velocity.z = salto.vz
       salto.tempo += dt
     }
-    if (A.passoDoPulo(jump, onGround && !molhado, tapJump && !molhado, dt)) user.vy = A.MUNDO.pulo
+    if (A.passoDoPulo(jump, onGround && !molhado, tapJump && !molhado, dt))
+      user.vy = salto?.impulso ?? A.MUNDO.pulo
     tapJump = false
     user.vy -= A.MUNDO.gravidade * dt
     body.setTranslation({ x: user.x, y: user.y + A.CORPO.doCentroAoPe, z: user.z })
@@ -5171,6 +5545,8 @@ export async function montarIlhas(el, perfil) {
     parque.abrir(!!g.castelo, g.castelo === 2)
     initExtra()
     projetos = abrirSegundoMapa({
+      perfil,
+      parque,
       scene,
       land,
       shape,
@@ -5192,6 +5568,21 @@ export async function montarIlhas(el, perfil) {
       safeLanding,
       opts,
       leitura: perfil.somenteLeitura,
+      chegarNaSala(qual) {
+        if (qual === 'escada' && naTorre) {
+          place(102, -108, PI)
+          naTorre = true
+          user.y = parque.piso + 9.06
+          pitch = 0.33
+          proximity(true)
+          return
+        }
+        const [, x, z] = salas[qual]
+        levar(x, z)
+      },
+      invalidar() {
+        camDirty = true
+      },
       foto(n) {
         snapshot = () => {
           if (!projetos.ocupado) return
@@ -5232,7 +5623,7 @@ export async function montarIlhas(el, perfil) {
       atualizarHorta() {
         recantos.atualizar()
       },
-      guiar(p, como) {
+      guiar(p, como, vento = 0) {
         if (como === 'inicio') {
           user.y = p.y + 0.04
           pitch = 0.52
@@ -5244,7 +5635,7 @@ export async function montarIlhas(el, perfil) {
           return
         }
         if (!onGround || salto) return
-        const v = A.MUNDO.pulo,
+        const v = A.MUNDO.pulo * (como === 'cipo' ? 1.18 : como === 'impulso' ? 1.06 : 1),
           grav = A.MUNDO.gravidade
         const d = v * v - 2 * grav * (p.y - user.y)
         if (d < 0 || hypot(user.x - p.x, user.z - p.z) > 6) {
@@ -5252,7 +5643,14 @@ export async function montarIlhas(el, perfil) {
           return
         }
         const duracao = (v + Math.sqrt(d)) / grav
-        salto = { vx: (p.x - user.x) / duracao, vz: (p.z - user.z) / duracao, tempo: 0 }
+        const aceleracao = como === 'impulso' ? vento * 6 : 0
+        salto = {
+          impulso: v,
+          aceleracao,
+          vx: (p.x - user.x) / duracao - aceleracao * duracao * 0.5,
+          vz: (p.z - user.z) / duracao,
+          tempo: 0,
+        }
         tapJump = true
         goal = null
       },
@@ -5279,6 +5677,8 @@ export async function montarIlhas(el, perfil) {
   let t0 = 0,
     lastShadow = 0,
     lastPaint = 0,
+    quadrosLentos = 0,
+    quadrosRapidos = 0,
     snapshot = null
   function tick(t) {
     frame = requestAnimationFrame(tick)
@@ -5307,14 +5707,17 @@ export async function montarIlhas(el, perfil) {
       joy[1]
     const redraw =
       camDirty ||
+      uso ||
       moving ||
       running ||
       ride ||
       (projetos?.animar && !opts.reduce) ||
+      projetos?.transicao ||
       (g.phase === 5 && time - started < 9) ||
       snapshot
 
     const dt = min(0.125, (t - t0) / 1000)
+    if (t0 && !perfil.somenteLeitura) atualizarCuidados(Math.max(0, Math.min(0.5, (t - t0) / 1000)))
     time += t0 ? min(0.48, (t - t0) / 1000) : 0
     t0 = t
     const animar =
@@ -5332,8 +5735,24 @@ export async function montarIlhas(el, perfil) {
       !challenge
     )
       return
+    if (moving && !editing && !snapshot && t0) {
+      quadrosLentos = dt > 0.049 ? quadrosLentos + 1 : max(0, quadrosLentos - 1)
+      quadrosRapidos = dt < 0.023 ? quadrosRapidos + 1 : 0
+      if (quadrosLentos >= 42 || quadrosRapidos >= 240) {
+        const teto = min(matchMedia('(pointer: coarse)').matches ? 1.25 : 1.6, devicePixelRatio)
+        const escala = min(
+          teto,
+          max(0.85, renderer.getPixelRatio() + (quadrosLentos >= 42 ? -0.15 : 0.1)),
+        )
+        if (escala !== renderer.getPixelRatio()) {
+          renderer.setPixelRatio(escala)
+          resize()
+        }
+        quadrosRapidos = quadrosLentos = 0
+      }
+    }
     lastPaint = t
-    if (!editing && !mission && !ride && (!projetos.ocupado || projetos.correndo)) {
+    if (!uso && !editing && !mission && !ride && (!projetos.ocupado || projetos.correndo)) {
       accum += dt
       while (accum >= 1 / 60) {
         physics(1 / 60)
@@ -5350,11 +5769,17 @@ export async function montarIlhas(el, perfil) {
     }
     projetos.proximidade(
       user,
-      !ride && !mission && !editing && !visitandoObra && !molhado && !naTorre,
+      !uso && !ride && !mission && !editing && !visitandoObra && !molhado && !challenge,
+      atSite,
+      localAtual,
+      naTorre,
     )
     projetos.atualizar(user, dt, time, onGround)
-    recantos.mostrar(user.x, user.z)
-    cenario.mostrar(user, time, opts.reduce)
+    for (const casa of buildings)
+      for (const [o, dir] of casa.giram)
+        o.rotation.y = (dir * PI) / 2 + (opts.reduce || editing ? 0 : sin(time * 1.6) * 0.68)
+    recantos.mostrar(user.x, user.z, projetos.aerea)
+    cenario.mostrar(user, time, opts.reduce, projetos.aerea)
     walkMission()
     if (ponteAberta(g) && time - started < 10) {
       const phase = A.estadoDaPonte(true, started, time)
@@ -5410,7 +5835,11 @@ export async function montarIlhas(el, perfil) {
     }
     if (beacon) beacon.visible = !!goal && !mission && !ride && !editing
     const dentroCastelo = !ride && u.x > 96 && u.x < 128 && u.z < -87 && u.z > -117
-    parque.mostrar(u, naTorre || ride?.type === 'escada')
+    parque.mostrar(
+      projetos.visitanteCastelo ?? u,
+      naTorre || ride?.type === 'escada',
+      projetos.aerea,
+    )
     const dst =
         (dentroCastelo ? (naTorre ? 10 : 12.8) : inHome ? 6.5 : zoom) *
         (cam.aspect < 0.88 ? 1.19 : 1),
@@ -5465,19 +5894,22 @@ export async function montarIlhas(el, perfil) {
       }
       for (let j = 0; j < 2; j++) {
         const building = buildings[j]
-        building.upper.visible = !(j === i && cut)
+        building.upper.visible = projetos.aerea >= 0 || !(j === i && cut)
         for (const tree of building.tall) {
           const x = tree.position.x + lotX - u.x,
             z = tree.position.z + lotZ(j) - u.z
           const dx = cam.position.x - u.x,
             dz = cam.position.z - u.z,
             f = (dx * x + dz * z) / (dx * dx + dz * dz)
-          tree.visible = !(
-            f > 0.01 &&
-            f < 1.25 &&
-            hypot(x - f * dx, z - f * dz) < 2.05 &&
-            building.group.position.y + furniture[tree.name][0] > mix(u.y + 0.9, cam.position.y, f)
-          )
+          tree.visible =
+            projetos.aerea >= 0 ||
+            !(
+              f > 0.01 &&
+              f < 1.25 &&
+              hypot(x - f * dx, z - f * dz) < 2.05 &&
+              building.group.position.y + furniture[tree.name][0] >
+                mix(u.y + 0.9, cam.position.y, f)
+            )
         }
       }
     }
@@ -5583,6 +6015,24 @@ export async function montarIlhas(el, perfil) {
     const panoramica = ride?.type === 'mirante' || (ride?.atracao && opts.reduce)
     scene.fog.density = panoramica ? 0.0018 : editing ? 0.0019 : mission ? 0.0046 : 0.0103
     if (editing) visibleCam = editView()
+    if (uso) {
+      const { x, y, z, a, jeito } = uso
+      if (!uso.livre) buildings[i].upper.visible = false
+      shadow.visible = false
+      hero.position.set(x, y, z)
+      hero.rotation.y = a + (jeito === 'comer' ? PI : 0)
+      const lado =
+        a + (jeito === 'deitar' ? 0.7 : jeito === 'comer' ? 1.23 : uso.id === 'bear' ? -0.95 : 0.24)
+      const recuo = innerWidth < 500 ? 3.8 : 2.85
+      cam.position.set(x + sin(lado) * recuo, y + 3.55, z + cos(lado) * recuo)
+      cam.lookAt(x, y + 0.37, z)
+      if (uso.id === 'pot') {
+        hero.visible = false
+        buildings[i].vasos.animar(time, uso, opts.reduce)
+        cam.position.set(x + sin(a) * 2.3, y + 4.2, z + cos(a) * 2.3)
+        cam.lookAt(x, y + 0.04, z)
+      }
+    }
     const vistaProjeto = projetos.camera(innerWidth, alturaDaCena)
     if (vistaProjeto) {
       visibleCam = vistaProjeto
@@ -5590,7 +6040,7 @@ export async function montarIlhas(el, perfil) {
       sky.visible = false
       hero.visible = shadow.visible = false
       projetos.passageiro(hero)
-      scene.background.set(0x82d9fe)
+      scene.background.set(projetos.entardecer ? 0xffab89 : 0x82d9fe)
     }
     // Em telas baixas, reserve a faixa do mapa e a dos controles do passeio.
     const fixa = ride?.atracao && opts.reduce

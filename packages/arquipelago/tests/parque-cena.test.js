@@ -26,6 +26,15 @@ test('a câmera e o avatar percorrem todas as atrações e voltam ao embarque', 
       return o
     },
   })
+  const bosque = { x: -90, z: -739 }
+  parque.mostrar(bosque, false, 0)
+  expect(scene.children.filter((o) => o.visible).length).toBe(2)
+  parque.mostrar(bosque, false, 1)
+  expect(scene.children.some((o) => o.visible)).toBe(false)
+  parque.mostrar(bosque, false)
+  expect(scene.children.some((o) => o.visible)).toBe(false)
+  parque.mostrar({ x: 80, z: -30 }, false)
+  expect(scene.children.filter((o) => o.visible).length).toBe(2)
   const hero = new Group()
   const cam = new PerspectiveCamera(47, 1, 0.09, 480)
   for (const a of atracoes) {
