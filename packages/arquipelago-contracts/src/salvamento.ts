@@ -419,7 +419,23 @@ const canteiro = z
   })
   .nullable()
 const caminhoDaCapi = z.tuple([direcaoDaTrilha, direcaoDaTrilha])
+const quantidadeDoSinal = z.int().min(1).max(3)
+const sinalDasIlhas = z
+  .strictObject({
+    valores: z.tuple([quantidadeDoSinal, quantidadeDoSinal, quantidadeDoSinal]),
+    variacao: marcaDaIlha(2),
+    faixa: faixaDaAventura,
+  })
+  .nullable()
 const livroDasIlhas = z.strictObject({
+  sinais: z
+    .strictObject({
+      lugares: z.tuple([sinalDasIlhas, sinalDasIlhas, sinalDasIlhas, sinalDasIlhas]),
+      acesos: colecaoDaIlha(4),
+      lembrancas: colecaoDaIlha(4),
+      bandeira: z.strictObject({ simbolo: marcaDaIlha(3), cor: marcaDaIlha(3) }).optional(),
+    })
+    .optional(),
   primeiraRota: caminhoDaCapi.optional(),
   rotaFinal: caminhoDaCapi.optional(),
   ponte: z.literal(true).optional(),
