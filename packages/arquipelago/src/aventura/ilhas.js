@@ -19,6 +19,7 @@ import {
 } from './aguas'
 import { vestirAvatar } from './avatar'
 import { construirParque } from './brinquedos'
+import { cameraDoLote, invadeLote, planta } from './cameraDoLote'
 import { criarCanoa } from './canoa'
 import celebrando from './celebrating.webp'
 import { jardins, montarSinais } from './cenariosSinais'
@@ -289,6 +290,27 @@ export async function montarIlhas(el, perfil) {
     }
     const lz = z - lotZ(island(z))
     if (abs(x - lotX) < 16 && lz > -16 && lz < 12) return item
+    if (
+      [
+        'tree',
+        'oak',
+        'orchard',
+        'sakura',
+        'pine',
+        'pine2',
+        'palm',
+        'bush',
+        'rock',
+        'pink',
+        'red',
+        'flowers',
+        'post',
+        'fence',
+        'stone',
+      ].includes(id) &&
+      invadeLote(x - lotX, lz, w, d, a, 0.16)
+    )
+      return item
     if (!block && ['post', 'seat', 'stone', 'flag2', 'umb', 'parasol'].includes(id))
       block = id === 'seat' ? 0.76 : id === 'stone' ? 0.53 : 0.16
     if (block)
@@ -702,22 +724,6 @@ export async function montarIlhas(el, perfil) {
         ['sofa', -3.6, -2, 1],
         ['bear', -1, -1.5, 0],
         ['floorlamp', -5.44, -3.53, 0],
-        ['pot', 5, -1, 0],
-        ['pot', 0.35, 1, 0],
-        ['pot', 4.7, 1, 0],
-        ['flowers', -2.7, 1.12, 0],
-        ['bush', -5.68, 1.22, 1],
-        ['post', 6.7, 1, 0],
-        ['bench', -9, 3, 0.22],
-        ['sakura', -10, -2, 0],
-        ['orchard', -13, 6, 0],
-        ['sakura', -12, -12, 0],
-        ['orchard', 12, -12, 0],
-        ['bush', 11, 3, 0],
-        ['flowers', 11, 5, 0],
-        ['orchard', 11, -4, 0],
-        ['flowers', 7.2, 3, 0],
-        ['bush', -7.66, 1.35, 0],
       ],
     }
   }
@@ -751,8 +757,11 @@ export async function montarIlhas(el, perfil) {
     mark = null,
     angle = 0,
     editCam,
-    editZoom = 1,
-    editPan = { x: 0, z: 0 },
+    vista = cameraDoLote(),
+    visitandoObra = false,
+    soLote = false,
+    cameraAberta = false,
+    previaPlantas = false,
     inside = false,
     layoutGrid,
     ghost
@@ -2045,8 +2054,9 @@ export async function montarIlhas(el, perfil) {
     tool = 'room'
     angle = 0
     mark = null
-    editPan = { x: 0, z: 0 }
-    editZoom = 1
+    vista = cameraDoLote()
+    cameraAberta = soLote = previaPlantas = false
+    pointer = null
     showRoof = false
     place(lotX, lotZ(editI))
     editCam = new T.OrthographicCamera(-20, 20, 20, -20, 0.1, 180)
@@ -2114,8 +2124,6 @@ export async function montarIlhas(el, perfil) {
     } else if (history.length) toast('Você saiu sem salvar as mudanças.')
   }
   function editDraw() {
-    const btn = (id, ic, tx, on = false) =>
-      b(id, tx ? '<span>' + tx + '</span>' : '', ic, on ? 'selected' : '')
     const hints = {
       move: 'Toque no objeto que quer mover ou girar.',
       room: 'Toque em dois cantos opostos de uma área livre para fechar o cômodo.',
@@ -2130,6 +2138,8 @@ export async function montarIlhas(el, perfil) {
     let tools = catalogue[tab]
       .map(([id, t, ic]) => b('pick:' + id, t, ic, id === tool ? 'selected' : ''))
       .join('')
+    if (tab === 3 && temp.decor.some(([id]) => planta(id)))
+      tools = b('plantas', 'Guardar plantas', 'leaf') + tools
     if (tab !== 1)
       tools =
         b('pick:move', 'Mover', 'move', tool === 'move' || picked >= 0 ? 'selected' : '') + tools
@@ -2139,6 +2149,24 @@ export async function montarIlhas(el, perfil) {
         b('rotate', 'Girar ' + Math.round(angle * 90) + '°', 'rotate-cw') +
         '</div>' +
         tools
+    if (cameraAberta) {
+      tools =
+        b('vista:mover', 'Mover', 'move', vista.girando ? '' : 'selected') +
+        b('vista:girar', 'Girar e inclinar', 'move-3d', vista.girando ? 'selected' : '') +
+        b('vista:inicio', 'Enquadrar', 'maximize') +
+        b('visitarObra', 'Passear', 'footprints') +
+        b('vista:cima', 'De cima', 'grid-3x3') +
+        b('vista:q', '45°', 'rotate-ccw', '', 'aria-label="Girar à esquerda"') +
+        b('vista:e', '45°', 'rotate-cw', '', 'aria-label="Girar à direita"') +
+        b('vista:subir', 'Elevar', 'arrow-up') +
+        b('vista:baixar', 'Baixar', 'arrow-down') +
+        b(
+          'soLote',
+          soLote ? 'Mostrar casa' : 'Ver só o lote',
+          soLote ? 'eye' : 'eye-off',
+          soLote ? 'selected' : '',
+        )
+    }
     const scroll = $('#edit .tools>div:nth-child(2)')?.scrollLeft || 0
     $('#edit').innerHTML =
       '<div class="row"><div>' +
@@ -2148,27 +2176,44 @@ export async function montarIlhas(el, perfil) {
       '</div><div>' +
       b('minus', '', 'zoom-out', '', 'aria-label="Afastar"') +
       b('plus', '', 'zoom-in', '', 'aria-label="Aproximar"') +
-      btn('roof', 'house', 'Telhado', showRoof) +
+      b(
+        'roof',
+        '<span>Telhado</span>',
+        'house',
+        showRoof ? 'selected' : '',
+        'aria-label="Telhado"',
+      ) +
       b('save', 'Salvar', 'check', 'finish') +
       '</div></div>' +
       '<div class="tools"><div class="tabs">' +
+      b(
+        'cameraLote',
+        '<span>Câmera</span>',
+        'camera',
+        cameraAberta ? 'selected' : '',
+        'aria-label="Câmera"',
+      ) +
       ['Construir', 'Cores', 'Móveis', 'Jardim']
-        .map((n, j) => b('tab:' + j, n, '', tab === j ? 'selected' : ''))
+        .map((n, j) => b('tab:' + j, n, '', !cameraAberta && tab === j ? 'selected' : ''))
         .join('') +
       '</div><div>' +
       tools +
-      (tab > 1 ? b('pick:erase', 'Apagar', 'trash-2', tool === 'erase' ? 'selected' : '') : '') +
+      (!cameraAberta && tab > 1
+        ? b('pick:erase', 'Apagar', 'trash-2', tool === 'erase' ? 'selected' : '')
+        : '') +
       '</div><p>' +
-      (showRoof
-        ? 'Prévia da casa. Toque no telhado para continuar.'
-        : mark
-          ? 'Toque no segundo ponto.'
-          : picked >= 0
-            ? furniture[tool][1] + ' · Toque no novo lugar ou em Girar.'
-            : hints[tool] ||
-              (furniture[tool]
-                ? 'Toque para colocar. Arraste para mover a câmera.'
-                : 'Toque dentro de um cômodo para mudar o piso.')) +
+      (cameraAberta
+        ? 'Arraste para ajustar a vista. Use dois dedos para o zoom. Toque em Câmera para voltar.'
+        : showRoof
+          ? 'Prévia da casa. Toque no telhado para continuar.'
+          : mark
+            ? 'Toque no segundo ponto.'
+            : picked >= 0
+              ? furniture[tool][1] + ' · Toque no novo lugar ou em Girar.'
+              : hints[tool] ||
+                (furniture[tool]
+                  ? 'Toque para colocar. Arraste para mover a câmera.'
+                  : 'Toque dentro de um cômodo para mudar o piso.')) +
       '</p></div>'
     const list = $('#edit .tools>div:nth-child(2)')
     list.scrollLeft = scroll
@@ -2181,9 +2226,10 @@ export async function montarIlhas(el, perfil) {
       if (r.left < v.left + margin || r.right > v.right)
         list.scrollLeft += r.left - v.left - margin - 10
     }
+    buildings[editI].group.visible = !soLote
     buildings[editI].upper.visible = showRoof
     if (showRoof) ghost.visible = false
-    layoutGrid.visible = !showRoof
+    layoutGrid.visible = !showRoof || soLote
     camDirty = true
   }
   function mutate(next) {
@@ -2211,7 +2257,68 @@ export async function montarIlhas(el, perfil) {
     editDraw()
     return true
   }
+  function visitarObra(andar) {
+    visitandoObra = andar
+    editing = !andar
+    pointer = null
+    vista.cancelar()
+    layoutGrid.visible = !andar
+    ghost.visible = false
+    $('#edit').hidden = andar
+    container.classList.toggle('editor', !andar)
+    container.classList.toggle('visitandoObra', andar)
+    buildHouse(editI, temp)
+    if (andar) {
+      place(lotX + 2.5, lotZ(editI) + 12.8)
+      $('#dial').innerHTML = go('voltarObra', 'Voltar a construir', 'hammer')
+      $('#motion').innerHTML = b('jump', 'Pular', 'arrow-up')
+    } else {
+      place(lotX, lotZ(editI))
+      editDraw()
+    }
+  }
   function editorAction(id, v) {
+    if (id === 'visitarObra') {
+      visitarObra(true)
+      return
+    }
+
+    if (id === 'cameraLote' || id === 'vista' || id === 'soLote') {
+      if (id === 'cameraLote') {
+        cameraAberta = !cameraAberta
+        if (!cameraAberta) vista.acao('mover')
+        soLote = false
+      } else if (id === 'vista') vista.acao(v)
+      else soLote = !soLote
+      ghost.visible = false
+      editDraw()
+      if (id === 'cameraLote') $('#edit .tools>div:nth-child(2)').scrollLeft = 0
+      return
+    }
+    if (id === 'undo' || id === 'redo') {
+      picked = -1
+      mark = null
+      tool = 'move'
+    }
+    if (id === 'tab' || id === 'roof') {
+      cameraAberta = false
+      soLote = false
+      vista.acao('mover')
+    }
+    if (id === 'plantas') {
+      picked = -1
+      tool = 'move'
+      previaPlantas = true
+      ghost.visible = false
+      buildHouse(editI, { ...temp, decor: temp.decor.filter(([tipo]) => !planta(tipo)) })
+      modal('plantas')
+      return
+    }
+    if (id === 'guardarPlantas') {
+      previaPlantas = false
+      mutate({ ...temp, decor: temp.decor.filter(([tipo]) => !planta(tipo)) })
+      return
+    }
     if (id === 'cancel') {
       if (history.length) modal('discard')
       else endBuild(false)
@@ -2261,14 +2368,13 @@ export async function montarIlhas(el, perfil) {
       }
     }
     if (id === 'roof') showRoof = !showRoof
-    if (id === 'minus' || id === 'plus')
-      editZoom = clamp(editZoom * (id === 'minus' ? 0.78 : 1.26), 0.85, 4)
+    if (id === 'minus' || id === 'plus') vista.acao(id)
     if (id !== 'plus' && id !== 'minus') mark = null
     ghost.visible = false
     editDraw()
   }
   function editPoint(e) {
-    ray(e, editCam)
+    ray(e, editView())
     const q = caster.ray.intersectPlane(
       new T.Plane(new V(0, 1, 0), -layoutGrid.position.y),
       new V(),
@@ -2460,18 +2566,20 @@ export async function montarIlhas(el, perfil) {
       h = renderer.domElement.clientHeight,
       top = $('#edit .row').getBoundingClientRect().bottom - $('#bar').offsetHeight + 8,
       bot = $('.tools').getBoundingClientRect().top - $('#bar').offsetHeight - 8
-    const scale = min(w / 35, max(100, bot - top) / 28) * editZoom,
-      mid = (top + bot) / 2
+    const { x, z, dx, dy, dz, escala: scale, giro } = vista.ajustar(w, bot - top)
+    const mid = (top + bot) / 2
     Object.assign(editCam, {
       left: -w / 2 / scale,
       right: w / 2 / scale,
       top: mid / scale,
       bottom: (mid - h) / scale,
     })
-    const x = lotX + editPan.x,
-      z = lotZ(editI) - 2 + editPan.z
-    editCam.position.set(x, user.y + 63, z + 27)
-    editCam.lookAt(x, user.y, z)
+    const cx = lotX + x,
+      cz = lotZ(editI) - 2 + z,
+      cy = layoutGrid.position.y + 2
+    editCam.position.set(cx + dx, cy + dy, cz + dz)
+    editCam.up.set(-sin(giro), 0, -cos(giro))
+    editCam.lookAt(cx, cy, cz)
     editCam.updateProjectionMatrix()
     editCam.updateMatrixWorld()
     return editCam
@@ -3442,6 +3550,13 @@ export async function montarIlhas(el, perfil) {
       '</button>',
     go = (id, t, ic = 'arrow-right') => b(id, t + ico(ic), '', 'primary')
   const dlg = $('dialog')
+  function cancelarPrevia() {
+    if (!previaPlantas || !editing) return
+    previaPlantas = false
+    buildHouse(editI, temp)
+    editDraw()
+  }
+  dlg.addEventListener('cancel', cancelarPrevia, { signal })
   let hunting = false,
     timer = 0,
     nearToken = -1,
@@ -3719,7 +3834,7 @@ export async function montarIlhas(el, perfil) {
     toast,
   })
   function renderHUD() {
-    if (editing) return
+    if (editing || visitandoObra) return
     camDirty = true
     container.dataset.band = band
     const u = island(),
@@ -4146,6 +4261,18 @@ export async function montarIlhas(el, perfil) {
               : 'No Diário, abra O Piquenique da Capi. Ele mostra o que falta fazer.') +
         '</p>' +
         go('close', 'Entendi', 'check')
+    } else if (id === 'plantas') {
+      title = 'Guardar as plantas?'
+      const plantas = temp.decor.filter(([tipo]) => planta(tipo))
+      const tipos = [...new Set(plantas.map(([tipo]) => tipo))]
+      html =
+        '<p>Prévia do quintal sem estas peças</p><p>' +
+        tipos
+          .map((t) => furniture[t][1] + ' × ' + plantas.filter(([id]) => id === t).length)
+          .join(' · ') +
+        '</p><p>Você pode desfazer antes de salvar. As peças continuam no Jardim.</p>' +
+        b('close', 'Manter como está', 'undo-2') +
+        go('guardarPlantas', 'Guardar plantas', 'leaf')
     } else if (id === 'discard') {
       title = 'Sair da construção?'
       html = b('discard', 'Descartar alterações', 'trash-2') + go('close', 'Continuar construindo')
@@ -4295,9 +4422,15 @@ export async function montarIlhas(el, perfil) {
     }
   }
   function click(id, v) {
+    if (visitandoObra) {
+      if (id === 'voltarObra' || id === 'pause') visitarObra(false)
+      if (id === 'jump') tapJump = true
+      return
+    }
     if (dlg.open && !['simbolo', 'pista', 'chamar', 'ajudaFila', 'desenho', 'tinta'].includes(id))
       dlg.close()
     camDirty = true
+    if (previaPlantas && id !== 'guardarPlantas') cancelarPrevia()
     if (id === 'close') return
     if (id === 'full') {
       if (document.fullscreenElement) document.exitFullscreen()
@@ -4656,39 +4789,51 @@ export async function montarIlhas(el, perfil) {
       $('#knob').style.transform = ''
     }
     view.onpointerdown = (e) => {
+      if (editing) {
+        ghost.visible = false
+        vista.iniciar(e.pointerId, e.clientX, e.clientY)
+        view.setPointerCapture(e.pointerId)
+        return
+      }
       pointer = {
         x: e.clientX,
         y: e.clientY,
         a: yaw,
         p: pitch,
         moved: false,
-        ox: editPan.x,
-        oz: editPan.z,
       }
       view.setPointerCapture(e.pointerId)
     }
     view.onpointermove = (e) => {
-      if (editing && !pointer && !showRoof) preview(e)
+      if (editing) {
+        if (vista.tocando) {
+          vista.arrastar(e.pointerId, e.clientX, e.clientY, e.shiftKey)
+          camDirty = true
+        } else if (!showRoof && !cameraAberta) preview(e)
+        return
+      }
       if (!pointer || mission || ride) return
       const dx = e.clientX - pointer.x,
         dy = e.clientY - pointer.y
       if (hypot(dx, dy) > 5) pointer.moved = true
       if (pointer.moved) {
-        if (editing) {
-          const f = (editCam.right - editCam.left) / view.clientWidth
-          editPan = {
-            x: clamp(pointer.ox - dx * f, -16, 16),
-            z: clamp(pointer.oz - dy * f, -16, 16),
-          }
-        } else {
-          yaw = pointer.a - dx * 0.008
-          pitch = clamp(pointer.p + dy * 0.005, 0.09, 1.33)
-        }
+        yaw = pointer.a - dx * 0.008
+        pitch = clamp(pointer.p + dy * 0.005, 0.09, 1.33)
         camDirty = true
       }
     }
-    view.onpointercancel = () => (pointer = null)
+    view.onpointercancel = () => {
+      pointer = null
+      vista.cancelar()
+    }
+    view.onlostpointercapture = (e) => {
+      if (editing) vista.soltar(e.pointerId)
+    }
     view.onpointerup = (e) => {
+      if (editing) {
+        if (vista.soltar(e.pointerId) && !cameraAberta && !perfil.pausa()) editClick(e)
+        return
+      }
       if (perfil.pausa()) {
         pointer = null
         return
@@ -4696,7 +4841,7 @@ export async function montarIlhas(el, perfil) {
       const p = pointer
       pointer = null
       if (!p || p.moved || ride) return
-      if (editing) return editClick(e)
+
       if (mission) {
         if (!band && !running)
           missionAction(
@@ -4709,8 +4854,11 @@ export async function montarIlhas(el, perfil) {
       pointWalk()
     }
     view.onwheel = (e) => {
-      if (editing) editZoom = clamp(editZoom - e.deltaY * 0.002, 0.85, 4)
-      else zoom = clamp(zoom + e.deltaY * 0.013, 4.7, 30)
+      if (editing) {
+        e.preventDefault()
+        vista.aproximar(Math.exp(-e.deltaY * 0.0016))
+        ghost.visible = false
+      } else zoom = clamp(zoom + e.deltaY * 0.013, 4.7, 30)
       camDirty = true
     }
     ouvir(window, 'keydown', (e) => {
@@ -4741,6 +4889,12 @@ export async function montarIlhas(el, perfil) {
         click(editing ? 'cancel' : 'pause')
         return
       }
+      if (editing && vista.acao(k)) {
+        camDirty = true
+        ghost.visible = false
+        e.preventDefault()
+        return
+      }
       if (editing || (ride && !(ride.type === 'sail' && !ride.guiado))) return
       if (mission && k !== 'e' && k !== 'm') return
       if (k === 'm') click('map')
@@ -4764,6 +4918,7 @@ export async function montarIlhas(el, perfil) {
       delete io[e.key.toLowerCase()]
     })
     function soltar() {
+      vista.cancelar()
       io = {}
       pointer = null
       goal = null
@@ -4782,6 +4937,7 @@ export async function montarIlhas(el, perfil) {
     ouvir(window, 'pagehide', remember)
   }
   function remember() {
+    if (visitandoObra) return
     if (
       loaded &&
       !editing &&
@@ -4889,6 +5045,13 @@ export async function montarIlhas(el, perfil) {
       // Encostar em um casco ou no limite interrompe a braçada e a esteira.
       if (Math.abs(nx - user.x) < 0.0001) velocity.x = 0
       if (Math.abs(nz - user.z) < 0.0001) velocity.z = 0
+    }
+    if (visitandoObra) {
+      if (abs(nx - lotX) > 17 || nz - lotZ(editI) < -17 || nz - lotZ(editI) > 13.8) {
+        goal = null
+        nx = user.x
+        nz = user.z
+      }
     }
     user.x = nx
     user.z = nz
@@ -5017,7 +5180,7 @@ export async function montarIlhas(el, perfil) {
         physics(1 / 60)
         accum -= 1 / 60
       }
-      proximity()
+      if (!visitandoObra) proximity()
       if (time - updated > 1) {
         if (time - ultimaPosicao > 6) {
           remember()
