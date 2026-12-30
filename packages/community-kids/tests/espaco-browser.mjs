@@ -503,6 +503,20 @@ const pecaEspecial = (nome, acao) =>
     if (await achar.count()) await achar.click()
     await p.getByRole('button', { name: new RegExp('^Mexer: ' + nome) }).click()
     await botao(p, acao).waitFor()
+    if (acao === 'Mais alto') {
+      const conferir = async () => {
+        const botoes = p.locator('fieldset.kz-dois > .kz-botao')
+        assert.equal(await botoes.count(), 4)
+        assert.ok(
+          await botoes.evaluateAll((itens) =>
+            itens.every((el) => el.scrollWidth <= el.clientWidth + 1),
+          ),
+          'a ação de mover o quadro sai do botão',
+        )
+      }
+      await conferir()
+      await comApoiosAmpliados(p, conferir)
+    }
   })
 const comprar = depois(
   noQuarto,

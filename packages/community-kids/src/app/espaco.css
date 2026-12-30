@@ -1650,6 +1650,9 @@
         & .kz-montar__mesa {
           padding: 1.5rem 1.75rem;
         }
+        & .kz-montar__mesa:has(.kz-setas, fieldset.kz-dois) {
+          scroll-padding-block-start: 32.5rem;
+        }
         & .kz-montar__palco:not(:has(.kz-lembrete)) {
           height: auto;
           padding: 1.125rem;
@@ -2381,6 +2384,24 @@
     > .kz-botao:last-child
     > svg {
     display: none;
+  }
+}
+
+/* Ao navegar com foco, a cena fixa não deve cobrir os controles do móvel. */
+@media (height >= 32rem) {
+  @container kz-montar (width < 40rem) {
+    [data-montando="quarto"] .kz-montar__mesa:has(.kz-setas, fieldset.kz-dois) {
+      scroll-padding-block-start: clamp(17rem, 50dvh, 36rem);
+    }
+  }
+}
+
+/* As quatro ações da peça de parede continuam em duas colunas no celular. */
+@container kz-montar (width < 23rem) {
+  [data-montando="quarto"] fieldset.kz-dois > .kz-botao {
+    flex-direction: column;
+    gap: 0.25em;
+    padding: 0.5em 0.25em;
   }
 }
 

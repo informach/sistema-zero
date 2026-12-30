@@ -172,7 +172,7 @@ function DeOndeVeio({
       ) : (
         <Foto src={figura.capa} icone={sobre.icone} className="aspect-[16/10] w-28 sm:w-36" />
       )}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-[1_1_7rem] [overflow-wrap:anywhere]">
         <span className="kz-apoio block">{lugar}</span>
         <b className="kz-nome block [overflow-wrap:anywhere]">{nome}</b>
       </div>
