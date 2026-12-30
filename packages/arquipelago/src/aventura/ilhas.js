@@ -35,6 +35,7 @@ import {
   noChao,
 } from './contato'
 import { cuidar, folego, lanche, menuCuidados, motivos, moveis } from './cuidados'
+import { poseEscorregador } from './escorregador'
 import css from './estilos.css' with { type: 'text' }
 import { distribuir, montarVasos, painelEstufa, reordenar } from './estufaCasa'
 import { avaliarRota, propostas } from './faixas'
@@ -69,6 +70,7 @@ import {
   testarSequencia,
   visitas,
 } from './passeios'
+import { saltoNaLona } from './pulaPula'
 import { montarRecantos, prepararRecantos } from './recantos'
 import { efeitosLocais, liberarCena } from './recursosDaCena'
 import { abrirSegundoMapa } from './segundoMapa'
@@ -322,13 +324,27 @@ export async function montarIlhas(el, perfil) {
     }
     o.geometry = files[o.name].frames[moving ? (Math.floor(time * 11) % 8) + 1 : 0]
   }
-  function solid(x, z, w, d, ang = 0, home = false, base = land(x, z), height = 6) {
-    const c = R.ColliderDesc.cuboid(w / 2, height / 2, d / 2)
+  function solid(
+    x,
+    z,
+    w,
+    d,
+    ang = 0,
+    home = false,
+    base = land(x, z),
+    height = 6,
+    circular = false,
+  ) {
+    const c = (
+      circular
+        ? R.ColliderDesc.cylinder(height / 2, w / 2)
+        : R.ColliderDesc.cuboid(w / 2, height / 2, d / 2)
+    )
       .setTranslation(x, base + height / 2 - 0.08, z)
       .setRotation({ x: 0, y: sin(ang / 2), z: 0, w: cos(ang / 2) })
     c.setCollisionGroups(grupos(home ? camada.casa : camada.mundo))
     const hit = world.createCollider(c)
-    const dados = { x, z, w, d, ang, hit, base, height }
+    const dados = { x, z, w, d, ang, hit, base, height, circular }
     hit.funcao = home ? 'morada' : 'sólido'
     hit.moverPara = (pos) => {
       dados.x = pos.x
@@ -406,7 +422,22 @@ export async function montarIlhas(el, perfil) {
     }
     if (!block && h > 0.24 && ['post', 'seat', 'stone', 'flag2', 'umb', 'parasol'].includes(id))
       block = id === 'seat' ? 0.76 : id === 'stone' ? 0.53 : 0.16
-    if (block)
+    if (id === 'arch') {
+      // Intervalos medidos na malha do arco, preservando o vão central.
+      for (const lado of [-1, 1]) {
+        item.collider = solid(
+          x + lado * w * 0.375 * cos(a),
+          z - lado * w * 0.375 * sin(a),
+          0.22 * w,
+          0.82 * d,
+          a,
+          false,
+          y,
+          0.74 * h,
+        )
+      }
+      solid(x, z, 0.84 * w, 0.72 * d, a, false, y + 0.71 * h, h * 0.29)
+    } else if (block)
       item.collider = solid(
         x,
         z,
@@ -723,6 +754,7 @@ export async function montarIlhas(el, perfil) {
       !list.some((b) => {
         const dx = x - b.x,
           dz = z - b.z
+        if (b.circular) return dx * dx + dz * dz < (b.w * 0.5 + pad) ** 2
         return (
           abs(dx * b.c - dz * b.s) < b.w * 0.5 + pad && abs(dx * b.s + dz * b.c) < b.d * 0.5 + pad
         )
@@ -3072,6 +3104,7 @@ export async function montarIlhas(el, perfil) {
         camDirty = true
       },
     })
+    aguas.conectarParque(parque)
     canoa = criarCanoa({ scene, shape, land, enquadrar: aguas.enquadrar })
     const pts = []
     for (let j = 0; j < 900; j++)
@@ -3864,13 +3897,8 @@ export async function montarIlhas(el, perfil) {
     if (!ride?.tipoParque) return
     if (ride.type === 'escada') return 'subir_escada'
     if (ride.type === 'baloes' || ride.type === 'mirante') return 'parado_relaxado'
-    if (ride.type === 'pulo') return 'pulo_no_ar'
-    if (ride.type === 'toboga')
-      return ride.fracao < 0.42
-        ? 'subir_escada'
-        : ride.fracao < 0.58
-          ? 'andar_frente'
-          : 'escorregar'
+    if (ride.type === 'pulo') return saltoNaLona(ride.fracao).pose
+    if (ride.type === 'toboga') return poseEscorregador(ride.fracao)
     return 'sentado'
   }
   function quadroLocal(dt) {
@@ -3880,7 +3908,11 @@ export async function montarIlhas(el, perfil) {
         desembarcar()
         return true
       }
-      parque.animar(ride.type, ride.fracao, ride.indice, hero, cam, opts.reduce)
+      parque.animar(ride.type, ride.fracao, ride.indice, hero, cam, opts.reduce, time, ride.lento)
+      if (ride.type === 'pulo') {
+        stepAnim(hero, false)
+        if (personalizado) hero.position.y -= personalizado.alturaDaSola()
+      }
     } else if (ride.type === 'mirante') {
       hero.visible = false
       cam.position.set(101, parque.piso + 13, -104)
@@ -5959,6 +5991,7 @@ export async function montarIlhas(el, perfil) {
       !editing &&
       (molhado ||
         destinos.includes(atSite) ||
+        hypot(user.x - 94, user.z - 43) < 31 ||
         user.y < 3 ||
         hypot(user.x, user.z - offset(island())) > 170 ||
         (localSinal >= 0 && sinais.acesos.includes(localSinal)) ||
@@ -6031,7 +6064,8 @@ export async function montarIlhas(el, perfil) {
         smooth(min(u.x - 97, 127 - u.x, -89 - u.z, u.z + 115) * 3) *
         (0.09 + 0.07 * smooth((2.55 - abs(u.x - 112)) * 3))
     }
-    if (ride?.type !== 'cross') stepAnim(hero, !ride && !uso && !editing && !mission && deslocando)
+    if (ride?.type !== 'cross' && ride?.type !== 'pulo')
+      stepAnim(hero, !ride && !uso && !editing && !mission && deslocando)
     // Corrige a altura dos ombros sem deslocar a cápsula que colide com o leito.
     if (personalizado && !ride && !editing && !mission) hero.position.y += personalizado.flutuacao()
     shadow.position.set(
@@ -6239,6 +6273,8 @@ export async function montarIlhas(el, perfil) {
     sun.intensity = ride?.type === 'night' ? 0.32 : mix(2.28, 0.55, intensidade)
     scene.fog.color.set(night ? 0x213458 : 0xbeeafa)
     ambiente.intensity = mix(1.54, 0.8, intensidade)
+    if (ride?.type !== 'barco' && !(projetos.ocupado && !projetos.correndo))
+      parque.repouso(time, opts.reduce)
     aguas.animar({
       aerea: projetos.aerea,
       gotas: perfis[qualidade].gotas,
