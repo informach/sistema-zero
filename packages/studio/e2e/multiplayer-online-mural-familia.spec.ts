@@ -241,7 +241,12 @@ test('MP-45: a sala do jogo de outro autor abre a partir da publicação visíve
   const fechou = nina.getByRole('dialog', { name: 'A sala fechou' })
   await expect(fechou).toBeVisible({ timeout: 60_000 })
   await expect(fechou).toContainText('O jogo saiu do Mural, e a sala fechou para todo mundo.')
-  await expect(painel).toHaveAttribute('data-phase', 'closed', { timeout: 60_000 })
+  // O painel de quem abriu termina a sessão pelo servidor (a fase `failed`, como no fim do direito)
+  // e diz que a sala foi encerrada; o botão de abrir outra volta.
+  await expect(painel.locator('[data-online-status]')).toHaveText('A sala foi encerrada.', {
+    timeout: 60_000,
+  })
+  await expect(painel).toHaveAttribute('data-phase', 'failed')
   const depois = await ensaio<{ rooms: SalaNoBanco[] }>(
     `/ensaio/kids/salas-do-jogo?jogo=${jogo.playId}`,
   )
