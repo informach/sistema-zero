@@ -89,6 +89,13 @@ async function avancarComEnter(page) {
   await proxima.waitFor({ timeout: 4000 })
   assert.match(await proxima.evaluate((b) => getComputedStyle(b, '::after').content), /Enter/)
   assert.ok(await proxima.evaluate((b) => b.scrollWidth <= b.clientWidth + 1))
+  assert.ok(
+    await proxima.evaluate((botao) => {
+      const r = botao.getBoundingClientRect()
+      return botao.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
+    }),
+    'a folha não pode cobrir o próximo passo',
+  )
   await page.keyboard.press('Enter')
   await page.locator('.kz-dig:not([data-fim])').waitFor({ timeout: 4000 })
   const seguinte = await frase.getAttribute('aria-label')
