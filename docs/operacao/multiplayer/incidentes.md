@@ -178,6 +178,24 @@ cuida dos prazos ([privacidade e retenção](privacidade-retencao.md)).
 - **Agir:** se o processo não volta, reimplante pelo mesmo commit (nunca um commit mais velho que o
   kernel das salas abertas; ver [atualizações](atualizacoes.md)).
 
+### Memória do serviço subindo
+
+- **Sinais:** a memória residente das réplicas do Multiplayer sobe sem parar, hora após hora, com o
+  mesmo número de salas (o gráfico de memória do serviço no Railway).
+- **Já aconteceu (MP-58, 29/12/2026):** o `S3Client` do Bun 1.3.11, que gravava os checkpoints no
+  R2, vazava memória nativa (cerca de 100 MiB/h no ensaio de 8 salas em 2 nós; o heap do JS e o
+  kernel parados). Corrigido: o `R2CheckpointStore` fala com o R2 por `fetch` com a assinatura do
+  próprio serviço, e o crescimento caiu ao do ensaio sem R2. Prova e números:
+  [`MP-58-R2-CHECKPOINT-20261229.md`](../../qa/multiplayer/MP-58-R2-CHECKPOINT-20261229.md).
+- **Conferir:** se a réplica roda um commit anterior à correção, é o vazamento conhecido: implante o
+  commit atual. Se roda o atual, suba ao responsável pela operação da plataforma com o gráfico e o
+  número de salas por réplica; o diagnóstico é o soak do workflow `multiplayer-carga.yml` (refs com
+  `-heap-` para o heap do JS e `-arquivo-` para tirar o R2 da conta).
+- **Agir:** enquanto isso, reimplantar a réplica pelo mesmo commit devolve a memória; as salas abertas
+  são retomadas por outra réplica (ver "Processo morto"). A falha de gravação no R2 aparece como
+  `room.checkpoint_failed` com `name: R2RequestError` (o R2 recusou; o código S3 vem no erro) ou o
+  erro de rede do `fetch`; o último checkpoint bom continua valendo.
+
 ### Redis indisponível
 
 - **Sinais:** `readyz` 503 nas réplicas novas, recusa `registry-unavailable`, salas novas não
@@ -277,6 +295,7 @@ responsável; as frases entre aspas estão na tela citada.
 | `erro:RATE_LIMITED` | Orçamento de tentativas por pessoa, conta, sala ou IP. Muitos da mesma conta: possível abuso, veja os registros. | Core `RATE_LIMITED` |
 | `erro:STALE_GENERATION` | A sala mudou de geração (retomada) ou fechou. A tela pede admissão nova; persistente: confira a sala no banco. | Core `STALE_GENERATION` |
 | `erro:RECONNECT_EXPIRED` | Passou o prazo de volta. Nova entrada depende de admissão. Nada a fazer. | Core `RECONNECT_EXPIRED` |
+| `erro:ROOM_OUTPUT_EXCEEDED` | O jogo projeta mandar às telas mais que 256 KiB/s com deltas (`projectRoomOutput`), e a sala não abre (recusa na publicação). A criança diminui o que se mexe junto; não suba o teto nem afrouxe a conta. | Core `ROOM_OUTPUT_EXCEEDED` |
 | `erro:RUNTIME_BUDGET_EXCEEDED` | O kernel passou de memória, trabalho ou saída. Repetido no mesmo jogo: suba com o código das salas. | Core `RUNTIME_BUDGET_EXCEEDED` |
 | `erro:RECOVERY_FAILED` | A retomada não conferiu checkpoint, diário ou regras. Veja `room.recovery_failed` e o armazenamento privado. | Core `RECOVERY_FAILED` |
 | `erro:SERVICE_UNAVAILABLE` | Dependência fora do ar (banco, Redis, Members, armazenamento). Siga os cenários de indisponibilidade. | Core `SERVICE_UNAVAILABLE` |
