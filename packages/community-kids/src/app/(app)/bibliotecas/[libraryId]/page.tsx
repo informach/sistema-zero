@@ -6,6 +6,7 @@ import { desenhoDoDocumento } from '@/components/kids/bibliotecas/etapa-com-mapa
 import { ArteDoDocumento } from '@/components/kids/bibliotecas/mapas/arte-do-documento'
 import { jogoPedido } from '@/components/kids/construtor/matematica/tela'
 import { mapaInicial } from '@/server/mapa-inicial'
+import { roteiroDoMapa } from '@/server/roteiro-do-mapa'
 import { getSession } from '@/server/session'
 import { LibraryActivities } from './library-activities'
 
@@ -52,6 +53,7 @@ async function BibliotecaInicial({ leitura, jogo }: { leitura: MapaInicial; jogo
     <>
       <ArteDoDocumento desenho={desenho} />
       <LibraryActivities
+        roteiro={jogo === null ? await roteiroDoMapa(desenho) : undefined}
         primeiraLeitura={leitura}
         desenho={desenho}
         subjectKey={leitura.subjectKey}

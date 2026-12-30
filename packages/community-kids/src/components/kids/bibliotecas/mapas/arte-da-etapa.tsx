@@ -19,7 +19,14 @@ export function recursosDaEtapa({ default: desenhos }: { default: MapasDaMateria
     return (
       <>
         {arquivos.map((href) => (
-          <link key={href} rel="preload" as="fetch" crossOrigin="anonymous" href={href} />
+          <link
+            key={href}
+            rel="preload"
+            as="fetch"
+            fetchPriority={href.endsWith('.svg') ? 'high' : 'low'}
+            crossOrigin="anonymous"
+            href={href}
+          />
         ))}
       </>
     )
