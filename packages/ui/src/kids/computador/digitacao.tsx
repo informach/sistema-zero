@@ -52,7 +52,7 @@ const ABAS = [
   { id: 'missoes', nome: 'Missões', icone: Star },
   { id: 'evolucao', nome: 'Evolução', icone: TrendingUp },
 ] as const
-type Aba = (typeof ABAS)[number]['id']
+type Aba = (typeof ABAS)[number]['id'] | 'pessoal'
 
 /** As estrelas de cada missão: uma por rodada completa. */
 const estrelasDe = (historico: Historico, missao: number) =>
@@ -75,6 +75,7 @@ const rodadaDe = (historico: Historico, missao: number) =>
  */
 export function DigitacaoDoPc({
   janela,
+  pessoal,
   faixa,
   missoes,
   tarefa,
@@ -83,6 +84,7 @@ export function DigitacaoDoPc({
   som,
   balao: Fala,
 }: {
+  pessoal?: (voltar: () => void) => ReactNode
   janela: Omit<ComponentProps<typeof Programa>, 'children'>
   faixa: AgeBand
   missoes: readonly Missao[]
@@ -248,7 +250,7 @@ export function DigitacaoDoPc({
         <Abas
           rotulo="Digitação"
           className="kz-abas-do-programa"
-          abas={ABAS}
+          abas={pessoal ? [...ABAS, { id: 'pessoal', nome: 'Livre', icone: Keyboard }] : ABAS}
           aberta={aba}
           onAbrir={abrir}
         />
@@ -256,6 +258,7 @@ export function DigitacaoDoPc({
     >
       {/* Ao consultar as outras abas, conserva a frase e desliga os ouvintes do treino. */}
       <Activity mode={aba === 'treino' ? 'visible' : 'hidden'}>{treino}</Activity>
+      {aba === 'pessoal' && pessoal?.(() => abrir('treino'))}
       {aba === 'missoes' ? (
         <Missoes
           faixa={faixa}

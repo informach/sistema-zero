@@ -1,0 +1,459 @@
+@layer components {
+  .kz-pessoal {
+    .kz-pc-projeto,
+    .kz-pc-painel,
+    .kz-pc-leitura {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--fx-vao) * 0.65);
+      min-width: 0;
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .kz-pc-projeto {
+      width: min(100%, 78rem);
+      margin-inline: auto;
+    }
+    .kz-pc-painel {
+      padding: calc(var(--fx-vao) * 0.8);
+      border-radius: var(--fx-raio);
+      background: var(--sz-card);
+      border: 2px solid var(--sz-line);
+      align-self: start;
+    }
+    .kz-pc-painel > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .kz-pc-linha {
+      display: flex;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 2px 2px 5px;
+      min-width: 0;
+    }
+    .kz-pc-linha > .kz-campo {
+      flex: 1 1 10rem;
+      min-width: min(100%, 8rem);
+    }
+    .kz-pc-linha > .kz-campo:has([type="color"]) {
+      flex: 0 1 8rem;
+    }
+    .kz-pc-linha > .kz-comando,
+    .kz-pc-painel > .kz-comando,
+    .kz-pc-projeto .kz-comando,
+    .kz-oficina .kz-comando {
+      white-space: normal;
+      max-width: 100%;
+      height: auto;
+      overflow-wrap: anywhere;
+      min-height: max(44px, var(--pc-comando));
+      padding-block: 0.4em;
+    }
+    .kz-pc-principal {
+      padding-bottom: calc(var(--fx-vao) * 0.65);
+      border-bottom: 2px solid var(--sz-line);
+    }
+    .kz-pc-principal > .kz-campo {
+      flex-basis: 14rem;
+    }
+    .kz-pc-principal .kz-comando {
+      font-size: var(--fx-apoio);
+    }
+    .kz-pc-projeto .kz-campo,
+    .kz-pc-painel .kz-campo {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .kz-campo__caixa {
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+    .kz-pc-grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      align-items: start;
+      gap: var(--fx-vao);
+      width: 100%;
+      min-width: 0;
+    }
+    .kz-pc-grafico {
+      display: grid;
+      gap: 0.5em;
+      margin: 0;
+    }
+    .kz-pc-grafico > div {
+      display: grid;
+      grid-template-columns: minmax(4em, 26%) 1fr minmax(3em, 18%);
+      align-items: center;
+      gap: 0.5em;
+    }
+    .kz-pc-grafico span {
+      background: var(--sz-action);
+      border-radius: 0.5em;
+      height: 1.3em;
+      min-width: 2px;
+    }
+    .kz-pc-grafico [data-negativo="true"] {
+      background: var(--kz-laranja);
+    }
+    .kz-pc-folha {
+      display: grid;
+      place-items: center;
+      background: var(--sz-ground);
+      padding: 6px;
+      border-radius: var(--fx-raio);
+    }
+    .kz-pc-arte {
+      max-width: 100%;
+      height: auto;
+      max-height: 26rem;
+      margin-inline: auto;
+      display: block;
+      border: 2px solid var(--sz-line);
+      border-radius: calc(var(--fx-raio) * 0.5);
+    }
+    .kz-pc-arte[data-ativa] {
+      touch-action: none;
+      cursor: crosshair;
+      max-height: none;
+      width: min(100%, 48rem);
+    }
+    .kz-pc-folha[data-pequeno] .kz-pc-arte {
+      width: min(100%, 21rem);
+    }
+    .kz-pc-painel .kz-pc-arte {
+      width: auto;
+      max-height: 13rem;
+    }
+    .kz-pc-cor .kz-comando > svg {
+      color: inherit;
+      fill: currentColor;
+      stroke: var(--sz-ink);
+      stroke-width: 1;
+      width: 1.65em;
+      height: 1.65em;
+    }
+    .kz-pc-cor .kz-comando {
+      color: inherit;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px;
+    }
+    .kz-pc-cor .kz-comando[aria-pressed="true"] {
+      outline: 3px solid var(--sz-action);
+      outline-offset: 2px;
+    }
+    .kz-pc-teclas {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kz-pc-teclas > .kz-comando {
+      min-width: 0;
+      min-height: 46px;
+      padding: 0;
+      font-size: var(--fx-cartao);
+    }
+    .kz-pc-teclas svg {
+      display: none;
+    }
+    .kz-pc-total {
+      background: var(--kz-acao-suave);
+      border-radius: var(--fx-raio);
+      padding: 0.5em;
+      font-size: var(--fx-cartao);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    .kz-pc-total strong {
+      color: var(--kz-certo-texto);
+    }
+    .kz-pc-total mark {
+      background: var(--kz-amarelo);
+    }
+    .kz-pc-tabela {
+      overflow: auto;
+      max-height: 55dvh;
+      width: 100%;
+      border: 2px solid var(--sz-line);
+      border-radius: var(--fx-raio);
+    }
+    .kz-pc-tabela table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+    }
+    .kz-pc-tabela :is(th, td) {
+      padding: 4px;
+      background: var(--sz-ground);
+    }
+    .kz-pc-tabela th {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+    .kz-pc-tabela tr:first-child > * {
+      background: var(--kz-acao-suave);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .kz-pc-tabela .kz-pc-celula {
+      min-width: 8.5rem;
+    }
+    .kz-pc-tabela .kz-pc-celula label {
+      font-size: var(--fx-apoio);
+    }
+    .kz-pc-negrito textarea {
+      font-weight: 900;
+    }
+    .kz-pc-leitura,
+    .kz-pc-slide {
+      white-space: pre-wrap;
+    }
+    .kz-pc-slide {
+      justify-content: center;
+      align-self: stretch;
+      min-height: 12rem;
+      text-align: center;
+    }
+    .kz-pc-slide[data-tema="1"] {
+      background: var(--kz-acao-suave);
+    }
+    .kz-pc-slide[data-tema="2"] {
+      background: var(--kz-certo-suave);
+      color: var(--kz-certo-texto);
+    }
+    .kz-pc-slide h2,
+    .kz-pc-leitura h2 {
+      font-size: var(--fx-titulo);
+      line-height: 1.18;
+      font-weight: 900;
+    }
+    .kz-pc-palco {
+      position: fixed;
+      inset: 0;
+      margin: 0;
+      width: 100%;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      padding: var(--fx-vao);
+      background: var(--sz-ground);
+      color: var(--sz-ink);
+      overflow: auto;
+    }
+    .kz-pc-palco .kz-pc-slide {
+      min-height: 65dvh;
+      font-size: var(--fx-cartao);
+    }
+    .kz-pc-palco .kz-pc-slide .kz-pc-arte {
+      max-height: 40dvh;
+    }
+    .kz-pc-palco .kz-pc-linha {
+      margin-block: 1em;
+      align-items: center;
+    }
+    .kz-pc-projeto details,
+    .kz-pc-painel details {
+      min-width: 0;
+    }
+    .kz-pc-projeto summary,
+    .kz-pc-painel summary {
+      cursor: pointer;
+      font-weight: 800;
+      padding: 0.6em 0;
+    }
+    .kz-oficina fieldset {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kz-oficina fieldset > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .kz-ofi-contador > span:nth-child(2) {
+      overflow-wrap: anywhere;
+    }
+    .kz-ofi-fruta > span {
+      padding-inline: 0.15rem;
+    }
+    .kz-ofi-fruta > span > svg {
+      width: clamp(0.65rem, 2.4cqi, 1rem);
+      height: clamp(0.65rem, 2.4cqi, 1rem);
+    }
+    @container kz-janela (width < 34rem) {
+      .kz-pc-linha {
+        gap: 8px;
+      }
+      .kz-pc-principal > .kz-campo {
+        flex-basis: 100%;
+      }
+      .kz-pc-principal .kz-comando {
+        flex: 1 1 6rem;
+      }
+      .kz-pc-projeto .kz-comando,
+      .kz-pc-painel .kz-comando {
+        font-size: var(--fx-apoio);
+        padding-inline: 0.45em;
+      }
+      .kz-pc-linha > .kz-campo {
+        min-width: min(100%, 7.5rem);
+      }
+      .kz-pc-painel {
+        padding: 10px;
+      }
+      .kz-abas-do-programa {
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 4px;
+      }
+    }
+  }
+}
+@layer components {
+  .kz-pessoal {
+    .kz-pc-linha .kz-comando {
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    .kz-pc-paleta .kz-pc-cor .kz-comando > svg {
+      color: inherit;
+      fill: currentColor;
+    }
+    .kz-pc-paleta .kz-pc-cor .kz-comando {
+      color: inherit;
+    }
+    .kz-pc-arte[data-ativa] {
+      width: min(100%, 68dvh);
+      border: 0;
+      outline: 2px solid var(--sz-line);
+    }
+    .kz-pc-linha.kz-pc-pincel > .kz-campo {
+      flex: 1 1 40%;
+      max-width: 18rem;
+    }
+    .kz-pc-linha.kz-pc-pincel {
+      align-items: center;
+    }
+    .kz-pc-projeto .kz-pc-principal .kz-comando {
+      min-width: 44px;
+      min-height: 44px;
+    }
+    .kz-pc-painel .kz-pc-arte {
+      height: auto;
+    }
+    @container kz-janela (width < 60rem) {
+      .kz-pc-principal .kz-pc-rotulo {
+        display: none;
+      }
+      .kz-pc-projeto .kz-pc-principal .kz-comando {
+        max-width: 44px;
+        padding: 0;
+        flex: 0 0 44px;
+      }
+      .kz-pc-principal .kz-comando svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+      .kz-pc-principal {
+        gap: 6px;
+      }
+    }
+    @container kz-janela (width < 34rem) {
+      .kz-pc-projeto {
+        gap: 10px;
+      }
+      .kz-pc-principal .kz-campo label,
+      .kz-pc-pincel .kz-campo label {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .kz-pc-projeto .kz-pc-principal {
+        justify-content: space-evenly;
+        gap: 6px 4px;
+        padding-block: 0 8px;
+      }
+      .kz-pc-projeto .kz-pc-paleta {
+        gap: 7px;
+      }
+      .kz-pc-linha.kz-pc-pincel > .kz-campo {
+        min-width: 6rem;
+      }
+      .kz-pc-linha.kz-pc-pincel .kz-campo__caixa {
+        padding-inline: 0.4em;
+      }
+      .kz-pc-painel .kz-comando,
+      .kz-pc-projeto .kz-comando {
+        overflow-wrap: normal;
+      }
+      .kz-pc-cor .kz-comando {
+        padding: 2px;
+      }
+      .kz-pc-principal .kz-campo__caixa {
+        min-height: 44px;
+      }
+    }
+    @container kz-janela (width < 20rem) {
+      .kz-pc-projeto .kz-pc-principal {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        justify-items: center;
+      }
+      .kz-pc-projeto .kz-pc-principal .kz-campo {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+    }
+  }
+}
+@layer components {
+  .kz-pessoal {
+    @container kz-janela (width < 40rem) {
+      .kz-abas-do-programa {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2px;
+      }
+      .kz-abas-do-programa > button {
+        min-width: 0;
+        font-size: clamp(0.75rem, 3.6cqi, 0.9375rem);
+        padding-inline: 1px;
+      }
+      .kz-pc-projeto .kz-pc-principal .kz-comando {
+        min-width: 44px;
+      }
+      .kz-pc-projeto .kz-pc-paleta {
+        justify-content: center;
+      }
+      .kz-pc-projeto .kz-pc-paleta .kz-campo {
+        flex: 1 1 8rem;
+      }
+      .kz-pc-arte[data-ativa] {
+        width: 100%;
+      }
+    }
+    @container kz-janela (width >= 40rem) {
+      .kz-pc-pincel {
+        order: 0;
+      }
+      .kz-pc-folha {
+        order: 0;
+      }
+      .kz-pc-projeto:has(.kz-pc-pincel) .kz-pc-principal {
+        order: -3;
+      }
+      .kz-pc-projeto .kz-pc-pincel {
+        order: -2;
+      }
+      .kz-pc-projeto .kz-pc-paleta {
+        order: -1;
+      }
+    }
+  }
+}
