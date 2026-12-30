@@ -14,7 +14,12 @@ const faisca = new Set(
 )
 
 export async function arteDaAventura(destino: string) {
-  const grupos: Record<string, Record<string, string>> = { comum: {}, faisca: {}, bosque: {} }
+  const grupos: Record<string, Record<string, string>> = {
+    comum: {},
+    faisca: {},
+    bosque: {},
+    substituto: {},
+  }
   const dados: Record<string, string> = await Bun.file(
     join(import.meta.dir, '../src/aventura/modelos.json'),
   ).json()
@@ -22,7 +27,9 @@ export async function arteDaAventura(destino: string) {
     const { d, v, n } = JSON.parse(gunzipSync(Buffer.from(modelo, 'base64')).toString())
     if (d.length !== 3 || !d.every(Number.isFinite) || !v.length || v.length !== n.length)
       throw Error('Modelo inválido ' + id)
-    grupos[faisca.has(id) ? 'faisca' : bosque.has(id) ? 'bosque' : 'comum']![id] = modelo
+    grupos[
+      id === 'hero' ? 'substituto' : faisca.has(id) ? 'faisca' : bosque.has(id) ? 'bosque' : 'comum'
+    ]![id] = modelo
   }
   const pacotes = []
   for (const [setor, modelos] of Object.entries(grupos)) {
@@ -33,6 +40,7 @@ export async function arteDaAventura(destino: string) {
     pacotes.push({
       arquivo,
       setor,
+      dependeDe: setor === 'comum' ? [] : ['comum'],
       bytes: Buffer.byteLength(dados),
       integridade: 'sha256-' + hash.toString('base64'),
       ids: Object.keys(modelos),

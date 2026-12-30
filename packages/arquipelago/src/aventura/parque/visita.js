@@ -1,0 +1,164 @@
+import { registrarPasseio } from '../interacoes'
+import { atracoes, retomarEnigma, simbolos, testarSequencia, visitas } from '../passeios'
+import { paineisDoParque, salas } from './paineis'
+
+const PI = Math.PI
+export function abrirVisita({
+  mundo: { user, mov, entradas, parque, world, levar, proximity, visit, remember },
+  tela: { renderHUD, modal, dlg, toast, b, band, go, ico, enquadrar },
+  perfil,
+  g,
+  faixa,
+  opts,
+  ler,
+  trocarPasseio,
+  encerrarDesafio,
+  save,
+}) {
+  let sequencia = retomarEnigma(faixa, g.enigma),
+    aviso = ''
+  const visita = visitas[faixa]
+  const paineis = paineisDoParque({
+    b,
+    band,
+    go,
+    g,
+    ico,
+    visita,
+    ler: () => ({ localAtual: ler().localAtual, sequencia, aviso }),
+  })
+  function iniciar(tipo, titulo, atracao, indice = 0) {
+    remember()
+    const { cuidados, time } = ler()
+    const passeio = {
+      type: tipo,
+      tipoParque: true,
+      cansado: cuidados.energia <= 20,
+      titulo,
+      atracao,
+      indice,
+      fracao: 0,
+      lento: opts.reduce,
+      t: time,
+    }
+    entradas.limpar()
+    mov.velocity = { x: 0, z: 0 }
+    mov.goal = null
+    trocarPasseio(passeio)
+    if (atracao) {
+      const novo = registrarPasseio(g, atracao.id)
+      if (save()) {
+        if (novo) void perfil.confirmar()
+      } else if (!perfil.somenteLeitura) {
+        toast('Você pode brincar. O selo ainda não foi sincronizado.')
+      }
+    }
+    renderHUD()
+  }
+  function acaoLocal(id, v) {
+    let { ride, mission, running, localAtual, naTorre } = ler()
+    if (ride?.tipoParque && id === 'ritmo') {
+      ride.lento = !ride.lento
+      renderHUD()
+      return true
+    }
+    if (ride?.tipoParque && id === 'parque') {
+      modal('parque')
+      return true
+    }
+    if (ride?.tipoParque && (id === 'estacao' || id === 'portao')) {
+      desembarcar()
+      ;({ ride, localAtual } = ler())
+    }
+    if (ride || mission || running) return false
+    const a = atracoes.find((a) => a.id === localAtual)
+    if (id === 'parque' || id === 'castelo' || id === 'enigma') {
+      aviso = ''
+      modal(id)
+    } else if (id === 'portao') visit(0, 9)
+    else if (id === 'estacao') {
+      const destino = atracoes.find((item) => item.id === v)
+      if (destino) {
+        encerrarDesafio()
+        levar(destino.x, destino.z)
+        if (destino.id === 'trem') {
+          mov.yaw = PI
+          user.angle = PI
+          remember()
+        }
+        enquadrar(destino.id === 'roda' ? 17 : 11, 0.26)
+      }
+    } else if (id === 'embarcar' && a) {
+      if (a.id === 'carrossel') modal('cavalos')
+      else iniciar(a.id, a.nome, a)
+    } else if (id === 'cavalo' && a?.id === 'carrossel') iniciar(a.id, a.nome, a, +v)
+    else if (id === 'sala' && salas[v]) {
+      if (v === 'passagem' && !g.castelo) return true
+      const [, x, z] = salas[v]
+      levar(x, z)
+    } else if (id === 'repetir' && g.castelo) {
+      levar(102, -103)
+      aviso = ''
+      modal('enigma')
+    } else if (id === 'olhar' && naTorre && localAtual === 'mirante')
+      iniciar('mirante', 'Vista do parque')
+    else if (id === 'sentar' && localAtual === 'trono') iniciar('trono', 'Trono real')
+    else if (id === 'subir' && localAtual === 'torre') iniciar('escada', 'Subindo a torre')
+    else if (id === 'descer' && naTorre) levar(122, -102)
+    else if (id === 'pista') {
+      aviso = visita.codigo
+        .split('')
+        .map((n) => simbolos[n])
+        .join(' → ')
+      modal('enigma', 'pista')
+    } else if (id === 'simbolo' && localAtual === 'livros') {
+      const resposta = testarSequencia(faixa, sequencia, v)
+      sequencia = resposta.atual
+      aviso = resposta.erro ? 'Tente outro símbolo. Mantive os acertos.' : 'Muito bem! Continue.'
+      if (resposta.abriu) {
+        const repetiu = !!g.castelo
+        sequencia = ''
+        delete g.enigma
+        if (!repetiu) {
+          g.castelo = 1
+          parque.abrir(true)
+          world.sincronizar()
+        }
+        if (save()) void perfil.confirmar()
+        dlg.close()
+        renderHUD()
+        toast(repetiu ? 'Você resolveu o enigma de novo!' : 'Você abriu a passagem secreta!')
+      } else {
+        if (!resposta.erro) {
+          g.enigma = { faixa, acertos: sequencia.length }
+          save()
+        }
+        modal('enigma', 'simbolo:' + v)
+      }
+    } else if (id === 'tesouro' && localAtual === 'tesouro' && g.castelo === 1) {
+      g.castelo = 2
+      parque.abrir(true, true)
+      const gravou = save()
+      if (gravou) void perfil.confirmar()
+      renderHUD()
+      toast(gravou ? 'Tesouro do Sol registrado no diário!' : 'Tesouro encontrado nesta sessão.')
+    } else return false
+    return true
+  }
+  function desembarcar() {
+    const { ride, localAtual } = ler()
+    if (!ride?.tipoParque) return
+    const a = ride.atracao
+    const mirante = ride.type === 'mirante'
+    trocarPasseio(null)
+    if (mirante) {
+      proximity(true)
+      return
+    }
+    parque.zerar()
+    if (a) levar(a.x, a.z)
+    else levar(localAtual === 'trono' ? 112 : 122, localAtual === 'trono' ? -106 : -102)
+  }
+
+  return { ...paineis, acaoLocal, desembarcar }
+}

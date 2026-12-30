@@ -1954,3 +1954,25 @@ dialog.map {
   display: block;
   color: #49597a;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+  button:hover:enabled {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  button:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+@media (pointer: coarse) {
+  #dial .buttons > button,
+  #motion button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

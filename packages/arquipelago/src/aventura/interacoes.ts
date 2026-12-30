@@ -8,14 +8,36 @@ export function direcao(io: Readonly<Record<string, number>>, x: number, z: numb
   }
 }
 
-export function podeAndar(
+// As regras físicas são escolhidas uma vez por tipo de interação.
+// Títulos de atrações continuam sendo fornecidos pelo próprio programa.
+export const modos = {
+  livre: { andar: true, controle: true },
+  nadar: { andar: true, controle: true },
+  corrida: { andar: true, controle: true },
+  oficina: { andar: false, controle: false },
+  construir: { andar: false, controle: false },
+  missão: { andar: false, controle: false },
+  móvel: { andar: false, controle: false },
+  passeio: { andar: false, controle: true },
+} as const
+export type ModoAventura = keyof typeof modos
+export function modoAventura(
   uso: unknown,
   editando: boolean,
   missao: unknown,
   passeio: unknown,
   projetos: { ocupado: boolean; correndo: boolean },
-) {
-  return !uso && !editando && !missao && !passeio && (!projetos.ocupado || projetos.correndo)
+  nadando = false,
+): ModoAventura {
+  if (passeio) return 'passeio'
+  if (editando) return 'construir'
+  if (missao) return 'missão'
+  if (uso) return 'móvel'
+  if (projetos.ocupado) return projetos.correndo ? 'corrida' : 'oficina'
+  return nadando ? 'nadar' : 'livre'
+}
+export function podeAndar(...args: Parameters<typeof modoAventura>) {
+  return modos[modoAventura(...args)].andar
 }
 
 interface Passeio {

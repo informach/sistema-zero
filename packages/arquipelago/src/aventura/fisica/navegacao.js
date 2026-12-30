@@ -1,16 +1,30 @@
 import { sobrePassarela } from '../aguas'
 import * as A from '../motor'
+import { indiceDeFormas } from './indice'
 
 const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
-export function navegacao({ solids, buildings, agua, land, dry, mix }) {
+export function navegacao({ agua, land, dry, mix }) {
+  const indice = indiceDeFormas()
+  const lotes = [[], []]
+  function atualizarLote(i, formas) {
+    for (const anterior of lotes[i]) indice.remover(anterior)
+    lotes[i] = formas
+    for (const atual of formas) indice.inserir(atual)
+  }
+  function mover(a, x, z) {
+    if (a.x === x && a.z === z) return
+    a.x = x
+    a.z = z
+    indice.inserir(a)
+  }
   function obstacles(x, z, r, caminhada = false) {
-    return [...solids, ...buildings.flatMap((h) => h.colliders)]
+    return indice
+      .buscar(x, z, r)
       .filter(
         (a) =>
           (!caminhada || a.hit !== agua().piso) &&
-          abs(x - a.x) < r + a.w + a.d &&
-          abs(z - a.z) < r + a.d + a.w &&
+          a.hit.isValid() &&
           a.hit.isEnabled() &&
           (!caminhada ||
             (a.base < land(a.x, a.z) + 1.64 && a.base + a.height > land(a.x, a.z) + 0.22)),
@@ -99,5 +113,26 @@ export function navegacao({ solids, buildings, agua, land, dry, mix }) {
     }
     return { ...end, path, best: Infinity, stall: 0 }
   }
-  return { obstacles, nearestDry, openAt, rota }
+  let ultima
+  function chegada(x, z, liberada) {
+    const alternativas = [{ x, z }, ultima, { x: 11, z: 30 }, { x: -4.8, z: 46.4 }]
+    for (const alvo of alternativas) {
+      if (!alvo || !liberada(alvo.z)) continue
+      const p = nearestDry(alvo.x, alvo.z, obstacles(alvo.x, alvo.z, 22), 20)
+      if (!p) continue
+      ultima = p
+      return p
+    }
+    return null
+  }
+  return {
+    obstacles,
+    nearestDry,
+    openAt,
+    rota,
+    chegada,
+    inserir: indice.inserir,
+    mover,
+    atualizarLote,
+  }
 }
