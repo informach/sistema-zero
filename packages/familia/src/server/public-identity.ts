@@ -23,6 +23,6 @@ async function readPublicIdentity(): Promise<AdultPublicIdentityView | null> {
   return parsed.success ? parsed.data : null
 }
 
-// Layout e Início sem filhos leem a mesma identidade. React descarta o resultado ao fim
+// Layout e Início leem a mesma identidade. React descarta o resultado ao fim
 // da requisição, inclusive quando o Auth falha. Não compartilhar dados entre contas.
 export const readPublicIdentityReadonly = cache(readPublicIdentity)

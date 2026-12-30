@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { boasVindasCurso } from '@/lib/entrada-curso'
 import { loginHref, safeLoginNext } from '@/lib/login-next'
+import { origemDaEdicao } from '@/lib/welcome-next'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
 import { getSession } from '@/server/session'
@@ -20,12 +21,13 @@ export const metadata = { title: 'Boas-vindas', robots: { index: false } }
 export default async function BoasVindasPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string | string[] }>
+  searchParams: Promise<{ de?: string | string[]; next?: string | string[] }>
 }) {
   // O retorno da entrada das portas (login e cadastro passam por aqui): quem já tem apelido, ou
   // quando o Auth não responde (o layout também deixa seguir), vai direto; quem não tem escolhe
   // antes e depois segue para lá.
-  const next = safeLoginNext((await searchParams).next)
+  const params = await searchParams
+  const next = safeLoginNext(params.next)
   const session = await getSession()
   if (!session) redirect(next ? loginHref(next) : '/login')
   if (!isOwnAdultAccountSession(session)) redirect(next ?? '/')
@@ -42,6 +44,7 @@ export default async function BoasVindasPage({
           firstName={session.firstName}
           lastName={session.lastName}
           identity={identity}
+          origem={origemDaEdicao(params.de)}
           returnTo={next}
           curso={
             process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' ||

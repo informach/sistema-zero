@@ -1,3 +1,4 @@
+import { purposesForWelcomeAudience } from '@sistemazero/core/family-membership/nickname'
 import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
@@ -18,7 +19,7 @@ import { RecadosCard } from '@/components/familia/home/recados-card'
 import { RitmoLinha } from '@/components/familia/home/ritmo-linha'
 import { VagaParaCrianca } from '@/components/familia/home/vaga-para-crianca'
 import { greetingFor } from '@/lib/course-levels'
-import { BOAS_VINDAS_HREF, FAMILIA_ROUTES, MINHA_LISTA_HREF } from '@/lib/familia-routes'
+import { BOAS_VINDAS_HREF, cursoHref, FAMILIA_ROUTES, MINHA_LISTA_HREF } from '@/lib/familia-routes'
 import type { HomeData } from '@/lib/home-data'
 import { dataDoDia, homeSummary, saudacao } from '@/lib/home-summary'
 import {
@@ -96,14 +97,17 @@ export function Inicio({
         ouvir={[voz.texto, paraOuvir]}
         saudacao={voz.catalogo}
       >
-        {adulto && !home.diretorioFalhou ? (
+        {home.temCrianca && !home.diretorioFalhou && viewerId ? (
+          <AtalhosDaFamilia home={home} />
+        ) : null}
+        {adulto && !home.diretorioFalhou && viewerId ? (
           <div className="flex flex-wrap items-center gap-x-5 text-[0.85rem]">
             <Link
               href={BOAS_VINDAS_HREF}
               prefetch={false}
               className="inline-flex min-h-11 items-center font-bold text-(--link)"
             >
-              {home.boasVindas ? 'Mudar o que aparece primeiro' : 'Personalizar meu Início'}
+              {home.boasVindas ? 'Mudar minhas escolhas' : 'Personalizar meu Início'}
             </Link>
             {home.boasVindas === 'child_later' ? (
               <Link
@@ -178,7 +182,48 @@ export function Inicio({
   )
 }
 
-/** O curso: "Continue de onde parou" (em andamento) ou "Escolha o seu próximo curso". */
+// Os pedidos das crianças mantêm sua posição. Os atalhos pessoais seguem a ordem salva
+// pelo adulto, inclusive se ele cadastrou uma criança depois de começar a estudar.
+function AtalhosDaFamilia({ home }: { home: HomeData }) {
+  const escolhas = Array.from(purposesForWelcomeAudience(home.boasVindas, home.propositos))
+  const item = cursoEmAndamento(home) ? home.nextCourse : null
+  const destinos = {
+    aprender: item
+      ? [
+          cursoHref(
+            home.course?.slug ?? item.courseSlug,
+            home.next?.lesson.locked ? null : (home.next?.lesson.id ?? item.continueLessonId),
+          ),
+          'Retomar meu curso',
+        ]
+      : [FAMILIA_ROUTES.aprender, 'Escolher um curso'],
+    criar: [FAMILIA_ROUTES.criar, 'Ir para Criar'],
+    acompanhar: [FAMILIA_ROUTES.minhaFamilia, 'Abrir Minha família'],
+  } as const
+  return (
+    <nav aria-label="Minhas escolhas" className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1">
+      {escolhas.map((opcao) => (
+        <Link
+          key={opcao}
+          href={destinos[opcao][0]}
+          prefetch={false}
+          className="sz-btn-outline min-h-11 text-[0.85rem]"
+        >
+          {destinos[opcao][1]}
+        </Link>
+      ))}
+      <Link
+        href={BOAS_VINDAS_HREF}
+        prefetch={false}
+        className="sz-link inline-flex min-h-11 items-center text-[0.85rem]"
+      >
+        {escolhas.length ? 'Mudar minhas escolhas' : 'Personalizar meu Início'}
+      </Link>
+    </nav>
+  )
+}
+
+/** O curso: "Continue de onde parou"  (em andamento) ou "Escolha o seu próximo curso". */
 function Curso({
   home,
   now,

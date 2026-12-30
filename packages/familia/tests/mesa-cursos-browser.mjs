@@ -549,6 +549,7 @@ await runFamiliaComponentBrowser(
         await tela.setViewportSize({ width: largura, height: 900 })
         for (const nome of [
           'compra',
+          'meus',
           'retomar',
           'dupla',
           'concluido',
@@ -559,13 +560,28 @@ await runFamiliaComponentBrowser(
           'busca',
           'falha-lista',
         ]) {
-          const filtro = nome === 'lista' || nome === 'falha-lista' ? '&acesso=lista' : ''
-          await tela.goto(`${origin}/aprender?variacao=familia-${nome}${filtro}`)
+          const filtro =
+            nome === 'meus'
+              ? '&acesso=liberados'
+              : nome === 'lista' || nome === 'falha-lista'
+                ? '&acesso=lista'
+                : ''
+          await tela.goto(
+            `${origin}/aprender?variacao=familia-${nome === 'meus' ? 'compra' : nome}${filtro}`,
+          )
           const main = tela.locator('#conteudo')
           const busca = main.getByRole('searchbox', { name: 'Buscar curso' })
           await busca.waitFor()
           const cursos = main.locator('#todos-os-cursos article')
-          if (nome === 'busca') {
+          if (nome === 'meus') {
+            await main.getByRole('heading', { name: 'Meus cursos', exact: true }).waitFor()
+            assert.equal(await cursos.count(), 1)
+            assert.equal(await main.getByRole('link', { name: /Ver opções/ }).count(), 0)
+            await cursos
+              .first()
+              .getByRole('link', { name: /Começar o curso/ })
+              .waitFor()
+          } else if (nome === 'busca') {
             await busca.fill('Vivi')
             await cursos.filter({ hasText: 'vilão' }).waitFor({ state: 'detached' })
             assert.equal(await cursos.count(), 1)
