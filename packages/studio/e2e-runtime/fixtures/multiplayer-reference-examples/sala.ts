@@ -324,6 +324,16 @@ export async function levarAte(
   tolerancia: number,
   direita: readonly [number, number],
   cima: readonly [number, number],
+  /**
+   * O que o arquétipo quer, além de chegar: `pronto` encerra assim que a sala mostra o objetivo
+   * (a coleta por contato pode acontecer de passagem), e `perto` age dentro do alcance (o Espaço
+   * da bandeira, a tecla do baú). Com quatro telas Python no WebKit a seta solta chega atrasada e
+   * cada toque anda metros: parar exatamente no ponto pode não acontecer, passar por perto sim.
+   */
+  objetivo: {
+    pronto?: (atual: Sala) => boolean
+    perto?: { alcance: number; agir: () => Promise<void> }
+  } = {},
 ) {
   const [tx, ty] = plano2d(plano, alvo)
   await focar(page, vaga)
@@ -339,11 +349,16 @@ export async function levarAte(
     const atual = await sala(page)
     // A rodada acabou (a corrida tem vencedor): a sala não aceita mais o andar, e o que a partida
     // pedia já aconteceu. Quem confere o resultado é o passo seguinte do arquétipo.
-    if (atual.finished) return
+    if (atual.finished || objetivo.pronto?.(atual)) return
     const [x, y] = heroi(atual, vaga, vaga, plano)
     const dx = tx - x
     const dy = ty - y
     const distancia = Math.hypot(dx, dy)
+    if (objetivo.perto && distancia <= objetivo.perto.alcance) {
+      await objetivo.perto.agir()
+      await page.waitForTimeout(1_000)
+      if (objetivo.pronto?.(await sala(page))) return
+    }
     if (distancia <= tolerancia) return
     // Uma seta de cada vez, a do eixo que falta mais (duas juntas podem perder uma soltura).
     const lado = dx * direita[0] + dy * direita[1]
@@ -507,12 +522,18 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
     // O Jogador 1 andou para a esquerda: a seta da direita é o contrário.
     if (vaga === 1) direita = [-vetor[0], -vetor[1]]
   }
-  const cima = await andarSo(page, focar, plano, 1, 'ArrowUp')
+  // A seta de cima se aprende andando PARA LONGE do Jogador 3 (que nasce acima do 1 no plano e
+  // atrás dele no 3D): com a seta atrasada no WebKit o Jogador 1 anda metros e encostava nele.
+  const longeDo3 = plano.dimensao === '2d' ? 'ArrowDown' : 'ArrowUp'
+  const medido = await andarSo(page, focar, plano, 1, longeDo3)
+  const cima: [number, number] = longeDo3 === 'ArrowDown' ? [-medido[0], -medido[1]] : medido
   const alcance = plano.alcance
   switch (plano.tipo) {
     case 'cooperacao': {
       const alvo = maisPerto(await sala(page), plano, 1, plano.itens)
-      await levarAte(page, focar, plano, 1, alvo, alcance * 0.5, direita, cima)
+      await levarAte(page, focar, plano, 1, alvo, alcance * 0.5, direita, cima, {
+        pronto: (atual) => (meta(estado(atual, 1))?.progress ?? 0) >= 1,
+      })
       await esperarSala(
         page,
         (atual) => VAGAS.every((vista) => (meta(estado(atual, vista))?.progress ?? 0) >= 1),
@@ -537,8 +558,12 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
       await page.waitForTimeout(1500)
       const longe = await mesmaDecisao(page)
       expect(longe.finished, 'o pedido longe da bandeira venceu').toBe(false)
-      await levarAte(page, focar, plano, 1, plano.bandeira!, alcance * 0.8, direita, cima)
-      await page.keyboard.press(plano.teclas.espaco)
+      const venceu = (atual: Sala) => estado(atual, 1).winner === 1
+      await levarAte(page, focar, plano, 1, plano.bandeira!, alcance * 0.8, direita, cima, {
+        pronto: venceu,
+        perto: { alcance: alcance * 0.9, agir: () => page.keyboard.press(plano.teclas.espaco) },
+      })
+      if (!venceu(await sala(page))) await page.keyboard.press(plano.teclas.espaco)
       await esperarSala(
         page,
         (atual) => VAGAS.every((vista) => estado(atual, vista).winner === 1),
@@ -557,7 +582,13 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
     }
     case 'coleta': {
       const alvo = maisPerto(await sala(page), plano, 1, plano.itens)
-      await levarAte(page, focar, plano, 1, alvo, alcance * 0.5, direita, cima)
+      const pontos = (atual: Sala, vista: number) =>
+        estado(atual, vista)
+          .entities.find((item) => item.playerBinding && item.ownerSlot === 1)
+          ?.fields.find((item) => item.fieldId === 'pontos')?.value
+      await levarAte(page, focar, plano, 1, alvo, alcance * 0.5, direita, cima, {
+        pronto: (atual) => pontos(atual, 1) === 1,
+      })
       await esperarSala(
         page,
         (atual) =>
@@ -574,8 +605,13 @@ export async function jogarExemplo(page: Page, focar: Focar, plano: PlanoDoExemp
     case 'hibrido': {
       // O baú mais perto, pedido pela tecla dele (o número): uma referência por aperto.
       const bau = maisPerto(await sala(page), plano, 1, plano.baus)
-      await levarAte(page, focar, plano, 1, bau, alcance * 0.6, direita, cima)
-      await page.keyboard.press(plano.teclas.baus[plano.baus.indexOf(bau)]!)
+      const tecla = plano.teclas.baus[plano.baus.indexOf(bau)]!
+      const aberto = (atual: Sala) => (meta(estado(atual, 1))?.progress ?? 0) >= 1
+      await levarAte(page, focar, plano, 1, bau, alcance * 0.6, direita, cima, {
+        pronto: aberto,
+        perto: { alcance: alcance * 0.9, agir: () => page.keyboard.press(tecla) },
+      })
+      if (!aberto(await sala(page))) await page.keyboard.press(tecla)
       await esperarSala(
         page,
         (atual) => VAGAS.every((vista) => (meta(estado(atual, vista))?.progress ?? 0) >= 1),
