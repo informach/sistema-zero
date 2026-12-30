@@ -955,3 +955,68 @@ test('uma sessão expirada durante a espera não inicia outra gravação', async
   expect(await failure(() => f.client().reserve(numberedModel))).toMatchObject({ status: 503 })
   expect(f.calls).toHaveLength(1)
 })
+
+const studioReservation = {
+  ...model,
+  tool: 'studio' as const,
+  baseRevision: 0,
+  studioSeal: {
+    protocol: 'studio-sealed-v1' as const,
+    baseGeneration: null,
+    requirements: {
+      envelopeVersion: 2 as const,
+      projectFormat: 3 as const,
+      materials: 'legacy' as const,
+    },
+  },
+}
+
+test('reserva lenta do Estúdio relê a base antes de tentar novamente', async () => {
+  const f = fixture()
+  f.respond((path, command) => {
+    if (f.calls.length === 1) {
+      f.advance(base + 2000)
+      return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+    }
+    return reply(path, command, f.now())
+  })
+  const result = await f.client().reserve(studioReservation)
+  expect(result.value.revision).toBe(2)
+  expect(f.calls.map((c) => c.path.split('/').at(-1))).toEqual([
+    'reserve',
+    'studio-head',
+    'reserve',
+  ])
+  expect(f.calls[0]?.raw).toBe(f.calls[2]?.raw)
+})
+
+test('se outra tela gravou ou removeu o jogo durante a espera, a reserva não se repete', async () => {
+  for (const exists of [true, false]) {
+    const f = fixture()
+    f.respond((path, command) => {
+      if (f.calls.length === 1) {
+        f.advance(base + 2000)
+        return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+      }
+      return {
+        ...z
+          .object({ readReceipt: FreeToolAccessReadReceiptSchema })
+          .parse(reply(path, command, f.now())),
+        result: {
+          studioHead: {
+            protocol: 'studio-sealed-v1',
+            generation: randomUUID(),
+            revision: exists ? 1 : 0,
+            exists,
+            adopted: true,
+          },
+        },
+      }
+    })
+    expect(await failure(() => f.client().reserve(studioReservation))).toMatchObject({
+      status: 409,
+      code: exists ? 'CREATION_STALE_BASE' : 'CREATION_REOPEN_REQUIRED',
+    })
+    expect(f.calls).toHaveLength(2)
+  }
+})

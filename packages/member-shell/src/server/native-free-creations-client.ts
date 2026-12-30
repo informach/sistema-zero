@@ -398,22 +398,57 @@ export function createNativeFreeCreationsClient(
     try {
       return await write()
     } catch (error) {
-      // Mesmo comando e mesma prova. O Members consulta a intenção/recibo sob
-      // trava antes de gravar. A reserva do Estúdio ainda não tem nonce, então
-      // precisa voltar à fila do editor, que relê a revisão antes de reservar.
       if (!(error instanceof WriteTimeout)) throw error
-      const repeatable =
-        operation === 'reserve'
-          ? !!(input as NativeFreeInput<'reserve'>).numberedIntent
-          : !!(
-              (input as NativeFreeInput<'confirm'>).numberedProof ||
-              (input as NativeFreeInput<'confirm'>).studioProof
-            )
-      if (!repeatable || expiresAt - currentSession() < 2300) throw error
+      // Mesmo comando e mesma prova. O Members confere a intenção/recibo sob
+      // trava. A reserva do Estúdio ainda não tem nonce nem bytes enviados.
+      const reservation = operation === 'reserve' ? (input as NativeFreeInput<'reserve'>) : null
+      const confirmation = operation === 'confirm' ? (input as NativeFreeInput<'confirm'>) : null
+      const studio = reservation?.tool === 'studio' && reservation.studioSeal ? reservation : null
+      if (
+        !studio &&
+        !reservation?.numberedIntent &&
+        !confirmation?.numberedProof &&
+        !confirmation?.studioProof
+      )
+        throw error
+      if (expiresAt - currentSession() < (studio ? 4300 : 2300)) throw error
       await awaitWithSignal(() => new Promise<void>((resolve) => setTimeout(resolve, 300)), signal)
+      if (studio?.studioSeal) {
+        // Recomeçar como o editor, nunca mudar a base para forçar o envio.
+        // O Members volta a conferir a revisão e a geração sob trava na reserva.
+        const observed = await studioHead(
+          { catalogAudience: studio.catalogAudience, itemId: studio.itemId },
+          { signal },
+        )
+        const head = observed.value.studioHead
+        if (head.adopted && !head.exists)
+          throw new NativeFreeClientError(409, 'CREATION_REOPEN_REQUIRED')
+        if (
+          head.revision !== studio.baseRevision ||
+          head.generation !== studio.studioSeal.baseGeneration
+        )
+          throw new NativeFreeClientError(409, 'CREATION_STALE_BASE', {
+            currentRevision: head.revision,
+          })
+      }
       // Uma nova leitura de acesso, sem ampliar a validade da sessão nem da prova.
       return write()
     }
+  }
+  function studioHead(
+    raw: NativeFreeInput<'studioHead'>,
+    call?: Call,
+  ): Promise<NativeFreeResponse<{ studioHead: StudioSealedHead }>> {
+    const input = parse(I.studioHead, raw)
+    return request(
+      'studioHead',
+      input,
+      selection('studio', input.catalogAudience, 'read_own'),
+      R.studioHead,
+      (reply) => reply.result,
+      () => {},
+      call,
+    )
   }
   return {
     inspect(raw: NativeFreeInput<'inspect'>, call?: Call) {
@@ -644,18 +679,7 @@ export function createNativeFreeCreationsClient(
         call,
       )
     },
-    studioHead(raw: NativeFreeInput<'studioHead'>, call?: Call) {
-      const input = parse(I.studioHead, raw)
-      return request(
-        'studioHead',
-        input,
-        selection('studio', input.catalogAudience, 'read_own'),
-        R.studioHead,
-        (reply) => reply.result,
-        () => {},
-        call,
-      )
-    },
+    studioHead,
     studioTicket(raw: NativeFreeInput<'studioTicket'>, call?: Call) {
       const input = parse(I.studioTicket, raw)
       return request(
