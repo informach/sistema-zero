@@ -125,6 +125,7 @@ export function Botao({
   }
   return (
     <ControleDoJogo
+      data-fluido=""
       tom={tom}
       type="button"
       aria-label={label}

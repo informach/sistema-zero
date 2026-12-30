@@ -199,7 +199,7 @@
   touch-action: manipulation;
   cursor: pointer;
 }
-.kz-jogo-acao[data-tom]:not([data-tom="branco"], [data-tom="contorno"]) {
+.kz-jogo-acao[data-tom]:where(:not([data-tom="branco"], [data-tom="contorno"])) {
   --jogo-aro: 0px;
   --jogo-tinta: var(--kz-branco);
 }
@@ -281,7 +281,18 @@
 /* Nos quadros de coordenadas fixas, reservar altura para o desenho inteiro
    mantém os comandos separados ao girar o aparelho. */
 @media (orientation: portrait) and (max-width: 36rem) {
+  .kz-palco:has(.sz-robo-direcao) {
+    min-height: 34rem;
+  }
   .kz-palco:has([data-fg-quadro] .kz-jogo-acao) {
     min-height: 30rem;
   }
+}
+.kz-jogo-acao.sz-robo-direcao > span {
+  width: max(2.5rem, calc(2rem / var(--jogo-escala)));
+  height: max(2.5rem, calc(2rem / var(--jogo-escala)));
+}
+.kz-jogo-acao.sz-robo-direcao > span svg {
+  width: 80%;
+  height: 80%;
 }
