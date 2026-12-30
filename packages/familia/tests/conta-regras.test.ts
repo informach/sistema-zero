@@ -6,28 +6,35 @@ import { FALHOU, lido } from '../src/lib/home-data'
 describe('a Conta da Mesa da família', () => {
   test('o menu lateral na ordem da prancha, com as partes que dependem de algo', () => {
     expect(PARTES_DA_CONTA.map((parte) => parte.rotulo)).toEqual([
+      'Meu Início',
       'Dados pessoais',
+      'Na Comunidade',
+      'Créditos e voz',
+      'Senha',
       'Como prefiro usar',
       'Cor da plataforma',
-      'Você no Sistema Zero',
-      'Na comunidade',
-      'Créditos e voz',
+      'Assistentes no Estúdio',
       'Indicações',
-      'Senha',
       'Compras e assinatura',
-      'Tenho um código',
+      'Código da escola',
+      'Ajuda e chamados',
     ])
-    const tudo = partesDaConta({ creditos: true, indicacoes: true, contaPropria: true })
-    expect(tudo).toHaveLength(10)
+    const tudo = partesDaConta({
+      creditos: true,
+      indicacoes: true,
+      contaPropria: true,
+      assistentes: true,
+    })
+    expect(tudo).toHaveLength(12)
     const pouco = partesDaConta({ creditos: false, indicacoes: false, contaPropria: false })
     expect(pouco.map((parte) => parte.id)).toEqual([
       'dados',
-      'como-prefiro-usar',
-      'cor',
-      'voce',
       'identidade',
       'senha',
+      'como-prefiro-usar',
+      'cor',
       'compras',
+      'ajuda',
     ])
     expect(tudo.find((parte) => parte.id === 'compras')?.href).toBe('/conta/compras')
     expect(tudo.find((parte) => parte.id === 'codigo')?.href).toBe('/bilhete')

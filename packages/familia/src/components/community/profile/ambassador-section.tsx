@@ -11,7 +11,7 @@ import type { AmbassadorEnrollmentView } from '@/lib/types'
 export const AMBASSADOR_TERMS =
   'É um agradecimento único por indicação que virar assinatura. Não é salário nem renda garantida e não cria vínculo com a plataforma.'
 
-const SUPPORT_HREF = '/ajuda#atendimento'
+const SUPPORT_HREF = '/ajuda#falar'
 
 // Só a conta adulta própria recebe o endereço privado. Os links públicos
 // vêm do catálogo no painel, sem inferir disponibilidade pela conta.
@@ -74,7 +74,7 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
       ) : null}
       . O valor depende do pagamento do plano base e passa por conferência após a garantia. O curso
       avulso, sozinho, não gera bônus. Se a pessoa começar por ele, precisa assinar com o mesmo
-      e-mail{windowDays ? ' em até ' + windowDays + ' dias' : ' dentro do prazo da indicação'}.
+      e-mail{windowDays ? ` em até ${windowDays} dias` : ' dentro do prazo da indicação'}.
     </p>
   )
   return (
@@ -104,20 +104,22 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
             endereço do painel só para você.
           </p>
           {terms}
-          <dl className="grid gap-3 sm:grid-cols-3">
-            {(
-              [
-                ['Em análise', pendingCount],
-                ['Liberados', eligibleCount],
-                ['Pagos', paidCount],
-              ] as const
-            ).map(([label, n]) => (
-              <div key={label} className="sz-soft p-3">
-                <dt className="text-sm">{label}</dt>
-                <dd className="text-xl font-bold">{n}</dd>
-              </div>
-            ))}
-          </dl>
+          {view.bonus ? (
+            <dl className="grid gap-3 sm:grid-cols-3">
+              {(
+                [
+                  ['Em análise', pendingCount],
+                  ['Liberados', eligibleCount],
+                  ['Pagos', paidCount],
+                ] as const
+              ).map(([label, n]) => (
+                <div key={label} className="sz-soft p-3">
+                  <dt className="text-[0.85rem]">{label}</dt>
+                  <dd className="text-xl font-bold">{n}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
         </>
       ) : view.emailPending ? (
         // Já existe embaixador com este e-mail: por segurança o link vai para a CAIXA do dono
@@ -154,7 +156,7 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
             href={ambassador.pageUrl}
             target="_blank"
             rel="noreferrer"
-            className="sz-btn inline-flex min-h-11 items-center self-start"
+            className="sz-btn inline-flex min-h-11 h-auto whitespace-normal max-w-full items-center self-start"
           >
             Abrir meu painel de embaixador
             <span className="sr-only"> (abre em outra aba)</span>
@@ -165,7 +167,7 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
           <p className="text-[0.85rem] text-muted-foreground">{AMBASSADOR_TERMS}</p>
           <button
             type="button"
-            className="sz-btn min-h-11 self-start"
+            className="sz-btn min-h-11 h-auto whitespace-normal max-w-full self-start"
             onClick={() => void enroll()}
             disabled={enrolling}
           >

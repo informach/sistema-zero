@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import { comApoiosAmpliados } from './fixtures/medir-apoios.mjs'
 import { arquivosDoQuarto } from './fixtures/morada-real.mjs'
 import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
@@ -70,6 +71,16 @@ async function conferirMeusBlocos(page) {
 
 async function conferirCartaoDaFaisca(page) {
   const cartao = page.locator('.kz-eu-faisca')
+  if (page.viewportSize().width <= 390) {
+    await comApoiosAmpliados(page, async () => {
+      const linha = page.locator('.kz-linha:has(> #protetor-de-dias)')
+      await linha.waitFor()
+      assert.ok(
+        await linha.evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
+        'O Protetor de dias saiu do cartão',
+      )
+    })
+  }
   const opcao = page.locator('.kz-jeito__bloco .kz-escolha').first()
   assert.equal(await opcao.evaluate((el) => getComputedStyle(el).borderRadius), '24px')
   const porta = page.locator('.kz-porta--mao').first()
@@ -260,6 +271,27 @@ const RANKING = [
   ['ranking', 'conferir', 'RankingConferir'],
 ]
 // As partes chegam com a tela; a cena 3D, um pouco depois.
+async function conferirCategorias(p) {
+  const { width, height } = p.viewportSize()
+  if (width >= 432 && height >= 512) return
+  const conferir = async () => {
+    const voltar = await p.locator('.kz-editor__comeco .kz-quadrado').first().boundingBox()
+    const acoes = await p.locator('.kz-editor__fim button').first().boundingBox()
+    assert.ok(voltar.x + voltar.width <= acoes.x, 'Desfazer cobre o botão Voltar')
+    const botoes = p.locator('.kz-familias:not([data-grandes]) > button')
+    const fora = await botoes.evaluateAll((itens) =>
+      itens.filter((e) => e.scrollWidth > e.clientWidth + 2).map((e) => e.textContent),
+    )
+    assert.deepEqual(fora, [], 'Os nomes das categorias ultrapassam os botões')
+    if (height < 512) {
+      const categoria = p.locator('.kz-familias > button').first()
+      await categoria.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      await categoria.click({ trial: true })
+    }
+  }
+  await conferir()
+  await comApoiosAmpliados(p, conferir)
+}
 const montado = depois(esperar('Me surpreenda'), (p) => p.waitForTimeout(900))
 async function conferirMesaDoPersonagem(page) {
   const { width, height } = page.viewportSize()
@@ -359,7 +391,7 @@ const PERSONAGEM = [
     'PersonagemGuardando',
     depois(montado, tocar('Me surpreenda'), esperar('Guardando')),
   ],
-  ['personagem', 'cheia', 'Personagem', montado],
+  ['personagem', 'cheia', 'Personagem', depois(montado, conferirCategorias)],
   [
     'personagem',
     'cheia',
@@ -547,7 +579,7 @@ const QUARTO = [
     'quarto',
     'cheia',
     'Quarto',
-    depois(noQuarto, conferirMesaDoQuarto, async (page) => {
+    depois(noQuarto, conferirMesaDoQuarto, conferirCategorias, async (page) => {
       const paredes = page.getByRole('tab', { name: 'De pé' })
       if (!(await paredes.count())) return
       assert.equal(await paredes.getAttribute('aria-selected'), 'true')
@@ -564,7 +596,7 @@ const QUARTO = [
   ['quarto', 'primeira', 'QuartoPrimeiraVez', (p) => p.waitForTimeout(1500)],
   ['quarto', 'cheia', 'QuartoLoja', depois(noQuarto, parte('Móveis'))],
   ['quarto', 'cheia', 'QuartoTema', depois(noQuarto, parte('Tema'))],
-  ['quarto', 'cheia', 'QuartoConstruir', depois(noQuarto, parte('Construir'))],
+  ['quarto', 'cheia', 'QuartoConstruir', depois(noQuarto, parte('Construir'), conferirCategorias)],
   [
     'quarto',
     'cheia',

@@ -212,6 +212,16 @@ test.skipIf(!url)(
       await expect(beat(11, 'pause', 'b')).rejects.toThrow('falha no commit')
       expect(await beat(13, 'beat', 'b')).toBe(7)
       expect(transaction).toHaveBeenCalledTimes(5)
+      await conn.sql`update members.usage_time_days set seconds = 86396 where user_id = ${userId} and day = '2026-11-29'`
+      expect(
+        await Promise.all([
+          beat(13, 'beat', 'b'),
+          beat(14, 'beat', 'b'),
+          beat(15, 'beat', 'b'),
+          beat(20, 'beat', 'b'),
+        ]),
+      ).toEqual([86396, 86397, 86398, 86400])
+      expect(await repo.secondsOn(userId, '2026-11-29')).toBe(86400)
     } finally {
       transaction.mockRestore()
       await conn.sql`delete from members.usage_time_days where user_id in (${userId}, ${other})`

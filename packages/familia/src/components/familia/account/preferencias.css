@@ -1,0 +1,6 @@
+/* Os atalhos da conta adulta não mudam as permissões das ferramentas ou dos perfis Kids. */
+html[data-sz-ocultar-ouvir="true"] .sz-zappy-ouvir,
+html[data-sz-ocultar-ditado="true"]
+  [data-sz-voice-input]:not([data-sz-gravando]):not(:has([data-sz-voice-meter])) {
+  display: none;
+}

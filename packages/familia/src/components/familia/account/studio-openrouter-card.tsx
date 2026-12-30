@@ -121,14 +121,17 @@ export function StudioOpenRouterCard() {
     }
   }
   return (
-    <section aria-labelledby="parents-openrouter" className="sz-card flex flex-col gap-4 p-6">
-      <h2 id="parents-openrouter" className="sz-h3">
+    <section
+      aria-labelledby="parents-openrouter"
+      className="flex flex-col min-w-0 gap-4 [&_button]:min-h-11 [&_select]:max-w-full [&_select]:min-h-11 [&_input]:min-h-11 [&_.text-sm]:text-[0.9rem] [&_.text-xs]:text-[0.85rem]"
+    >
+      <h2 id="parents-openrouter" className="sr-only">
         Assistentes no Estúdio
       </h2>
       <p className="text-sm text-muted-foreground">
-        A franquia é compartilhada pela família. Você pode conectar uma conta OpenRouter e pagar os
-        assistentes do Estúdio com o seu próprio saldo no OpenRouter. As crianças não têm acesso à
-        chave.
+        A família compartilha o limite de uso incluído. Se preferir, você pode conectar uma conta
+        externa e pagar pelo uso dos assistentes com o seu próprio saldo no OpenRouter. A chave fica
+        protegida das crianças.
       </p>
       {error && (
         <p role="alert" className="text-sm text-destructive">

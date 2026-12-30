@@ -105,15 +105,14 @@ describe('chave dos pais: aparecer no ranking (lote 12)', () => {
     expect(me.ranking).toBeUndefined()
     expect(me.parentControls.ranking).toBe(false)
 
-    // Pedir a posição preserva a Jornada, com indisponibilidade explícita até a
-    // coorte nativa ser conferida. Para a chave dos pais o que importa segue valendo: nenhuma
-    // posição sai nessa resposta, com a chave desligada ou não.
+    // Pedir a posição preserva a Jornada. Com a chave desligada, a coorte nem é montada: nenhuma
+    // posição sai nessa resposta, e ela também não se diz indisponível, porque não houve tentativa.
     const withRanking = await get(ctx, '/members/gamification/me?audience=kids&ranking=true', {
       ...childHeaders(hidden, account),
     })
     expect(withRanking.status).toBe(200)
     const refused = await json(withRanking)
-    expect(refused.rankingUnavailable).toBe(true)
+    expect(refused.rankingUnavailable).toBeUndefined()
     expect(refused.xp).toBe(me.xp)
     expect(refused.parentControls.ranking).toBe(false)
     expect(refused.ranking).toBeUndefined()

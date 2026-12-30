@@ -2,6 +2,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Botao, Cartao, desde, Estrelas, Selo } from '@sistemazero/member-shell/components/kids'
 import { BedDouble, Coins, Compass, Shirt, Sparkles, Trophy, User } from 'lucide-react'
 import Link from 'next/link'
+import { Suspense } from 'react'
 import { OuvirTexto } from '../convivio/quem-fez'
 import { KidsAvatar } from '../kids-avatar'
 import { MudarNome } from './mudar-nome'
@@ -102,7 +103,7 @@ export function QuemEuSouNaFaisca({
   voz,
 }: Pessoa & {
   /** Uma por curso feito, até onde a pessoa já foi. */
-  estrelas: number
+  estrelas: number | Promise<number>
   moedas: string | null
 }) {
   return (
@@ -127,14 +128,13 @@ export function QuemEuSouNaFaisca({
               {nomeDaFaixa}
             </Selo>
             <span className="kz-eu-faisca__conta">
-              <Estrelas acesas={Math.min(3, estrelas)} lado="calc(var(--fx-ladrilho) * 0.55)" />
-              <span className="kz-eu-faisca__legenda">
-                {estrelas === 0
-                  ? 'Vamos acender?'
-                  : estrelas === 1
-                    ? '1 estrela'
-                    : `${estrelas} estrelas`}
-              </span>
+              {typeof estrelas === 'number' ? (
+                <Contagem estrelas={estrelas} />
+              ) : (
+                <Suspense fallback={<span aria-hidden className="inline-block w-24" />}>
+                  <EstrelasDaTrilha leitura={estrelas} />
+                </Suspense>
+              )}
             </span>
             {moedas && moedas !== '0' ? (
               <span className="kz-eu-faisca__conta">
@@ -156,5 +156,19 @@ export function QuemEuSouNaFaisca({
         <MudarNome profileId={profileId} foto={foto} voz={voz} rotulo="Meu nome" />
       </div>
     </Cartao>
+  )
+}
+
+async function EstrelasDaTrilha({ leitura }: { leitura: Promise<number> }) {
+  return <Contagem estrelas={await leitura} />
+}
+function Contagem({ estrelas }: { estrelas: number }) {
+  return (
+    <>
+      <Estrelas acesas={Math.min(3, estrelas)} lado="calc(var(--fx-ladrilho) * 0.55)" />
+      <span className="kz-eu-faisca__legenda">
+        {estrelas === 0 ? 'Vamos acender?' : estrelas === 1 ? '1 estrela' : `${estrelas} estrelas`}
+      </span>
+    </>
   )
 }

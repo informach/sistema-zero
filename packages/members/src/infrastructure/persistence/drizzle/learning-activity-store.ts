@@ -14,12 +14,13 @@ import type {
 } from '../../../domain/ports/learning-activity-repository.port'
 import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
+import type { assertLearningLessonPublication } from './learning-lesson-context'
+import { readLessonStructure } from './lesson-structure'
 import {
   learningAttempts,
   lessonBlockProgress,
   activeLessonBlocks as lessonBlocks,
   lessonNavigation,
-  lessonStructures,
 } from './schema'
 import { assertLearningBlockRevision } from './section-progress-store'
 
@@ -105,18 +106,18 @@ export async function writeLearningNavigation(
   sectionId: string,
   opening: boolean,
   at: Date,
+  validated?: Awaited<ReturnType<typeof assertLearningLessonPublication>>,
 ) {
-  const [structure] = await tx
-    .select()
-    .from(lessonStructures)
-    .where(eq(lessonStructures.lessonId, lessonId))
+  const structure = validated ? validated.structure : await readLessonStructure(tx, lessonId)
   let sections = structure?.sections
   if (isLegacyLessonLayout(lessonId, sections)) {
-    const blocks = await tx
-      .select({ id: lessonBlocks.id, kind: lessonBlocks.kind })
-      .from(lessonBlocks)
-      .where(eq(lessonBlocks.lessonId, lessonId))
-      .orderBy(asc(lessonBlocks.sortOrder))
+    const blocks = validated
+      ? [...validated.blocks].sort((a, b) => a.sortOrder - b.sortOrder)
+      : await tx
+          .select({ id: lessonBlocks.id, kind: lessonBlocks.kind })
+          .from(lessonBlocks)
+          .where(eq(lessonBlocks.lessonId, lessonId))
+          .orderBy(asc(lessonBlocks.sortOrder))
     sections = legacyLessonSections(lessonId, '', blocks)
   }
   if (!sections?.some((s) => s.id === sectionId)) throw new LearningConflictError()

@@ -2155,6 +2155,44 @@
   }
 }
 
+/* Na conta, só o retrato encolhe para dar lugar a Ouvir e Fechar ampliados. */
+@media (width < 30rem) {
+  [data-band="faisca"] .kz-janela--conta .kz-janela__titulo:has(> .kz-ouvir) > .contents > * {
+    width: clamp(3rem, 100% - var(--fx-toque) - var(--fx-ouvir) - var(--fx-icone), 7rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+/* O título com leitura define a largura mínima. No tablet as ações cedem espaço primeiro. */
+:is([data-band="faisca"], [data-band="explorador"]) [aria-labelledby="ajuda-gente"] {
+  & > div:has(#ajuda-gente) {
+    min-width: min-content;
+  }
+  @media (width < 40rem) {
+    & > img {
+      max-width: 34%;
+      object-fit: contain;
+    }
+  }
+  @media (48rem <= width < 64rem) {
+    display: grid;
+    grid-template-columns: auto minmax(min-content, 1fr) minmax(0, max-content);
+    & .kz-botao {
+      padding-inline: calc(var(--fx-toque) * 0.4);
+    }
+  }
+}
+@media (width < 23rem) {
+  [data-band="faisca"] .kz-grade .kz-porta--mao {
+    padding-inline: calc(var(--fx-vao) * 0.6);
+    & .kz-porta__texto > .kz-nome {
+      font-size: calc(var(--fx-secao) * 0.85);
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
 /* Me ajuda. A figura e as ações compartilham uma linha a partir do tablet. */
 [data-band="explorador"] .kz-carta[aria-labelledby="ajuda-gente"] {
   padding: calc(var(--fx-vao) * 0.6) var(--fx-vao);
@@ -2781,6 +2819,29 @@
     }
     & .sz-lesson-nav-next:disabled {
       box-shadow: 0 0.375rem 0 var(--sz-card-step);
+    }
+  }
+}
+
+/* A palavra “atividade” cabe inteira na segunda coluna, mesmo com os apoios. */
+@media (width < 23rem) {
+  [data-band="faisca"] .kz-ajuda__figuras .kz-escolha {
+    padding-inline: 0.25em;
+  }
+}
+
+/* Com o Zappy oculto, Ouvir volta à primeira linha, ao lado de Fechar. */
+@media (width < 30rem) {
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-janela__figura[data-zappy]
+    + .kz-janela__titulo:has(> .kz-secao:first-child + .kz-ouvir) {
+    display: grid;
+    grid-template-rows: minmax(var(--fx-ouvir), auto) auto;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-inline: 0;
+    & > .kz-secao {
+      grid-row: 2;
     }
   }
 }

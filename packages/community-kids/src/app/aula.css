@@ -1615,6 +1615,13 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   line-height: normal;
 }
 
+/* Nos encontros sem botão, o selo de prazo também desce antes de espremer o título. */
+.kz-agenda-encontros .kz-item:not(:has(> .kz-botao)) {
+  flex-wrap: wrap;
+  & > .kz-item__texto {
+    min-width: min(100%, 10rem);
+  }
+}
 .kz-agenda-encontros .kz-item > .kz-ladrilho {
   --kz-lado: calc(var(--fx-ladrilho) * 1.3);
 }
@@ -2330,5 +2337,19 @@ aside#kids-lesson-outline:not([aria-hidden="true"]) {
   }
   [data-band="explorador"] .kids-aula [data-layout="wide"] .sz-lesson-split-handle {
     margin-inline: -0.5px;
+  }
+}
+
+/* Com o celular deitado, a navegação de duas linhas pode cobrir o vídeo inteiro.
+   Na oficina a sala reserva a altura das barras da chamada separadamente. */
+@media (height < 30rem) {
+  .kids-aula:has(.sz-lesson-nav-immersive):not(.kz-oficina):not(:has(.sz-live-controls)) {
+    padding-bottom: var(--sz-lesson-tabs-height, 0px);
+    & .sz-lesson-nav-immersive {
+      position: static;
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      max-height: none;
+      margin-inline: calc(-1 * var(--kids-lesson-gutter));
+    }
   }
 }

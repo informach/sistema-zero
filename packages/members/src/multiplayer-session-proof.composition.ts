@@ -89,6 +89,14 @@ export function multiplayerSessionProof(env: Env, clock: () => Date, fetchImpl?:
       )
       return record?.id.toLowerCase() === id && record.active
     },
+    // Confirma a titularidade sem estender a prévia ao outro adulto da família.
+    async ownsProfile(accountId: string, profileId: string): Promise<boolean> {
+      const response = await proveAuthor('/auth/internal/profiles/ownership', {
+        accountId: z.uuid().parse(accountId).toLowerCase(),
+        profileId: z.uuid().parse(profileId).toLowerCase(),
+      })
+      return z.object({ valid: z.boolean() }).parse(response).valid
+    },
     sessions: {
       async regular(input: { accountId: string; sessionId: string }): Promise<boolean> {
         const proof = await regular.read({
