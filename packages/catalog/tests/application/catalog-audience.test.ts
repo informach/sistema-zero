@@ -111,7 +111,7 @@ test('combo não pode incluir um produto da outra comunidade', async () => {
 
 test('bônus e escopo explícito de cupom recusam produtos/ofertas da outra comunidade', async () => {
   const f = fixture(),
-    kids = await sale(f, 'kids', 'pensar-tambem-se-treina'),
+    kids = await sale(f, 'kids', 'transformando-o-vilao-em-aliado'),
     adult = await sale(f, 'adult')
   await expect(
     f.createOffer.execute({
@@ -156,7 +156,7 @@ test('curso infantil não admite cotação avulsa mesmo com a oferta ativa', asy
 })
 test('cupom para todas as ofertas continua restrito à sua comunidade na cotação pública', async () => {
   const f = fixture(),
-    kids = await sale(f, 'kids', 'pensar-tambem-se-treina'),
+    kids = await sale(f, 'kids', 'transformando-o-vilao-em-aliado'),
     adult = await sale(f, 'adult')
   await f.createCoupon.execute({
     audience: 'kids',
@@ -171,4 +171,21 @@ test('cupom para todas as ofertas continua restrito à sua comunidade na cotaç�
   await expect(
     f.quote.execute({ offerSlug: adult.offer.slug, couponCode: 'ALLKIDS' }),
   ).rejects.toThrow('comunidade')
+})
+
+test('cupom geral não recoloca curso retirado à venda mesmo com uma oferta antiga ativa', async () => {
+  const f = fixture()
+  const retired = await sale(f, 'kids', 'pensar-tambem-se-treina')
+  await f.createCoupon.execute({
+    audience: 'kids',
+    code: 'REVIEW',
+    type: 'percent',
+    percentOff: 10,
+    appliesToAll: true,
+  })
+  for (const options of [{}, { couponCode: 'REVIEW' }]) {
+    await expect(f.quote.execute({ offerSlug: retired.offer.slug, ...options })).rejects.toThrow(
+      'assinatura familiar',
+    )
+  }
 })
