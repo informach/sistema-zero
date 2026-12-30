@@ -130,7 +130,10 @@ async function equipeNoKids(browser: Browser, quem = 'equipe') {
     origin: contas.kids,
   })
   vigiarRede(pessoa)
-  await entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, admin, contas.adminPerfil, quem))
+  const entrarDeNovo = async () =>
+    entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, admin, contas.adminPerfil, quem))
+  relogar.set(pessoa.page, entrarDeNovo)
+  await entrarDeNovo()
   return pessoa
 }
 
@@ -141,7 +144,10 @@ async function convidadaNoKids(browser: Browser) {
   if (!perfil) throw new Error('Falta a criança convidada nas contas de teste.')
   const pessoa = await novaPessoa(browser, 'convidada')
   vigiarRede(pessoa)
-  await entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, familia, perfil, 'convidada'))
+  const entrarDeNovo = async () =>
+    entrarNoKids(contas, pessoa, await codigoDeAcesso(contas, familia, perfil, 'convidada'))
+  relogar.set(pessoa.page, entrarDeNovo)
+  await entrarDeNovo()
   return pessoa
 }
 
@@ -160,6 +166,16 @@ function vigiarRede(pessoa: Pessoa) {
   }
   pessoa.page.on('response', (r) => {
     const url = r.url()
+    // As gravações da conta (o projeto subindo para a nuvem): método, caminho e status.
+    if (/\/api\/(criacoes|creations)\//.test(url) && r.request().method() !== 'GET') {
+      registrar('gravacao', {
+        quem: pessoa.quem,
+        metodo: r.request().method(),
+        caminho: caminho(url),
+        status: r.status(),
+      })
+      return
+    }
     if (!/\/api\/(multiplayer|studio|escola\/salas)\//.test(url)) return
     const base = { quem: pessoa.quem, metodo: r.request().method(), caminho: caminho(url) }
     if (r.status() < 400) {
@@ -170,7 +186,13 @@ function vigiarRede(pessoa: Pessoa) {
       .json()
       .then((corpo: Json) => {
         const erro = objeto(corpo?.error) ? corpo.error : {}
-        registrar('rede', { ...base, status: r.status(), codigo: erro.code ?? null })
+        registrar('rede', {
+          ...base,
+          status: r.status(),
+          codigo: erro.code ?? null,
+          mensagem: typeof erro.message === 'string' ? limpar(erro.message).slice(0, 300) : null,
+          detalhe: objeto(erro.details) ? limpar(JSON.stringify(erro.details)).slice(0, 300) : null,
+        })
       })
       .catch(() => registrar('rede', { ...base, status: r.status(), codigo: null }))
   })
@@ -274,9 +296,21 @@ const ms = (inicio: number) => Math.round(performance.now() - inicio)
 async function abrirEstudio(page: Page, kids: string) {
   const inicio = performance.now()
   await page.goto(`${kids}/estudio`)
-  await expect(page.getByRole('button', { name: 'Novo projeto' })).toBeVisible({ timeout: 90_000 })
+  const novo = page.getByRole('button', { name: 'Novo projeto' })
+  const entrada = page.getByRole('textbox', { name: 'Código de acesso' })
+  await expect(novo.or(entrada).first()).toBeVisible({ timeout: 90_000 })
+  // A sessão da criança caiu (as contas de teste são de todos os aceites): entra de novo pelo
+  // código, uma vez, e o registro guarda que caiu.
+  const refazer = relogar.get(page)
+  if (!(await novo.isVisible().catch(() => false)) && refazer) {
+    registrar('sessao-caiu', { caminho: new URL(page.url()).pathname })
+    await refazer()
+    await page.goto(`${kids}/estudio`)
+  }
+  await expect(novo).toBeVisible({ timeout: 90_000 })
   return ms(inicio)
 }
+const relogar = new WeakMap<Page, () => Promise<void>>()
 
 const editorAberto = (page: Page) => page.locator('.monaco-editor, .blocklySvg').first()
 
@@ -343,37 +377,33 @@ async function irParaPonte(pessoa: Pessoa) {
 async function abrirExtensoes(page: Page) {
   const janela = page.getByRole('dialog', { name: 'Extensões Python' })
   if (await janela.isVisible().catch(() => false)) return janela
-  const maisBlocos = page
+  // A porta da caixa de blocos do Clássico: "+ Mais blocos", no fim das categorias.
+  const daCaixa = page.locator('button.sz-more-blocks')
+  // A outra porta: o painel "Mais opções" da barra (abre e fecha no mesmo botão).
+  const doPainel = page
+    .getByRole('complementary', { name: 'Mais opções' })
     .getByRole('button', { name: 'Mais blocos', exact: true })
-    .or(page.getByRole('menuitem', { name: 'Mais blocos', exact: true }))
-    .first()
-  const apareceu = () =>
-    maisBlocos
-      .waitFor({ state: 'visible', timeout: 10_000 })
+  const visivel = (alvo: Locator, prazo: number) =>
+    alvo
+      .first()
+      .waitFor({ state: 'visible', timeout: prazo })
       .then(() => true)
       .catch(() => false)
-  // O painel "Mais opções" abre e fecha no mesmo botão: se o item não aparecer, fecha e abre de novo.
-  let achou = false
-  for (let tentativa = 0; tentativa < 3 && !achou; tentativa++) {
-    if (!(await maisBlocos.isVisible().catch(() => false)))
-      await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
-    achou = await apareceu()
-    if (achou) break
-    registrar('mais-opcoes-sem-mais-blocos', {
-      tentativa,
-      controles: (await controles(page)).map(limpar).slice(0, 80),
-    })
-    await page.keyboard.press('Escape')
-    await page.waitForTimeout(2_000)
+  if (await visivel(daCaixa, 20_000)) await daCaixa.first().click()
+  else {
+    for (let tentativa = 0; tentativa < 3; tentativa++) {
+      if (!(await doPainel.isVisible().catch(() => false)))
+        await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
+      if (await visivel(doPainel, 10_000)) break
+      registrar('mais-opcoes-sem-mais-blocos', {
+        tentativa,
+        controles: (await controles(page)).map(limpar).slice(0, 80),
+      })
+      await page.keyboard.press('Escape')
+      await page.waitForTimeout(2_000)
+    }
+    await doPainel.click()
   }
-  if (achou) await maisBlocos.click()
-  // A outra porta da mesma janela: "+ Mais blocos" no fim da caixa de blocos do Clássico.
-  else
-    await page
-      .locator('.blocklyToolboxCategory, .blocklyTreeRow, [role="treeitem"]')
-      .filter({ hasText: 'Mais blocos' })
-      .first()
-      .click()
   await expect(janela).toBeVisible({ timeout: 30_000 })
   return janela
 }
@@ -672,8 +702,13 @@ async function abrirSalaDaEquipe(page: Page) {
     } catch (erro) {
       const frase = limpar(String(erro)).slice(0, 400)
       tentativas.push(frase)
-      if (!frase.includes('Você já hospeda uma sala')) throw erro
-      await page.waitForTimeout(40_000)
+      const reserva = frase.includes('Você já hospeda uma sala')
+      // A cópia da nuvem ainda sem o Multiplayer: o servidor lê o projeto guardado na conta.
+      const copiaAntiga =
+        frase.includes('ainda não abre a sala online') &&
+        !tentativas.slice(0, -1).some((t) => t.includes('ainda não abre a sala online'))
+      if (!reserva && !copiaAntiga) throw erro
+      await page.waitForTimeout(reserva ? 40_000 : 30_000)
     }
   }
   throw new Error(`A sala não abriu em três tentativas: ${tentativas.join(' | ')}`)
@@ -684,7 +719,16 @@ async function abrirQuatroJogadores(pessoa: Pessoa) {
   const { page } = pessoa
   return passo(pessoa, 'aba Quatro jogadores', async () => {
     const aba = page.getByRole('tab', { name: 'Quatro jogadores', exact: true })
-    await expect(aba).toBeVisible({ timeout: 60_000 })
+    const apareceu = await aba
+      .waitFor({ state: 'visible', timeout: 60_000 })
+      .then(() => true)
+      .catch(() => false)
+    if (!apareceu) {
+      const abas = (await controles(page)).filter((c) => c.startsWith('tab: '))
+      throw new Error(
+        `O editor não mostra a aba "Quatro jogadores" (rota ${new URL(page.url()).pathname.replace(/[0-9A-Z]{26}/g, ':id')}; abas: ${abas.join(', ')}).`,
+      )
+    }
     if ((await aba.getAttribute('aria-selected')) !== 'true') await aba.click()
     return aba
   })
@@ -741,8 +785,27 @@ async function salaPython(
     tempos.instalarMultiplayer = await instalar(equipe, 'Multiplayer')
     await fecharExtensoes(equipe.page)
     evidencia.colagem = await escreverCodigo(equipe, fonte)
-    // O projeto guardado na conta é o que abre a sala: espera a gravação da nuvem assentar.
-    await equipe.page.waitForTimeout(8_000)
+    // A sala nasce do projeto guardado na conta ("Salve e espere o projeto subir para a conta
+    // antes de abrir"): espera "Guardado", volta à galeria (a saída sobe o projeto) e reabre.
+    const nome = `Aceite sala ${motor.nome} ${RODADA}`
+    tempos.ateGuardado = await passo(equipe, 'guardar e reabrir', async () => {
+      const inicio = performance.now()
+      await expect(equipe.page.getByText('Guardado', { exact: true }).first()).toBeVisible({
+        timeout: 120_000,
+      })
+      const ateGuardado = ms(inicio)
+      await equipe.page.getByRole('button', { name: 'Voltar para Meus projetos' }).click()
+      await expect(equipe.page.getByRole('button', { name: 'Novo projeto' })).toBeVisible({
+        timeout: 60_000,
+      })
+      await equipe.page.waitForTimeout(5_000)
+      await equipe.page
+        .getByRole('button', { name: `Abrir: ${nome}` })
+        .first()
+        .click()
+      await expect(editorAberto(equipe.page)).toBeVisible({ timeout: 90_000 })
+      return ateGuardado
+    })
     await abrirQuatroJogadores(equipe)
     const painel = salaDaEquipe(equipe.page)
     await expect(painel).toBeVisible({ timeout: 30_000 })
@@ -1175,11 +1238,20 @@ test('1. a criança comum não vê o Python nem a extensão Multiplayer que não
         await janela.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
       }
       await expect(editorAberto(convidada.page)).toBeVisible({ timeout: 120_000 })
-      await convidada.page.getByRole('button', { name: 'Mais opções', exact: true }).click()
-      const maisBlocos = convidada.page
-        .getByRole('button', { name: 'Mais blocos', exact: true })
-        .or(convidada.page.getByRole('menuitem', { name: 'Mais blocos', exact: true }))
-        .first()
+      // "+ Mais blocos" da caixa de blocos; sem ela, o do painel "Mais opções".
+      let maisBlocos = convidada.page.locator('button.sz-more-blocks').first()
+      if (
+        !(await maisBlocos
+          .waitFor({ state: 'visible', timeout: 20_000 })
+          .then(() => true)
+          .catch(() => false))
+      ) {
+        await convidada.page.getByRole('button', { name: 'Mais opções', exact: true }).click()
+        maisBlocos = convidada.page
+          .getByRole('complementary', { name: 'Mais opções' })
+          .getByRole('button', { name: 'Mais blocos', exact: true })
+        await maisBlocos.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => undefined)
+      }
       if (await maisBlocos.isVisible().catch(() => false)) {
         await maisBlocos.click()
         const extensoes = convidada.page.getByRole('dialog')
@@ -1375,30 +1447,46 @@ async function trazerEAbrir(pessoa: Pessoa, kids: string, projeto: Json, nome: s
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify({ ...projeto, name: nome })),
     })
-    const aba = page.getByRole('tab', { name: 'Quatro jogadores', exact: true })
-    const abrir = page.getByRole('button', { name: /^Abrir( agora| o jogo)?$/ })
+    // A galeria pode abrir o editor direto, perguntar na janela "O jogo chegou!" ou só guardar.
+    const abrirNaJanela = page.getByRole('dialog').getByRole('button', { name: /^Abrir/ })
     const depois = page.getByRole('button', { name: 'Ver depois' })
-    await expect(aba.or(abrir).or(depois).or(editorAberto(page)).first()).toBeVisible({
-      timeout: 120_000,
-    })
-    const trazerAteResposta = ms(inicio)
-    if (
-      !(await editorAberto(page)
-        .isVisible()
-        .catch(() => false))
-    ) {
-      if (await abrir.isVisible().catch(() => false)) await abrir.click()
-      else {
-        if (await depois.isVisible().catch(() => false)) await depois.click()
-        await page
-          .getByRole('button', { name: `Abrir: ${nome}` })
-          .first()
-          .click()
+    const naGaleria = page.getByRole('button', { name: `Abrir: ${nome}` }).first()
+    const caminho: string[] = []
+    let trazerAteResposta: number | null = null
+    while (performance.now() - inicio < 150_000) {
+      if (
+        await editorAberto(page)
+          .isVisible()
+          .catch(() => false)
+      )
+        break
+      if (await abrirNaJanela.isVisible().catch(() => false)) {
+        trazerAteResposta ??= ms(inicio)
+        caminho.push('janela: Abrir')
+        await abrirNaJanela.first().click()
+      } else if (await depois.isVisible().catch(() => false)) {
+        trazerAteResposta ??= ms(inicio)
+        caminho.push('janela: Ver depois')
+        await depois.click()
+      } else if (caminho.length && (await naGaleria.isVisible().catch(() => false))) {
+        caminho.push('galeria: Abrir')
+        await naGaleria.click()
+      } else if (!caminho.length && performance.now() - inicio > 20_000) {
+        if (await naGaleria.isVisible().catch(() => false)) {
+          caminho.push('galeria: Abrir')
+          await naGaleria.click()
+        }
       }
+      await page.waitForTimeout(1_000)
     }
-    await expect(editorAberto(page)).toBeVisible({ timeout: 120_000 })
+    await expect(editorAberto(page)).toBeVisible({ timeout: 60_000 })
     await foto(page, `6-${slug(nome)}-aberto`)
-    return { trazerAteResposta, trazerAteEditor: ms(inicio) }
+    return {
+      trazerAteResposta,
+      trazerAteEditor: ms(inicio),
+      caminho,
+      rota: new URL(page.url()).pathname.replace(/[0-9A-Z]{26}/g, ':id'),
+    }
   })
 }
 
@@ -1520,10 +1608,101 @@ async function salaOnlineSoAEquipe(pessoa: Pessoa, nome: string) {
   })
 }
 
+/**
+ * A sala de um projeto guardado pelo BFF do Kids (`POST /api/multiplayer/salas`, o pedido do painel),
+ * repetindo a MESMA criação enquanto o servidor prepara o mapa do Mundo 3D (202); a equipe toma o
+ * lugar (`/entrada`), lê o jogo da sala (`GET /jogo`) e o jogo do Pro (`POST /jogo-pro`), joga 60 s
+ * e encerra.
+ */
+async function salaPeloBff(page: Page, projectId: string) {
+  return page.evaluate(async (id) => {
+    const sessao = document.querySelector('meta[name="sz-session"]')?.getAttribute('content') ?? ''
+    const cabecalhos = {
+      accept: 'application/json',
+      'content-type': 'application/json',
+      ...(sessao ? { 'x-sz-session': sessao } : {}),
+    }
+    const pedir = async (
+      caminho: string,
+      metodo: string,
+      corpo?: unknown,
+      chave = `aceite-${crypto.randomUUID()}`,
+    ) => {
+      const inicio = performance.now()
+      const r = await fetch(caminho, {
+        method: metodo,
+        headers: { ...cabecalhos, 'idempotency-key': chave },
+        body: corpo === undefined ? undefined : JSON.stringify(corpo),
+        cache: 'no-store',
+      })
+      const texto = await r.text()
+      let dados: Record<string, unknown> | null = null
+      try {
+        dados = JSON.parse(texto)
+      } catch {}
+      return {
+        status: r.status,
+        ms: Math.round(performance.now() - inicio),
+        dados,
+        bytes: texto.length,
+      }
+    }
+    const codigo = (d: Record<string, unknown> | null) =>
+      ((d?.error as Record<string, unknown> | undefined)?.code as string | undefined) ?? null
+    const abertaUtc = new Date().toISOString()
+    const chave = `aceite-${crypto.randomUUID()}`
+    const preparando: unknown[] = []
+    const inicio = performance.now()
+    const origem = { origin: { kind: 'saved-project', projectId: id } }
+    let criada = await pedir('/api/multiplayer/salas', 'POST', origem, chave)
+    while (criada.status === 202 && performance.now() - inicio < 300_000) {
+      const espera = Number(
+        (criada.dados?.preparing as Record<string, unknown> | undefined)?.retryAfterMs ?? 2000,
+      )
+      preparando.push({ ms: criada.ms, retryAfterMs: espera })
+      await new Promise((ok) => setTimeout(ok, Math.min(Math.max(espera, 500), 15_000)))
+      criada = await pedir('/api/multiplayer/salas', 'POST', origem, chave)
+    }
+    const room = (criada.dados?.room ?? null) as Record<string, unknown> | null
+    const saida: Record<string, unknown> = {
+      abertaUtc,
+      criar: {
+        status: criada.status,
+        ateResposta: Math.round(performance.now() - inicio),
+        preparando,
+        codigo: codigo(criada.dados),
+      },
+    }
+    if (!room?.roomId) return saida
+    const sala = String(room.roomId)
+    const geracao = Number(room.generation)
+    const entrada = await pedir(`/api/multiplayer/salas/${sala}/entrada`, 'POST', {
+      generation: geracao,
+    })
+    saida.entrada = { status: entrada.status, ms: entrada.ms, codigo: codigo(entrada.dados) }
+    for (const [rota, metodo] of [
+      ['jogo', 'GET'],
+      ['jogo-pro', 'POST'],
+    ] as const) {
+      const r = await pedir(
+        `/api/multiplayer/salas/${sala}/${rota}`,
+        metodo,
+        metodo === 'POST' ? { generation: geracao } : undefined,
+      )
+      saida[rota] = { status: r.status, ms: r.ms, codigo: codigo(r.dados), bytes: r.bytes }
+    }
+    await new Promise((ok) => setTimeout(ok, 60_000))
+    const fim = await pedir(`/api/multiplayer/salas/${sala}/fim`, 'POST', { generation: geracao })
+    saida.fim = { status: fim.status }
+    saida.fechadaUtc = new Date().toISOString()
+    return saida
+  }, projectId)
+}
+
 test('6. laboratório "Quatro jogadores": o Mundo 3D, o Mundo 3D do Pro, o cenário do Molda e a água', async ({
   browser,
 }) => {
-  test.setTimeout(20 * 60_000)
+  test.setTimeout(25 * 60_000)
   const { contas } = await entrar()
   const equipe = await equipeNoKids(browser)
   const gerar = (fixture: string, argumento: string) =>
@@ -1535,6 +1714,7 @@ test('6. laboratório "Quatro jogadores": o Mundo 3D, o Mundo 3D do Pro, o cená
       ),
     ) as Json
   const falhas: string[] = []
+  const trazidos: string[] = []
   try {
     for (const [item, fixture, argumento, nome] of [
       [
@@ -1558,10 +1738,35 @@ test('6. laboratório "Quatro jogadores": o Mundo 3D, o Mundo 3D do Pro, o cená
           gerar(fixture, argumento),
           `${nome} ${RODADA}`,
         )
+        trazidos.push(`${nome} ${RODADA}`)
         evidencia.quatroTelas = await quatroTelas(equipe, nome)
         evidencia.salaOnline = await salaOnlineSoAEquipe(equipe, nome)
       }).catch(() => falhas.push(item))
     }
+
+    // As salas dos dois projetos pelo BFF do Kids (o mesmo pedido do painel), como no aceite de
+    // 29/12: a sala com o mapa do servidor, o lugar da equipe, o jogo da sala e, no Pro, o jogo
+    // compilado no studio-runtime.
+    const pelaBorda: Json = {}
+    await caso('6e-salas-mundo3d-e-pro-pelo-bff', pelaBorda, async () => {
+      await abrirEstudio(equipe.page, contas.kids)
+      for (const nome of trazidos) {
+        const id = await idGuardado(equipe.page, nome)
+        if (!id) throw new Error(`O projeto trazido "${nome}" não está na galeria.`)
+        mascarar(id)
+        const sala = await salaPeloBff(equipe.page, id)
+        pelaBorda[nome.includes('Pro') ? 'mundo3dPro' : 'mundo3d'] = sala
+      }
+      const m = pelaBorda.mundo3d as Json | undefined
+      const p = pelaBorda.mundo3dPro as Json | undefined
+      const criar = (x: Json | undefined) => (objeto(x?.criar) ? x.criar.status : null)
+      const rota = (x: Json | undefined, r: string) =>
+        objeto(x?.[r]) ? (x[r] as Json).status : null
+      expect(criar(m), 'Mundo 3D: criar a sala').toBe(201)
+      expect(rota(m, 'jogo'), 'Mundo 3D: o jogo da sala').toBe(200)
+      expect(criar(p), 'Mundo 3D do Pro: criar a sala').toBe(201)
+      expect(rota(p, 'jogo-pro'), 'Mundo 3D do Pro: o jogo compilado').toBe(200)
+    }).catch(() => falhas.push('6e-salas-mundo3d-e-pro-pelo-bff'))
 
     // O cenário do Molda: o que a conta da equipe tem guardado no Molda Cenários.
     const molda: Json = {}
@@ -1786,7 +1991,7 @@ async function idGuardado(page: Page, nome: string) {
 }
 
 test('8. sala de duas pessoas do Jogo 2D (prova de sala da staging)', async ({ browser }) => {
-  test.setTimeout(18 * 60_000)
+  test.setTimeout(15 * 60_000)
   const { contas, familia } = await entrar()
   const evidencia: Json = { minutos: SALA_MINUTOS }
   await caso('8-sala-jogo-2d-duas-pessoas', evidencia, async () => {
