@@ -216,13 +216,13 @@ export function montarRecantos({ scene, land, solid, shape, mesh, cube, paint, l
         o.visible = atual?.etapa === 2 && plantas[i] === atual.planta
     }
   }
-  function mostrar(x, z) {
-    horta.visible = Math.hypot(x + 79, z - 6) < 82
-    festa.visible = livro.piquenique && Math.hypot(x - 70, z + 566) < 90
+  function mostrar(x, z, aerea = -1) {
+    horta.visible = aerea === 0 || Math.hypot(x + 79, z - 6) < 82
+    festa.visible = livro.piquenique && (aerea === 1 || Math.hypot(x - 70, z + 566) < 90)
     for (const { id, o, luz, x: a, z: b } of livros)
       o.visible = luz.visible = !livro.paginas.includes(id) && Math.hypot(a - x, b - z) < 43
     for (const [i, { grupo, p }] of pistas.entries())
-      grupo.visible = Math.hypot(x - p.x, z + 700 * i - p.z) < 123
+      grupo.visible = aerea === i || Math.hypot(x - p.x, z + 700 * i - p.z) < 123
   }
   atualizar()
   return { atualizar, mostrar, pistas }

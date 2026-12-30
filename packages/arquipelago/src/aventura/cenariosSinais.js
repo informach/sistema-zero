@@ -365,18 +365,20 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
       }
     }
   }
-  function mostrar(u, t, reduzir) {
+  function mostrar(u, t, reduzir, aerea = -1) {
+    const emVista = (z) => aerea === (z < -323 ? 1 : 0)
     voo.visible = false
     for (const { grupo, x, z } of mastros)
-      grupo.visible = !!sinais.bandeira && Math.hypot(u.x - x, u.z - z) < 88
+      grupo.visible = !!sinais.bandeira && (emVista(z) || Math.hypot(u.x - x, u.z - z) < 88)
     const tempo = reduzir ? 0 : t
-    aereo.visible = !!sinais.bandeira && Math.hypot(u.x - 10, u.z + 23) < 142
+    aereo.visible = !!sinais.bandeira && (aerea === 0 || Math.hypot(u.x - 10, u.z + 23) < 142)
     if (aereo.visible) {
       aereo.position.x = 23 + cos(tempo * 0.18) * 6
       aereo.position.y = land(10, -23) + 15 + sin(tempo * 0.54)
     }
     for (const [i, { raiz, elementos, presente, animal, estrela }] of paisagens.entries()) {
-      raiz.visible = Math.hypot(u.x - raiz.position.x, u.z - raiz.position.z) < 85
+      raiz.visible =
+        emVista(raiz.position.z) || Math.hypot(u.x - raiz.position.x, u.z - raiz.position.z) < 85
       const d = Math.hypot(u.x - animal.position.x, u.z - animal.position.z)
       animal.visible = sinais.acesos.includes(i) && d < 55
       if (animal.visible) {
