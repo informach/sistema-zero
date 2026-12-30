@@ -1800,7 +1800,10 @@
         "cab": ["O jeito", "Como fica"],
         "linhas": [
           ["#coracao Fazer junto", "Sentar do lado e querer enxergar o que ele viu."],
-          ["#fala Dar uma pista e esperar", "Soltar um palpite e deixar a história responder."],
+          [
+            "#fala Dar uma pista e esperar",
+            "Mostrar onde olhar, voltar pro que você tava fazendo e ouvir depois."
+          ],
           [
             "#estrela Escolher uma atividade que orienta",
             "Achar um vídeo que dá tempo de pensar, que acaba de verdade ou que convida a fazer."
@@ -2056,8 +2059,8 @@
   {
     "id": "c4-pausa",
     "n": 4,
-    "title": "Uma pausa que cabe na história",
-    "lead": "Toda história esconde alguma coisa. Antes de ela contar o segredo, dá tempo de tentar descobrir.",
+    "title": "Fica de olho e me conta",
+    "lead": "Dar uma pista é mostrar onde olhar, sair e depois querer ouvir. Cabe em dez segundos.",
     "blocos": [
       {
         "t": "titulo",
@@ -2069,29 +2072,29 @@
         "quadros": [
           {
             "fundo": "sala",
-            "bonecos": [["debinha-fala", 1, 34], ["julio-ouve", 57, 44]],
-            "falas": [["Debinha", "Pai, olha o cachorro!", "e"]],
+            "bonecos": [["debinha-fala", 1, 34], ["julio-aponta", 48, 54]],
+            "falas": [["Júlio", "Olha aquele cachorro! Fica de olho nele e depois me conta.", "d"]],
             "objeto": ["caopano", 45, 30],
-            "legenda": "No desenho, a menina procura uma meia. O cachorro passa com alguma coisa na boca."
+            "legenda": "A menina do desenho perdeu uma meia."
           },
           {
             "fundo": "sala",
-            "bonecos": [["debinha-pensa", 1, 34], ["julio-ouve", 57, 44]],
-            "falas": [["Júlio", "Será? Eu só vi um negócio amarelo.", "d"]],
-            "objeto": ["caopano", 45, 30],
-            "legenda": "O Júlio pausa o desenho."
+            "bonecos": [["debinha-pensa", 8, 38]],
+            "falas": [["Debinha", "Ele tá com um pano amarelo... Peraí, deixa eu voltar!", "e"]],
+            "objeto": ["caopano", 70, 36]
           },
           {
             "fundo": "sala",
             "bonecos": [["debinha-ideia", 8, 38]],
-            "falas": [["Debinha", "É a cor da outra meia, pai!", "e"]],
+            "falas": [["Debinha", "É da cor da outra meia! Foi ele!", "e"]],
             "objeto": ["umameia", 70, 36]
           },
           {
-            "fundo": "sala",
-            "bonecos": [["debinha-festa", 4, 44]],
-            "falas": [["Debinha", "Tá ali, pai! Na caminha dele, ó!", "e"]],
-            "objeto": ["caocama", 70, 36]
+            "fundo": "casa",
+            "bonecos": [["debinha-mostra", -4, 46], ["julio-ouve", 57, 44]],
+            "falas": [["Júlio", "Ah, então foi ele! E como é que você descobriu?", "d"]],
+            "objeto": ["caocama", 45, 30],
+            "legenda": "A Debinha foi contar na cozinha."
           }
         ]
       },
@@ -2103,80 +2106,109 @@
         "t": "cartoes",
         "colunas": "tres",
         "itens": [
-          [null, "O Júlio", "Contou só o que viu e esperou. É o **segundo jeito** de ajudar."],
-          [
-            null,
-            "A Debinha",
-            "Juntou a coisa amarela com a cor da meia. Isso é **interpretação**."
-          ],
-          [null, "A tela", "Deixa voltar na cena do cachorro e conferir com os próprios olhos."]
+          [null, "O Júlio", "Mostrou onde olhar e saiu. É o **segundo jeito** de ajudar."],
+          [null, "A Debinha", "Juntou o pano amarelo com a cor da meia. Isso é **interpretação**."],
+          [null, "A tela", "Deixou voltar na cena do cachorro e olhar de novo."]
         ]
       },
       {
         "t": "dica",
-        "titulo": "Quando ela pede silêncio",
-        "texto": "“Peraí, pai, eu quero ouvir!” Então é hora de assistir junto, quietinho. Uma pergunta boa já deu assunto. O resto é companhia.",
-        "icone": "coracao"
+        "titulo": "Por que pedir pra contar?",
+        "texto": "Ela lembra do que viu, coloca na ordem e explica.",
+        "icone": "fala"
       }
     ],
     "fields": [],
-    "letra": 15.4
+    "letra": 14.8
   },
   {
     "id": "c4-pausa-casa",
     "n": 4,
-    "title": "Fazer uma pausa na sua casa",
-    "lead": "Uma pausa só já basta. Se o desenho vira prova, perde a graça.",
+    "title": "Deixar uma pista na sua casa",
+    "lead": "Praquela hora em que você não pode sentar pra assistir junto.",
     "blocos": [
       {
         "t": "passos",
         "itens": [
           [
-            "pausavideo",
-            "Pause na hora do segredo e dê um palpite",
-            "“Eu acho que a meia tá na máquina de lavar. E você?” Nem precisa estar certo. Quando você arrisca, ele fica com vontade de arriscar também."
+            "relogio",
+            "Pare um pouquinho e olhe a tela",
+            "Dez segundos já mostram o que a história tá escondendo."
           ],
           [
             "busca",
-            "Pergunte de onde veio a ideia dele",
-            "“O que você viu pra achar isso?” É essa pergunta que faz ele juntar as pistas."
+            "Deixe uma pista e volte pro que tava fazendo",
+            "“Fica de olho naquela porta, hein?” Uma pista só já basta."
           ],
           [
-            "caocama",
-            "Deixe a história responder",
-            "Errou? Voltem a cena e procurem a pista que os dois deixaram passar."
+            "fala",
+            "Quando der, ouça",
+            "“E aí, o que tinha atrás da porta? Como é que você descobriu?” Pode ser até na hora de dormir."
           ]
         ]
       },
       {
         "t": "dica",
-        "titulo": "E quando não dá pra ficar até o fim?",
-        "texto": "Deixe um palpite e saia. “Eu acho que tá na máquina de lavar, hein? Depois me conta se eu acertei!” Pra contar, ele vai precisar lembrar de tudo na ordem.",
+        "titulo": "Não entendeu nada da história?",
+        "texto": "Deixe um palpite. “Aposto que tá na máquina de lavar! Depois me conta se eu acertei.”",
         "icone": "panela"
       },
       {
         "t": "titulo",
-        "texto": "Uma pausa pra cada idade"
+        "texto": "Como perguntar depois?"
+      },
+      {
+        "t": "comparar",
+        "lados": [
+          {
+            "selo": "A pergunta que acaba logo",
+            "texto": "“Como foi o desenho?” Ele responde “Legal” e pronto."
+          },
+          {
+            "selo": "A pergunta que rende",
+            "texto": "“E o cachorro, o que ele tava levando?” Aí ele tem o que contar.",
+            "bom": true
+          }
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Uma pista pra cada idade"
       },
       {
         "t": "tabela",
-        "cab": ["Idade", "Vocês estão vendo", "O que dizer"],
+        "cab": ["Idade", "Ele tá vendo", "A pista", "Depois, pergunte"],
         "linhas": [
-          ["Até 6 anos", "Um desenho curto", "“Pra onde será que ele foi?”"],
-          ["7 a 10 anos", "Um filme de aventura", "“O que você viu pra achar que é ele?”"],
-          ["11 anos ou mais", "Uma série de mistério", "“O que fez você desconfiar dela?”"]
+          [
+            "Até 6 anos",
+            "Um desenho curto",
+            "“Olha onde o gatinho entrou!”",
+            "“Onde é que ele tava?”"
+          ],
+          [
+            "7 a 10 anos",
+            "Um filme de aventura",
+            "“Repara naquele mapa.”",
+            "“Pra que servia o mapa?”"
+          ],
+          [
+            "11 anos ou mais",
+            "Uma série de mistério",
+            "“Eu não confio nesse cara de boné.”",
+            "“E aí, quem foi?”"
+          ]
         ]
       },
       {
         "t": "guarda",
-        "texto": "Fazer uma pausa é dar ao seu filho a chance de descobrir antes de a história contar.",
-        "sua": "Dar um palpite e esperar.",
-        "dele": "Juntar as pistas.",
-        "sinal": "Deu certo quando ele fala “Peraí, não conta! Deixa eu adivinhar!”"
+        "texto": "Dar uma pista é mostrar onde olhar, sair e depois querer ouvir.",
+        "sua": "Deixar a pista e perguntar depois.",
+        "dele": "Descobrir e te explicar o que entendeu.",
+        "sinal": "Deu certo quando ele fala “Você não vai acreditar no que aconteceu!”"
       }
     ],
     "fields": [],
-    "letra": 16.8
+    "letra": 14
   },
   {
     "id": "c4-escolher",

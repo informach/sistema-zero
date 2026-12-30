@@ -98,23 +98,23 @@
 
 [long pause]
 
-[excited] Pai, olha o cachorro!
+[excited] Pai, a menina perdeu a meia!
 
 [long pause]
 
-[excited] Aposto que ele levou pra caminha dele!
+[excited] Ele tá com um pano amarelo... Peraí, deixa eu voltar!
 
 [long pause]
 
-[excited] É a cor da outra meia, pai!
+[excited] É da cor da outra meia! Foi ele!
 
 [long pause]
 
-[excited] Tá ali, pai! Na caminha dele, ó!
+[excited] Pai, foi o cachorro! A meia tava na caminha dele!
 
 [long pause]
 
-[excited] Peraí, pai, eu quero ouvir!
+[excited] O pano era amarelo, igual à meia dela!
 
 [long pause]
 

@@ -4732,177 +4732,166 @@
     {
       "clipe": "video-a4-historia",
       "aula": 4,
-      "titulo": "Uma pausa que cabe na história",
-      "duracaoEstimadaS": 265,
+      "titulo": "Fica de olho e me conta",
+      "duracaoEstimadaS": 273,
       "elenco": ["helena", "julio", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tv"],
       "planos": [
         {
-          "ancora": "Toda história esconde alguma coisa da gente.",
+          "ancora": "O segundo jeito é dar uma pista e esperar.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ela tá vendo um desenho no tablet.",
+          "ancora": "A Debinha tá vendo um desenho no tablet.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Pai, olha o cachorro!",
+          "ancora": "Pai, a menina perdeu a meia!",
           "plano": "proximo",
           "alvo": "debinha-crianca",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ih, lá vai ele pro quintal...",
-          "plano": "proximo",
-          "alvo": "julio",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Aqui o pai podia dizer onde acha que a meia tá.",
+          "ancora": "O Júlio olha pra tela e vê o cachorro passando.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Aposto que ele levou pra caminha dele!",
-          "plano": "proximo",
-          "alvo": "debinha-crianca",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Será? Eu só vi um negócio amarelo.",
+          "ancora": "Ih, olha aquele cachorro! Fica de olho nele e depois me conta.",
           "plano": "proximo",
           "alvo": "julio",
           "transicao": "continuidade"
         },
         {
-          "ancora": "É a cor da outra meia, pai!",
+          "ancora": "E lá se foi o Júlio, de volta pra panela.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele tá com um pano amarelo... Peraí, deixa eu voltar!",
           "plano": "proximo",
           "alvo": "debinha-crianca",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ela viu o cachorro com um pano amarelo e lembrou da outra meia.",
+          "ancora": "Será que ela acertou?",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Tá ali, pai! Na caminha dele, ó!",
+          "ancora": "Pai, foi o cachorro! A meia tava na caminha dele!",
           "plano": "proximo",
           "alvo": "debinha-crianca",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Sabe quando a professora pergunta Por que você acha que o personagem fez isso?",
-          "plano": "medio-da-professora",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "E agora, será que ela vai...",
+          "ancora": "Ah, então foi ele! E como é que você descobriu?",
           "plano": "proximo",
           "alvo": "julio",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Peraí, pai, eu quero ouvir!",
+          "ancora": "O pano era amarelo, igual à meia dela!",
           "plano": "proximo",
           "alvo": "debinha-crianca",
           "transicao": "continuidade"
         },
         {
-          "ancora": "E tá tudo certo!",
-          "plano": "medio-da-professora",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!",
-          "plano": "proximo",
-          "alvo": "julio",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Ele deixou um palpite e saiu.",
+          "ancora": "Olha o que o Júlio fez.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Toda história esconde alguma coisa da gente.",
+          "ancora": "O segundo jeito é dar uma pista e esperar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O segundo jeito é dar uma pista e esperar.",
+          "alvo": "tv",
+          "mecanismo": "aparecer",
+          "detalhe": "Júlio na cozinha, com a panela no fogo. Ao fundo, a sala."
+        },
+        {
+          "ancora": "E cabe em dez segundos.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E cabe em dez segundos.",
+          "alvo": "tv",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Helena em quadro. Marcar os três tempos com as mãos."
+        },
+        {
+          "ancora": "Dá certo porque toda história esconde alguma coisa da gente.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Toda história esconde alguma coisa da gente.",
+          "ancora": "Dá certo porque toda história esconde alguma coisa da gente.",
           "alvo": "tv",
-          "mecanismo": "aparecer",
+          "mecanismo": "troca-de-estado",
           "detalhe": "Uma história em quatro quadros. O último ainda coberto."
         },
         {
-          "ancora": "Aproveitar esse espaço é o que eu chamo de fazer uma pausa na história.",
+          "ancora": "A Debinha tá vendo um desenho no tablet.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Aproveitar esse espaço é o que eu chamo de fazer uma pausa na história.",
-          "alvo": "tv",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Helena passa a vez para a sala."
-        },
-        {
-          "ancora": "Ela tá vendo um desenho no tablet.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Ela tá vendo um desenho no tablet.",
+          "ancora": "A Debinha tá vendo um desenho no tablet.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
           "detalhe": "Tablet na mesa. A TV da sala fica ao fundo, sem espectadores. Ilustração original. Canto de tecido amarelo na boca do cão, meia amarela no pé da menina."
         },
         {
-          "ancora": "Pai, olha o cachorro!",
-          "alvo": "debinha-crianca",
-          "pose": "falando",
-          "tom": "[excited]"
-        },
-        {
-          "ancora": "Pai, olha o cachorro!",
-          "alvo": "tv",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha aponta. Júlio acompanha."
-        },
-        {
-          "ancora": "Ih, lá vai ele pro quintal...",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[warmly]"
-        },
-        {
-          "ancora": "Ih, lá vai ele pro quintal...",
-          "alvo": "tv",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Os dois seguem a cena."
-        },
-        {
-          "ancora": "Aqui o pai podia dizer onde acha que a meia tá.",
+          "ancora": "Nessa hora, o Júlio vem lá da cozinha.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Aqui o pai podia dizer onde acha que a meia tá.",
+          "ancora": "Nessa hora, o Júlio vem lá da cozinha.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Deixar a porta entreaberta. Nada revelado."
+          "detalhe": "Júlio para na porta da sala com o pano de prato no ombro. Ele não se senta."
         },
         {
-          "ancora": "O que você acha que a Debinha tá querendo mostrar pro pai?",
+          "ancora": "Pai, a menina perdeu a meia!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Pai, a menina perdeu a meia!",
+          "alvo": "tv",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Debinha fala com o pai sem largar o tablet."
+        },
+        {
+          "ancora": "O Júlio olha pra tela e vê o cachorro passando.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "O Júlio olha pra tela e vê o cachorro passando.",
+          "alvo": "tv",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O olhar do Júlio vai da filha pra tela. Nada revelado."
+        },
+        {
+          "ancora": "Em dez segundos, o que você diria pra ela, sem contar onde a meia tá?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4916,256 +4905,256 @@
           }
         },
         {
-          "ancora": "Aposto que ele levou pra caminha dele!",
-          "alvo": "debinha-crianca",
-          "pose": "falando",
-          "tom": "[excited]"
-        },
-        {
-          "ancora": "Aposto que ele levou pra caminha dele!",
-          "alvo": "tv",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "O cão dobra a esquina do corredor."
-        },
-        {
-          "ancora": "Será? Eu só vi um negócio amarelo.",
+          "ancora": "Ih, olha aquele cachorro! Fica de olho nele e depois me conta.",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[warmly]"
         },
         {
-          "ancora": "Será? Eu só vi um negócio amarelo.",
+          "ancora": "Ih, olha aquele cachorro! Fica de olho nele e depois me conta.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Retomar a pontinha amarela. O pai espera."
+          "detalhe": "Júlio aponta da porta, sem entrar na sala."
         },
         {
-          "ancora": "É a cor da outra meia, pai!",
-          "alvo": "debinha-crianca",
-          "pose": "falando",
-          "tom": "[excited]"
-        },
-        {
-          "ancora": "É a cor da outra meia, pai!",
-          "alvo": "tv",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A meia do par volta ao quadro. Ainda não revelar a caminha."
-        },
-        {
-          "ancora": "Ela viu o cachorro com um pano amarelo e lembrou da outra meia.",
+          "ancora": "E lá se foi o Júlio, de volta pra panela.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Ela viu o cachorro com um pano amarelo e lembrou da outra meia.",
+          "ancora": "E lá se foi o Júlio, de volta pra panela.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Voltar ao desenho, mantendo a fala principal em primeiro plano."
+          "detalhe": "Júlio sai de quadro. A filha chega mais perto da tela."
         },
         {
-          "ancora": "Tá ali, pai! Na caminha dele, ó!",
+          "ancora": "Ele tá com um pano amarelo... Peraí, deixa eu voltar!",
           "alvo": "debinha-crianca",
           "pose": "falando",
           "tom": "[excited]"
         },
         {
-          "ancora": "Tá ali, pai! Na caminha dele, ó!",
+          "ancora": "Ele tá com um pano amarelo... Peraí, deixa eu voltar!",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Mostrar a meia amarela na caminha só junto com a descoberta da Debinha."
+          "detalhe": "Debinha volta o desenho e para no cachorro."
         },
         {
-          "ancora": "Sabe quando a professora pergunta Por que você acha que o personagem fez isso?",
+          "ancora": "É da cor da outra meia! Foi ele!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "É da cor da outra meia! Foi ele!",
+          "alvo": "tv",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A meia do par aparece ao lado do pano amarelo. Ainda não revelar a caminha."
+        },
+        {
+          "ancora": "Será que ela acertou?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Será que ela acertou?",
+          "alvo": "tv",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Mostrar a meia amarela na caminha só agora."
+        },
+        {
+          "ancora": "Pai, foi o cachorro! A meia tava na caminha dele!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "Pai, foi o cachorro! A meia tava na caminha dele!",
+          "alvo": "tv",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Debinha chega à cozinha com pressa. Júlio mexe a panela."
+        },
+        {
+          "ancora": "Ah, então foi ele! E como é que você descobriu?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Ah, então foi ele! E como é que você descobriu?",
+          "alvo": "tv",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio vira pra filha e espera."
+        },
+        {
+          "ancora": "O pano era amarelo, igual à meia dela!",
+          "alvo": "debinha-crianca",
+          "pose": "falando",
+          "tom": "[excited]"
+        },
+        {
+          "ancora": "O pano era amarelo, igual à meia dela!",
+          "alvo": "tv",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Debinha explica com as mãos. Júlio escuta."
+        },
+        {
+          "ancora": "Olha o que o Júlio fez.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Sabe quando a professora pergunta Por que você acha que o personagem fez isso?",
-          "alvo": "tv",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Um livro aberto por um instante, sem texto legível. Voltar ao pano amarelo e à meia."
-        },
-        {
-          "ancora": "E olha o que o Júlio disse.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "E olha o que o Júlio disse.",
+          "ancora": "Olha o que o Júlio fez.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
           "detalhe": "Repetir a pontinha amarela na boca do cachorro. Não mostrar a caminha."
         },
         {
-          "ancora": "A tela também ajuda aqui.",
+          "ancora": "O resto foi com a Debinha.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "A tela também ajuda aqui.",
+          "ancora": "O resto foi com a Debinha.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O desenho volta até o cachorro no corredor e para."
+          "detalhe": "Um livro aberto por um instante, sem texto legível. Voltar ao pano amarelo e à meia."
         },
         {
-          "ancora": "E agora, será que ela vai...",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[warmly]"
-        },
-        {
-          "ancora": "E agora, será que ela vai...",
-          "alvo": "tv",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Começa outra fala no desenho, sem som inteligível."
-        },
-        {
-          "ancora": "Peraí, pai, eu quero ouvir!",
-          "alvo": "debinha-crianca",
-          "pose": "falando",
-          "tom": "[excited]"
-        },
-        {
-          "ancora": "Peraí, pai, eu quero ouvir!",
-          "alvo": "tv",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio para e acompanha em silêncio."
-        },
-        {
-          "ancora": "E tá tudo certo!",
+          "ancora": "E aí ela foi contar pro pai.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "E tá tudo certo!",
+          "ancora": "E aí ela foi contar pro pai.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena em primeiro plano. A história continua no tablet da Debinha."
+          "detalhe": "Debinha na cozinha, explicando. Júlio escuta com a colher na mão."
         },
         {
-          "ancora": "E não precisa ser em todo desenho, viu?",
+          "ancora": "Repara que o Júlio não perguntou E aí, como foi o desenho?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E não precisa ser em todo desenho, viu?",
+          "ancora": "Repara que o Júlio não perguntou E aí, como foi o desenho?",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha aponta um detalhe para o pai. Os dois em silêncio."
+          "detalhe": "Helena em quadro. Um balão com a pergunta e outro com a resposta curta."
         },
         {
-          "ancora": "Tem dia que não dá pra ficar até o fim.",
+          "ancora": "Quando você deixou uma pista antes, fica fácil saber o que perguntar depois.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Tem dia que não dá pra ficar até o fim.",
+          "ancora": "Quando você deixou uma pista antes, fica fácil saber o que perguntar depois.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Retomar o instante antes da revelação. Júlio se levanta."
+          "detalhe": "O cachorro com o pano amarelo volta ao quadro."
         },
         {
-          "ancora": "Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!",
-          "alvo": "julio",
-          "pose": "falando",
-          "tom": "[warmly]"
-        },
-        {
-          "ancora": "Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!",
-          "alvo": "tv",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio sai de quadro. A criança segue vendo a história."
-        },
-        {
-          "ancora": "Ele deixou um palpite e saiu.",
+          "ancora": "Na sua casa, dá pra fazer assim.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Ele deixou um palpite e saiu.",
+          "ancora": "Na sua casa, dá pra fazer assim.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Debinha olha a tela e depois a porta por onde o pai saiu."
+          "detalhe": "Adulto em pé ao lado do filho, olhando a tela."
         },
         {
-          "ancora": "Quer experimentar? Escolhe uma pausa só.",
+          "ancora": "Depois, deixa uma pista e volta pro que você tava fazendo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Quer experimentar? Escolhe uma pausa só.",
+          "ancora": "Depois, deixa uma pista e volta pro que você tava fazendo.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Adulto e filho diante da história parada."
+          "detalhe": "O adulto aponta e sai. O filho continua com a tela."
         },
         {
-          "ancora": "Depois, pergunta de onde ele tirou aquela ideia.",
+          "ancora": "E, quando der, você ouve.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Depois, pergunta de onde ele tirou aquela ideia.",
+          "ancora": "E, quando der, você ouve.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O filho aponta um detalhe na tela."
+          "detalhe": "Outro momento do dia. O filho conta e o adulto escuta."
         },
         {
-          "ancora": "E aí deixa a história responder.",
+          "ancora": "Tem dia que a gente passa pela sala e não entende nada do que tá acontecendo ali.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E aí deixa a história responder.",
+          "ancora": "Tem dia que a gente passa pela sala e não entende nada do que tá acontecendo ali.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A história revela o segredo. Os dois voltam a cena para procurar."
+          "detalhe": "Júlio passa com o cesto de roupa. O desenho continua na tela da filha."
         },
         {
-          "ancora": "Com um filho mais velho, essa pausa cabe numa série de mistério, num filme, até num jogo de futebol.",
+          "ancora": "O palpite nem precisa estar certo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Com um filho mais velho, essa pausa cabe numa série de mistério, num filme, até num jogo de futebol.",
+          "ancora": "O palpite nem precisa estar certo.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Adulto e filho no sofá diante de uma série fictícia parada. Manter Helena como narradora."
+          "detalhe": "A máquina de lavar vazia. Depois, a meia na caminha do cachorro."
         },
         {
-          "ancora": "Então, guarda assim. Fazer uma pausa é dar ao seu filho a chance de descobrir antes de a história contar.",
+          "ancora": "Com um filho mais velho, funciona igual.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com um filho mais velho, funciona igual.",
+          "alvo": "tv",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Adulto passa por trás do sofá e segue andando. Série fictícia na tela do filho. Manter Helena como narradora."
+        },
+        {
+          "ancora": "Então, guarda assim. Dar uma pista é mostrar onde olhar, sair e depois querer ouvir.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Então, guarda assim. Fazer uma pausa é dar ao seu filho a chance de descobrir antes de a história contar.",
+          "ancora": "Então, guarda assim. Dar uma pista é mostrar onde olhar, sair e depois querer ouvir.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Rever a pontinha amarela e a caminha."
+          "detalhe": "Rever o Júlio na porta da sala e a Debinha na cozinha."
         },
         {
-          "ancora": "A sua parte é dar um palpite e esperar.",
+          "ancora": "A sua parte é deixar a pista e perguntar depois.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "A sua parte é dar um palpite e esperar.",
+          "ancora": "A sua parte é deixar a pista e perguntar depois.",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio espera. Debinha aponta."
+          "detalhe": "Júlio volta pra panela. Debinha explica."
         },
         {
           "ancora": "E sabe como você percebe que deu certo?",
@@ -5177,10 +5166,10 @@
           "ancora": "E sabe como você percebe que deu certo?",
           "alvo": "tv",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Helena sorri. O último quadro da história continua coberto."
+          "detalhe": "Helena sorri. Debinha chega correndo à cozinha."
         }
       ],
-      "terminaEm": "Helena sorri. O último quadro da história continua coberto.",
+      "terminaEm": "Helena sorri. Debinha chega correndo à cozinha.",
       "transicoes": [],
       "marcos": [
         {
@@ -5188,7 +5177,7 @@
           "texto": "O que a história esconde?",
           "arte": "filme",
           "foco": "Helena",
-          "ancora": "Toda história esconde alguma coisa da gente.",
+          "ancora": "O segundo jeito é dar uma pista e esperar.",
           "linha": 1
         },
         {
@@ -5196,70 +5185,78 @@
           "texto": "Pra onde foi a meia?",
           "arte": "meias",
           "foco": "Debinha",
-          "ancora": "Ela tá vendo um desenho no tablet.",
-          "linha": 3
+          "ancora": "A Debinha tá vendo um desenho no tablet.",
+          "linha": 4
         },
         {
           "funcao": "Resposta",
-          "texto": "Ela viu uma pista",
+          "texto": "Fica de olho nele",
           "arte": "busca",
           "foco": "Debinha",
-          "ancora": "Aposto que ele levou pra caminha dele!",
-          "linha": 8
+          "ancora": "Ih, olha aquele cachorro! Fica de olho nele e depois me conta.",
+          "linha": 9
+        },
+        {
+          "funcao": "Situação",
+          "texto": "Ela foi contar na cozinha",
+          "arte": "panela",
+          "foco": "Debinha",
+          "ancora": "Pai, foi o cachorro! A meia tava na caminha dele!",
+          "linha": 14
         },
         {
           "funcao": "Explicação",
-          "texto": "O que cada um fez pela história?",
+          "texto": "O que aconteceu em dez segundos?",
           "arte": "busca",
           "foco": "Helena",
-          "ancora": "Sabe quando a professora pergunta Por que você acha que o personagem fez isso?",
-          "linha": 13
+          "ancora": "Olha o que o Júlio fez.",
+          "linha": 17
         },
         {
-          "funcao": "Impasse",
-          "texto": "Quero ouvir essa parte",
-          "arte": "filme",
-          "foco": "Debinha",
-          "ancora": "E agora, será que ela vai...",
-          "linha": 16
-        },
-        {
-          "funcao": "Aplicação",
-          "texto": "E quando não dá pra ficar?",
-          "arte": "panela",
-          "foco": "Debinha",
-          "ancora": "Tem dia que não dá pra ficar até o fim.",
+          "funcao": "Comparação",
+          "texto": "Como perguntar depois?",
+          "arte": "fala",
+          "foco": "Helena",
+          "ancora": "Repara que o Júlio não perguntou E aí, como foi o desenho?",
           "linha": 20
         },
         {
           "funcao": "Passo a passo",
-          "texto": "Como fazer essa pausa em casa?",
+          "texto": "Como fazer isso na sua casa?",
           "arte": "fala",
           "foco": "Helena",
-          "ancora": "Quer experimentar? Escolhe uma pausa só.",
-          "linha": 23
+          "ancora": "Na sua casa, dá pra fazer assim.",
+          "linha": 22
+        },
+        {
+          "funcao": "Aplicação",
+          "texto": "E se eu não entendi nada da história?",
+          "arte": "panela",
+          "foco": "Helena",
+          "ancora": "Tem dia que a gente passa pela sala e não entende nada do que tá acontecendo ali.",
+          "linha": 25
         },
         {
           "funcao": "Aplicação",
           "texto": "E numa série de adolescente?",
           "arte": "tablet",
           "foco": "Helena",
-          "ancora": "Com um filho mais velho, essa pausa cabe numa série de mistério, num filme, até num jogo de futebol.",
-          "linha": 26
+          "ancora": "Com um filho mais velho, funciona igual.",
+          "linha": 27
         },
         {
           "funcao": "Fechamento",
-          "texto": "A pausa, em poucas palavras",
+          "texto": "Dar uma pista no vídeo, em poucas palavras",
           "arte": "meias",
           "foco": "Helena",
-          "ancora": "Então, guarda assim. Fazer uma pausa é dar ao seu filho a chance de descobrir antes de a história contar.",
-          "linha": 27
+          "ancora": "Então, guarda assim. Dar uma pista é mostrar onde olhar, sair e depois querer ouvir.",
+          "linha": 28
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-4.roteiro.md",
-      "hashFala": "9886cfaa0991e4c2e3ab33a517357fbe064e08e7a12ac9c2fd148c22e96d13a8",
+      "hashFala": "22e88223fe2d2864574bfe80d0af72ad8f00f9d1f6e17418d62e332a0a734c88",
       "locutor": "helena",
-      "direcao": "Helena sorri. O último quadro da história continua coberto."
+      "direcao": "Helena sorri. Debinha chega correndo à cozinha."
     },
     {
       "clipe": "video-a4-conferir",

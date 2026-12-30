@@ -69,7 +69,7 @@ REMIND = [
     'Se não souber o que marcar, lembre do último “Vem cá, olha isso!” do seu filho. Você pode voltar ao mapa e completar as respostas depois.',
     'Planejar, decidir e resolver problemas são habilidades que seu filho usa na escola e na vida. Ele precisa de oportunidades pra praticar. Ao rever o vídeo, a Debinha percebeu por que a cabana caiu e pôde testar uma ideia dela.',
     'Se ele quer companhia ou não sabe por onde começar, façam juntos. Se travou num detalhe, dê uma pista e espere. Se a atividade já orienta, deixe ele experimentar e depois peça pra ele mostrar como fez. Nos três jeitos, quem pensa, escolhe e testa é o seu filho.',
-    'Quando ele te mostrar um vídeo, conte o que você viu e pergunte onde ele tá olhando. Não dá pra ficar até o fim? Deixe um palpite e peça pra ele contar se você acertou.',
+    'Quando ele te mostrar um vídeo, conte o que você viu e pergunte onde ele tá olhando. Não dá pra sentar agora? Deixe uma pista, volte pro que tava fazendo e depois peça pra ele contar o que descobriu.',
     'Espere a rodada acabar e conte o que você viu mudar. Depois, pergunte “Quer companhia ou quer uma dica?” No dia seguinte, volte num detalhe que ele contou.',
     'Se a outra pessoa não entender, segure a resposta e pergunte “Será que ela sabe quem é o Pedro?” Antes de mandar uma mensagem, ele lê como se fosse quem vai receber.',
     'Quando ele trouxer uma resposta, façam três perguntas. Quem tá dizendo isso? O que essa pessoa mostrou? O que ainda falta saber? No fim, peça “Me explica do seu jeito?”',

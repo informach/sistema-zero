@@ -750,85 +750,89 @@ A sua parte é querer enxergar. A parte dele é reparar, comparar e explicar.
 
 E sabe como você percebe que deu certo? Quando ele volta o vídeo só pra te provar uma coisa.
 
-### Parte 2 de 3 · Vídeo 2 · Uma pausa que cabe na história
+### Parte 2 de 3 · Vídeo 2 · Fica de olho e me conta
 
-Cerca de 4 min
+Cerca de 5 min
 
 #### O que a história esconde?
 
-Toda história esconde alguma coisa da gente. Quem pegou, pra onde foi, o que vai acontecer agora. E tem um momentinho, antes de ela contar o segredo, em que dá pra tentar descobrir. É nesse espacinho que seu filho pode pensar.
+O segundo jeito é dar uma pista e esperar. Com vídeo, ele serve praquela hora em que você não pode sentar pra assistir junto. A janta tá no fogo, a roupa tá na máquina, alguém tá te chamando.
 
-Aproveitar esse espaço é o que eu chamo de fazer uma pausa na história. Às vezes você nem precisa parar o vídeo. Basta um palpite, na hora certa. Olha a Debinha.
+E cabe em dez segundos. Você passa, olha rapidinho, deixa uma pista e volta pro que tava fazendo. Depois, ele te conta o que descobriu.
+
+Dá certo porque toda história esconde alguma coisa da gente. Quem pegou, pra onde foi, o que vai acontecer agora. A sua pista mostra pro seu filho onde olhar. Olha como o Júlio fez.
 
 #### Pra onde foi a meia?
 
-Ela tá vendo um desenho no tablet. A menina da história tá procurando uma meia. Já esvaziou a gaveta, olhou debaixo da cama e nada. O cachorro acabou de passar com alguma coisa na boca.
+A Debinha tá vendo um desenho no tablet. A menina da história perdeu uma meia. Já esvaziou a gaveta, olhou debaixo da cama e nada. Aí o cachorro passa com alguma coisa na boca.
 
-Debinha diz “Pai, olha o cachorro!”
+Nessa hora, o Júlio vem lá da cozinha. A panela tá no fogo e ele não pode demorar.
 
-Júlio diz “Ih, lá vai ele pro quintal...”
+Debinha diz “Pai, a menina perdeu a meia!”
 
-Aqui o pai podia dizer onde acha que a meia tá. Podia também esperar um pouquinho.
+O Júlio olha pra tela e vê o cachorro passando.
 
-O que você acha que a Debinha tá querendo mostrar pro pai?
+Em dez segundos, o que você diria pra ela, sem contar onde a meia tá?
 
-#### Ela viu uma pista
+#### Fica de olho nele
 
-Debinha diz “Aposto que ele levou pra caminha dele!”
+Júlio diz “Ih, olha aquele cachorro! Fica de olho nele e depois me conta.”
 
-Júlio diz “Será? Eu só vi um negócio amarelo.”
+E lá se foi o Júlio, de volta pra panela. O desenho continuou, e a Debinha ficou de olho no cachorro.
 
-Debinha diz “É a cor da outra meia, pai!”
+Debinha diz “Ele tá com um pano amarelo... Peraí, deixa eu voltar!”
 
-Ela viu o cachorro com um pano amarelo e lembrou da outra meia. Juntou as duas pistas e deu um palpite. Ninguém contou isso pra ela. Vamos ver se ela acertou?
+Debinha diz “É da cor da outra meia! Foi ele!”
 
-Debinha diz “Tá ali, pai! Na caminha dele, ó!”
+Será que ela acertou? Olha a próxima cena do desenho. A meia tava na caminha do cachorro.
 
-#### O que cada um fez pela história?
+#### Ela foi contar na cozinha
 
-Sabe quando a professora pergunta “Por que você acha que o personagem fez isso?” e a resposta não tá escrita no texto? Seu filho precisa juntar pistas pra entender o que ninguém falou. Isso é interpretação. A Debinha acabou de fazer com um desenho.
+Debinha diz “Pai, foi o cachorro! A meia tava na caminha dele!”
 
-E olha o que o Júlio disse. “Eu só vi um negócio amarelo.” Ele contou o que viu e esperou. É o segundo jeito de ajudar. Se tivesse falado “É a meia da menina!”, a Debinha não ia precisar explicar como descobriu.
+Júlio pergunta “Ah, então foi ele! E como é que você descobriu?”
 
-A tela também ajuda aqui. Se bater a dúvida, dá pra voltar na hora em que o cachorro passou e olhar de novo. Ela confere a pista com os próprios olhos.
+Debinha diz “O pano era amarelo, igual à meia dela!”
 
-#### Quero ouvir essa parte
+#### O que aconteceu em dez segundos?
 
-Júlio diz “E agora, será que ela vai...”
+Olha o que o Júlio fez. Ele disse “Fica de olho nele” e foi embora. Mostrou onde olhar, sem contar a resposta. Se tivesse falado “Foi o cachorro que pegou a meia”, não sobrava nada pra ela descobrir.
 
-Debinha diz “Peraí, pai, eu quero ouvir!”
+O resto foi com a Debinha. Ela voltou o desenho, viu o pano amarelo, lembrou da outra meia e juntou as duas coisas. Isso é interpretação. É o que a escola pede quando pergunta “Por que o personagem fez isso?” e a resposta não tá escrita no texto.
 
-E tá tudo certo! Agora ela quer silêncio pra ouvir a história. Assistir junto não é fazer uma pergunta atrás da outra. Quando o desenho vira prova, perde a graça, e aí ela nem chama mais. Uma pergunta boa já deu assunto. O resto é companhia.
+E aí ela foi contar pro pai. Pra contar, precisou lembrar do que viu, colocar na ordem e explicar como descobriu. O desenho já tinha acabado e ela continuava pensando nele.
 
-E não precisa ser em todo desenho, viu? Uma pausa dessas, de vez em quando, já rende assunto.
+#### Como perguntar depois?
 
-#### E quando não dá pra ficar?
+Repara que o Júlio não perguntou “E aí, como foi o desenho?” A gente já sabe a resposta, né? “Legal.” E acabou a conversa.
 
-Tem dia que não dá pra ficar até o fim. Tem dia que não dá nem pra sentar. Faz parte. Olha o que cabe em dez segundos. O Júlio só viu o comecinho e precisa voltar pra cozinha.
+Quando você deixou uma pista antes, fica fácil saber o que perguntar depois. “E o cachorro, o que ele tava levando?” Aí seu filho tem o que contar.
 
-Júlio diz “Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!”
+#### Como fazer isso na sua casa?
 
-Ele deixou um palpite e saiu. Agora a Debinha tem um motivo pra acompanhar a história com atenção. Alguém vai querer saber o final. E, pra contar, ela vai precisar lembrar de tudo na ordem.
+Na sua casa, dá pra fazer assim. Primeiro, para um pouquinho do lado dele e olha a tela. Dez segundos já mostram o que a história tá escondendo.
 
-#### Como fazer essa pausa em casa?
+Depois, deixa uma pista e volta pro que você tava fazendo. “Fica de olho naquela porta, hein?” Uma pista só já basta. Se vier uma atrás da outra, ele nem consegue acompanhar a história.
 
-Quer experimentar? Escolhe uma pausa só. Espera a hora em que a história tá escondendo alguma coisa e fala um palpite seu, que nem precisa estar certo. “Eu acho que tá na máquina de lavar. E você?” Aí ele fica com vontade de dar o dele.
+E, quando der, você ouve. Pode ser na cozinha, no carro, na hora de dormir. “E aí, o que tinha atrás da porta? Como é que você descobriu?”
 
-Depois, pergunta de onde ele tirou aquela ideia. “O que você viu pra achar isso?” É essa pergunta que faz ele juntar as pistas.
+#### E se eu não entendi nada da história?
 
-E aí deixa a história responder. Se ele errou o palpite, fica até mais divertido. Dá pra voltar e procurar a pista que os dois deixaram passar.
+Tem dia que a gente passa pela sala e não entende nada do que tá acontecendo ali. Tudo bem. Deixa um palpite, então. “Aposto que essa meia tá na máquina de lavar! Depois me conta se eu acertei.”
+
+O palpite nem precisa estar certo. Se você errar, fica até mais divertido. Ele vai adorar te explicar que não era nada daquilo.
 
 #### E numa série de adolescente?
 
-Com um filho mais velho, essa pausa cabe numa série de mistério, num filme, até num jogo de futebol. “Quem você acha que foi?” “O que fez você desconfiar dele?” Juntar pistas e defender uma ideia é o que ele precisa fazer numa redação.
+Com um filho mais velho, funciona igual. Você passa, olha a série dele e fala “Eu não confio nesse cara de boné. Depois me conta.” Mais tarde, ele te conta quem foi e explica por que você errou. Juntar pistas e defender uma ideia é o que ele precisa fazer numa redação.
 
-#### A pausa, em poucas palavras
+#### Dar uma pista no vídeo, em poucas palavras
 
-Então, guarda assim. Fazer uma pausa é dar ao seu filho a chance de descobrir antes de a história contar.
+Então, guarda assim. Dar uma pista é mostrar onde olhar, sair e depois querer ouvir.
 
-A sua parte é dar um palpite e esperar. A parte dele é juntar as pistas.
+A sua parte é deixar a pista e perguntar depois. A parte dele é descobrir e te explicar o que entendeu.
 
-E sabe como você percebe que deu certo? Quando é ele que fala “Peraí, não conta! Deixa eu adivinhar!”
+E sabe como você percebe que deu certo? Quando ele vem atrás de você e fala “Você não vai acreditar no que aconteceu!”
 
 ### Parte 3 de 3 · Vídeo 3 · Quem escolheu esse vídeo?
 

@@ -114,19 +114,11 @@
 
 [long pause]
 
-[warmly] Ih, lá vai ele pro quintal...
+[warmly] Ih, olha aquele cachorro! Fica de olho nele e depois me conta.
 
 [long pause]
 
-[warmly] Será? Eu só vi um negócio amarelo.
-
-[long pause]
-
-[warmly] E agora, será que ela vai...
-
-[long pause]
-
-[warmly] Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!
+[curious] Ah, então foi ele! E como é que você descobriu?
 
 [long pause]
 

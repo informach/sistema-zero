@@ -90,72 +90,72 @@ Entender o que é assistir junto, reconhecer o que o filho exercita ao comparar 
 
 **Último quadro.** Helena sorri. O gato no tênis, parado na tela.
 
-## video-a4-historia · Uma pausa que cabe na história
+## video-a4-historia · Fica de olho e me conta
 
-Entender o que é uma pausa na história, dar espaço pra uma previsão e reconhecer quando a criança só quer ouvir. Cerca de 265 s com as pausas. Cenário `sala`. Grupo de objetos `tv`. Elenco helena, julio, debinha-crianca.
+Dar uma pista rápida enquanto o filho assiste, voltar pro que estava fazendo e depois ouvir o que ele descobriu. Cerca de 273 s com as pausas. Cenário `sala`. Grupo de objetos `tv`. Elenco helena, julio, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Toda história esconde alguma coisa da gente.” | medio-da-professora | Uma história em quatro quadros. O último ainda coberto. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 2 | “Aproveitar esse espaço é o que eu chamo de fazer uma pausa na história.” | medio-da-professora | Helena passa a vez para a sala. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 3 | “Ela tá vendo um desenho no tablet.” | conjunto | Tablet na mesa. A TV da sala fica ao fundo, sem espectadores. Ilustração original. Canto de tecido amarelo na boca do cão, meia amarela no pé da menina. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
-| 4 | “Pai, olha o cachorro!” | proximo | Debinha aponta. Júlio acompanha. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 5 | “Ih, lá vai ele pro quintal...” | proximo | Os dois seguem a cena. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 6 | “Aqui o pai podia dizer onde acha que a meia tá.” | conjunto | Deixar a porta entreaberta. Nada revelado. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
-| 7 | “O que você acha que a Debinha tá querendo mostrar pro pai?” | conjunto | Não mostrar a solução. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Situação |
-| 8 | “Aposto que ele levou pra caminha dele!” | proximo | O cão dobra a esquina do corredor. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 9 | “Será? Eu só vi um negócio amarelo.” | proximo | Retomar a pontinha amarela. O pai espera. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 10 | “É a cor da outra meia, pai!” | proximo | A meia do par volta ao quadro. Ainda não revelar a caminha. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 11 | “Ela viu o cachorro com um pano amarelo e lembrou da outra meia.” | medio-da-professora | Voltar ao desenho, mantendo a fala principal em primeiro plano. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
-| 12 | “Tá ali, pai! Na caminha dele, ó!” | proximo | Mostrar a meia amarela na caminha só junto com a descoberta da Debinha. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 13 | “Sabe quando a professora pergunta Por que você acha que o personagem fez isso?” | medio-da-professora | Um livro aberto por um instante, sem texto legível. Voltar ao pano amarelo e à meia. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 14 | “E olha o que o Júlio disse.” | medio-da-professora | Repetir a pontinha amarela na boca do cachorro. Não mostrar a caminha. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 15 | “A tela também ajuda aqui.” | medio-da-professora | O desenho volta até o cachorro no corredor e para. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 16 | “E agora, será que ela vai...” | proximo | Começa outra fala no desenho, sem som inteligível. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
-| 17 | “Peraí, pai, eu quero ouvir!” | proximo | Júlio para e acompanha em silêncio. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Impasse |
-| 18 | “E tá tudo certo!” | medio-da-professora | Helena em primeiro plano. A história continua no tablet da Debinha. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Impasse |
-| 19 | “E não precisa ser em todo desenho, viu?” | medio-da-professora | Debinha aponta um detalhe para o pai. Os dois em silêncio. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
-| 20 | “Tem dia que não dá pra ficar até o fim.” | medio-da-professora | Retomar o instante antes da revelação. Júlio se levanta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 21 | “Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!” | proximo | Júlio sai de quadro. A criança segue vendo a história. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
-| 22 | “Ele deixou um palpite e saiu.” | medio-da-professora | Debinha olha a tela e depois a porta por onde o pai saiu. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 23 | “Quer experimentar? Escolhe uma pausa só.” | medio-da-professora | Adulto e filho diante da história parada. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 24 | “Depois, pergunta de onde ele tirou aquela ideia.” | medio-da-professora | O filho aponta um detalhe na tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 25 | “E aí deixa a história responder.” | medio-da-professora | A história revela o segredo. Os dois voltam a cena para procurar. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 26 | “Com um filho mais velho, essa pausa cabe numa série de mistério, num filme, até num jogo de futebol.” | medio-da-professora | Adulto e filho no sofá diante de uma série fictícia parada. Manter Helena como narradora. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 27 | “Então, guarda assim. Fazer uma pausa é dar ao seu filho a chance de descobrir antes de a história contar.” | medio-da-professora | Rever a pontinha amarela e a caminha. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 28 | “A sua parte é dar um palpite e esperar.” | medio-da-professora | Júlio espera. Debinha aponta. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 29 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. O último quadro da história continua coberto. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 1 | “O segundo jeito é dar uma pista e esperar.” | medio-da-professora | Júlio na cozinha, com a panela no fogo. Ao fundo, a sala. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 2 | “E cabe em dez segundos.” | medio-da-professora | Helena em quadro. Marcar os três tempos com as mãos. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 3 | “Dá certo porque toda história esconde alguma coisa da gente.” | medio-da-professora | Uma história em quatro quadros. O último ainda coberto. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 4 | “A Debinha tá vendo um desenho no tablet.” | conjunto | Tablet na mesa. A TV da sala fica ao fundo, sem espectadores. Ilustração original. Canto de tecido amarelo na boca do cão, meia amarela no pé da menina. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
+| 5 | “Nessa hora, o Júlio vem lá da cozinha.” | conjunto | Júlio para na porta da sala com o pano de prato no ombro. Ele não se senta. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
+| 6 | “Pai, a menina perdeu a meia!” | proximo | Debinha fala com o pai sem largar o tablet. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 7 | “O Júlio olha pra tela e vê o cachorro passando.” | conjunto | O olhar do Júlio vai da filha pra tela. Nada revelado. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Situação |
+| 8 | “Em dez segundos, o que você diria pra ela, sem contar onde a meia tá?” | conjunto | Não mostrar a solução. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Situação |
+| 9 | “Ih, olha aquele cachorro! Fica de olho nele e depois me conta.” | proximo | Júlio aponta da porta, sem entrar na sala. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 10 | “E lá se foi o Júlio, de volta pra panela.” | conjunto | Júlio sai de quadro. A filha chega mais perto da tela. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Resposta |
+| 11 | “Ele tá com um pano amarelo... Peraí, deixa eu voltar!” | proximo | Debinha volta o desenho e para no cachorro. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 12 | “É da cor da outra meia! Foi ele!” | proximo | A meia do par aparece ao lado do pano amarelo. Ainda não revelar a caminha. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 13 | “Será que ela acertou?” | medio-da-professora | Mostrar a meia amarela na caminha só agora. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Resposta |
+| 14 | “Pai, foi o cachorro! A meia tava na caminha dele!” | proximo | Debinha chega à cozinha com pressa. Júlio mexe a panela. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 15 | “Ah, então foi ele! E como é que você descobriu?” | proximo | Júlio vira pra filha e espera. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 16 | “O pano era amarelo, igual à meia dela!” | proximo | Debinha explica com as mãos. Júlio escuta. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 17 | “Olha o que o Júlio fez.” | medio-da-professora | Repetir a pontinha amarela na boca do cachorro. Não mostrar a caminha. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 18 | “O resto foi com a Debinha.” | medio-da-professora | Um livro aberto por um instante, sem texto legível. Voltar ao pano amarelo e à meia. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 19 | “E aí ela foi contar pro pai.” | medio-da-professora | Debinha na cozinha, explicando. Júlio escuta com a colher na mão. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
+| 20 | “Repara que o Júlio não perguntou E aí, como foi o desenho?” | medio-da-professora | Helena em quadro. Um balão com a pergunta e outro com a resposta curta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 21 | “Quando você deixou uma pista antes, fica fácil saber o que perguntar depois.” | medio-da-professora | O cachorro com o pano amarelo volta ao quadro. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 22 | “Na sua casa, dá pra fazer assim.” | medio-da-professora | Adulto em pé ao lado do filho, olhando a tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 23 | “Depois, deixa uma pista e volta pro que você tava fazendo.” | medio-da-professora | O adulto aponta e sai. O filho continua com a tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 24 | “E, quando der, você ouve.” | medio-da-professora | Outro momento do dia. O filho conta e o adulto escuta. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 25 | “Tem dia que a gente passa pela sala e não entende nada do que tá acontecendo ali.” | medio-da-professora | Júlio passa com o cesto de roupa. O desenho continua na tela da filha. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 26 | “O palpite nem precisa estar certo.” | medio-da-professora | A máquina de lavar vazia. Depois, a meia na caminha do cachorro. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 27 | “Com um filho mais velho, funciona igual.” | medio-da-professora | Adulto passa por trás do sofá e segue andando. Série fictícia na tela do filho. Manter Helena como narradora. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 28 | “Então, guarda assim. Dar uma pista é mostrar onde olhar, sair e depois querer ouvir.” | medio-da-professora | Rever o Júlio na porta da sala e a Debinha na cozinha. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 29 | “A sua parte é deixar a pista e perguntar depois.” | medio-da-professora | Júlio volta pra panela. Debinha explica. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 30 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. Debinha chega correndo à cozinha. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 13. “Por que você acha que o personagem fez isso?”
-- Linha 14. “Eu só vi um negócio amarelo.”
-- Linha 14. “É a meia da menina!”
-- Linha 23. “Eu acho que tá na máquina de lavar. E você?”
-- Linha 24. “O que você viu pra achar isso?”
-- Linha 26. “Quem você acha que foi?”
-- Linha 26. “O que fez você desconfiar dele?”
-- Linha 29. “Peraí, não conta! Deixa eu adivinhar!”
+- Linha 17. “Fica de olho nele”
+- Linha 17. “Foi o cachorro que pegou a meia”
+- Linha 18. “Por que o personagem fez isso?”
+- Linha 20. “E aí, como foi o desenho?”
+- Linha 20. “Legal.”
+- Linha 21. “E o cachorro, o que ele tava levando?”
+- Linha 23. “Fica de olho naquela porta, hein?”
+- Linha 24. “E aí, o que tinha atrás da porta? Como é que você descobriu?”
+- Linha 25. “Aposto que essa meia tá na máquina de lavar! Depois me conta se eu acertei.”
+- Linha 27. “Eu não confio nesse cara de boné. Depois me conta.”
+- Linha 30. “Você não vai acreditar no que aconteceu!”
 
-**Debinha** “Pai, olha o cachorro!”
+**Debinha** “Pai, a menina perdeu a meia!”
 
-**Júlio** “Ih, lá vai ele pro quintal...”
+**Júlio** “Ih, olha aquele cachorro! Fica de olho nele e depois me conta.”
 
-**Debinha** “Aposto que ele levou pra caminha dele!”
+**Debinha** “Ele tá com um pano amarelo... Peraí, deixa eu voltar!”
 
-**Júlio** “Será? Eu só vi um negócio amarelo.”
+**Debinha** “É da cor da outra meia! Foi ele!”
 
-**Debinha** “É a cor da outra meia, pai!”
+**Debinha** “Pai, foi o cachorro! A meia tava na caminha dele!”
 
-**Debinha** “Tá ali, pai! Na caminha dele, ó!”
+**Júlio** “Ah, então foi ele! E como é que você descobriu?”
 
-**Júlio** “E agora, será que ela vai...”
+**Debinha** “O pano era amarelo, igual à meia dela!”
 
-**Debinha** “Peraí, pai, eu quero ouvir!”
-
-**Júlio** “Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!”
-
-**Último quadro.** Helena sorri. O último quadro da história continua coberto.
+**Último quadro.** Helena sorri. Debinha chega correndo à cozinha.
 
 ## video-a4-conferir · Quem escolheu esse vídeo?
 

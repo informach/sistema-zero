@@ -10,7 +10,7 @@
     },
     {
       "key": "video-a4-historia",
-      "plannedVideo": "Título: Uma pausa que cabe na história\n\nEntender o que é uma pausa na história, dar espaço pra uma previsão e reconhecer quando a criança só quer ouvir. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 2."
+      "plannedVideo": "Título: Fica de olho e me conta\n\nDar uma pista rápida enquanto o filho assiste, voltar pro que estava fazendo e depois ouvir o que ele descobriu. Nova gravação flat 2D. Ver transformando-o-vilao-em-aliado-aula-4.roteiro.md, parte 2."
     },
     {
       "key": "video-a4-conferir",
@@ -48,7 +48,7 @@
       "key": "resumo-a4",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para experimentar em casa\n\nQuando ele te mostrar um vídeo, conte o que você viu e pergunte onde ele tá olhando. Não dá pra ficar até o fim? Deixe um palpite e peça pra ele contar se você acertou."
+        "markdown": "## Para experimentar em casa\n\nQuando ele te mostrar um vídeo, conte o que você viu e pergunte onde ele tá olhando. Não dá pra sentar agora? Deixe uma pista, volte pro que tava fazendo e depois peça pra ele contar o que descobriu."
       }
     }
   ],
@@ -69,8 +69,8 @@
     },
     {
       "key": "historia",
-      "title": "Uma pausa que cabe na história",
-      "objective": "Entender o que é uma pausa na história, dar espaço pra uma previsão e reconhecer quando a criança só quer ouvir.",
+      "title": "Fica de olho e me conta",
+      "objective": "Dar uma pista rápida enquanto o filho assiste, voltar pro que estava fazendo e depois ouvir o que ele descobriu.",
       "intent": "explanation",
       "blockKeys": ["video-a4-historia"],
       "workspaceKey": null,

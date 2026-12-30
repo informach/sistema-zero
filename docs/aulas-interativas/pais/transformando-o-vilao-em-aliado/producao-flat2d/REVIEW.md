@@ -27,7 +27,7 @@ As falas das aulas 1 e 2 ficaram como foram aprovadas. A aula 3 foi aprovada com
 * Quem não consegue assistir junto tem uma saída na própria aula, sem culpa: um palpite antes de sair, uma pergunta no jantar, uma atividade que orienta.
 * A atividade recebe só o convite, com o nome dela. Como funciona fica na tela da atividade, que pode mudar sem regravar o vídeo.
 * Os exemplos do aplicativo aparecem pela marca e pelas telas reais. A fala não diz de quem é o aplicativo.
-* Aula 4. Reparar no que ele viu, fazer uma pausa na história e escolher o vídeo.
+* Aula 4. Assistir junto, deixar uma pista rápida e ouvir depois, escolher o vídeo.
 * Aula 5. Três perguntas pra olhar um jogo, ajudar entre as rodadas e fazer do jogo um assunto. Entrou a conversa com um estranho.
 * Aula 6. Contar pra quem não viu, ouvir e ler o recado no lugar do outro.
 * Aula 7. Começar pela pergunta, conferir quem mostrou e usar a inteligência artificial sem entregar a parte de pensar.

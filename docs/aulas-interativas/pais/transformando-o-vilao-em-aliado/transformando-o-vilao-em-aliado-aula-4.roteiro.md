@@ -91,71 +91,73 @@ Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com
 [warmly] E sabe como você percebe que deu certo? Quando ele volta o vídeo só pra te provar uma coisa.
 ```
 
-## Parte 2. Uma pausa que cabe na história
+## Parte 2. Fica de olho e me conta
 
 **Clipe:** `video-a4-historia`
 
-**Na tela:** No "Toda história esconde alguma coisa da gente.", [na edição: Uma história em quatro quadros. O último ainda coberto.] No "Aproveitar esse espaço é o que eu chamo de fazer uma pausa na história.", [na edição: Helena passa a vez para a sala.] No "Ela tá vendo um desenho no tablet.", [na edição: Tablet na mesa. A TV da sala fica ao fundo, sem espectadores. Ilustração original. Canto de tecido amarelo na boca do cão, meia amarela no pé da menina.] No "Pai, olha o cachorro!", [na edição: Debinha aponta. Júlio acompanha.] No "Ih, lá vai ele pro quintal...", [na edição: Os dois seguem a cena.] No "Aqui o pai podia dizer onde acha que a meia tá.", [na edição: Deixar a porta entreaberta. Nada revelado.] No "O que você acha que a Debinha tá querendo mostrar pro pai?", [na edição: Não mostrar a solução. Pausa de 4 s após a fala.] No "Aposto que ele levou pra caminha dele!", [na edição: O cão dobra a esquina do corredor.] No "Será? Eu só vi um negócio amarelo.", [na edição: Retomar a pontinha amarela. O pai espera.] No "É a cor da outra meia, pai!", [na edição: A meia do par volta ao quadro. Ainda não revelar a caminha.] No "Ela viu o cachorro com um pano amarelo e lembrou da outra meia.", [na edição: Voltar ao desenho, mantendo a fala principal em primeiro plano.] No "Tá ali, pai! Na caminha dele, ó!", [na edição: Mostrar a meia amarela na caminha só junto com a descoberta da Debinha.] No "Sabe quando a professora pergunta Por que você acha que o personagem fez isso?", [na edição: Um livro aberto por um instante, sem texto legível. Voltar ao pano amarelo e à meia.] No "E olha o que o Júlio disse.", [na edição: Repetir a pontinha amarela na boca do cachorro. Não mostrar a caminha.] No "A tela também ajuda aqui.", [na edição: O desenho volta até o cachorro no corredor e para.] No "E agora, será que ela vai...", [na edição: Começa outra fala no desenho, sem som inteligível.] No "Peraí, pai, eu quero ouvir!", [na edição: Júlio para e acompanha em silêncio.] No "E tá tudo certo!", [na edição: Helena em primeiro plano. A história continua no tablet da Debinha.] No "E não precisa ser em todo desenho, viu?", [na edição: Debinha aponta um detalhe para o pai. Os dois em silêncio.] No "Tem dia que não dá pra ficar até o fim.", [na edição: Retomar o instante antes da revelação. Júlio se levanta.] No "Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!", [na edição: Júlio sai de quadro. A criança segue vendo a história.] No "Ele deixou um palpite e saiu.", [na edição: Debinha olha a tela e depois a porta por onde o pai saiu.] No "Quer experimentar? Escolhe uma pausa só.", [na edição: Adulto e filho diante da história parada.] No "Depois, pergunta de onde ele tirou aquela ideia.", [na edição: O filho aponta um detalhe na tela.] No "E aí deixa a história responder.", [na edição: A história revela o segredo. Os dois voltam a cena para procurar.] No "Com um filho mais velho, essa pausa cabe numa série de mistério, num filme, até num jogo de futebol.", [na edição: Adulto e filho no sofá diante de uma série fictícia parada. Manter Helena como narradora.] No "Então, guarda assim. Fazer uma pausa é dar ao seu filho a chance de descobrir antes de a história contar.", [na edição: Rever a pontinha amarela e a caminha.] No "A sua parte é dar um palpite e esperar.", [na edição: Júlio espera. Debinha aponta.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. O último quadro da história continua coberto.]
+**Na tela:** No "O segundo jeito é dar uma pista e esperar.", [na edição: Júlio na cozinha, com a panela no fogo. Ao fundo, a sala.] No "E cabe em dez segundos.", [na edição: Helena em quadro. Marcar os três tempos com as mãos.] No "Dá certo porque toda história esconde alguma coisa da gente.", [na edição: Uma história em quatro quadros. O último ainda coberto.] No "A Debinha tá vendo um desenho no tablet.", [na edição: Tablet na mesa. A TV da sala fica ao fundo, sem espectadores. Ilustração original. Canto de tecido amarelo na boca do cão, meia amarela no pé da menina.] No "Nessa hora, o Júlio vem lá da cozinha.", [na edição: Júlio para na porta da sala com o pano de prato no ombro. Ele não se senta.] No "Pai, a menina perdeu a meia!", [na edição: Debinha fala com o pai sem largar o tablet.] No "O Júlio olha pra tela e vê o cachorro passando.", [na edição: O olhar do Júlio vai da filha pra tela. Nada revelado.] No "Em dez segundos, o que você diria pra ela, sem contar onde a meia tá?", [na edição: Não mostrar a solução. Pausa de 4 s após a fala.] No "Ih, olha aquele cachorro! Fica de olho nele e depois me conta.", [na edição: Júlio aponta da porta, sem entrar na sala.] No "E lá se foi o Júlio, de volta pra panela.", [na edição: Júlio sai de quadro. A filha chega mais perto da tela.] No "Ele tá com um pano amarelo... Peraí, deixa eu voltar!", [na edição: Debinha volta o desenho e para no cachorro.] No "É da cor da outra meia! Foi ele!", [na edição: A meia do par aparece ao lado do pano amarelo. Ainda não revelar a caminha.] No "Será que ela acertou?", [na edição: Mostrar a meia amarela na caminha só agora.] No "Pai, foi o cachorro! A meia tava na caminha dele!", [na edição: Debinha chega à cozinha com pressa. Júlio mexe a panela.] No "Ah, então foi ele! E como é que você descobriu?", [na edição: Júlio vira pra filha e espera.] No "O pano era amarelo, igual à meia dela!", [na edição: Debinha explica com as mãos. Júlio escuta.] No "Olha o que o Júlio fez.", [na edição: Repetir a pontinha amarela na boca do cachorro. Não mostrar a caminha.] No "O resto foi com a Debinha.", [na edição: Um livro aberto por um instante, sem texto legível. Voltar ao pano amarelo e à meia.] No "E aí ela foi contar pro pai.", [na edição: Debinha na cozinha, explicando. Júlio escuta com a colher na mão.] No "Repara que o Júlio não perguntou E aí, como foi o desenho?", [na edição: Helena em quadro. Um balão com a pergunta e outro com a resposta curta.] No "Quando você deixou uma pista antes, fica fácil saber o que perguntar depois.", [na edição: O cachorro com o pano amarelo volta ao quadro.] No "Na sua casa, dá pra fazer assim.", [na edição: Adulto em pé ao lado do filho, olhando a tela.] No "Depois, deixa uma pista e volta pro que você tava fazendo.", [na edição: O adulto aponta e sai. O filho continua com a tela.] No "E, quando der, você ouve.", [na edição: Outro momento do dia. O filho conta e o adulto escuta.] No "Tem dia que a gente passa pela sala e não entende nada do que tá acontecendo ali.", [na edição: Júlio passa com o cesto de roupa. O desenho continua na tela da filha.] No "O palpite nem precisa estar certo.", [na edição: A máquina de lavar vazia. Depois, a meia na caminha do cachorro.] No "Com um filho mais velho, funciona igual.", [na edição: Adulto passa por trás do sofá e segue andando. Série fictícia na tela do filho. Manter Helena como narradora.] No "Então, guarda assim. Dar uma pista é mostrar onde olhar, sair e depois querer ouvir.", [na edição: Rever o Júlio na porta da sala e a Debinha na cozinha.] No "A sua parte é deixar a pista e perguntar depois.", [na edição: Júlio volta pra panela. Debinha explica.] No "E sabe como você percebe que deu certo?", [na edição: Helena sorri. Debinha chega correndo à cozinha.]
 
 **Fala para ElevenLabs:**
 ```text
-[confident, clear, unhurried voice] Toda história esconde alguma coisa da gente. Quem pegou, pra onde foi, o que vai acontecer agora. E tem um momentinho, antes de ela contar o segredo, em que dá pra tentar descobrir. É nesse espacinho que seu filho pode pensar.
+[warmly] O segundo jeito é dar uma pista e esperar. Com vídeo, ele serve praquela hora em que você não pode sentar pra assistir junto. A janta tá no fogo, a roupa tá na máquina, alguém tá te chamando.
 
-[warmly] Aproveitar esse espaço é o que eu chamo de fazer uma pausa na história. Às vezes você nem precisa parar o vídeo. Basta um palpite, na hora certa. Olha a Debinha.
+[interested, animated voice] E cabe em dez segundos. Você passa, olha rapidinho, deixa uma pista e volta pro que tava fazendo. Depois, ele te conta o que descobriu.
 
-[engaging, energetic, conversational voice] Ela tá vendo um desenho no tablet. A menina da história tá procurando uma meia. Já esvaziou a gaveta, olhou debaixo da cama e nada. O cachorro acabou de passar com alguma coisa na boca.
+[confident, clear, unhurried voice] Dá certo porque toda história esconde alguma coisa da gente. Quem pegou, pra onde foi, o que vai acontecer agora. A sua pista mostra pro seu filho onde olhar. Olha como o Júlio fez.
 
-[excited] Pai, olha o cachorro!
+[interested, animated voice] A Debinha tá vendo um desenho no tablet. A menina da história perdeu uma meia. Já esvaziou a gaveta, olhou debaixo da cama e nada. Aí o cachorro passa com alguma coisa na boca.
 
-[warmly] Ih, lá vai ele pro quintal...
+[engaging, energetic, conversational voice] Nessa hora, o Júlio vem lá da cozinha. A panela tá no fogo e ele não pode demorar.
 
-[interested, animated voice] Aqui o pai podia dizer onde acha que a meia tá. Podia também esperar um pouquinho.
+[excited] Pai, a menina perdeu a meia!
 
-[curious] O que você acha que a Debinha tá querendo mostrar pro pai? [short pause]
+[interested, animated voice] O Júlio olha pra tela e vê o cachorro passando.
 
-[excited] Aposto que ele levou pra caminha dele!
+[curious] Em dez segundos, o que você diria pra ela, sem contar onde a meia tá? [short pause]
 
-[warmly] Será? Eu só vi um negócio amarelo.
+[warmly] Ih, olha aquele cachorro! Fica de olho nele e depois me conta.
 
-[excited] É a cor da outra meia, pai!
+[engaging, energetic, conversational voice] E lá se foi o Júlio, de volta pra panela. O desenho continuou, e a Debinha ficou de olho no cachorro.
 
-[warmly] Ela viu o cachorro com um pano amarelo e lembrou da outra meia. Juntou as duas pistas e deu um palpite. Ninguém contou isso pra ela. Vamos ver se ela acertou?
+[excited] Ele tá com um pano amarelo... Peraí, deixa eu voltar!
 
-[excited] Tá ali, pai! Na caminha dele, ó!
+[excited] É da cor da outra meia! Foi ele!
 
-[confident, clear, unhurried voice] Sabe quando a professora pergunta Por que você acha que o personagem fez isso? e a resposta não tá escrita no texto? Seu filho precisa juntar pistas pra entender o que ninguém falou. Isso é interpretação. A Debinha acabou de fazer com um desenho.
+[warmly] Será que ela acertou? Olha a próxima cena do desenho. A meia tava na caminha do cachorro.
 
-[interested, animated voice] E olha o que o Júlio disse. Eu só vi um negócio amarelo. Ele contou o que viu e esperou. É o segundo jeito de ajudar. Se tivesse falado É a meia da menina!, a Debinha não ia precisar explicar como descobriu.
+[excited] Pai, foi o cachorro! A meia tava na caminha dele!
 
-[warmly] A tela também ajuda aqui. Se bater a dúvida, dá pra voltar na hora em que o cachorro passou e olhar de novo. Ela confere a pista com os próprios olhos.
+[curious] Ah, então foi ele! E como é que você descobriu?
 
-[warmly] E agora, será que ela vai...
+[excited] O pano era amarelo, igual à meia dela!
 
-[excited] Peraí, pai, eu quero ouvir!
+[confident, clear, unhurried voice] Olha o que o Júlio fez. Ele disse Fica de olho nele e foi embora. Mostrou onde olhar, sem contar a resposta. Se tivesse falado Foi o cachorro que pegou a meia, não sobrava nada pra ela descobrir.
 
-[pleased, lively voice] E tá tudo certo! Agora ela quer silêncio pra ouvir a história. Assistir junto não é fazer uma pergunta atrás da outra. Quando o desenho vira prova, perde a graça, e aí ela nem chama mais. Uma pergunta boa já deu assunto. O resto é companhia.
+[warmly] O resto foi com a Debinha. Ela voltou o desenho, viu o pano amarelo, lembrou da outra meia e juntou as duas coisas. Isso é interpretação. É o que a escola pede quando pergunta Por que o personagem fez isso? e a resposta não tá escrita no texto.
 
-[interested, animated voice] E não precisa ser em todo desenho, viu? Uma pausa dessas, de vez em quando, já rende assunto.
+[pleased, lively voice] E aí ela foi contar pro pai. Pra contar, precisou lembrar do que viu, colocar na ordem e explicar como descobriu. O desenho já tinha acabado e ela continuava pensando nele.
 
-[interested, animated voice] Tem dia que não dá pra ficar até o fim. Tem dia que não dá nem pra sentar. Faz parte. Olha o que cabe em dez segundos. O Júlio só viu o comecinho e precisa voltar pra cozinha.
+[warmly] Repara que o Júlio não perguntou E aí, como foi o desenho? A gente já sabe a resposta, né? Legal. E acabou a conversa.
 
-[warmly] Eu acho que essa meia tá na máquina de lavar, hein? Depois me conta se eu acertei!
+[interested, animated voice] Quando você deixou uma pista antes, fica fácil saber o que perguntar depois. E o cachorro, o que ele tava levando? Aí seu filho tem o que contar.
 
-[warmly] Ele deixou um palpite e saiu. Agora a Debinha tem um motivo pra acompanhar a história com atenção. Alguém vai querer saber o final. E, pra contar, ela vai precisar lembrar de tudo na ordem.
+[interested, animated voice] Na sua casa, dá pra fazer assim. Primeiro, para um pouquinho do lado dele e olha a tela. Dez segundos já mostram o que a história tá escondendo.
 
-[interested, animated voice] Quer experimentar? Escolhe uma pausa só. Espera a hora em que a história tá escondendo alguma coisa e fala um palpite seu, que nem precisa estar certo. Eu acho que tá na máquina de lavar. E você? Aí ele fica com vontade de dar o dele.
+[interested, animated voice] Depois, deixa uma pista e volta pro que você tava fazendo. Fica de olho naquela porta, hein? Uma pista só já basta. Se vier uma atrás da outra, ele nem consegue acompanhar a história.
 
-[interested, animated voice] Depois, pergunta de onde ele tirou aquela ideia. O que você viu pra achar isso? É essa pergunta que faz ele juntar as pistas.
+[interested, animated voice] E, quando der, você ouve. Pode ser na cozinha, no carro, na hora de dormir. E aí, o que tinha atrás da porta? Como é que você descobriu?
 
-[interested, animated voice] E aí deixa a história responder. Se ele errou o palpite, fica até mais divertido. Dá pra voltar e procurar a pista que os dois deixaram passar.
+[warmly] Tem dia que a gente passa pela sala e não entende nada do que tá acontecendo ali. Tudo bem. Deixa um palpite, então. Aposto que essa meia tá na máquina de lavar! Depois me conta se eu acertei.
 
-[interested, animated voice] Com um filho mais velho, essa pausa cabe numa série de mistério, num filme, até num jogo de futebol. Quem você acha que foi? O que fez você desconfiar dele? Juntar pistas e defender uma ideia é o que ele precisa fazer numa redação.
+[interested, animated voice] O palpite nem precisa estar certo. Se você errar, fica até mais divertido. Ele vai adorar te explicar que não era nada daquilo.
 
-[pleased, lively voice] Então, guarda assim. Fazer uma pausa é dar ao seu filho a chance de descobrir antes de a história contar.
+[interested, animated voice] Com um filho mais velho, funciona igual. Você passa, olha a série dele e fala Eu não confio nesse cara de boné. Depois me conta. Mais tarde, ele te conta quem foi e explica por que você errou. Juntar pistas e defender uma ideia é o que ele precisa fazer numa redação.
 
-[confident, clear, unhurried voice] A sua parte é dar um palpite e esperar. A parte dele é juntar as pistas.
+[pleased, lively voice] Então, guarda assim. Dar uma pista é mostrar onde olhar, sair e depois querer ouvir.
 
-[warmly] E sabe como você percebe que deu certo? Quando é ele que fala Peraí, não conta! Deixa eu adivinhar!
+[confident, clear, unhurried voice] A sua parte é deixar a pista e perguntar depois. A parte dele é descobrir e te explicar o que entendeu.
+
+[warmly] E sabe como você percebe que deu certo? Quando ele vem atrás de você e fala Você não vai acreditar no que aconteceu!
 ```
 
 ## Parte 3. Quem escolheu esse vídeo?
