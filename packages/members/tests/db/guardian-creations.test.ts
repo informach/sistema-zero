@@ -111,6 +111,47 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     })
 
     for (const tool of ['studio', 'pinta', 'molda', 'pensa', 'sonora'] as const) {
+      test(`${tool} compartilha uma só retirada entre responsável e criança e respeita a última fração do prazo`, async () => {
+        let now = at(0).getTime()
+        const clock = () => new Date(now)
+        const marks = new DrizzleStudioGameMarksRepository(db(), clock, tool)
+        const profileId = randomUUID()
+        const input = {
+          id: randomUUID(),
+          profileId,
+          itemId: 'ilha',
+          name: 'Ilha',
+          createdBy: responsavel,
+          at: clock(),
+        }
+        const context = () =>
+          learningCreationContextFixture({
+            kind: 'learner_profile',
+            profileId,
+            creatorAccountSnapshotId: conta,
+            authorizerAccountId: responsavel,
+            familyId: randomUUID(),
+            financialOriginAccountId: null,
+            clock,
+            authCreatedAtUTC6: '2026-11-01T12:00:00.123456Z',
+          }).storage
+        await marks.rename({ ...input, id: randomUUID(), name: 'Ponte' })
+        const first = await marks.removeForGuardian(input, 10)
+        now += 1000
+        const second = await marks.removeForChild(context(), { ...input, id: randomUUID() }, 10)
+        expect(second.id).toBe(first.id)
+        expect(second.createdAt).toEqual(first.createdAt)
+        expect((await marks.openForChild(context())).map((row) => row.kind)).toEqual(['removed'])
+        await expect(marks.rename({ ...input, id: randomUUID() })).rejects.toThrow(
+          'Traga a criação de volta',
+        )
+        now = first.createdAt.getTime() + GUARDIAN_STUDIO_REMOVED_MS - 1
+        expect(await marks.resolveForChild(context(), first.id, 'restored')).toBe('resolved')
+        const next = await marks.removeForGuardian({ ...input, id: randomUUID(), at: clock() }, 10)
+        now += GUARDIAN_STUDIO_REMOVED_MS
+        expect(await marks.restore(profileId, input.itemId, next.createdAt, clock())).toBe(false)
+        expect(await marks.resolveForChild(context(), next.id, 'restored')).toBeNull()
+      })
       test(`${tool} mantém a troca de nome aberta enquanto apenas um aparelho a reserva`, async () => {
         let now = at(0).getTime()
         const clock = () => new Date(now)
@@ -220,6 +261,24 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await reader.item(perfil, 'molda', 'do-irmao')).toBeNull()
     }, 30_000)
 
+    test('a lista de arquivos e o download não reabrem uma criação vencida antes da limpeza', async () => {
+      const profileId = randomUUID()
+      await creation({ profileId, itemId: 'vencida', minute: 2 })
+      const reader = new DrizzleGuardianCreationsReader(db())
+      const marks = new DrizzleStudioGameMarksRepository(db(), () => new Date(), 'molda')
+      const input = {
+        id: randomUUID(),
+        profileId,
+        itemId: 'vencida',
+        name: 'Modelo',
+        createdBy: responsavel,
+        at: new Date(Date.now() - GUARDIAN_STUDIO_REMOVED_MS - 5000),
+      }
+      expect(await reader.item(profileId, 'molda', input.itemId)).toBeTruthy()
+      await marks.removeForGuardian(input, 10)
+      expect(await reader.list(profileId, 'molda', 60)).toEqual([])
+      expect(await reader.item(profileId, 'molda', input.itemId)).toBeNull()
+    })
     test('envios: o CHECK da chave, o teto de pendentes e o cancelamento', async () => {
       const drops = new DrizzleGuardianCreationDropRepository(db(), () => at(10))
       const drop = (tool: 'pinta' | 'molda' = 'pinta', key?: string) => {

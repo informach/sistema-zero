@@ -96,6 +96,17 @@ function whereAlive(
     // A biblioteca de paletas do Pinta é um item especial da conta, não um desenho.
     ne(c.itemId, PINTA_PALETTE_LIBRARY_ITEM_ID),
     ne(c.kind, 'palette-library'),
+    // O arquivo pode aguardar a próxima visita ao Kids para ser apagado. Depois do
+    // prazo, não pode reaparecer na lista paralela de arquivos ou no download.
+    sql`not exists (
+      select 1 from ${studioGameMarks}
+      where ${studioGameMarks.profileId} = ${profileId}
+        and ${studioGameMarks.tool} = ${tool}
+        and ${studioGameMarks.itemId} = ${c.itemId}
+        and ${studioGameMarks.kind} = 'removed'
+        and ${studioGameMarks.resolvedAt} is null
+        and ${studioGameMarks.createdAt} <= now() - ${GUARDIAN_STUDIO_REMOVED_MS / 1000}::int * interval '1 second'
+    )`,
   )
 }
 
