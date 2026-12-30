@@ -39,7 +39,7 @@ export class FamilyProfileSourcesService {
   async list(
     actorInput: ParentProfileActor,
     familyInput: string,
-    queryInput: { cursor?: string | null; limit?: number } = {},
+    queryInput: Partial<FamilyProfileSourcesQuery> = {},
   ): Promise<FamilyProfileSources> {
     const actor = ParentProfileActorSchema.parse(actorInput),
       familyId = IdentityUuidSchema.parse(familyInput)

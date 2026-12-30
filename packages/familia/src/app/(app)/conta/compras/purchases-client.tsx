@@ -290,13 +290,19 @@ export function SubscriptionsSection({
         <FalhaParcial parte="as suas assinaturas" onTentar={() => void load()} />
       </div>
     )
-  const plano = consultaPlano ? use(consultaPlano) : 'none'
+  // Só a ausência de recorrência ou uma antiga encerrada pede a leitura adicional.
+  // Uma mensalidade confirmada já tem os dados para mostrar e gerir a cobrança.
+  const conferirPlano =
+    lerFamilia && (!destaque || ['EXPIRED', 'CANCELED'].includes(destaque.status))
+  const plano = conferirPlano && consultaPlano ? use(consultaPlano) : 'none'
+  const falhaDoPlano =
+    plano === 'unknown' ? (
+      <div role="alert" className="sz-card p-6">
+        <FalhaParcial parte="o plano atual da família" />
+      </div>
+    ) : null
   // O anual pago de uma vez dá acesso sem criar uma assinatura recorrente.
-  if (
-    lerFamilia &&
-    plano === 'active' &&
-    (!destaque || ['EXPIRED', 'CANCELED'].includes(destaque.status))
-  )
+  if (plano === 'active')
     return (
       <section className="sz-card flex flex-col gap-3 p-5 md:p-7" aria-labelledby="plano-ativo">
         <h2 id="plano-ativo" className="sz-h2">
@@ -315,6 +321,7 @@ export function SubscriptionsSection({
         </Link>
       </section>
     )
+  if (!destaque && falhaDoPlano) return falhaDoPlano
   if (!destaque)
     return leitura.kind === 'falhou' ? (
       <div role="alert" className="sz-card p-6">
@@ -344,7 +351,7 @@ export function SubscriptionsSection({
         ) : null}
       </section>
     ) : null
-  const comebackId = comebackSubscriptionId(subs)
+  const comebackId = falhaDoPlano ? null : comebackSubscriptionId(subs)
   const outras = assinaturas.filter((item) => item.id !== destaque.id)
   const ativa = destaque.status === 'ACTIVE' && !destaque.cancelRequestedAt
   // Depois de confirmar o encerramento, a data do pedido continua no histórico.
@@ -433,7 +440,8 @@ export function SubscriptionsSection({
         ) : null}
       </div>
 
-      {encerrada ? (
+      {falhaDoPlano}
+      {encerrada && (!falhaDoPlano || impedimento) ? (
         <section
           className="flex flex-col gap-3 border-b border-border p-6 md:px-7"
           aria-labelledby="volta-familia"

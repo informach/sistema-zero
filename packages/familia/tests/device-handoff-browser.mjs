@@ -53,7 +53,7 @@ await runFamiliaComponentBrowser(
     await dialog.getByRole('checkbox').check()
     await Promise.all([
       page.waitForURL((url) => url.pathname === '/login/aluno'),
-      dialog.getByRole('button', { name: 'Entregar e abrir o Kids de Theo' }).click(),
+      dialog.getByRole('button', { name: 'Entregar e abrir o Kids' }).click(),
     ])
     assert.deepEqual(posts, [
       { body: { profileId: child, next: '/cursos/farol' }, session: sessionId },

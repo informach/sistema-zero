@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/profile-admission'
 import { and, eq, gt, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import { paidFamilyPackageUntilOn } from './adult-family-package'
 import type { Database } from './db'
 import {
   accessGrantSources,
@@ -99,9 +100,17 @@ export class DrizzleFamilyProfileSourcesReader {
           limit: query.limit,
           nextCursor: hasMore && last ? `${last.kind}:${last.id}` : null,
         }
+        // Vagas podem vir de várias compras, inclusive adicionais e períodos futuros.
+        // O plano base segue a mesma regra do convite, no mesmo retrato da família.
+        let plano: Pick<FamilyProfileSourcesPage, 'paidPackageUntil'> = {}
+        if (query.withPaidPackage && !after) {
+          const ate = await paidFamilyPackageUntilOn(tx, familyId, now.toISOString())
+          plano = { paidPackageUntil: ate === null ? null : new Date(ate).toISOString() }
+          deadline()
+        }
         if (!sources.length) {
           deadline()
-          return { sources: [], page }
+          return { sources: [], page, ...plano }
         }
         const ids = pageSources.map((source) => source.id)
         const allocations = await tx
@@ -190,7 +199,7 @@ export class DrizzleFamilyProfileSourcesReader {
           ]
         })
         deadline()
-        return { sources: views, page }
+        return { sources: views, page, ...plano }
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
