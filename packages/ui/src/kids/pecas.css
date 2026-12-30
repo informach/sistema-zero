@@ -3085,8 +3085,9 @@
       z-index: 1;
     }
     /* Com os botões da criação: a figura grande em cima e os botões embaixo. */
+    /* A prévia e o nome ocupam a altura completa antes da linha de ações. */
     .kz-tabela[data-estreita="cartao"] .kz-tabela__linha {
-      flex-direction: column;
+      flex-flow: column nowrap;
       align-items: stretch;
     }
     .kz-tabela[data-estreita="cartao"] .kz-tabela__linha > th {
