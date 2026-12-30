@@ -47,10 +47,11 @@ export default async function PurchasesPage({
   const vagas = contaPropria ? lerVagasDoPacote(session) : null
   const plano = vagas?.then(async (pacote) => {
     if (pacote?.kind === 'pacote') return 'active' as const
-    return shell.familyPlans
-      .readFamilyPlan()
-      .then((p) => p.state)
-      .catch(() => 'unknown' as const)
+    const planoAtual = await shell.familyPlans.readFamilyPlan().catch(() => null)
+    // Sem as vagas, uma matrícula vazia não exclui um pacote vigente.
+    if (!planoAtual || (planoAtual.state === 'none' && pacote?.kind === 'indisponivel'))
+      return 'unknown' as const
+    return planoAtual.state
   })
   const [familia, buyer] = await Promise.all([
     criancasDaFamilia(session).catch(() => null),
