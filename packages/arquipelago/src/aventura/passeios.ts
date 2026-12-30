@@ -1,3 +1,4 @@
+import type { AventuraDasIlhas } from '@sistemazero/arquipelago-contracts'
 import type { Faixa } from './faixas'
 
 // O ponto de encontro fica no chão, fora do volume do brinquedo, inclusive ao sair antes do fim.
@@ -53,18 +54,24 @@ export const visitas = {
 } satisfies Record<Faixa, { pista: string; codigo: string; ajuda: string }>
 
 export const simbolos = ['Sol', 'Lua', 'Estrela']
+export function retomarEnigma(faixa: Faixa, enigma: AventuraDasIlhas['enigma']) {
+  const codigo = visitas[faixa].codigo
+  if (!enigma || enigma.faixa !== faixa || enigma.acertos >= codigo.length) return ''
+  return codigo.slice(0, enigma.acertos)
+}
 export function testarSequencia(faixa: Faixa, anterior: string, tecla: string) {
   const codigo = visitas[faixa].codigo
   const tentativa = anterior + tecla
-  const erro = !codigo.startsWith(tentativa)
-  return { erro, atual: erro ? anterior : tentativa, abriu: tentativa === codigo }
+  const erro = !/^[012]$/.test(tecla) || !codigo.startsWith(tentativa)
+  return { erro, atual: erro ? anterior : tentativa, abriu: !erro && tentativa === codigo }
 }
 
 export function pontoDeVisita(x: number, z: number, aberta: boolean) {
   const perto = (a: number, b: number, r: number) => Math.hypot(x - a, z - b) < r
   for (const a of atracoes) if (perto(a.x, a.z, 4.1)) return a.id
   if (x >= 35 && x <= 110 && z >= -19 && z <= 58) return 'parque'
-  if (perto(102, -103, 4.1)) return 'livros'
+  // A parede da biblioteca separa as duas interações, mesmo junto à estante.
+  if (z > -106 && perto(102, -103, 4.1)) return 'livros'
   if (perto(102, -111, 4.1) && aberta) return 'tesouro'
   if (perto(122, -102, 4.3)) return 'torre'
   if (perto(112, -106, 4.8)) return 'trono'
