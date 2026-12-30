@@ -380,6 +380,7 @@ const itemDaIlha = z.enum([
   'parasol',
   'tent',
   'mush',
+  'rodaVento',
 ])
 const casaDaIlha = z.strictObject({
   obra: ObraDaCasaSchema,
@@ -449,7 +450,132 @@ const livroDasIlhas = z.strictObject({
 // IDs estáveis das páginas do segundo mapa. As três posições guardam alternativas
 // do catálogo local. Não há URLs, fotos ou texto livre de jogadores.
 const composicao = z.tuple([marcaDaIlha(2), marcaDaIlha(2), marcaDaIlha(2)])
+// Projetos interativos. A assinatura curta é mantida para ler as estreias
+// anteriores. Só os parâmetros locais do desenho são sincronizados.
+const planoDaIlha = z
+  .partialRecord(
+    z.enum([
+      'nivelA',
+      'nivelB',
+      'passoA',
+      'passoB',
+      'bancaA',
+      'bancaB',
+      'bancaC',
+      'pedidos',
+      'fila',
+      'turno',
+      'guia',
+      'plateia',
+      'intervalo',
+      'finale',
+      'achados',
+      'rotina',
+      'abrigo',
+      'visitasCampo',
+      'sinal',
+      'cais',
+      'curva',
+      'final',
+      'luz',
+      'ordem',
+      'contraste',
+      'marcas',
+      'desvio',
+      'ensaio',
+      'folhas',
+      'luas',
+      'pegadas',
+      'chuva',
+      'baixo',
+      'alto',
+      'ambiente',
+      'cauda',
+      'vento',
+      'pano',
+      'linha',
+      'altura',
+      'p0',
+      'p1',
+      'p2',
+      'p3',
+      'p4',
+      'p5',
+      'p6',
+      'obstaculo',
+      'passarela',
+      'cipo',
+      'tabuas',
+      'ninho',
+      'semente',
+      'calha',
+      'fluxo',
+      'agua',
+      'cesta',
+      'destino',
+      'entrada',
+      'saida',
+      'festa',
+      'mesa',
+      'tema',
+      'angulo',
+      'molde',
+      'torre',
+      'janela',
+      'etapa',
+      'ceu',
+      'ritmo',
+      'fim',
+      'dia',
+      'pulso',
+      'fontes',
+      'efeito',
+      'quadro0',
+      'quadro1',
+      'quadro2',
+      'parede',
+      'visor',
+      'juncos',
+      'filhotes',
+      'telhado',
+      'seco',
+      'posto',
+      'espera',
+      'gesto',
+      'sombra',
+      'petalas',
+      'tronco',
+      'volta',
+      'molhado',
+      'rastro',
+      'pegada',
+      'banco',
+      'lua',
+    ]),
+    marcaDaIlha(255),
+  )
+  .refine((d) => Object.keys(d).length <= 18)
+const arteDaFesta = z
+  .string()
+  .regex(/^[a-zA-Z0-9_-]{1,80}$/)
+  .optional()
 const paginaDoMapa = z.strictObject({
+  obras: z
+    .strictObject({
+      primeira: arteDaFesta,
+      anterior: arteDaFesta,
+      atual: arteDaFesta,
+      rascunho: arteDaFesta,
+    })
+    .optional(),
+  desenhos: z
+    .strictObject({
+      primeira: planoDaIlha.optional(),
+      anterior: planoDaIlha.optional(),
+      atual: planoDaIlha.optional(),
+      rascunho: planoDaIlha.optional(),
+    })
+    .optional(),
   id: marcaDaIlha(22),
   primeira: composicao.optional(),
   atual: composicao.optional(),
@@ -461,6 +587,7 @@ const paginaDoMapa = z.strictObject({
   recorde: z.int().positive().max(3600000).optional(),
 })
 const segundoMapa = z.strictObject({
+  bilhetes: marcaDaIlha(63).optional(),
   paginas: z
     .array(paginaDoMapa)
     .max(23)

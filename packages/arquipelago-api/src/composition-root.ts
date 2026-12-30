@@ -85,6 +85,8 @@ export function createApplication(env: Env): Application {
     new RepositorioDeSessoesDeTempo(connection.db),
     (jogador) => galeria.aparenciasPagas(jogador),
     direito,
+    // Início da edição jogável do segundo mapa. A produção não tem data de corte.
+    env.APP_ENV === 'staging' ? new Date('2026-12-30T15:04:36Z') : undefined,
   )
   const leituras = new LeiturasDosMembros(membros)
   const cartas = new ServicoDasCartas(politica, leituras)
