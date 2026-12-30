@@ -110,7 +110,7 @@ Elimine as opções que atrasam. Depois some frete e custo por unidade vezes qua
 
 Calcular o lucro previsto.
 
-Um pedido de 500 com gasto de 400 deixa 100. A margem sobre a venda é 100 dividido por 500, ou 20%.
+Um contrato de 600 com gastos de 390 deixa 210. Divida o lucro pela venda. A margem é de 35%.
 
 Lucro é venda menos gastos. Margem é o lucro dividido pela venda. Se vender por R$ 500 e gastar R$ 425, sobram R$ 75. Dividindo 75 por 500 e multiplicando por 100, a margem é 15%. Verifique também o prazo.
 

@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Monte um pacote, calcule o troco e confira uma encomenda.",
+            "statement": "Atenda o último cliente da fila.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -114,7 +114,7 @@
             "supports": [
               "Quanto sobra para a outra peça depois da bola?",
               "Tire o preço do pacote do dinheiro recebido.",
-              "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+              "Experimente os dois tipos permitidos e conte o que falta para oito."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -267,9 +267,9 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "prompt": "Atenda o último cliente da fila.",
                     "hints": [
-                      "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                      "Experimente os dois tipos permitidos e conte o que falta para oito."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -277,8 +277,8 @@
                       "id": "of-ex-s18-3",
                       "band": "explorador",
                       "title": "A última encomenda",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                      "goal": "Atenda o último cliente da fila.",
+                      "help": "Experimente os dois tipos permitidos e conte o que falta para oito.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -290,8 +290,8 @@
                         {
                           "title": "A última encomenda",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                          "say": "Atenda o último cliente da fila.",
+                          "tip": "Experimente os dois tipos permitidos e conte o que falta para oito.",
                           "done": [
                             {
                               "key": "oficina"
@@ -301,7 +301,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -311,11 +312,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                          "hint": "Experimente os dois tipos permitidos e conte o que falta para oito."
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,uva"]],
-                      "explanation": "Você conferiu o pedido e alcançou a meta!"
+                      "example": [["oficina", "1,0,1"]],
+                      "explanation": "Você conferiu quantidade, preferência e preço."
                     }
                   }
                 },
@@ -359,7 +360,7 @@
               "supports": [
                 "Quanto sobra para a outra peça depois da bola?",
                 "Tire o preço do pacote do dinheiro recebido.",
-                "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                "Experimente os dois tipos permitidos e conte o que falta para oito."
               ],
               "rubricVersion": 1
             }

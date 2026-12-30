@@ -14,7 +14,7 @@
 
 Separar duas necessidades.
 
-Uma pessoa pede mais bolsos porque as chaves riscam a tela. O problema pode ser separar dois objetos, mesmo sem aumentar a mochila.
+Um ciclista pede uma mochila maior porque a garrafa molha os cadernos. Que necessidade está por trás do pedido?
 
 Necessidade é o que a pessoa precisa conseguir. O teste é uma mudança pequena. A medida mostra se ajudou. Para achar o passe sem perder as moedas, experimente um bolso dividido e observe tempo de busca e moedas perdidas. Confira as duas necessidades.
 
@@ -28,7 +28,7 @@ Necessidade é o que a pessoa precisa conseguir. O teste é uma mudança pequena
 
 Combinar canal e horário de aviso.
 
-O anúncio está visível para quem olha o mural. E para quem passa de costas? A forma do aviso depende da situação de uso.
+O pão fica pronto enquanto a equipe atende no balcão. Um aviso dentro da cozinha é suficiente?
 
 Combine como e quando avisar. Uma luz antes da saída ajuda quem olha o painel. Sem olhar, outro sinal pode funcionar melhor. Conte os avisos perdidos antes e depois, no mesmo intervalo. Mude uma coisa por vez.
 
@@ -42,7 +42,7 @@ Combine como e quando avisar. Uma luz antes da saída ajuda quem olha o painel. 
 
 Testar uma combinação de recursos.
 
-Uma embalagem pode fechar bem e ainda deixar o alimento amassado. Que detalhe do uso o primeiro teste não mostrou?
+O estojo não abre na mochila, mas as pontas dos lápis continuam quebrando. O que faltou testar?
 
 Protótipo é uma versão simples para testar. Em vez de perguntar se todos adorariam um estojo novo, pergunte o que aconteceu no último trajeto. Se os lápis caem e se misturam, teste fecho e divisórias. Confira as duas falhas após o percurso.
 
@@ -62,7 +62,7 @@ Protótipo é uma versão simples para testar. Em vez de perguntar se todos ador
 
 Adaptar um mapa ao modo de uso.
 
-O trajeto mais curto tem degraus. Quem leva um carrinho consegue completar o percurso?
+O mapa da estação usa duas cores parecidas. Como orientar quem não distingue uma da outra?
 
 Acessibilidade depende de como a pessoa usa a solução. Se uma rota depende só de cor, acrescente formas ou relevo. Compare quantas pessoas chegam ao destino sem ajuda. Uma mudança bonita pode deixar o obstáculo no lugar.
 
@@ -76,7 +76,7 @@ Acessibilidade depende de como a pessoa usa a solução. Se uma rota depende só
 
 Rever uma parte do protótipo.
 
-Se a horta depende de uma única pessoa, uma ausência interrompe o cuidado. Que recurso ajuda a próxima pessoa a assumir?
+No ateliê, duas pessoas embalam o mesmo pedido. O que falta para quem chega depois saber o que já foi feito?
 
 Se o aviso de rega funciona, mas falta saber quem regou, mantenha o aviso e acrescente a identificação. Veja se diminuem as regas duplicadas. Um registro só ajuda quando a equipe consegue atualizá-lo.
 
@@ -110,7 +110,7 @@ Uma pergunta aberta como “Onde você parou?” ajuda a entender o obstáculo. 
 
 Conciliar inscrição e confirmação.
 
-Inscrição aberta não garante participação. Um horário único pode excluir justamente quem mais quer jogar.
+Uma inscrição no passeio foi recebida. Como a pessoa vai saber se conseguiu a vaga?
 
 Inscrever e confirmar são ações diferentes. Um formulário curto permite pedir a vaga. Uma mensagem com o horário mostra que a vaga foi aceita. Para avaliar o acesso, compare inscrições, confirmações e presenças por horário.
 
@@ -138,7 +138,7 @@ Antes de descartar, identifique o que ainda funciona. Uma luminária com cabo so
 
 Testar a solução completa.
 
-Um bicicletário pode ficar cheio porque faltam vagas ou porque algumas não podem ser usadas. Como separar essas hipóteses?
+A estante tem várias prateleiras vazias. Isso quer dizer que há espaço para os cartazes da escola?
 
 Um teste completo acompanha a pessoa do começo ao fim. Para um armário, registre se ela consegue guardar e retirar a mochila. Deixe instruções curtas e simule uma nova tentativa sem dicas. Se a etapa parar, reveja a instrução ou o recurso.
 

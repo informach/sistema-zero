@@ -1,5 +1,5 @@
 import type { AgeBand } from '../../../../age-bands/vocabulary'
-import { entregar, escolher, medir, type Tarefa } from './tarefas'
+import { entregar, escolher, juntar, medir, type Tarefa } from './tarefas'
 
 // Cada caso fecha uma aula sem exigir controles que ainda serão ensinados.
 export function aplicar(f: AgeBand, n: number, b: boolean): Tarefa {
@@ -28,6 +28,67 @@ export function aplicar(f: AgeBand, n: number, b: boolean): Tarefa {
       dica,
       efeito,
     )
+  if (f === 'explorador' && b) {
+    const banca = ['maçã|1 moeda', 'banana|2 moedas', 'uva|3 moedas']
+    switch (n) {
+      case 1:
+        return escolher(
+          'Escolha a fruta da etiqueta.',
+          'O preço tem de ser duas moedas.',
+          banca,
+          1,
+          'Confira o número embaixo de cada fruta.',
+          'O preço da fruta é o da etiqueta.',
+        )
+      case 2:
+        return juntar(
+          'Separe duas frutas diferentes.',
+          'As duas juntas custam cinco moedas.',
+          banca,
+          [1, 2],
+          'Escolha uma e conte quanto falta para cinco.',
+          'A soma dos dois preços bateu com a etiqueta.',
+        )
+      case 6:
+        return juntar(
+          'Monte a sacola com três frutas.',
+          'Inclua a banana. Use exatamente quatro moedas.',
+          banca,
+          [0, 1, 0],
+          'Reserve o preço da banana antes de completar os outros dois lugares.',
+          'O item pedido entrou e a quantia deu certinho.',
+        )
+      case 8:
+        return medir(
+          'Ajuste a conta depois da troca.',
+          'A sacola custa seis moedas. Sai a maçã de uma e entra a uva de três.',
+          'moedas',
+          6,
+          8,
+          10,
+          'Retire uma moeda e depois coloque três.',
+          'O valor subiu duas moedas. As outras frutas continuaram na sacola.',
+        )
+      case 9:
+        return escolher(
+          'Qual pacote pode sair?',
+          'Duas frutas diferentes sem uva. Até quatro moedas.',
+          ['maçã|banana|3 moedas', 'maçã|uva|4 moedas', 'banana|banana|4 moedas'],
+          0,
+          'Confira os tipos mesmo quando o preço cabe no limite.',
+          'A entrega respeitou o gosto do cliente e ainda sobrou uma moeda.',
+        )
+      case 10:
+        return juntar(
+          'Atenda o último cliente da fila.',
+          'Três frutas. Sem maçã. Use exatamente oito moedas.',
+          banca,
+          [2, 1, 2],
+          'Experimente os dois tipos permitidos e conte o que falta para oito.',
+          'Você conferiu quantidade, preferência e preço.',
+        )
+    }
+  }
   if (f === 'construtor') {
     const lote = q + ' copos feitos. ' + (q - 1) + ' vendidos.'
     switch (n) {

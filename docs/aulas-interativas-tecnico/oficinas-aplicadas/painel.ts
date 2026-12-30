@@ -1,5 +1,12 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import {
+  diaDaOficina,
+  falaDaOficina,
+  inicioDaOficina,
+  praticaDaOficina,
+} from '../../../packages/core/src/activity-games/oficina'
+import type { SimConfig } from '../../../packages/core/src/activity-games/simulador'
 import guide from '../../../packages/core/src/pedagogical-guide/official.json'
 import { FAIXAS } from '../computador/bibliotecas'
 import oficina from './oficina.json'
@@ -13,6 +20,37 @@ const h = Bun.escapeHTML
 const study = text(resolve(import.meta.dir, 'README.md')).split('## Manutenção')[0]!
 const research = Bun.markdown.html(study.slice(study.indexOf('## Diagnóstico')))
 const profiles = FAIXAS.map((f) => guide.bands[f][0]!.text.split(' — ')[0])
+function descrever(c: SimConfig) {
+  if (typeof c.workshop !== 'object') throw Error(c.id)
+  const dia = diaDaOficina(c.workshop),
+    t = praticaDaOficina(c.band, dia)
+  if (!t) return falaDaOficina(c.band, dia, inicioDaOficina(c.band, dia)).join(' ')
+  const troca = t.tipo === 'trocar' || t.tipo === 'entregar'
+  const contexto = t.cena || (troca ? t.lugares.join(' • ') : '')
+  return (contexto ? contexto.replaceAll('|', ' + ') + ' — ' : '') + t.pedido
+}
+type Rodada = { workspace: { interaction: { config: SimConfig } } }
+function outras(f: string, nivel: string) {
+  const nome =
+    nivel === 'final'
+      ? 'empreendedorismo/avaliacoes/empreendedorismo-' + f + '-desafio-final'
+      : 'bibliotecas/empreendedorismo/' + nivel
+  const { activities } = JSON.parse(text(resolve(root, f, nome + '.json')))
+  return activities
+    .map((a: { content: { title: string; variants: { steps: Rodada[] }[] } }) => {
+      const { title, variants } = a.content
+      return (
+        '<section><h4>' +
+        h(title) +
+        '</h4><ol>' +
+        variants[0]!.steps
+          .map((s) => '<li>' + h(descrever(s.workspace.interaction.config)) + '</li>')
+          .join('') +
+        '</ol></section>'
+      )
+    })
+    .join('')
+}
 const books = Object.keys(areas).flatMap((k) =>
   FAIXAS.map((f, i) => {
     const area = k as keyof typeof areas
@@ -47,20 +85,20 @@ const books = Object.keys(areas).flatMap((k) =>
             return `<section><h4>0${n} &nbsp; ${h(lesson.title)}</h4><p>${h(lesson.sections[0].objective)}</p>
    <blockquote>“${h(intro!)}”</blockquote><p><strong>Na tela</strong> · ${h(demo!)}</p>
 ${
-     area === 'empreendedorismo'
-       ? '<p><strong>Como resolver</strong> · ' +
-         h(lesson.blocks[1].content.text) +
-         '</p><ol>' +
-         lesson.blocks
-           .at(-1)
-           .content.activity.momentos.slice(0, 3)
-           .map(
-             (m: { interaction: { prompt: string }; rever: string }) =>
-               '<li>' + h(m.interaction.prompt) + ' ' + h(m.rever) + '</li>',
-           )
-           .join('') +
-         '</ol>'
-       : ''
+  area === 'empreendedorismo'
+    ? '<p><strong>Como resolver</strong> · ' +
+      h(lesson.blocks[1].content.text) +
+      '</p><ol>' +
+      lesson.blocks
+        .at(-1)
+        .content.activity.momentos.slice(0, 3)
+        .map(
+          (m: { interaction: { config: SimConfig }; rever: string }) =>
+            '<li>' + h(descrever(m.interaction.config)) + ' ' + h(m.rever) + '</li>',
+        )
+        .join('') +
+      '</ol>'
+    : ''
 }
    ${task ? '<div class="task"><strong>' + h(task.title) + '</strong><br>' + h(task.interaction.prompt) + '</div>' : ''}</section>`
           })
@@ -68,7 +106,7 @@ ${
         return `<article><div class="row"><small>Módulo 0${j + 1}</small><a target="_blank" rel="noopener" href="${ref.sourceDocument}">${ref.framework} · ${code} ↗</a></div>
   <h3>${h(name)}</h3><b>O que observar</b><p>${h(evidence)}</p><b>Como apoiar</b><p>${h(help)}</p>
   <a class="case" target="_blank" rel="noopener" href="${pdf}#page=${page + 3}">Exemplo ilustrado · p. ${page + 3} ↗</a>
-  <details><summary>Aulas ${j * 3 + 1} a ${j * 3 + 3}</summary>${lessons}</details></article>`
+  <details><summary>Aulas ${j * 3 + 1} a ${j * 3 + 3}</summary>${lessons}</details>${area === 'empreendedorismo' ? '<details><summary>Práticas da biblioteca</summary>' + outras(f, ['basico', 'intermediario', 'avancado'][j]!) + '</details>' + (j === 2 ? '<details><summary>Desafio final</summary>' + outras(f, 'final') + '</details>' : '') : ''}</article>`
       })
       .join('')
     return `<div class="book" data-band="${i}" data-area="${area}" ${i === 0 && area === 'digitacao' ? '' : 'hidden'}>
@@ -122,6 +160,7 @@ navs.forEach((nav,i)=>[...nav.children].forEach((btn,n)=>btn.onclick=()=>{
  for(const item of nav.children)item.setAttribute('aria-pressed',String(item===btn));
  document.querySelectorAll('.book').forEach(b=>b.hidden=Number(b.dataset.band)!==state[1]||b.dataset.area!==['digitacao','empreendedorismo'][state[0]]);
 }));
+if(location.hash==='#empreendedorismo')navs[0].children[1].click();
 const study=document.querySelector('aside details');
 if(location.hash==='#estudo')study.open=true;
 document.querySelector('.top a').onclick=()=>study.open=true;

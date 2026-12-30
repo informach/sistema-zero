@@ -13,6 +13,9 @@ export function etapaDaOficina(serie: number) {
   return serie === 0 ? 1 : serie >= 10 ? serie - 8 : serie
 }
 export function praticaGuiada(f: AgeBand, serie: number, round: number) {
+  // A primeira parada livre da quitanda exigia somar três preços e incluir uma uva.
+  // Na biblioteca, só peça essas combinações depois de trabalhar as restrições.
+  if (f === 'explorador' && [0, 10, 14, 16, 17, 18].includes(serie)) return true
   return round < 3 || etapaDaOficina(serie) <= guiadas[f]
 }
 /** Os dias 0 a 2 são a partida livre e a primeira parada já publicada.

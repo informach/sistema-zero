@@ -74,7 +74,7 @@ Junte os preços aos poucos. Dois mais dois dão quatro. Com outra peça de trê
 
 Respeitar uma restrição.
 
-O cliente pediu um lanche sem queijo. O sanduíche cabe no preço, mas vem com queijo. Ele serve?
+A pessoa pediu um lanche sem ovo. O sanduíche cabe no preço, mas vem com ovo. Ele serve?
 
 Sem tomate quer dizer que nenhum tomate pode entrar. Compare os outros preços com o limite. Um pacote de duas moedas cabe em até três. Se veio tomate, escolha a troca e toque no lugar errado.
 

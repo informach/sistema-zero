@@ -106,7 +106,7 @@ Olhe o pedido. Um sol, uma lua e uma estrela. A nuvem ficou de fora. Pegue um de
 
 Corrigir uma escolha.
 
-O cliente pediu um carrinho. Veio uma bola. Tire só a bola. Agora o carrinho cabe!
+O cliente pediu um tambor. Veio uma bola. Vamos trocar só o que veio errado?
 
 Pediram um trem e um barco. Veio um avião no lugar do barco. Toque no barco e depois no avião. O trem fica!
 

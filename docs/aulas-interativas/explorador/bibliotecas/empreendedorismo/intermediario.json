@@ -751,7 +751,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Incluir o item pedido.",
+            "statement": "Monte a sacola com três frutas.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -804,7 +804,7 @@
             "supports": [
               "Separe o produto obrigatório e veja quanto resta.",
               "Cada cliente mostra o que quer receber.",
-              "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+              "Reserve o preço da banana antes de completar os outros dois lugares."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -957,9 +957,9 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+                    "prompt": "Monte a sacola com três frutas.",
                     "hints": [
-                      "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                      "Reserve o preço da banana antes de completar os outros dois lugares."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -967,8 +967,8 @@
                       "id": "of-ex-s14-3",
                       "band": "explorador",
                       "title": "Pedido especial",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                      "goal": "Monte a sacola com três frutas.",
+                      "help": "Reserve o preço da banana antes de completar os outros dois lugares.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -980,8 +980,8 @@
                         {
                           "title": "Pedido especial",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                          "say": "Monte a sacola com três frutas.",
+                          "tip": "Reserve o preço da banana antes de completar os outros dois lugares.",
                           "done": [
                             {
                               "key": "oficina"
@@ -991,7 +991,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -1001,11 +1002,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                          "hint": "Reserve o preço da banana antes de completar os outros dois lugares."
                         }
                       ],
-                      "example": [["oficina", "maçã,uva,uva"]],
-                      "explanation": "Você conferiu o pedido e alcançou a meta!"
+                      "example": [["oficina", "0,1,0"]],
+                      "explanation": "O item pedido entrou e a quantia deu certinho."
                     }
                   }
                 },
@@ -1049,7 +1050,7 @@
               "supports": [
                 "Separe o produto obrigatório e veja quanto resta.",
                 "Cada cliente mostra o que quer receber.",
-                "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                "Reserve o preço da banana antes de completar os outros dois lugares."
               ],
               "rubricVersion": 1
             }

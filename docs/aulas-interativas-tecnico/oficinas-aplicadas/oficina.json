@@ -2,7 +2,7 @@
   "faisca": [
     [
       "O coelhinho pediu uma cenoura. O que ajuda mais, olhar para o coelho ou para o desenho do pedido?",
-      "Mostre a cenoura no balão. Faça o par com uma da banca. Depois mostre o pedido de fruta do Zappy."
+      "Mostre a cenoura no balão. Faça o par com uma da banca. Depois mostre a primeira rodada sem selecionar a resposta."
     ],
     [
       "Um para cada pata. Uma cereja só deixa uma pata vazia. Onde tem outra igual?",
@@ -25,8 +25,8 @@
       "Mostre três flores pela forma e pela cor. Faça cada uma ganhar um lugar."
     ],
     [
-      "O cliente pediu um carrinho. Veio uma bola. Tire só a bola. Agora o carrinho cabe!",
-      "Mostre a bola no lugar do carrinho. Toque primeiro no carrinho e depois na bola que precisa sair. Espere a troca aparecer."
+      "O cliente pediu um tambor. Veio uma bola. Vamos trocar só o que veio errado?",
+      "Mostre a bola no lugar do tambor. Toque primeiro no tambor e depois na bola que precisa sair. Espere a troca aparecer."
     ],
     [
       "O pato pediu uma folha e uma flor. A folha já está na cesta. O que ele ainda espera?",
@@ -55,8 +55,8 @@
       "Reserve uma moeda por espaço antes de testar um item mais caro."
     ],
     [
-      "O cliente pediu um lanche sem queijo. O sanduíche cabe no preço, mas vem com queijo. Ele serve?",
-      "Marque o ingrediente que não pode entrar. Mantenha o limite de preço à vista."
+      "A pessoa pediu um lanche sem ovo. O sanduíche cabe no preço, mas vem com ovo. Ele serve?",
+      "Mostre que o ovo impede a escolha. Faça uma troca que mantenha o preço dentro do limite."
     ],
     [
       "O kit precisa ter um pincel. Separe o pincel antes de escolher as outras peças. Quanto ainda dá para gastar?",
@@ -115,40 +115,40 @@
   ],
   "inventor": [
     [
-      "Uma pessoa pede mais bolsos porque as chaves riscam a tela. O problema pode ser separar dois objetos, mesmo sem aumentar a mochila.",
-      "Destaque a fala. Compare um bolso amplo com uma divisória interna. Mostre um teste com os objetos."
+      "Um ciclista pede uma mochila maior porque a garrafa molha os cadernos. Que necessidade está por trás do pedido?",
+      "Compare aumentar o volume e separar a garrafa em um bolso externo. Simule a viagem e conte cadernos secos. Repita o teste com a mochila inclinada."
     ],
     [
-      "O anúncio está visível para quem olha o mural. E para quem passa de costas? A forma do aviso depende da situação de uso.",
-      "Mostre o mesmo aviso por dois canais. Identifique o público e o instante em que ele precisa perceber."
+      "O pão fica pronto enquanto a equipe atende no balcão. Um aviso dentro da cozinha é suficiente?",
+      "Compare um aviso luminoso dentro da cozinha com um sinal audível no balcão. Marque quando o alerta precisa chegar e conte fornadas perdidas."
     ],
     [
-      "Uma embalagem pode fechar bem e ainda deixar o alimento amassado. Que detalhe do uso o primeiro teste não mostrou?",
-      "Compare vedação e proteção com objetos de teste. Volte à necessidade expressa pela pessoa."
+      "O estojo não abre na mochila, mas as pontas dos lápis continuam quebrando. O que faltou testar?",
+      "Compare o fecho e o apoio de espuma depois do mesmo percurso. Mostre um teste que protege a ponta mas deixa os lápis caírem."
     ],
     [
-      "O trajeto mais curto tem degraus. Quem leva um carrinho consegue completar o percurso?",
-      "Anime o percurso até a barreira e a alternativa contínua. Avalie o acesso do início ao destino."
+      "O mapa da estação usa duas cores parecidas. Como orientar quem não distingue uma da outra?",
+      "Compare os caminhos com cores e caminhos com setas de formas diferentes. Simule uma viagem inteira e observe os enganos."
     ],
     [
-      "Se a horta depende de uma única pessoa, uma ausência interrompe o cuidado. Que recurso ajuda a próxima pessoa a assumir?",
-      "Mostre responsabilidades e um registro de rega. Simule a ausência e siga o registro."
+      "No ateliê, duas pessoas embalam o mesmo pedido. O que falta para quem chega depois saber o que já foi feito?",
+      "Mostre o pedido mudando de estado para pronto. Mantenha a identificação e teste o próximo turno sem repetir a tarefa."
     ],
     [
       "“Você gostou?” pode render um sim sem explicar a dificuldade. “Em que passo você parou?” ajuda a decidir o que mudar.",
       "Compare uma opinião com um relato de uso. Destaque a evidência que orienta a próxima versão."
     ],
     [
-      "Inscrição aberta não garante participação. Um horário único pode excluir justamente quem mais quer jogar.",
-      "Faça dois perfis atravessarem a inscrição até o horário do torneio. Localize onde um para."
+      "Uma inscrição no passeio foi recebida. Como a pessoa vai saber se conseguiu a vaga?",
+      "Simule o envio e a confirmação por canais diferentes. Compare a quantidade de inscrições com as presenças em cada horário."
     ],
     [
       "Antes de descartar uma peça, descubra qual função falhou. Um reparo precisa manter a utilidade e a segurança.",
       "Mostre componente, defeito e teste após o reparo. Rejeite uma troca que só esconde o problema."
     ],
     [
-      "Um bicicletário pode ficar cheio porque faltam vagas ou porque algumas não podem ser usadas. Como separar essas hipóteses?",
-      "Compare vagas livres com vagas acessíveis. Mostre um teste pequeno antes de expandir."
+      "A estante tem várias prateleiras vazias. Isso quer dizer que há espaço para os cartazes da escola?",
+      "Simule um cartaz aberto, um enrolado e a retirada de cada um. Conte os lugares realmente úteis e registre como repetir o teste."
     ]
   ],
   "arquiteto": [
@@ -177,7 +177,7 @@
       "Mantenha o mesmo pedido. Some material e diárias para cada plano e compare os prazos."
     ],
     [
-      "Um pedido de 500 com gasto de 400 deixa 100. A margem sobre a venda é 100 dividido por 500, ou 20%.",
+      "Um contrato de 600 com gastos de 390 deixa 210. Divida o lucro pela venda. A margem é de 35%.",
       "Compare lucro em reais e margem percentual. Marque a receita como denominador."
     ],
     [

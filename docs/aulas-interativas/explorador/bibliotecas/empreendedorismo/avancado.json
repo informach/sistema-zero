@@ -400,7 +400,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Rever o total depois da troca.",
+            "statement": "Ajuste a conta depois da troca.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -453,7 +453,7 @@
             "supports": [
               "Compare o preço antigo com o novo.",
               "Desconte o preço antigo e acrescente o novo.",
-              "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+              "Retire uma moeda e depois coloque três."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -606,18 +606,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
-                    ],
+                    "prompt": "Ajuste a conta depois da troca.",
+                    "hints": ["Retire uma moeda e depois coloque três."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s16-3",
                       "band": "explorador",
                       "title": "Uma troca justa",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                      "goal": "Ajuste a conta depois da troca.",
+                      "help": "Retire uma moeda e depois coloque três.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -629,8 +627,8 @@
                         {
                           "title": "Uma troca justa",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                          "say": "Ajuste a conta depois da troca.",
+                          "tip": "Retire uma moeda e depois coloque três.",
                           "done": [
                             {
                               "key": "oficina"
@@ -640,7 +638,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -650,11 +649,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                          "hint": "Retire uma moeda e depois coloque três."
                         }
                       ],
-                      "example": [["oficina", "maçã,uva,uva"]],
-                      "explanation": "Você conferiu o pedido e alcançou a meta!"
+                      "example": [["oficina", "8"]],
+                      "explanation": "O valor subiu duas moedas. As outras frutas continuaram na sacola."
                     }
                   }
                 },
@@ -698,7 +697,7 @@
               "supports": [
                 "Compare o preço antigo com o novo.",
                 "Desconte o preço antigo e acrescente o novo.",
-                "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                "Retire uma moeda e depois coloque três."
               ],
               "rubricVersion": 1
             }
@@ -753,7 +752,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Conferir pedido, quantidade e preço.",
+            "statement": "Qual pacote pode sair?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -806,7 +805,7 @@
             "supports": [
               "Descubra o pedido antes de preparar o pacote.",
               "Comece pelo menor preço e compare os demais.",
-              "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+              "Confira os tipos mesmo quando o preço cabe no limite."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -959,18 +958,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
-                    ],
+                    "prompt": "Qual pacote pode sair?",
+                    "hints": ["Confira os tipos mesmo quando o preço cabe no limite."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s17-3",
                       "band": "explorador",
                       "title": "A fila da quitanda",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                      "goal": "Qual pacote pode sair?",
+                      "help": "Confira os tipos mesmo quando o preço cabe no limite.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -982,8 +979,8 @@
                         {
                           "title": "A fila da quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                          "say": "Qual pacote pode sair?",
+                          "tip": "Confira os tipos mesmo quando o preço cabe no limite.",
                           "done": [
                             {
                               "key": "oficina"
@@ -993,7 +990,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -1003,11 +1001,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                          "hint": "Confira os tipos mesmo quando o preço cabe no limite."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Você conferiu o pedido e alcançou a meta!"
+                      "example": [["oficina", "0"]],
+                      "explanation": "A entrega respeitou o gosto do cliente e ainda sobrou uma moeda."
                     }
                   }
                 },
@@ -1051,7 +1049,7 @@
               "supports": [
                 "Descubra o pedido antes de preparar o pacote.",
                 "Comece pelo menor preço e compare os demais.",
-                "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                "Confira os tipos mesmo quando o preço cabe no limite."
               ],
               "rubricVersion": 1
             }

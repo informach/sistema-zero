@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Ler o preço de uma fruta.",
+            "statement": "Escolha a fruta da etiqueta.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -102,7 +102,7 @@
             "supports": [
               "Compare cada preço com o que você tem.",
               "Use uma moeda por vez.",
-              "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+              "Confira o número embaixo de cada fruta."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -253,18 +253,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
-                    ],
+                    "prompt": "Escolha a fruta da etiqueta.",
+                    "hints": ["Confira o número embaixo de cada fruta."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-3",
                       "band": "explorador",
                       "title": "Minha quitanda",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                      "goal": "Escolha a fruta da etiqueta.",
+                      "help": "Confira o número embaixo de cada fruta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -276,8 +274,8 @@
                         {
                           "title": "Minha quitanda",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
+                          "say": "Escolha a fruta da etiqueta.",
+                          "tip": "Confira o número embaixo de cada fruta.",
                           "done": [
                             {
                               "key": "oficina"
@@ -286,7 +284,8 @@
                         }
                       ],
                       "workshop": {
-                        "round": 3
+                        "round": 3,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -296,11 +295,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                          "hint": "Confira o número embaixo de cada fruta."
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,uva"]],
-                      "explanation": "Você conferiu o pedido e alcançou a meta!"
+                      "example": [["oficina", "0"]],
+                      "explanation": "O preço da fruta é o da etiqueta."
                     }
                   }
                 },
@@ -344,7 +343,7 @@
               "supports": [
                 "Compare cada preço com o que você tem.",
                 "Use uma moeda por vez.",
-                "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                "Confira o número embaixo de cada fruta."
               ],
               "rubricVersion": 1
             }
@@ -399,7 +398,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Somar dois valores.",
+            "statement": "Separe duas frutas diferentes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -452,7 +451,7 @@
             "supports": [
               "Comece com um montinho. Acrescente o outro.",
               "Procure primeiro o menor preço.",
-              "Conte o preço de cada fruta uma só vez. O total precisa ser exato."
+              "Escolha uma e conte quanto falta para cinco."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -605,16 +604,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Conte o preço de cada fruta uma só vez. O total precisa ser exato."],
+                    "prompt": "Separe duas frutas diferentes.",
+                    "hints": ["Escolha uma e conte quanto falta para cinco."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s10-3",
                       "band": "explorador",
                       "title": "Dois preços",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Conte o preço de cada fruta uma só vez. O total precisa ser exato.",
+                      "goal": "Separe duas frutas diferentes.",
+                      "help": "Escolha uma e conte quanto falta para cinco.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -626,8 +625,8 @@
                         {
                           "title": "Dois preços",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Conte o preço de cada fruta uma só vez. O total precisa ser exato.",
+                          "say": "Separe duas frutas diferentes.",
+                          "tip": "Escolha uma e conte quanto falta para cinco.",
                           "done": [
                             {
                               "key": "oficina"
@@ -637,7 +636,8 @@
                       ],
                       "workshop": {
                         "round": 3,
-                        "scenario": 10
+                        "scenario": 10,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -647,11 +647,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Conte o preço de cada fruta uma só vez. O total precisa ser exato."
+                          "hint": "Escolha uma e conte quanto falta para cinco."
                         }
                       ],
-                      "example": [["oficina", "maçã,uva"]],
-                      "explanation": "Você conferiu o pedido e alcançou a meta!"
+                      "example": [["oficina", "2,0"]],
+                      "explanation": "A soma dos dois preços bateu com a etiqueta."
                     }
                   }
                 },
@@ -695,7 +695,7 @@
               "supports": [
                 "Comece com um montinho. Acrescente o outro.",
                 "Procure primeiro o menor preço.",
-                "Conte o preço de cada fruta uma só vez. O total precisa ser exato."
+                "Escolha uma e conte quanto falta para cinco."
               ],
               "rubricVersion": 1
             }
