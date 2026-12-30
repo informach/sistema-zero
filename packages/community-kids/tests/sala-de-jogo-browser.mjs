@@ -38,7 +38,12 @@ await runKidsComponentBrowser(
         }, faixa)
         for (const [width, height] of tamanhos) {
           await page.setViewportSize({ width, height })
-          await page.evaluate(() => document.fonts.ready)
+          // O tamanho da janela muda antes de a grade terminar a rotação.
+          // Aguarde o layout na nova largura. Um estouro persistente reprova a tela.
+          await page.evaluate(async () => {
+            await document.fonts.ready
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+          })
           const onde = [faixa, width, jogando ? 'partida' : 'espera'].join('/')
           // A rotação pode ajustar a rolagem. Compare os dois botões no mesmo quadro.
           const topo = await page
@@ -55,9 +60,10 @@ await runKidsComponentBrowser(
               sair.right <= width,
             `${onde} ${JSON.stringify(topo)}`,
           )
-          assert.ok(
-            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-            onde,
+          await page.waitForFunction(
+            (alvo) => innerWidth === alvo && document.documentElement.scrollWidth <= alvo,
+            width,
+            { timeout: 1500 },
           )
           const nome = page
             .getByText('PinguimDaFloresta', { exact: true })

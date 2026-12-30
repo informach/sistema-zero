@@ -42,7 +42,7 @@ export function TopoSala({
 }) {
   return (
     <TopoEstudio titulo={jogo ? `Sala de jogo · ${jogo}` : 'Sala de jogo'}>
-      <div className="ml-auto flex items-center gap-3">
+      <div className="ml-auto flex items-stretch gap-3">
         <Botao papel="outro" icone={CircleHelp} emPeNoCelular onClick={onAjuda}>
           Ajuda
         </Botao>
