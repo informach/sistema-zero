@@ -80,6 +80,7 @@ await runKidsComponentBrowser(
   },
   async ({ page, origin, artifacts }) => {
     // Enquanto a página já está interativa, o código do primeiro jogo ainda pode estar na rede.
+    let reteveJogo = false
     let enviarJogo
     const jogoPendente = new Promise((resolve) => {
       enviarJogo = resolve
@@ -87,7 +88,13 @@ await runKidsComponentBrowser(
     // O servidor da prova só entrega imagens: os arquivos da Computação saem do `public/`.
     await page.route(/\/computacao-[a-z]+\//, async (route) => {
       const { pathname } = new URL(route.request().url())
-      if (pathname === '/computacao-explorador/jogos.js') await jogoPendente
+      if (
+        pathname === '/computacao-explorador/jogos.js' ||
+        pathname === '/computacao-mapas/v1/explorador-basico.json'
+      ) {
+        reteveJogo = true
+        await jogoPendente
+      }
       const base = join(kids, 'public')
       const arquivo = resolve(base, `.${pathname}`)
       if (!arquivo.startsWith(base + sep) || !existsSync(arquivo))
@@ -148,6 +155,7 @@ await runKidsComponentBrowser(
         await paradaUm.click()
         if (antecipar) {
           await page.locator('.kz-jogo-pendente').waitFor()
+          assert.ok(reteveJogo, 'o primeiro toque deve chegar durante a carga do jogo')
           enviarJogo()
         }
         const quadro = page.locator('iframe.kz-quadro-do-jogo')
