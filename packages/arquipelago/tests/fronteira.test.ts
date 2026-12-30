@@ -22,6 +22,8 @@ const PERMITIDOS_NO_JOGO = [
   '@react-three/fiber',
   '@react-three/drei',
   '@react-three/rapier',
+  // Mesmo Rapier usado pelo adaptador React, também no controlador de passos fixos.
+  '@dimforge/rapier3d-compat',
   '@sistemazero/arquipelago-contracts',
   '@sistemazero/avatar-quarto',
   '@sistemazero/molda-cenarios-core',
@@ -205,6 +207,8 @@ describe('fronteira do jogo', () => {
       '@react-three/fiber',
       '@react-three/drei',
       '@react-three/rapier',
+      // Mesmo Rapier usado pelo adaptador React, também no controlador de passos fixos.
+      '@dimforge/rapier3d-compat',
     ]
     const fora: string[] = []
     for (const f of arquivos(join(PACOTES, 'arquipelago-contracts', 'src')))

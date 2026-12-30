@@ -48,7 +48,7 @@ import {
   refreshSpriteThumbs,
 } from '../../blockly/fields/FieldSpritePicker'
 import { comFichasDoInventor } from '../../blockly/inventorToolbox'
-import { jsonStringify } from '../../blockly/jsonPlainCopy'
+import { jsonStringify, sameLoadedBlocks } from '../../blockly/jsonPlainCopy'
 import { loadWorkspaceState } from '../../blockly/loadWorkspaceState'
 import { attachLockIcons } from '../../blockly/lockIcon'
 import { MORE_BLOCKS_KIND, type MoreBlocksWorkspace } from '../../blockly/moreBlocksItem'
@@ -815,7 +815,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       // só abrir um jogo mudava o "Atualizado em" do card e o subia para a nuvem como
       // uma versão nova (a régua de "quem é mais novo" é esse `updatedAt`).
       const blocksUnchanged =
-        options.force === true && current !== null && jsonStringify(current.blocksState) === input
+        options.force === true &&
+        current !== null &&
+        sameLoadedBlocks(current.blocksState, before, input)
       // Comparação ESTRUTURAL do IR (uma só varredura) no lugar de
       // `JSON.stringify(a) === JSON.stringify(b)` (duas serializações O(N) do
       // projeto inteiro) — caminho de carga, mas sem desperdiçar duas strings.

@@ -222,6 +222,19 @@ mock.module('@/server/guardian-management', () => ({
       },
     },
   },
+  parentSonoraSongs: {
+    list: {
+      GET: async (request: Request, context: { params: Promise<{ id: string }> }) => {
+        const { id } = await context.params
+        chamadas.push({
+          fonte: 'musicas-do-sonora',
+          url: request.url,
+          sessao: request.headers.get('x-sz-session'),
+        })
+        return json('musicas-do-sonora', { profileId: id, items: [], removed: [] })
+      },
+    },
+  },
   parentGames: {
     GET: rota('games', (id) => ({
       profileId: id,
@@ -650,6 +663,7 @@ test('Criações: as duas listas, os envios e a folha; a falha de uma não leva 
       'desenhos-do-pinta',
       'modelos-do-molda',
       'ideias-do-pensa',
+      'musicas-do-sonora',
     ]),
   )
   expect(p.criacoes?.pintaGaleria).toEqual({
@@ -658,6 +672,7 @@ test('Criações: as duas listas, os envios e a folha; a falha de uma não leva 
   })
   expect(p.criacoes?.moldaGaleria?.state).toBe('ok')
   expect(p.criacoes?.pensaGaleria?.state).toBe('ok')
+  expect(p.criacoes?.sonoraGaleria?.state).toBe('ok')
   falhar.add('criacoes-molda')
   const falhou = (await pagina({ aba: 'criacoes' })).criacoes
   expect(falhou?.molda).toEqual({ state: 'falhou' })

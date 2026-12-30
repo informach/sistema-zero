@@ -121,6 +121,7 @@ test('as telas usam só as peças do design system: nenhuma classe solta, nenhum
   const css = [
     'computador/moldura.css',
     'computador/programas.css',
+    'computador/pessoal.css',
     'computador/oficina.css',
     'computador/laboratorios.css',
     'pecas.css',
@@ -128,8 +129,10 @@ test('as telas usam só as peças do design system: nenhuma classe solta, nenhum
     .map((a) => readFileSync(join(PECAS, a), 'utf8'))
     .join('\n')
   const achados: string[] = []
-  for (const arquivo of readdirSync(TELAS)) {
-    const texto = readFileSync(join(TELAS, arquivo), 'utf8')
+  for (const item of readdirSync(TELAS, { recursive: true, withFileTypes: true })) {
+    if (!item.isFile()) continue
+    const arquivo = item.name
+    const texto = readFileSync(join(item.parentPath, arquivo), 'utf8')
     for (const [, classes = ''] of texto.matchAll(/className="([^"]*)"/g))
       for (const classe of classes.split(/\s+/)) {
         // A figura ocupa a caixa que a peça deu a ela.

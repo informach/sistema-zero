@@ -317,9 +317,8 @@ export function ProjectList({
 
   // As marcas do host (18/12/2026): o jogo tirado fica escondido por 30 dias (o responsável pode
   // trazer de volta); o nome novo do responsável é aplicado aqui, como dono.
-  const storedIds = useMemo(() => storedProjects?.map((p) => p.id) ?? null, [storedProjects])
-  const marks = useStudioGameMarks(gameMarks, storedIds, refreshProject)
   const hostChrome = useStudioHostChrome()
+  const marks = useStudioGameMarks(gameMarks, storedProjects, refreshProject, hostChrome?.syncing)
   const visibleProjects = useMemo(
     () =>
       storedProjects && marks.hidden.size > 0

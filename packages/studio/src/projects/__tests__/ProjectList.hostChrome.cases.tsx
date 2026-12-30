@@ -225,9 +225,8 @@ describe('ProjectList e as marcas do servidor', () => {
     fireEvent.click(await botao('Mais opções de Foguete'))
     fireEvent.click(await botao('Tirar daqui'))
     naoHa('button', 'Abrir Foguete')
-    // O prazo de desfazer acaba e só então a marca vai para o servidor.
-    expect(log).toHaveLength(1)
-    await waitFor(() => expect(log).toContain(`remove ${AAA} Foguete`), { timeout: 9000 })
+    // Recarregar durante a janela de desfazer não pode perder a retirada.
+    expect(log).toEqual(['m2 applied', `remove ${AAA} Foguete`])
     // Os dois continuam no aparelho.
     expect([guardado(AAA), guardado(BBB)]).toEqual([true, true])
   }, 20_000)
@@ -283,7 +282,7 @@ describe('ProjectList em cada faixa', () => {
     fireEvent.click(await botao('Mais opções de Nave'))
     fireEvent.click(await botao(/^Tirar daqui/))
     naoHa('button', 'Abrir Nave')
-    expect(screen.getByText('Tirei “Nave” daqui.')).toBeTruthy()
+    expect(await screen.findByText('Tirei “Nave” daqui.')).toBeTruthy()
     fireEvent.click(await botao('Trazer de volta'))
     expect((await screen.findAllByRole('button', { name: 'Abrir Nave' })).length).toBeGreaterThan(0)
     expect(guardado(AAA)).toBe(true)

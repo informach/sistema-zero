@@ -19,7 +19,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
   const loaded = useGallery((state) => state.loaded)
   const syncing = useGallery((state) => state.syncing)
   const falhou = useGallery((state) => state.error !== null)
-  const marcas = useMoldaModelMarks(adapter.modelMarks, loaded, {
+  const marcas = useMoldaModelMarks(adapter.modelMarks, loaded && !syncing && !falhou, {
     assets: () => gallery.getState().assets,
     remove: async (id) => (await gallery.getState().remove(id)).ok,
     rename: async (id, name) => (await gallery.getState().rename(id, name)) === 'ok',

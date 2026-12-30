@@ -1,6 +1,8 @@
 import { notFound, redirect } from 'next/navigation'
-import { LibraryActivities } from '@/app/(app)/bibliotecas/[libraryId]/library-activities'
-import { LibraryStep } from '@/components/kids/band-tracks/library-step'
+import {
+  LibraryActivities,
+  ListaDaEtapa,
+} from '@/app/(app)/bibliotecas/[libraryId]/library-activities'
 import {
   mapaDaEtapa,
   niveisDaEtapa,
@@ -48,19 +50,25 @@ export default async function EtapaBibliotecaPage({
     redirect(libraryActivityHref(track.id, item.library.libraryId, unica))
   const lista = (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
-      <LibraryStep trackId={track.id} trackName={track.name} item={item} area={track.areaSlug} />
+      <ListaDaEtapa
+        trackId={track.id}
+        trackName={track.name}
+        item={{ title: item.title, library: item.library }}
+        area={track.areaSlug}
+      />
     </KidsBand>
   )
   // Se o acervo mudar entre a trilha e o mapa, a criança vê a lista da etapa, nunca uma página vazia.
   const mapa = mapaDaEtapa(activities)
   if (!mapa) return lista
   const primeiraLeitura = await mapaInicial(session, libraryId)
+  const roteiro = primeiraLeitura ? await roteiroDoMapa(mapa.desenho) : undefined
   // Somente na primeira resposta privada, depois de conferir a sessão, a trilha e a etapa.
   return (
     <>
-      {primeiraLeitura && <ArteDoDocumento desenho={mapa.desenho} />}
+      {primeiraLeitura && <ArteDoDocumento desenho={mapa.desenho} comRoteiro={!!roteiro} />}
       <LibraryActivities
-        roteiro={primeiraLeitura ? await roteiroDoMapa(mapa.desenho) : undefined}
+        roteiro={roteiro}
         primeiraLeitura={primeiraLeitura}
         subjectKey={session.id}
         desenho={mapa.desenho}

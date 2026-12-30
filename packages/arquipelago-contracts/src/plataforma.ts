@@ -48,6 +48,8 @@ export function negociarVersao(outroLado: unknown): number | null {
 export type PublicoJogo = 'kids' | 'adulto'
 
 export interface PerfilDoJogo {
+  /** Faixa efetiva do perfil Kids. Hosts antigos continuam no mundo anterior. */
+  faixa?: import('@sistemazero/core/age-bands/vocabulary').AgeBand
   id: string
   /** Só o primeiro nome (é o que aparece nas falas do jogo). */
   primeiroNome: string

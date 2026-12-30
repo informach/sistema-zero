@@ -124,6 +124,56 @@ describe('gravação serializada do quadro', () => {
     expect(result.current.board?.document.nodes).toHaveLength(1)
     expect(result.current.board?.revision).toBe(3)
   })
+  test('guarda as duas em quadros distintos e repete a mesma cópia se a resposta falhar', async () => {
+    const f = fixture()
+    const attempts: { path: string; input: PensaBoardSave }[] = []
+    let original = ''
+    const transport: PensaTransport = {
+      async request<T>(path: string, init?: Parameters<PensaTransport['request']>[1]) {
+        if (original && init?.method === 'PUT' && path !== `/boards/${original}`) {
+          const input = structuredClone(init.body) as PensaBoardSave
+          attempts.push({ path, input })
+          if (attempts.length === 1) throw Error('offline')
+          return {
+            board: {
+              id: path.split('/').at(-1)!,
+              revision: 1,
+              updatedAt: new Date().toISOString(),
+              document: input.document,
+            },
+            conflict: false,
+          } as T
+        }
+        return f.transport.request<T>(path, init)
+      },
+    }
+    const { result } = renderHook(() => usePensaBoard(transport, false))
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.create())
+    await act(() => result.current.save())
+    original = result.current.board!.id
+    act(() =>
+      result.current.change({ ...result.current.board!.document, nodes: [pensaBoardNode('text')] }),
+    )
+    f.external()
+    await act(() => result.current.save())
+    await act(async () => {
+      expect(await result.current.keepBoth()).toBe(false)
+    })
+    expect(result.current.conflict?.document.title).toBe('Outra janela')
+    expect(result.current.board?.id).toBe(original)
+    await act(async () => {
+      expect(await result.current.keepBoth()).toBe(true)
+    })
+    expect(attempts).toHaveLength(2)
+    expect(attempts[1]).toEqual(attempts[0])
+    expect(attempts[1]?.input.baseRevision).toBe(0)
+    expect(result.current.board?.id).not.toBe(original)
+    expect(result.current.board?.document.nodes).toHaveLength(1)
+    expect(result.current.board?.document.title).toContain('(cópia)')
+    expect(result.current.conflict).toBeNull()
+    expect(f.calls).toHaveLength(2)
+  })
   test('suporte não cria nem grava; mudança de instância não recebe a resposta antiga', async () => {
     const f = fixture(),
       { result } = renderHook(() => usePensaBoard(f.transport, true))

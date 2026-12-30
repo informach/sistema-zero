@@ -1,4 +1,3 @@
-import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { notFound, redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import type { MapaInicial } from '@/components/kids/bibliotecas/documento-inicial'
@@ -8,7 +7,7 @@ import { jogoPedido } from '@/components/kids/construtor/matematica/tela'
 import { mapaInicial } from '@/server/mapa-inicial'
 import { roteiroDoMapa } from '@/server/roteiro-do-mapa'
 import { getSession } from '@/server/session'
-import { LibraryActivities } from './library-activities'
+import { AberturaDaBiblioteca, LibraryActivities } from './library-activities'
 
 export const dynamic = 'force-dynamic'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -40,7 +39,7 @@ export default async function BibliotecaPage({
   // O quadro e a espera saem de imediato. No mesmo stream, antecipar o JS e a
   // arte do nível confirmado, sem esperar o navegador montar e identificar a tela.
   return (
-    <Suspense key={`${session.id}:${libraryId}`} fallback={<EsperaDaFaixa ferramenta="mapa" />}>
+    <Suspense key={`${session.id}:${libraryId}`} fallback={<AberturaDaBiblioteca />}>
       <BibliotecaInicial leitura={primeiraLeitura} jogo={jogo} />
     </Suspense>
   )
@@ -49,11 +48,12 @@ export default async function BibliotecaPage({
 async function BibliotecaInicial({ leitura, jogo }: { leitura: MapaInicial; jogo: number | null }) {
   const resposta = await leitura.dados
   const desenho = desenhoDoDocumento(resposta && 'page' in resposta ? resposta.page : undefined)
+  const roteiro = jogo === null ? await roteiroDoMapa(desenho) : undefined
   return (
     <>
-      <ArteDoDocumento desenho={desenho} />
+      <ArteDoDocumento desenho={desenho} comRoteiro={!!roteiro} />
       <LibraryActivities
-        roteiro={jogo === null ? await roteiroDoMapa(desenho) : undefined}
+        roteiro={roteiro}
         primeiraLeitura={leitura}
         desenho={desenho}
         subjectKey={leitura.subjectKey}

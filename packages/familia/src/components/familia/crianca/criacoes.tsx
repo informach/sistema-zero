@@ -133,6 +133,15 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
             ferramenta="pensa"
           />
         ) : null}
+        {criacoes.sonoraGaleria ? (
+          <JogosDoEstudio
+            profileId={crianca.id}
+            nome={crianca.name}
+            decide={permissoes.decide}
+            leitura={criacoes.sonoraGaleria}
+            ferramenta="sonora"
+          />
+        ) : null}
       </div>
       <div className="flex min-w-0 flex-col gap-5">
         {criacoes.envios ? (

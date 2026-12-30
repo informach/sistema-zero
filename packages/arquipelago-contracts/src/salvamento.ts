@@ -359,6 +359,104 @@ export const ObraDaCasaSchema = ObraSchema.extend({
 export const ObraDaCabanaSchema = ObraSchema.extend({
   moveis: z.array(MovelNaObraSchema).max(0),
 })
+
+/** A primeira aventura tem seus próprios lotes. A Morada, o quarto e o progresso anterior
+ * continuam intactos. O álbum registra os animais, sem gravar imagens no JSON da conta. */
+const itemDaIlha = z.enum([
+  'bed',
+  'desk',
+  'sofa',
+  'chair',
+  'bear',
+  'stool',
+  'floorlamp',
+  'pot',
+  'flowers',
+  'bush',
+  'bench',
+  'sakura',
+  'orchard',
+  'post',
+  'parasol',
+  'tent',
+  'mush',
+])
+const casaDaIlha = z.strictObject({
+  obra: ObraDaCasaSchema,
+  decor: z
+    .array(
+      z.tuple([
+        itemDaIlha,
+        z.number().min(-16).max(16),
+        z.number().min(-16).max(12),
+        z.number().min(0).max(3),
+      ]),
+    )
+    .max(120),
+  baseFloor: z.enum(['tabua', 'azulejo', 'ladrilho']).optional(),
+  roof: z.int().min(0).max(3),
+})
+const marcaDaIlha = (n: number) => z.int().min(0).max(n)
+const colecaoDaIlha = (n: number) =>
+  z
+    .array(marcaDaIlha(n - 1))
+    .max(n)
+    .refine((a) => new Set(a).size === a.length)
+const direcaoDaTrilha = z.int().min(-1).max(1)
+const faixaDaAventura = z.enum([
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+])
+const canteiro = z
+  .strictObject({
+    planta: z.enum(['cenoura', 'tomate', 'couve']),
+    etapa: z.int().min(1).max(2),
+  })
+  .nullable()
+const caminhoDaCapi = z.tuple([direcaoDaTrilha, direcaoDaTrilha])
+const livroDasIlhas = z.strictObject({
+  primeiraRota: caminhoDaCapi.optional(),
+  rotaFinal: caminhoDaCapi.optional(),
+  ponte: z.literal(true).optional(),
+  canteiros: z.tuple([canteiro, canteiro, canteiro]),
+  colheitas: z.tuple([marcaDaIlha(99), marcaDaIlha(99), marcaDaIlha(99)]),
+  paginas: colecaoDaIlha(6),
+  saltos: z.tuple([marcaDaIlha(6), marcaDaIlha(6)]),
+  piquenique: z.boolean(),
+  convidados: z.strictObject({ faixa: faixaDaAventura, ordem: colecaoDaIlha(6) }).optional(),
+})
+export const AventuraDasIlhasSchema = z.strictObject({
+  phase: marcaDaIlha(6),
+  houses: z.tuple([casaDaIlha, casaDaIlha]),
+  pos: z
+    .tuple([z.number().min(-320).max(320), z.number().min(-1020).max(320), z.number()])
+    .nullable(),
+  found: colecaoDaIlha(20),
+  pets: colecaoDaIlha(6),
+  farm: marcaDaIlha(2),
+  livro: livroDasIlhas.optional(),
+  fruit: marcaDaIlha(6),
+  rides: z.int().nonnegative(),
+  brinquedos: colecaoDaIlha(9).optional(),
+  castelo: marcaDaIlha(2).optional(),
+  dirs: z.tuple([direcaoDaTrilha, direcaoDaTrilha]),
+  weather: z.boolean(),
+  mark: marcaDaIlha(2),
+  mode: z.enum(['', 'sign', 'gray', 'mute']),
+  signal: z.boolean(),
+  free: z.boolean().optional(),
+  reduce: z.boolean().optional(),
+  fast: z.boolean().optional(),
+  etapa: marcaDaIlha(2).optional(),
+  faixaDaTrilha: faixaDaAventura.optional(),
+  enigma: z.strictObject({ faixa: faixaDaAventura, acertos: z.int().min(1).max(6) }).optional(),
+})
+export type AventuraDasIlhas = z.infer<typeof AventuraDasIlhasSchema>
 export type Obra = z.infer<typeof ObraDaCasaSchema>
 
 /** Uma obra das versões até a 19 com a lista de móveis vazia. */
@@ -1153,6 +1251,7 @@ export const SalvamentoV23Schema = z
   .strictObject({
     ...SalvamentoV22Schema.shape,
     versao: z.literal(23),
+    aventura: AventuraDasIlhasSchema.optional(),
     bichos: z
       .strictObject({
         achados: z

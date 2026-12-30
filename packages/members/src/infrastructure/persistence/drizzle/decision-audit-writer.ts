@@ -4,6 +4,7 @@ import type { accessDecisionAudit } from './schema'
 type Row = typeof accessDecisionAudit.$inferInsert
 type Pending = {
   limit: number
+  busy: boolean
   rows: Row[]
   done: {
     promise: Promise<void>
@@ -17,7 +18,7 @@ type Pending = {
 const LIMIT = 4
 const WINDOW_MS = 2
 // Quando o banco ainda está ocupado, não multiplicar commits de quatro
-// linhas na mesma rajada. Não aumentar a espera de 2 ms nem juntar perfis.
+// linhas na mesma rajada. Manter cada perfil em uma fila independente.
 const BUSY_MS = 25
 const BUSY_LIMIT = 16
 // Na listagem e nos clientes que pedem leitura e início em paralelo, as conferências
@@ -77,15 +78,17 @@ export class DecisionAuditWriter {
     if (!batch) {
       // Uma rajada pode ocupar o pool inteiro antes do limiar de 25 ms.
       // Depois de dois envios em voo, concentrar os próximos desde já.
-      const busy = writing && (writing.count >= 2 || performance.now() - writing.since >= BUSY_MS)
+      const busy = !!writing && (writing.count >= 2 || performance.now() - writing.since >= BUSY_MS)
+      // Com o banco ocupado, as decisões da página podem chegar em ondas.
+      // Reusar a janela curta das bibliotecas e liberá-la se um INSERT terminar.
+      const wait =
+        busy || (!map && row.resource.kind === 'activity_library') ? LIBRARY_WINDOW_MS : WINDOW_MS
       batch = {
+        busy,
         limit: busy ? BUSY_LIMIT : LIMIT,
         rows: [],
         done: Promise.withResolvers<void>(),
-        timer: setTimeout(
-          () => this.flush(key, map),
-          !map && !busy && row.resource.kind === 'activity_library' ? LIBRARY_WINDOW_MS : WINDOW_MS,
-        ),
+        timer: setTimeout(() => this.flush(key, map), wait),
       }
       this.pending.set(key, batch)
     }
@@ -104,7 +107,7 @@ export class DecisionAuditWriter {
       active.count--
       if (!active.count) this.writing.delete(key)
       // Cada lote é independente. Mesmo um erro libera o próximo, sem reenvio.
-      if (map) this.flush(key, true)
+      if (map || this.pending.get(key)?.busy) this.flush(key, map)
     }
   }
 

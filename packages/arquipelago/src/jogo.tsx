@@ -9,6 +9,7 @@ import {
 } from '@sistemazero/arquipelago-contracts'
 import { Component, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from 'zustand'
+import { Aventura } from './aventura'
 import { criarControle, ligarTeclado } from './controles/controle'
 import { ligarGamepad } from './controles/gamepad'
 import { abrirAbertura, lerAberturaVista } from './estado/abertura'
@@ -45,7 +46,28 @@ type Situacao =
 
 const QUARTO_VAZIO = { theme: 'padrao', placedItems: [], pet: null }
 
+// A desmontagem do React é síncrona, mas a última gravação no IndexedDB pode
+// continuar por mais alguns quadros. Só a reabertura deste perfil deve aguardar.
+const fechamentos = new Map<string, Promise<void>>()
+const chaveDePerfil = (p: Plataforma) => `${p.publico}:${p.perfil.id}`
+
+function fecharFila(plataforma: Plataforma, fila: FilaDeSalvamento) {
+  const perfil = chaveDePerfil(plataforma)
+  const fim = fila
+    .parar()
+    .catch((erro) => {
+      plataforma.relatarErro(erro, 'salvamento')
+    })
+    .finally(() => {
+      if (fechamentos.get(perfil) === fim) fechamentos.delete(perfil)
+    })
+  fechamentos.set(perfil, fim)
+}
+
 async function carregar(plataforma: Plataforma): Promise<Situacao> {
+  const perfil = chaveDePerfil(plataforma)
+  const fechamento = fechamentos.get(perfil)
+  if (fechamento) await fechamento
   const acessoResp = await plataforma.servico.buscar('/acesso')
   if (acessoResp.status !== 200) throw new Error(`acesso ${acessoResp.status}`)
   const acesso = AcessoSchema.parse(acessoResp.corpo)
@@ -89,7 +111,7 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
     aoMudar: (s) => fila?.guardar(s),
   })
   if (!acesso.somenteLeitura) {
-    const armazem = await criarArmazemDeSalvamento(`${plataforma.publico}:${plataforma.perfil.id}`)
+    const armazem = await criarArmazemDeSalvamento(perfil)
     let rascunhoInicial: Awaited<ReturnType<typeof armazem.ler>>
     try {
       rascunhoInicial = await armazem.ler()
@@ -185,6 +207,8 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
     pedidos: { teleporte: null, chaoChegando: new Set(), olharPara: null, conversa: null },
     movimento: criarMovimento(),
   }
+  if (plataforma.publico === 'kids' && plataforma.perfil.faixa)
+    return { tipo: 'pronto', contexto, fila }
   // A abertura na primeira vez (uma vez por perfil no aparelho) já abre antes do primeiro quadro:
   // o HUD nem pisca por baixo dela.
   if (
@@ -287,18 +311,25 @@ function JogoPronto({
   const tempoPausado = useStore(contexto.loja, (s) => s.tempoPausado)
   const tempoSincronizando = useStore(contexto.loja, (s) => s.tempoSincronizando)
   const naAbertura = useStore(contexto.loja, (s) => s.painelAberto === PAINEL_DA_ABERTURA)
-  useEffect(() => ligarTeclado(contexto.controle), [contexto])
+  const [classico, abrirClassico] = useState(false)
+  const faixa =
+    contexto.plataforma.publico === 'kids' && !classico
+      ? contexto.plataforma.perfil.faixa
+      : undefined
+  useEffect(() => (faixa ? undefined : ligarTeclado(contexto.controle)), [contexto, faixa])
   // O Start do controle faz o que o Esc faz: fecha o painel aberto, senão abre ou fecha o menu.
   useEffect(
     () =>
-      ligarGamepad(contexto.controle, () => {
-        const s = contexto.loja.getState()
-        if (salvamentoPausado(s.salvamentoSituacao)) return
-        if (s.tempoPausado || s.ferramentaAberta) return
-        if (s.painelAberto !== null) s.abrirPainel(null)
-        else s.abrirMenu(!s.menuAberto)
-      }),
-    [contexto],
+      faixa
+        ? undefined
+        : ligarGamepad(contexto.controle, () => {
+            const s = contexto.loja.getState()
+            if (salvamentoPausado(s.salvamentoSituacao)) return
+            if (s.tempoPausado || s.ferramentaAberta) return
+            if (s.painelAberto !== null) s.abrirPainel(null)
+            else s.abrirMenu(!s.menuAberto)
+          }),
+    [contexto, faixa],
   )
   useEffect(() => {
     if (!fila) return
@@ -308,27 +339,33 @@ function JogoPronto({
     document.addEventListener('visibilitychange', aoEsconder)
     return () => {
       document.removeEventListener('visibilitychange', aoEsconder)
-      void fila.parar()
+      fecharFila(contexto.plataforma, fila)
     }
-  }, [fila])
+  }, [contexto.plataforma, fila])
   // A primeira fala do Zappy: depois da abertura (`interface/abertura.tsx`) ou, sem ela, ao abrir.
   // Com os primeiros passos andando, a boas-vindas é a primeira fala deles.
   useEffect(() => {
     const s = contexto.loja.getState()
-    if (s.painelAberto === PAINEL_DA_ABERTURA) return
+    if (faixa || s.painelAberto === PAINEL_DA_ABERTURA) return
     if (lojaDosPassos(contexto.loja, contexto.plataforma).getState().situacao === 'andando') return
     if (!s.salvamento.casa.portaNova) s.dizer(boasVindas(contexto.plataforma.perfil.primeiroNome))
-  }, [contexto])
+  }, [contexto, faixa])
 
   return (
     <Contexto.Provider value={contexto}>
       <Barreira aoFalhar={aoFalhar}>
-        <Cena aoFalhar={aoFalhar} />
+        {faixa ? (
+          <Aventura faixa={faixa} abrirClassico={abrirClassico} />
+        ) : (
+          <>
+            <Cena aoFalhar={aoFalhar} />
+            <EfeitoDosFantasmas />
+            <EfeitoDasVisitasAdultas />
+            <Hud />
+          </>
+        )}
       </Barreira>
-      <Relogios />
-      <EfeitoDosFantasmas />
-      <EfeitoDasVisitasAdultas />
-      <Hud />
+      <Relogios aventura={!!faixa} />
       {fila ? <SalvamentoDoJogo fila={fila} /> : null}
       {tempoSincronizando && !tempoPausado && !tempoAcabou && !naAbertura ? (
         <div className="arq-dica" role="status" aria-live="polite">
@@ -398,7 +435,7 @@ function JogoNaPele({ plataforma }: { plataforma: Plataforma }) {
         if (minha === tentativa.current) setSituacao(s)
         else if (s.tipo === 'pronto') {
           void s.contexto.gerenteTempo?.encerrar().catch(() => {})
-          void s.fila?.parar()
+          if (s.fila) fecharFila(plataforma, s.fila)
         }
       })
       .catch((e) => {

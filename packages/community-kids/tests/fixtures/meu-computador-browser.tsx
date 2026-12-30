@@ -33,7 +33,7 @@ createRoot(root).render(
         <main
           data-sz-pagina
           data-tela="meu-computador"
-          className="bg-background pt-(--kids-topo) lg:pt-0 lg:pl-(--fx-menu)"
+          className="flex w-full flex-1 flex-col bg-background pt-(--kids-topo) lg:pt-0 lg:pl-(--fx-menu)"
         >
           <MeuComputador
             faixa={faixa}

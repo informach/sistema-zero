@@ -573,6 +573,16 @@ export function createCloudMirroredPintaPersistence(
       causalPausedUntil = Date.now() + wait
       scheduleCausalRetry(wait)
     } else if (
+      error instanceof PintaCausalRequestError &&
+      ['epoch-changed', 'stale-base', 'layout-stale'].includes(error.reason) &&
+      [...ids].some((id) => options.isAssetOpen?.(id))
+    ) {
+      cloud.reportPintaQueue(
+        [...ids],
+        'error',
+        'Este desenho mudou em outro aparelho. Toque em Pronto! e aguarde na galeria para separar as duas versões.',
+      )
+    } else if (
       error &&
       retryCausalTransient(
         error,
