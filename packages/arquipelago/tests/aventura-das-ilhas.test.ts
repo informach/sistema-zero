@@ -37,7 +37,7 @@ test('as sete faixas têm objetivos e dicas próprios e a conta guarda os dois l
   expect(new Set(Object.values(propostas).map((p) => p.dica)).size).toBe(7)
   const anterior = criarSalvamentoInicial(new Date())
   expect(SalvamentoSchema.parse(anterior)).toEqual(anterior)
-  for (const faixaDaTrilha of Object.keys(propostas)) {
+  for (const faixaDaTrilha of Object.keys(propostas) as (keyof typeof propostas)[]) {
     const salvo = GravarSalvamentoSchema.parse({
       revisaoBase: 1,
       salvamento: { ...anterior, aventura: { ...aventura, faixaDaTrilha } },
