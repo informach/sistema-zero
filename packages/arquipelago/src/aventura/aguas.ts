@@ -85,3 +85,50 @@ export function passeio(tipo: number, t: number) {
   const a = t * 0.145
   return { x: 62 + 37 * Math.sin(a), z: 232 + 11 * Math.cos(a) - 11 * Math.sin(a) }
 }
+
+// Limiares distintos ao entrar e sair. Uma ondulação pequena não deve
+// disparar a animação de entrar na água a cada quadro.
+export function superficieDeNado(x: number, z: number, t: number, reduzir: boolean) {
+  const agua = nivel(x, z)
+  return {
+    agua,
+    flutuar: alturaDaAgua(agua === LAGO ? 'lago' : 'mar', x, z, reduzir ? 0 : t) - 0.82,
+  }
+}
+export function estadoDeNado(y: number, agua: number, molhado: boolean, nadando: boolean) {
+  const dentro = y < agua - (molhado ? 0.025 : 0.095)
+  return { dentro, fundo: dentro && y < agua - (nadando ? 0.54 : 0.65) }
+}
+
+// O lago artificial usa coordenadas locais e não faz parte da bacia de nado.
+export type Superficie = 'mar' | 'lago' | 'rio' | 'parque'
+export function alturaDaAgua(tipo: Superficie, x: number, z: number, t: number) {
+  if (tipo === 'parque')
+    return (
+      0.64 +
+      0.058 * Math.sin(1.3 * x + 0.78 * z + 1.81 * t) +
+      0.039 * Math.sin(2.16 * z - 0.54 * x - 1.28 * t)
+    )
+  return (tipo === 'lago' ? LAGO : MAR) + onda(x, z, t, tipo === 'lago')
+}
+export function perfilDaAgua(x: number, z: number): Superficie {
+  const i = trecho(x, z)
+  return i === 1 ? 'lago' : i === 2 ? 'rio' : 'mar'
+}
+export function amostraDaAgua(tipo: Superficie, x: number, z: number, t: number, piso: number) {
+  const altura = alturaDaAgua(tipo, x, z, t)
+  const h = 0.05
+  const dx = alturaDaAgua(tipo, x - h, z, t) - alturaDaAgua(tipo, x + h, z, t)
+  const dz = alturaDaAgua(tipo, x, z - h, t) - alturaDaAgua(tipo, x, z + h, t)
+  const escala = 1 / Math.hypot(dx, 2 * h, dz)
+  // Tangente ao leito. Um vetor de referência para os efeitos visuais.
+  // Corrente não empurra crianças paradas, inclusive sob a passarela.
+  const declive = tipo === 'rio' ? (5.6 / 16) * Math.cos((z - rio.z) / 16) : 0
+  const velocidade = tipo === 'rio' ? 1 / Math.hypot(1, declive) : 0
+  return {
+    altura,
+    profundidade: Math.max(0, altura - piso),
+    normal: { x: dx * escala, y: 2 * h * escala, z: dz * escala },
+    corrente: { x: declive * velocidade, z: velocidade },
+  }
+}
