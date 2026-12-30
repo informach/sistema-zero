@@ -212,9 +212,19 @@ impl Simulation {
         let phase = self.program.phase(&self.data.phase)?;
         if *phase.mode == b::RuleMode::TurnBased {
             let first = self.data.players.iter().copied().next();
-            // A rodada nova (ou a fase nova) também tira a vez de quem estava com ela.
-            if let Some(previous) = self.data.current_player.filter(|p| Some(*p) != first) {
-                super::turns::release(&self.program, &mut self.data, previous)?;
+            // A rodada nova (ou a fase nova) deixa a vez com a primeira vaga: todas as outras soltam
+            // o controle, como quem perde a vez (`turns::release`). Não é só quem estava com a vez:
+            // na fase de turnos que vem de uma fase sem vez (a cooperação ou a ação do híbrido),
+            // todos andavam, e fora da vez a soltura da seta é recusada.
+            let waiting = self
+                .data
+                .players
+                .iter()
+                .copied()
+                .filter(|p| Some(*p) != first)
+                .collect::<Vec<_>>();
+            for player in waiting {
+                super::turns::release(&self.program, &mut self.data, player)?;
             }
             self.data.current_player = first;
             self.data.turn_deadline = if self.data.current_player.is_some() {

@@ -213,7 +213,7 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
   let anterior = false,
     passou = -10,
     ultimo = -10
-  function animar({ u, t, reduzir, noite, molhado, barco, velocidade, aerea }) {
+  function animar({ u, t, reduzir, noite, molhado, barco, velocidade, aerea, gotas = 28 }) {
     const agora = reduzir ? 0 : t
     const lago = nivel(u.x, u.z) === LAGO
     superficies[1].visible = aerea === 1 || Math.hypot(u.x + 92, u.z + 762) < 148
@@ -242,7 +242,8 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
       const entrou = idade < 0.61
       const dx = Math.sin(u.angle),
         dz = Math.cos(u.angle)
-      for (let j = 0; j < 28; j++) {
+      respingos.count = gotas
+      for (let j = 0; j < gotas; j++) {
         const fase = (j * 0.618) % 1
         const k = entrou
           ? Math.max(0, (idade / 0.61 - fase * 0.31) / (1 - fase * 0.31))

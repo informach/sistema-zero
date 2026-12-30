@@ -11,15 +11,11 @@ type Etapa = { nivel: NivelDoMapa; tela: Nivel; comRoteiro?: boolean }
 // O Next inclui no HTML a referência do módulo selecionado. Os links são da arte
 // pública do nível, antes da hidratação. A tela, as estrelas e os acessos continuam
 // dependendo do catálogo atual. O desenho também é usado na navegação interna.
-export function recursosDaEtapa({ default: desenhos }: { default: MapasDaMateria }) {
-  return function Recursos({ nivel, tela, comRoteiro }: Etapa) {
-    const cena = desenhos[nivel].cena
-    // Se o documento já traz as paradas, o motor do jogo pode esperar a montagem.
-    // Liberar a fila para os scripts e a cena. prepararMapa inicia os dois JSONs
-    // em paralelo assim que a biblioteca monta, antes de qualquer clique.
+export function recursosDaEtapa() {
+  return function Recursos({ tela, comRoteiro }: Etapa) {
+    // A terra e as paradas são montadas juntas. Não há imagem de fundo para baixar.
     const arquivos =
       !comRoteiro && process.env.NODE_ENV === 'production' ? Object.values(pacotesDaTela(tela)) : []
-    if (cena) arquivos.push(`/mapas/${cena}.svg`)
     return (
       <>
         {arquivos.map((href) => (
@@ -27,7 +23,7 @@ export function recursosDaEtapa({ default: desenhos }: { default: MapasDaMateria
             key={href}
             rel="preload"
             as="fetch"
-            fetchPriority={href.endsWith('.svg') ? 'high' : 'low'}
+            fetchPriority="low"
             crossOrigin="anonymous"
             href={href}
           />

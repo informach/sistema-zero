@@ -1,9 +1,10 @@
 import type { VirtualPage } from '@sistemazero/core/activity-games/simulador'
-import { buscar, marcados } from '@sistemazero/core/activity-games/simulador'
+import { buscar, marcados, passosDaMissao } from '@sistemazero/core/activity-games/simulador'
 import { Comando, LugarVazio, PecaDoPc } from '@sistemazero/ui/kids/computador'
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   Bookmark,
   Calendar,
   ChartColumn,
@@ -26,6 +27,7 @@ import {
 } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { type CorDeFuncao, Desenho, desde, Ladrilho, Numero, tinta } from '../kids'
+import { orientacaoDaBusca } from './busca-em-figuras'
 import { Janela, semInternet, type Tela } from './comum'
 import { Figura } from './figura'
 import { perguntaDeDentro } from './perguntas'
@@ -146,29 +148,59 @@ export function Navegador(tela: Tela) {
 
   if (c.fields.some((f) => f.inside)) return <PaginasParaEscolher tela={tela} />
 
-  if (faixa === 'faisca')
+  if (faixa === 'faisca') {
+    const { passo, passos, atual } = passosDaMissao(c, s)
+    const pista = passo && orientacaoDaBusca(passo, s)
+    // Na passagem entre buscas, a figura encontrada deixa de ser um botão.
+    // Uma busca diferente ainda mostra os seus resultados e permite tentar de novo.
+    const refazerBusca =
+      pista?.emCima &&
+      s.results.includes(v.pagina ?? '') &&
+      passos[atual - 1]?.done.some(({ key }) => key === `viu:${v.pagina}`)
     return (
       <Janela tela={tela}>
-        <div className="kz-palavras-em-figura" role="group" aria-label="O que procurar">
+        <div
+          className="kz-palavras-em-figura"
+          role="group"
+          aria-label="O que procurar"
+          data-vez={pista?.emCima || undefined}
+        >
+          <Desenho icone={Search} />
           {(c.words ?? []).map((w) => (
             <PecaDoPc
               key={w.nome}
               figura={<Figura nome={w.art ?? 'livro'} rotulo={w.nome} />}
-              escolhida={v.busca === w.nome}
-              onClick={() => act('busca', w.nome, w.nome)}
+              escolhida={!refazerBusca && v.busca === w.nome}
+              onClick={() => act('busca', w.nome)}
             />
           ))}
         </div>
-        {s.results.length ? (
-          <ul className="kz-achados" aria-label="O que apareceu">
+        {refazerBusca ? (
+          <div className="kz-programa__centro kz-nova-busca" role="status">
+            <Desenho icone={ArrowUp} />
+            <span className="kz-nome">Procure lá em cima</span>
+          </div>
+        ) : s.results.length ? (
+          <ul
+            className="kz-achados"
+            aria-label="O que apareceu"
+            data-vez={(pista && !pista.emCima) || undefined}
+          >
             {s.results.map((id) => {
               const p = c.pages.find((x) => x.id === id)
               return p ? (
                 <li key={id}>
                   <PecaDoPc
-                    figura={<Figura nome={p.art ?? 'livro'} rotulo={p.title} />}
-                    escolhida={v.pagina === id}
-                    onClick={() => act('pagina', id, p.title)}
+                    figura={
+                      <Figura
+                        nome={
+                          p.art === 'horta' && p.tags === 'milho' ? 'milharal' : (p.art ?? 'livro')
+                        }
+                        rotulo={p.title}
+                      />
+                    }
+                    escolhida={v.pagina === id && !pista?.emCima}
+                    onClick={() => act('pagina', id)}
                   />
                 </li>
               ) : null
@@ -181,7 +213,7 @@ export function Navegador(tela: Tela) {
         )}
       </Janela>
     )
-
+  }
   const comandos = (
     <>
       {desde(faixa, 'inventor') ? (

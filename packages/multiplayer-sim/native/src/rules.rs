@@ -797,11 +797,9 @@ impl Evaluator<'_> {
                                 .clone();
                             let controller =
                                 self.program.definition(&entity.definition)?.controller;
-                            // O inimigo da campanha anda sozinho (`tiles2d.rs`): não tem controle.
-                            ensure(
-                                controller != b::EntityDefinitionController::None
-                                    && super::tiles2d::ActorKind::of(controller).is_none(),
-                            )?;
+                            // O inimigo da campanha anda sozinho (`tiles2d.rs`) e a zona das peças é
+                            // parada: não têm controle. A mesma régua da soltura (`turns.rs`).
+                            ensure(super::controllers::takes_control(controller))?;
                             let tile = controller == b::EntityDefinitionController::TilePlatformer;
                             let axes = if tile {
                                 self.vector_values(&v.axes, c)?
@@ -937,6 +935,8 @@ impl Evaluator<'_> {
                             };
                             ensure(winner.is_none_or(|p| self.data.players.contains(&p)))?;
                             self.data.finished = true;
+                            // Depois do fim ninguém manda controle: o que andava para (`turns.rs`).
+                            super::turns::release_all(self.program, self.data)?;
                             self.data.round_ready = false;
                             self.data.round_ended_pending = true;
                             self.data.last_round_transition = Some(self.data.tick);
@@ -1059,6 +1059,7 @@ impl Evaluator<'_> {
                                 b::RoundEffectOperation::End => {
                                     ensure(!self.data.finished)?;
                                     self.data.finished = true;
+                                    super::turns::release_all(self.program, self.data)?;
                                     self.data.round_ready = false;
                                     self.data.round_ended_pending = true;
                                     self.data.last_round_transition = Some(self.data.tick);

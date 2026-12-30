@@ -73,11 +73,17 @@ export function oficina(e, contexto) {
           : id <= 11 || id === 22
             ? cena(estado)
             : campo(estado)
-  if (id >= 12 && id <= 17) observar(estado)
+  if (id >= 12 && id <= 17) {
+    if (e.campo) {
+      linhas.length = 0
+      acoes.clear()
+    }
+    observar(estado)
+  }
   if (id === 10) festa(estado)
   return { linhas, acoes, convite, ajuda }
 }
-function luz({ e, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
+function luz({ e, rioGuardado, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
   if (id === 0) {
     const avancado = n >= 4
     const marca = (k, i) => {
@@ -224,6 +230,35 @@ function luz({ e, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
     ]
   }
   if (id === 1) {
+    if (rioGuardado && (e.concluido || e.revendo)) {
+      const alvo = rioGuardado.curva
+      const nomes = ['Esquerda', 'Centro', 'Direita']
+      linha(
+        nomes.map((nome, i) =>
+          botao(
+            'dobra' + i,
+            nome,
+            () => {
+              e.rodar = true
+              e.tempo = 0
+              if (i !== alvo) {
+                e.recado =
+                  n < 2
+                    ? 'Olhe a estrela. Escolha ' + nomes[alvo] + '.'
+                    : 'A dobra não encaixou. Compare a curva do barco com a sombra na margem.'
+                return
+              }
+              d.tracoIris = i + 1
+              e.concluido = true
+              e.recado =
+                'Os dois desenhos de Íris se encaixaram! Estreie para levar as pegadas do lago até a festa.'
+            },
+            d.tracoIris === i + 1,
+            'star',
+          ),
+        ),
+      )
+    }
     const seco = !!d.chuva
     const alvo = seco ? 5 : n === 0 ? 2 : n === 1 ? 3 : 6
     linha(bits('folhas', ['Folha do cais', 'Folha da pedra', 'Folha do lago']))
@@ -272,7 +307,16 @@ function luz({ e, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
           return
         }
         if (n >= 5) e.mono = true
-        animar(e, 'O sapo passou pela sombra. Uma pegada apareceu na margem.', true)
+        animar(
+          e,
+          rioGuardado
+            ? 'Onde está a estrela da curva do barco? Una os desenhos de Íris.' +
+                (n < 2
+                  ? ' Escolha ' + ['Esquerda', 'Centro', 'Direita'][rioGuardado.curva] + '.'
+                  : '')
+            : 'O sapo passou pela sombra. Uma pegada apareceu na margem.',
+          true,
+        )
       }),
     )
     return [

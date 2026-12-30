@@ -1,5 +1,5 @@
 import { tinta } from '../tipos'
-import { terraDaIlha } from './montar-da-faisca'
+import { terraDaIlha } from './terra'
 import type { LugarDoMapa } from './tipos'
 
 /** Os nomes das ilhas da Faísca, embaixo do mapa e na cor de cada uma. */
