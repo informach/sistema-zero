@@ -6,21 +6,21 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O primeiro cliente. Reconhecer o pedido. Mostre o bloco Faça você. Ouça o Zappy. Procure a mesma fruta na banca. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: O primeiro cliente. Reconhecer o pedido. O coelhinho pediu uma cenoura. O que ajuda mais, olhar para o coelho ou para o desenho do pedido? Mostre a cenoura no balão. Faça o par com uma da banca. Depois mostre o pedido de fruta do Zappy. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. O desenho mostra o que o amigo quer. Se ele pede um boné, procure outro boné. Toque nele e depois no amigo. Demonstre os gestos nesta ordem, com outros dados. O que o cliente pediu? Toque no desenho igual. Falta um! Toque nele e depois no lugar vazio. Toque num produto. Depois, toque no amigo que pediu."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Ouça o Zappy. Procure a mesma fruta na banca."
+        "text": "O desenho mostra o que o amigo quer. Se ele pede um boné, procure outro boné. Toque nele e depois no amigo."
       }
     },
     {
       "key": "caderno",
       "content": {
         "kind": "materials",
-        "title": "Passo a passo do projeto · Empreendedorismo",
+        "title": "Caderno do aluno",
         "bookPreview": false,
         "items": []
       }
@@ -30,7 +30,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Monte a cesta e toque em Conferir.",
+        "instructions": "Olhe o pedido. Toque nos desenhos e depois em Conferir.",
         "hints": [],
         "required": true,
         "activity": {
@@ -38,21 +38,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Ouça o Zappy. Procure a mesma fruta na banca.",
+              "title": "Entenda o pedido",
+              "rever": "Olhe o desenho do pedido. Procure o mesmo desenho.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Ouça o Zappy. Procure a mesma fruta na banca."],
+                "prompt": "O que o cliente pediu? Toque no desenho igual.",
+                "hints": ["Olhe o desenho do pedido. Procure o mesmo desenho."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s1-1",
                   "band": "faisca",
                   "title": "O primeiro cliente",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                  "goal": "O que o cliente pediu? Toque no desenho igual.",
+                  "help": "Olhe o desenho do pedido. Procure o mesmo desenho.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -64,8 +64,8 @@
                     {
                       "title": "O primeiro cliente",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                      "say": "O que o cliente pediu? Toque no desenho igual.",
+                      "tip": "Olhe o desenho do pedido. Procure o mesmo desenho.",
                       "done": [
                         {
                           "key": "oficina"
@@ -75,7 +75,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -85,31 +86,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe o desenho do pedido. Procure o mesmo desenho."
                     }
                   ],
-                  "example": [["oficina", "maçã"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "0"]],
+                  "explanation": "Você ouviu o pedido e achou o que ele queria!"
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Ouça o Zappy. Procure a mesma fruta na banca.",
+              "title": "Teste uma escolha",
+              "rever": "Olhe um desenho de cada vez. O que falta?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Ouça o Zappy. Procure a mesma fruta na banca."],
+                "prompt": "Falta um! Toque nele e depois no lugar vazio.",
+                "hints": ["Olhe um desenho de cada vez. O que falta?"],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s1-2",
                   "band": "faisca",
                   "title": "O primeiro cliente",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                  "goal": "Falta um! Toque nele e depois no lugar vazio.",
+                  "help": "Olhe um desenho de cada vez. O que falta?",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -121,8 +122,8 @@
                     {
                       "title": "O primeiro cliente",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                      "say": "Falta um! Toque nele e depois no lugar vazio.",
+                      "tip": "Olhe um desenho de cada vez. O que falta?",
                       "done": [
                         {
                           "key": "oficina"
@@ -132,7 +133,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -142,31 +144,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe um desenho de cada vez. O que falta?"
                     }
                   ],
-                  "example": [["oficina", "banana"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "1,0"]],
+                  "explanation": "Agora não falta nada!"
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Ouça o Zappy. Procure a mesma fruta na banca.",
+              "title": "Confira o resultado",
+              "rever": "Olhe o pedido ao lado de cada amigo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Monte a cesta e toque em Conferir.",
-                "hints": ["Ouça o Zappy. Procure a mesma fruta na banca."],
+                "prompt": "Toque num produto. Depois, toque no amigo que pediu.",
+                "hints": ["Olhe o pedido ao lado de cada amigo."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-fa-s1-3",
                   "band": "faisca",
                   "title": "O primeiro cliente",
-                  "goal": "Monte a cesta e toque em Conferir.",
-                  "help": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                  "goal": "Toque num produto. Depois, toque no amigo que pediu.",
+                  "help": "Olhe o pedido ao lado de cada amigo.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -178,8 +180,8 @@
                     {
                       "title": "O primeiro cliente",
                       "app": "Oficina de Ideias",
-                      "say": "Monte a cesta e toque em Conferir.",
-                      "tip": "Ouça o Zappy. Procure a mesma fruta na banca.",
+                      "say": "Toque num produto. Depois, toque no amigo que pediu.",
+                      "tip": "Olhe o pedido ao lado de cada amigo.",
                       "done": [
                         {
                           "key": "oficina"
@@ -189,7 +191,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 1
+                    "scenario": 1,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -199,11 +202,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Olhe o pedido ao lado de cada amigo."
                     }
                   ],
-                  "example": [["oficina", "uva"]],
-                  "explanation": "Você montou a cesta certa!"
+                  "example": [["oficina", "2,1"]],
+                  "explanation": "Cada amigo recebeu o que pediu!"
                 }
               }
             }

@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um canteiro em equipe. Rever uma parte do protótipo. Mostre o bloco Faça você. Confira o resultado. Preserve o que funcionou e mude a outra parte. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Um canteiro em equipe. Rever uma parte do protótipo. Se a horta depende de uma única pessoa, uma ausência interrompe o cuidado. Que recurso ajuda a próxima pessoa a assumir? Mostre responsabilidades e um registro de rega. Simule a ausência e siga o registro. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Se o aviso de rega funciona, mas falta saber quem regou, mantenha o aviso e acrescente a identificação. Veja se diminuem as regas duplicadas. Um registro só ajuda quando a equipe consegue atualizá-lo. Demonstre os gestos nesta ordem, com outros dados. Selecione um teste e uma medida útil. Associe a necessidade, o teste e a medida. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Confira o resultado. Preserve o que funcionou e mude a outra parte."
+        "text": "Se o aviso de rega funciona, mas falta saber quem regou, mantenha o aviso e acrescente a identificação. Veja se diminuem as regas duplicadas. Um registro só ajuda quando a equipe consegue atualizá-lo."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+              "title": "Entenda o pedido",
+              "rever": "Escolha uma ação e algo que possa ser observado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira o resultado. Preserve o que funcionou e mude a outra parte."],
+                "prompt": "Selecione um teste e uma medida útil.",
+                "hints": ["Escolha uma ação e algo que possa ser observado."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s5-1",
                   "band": "inventor",
                   "title": "Um canteiro em equipe",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                  "goal": "Selecione um teste e uma medida útil.",
+                  "help": "Escolha uma ação e algo que possa ser observado.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Um canteiro em equipe",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                      "say": "Selecione um teste e uma medida útil.",
+                      "tip": "Escolha uma ação e algo que possa ser observado.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Escolha uma ação e algo que possa ser observado."
                     }
                   ],
-                  "example": [["oficina", "2,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0"]],
+                  "explanation": "Agora há uma forma de verificar a mudança."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+              "title": "Teste uma escolha",
+              "rever": "Separe o que a pessoa precisa da ação e do que será observado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira o resultado. Preserve o que funcionou e mude a outra parte."],
+                "prompt": "Associe a necessidade, o teste e a medida.",
+                "hints": ["Separe o que a pessoa precisa da ação e do que será observado."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s5-2",
                   "band": "inventor",
                   "title": "Um canteiro em equipe",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                  "goal": "Associe a necessidade, o teste e a medida.",
+                  "help": "Separe o que a pessoa precisa da ação e do que será observado.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Um canteiro em equipe",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                      "say": "Associe a necessidade, o teste e a medida.",
+                      "tip": "Separe o que a pessoa precisa da ação e do que será observado.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 5
+                    "scenario": 5,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe o que a pessoa precisa da ação e do que será observado."
                     }
                   ],
-                  "example": [["oficina", "0,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1,2,0"]],
+                  "explanation": "Assim é possível comparar o antes e o depois."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+              "title": "Confira o resultado",
+              "rever": "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira o resultado. Preserve o que funcionou e mude a outra parte."],
+                "hints": [
+                  "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "inventor",
                   "title": "Um canteiro em equipe",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                  "help": "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Um canteiro em equipe",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                      "tip": "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte."
                     }
                   ],
                   "example": [["oficina", "1,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

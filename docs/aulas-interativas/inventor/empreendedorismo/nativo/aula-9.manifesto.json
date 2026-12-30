@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Bicicletas na escola. Testar a solução completa. Mostre o bloco Faça você. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Bicicletas na escola. Testar a solução completa. Um bicicletário pode ficar cheio porque faltam vagas ou porque algumas não podem ser usadas. Como separar essas hipóteses? Compare vagas livres com vagas acessíveis. Mostre um teste pequeno antes de expandir. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Uma ideia que continua”. Explique com este exemplo antes de pedir a tentativa. Um teste completo acompanha a pessoa do começo ao fim. Para um armário, registre se ela consegue guardar e retirar a mochila. Deixe instruções curtas e simule uma nova tentativa sem dicas. Se a etapa parar, reveja a instrução ou o recurso. Demonstre os gestos nesta ordem, com outros dados. Associe a necessidade, o teste e a medida. Selecione um teste e uma medida útil. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
+        "text": "Um teste completo acompanha a pessoa do começo ao fim. Para um armário, registre se ela consegue guardar e retirar a mochila. Deixe instruções curtas e simule uma nova tentativa sem dicas. Se a etapa parar, reveja a instrução ou o recurso."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+              "title": "Entenda o pedido",
+              "rever": "Separe o que a pessoa precisa da ação e do que será observado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."],
+                "prompt": "Associe a necessidade, o teste e a medida.",
+                "hints": ["Separe o que a pessoa precisa da ação e do que será observado."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s9-1",
                   "band": "inventor",
                   "title": "Bicicletas na escola",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                  "goal": "Associe a necessidade, o teste e a medida.",
+                  "help": "Separe o que a pessoa precisa da ação e do que será observado.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Bicicletas na escola",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                      "say": "Associe a necessidade, o teste e a medida.",
+                      "tip": "Separe o que a pessoa precisa da ação e do que será observado.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe o que a pessoa precisa da ação e do que será observado."
                     }
                   ],
-                  "example": [["oficina", "0,1"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1,2,0"]],
+                  "explanation": "Assim é possível comparar o antes e o depois."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+              "title": "Teste uma escolha",
+              "rever": "Escolha uma ação e algo que possa ser observado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."],
+                "prompt": "Selecione um teste e uma medida útil.",
+                "hints": ["Escolha uma ação e algo que possa ser observado."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-iv-s9-2",
                   "band": "inventor",
                   "title": "Bicicletas na escola",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                  "goal": "Selecione um teste e uma medida útil.",
+                  "help": "Escolha uma ação e algo que possa ser observado.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Bicicletas na escola",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                      "say": "Selecione um teste e uma medida útil.",
+                      "tip": "Escolha uma ação e algo que possa ser observado.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 9
+                    "scenario": 9,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Escolha uma ação e algo que possa ser observado."
                     }
                   ],
-                  "example": [["oficina", "1,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1,3"]],
+                  "explanation": "Agora há uma forma de verificar a mudança."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+              "title": "Confira o resultado",
+              "rever": "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."],
+                "hints": [
+                  "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "inventor",
                   "title": "Bicicletas na escola",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                  "help": "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "Bicicletas na escola",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
+                      "tip": "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,118 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Teste o conjunto contra as duas condições. Confira o que protege a bicicleta e o que ajuda a encontrar uma vaga."
                     }
                   ],
                   "example": [["oficina", "2,2"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Uma ideia que continua",
+              "rever": "A solução precisa funcionar mesmo quando muda quem executa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. A oficina de conserto para quando uma pessoa falta. Proponha uma forma de passar a tarefa adiante.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-inventor-9",
+                  "band": "inventor",
+                  "title": "Uma ideia que continua",
+                  "goal": "Abra Texto. A oficina de conserto para quando uma pessoa falta. Proponha uma forma de passar a tarefa adiante.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Qual evidência mostra que o plano funciona?",
+                      "choices": [
+                        "O roteiro tem muitas páginas",
+                        "Outra pessoa conclui com as instruções"
+                      ]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "A oficina de conserto para quando uma pessoa falta. Proponha uma forma de passar a tarefa adiante.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 9 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "A solução precisa funcionar mesmo quando muda quem executa.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Uma ideia que continua",
+                    "lines": ["Registro:"],
+                    "name": "Registro 9"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-inventor-9",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["Outra pessoa conclui com as instruções"],
+                      "hint": "A solução precisa funcionar mesmo quando muda quem executa."
+                    }
+                  ],
+                  "example": [
+                    ["rascunho:Texto", "Registro:Criar um roteiro de teste das peças."],
+                    ["salvar:pc", "texto|Registro 9|Registro:Criar um roteiro de teste das peças."],
+                    ["campo:fim", "Outra pessoa conclui com as instruções"]
+                  ],
+                  "explanation": "A solução precisa funcionar mesmo quando muda quem executa."
                 }
               }
             }

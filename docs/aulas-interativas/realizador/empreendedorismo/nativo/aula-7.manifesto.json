@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Custo completo. Estimar o resultado do serviço. Mostre o bloco Faça você. Subtraia do preço os gastos do início e da entrega. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: Custo completo. Estimar o resultado do serviço. Se a entrega exige duas visitas, considerar uma só infla o ganho. Liste quais compromissos o preço cobre. Acrescente o custo da segunda visita e refaça a diferença. Separe estimativa de valor comprovado. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Some também tempo de revisão e despesas finais. Com preço de R$ 900 e custos de R$ 620, duas horas extras a R$ 60 reduzem o lucro de R$ 280 para R$ 160. Recalcule e obtenha aceite antes de executar. Demonstre os gestos nesta ordem, com outros dados. Qual a consequência de aceitar sem reajuste? Recalcule uma mudança de escopo. Atualize o lucro estimado."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Subtraia do preço os gastos do início e da entrega."
+        "text": "Some também tempo de revisão e despesas finais. Com preço de R$ 900 e custos de R$ 620, duas horas extras a R$ 60 reduzem o lucro de R$ 280 para R$ 160. Recalcule e obtenha aceite antes de executar."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Subtraia do preço os gastos do início e da entrega.",
+              "title": "Entenda o pedido",
+              "rever": "Retire do lucro o custo das três horas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Subtraia do preço os gastos do início e da entrega."],
+                "prompt": "Qual a consequência de aceitar sem reajuste?",
+                "hints": ["Retire do lucro o custo das três horas."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s7-1",
                   "band": "realizador",
                   "title": "Custo completo",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Subtraia do preço os gastos do início e da entrega.",
+                  "goal": "Qual a consequência de aceitar sem reajuste?",
+                  "help": "Retire do lucro o custo das três horas.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "Custo completo",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Subtraia do preço os gastos do início e da entrega.",
+                      "say": "Qual a consequência de aceitar sem reajuste?",
+                      "tip": "Retire do lucro o custo das três horas.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 7
+                    "scenario": 7,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Retire do lucro o custo das três horas."
                     }
                   ],
-                  "example": [["oficina", "1,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0"]],
+                  "explanation": "A margem encolhe se o custo sobe e o preço fica igual."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Subtraia do preço os gastos do início e da entrega.",
+              "title": "Teste uma escolha",
+              "rever": "A nova proposta depende do esforço adicional.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Subtraia do preço os gastos do início e da entrega."],
+                "prompt": "Recalcule uma mudança de escopo.",
+                "hints": ["A nova proposta depende do esforço adicional."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s7-2",
                   "band": "realizador",
                   "title": "Custo completo",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Subtraia do preço os gastos do início e da entrega.",
+                  "goal": "Recalcule uma mudança de escopo.",
+                  "help": "A nova proposta depende do esforço adicional.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "Custo completo",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Subtraia do preço os gastos do início e da entrega.",
+                      "say": "Recalcule uma mudança de escopo.",
+                      "tip": "A nova proposta depende do esforço adicional.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 7
+                    "scenario": 7,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "A nova proposta depende do esforço adicional."
                     }
                   ],
-                  "example": [["oficina", "2,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,0,1"]],
+                  "explanation": "As revisões deixam de ser trabalho não previsto."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Subtraia do preço os gastos do início e da entrega.",
+              "title": "Confira o resultado",
+              "rever": "Inclua as duas revisões no custo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Subtraia do preço os gastos do início e da entrega."],
+                "prompt": "Atualize o lucro estimado.",
+                "hints": ["Inclua as duas revisões no custo."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-rl-s7-3",
                   "band": "realizador",
                   "title": "Custo completo",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Subtraia do preço os gastos do início e da entrega.",
+                  "goal": "Atualize o lucro estimado.",
+                  "help": "Inclua as duas revisões no custo.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "Custo completo",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Subtraia do preço os gastos do início e da entrega.",
+                      "say": "Atualize o lucro estimado.",
+                      "tip": "Inclua as duas revisões no custo.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 7
+                    "scenario": 7,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Inclua as duas revisões no custo."
                     }
                   ],
-                  "example": [["oficina", "0,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "1"]],
+                  "explanation": "O trabalho extra reduz o resultado se o preço não mudar."
                 }
               }
             }

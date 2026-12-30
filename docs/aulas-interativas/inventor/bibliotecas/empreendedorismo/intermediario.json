@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-inventor-intermediario",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-inventor-intermediario",
     "title": "Empreendedorismo · Inventor · Intermediário",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "iv.oficina.4",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Uma escola para todos",
         "description": "Adaptar um mapa ao modo de uso.",
@@ -33,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "O que testar primeiro?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Selecione um teste e uma medida útil.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Adaptar um mapa ao modo de uso.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF06CO05",
@@ -69,10 +75,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Pense em como a pessoa vai ler as orientações e onde usará o mapa."
-        ],
+        "homeGuidance": ["Percorra o uso completo a partir da perspectiva afetada."],
         "professionalGuidance": [
+          "Compara propostas por acesso e possibilidade de participação.",
+          "Percorra o uso completo a partir da perspectiva afetada.",
           "Compare as estratégias usadas nas três rodadas. Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +100,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Pense em como a pessoa vai ler as orientações e onde usará o mapa."
+              "Escolha algo que afete diretamente a dificuldade.",
+              "Escolha uma ação e algo que possa ser observado.",
+              "Teste o conjunto contra as duas condições. Pense em como a pessoa vai ler as orientações e onde usará o mapa."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Pense em como a pessoa vai ler as orientações e onde usará o mapa."],
+                    "prompt": "O que testar primeiro?",
+                    "hints": ["Escolha algo que afete diretamente a dificuldade."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s12-1",
                       "band": "inventor",
                       "title": "Uma escola para todos",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                      "goal": "O que testar primeiro?",
+                      "help": "Escolha algo que afete diretamente a dificuldade.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +136,8 @@
                         {
                           "title": "Uma escola para todos",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                          "say": "O que testar primeiro?",
+                          "tip": "Escolha algo que afete diretamente a dificuldade.",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +147,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +158,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Escolha algo que afete diretamente a dificuldade."
                         }
                       ],
-                      "example": [["oficina", "2,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0"]],
+                      "explanation": "Erros de direção é um sinal para acompanhar."
                     }
                   }
                 },
@@ -177,16 +185,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Pense em como a pessoa vai ler as orientações e onde usará o mapa."],
+                    "prompt": "Selecione um teste e uma medida útil.",
+                    "hints": ["Escolha uma ação e algo que possa ser observado."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s12-2",
                       "band": "inventor",
                       "title": "Uma escola para todos",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                      "goal": "Selecione um teste e uma medida útil.",
+                      "help": "Escolha uma ação e algo que possa ser observado.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +206,8 @@
                         {
                           "title": "Uma escola para todos",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                          "say": "Selecione um teste e uma medida útil.",
+                          "tip": "Escolha uma ação e algo que possa ser observado.",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +217,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +228,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Escolha uma ação e algo que possa ser observado."
                         }
                       ],
-                      "example": [["oficina", "0,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,3"]],
+                      "explanation": "Agora há uma forma de verificar a mudança."
                     }
                   }
                 },
@@ -247,7 +256,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Pense em como a pessoa vai ler as orientações e onde usará o mapa."],
+                    "hints": [
+                      "Teste o conjunto contra as duas condições. Pense em como a pessoa vai ler as orientações e onde usará o mapa."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -255,7 +266,7 @@
                       "band": "inventor",
                       "title": "Uma escola para todos",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                      "help": "Teste o conjunto contra as duas condições. Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -268,7 +279,7 @@
                           "title": "Uma escola para todos",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
+                          "tip": "Teste o conjunto contra as duas condições. Pense em como a pessoa vai ler as orientações e onde usará o mapa.",
                           "done": [
                             {
                               "key": "oficina"
@@ -288,11 +299,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Teste o conjunto contra as duas condições. Pense em como a pessoa vai ler as orientações e onde usará o mapa."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -334,8 +345,9 @@
               "objective": "Adaptar um mapa ao modo de uso.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Pense em como a pessoa vai ler as orientações e onde usará o mapa."
+                "Escolha algo que afete diretamente a dificuldade.",
+                "Escolha uma ação e algo que possa ser observado.",
+                "Teste o conjunto contra as duas condições. Pense em como a pessoa vai ler as orientações e onde usará o mapa."
               ],
               "rubricVersion": 1
             }
@@ -360,7 +372,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "iv.oficina.5",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Ideias que crescem",
         "description": "Rever uma parte do protótipo.",
@@ -374,7 +386,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Selecione um teste e uma medida útil.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -382,7 +394,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Associe a necessidade, o teste e a medida.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,7 +402,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Rever uma parte do protótipo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -399,6 +411,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF06CO05",
@@ -410,10 +428,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Confira o resultado. Preserve o que funcionou e mude a outra parte."
-        ],
+        "homeGuidance": ["Percorra o uso completo a partir da perspectiva afetada."],
         "professionalGuidance": [
+          "Compara propostas por acesso e possibilidade de participação.",
+          "Percorra o uso completo a partir da perspectiva afetada.",
           "Compare as estratégias usadas nas três rodadas. Confira o resultado. Preserve o que funcionou e mude a outra parte.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -435,8 +453,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Confira o resultado. Preserve o que funcionou e mude a outra parte."
+              "Escolha uma ação e algo que possa ser observado.",
+              "Separe o que a pessoa precisa da ação e do que será observado.",
+              "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -449,18 +468,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Confira o resultado. Preserve o que funcionou e mude a outra parte."
-                    ],
+                    "prompt": "Selecione um teste e uma medida útil.",
+                    "hints": ["Escolha uma ação e algo que possa ser observado."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s13-1",
                       "band": "inventor",
                       "title": "Ideias que crescem",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                      "goal": "Selecione um teste e uma medida útil.",
+                      "help": "Escolha uma ação e algo que possa ser observado.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -472,8 +489,8 @@
                         {
                           "title": "Ideias que crescem",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                          "say": "Selecione um teste e uma medida útil.",
+                          "tip": "Escolha uma ação e algo que possa ser observado.",
                           "done": [
                             {
                               "key": "oficina"
@@ -483,7 +500,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -493,11 +511,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Escolha uma ação e algo que possa ser observado."
                         }
                       ],
-                      "example": [["oficina", "0,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,3"]],
+                      "explanation": "Agora há uma forma de verificar a mudança."
                     }
                   }
                 },
@@ -520,18 +538,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Confira o resultado. Preserve o que funcionou e mude a outra parte."
-                    ],
+                    "prompt": "Associe a necessidade, o teste e a medida.",
+                    "hints": ["Separe o que a pessoa precisa da ação e do que será observado."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s13-2",
                       "band": "inventor",
                       "title": "Ideias que crescem",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                      "goal": "Associe a necessidade, o teste e a medida.",
+                      "help": "Separe o que a pessoa precisa da ação e do que será observado.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -543,8 +559,8 @@
                         {
                           "title": "Ideias que crescem",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                          "say": "Associe a necessidade, o teste e a medida.",
+                          "tip": "Separe o que a pessoa precisa da ação e do que será observado.",
                           "done": [
                             {
                               "key": "oficina"
@@ -554,7 +570,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -564,11 +581,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe o que a pessoa precisa da ação e do que será observado."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,1,2"]],
+                      "explanation": "Assim é possível comparar o antes e o depois."
                     }
                   }
                 },
@@ -593,7 +610,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Confira o resultado. Preserve o que funcionou e mude a outra parte."
+                      "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -602,7 +619,7 @@
                       "band": "inventor",
                       "title": "Ideias que crescem",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                      "help": "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -615,7 +632,7 @@
                           "title": "Ideias que crescem",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira o resultado. Preserve o que funcionou e mude a outra parte.",
+                          "tip": "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte.",
                           "done": [
                             {
                               "key": "oficina"
@@ -635,11 +652,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte."
                         }
                       ],
                       "example": [["oficina", "2,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -681,8 +698,9 @@
               "objective": "Rever uma parte do protótipo.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Confira o resultado. Preserve o que funcionou e mude a outra parte."
+                "Escolha uma ação e algo que possa ser observado.",
+                "Separe o que a pessoa precisa da ação e do que será observado.",
+                "Teste o conjunto contra as duas condições. Confira o resultado. Preserve o que funcionou e mude a outra parte."
               ],
               "rubricVersion": 1
             }
@@ -707,7 +725,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "iv.oficina.6",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Mostra interativa",
         "description": "Planejar a coleta de opiniões.",
@@ -721,7 +739,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Que limite do teste precisa ser investigado?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -729,7 +747,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Organize o experimento.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -737,7 +755,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Planejar a coleta de opiniões.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -746,6 +764,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.5",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF06CO05",
@@ -757,10 +781,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Escolha como apresentar a ideia e como receber a resposta do público."
-        ],
+        "homeGuidance": ["Percorra o uso completo a partir da perspectiva afetada."],
         "professionalGuidance": [
+          "Compara propostas por acesso e possibilidade de participação.",
+          "Percorra o uso completo a partir da perspectiva afetada.",
           "Compare as estratégias usadas nas três rodadas. Escolha como apresentar a ideia e como receber a resposta do público.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -782,8 +806,9 @@
             "estimatedMinutes": 8,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Escolha como apresentar a ideia e como receber a resposta do público."
+              "Imagine a pessoa tentando usar a proposta.",
+              "Para comparar, registre primeiro como está hoje.",
+              "Teste o conjunto contra as duas condições. Escolha como apresentar a ideia e como receber a resposta do público."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -796,18 +821,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Escolha como apresentar a ideia e como receber a resposta do público."
-                    ],
+                    "prompt": "Que limite do teste precisa ser investigado?",
+                    "hints": ["Imagine a pessoa tentando usar a proposta."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s14-1",
                       "band": "inventor",
                       "title": "Mostra interativa",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Escolha como apresentar a ideia e como receber a resposta do público.",
+                      "goal": "Que limite do teste precisa ser investigado?",
+                      "help": "Imagine a pessoa tentando usar a proposta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -819,8 +842,8 @@
                         {
                           "title": "Mostra interativa",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Escolha como apresentar a ideia e como receber a resposta do público.",
+                          "say": "Que limite do teste precisa ser investigado?",
+                          "tip": "Imagine a pessoa tentando usar a proposta.",
                           "done": [
                             {
                               "key": "oficina"
@@ -830,7 +853,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -840,11 +864,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Imagine a pessoa tentando usar a proposta."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0"]],
+                      "explanation": "O próximo teste precisa verificar esse risco."
                     }
                   }
                 },
@@ -867,18 +891,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": [
-                      "Escolha como apresentar a ideia e como receber a resposta do público."
-                    ],
+                    "prompt": "Organize o experimento.",
+                    "hints": ["Para comparar, registre primeiro como está hoje."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-iv-s14-2",
                       "band": "inventor",
                       "title": "Mostra interativa",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Escolha como apresentar a ideia e como receber a resposta do público.",
+                      "goal": "Organize o experimento.",
+                      "help": "Para comparar, registre primeiro como está hoje.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -890,8 +912,8 @@
                         {
                           "title": "Mostra interativa",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Escolha como apresentar a ideia e como receber a resposta do público.",
+                          "say": "Organize o experimento.",
+                          "tip": "Para comparar, registre primeiro como está hoje.",
                           "done": [
                             {
                               "key": "oficina"
@@ -901,7 +923,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -911,11 +934,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Para comparar, registre primeiro como está hoje."
                         }
                       ],
-                      "example": [["oficina", "2,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "O teste fica entre duas observações comparáveis."
                     }
                   }
                 },
@@ -940,7 +963,7 @@
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
                     "hints": [
-                      "Escolha como apresentar a ideia e como receber a resposta do público."
+                      "Teste o conjunto contra as duas condições. Escolha como apresentar a ideia e como receber a resposta do público."
                     ],
                     "config": {
                       "mechanic": "simulador",
@@ -949,7 +972,7 @@
                       "band": "inventor",
                       "title": "Mostra interativa",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Escolha como apresentar a ideia e como receber a resposta do público.",
+                      "help": "Teste o conjunto contra as duas condições. Escolha como apresentar a ideia e como receber a resposta do público.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -962,7 +985,7 @@
                           "title": "Mostra interativa",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Escolha como apresentar a ideia e como receber a resposta do público.",
+                          "tip": "Teste o conjunto contra as duas condições. Escolha como apresentar a ideia e como receber a resposta do público.",
                           "done": [
                             {
                               "key": "oficina"
@@ -982,11 +1005,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Teste o conjunto contra as duas condições. Escolha como apresentar a ideia e como receber a resposta do público."
                         }
                       ],
                       "example": [["oficina", "0,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -1028,8 +1051,9 @@
               "objective": "Planejar a coleta de opiniões.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Escolha como apresentar a ideia e como receber a resposta do público."
+                "Imagine a pessoa tentando usar a proposta.",
+                "Para comparar, registre primeiro como está hoje.",
+                "Teste o conjunto contra as duas condições. Escolha como apresentar a ideia e como receber a resposta do público."
               ],
               "rubricVersion": 1
             }

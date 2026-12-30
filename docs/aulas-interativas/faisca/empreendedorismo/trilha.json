@@ -4,12 +4,12 @@
   "faixa": "faisca",
   "area": "empreendedorismo",
   "nome": "Empreendedorismo",
-  "objetivo": "Monte a cesta com as frutas que o Zappy pediu. Conte três frutas e confira o que o cliente pediu. Descubra qual fruta aparece duas vezes e complete a cesta. Atenda três clientes e confira cada cesta antes de entregar.",
+  "objetivo": "Veja o pedido e entregue o que cada amigo quer. Conte os produtos e descubra o que se repete. Complete os pedidos e troque o que veio errado. Atenda três amigos, complete um pedido e corrija uma troca.",
   "metas": [
-    "Reconhecer o pedido. Separar duas frutas iguais. Montar um par diferente.",
-    "Contar os lugares da cesta. Identificar a fruta repetida. Entregar três tipos de fruta.",
+    "Reconhecer o pedido. Separar duas peças iguais. Montar um par diferente.",
+    "Contar os itens para três clientes. Identificar o produto repetido. Entregar três produtos diferentes.",
     "Corrigir uma escolha. Comparar a cesta e o pedido. Conferir antes da entrega.",
-    "Atenda três clientes e confira cada cesta antes de entregar."
+    "Atenda três amigos, complete um pedido e corrija uma troca."
   ],
   "cursos": [
     {

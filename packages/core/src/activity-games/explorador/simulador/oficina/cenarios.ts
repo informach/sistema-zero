@@ -1,9 +1,27 @@
+import type { AgeBand } from '../../../../age-bands/vocabulary'
+
+const guiadas: Record<AgeBand, number> = {
+  faisca: 10,
+  explorador: 0,
+  construtor: 5,
+  inventor: 0,
+  arquiteto: 6,
+  visionario: 7,
+  realizador: 7,
+}
+export function etapaDaOficina(serie: number) {
+  return serie === 0 ? 1 : serie >= 10 ? serie - 8 : serie
+}
+export function praticaGuiada(f: AgeBand, serie: number, round: number) {
+  return round < 3 || etapaDaOficina(serie) <= guiadas[f]
+}
 /** Os dias 0 a 2 são a partida livre e a primeira parada já publicada.
  * As situações 1 a 9 são as aulas, 10 a 17 são as demais paradas e 18 é o desafio. */
-export function diaDaOficina(tarefa: { round: number; scenario?: number }) {
+export const INICIO_PRATICAS = 60
+export function diaDaOficina(tarefa: { round: number; scenario?: number; pratica?: true }) {
   // As duas encomendas com caixa da aula do Arquiteto ficam fora dos 18 cenários das trilhas.
   if (tarefa.scenario === undefined && tarefa.round > 3) return 3 - tarefa.round
-  return (tarefa.scenario ?? 0) * 3 + tarefa.round - 1
+  return (tarefa.pratica ? INICIO_PRATICAS : 0) + (tarefa.scenario ?? 0) * 3 + tarefa.round - 1
 }
 
 export function contexto(dia: number) {

@@ -6,6 +6,7 @@ import {
   falaDaOficina,
   inicioDaOficina,
   lerEscolhas,
+  praticaDaOficina,
   prontaParaConferir,
 } from '@sistemazero/core/activity-games/oficina'
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
@@ -122,7 +123,8 @@ export function OficinaDoPc({
     jogar({ ...nova, rodada: r })
   }
   const pedido = falaDaOficina(faixa, dia, valor)
-  const aDica = dicaDaOficina[faixa]
+  const pratica = praticaDaOficina(faixa, dia)
+  const aDica = pratica ? [pratica.dica] : dicaDaOficina[faixa]
   const linhas = (dica ? aDica : (resposta?.fala ?? pedido)).filter((t) => t !== undefined)
   const acabou = resultado === 'certa' && rodada === 2 && certas.every(Boolean)
   return (

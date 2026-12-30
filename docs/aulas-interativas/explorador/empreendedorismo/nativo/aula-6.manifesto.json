@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O item que não pode faltar. Incluir o item pedido. Mostre o bloco Faça você. Coloque o item obrigatório e use as moedas restantes. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: O item que não pode faltar. Incluir o item pedido. O kit precisa ter um pincel. Separe o pincel antes de escolher as outras peças. Quanto ainda dá para gastar? Mantenha a peça pedida e retire seu custo do orçamento. Compare duas possibilidades. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Faça o gesto junto, dê uma instrução por vez e narre também o que a figura mostra. Explique com este exemplo antes de pedir a tentativa. Com pera quer dizer que pelo menos uma pera deve entrar. Se ela custa duas moedas e o limite é cinco, sobram três para completar o pedido. Confira também se precisa variar. Demonstre os gestos nesta ordem, com outros dados. Monte um kit com dois produtos diferentes. Separe os pedidos. Escolha uma peça e toque no cliente. Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Coloque o item obrigatório e use as moedas restantes."
+        "text": "Com pera quer dizer que pelo menos uma pera deve entrar. Se ela custa duas moedas e o limite é cinco, sobram três para completar o pedido. Confira também se precisa variar."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Coloque o item obrigatório e use as moedas restantes.",
+              "title": "Entenda o pedido",
+              "rever": "Separe o produto obrigatório e veja quanto resta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Coloque o item obrigatório e use as moedas restantes."],
+                "prompt": "Monte um kit com dois produtos diferentes.",
+                "hints": ["Separe o produto obrigatório e veja quanto resta."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s6-1",
                   "band": "explorador",
                   "title": "O item que não pode faltar",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Coloque o item obrigatório e use as moedas restantes.",
+                  "goal": "Monte um kit com dois produtos diferentes.",
+                  "help": "Separe o produto obrigatório e veja quanto resta.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "O item que não pode faltar",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Coloque o item obrigatório e use as moedas restantes.",
+                      "say": "Monte um kit com dois produtos diferentes.",
+                      "tip": "Separe o produto obrigatório e veja quanto resta.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe o produto obrigatório e veja quanto resta."
                     }
                   ],
-                  "example": [["oficina", "maçã,uva,uva"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "2,1"]],
+                  "explanation": "O kit tem o que foi pedido e cabe no bolso."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Coloque o item obrigatório e use as moedas restantes.",
+              "title": "Teste uma escolha",
+              "rever": "Cada cliente mostra o que quer receber.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Coloque o item obrigatório e use as moedas restantes."],
+                "prompt": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                "hints": ["Cada cliente mostra o que quer receber."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-ex-s6-2",
                   "band": "explorador",
                   "title": "O item que não pode faltar",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Coloque o item obrigatório e use as moedas restantes.",
+                  "goal": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                  "help": "Cada cliente mostra o que quer receber.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "O item que não pode faltar",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Coloque o item obrigatório e use as moedas restantes.",
+                      "say": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                      "tip": "Cada cliente mostra o que quer receber.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 6
+                    "scenario": 6,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,23 +135,25 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Cada cliente mostra o que quer receber."
                     }
                   ],
-                  "example": [["oficina", "maçã,maçã,banana"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0,0"]],
+                  "explanation": "As duas entregas combinaram com os pedidos."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Coloque o item obrigatório e use as moedas restantes.",
+              "title": "Confira o resultado",
+              "rever": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Coloque o item obrigatório e use as moedas restantes."],
+                "hints": [
+                  "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                ],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
@@ -157,7 +161,7 @@
                   "band": "explorador",
                   "title": "O item que não pode faltar",
                   "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Coloque o item obrigatório e use as moedas restantes.",
+                  "help": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -170,7 +174,7 @@
                       "title": "O item que não pode faltar",
                       "app": "Oficina de Ideias",
                       "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Coloque o item obrigatório e use as moedas restantes.",
+                      "tip": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
                       "done": [
                         {
                           "key": "oficina"
@@ -190,11 +194,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
                     }
                   ],
                   "example": [["oficina", "maçã,banana,uva"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "explanation": "Você conferiu o pedido e alcançou a meta!"
                 }
               }
             }

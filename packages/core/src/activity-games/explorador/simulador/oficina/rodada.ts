@@ -11,6 +11,7 @@ import {
   valido,
 } from './index'
 import { dinheiro, eventoDaVez, type Plano, pistaDoDia, simular } from './negocio'
+import { praticaDaOficina, pronta } from './praticas'
 import {
   contaDoLote,
   contaDoServico,
@@ -19,6 +20,7 @@ import {
   prototipo,
   servicoDoDia,
 } from './projetos'
+import { atende, instrucao, lerPosicoes, posicoesIniciais } from './tarefas'
 
 /**
  * Uma rodada da Oficina de Ideias, do pedido à conferência: o que o Zappy diz e o que o combinado
@@ -33,6 +35,7 @@ export type LinhaDoCombinado = Readonly<{ texto: string; certo: boolean }>
 export type RevisaoDaOficina = number | 'quantidade' | 'preco' | 'divulgar' | null
 
 export type EscolhasDaOficina =
+  | Readonly<{ tipo: 'pratica'; posicoes: number[] }>
   | Readonly<{ tipo: 'cesta'; cesta: string[] }>
   | Readonly<{ tipo: 'plano'; plano: Plano }>
   | Readonly<{ tipo: 'partes'; partes: [number, number] }>
@@ -45,6 +48,11 @@ export const quantasFrutas = (f: AgeBand, dia: number) =>
 
 /** Lê as escolhas guardadas. `null`: o texto não é desta faixa. */
 export function lerEscolhas(f: AgeBand, dia: number, valor: string): EscolhasDaOficina | null {
+  const tarefa = praticaDaOficina(f, dia)
+  if (tarefa) {
+    const posicoes = lerPosicoes(tarefa, valor)
+    return posicoes ? { tipo: 'pratica', posicoes } : null
+  }
   if (daFeira(f)) {
     const cesta = valor === '' ? [] : valor.split(',')
     return cesta.every((t) => frutas.includes(t)) && cesta.length <= quantasFrutas(f, dia)
@@ -64,6 +72,7 @@ export function lerEscolhas(f: AgeBand, dia: number, valor: string): EscolhasDaO
   return { tipo: 'partes', partes: [a!, b!] }
 }
 export function escreverEscolhas(e: EscolhasDaOficina): string {
+  if (e.tipo === 'pratica') return e.posicoes.join()
   if (e.tipo === 'cesta') return e.cesta.join(',')
   if (e.tipo === 'partes') return e.partes.map((x) => (x < 0 ? '' : x)).join(',')
   return [e.plano.quantidade, e.plano.preco, Number(e.plano.divulgar)].join(',')
@@ -71,21 +80,28 @@ export function escreverEscolhas(e: EscolhasDaOficina): string {
 
 /** Como a rodada abre. Nenhuma abre já resolvida: daria para conferir sem mexer em nada. */
 export function inicioDaOficina(f: AgeBand, dia: number): string {
+  const t = praticaDaOficina(f, dia)
+  if (t) return posicoesIniciais(t).join()
   if (daFeira(f)) return ''
   if (!doNegocio(f)) return ','
   const planos = f === 'visionario' ? ['100,5,0', '60,5,0'] : ['8,3,0', '4,3,0']
   return planos.find((p) => !resolveuNoDia(f, dia, p)) ?? planos[0]!
 }
 /** O dia volta a ser rodada e situação: a régua da resposta é uma só. */
-export const resolveuNoDia = (f: AgeBand, dia: number, valor: string) =>
-  dia < 3
+export function resolveuNoDia(f: AgeBand, dia: number, valor: string) {
+  const t = praticaDaOficina(f, dia)
+  if (t) return atende(t, valor)
+  return dia < 3
     ? resolveuOficina(f, dia < 0 ? 2 - dia : dia, valor)
     : resolveuOficina(f, dia % 3, valor, Math.floor(dia / 3))
+}
 
 /** Já há o que conferir: uma fruta na cesta, as duas partes escolhidas. No negócio, sempre. */
 export function prontaParaConferir(f: AgeBand, dia: number, valor: string): boolean {
+  const t = praticaDaOficina(f, dia)
+  if (t) return pronta(t, valor)
   const e = lerEscolhas(f, dia, valor)
-  if (!e) return false
+  if (!e || e.tipo === 'pratica') return false
   if (e.tipo === 'cesta') return e.cesta.length > 0
   return e.tipo === 'plano' || e.partes.every((x) => x >= 0)
 }
@@ -138,7 +154,7 @@ const cumpreRegra = (regra: RegraDaCompra, item: string | undefined, cesta: read
 /** O que o pedido exige, linha por linha. Na Faísca o pedido é desenhado, e a lista vem vazia. */
 export function combinadoDaOficina(f: AgeBand, dia: number, valor: string): LinhaDoCombinado[] {
   const e = lerEscolhas(f, dia, valor) ?? lerEscolhas(f, dia, inicioDaOficina(f, dia))!
-  if (f === 'faisca') return []
+  if (f === 'faisca' || e.tipo === 'pratica') return []
   if (e.tipo === 'cesta') {
     const { quantidade, limite, ate, regra, item } = compraPedida(dia)
     const total = totalCesta(e.cesta)
@@ -313,8 +329,16 @@ function pedidoDoDia(f: AgeBand, dia: number): FalaDaOficina {
 
 /** O que o balão diz agora: o pedido, ou o que mudou com a última escolha. Não conta se deu certo. */
 export function falaDaOficina(f: AgeBand, dia: number, valor: string): FalaDaOficina {
+  const t = praticaDaOficina(f, dia)
+  if (t) {
+    if (f === 'faisca') return [pronta(t, valor) ? 'Tudo pronto? Toque em Conferir!' : t.pedido]
+    const apoio = pronta(t, valor)
+      ? 'Confira sua escolha ou ajuste antes de enviar.'
+      : instrucao(t, valor)
+    return [t.pedido, apoio]
+  }
   const e = lerEscolhas(f, dia, valor)
-  if (!e || valor === inicioDaOficina(f, dia)) return pedidoDoDia(f, dia)
+  if (!e || e.tipo === 'pratica' || valor === inicioDaOficina(f, dia)) return pedidoDoDia(f, dia)
   if (e.tipo === 'cesta') {
     const n = e.cesta.length
     const faltam = quantasFrutas(f, dia) - n
@@ -699,8 +723,10 @@ function conferirPartes(
 
 /** O que o Zappy responde ao Conferir, com o que rever. */
 export function conferirOficina(f: AgeBand, dia: number, valor: string): ConferenciaDaOficina {
+  const t = praticaDaOficina(f, dia)
+  if (t) return atende(t, valor) ? certa(t.efeito) : quase([t.dica])
   const e = lerEscolhas(f, dia, valor)
-  if (!e) return quase(['Escolha de novo e confira.'])
+  if (!e || e.tipo === 'pratica') return quase(['Escolha de novo e confira.'])
   if (e.tipo === 'cesta')
     return f === 'faisca' ? conferirFeirinha(dia, e.cesta) : conferirQuitanda(dia, e.cesta)
   if (e.tipo === 'plano') return conferirNegocio(f === 'visionario', dia, e.plano)

@@ -15,11 +15,14 @@ import {
   inicioDaOficina,
   leitura,
   lerEscolhas,
+  praticaDaOficina,
+  pronta,
   prontaParaConferir,
   quantasFrutas,
   resolveuNoDia,
   resolveuOficina,
   simular,
+  type Tarefa,
 } from '../src/activity-games/oficina'
 import { evaluateActivityInteraction } from '../src/activity-interactions/evaluate'
 import { ActivityInteractionDefinitionSchema } from '../src/activity-interactions/schemas'
@@ -63,6 +66,8 @@ test('pedidos e propostas mostram as parcelas das contas nas três rodadas de ca
 
 /** Todas as escolhas que a tela deixa fazer num pedido. */
 function todas(faixa: AgeBand, dia: number): string[] {
+  const t = praticaDaOficina(faixa, dia)
+  if (t) return exemplos(t)
   if (faixa === 'faisca' || faixa === 'explorador') {
     const cheias = [['']]
     for (let n = 0; n < quantasFrutas(faixa, dia); n++)
@@ -186,3 +191,15 @@ for (const faixa of AGE_BANDS)
       expect(jogar([certa, errada]).result).toBe('not_yet')
     }
   })
+
+function exemplos(t: Tarefa) {
+  const certa = t.meta.join()
+  const falhas: string[] = []
+  for (let i = 0; i < t.meta.length; i++) {
+    const copia = t.meta.slice()
+    if (t.tipo === 'ordenar') [copia[0], copia[1]] = [copia[1]!, copia[0]!]
+    else copia[i] = t.tipo === 'medir' ? copia[i]! + 1 : (copia[i]! + 1) % t.pecas.length
+    if (pronta(t, copia.join())) falhas.push(copia.join())
+  }
+  return [certa, ...falhas]
+}

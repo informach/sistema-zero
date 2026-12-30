@@ -3,15 +3,15 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-explorador-desafio-final",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-explorador-desafio-final",
     "title": "Empreendedorismo · Explorador · Desafio final",
-    "description": "Prepare três cestas com pedidos e orçamentos diferentes.",
+    "description": "Monte um pacote, calcule o troco e confira uma encomenda.",
     "curriculumFramework": "BNCC",
     "learner": {
       "title": "A última encomenda",
-      "invitation": "Prepare três cestas com pedidos e orçamentos diferentes.",
+      "invitation": "Monte um pacote, calcule o troco e confira uma encomenda.",
       "label": "Oficina de Ideias · desafio final"
     }
   },
@@ -19,21 +19,21 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ex.oficina.10",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "A última encomenda",
-        "description": "Prepare três cestas com pedidos e orçamentos diferentes.",
+        "description": "Monte um pacote, calcule o troco e confira uma encomenda.",
         "objectives": [
           {
             "key": "oficina",
-            "observableResult": "Prepare três cestas com pedidos e orçamentos diferentes.",
+            "observableResult": "Monte um pacote, calcule o troco e confira uma encomenda.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Separe dois produtos diferentes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Quantas moedas? Ajuste a pilha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Monte um pacote, calcule o troco e confira uma encomenda.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,24 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "1.1",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "EntreComp",
+            "code": "3.2",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF02MA20",
@@ -69,10 +87,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Observe as preferências e confira se o valor é exato ou um limite."
-        ],
+        "homeGuidance": ["Reconte a partir do valor que ficou depois de retirar uma peça."],
         "professionalGuidance": [
+          "Recalcula a troca e diferencia limite de total exato.",
+          "Reconte a partir do valor que ficou depois de retirar uma peça.",
           "Compare as estratégias usadas nas três rodadas. Observe as preferências e confira se o valor é exato ou um limite.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +112,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Observe as preferências e confira se o valor é exato ou um limite."
+              "Quanto sobra para a outra peça depois da bola?",
+              "Tire o preço do pacote do dinheiro recebido.",
+              "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +127,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Observe as preferências e confira se o valor é exato ou um limite."],
+                    "prompt": "Separe dois produtos diferentes.",
+                    "hints": ["Quanto sobra para a outra peça depois da bola?"],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s18-1",
                       "band": "explorador",
                       "title": "A última encomenda",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Observe as preferências e confira se o valor é exato ou um limite.",
+                      "goal": "Separe dois produtos diferentes.",
+                      "help": "Quanto sobra para a outra peça depois da bola?",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +148,8 @@
                         {
                           "title": "A última encomenda",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Observe as preferências e confira se o valor é exato ou um limite.",
+                          "say": "Separe dois produtos diferentes.",
+                          "tip": "Quanto sobra para a outra peça depois da bola?",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +159,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +170,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Quanto sobra para a outra peça depois da bola?"
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,1"]],
+                      "explanation": "O pacote respeita as duas condições."
                     }
                   }
                 },
@@ -177,16 +197,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Observe as preferências e confira se o valor é exato ou um limite."],
+                    "prompt": "Quantas moedas? Ajuste a pilha.",
+                    "hints": ["Tire o preço do pacote do dinheiro recebido."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s18-2",
                       "band": "explorador",
                       "title": "A última encomenda",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Observe as preferências e confira se o valor é exato ou um limite.",
+                      "goal": "Quantas moedas? Ajuste a pilha.",
+                      "help": "Tire o preço do pacote do dinheiro recebido.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +218,8 @@
                         {
                           "title": "A última encomenda",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Observe as preferências e confira se o valor é exato ou um limite.",
+                          "say": "Quantas moedas? Ajuste a pilha.",
+                          "tip": "Tire o preço do pacote do dinheiro recebido.",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +229,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 18
+                        "scenario": 18,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +240,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Tire o preço do pacote do dinheiro recebido."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "3"]],
+                      "explanation": "A pilha mostra a quantidade certa de moedas."
                     }
                   }
                 },
@@ -247,7 +268,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Observe as preferências e confira se o valor é exato ou um limite."],
+                    "hints": [
+                      "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -255,7 +278,7 @@
                       "band": "explorador",
                       "title": "A última encomenda",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Observe as preferências e confira se o valor é exato ou um limite.",
+                      "help": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -268,7 +291,7 @@
                           "title": "A última encomenda",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Observe as preferências e confira se o valor é exato ou um limite.",
+                          "tip": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
                           "done": [
                             {
                               "key": "oficina"
@@ -288,11 +311,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã,uva"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -330,12 +353,13 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Prática em três rodadas com decisões e retorno imediato. Prepare três cestas com pedidos e orçamentos diferentes.",
-              "objective": "Prepare três cestas com pedidos e orçamentos diferentes.",
+              "rationale": "Prática em três rodadas com decisões e retorno imediato. Monte um pacote, calcule o troco e confira uma encomenda.",
+              "objective": "Monte um pacote, calcule o troco e confira uma encomenda.",
               "prerequisites": ["Ter praticado o nível Avançado."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Observe as preferências e confira se o valor é exato ou um limite."
+                "Quanto sobra para a outra peça depois da bola?",
+                "Tire o preço do pacote do dinheiro recebido.",
+                "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
               ],
               "rubricVersion": 1
             }

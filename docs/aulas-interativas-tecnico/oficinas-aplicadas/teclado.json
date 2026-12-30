@@ -1,0 +1,268 @@
+{
+  "faisca": [
+    [
+      "O A tem duas perninhas e uma ponte. Ache o mesmo desenho no teclado.",
+      "Aponte o A do modelo e o A da tecla. Faça um toque. Espere a luz responder."
+    ],
+    [
+      "O som voltou! Toque, levante o dedo e toque outra vez. Aparecem duas letras.",
+      "Mostre dois toques separados e ilumine uma casa por vez."
+    ],
+    [
+      "O pato diz O, depois A. O que vem primeiro? Olhe o lado onde a fila começa.",
+      "Mostre OA. Aponte o primeiro lugar e depois o segundo. Troque as letras para mostrar a diferença."
+    ],
+    [
+      "O 1 parece um palitinho. Ache o 1. Agora olhe a curva do 2.",
+      "Mostre somente 1, 2 e 3. Ligue o modelo à tecla certa com um gesto. Espere pela pista."
+    ],
+    [
+      "O trem troca de casa. Olhe quem vai na frente. Só depois procure o outro.",
+      "Mostre um trem com 3 na frente e 2 atrás. Demonstre o primeiro toque e pare para a criança imitar antes de continuar."
+    ],
+    [
+      "Três vagões, três toques. Veja qual desenho está na vez.",
+      "Faça 121. Mostre cada lugar do modelo antes de tocar e solte entre as batidas."
+    ],
+    [
+      "O U foi visitar o O. Depois voltou para casa. Onde o U apareceu de novo?",
+      "Mostre UOU. Aponte o primeiro U, o O e o último U nessa ordem."
+    ],
+    [
+      "Tem dois números iguais juntinhos? Solte a tecla para ela ouvir o segundo toque.",
+      "Mostre 221. Separe os toques no 2 antes de mudar de tecla."
+    ],
+    [
+      "O eco agora é de uma dupla. Olhe as duas primeiras letras. A dupla volta inteirinha!",
+      "Mostre UA e repita UA. Faça as duas duplas pulsarem na ordem."
+    ]
+  ],
+  "explorador": [
+    [
+      "Procure o F no lado azul e o J no lado roxo. Cada um tem um risquinho. No teclado físico, sinta essas marquinhas.",
+      "Aproxime as mãos. Mostre a base e a ida de F até G com retorno."
+    ],
+    [
+      "O indicador esquerdo sai do F, visita o R e volta. Os dois estão do lado azul.",
+      "Mostre F, R, F. Deixe a outra mão na base. Na tela destaque o caminho."
+    ],
+    [
+      "O V fica perto da barra comprida. O indicador esquerdo desce, toca e volta ao F.",
+      "Mostre o alcance até V. Compare as fileiras pela distância da barra de espaço."
+    ],
+    [
+      "Leia “a lua”. Há um lugar vazio entre as duas palavras. Um toque do polegar faz esse vão.",
+      "Mostre a diferença entre alua e a lua. Aponte o espaço preenchido."
+    ],
+    [
+      "Em “mar azul”, o espaço conta. Se esquecer a barra, o treino espera por ela antes de continuar.",
+      "Toque uma letra no lugar da barra. Mostre o que ficou na tela. Corrija com o espaço."
+    ],
+    [
+      "Três palavras têm dois vãos. Procure o primeiro e depois o segundo. Nenhum vai no fim.",
+      "Demonstre “o sol vem” por palavras. Indique os dois intervalos."
+    ],
+    [
+      "O Ç tem uma caudinha e uma tecla só. Procure ao lado do L. O C sem cauda fica em outra fila.",
+      "Compare C com Ç em destaque. Digite o trecho ço com uma tecla para cada letra."
+    ],
+    [
+      "O til parece uma onda. Primeiro a onda, depois a vogal. Só então aparece a letra completa.",
+      "Faça ã em câmera próxima. Mantenha a imagem entre os dois toques para mostrar a espera."
+    ],
+    [
+      "Para escrever “vó”, toque no acento e solte. Agora toque no O. Os dois toques viram uma letra.",
+      "Mostre o acento sozinho em espera e a composição final. Compare vó e vo."
+    ]
+  ],
+  "construtor": [
+    [
+      "A base serve de endereço. Em “goma”, o indicador esquerdo alcança G. Enquanto ele volta ao F, a direita encontra O.",
+      "Mostre o percurso de ida e de volta. Explique que o destaque orienta e que cada pessoa pode adaptar o movimento."
+    ],
+    [
+      "Um dedo pode visitar mais de uma fila. Na palavra “favo”, procure a posição de F e depois a de V.",
+      "Mostre a palavra inteira, depois o movimento entre as fileiras. Compare o modelo com o resultado."
+    ],
+    [
+      "Em “flor de maio”, os vãos ajudam a ler três palavras. O polegar abre cada vão com um toque.",
+      "Mostre a linha sem espaços e a separada. Aponte as duas fronteiras."
+    ],
+    [
+      "O nome “Rosa” começa com letra grande. Use a mão direita para o Shift e a esquerda para R. Solte antes do O.",
+      "Contraste o teclado físico com o toque no Shift virtual. Confira a volta às minúsculas."
+    ],
+    [
+      "A frase terminou? O ponto fica colado à última palavra. O espaço só vem se outra frase começar.",
+      "Faça “A semente caiu.” Aproxime o ponto e explique por que ele faz parte do modelo."
+    ],
+    [
+      "“Choveu?” pede uma resposta. “Choveu!” mostra surpresa. O último toque muda a voz de quem lê.",
+      "Leia as duas versões com entonações distintas e mostre as duas teclas."
+    ],
+    [
+      "Em “açúcar”, o Ç usa uma tecla. O Ú combina o acento e a vogal. Repare na diferença entre os gestos.",
+      "Demonstre em minúsculas. Conte os toques em ç e em ú sem contar o acento como outra letra pronta."
+    ],
+    [
+      "Uma etiqueta diz “14 figos”. Inverter os números mudaria a quantidade. Confira primeiro o número, depois o nome.",
+      "Compare 14 e 41 com duas quantidades ilustradas. Mostre a passagem da fileira numérica para a barra."
+    ],
+    [
+      "Um aviso de feira junta hora, quantidade e produto. Procure onde cada informação começa antes de digitar.",
+      "Monte “Às 8h, 2 cestos.” em grupos. Mostre a crase inicial e o espaço depois da vírgula."
+    ]
+  ],
+  "inventor": [
+    [
+      "Para digitar “radar”, localize as marcas de F e J. Faça uma passagem curta e repare onde a mão perde a referência.",
+      "Mostre os dedos em repouso e o caminho até R. Volte à base sem obrigar a olhar para baixo."
+    ],
+    [
+      "Em “pino”, uma mão pode se preparar enquanto a outra termina. A sequência das letras continua a mesma.",
+      "Destaque o lado de cada toque. Compare uma alternância com dois toques da mesma mão."
+    ],
+    [
+      "Uma etiqueta curta precisa ser legível. Em “cabo de aço”, há dois espaços e uma cedilha. Localize esses pontos primeiro.",
+      "Demonstre a leitura por grupos. Faça uma troca entre C e Ç e mostre como retomar."
+    ],
+    [
+      "No rótulo “Sonda D04”, D é letra e 0 é algarismo. O zero faz parte da identidade da peça.",
+      "Aproxime a fileira numérica. Compare D04 e DO4 sem depender só da aparência."
+    ],
+    [
+      "O registro “07:40” tem dois grupos. Trocar a posição dos minutos pode dar outra hora que parece válida.",
+      "Confronte 07:40 e 07:04. Mostre como formar os dois-pontos no teclado indicado."
+    ],
+    [
+      "Uma régua de 2,8 m não mede 28 m. A vírgula pertence ao número. O espaço separa a medida da unidade.",
+      "Mostre uma escala e o valor. Aponte vírgula, espaço e unidade antes de conferir."
+    ],
+    [
+      "A tela marca “Carga: 48%”. O rótulo identifica o que foi medido e o sinal diz que lemos uma parte de cem.",
+      "Mostre Shift com o sinal de porcentagem e solte antes do caractere seguinte."
+    ],
+    [
+      "A ponta de < aponta para o menor valor. Se o limite é 25, a leitura 24 passa em valor < 25. A leitura 25 não passa.",
+      "Anime a troca de 24 para 25. Aproxime o sinal e mostre o efeito da igualdade."
+    ],
+    [
+      "Em girar(3), os parênteses delimitam a entrada. Feche o par mesmo quando o comando não receber número.",
+      "Compare girar(3) com parar(). Conte os dois sinais e confira a ordem ao redor do dado."
+    ]
+  ],
+  "arquiteto": [
+    [
+      "Use F e J para recuperar a posição depois de consultar uma planta. O objetivo é voltar ao trecho exato sem perder uma letra.",
+      "Mostre a alternância do olhar entre legenda e teclado e o ponto onde retomar."
+    ],
+    [
+      "Em “Área sul”, a primeira letra tem acento e é maiúscula. Prepare o acento antes de formar o A com Shift.",
+      "Demonstre acento, liberação e combinação. Compare com o teclado virtual."
+    ],
+    [
+      "Um corredor de 1,25 m mede 125 cm. A unidade e o separador decimal permitem verificar se a legenda faz sentido.",
+      "Converta a cota na imagem e contraste com 12,5 m. Preserve o espaço entre número e unidade."
+    ],
+    [
+      "No rótulo “Vão: 1,4 m”, os dois-pontos encerram o nome e a vírgula faz parte do valor.",
+      "Destaque os sinais pela função e mostre o intervalo antes da unidade."
+    ],
+    [
+      "Em texto simples, o asterisco pode representar multiplicação e a barra, divisão. Confira a operação antes do resultado.",
+      "Digite “18 / 6 = 3”. Compare a barra com o sinal de adição e aponte a fileira usada."
+    ],
+    [
+      "Dois grupos de cinco mais um em cada grupo pedem 2 * (5 + 1). Sem o par, o acréscimo acontece só uma vez.",
+      "Compare os resultados 12 e 11 com grupos desenhados. Mostre a abertura e o fechamento."
+    ],
+    [
+      "Em alturaMaxima, a maiúscula interna torna visível a segunda palavra. Se o programa distingue maiúsculas, mudar a grafia muda o nome.",
+      "Compare duas ocorrências do identificador. Aproxime M e explique a escolha."
+    ],
+    [
+      "O limite de até oito inclui oito. Em n <= 8, os dois sinais trabalham juntos e aparecem nessa ordem.",
+      "Teste 7, 8 e 9. Compare com n < 8 e isole o único resultado que mudou."
+    ],
+    [
+      "Em Python, print(\"azul\") mostra uma palavra. Sem aspas, o programa procura um nome definido antes.",
+      "Mostre lado a lado o que se digita e a saída. Feche as aspas antes do parêntese."
+    ]
+  ],
+  "visionario": [
+    [
+      "Ao receber uma lista de nomes, faça primeiro uma passagem precisa. Depois identifique as transições em que precisou procurar uma tecla.",
+      "Use a marca de F e J. Mostre uma retomada no meio de uma palavra sem reiniciar a lista."
+    ],
+    [
+      "Um título pode perder o sentido quando a sigla muda. Separe iniciais, acentos e sequências inteiras em maiúsculas.",
+      "Demonstre “Mostra de IA”. Confira o estado do Shift ao voltar ao texto comum."
+    ],
+    [
+      "Uma chamada de evento reúne data e hora. A barra organiza o calendário e os dois-pontos separam horas de minutos.",
+      "Mude um horário mantendo o dia. Mostre uma segunda leitura começando pelos minutos."
+    ],
+    [
+      "R$ 7,05 e R$ 7,50 usam os mesmos dígitos. A primeira casa dos centavos representa dezenas de centavos.",
+      "Mostre os dois valores alinhados pela vírgula e faça a conferência em voz alta."
+    ],
+    [
+      "O registro do cálculo preserva quantidade, operador e preço. No treino, as teclas escrevem a conta. Uma planilha pode calculá-la.",
+      "Compare o texto 6 * 12 com a fórmula =6*12 e o resultado 72 numa célula."
+    ],
+    [
+      "Em um aviso de desconto, 5% e 50% não são intercambiáveis. Confira o valor antes de inserir o sinal.",
+      "Mostre cada desconto sobre uma base de cem. Localize o Shift correspondente."
+    ],
+    [
+      "Ao copiar dados por sala, um número correto na linha errada produz um relatório falso. Vincule cada rótulo ao seu total.",
+      "Mostre duas salas e troque os totais. Releia cada par antes de somar."
+    ],
+    [
+      "No padrão brasileiro, o ponto pode separar milhares e a vírgula separa centavos. Confira os grupos da direita para a esquerda.",
+      "Mostre “R$ 4.018,07” em três grupos. Destaque o zero dos centavos."
+    ],
+    [
+      "Uma retificação precisa indicar o que mudou. Escreva primeiro o novo dado e confirme que o aviso ainda identifica o evento.",
+      "Altere a hora de uma sessão e destaque só o trecho modificado. Releia como alguém que acabou de chegar."
+    ]
+  ],
+  "realizador": [
+    [
+      "Comece com uma palavra familiar. Apoie as mãos sem tensão e use as marcas de referência se ajudarem. Pode pausar quando precisar.",
+      "Mostre o teclado físico e o da tela. Demonstre a retomada sem meta de velocidade."
+    ],
+    [
+      "Um nome de arquivo ajuda na busca quando diferencia assunto e versão. Use espaços para separar os grupos de leitura.",
+      "Compare “Final” com “Orçamento maio 02”. Demonstre a digitação do nome, sem exigir acesso a arquivos reais."
+    ],
+    [
+      "Um identificador não é uma quantidade. “CX 006” e “CX 6” podem apontar para registros diferentes.",
+      "Mostre o prefixo e valide separadamente os três algarismos. Use só dados fictícios."
+    ],
+    [
+      "Um compromisso internacional pode inverter mês e dia. No padrão dia, mês e ano, confira se a data existe no calendário.",
+      "Mostre 05/11 e 11/05. Diga as datas por extenso e confirme a convenção."
+    ],
+    [
+      "A escrita 16:08 distingue minutos de dezenas de minutos. Releia a hora por extenso depois de digitar.",
+      "Altere 16:08 para 16:18 e destaque só o algarismo trocado."
+    ],
+    [
+      "O recibo registra a unidade monetária e duas casas de centavos. Uma leitura por blocos ajuda a encontrar inversões.",
+      "Aponte cifra, parte inteira e centavos. Compare a soma dos itens com o total."
+    ],
+    [
+      "Uma saudação chama a pessoa pelo nome. Em “Olá, Rui!”, a vírgula separa o chamado. O espaço vem depois dela.",
+      "Mostre a posição da vírgula e a retomada com maiúscula. Use dados inventados."
+    ],
+    [
+      "O endereço de teste tem nome, arroba e domínio. Compare cada trecho com a origem antes de usar a informação.",
+      "Mostre um endereço .test sem envio. Destaque o arroba no layout exibido e confira se não há espaços."
+    ],
+    [
+      "Quem lê precisa saber se você pede confirmação ou comunica uma decisão. A pontuação ajuda a distinguir as duas intenções.",
+      "Leia duas versões com entonações diferentes. Faça uma revisão final de nome, ação e prazo."
+    ]
+  ]
+}

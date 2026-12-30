@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-explorador-intermediario",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-explorador-intermediario",
     "title": "Empreendedorismo · Explorador · Intermediário",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ex.oficina.4",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Uma cesta maior",
         "description": "Somar três preços.",
@@ -33,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Quantas moedas? Ajuste a pilha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Quantas moedas? Ajuste a pilha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Somar três preços.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF02MA20",
@@ -69,10 +75,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Some duas frutas primeiro. Reserve moedas para a terceira."
-        ],
+        "homeGuidance": ["Separe mentalmente os lugares que ainda precisam ser preenchidos."],
         "professionalGuidance": [
+          "Reserva recursos para itens necessários e respeita exclusões.",
+          "Separe mentalmente os lugares que ainda precisam ser preenchidos.",
           "Compare as estratégias usadas nas três rodadas. Some duas frutas primeiro. Reserve moedas para a terceira.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +100,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Some duas frutas primeiro. Reserve moedas para a terceira."
+              "Junte dois preços. Depois, some o último.",
+              "Tire um preço por vez.",
+              "Inclua pelo menos dois tipos na cesta. O total precisa ser exato."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some duas frutas primeiro. Reserve moedas para a terceira."],
+                    "prompt": "Quantas moedas? Ajuste a pilha.",
+                    "hints": ["Junte dois preços. Depois, some o último."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s12-1",
                       "band": "explorador",
                       "title": "Uma cesta maior",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                      "goal": "Quantas moedas? Ajuste a pilha.",
+                      "help": "Junte dois preços. Depois, some o último.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +136,8 @@
                         {
                           "title": "Uma cesta maior",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                          "say": "Quantas moedas? Ajuste a pilha.",
+                          "tip": "Junte dois preços. Depois, some o último.",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +147,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +158,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Junte dois preços. Depois, some o último."
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "9"]],
+                      "explanation": "A pilha mostra a quantidade certa de moedas."
                     }
                   }
                 },
@@ -177,16 +185,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some duas frutas primeiro. Reserve moedas para a terceira."],
+                    "prompt": "Quantas moedas? Ajuste a pilha.",
+                    "hints": ["Tire um preço por vez."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s12-2",
                       "band": "explorador",
                       "title": "Uma cesta maior",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                      "goal": "Quantas moedas? Ajuste a pilha.",
+                      "help": "Tire um preço por vez.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +206,8 @@
                         {
                           "title": "Uma cesta maior",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                          "say": "Quantas moedas? Ajuste a pilha.",
+                          "tip": "Tire um preço por vez.",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +217,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 12
+                        "scenario": 12,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +228,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Tire um preço por vez."
                         }
                       ],
-                      "example": [["oficina", "maçã,uva,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "A pilha mostra a quantidade certa de moedas."
                     }
                   }
                 },
@@ -247,7 +256,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Some duas frutas primeiro. Reserve moedas para a terceira."],
+                    "hints": ["Inclua pelo menos dois tipos na cesta. O total precisa ser exato."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -255,7 +264,7 @@
                       "band": "explorador",
                       "title": "Uma cesta maior",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                      "help": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -268,7 +277,7 @@
                           "title": "Uma cesta maior",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Some duas frutas primeiro. Reserve moedas para a terceira.",
+                          "tip": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato.",
                           "done": [
                             {
                               "key": "oficina"
@@ -288,11 +297,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Inclua pelo menos dois tipos na cesta. O total precisa ser exato."
                         }
                       ],
                       "example": [["oficina", "maçã,maçã,banana"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -334,8 +343,9 @@
               "objective": "Somar três preços.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Some duas frutas primeiro. Reserve moedas para a terceira."
+                "Junte dois preços. Depois, some o último.",
+                "Tire um preço por vez.",
+                "Inclua pelo menos dois tipos na cesta. O total precisa ser exato."
               ],
               "rubricVersion": 1
             }
@@ -360,7 +370,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ex.oficina.5",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Escolhas da família",
         "description": "Respeitar uma restrição.",
@@ -374,7 +384,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Troque só o produto que está errado.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -382,7 +392,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Qual lanche atende ao pedido?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,7 +400,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Respeitar uma restrição.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -399,6 +409,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF02MA20",
@@ -410,10 +426,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Veja o que fica de fora antes de começar a somar."
-        ],
+        "homeGuidance": ["Separe mentalmente os lugares que ainda precisam ser preenchidos."],
         "professionalGuidance": [
+          "Reserva recursos para itens necessários e respeita exclusões.",
+          "Separe mentalmente os lugares que ainda precisam ser preenchidos.",
           "Compare as estratégias usadas nas três rodadas. Veja o que fica de fora antes de começar a somar.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -435,8 +451,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Veja o que fica de fora antes de começar a somar."
+              "Compare cada produto com o pedido acima dele.",
+              "Elimine o que a pessoa não quer. Confira o preço.",
+              "Veja antes qual fruta fica de fora. O total precisa ser exato."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -449,16 +466,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Veja o que fica de fora antes de começar a somar."],
+                    "prompt": "Troque só o produto que está errado.",
+                    "hints": ["Compare cada produto com o pedido acima dele."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s13-1",
                       "band": "explorador",
                       "title": "Escolhas da família",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Veja o que fica de fora antes de começar a somar.",
+                      "goal": "Troque só o produto que está errado.",
+                      "help": "Compare cada produto com o pedido acima dele.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -470,8 +487,8 @@
                         {
                           "title": "Escolhas da família",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Veja o que fica de fora antes de começar a somar.",
+                          "say": "Troque só o produto que está errado.",
+                          "tip": "Compare cada produto com o pedido acima dele.",
                           "done": [
                             {
                               "key": "oficina"
@@ -481,7 +498,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -491,11 +509,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Compare cada produto com o pedido acima dele."
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,banana"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,1,2"]],
+                      "explanation": "Uma troca resolveu. Os outros produtos ficaram no lugar."
                     }
                   }
                 },
@@ -518,16 +536,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Veja o que fica de fora antes de começar a somar."],
+                    "prompt": "Qual lanche atende ao pedido?",
+                    "hints": ["Elimine o que a pessoa não quer. Confira o preço."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s13-2",
                       "band": "explorador",
                       "title": "Escolhas da família",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Veja o que fica de fora antes de começar a somar.",
+                      "goal": "Qual lanche atende ao pedido?",
+                      "help": "Elimine o que a pessoa não quer. Confira o preço.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -539,8 +557,8 @@
                         {
                           "title": "Escolhas da família",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Veja o que fica de fora antes de começar a somar.",
+                          "say": "Qual lanche atende ao pedido?",
+                          "tip": "Elimine o que a pessoa não quer. Confira o preço.",
                           "done": [
                             {
                               "key": "oficina"
@@ -550,7 +568,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 13
+                        "scenario": 13,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -560,11 +579,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Elimine o que a pessoa não quer. Confira o preço."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "Você respeitou a preferência e o limite."
                     }
                   }
                 },
@@ -588,7 +607,7 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Veja o que fica de fora antes de começar a somar."],
+                    "hints": ["Veja antes qual fruta fica de fora. O total precisa ser exato."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -596,7 +615,7 @@
                       "band": "explorador",
                       "title": "Escolhas da família",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Veja o que fica de fora antes de começar a somar.",
+                      "help": "Veja antes qual fruta fica de fora. O total precisa ser exato.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -609,7 +628,7 @@
                           "title": "Escolhas da família",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Veja o que fica de fora antes de começar a somar.",
+                          "tip": "Veja antes qual fruta fica de fora. O total precisa ser exato.",
                           "done": [
                             {
                               "key": "oficina"
@@ -629,11 +648,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Veja antes qual fruta fica de fora. O total precisa ser exato."
                         }
                       ],
                       "example": [["oficina", "banana,banana,banana"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -675,8 +694,9 @@
               "objective": "Respeitar uma restrição.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Veja o que fica de fora antes de começar a somar."
+                "Compare cada produto com o pedido acima dele.",
+                "Elimine o que a pessoa não quer. Confira o preço.",
+                "Veja antes qual fruta fica de fora. O total precisa ser exato."
               ],
               "rubricVersion": 1
             }
@@ -701,7 +721,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "ex.oficina.6",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Pedido especial",
         "description": "Incluir o item pedido.",
@@ -715,7 +735,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Monte um kit com dois produtos diferentes.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -723,7 +743,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Separe os pedidos. Escolha uma peça e toque no cliente.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -731,7 +751,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Incluir o item pedido.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -740,6 +760,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "2.3",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF02MA20",
@@ -751,10 +777,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Coloque o item obrigatório e use as moedas restantes."
-        ],
+        "homeGuidance": ["Separe mentalmente os lugares que ainda precisam ser preenchidos."],
         "professionalGuidance": [
+          "Reserva recursos para itens necessários e respeita exclusões.",
+          "Separe mentalmente os lugares que ainda precisam ser preenchidos.",
           "Compare as estratégias usadas nas três rodadas. Coloque o item obrigatório e use as moedas restantes.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -776,8 +802,9 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Coloque o item obrigatório e use as moedas restantes."
+              "Separe o produto obrigatório e veja quanto resta.",
+              "Cada cliente mostra o que quer receber.",
+              "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -790,16 +817,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Coloque o item obrigatório e use as moedas restantes."],
+                    "prompt": "Monte um kit com dois produtos diferentes.",
+                    "hints": ["Separe o produto obrigatório e veja quanto resta."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s14-1",
                       "band": "explorador",
                       "title": "Pedido especial",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Coloque o item obrigatório e use as moedas restantes.",
+                      "goal": "Monte um kit com dois produtos diferentes.",
+                      "help": "Separe o produto obrigatório e veja quanto resta.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -811,8 +838,8 @@
                         {
                           "title": "Pedido especial",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Coloque o item obrigatório e use as moedas restantes.",
+                          "say": "Monte um kit com dois produtos diferentes.",
+                          "tip": "Separe o produto obrigatório e veja quanto resta.",
                           "done": [
                             {
                               "key": "oficina"
@@ -822,7 +849,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -832,11 +860,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe o produto obrigatório e veja quanto resta."
                         }
                       ],
-                      "example": [["oficina", "maçã,banana,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,0"]],
+                      "explanation": "O kit tem o que foi pedido e cabe no bolso."
                     }
                   }
                 },
@@ -859,16 +887,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Coloque o item obrigatório e use as moedas restantes."],
+                    "prompt": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                    "hints": ["Cada cliente mostra o que quer receber."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-ex-s14-2",
                       "band": "explorador",
                       "title": "Pedido especial",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Coloque o item obrigatório e use as moedas restantes.",
+                      "goal": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                      "help": "Cada cliente mostra o que quer receber.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -880,8 +908,8 @@
                         {
                           "title": "Pedido especial",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Coloque o item obrigatório e use as moedas restantes.",
+                          "say": "Separe os pedidos. Escolha uma peça e toque no cliente.",
+                          "tip": "Cada cliente mostra o que quer receber.",
                           "done": [
                             {
                               "key": "oficina"
@@ -891,7 +919,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 14
+                        "scenario": 14,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -901,11 +930,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Cada cliente mostra o que quer receber."
                         }
                       ],
-                      "example": [["oficina", "maçã,maçã,uva"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2,1"]],
+                      "explanation": "As duas entregas combinaram com os pedidos."
                     }
                   }
                 },
@@ -929,7 +958,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Coloque o item obrigatório e use as moedas restantes."],
+                    "hints": [
+                      "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -937,7 +968,7 @@
                       "band": "explorador",
                       "title": "Pedido especial",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Coloque o item obrigatório e use as moedas restantes.",
+                      "help": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -950,7 +981,7 @@
                           "title": "Pedido especial",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Coloque o item obrigatório e use as moedas restantes.",
+                          "tip": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato.",
                           "done": [
                             {
                               "key": "oficina"
@@ -970,11 +1001,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
                         }
                       ],
                       "example": [["oficina", "maçã,uva,uva"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -1016,8 +1047,9 @@
               "objective": "Incluir o item pedido.",
               "prerequisites": ["Ter praticado o nível Básico."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Coloque o item obrigatório e use as moedas restantes."
+                "Separe o produto obrigatório e veja quanto resta.",
+                "Cada cliente mostra o que quer receber.",
+                "Separe a fruta pedida e conte as moedas que restam. O total precisa ser exato."
               ],
               "rubricVersion": 1
             }

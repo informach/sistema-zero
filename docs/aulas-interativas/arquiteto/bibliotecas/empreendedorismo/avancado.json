@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.empreendedorismo",
   "key": "empreendedorismo-arquiteto-avancado",
-  "contentVersion": 2,
+  "contentVersion": 4,
   "library": {
     "slug": "empreendedorismo-arquiteto-avancado",
     "title": "Empreendedorismo · Arquiteto · Avançado",
@@ -19,7 +19,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.7",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Sobra planejada",
         "description": "Calcular o lucro previsto.",
@@ -33,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Calcule a margem sobre a venda.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -41,7 +41,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Corrija só a margem.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -49,7 +49,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Calcular o lucro previsto.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -58,6 +58,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "2.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -69,10 +75,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Desconte da receita os materiais e todas as diárias."
-        ],
+        "homeGuidance": ["Compare os limites em separado e procure a interseção."],
         "professionalGuidance": [
+          "Rejeita propostas fora do prazo ou do ganho mínimo.",
+          "Compare os limites em separado e procure a interseção.",
           "Compare as estratégias usadas nas três rodadas. Desconte da receita os materiais e todas as diárias.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -94,8 +100,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Desconte da receita os materiais e todas as diárias."
+              "Divida o lucro pela receita.",
+              "Use a venda como base da porcentagem.",
+              "Confira prazo e resultado do pedido juntos. Desconte da receita os materiais e todas as diárias."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -108,16 +115,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Desconte da receita os materiais e todas as diárias."],
+                    "prompt": "Calcule a margem sobre a venda.",
+                    "hints": ["Divida o lucro pela receita."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s15-1",
                       "band": "arquiteto",
                       "title": "Sobra planejada",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Desconte da receita os materiais e todas as diárias.",
+                      "goal": "Calcule a margem sobre a venda.",
+                      "help": "Divida o lucro pela receita.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -129,8 +136,8 @@
                         {
                           "title": "Sobra planejada",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Desconte da receita os materiais e todas as diárias.",
+                          "say": "Calcule a margem sobre a venda.",
+                          "tip": "Divida o lucro pela receita.",
                           "done": [
                             {
                               "key": "oficina"
@@ -140,7 +147,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -150,11 +158,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Divida o lucro pela receita."
                         }
                       ],
-                      "example": [["oficina", "0,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2"]],
+                      "explanation": "Um quinto da receita ficou como lucro."
                     }
                   }
                 },
@@ -177,16 +185,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Desconte da receita os materiais e todas as diárias."],
+                    "prompt": "Corrija só a margem.",
+                    "hints": ["Use a venda como base da porcentagem."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s15-2",
                       "band": "arquiteto",
                       "title": "Sobra planejada",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Desconte da receita os materiais e todas as diárias.",
+                      "goal": "Corrija só a margem.",
+                      "help": "Use a venda como base da porcentagem.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -198,8 +206,8 @@
                         {
                           "title": "Sobra planejada",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Desconte da receita os materiais e todas as diárias.",
+                          "say": "Corrija só a margem.",
+                          "tip": "Use a venda como base da porcentagem.",
                           "done": [
                             {
                               "key": "oficina"
@@ -209,7 +217,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 15
+                        "scenario": 15,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -219,11 +228,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Use a venda como base da porcentagem."
                         }
                       ],
-                      "example": [["oficina", "0,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "0,2"]],
+                      "explanation": "O lucro foi mantido e a porcentagem foi corrigida."
                     }
                   }
                 },
@@ -247,7 +256,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Desconte da receita os materiais e todas as diárias."],
+                    "hints": [
+                      "Confira prazo e resultado do pedido juntos. Desconte da receita os materiais e todas as diárias."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -255,7 +266,7 @@
                       "band": "arquiteto",
                       "title": "Sobra planejada",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Desconte da receita os materiais e todas as diárias.",
+                      "help": "Confira prazo e resultado do pedido juntos. Desconte da receita os materiais e todas as diárias.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -268,7 +279,7 @@
                           "title": "Sobra planejada",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Desconte da receita os materiais e todas as diárias.",
+                          "tip": "Confira prazo e resultado do pedido juntos. Desconte da receita os materiais e todas as diárias.",
                           "done": [
                             {
                               "key": "oficina"
@@ -288,11 +299,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Confira prazo e resultado do pedido juntos. Desconte da receita os materiais e todas as diárias."
                         }
                       ],
                       "example": [["oficina", "1,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -334,8 +345,9 @@
               "objective": "Calcular o lucro previsto.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Desconte da receita os materiais e todas as diárias."
+                "Divida o lucro pela receita.",
+                "Use a venda como base da porcentagem.",
+                "Confira prazo e resultado do pedido juntos. Desconte da receita os materiais e todas as diárias."
               ],
               "rubricVersion": 1
             }
@@ -360,7 +372,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.8",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "Orçamento da gráfica",
         "description": "Determinar o custo máximo.",
@@ -374,7 +386,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Defina o teto dos gastos.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -382,7 +394,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Distribua os valores no orçamento.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -390,7 +402,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Determinar o custo máximo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -399,6 +411,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "2.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -410,10 +428,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Subtraia o lucro mínimo da receita para obter o limite de gastos."
-        ],
+        "homeGuidance": ["Compare os limites em separado e procure a interseção."],
         "professionalGuidance": [
+          "Rejeita propostas fora do prazo ou do ganho mínimo.",
+          "Compare os limites em separado e procure a interseção.",
           "Compare as estratégias usadas nas três rodadas. Subtraia o lucro mínimo da receita para obter o limite de gastos.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -435,8 +453,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Subtraia o lucro mínimo da receita para obter o limite de gastos."
+              "Reserve o lucro antes de contratar.",
+              "Papel por unidade e equipe por dia inteiro.",
+              "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -449,16 +468,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Subtraia o lucro mínimo da receita para obter o limite de gastos."],
+                    "prompt": "Defina o teto dos gastos.",
+                    "hints": ["Reserve o lucro antes de contratar."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s16-1",
                       "band": "arquiteto",
                       "title": "Orçamento da gráfica",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                      "goal": "Defina o teto dos gastos.",
+                      "help": "Reserve o lucro antes de contratar.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -470,8 +489,8 @@
                         {
                           "title": "Orçamento da gráfica",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                          "say": "Defina o teto dos gastos.",
+                          "tip": "Reserve o lucro antes de contratar.",
                           "done": [
                             {
                               "key": "oficina"
@@ -481,7 +500,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -491,11 +511,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Reserve o lucro antes de contratar."
                         }
                       ],
-                      "example": [["oficina", "0,0"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1"]],
+                      "explanation": "Acima desse teto o ganho ficaria menor que R$ 60."
                     }
                   }
                 },
@@ -518,16 +538,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Subtraia o lucro mínimo da receita para obter o limite de gastos."],
+                    "prompt": "Distribua os valores no orçamento.",
+                    "hints": ["Papel por unidade e equipe por dia inteiro."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s16-2",
                       "band": "arquiteto",
                       "title": "Orçamento da gráfica",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                      "goal": "Distribua os valores no orçamento.",
+                      "help": "Papel por unidade e equipe por dia inteiro.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -539,8 +559,8 @@
                         {
                           "title": "Orçamento da gráfica",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                          "say": "Distribua os valores no orçamento.",
+                          "tip": "Papel por unidade e equipe por dia inteiro.",
                           "done": [
                             {
                               "key": "oficina"
@@ -550,7 +570,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 16
+                        "scenario": 16,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -560,11 +581,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Papel por unidade e equipe por dia inteiro."
                         }
                       ],
-                      "example": [["oficina", "1,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "O orçamento inclui material e todas as diárias."
                     }
                   }
                 },
@@ -588,7 +609,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Subtraia o lucro mínimo da receita para obter o limite de gastos."],
+                    "hints": [
+                      "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -596,7 +619,7 @@
                       "band": "arquiteto",
                       "title": "Orçamento da gráfica",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                      "help": "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -609,7 +632,7 @@
                           "title": "Orçamento da gráfica",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Subtraia o lucro mínimo da receita para obter o limite de gastos.",
+                          "tip": "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos.",
                           "done": [
                             {
                               "key": "oficina"
@@ -629,11 +652,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos."
                         }
                       ],
                       "example": [["oficina", "1,2"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -675,8 +698,9 @@
               "objective": "Determinar o custo máximo.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Subtraia o lucro mínimo da receita para obter o limite de gastos."
+                "Reserve o lucro antes de contratar.",
+                "Papel por unidade e equipe por dia inteiro.",
+                "Confira prazo e resultado do pedido juntos. Subtraia o lucro mínimo da receita para obter o limite de gastos."
               ],
               "rubricVersion": 1
             }
@@ -701,7 +725,7 @@
     {
       "sourceNamespace": "informach.empreendedorismo",
       "key": "aq.oficina.9",
-      "contentVersion": 2,
+      "contentVersion": 4,
       "content": {
         "title": "A entrega da semana",
         "description": "Cumprir prazo e margem.",
@@ -715,7 +739,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Cumprir a meta da rodada 1 na Oficina de Ideias.",
+            "statement": "Marque os dois planos viáveis.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -723,7 +747,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Cumprir a meta da rodada 2 na Oficina de Ideias.",
+            "statement": "Compare as propostas viáveis.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -731,7 +755,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Cumprir a meta da rodada 3 na Oficina de Ideias.",
+            "statement": "Cumprir prazo e margem.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -740,6 +764,12 @@
         ],
         "skillsPracticed": ["comparar", "testar"],
         "curricularReferences": [
+          {
+            "framework": "EntreComp",
+            "code": "2.4",
+            "sourceDocument": "https://joint-research-centre.ec.europa.eu/document/download/bb290206-644e-4d0d-b6be-bb9fff85cef1_en?filename=EntreComp.pdf",
+            "practice": "playing"
+          },
           {
             "framework": "BNCC",
             "code": "EF08MA06",
@@ -751,10 +781,10 @@
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
-        "homeGuidance": [
-          "Peça que mostre a primeira escolha e explique como conferiu o resultado. Confira primeiro a data de entrega e depois o lucro restante."
-        ],
+        "homeGuidance": ["Compare os limites em separado e procure a interseção."],
         "professionalGuidance": [
+          "Rejeita propostas fora do prazo ou do ganho mínimo.",
+          "Compare os limites em separado e procure a interseção.",
           "Compare as estratégias usadas nas três rodadas. Confira primeiro a data de entrega e depois o lucro restante.",
           "Permita novas tentativas e pausas. Observe se a pessoa revê a decisão após o teste."
         ],
@@ -776,8 +806,9 @@
             "estimatedMinutes": 10,
             "prerequisites": [],
             "supports": [
-              "Ouça a orientação e teste outra ideia quando precisar.",
-              "Confira primeiro a data de entrega e depois o lucro restante."
+              "Confira as duas condições de cada plano.",
+              "Considere os valores como custos.",
+              "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante."
             ],
             "alternatives": ["Ouvir o pedido e usar os botões da tela."],
             "steps": [
@@ -790,16 +821,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Confira primeiro a data de entrega e depois o lucro restante."],
+                    "prompt": "Marque os dois planos viáveis.",
+                    "hints": ["Confira as duas condições de cada plano."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s17-1",
                       "band": "arquiteto",
                       "title": "A entrega da semana",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira primeiro a data de entrega e depois o lucro restante.",
+                      "goal": "Marque os dois planos viáveis.",
+                      "help": "Confira as duas condições de cada plano.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -811,8 +842,8 @@
                         {
                           "title": "A entrega da semana",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira primeiro a data de entrega e depois o lucro restante.",
+                          "say": "Marque os dois planos viáveis.",
+                          "tip": "Confira as duas condições de cada plano.",
                           "done": [
                             {
                               "key": "oficina"
@@ -822,7 +853,8 @@
                       ],
                       "workshop": {
                         "round": 1,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -832,11 +864,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Confira as duas condições de cada plano."
                         }
                       ],
-                      "example": [["oficina", "0,1"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "2,3"]],
+                      "explanation": "Os dois planos respeitam custo e prazo."
                     }
                   }
                 },
@@ -859,16 +891,16 @@
                   "interaction": {
                     "version": 1,
                     "kind": "faisca_game",
-                    "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Confira primeiro a data de entrega e depois o lucro restante."],
+                    "prompt": "Compare as propostas viáveis.",
+                    "hints": ["Considere os valores como custos."],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
                       "id": "of-aq-s17-2",
                       "band": "arquiteto",
                       "title": "A entrega da semana",
-                      "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira primeiro a data de entrega e depois o lucro restante.",
+                      "goal": "Compare as propostas viáveis.",
+                      "help": "Considere os valores como custos.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -880,8 +912,8 @@
                         {
                           "title": "A entrega da semana",
                           "app": "Oficina de Ideias",
-                          "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira primeiro a data de entrega e depois o lucro restante.",
+                          "say": "Compare as propostas viáveis.",
+                          "tip": "Considere os valores como custos.",
                           "done": [
                             {
                               "key": "oficina"
@@ -891,7 +923,8 @@
                       ],
                       "workshop": {
                         "round": 2,
-                        "scenario": 17
+                        "scenario": 17,
+                        "pratica": true
                       }
                     },
                     "solution": {
@@ -901,11 +934,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Considere os valores como custos."
                         }
                       ],
-                      "example": [["oficina", "1,2"]],
-                      "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                      "example": [["oficina", "1,2,0"]],
+                      "explanation": "Com receita igual, o menor custo resulta no maior lucro."
                     }
                   }
                 },
@@ -929,7 +962,9 @@
                     "version": 1,
                     "kind": "faisca_game",
                     "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                    "hints": ["Confira primeiro a data de entrega e depois o lucro restante."],
+                    "hints": [
+                      "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante."
+                    ],
                     "config": {
                       "mechanic": "simulador",
                       "version": 1,
@@ -937,7 +972,7 @@
                       "band": "arquiteto",
                       "title": "A entrega da semana",
                       "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "help": "Confira primeiro a data de entrega e depois o lucro restante.",
+                      "help": "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante.",
                       "apps": ["Oficina de Ideias"],
                       "model": "desktop",
                       "data": [],
@@ -950,7 +985,7 @@
                           "title": "A entrega da semana",
                           "app": "Oficina de Ideias",
                           "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                          "tip": "Confira primeiro a data de entrega e depois o lucro restante.",
+                          "tip": "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante.",
                           "done": [
                             {
                               "key": "oficina"
@@ -970,11 +1005,11 @@
                         {
                           "key": "oficina",
                           "accept": ["sim"],
-                          "hint": "Mude uma escolha e toque em Conferir."
+                          "hint": "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante."
                         }
                       ],
                       "example": [["oficina", "0,1"]],
-                      "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                      "explanation": "Você conferiu o pedido e alcançou a meta!"
                     }
                   }
                 },
@@ -1016,8 +1051,9 @@
               "objective": "Cumprir prazo e margem.",
               "prerequisites": ["Ter praticado o nível Intermediário."],
               "supports": [
-                "Ouça a orientação e teste outra ideia quando precisar.",
-                "Confira primeiro a data de entrega e depois o lucro restante."
+                "Confira as duas condições de cada plano.",
+                "Considere os valores como custos.",
+                "Confira prazo e resultado do pedido juntos. Confira primeiro a data de entrega e depois o lucro restante."
               ],
               "rubricVersion": 1
             }

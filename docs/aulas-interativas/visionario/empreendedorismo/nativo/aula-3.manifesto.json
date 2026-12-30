@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O tamanho da operação. Evitar copos ociosos. Mostre o bloco Faça você. Cobre-se pelo aluguel, mas a higienização vale para todo o lote. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: O tamanho da operação. Evitar copos ociosos. Cem copos disponíveis para sessenta aluguéis possíveis deixam quarenta sem uso. O lote inteiro ainda exige cuidado. Distinga capacidade, procura e uso efetivo em três barras. Mostre o menor limite. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Depois das três rodadas, abra Texto no computador simulado. Mostre como completar Registro com duas ou mais palavras e seis caracteres ao todo, reler, salvar e responder embaixo. Use um exemplo diferente de “Sinal de demanda”. Explique com este exemplo antes de pedir a tentativa. O uso fica limitado pela menor quantidade entre procura e capacidade. Para 30 reservas e 24 retiradas, seis não viraram uso. A taxa de retirada é 24 dividido por 30, ou 80%. A base é quem reservou. Demonstre os gestos nesta ordem, com outros dados. Ajuste o lote à procura prevista. Quantos copos ficam sem uso? Estime quantos pedidos ficarão sem copo."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote."
+        "text": "O uso fica limitado pela menor quantidade entre procura e capacidade. Para 30 reservas e 24 retiradas, seis não viraram uso. A taxa de retirada é 24 dividido por 30, ou 80%. A base é quem reservou."
       }
     },
     {
@@ -21,7 +21,7 @@
       "content": {
         "kind": "interactive",
         "title": "Oficina de Ideias",
-        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
+        "instructions": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo. Depois, abra Texto, complete o registro, salve e responda à pergunta.",
         "hints": [],
         "required": true,
         "activity": {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+              "title": "Entenda o pedido",
+              "rever": "Cada toque muda o lote em dez copos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Cobre-se pelo aluguel, mas a higienização vale para todo o lote."],
+                "prompt": "Ajuste o lote à procura prevista.",
+                "hints": ["Cada toque muda o lote em dez copos."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s3-1",
                   "band": "visionario",
                   "title": "O tamanho da operação",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                  "goal": "Ajuste o lote à procura prevista.",
+                  "help": "Cada toque muda o lote em dez copos.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "O tamanho da operação",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                      "say": "Ajuste o lote à procura prevista.",
+                      "tip": "Cada toque muda o lote em dez copos.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Cada toque muda o lote em dez copos."
                     }
                   ],
-                  "example": [["oficina", "70,5,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "6"]],
+                  "explanation": "A quantidade planejada coincide com a previsão."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+              "title": "Teste uma escolha",
+              "rever": "Desconte os aluguéis do lote.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Cobre-se pelo aluguel, mas a higienização vale para todo o lote."],
+                "prompt": "Quantos copos ficam sem uso?",
+                "hints": ["Desconte os aluguéis do lote."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s3-2",
                   "band": "visionario",
                   "title": "O tamanho da operação",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                  "goal": "Quantos copos ficam sem uso?",
+                  "help": "Desconte os aluguéis do lote.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "O tamanho da operação",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                      "say": "Quantos copos ficam sem uso?",
+                      "tip": "Desconte os aluguéis do lote.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Desconte os aluguéis do lote."
                     }
                   ],
-                  "example": [["oficina", "90,5,0"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "0"]],
+                  "explanation": "Mesmo sem uso, esses copos tiveram custo de preparo."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+              "title": "Confira o resultado",
+              "rever": "Subtraia a capacidade da demanda.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Cobre-se pelo aluguel, mas a higienização vale para todo o lote."],
+                "prompt": "Estime quantos pedidos ficarão sem copo.",
+                "hints": ["Subtraia a capacidade da demanda."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-vs-s3-3",
                   "band": "visionario",
                   "title": "O tamanho da operação",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                  "goal": "Estime quantos pedidos ficarão sem copo.",
+                  "help": "Subtraia a capacidade da demanda.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "O tamanho da operação",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Cobre-se pelo aluguel, mas a higienização vale para todo o lote.",
+                      "say": "Estime quantos pedidos ficarão sem copo.",
+                      "tip": "Subtraia a capacidade da demanda.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 3
+                    "scenario": 3,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,121 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Subtraia a capacidade da demanda."
                     }
                   ],
-                  "example": [["oficina", "50,5,0"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "20"]],
+                  "explanation": "Usar o lote inteiro não garante atender a todos."
+                }
+              }
+            },
+            {
+              "key": "aplicar",
+              "title": "Sinal de demanda",
+              "rever": "O denominador é o grupo que teve a oportunidade de retirar a reserva.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra Texto. Houve 90 visitas, 18 reservas e 12 retiradas. Proponha um teste para entender a perda entre reserva e retirada.",
+                "hints": [
+                  "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda."
+                ],
+                "config": {
+                  "mechanic": "simulador",
+                  "version": 1,
+                  "id": "uso-emp-visionario-3",
+                  "band": "visionario",
+                  "title": "Sinal de demanda",
+                  "goal": "Abra Texto. Houve 90 visitas, 18 reservas e 12 retiradas. Proponha um teste para entender a perda entre reserva e retirada.",
+                  "help": "Escreva duas ou mais palavras com pelo menos seis caracteres ao todo. Releia, salve e responda.",
+                  "apps": ["Texto", "Arquivos"],
+                  "model": "desktop",
+                  "data": [],
+                  "labels": [],
+                  "files": [],
+                  "pages": [],
+                  "fields": [
+                    {
+                      "id": "fim",
+                      "label": "Para medir retiradas entre reservas, qual é a base?",
+                      "choices": ["90 visitas", "18 reservas"]
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "title": "Registro",
+                      "app": "Texto",
+                      "say": "Houve 90 visitas, 18 reservas e 12 retiradas. Proponha um teste para entender a perda entre reserva e retirada.",
+                      "tip": "Use pelo menos duas palavras e seis caracteres no total. Confira se a frase atende ao pedido.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Salvar",
+                      "app": "Texto",
+                      "say": "Dê um nome e toque em Salvar. Registro 3 é um bom nome.",
+                      "tip": "O nome e o botão Salvar ficam no pé da janela.",
+                      "done": [
+                        {
+                          "key": "escreveu:0"
+                        },
+                        {
+                          "key": "criou:texto"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Responder",
+                      "say": "Releia o que você escreveu e responda embaixo.",
+                      "tip": "O denominador é o grupo que teve a oportunidade de retirar a reserva.",
+                      "done": [
+                        {
+                          "key": "respondeu"
+                        }
+                      ]
+                    }
+                  ],
+                  "write": {
+                    "title": "Sinal de demanda",
+                    "lines": ["Registro:"],
+                    "name": "Registro 3"
+                  }
+                },
+                "solution": {
+                  "mechanic": "simulador",
+                  "id": "uso-emp-visionario-3",
+                  "rules": [
+                    {
+                      "key": "escreveu:0",
+                      "accept": ["sim"],
+                      "hint": "Complete Registro com duas ou mais palavras e pelo menos seis caracteres ao todo."
+                    },
+                    {
+                      "key": "criou:texto",
+                      "accept": ["sim"],
+                      "hint": "O texto ainda não foi salvo em Este PC."
+                    },
+                    {
+                      "key": "campo:fim",
+                      "accept": ["18 reservas"],
+                      "hint": "O denominador é o grupo que teve a oportunidade de retirar a reserva."
+                    }
+                  ],
+                  "example": [
+                    [
+                      "rascunho:Texto",
+                      "Registro:Variar o horário de retirada e comparar as desistências."
+                    ],
+                    [
+                      "salvar:pc",
+                      "texto|Registro 3|Registro:Variar o horário de retirada e comparar as desistências."
+                    ],
+                    ["campo:fim", "18 reservas"]
+                  ],
+                  "explanation": "O denominador é o grupo que teve a oportunidade de retirar a reserva."
                 }
               }
             }

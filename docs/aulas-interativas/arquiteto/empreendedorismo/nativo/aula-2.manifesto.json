@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O ritmo da equipe. Calcular a capacidade necessária. Mostre o bloco Faça você. Compare a quantidade que a equipe consegue entregar com o pedido. Mostre uma escolha na Oficina de Ideias, toque em Conferir e use a resposta do Zappy para decidir o que mudar."
+      "plannedVideo": "Título: O ritmo da equipe. Calcular a capacidade necessária. Uma equipe faz 18 unidades por dia. Em dois dias, consegue prometer 40? Verifique o volume antes do orçamento. Mostre a barra chegando a 36 e a diferença para a meta. Compare com outro ritmo. No quadro da Oficina, mostre um teste que falha e leia o sinal que explica por quê. Mude só a escolha necessária. Aponte Conferir no lugar real e mostre o resultado. Compare o antes e o depois na mesma escala. Dê tempo de observar a consequência. Explique com este exemplo antes de pedir a tentativa. Divida a quantidade pela capacidade diária e arredonde para cima. A 12 por dia, 25 unidades ocupam três dias. Para terminar em dois, a equipe precisa fazer pelo menos 13 por dia. Teste multiplicando pelo prazo. Demonstre os gestos nesta ordem, com outros dados. Quantos dias inteiros de produção? Que equipe atende em dois dias? Ajuste a capacidade mínima diária."
     },
     {
       "key": "orientacao",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Compare a quantidade que a equipe consegue entregar com o pedido."
+        "text": "Divida a quantidade pela capacidade diária e arredonde para cima. A 12 por dia, 25 unidades ocupam três dias. Para terminar em dois, a equipe precisa fazer pelo menos 13 por dia. Teste multiplicando pelo prazo."
       }
     },
     {
@@ -29,21 +29,21 @@
           "momentos": [
             {
               "key": "rodada-1",
-              "title": "Para começar",
-              "rever": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+              "title": "Entenda o pedido",
+              "rever": "Verifique se sobra algo depois dos dias completos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                "prompt": "Quantos dias inteiros de produção?",
+                "hints": ["Verifique se sobra algo depois dos dias completos."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s2-1",
                   "band": "arquiteto",
                   "title": "O ritmo da equipe",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                  "goal": "Quantos dias inteiros de produção?",
+                  "help": "Verifique se sobra algo depois dos dias completos.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -55,8 +55,8 @@
                     {
                       "title": "O ritmo da equipe",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "say": "Quantos dias inteiros de produção?",
+                      "tip": "Verifique se sobra algo depois dos dias completos.",
                       "done": [
                         {
                           "key": "oficina"
@@ -66,7 +66,8 @@
                   ],
                   "workshop": {
                     "round": 1,
-                    "scenario": 2
+                    "scenario": 2,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -76,31 +77,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Verifique se sobra algo depois dos dias completos."
                     }
                   ],
-                  "example": [["oficina", "1,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "3"]],
+                  "explanation": "O planejamento reserva os dias necessários."
                 }
               }
             },
             {
               "key": "rodada-2",
-              "title": "Outro pedido",
-              "rever": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+              "title": "Teste uma escolha",
+              "rever": "Multiplique cada capacidade por dois.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                "prompt": "Que equipe atende em dois dias?",
+                "hints": ["Multiplique cada capacidade por dois."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s2-2",
                   "band": "arquiteto",
                   "title": "O ritmo da equipe",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                  "goal": "Que equipe atende em dois dias?",
+                  "help": "Multiplique cada capacidade por dois.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -112,8 +113,8 @@
                     {
                       "title": "O ritmo da equipe",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "say": "Que equipe atende em dois dias?",
+                      "tip": "Multiplique cada capacidade por dois.",
                       "done": [
                         {
                           "key": "oficina"
@@ -123,7 +124,8 @@
                   ],
                   "workshop": {
                     "round": 2,
-                    "scenario": 2
+                    "scenario": 2,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -133,31 +135,31 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Multiplique cada capacidade por dois."
                     }
                   ],
-                  "example": [["oficina", "0,2"]],
-                  "explanation": "Meta atingida! Pense no que funcionou antes de seguir."
+                  "example": [["oficina", "1"]],
+                  "explanation": "A equipe atende sem reservar capacidade desnecessária."
                 }
               }
             },
             {
               "key": "rodada-3",
-              "title": "Última rodada",
-              "rever": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+              "title": "Confira o resultado",
+              "rever": "Teste se uma unidade a menos por dia basta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                "hints": ["Compare a quantidade que a equipe consegue entregar com o pedido."],
+                "prompt": "Ajuste a capacidade mínima diária.",
+                "hints": ["Teste se uma unidade a menos por dia basta."],
                 "config": {
                   "mechanic": "simulador",
                   "version": 1,
                   "id": "of-aq-s2-3",
                   "band": "arquiteto",
                   "title": "O ritmo da equipe",
-                  "goal": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                  "help": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                  "goal": "Ajuste a capacidade mínima diária.",
+                  "help": "Teste se uma unidade a menos por dia basta.",
                   "apps": ["Oficina de Ideias"],
                   "model": "desktop",
                   "data": [],
@@ -169,8 +171,8 @@
                     {
                       "title": "O ritmo da equipe",
                       "app": "Oficina de Ideias",
-                      "say": "Faça suas escolhas e toque em Conferir. Dá para mudar e tentar de novo.",
-                      "tip": "Compare a quantidade que a equipe consegue entregar com o pedido.",
+                      "say": "Ajuste a capacidade mínima diária.",
+                      "tip": "Teste se uma unidade a menos por dia basta.",
                       "done": [
                         {
                           "key": "oficina"
@@ -180,7 +182,8 @@
                   ],
                   "workshop": {
                     "round": 3,
-                    "scenario": 2
+                    "scenario": 2,
+                    "pratica": true
                   }
                 },
                 "solution": {
@@ -190,11 +193,11 @@
                     {
                       "key": "oficina",
                       "accept": ["sim"],
-                      "hint": "Mude uma escolha e toque em Conferir."
+                      "hint": "Teste se uma unidade a menos por dia basta."
                     }
                   ],
-                  "example": [["oficina", "1,1"]],
-                  "explanation": "Você cumpriu as três metas! Que escolha fez a diferença?"
+                  "example": [["oficina", "10"]],
+                  "explanation": "Uma fração de unidade exige arredondar para cima."
                 }
               }
             }
