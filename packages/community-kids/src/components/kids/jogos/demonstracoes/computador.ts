@@ -1,0 +1,357 @@
+import type { SimConfig } from '@sistemazero/core/activity-games/simulador'
+import { type PassoDaDemonstracao, type RoteiroDaDemonstracao, toca } from './tipos'
+
+const escolher = (...choices: string[]) => [
+  { id: 'fim', label: 'Escolha uma figura', inside: true, choices },
+]
+
+/** Uma mesa descartável. Só a faixa e o tipo de ferramenta vêm da missão.
+ * Não copia enunciados, arquivos, respostas ou o histórico da criança. */
+export function roteiroDoComputador(c: SimConfig): RoteiroDaDemonstracao | null {
+  if (!/^lab-[012]-[012]-[012]-0$/.test(c.id)) return null
+  const app = c.apps[0]
+  if (!app) return null
+  const pequeno = c.band === 'faisca'
+  const mostrar = (
+    dados: Partial<SimConfig>,
+    primeiro: PassoDaDemonstracao,
+    ...mais: PassoDaDemonstracao[]
+  ): RoteiroDaDemonstracao => ({
+    exemplo: {
+      mechanic: 'simulador',
+      version: 1,
+      id: 'exemplo-laboratorio',
+      band: c.band,
+      apps: [app],
+      files: [],
+      pages: [],
+      fields: [],
+      data: [],
+      labels: [],
+      model: 'desktop',
+      title: 'Veja como funciona',
+      goal: primeiro.fala,
+      help: primeiro.fala,
+      ...dados,
+    },
+    passos: [primeiro, ...mais],
+  })
+  switch (app) {
+    case 'Arquivos': {
+      const files: SimConfig['files'] = [
+        { id: 'caixa', name: 'Caixa', kind: 'pasta', folder: 'pc', body: '' },
+        { id: 'lua', name: 'Lua', kind: 'imagem', folder: 'pc', body: '', art: 'lua' },
+        { id: 'pipa', name: 'Pipa', kind: 'imagem', folder: 'pc', body: '', art: 'pipa' },
+        { id: 'arvore', name: 'Árvore', kind: 'imagem', folder: 'pc', body: '', art: 'arvore' },
+      ]
+      return pequeno
+        ? mostrar(
+            { files },
+            toca(/Pipa/, 'Toco na pipa.', 650),
+            toca('Guardar Pipa em Caixa', 'Agora toco na caixa. A pipa ficou guardada!'),
+          )
+        : mostrar(
+            { files },
+            toca(/Pipa/, 'Seleciono a imagem da pipa.', 750),
+            toca(/^Copiar/, 'Copiar deixa o original no lugar.'),
+          )
+    }
+    case 'Navegador': {
+      const words = [
+        { nome: 'Lua', art: 'lua' },
+        { nome: 'Pipa', art: 'pipa' },
+        { nome: 'Árvore', art: 'arvore' },
+      ]
+      const pages = [...words, { nome: 'Vento', art: 'vento' }].map(({ nome, art }) => ({
+        id: art,
+        title: nome,
+        author: 'Zappy',
+        date: 'Hoje',
+        body: nome === 'Vento' ? 'O vento ajuda a pipa a subir.' : `Uma figura de ${nome}.`,
+        source: 'zappy',
+        tags: art === 'vento' ? 'pipa vento' : nome.toLowerCase(),
+        art,
+      }))
+      if (!pequeno && c.band !== 'explorador') {
+        // Nas faixas que digitam, começar com a pesquisa feita, sem simular o teclado.
+        return {
+          ...mostrar(
+            { model: 'pesquisa', pages },
+            toca(/^Vento/, 'Entre os resultados de “pipa”, abro o texto sobre o vento.'),
+          ),
+          buscaInicial: 'Pipa',
+        }
+      }
+      return mostrar(
+        { model: 'pesquisa', words, pages },
+        toca(
+          /^Pipa$/i,
+          pequeno ? 'Toco na pipa para procurar.' : 'Escolho uma palavra para pesquisar.',
+          950,
+        ),
+        toca(/^Vento/, pequeno ? 'Olha o vento que faz a pipa voar!' : 'Abro um dos resultados.'),
+      )
+    }
+    case 'Desenho': {
+      const coracao = '010010111111111111011110001100000000'
+      return mostrar(
+        {
+          draw: {
+            size: 6,
+            colors: ['azul', 'vermelho'],
+            model: coracao.replaceAll('1', '2'),
+            start: '020020222222220222022220002200000000',
+          },
+        },
+        toca('Vermelho', 'Escolho o vermelho.', 550),
+        toca('Linha 3, coluna 3, vazio', 'Pinto o quadradinho que falta.'),
+      )
+    }
+    case 'Mensagens':
+      return mostrar(
+        { mail: { to: 'Helena', notes: ['Recebi o aviso.', 'Qual é o horário?'] } },
+        toca('Qual é o horário?', 'Escolho a mensagem e confiro o destinatário antes de enviar.'),
+      )
+    case 'Ajustes':
+      return mostrar({ offline: true }, toca(/Internet/, 'Ativo a conexão nos ajustes.'))
+    case 'Slides':
+      return mostrar(
+        { slides: { asks: ['Tema', 'Data'], ready: ['Feira de artes', 'Sexta na escola'] } },
+        toca(/Sexta na escola/, 'Seleciono a miniatura para ver o segundo slide.'),
+      )
+  }
+  const p = c.panel
+  switch (p?.tipo) {
+    case 'tabela':
+      return mostrar(
+        {
+          model: 'tabela',
+          panel: {
+            tipo: 'tabela',
+            titulo: 'Livros emprestados',
+            colunas: ['Dia', 'Livros'],
+            linhas: [
+              { nome: 'Seg', valores: [5] },
+              { nome: 'Ter', valores: [12] },
+              { nome: 'Qua', valores: [8] },
+            ],
+            coluna: 1,
+            comandos: ['grafico', 'soma'],
+          },
+        },
+        toca(/Gráfico/i, 'Transformo os números em barras para comparar os dias.'),
+      )
+    case 'canteiro':
+      return p.modo === 'plantar'
+        ? mostrar(
+            {
+              model: 'geometria',
+              panel: { tipo: 'canteiro', modo: 'plantar', colunas: 4, linhas: 2 },
+            },
+            toca('Quadrado 2, vazio', 'Toco num quadrado e nasce uma flor!', 700),
+            toca('Quadrado 3, vazio', 'Mais um toque, mais uma flor.'),
+          )
+        : mostrar(
+            {
+              model: 'geometria',
+              panel: { tipo: 'canteiro', modo: 'medir', colunas: 7, linhas: 5 },
+            },
+            toca('3 de largura e 2 de altura', 'Escolho um canto e vejo as medidas do retângulo.'),
+          )
+    case 'clima':
+      if (p.modo === 'figuras')
+        return mostrar(
+          {
+            model: 'temperatura',
+            fields: escolher('Sol', 'Chuva', 'Nuvem'),
+            panel: {
+              tipo: 'clima',
+              modo: 'figuras',
+              dias: [
+                { nome: 'Sol', tempo: 'sol' },
+                { nome: 'Chuva', tempo: 'chuva' },
+                { nome: 'Nuvem', tempo: 'nuvem' },
+              ],
+            },
+          },
+          toca('Chuva', 'Toco na nuvem com gotinhas de chuva.'),
+        )
+      if (p.modo === 'semana')
+        return mostrar(
+          {
+            model: 'temperatura',
+            panel: {
+              tipo: 'clima',
+              modo: 'semana',
+              dias: [
+                { nome: 'Seg', tempo: 'sol' },
+                { nome: 'Ter', tempo: 'vento' },
+                { nome: 'Qua', tempo: 'nuvem' },
+                { nome: 'Qui', tempo: 'sol' },
+              ],
+            },
+          },
+          toca('Ter', 'Toco na terça para marcar o dia de vento.'),
+        )
+      return mostrar(
+        {
+          model: 'temperatura',
+          panel: {
+            tipo: 'clima',
+            modo: 'faixas',
+            dias: [
+              { nome: 'Seg', min: 13, max: 20 },
+              { nome: 'Ter', min: 15, max: 26 },
+              { nome: 'Qua', min: 12, max: 19 },
+            ],
+          },
+        },
+        toca('Ter', 'Seleciono um dia para ver a mínima e a máxima.'),
+      )
+    case 'votos':
+      return mostrar(
+        {
+          model: 'votos',
+          panel: {
+            tipo: 'votos',
+            modo: p.modo,
+            opcoes: [
+              { nome: 'Milho', art: 'milho' },
+              { nome: 'Queijo', art: 'queijo' },
+            ],
+            ja: [2, 2],
+            fila: [{ quem: 'Dedé', opcao: 1 }],
+          },
+        },
+        toca(/Queijo/, 'Dedé escolheu queijo. Toco no queijo para registrar o voto.'),
+      )
+    case 'compra':
+      return mostrar(
+        {
+          model: 'loja',
+          fields: escolher('Bolo', 'Pipa'),
+          panel: {
+            tipo: 'compra',
+            tem: 4,
+            itens: [
+              { nome: 'Bolo', art: 'bolo', preco: 3 },
+              { nome: 'Pipa', art: 'pipa', preco: 6 },
+            ],
+          },
+        },
+        toca(/Bolo/, 'Tenho quatro moedas. Dá para comprar o bolo!'),
+      )
+    case 'lojas':
+      return mostrar(
+        {
+          model: 'loja',
+          fields: escolher('Loja A', 'Loja B'),
+          panel: {
+            tipo: 'lojas',
+            lojas: [
+              { nome: 'Loja A', itens: [{ nome: 'Bolo', art: 'bolo', preco: 4 }] },
+              { nome: 'Loja B', itens: [{ nome: 'Bolo', art: 'bolo', preco: 3 }] },
+            ],
+          },
+        },
+        toca(/Loja B/, 'Comparo os totais e escolho o bolo mais barato.'),
+      )
+    case 'carrinhos':
+      return mostrar(
+        {
+          model: 'loja',
+          panel: {
+            tipo: 'carrinhos',
+            nome: 'Loja',
+            lojas: [
+              {
+                linhas: [
+                  { nome: 'Caderno', valor: 15 },
+                  { nome: 'Entrega', valor: 4 },
+                ],
+              },
+              {
+                linhas: [
+                  { nome: 'Caderno', valor: 18 },
+                  { nome: 'Entrega', valor: 2 },
+                ],
+              },
+            ],
+          },
+        },
+        toca(/Loja A/, 'Abro o total para conferir o preço com a entrega.'),
+      )
+    case 'cofre':
+      return mostrar(
+        { model: 'banco', panel: { tipo: 'cofre', moedas: 4 } },
+        toca('Moeda 2', 'Toco numa moeda. Ela vai para o cofrinho!'),
+      )
+    case 'faltam':
+      return mostrar(
+        {
+          model: 'banco',
+          panel: { tipo: 'faltam', art: 'pipa', nome: 'Pipa', preco: 4, tem: 2 },
+          fields: escolher('1', '2', '3'),
+        },
+        toca('2', 'Conto os espaços vazios. Faltam duas moedas!'),
+      )
+    case 'semanas':
+      return mostrar(
+        { model: 'banco', panel: { tipo: 'semanas', inicio: 2, porSemana: 3, max: 5 } },
+        toca('Mais uma semana', 'Avanço uma semana para ver quanto juntei.'),
+      )
+    case 'notas':
+      return mostrar(
+        {
+          model: 'banco',
+          panel: { tipo: 'notas', notas: [5, 2, 10], nome: 'Pipa', art: 'pipa', preco: 12 },
+        },
+        toca(/10/, 'Escolho uma nota e vejo quanto já paguei.'),
+      )
+    case 'periodos':
+      return mostrar(
+        {
+          model: 'juros',
+          panel: {
+            tipo: 'periodos',
+            nome: 'Meses',
+            inicio: 50,
+            max: 6,
+            conta: { tipo: 'soma', valor: 10 },
+            rotulo: 'Saldo',
+          },
+        },
+        toca('Aumentar Meses', 'Avanço um mês para ver o saldo depois do depósito.'),
+      )
+    case 'momentos':
+      return mostrar(
+        {
+          model: 'bolsa',
+          panel: {
+            tipo: 'momentos',
+            itens: [
+              { nome: 'Compra', valor: -50 },
+              { nome: 'Venda', valor: 55 },
+            ],
+          },
+        },
+        toca(/Compra/, 'Abro a compra para conferir a saída de dinheiro.'),
+      )
+    case 'jornal':
+      return mostrar(
+        {
+          model: 'jornal',
+          panel: {
+            tipo: 'jornal',
+            edicoes: [
+              { nome: 'Maio', manchete: 'Feira de livros', texto: 'Foram vendidos 42 livros.' },
+              { nome: 'Junho', manchete: 'Novos leitores', texto: 'Foram vendidos 57 livros.' },
+            ],
+          },
+        },
+        toca(/^Junho/, 'Mudo a edição para consultar os dados de junho.'),
+      )
+    default:
+      return null
+  }
+}

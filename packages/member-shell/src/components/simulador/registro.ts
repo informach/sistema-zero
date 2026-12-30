@@ -9,6 +9,7 @@ import {
   type SimConfig,
 } from '@sistemazero/core/activity-games/simulador'
 import { useMemo } from 'react'
+import { orientacaoDaBusca } from './busca-em-figuras'
 
 export type JogadaDoComputador = Extract<FaiscaGamePlay, { mechanic: 'simulador' }>
 
@@ -89,6 +90,20 @@ export function escolhasDe(c: SimConfig, play: Pick<JogadaDoComputador, 'steps'>
 export function pedidoDoPasso(c: SimConfig, s: Machine) {
   if (!c.steps?.length) return null
   const { passo } = passosDaMissao(c, s)
+  if (c.band === 'faisca' && passo?.app === 'Navegador') {
+    const busca = orientacaoDaBusca(passo, s)
+    if (busca) return { pergunta: busca.pergunta, dica: busca.dica }
+  }
+  if (
+    c.band === 'faisca' &&
+    passo?.app === 'Ajustes' &&
+    passo.done.some(({ key }) => key === 'saida')
+  ) {
+    return {
+      pergunta: `${c.goal} Toque em uma das duas figuras para escolher como ouvir.`,
+      dica: passo.tip,
+    }
+  }
   return { pergunta: passo?.say ?? PRONTO_PARA_CONFERIR, dica: passo?.tip ?? null }
 }
 

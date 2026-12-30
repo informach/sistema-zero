@@ -253,12 +253,18 @@ export function AberturaDoJogoDaTrilha({
   /** A telinha acabou (ou o jogo não tem uma): a hora de chamar para o botão. */
   const [suaVez, setSuaVez] = useState(!roteiro)
   const chamar = useCallback(() => setSuaVez(true), [])
+  const rever = useCallback(() => {
+    ouviu.current = true
+    setSuaVez(false)
+  }, [])
   const ouviu = useRef(false)
   const abre = acao.tipo !== 'fechado' && acao.tipo !== 'mudou'
 
   const convite = jogo.desafio
     ? `São ${QUANTAS[total] ?? total} histórias. Escute e mostre a sua escolha!`
-    : (jogo.pagina?.fala ?? content.startingInstructions)
+    : roteiro?.exemplo.mechanic === 'simulador' && faisca
+      ? 'Olhe a mãozinha. Depois é a sua vez!'
+      : (jogo.pagina?.fala ?? content.startingInstructions)
   const parou = feitas.indexOf(false) + 1
   // Na Faísca a fala é sempre a do jogo: a volta aparece no nome do botão. No desafio, a história em
   // que a criança parou também é dita.
@@ -324,7 +330,12 @@ export function AberturaDoJogoDaTrilha({
             }
             telinha={
               roteiro ? (
-                <DemonstracaoDoJogo roteiro={roteiro} lugar={jogo.lugar} onFim={chamar} />
+                <DemonstracaoDoJogo
+                  roteiro={roteiro}
+                  lugar={jogo.lugar}
+                  onFim={chamar}
+                  onRever={rever}
+                />
               ) : null
             }
             acao={

@@ -33,7 +33,12 @@ export function acharAlvo(
   { alvo, n = 0 }: Pick<PassoDaDemonstracao, 'alvo' | 'n'>,
 ): Element | null {
   const serve = (peca: Element) => {
-    const nome = (peca.getAttribute('aria-label') ?? peca.textContent ?? '').trim()
+    const nome = (
+      peca.getAttribute('aria-label') ??
+      (peca.textContent?.trim() ||
+        peca.querySelector('[aria-label]')?.getAttribute('aria-label') ||
+        '')
+    ).trim()
     return typeof alvo === 'string' ? nome === alvo : alvo.test(nome)
   }
   const pecas = [...caixa.querySelectorAll('button, [role="button"], [role="checkbox"]')]
@@ -53,7 +58,7 @@ export function tocar(peca: Element) {
  * pedido. Os passos pulados saem de uma vez, sem a mão.
  */
 function JogadaComMao({
-  roteiro: { exemplo, passos },
+  roteiro: { exemplo, passos, buscaInicial },
   passo,
   onFeito,
   moldura,
@@ -65,10 +70,30 @@ function JogadaComMao({
   moldura: (pecas: ReactNode) => ReactNode
 }) {
   const palco = useRef<HTMLDivElement>(null)
-  const [state, setState] = useState<ActivityFaiscaGameState>(() => createFaiscaGameState(exemplo))
+  const [state, setState] = useState<ActivityFaiscaGameState>(() => {
+    const inicial = createFaiscaGameState(exemplo)
+    if (buscaInicial && inicial.play.mechanic === 'simulador') {
+      return { ...inicial, play: { ...inicial.play, steps: [['busca', buscaInicial]] } }
+    }
+    return inicial
+  })
   const [feitos, setFeitos] = useState(0)
   const [mao, setMao] = useState<{ x: number; y: number } | null>(null)
   const [tocando, setTocando] = useState(false)
+  const [pronto, setPronto] = useState(exemplo.mechanic !== 'simulador')
+  // O computador é carregado sob demanda. Em uma conexão lenta a mão precisa esperar
+  // a janela aparecer antes de começar a contar o tempo da primeira jogada.
+  useEffect(() => {
+    const caixa = palco.current
+    if (pronto || !caixa) return
+    const verificar = () => {
+      if (caixa.querySelector('.kz-computador')) setPronto(true)
+    }
+    const observador = new MutationObserver(verificar)
+    observador.observe(caixa, { childList: true, subtree: true })
+    verificar()
+    return () => observador.disconnect()
+  }, [pronto])
   const feito = useRef(onFeito)
   feito.current = onFeito
   const atual = passos[passo]
@@ -87,7 +112,7 @@ function JogadaComMao({
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: os relógios são os deste passo
   useEffect(() => {
-    if (!chegou || !atual) return
+    if (!pronto || !chegou || !atual) return
     const relogios: ReturnType<typeof setTimeout>[] = []
     const depois = (ms: number, acao: () => void) => relogios.push(setTimeout(acao, ms))
     const inicio = passo ? ENTRE : ANTES
@@ -113,7 +138,7 @@ function JogadaComMao({
       relogios.forEach(clearTimeout)
       setTocando(false)
     }
-  }, [chegou, passo, atual])
+  }, [pronto, chegou, passo, atual])
 
   return (
     <div ref={palco} inert className="relative flex min-w-0 flex-1 flex-col self-stretch">
@@ -151,10 +176,12 @@ export function DemonstracaoDoJogo({
   roteiro,
   lugar,
   onFim,
+  onRever,
 }: {
   roteiro: RoteiroDaDemonstracao
   lugar?: LugarDoPalco
   onFim: () => void
+  onRever: () => void
 }) {
   const [{ vez, passo }, setAndamento] = useState({ vez: 0, passo: 0 })
   const { exemplo, passos } = roteiro
@@ -164,11 +191,16 @@ export function DemonstracaoDoJogo({
   const larga = isExploradorGame(exemplo) && exemplo.mechanic !== 'aula_exp_ano'
   return (
     <Telinha
+      data-exemplo-laboratorio={exemplo.mechanic === 'simulador' || undefined}
+      titulo={exemplo.mechanic === 'simulador' ? 'Veja como fazer' : undefined}
       data-demonstracao={acabou ? 'fim' : passo}
       data-aponta={atual?.aponta ? passo : undefined}
       legenda={(atual ?? passos.at(-1))?.fala}
-      lugar={lugar}
-      deNovo={() => setAndamento({ vez: vez + 1, passo: 0 })}
+      lugar={exemplo.mechanic === 'simulador' && exemplo.band === 'faisca' ? 'atelie' : lugar}
+      deNovo={() => {
+        onRever()
+        setAndamento({ vez: vez + 1, passo: 0 })
+      }}
     >
       <JogadaComMao
         key={vez}
