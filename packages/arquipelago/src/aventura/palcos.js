@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { centroDoRio, onda } from './aguas'
 import { desenho, especies, percurso, proxima, rotaRio, sequencia, tem } from './autoria'
+import { moldura } from './cartoes'
 import { locais } from './expedicoes'
 import { montarFeira } from './feira'
 import { atracoes } from './passeios'
@@ -92,10 +93,30 @@ export function palco(c) {
     const luzes = lista(6, () => luz(grupo, 0, 0, 0, 0.3))
     const lumi = obj('estrelaMar', 0, 0.5, 0, 0.68)
     const buzio = obj('casco', 0, 0.18, 0, 0.56)
+    const folhasDoVale = id === 2 ? lista(3, (j) => obj('leaf', -4, 1.9, 5 - j * 4, 1.72)) : []
+    const sapo = id === 2 ? obj('sapo', -4, 0, 0, 0.79) : null
+    const sinalDoCais = lista(3, (j) => marca(0, 2, 0, j, 0.55))
     return (d, t, a) => {
       const rio = id === 0
       const f = a ? avanco(a, 7) : (t / 10) % 1
-      const plano = rio ? d : { cais: 1, curva: 0, final: 2 }
+      const plano = rio ? d : (porId[0]?.desenhos?.atual ?? { cais: 1, curva: 0, final: 2 })
+      const vale = porId[1]?.desenhos?.atual
+      sinalDoCais.forEach((m, j) => {
+        m.visible = plano.sinal === j
+        m.position.set(
+          (plano.cais - 1) * 3.2 + (rio ? centroDoRio(z + 10) - x : 0),
+          2.7,
+          rio ? 10 : 7,
+        )
+      })
+      folhasDoVale.forEach((m, i) => {
+        m.visible = !!vale && tem(vale.folhas, i) && !tem(d.baixo, i)
+      })
+      if (sapo) {
+        sapo.visible = !!vale
+        const u = Math.min(f, tem(d.baixo, 1) ? 0.32 : 1)
+        sapo.position.set(-3.2, 0.28 + 0.35 * Math.abs(sin(PI * u * 7)), 5 - 9 * u)
+      }
       const rota = (k, outra = false) => {
         const b = rio ? 11 - 20 * k : 8 - 14 * k
         return [
@@ -126,7 +147,7 @@ export function palco(c) {
       for (const [j, o] of trilha.entries()) {
         const [ax, az] = rota(j / 21)
         o.position.set(ax, 0.24, az)
-        const [bx, bz] = rota(j / 21, true)
+        const [bx, bz] = rio ? rota(j / 21, true) : [ax, az]
         outra[j].visible = rio && !!d.ensaio
         outra[j].position.set(bx, 0.29, bz)
       }
@@ -319,12 +340,13 @@ export function palco(c) {
     const molduras = lista(3, (i) => {
       bloco((i - 1) * 4, 2, 0, 3.7, 3.6, 0.3, 0xa45427)
       bloco((i - 1) * 4, 2, 0.19, 3.3, 3.2, 0.2, 0xfff4cc)
-      return selo((i - 1) * 4, 2, 0.38, 1.3)
+      bloco((i - 1) * 4, 3.95, 0, 1.32, 0.16, 0.65, 0xfcb831)
+      return moldura(grupo, (i - 1) * 4, 2, 0.31, 3.2)
     })
     return (d) =>
       molduras.forEach((f, i) => {
         const obra = porId[d['quadro' + i]]
-        f(obra?.atual && tem(d.ensaio, i) ? obra.atual[1] : -1)
+        f(tem(d.ensaio, i) ? obra : null, tem(d.versoes, i) ? 'primeira' : 'atual')
       })
   }
   return natureza(c, ponto, marca)
@@ -523,11 +545,24 @@ function natureza({ id, bloco, obj, luz, grupo }, ponto, marca) {
   }
   if (id === 19) {
     const lado = obj('arcoSelva', 0, 0, 1, 4.1)
-    const reflexo = marca(0, 2, -3, 2, 1.4)
+    // Dois meios discos em planos diferentes só se completam na linha de visão do banco.
+    const metades = [0, 1].map((i) => {
+      const objeto = new T.Mesh(
+        new T.RingGeometry(0.67, 1.07, 32, 1, -PI / 2 + i * PI, PI),
+        new T.MeshBasicMaterial({ color: i ? 0xfff2a0 : 0xffcf56, side: T.DoubleSide }),
+      )
+      grupo.add(objeto)
+      return objeto
+    })
+    const reflexo = marca(0, 0.17, -1.1, 2, 0.95)
+    reflexo.rotation.x = -PI / 2
     const agua = ponto(0, 0.12, 0, 3.2, 0x4dc4df)
     return (d) => {
       lado.position.x = (d.angulo - 1) * 2
-      reflexo.visible = !!d.banco
+      metades[0].position.set(lado.position.x, 2.86, 1)
+      metades[1].position.set(0, 2.47, -3.7)
+      metades[1].scale.setScalar(12.7 / 8)
+      reflexo.visible = !!d.banco && d.angulo === 1
       agua.scale.x = d.banco ? 3.5 : 2.7
     }
   }
