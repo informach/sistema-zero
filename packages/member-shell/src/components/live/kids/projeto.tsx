@@ -146,7 +146,12 @@ function Barra({ guardado, ocupado, mudo, onSom, onGuardar, recuperacao }: Props
         estado={aqui ? 'aqui' : guardado === 'saved' ? 'guardado' : 'guardando'}
         className="mr-auto"
       />
-      <BotaoDePainel icone={mudo ? VolumeX : Volume2} aria-pressed={!mudo} onClick={onSom}>
+      <BotaoDePainel
+        className="kz-sala__som"
+        icone={mudo ? VolumeX : Volume2}
+        aria-pressed={!mudo}
+        onClick={onSom}
+      >
         {mudo ? 'Som do jogo desligado' : 'Som do jogo ligado'}
       </BotaoDePainel>
       {onGuardar ? (

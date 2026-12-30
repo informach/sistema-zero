@@ -16,6 +16,7 @@ export const proxy = createMemberProxy({
   // `/oficinas`: as oficinas ao vivo (cursos ao vivo, 14/10/2026) e a sala de cada encontro.
   // `/cursos` segue protegido: o detalhe do curso e as aulas (`/cursos/<slug>`) ficaram lá.
   protectedPrefixes: [
+    '/mais',
     '/aprender',
     '/cursos',
     '/minha-familia',

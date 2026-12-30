@@ -549,11 +549,11 @@ test('sem criança: cada leitura própria falha sozinha e nunca vira zero', asyn
   expect(home.criacao).toEqual({ state: 'falhou' })
   expect(home.mural).toEqual({ state: 'falhou' })
   expect(home.recados.threads.state).toBe('ok')
-  // Com criança, as boas-vindas e a criação não são lidas; o Mural, só sem curso em andamento
+  // Com criança, as preferências continuam disponíveis e a criação não é lida; o Mural, só sem curso em andamento
   // (prancha InicioSemCurso).
   reset()
   const semCurso = await inicio()
-  expect([semCurso.boasVindas, semCurso.criacao]).toEqual([null, null])
+  expect([semCurso.boasVindas, semCurso.criacao]).toEqual(['just_me', null])
   expect(semCurso.mural?.state).toBe('ok')
   cursos = [
     {

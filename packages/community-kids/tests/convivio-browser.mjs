@@ -74,7 +74,24 @@ const MURAL = ({ convite, vazio, falha, motivo, avisar, obrigado }) => [
   ['mural', 'vazia', 'MuralVazio', muralVazio(vazio)],
   ['mural', 'falha', 'MuralNao', esperar(falha)],
   ['mural-fechado', 'cheia', 'MuralFechado'],
-  ['mural', 'cheia', 'MuralJogo', depois(abrirJogo('O sapo feliz'), esperar('Algo me incomodou'))],
+  [
+    'mural',
+    'cheia',
+    'MuralJogo',
+    depois(abrirJogo('O sapo feliz'), esperar('Algo me incomodou'), async (page) => {
+      if (page.viewportSize().width >= 368) return
+      const escolhas = page.locator('[aria-labelledby="o-que-achou"] .kz-escolha')
+      const conferir = async () => {
+        assert.ok(await escolhas.count())
+        const cabe = await escolhas.evaluateAll((itens) =>
+          itens.every((item) => item.scrollWidth <= item.clientWidth),
+        )
+        assert.ok(cabe, 'A reação deve caber no cartão do Mural')
+      }
+      await conferir()
+      await comApoiosAmpliados(page, conferir)
+    }),
+  ],
   [
     'mural',
     'cheia',

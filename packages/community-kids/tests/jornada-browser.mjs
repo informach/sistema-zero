@@ -221,6 +221,34 @@ await runKidsComponentBrowser(
               .waitFor()
             // A espera só aparece depois de 0,4 s.
             await page.waitForTimeout(tela === 'retomada' ? 900 : 250)
+            if (
+              faixa === 'faisca' &&
+              ['InicioPrimeira', 'Aprender', 'ParaFazer', 'ParaFazerNao'].includes(nome)
+            ) {
+              await comApoiosAmpliados(page, async () => {
+                const cabe = await page.evaluate(
+                  () =>
+                    document.documentElement.scrollWidth <= innerWidth &&
+                    Array.from(
+                      document.querySelectorAll(
+                        '.kz-destaque__sobre > p, [data-tela="para-fazer"] li > .kz-botao',
+                      ),
+                    ).every((item) => item.scrollWidth <= item.clientWidth + 1),
+                )
+                assert.ok(cabe, 'A mensagem do Zappy e as ações precisam caber com os apoios')
+              })
+            }
+            if (nome === 'AulaUltima' && largura < 368) {
+              const concluir = page.locator('.sz-lesson-nav .kz-botao--terminar').first()
+              const conferirConclusao = async () => {
+                assert.ok(
+                  await concluir.evaluate((botao) => botao.scrollWidth <= botao.clientWidth + 1),
+                  'O ícone e o texto de concluir a aula devem caber no botão',
+                )
+              }
+              await conferirConclusao()
+              await comApoiosAmpliados(page, conferirConclusao)
+            }
             if (nome === 'ParaFazerVazio' && !JOVENS.includes(faixa)) {
               const arte = page.locator('.kz-para-fazer-vazio > img')
               await arte.evaluate((img) => img.decode())

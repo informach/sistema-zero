@@ -116,7 +116,7 @@ export function PublicProfileSettings({
             <p className="text-muted-foreground">
               Seu apelido público é o mesmo em toda a plataforma.{' '}
               {podeEditarApelido && !readOnly ? (
-                <Link className="sz-link" href="/boas-vindas" prefetch={false}>
+                <Link className="sz-link" href="/boas-vindas?de=apelido" prefetch={false}>
                   Conferir ou alterar meu apelido
                 </Link>
               ) : null}
