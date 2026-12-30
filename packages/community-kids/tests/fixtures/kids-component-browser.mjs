@@ -84,7 +84,9 @@ export async function runKidsComponentBrowser(options, verify) {
         '.js': 'text/javascript',
       },
       // O nome da parte muda com o conteúdo: o navegador lê uma vez e reaproveita.
-      guardar = options.emPartes ? { 'cache-control': 'max-age=3600' } : {}
+      // O servidor de cada prova tem porta própria e o JS e o CSS não mudam entre telas.
+      // O Convívio inclui o Estúdio (56 MB) e o Bun 1.3.11 não consegue separar suas partes.
+      guardar = options.emPartes || options.cacheEstatico ? { 'cache-control': 'max-age=3600' } : {}
     server = createServer(async (request, response) => {
       const url = new URL(request.url, 'http://local')
       requests.push(request.url)

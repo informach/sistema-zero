@@ -8,6 +8,11 @@
  *   bun --no-env-file scripts/multiplayer/test-load.ts --mode caos --out ...
  *   bun --no-env-file scripts/multiplayer/test-load.ts --mode diario --out ...
  *   bun --no-env-file scripts/multiplayer/test-load.ts --mode rollback --n1 .cache/n-1 --out ...
+ *   bun --no-env-file scripts/multiplayer/test-load.ts --mode deltas --out ...
+ *
+ * MP-58 (deltas): os jogadores falam o protocolo 2 (pedem deltas, como o SDK novo); `--protocolo 1`
+ * faz todos receberem o retrato inteiro em toda entrega (como antes). O modo `deltas` mede o antes e
+ * o depois na MESMA máquina e na mesma pilha: cada cenário com o protocolo 1 e depois com o 2.
  *
  * Grava o JSON bruto (amostras, histogramas, memória, contadores) e um resumo em Markdown; o
  * avaliador (`packages/multiplayer/load/report.ts`) decide cada orçamento.
@@ -18,6 +23,7 @@ import { join, resolve } from 'node:path'
 import { CHAOS_CASES } from '../../packages/multiplayer/load/chaos'
 import {
   evaluateLoadReport,
+  histogramQuantile,
   type LoadEvaluation,
   type StageReport,
 } from '../../packages/multiplayer/load/report'
@@ -37,8 +43,20 @@ const argument = (name: string, fallback?: string) => {
   const index = process.argv.indexOf(`--${name}`)
   return index > 0 ? process.argv[index + 1] : fallback
 }
-const mode = argument('mode', 'carga') as 'carga' | 'soak' | 'caos' | 'diario' | 'rollback'
+const mode = argument('mode', 'carga') as
+  | 'carga'
+  | 'soak'
+  | 'caos'
+  | 'diario'
+  | 'rollback'
+  | 'deltas'
+const protocol = Number(argument('protocolo', '2')) === 1 ? 1 : 2
 const outDir = resolve(argument('out', '.cache/multiplayer-carga')!)
+/**
+ * Diagnóstico do soak: `arquivo` guarda os checkpoints num diretório comum aos nós, sem o S3 local
+ * (o mesmo `FileCheckpointStore` dos testes), para separar a memória do cliente S3 da do resto.
+ */
+const storage = argument('armazenamento', 's3') === 'arquivo' ? 'arquivo' : 's3'
 const duration = Number(argument('duration', '180'))
 const levels = (argument('rooms', '4,8,10,20,30,100') ?? '').split(',').map(Number)
 const workers = Number(argument('workers', '3'))
@@ -57,9 +75,11 @@ const outcomes: StageOutcome[] = []
 
 async function withStack<T>(work: (stack: LoadStack) => Promise<T>, nodes = 2): Promise<T> {
   const stack = await LoadStack.create()
+  const checkpointDir =
+    storage === 'arquivo' ? await mkdtemp(join(tmpdir(), 'mp-carga-checkpoints-')) : null
   try {
     for (const name of ['a', 'b', 'c', 'd'].slice(0, nodes)) {
-      const node = await stack.startNode(name)
+      const node = await stack.startNode(name, checkpointDir ? { checkpointDir } : {})
       await stack.startGateway(name, node)
     }
     return await work(stack)
@@ -106,6 +126,7 @@ const scenarioSpec = (
   warmupSeconds: 20,
   workers: Math.min(workers, rooms),
   concurrency: 6,
+  protocol,
   ...extra,
 })
 
@@ -184,6 +205,7 @@ if (mode === 'soak') {
       warmupSeconds: 60,
       soak: true,
       memoryEverySeconds: 30,
+      heapEverySeconds: Number(argument('heap-every', '0')),
     })
   })
 }
@@ -214,6 +236,21 @@ if (mode === 'caos') {
         if (await stack.ensureAlive(name))
           process.stdout.write(`   ↻ o nó ${name} tinha saído e voltou na mesma porta\n`)
     }
+  })
+}
+
+if (mode === 'deltas') {
+  // O antes e o depois dos deltas, na mesma pilha: cada cenário com o retrato inteiro em toda
+  // entrega (protocolo 1) e com deltas (protocolo 2). Mesmo número de salas, mesma duração.
+  const rooms = Number(argument('deltas-salas', '8'))
+  await withStack(async (stack) => {
+    for (const scenario of ['coop-2d', 'acao-3d-limite', 'turnos-privados', 'mix'] as const)
+      for (const version of [1, 2] as const)
+        await stage(stack, {
+          ...scenarioSpec(scenario, scenario === 'acao-3d-limite' ? Math.min(rooms, 4) : rooms),
+          name: `${scenario}@${scenario === 'acao-3d-limite' ? Math.min(rooms, 4) : rooms}-protocolo${version}`,
+          protocol: version,
+        })
   })
 }
 
@@ -299,7 +336,7 @@ await writeFile(join(outDir, `${mode}.json`), `${JSON.stringify(document, null, 
 const rows = outcomes.map((outcome) => {
   const metrics = outcome.evaluation.stages[0]!
   const { extra } = outcome
-  return `| ${outcome.report.name} | ${outcome.evaluation.passed ? 'sim' : 'não'} | ${extra.roomsStarted}/${outcome.report.rooms} | ${fmt(outcome.report.achievedHz)} | ${fmt(metrics.kernelWorkP95Ms['2d'])} / ${fmt(metrics.kernelWorkP95Ms['3d'])} | ${fmt(metrics.eventLoopP99Ms)} | ${fmt(metrics.admissionP95Ms, 0)} | ${fmt(metrics.ackP50Ms, 0)} / ${fmt(metrics.ackP95Ms, 0)} / ${fmt(metrics.ackP99Ms, 0)} | ${fmt(extra.outputBytesPerRoomSecond / 1024)} | ${fmt(extra.r2PutsPerRoomHour, 0)} | ${fmt(extra.tailRowsPerRoomHour, 0)} | ${fmt(extra.walBytesPerRoomHour / 1e6)} | ${fmt(extra.serviceCpuMsPerTick, 2)} | ${fmt(extra.peakRssBytes / 1e6, 0)} | ${outcome.evaluation.failures.map((failure) => `${failure.budget}: ${failure.value}`).join('; ') || '—'} |`
+  return `| ${outcome.report.name} | ${outcome.evaluation.passed ? 'sim' : 'não'} | ${extra.protocol ?? 2} | ${extra.stateMessages ? `${extra.stateMessages.full}/${extra.stateMessages.delta}/${extra.stateMessages.discarded}` : '—'} | ${extra.roomsStarted}/${outcome.report.rooms} | ${fmt(outcome.report.achievedHz)} | ${fmt(metrics.kernelWorkP95Ms['2d'])} / ${fmt(metrics.kernelWorkP95Ms['3d'])} | ${fmt(metrics.eventLoopP99Ms)} | ${fmt(metrics.admissionP95Ms, 0)} | ${fmt(metrics.ackP50Ms, 0)} / ${fmt(metrics.ackP95Ms, 0)} / ${fmt(metrics.ackP99Ms, 0)} | ${[0.5, 0.95, 0.99].map((q) => fmt(histogramQuantile(outcome.report.snapshotGaps, q), 0)).join(' / ')} | ${fmt(extra.outputBytesPerRoomSecond / 1024)} | ${fmt(extra.r2PutsPerRoomHour, 0)} | ${fmt(extra.tailRowsPerRoomHour, 0)} | ${fmt(extra.walBytesPerRoomHour / 1e6)} | ${fmt(extra.serviceCpuMsPerTick, 2)} | ${fmt(extra.peakRssBytes / 1e6, 0)} | ${outcome.evaluation.failures.map((failure) => `${failure.budget}: ${failure.value}`).join('; ') || '—'} |`
 })
 const chaosRows = outcomes.flatMap((outcome) =>
   (outcome.report.chaos ?? []).map(
@@ -312,8 +349,8 @@ const summary = [
   '',
   `Máquina: ${document.machine.cpu} (${document.machine.cores} vCPU), Bun ${Bun.version}, kernel \`${kernel.hash.slice(0, 12)}\`.`,
   certification ? `\nCertificação: \`${JSON.stringify(certification)}\`\n` : '',
-  '| Etapa | Passou | Salas | Hz | CPU/tick p95 2D / 3D (ms) | Laço p99 (ms) | Admissão p95 (ms) | ACK p50 / p95 / p99 (ms) | Saída KiB/s por sala | R2 gravações por sala-h | Cauda no banco (linhas por sala-h) | WAL MB por sala-h | CPU do serviço ms/tick | RSS pico MB | Orçamentos que falharam |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  '| Etapa | Passou | Protocolo | Retratos / deltas / descartados | Salas | Hz | CPU/tick p95 2D / 3D (ms) | Laço p99 (ms) | Admissão p95 (ms) | ACK p50 / p95 / p99 (ms) | Entre estados p50 / p95 / p99 (ms) | Saída KiB/s por sala | R2 gravações por sala-h | Cauda no banco (linhas por sala-h) | WAL MB por sala-h | CPU do serviço ms/tick | RSS pico MB | Orçamentos que falharam |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ...rows,
   ...(chaosRows.length
     ? [
@@ -332,6 +369,11 @@ if (process.env.GITHUB_STEP_SUMMARY)
 
 // A carga acha o limite (orçamento estourado no nível alto é resultado, não erro); o caos, o soak
 // e o rollback precisam passar inteiros.
-if (mode !== 'carga' && mode !== 'diario' && outcomes.some((outcome) => !outcome.evaluation.passed))
+if (
+  mode !== 'carga' &&
+  mode !== 'diario' &&
+  mode !== 'deltas' &&
+  outcomes.some((outcome) => !outcome.evaluation.passed)
+)
   process.exit(1)
 if (!outcomes.length) process.exit(1)

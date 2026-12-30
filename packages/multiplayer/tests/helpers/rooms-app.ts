@@ -9,7 +9,10 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import type { KeyRing } from '@sistemazero/core/multiplayer/key-ring'
+import { SnapshotDeltaReceiver } from '@sistemazero/core/multiplayer/snapshot-delta'
 import {
+  ROOM_CLIENT_MESSAGES,
+  ROOM_DELTA_PROTOCOL_VERSION,
   ROOM_SERVER_MESSAGES,
   type RoomInfoMessage,
   type RoomRefusedMessage,
@@ -410,11 +413,19 @@ export async function post<T = Record<string, unknown>>(
   return { status: response.status, body: (await response.json()) as HttpResult<T>['body'] }
 }
 
-/** Um jogador de verdade: identidade da borda, reserva, socket do SDK e o que a sala mandou. */
+/**
+ * Um jogador de verdade: identidade da borda, reserva, socket do SDK e o que a sala mandou. Por
+ * padrão fala o protocolo 1 (nunca pede deltas: a página de antes da atualização); com
+ * `{ deltas: true }`, pede o protocolo 2 quando a sala diz que sabe e aplica os deltas (MP-58).
+ */
 export class Player {
   room: SdkRoom | null = null
   info: RoomInfoMessage | null = null
   snapshots: ConfirmedSnapshot[] = []
+  /** MP-58: o que chegou de cada tipo, desde a última conexão (`connect`). */
+  received = { snapshot: 0, delta: 0, discarded: 0 }
+  /** MP-58: o tipo da primeira mensagem de estado de cada conexão. */
+  firstStateKinds: ('snapshot' | 'delta')[] = []
   /** Quando cada estado chegou (relógio do processo do teste). */
   snapshotTimes: number[] = []
   refused: RoomRefusedMessage[] = []
@@ -428,6 +439,7 @@ export class Player {
   constructor(
     private readonly harness: RoomsHarness,
     readonly actor: MultiplayerActor = teamActor(),
+    readonly options: { readonly deltas?: boolean } = {},
   ) {}
 
   async reserve(roomId: string, generation: number) {
@@ -473,12 +485,33 @@ export class Player {
       connected.body.seat as Parameters<typeof client.consumeSeatReservation>[0],
     )
     room.reconnection.enabled = false
-    room.onMessage(ROOM_SERVER_MESSAGES.room, (info: RoomInfoMessage) => {
-      this.info = info
-    })
-    room.onMessage(ROOM_SERVER_MESSAGES.snapshot, (snapshot: ConfirmedSnapshot) => {
+    const deltas = new SnapshotDeltaReceiver()
+    let asked = false
+    let first = true
+    this.received = { snapshot: 0, delta: 0, discarded: 0 }
+    const state = (kind: 'snapshot' | 'delta', snapshot: ConfirmedSnapshot | null) => {
+      if (first) this.firstStateKinds.push(kind)
+      first = false
+      this.received[kind]++
+      if (!snapshot) {
+        this.received.discarded++
+        return
+      }
       this.snapshots.push(snapshot)
       this.snapshotTimes.push(performance.now())
+    }
+    room.onMessage(ROOM_SERVER_MESSAGES.room, (info: RoomInfoMessage) => {
+      this.info = info
+      if (this.options.deltas && !asked && (info.protocol ?? 1) >= ROOM_DELTA_PROTOCOL_VERSION) {
+        asked = true
+        room.send(ROOM_CLIENT_MESSAGES.protocol, { version: ROOM_DELTA_PROTOCOL_VERSION })
+      }
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.snapshot, (snapshot: ConfirmedSnapshot) => {
+      state('snapshot', deltas.full(snapshot))
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.delta, (delta: unknown) => {
+      state('delta', deltas.delta(delta))
     })
     room.onMessage(ROOM_SERVER_MESSAGES.reaction, (reaction: unknown) => {
       this.reactions.push(reaction)

@@ -3,10 +3,12 @@ import type { CourseAudience, ModuleWithLessons } from '../../domain/course/cour
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import {
   independentCourseAccessReason,
+  independentEnrollment,
   parentsCourseAccessReason,
 } from '../../domain/entitlement/independent-course-access'
 import {
   adultSharedJourneyEntitlement,
+  courseEnrollments,
   NO_ADULT_JOURNEY_READING,
 } from '../../domain/learning/course-enrollment'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -146,6 +148,11 @@ export class ListMyCoursesService {
     const outlinesByCourse = lockData?.[0] ?? new Map<string, ModuleWithLessons[]>()
     const completedIdsByCourse = lockData?.[1] ?? new Map<string, string[]>()
 
+    const at = this.clock()
+    const ownArchived = courseEnrollments(
+      active.filter((item) => independentEnrollment(item, at)),
+      audience,
+    ).bySlug
     const views: MyCourseView[] = []
     for (const course of courses) {
       // Vitrine por audiência: matrícula específica de curso da OUTRA plataforma
@@ -153,11 +160,14 @@ export class ListMyCoursesService {
       if (reading.converted && course.origin === 'journey_copy') continue
       const shared = sharedForAdult(course)
       if (course.audience !== audience && !shared) continue
-      const entitlement = shared
-        ? privileged
-          ? master
-          : adultSharedJourneyEntitlement(course.slug, active, reading)
-        : pickStronger(byCourseRef.get(course.slug) ?? null, master)
+      const entitlement =
+        course.status === 'archived' && course.destination === 'familia'
+          ? ownArchived.get(course.slug)
+          : shared
+            ? privileged
+              ? master
+              : adultSharedJourneyEntitlement(course.slug, active, reading)
+            : pickStronger(byCourseRef.get(course.slug) ?? null, master)
       if (!entitlement) continue
       const progress = computeProgress(completed.get(course.id) ?? 0, totals.get(course.id) ?? 0)
       let continueLessonId = lastAccessed.get(course.id) ?? null

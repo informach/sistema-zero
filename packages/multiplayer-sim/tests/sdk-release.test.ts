@@ -209,3 +209,27 @@ function readCurrentReleaseVersion() {
     })
     .at(-1)!
 }
+
+describe('MP-58: o protocolo do lançamento é o do código', () => {
+  test('a sala online e a rede de casa falam a versão do lançamento e aceitam a anterior', () => {
+    const { manifest } = releaseFile('1.0.0')
+    const room = readFileSync(resolve(root, '../multiplayer-client/src/room-protocol.ts'), 'utf8')
+    const local = readFileSync(
+      resolve(root, '../multiplayer-python/pacote/sistemazero_multiplayer/protocolo.py'),
+      'utf8',
+    )
+    expect(Number(/export const ROOM_PROTOCOL_VERSION = (\d+)/.exec(room)?.[1])).toBe(
+      manifest.protocolVersion,
+    )
+    const accepted = /ROOM_ACCEPTED_PROTOCOL_VERSIONS[^=]*= Object\.freeze\(\[([^\]]*)\]\)/.exec(
+      room,
+    )?.[1]
+    expect(accepted?.split(',').map((item) => Number(item.trim()))).toEqual(
+      manifest.acceptedProtocolVersions.room,
+    )
+    expect(Number(/^VERSAO = (\d+)$/m.exec(local)?.[1])).toBe(manifest.localProtocolVersion)
+    // O protocolo 1 (o das páginas e dos downloads de antes dos deltas) continua aceito.
+    expect(manifest.acceptedProtocolVersions.room).toContain(1)
+    expect(manifest.acceptedProtocolVersions.local).toContain(1)
+  })
+})

@@ -11,8 +11,14 @@ await fingirNavegacao({
   usePathname: () => caminho,
   useRouter: () => ({ refresh, push() {}, replace() {}, prefetch() {} }),
 })
-const { AjudaNaoVeio, AtividadeNaoAbriu, FerramentaNaoAbriu, MapaNaoAbriu, NaoAbriu } =
-  await import('../src/components/kids/moldura/nao-abriu')
+const {
+  AjudaNaoVeio,
+  AtividadeNaoAbriu,
+  FerramentaNaoAbriu,
+  MapaNaoAbriu,
+  MeuComputadorNaoAbriu,
+  NaoAbriu,
+} = await import('../src/components/kids/moldura/nao-abriu')
 const { EstadosDaFaixaKids } = await import('../src/components/kids/moldura/estados-da-faixa-kids')
 const { PlatformSupports } = await import('../src/components/kids/platform-supports')
 const { FaixaDaAula } = await import('../src/components/kids/moldura/faixa')
@@ -62,6 +68,24 @@ describe('não abriu: o que houve, o que continua guardado e o que fazer', () =>
       const crianca = band === 'faisca' || band === 'explorador'
       expect(adulto()).toBe(crianca)
       expect(screen.queryByText('Voltar para Criar') !== null).toBe(!crianca)
+      cleanup()
+    }
+  })
+
+  test('Meu Computador sem faixa oferece nova leitura e a saída de cada idade', () => {
+    caminho = '/meu-computador'
+    for (const band of AGE_BANDS) {
+      naFaixa(band, <MeuComputadorNaoAbriu />)
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Meu Computador')
+      expect(screen.getByRole('alert').textContent).toContain(
+        'Não conseguimos conferir a sua faixa.',
+      )
+      fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+      expect(refresh).toHaveBeenCalledTimes(1)
+      refresh.mockClear()
+      const pequena = band === 'faisca' || band === 'explorador'
+      expect(adulto()).toBe(pequena)
+      expect(screen.queryByText('Voltar para Criar') !== null).toBe(!pequena)
       cleanup()
     }
   })

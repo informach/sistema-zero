@@ -60,7 +60,7 @@ export default async function LoginPage({ searchParams }: LoginProps) {
               className="max-h-60 w-full bg-(--parte-aprender-suave) object-contain max-md:w-24"
             />
             <div className="grid gap-2 p-4 md:p-7">
-              <span className="sz-kicker">Curso com a {curso.name}</span>
+              <span className="sz-kicker">Com {curso.name}</span>
               <h2 className="sz-h2 max-md:text-base">{standaloneFamilyCourse(slug)?.title}</h2>
               <p className="max-md:hidden">{curso.question}</p>
             </div>

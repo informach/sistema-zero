@@ -63,7 +63,7 @@ export function ContinueCard({
   const capa = entrada ? (
     <div className="sz-parte-aprender flex min-w-0 flex-col justify-center gap-2 rounded-2xl bg-(--parte-suave) p-4">
       <img src={entrada.cover} alt="" className="h-28 w-full object-contain" />
-      <span className="sz-kicker text-(--parte)">Curso com a {entrada.name}</span>
+      <span className="sz-kicker text-(--parte)">Com {entrada.name}</span>
       <h3 className="sz-h3 [overflow-wrap:anywhere]">{title}</h3>
     </div>
   ) : (

@@ -12,6 +12,7 @@ import {
   type ComponentType,
   type ReactNode,
   useEffect,
+  useRef,
   useState,
 } from 'react'
 import { Botao, BotaoComFigura } from '../botao'
@@ -21,6 +22,7 @@ import { ConfereSozinho } from '../jogo/tela'
 import { Ladrilho } from '../ladrilho'
 import { desde } from '../regua'
 import { Estrelas } from '../selo'
+import { avancoDaDigitacao, enterDaDigitacao } from './avanco'
 import {
   type Fala,
   juntaALetra,
@@ -111,6 +113,7 @@ export function DigitacaoDoPc({
     window.addEventListener('storage', mudou)
     return () => window.removeEventListener('storage', mudou)
   }, [storage, missoes])
+  const seguirMissao = useRef(false)
   const [aba, abrir] = useState<Aba>('treino')
   const [vez, recomecar] = useState(0)
   const [acabou, acabar] = useState(tarefa?.feita ?? false)
@@ -210,7 +213,13 @@ export function DigitacaoDoPc({
           <ConfereSozinho faixa={faixa} />
         ) : tarefa ? (
           tarefa.voltar && (
-            <Botao papel="seguir" icone={ArrowRight} iconeNoFim onClick={tarefa.voltar}>
+            <Botao
+              {...avancoDaDigitacao}
+              papel="seguir"
+              icone={ArrowRight}
+              iconeNoFim
+              onClick={tarefa.voltar}
+            >
               Voltar ao desafio
             </Botao>
           )
@@ -218,7 +227,12 @@ export function DigitacaoDoPc({
           <Botao
             papel="seguir"
             icone={ArrowRight}
-            onClick={() => (rodada < 2 ? abrirRodada(missao, rodada + 1) : abrir('missoes'))}
+            {...avancoDaDigitacao}
+            onClick={() => {
+              if (rodada < 2) return abrirRodada(missao, rodada + 1)
+              seguirMissao.current = missoes.some((_, m) => estrelasDe(historico, m) < 3)
+              abrir('missoes')
+            }}
           >
             {rodada < 2 ? 'Próxima frase' : 'Outra missão'}
           </Botao>
@@ -247,6 +261,12 @@ export function DigitacaoDoPc({
           faixa={faixa}
           missoes={missoes}
           historico={historico}
+          aoMostrar={(botao) => {
+            if (botao && seguirMissao.current) {
+              seguirMissao.current = false
+              botao.focus()
+            }
+          }}
           atual={ondeParou(historico, missoes)[0]}
           balao={Fala}
           onAbrir={(m) =>
@@ -277,6 +297,7 @@ function Missoes({
   missoes,
   historico,
   atual,
+  aoMostrar,
   balao,
   onAbrir,
 }: {
@@ -284,6 +305,7 @@ function Missoes({
   missoes: readonly Missao[]
   historico: Historico
   atual: number
+  aoMostrar: (botao: HTMLButtonElement | null) => void
   balao: BalaoComVoz
   onAbrir: (missao: number) => void
 }) {
@@ -304,6 +326,7 @@ function Missoes({
               </div>
               <Estrelas acesas={estrelas} lado="calc(var(--fx-ladrilho) * 0.7)" />
               <Botao
+                {...(i === atual && estrelas < 3 ? { ...enterDaDigitacao, ref: aoMostrar } : {})}
                 papel={i === atual && estrelas < 3 ? 'seguir' : 'outro'}
                 icone={i === atual && estrelas < 3 ? Play : estrelas === 3 ? RotateCcw : ArrowRight}
                 aria-label={`${rotuloDaMissao(estrelas)}: ${m.name}`}

@@ -10,7 +10,9 @@ test('limites da dona são únicos e imutáveis para todos os motores', () => {
 })
 
 test('todo erro tem status e mensagens públicas para criança, responsável e operador', () => {
-  expect(Object.keys(MULTIPLAYER_ERRORS)).toHaveLength(26)
+  // MP-58: ROOM_OUTPUT_EXCEEDED (a recusa na publicação pela saída da sala) é o 27º.
+  expect(Object.keys(MULTIPLAYER_ERRORS)).toHaveLength(27)
+  expect(MULTIPLAYER_ERRORS.ROOM_OUTPUT_EXCEEDED.httpStatus).toBe(422)
   for (const [code, definition] of Object.entries(MULTIPLAYER_ERRORS)) {
     expect([400, 401, 403, 404, 409, 410, 422, 429, 503]).toContain(definition.httpStatus)
     for (const audience of ['child', 'guardian', 'operator'] as const) {

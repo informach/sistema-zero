@@ -14,8 +14,9 @@ import {
   type LearningResult,
   type PublicFaiscaGameActivity,
 } from '@sistemazero/core/learning'
+import { avancoDaDigitacao } from '@sistemazero/ui/kids/computador/avanco'
 import { ArrowRight, BookOpen, History, RotateCcw, Star } from 'lucide-react'
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '../lib/cn'
 import { FaiscaGameStage } from './activity-library/games/faisca-game-stage'
 import { CadernoDeDecisoes } from './caderno-de-decisoes'
@@ -192,6 +193,12 @@ export function FaiscaGameMomentos({
   const [dicas, setDicas] = useState(0)
   const [orientando, setOrientando] = useState(false)
   const cartao = useRef<HTMLDivElement>(null)
+  const retomar = useRef<number | null>(null)
+  useLayoutEffect(() => {
+    if (retomar.current !== index) return
+    retomar.current = null
+    cartao.current?.querySelector<HTMLElement>('.kz-dig')?.focus()
+  }, [index])
   const [revendo, setRevendo] = useState(false)
   const momento = activity.momentos[index]
   if (!momento) return null
@@ -435,7 +442,11 @@ export function FaiscaGameMomentos({
                       papel="seguir"
                       icone={ArrowRight}
                       iconeNoFim
-                      onClick={() => irPara(index + 1)}
+                      {...(programa === 'Digitação' ? avancoDaDigitacao : {})}
+                      onClick={() => {
+                        retomar.current = programa === 'Digitação' ? index + 1 : null
+                        irPara(index + 1)
+                      }}
                     >
                       {proximo}
                     </Botao>

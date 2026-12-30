@@ -275,3 +275,65 @@ test('a Jornada arquivada recusa a chave geral por link e preserva o id da compr
   await expect(open(canonical.slug)).rejects.toBeInstanceOf(AccessDeniedError)
   expect((await open(copy.slug)).course.id).toBe(copy.id)
 })
+
+test('Família mostra o arquivo só com matrícula específica vigente, sem link de venda', async () => {
+  const old: Course = {
+    ...canonical,
+    ...copy,
+    createdAt: now,
+    updatedAt: now,
+    audience: 'adult',
+    origin: 'app_specific',
+    destination: 'familia',
+    status: 'archived',
+    metadata: {
+      archivedJourneyTrackId: 'legado',
+      salesOfferRef: 'antiga',
+      salesPageUrl: 'https://exemplo.test/antiga',
+    },
+  }
+  const original = EntitlementAggregate.virtualCourse(
+    accountId,
+    old.slug,
+    now,
+    new Date(now.getTime() + 60000),
+    'family-course',
+  ).toSnapshot()
+  const master = EntitlementAggregate.virtualAllCourses(accountId, now)
+  const paid = EntitlementAggregate.restore({ ...original, sourceKind: 'payment' })
+  let active = [master]
+  const list = new ListCatalogService(
+    {
+      listPublishedCourses: async () => [],
+      adultJourneyReading: async () => ({ converted: false, aliases: new Map() }),
+      countPublishedLessonsByCourseIds: async () => new Map(),
+      findAccessibleCoursesBySlugs: async () => [old, { ...old, slug: 'sem-direito' }],
+    },
+    { listActiveByUser: async () => active },
+    { listCourseMilestones: async () => new Map() },
+    () => now,
+    { owners: async () => [] },
+    async () => ({ endsAt: now.getTime() + 60000, validUntil: now.getTime() + 2000 }),
+  )
+  const read = () => list.execute(accountId, false, 'adult', accountId, 'child', familyAdult)
+  expect(await read()).toEqual([])
+  active = [master, paid]
+  const rows = await read()
+  expect(rows).toHaveLength(1)
+  expect(rows[0]).toMatchObject({
+    courseId: old.id,
+    hasAccess: true,
+    salesOfferRef: null,
+    salesPageUrl: null,
+  })
+  for (const blocked of [
+    { expiresAt: now },
+    { status: 'revoked' as const, revokedAt: now },
+    { subscriptionId: 'recorrente' },
+    { sourceKind: 'subscription' as const },
+    { grantedAt: new Date(now.getTime() + 10) },
+  ]) {
+    active = [master, EntitlementAggregate.restore({ ...original, ...blocked })]
+    expect(await read()).toEqual([])
+  }
+})

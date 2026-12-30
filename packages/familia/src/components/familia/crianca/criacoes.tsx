@@ -76,37 +76,47 @@ export function CriacoesAba({ pagina }: { pagina: CriancaPagina }) {
             Ver uma proposta para criar juntos
           </Link>
         </section>
-        {FERRAMENTAS.map((tool) => (
-          <ListaDaFerramenta
-            key={tool}
-            profileId={crianca.id}
-            tool={tool}
-            leitura={semTirados(
-              criacoes[tool],
-              tool === 'pinta' ? criacoes.pintaGaleria : criacoes.moldaGaleria,
-            )}
-          />
-        ))}
-        {/* Os desenhos do Pinta (19/12/2026): o nome novo e os tirados, como os jogos. */}
-        {criacoes.pintaGaleria ? (
-          <JogosDoEstudio
-            profileId={crianca.id}
-            nome={crianca.name}
-            decide={permissoes.decide}
-            leitura={criacoes.pintaGaleria}
-            ferramenta="pinta"
-          />
-        ) : null}
-        {/* Os modelos do Molda (19/12/2026): o nome novo e os tirados, como os desenhos. */}
-        {criacoes.moldaGaleria ? (
-          <JogosDoEstudio
-            profileId={crianca.id}
-            nome={crianca.name}
-            decide={permissoes.decide}
-            leitura={criacoes.moldaGaleria}
-            ferramenta="molda"
-          />
-        ) : null}
+        {FERRAMENTAS.map((tool) => {
+          const lista = criacoes[tool]
+          const galeria = tool === 'pinta' ? criacoes.pintaGaleria : criacoes.moldaGaleria
+          if (galeria?.state !== 'ok')
+            return (
+              <ListaDaFerramenta key={tool} profileId={crianca.id} tool={tool} leitura={lista} />
+            )
+          // Nem toda versão da ferramenta entrega a mesma lista. Um arquivo sem par
+          // continua disponível para baixar. Os tirados só aparecem na recuperação.
+          const arquivos = new Map(
+            lista.state === 'ok' ? lista.value.items.map((item) => [item.id, item] as const) : [],
+          )
+          const conhecidos = new Set(
+            [...galeria.value.items, ...galeria.value.removed].map((item) => item.id),
+          )
+          const extras = Array.from(arquivos.values()).filter((item) => !conhecidos.has(item.id))
+          return (
+            <JogosDoEstudio
+              key={tool}
+              profileId={crianca.id}
+              nome={crianca.name}
+              decide={permissoes.decide}
+              leitura={galeria}
+              ferramenta={tool}
+              aviso={
+                lista.state === 'falhou'
+                  ? 'Não foi possível conferir os arquivos para baixar.'
+                  : undefined
+              }
+              botoesDeArquivo={(id) => {
+                const item = arquivos.get(id)
+                return item ? (
+                  <CartaoDaCriacao profileId={crianca.id} tool={tool} item={item} soBotoes />
+                ) : null
+              }}
+              extras={extras.map((item) => (
+                <CartaoDaCriacao key={item.id} profileId={crianca.id} tool={tool} item={item} />
+              ))}
+            />
+          )
+        })}
         <JogosDoEstudio
           profileId={crianca.id}
           nome={crianca.name}
@@ -163,20 +173,6 @@ function ComoOPensaAjuda({ nome }: { nome: string }) {
   )
 }
 
-/** A lista para baixar sem o que a criança tirou (aparece em "Desenhos tirados", "Modelos tirados"). */
-function semTirados(
-  lista: Read<GuardianCreations>,
-  galeria: CriacoesDaCrianca['pintaGaleria'],
-): Read<GuardianCreations> {
-  if (lista.state !== 'ok' || galeria?.state !== 'ok' || galeria.value.removed.length === 0)
-    return lista
-  const tirados = new Set(galeria.value.removed.map((item) => item.id))
-  return {
-    ...lista,
-    value: { ...lista.value, items: lista.value.items.filter((item) => !tirados.has(item.id)) },
-  }
-}
-
 function ListaDaFerramenta({
   profileId,
   tool,
@@ -208,6 +204,7 @@ function ListaDaFerramenta({
 type Baixando = 'imagem' | 'modelo' | 'arquivo' | null
 
 function CartaoDaCriacao({
+  soBotoes = false,
   profileId,
   tool,
   item,
@@ -215,6 +212,7 @@ function CartaoDaCriacao({
   profileId: string
   tool: GuardianCreationTool
   item: GuardianCreationSummary
+  soBotoes?: boolean
 }) {
   const [baixando, setBaixando] = useState<Baixando>(null)
   const [erro, setErro] = useState('')
@@ -261,30 +259,8 @@ function CartaoDaCriacao({
     }
   }
 
-  const Icone = tool === 'pinta' ? Palette : Box
-  return (
-    <li className="flex min-w-0 flex-col gap-3 rounded-[14px] border border-border p-3">
-      <div className="flex min-w-0 items-center gap-3">
-        {item.thumb ? (
-          // A miniatura é um data URL guardado com a criação (imagem, nunca um endereço de fora).
-          <img
-            src={item.thumb}
-            alt=""
-            className="size-16 shrink-0 rounded-[10px] border border-border bg-white object-contain"
-          />
-        ) : (
-          <span
-            aria-hidden
-            className="flex size-16 shrink-0 items-center justify-center rounded-[10px] bg-(--parte-suave) text-(--parte)"
-          >
-            <Icone className="size-7" />
-          </span>
-        )}
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <b className="[overflow-wrap:anywhere]">{item.name}</b>
-          <span className="text-[0.85rem] text-muted-foreground">{mudouEm(item.updatedAt)}</span>
-        </div>
-      </div>
+  const botoes = (
+    <>
       <div className="flex flex-wrap gap-2">
         {tool === 'pinta' ? (
           <button
@@ -325,6 +301,34 @@ function CartaoDaCriacao({
           {erro}
         </p>
       ) : null}
+    </>
+  )
+  if (soBotoes) return botoes
+  const Icone = tool === 'pinta' ? Palette : Box
+  return (
+    <li className="flex min-w-0 flex-col gap-3 rounded-[14px] border border-border p-3">
+      <div className="flex min-w-0 items-center gap-3">
+        {item.thumb ? (
+          // A miniatura é um data URL guardado com a criação (imagem, nunca um endereço de fora).
+          <img
+            src={item.thumb}
+            alt=""
+            className="size-16 shrink-0 rounded-[10px] border border-border bg-white object-contain"
+          />
+        ) : (
+          <span
+            aria-hidden
+            className="flex size-16 shrink-0 items-center justify-center rounded-[10px] bg-(--parte-suave) text-(--parte)"
+          >
+            <Icone className="size-7" />
+          </span>
+        )}
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <b className="[overflow-wrap:anywhere]">{item.name}</b>
+          <span className="text-[0.85rem] text-muted-foreground">{mudouEm(item.updatedAt)}</span>
+        </div>
+      </div>
+      {botoes}
     </li>
   )
 }
