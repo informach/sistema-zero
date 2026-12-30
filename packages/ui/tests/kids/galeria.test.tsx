@@ -120,9 +120,11 @@ describe('A galeria nas sete faixas', () => {
   })
 
   test('o fone toca sem abrir: na foto dos cartões e do Continuar, e na tabela com a palavra', () => {
+    // O Continuar usa a criação mais recente. Duas leituras do relógio podem mudar a ordem.
+    const agora = Date.now()
     const itens = [
-      item('a', 'Festa', { tocar: { tocando: true, aoTocar: nada } }),
-      item('b', 'Chuva', { tocar: { tocando: false, aoTocar: nada } }),
+      item('b', 'Chuva', { updatedAt: agora - 1000, tocar: { tocando: false, aoTocar: nada } }),
+      item('a', 'Festa', { updatedAt: agora, tocar: { tocando: true, aoTocar: nada } }),
     ]
     for (const faixa of AGE_BANDS) {
       const tela = galeria(faixa, { itens }, 'sonora')

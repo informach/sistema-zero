@@ -3,6 +3,8 @@ import type { accessDecisionAudit } from './schema'
 
 type Row = typeof accessDecisionAudit.$inferInsert
 type Pending = {
+  limit: number
+  busy: boolean
   rows: Row[]
   done: {
     promise: Promise<void>
@@ -15,6 +17,10 @@ type Pending = {
 // Uma página qualifica quatro bibliotecas em paralelo. Limitar também as rajadas de outras telas.
 const LIMIT = 4
 const WINDOW_MS = 2
+// Quando o banco ainda está ocupado, não multiplicar commits de quatro
+// linhas na mesma rajada. Manter cada perfil em uma fila independente.
+const BUSY_MS = 25
+const BUSY_LIMIT = 16
 // Na listagem e nos clientes que pedem leitura e início em paralelo, as conferências
 // podem terminar alguns milissegundos à parte. O mapa combinado não tem esse par.
 const LIBRARY_WINDOW_MS = 20
@@ -40,7 +46,7 @@ function mapPair(rows: Row[]) {
  */
 export class DecisionAuditWriter {
   private readonly pending = new Map<string, Pending>()
-  private readonly writingMaps = new Map<string, number>()
+  private readonly writing = new Map<string, { count: number; since: number }>()
   private since = performance.now()
   private rows = 0
   private writes = 0
@@ -65,35 +71,43 @@ export class DecisionAuditWriter {
     const key = `${map ? 'map' : 'page'}:${row.actorUserId}:${row.profileId}`
     // A primeira leitura vai direto para o banco. Se o mesmo perfil abrir
     // outras enquanto o INSERT está em voo, juntá-las apenas até ele sair,
-    // até quatro linhas ou até o limite curto. Uma listagem segue independente.
-    if (map && !this.writingMaps.has(key)) return this.writeMaps(key, [row])
+    // até o teto do lote ou até o limite curto. Uma listagem segue independente.
+    const writing = this.writing.get(key)
+    if (map && !writing) return this.write(key, [row], true)
     let batch = this.pending.get(key)
     if (!batch) {
+      // Uma rajada pode ocupar o pool inteiro antes do limiar de 25 ms.
+      // Depois de dois envios em voo, concentrar os próximos desde já.
+      const busy = !!writing && (writing.count >= 2 || performance.now() - writing.since >= BUSY_MS)
+      // Com o banco ocupado, as decisões da página podem chegar em ondas.
+      // Reusar a janela curta das bibliotecas e liberá-la se um INSERT terminar.
+      const wait =
+        busy || (!map && row.resource.kind === 'activity_library') ? LIBRARY_WINDOW_MS : WINDOW_MS
       batch = {
+        busy,
+        limit: busy ? BUSY_LIMIT : LIMIT,
         rows: [],
         done: Promise.withResolvers<void>(),
-        timer: setTimeout(
-          () => this.flush(key, map),
-          !map && row.resource.kind === 'activity_library' ? LIBRARY_WINDOW_MS : WINDOW_MS,
-        ),
+        timer: setTimeout(() => this.flush(key, map), wait),
       }
       this.pending.set(key, batch)
     }
     batch.rows.push(row)
-    if (batch.rows.length === LIMIT || mapPair(batch.rows)) this.flush(key, map)
+    if (batch.rows.length === batch.limit || mapPair(batch.rows)) this.flush(key, map)
     return batch.done.promise
   }
 
-  private async writeMaps(key: string, rows: Row[]) {
-    this.writingMaps.set(key, (this.writingMaps.get(key) ?? 0) + 1)
+  private async write(key: string, rows: Row[], map: boolean) {
+    const active = this.writing.get(key) ?? { count: 0, since: performance.now() }
+    active.count++
+    this.writing.set(key, active)
     try {
-      await this.persist(rows, true)
+      await this.persist(rows, map)
     } finally {
-      const left = this.writingMaps.get(key)! - 1
-      if (left) this.writingMaps.set(key, left)
-      else this.writingMaps.delete(key)
+      active.count--
+      if (!active.count) this.writing.delete(key)
       // Cada lote é independente. Mesmo um erro libera o próximo, sem reenvio.
-      this.flush(key, true)
+      if (map || this.pending.get(key)?.busy) this.flush(key, map)
     }
   }
 
@@ -102,7 +116,7 @@ export class DecisionAuditWriter {
     if (!batch) return
     this.pending.delete(key)
     clearTimeout(batch.timer)
-    const write = map ? this.writeMaps(key, batch.rows) : this.persist(batch.rows)
+    const write = this.write(key, batch.rows, map)
     void write.then(batch.done.resolve, batch.done.reject)
   }
 

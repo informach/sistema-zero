@@ -49,10 +49,19 @@ export function studioGameMarksView(rows: readonly StudioGameMarkRow[]) {
 export class StudioGameMarksService {
   constructor(
     private readonly deps: {
-      marks: Pick<StudioGameMarksRepository, 'openForChild' | 'removeForChild' | 'resolveForChild'>
+      marks: Pick<
+        StudioGameMarksRepository,
+        'claimRenameForChild' | 'openForChild' | 'removeForChild' | 'resolveForChild'
+      >
       newId?: () => string
     },
   ) {}
+
+  async claimRename(context: LearningStorageContext, markId: string) {
+    if (!this.deps.marks.claimRenameForChild) throw new GuardianCreationsUnavailableError()
+    const id = markId.toLowerCase()
+    return { id, claimed: await this.deps.marks.claimRenameForChild(context, id) }
+  }
 
   async list(context: LearningStorageContext) {
     return studioGameMarksView(await this.deps.marks.openForChild(context))

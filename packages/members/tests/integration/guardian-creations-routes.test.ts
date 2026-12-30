@@ -43,18 +43,21 @@ function fixture() {
       } as never,
       studioGames: {
         list: record('games', { profileId, items: [], removed: [] }),
+        remove: record('remove', { id: 'praia', removed: {} }),
         restore: record('restore', { id: 'praia', restored: true }),
         rename: record('rename', { id: 'nave', pendingName: 'Foguete' }),
         cancelRename: record('cancelRename', { id: 'nave', pendingName: null }),
       } as never,
       moldaModels: {
         list: record('molda:list', { profileId, items: [], removed: [] }),
+        remove: record('molda:remove', { id: 'm1', removed: {} }),
         restore: record('molda:restore', { id: 'm1', restored: true }),
         rename: record('molda:rename', { id: 'm1', pendingName: 'nave' }),
         cancelRename: record('molda:cancelRename', { id: 'm1', pendingName: null }),
       } as never,
       pensaIdeas: {
         list: record('pensa:list', { profileId, items: [], removed: [] }),
+        remove: record('pensa:remove', { id: ideaId, removed: {} }),
         restore: record('pensa:restore', { id: ideaId, restored: true }),
         rename: record('pensa:rename', { id: ideaId, pendingName: 'Praia' }),
         cancelRename: record('pensa:cancelRename', { id: ideaId, pendingName: null }),
@@ -204,14 +207,17 @@ test('o lado da criança: só o perfil na própria sessão; o adulto e o suporte
 test('os jogos do Estúdio: lista, trazer de volta e nome novo chegam ao serviço (18/12/2026)', async () => {
   const ctx = fixture()
   expect((await ctx.call('GET', '/studio-games')).status).toBe(200)
+  expect((await ctx.call('POST', '/studio-games/praia/remove')).status).toBe(200)
   expect((await ctx.call('POST', '/studio-games/praia/restore')).status).toBe(200)
   expect((await ctx.call('PUT', '/studio-games/nave/name', { name: 'Foguete' })).status).toBe(200)
   expect((await ctx.call('DELETE', '/studio-games/nave/name')).status).toBe(200)
   expect((await ctx.call('PUT', '/studio-games/nave/name', { name: '' })).status).toBe(400)
+  expect((await ctx.call('POST', '/studio-games/a%20b/remove')).status).toBe(400)
   expect((await ctx.call('POST', '/studio-games/a%20b/restore')).status).toBe(400)
   const actor = { userId, sessionId }
   expect(ctx.calls).toEqual([
     { op: 'games', args: [actor, profileId] },
+    { op: 'remove', args: [actor, profileId, 'praia'] },
     { op: 'restore', args: [actor, profileId, 'praia'] },
     { op: 'rename', args: [actor, profileId, 'nave', { name: 'Foguete' }] },
     { op: 'cancelRename', args: [actor, profileId, 'nave'] },
@@ -221,10 +227,12 @@ test('os jogos do Estúdio: lista, trazer de volta e nome novo chegam ao serviç
 test('os modelos do Molda e as ideias do Pensa: as mesmas rotas e a baixa da ideia (19/12/2026)', async () => {
   const ctx = fixture()
   expect((await ctx.call('GET', '/molda-models')).status).toBe(200)
+  expect((await ctx.call('POST', '/molda-models/m1/remove')).status).toBe(200)
   expect((await ctx.call('POST', '/molda-models/m1/restore')).status).toBe(200)
   expect((await ctx.call('PUT', '/molda-models/m1/name', { name: 'Nave' })).status).toBe(200)
   expect((await ctx.call('DELETE', '/molda-models/m1/name')).status).toBe(200)
   expect((await ctx.call('GET', '/pensa-ideas')).status).toBe(200)
+  expect((await ctx.call('POST', `/pensa-ideas/${ideaId}/remove`)).status).toBe(200)
   expect((await ctx.call('POST', `/pensa-ideas/${ideaId}/restore`)).status).toBe(200)
   expect((await ctx.call('PUT', `/pensa-ideas/${ideaId}/name`, { name: 'Praia' })).status).toBe(200)
   expect((await ctx.call('DELETE', `/pensa-ideas/${ideaId}/name`)).status).toBe(200)
@@ -238,10 +246,12 @@ test('os modelos do Molda e as ideias do Pensa: as mesmas rotas e a baixa da ide
   const actor = { userId, sessionId }
   expect(ctx.calls).toEqual([
     { op: 'molda:list', args: [actor, profileId] },
+    { op: 'molda:remove', args: [actor, profileId, 'm1'] },
     { op: 'molda:restore', args: [actor, profileId, 'm1'] },
     { op: 'molda:rename', args: [actor, profileId, 'm1', { name: 'Nave' }] },
     { op: 'molda:cancelRename', args: [actor, profileId, 'm1'] },
     { op: 'pensa:list', args: [actor, profileId] },
+    { op: 'pensa:remove', args: [actor, profileId, ideaId] },
     { op: 'pensa:restore', args: [actor, profileId, ideaId] },
     { op: 'pensa:rename', args: [actor, profileId, ideaId, { name: 'Praia' }] },
     { op: 'pensa:cancelRename', args: [actor, profileId, ideaId] },

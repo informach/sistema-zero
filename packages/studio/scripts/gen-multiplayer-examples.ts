@@ -50,7 +50,14 @@ export function buildMultiplayerEditorData(): MultiplayerExampleEditorEntry[] {
       steps: [...example.steps],
     }
     if (example.project.programmingLanguage === 'python')
-      return { ...base, language: 'python', mainPy: example.project.files['main.py'] ?? '' }
+      return {
+        ...base,
+        language: 'python',
+        mainPy: example.project.files['main.py'] ?? '',
+        ...(example.project.assets.length
+          ? { assets: example.project.assets.map((asset) => ({ ...asset })) }
+          : {}),
+      }
     const parsed = parseProjectFilesFromParts({
       html: [],
       cssSource: '',
@@ -86,6 +93,19 @@ export interface MultiplayerExampleEditorEntry {
   readonly ir?: unknown
   /** Python: o \`main.py\` do exemplo. */
   readonly mainPy?: string
+  /**
+   * Python: as imagens que o programa usa e que o projeto aberto ainda não tem (o desenho
+   * \`jogador\` do Actor do Pygame Zero), no formato dos recursos do projeto.
+   */
+  readonly assets?: readonly {
+    readonly id: string
+    readonly name: string
+    readonly kind: 'image' | 'audio' | 'font'
+    readonly source: 'upload'
+    readonly proPath: string
+    readonly dataUrl: string
+    readonly license?: { readonly name: string; readonly attribution: string }
+  }[]
 }
 `
 

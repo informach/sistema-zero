@@ -58,8 +58,8 @@ describe('gravação das decisões', () => {
     const writer = new DecisionAuditWriter(async (rows) => {
       lengths.push(rows.length)
     })
-    await Promise.all(Array.from({ length: 19 }, () => writer.append(row())))
-    expect(lengths).toEqual([4, 4, 4, 4, 3])
+    await Promise.all(Array.from({ length: 43 }, () => writer.append(row())))
+    expect(lengths).toEqual([4, 4, 16, 16, 3])
   })
 })
 
@@ -242,3 +242,76 @@ test('erro do lote de mapas não desfaz o primeiro nem confirma uma parte do lot
   expect((await pending).map((r) => r.status)).toEqual(['fulfilled', 'rejected', 'rejected'])
   expect(writes.map((r) => r.length)).toEqual([1, 2])
 })
+
+test('banco ocupado limita os commits sem segurar a rajada até o fim da primeira gravação', async () => {
+  const hold = Promise.withResolvers<void>()
+  const batches: string[][] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    batches.push(rows.map((r) => r.id))
+    if (batches.length === 1) await hold.promise
+  })
+  const first = writer.append(mapRead(), 'map_read')
+  await Bun.sleep(35)
+  const rows = Array.from({ length: 23 }, () => mapRead())
+  const sibling = mapRead(actorUserId, randomUUID())
+  await Promise.all([...rows, sibling].map((r) => writer.append(r, 'map_read')))
+  expect(
+    batches
+      .slice(1)
+      .map((b) => b.length)
+      .sort((a, b) => a - b),
+  ).toEqual([1, 7, 16])
+  expect(batches).toContainEqual([sibling.id])
+  expect(batches.slice(1).flat().sort()).toEqual([...rows, sibling].map((r) => r.id).sort())
+  hold.resolve()
+  await first
+  const normal = Array.from({ length: 5 }, () => mapRead())
+  await Promise.all(normal.map((r) => writer.append(r, 'map_read')))
+  expect(batches.slice(-2).map((b) => b.length)).toEqual([1, 4])
+})
+
+for (const map of [true, false]) {
+  test(`rajada imediata de ${map ? 'mapas' : 'páginas'} reduz commits antes do limite de tempo`, async () => {
+    const wait = Promise.withResolvers<void>()
+    const writes: string[][] = []
+    const writer = new DecisionAuditWriter(async (rows) => {
+      writes.push(rows.map((r) => r.id))
+      if (writes.length <= 2) await wait.promise
+    })
+    const rows = Array.from({ length: 24 }, () => (map ? mapRead() : row()))
+    const append = (r: (typeof rows)[number]) => writer.append(r, map ? 'map_read' : undefined)
+    const firstTwo = map ? 5 : 8
+    const pending = rows.map(append)
+    // O restante não aguarda os dois primeiros commits.
+    await Promise.all(pending.slice(firstTwo))
+    expect(writes.map((r) => r.length)).toEqual(map ? [1, 4, 16, 3] : [4, 4, 16])
+    expect(writes.flat()).toEqual(rows.map((r) => r.id))
+    wait.resolve()
+    await Promise.all(pending)
+    await Promise.all(rows.slice(0, firstTwo).map(append))
+    expect(writes.slice(-2).map((r) => r.length)).toEqual(map ? [1, 4] : [4, 4])
+  })
+}
+
+for (const map of [true, false]) {
+  test(`decisões espaçadas de ${map ? 'mapas' : 'páginas'} compartilham a janela só sob pressão`, async () => {
+    const wait = Promise.withResolvers<void>()
+    const writes: string[][] = []
+    const writer = new DecisionAuditWriter(async (rows) => {
+      writes.push(rows.map((r) => r.id))
+      if (writes.length <= 2) await wait.promise
+    })
+    const append = () => writer.append(map ? mapRead() : row(), map ? 'map_read' : undefined)
+    const pending = Array.from({ length: map ? 5 : 8 }, append)
+    expect(writes).toHaveLength(2)
+    const a = append()
+    await Bun.sleep(5)
+    const b = append()
+    // Um commit libera o lote, sem esperar o temporizador vencer.
+    wait.resolve()
+    await Promise.all(pending)
+    expect(writes[2]).toHaveLength(2)
+    await Promise.all([a, b])
+    expect(writes).toHaveLength(3)
+  })
+}

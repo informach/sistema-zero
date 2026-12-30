@@ -377,6 +377,7 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
           const scope = window as unknown as {
             __amostras: { t: number; turn: number | null }[]
             __volta: number | null
+            __amostrador: ReturnType<typeof setInterval>
           }
           const back = scope.__volta
           if (back === null) return false
@@ -384,7 +385,11 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
             (sample) => sample.t >= back && sample.turn === other,
           )
           const last = scope.__amostras.at(-1)
-          return Boolean(passed && last && last.turn === other && last.t - passed.t > 1_500)
+          if (!passed || !last || last.turn !== other || last.t - passed.t <= 1_500) return false
+          // Encerre a coleta na tela, com a seta ainda apertada. A ida e volta até o
+          // teclado do Playwright pode incluir o próximo turno na amostra do anterior.
+          clearInterval(scope.__amostrador)
+          return true
         },
         slots[1],
         { timeout: 30_000, polling: 250 },
@@ -398,9 +403,7 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
         __amostras: { t: number; turn: number | null; x: number }[]
         __apertou: number | null
         __volta: number | null
-        __amostrador: ReturnType<typeof setInterval>
       }
-      clearInterval(scope.__amostrador)
       return { samples: scope.__amostras, pressed: scope.__apertou, back: scope.__volta }
     })
     expect(recorded.pressed).not.toBeNull()

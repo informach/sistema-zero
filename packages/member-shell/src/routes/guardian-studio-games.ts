@@ -13,6 +13,7 @@ import {
   StudioGameRemoveInputSchema,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
 import { NextResponse } from 'next/server'
+import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
 import { isSameOriginRequest } from '../lib/csrf'
 import type { CallOpts, GatewayResponse } from '../server/gateway'
@@ -70,8 +71,8 @@ const FERRAMENTA = {
     este: 'Esta ideia',
     tirado: 'A ideia tirada não foi registrada.',
   },
-  // Só o lado da criança: o responsável não tem a lista das músicas.
   sonora: {
+    parent: 'sonora-songs',
     marks: 'sonora-song-marks',
     os: 'as músicas',
     dos: 'das músicas',
@@ -179,6 +180,7 @@ export function createParentStudioGamesRoutes(
     if (result.status !== 200) return upstreamFailure(result, p)
     const parsed = GuardianStudioGameActionSchema.safeParse(result.body)
     if (!parsed.success || parsed.data.id !== game.gameId) return unavailable()
+    if (suffix === 'remove' && parsed.data.removed?.id !== game.gameId) return unavailable()
     return response(parsed.data)
   }
 
@@ -202,6 +204,10 @@ export function createParentStudioGamesRoutes(
   return {
     list,
     download,
+    remove: {
+      POST: (request: Request, context: { params: Promise<GameParams> }) =>
+        write(request, context, 'POST', 'remove'),
+    },
     restore: {
       POST: (request: Request, context: { params: Promise<GameParams> }) =>
         write(request, context, 'POST', 'restore'),
@@ -218,6 +224,12 @@ export function createParentStudioGamesRoutes(
     },
   }
 }
+
+const markResolveInput = z.union([
+  StudioGameMarkResolveInputSchema,
+  z.object({ resolution: z.literal('claim-rename') }).strict(),
+])
+const claimRenameResult = z.object({ id: IdentityUuidSchema, claimed: z.boolean() }).strict()
 
 /**
  * As marcas dos jogos do Estúdio, o lado da criança (Kids, 18/12/2026): o host do Estúdio lê as
@@ -310,9 +322,8 @@ export function createStudioGameMarksRoutes({
         const user = await viewer(req, true)
         if (user instanceof Response) return user
         const markId = IdentityUuidSchema.safeParse((await ctx.params).markId)
-        const parsed = StudioGameMarkResolveInputSchema.safeParse(
-          await req.json().catch(() => null),
-        )
+        const body = await req.json().catch(() => null)
+        const parsed = markResolveInput.safeParse(body)
         if (!markId.success || !parsed.success)
           return fail(400, 'VALIDATION_ERROR', 'Os dados enviados são inválidos.')
         const id = markId.data.toLowerCase()
@@ -321,6 +332,12 @@ export function createStudioGameMarksRoutes({
         })
         if (!result) return fail(502, 'UPSTREAM_ERROR', 'Não foi possível confirmar agora.')
         if (result.status !== 200) return upstream(result)
+        if (parsed.data.resolution === 'claim-rename') {
+          const claim = claimRenameResult.safeParse(result.body)
+          if (!claim.success || claim.data.id !== id)
+            return fail(502, 'UPSTREAM_ERROR', 'Não foi possível reservar a troca de nome.')
+          return NextResponse.json(claim.data, { headers })
+        }
         const done = StudioGameMarkResolvedSchema.safeParse(result.body)
         if (!done.success || done.data.id !== id || !done.data.resolved)
           return fail(502, 'UPSTREAM_ERROR', 'A confirmação não foi registrada.')

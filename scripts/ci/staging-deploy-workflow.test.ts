@@ -232,6 +232,8 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'multiplayer-baixar-fonte': 90,
     'multiplayer-rede-de-casa': 30,
     'multiplayer-raylib-mac': 30,
+    'multiplayer-exemplos': 90,
+    'multiplayer-exemplos-nativo': 60,
     'studio-storage-macos': 15,
     'desktop-windows': 20,
     'community-kids-e2e': 75,

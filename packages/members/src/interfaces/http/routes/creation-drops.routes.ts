@@ -37,18 +37,18 @@ function criancaDoEnvio(headers: Record<string, string | undefined>) {
 export function creationDropsRoutes(deps: {
   service: Pick<CreationDropsService, 'list' | 'ack'> | undefined
   /** As marcas dos jogos do Estúdio, o lado da criança (18/12/2026). */
-  studioGameMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
+  studioGameMarks?: Pick<StudioGameMarksService, 'claimRename' | 'list' | 'remove' | 'resolve'>
   /** As marcas dos desenhos do Pinta (19/12/2026): as mesmas regras, outra ferramenta. */
-  pintaDrawingMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
+  pintaDrawingMarks?: Pick<StudioGameMarksService, 'claimRename' | 'list' | 'remove' | 'resolve'>
   /** As marcas dos modelos do Molda (19/12/2026): as mesmas regras. */
-  moldaModelMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
+  moldaModelMarks?: Pick<StudioGameMarksService, 'claimRename' | 'list' | 'remove' | 'resolve'>
   /** As marcas das músicas do Sonora (29/12/2026): as mesmas regras. */
-  sonoraSongMarks?: Pick<StudioGameMarksService, 'list' | 'remove' | 'resolve'>
+  sonoraSongMarks?: Pick<StudioGameMarksService, 'claimRename' | 'list' | 'remove' | 'resolve'>
   /**
    * As marcas das ideias do Pensa (19/12/2026): ao ler, o servidor apaga de vez as ideias tiradas
    * há mais de 30 dias (o Pensa não guarda nada no aparelho).
    */
-  pensaIdeaMarks?: Pick<PensaIdeaMarksService, 'list' | 'remove' | 'resolve'>
+  pensaIdeaMarks?: Pick<PensaIdeaMarksService, 'claimRename' | 'list' | 'remove' | 'resolve'>
   learner?: Pick<ResolveLearnerExecutionService, 'resolve'>
   clock?: () => Date
   internalToken: string | undefined
@@ -86,7 +86,12 @@ export function creationDropsRoutes(deps: {
   )
   const resolveBody = t.Object(
     {
-      resolution: t.Union([t.Literal('deleted'), t.Literal('applied'), t.Literal('restored')]),
+      resolution: t.Union([
+        t.Literal('deleted'),
+        t.Literal('applied'),
+        t.Literal('restored'),
+        t.Literal('claim-rename'),
+      ]),
     },
     { additionalProperties: false },
   )
@@ -151,11 +156,10 @@ export function creationDropsRoutes(deps: {
       .post(
         '/members/studio-game-marks/:markId/resolve',
         async ({ headers, params, body }) =>
-          marks().resolve(await context(headers), params.markId, body),
-        {
-          params: t.Object({ markId: t.String({ format: 'uuid' }) }),
-          body: resolveBody,
-        },
+          body.resolution === 'claim-rename'
+            ? marks().claimRename(await context(headers), params.markId)
+            : marks().resolve(await context(headers), params.markId, body),
+        { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
       )
       // As marcas dos desenhos do Pinta (galeria do Pinta da Faísca, 19/12/2026): o mesmo jeito.
       .get(
@@ -171,7 +175,9 @@ export function creationDropsRoutes(deps: {
       .post(
         '/members/pinta-drawing-marks/:markId/resolve',
         async ({ headers, params, body }) =>
-          drawingMarks().resolve(await context(headers), params.markId, body),
+          body.resolution === 'claim-rename'
+            ? drawingMarks().claimRename(await context(headers), params.markId)
+            : drawingMarks().resolve(await context(headers), params.markId, body),
         { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
       )
       // As marcas dos modelos do Molda (galeria do Molda da Faísca, 19/12/2026): o mesmo jeito.
@@ -188,7 +194,9 @@ export function creationDropsRoutes(deps: {
       .post(
         '/members/molda-model-marks/:markId/resolve',
         async ({ headers, params, body }) =>
-          modelMarks().resolve(await context(headers), params.markId, body),
+          body.resolution === 'claim-rename'
+            ? modelMarks().claimRename(await context(headers), params.markId)
+            : modelMarks().resolve(await context(headers), params.markId, body),
         { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
       )
       // As marcas das músicas do Sonora (29/12/2026): o mesmo jeito.
@@ -205,7 +213,9 @@ export function creationDropsRoutes(deps: {
       .post(
         '/members/sonora-song-marks/:markId/resolve',
         async ({ headers, params, body }) =>
-          songMarks().resolve(await context(headers), params.markId, body),
+          body.resolution === 'claim-rename'
+            ? songMarks().claimRename(await context(headers), params.markId)
+            : songMarks().resolve(await context(headers), params.markId, body),
         { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
       )
       // As marcas das ideias do Pensa (galeria do Pensa da Faísca, 19/12/2026): o mesmo jeito, e a
@@ -226,7 +236,9 @@ export function creationDropsRoutes(deps: {
       .post(
         '/members/pensa-idea-marks/:markId/resolve',
         async ({ headers, params, body }) =>
-          ideaMarks().resolve(await context(headers), params.markId, body),
+          body.resolution === 'claim-rename'
+            ? ideaMarks().claimRename(await context(headers), params.markId)
+            : ideaMarks().resolve(await context(headers), params.markId, body),
         { params: t.Object({ markId: t.String({ format: 'uuid' }) }), body: resolveBody },
       )
   )

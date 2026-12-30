@@ -619,11 +619,110 @@ describe('as marcas do host', () => {
     const persistence = await galeria([vetor('gato'), cenario('praia')], { drawingMarks })
     clicar('Tirar daqui gato')
     await waitFor(() => expect(temBotao('Abrir gato')).toBe(false))
-    await waitFor(() => expect(gravadas.map(([, nome]) => nome)).toEqual(['gato']), {
-      timeout: 12_000,
-    })
+    expect(gravadas.map(([, nome]) => nome)).toEqual(['gato'])
     expect(await nomes(persistence)).toEqual(['gato', 'praia'])
   }, 15_000)
+
+  test('ao voltar à galeria, reflete a retirada e a restauração de outro aparelho', async () => {
+    const gato = vetor('gato')
+    const removed = [{ id: 'm1', itemId: gato.id, expiresAt: sempre }]
+    const { drawingMarks } = marcas({ removed })
+    await galeria([gato, cenario('praia')], { drawingMarks })
+    await waitFor(() => expect(temBotao('Abrir gato')).toBe(false))
+    const marca = removed.pop()
+    window.dispatchEvent(new Event('focus'))
+    await waitFor(() => expect(temBotao('Abrir gato')).toBe(true))
+    if (marca) removed.push(marca)
+    window.dispatchEvent(new Event('online'))
+    await waitFor(() => expect(temBotao('Abrir gato')).toBe(false))
+  })
+
+  test('busca o desenho no primeiro acesso e só confirma o nome com o recibo da conta', async () => {
+    const asset = vetor('nuvem')
+    const persistence = createMemoryPersistence() as PintaPersistence
+    const listeners = new Set<(e: PintaPersistenceEvent) => void>()
+    persistence.subscribe = (fn) => {
+      listeners.add(fn)
+      return () => listeners.delete(fn)
+    }
+    const sync = async (type: 'sync-start' | 'sync-end') =>
+      act(async () => {
+        for (const fn of listeners) fn({ type })
+        await Bun.sleep(0)
+      })
+    const { drawingMarks, resolvidas } = marcas({
+      renames: [{ id: 'm', itemId: asset.id, name: 'Pipa' }],
+    })
+    let claims = 0
+    let saved = false
+    const checks: string[] = []
+    await galeria([], {
+      persistence,
+      drawingMarks: {
+        ...drawingMarks,
+        claimRename: async () => ++claims === 1,
+        renameSaved: async (id, name) => {
+          checks.push(name)
+          return id === asset.id && saved
+        },
+      },
+    })
+    await sync('sync-start')
+    await persistence.persistAsset(asset)
+    await persistence.persistAsset(vetor('pipa'))
+    expect(claims).toBe(0)
+    await sync('sync-end')
+    await waitFor(() => expect(checks).toEqual(['pipa-2']))
+    expect(resolvidas).toEqual([])
+    await sync('sync-start')
+    saved = true
+    await sync('sync-end')
+    await waitFor(() => expect(resolvidas).toEqual([['m', 'applied']]))
+    expect(claims).toBe(1)
+    expect(await nomes(persistence)).toEqual(['pipa', 'pipa-2'])
+  })
+
+  test('a reserva indisponível agenda outra sincronização sem confirmar nem gravar', async () => {
+    const asset = vetor('nuvem')
+    const { drawingMarks, resolvidas } = marcas({
+      renames: [{ id: 'm', itemId: asset.id, name: 'Pipa' }],
+    })
+    let retries = 0
+    const persistence = await galeria([asset], {
+      drawingMarks: {
+        ...drawingMarks,
+        claimRename: async () => {
+          throw new Error('503')
+        },
+        refreshGallery: () => {
+          retries++
+        },
+      },
+    })
+    await waitFor(() => expect(retries).toBe(1), { timeout: 5000 })
+    expect(await nomes(persistence)).toEqual(['nuvem'])
+    expect(resolvidas).toEqual([])
+  }, 8000)
+
+  test('outro aparelho já está gravando o nome, então não há segunda gravação', async () => {
+    const asset = vetor('nuvem')
+    const { drawingMarks, resolvidas } = marcas({
+      renames: [{ id: 'm', itemId: asset.id, name: 'Pipa' }],
+    })
+    let claims = 0
+    const persistence = await galeria([asset], {
+      drawingMarks: {
+        ...drawingMarks,
+        claimRename: async () => {
+          claims++
+          return false
+        },
+      },
+    })
+    await waitFor(() => expect(claims).toBe(1))
+    expect(await nomes(persistence)).toEqual(['nuvem'])
+    expect(resolvidas).toEqual([])
+  })
 
   test('o nome de um tirado segue em uso', async () => {
     const original = vetor('meu-personagem')
@@ -654,6 +753,21 @@ describe('as marcas do host', () => {
       ['m2', 'applied'],
     ])
     expect(await nomes(persistence)).toEqual(['gato', 'gato-2'])
+  })
+
+  test('ao receber o prazo vencido, esconde a recuperação mesmo se a limpeza ainda não ocorreu', async () => {
+    const gato = vetor('gato')
+    const estado = {
+      checkedAt: '2027-01-01T12:00:00.000Z',
+      removed: [{ id: 'm1', itemId: gato.id, expiresAt: '2027-01-31T12:00:00.000Z' }],
+    }
+    const { drawingMarks } = marcas(estado)
+    await galeria([gato, cenario('praia')], { drawingMarks })
+    await waitFor(() => expect(temBotao('Ver e trazer de volta')).toBe(true))
+    estado.checkedAt = estado.removed[0]?.expiresAt ?? ''
+    window.dispatchEvent(new Event('focus'))
+    await waitFor(() => expect(temBotao('Ver e trazer de volta')).toBe(false))
+    expect(temBotao('Abrir gato')).toBe(false)
   })
 
   test('sem o relógio do servidor, o vencido só fica escondido', async () => {

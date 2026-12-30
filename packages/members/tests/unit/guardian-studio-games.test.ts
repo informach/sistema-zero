@@ -78,6 +78,13 @@ class InMemoryMarks implements StudioGameMarksRepository {
   async openForChild() {
     return this.openRows(PERFIL)
   }
+  async removeForGuardian(
+    input: Parameters<StudioGameMarksRepository['removeForGuardian']>[0],
+    max: number,
+  ) {
+    await this.cancelRename(input.profileId, input.itemId)
+    return this.removeForChild(child, input, max)
+  }
   async removeForChild(
     _: LearningStorageContext,
     input: { itemId: string; name: string },
@@ -127,7 +134,7 @@ const jogo = (itemId: string, name: string, dia: number): GuardianCreationRow =>
 
 function setup(
   rows = [jogo('nave', 'Nave', 17), jogo('praia', 'Zappy na praia', 16)],
-  tool: 'studio' | 'pinta' | 'molda' | 'pensa' = 'studio',
+  tool: 'studio' | 'pinta' | 'molda' | 'pensa' | 'sonora' = 'studio',
 ) {
   const marks = new InMemoryMarks()
   const requests: string[] = []
@@ -329,6 +336,29 @@ describe('os modelos do Molda e as ideias do Pensa para o responsável (19/12/20
     bytes: 0,
   })
 
+  test('o Sonora preserva acentos, separa tiradas e permite cancelar o pedido', async () => {
+    now = new Date('2026-12-18T15:00:00.000Z')
+    const { guardian, kid } = setup(
+      [
+        { ...jogo('s1', 'Mar', 17), kind: 'sonora-construtor' },
+        { ...jogo('s2', 'Céu', 16), kind: 'sonora-construtor' },
+      ],
+      'sonora',
+    )
+    await kid.remove(child, { itemId: 's2', name: 'Céu' })
+    expect((await guardian.list(actor, PERFIL)).items.map((item) => item.id)).toEqual(['s1'])
+    expect(await guardian.rename(actor, PERFIL, 's1', { name: '  Canção  do mar  ' })).toEqual({
+      id: 's1',
+      pendingName: 'Canção do mar',
+    })
+    expect((await kid.list(child)).renames[0]?.name).toBe('Canção do mar')
+    await guardian.cancelRename(actor, PERFIL, 's1')
+    expect((await kid.list(child)).renames).toEqual([])
+    await expect(guardian.rename(actor, PERFIL, 's2', { name: 'Novo' })).rejects.toThrow(
+      'Traga a música de volta antes de mudar o nome.',
+    )
+  })
+
   test('o Molda lê as criações do Molda e o nome novo segue a régua dele', async () => {
     now = new Date('2026-12-18T15:00:00.000Z')
     const { guardian, kid } = setup([modelo('m1', 'nave', 17), modelo('m2', 'casa', 16)], 'molda')
@@ -505,3 +535,21 @@ describe('a baixa da ideia do Pensa pelo responsável (19/12/2026)', () => {
     )
   })
 })
+
+for (const tool of ['studio', 'molda', 'pinta', 'pensa', 'sonora'] as const) {
+  test(`retirada por responsável e recuperação pela criança em ${tool}`, async () => {
+    const { guardian, kid, requests } = setup(undefined, tool)
+    const result = await guardian.remove(actor, PERFIL, 'nave')
+    expect(requests).toEqual(['manage_consents'])
+    expect(result.removed?.name).toBe('Nave')
+    const [mark] = (await kid.list(child)).removed
+    expect(mark?.expiresAt).toBe(result.removed?.expiresAt)
+    await guardian.remove(actor, PERFIL, 'nave')
+    expect((await kid.list(child)).removed).toHaveLength(1)
+    await kid.resolve(child, mark?.id ?? '', { resolution: 'restored' })
+    expect((await guardian.list(actor, PERFIL)).removed).toHaveLength(0)
+    await expect(guardian.remove(actor, PERFIL, 'sumiu')).rejects.toBeInstanceOf(
+      GuardianCreationNotFoundError,
+    )
+  })
+}

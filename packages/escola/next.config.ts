@@ -5,6 +5,7 @@ import {
   withStudioPublishedProCsp,
   withStudioPythonCsp,
 } from '@sistemazero/core/studio/runtime-csp'
+import { multiplayerConnectSrc } from '@sistemazero/member-shell/lib/multiplayer-csp'
 import {
   CLASSIC_SHELL_HOST_PATH,
   classicShellHostHeaders,
@@ -48,7 +49,7 @@ const csp = withStudioPublishedProCsp(
       "media-src 'self' blob: data: https:",
       "style-src 'self' 'unsafe-inline' https:",
       `script-src 'self' 'unsafe-inline' data: https: 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''}`,
-      "connect-src 'self' https:",
+      multiplayerConnectSrc(process.env.MULTIPLAYER_SOCKET_URL, isDev),
       "worker-src 'self' blob:",
       ...(isDev ? [] : ['upgrade-insecure-requests']),
     ].join('; '),

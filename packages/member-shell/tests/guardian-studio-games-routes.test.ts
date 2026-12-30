@@ -248,6 +248,47 @@ describe('a criança: as marcas do aparelho', () => {
 })
 
 describe('os desenhos do Pinta (19/12/2026): as mesmas rotas, outro endereço', () => {
+  test('cada galeria reserva a mudança de nome e distingue ocupado de resolvido', async () => {
+    const reserve = async (
+      tool: 'pinta' | 'studio' | 'molda' | 'pensa' | 'sonora',
+      result: unknown,
+    ) => {
+      const routes = createStudioGameMarksRoutes({
+        session: { getSession: async () => child },
+        gateway: {
+          gatewayFetch: async (path, options) => {
+            const paths = {
+              pinta: 'pinta-drawing',
+              studio: 'studio-game',
+              molda: 'molda-model',
+              pensa: 'pensa-idea',
+              sonora: 'sonora-song',
+            }
+            expect(path).toBe(`/members/${paths[tool]}-marks/${markId}/resolve`)
+            expect(options.body).toEqual({ resolution: 'claim-rename' })
+            return { status: 200, body: result }
+          },
+        },
+        tool,
+      })
+      return routes.resolve.POST(
+        new Request(`http://kids.test/api/criacoes/desenhos-do-pinta/${markId}/resolver`, {
+          method: 'POST',
+          headers: { 'x-sz-viewer': profileId },
+          body: JSON.stringify({ resolution: 'claim-rename' }),
+        }),
+        { params: Promise.resolve({ markId }) },
+      )
+    }
+    for (const claimed of [true, false]) {
+      const result = { id: markId, claimed }
+      for (const tool of ['pinta', 'studio', 'molda', 'pensa', 'sonora'] as const)
+        expect(await (await reserve(tool, result)).json()).toEqual(result)
+    }
+    expect((await reserve('pinta', { id: markId, resolved: true })).status).toBe(502)
+    expect((await reserve('pinta', { id: profileId, claimed: true })).status).toBe(502)
+  })
+
   test('o responsável e a criança chegam aos endereços do Pinta, com as palavras dele', async () => {
     const calls: string[] = []
     const parentRoutes = createParentStudioGamesRoutes(
@@ -343,7 +384,7 @@ describe('os modelos do Molda e as ideias do Pensa (19/12/2026)', () => {
     })
 })
 
-test('as músicas do Sonora (29/12/2026): só o lado da criança, no endereço delas', async () => {
+test('as músicas do Sonora na sessão da criança, no endereço delas', async () => {
   const calls: string[] = []
   const rotas = createStudioGameMarksRoutes({
     session: { getSession: async () => child },

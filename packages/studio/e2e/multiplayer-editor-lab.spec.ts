@@ -314,7 +314,7 @@ test('Mundo 3D sem WebGL: o laboratório para na foto do mundo e explica em port
     'O laboratório não conseguiu abrir o mundo do projeto para conferir o mapa da partida. Confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
   )
   await expect(page.getByRole('dialog').locator('details pre')).toContainText('WebGL')
-  await expect(page.getByRole('dialog').locator('details')).not.toHaveAttribute('open', '')
+  await expect(page.getByRole('dialog').locator('details:has(pre)')).not.toHaveAttribute('open', '')
   await expect(page.locator('iframe[data-player]')).toHaveCount(0)
   await expect(page.locator('iframe[data-lab-world-photo]')).toHaveCount(0)
 })
@@ -351,7 +351,10 @@ for (const [label, source] of [
       'Uma das quatro telas não conseguiu abrir o jogo, e a partida de teste parou. Num jogo 3D, confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
     )
     await expect(page.getByRole('dialog').locator('details pre')).toContainText('Jogador')
-    await expect(page.getByRole('dialog').locator('details')).not.toHaveAttribute('open', '')
+    await expect(page.getByRole('dialog').locator('details:has(pre)')).not.toHaveAttribute(
+      'open',
+      '',
+    )
     await expect(page.locator('iframe[data-player]')).toHaveCount(0)
   })
 

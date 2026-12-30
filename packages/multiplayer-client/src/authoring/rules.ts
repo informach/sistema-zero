@@ -47,14 +47,29 @@ export function createAuthoringRules(rawRules: unknown, live: () => void) {
     live()
     const config = data(raw)
     if (Object.hasOwn(config, 'actions')) throw new AuthoringRulesError()
+    // Os valores e as metas que o programa declara aqui precisam ser os aprovados. A configuração
+    // é conferida com os valores e as metas APROVADOS: o programa declara os dele depois
+    // (`defineShared`/`defineObjective`), e uma fase que muda pela meta ou por um valor da sala
+    // (os híbridos da MP-51) não fecha sem eles.
+    const declaredGlobals = config.globals ?? []
+    const declaredObjectives = config.objectives ?? []
+    if (!Array.isArray(declaredGlobals) || !Array.isArray(declaredObjectives))
+      throw new AuthoringRulesError()
+    for (const field of declaredGlobals) declared(field, rules.globals)
+    for (const objective of declaredObjectives) declared(objective, rules.objectives)
     const candidate = validateRules({
       ...config,
-      globals: config.globals ?? [],
-      objectives: config.objectives ?? [],
+      globals: rules.globals,
+      objectives: rules.objectives,
       actions: [],
     })
     if (!candidate.ok) throw new AuthoringRulesError()
-    const { actions: _actions, globals, objectives, ...rest } = candidate.value
+    const {
+      actions: _actions,
+      globals: _globals,
+      objectives: _objectives,
+      ...rest
+    } = candidate.value
     const {
       actions: _approvedActions,
       globals: _approvedGlobals,
@@ -62,8 +77,6 @@ export function createAuthoringRules(rawRules: unknown, live: () => void) {
       ...approved
     } = rules
     if (!same(rest, approved)) throw new AuthoringRulesError()
-    for (const field of globals) declared(field, rules.globals)
-    for (const objective of objectives) declared(objective, rules.objectives)
   }
   function action(raw: unknown) {
     live()

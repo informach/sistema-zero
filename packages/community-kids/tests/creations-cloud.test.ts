@@ -995,6 +995,68 @@ describe('createCreationsCloud', () => {
     cloud.dispose()
   })
 
+  test('reservas simultâneas do Sonora repetem a reserva com a base original e chegam ao conflito', async () => {
+    const server = fakeServer({ checkBase: true })
+    let attempts = 0
+    const cloud = createCreationsCloud({
+      tool: 'sonora',
+      idleMs: 0,
+      wait: noWait,
+      fetch: async (input, init) => {
+        if (String(input).endsWith('/commit')) {
+          attempts++
+          const item = server.items.get('sol')!
+          item.revision = 2
+          item.lastReserved = 2
+          item.pendingRevision = null
+          return Response.json({ error: { code: 'NATIVE_NUMBERED_FILE_INVALID' } }, { status: 409 })
+        }
+        return server.fetchImpl(input, init)
+      },
+    })
+    const stale: string[] = []
+    const uploaded: number[] = []
+    cloud.enqueueUpload(
+      'sol',
+      async () => ({ json: '{"x":1}', meta: { name: 'Sol', updatedAt: 1, baseRevision: 0 } }),
+      ({ revision }) => {
+        uploaded.push(revision)
+      },
+      async ({ itemId }) => {
+        stale.push(itemId)
+      },
+    )
+    await cloud.flush()
+    expect(attempts).toBe(1)
+    expect(stale).toEqual(['sol'])
+    expect(uploaded).toEqual([])
+    cloud.dispose()
+  })
+
+  test('um arquivo numerado persistentemente recusado nunca é confirmado e a fila para', async () => {
+    const server = fakeServer()
+    let commits = 0
+    const cloud = createCreationsCloud({
+      tool: 'molda',
+      idleMs: 0,
+      wait: noWait,
+      fetch: async (input, init) => {
+        if (String(input).endsWith('/commit')) {
+          commits++
+          return Response.json({ error: { code: 'NATIVE_NUMBERED_FILE_INVALID' } }, { status: 409 })
+        }
+        return server.fetchImpl(input, init)
+      },
+    })
+    cloud.enqueueUpload('cubo', async () => ({
+      json: '{"x":1}',
+      meta: { name: 'Cubo', updatedAt: 1 },
+    }))
+    await cloud.flush()
+    expect(commits).toBe(3)
+    expect(cloud.getItemState('cubo').status).toBe('error')
+    cloud.dispose()
+  })
   test('revisão-base: a reserva leva `baseRevision`; 409 CREATION_STALE_BASE tira o item da fila e chama `onStale` (que resolve e enfileira de novo)', async () => {
     const server = fakeServer({ checkBase: true })
     // A nuvem já tem a revisão 2 do item (outro aparelho subiu).

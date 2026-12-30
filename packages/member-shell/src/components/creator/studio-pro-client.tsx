@@ -28,6 +28,7 @@ import { reportStudioError } from '../../lib/studio-error'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { openCreationInMolda, openDrawingInPinta } from './open-creation-tab'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
+import { useHostMultiplayerOnline } from './use-host-multiplayer-online'
 import {
   canOpenPensaMission,
   usePensaMissionHandoff,
@@ -83,6 +84,8 @@ function StudioProClientSession({
   voiceInputEnabled = false,
   incorporadoNoArquipelago = false,
   creationSource,
+  multiplayerLab = false,
+  multiplayerRooms,
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
@@ -106,6 +109,13 @@ function StudioProClientSession({
    * projeto sobe e a rota avisa o jogo, em vez de navegar.
    */
   incorporadoNoArquipelago?: boolean
+  /**
+   * Laboratório do Multiplayer ("Quatro jogadores" e a sala online), só para a equipe: a página
+   * decide no servidor pelo mesmo portão do `/estudio` clássico (MP-44).
+   */
+  multiplayerLab?: boolean
+  /** MP-45: a aba "Jogar junto" da criança, pela mesma chave do Clássico (a página decide). */
+  multiplayerRooms?: 'child'
 }) {
   // ⚠️ O tema escuro não existe nesta plataforma desde 11/09/2026: este valor era uma
   // CONSTANTE calculada por um hook. Trocar por literal é apagar código morto, não mudar
@@ -285,6 +295,7 @@ function StudioProClientSession({
   }, [viewerId, projectId, mod, localNamespace, creationSource])
 
   const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
+  const multiplayerOnline = useHostMultiplayerOnline(multiplayerLab, multiplayerRooms)
 
   return (
     // O card daqui era órfão: saiu dos outros três em 08/2026 e ficou. Não era só
@@ -340,6 +351,9 @@ function StudioProClientSession({
             taskSession={taskSession}
             onEditDrawing={pintaLibrary ? openDrawingInPinta : undefined}
             onEditCreation={moldaLibrary ? openCreationInMolda : undefined}
+            multiplayerLab={multiplayerLab}
+            multiplayerRooms={multiplayerRooms}
+            multiplayerOnline={multiplayerOnline}
           />
         </mod.StudioHostChromeProvider>
       ) : (

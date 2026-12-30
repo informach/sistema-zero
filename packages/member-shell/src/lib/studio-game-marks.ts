@@ -2,6 +2,7 @@ import {
   type StudioGameMarks,
   StudioGameMarksSchema,
 } from '@sistemazero/core/parent-controls/guardian-studio-games'
+import type { CreationsCloud } from './creations-cloud'
 import { sessionFetch } from './session-fetch'
 
 /** Onde mora o BFF das marcas no Kids. */
@@ -15,6 +16,8 @@ export const PENSA_IDEA_MARKS_API = '/api/criacoes/ideias-do-pensa'
 export const SONORA_SONG_MARKS_API = '/api/criacoes/musicas-do-sonora'
 
 export interface StudioGameMarksClient {
+  /** Só o aparelho que reservou o pedido envia a mudança. */
+  claimRename?(markId: string): Promise<boolean>
   /** As marcas abertas do perfil (os jogos tirados e os nomes novos que esperam). */
   list(): Promise<StudioGameMarks & { checkedAt?: string }>
   /** A criança tirou o jogo da galeria (depois do Desfazer). */
@@ -42,14 +45,26 @@ export function createStudioGameMarks(options: {
     if (!options.viewerId) throw new Error('Sem o perfil da página.')
     const response = await fetcher(path, {
       method: 'POST',
+      keepalive:
+        path.endsWith('/tirados') || (body as { resolution?: string }).resolution === 'restored',
       cache: 'no-store',
       headers: headers(true),
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(15_000),
     })
     if (!response.ok) throw new Error(`A marca do jogo não foi gravada (${response.status}).`)
+    return response
   }
   return {
+    async claimRename(markId: string) {
+      const response = await send(`${base}/${encodeURIComponent(markId)}/resolver`, {
+        resolution: 'claim-rename',
+      })
+      const result = await response.json()
+      if (result?.id !== markId || typeof result.claimed !== 'boolean')
+        throw new Error('Reserva inválida.')
+      return result.claimed
+    },
     async list() {
       if (!options.viewerId) return { removed: [], renames: [] }
       const response = await fetcher(base, {
@@ -65,8 +80,18 @@ export function createStudioGameMarks(options: {
         ? { ...parsed.data, checkedAt }
         : parsed.data
     },
-    remove: (itemId, name) => send(`${base}/tirados`, { itemId, name }),
-    resolve: (markId, resolution) =>
-      send(`${base}/${encodeURIComponent(markId)}/resolver`, { resolution }),
+    async remove(itemId, name) {
+      await send(`${base}/tirados`, { itemId, name })
+    },
+    async resolve(markId, resolution) {
+      await send(`${base}/${encodeURIComponent(markId)}/resolver`, { resolution })
+    },
   }
+}
+
+/** O recibo é da criação certa, com o nome pedido. Uma cópia de conflito não serve. */
+export async function creationNameSaved(cloud: CreationsCloud, id: string, name: string) {
+  await cloud.confirm(id, { timeoutMs: 15_000 })
+  const saved = await cloud.peek(id)
+  return saved?.summary.itemId === id && saved.summary.name === name && !saved.summary.deletedAt
 }

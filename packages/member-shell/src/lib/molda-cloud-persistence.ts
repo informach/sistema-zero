@@ -52,6 +52,7 @@ export type MoldaCloudPersistenceEvent =
 
 /** A superfície da `MoldaPersistence` do pacote (espelhada aqui para não importar o barril React). */
 export interface MoldaPersistenceLike {
+  refreshGallery?(): Promise<void>
   loadAll(): Promise<MoldaAsset[]>
   listSummaries?(): Promise<MoldaAssetSummary[]>
   load(id: string): Promise<MoldaAsset | null>
@@ -803,6 +804,9 @@ export function createCloudMirroredMoldaPersistence(options: {
     }) ?? null
 
   return {
+    async refreshGallery() {
+      if (!disposed && cloud.supported) startReconcile(await localSummaries(), true)
+    },
     async restoreEmptyGallery() {
       if (!cloud.supported) return
       const items = await localSummaries()

@@ -230,6 +230,7 @@ export interface CriacoesDaCrianca {
   /** Os modelos do Molda e as ideias do Pensa com as marcas (19/12/2026), como o Pinta. */
   moldaGaleria?: Read<GuardianStudioGames>
   pensaGaleria?: Read<GuardianStudioGames>
+  sonoraGaleria?: Read<GuardianStudioGames>
   /** Os envios que esperam; `null` para quem não decide pela criança. */
   envios: { pinta: Read<GuardianCreationDrops>; molda: Read<GuardianCreationDrops> } | null
   /** O tamanho da folha nova; `null` para quem não decide (ou sem as chaves ainda). */

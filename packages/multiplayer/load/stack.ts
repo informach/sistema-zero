@@ -1,7 +1,7 @@
 /**
  * MP-58: a pilha da certificação de carga, montada do zero em cada execução (só no Linux do CI):
  * Postgres e Redis descartáveis em contêineres, um R2 falso local (`fake-r2.ts`, falado pelo mesmo
- * cliente S3 do Bun que fala com o R2), dois ou mais nós do serviço em processos próprios e uma borda de verdade
+ * `R2CheckpointStore` que fala com o R2), dois ou mais nós do serviço em processos próprios e uma borda de verdade
  * (`api-gateway`) na frente de cada nó. Nada fala com a staging, o Railway ou o R2 de verdade.
  */
 import { randomBytes, randomUUID } from 'node:crypto'

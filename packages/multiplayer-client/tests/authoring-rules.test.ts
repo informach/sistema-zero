@@ -18,6 +18,58 @@ test('declarações do SDK conferem os dados aprovados, sem modificar o artefato
   expect(api.my_player).toBe(api.myPlayer)
 })
 
+test('fases que leem a meta e o valor declarados depois do configurar conferem (MP-51, híbridos)', () => {
+  // Como nos exemplos híbridos: a fase muda quando a meta completa e quando um valor da sala chega
+  // ao número de jogadores. O programa configura primeiro e declara o valor e a meta depois.
+  const phased = {
+    ...rules,
+    globals: [
+      ...rules.globals,
+      {
+        id: 'escolhas',
+        scope: 'public',
+        valueType: { kind: 'number', minimum: 0, maximum: 4 },
+        initialValue: 0,
+      },
+    ],
+    phases: [
+      {
+        ...rules.phases[0]!,
+        nextPhaseId: 'vez',
+        transition: { kind: 'objective-completed', objectiveId: rules.objectives[0]!.id },
+      },
+      {
+        ...rules.phases[0]!,
+        id: 'vez',
+        nextPhaseId: null,
+        transition: {
+          kind: 'binary',
+          op: 'eq',
+          left: { kind: 'global', fieldId: 'escolhas' },
+          right: { kind: 'player-count' },
+        },
+      },
+    ],
+  }
+  const api = createAuthoringRules(phased, () => {})
+  const { actions, globals, objectives, ...configuration } = phased
+  api.configure(configuration)
+  for (const field of globals) api.defineShared(field)
+  for (const objective of objectives) api.defineObjective(objective)
+  for (const { condition, ...action } of actions) api.action({ ...action, when: condition })
+  // Uma fase divergente continua recusada.
+  expect(() =>
+    api.configure({
+      ...configuration,
+      phases: [{ ...configuration.phases[0]!, nextPhaseId: null }, configuration.phases[1]!],
+    }),
+  ).toThrow(AuthoringRulesError)
+  // Uma meta ou um valor declarado com outro dado também.
+  expect(() =>
+    api.configure({ ...configuration, objectives: [{ ...objectives[0]!, target: 999 }] }),
+  ).toThrow(AuthoringRulesError)
+})
+
 test('configuração, ação, campo e objetivo divergentes não viram uma atualização do kernel', () => {
   const api = createAuthoringRules(rules, () => {})
   const { actions, ...configuration } = rules
