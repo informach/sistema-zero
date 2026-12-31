@@ -13,6 +13,7 @@ import { collectFamilyProfileSources } from '@/app/(app)/minha-familia/criancas/
 import { apiGet, apiSend } from '@/lib/api'
 import { readAllocations } from '@/lib/kids-seats'
 import { fimDaSemana } from '@/lib/semana-em-familia'
+import { assinaturaDaFamilia } from '@/lib/vagas-do-pacote'
 import { Viewer } from './conta-com-kids'
 import { useTrialSeat } from './trial-source'
 
@@ -56,10 +57,7 @@ async function available(signal: AbortSignal, only?: Origin, trial?: string) {
       signal,
     )
     const plans = sources.filter(
-      (s) =>
-        s.source.kind === 'purchase' &&
-        (!s.endsAt || Date.parse(s.endsAt) > Date.now()) &&
-        s.resources.some((r) => r.kind === 'digital_catalog' && r.audience === 'family'),
+      (s) => assinaturaDaFamilia(s) && (!s.endsAt || Date.parse(s.endsAt) > Date.now()),
     )
     if (!plans.length || (trial && !sources.some((s) => s.source.id === trial))) continue
     const free = plans.filter((s) => s.profileCapacity > s.allocated)
@@ -188,6 +186,7 @@ export function EscolhaKids({
           ? 'flex flex-col items-start gap-3'
           : 'sz-card flex flex-col items-start gap-3 p-5 [overflow-wrap:anywhere]'
       }
+      data-escolha-kids={request || message ? undefined : true}
       aria-busy={busy}
     >
       {!request && !message ? (
@@ -391,7 +390,7 @@ function PedidosDaConta({
       setNotice(
         decision === 'later'
           ? 'Pedido encerrado. Você pode rever os acessos em Minha família.'
-          : 'Pedido conferido. O Kids vai atualizar a tela quando a criança voltar.',
+          : 'Pedido conferido. A criança já pode tentar abrir de novo.',
       )
     } catch {
       setRetry((n) => n + 1)
@@ -434,6 +433,10 @@ function PedidosDaConta({
           ) : (
             <>
               <EscolhaKids request={item} done={() => decide(item.id, 'checked')} />
+              <p className="text-sm text-muted-foreground">
+                “Já conferi” encerra o pedido sem mudar o acesso. Se escolher “Agora não”, o Kids
+                aguarda sete dias para aceitar outro pedido de acesso deste perfil.
+              </p>
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   className="sz-btn-outline"

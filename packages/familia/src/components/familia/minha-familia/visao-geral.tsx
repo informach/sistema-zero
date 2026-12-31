@@ -222,7 +222,10 @@ function Decisoes({ visao }: { visao: VisaoGeral }) {
     )
   if (!decisoes.value.length)
     return (
-      <p className="sz-linha-ok px-4 py-3 font-bold" role="status">
+      <p
+        className="[body:has(#pedidos-kids)_&]:hidden [body:has([data-escolha-kids])_&]:hidden sz-linha-ok px-4 py-3 font-bold"
+        role="status"
+      >
         Nenhuma decisão esperando por você.
       </p>
     )

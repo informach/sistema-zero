@@ -14,9 +14,13 @@ import { useFaixa } from './faixa'
 
 const path = '/api/ajuda-acesso'
 type State = HelpStatus | { state: 'error' | 'sent' }
-async function read(input?: { binding: string; topic: AccessTopic }): Promise<HelpStatus> {
+async function read(
+  input?: { binding: string; topic: AccessTopic },
+  signal?: AbortSignal,
+): Promise<HelpStatus> {
   const r = await sessionFetch(path, {
     cache: 'no-store',
+    signal,
     ...(input
       ? {
           method: 'POST',
@@ -41,17 +45,20 @@ export function PedirAjuda({ topic }: { topic: AccessTopic }) {
   const pending = current?.state === 'pending' || current?.state === 'sent'
   useEffect(() => {
     if (!pending) return
-    let live = true
+    const controller = new AbortController()
+    let reading = false
     async function check() {
-      if (document.hidden) return
-      const result = await read().catch(() => null)
-      if (live && result && result.state !== 'pending')
+      if (document.hidden || reading) return
+      reading = true
+      const result = await read(undefined, controller.signal).catch(() => null)
+      reading = false
+      if (!controller.signal.aborted && result && result.state !== 'pending')
         setCurrent(result.state === 'ready' ? null : result)
     }
     const timer = setInterval(check, 30000)
     document.addEventListener('visibilitychange', check)
     return () => {
-      live = false
+      controller.abort()
       clearInterval(timer)
       document.removeEventListener('visibilitychange', check)
     }
@@ -117,7 +124,14 @@ export function PedirAjuda({ topic }: { topic: AccessTopic }) {
         <p className="kz-apoio m-0" role="status">
           {text}
         </p>
-        {small ? <ZappyOuvirButton compacto rotulo="Ouvir recado" textos={[text]} /> : null}
+        {small ? (
+          <ZappyOuvirButton
+            textoLivre={current.state === 'ready'}
+            compacto
+            rotulo="Ouvir recado"
+            textos={[text]}
+          />
+        ) : null}
       </div>
       <div className="kz-acoes flex-wrap">
         {current.state === 'ready' ? (
