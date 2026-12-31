@@ -2022,6 +2022,16 @@ const config: GatewayConfigInput = {
     ...lessonCurriculumRefsGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
+    {
+      id: 'members-adult-creation-ideas',
+      methods: ['GET'],
+      pathPattern: '/members/parents/creation-ideas',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Trilhas por faixa (T5): faixas, áreas e marcações dos cursos.
     ...bandAuthoringGatewayRoutes(membersInternalTransforms),
     ...earlyExitAuthorityGatewayRoutes(authInternalTransforms, FUNNEL_INTERNAL_TOKEN),
