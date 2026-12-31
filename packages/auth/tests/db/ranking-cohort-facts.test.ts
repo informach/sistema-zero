@@ -27,6 +27,7 @@ import {
   schema,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { readCohortSources } from '../../src/infrastructure/persistence/drizzle/subject-financial-facts.reader'
 
 const configured = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 if (process.env.FAMILY_IDENTITY_TEST_REQUIRED === '1' && !configured)
@@ -329,6 +330,29 @@ describe.skipIf(!configured)(
       })
       expect(answer.records.filter((r) => r.result.state === 'not_current').length).toBe(49)
     })
+    test('lê os perfis em três consultas e mantém a origem de cada um na ordem do pedido', async () => {
+      const families = await Promise.all(Array.from({ length: 7 }, () => child()))
+      const input = request(families.map((f) => f.target))
+      let reads = 0
+      await current().db.transaction(async (tx) => {
+        await readCohortSources(tx, input.targets, async () => {
+          reads++
+        })
+      })
+      expect(reads).toBe(3)
+      const response = await repository().read(input)
+      expect(response.records.map((row) => row.target)).toEqual([...input.targets])
+      for (const f of families) {
+        const record = response.records.find(
+          ({ target }) =>
+            target.identity.kind === 'learner_profile' && target.identity.profileId === f.profileId,
+        )
+        expect(record?.result).toMatchObject({
+          state: 'observed',
+          financialOrigin: { kind: 'family_legacy', accountId: f.payer, familyId: f.familyId },
+        })
+      }
+    })
     test('todos os alvos compartilham RR, mesmo quando família muda durante espera testemunhada', async () => {
       const f = await child(),
         id = await account(),
@@ -394,7 +418,9 @@ describe.skipIf(!configured)(
         at = Date.now()
       let calls = 0
       const answer = await failure(
-        repository(() => new Date(at + calls++ * 90)).read(request([f.target, g.target], at)),
+        repository(() => new Date(at + (calls++ >= 5 ? 2000 : 0))).read(
+          request([f.target, g.target], at),
+        ),
       )
       expect(answer).toMatchObject({ code: 'RANKING_COHORT_FACTS_UNAVAILABLE' })
       for (const clock of [
