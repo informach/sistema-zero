@@ -1,3 +1,5 @@
+import type * as T from 'three'
+import type * as C from '../contratos'
 import { FIM_ESCADA, passosEscada } from '../escorregador'
 import { progressoTorre } from '../interacoes'
 
@@ -13,13 +15,33 @@ export function apresentarPasseio({
   personalizado,
   desembarcar,
   chegarNaTorre,
+}: {
+  ride: C.Passeio
+  parque: ReturnType<typeof import('../brinquedos').construirParque>
+  hero: C.Objeto
+  cam: T.PerspectiveCamera
+  opts: { fast: boolean; reduce: boolean }
+  time: number
+  stepAnim: (o: T.Object3D, moving: boolean) => void
+  personalizado: C.Avatar
+  desembarcar: () => void
+  chegarNaTorre: () => void
 }) {
   if (ride.atracao) {
     if (ride.fracao >= 1) {
       desembarcar()
       return true
     }
-    parque.animar(ride.type, ride.fracao, ride.indice, hero, cam, opts.reduce, time, ride.lento)
+    parque.animar(
+      ride.atracao.id,
+      ride.fracao,
+      ride.indice,
+      hero,
+      cam,
+      opts.reduce,
+      time,
+      ride.lento,
+    )
     if (ride.type === 'toboga') {
       stepAnim(hero, false)
       if (ride.fracao < FIM_ESCADA) {

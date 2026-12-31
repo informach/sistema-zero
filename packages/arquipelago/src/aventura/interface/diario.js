@@ -218,7 +218,7 @@ export function diario({
             row('sinais', 'Os sinais da Íris', '', 'book-open') +
             row('segundoMapa', 'Voltar', '', 'arrow-left'),
         ]
-      const capitulos = [
+      /** @type {[number,string,string][]} */ const capitulos = [
         [
           0,
           'A carta molhada',

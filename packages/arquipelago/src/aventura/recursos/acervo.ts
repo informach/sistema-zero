@@ -73,7 +73,11 @@ export async function carregarAcervo(
       /* Caminho local em navegadores restritos. */
     }
   }
-  const tempos = []
+  const tempos: (Pick<Pacote, 'arquivo' | 'integridade' | 'setor'> & {
+    rede: number
+    preparacao: number
+    worker: boolean
+  })[] = []
   const fila = new AbortController()
   const cancelar = () => fila.abort(signal.reason)
   if (signal.aborted) cancelar()

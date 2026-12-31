@@ -19,6 +19,7 @@ import { locais } from './expedicoes'
 import { expositor } from './expositor'
 import { cuidadosDoBosque } from './habitats'
 import { atualizarTrecho } from './interface/conteudo'
+import { restaurarFoco } from './interface/despacho'
 import { diario } from './interface/diario'
 import { cultivar, ponteAberta } from './jornada'
 import { oficina } from './oficinas'
@@ -109,7 +110,7 @@ export function abrirSegundoMapa({
   let caminhada = null,
     localSolar = ''
   let ativo = null,
-    perto = -1,
+    /** @type {number|string} */ perto = -1,
     area = -1,
     visao = 0,
     tempo = 0,
@@ -169,8 +170,9 @@ export function abrirSegundoMapa({
     caminhada = null
     const p = pagina(id)
     const qual = versao ?? (p.rascunho ? 'rascunho' : 'atual')
-    const f = qual === 'rascunho' ? p.rascunho.faixa : faixa
-    const assinatura = qual === 'rascunho' ? p.rascunho.pecas : p[qual]
+    if (qual === 'rascunho' && !p.rascunho) return
+    const f = qual === 'rascunho' ? (p.rascunho?.faixa ?? faixa) : faixa
+    const assinatura = qual === 'rascunho' ? p.rascunho?.pecas : p[qual]
     const oficinaAtual = novaOficina(id, f, assinatura, p.desenhos?.[qual], qual === 'rascunho')
     const d = oficinaAtual.d
     if (!assinatura && id === 4) d.vento = pagina(3).desenhos?.atual?.vento ?? 1
@@ -199,13 +201,13 @@ export function abrirSegundoMapa({
     if (original) {
       ativo.visitante = true
       if (circuito(id)) ativo.d.ensaio = 0
-      ativo.original = original
+      Object.assign(ativo, { original })
       ativo.recado = circuito(id)
         ? 'Passe o controle. Chegue pelo outro caminho.'
         : 'Passe o controle. Refaça a descoberta sem consultar a dica.'
     }
     if (id === 10) {
-      ativo.arte = p.obras?.[qual]
+      Object.assign(ativo, { arte: p.obras?.[qual] })
       void vitrine.mostrar(ativo)
     }
     tempo = 0
@@ -463,7 +465,9 @@ export function abrirSegundoMapa({
         (p.atual && id !== 6 ? b('familia', 'Jogar em dupla', 'users') : '') +
         b('refazerMapa', 'Recomeçar', 'rotate-ccw') +
         (liberado(avancar) ? b('abrirProjeto:' + avancar, 'Próxima aventura', 'chevron-right') : '')
-    const antes = trilhas.getRootNode().activeElement?.dataset?.id
+    const raiz = trilhas.getRootNode()
+    const atual = raiz instanceof ShadowRoot || raiz instanceof Document ? raiz.activeElement : null
+    const antes = atual instanceof HTMLElement ? atual.dataset.id : undefined
     atualizarTrecho(
       trilhas,
       '<div class="topProjeto">' +
@@ -505,7 +509,7 @@ export function abrirSegundoMapa({
             '</div>'
           : ''),
     )
-    if (antes) trilhas.querySelector('[data-id="' + antes + '"]')?.focus({ preventScroll: true })
+    if (antes) restaurarFoco(trilhas, antes)
   }
   function corrida(tipo) {
     const a = ativo
@@ -612,7 +616,7 @@ export function abrirSegundoMapa({
       const passo = caminhada
       if (passo === 0) {
         const p = pagina(9)
-        const d = { ...p.desenhos.rascunho, achados: 1 }
+        const d = { ...p.desenhos?.rascunho, achados: 1 }
         if (!guardar({ ...p, desenhos: { ...p.desenhos, rascunho: d } })) return true
         caminhada = 1
         perto = -1
@@ -891,7 +895,7 @@ export function abrirSegundoMapa({
           dica,
           b(
             'lerEco:' + eco,
-            (mapa().bilhetes & (1 << eco) ? 'Reler · ' : 'Investigar · ') + marcas[eco][2],
+            ((mapa().bilhetes ?? 0) & (1 << eco) ? 'Reler · ' : 'Investigar · ') + marcas[eco][2],
             'star',
           ),
         )
@@ -930,15 +934,16 @@ export function abrirSegundoMapa({
     if (chave !== perto) {
       perto = chave
       localDeEntrada = local
+      const ultima = mapa().ultima
       atualizarTrecho(
         dica,
         casa
           ? b(
               'boasVindas',
-              mapa().ultima === undefined
+              ultima === undefined
                 ? 'Escolher aventura'
-                : previa(pagina(mapa().ultima)) + 'Continuar aventura',
-              mapa().ultima === undefined ? 'book-open' : '',
+                : previa(pagina(ultima)) + 'Continuar aventura',
+              ultima === undefined ? 'book-open' : '',
             )
           : j < 0
             ? ''

@@ -45,7 +45,7 @@ export function oficina(e, contexto) {
     nomes.map((nome, i) => botao(k + i, nome, () => mudar(k, d[k] ^ (1 << i)), tem(d[k], i)))
   const testar = (nome, acao, icone = 'play') => botao('testar', nome, acao, false, icone, true)
   const estado = { ...contexto, botao, linha, mudar, escolher, bits, testar, e, d, n, id }
-  const [convite, ajuda] =
+  const instrucoes =
     id <= 2
       ? luz(estado)
       : id <= 5 || id === 13 || id === 21
@@ -57,6 +57,8 @@ export function oficina(e, contexto) {
           : id <= 11 || id === 22
             ? cena(estado)
             : campo(estado)
+  if (!instrucoes) throw RangeError('Oficina sem instruções')
+  const [convite, ajuda] = instrucoes
   if (id >= 12 && id <= 17) {
     if (e.campo) {
       linhas.length = 0

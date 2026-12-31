@@ -26,6 +26,9 @@ export function cuidar(n, dt, jeito, correndo, brincando) {
 }
 export function lanche(n, mesa = false) {
   return comer(n, {
+    id: 'lanche',
+    nome: 'Lanche',
+    emoji: '🍎',
     comida: { fome: mesa ? 55 : 26, energia: mesa ? 12 : 4, diversao: mesa ? 5 : 1 },
   })
 }

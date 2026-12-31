@@ -24,7 +24,7 @@ import { relogio } from '../src/aventura/simulacao'
 const pasta = join(import.meta.dir, '../src/aventura')
 test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapier centralizado', () => {
   const fontes = readdirSync(pasta, { recursive: true, encoding: 'utf8' }).filter(
-    (f) => /\.(?:tsx?|js)$/.test(f) && !f.endsWith('.d.ts'),
+    (f) => /\.(?:tsx?|js)$/.test(f) && !/\.d(?:\.\w+)?\.ts$/.test(f),
   )
   const mapa = new Map<string, string[]>()
   const tsx = new Bun.Transpiler({ loader: 'tsx' }),
@@ -33,6 +33,10 @@ test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapie
     const codigo = readFileSync(join(pasta, arquivo), 'utf8')
     const imports = (arquivo.endsWith('.ts') ? ts : tsx).scanImports(codigo).map((i) => i.path)
     // O transpiler omite os contratos de tipos referenciados em JSDoc.
+    if (arquivo.endsWith('.ts')) {
+      for (const m of codigo.matchAll(/import type [^'"]+ from ['"]([^'"]+)['"]/g))
+        imports.push(m[1]!)
+    }
     if (arquivo.endsWith('.js')) {
       for (const m of codigo.matchAll(/@param\s+\{import\(['"]([^'"]+)['"]\)/g)) imports.push(m[1]!)
     }

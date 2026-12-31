@@ -1,3 +1,4 @@
+import type * as C from '../contratos'
 export function exibirMissao({
   g,
   band,
@@ -9,10 +10,21 @@ export function exibirMissao({
   $,
   puzzleSigns,
   feedback,
+}: {
+  g: C.Estado
+  band: number
+  faixa: C.Faixa
+  proposta: typeof import('../faixas').propostas[C.Faixa]
+  b: C.Botao
+  ico: (id: string) => string
+  running: C.Corrida | null
+  $: C.Consulta
+  puzzleSigns: () => void
+  feedback: string
 }) {
   let a = '',
-    h,
-    d,
+    h = '',
+    d = '',
     m = g.mode,
     v = band === 2
   if (!band) {

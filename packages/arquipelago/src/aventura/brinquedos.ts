@@ -1,5 +1,11 @@
+import type { Brinquedo } from './passeios'
+
+type Apoio = [number, number, number, number, number?, T.Quaternion?]
+type Amostrar = (fracao: number, indice?: number) => Apoio
+
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import type * as C from './contratos'
 import { percorrerEscorregador, rampa } from './escorregador'
 import { lagoDoBarco } from './lagoParque'
 import { apoioLocal } from './parque/referencial'
@@ -17,7 +23,7 @@ const azul = 0x185df6,
   verde = 0x00b59b,
   roxo = 0x7846df
 const cores = [coral, mel, verde, azul, roxo, 0xff7997]
-function grupo(pai, x = 0, y = 0, z = 0) {
+function grupo(pai: C.Objeto, x = 0, y = 0, z = 0) {
   const o = new T.Group()
   pai.add(o)
   o.position.set(x, y, z)
@@ -31,69 +37,109 @@ export function construirParque({
   land,
   baloes,
   origem = { x: 0, z: 0, angulo: 0 },
+}: {
+  scene: T.Scene
+  solid: C.Solido
+  land: C.Terreno
+  baloes: T.BufferGeometry
+  origem?: C.Ponto & { angulo: number }
 }) {
   const tinta = new T.MeshLambertMaterial({ vertexColors: true })
-  const partes = new Map()
-  function peca(pai, g, c, x, y, z, q) {
+  const partes = new Map<T.Group, T.BufferGeometry[]>()
+  function peca(
+    pai: T.Group,
+    g: T.BufferGeometry,
+    c: number,
+    x: number,
+    y: number,
+    z: number,
+    q?: T.Quaternion,
+  ) {
     if (!partes.has(pai)) partes.set(pai, [])
     const geo = g.index ? g.toNonIndexed() : g
     if (g !== geo) g.dispose()
     geo.deleteAttribute('uv')
     if (q) geo.applyQuaternion(q)
     geo.translate(x, y, z)
-    const rgb = new Float32Array(geo.attributes.position.count * 3),
+    const rgb = new Float32Array(geo.getAttribute('position').count * 3),
       cor = new T.Color(c)
     for (let i = 0; i < rgb.length; i += 3) cor.toArray(rgb, i)
     geo.setAttribute('color', new T.BufferAttribute(rgb, 3))
-    partes.get(pai).push(geo)
+    partes.get(pai)!.push(geo)
   }
-  function caixa(p, x, y, z, w, h, d, c) {
+  function caixa(
+    p: T.Group,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    c: number,
+  ) {
     peca(p, new T.BoxGeometry(w, h, d), c, x, y, z)
   }
-  function disco(p, x, y, z, r, h, c, topo = r, n = 24) {
+  function disco(
+    p: T.Group,
+    x: number,
+    y: number,
+    z: number,
+    r: number,
+    h: number,
+    c: number,
+    topo = r,
+    n = 24,
+  ) {
     peca(p, new T.CylinderGeometry(topo, r, h, n), c, x, y, z)
   }
-  function bola(p, x, y, z, r, c) {
+  function bola(p: T.Group, x: number, y: number, z: number, r: number, c: number) {
     peca(p, new T.SphereGeometry(r, 10, 7), c, x, y, z)
   }
-  function haste(p, a, b, r, c) {
+  function haste(p: T.Group, a: number[], b: number[], r: number, c: number) {
     const u = new V(...a),
       v = new V(...b),
       dir = v.clone().sub(u)
     const q = new T.Quaternion().setFromUnitVectors(new V(0, 1, 0), dir.clone().normalize())
     peca(p, new T.CylinderGeometry(r, r, dir.length(), 8), c, ...u.lerp(v, 0.5).toArray(), q)
   }
-  function anel(p, x, y, z, r, e, c) {
+  function anel(p: T.Group, x: number, y: number, z: number, r: number, e: number, c: number) {
     peca(p, new T.TorusGeometry(r, e, 7, 48), c, x, y, z)
   }
-  function assento(p, c, w = 1.35) {
+  function assento(p: T.Group, c: number, w = 1.35) {
     caixa(p, 0, 0.47, 0, w, 0.2, 0.75, c)
     caixa(p, 0, 0.83, -0.4, w, 0.8, 0.14, c)
     caixa(p, 0, 0.59, 0, w - 0.08, 0.07, 0.65, neve)
   }
   const c = cos(origem.angulo),
     s = sin(origem.angulo)
-  const eixoX = (x, z) => origem.x + x * c + z * s
-  const eixoZ = (x, z) => origem.z - x * s + z * c
+  const eixoX = (x: number, z: number) => origem.x + x * c + z * s
+  const eixoZ = (x: number, z: number) => origem.z - x * s + z * c
   const solo = land(eixoX(62, 24), eixoZ(62, 24))
   const parque = grupo(scene, origem.x, solo, origem.z)
   parque.rotation.y = origem.angulo
-  const volume = (x, z, w, d, a, h, circular = false) =>
-    solid(eixoX(x, z), eixoZ(x, z), w, d, a + origem.angulo, false, solo, h, circular)
-  function aplicarOrigem(obj) {
+  const volume = (
+    x: number,
+    z: number,
+    w: number,
+    d: number,
+    a: number,
+    h: number,
+    circular = false,
+  ) => solid(eixoX(x, z), eixoZ(x, z), w, d, a + origem.angulo, false, solo, h, circular)
+  function aplicarOrigem(obj: C.Objeto) {
     obj.position.applyQuaternion(parque.quaternion).add(parque.position)
     obj.quaternion.premultiply(parque.quaternion)
   }
   const centro = new V()
-  const pontos = {}
-  function encaixar(pai, x, y, z, giro = 0) {
+  const pontos: Partial<Record<Brinquedo, Amostrar>> = {}
+  function encaixar(pai: C.Objeto, x: number, y: number, z: number, giro = 0) {
     const p = grupo(pai, x, y, z)
     p.rotation.y = giro
     p.name = 'apoio-do-passageiro'
     const pos = new V(),
       rot = new T.Quaternion(),
       dir = new V()
-    return () => {
+    return (): Apoio => {
       apoioLocal(parque, p, pos, rot)
       dir.set(0, 0, 1).applyQuaternion(rot)
       return [pos.x, pos.y, pos.z, Math.atan2(dir.x, dir.z), 0, rot]
@@ -101,11 +147,11 @@ export function construirParque({
   }
   for (const [i, a] of atracoes.entries()) {
     disco(parque, a.x, 0.047, a.z, 1.42, 0.09, neve)
-    disco(parque, a.x, 0.1, a.z, 1.23, 0.025, cores[i % 6])
+    disco(parque, a.x, 0.1, a.z, 1.23, 0.025, cores[i % 6]!)
     for (const s of [-1, 1])
       haste(parque, [a.x + s * 0.53, 0.13, a.z + 0.25], [a.x, 0.13, a.z - 0.32], 0.1, neve)
   }
-  function bloquear(x, z, w, d, h = 5, circular = false) {
+  function bloquear(x: number, z: number, w: number, d: number, h = 5, circular = false) {
     const hit = volume(x, z, w, d, 0, h, circular)
     if (hit) hit.funcao = 'atração'
   }
@@ -129,7 +175,7 @@ export function construirParque({
   bola(base, 0, 12, 2.26, 0.75, coral)
   const cabines = Array.from({ length: 12 }, (_, i) => {
     const a = (i * volta) / 12,
-      c = cores[i % 6],
+      c = cores[i % 6]!,
       p = grupo(roda, 10 * sin(a), -10 * cos(a), 2.42)
     haste(p, [0, 0, -3.32], [0, 0, -0.98], 0.14, mar)
     disco(p, 0, -1, 0, 1.04, 0.68, c, 1.31, 12)
@@ -141,8 +187,8 @@ export function construirParque({
     return p
   })
 
-  const cabine = encaixar(cabines[0], 0, -0.83, 0.1)
-  pontos.roda = (f) => {
+  const cabine = encaixar(cabines[0]!, 0, -0.83, 0.1)
+  pontos.roda = (f: number) => {
     const a = f * volta
     roda.rotation.z = a
     for (const p of cabines) p.rotation.z = -a
@@ -152,24 +198,25 @@ export function construirParque({
   // balões e do eixo acima dela, preservando as cores originais dos vértices.
   const pedestal = grupo(parque, 49, 0, 23)
   const giratorio = grupo(pedestal)
-  const baixo = [],
-    alto = []
-  const xyz = baloes.attributes.position
+  const baixo: number[] = [],
+    alto: number[] = []
+  const xyz = baloes.getAttribute('position')
+  if (!baloes.index) throw Error('Malha de balões sem índices')
   const indices = baloes.index.array
   for (let j = 0; j < indices.length; j += 3) {
-    const tri = [indices[j], indices[j + 1], indices[j + 2]]
+    const tri = indices.subarray(j, j + 3)
     const cesta = tri.every((k) => xyz.getY(k) > 0.6 && Math.hypot(xyz.getX(k), xyz.getZ(k)) < 5.8)
     ;(cesta ? alto : baixo).push(...tri)
   }
   for (const [pai, index] of [
     [pedestal, baixo],
     [giratorio, alto],
-  ]) {
+  ] as const) {
     const geo = baloes.clone()
     // As cestas e o eixo permanecem na altura de origem. Alongar somente
     // as cordas deixa espaço para o cabelo e os acessórios na parte de cima.
     if (pai === giratorio) {
-      const pos = geo.attributes.position
+      const pos = geo.getAttribute('position')
       for (let j = 0; j < pos.count; j++) {
         const y = pos.getY(j)
         pos.setY(j, y + 0.27 * T.MathUtils.smoothstep(y, 1.68, 2.45))
@@ -182,7 +229,7 @@ export function construirParque({
   }
   bloquear(49, 23, 12.7, 12.7, 5, true)
   const cesto = encaixar(giratorio, 1.85, 0.86, 3, 0.55)
-  pontos.baloes = (f) => {
+  pontos.baloes = (f: number) => {
     const a = f * volta
     giratorio.rotation.y = a
     return cesto()
@@ -208,7 +255,7 @@ export function construirParque({
   bola(cobertura, 0, 7.9, 0, 0.45, mel)
   const cavalos = Array.from({ length: 6 }, (_, i) => {
     const a = (i * volta) / 6,
-      c = cores[i]
+      c = cores[i]!
     const p = grupo(carrossel, 4.4 * sin(a), 0, 4.4 * cos(a))
     p.rotation.y = a + PI / 2
     disco(
@@ -236,16 +283,18 @@ export function construirParque({
     return p
   })
   const selas = cavalos.map((c) => encaixar(c, 0, 1.15, -0.16))
-  pontos.carrossel = (f, indice = 0) => {
+  pontos.carrossel = (f: number, indice: number = 0) => {
     const a = f * volta * 2
     carrossel.rotation.y = a
     cavalos.forEach((o, i) => {
       o.position.y = 0.76 + 0.24 * (1 - cos(a * 3 + i * PI))
     })
-    return selas[indice]()
+    const sela = selas[indice]
+    if (!sela) throw RangeError('Assento inválido no carrossel')
+    return sela()
   }
   // Trilhos e veículos compartilham a mesma curva por comprimento de arco.
-  function trilho(coords, trem) {
+  function trilho(coords: number[][], trem: boolean) {
     const curva = new T.CatmullRomCurve3(
       coords.map((v) => new V(...v)),
       true,
@@ -260,7 +309,7 @@ export function construirParque({
       banco = new V(),
       orientacao = new T.Quaternion()
     const comprimento = curva.getLength()
-    const amostra = (t, l = 0) => {
+    const amostra = (t: number, l = 0): [number, number, number] => {
       const u = (t + 1) % 1,
         v = curva.getPointAt(u),
         d = curva.getTangentAt(u)
@@ -291,7 +340,7 @@ export function construirParque({
     }
     const carros = Array.from({ length: trem ? 4 : 2 }, (_, i) => {
       const p = grupo(parque),
-        c = cores[i]
+        c = cores[i]!
       p.name = (trem ? 'trem' : 'montanha') + '-carro-' + i
       caixa(p, 0, 0.36, 0, 1.96, 0.5, 2.78, c)
       for (const k of [-1, 1]) {
@@ -319,14 +368,14 @@ export function construirParque({
         const dir = curva.getTangentAt(t)
         volume(p.x, p.z, 2, 2.78, Math.atan2(dir.x, dir.z), j === 0 ? 2.82 : 1.5)
       }
-    function frente(p, c) {
+    function frente(p: T.Group, c: number) {
       caixa(p, 0, 0.89, 1.27, 1.82, 0.84, 0.29, c)
       caixa(p, 0, 1.25, 0.51, 1.86, 0.12, 0.12, mar)
     }
     const lugar = trem ? 1 : 0
-    const encaixe = grupo(carros[lugar], 0, 0.8, -0.23)
+    const encaixe = grupo(carros[lugar]!, 0, 0.8, -0.23)
     encaixe.name = 'encaixe-passageiro'
-    return (f) => {
+    return (f: number): Apoio => {
       carros.forEach((o, i) => {
         const t = T.MathUtils.euclideanModulo(f + ((lugar - i) * 3.22) / comprimento, 1)
         curva.getPointAt(t, o.position)
@@ -355,21 +404,23 @@ export function construirParque({
     false,
   )
   pontos.trem = trilho(
-    [
-      [69, 56],
-      [96, 56],
-      [105, 52],
-      [108, 42],
-      [108, -7],
-      [103, -16],
-      [91, -18],
-      [50, -18],
-      [39, -13],
-      [36, 1],
-      [36, 42],
-      [41, 53],
-      [50, 56],
-    ].map(([x, z]) => [x, 0.09, z]),
+    (
+      [
+        [69, 56],
+        [96, 56],
+        [105, 52],
+        [108, 42],
+        [108, -7],
+        [103, -16],
+        [91, -18],
+        [50, -18],
+        [39, -13],
+        [36, 1],
+        [36, 42],
+        [41, 53],
+        [50, 56],
+      ] as const
+    ).map(([x, z]) => [x, 0.09, z]),
     true,
   )
   bloquear(78, 37, 6, 6)
@@ -381,7 +432,7 @@ export function construirParque({
   for (const k of [-1, 1]) haste(balanco, [0.72 * k, 0, 0], [0.72 * k, -3.92, 0], 0.055, mar)
   assento(grupo(balanco, 0, -4.45, 0), coral, 1.55)
   const assentoBalanco = encaixar(balanco, 0, -4.23, 0.1)
-  pontos.balanco = (f) => {
+  pontos.balanco = (f: number) => {
     const a = 0.88 * sin(volta * 4 * f) * sin(PI * f) ** 0.5
     balanco.rotation.x = -a
     return assentoBalanco()
@@ -425,7 +476,7 @@ export function construirParque({
       1,
       41 + 3.8 * sin((i * volta) / 24),
       0.58,
-      cores[i % 6],
+      cores[i % 6]!,
     )
   pontos.pulo = montarLona(parque)
   bloquear(94, 43, 14.6, 14.6, 1.1, true)
@@ -442,7 +493,7 @@ export function construirParque({
   assento(grupo(barco, 0, 1, 0), azul)
   caixa(barco, 0, 1.14, 1.48, 1.8, 0.27, 0.21, mel)
   const lago = lagoDoBarco(parque, barco)
-  pontos.barco = (f) => lago.navegar(f)
+  pontos.barco = (f: number) => lago.navegar(f)
   // Pátio, salão, biblioteca, passagem e mirante. A fachada some pela face interna.
   const piso = land(112, -100),
     castelo = grupo(scene, 0, piso, 0),
@@ -450,7 +501,7 @@ export function construirParque({
     alas = grupo(castelo)
   const pedra = 0xffdcaa,
     sombra = 0xd6906a
-  function muro(p, x, z, w, d, h) {
+  function muro(p: T.Group, x: number, z: number, w: number, d: number, h: number) {
     caixa(p, x, h / 2, z, w, h, d, pedra)
     caixa(p, x, h - 0.38, z, w + 0.15, 0.28, d + 0.15, sombra)
     caixa(p, x, 0.42, z, w + 0.14, 0.84, d + 0.14, sombra)
@@ -458,7 +509,7 @@ export function construirParque({
       caixa(p, w > d ? x - w / 2 + i : x, h + 0.45, w > d ? z : z - d / 2 + i, 1, 0.98, 1, pedra)
     solid(x, z, w, d, 0, false, piso, h)
   }
-  function torre(p, x, z, h) {
+  function torre(p: T.Group, x: number, z: number, h: number) {
     disco(p, x, h / 2, z, 3, h, pedra, 3, 12)
     disco(p, x, h - 0.62, z, 3.02, 0.65, sombra, 3.36, 12)
     disco(p, x, h + 3.3, z, 3.84, 6.7, azul, 0.23, 12)
@@ -529,7 +580,7 @@ export function construirParque({
   for (let j = 0; j < 4; j++) {
     caixa(estante, 0, j * 0.85 + 0.18, 0, 4, 0.16, 0.87, 0x804239)
     for (let k = 0; k < 12; k++)
-      caixa(estante, k * 0.31 - 1.71, 0.59 + j * 0.85, 0, 0.27, 0.65, 0.63, cores[(k + j) % 6])
+      caixa(estante, k * 0.31 - 1.71, 0.59 + j * 0.85, 0, 0.27, 0.65, 0.63, cores[(k + j) % 6]!)
   }
   caixa(estante, 0, 3.64, 0, 4.1, 0.26, 1, 0x804239)
   for (const k of [-1, 1]) muro(castelo, 102 + k * 3.32, -106, 2.71, 1, 3.8)
@@ -547,7 +598,7 @@ export function construirParque({
     peca(
       joias,
       new T.OctahedronGeometry(0.28),
-      cores[i % 6],
+      cores[i % 6]!,
       0.55 * ((i % 3) - 1),
       i === 4 ? 1.24 : 1,
       0.36 * (Math.floor(i / 3) - 1),
@@ -580,6 +631,12 @@ export function construirParque({
     for (const geo of geos) geo.dispose()
   }
   partes.clear()
+  function obterApoio(id: Brinquedo) {
+    const apoio = pontos[id]
+    if (!apoio) throw Error('Atração sem apoio: ' + id)
+    return apoio
+  }
+  for (const { id } of atracoes) obterApoio(id)
   function zerar() {
     cobertura.visible = true
     for (const acao of Object.values(pontos)) acao(0)
@@ -588,21 +645,21 @@ export function construirParque({
   return {
     zerar,
     mapas: lago.mapas,
-    repouso(t, reduzir) {
+    repouso(t: number, reduzir: boolean) {
       lago.navegar(0, t, reduzir, 0)
     },
-    ensaiar(id, f) {
-      const [x, y, z] = pontos[id](f, 0)
+    ensaiar(id: Brinquedo, f: number) {
+      const [x, y, z] = obterApoio(id)(f, 0)
       return new V(x, y, z).applyQuaternion(parque.quaternion).add(parque.position).toArray()
     },
     piso,
-    abrir(aberto, descoberto = false) {
+    abrir(aberto: boolean, descoberto = false) {
       tampa.rotation.x = descoberto ? -1.9 : 0
       joias.visible = descoberto
       estante.position.x = aberto ? 99 : 102
       segredo.setEnabled(!aberto)
     },
-    mostrar(user, torre, ilhaAerea = -1) {
+    mostrar(user: C.Jogador, torre: boolean, ilhaAerea = -1) {
       // A vista geral pode estar a uma ilha de distância do avatar.
       centro.set(70, 0, 18).applyQuaternion(parque.quaternion).add(parque.position)
       parque.visible =
@@ -615,11 +672,20 @@ export function construirParque({
       adarve.visible = torre || !dentro
       alas.visible = !torre
     },
-    animar(id, f, indice, hero, cam, fixa, t, lento = false) {
+    animar(
+      id: Brinquedo,
+      f: number,
+      indice: number,
+      hero: C.Objeto,
+      cam: T.PerspectiveCamera,
+      fixa: boolean,
+      t: number,
+      lento = false,
+    ) {
       const [x, y, z, a, inclinacao = 0, orientacao] =
         id === 'barco' && t !== undefined
           ? lago.navegar(f, t, fixa, lento ? 0.68 : 1)
-          : pontos[id](f, indice)
+          : obterApoio(id)(f, indice)
       hero.position.set(x, y, z)
       if (orientacao) hero.quaternion.copy(orientacao)
       else hero.rotation.set(inclinacao, a, 0, 'YXZ')
@@ -648,7 +714,7 @@ export function construirParque({
   }
 }
 
-const vistas = {
+const vistas: Record<Brinquedo, [number, number, number, number, number, number]> = {
   roda: [57, 12, 6.42, 0, 0, 44],
   baloes: [49, 3, 23, 0, 5, 18],
   carrossel: [76, 2.6, 17, 0, 14, 14],
@@ -660,7 +726,7 @@ const vistas = {
   barco: [94, 1, 43, 0, 12, 17],
 }
 
-function cameraDoVeiculo(id, a) {
+function cameraDoVeiculo(id: Brinquedo, a: number): [number, number, number] {
   switch (id) {
     case 'roda':
       return [1.3, 2, 6.8]
