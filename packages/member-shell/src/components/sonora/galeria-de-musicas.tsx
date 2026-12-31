@@ -52,6 +52,7 @@ export interface PropsDaGaleriaDeMusicas {
   db: Guardadas & { bloqueada?: boolean }
   /** A conta já respondeu: antes disso, uma lista sem nada ainda não é a primeira vez. */
   pronta: boolean
+  aguardandoMusica?: boolean
   falhou: boolean
   situacao: EstadoSonora | 'falhou'
   /** A mesma música mudou em dois aparelhos. */
@@ -80,6 +81,7 @@ export function GaleriaDeMusicas({
   faixa,
   db,
   pronta,
+  aguardandoMusica,
   falhou,
   situacao,
   conflito,
@@ -162,6 +164,7 @@ export function GaleriaDeMusicas({
           account: { label: ESTADO.guardado.text },
         }}
         itens={aVista.length || pronta ? aVista.map(item) : null}
+        inicioDuranteLeitura={aguardandoMusica ? undefined : 'Buscando suas músicas…'}
         falhou={falhou}
         aoTentar={aoTentar}
         comecos={comecos}
