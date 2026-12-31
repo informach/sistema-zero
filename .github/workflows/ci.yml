@@ -1072,6 +1072,14 @@ jobs:
         env:
           ROTA: destinos
           LIST: explorador
+      - name: Progresso e retomada sem a cena 3D
+        id: progresso
+        working-directory: packages/arquipelago
+        run: bun run test:aventura
+        env:
+          ROTA: progresso
+          LIST: construtor
+          SEM_CENA: '1'
       - name: Relatório de engenharia da aventura
         if: always()
         working-directory: packages/arquipelago
@@ -1082,6 +1090,7 @@ jobs:
           PARQUE: ${{ steps.parque.outcome }}
           REPETICAO: ${{ steps.repeticao.outcome }}
           DESTINOS: ${{ steps.destinos.outcome }}
+          PROGRESSO: ${{ steps.progresso.outcome }}
       - name: Recuperação de tempo no navegador
         working-directory: packages/arquipelago
         run: bun run test:tempo-browser

@@ -11,9 +11,17 @@ import {
   Descobertas,
   IndicadoresLocais,
 } from '../src/aventura/sessao/estado-do-jogador'
+import {
+  prepararAnimacaoLocal,
+  prepararApresentacao,
+  prepararEfeitosDoQuadro,
+  prepararExibicao,
+  prepararRedesenho,
+  prepararResolucaoDoQuadro,
+} from '../src/aventura/sessao/exibicao'
 import { restaurarProgresso } from '../src/aventura/sessao/progresso'
 import { prepararProximidade } from '../src/aventura/sessao/proximidade'
-import { criarQuadro } from '../src/aventura/sessao/quadro'
+import { criarQuadro, prepararLeitura, prepararPassoDoQuadro } from '../src/aventura/sessao/quadro'
 import { prepararRetomada } from '../src/aventura/sessao/retomada'
 import { controleAnalogico, relogio } from '../src/aventura/simulacao'
 import { abrirSinais } from '../src/aventura/sinais'
@@ -133,7 +141,45 @@ function bancada(desenho: 'nenhum' | 'normal' | 'intercalado' | 'semCena' = 'nen
       estado.aoGuardar()
     },
   }
-  const { tick } = criarQuadro(deps as unknown as Parameters<typeof criarQuadro>[0], janela)
+  const { lerControle, interromper, consumirBotoes } = prepararLeitura(
+    deps as unknown as Parameters<typeof prepararLeitura>[0],
+    janela,
+  )
+  const passo = prepararPassoDoQuadro({ ...deps, interromper } as unknown as Parameters<
+    typeof prepararPassoDoQuadro
+  >[0])
+  const precisaRedesenhar = prepararRedesenho(
+    deps as unknown as Parameters<typeof prepararRedesenho>[0],
+  )
+  const entregarEfeitos = prepararEfeitosDoQuadro(
+    deps as unknown as Parameters<typeof prepararEfeitosDoQuadro>[0],
+  )
+  const ambienteAnimado = prepararAnimacaoLocal(
+    deps as unknown as Parameters<typeof prepararAnimacaoLocal>[0],
+  )
+  const ajustarResolucao = prepararResolucaoDoQuadro(
+    deps as unknown as Parameters<typeof prepararResolucaoDoQuadro>[0],
+  )
+  const exibir = prepararExibicao(deps as unknown as Parameters<typeof prepararExibicao>[0])
+  const apresentar = prepararApresentacao({
+    ...deps,
+    ambienteAnimado,
+    ajustarResolucao,
+    exibir,
+  } as unknown as Parameters<typeof prepararApresentacao>[0])
+  const { tick } = criarQuadro(
+    {
+      ...deps,
+      lerControle,
+      interromper,
+      consumirBotoes,
+      passo,
+      precisaRedesenhar,
+      entregarEfeitos,
+      apresentar,
+    } as unknown as Parameters<typeof criarQuadro>[0],
+    janela,
+  )
   tick(0)
   return { estado, sim, tick, atividade, ac, mov, entradas, comandos, user, controle, editor }
 }

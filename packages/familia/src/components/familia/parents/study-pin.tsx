@@ -4,6 +4,7 @@ import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
 import { useState } from 'react'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '@/app/(app)/minha-familia/_components/parent-ui'
+import { BotaoDeAbertura } from '@/components/familia/botao-de-abertura'
 
 export function StudyPin({
   name,
@@ -102,29 +103,29 @@ export function StudyPin({
         </form>
       ) : (
         <>
-          <button
+          <BotaoDeAbertura
+            aviso="Abrindo a configuração do PIN…"
             className={SECONDARY_ACTION}
-            type="button"
             disabled={busy}
-            onClick={() => {
+            onAbrir={() => {
               reset()
               setMode('edit')
             }}
           >
             {enabled ? 'Trocar PIN' : 'Criar PIN'}
-          </button>
+          </BotaoDeAbertura>
           {enabled ? (
-            <button
+            <BotaoDeAbertura
+              aviso="Abrindo a confirmação…"
               className="min-h-11 font-bold text-destructive"
-              type="button"
               disabled={busy}
-              onClick={() => {
+              onAbrir={() => {
                 reset()
                 setMode('remove')
               }}
             >
               Remover PIN
-            </button>
+            </BotaoDeAbertura>
           ) : null}
         </>
       )}

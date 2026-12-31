@@ -292,6 +292,12 @@ export function FaiscaGameMomentos({
         'flex items-center justify-between gap-2 sm:gap-3',
         comMoldura && 'kz-missao-momentos',
       )}
+      data-pratica={
+        activity.momentos.some(
+          ({ interaction: { config: rodada } }) =>
+            rodada.mechanic === 'simulador' && praticaDireta(rodada),
+        ) || undefined
+      }
       data-compridos={activity.momentos.reduce((n, m) => n + m.title.length, 0) > 45 || undefined}
     >
       <ol className="flex min-w-0 items-center gap-2" aria-label="Momentos">

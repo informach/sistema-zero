@@ -38,6 +38,7 @@ import {
 } from '@/lib/criacoes'
 import type { CriacoesDaCrianca, CriancaPagina } from '@/lib/crianca-data'
 import type { Read } from '@/lib/home-data'
+import { useInterativo } from '@/lib/use-interativo'
 import { JogosDoEstudio } from './jogos-do-estudio'
 import { NaoDeuParaLer, Secao } from './partes'
 
@@ -223,6 +224,7 @@ function CartaoDaCriacao({
   item: GuardianCreationSummary
   soBotoes?: boolean
 }) {
+  const pronto = useInterativo()
   const [baixando, setBaixando] = useState<Baixando>(null)
   const [erro, setErro] = useState('')
 
@@ -275,7 +277,7 @@ function CartaoDaCriacao({
           <button
             type="button"
             className="sz-btn sz-btn-sm min-h-11 gap-2 px-4 text-[0.85rem]"
-            disabled={baixando !== null}
+            disabled={!pronto || baixando !== null}
             aria-busy={baixando === 'imagem' || undefined}
             onClick={() => void baixar('imagem')}
           >
@@ -286,7 +288,7 @@ function CartaoDaCriacao({
           <button
             type="button"
             className="sz-btn sz-btn-sm min-h-11 gap-2 px-4 text-[0.85rem]"
-            disabled={baixando !== null}
+            disabled={!pronto || baixando !== null}
             aria-busy={baixando === 'modelo' || undefined}
             onClick={() => void baixar('modelo')}
           >
@@ -297,7 +299,7 @@ function CartaoDaCriacao({
         <button
           type="button"
           className="sz-btn-outline sz-btn-sm min-h-11 gap-2 px-4 text-[0.85rem]"
-          disabled={baixando !== null}
+          disabled={!pronto || baixando !== null}
           aria-busy={baixando === 'arquivo' || undefined}
           onClick={() => void baixar('arquivo')}
         >
@@ -405,6 +407,7 @@ function EnvioDaFerramenta({
   onMudar: (drops: GuardianCreationDrop[]) => void
 }) {
   const campo = useRef<HTMLInputElement>(null)
+  const pronto = useInterativo()
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState('')
   const [aviso, setAviso] = useState('')
@@ -483,7 +486,7 @@ function EnvioDaFerramenta({
             type="file"
             className="sr-only"
             accept={aceiteDaFerramenta(tool)}
-            disabled={enviando || remaining < 1}
+            disabled={!pronto || enviando || remaining < 1}
             onChange={(event) => {
               const arquivo = event.currentTarget.files?.[0]
               if (arquivo) void mandar(arquivo)
@@ -514,6 +517,7 @@ function EnvioDaFerramenta({
               <button
                 type="button"
                 className="sz-btn-quiet sz-btn-sm min-h-11 gap-1.5 px-3 text-[0.85rem]"
+                disabled={!pronto}
                 onClick={() => void cancelar(drop)}
               >
                 <X aria-hidden className="size-4" />
@@ -553,6 +557,7 @@ function TamanhoDaFolha({
   nome: string
   leitura: Read<PintaPaperSize>
 }) {
+  const pronto = useInterativo()
   const [valor, setValor] = useState<PintaPaperSize | null>(
     leitura.state === 'ok' ? leitura.value : null,
   )
@@ -606,7 +611,7 @@ function TamanhoDaFolha({
             }))}
             valor={valor}
             onMudar={(novo) => void mudar(novo)}
-            desligado={salvando}
+            desligado={!pronto || salvando}
           />
           <p role="status" className="text-[0.85rem]">
             {aviso}

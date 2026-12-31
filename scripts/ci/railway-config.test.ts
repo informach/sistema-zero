@@ -53,6 +53,13 @@ describe('dependências embarcadas no deploy', () => {
 })
 
 describe('configuração operacional dos serviços', () => {
+  test('preserva a lista do Arquipélago apenas no serviço de staging', () => {
+    const source = readFileSync(new URL('../../.railway/variables.ts', import.meta.url), 'utf8')
+    const staging = source.slice(source.indexOf('  staging: {'), source.indexOf('  production: {'))
+    expect(staging).toMatch(/'arquipelago-api': \[[^\]]*'ARQUIPELAGO_LISTA'/)
+    expect(source.match(/'ARQUIPELAGO_LISTA'/g)).toHaveLength(1)
+  })
+
   test('preserva o destinatário de WhatsApp apenas no serviço de mensagens de staging', () => {
     const source = readFileSync(new URL('../../.railway/variables.ts', import.meta.url), 'utf8')
     const staging = source.slice(source.indexOf('  staging: {'), source.indexOf('  production: {'))

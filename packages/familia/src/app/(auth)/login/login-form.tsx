@@ -12,6 +12,7 @@ import {
   EMAIL_HINT_ERROR,
   errorCodeOf,
   Field,
+  FormularioDeAcesso,
   inputClass,
   LiveMessage,
   looksLikeEmail,
@@ -23,6 +24,7 @@ import {
 } from '@/components/community/auth/auth-fields'
 import { cn } from '@/lib/cn'
 import { afterLoginHref, safeLoginNext, signupHref } from '@/lib/login-next'
+import { useInterativo } from '@/lib/use-interativo'
 
 /** As recusas do servidor, ditas para quem está entrando (sem jargão, com o próximo passo). */
 const SERVER_MESSAGES: Record<string, ReactNode> = {
@@ -69,16 +71,29 @@ export function LoginForm({
   curso = false,
   emailInicial = '',
   senha = false,
+  pedido,
+  codigo = false,
   next = null,
 }: {
   curso?: boolean
   emailInicial?: string
   senha?: boolean
+  pedido?: string
+  codigo?: boolean
   notice?: ReactNode
   /** O retorno já conferido pela página (`safeLoginNext`): a entrada das portas do funil. */
   next?: string | null
 }) {
-  const [mode, setMode] = useState<Mode>(curso && !senha ? 'otp' : 'password')
+  const pronto = useInterativo()
+  // Enquanto o formulário prepara o acesso, a própria página já sabe trocar o modo.
+  // O endereço só leva o destino validado e a referência do pedido.
+  function caminho(modo: 'senha' | 'codigo') {
+    const params = new URLSearchParams({ modo })
+    if (next) params.set('next', next)
+    if (pedido) params.set('pedido', pedido)
+    return `/login?${params}`
+  }
+  const [mode, setMode] = useState<Mode>((curso && !senha) || codigo ? 'otp' : 'password')
   const [email, setEmail] = useState(emailInicial)
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -231,6 +246,7 @@ export function LoginForm({
         className="sz-flat grid grid-cols-[1fr_1.5fr] gap-1 p-1 min-[360px]:grid-cols-[1fr_1.3fr] sm:grid-cols-2"
       >
         <ModeButton
+          href={caminho('senha')}
           pressed={mode === 'password'}
           disabled={loading}
           onClick={() => switchMode('password')}
@@ -238,14 +254,19 @@ export function LoginForm({
           <LockKeyhole aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
           {curso ? 'Já tenho senha' : 'Com senha'}
         </ModeButton>
-        <ModeButton pressed={mode === 'otp'} disabled={loading} onClick={() => switchMode('otp')}>
+        <ModeButton
+          href={caminho('codigo')}
+          pressed={mode === 'otp'}
+          disabled={loading}
+          onClick={() => switchMode('otp')}
+        >
           <Mail aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
           {curso ? 'Usar um código' : 'Com código por e-mail'}
         </ModeButton>
       </div>
 
       {mode === 'password' ? (
-        <form
+        <FormularioDeAcesso
           noValidate
           onSubmit={async (e) => {
             e.preventDefault()
@@ -292,9 +313,9 @@ export function LoginForm({
           </Field>
           {serverError ? <AuthAlert tone="error">{serverError}</AuthAlert> : null}
           <SubmitButton loading={loading}>Entrar</SubmitButton>
-        </form>
+        </FormularioDeAcesso>
       ) : (
-        <form
+        <FormularioDeAcesso
           noValidate
           onSubmit={async (e) => {
             e.preventDefault()
@@ -357,7 +378,7 @@ export function LoginForm({
               </TextButton>
             </div>
           ) : null}
-        </form>
+        </FormularioDeAcesso>
       )}
 
       {/* As três linhas de ajuda à vista (prancha `Login`), com alvos de 44 px. "Criar a conta"
@@ -379,18 +400,28 @@ export function LoginForm({
           {mode === 'password' ? (
             <p className="m-0 flex flex-wrap items-center gap-x-1.5">
               Comprou agora?
-              <button
-                type="button"
-                disabled={loading}
-                aria-label="Primeiro acesso com código por e-mail"
-                className="sz-link min-h-11"
-                onClick={() => {
-                  focusAfter.current = 'email'
-                  switchMode('otp')
-                }}
-              >
-                Primeiro acesso
-              </button>
+              {!pronto ? (
+                <a
+                  href={caminho('codigo')}
+                  className="sz-link min-h-11"
+                  aria-label="Primeiro acesso com código por e-mail"
+                >
+                  Primeiro acesso
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled={loading}
+                  aria-label="Primeiro acesso com código por e-mail"
+                  className="sz-link min-h-11"
+                  onClick={() => {
+                    focusAfter.current = 'email'
+                    switchMode('otp')
+                  }}
+                >
+                  Primeiro acesso
+                </button>
+              )}
             </p>
           ) : null}
           <p className="m-0 flex flex-wrap items-center gap-x-1.5">
@@ -413,28 +444,39 @@ export function LoginForm({
 }
 
 function ModeButton({
+  href,
   pressed,
   disabled,
   onClick,
   children,
 }: {
+  href: string
   pressed: boolean
   disabled?: boolean
   onClick: () => void
   children: ReactNode
 }) {
+  const pronto = useInterativo()
+  const className = cn(
+    'inline-flex min-h-10 items-center justify-center gap-2 rounded-[0.6rem] border-2 px-1 py-1.5 font-extrabold text-xs leading-tight focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2',
+    pressed
+      ? 'border-primary bg-card text-(--acao-texto) shadow-(--sombra-cartao)'
+      : 'border-transparent text-muted-foreground hover:bg-white/60 hover:text-foreground',
+  )
+  if (!pronto && !pressed)
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    )
   return (
     <button
       type="button"
+      className={className}
       aria-pressed={pressed}
+      disabled={!pronto}
       aria-disabled={disabled || undefined}
       onClick={onClick}
-      className={cn(
-        'inline-flex min-h-10 items-center justify-center gap-2 rounded-[0.6rem] border-2 px-1 py-1.5 font-extrabold text-xs leading-tight focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2',
-        pressed
-          ? 'border-primary bg-card text-(--acao-texto) shadow-(--sombra-cartao)'
-          : 'border-transparent text-muted-foreground hover:bg-white/60 hover:text-foreground',
-      )}
     >
       {children}
     </button>

@@ -146,7 +146,11 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     const sequence = ++refreshSequence.current
     setChecking(true)
     try {
-      const opened = await api.open(revisionId, variantId)
+      const opened = await api.open(
+        revisionId,
+        variantId,
+        () => currentRequest() && sequence === refreshSequence.current,
+      )
       if (!currentRequest() || sequence !== refreshSequence.current) return
       setFailure(null)
       setSaved({})

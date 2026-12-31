@@ -1,10 +1,11 @@
 import * as T from 'three'
 import { type GLTF, GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MODELO_DO_LUMI } from '../mundo/modelos-dos-lumis'
+import { liberarCena } from './recursosDaCena'
 
 // Os quatro intérpretes são os mesmos modelos articulados da história original.
 // Cada ator compartilha a geometria, mas mantém o seu próprio relógio e pose.
-export async function carregarLumis(signal: AbortSignal) {
+export async function carregarLumis(signal: AbortSignal, fontes?: T.Object3D[]) {
   const loader = new GLTFLoader()
   const modelos = new Map<string, GLTF & { altura: number; base: number }>()
   await Promise.all(
@@ -12,6 +13,11 @@ export async function carregarLumis(signal: AbortSignal) {
       const resposta = await fetch(MODELO_DO_LUMI[nome], { signal })
       if (!resposta.ok) throw Error('Lumi indisponível · ' + nome)
       const glb = await loader.parseAsync(await resposta.arrayBuffer(), '')
+      if (signal.aborted) {
+        liberarCena(glb.scene, {}, 'contexto-perdido')
+        signal.throwIfAborted()
+      }
+      fontes?.push(glb.scene)
       const limites = new T.Box3().setFromObject(glb.scene)
       modelos.set(nome, { ...glb, altura: limites.max.y - limites.min.y, base: limites.min.y })
     }),

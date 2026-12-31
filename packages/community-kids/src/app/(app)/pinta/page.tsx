@@ -47,7 +47,7 @@ export default async function PintaPage() {
   const [res, session, gam, unlocksRes] = await Promise.all([
     checkPintaAccessReadonly(),
     getSession(),
-    getGamificationReadonly().catch(() => null),
+    getGamificationReadonly({ withRanking: true }).catch(() => null),
     // Só decide o "Levar ao Estúdio": sem bloco conquistado o Estúdio livre está trancado.
     getStudioUnlocksReadonly().catch(() => null),
   ])

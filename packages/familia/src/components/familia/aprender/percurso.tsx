@@ -12,6 +12,7 @@ import { useRouter } from 'next/navigation'
 import { type FormEvent, useId, useRef, useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
+import { Expansor } from '@/components/familia/expansor'
 import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
 import { AVISO_RANKING_EQUIPE, AVISO_RANKING_PENDENTE } from '@/lib/adult-scoreboard'
 import { dataCurta, diaCivil, diaPorExtenso, quandoFoi } from '@/lib/aprender-datas'
@@ -34,6 +35,7 @@ import {
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { Read } from '@/lib/home-data'
+import { useInterativo } from '@/lib/use-interativo'
 
 /**
  * Seu percurso (Mesa da família, lote 4, prancha Percurso): "Esta semana" em sete bolinhas, sem
@@ -145,7 +147,8 @@ function Pausa({ ritmo, readOnly }: { ritmo: RitmoDoPercurso; readOnly: boolean 
     ativa: ritmo.onVacation,
     ate: ritmo.vacationUntil,
   })
-  const [aberto, setAberto] = useState(false)
+  const expansor = useRef<HTMLDetailsElement>(null)
+  const pronto = useInterativo()
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [busy, setBusy] = useState(false)
@@ -166,7 +169,7 @@ function Pausa({ ritmo, readOnly }: { ritmo: RitmoDoPercurso; readOnly: boolean 
         tom: 'ok',
         texto: body.from ? 'Pausa programada.' : 'Pausa encerrada.',
       })
-      setAberto(false)
+      if (expansor.current) expansor.current.open = false
       router.refresh()
     } catch (error) {
       setAviso({
@@ -217,52 +220,67 @@ function Pausa({ ritmo, readOnly }: { ritmo: RitmoDoPercurso; readOnly: boolean 
           <button
             type="button"
             className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem]"
-            disabled={busy || readOnly}
+            disabled={!pronto || busy || readOnly}
             onClick={() => void enviar({ from: null, to: null })}
           >
             Encerrar pausa
           </button>
-        ) : (
+        ) : readOnly ? (
           <button
             type="button"
+            disabled
             className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem]"
-            aria-expanded={aberto}
-            aria-controls={`${ids}-form`}
-            disabled={readOnly}
-            onClick={() => setAberto((valor) => !valor)}
           >
             Programar uma pausa
           </button>
+        ) : (
+          <Expansor
+            ref={expansor}
+            painel={`${ids}-form`}
+            classe="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem]"
+          >
+            Programar uma pausa
+          </Expansor>
         )}
+        {!pausa.ativa && !readOnly ? (
+          <form
+            id={`${ids}-form`}
+            onSubmit={programar}
+            className="hidden basis-full flex-wrap items-end gap-3 peer-open:flex"
+          >
+            <label className="flex flex-col gap-1 font-extrabold text-[0.85rem]">
+              Início da pausa
+              <input
+                type="date"
+                disabled={!pronto}
+                required
+                value={from}
+                onChange={(event) => setFrom(event.target.value)}
+                className="min-h-11 rounded-xl border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold"
+              />
+            </label>
+            <label className="flex flex-col gap-1 font-extrabold text-[0.85rem]">
+              Fim da pausa
+              <input
+                type="date"
+                disabled={!pronto}
+                required
+                min={from || undefined}
+                value={to}
+                onChange={(event) => setTo(event.target.value)}
+                className="min-h-11 rounded-xl border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold"
+              />
+            </label>
+            <button
+              type="submit"
+              className="sz-btn min-h-11"
+              disabled={!pronto || busy || readOnly}
+            >
+              {pronto ? 'Programar pausa' : 'Preparando…'}
+            </button>
+          </form>
+        ) : null}
       </div>
-      {aberto && !pausa.ativa ? (
-        <form id={`${ids}-form`} onSubmit={programar} className="flex flex-wrap items-end gap-3">
-          <label className="flex flex-col gap-1 font-extrabold text-[0.85rem]">
-            Início da pausa
-            <input
-              type="date"
-              required
-              value={from}
-              onChange={(event) => setFrom(event.target.value)}
-              className="min-h-11 rounded-xl border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold"
-            />
-          </label>
-          <label className="flex flex-col gap-1 font-extrabold text-[0.85rem]">
-            Fim da pausa
-            <input
-              type="date"
-              required
-              min={from || undefined}
-              value={to}
-              onChange={(event) => setTo(event.target.value)}
-              className="min-h-11 rounded-xl border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold"
-            />
-          </label>
-          <button type="submit" className="sz-btn min-h-11" disabled={busy || readOnly}>
-            Programar pausa
-          </button>
-        </form>
-      ) : null}
       {aviso ? (
         <p
           role={aviso.tom === 'erro' ? 'alert' : 'status'}
@@ -360,6 +378,7 @@ function OndeParei({
   cursos: Read<CursosDoPercurso>
   readOnly: boolean
 }) {
+  const pronto = useInterativo()
   const [lista, setLista] = useState(anotacoes.state === 'ok' ? anotacoes.value : null)
   const [busy, setBusy] = useState<string | null>(null)
   const [aviso, setAviso] = useState<{ tom: 'ok' | 'erro'; texto: string } | null>(null)
@@ -474,7 +493,7 @@ function OndeParei({
                 <button
                   type="button"
                   className="sz-btn-quiet sz-btn-sm min-h-11 text-[0.85rem]"
-                  disabled={busy !== null || readOnly}
+                  disabled={!pronto || busy !== null || readOnly}
                   aria-label={
                     linha.feitaEm
                       ? `Desfazer: ideia de ${linha.curso}`

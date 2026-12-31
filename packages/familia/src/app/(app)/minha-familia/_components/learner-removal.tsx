@@ -21,6 +21,7 @@ import {
 import { apiGet } from '@/lib/api'
 import { confirmarHref } from '@/lib/confirmar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { useInterativo } from '@/lib/use-interativo'
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', {
   day: 'numeric',
@@ -53,6 +54,7 @@ export function LearnerRemovalCard({ profileId, name }: { profileId: string; nam
  * aparece, como antes.
  */
 export function PendingRemovals({ vazio = null }: { vazio?: ReactNode } = {}) {
+  const pronto = useInterativo()
   const [items, setItems] = useState<LearnerRemovalList['removals'] | null>(null)
   const [error, setError] = useState<ReturnType<typeof removalFailure> | null>(null)
   const [notice, setNotice] = useState(''),
@@ -178,7 +180,7 @@ export function PendingRemovals({ vazio = null }: { vazio?: ReactNode } = {}) {
       <Button
         className="min-h-11 rounded-full px-4"
         variant="secondary"
-        disabled={busy}
+        disabled={!pronto || busy}
         onClick={() => void load()}
       >
         Conferir exclusões

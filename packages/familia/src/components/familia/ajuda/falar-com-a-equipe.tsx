@@ -18,6 +18,7 @@ import {
 import { apiGet } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { Read } from '@/lib/home-data'
+import { useInterativo } from '@/lib/use-interativo'
 import { AjudaBusca, type BuscaDaAjuda } from './ajuda-busca'
 
 const assuntos = [
@@ -76,6 +77,7 @@ export function FalarComAEquipe({
   seguranca: ReactNode
   children: ReactNode
 }) {
+  const pronto = useInterativo()
   const [aberto, setAberto] = useState(inicial)
   const [pagina, setPagina] = useState(chamados)
   const [lendo, setLendo] = useState(false)
@@ -246,10 +248,10 @@ export function FalarComAEquipe({
                   <button
                     className="sz-link min-h-11"
                     type="button"
-                    disabled={lendo}
+                    disabled={!pronto || lendo}
                     onClick={() => void reler()}
                   >
-                    {lendo ? 'Carregando…' : 'Atualizar'}
+                    {!pronto || lendo ? 'Carregando…' : 'Atualizar'}
                   </button>
                 ) : null}
               </div>
@@ -314,7 +316,7 @@ export function FalarComAEquipe({
                     <button
                       className="sz-btn-outline min-h-11"
                       type="button"
-                      disabled={lendo}
+                      disabled={!pronto || lendo}
                       onClick={() => void reler(pagina.value.nextCursor ?? undefined)}
                     >
                       Ver chamados anteriores

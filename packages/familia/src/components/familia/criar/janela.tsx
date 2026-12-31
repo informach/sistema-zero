@@ -1,9 +1,9 @@
 'use client'
 
 import { X } from 'lucide-react'
-import { type ReactNode, useId, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 
-/** Exemplos e listas montam sob demanda. Um roteiro curto pode vir no HTML e abrir
+/** A galeria monta sob demanda. O restante pode vir no HTML e abrir
  * pelo navegador mesmo enquanto o JavaScript da página está chegando. */
 export function Janela({
   titulo,
@@ -22,10 +22,17 @@ export function Janela({
   imediata?: boolean
   children: ReactNode
 }) {
-  const id = useId()
-  const alvo = imediata ? id : undefined
+  const alvo = useId()
   const ref = useRef<HTMLDialogElement>(null)
   const [aberta, mostrar] = useState(false)
+  useEffect(() => {
+    const janela = ref.current
+    if (imediata || !janela || typeof janela.showPopover !== 'function') return
+    const sincronizar = () => mostrar(janela.matches(':popover-open') || janela.open)
+    sincronizar()
+    janela.addEventListener('toggle', sincronizar)
+    return () => janela.removeEventListener('toggle', sincronizar)
+  }, [imediata])
   return (
     <>
       <button
@@ -34,18 +41,13 @@ export function Janela({
         aria-label={rotulo}
         className={classe}
         popoverTarget={alvo}
-        popoverTargetAction={imediata ? 'show' : undefined}
+        popoverTargetAction="show"
         onClick={(event) => {
           // Depois da hidratação, o diálogo modal cuida do foco e da tecla Escape.
           event.preventDefault()
           const janela = ref.current
           if (!janela || janela.open) return
-          if (
-            imediata &&
-            typeof janela.showPopover === 'function' &&
-            janela.matches(':popover-open')
-          )
-            return
+          if (typeof janela.showPopover === 'function' && janela.matches(':popover-open')) return
           if (!imediata) mostrar(true)
           janela.showModal()
           janela.scrollTo?.(0, 0)
@@ -55,7 +57,7 @@ export function Janela({
       </button>
       <dialog
         id={alvo}
-        popover={imediata ? 'auto' : undefined}
+        popover="auto"
         aria-label={titulo}
         ref={ref}
         onClose={() => mostrar(false)}
@@ -68,10 +70,10 @@ export function Janela({
             aria-label="Fechar"
             className="grid size-11 shrink-0 place-items-center rounded-full bg-muted hover:text-(--link)"
             popoverTarget={alvo}
-            popoverTargetAction={imediata ? 'hide' : undefined}
+            popoverTargetAction="hide"
             onClick={(event) => {
               // Se já estava aberto antes de hidratar, o navegador continua cuidando do fechamento.
-              if (imediata && !ref.current?.open) return
+              if (!ref.current?.open) return
               event.preventDefault()
               ref.current?.close()
             }}
@@ -79,7 +81,7 @@ export function Janela({
             <X aria-hidden />
           </button>
         </div>
-        {imediata || aberta ? children : null}
+        {imediata || aberta ? children : <p role="status">Carregando suas criações…</p>}
       </dialog>
     </>
   )

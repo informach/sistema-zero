@@ -49,7 +49,7 @@ export default async function MoldaPage() {
   const session = await getSession()
   const [res, gam, unlocksRes, cenarios] = await Promise.all([
     checkMoldaAccessReadonly(),
-    getGamificationReadonly().catch(() => null),
+    getGamificationReadonly({ withRanking: true }).catch(() => null),
     // Só decide o "Levar ao Estúdio": sem bloco conquistado o Estúdio livre está trancado.
     getStudioUnlocksReadonly().catch(() => null),
     // O atalho da oficina de cenários: só para quem o members abre (hoje, a equipe).
