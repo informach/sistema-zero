@@ -11,6 +11,7 @@ export type Tarefa = {
   efeito: string
   antes?: number[]
   quantidade?: number
+  previsao?: readonly { preco: number; usos: number }[]
 }
 export function escolher(
   pedido: string,

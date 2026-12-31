@@ -6,11 +6,26 @@ import {
 } from '@sistemazero/core/activity-games/sonora'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import type { StudioSonoraItem } from '@sistemazero/studio'
-import { efeitos, wav } from './motor'
+import { iniciais, modelo } from './efeitos'
+import { criar, efeitos, novoCompasso, wav } from './motor'
 import { somDoPiano } from './musica'
 
 export const chaveSonora = (perfil: string, faixa: AgeBand) => `sz-sonora-v1:${perfil}:${faixa}`
 export type Musica = Arranjo & { id: string; nome: string; band: AgeBand }
+// Somente na criação. Nas músicas antigas, posições vazias significam o motor original.
+export function modelosDoPiano() {
+  return Array.from({ length: iniciais }, (_, i) => modelo(i))
+}
+export function criarMusica(band: AgeBand, nome: string): Musica {
+  const musica = criar(band, nome)
+  if (SONORA[band].partes === 1) return musica
+  return {
+    ...musica,
+    partes: [{ ...novoCompasso(), piano: { bars: 1, notes: [] } }],
+    laboratorio: modelosDoPiano(),
+  }
+}
+
 export interface Galeria {
   // Sem marca = projeto da primeira versão local. Nunca presumir que já subiu.
   // `em` = quando a música mudou pela última vez, em milissegundos.

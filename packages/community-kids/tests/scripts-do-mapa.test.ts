@@ -1,5 +1,8 @@
 import { expect, test } from 'bun:test'
-import { entradaDoMapa, linksDoMapa } from '../src/server/scripts-do-mapa'
+import {
+  entradaDoDocumento,
+  linksDoDocumento,
+} from '@sistemazero/member-shell/server/document-scripts'
 
 const id = '11111111-2222-4333-8444-555555555555'
 const edicao = 'b'.repeat(40)
@@ -21,34 +24,34 @@ function manifesto(arquivo = 'static/chunks/app_1.js') {
   return `globalThis.__RSC_MANIFEST = globalThis.__RSC_MANIFEST || {};
 globalThis.__RSC_MANIFEST["${pagina}"] = ${JSON.stringify(dados)};`
 }
-test('só a navegação de documento para as duas entradas recebe prioridade', () => {
+test('só a navegação de documento dos mapas e do Sonora recebe prioridade', () => {
   const h = new Headers({ 'sec-fetch-dest': 'document', 'sec-fetch-mode': 'navigate' })
   const url = '/bibliotecas/' + id
-  expect(entradaDoMapa(url, h)).toBe('direta')
-  expect(entradaDoMapa('/trilhas/' + id + '/biblioteca/' + id, h)).toBe('trilha')
+  expect(entradaDoDocumento(url, h)).toBe('direta')
+  expect(entradaDoDocumento('/trilhas/' + id + '/biblioteca/' + id, h)).toBe('trilha')
   for (const p of [url + '/avaliacoes', '/bibliotecas', '/api/bibliotecas/' + id, '/trilhas/' + id])
-    expect(entradaDoMapa(p, h)).toBeUndefined()
+    expect(entradaDoDocumento(p, h)).toBeUndefined()
   h.set('purpose', 'prefetch')
-  expect(entradaDoMapa(url, h)).toBeUndefined()
+  expect(entradaDoDocumento(url, h)).toBeUndefined()
   h.delete('purpose')
   h.set('rsc', '1')
-  expect(entradaDoMapa(url, h)).toBeUndefined()
+  expect(entradaDoDocumento(url, h)).toBeUndefined()
 })
 test('a edição do HTML antecipa os scripts do documento sem repetição', () => {
-  expect(linksDoMapa(build, manifesto(), edicao, 'direta')).toBe(
+  expect(linksDoDocumento(build, manifesto(), edicao, 'direta')).toBe(
     [carregador, 'static/chunks/app_1.js']
       .map((f) => `</_next/${f}?dpl=${edicao}>; rel=preload; as=script; fetchpriority=high`)
       .join(', '),
   )
-  expect(linksDoMapa(build, manifesto(), edicao, 'trilha')).toBeUndefined()
-  expect(linksDoMapa(build, manifesto(), '', 'direta')).toBeUndefined()
+  expect(linksDoDocumento(build, manifesto(), edicao, 'trilha')).toBeUndefined()
+  expect(linksDoDocumento(build, manifesto(), '', 'direta')).toBeUndefined()
   for (const f of [
     'static/chunks/../a.js',
     'static/chunks/a.js?b',
     'https://example.com/a.js',
     'static/chunks/a.js\r\n',
   ])
-    expect(linksDoMapa(build, manifesto(f), edicao, 'direta')).toBeUndefined()
+    expect(linksDoDocumento(build, manifesto(f), edicao, 'direta')).toBeUndefined()
 })
 
 test('a abertura e o erro global não ficam na segunda fila de scripts do documento', () => {
@@ -64,9 +67,28 @@ test('a abertura e o erro global não ficam na segunda fila de scripts do docume
       },
     }
     const manifest = `globalThis.__RSC_MANIFEST["${alvo}"] = ${JSON.stringify(dados)};`
-    const links = linksDoMapa(build, manifest, edicao, entrada)
+    const links = linksDoDocumento(build, manifest, edicao, entrada)
     expect(links?.match(/espera\.js/g)).toHaveLength(1)
     expect(links).toContain('erro.js')
     expect(links).not.toContain('perfil.js')
   }
+})
+
+test('Sonora só antecipa os scripts da galeria no HTML da versão publicada', () => {
+  const h = new Headers({ 'sec-fetch-dest': 'document', 'sec-fetch-mode': 'navigate' })
+  expect(entradaDoDocumento('/sonora', h)).toBe('sonora')
+  expect(entradaDoDocumento('/sonora/', h)).toBe('sonora')
+  expect(entradaDoDocumento('/sonora/falso', h)).toBeUndefined()
+  h.set('next-router-prefetch', '1')
+  expect(entradaDoDocumento('/sonora', h)).toBeUndefined()
+  const links = linksDoDocumento(
+    build,
+    manifesto().replaceAll(pagina, '/(app)/sonora/page'),
+    edicao,
+    'sonora',
+  )
+  expect(links).toContain('app_1.js')
+  expect(links).not.toContain('editor.js')
+  expect(links).not.toContain('outra-faixa')
+  expect(linksDoDocumento(build, manifesto(), edicao, 'sonora')).toBeUndefined()
 })

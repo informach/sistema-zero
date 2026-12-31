@@ -1,7 +1,8 @@
-import { Comando } from '@sistemazero/ui/kids/computador'
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+import { Comando, cabeNoTeclado, RodadaDeDigitacao } from '@sistemazero/ui/kids/computador'
 import { ArrowLeft, RotateCcw, Timer } from 'lucide-react'
 import { useState } from 'react'
-import { Campo } from '../../kids'
+import { Balao, Campo } from '../../kids'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 
 const modelos = [
@@ -15,11 +16,15 @@ const modelos = [
 ]
 export function Treinar({
   n,
+  faixa,
+  som,
   chave,
   ativo,
   voltar,
 }: {
   n: number
+  faixa: AgeBand
+  som: (frequencia: number) => void
   chave: string
   ativo: boolean
   voltar: () => void
@@ -42,10 +47,18 @@ export function Treinar({
       return 0
     }
   })
+  const [vez, reiniciar] = useState(0)
+  const [troca, avisar] = useState('')
+  const texto = n === 0 ? frase.toLowerCase() : frase
   const fim = !!frase && digitado === frase
+  const pedido =
+    troca || (fim ? 'Conseguiu!' : n === 0 ? 'Toque na letra igual.' : 'Digite o texto da folha.')
+  const teclado = !!texto && cabeNoTeclado(texto)
   const precisao = Math.round((100 * digitado.length) / Math.max(1, digitado.length + erros.length))
   const [ppm, ritmo] = useState(0)
   function repetir(f: string) {
+    reiniciar((v) => v + 1)
+    avisar('')
     definir(f)
     escrever('')
     registrar('')
@@ -61,25 +74,29 @@ export function Treinar({
       return
     }
     escrever(s)
-    if (s === frase) {
-      const atual = Math.round((100 * s.length) / (s.length + erros.length))
-      ritmo(Math.round((12000 * s.length) / Math.max(1000, agora - (inicio || agora))))
-      if (atual > melhor) {
-        guardar(atual)
-        try {
-          localStorage.setItem(chaveRecorde, String(atual))
-        } catch {
-          /* Prática sem armazenamento. */
-        }
+    if (s === frase) concluir(erros, agora - (inicio || agora))
+  }
+  function concluir(falhas: string, tempo: number) {
+    escrever(frase)
+    registrar(falhas)
+    const atual = Math.round((100 * frase.length) / (frase.length + falhas.length))
+    ritmo(Math.round((12000 * frase.length) / Math.max(1000, tempo)))
+    if (atual > melhor) {
+      guardar(atual)
+      try {
+        localStorage.setItem(chaveRecorde, String(atual))
+      } catch {
+        /* Prática sem armazenamento. */
       }
     }
   }
   return (
-    <div className="kz-pc-painel">
+    <div className="kz-pc-projeto">
       <div className="kz-pc-linha">
         <Comando icone={ArrowLeft} onClick={voltar}>
           Voltar ao treino
         </Comando>
+        {frase && <ZappyOuvirButton key={frase} textoLivre textos={[frase]} rotulo="Ouvir texto" />}
         {n >= 3 && (
           <Comando icone={Timer} ligado={comTempo} onClick={() => medir(!comTempo)}>
             Medir ritmo
@@ -120,35 +137,56 @@ export function Treinar({
           )}
         </div>
       )}
-      <div className="kz-pc-linha">
-        <p className="kz-pc-total">
-          <strong>{digitado}</strong>
-          <mark>{frase[digitado.length]}</mark>
-          {frase.slice(digitado.length + 1)}
-        </p>
-        {frase && <ZappyOuvirButton key={frase} textoLivre textos={[frase]} rotulo="Ouvir texto" />}
-      </div>
-      {n === 0 ? (
-        <div className="kz-pc-linha">
-          {Array.from('AEIOU').map((l) => (
-            <Comando key={l} icone={ArrowLeft} destaque={l === frase} onClick={() => tentar(l)}>
-              {l}
-            </Comando>
-          ))}
-        </div>
+      {teclado ? (
+        <>
+          <Balao
+            largo
+            pose={fim ? 'celebrating' : troca ? 'thinking' : 'speaking'}
+            ouvir={[pedido]}
+          >
+            {pedido}
+          </Balao>
+          <RodadaDeDigitacao
+            key={vez}
+            faixa={faixa}
+            frase={texto}
+            nivel={1}
+            ativo={ativo}
+            noPrograma
+            mostrarRitmo={comTempo}
+            som={som}
+            onPedido={() => {}}
+            onResposta={(fala) => avisar(fala ? fala.join(' ') : '')}
+            onFim={({ counts, elapsed }) =>
+              concluir(
+                Object.entries(counts)
+                  .map(([c, [, erros]]) => c.repeat(erros))
+                  .join(''),
+                elapsed,
+              )
+            }
+          />
+        </>
       ) : (
-        <Campo
-          rotulo="Digite o texto acima"
-          autoComplete="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          value={digitado}
-          onPaste={(e) => e.preventDefault()}
-          onChange={(e) => tentar(e.target.value)}
-        />
+        <>
+          <p className="kz-pc-total">
+            <strong>{digitado}</strong>
+            <mark>{frase[digitado.length]}</mark>
+            {frase.slice(digitado.length + 1)}
+          </p>
+          <Campo
+            rotulo="Digite o texto acima"
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            value={digitado}
+            onPaste={(e) => e.preventDefault()}
+            onChange={(e) => tentar(e.target.value)}
+          />
+        </>
       )}
       <output aria-live="polite">
-        {fim ? 'Conseguiu! ' : erros ? 'Tente a tecla destacada. ' : ''}
+        {!teclado && (fim ? 'Conseguiu! ' : erros ? 'Tente a tecla destacada. ' : '')}
         {n && digitado.length > 0
           ? `Precisão ${precisao}%. Melhor marca nesta faixa ${melhor}%.`
           : ''}

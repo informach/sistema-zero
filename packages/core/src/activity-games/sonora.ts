@@ -51,12 +51,14 @@ const camada = z.strictObject({
   eco: numero(0, 100),
   distorcao: numero(0, 100),
 })
+const efeito = z.strictObject({ altura: xint(-12, 12), dur: xint(40, 200), eco: xint(0, 100) })
 const banco = z
   .array(
     z
       .strictObject({
         nome: z.string().max(24),
         uid: z.string().max(128).optional(),
+        legado: efeito.optional(),
         fonteUid: z.string().min(1).max(128).optional(),
         dono: z.string().max(128).optional(),
         local: z.boolean().optional(),
@@ -101,7 +103,6 @@ const parte = z.strictObject({
     .optional(),
 })
 const toque = z.tuple([xint(0, 2), xint(0, 7)]).refine(([p, n]) => p === 0 || n < 6)
-const efeito = z.strictObject({ altura: xint(-12, 12), dur: xint(40, 200), eco: xint(0, 100) })
 export const arranjoSchema = z.strictObject({
   laboratorio: banco.optional(),
   bibliotecaEm: z.number().int().nonnegative().optional(),
@@ -162,6 +163,15 @@ function pianoValido(band: AgeBand, a: Arranjo) {
   const ids = new Set<string>()
   const uids = new Set<string>()
   for (const [i, som] of (sons ?? []).entries()) {
+    if (
+      som?.legado &&
+      (i < iniciais ||
+        som.origem === undefined ||
+        som.origem < 0 ||
+        som.origem >= a.fx.length ||
+        som.camadas.length !== 1)
+    )
+      return false
     if (i >= iniciais) {
       if (!som?.uid || uids.has(som.uid) || som.origem === undefined || !som.nome.trim())
         return false

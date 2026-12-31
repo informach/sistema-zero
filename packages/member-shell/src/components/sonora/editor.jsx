@@ -1,14 +1,26 @@
 'use client'
 
 import { watchCreationGallery } from '@sistemazero/ui/kids/galeria/caixa'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { CopyNotice } from '../creator/copy-notice'
+import { EmbeddedAppLoadingBody } from '../creator/embedded-app-loading'
 import { ContaSonora, chaveDaConta } from './conta'
 import { faixaDaMusica, lerGaleria, trocarMusica } from './galeria'
 import { useMarcasDasMusicas } from './marcas'
-import { Mesa } from './mesa'
 import { criar } from './motor.js'
 import { useControleDeTempo, useSom, VOLUME } from './tempo'
+
+// As aulas usam a Mesa diretamente. Na galeria livre só precisamos dela ao abrir uma música.
+const Mesa = lazy(() => import('./mesa').then(({ Mesa }) => ({ default: Mesa })))
 
 function inicial(conta, b) {
   try {
@@ -234,51 +246,55 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
   return (
     <>
       {conflito && <CopyNotice tool="sonora" name={conflito} close={() => informarCopia(null)} />}
-      <Mesa
-        key={`${visita}:${p.id}`}
-        {...som}
-        p={p}
-        atual={atual}
-        faixa={faixa}
-        bloqueado={false}
-        aoMudar={(obj) => {
-          atual.current = obj
-          rascunhar(null)
-          guardar((antes) => trocarMusica(antes, obj))
-        }}
-        livre={{
-          chave: chaveDaConta(conta, faixa),
-          familia: conta.audience === 'adult',
-          musicas: db.lista.map((m) => naFaixa(m, faixa)).filter((m) => m.band === faixa),
-          efeito,
-          abrirMusica: (obj, uid) => {
-            if (falhaLocal.current && !tentar()) return
-            entrar(trocarMusica(db, obj), null, uid)
-          },
-          ajuda,
-          estado,
-          sair,
-          tentar,
-          ouvir,
-          ouvindo,
-          pararDeOuvir: () => previa.parar(),
-          versoes: db.versoes[p.id] ?? [],
-          nomesEmUso: db.lista.map((m) => m.nome),
-          guardarVersao: () => {
-            const base = trocarMusica(db, p)
-            const proxima = {
-              ...base,
-              versoes: {
-                ...base.versoes,
-                [p.id]: [{ data: Date.now(), p }, ...(base.versoes[p.id] ?? [])].slice(0, 12),
-              },
-            }
-            if (!gravar(proxima)) return false
-            guardar(proxima)
-            return true
-          },
-        }}
-      />
+      <Suspense
+        fallback={<EmbeddedAppLoadingBody label="Carregando o Sonora…" ferramenta="sonora" />}
+      >
+        <Mesa
+          key={`${visita}:${p.id}`}
+          {...som}
+          p={p}
+          atual={atual}
+          faixa={faixa}
+          bloqueado={false}
+          aoMudar={(obj) => {
+            atual.current = obj
+            rascunhar(null)
+            guardar((antes) => trocarMusica(antes, obj))
+          }}
+          livre={{
+            chave: chaveDaConta(conta, faixa),
+            familia: conta.audience === 'adult',
+            musicas: db.lista.map((m) => naFaixa(m, faixa)).filter((m) => m.band === faixa),
+            efeito,
+            abrirMusica: (obj, uid) => {
+              if (falhaLocal.current && !tentar()) return
+              entrar(trocarMusica(db, obj), null, uid)
+            },
+            ajuda,
+            estado,
+            sair,
+            tentar,
+            ouvir,
+            ouvindo,
+            pararDeOuvir: () => previa.parar(),
+            versoes: db.versoes[p.id] ?? [],
+            nomesEmUso: db.lista.map((m) => m.nome),
+            guardarVersao: () => {
+              const base = trocarMusica(db, p)
+              const proxima = {
+                ...base,
+                versoes: {
+                  ...base.versoes,
+                  [p.id]: [{ data: Date.now(), p }, ...(base.versoes[p.id] ?? [])].slice(0, 12),
+                },
+              }
+              if (!gravar(proxima)) return false
+              guardar(proxima)
+              return true
+            },
+          }}
+        />
+      </Suspense>
     </>
   )
 }

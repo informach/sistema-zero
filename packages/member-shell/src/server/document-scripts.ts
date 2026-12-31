@@ -1,23 +1,25 @@
 import { readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
-import { documentoDoMapa } from '../components/kids/bibliotecas/documento-inicial'
+import { isDocumentNavigation } from '../lib/document-navigation'
 
 const entradas = {
+  sonora: '/(app)/sonora/page',
   direta: '/(app)/bibliotecas/[libraryId]/page',
   trilha: '/(app)/trilhas/[id]/biblioteca/[libraryId]/page',
 }
 type Entrada = keyof typeof entradas
 
 // Só os caminhos fixos do build chegam ao disco. O cabeçalho não contém ids nem dados da sessão.
-export function entradaDoMapa(path: string, headers: Headers): Entrada | undefined {
-  if (!documentoDoMapa(headers)) return
+export function entradaDoDocumento(path: string, headers: Headers): Entrada | undefined {
+  if (!isDocumentNavigation(headers)) return
+  if (path === '/sonora' || path === '/sonora/') return 'sonora'
   if (/^\/bibliotecas\/[a-f0-9-]{36}\/?$/i.test(path)) return 'direta'
   if (/^\/trilhas\/[a-f0-9-]{36}\/biblioteca\/[a-f0-9-]{36}\/?$/i.test(path)) return 'trilha'
 }
 
 // O manifesto do Turbopack associa cada layout e página aos scripts que o Next inclui
 // no HTML. Ler como dados, sem executar o JS e sem antecipar imports dinâmicos de jogos.
-export function linksDoMapa(build: string, pagina: string, edicao: string, entrada: Entrada) {
+export function linksDoDocumento(build: string, pagina: string, edicao: string, entrada: Entrada) {
   if (!/^[a-f0-9]{40}$/.test(edicao)) return
   const chave = `globalThis.__RSC_MANIFEST["${entradas[entrada]}"]`
   const pos = pagina.indexOf(chave)
@@ -54,14 +56,19 @@ export function linksDoMapa(build: string, pagina: string, edicao: string, entra
   return links.join(', ')
 }
 
-const cache = new Map<Entrada, Promise<string | undefined>>()
-export function scriptsDoMapa(entrada: Entrada) {
-  const edicao = process.env.NEXT_PUBLIC_EDICAO_MAPAS
+const cache = new Map<string, Promise<string | undefined>>()
+export function scriptsDoDocumento(
+  appName: 'community-kids' | 'familia',
+  entrada: Entrada,
+  edicao?: string,
+) {
+  if (appName === 'familia' && entrada !== 'sonora') return
   if (!edicao) return
-  let links = cache.get(entrada)
+  const key = appName + ':' + entrada + ':' + edicao
+  let links = cache.get(key)
   if (!links) {
     const cwd = process.cwd()
-    const app = basename(cwd) === 'community-kids' ? cwd : join(cwd, 'packages', 'community-kids')
+    const app = basename(cwd) === appName ? cwd : join(cwd, 'packages', appName)
     const build = join(app, '.next', 'build-manifest.json')
     const pagina = join(
       app,
@@ -72,10 +79,10 @@ export function scriptsDoMapa(entrada: Entrada) {
       readFile(/* turbopackIgnore: true */ build, 'utf8'),
       readFile(/* turbopackIgnore: true */ pagina, 'utf8'),
     ])
-      .then(([geral, rota]) => linksDoMapa(geral, rota, edicao, entrada))
+      .then(([geral, rota]) => linksDoDocumento(geral, rota, edicao, entrada))
       // Se o formato do Next mudar, continuar com o carregamento normal.
       .catch(() => undefined)
-    cache.set(entrada, links)
+    cache.set(key, links)
   }
   return links
 }

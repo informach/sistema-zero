@@ -3,6 +3,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { CircleCheck, Gauge, Music, Target, VolumeX } from 'lucide-react'
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Cartao } from '../cartao'
 import { Desenho } from '../icone'
 import type { LugarDoPalco } from '../jogo/fundos'
 import { Palco } from '../jogo/tela'
@@ -32,7 +33,7 @@ const LUGAR: Partial<Record<AgeBand, LugarDoPalco>> = {
 }
 /** Parou mais do que isso? O relógio do ritmo não anda: ler a frase não é digitar devagar. */
 const PAUSA_MS = 3000
-/** Só no intermediário a pausa pode acender a pista. */
+/** Tempo de leitura antes de mostrar a pista automática. */
 const ESPERA_DA_LUZ_MS = 4000
 
 /* ── Quem ouve o teclado de verdade ── */
@@ -130,6 +131,7 @@ export function RodadaDeDigitacao({
   feita = false,
   ajuda = false,
   noPrograma = false,
+  mostrarRitmo = true,
   som,
   onPedido,
   onResposta,
@@ -153,6 +155,7 @@ export function RodadaDeDigitacao({
   ajuda?: boolean
   /** Dentro da janela do Meu Computador: tudo um pouco menor e sem cenário. */
   noPrograma?: boolean
+  mostrarRitmo?: boolean
   som: (frequencia: number) => void
   onPedido: (fala: Fala) => void
   /** A tecla trocada; `null` no toque seguinte. */
@@ -183,12 +186,13 @@ export function RodadaDeDigitacao({
   const alvo = fim ? null : alvoDe(esperada, r.acento, r.caps)
   // Uma pista só vale para a tecla atual. O acento e a letra são dois toques diferentes.
   const passo = `${r.pos}:${r.acento}`
+  const esperar = nivel === 2 || (faixa === 'visionario' && nivel === 1)
   const acesa =
     !fim &&
-    (nivel === 1 ||
+    ((nivel === 1 && !esperar) ||
       ajuda ||
-      (nivel === 2 && pausa === passo) ||
-      ((nivel === 2 || nivel === 3) && r.troca !== ''))
+      (esperar && pausa === passo) ||
+      (nivel !== 4 && r.troca !== ''))
   const pistaAtiva = acesa ? alvo : null
   const digitou = r.hits + r.errors > 0
   const naJanela = noPrograma && ativo && !fim
@@ -227,7 +231,7 @@ export function RodadaDeDigitacao({
   useEffect(() => {
     marcarPausa(null)
     const el = raiz.current
-    if (nivel !== 2 || fim || !ativo || !el) return
+    if (!esperar || fim || !ativo || !el) return
     // A leitura do restante da aula não conta como espera por uma pista.
     let visivel = quantoAparece(el) > 0
     let relogio: ReturnType<typeof setTimeout> | undefined
@@ -253,7 +257,7 @@ export function RodadaDeDigitacao({
       document.removeEventListener('visibilitychange', contarEspera)
       observador?.disconnect()
     }
-  }, [nivel, fim, ativo, passo])
+  }, [esperar, fim, ativo, passo])
   useEffect(() => {
     if (!tocada) return
     const relogio = setTimeout(() => tocar(''), 140)
@@ -477,7 +481,7 @@ export function RodadaDeDigitacao({
     </div>
   ) : (
     <>
-      <div className="kz-dig-folha">
+      <Cartao solto className="kz-dig-folha">
         {modelo}
         <div className="kz-dig-guia">
           <div className="kz-dig-guia__lado">
@@ -495,18 +499,18 @@ export function RodadaDeDigitacao({
               <DedoDaVez alvo={alvo} />
             ) : (
               <span className="kz-dig-espera">
-                {nivel === 2 ? 'A tecla acende se você demorar' : 'Use Dica se precisar'}
+                {esperar ? 'A tecla acende se você demorar' : 'Use Dica se precisar'}
               </span>
             )}
           </div>
           <div className="kz-dig-guia__lado">
-            {comNumeros && (digitou || !feita) ? (
+            {mostrarRitmo && comNumeros && (digitou || !feita) ? (
               <Numero icone={Gauge} nome="Ritmo">{`${palavras ?? 0} palavras/min`}</Numero>
             ) : null}
             {botaoDosSons}
           </div>
         </div>
-      </div>
+      </Cartao>
       {teclado}
     </>
   )
@@ -551,9 +555,23 @@ function dedoAceso(alvo: ReturnType<typeof alvoDe> | null, mao: 'esquerda' | 'di
 
 /** Verde o que já foi, amarela a letra de agora. */
 function Frase({ faixa, frase, pos }: { faixa: AgeBand; frase: string; pos: number }) {
+  const texto = useRef<HTMLDivElement>(null)
+  // No treino Livre o texto pode ocupar várias linhas. Só a folha rola.
+  useLayoutEffect(() => {
+    const el = texto.current
+    if (!el || el.scrollHeight <= el.clientHeight) return
+    const letra = el.querySelectorAll('.kz-dig-letra')[pos]
+    if (!letra) {
+      el.scrollTop = el.scrollHeight
+      return
+    }
+    const altura = el.getBoundingClientRect()
+    const vez = letra.getBoundingClientRect()
+    if (vez.top < altura.top || vez.bottom > altura.bottom) el.scrollTop += vez.top - altura.top
+  }, [pos])
   let n = 0
   return (
-    <div className="kz-dig-frase" role="img" aria-label={frase}>
+    <div ref={texto} className="kz-dig-frase" role="img" aria-label={frase}>
       {frase.split(/(?<= )/).map((palavra, p) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: a frase não muda de ordem
         <span className="kz-dig-palavra" key={p}>

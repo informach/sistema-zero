@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createFaiscaGameState, parseFaiscaGameState } from '../src/activity-games'
-import { SONORA } from '../src/activity-games/sonora'
+import { arranjoSchema, cabeNaFaixa, novoArranjo, SONORA } from '../src/activity-games/sonora'
 import {
   atividadeSonora,
   blocoSonora,
@@ -109,4 +109,43 @@ test('O servidor avalia o piano por ataques audíveis, inclusive na segunda part
     b.piano.notes[0] = { ...nota, ...invalida }
     expect(() => parseFaiscaGameState(atividade.config, estado)).toThrow()
   }
+})
+
+test('Somente uma cópia de um dos seis efeitos antigos pode conservar o motor original', () => {
+  const base = novoArranjo('inventor')
+  const camada = {
+    onda: 'Seno',
+    modo: 'Linear',
+    forma: 'Linear',
+    frequencia: [
+      [0, 440],
+      [1, 220],
+    ],
+    amplitude: [
+      [0, 100],
+      [1, 0],
+    ],
+    volume: 80,
+    muda: false,
+    duracao: 410,
+    filtro: 85,
+    eco: 0,
+    distorcao: 0,
+  }
+  const copia = { nome: 'Laser 1', uid: 'copia', origem: 2, legado: base.fx[2], camadas: [camada] }
+  function aceita(indice: number, som: typeof copia) {
+    const laboratorio = [...Array(7).fill(null)]
+    laboratorio[indice] = som
+    const arranjo = arranjoSchema.parse({
+      ...base,
+      partes: [{ ...base.partes[0], piano: { bars: 1, notes: [] } }],
+      laboratorio,
+    })
+    return cabeNaFaixa('realizador', arranjo)
+  }
+  expect(aceita(7, copia)).toBe(true)
+  expect(aceita(2, copia)).toBe(false)
+  expect(aceita(7, { ...copia, origem: 6 })).toBe(false)
+  expect(aceita(7, { ...copia, origem: -1 })).toBe(false)
+  expect(aceita(7, { ...copia, camadas: [camada, camada] })).toBe(false)
 })

@@ -5,6 +5,7 @@ import {
   cestaPedida,
   combinadoDaOficina,
   inicioDaOficina,
+  praticaDaOficina,
   prototipo,
   resolveuNoDia,
 } from '@sistemazero/core/activity-games/oficina'
@@ -209,3 +210,34 @@ test('a Oficina do Meu Computador retoma as três rodadas e ignora o que não é
   for (const ruim of [null, '', '{', 'null', '[]', '{"rodada":9}'])
     expect(retomarPartida('faisca', ruim).rodada).toBe(0)
 })
+
+for (const faixa of AGE_BANDS) {
+  test(`${faixa}: cada prática guiada tem cenário e conserva os controles e a resposta após a conferência`, () => {
+    const tipos = new Set<string>()
+    for (let dia = 60; dia < 117; dia++) {
+      const t = praticaDaOficina(faixa, dia)
+      if (!t) continue
+      tipos.add(t.tipo)
+      const aberta = daOficina(faixa, dia, inicioDaOficina(faixa, dia))
+      expect(aberta).toMatch(/kz-ofi-(feira|ilustracao|grafico)/)
+      expect(aberta).not.toContain('undefined')
+      expect(aberta).not.toContain('data-certo')
+      if (t.tipo === 'medir') {
+        expect(aberta).toContain('kz-ofi-medida')
+        expect(aberta).not.toContain('kz-ofi-destinos')
+      } else {
+        expect(aberta).toContain('kz-ofi-opcoes')
+      }
+      if (t.previsao)
+        for (const { preco, usos } of t.previsao) {
+          expect(aberta).toContain(`<b>${usos}</b>`)
+          expect(aberta).toContain(`<strong>R$ ${preco}</strong>`)
+        }
+      const certa = daOficina(faixa, dia, t.meta.join(','), 'certa')
+      expect(certa).not.toContain('data-rever')
+      if (t.tipo !== 'medir' && t.tipo !== 'escolher')
+        expect(certa.match(/data-certo=/g)).toHaveLength(t.meta.length)
+    }
+    expect(tipos.size).toBeGreaterThan(0)
+  })
+}

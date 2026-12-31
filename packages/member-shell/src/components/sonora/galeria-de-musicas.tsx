@@ -27,9 +27,9 @@ import { useHostChrome } from '../creator/use-host-chrome'
 import { BotaoDeOuvir } from './botao-de-ouvir'
 import { capaDe } from './capa-guardada'
 import type { EstadoSonora } from './conta'
-import { type Galeria as Guardadas, type Musica, mudouEm, temSom } from './galeria'
+import { criarMusica, type Galeria as Guardadas, type Musica, mudouEm, temSom } from './galeria'
 import type { useMarcasDasMusicas } from './marcas'
-import { criar, timbres } from './motor'
+import { timbres } from './motor'
 import { musicasProntas } from './prontas'
 
 const XILOFONE = '/ilustra/explorador/s-xilofone.svg'
@@ -125,7 +125,7 @@ export function GaleriaDeMusicas({
   const comecar = () => {
     if (jovem) return setComecando('nome')
     const [nome = 'Minha música'] = sugestoesDeNome('musica', nomesEmUso)
-    aoCriar(criar(faixa, nome), false)
+    aoCriar(criarMusica(faixa, nome), false)
   }
   const comecos: ComecoDaGaleria[] = jovem
     ? []
@@ -255,7 +255,7 @@ export function GaleriaDeMusicas({
           botao="Criar"
           icone={Plus}
           onFechar={() => setComecando(null)}
-          onGuardar={(nome) => aoCriar(criar(faixa, nome), true)}
+          onGuardar={(nome) => aoCriar(criarMusica(faixa, nome), true)}
         />
       ) : comecando === 'prontas' ? (
         <EscolherUmaPronta

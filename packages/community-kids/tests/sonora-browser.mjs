@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { conferirTelas } from './fixtures/conferir-telas.mjs'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
@@ -299,6 +300,65 @@ async function editarPistas({ novaPagina, origin }) {
   await page.close()
 }
 
+// O Laser de uma música salva usa o motor anterior. O de uma nova inclui a cauda do eco.
+async function conferirEfeitos({ novaPagina, origin }) {
+  for (const [cena, tamanho] of [
+    ['guarda', 55566],
+    ['mesa', 18081],
+  ]) {
+    const page = await novaPagina()
+    page.setDefaultTimeout(6000)
+    await page.addInitScript(() => {
+      const proto = AudioBufferSourceNode.prototype
+      const start = proto.start
+      proto.start = function (...args) {
+        if (this.buffer) window.previaSonora = Array.from(this.buffer.getChannelData(0))
+        return start.apply(this, args)
+      }
+    })
+    await page.goto(`${origin}/?faixa=inventor&cena=${cena}`)
+    if (cena === 'guarda') {
+      await botao(page, 'Novo projeto').first().click()
+      await page.getByRole('textbox', { name: 'Nome da música' }).fill('Teste do Laser')
+      await botao(page, 'Criar').click()
+    }
+    await aba('Efeitos')(page)
+    async function ouvir() {
+      await page.evaluate(() => {
+        window.previaSonora = null
+      })
+      await botao(page, 'Ouvir').first().click()
+      await page.waitForFunction(() => !!window.previaSonora)
+      return page.evaluate(() => window.previaSonora)
+    }
+    for (const label of ['Laser', 'Pulo', 'Moeda', 'Bolha', 'Estrela', 'Robô', 'Impacto']) {
+      await page.locator('select[aria-label="Sons desta música"]').selectOption({ label })
+      const antes = await ouvir()
+      if (label === 'Laser') assert.equal(antes.length, tamanho)
+      const [arquivo] = await Promise.all([
+        page.waitForEvent('download'),
+        botao(page, 'Baixar efeito').click(),
+      ])
+      const wav = readFileSync(await arquivo.path())
+      assert.equal(wav.length, 44 + antes.length * 4)
+      // O WAV estéreo pode ter um ganho diferente e é quantizado em 16 bits.
+      let aa = 0,
+        ab = 0,
+        bb = 0
+      for (const [i, a] of antes.entries()) {
+        const b = wav.readInt16LE(44 + i * 4)
+        aa += a * a
+        ab += a * b
+        bb += b * b
+      }
+      assert.ok(ab / Math.sqrt(aa * bb) > 0.99999)
+      await botao(page, 'Criar variação').click()
+      assert.deepEqual(await ouvir(), antes, label)
+    }
+    await page.close()
+  }
+}
+
 async function duplicarDoZero({ novaPagina, origin }) {
   const page = await novaPagina()
   page.setDefaultTimeout(6000)
@@ -348,6 +408,7 @@ await runKidsComponentBrowser(
   },
   async (navegador) => {
     if (!so && !soFaixa) {
+      await conferirEfeitos(navegador)
       await guardarNaoPerde(navegador)
       await editarPistas(navegador)
       await duplicarDoZero(navegador)

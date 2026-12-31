@@ -1,7 +1,10 @@
+import {
+  entradaDoDocumento,
+  scriptsDoDocumento,
+} from '@sistemazero/member-shell/server/document-scripts'
 import { createMemberProxy } from '@sistemazero/member-shell/server/proxy'
 import type { NextRequest } from 'next/server'
 import { ACCESS_COOKIE, PALETTE_COOKIE, REFRESH_COOKIE } from '@/lib/cookies'
-import { entradaDoMapa, scriptsDoMapa } from './server/scripts-do-mapa'
 
 /**
  * Gate de borda da plataforma kids — a LÓGICA vive no @sistemazero/member-shell
@@ -71,8 +74,10 @@ const proteger = createMemberProxy({
 export async function proxy(req: NextRequest) {
   const response = await proteger(req)
   if (req.method === 'GET' && response.headers.get('x-middleware-next') === '1') {
-    const entrada = entradaDoMapa(req.nextUrl.pathname, req.headers)
-    const links = entrada && (await scriptsDoMapa(entrada))
+    const entrada = entradaDoDocumento(req.nextUrl.pathname, req.headers)
+    const links =
+      entrada &&
+      (await scriptsDoDocumento('community-kids', entrada, process.env.NEXT_PUBLIC_EDICAO_MAPAS))
     if (links) response.headers.append('Link', links)
   }
   return response

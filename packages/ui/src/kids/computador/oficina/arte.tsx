@@ -298,7 +298,7 @@ function Copo() {
     </g>
   )
 }
-function Suco() {
+export function Suco() {
   return (
     <g>
       <g transform="translate(226 276) rotate(-5)">
@@ -377,7 +377,10 @@ export function Feira({
   sold,
   order = [],
   limite,
+  banca,
 }: {
+  /** Nas práticas, os produtos vêm do pedido e os controles ficam sobre o balcão. */
+  banca?: { nome: string; placa: ReactNode; produtos?: ReactNode }
   faisca?: boolean
   price?: number
   day?: number
@@ -396,7 +399,11 @@ export function Feira({
       className="kz-ofi-feira"
       role="img"
       aria-label={
-        faisca ? 'Zappy na feira de frutas' : `Barraca do Zappy. Limonada a ${price} reais.`
+        banca
+          ? banca.nome
+          : faisca
+            ? 'Zappy na feira de frutas'
+            : `Barraca do Zappy. Limonada a ${price} reais.`
       }
     >
       <Parque rain={day === 1 && !faisca} evening={day === 2 && !faisca} />
@@ -437,7 +444,9 @@ export function Feira({
       <rect x="108" y="324" width="524" height="29" rx="7" fill="#9c4b29" />
       <rect x="104" y="315" width="532" height="30" rx="8" fill="#ec8b41" />
       <rect x="104" y="315" width="532" height="14" rx="7" fill="#ffd18a" />
-      {!faisca ? (
+      {banca ? (
+        banca.produtos
+      ) : !faisca ? (
         <Suco />
       ) : (
         <g>
@@ -479,7 +488,7 @@ export function Feira({
           />
           <rect x="-126" y="-30" width="252" height="59" rx="13" fill="#fff6ce" />
           <text x="0" y="14" fontSize="43" fill="#70381f" textAnchor="middle" fontWeight="800">
-            {faisca ? 'Feirinha' : 'Limonada'}
+            {banca?.nome ?? (faisca ? 'Feirinha' : 'Limonada')}
           </text>
           {[-118, 118].map((x) => (
             <circle key={x} cx={x} r="4" fill="#b5652e" />
@@ -490,7 +499,9 @@ export function Feira({
         <rect x="-111" y="-49" width="222" height="100" rx="12" fill="#7a4029" />
         <rect x="-110" y="-52" width="220" height="97" rx="11" fill="#ffca77" />
         <rect x="-102" y="-44" width="204" height="81" rx="7" fill="#164449" />
-        {limite ? (
+        {banca ? (
+          banca.placa
+        ) : limite ? (
           <text textAnchor="middle" fontSize="34" fontWeight="800" fill="#fffce3" y="9">
             {limite} {limite === 1 ? 'moeda' : 'moedas'}
           </text>
@@ -523,7 +534,7 @@ export function Feira({
           </>
         )}
       </g>
-      {!faisca && (
+      {!faisca && !banca && (
         <g transform="translate(71 403) rotate(-20)">
           <Fruta size={67} />
           <Fatia x={47} y={59} r={0.62} />

@@ -1,12 +1,13 @@
 import { Botao, BotaoDeDesenho, Ladrilho } from '@sistemazero/ui/kids'
 import { CopyPlus, Download, Ellipsis, Headphones, Music, Play } from 'lucide-react'
-import { iniciais, modelo, nomeLivre, nomes, renderizar } from './efeitos'
+import { efeito, iniciais, modelo, nomeLivre, nomes } from './efeitos'
 import { trocarNaParte } from './escolha'
 import { Onda } from './laboratorio'
 import { id, note, sound, wav } from './musica'
 import { ICONES_DOS_EFEITOS, Regua } from './pistas'
 import { useVinculo } from './vinculo'
 export function Variacoes({ audio, p, part, fx, sons, change, J, gerenciar, go, stop }) {
+  const amostra = efeito(p, fx)
   const atual = sons[fx] ?? modelo(fx, p.fx[fx])
   const base = atual.origem ?? fx,
     original = sons[base] ?? modelo(base, p.fx[base])
@@ -24,17 +25,19 @@ export function Variacoes({ audio, p, part, fx, sons, change, J, gerenciar, go, 
   }
   function variar(patch) {
     const camadas = atual.camadas.with(0, { ...l, ...patch })
-    const q = pessoal
-      ? { ...atual, camadas }
-      : {
-          ...atual,
-          camadas,
-          uid: id(),
-          dono: p.id,
-          origem: base,
-          nome: nomeLivre(sons, nomes[base]),
-        }
-    if (pessoal) return vinculo.editar(q)
+    if (pessoal) {
+      const { legado: _legado, ...editado } = atual
+      return vinculo.editar({ ...editado, camadas })
+    }
+    const q = {
+      ...atual,
+      camadas,
+      uid: id(),
+      dono: p.id,
+      origem: base,
+      ...(!sons[base] && p.fx[base] ? { legado: p.fx[base] } : {}),
+      nome: nomeLivre(sons, nomes[base]),
+    }
     change({ ...p, laboratorio: [...sons, q] })
     J(sons.length)
   }
@@ -61,9 +64,8 @@ export function Variacoes({ audio, p, part, fx, sons, change, J, gerenciar, go, 
     go(i)
   }
   function baixar() {
-    const out = renderizar(atual),
-      a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([wav([out, out])], { type: 'audio/wav' }))
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([wav([amostra, amostra])], { type: 'audio/wav' }))
     a.download = `${atual.nome}.wav`
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 3000)
@@ -99,7 +101,7 @@ export function Variacoes({ audio, p, part, fx, sons, change, J, gerenciar, go, 
           </optgroup>
         )}
       </select>
-      <Onda data={renderizar(atual)} inicio={0} eco={l.eco > 0} />
+      <Onda data={amostra} inicio={0} eco={l.eco > 0} />
       <div className="line">
         <Botao cheio papel="outro" icone={Play} onClick={() => ouvir(fx)}>
           Ouvir
