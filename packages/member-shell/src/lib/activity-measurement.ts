@@ -17,7 +17,9 @@ export type MeasurementSend = (
 /** Fila de itens: lote cheio sai na hora; `flush` manda o resto em lotes de até 60. */
 export function createMeasurementQueue(send: MeasurementSend) {
   let queue: ActivityMeasurement[] = []
+  let rounds = false
   const flush = (keepalive = false) => {
+    rounds = false
     while (queue.length > 0) {
       const chunk = queue.slice(0, ACTIVITY_MEASUREMENT_ITEMS_MAX)
       queue = queue.slice(ACTIVITY_MEASUREMENT_ITEMS_MAX)
@@ -26,8 +28,15 @@ export function createMeasurementQueue(send: MeasurementSend) {
   }
   return {
     push(item: ActivityMeasurement) {
+      if (item.kind === 'round') rounds = true
       queue.push(item)
       if (queue.length >= ACTIVITY_MEASUREMENT_ITEMS_MAX) flush()
+    },
+    // Uma leitura da tentativa com auditoria por POST. Juntar até três
+    // amostras de tempo, mas nunca adiar a comunicação de uma rodada.
+    sample(item: ActivityMeasurement | null) {
+      if (item) this.push(item)
+      if (rounds || queue.length >= 3) flush()
     },
     flush,
     get size() {

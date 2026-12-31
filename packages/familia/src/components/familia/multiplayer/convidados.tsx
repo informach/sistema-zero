@@ -16,6 +16,7 @@ import {
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Gamepad2, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { BotaoDeAbertura } from '@/components/familia/botao-de-abertura'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { kidsGuestEntryUrl, useKidsOrigin } from '@/components/familia/parents/kids-origin'
@@ -138,18 +139,18 @@ export function ConvidadosParaJogar({
           </h2>
           <p className="text-[0.95rem] text-muted-foreground">{textoDosConvidados(criancas)}</p>
         </div>
-        <button
-          type="button"
+        <BotaoDeAbertura
+          aviso="Abrindo o cadastro de convidado…"
           className="sz-btn min-h-11 gap-2"
           disabled={leitura.state !== 'ok' || cheio}
-          onClick={() => {
+          onAbrir={() => {
             setErro('')
             setCriando(true)
           }}
         >
           <Plus className="size-5" aria-hidden />
           Criar convidado
-        </button>
+        </BotaoDeAbertura>
       </div>
       {cheio ? (
         <p className="text-[0.9rem]">Você já tem três convidados. Apague um para criar outro.</p>

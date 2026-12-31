@@ -13,6 +13,7 @@ import { Share2, Star } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import { BotaoDeAbertura } from '@/components/familia/botao-de-abertura'
 import { apiSend } from '@/lib/api'
 import type {
   CourseFeedbackAnswer,
@@ -243,9 +244,9 @@ function CourseRatingForTarget({
   return (
     <>
       {!hasRated && trigger === 'button' ? (
-        <button
-          type="button"
-          onClick={() => {
+        <BotaoDeAbertura
+          aviso="Abrindo a avaliação do curso…"
+          onAbrir={() => {
             setStep(1)
             setOpen(true)
           }}
@@ -253,24 +254,24 @@ function CourseRatingForTarget({
         >
           <Star className="size-[1.1em]" aria-hidden />
           Avaliar o curso
-        </button>
+        </BotaoDeAbertura>
       ) : null}
       {!hasRated && trigger === 'quiet' ? (
-        <button
-          type="button"
-          onClick={() => {
+        <BotaoDeAbertura
+          aviso="Abrindo a avaliação do curso…"
+          onAbrir={() => {
             setStep(1)
             setOpen(true)
           }}
           className="sz-btn-quiet min-h-11 self-start px-0 text-[1rem]"
         >
           Avaliar
-        </button>
+        </BotaoDeAbertura>
       ) : null}
       {!hasRated && trigger === 'link' ? (
-        <button
-          type="button"
-          onClick={() => {
+        <BotaoDeAbertura
+          aviso="Abrindo a avaliação do curso…"
+          onAbrir={() => {
             setStep(1)
             setOpen(true)
           }}
@@ -278,7 +279,7 @@ function CourseRatingForTarget({
         >
           <Star className="size-3.5 fill-amber-400 text-amber-400" />
           Deixe uma classificação
-        </button>
+        </BotaoDeAbertura>
       ) : null}
 
       <Dialog

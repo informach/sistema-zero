@@ -36,3 +36,23 @@ test('desmontar durante a espera impede tocar nos recursos já liberados', async
   await expect(etapas.avancar('faisca')).rejects.toThrow('perfil trocado')
   expect(() => etapas.finalizar()).toThrow('perfil trocado')
 })
+
+test('a divisão de um distrito soma o trabalho e exclui as esperas', async () => {
+  let agora = 0
+  const etapas = etapasDeMontagem(
+    new AbortController().signal,
+    () => agora,
+    async () => {
+      agora += 1000
+    },
+  )
+  agora += 5
+  expect(etapas.parte('bosque', 'vegetacao')).toBeUndefined()
+  agora += 4
+  await etapas.parte('bosque', 'vegetacao')
+  agora += 6
+  await etapas.avancar('bosque')
+  expect(etapas.finalizar().bosque).toBe(15)
+  expect(etapas.perfil).toMatchObject({ pausas: 1, maiorFatiaMs: 9, acima50: 0 })
+  expect(etapas.perfil.unidades['bosque/vegetacao']).toEqual({ vezes: 2, maximoMs: 5, totalMs: 9 })
+})

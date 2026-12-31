@@ -308,67 +308,69 @@ export function PasswordSection({
   return (
     <ContaGaveta id="senha" titulo="Senha" apoio={SENHA_APOIO}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-        <h3 className="sz-h3">Alterar senha</h3>
-        <ProfileField
-          id="currentPassword"
-          label="Senha atual"
-          error={errors.currentPassword}
-          className={cn('max-w-[26rem]', PASSWORD_CONTROL)}
-        >
-          <PasswordInput
-            disabled={!pronto || saving}
+        <fieldset className="contents" disabled={!pronto || saving}>
+          <h3 className="sz-h3">Alterar senha</h3>
+          <ProfileField
             id="currentPassword"
-            autoComplete="current-password"
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-          />
-        </ProfileField>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <ProfileField
-            id="newPassword"
-            label="Nova senha"
-            hint="Use pelo menos 10 caracteres."
-            error={errors.newPassword}
-            className={PASSWORD_CONTROL}
+            label="Senha atual"
+            error={errors.currentPassword}
+            className={cn('max-w-[26rem]', PASSWORD_CONTROL)}
           >
             <PasswordInput
               disabled={!pronto || saving}
+              id="currentPassword"
+              autoComplete="current-password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+            />
+          </ProfileField>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <ProfileField
               id="newPassword"
-              autoComplete="new-password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-            />
-          </ProfileField>
-          <ProfileField
-            id="confirm"
-            label="Confirmar nova senha"
-            error={errors.confirm}
-            className={PASSWORD_CONTROL}
-          >
-            <PasswordInput
-              disabled={!pronto || saving}
+              label="Nova senha"
+              hint="Use pelo menos 10 caracteres."
+              error={errors.newPassword}
+              className={PASSWORD_CONTROL}
+            >
+              <PasswordInput
+                disabled={!pronto || saving}
+                id="newPassword"
+                autoComplete="new-password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+              />
+            </ProfileField>
+            <ProfileField
               id="confirm"
-              autoComplete="new-password"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-            />
-          </ProfileField>
-        </div>
-        <p className="text-[0.9rem] text-muted-foreground">
-          Ao trocar a senha, você sai de todos os aparelhos e entra de novo com a nova senha.{' '}
-          Esqueceu a senha atual?{' '}
-          <a
-            href="/esqueci-senha"
-            className="font-semibold text-primary underline-offset-4 hover:underline"
-          >
-            Crie outra pelo código do e-mail
-          </a>
-          .
-        </p>
-        <button type="submit" disabled={!pronto || saving} className="sz-btn min-h-11 self-start">
-          {saving ? <Spinner /> : null}
-          Alterar senha
-        </button>
+              label="Confirmar nova senha"
+              error={errors.confirm}
+              className={PASSWORD_CONTROL}
+            >
+              <PasswordInput
+                disabled={!pronto || saving}
+                id="confirm"
+                autoComplete="new-password"
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+              />
+            </ProfileField>
+          </div>
+          <p className="text-[0.9rem] text-muted-foreground">
+            Ao trocar a senha, você sai de todos os aparelhos e entra de novo com a nova senha.{' '}
+            Esqueceu a senha atual?{' '}
+            <a
+              href="/esqueci-senha"
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Crie outra pelo código do e-mail
+            </a>
+            .
+          </p>
+          <button type="submit" disabled={!pronto || saving} className="sz-btn min-h-11 self-start">
+            {saving ? <Spinner /> : null}
+            Alterar senha
+          </button>
+        </fieldset>
       </form>
     </ContaGaveta>
   )

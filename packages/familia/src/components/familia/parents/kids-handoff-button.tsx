@@ -9,6 +9,7 @@ import {
 import { Clock, KeyRound, LockKeyhole, Sparkles } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { childHref, familyHref } from '@/app/(app)/minha-familia/parent-routes'
+import { BotaoDeAbertura } from '@/components/familia/botao-de-abertura'
 import { ChildAvatar, useChildTone } from '@/components/familia/child-tone'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { cn } from '@/lib/cn'
@@ -101,11 +102,13 @@ export function KidsHandoffButton({
   }
   return (
     <>
-      <button
-        type="button"
+      <BotaoDeAbertura
+        aviso={
+          childName ? `Preparando a confirmação para ${childName}…` : 'Preparando a confirmação…'
+        }
         aria-label={shortLabel ? label : undefined}
         className={buttonClass}
-        onClick={() => {
+        onAbrir={() => {
           setError('')
           setPronto(false)
           setOpen(true)
@@ -120,7 +123,7 @@ export function KidsHandoffButton({
         ) : (
           label
         )}
-      </button>
+      </BotaoDeAbertura>
       <MesaDialogo
         open={open}
         onClose={() => {

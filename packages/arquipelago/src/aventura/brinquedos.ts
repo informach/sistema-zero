@@ -35,7 +35,14 @@ function grupo(pai: C.Objeto, x = 0, y = 0, z = 0) {
 }
 
 // Cada parte rígida vira uma malha. Cabines, carrinhos e rodas preservam seus próprios pivôs.
-export function construirParque({
+// Os ensaios de geometria consomem a mesma sequência de forma síncrona.
+export function construirParque(cena: Parameters<typeof construirAtracoes>[0]) {
+  const partes = construirAtracoes(cena)
+  let passo = partes.next()
+  while (!passo.done) passo = partes.next()
+  return passo.value
+}
+export function* construirAtracoes({
   scene,
   solid,
   land,
@@ -228,6 +235,7 @@ export function construirParque({
     for (const p of cabines) p.rotation.z = -a
     return cabine()
   }
+  yield 'roda'
   // O modelo do pacote traz uma malha única. Separamos a plataforma dos
   // balões e do eixo acima dela, preservando as cores originais dos vértices.
   const pedestal = grupo(parque, 49, 0, 23)
@@ -276,6 +284,7 @@ export function construirParque({
     giratorio.rotation.y = a
     return cestosLocais[indice]!()
   }
+  yield 'baloes'
   // Cavalinhos com selas, crina e rédeas.
   const carrossel = grupo(parque, 76, 0, 17)
   disco(carrossel, 0, 0.27, 0, 6, 0.52, coral)
@@ -333,8 +342,9 @@ export function construirParque({
     if (!sela) throw RangeError('Assento inválido no carrossel')
     return sela()
   }
+  yield 'cavalos'
   // Trilhos e veículos compartilham a mesma curva por comprimento de arco.
-  function trilho(coords: number[][], trem: boolean) {
+  function* trilho(coords: number[][], trem: boolean) {
     const curva = new T.CatmullRomCurve3(
       coords.map((v) => new V(...v)),
       true,
@@ -357,6 +367,7 @@ export function construirParque({
       return [v.x + largura * d.z, v.y, v.z - largura * d.x]
     }
     for (let i = 0; i < n; i++) {
+      if (i && i % 24 === 0) yield 'trilhos'
       for (const k of [-0.68, 0.68])
         haste(
           parque,
@@ -468,7 +479,7 @@ export function construirParque({
       return [banco.x, banco.y, banco.z, Math.atan2(tangente.x, tangente.z), 0, orientacao]
     }
   }
-  pontos.montanha = trilho(
+  pontos.montanha = yield* trilho(
     [
       [89, 0.48, 4],
       [95, 0.55, 4],
@@ -483,7 +494,8 @@ export function construirParque({
     ],
     false,
   )
-  pontos.trem = trilho(
+  yield 'montanha'
+  pontos.trem = yield* trilho(
     (
       [
         [69, 56],
@@ -516,6 +528,7 @@ export function construirParque({
     balanco.rotation.x = -a
     return assentoBalanco()
   }
+  yield 'trem-balanco'
   // A escada lateral tem vãos livres entre os apoios. O corrimão acaba
   // antes do patamar para deixar a curva à direita totalmente aberta.
   for (const lado of [-1, 1]) {
@@ -599,6 +612,7 @@ export function construirParque({
   caixa(barco, 0, 1.14, 1.48, 1.8, 0.27, 0.21, mel)
   const lago = lagoDoBarco(parque, barco)
   pontos.barco = (f: number) => lago.navegar(f)
+  yield 'escada-lago'
   // Pátio, salão, biblioteca, passagem e mirante. A câmera recua até o obstáculo mais próximo.
   const piso = land(112, -100),
     castelo = grupo(scene, 0, piso, 0),
@@ -658,6 +672,7 @@ export function construirParque({
     caixa(castelo, x, 4.7, -114.17, 2.4, 6.8, 0.24, azul)
     bola(castelo, x, 5.2, -113.96, 0.75, mel)
   }
+  yield 'castelo'
   // Aplique e arandelas nas duas laterais de cada vão.
   for (const x of [106.5, 117.5])
     for (const z of [-92.7, -102.7, -111.8]) {
@@ -736,11 +751,13 @@ export function construirParque({
   haste(luneta, [0.25, 1.45, -0.62], [-0.49, 1.65, 1.28], 0.24, mel)
   haste(luneta, [-0.31, 1.6, 0.85], [-0.5, 1.65, 1.35], 0.32, mar)
   bola(luneta, -0.5, 1.65, 1.37, 0.25, azul)
+  yield 'torre'
   for (const [pai, geos] of partes) {
     const malha = new T.Mesh(mergeGeometries(geos), tinta)
     malha.castShadow = malha.receiveShadow = true
     pai.add(malha)
     for (const geo of geos) geo.dispose()
+    yield 'unir-geometrias'
   }
   partes.clear()
   function obterApoio(id: Brinquedo) {

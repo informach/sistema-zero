@@ -6,7 +6,15 @@ export function montarTela(el: HTMLElement, signal: AbortSignal) {
   estilo.textContent = css
   const template = document.createElement('template')
   template.innerHTML = tela
+  const elementos = [estilo, ...Array.from(template.content.childNodes)]
   raiz.append(estilo, template.content)
+  signal.addEventListener(
+    'abort',
+    () => {
+      for (const no of elementos) no.remove()
+    },
+    { once: true },
+  )
   const elemento = raiz.querySelector('.mundo')
   if (!(elemento instanceof HTMLElement)) throw Error('Faltou o contêiner das ilhas')
   const container = elemento

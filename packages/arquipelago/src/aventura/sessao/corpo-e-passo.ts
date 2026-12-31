@@ -84,6 +84,9 @@ export function prepararCorpo({
       return comandos.joy
     },
     controle,
+    corrigirQueda(u, piso) {
+      ciclo.painel?.corrigirQueda(u, piso, modoAtual())
+    },
     user,
     toast,
     correr,

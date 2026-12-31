@@ -1851,7 +1851,9 @@ vitrine Kids). `listParentCourses` e `listParentCatalog` sempre pedem
 - **Player**: `useActivityMeasurement` (`activity-player.tsx`) sobre `lib/activity-measurement.ts`
   (`createMeasurementQueue`, lotes de até 60; `createStepTimer`, fatias de 1 s a 30 min). Conta o
   tempo À VISTA na etapa atual e cada rodada nova que o palco entrega em `onRoundPlayed` (também
-  depois de concluir). Manda a cada 10 s, ao trocar de etapa, ao esconder a aba, no `pagehide` e
+  depois de concluir). Amostra a cada 10 s. Envia na próxima amostra se houver rodada ou ao
+  juntar três fatias de tempo (30 s em uso contínuo). Uma saída abrupta sem evento pode perder
+  até esse intervalo da medição agregada. Envia também ao trocar de etapa, ao esconder a aba, no `pagehide` e
   ao desmontar (`api.measure(..., {keepalive: true})`); erro some calado e não volta para a fila.
   Cada item prende `afterCompletion` na coleta. O relógio é `performance.now`, preserva frações
   entre fatias e não conta aba oculta. Troca da fase de conclusão assenta a fatia anterior.

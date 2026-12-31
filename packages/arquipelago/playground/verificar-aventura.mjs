@@ -27,6 +27,7 @@ assert.ok(
     'travessia',
     'progresso',
     'recuperar',
+    'contexto',
     'reversao',
     'destinos',
     'poses',
@@ -261,8 +262,39 @@ const bandas = [
         console.log('OK cancelamento', f)
         falhar = true
       }
+      if (modo === 'contexto') {
+        // Perder o dispositivo na primeira cessão da montagem. O jogo pode
+        // retomar o JS, mas não pode abrir os controles antes da restauração.
+        await p.evaluate(() => {
+          const ceder = scheduler.yield.bind(scheduler)
+          scheduler.yield = async () => {
+            const host = [...document.querySelectorAll('#game *')].find((a) =>
+              a.shadowRoot?.querySelector('#view'),
+            )
+            const canvas = host?.shadowRoot.querySelector('#view')
+            if (!canvas) return ceder()
+            scheduler.yield = ceder
+            const ext = canvas.getContext('webgl2').getExtension('WEBGL_lose_context')
+            await new Promise((resolve) => {
+              canvas.addEventListener(
+                'webglcontextlost',
+                () => {
+                  window.restaurarMontagem = () => ext.restoreContext()
+                  resolve()
+                },
+                { once: true },
+              )
+              ext.loseContext()
+            })
+          }
+        })
+        await p.evaluate((f) => start(f), f)
+        await p.waitForFunction(() => !!window.restaurarMontagem)
+        assert.equal(await p.locator('#dial button').count(), 0)
+        await p.evaluate(() => window.restaurarMontagem())
+      }
       const inicioFrio = performance.now()
-      await p.evaluate((f) => start(f), f)
+      if (modo !== 'contexto') await p.evaluate((f) => start(f), f)
       if (modo === 'recuperar') {
         const tentar = p.getByRole('button', { name: 'Tentar de novo', exact: true })
         await tentar.waitFor({ timeout: 120000 })
@@ -271,11 +303,11 @@ const bandas = [
         assert.equal(falhar, false)
       }
       await p.locator('#dial button').first().waitFor({ timeout: 180000 })
-      if (modo === 'recuperar') {
+      if (modo === 'recuperar' || modo === 'contexto') {
         assert.equal(await p.locator('#view').count(), 1)
         await seq('map place:2 parque estacao:roda embarcar exitride')
         await p.waitForFunction(() => dados()?.brinquedos?.length === 1, null, { timeout: 50000 })
-        console.log('OK recuperação', f)
+        console.log('OK recuperação', modo, f)
         continue
       }
       if (modo === 'medir') await p.locator('.mundo #load').waitFor({ state: 'detached' })

@@ -37,8 +37,29 @@ export async function medir({ p, c, seq, coletar, faixa, versao, fria, quente })
     Object.fromEntries(
       (await c.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]),
     )
+  // O perfil de alocação é opcional e fica em uma execução separada.
+  if (process.env.ALOCACOES)
+    await c.send('HeapProfiler.startSampling', {
+      samplingInterval: 32768,
+      includeObjectsCollectedByMajorGC: true,
+      includeObjectsCollectedByMinorGC: true,
+    })
   const inicio = await ler()
   const dados = await p.evaluate(async (ms) => {
+    let mutacoes = 0
+    const interfaceDoJogo = [...document.querySelectorAll('#game *')].find((el) =>
+      el.shadowRoot?.querySelector('#view'),
+    )?.shadowRoot
+    const observador = new MutationObserver((lista) => {
+      mutacoes += lista.length
+    })
+    if (interfaceDoJogo)
+      observador.observe(interfaceDoJogo, {
+        subtree: true,
+        attributes: true,
+        childList: true,
+        characterData: true,
+      })
     const duracoes = [],
       longas = []
     const suporta = PerformanceObserver.supportedEntryTypes.includes('longtask')
@@ -70,10 +91,27 @@ export async function medir({ p, c, seq, coletar, faixa, versao, fria, quente })
       if (tecla) enviar('keyup', tecla)
       for (const e of monitor?.takeRecords() ?? []) longas.push(e.duration)
       monitor?.disconnect()
+      observador.disconnect()
     }
-    return { duracoes, longas: suporta ? longas : null }
+    return { duracoes, mutacoes, longas: suporta ? longas : null }
   }, segundos * 1000)
   const fim = await ler()
+  let alocacoes
+  if (process.env.ALOCACOES) {
+    const { profile } = await c.send('HeapProfiler.stopSampling')
+    const porFuncao = new Map()
+    function visitar(no) {
+      const { functionName, url, lineNumber, columnNumber } = no.callFrame
+      const local = [url.split('/').pop(), functionName, lineNumber, columnNumber].join(':')
+      if (no.selfSize) porFuncao.set(local, (porFuncao.get(local) ?? 0) + no.selfSize)
+      for (const filho of no.children) visitar(filho)
+    }
+    visitar(profile.head)
+    alocacoes = {
+      bytesAmostrados: [...porFuncao.values()].reduce((a, b) => a + b, 0),
+      maiores: [...porFuncao].sort((a, b) => b[1] - a[1]).slice(0, 25),
+    }
+  }
   const depois = await coletar()
   const custos = depois.custos.filter((x) => x.passo > primeiro)
   assert.ok(custos.length > 0 && dados.duracoes.length > 0, 'Sem quadros ativos')
@@ -87,10 +125,22 @@ export async function medir({ p, c, seq, coletar, faixa, versao, fria, quente })
     'Sem movimento',
   )
   const metricas = Object.fromEntries(
-    ['logica', 'fisica', 'desenho', 'gpu', 'triangulos', 'chamadas', 'dpr'].map((k) => [
-      k,
-      percentis(custos.map((c) => c[k])),
-    ]),
+    [
+      'logica',
+      'fisica',
+      'pisos',
+      'consultas',
+      'projetos',
+      'culling',
+      'examinados',
+      'visiveis',
+      'matrizes',
+      'desenho',
+      'gpu',
+      'triangulos',
+      'chamadas',
+      'dpr',
+    ].map((k) => [k, percentis(custos.map((c) => c[k]))]),
   )
   const intervalo = percentis(dados.duracoes)
   const dom = Object.fromEntries(
@@ -107,6 +157,12 @@ export async function medir({ p, c, seq, coletar, faixa, versao, fria, quente })
   })
   const relatorio = {
     dispositivo,
+    alocacoes,
+    mutacoes: dados.mutacoes,
+    variacaoHeap: fim.JSHeapUsedSize - inicio.JSHeapUsedSize,
+    cena: depois.cena,
+    sombrasNaJanela: custos.filter((x) => x.atualizada).length,
+    matrizesNaJanela: custos.reduce((n, x) => n + (x.matrizes ?? 0), 0),
     escala,
     movimentoReduzido: !!process.env.REDUZIR,
     worker: !process.env.SEM_WORKER,
