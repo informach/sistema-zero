@@ -17,7 +17,7 @@ export function protegerCanvas({
   resize,
   falhar,
 }: {
-  visao: Pick<VistaDasIlhas, 'renderer' | 'aguas' | 'sun'>
+  visao: Pick<VistaDasIlhas, 'renderer' | 'aguas' | 'sun' | 'mapasDoTerreno'>
   ciclo: Pick<CicloDeQuadros, 'perdido' | 'painel' | 'loaded'>
   signal: AbortSignal
   scene: Scene
@@ -55,6 +55,8 @@ export function protegerCanvas({
     },
     restaurar() {
       visao.renderer = criarRenderizador(canvas, limite())
+      // A perda pode interromper a montagem depois de apenas uma ilha.
+      for (const mapa of visao.mapasDoTerreno) visao.renderer.initTexture(mapa)
       ciclo.perdido = false
       ciclo.painel?.restaurar(visao.renderer)
       sincronizar()
