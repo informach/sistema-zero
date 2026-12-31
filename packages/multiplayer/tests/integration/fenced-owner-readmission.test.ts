@@ -52,19 +52,31 @@ afterEach(async () => {
   for (const cleanup of cleanups.splice(0).reverse()) await cleanup()
 })
 
+/**
+ * O store com um método trocado. Os outros seguem presos ao objeto de verdade: o
+ * `RoomRuntimeStore` usa membros privados (`#owned`, `#writing`), que não existem no Proxy (sem
+ * isso, o diário falhava e a rodada não começava).
+ */
+function replacing<K extends keyof RoomRuntimeStore>(
+  store: RoomRuntimeStore,
+  property: K,
+  replacement: RoomRuntimeStore[K],
+): RoomRuntimeStore {
+  return new Proxy(store, {
+    get(target, key) {
+      if (key === property) return replacement
+      const value = Reflect.get(target, key, target)
+      return typeof value === 'function' ? value.bind(target) : value
+    },
+  })
+}
+
 /** A renovação da posse passa a ser recusada pelo banco a partir do sinal; o resto segue normal. */
 function failingRenew(mode: { refuse: boolean }) {
   return (store: RoomRuntimeStore): RoomRuntimeStore =>
-    new Proxy(store, {
-      get(target, property, receiver) {
-        if (property !== 'renew') return Reflect.get(target, property, receiver)
-        return async (roomId: string, generation: number) => {
-          if (!mode.refuse) return target.renew(roomId, generation)
-          throw Object.assign(new Error('canceling statement due to lock timeout'), {
-            code: '55P03',
-          })
-        }
-      },
+    replacing(store, 'renew', async (roomId: string, generation: number) => {
+      if (!mode.refuse) return store.renew(roomId, generation)
+      throw Object.assign(new Error('canceling statement due to lock timeout'), { code: '55P03' })
     })
 }
 
@@ -225,15 +237,10 @@ dbTest(
       checkpoints: new FileCheckpointStore(dir),
       journalKeys: journalRing('k-saindo'),
       wrapRuntimeStore: (store) =>
-        new Proxy(store, {
-          get(target, property, receiver) {
-            if (property !== 'release') return Reflect.get(target, property, receiver)
-            return async (roomId: string, generation: number) => {
-              hold.entered = true
-              await gate
-              return target.release(roomId, generation)
-            }
-          },
+        replacing(store, 'release', async (roomId: string, generation: number) => {
+          hold.entered = true
+          await gate
+          return store.release(roomId, generation)
         }),
     })
     harnesses.push(harness)
@@ -263,26 +270,39 @@ dbTest(
     )
     expect(admitted.status).toBe(201)
 
+    // A drenagem fica presa na soltura até o fim da conferência; a resposta nunca rejeita (o
+    // processo pode sair antes se a conferência falhar).
     const draining = fetch(`${harness.endpoint}/internal/v1/drain`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-internal-token': harness.internalToken },
       body: JSON.stringify({ nodeId: harness.app.processId }),
-    })
-    await until(() => hold.entered, 'a sala saindo do processo')
-    const client = createTransportClient(harness.endpoint, {
-      headers: gatewayProofHeaders(admitted.body.upgradeTicket, Date.now(), harness.internalToken),
-    })
-    const refusal = await client.consumeSeatReservation(admitted.body.seat).then(
-      async (room) => {
-        await room.leave(true).catch(() => undefined)
-        return 'entrou'
-      },
-      (error: unknown) => normalizeRoomJoinError(error),
+    }).then(
+      (response) => response.status,
+      () => null,
     )
+    let refusal: string
+    try {
+      await until(() => hold.entered, 'a sala saindo do processo')
+      const client = createTransportClient(harness.endpoint, {
+        headers: gatewayProofHeaders(
+          admitted.body.upgradeTicket,
+          Date.now(),
+          harness.internalToken,
+        ),
+      })
+      refusal = await client.consumeSeatReservation(admitted.body.seat).then(
+        async (room) => {
+          await room.leave(true).catch(() => undefined)
+          return 'entrou'
+        },
+        (error: unknown) => normalizeRoomJoinError(error),
+      )
+    } finally {
+      hold.open()
+    }
+    expect(await draining).toBe(200)
     // Antes: `STALE_GENERATION`, e a tela encerrava a sessão de quem chegava.
     expect(refusal).toBe('SERVICE_UNAVAILABLE')
-    hold.open()
-    expect((await draining).status).toBe(200)
     await until(() => host.closedWith === ROOM_CLOSE_CODES.fenced, 'quem jogava ouviu "volte"')
   },
   60_000,
