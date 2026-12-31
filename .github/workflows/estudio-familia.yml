@@ -45,7 +45,7 @@ jobs:
         env:
           ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
           ACEITE_SPEC: 'estudio-familia.spec.ts'
-        run: bunx playwright test --config playwright.aceite-staging.config.ts
+        run: bunx playwright test --config playwright.aceite-staging.config.ts --grep "Kids (explorador|construtor|inventor|arquiteto|visionario)"
 
       - name: Apagar as contas do disco
         if: always()

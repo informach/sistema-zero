@@ -134,6 +134,11 @@ for (const quem of ['admin', 'familia'] as const)
   })
 for (const [faixa, idade] of [
   ['faisca', 5],
+  ['explorador', 7],
+  ['construtor', 9],
+  ['inventor', 11],
+  ['arquiteto', 13],
+  ['visionario', 15],
   ['realizador', 19],
 ] as const)
   test('Kids ' + faixa, async ({ browser }) => {
