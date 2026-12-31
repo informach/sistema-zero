@@ -1,5 +1,6 @@
 import { buildProjectRunContextRuntime } from '#extensions'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
+import { exerciseRuntime } from './exercises'
 import { trainingArtRuntime } from './runtimeArt'
 import { trainingMechanicsRuntime } from './runtimeMechanics'
 import { trainingPiecesRuntime } from './runtimePieces'
@@ -242,6 +243,7 @@ const trainingEngineSource = `
     msg.setAttribute('aria-live', 'polite');
     S.root.appendChild(msg);
     if (c.broken) S.root.appendChild(brokenNotice(c.broken));
+    else if(c.exercise) MECH.exercise(S.root,c,answer,el);
     else (Object.prototype.hasOwnProperty.call(MECH, S.rules.mechanic) ? MECH[S.rules.mechanic] : MECH.tocar)(S.root, c, answer, el);
     drawCaption();
     if (hadFocus) {
@@ -267,6 +269,7 @@ const trainingEngineSource = `
     if (c.configurationError) return c.configurationError;
     if (typeof c.answer === 'number' && !isFinite(c.answer))
       return 'A regra precisa de uma resposta numérica finita. Confira a conta e os divisores.';
+    if(c.exercise)return null;
     var m = S.rules.mechanic;
     if (m === 'caixas' && !(c.sortItems && c.sortItems.length))
       return 'Para responder com caixas, a regra do desafio precisa do bloco "Separar itens".';
@@ -713,12 +716,14 @@ const trainingEngineSource = `
   };
 
   window.__szTreinoInternals = { MECH: MECH, PIECE: PIECE, ART: ART, el: el, num: num };
+  /* add-training-exercises */
   window.SZTreino = api;
 })();
 `
 
 export const trainingEngine = (): string =>
   trainingEngineSource
+    .replace('/* add-training-exercises */', () => exerciseRuntime)
     .replace('var MECH = {};', `var MECH = {};\n${trainingMechanicsRuntime}`)
     .replace('var PIECE = {};', `var PIECE = {};\n${trainingPiecesRuntime}`)
     .replace('var ART = {};', `var ART = {};\n${trainingArtRuntime}`)
