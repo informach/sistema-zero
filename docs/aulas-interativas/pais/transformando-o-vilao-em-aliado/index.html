@@ -16,7 +16,7 @@ article{width:min(1100px,94%);display:grid;grid-template-columns:290px minmax(0,
 aside,iframe{background:white;border-radius:18px;box-shadow:0 1px 2px #0f1a3310,0 4px 14px #0f1a3310;border:1px solid #d9e1ee}
 aside{padding:12px}aside label{display:block;color:#46536e;margin:6px 10px 12px}
 nav a{padding:10px;min-height:48px;display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;font-weight:800;border-radius:12px;line-height:1.25}
-nav a:hover{background:#eef3fa}nav a[aria-current]{background:#e6f0ff;color:#012c73}span{font-weight:800;font-size:.9rem;width:32px;height:32px;display:grid;place-items:center;flex:none;background:#eef3fa;border-radius:50%;color:#46536e}
+nav a:hover{background:#eef3fa}nav a[aria-current]{background:#e6f0ff;color:#012c73}nav span{font-weight:800;font-size:.9rem;width:32px;height:32px;display:grid;place-items:center;flex:none;background:#eef3fa;border-radius:50%;color:#46536e}
 nav a[aria-current] span{background:#0062d6;color:white}
 #esquecer{font:inherit;color:inherit;text-decoration:underline;cursor:pointer;border:none;background:transparent;padding:10px}
 iframe{width:100%;display:block;min-height:240px}
@@ -6476,15 +6476,12 @@ const variacoes = [
   [
     &#x27;busca&#x27;,
     &#x27;Dois resultados diferentes&#x27;,
-    &#x27;O amigo testou em casa e o outro avião foi mais longe.&#x27;,
+    &#x27;Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.&#x27;,
     &#x27;O que comparar primeiro?&#x27;,
+    [&#x27;A quantidade de curtidas de cada vídeo.&#x27;, &#x27;Quem publicou cada um e o que mostrou.&#x27;],
     [
-      &#x27;A quantidade de curtidas de cada vídeo.&#x27;,
-      &#x27;As dobras, a largada e quantas tentativas fizeram.&#x27;,
-    ],
-    [
-      &#x27;Popularidade não explica o resultado. Olhem como cada teste foi feito.&#x27;,
-      &#x27;Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.&#x27;,
+      &#x27;Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.&#x27;,
+      &#x27;O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.&#x27;,
     ],
     &#x27;Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?&#x27;,
   ],
@@ -7577,31 +7574,31 @@ const cenas = {
   7: [
     [
       &#x27;Duas fontes&#x27;,
-      &#x27;dobras&#x27;,
-      &#x27;Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.&#x27;,
+      &#x27;aviao&#x27;,
+      &#x27;Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.&#x27;,
       [
-        &#x27;O vídeo do vendedor prova que o amarelo ganha.&#x27;,
-        &#x27;Na tentativa da turma, o amarelo foi mais longe.&#x27;,
-        &#x27;O amarelo sempre ganha.&#x27;,
+        &#x27;O vídeo prova que o avião preto é o mais rápido.&#x27;,
+        &#x27;Dos dois que o museu mostrou, o de foguete foi mais rápido.&#x27;,
+        &#x27;O de foguete ganha de qualquer avião.&#x27;,
       ],
       [
         [
-          &#x27;Faltou ver o outro avião.&#x27;,
-          &#x27;Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.&#x27;,
+          &#x27;Faltou ver os outros aviões.&#x27;,
+          &#x27;O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.&#x27;,
         ],
         [
-          &#x27;Você delimitou o resultado.&#x27;,
-          &#x27;A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.&#x27;,
+          &#x27;Você falou só do que dá pra ver.&#x27;,
+          &#x27;O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.&#x27;,
         ],
-        [&#x27;Uma vez é suficiente?&#x27;, &#x27;Naquela rodada, sim. Pra falar das outras, ainda falta testar.&#x27;],
+        [&#x27;De qualquer um?&#x27;, &#x27;O museu mostrou dois. Pra falar de todos, ainda falta procurar.&#x27;],
       ],
       [
-        &#x27;Mudar as dobras e a linha de partida de uma vez.&#x27;,
-        &#x27;Repetir da mesma linha com a mesma pessoa lançando.&#x27;,
+        &#x27;Ver outro vídeo do mesmo canal.&#x27;,
+        &#x27;Procurar outro lugar que também tenha comparado os aviões.&#x27;,
       ],
       [
-        &#x27;Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.&#x27;,
-        &#x27;Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.&#x27;,
+        &#x27;É a mesma pessoa falando de novo. Falta alguém que tenha comparado.&#x27;,
+        &#x27;Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.&#x27;,
       ],
       &#x27;Como vocês poderiam conferir em casa?&#x27;,
     ],
@@ -7654,23 +7651,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : &#x27;&#x27;) + abas(lista.map((x) =&gt; x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 &amp;&amp; !s.aba)
     h +=
-      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Registro da turma. Um lançamento de cada avião.&quot;&gt;&#x27; +
-      &#x27;&lt;figcaption&gt;Registro da turma · uma tentativa&lt;/figcaption&gt;&#x27; +
+      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Página do museu. A velocidade de cada avião.&quot;&gt;&#x27; +
+      &#x27;&lt;figcaption&gt;Página do museu · a maior velocidade de cada um&lt;/figcaption&gt;&#x27; +
       [
-        [&#x27;#ffcf49&#x27;, &#x27;Bico fino&#x27;, 4],
-        [&#x27;#83d7fa&#x27;, &#x27;Asa larga&#x27;, 3],
+        [&#x27;#c4d3ea&#x27;, &#x27;Avião preto, sem foguete&#x27;, &#x27;3.529 km/h&#x27;, 48.5],
+        [&#x27;#ffb258&#x27;, &#x27;Avião de foguete&#x27;, &#x27;7.274 km/h&#x27;, 100],
       ]
         .map(
-          ([cor, nome, m]) =&gt;
+          ([cor, nome, km, largura]) =&gt;
             &#x27;&lt;div&gt;&lt;b&gt;&#x27; +
             nome +
-            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;width:&#x27; +
-            m * 25 +
-            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:&#x27; +
+            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;box-sizing:border-box;width:&#x27; +
+            largura +
+            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:&#x27; +
             cor +
             &#x27;&quot;&gt;&#x27; +
-            m +
-            &#x27; m&lt;/span&gt;&lt;/div&gt;&#x27;,
+            km +
+            &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;,
         )
         .join(&#x27;&#x27;) +
       &#x27;&lt;/figure&gt;&#x27;
@@ -9673,15 +9670,12 @@ const variacoes = [
   [
     &#x27;busca&#x27;,
     &#x27;Dois resultados diferentes&#x27;,
-    &#x27;O amigo testou em casa e o outro avião foi mais longe.&#x27;,
+    &#x27;Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.&#x27;,
     &#x27;O que comparar primeiro?&#x27;,
+    [&#x27;A quantidade de curtidas de cada vídeo.&#x27;, &#x27;Quem publicou cada um e o que mostrou.&#x27;],
     [
-      &#x27;A quantidade de curtidas de cada vídeo.&#x27;,
-      &#x27;As dobras, a largada e quantas tentativas fizeram.&#x27;,
-    ],
-    [
-      &#x27;Popularidade não explica o resultado. Olhem como cada teste foi feito.&#x27;,
-      &#x27;Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.&#x27;,
+      &#x27;Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.&#x27;,
+      &#x27;O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.&#x27;,
     ],
     &#x27;Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?&#x27;,
   ],
@@ -11098,31 +11092,31 @@ const cenas = {
   7: [
     [
       &#x27;Duas fontes&#x27;,
-      &#x27;dobras&#x27;,
-      &#x27;Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.&#x27;,
+      &#x27;aviao&#x27;,
+      &#x27;Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.&#x27;,
       [
-        &#x27;O vídeo do vendedor prova que o amarelo ganha.&#x27;,
-        &#x27;Na tentativa da turma, o amarelo foi mais longe.&#x27;,
-        &#x27;O amarelo sempre ganha.&#x27;,
+        &#x27;O vídeo prova que o avião preto é o mais rápido.&#x27;,
+        &#x27;Dos dois que o museu mostrou, o de foguete foi mais rápido.&#x27;,
+        &#x27;O de foguete ganha de qualquer avião.&#x27;,
       ],
       [
         [
-          &#x27;Faltou ver o outro avião.&#x27;,
-          &#x27;Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.&#x27;,
+          &#x27;Faltou ver os outros aviões.&#x27;,
+          &#x27;O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.&#x27;,
         ],
         [
-          &#x27;Você delimitou o resultado.&#x27;,
-          &#x27;A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.&#x27;,
+          &#x27;Você falou só do que dá pra ver.&#x27;,
+          &#x27;O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.&#x27;,
         ],
-        [&#x27;Uma vez é suficiente?&#x27;, &#x27;Naquela rodada, sim. Pra falar das outras, ainda falta testar.&#x27;],
+        [&#x27;De qualquer um?&#x27;, &#x27;O museu mostrou dois. Pra falar de todos, ainda falta procurar.&#x27;],
       ],
       [
-        &#x27;Mudar as dobras e a linha de partida de uma vez.&#x27;,
-        &#x27;Repetir da mesma linha com a mesma pessoa lançando.&#x27;,
+        &#x27;Ver outro vídeo do mesmo canal.&#x27;,
+        &#x27;Procurar outro lugar que também tenha comparado os aviões.&#x27;,
       ],
       [
-        &#x27;Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.&#x27;,
-        &#x27;Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.&#x27;,
+        &#x27;É a mesma pessoa falando de novo. Falta alguém que tenha comparado.&#x27;,
+        &#x27;Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.&#x27;,
       ],
       &#x27;Como vocês poderiam conferir em casa?&#x27;,
     ],
@@ -11175,23 +11169,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : &#x27;&#x27;) + abas(lista.map((x) =&gt; x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 &amp;&amp; !s.aba)
     h +=
-      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Registro da turma. Um lançamento de cada avião.&quot;&gt;&#x27; +
-      &#x27;&lt;figcaption&gt;Registro da turma · uma tentativa&lt;/figcaption&gt;&#x27; +
+      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Página do museu. A velocidade de cada avião.&quot;&gt;&#x27; +
+      &#x27;&lt;figcaption&gt;Página do museu · a maior velocidade de cada um&lt;/figcaption&gt;&#x27; +
       [
-        [&#x27;#ffcf49&#x27;, &#x27;Bico fino&#x27;, 4],
-        [&#x27;#83d7fa&#x27;, &#x27;Asa larga&#x27;, 3],
+        [&#x27;#c4d3ea&#x27;, &#x27;Avião preto, sem foguete&#x27;, &#x27;3.529 km/h&#x27;, 48.5],
+        [&#x27;#ffb258&#x27;, &#x27;Avião de foguete&#x27;, &#x27;7.274 km/h&#x27;, 100],
       ]
         .map(
-          ([cor, nome, m]) =&gt;
+          ([cor, nome, km, largura]) =&gt;
             &#x27;&lt;div&gt;&lt;b&gt;&#x27; +
             nome +
-            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;width:&#x27; +
-            m * 25 +
-            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:&#x27; +
+            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;box-sizing:border-box;width:&#x27; +
+            largura +
+            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:&#x27; +
             cor +
             &#x27;&quot;&gt;&#x27; +
-            m +
-            &#x27; m&lt;/span&gt;&lt;/div&gt;&#x27;,
+            km +
+            &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;,
         )
         .join(&#x27;&#x27;) +
       &#x27;&lt;/figure&gt;&#x27;
@@ -12944,15 +12938,12 @@ const variacoes = [
   [
     &#x27;busca&#x27;,
     &#x27;Dois resultados diferentes&#x27;,
-    &#x27;O amigo testou em casa e o outro avião foi mais longe.&#x27;,
+    &#x27;Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.&#x27;,
     &#x27;O que comparar primeiro?&#x27;,
+    [&#x27;A quantidade de curtidas de cada vídeo.&#x27;, &#x27;Quem publicou cada um e o que mostrou.&#x27;],
     [
-      &#x27;A quantidade de curtidas de cada vídeo.&#x27;,
-      &#x27;As dobras, a largada e quantas tentativas fizeram.&#x27;,
-    ],
-    [
-      &#x27;Popularidade não explica o resultado. Olhem como cada teste foi feito.&#x27;,
-      &#x27;Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.&#x27;,
+      &#x27;Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.&#x27;,
+      &#x27;O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.&#x27;,
     ],
     &#x27;Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?&#x27;,
   ],
@@ -13916,31 +13907,31 @@ const cenas = {
   7: [
     [
       &#x27;Duas fontes&#x27;,
-      &#x27;dobras&#x27;,
-      &#x27;Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.&#x27;,
+      &#x27;aviao&#x27;,
+      &#x27;Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.&#x27;,
       [
-        &#x27;O vídeo do vendedor prova que o amarelo ganha.&#x27;,
-        &#x27;Na tentativa da turma, o amarelo foi mais longe.&#x27;,
-        &#x27;O amarelo sempre ganha.&#x27;,
+        &#x27;O vídeo prova que o avião preto é o mais rápido.&#x27;,
+        &#x27;Dos dois que o museu mostrou, o de foguete foi mais rápido.&#x27;,
+        &#x27;O de foguete ganha de qualquer avião.&#x27;,
       ],
       [
         [
-          &#x27;Faltou ver o outro avião.&#x27;,
-          &#x27;Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.&#x27;,
+          &#x27;Faltou ver os outros aviões.&#x27;,
+          &#x27;O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.&#x27;,
         ],
         [
-          &#x27;Você delimitou o resultado.&#x27;,
-          &#x27;A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.&#x27;,
+          &#x27;Você falou só do que dá pra ver.&#x27;,
+          &#x27;O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.&#x27;,
         ],
-        [&#x27;Uma vez é suficiente?&#x27;, &#x27;Naquela rodada, sim. Pra falar das outras, ainda falta testar.&#x27;],
+        [&#x27;De qualquer um?&#x27;, &#x27;O museu mostrou dois. Pra falar de todos, ainda falta procurar.&#x27;],
       ],
       [
-        &#x27;Mudar as dobras e a linha de partida de uma vez.&#x27;,
-        &#x27;Repetir da mesma linha com a mesma pessoa lançando.&#x27;,
+        &#x27;Ver outro vídeo do mesmo canal.&#x27;,
+        &#x27;Procurar outro lugar que também tenha comparado os aviões.&#x27;,
       ],
       [
-        &#x27;Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.&#x27;,
-        &#x27;Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.&#x27;,
+        &#x27;É a mesma pessoa falando de novo. Falta alguém que tenha comparado.&#x27;,
+        &#x27;Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.&#x27;,
       ],
       &#x27;Como vocês poderiam conferir em casa?&#x27;,
     ],
@@ -13993,23 +13984,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : &#x27;&#x27;) + abas(lista.map((x) =&gt; x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 &amp;&amp; !s.aba)
     h +=
-      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Registro da turma. Um lançamento de cada avião.&quot;&gt;&#x27; +
-      &#x27;&lt;figcaption&gt;Registro da turma · uma tentativa&lt;/figcaption&gt;&#x27; +
+      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Página do museu. A velocidade de cada avião.&quot;&gt;&#x27; +
+      &#x27;&lt;figcaption&gt;Página do museu · a maior velocidade de cada um&lt;/figcaption&gt;&#x27; +
       [
-        [&#x27;#ffcf49&#x27;, &#x27;Bico fino&#x27;, 4],
-        [&#x27;#83d7fa&#x27;, &#x27;Asa larga&#x27;, 3],
+        [&#x27;#c4d3ea&#x27;, &#x27;Avião preto, sem foguete&#x27;, &#x27;3.529 km/h&#x27;, 48.5],
+        [&#x27;#ffb258&#x27;, &#x27;Avião de foguete&#x27;, &#x27;7.274 km/h&#x27;, 100],
       ]
         .map(
-          ([cor, nome, m]) =&gt;
+          ([cor, nome, km, largura]) =&gt;
             &#x27;&lt;div&gt;&lt;b&gt;&#x27; +
             nome +
-            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;width:&#x27; +
-            m * 25 +
-            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:&#x27; +
+            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;box-sizing:border-box;width:&#x27; +
+            largura +
+            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:&#x27; +
             cor +
             &#x27;&quot;&gt;&#x27; +
-            m +
-            &#x27; m&lt;/span&gt;&lt;/div&gt;&#x27;,
+            km +
+            &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;,
         )
         .join(&#x27;&#x27;) +
       &#x27;&lt;/figure&gt;&#x27;
@@ -15937,15 +15928,12 @@ const variacoes = [
   [
     &#x27;busca&#x27;,
     &#x27;Dois resultados diferentes&#x27;,
-    &#x27;O amigo testou em casa e o outro avião foi mais longe.&#x27;,
+    &#x27;Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.&#x27;,
     &#x27;O que comparar primeiro?&#x27;,
+    [&#x27;A quantidade de curtidas de cada vídeo.&#x27;, &#x27;Quem publicou cada um e o que mostrou.&#x27;],
     [
-      &#x27;A quantidade de curtidas de cada vídeo.&#x27;,
-      &#x27;As dobras, a largada e quantas tentativas fizeram.&#x27;,
-    ],
-    [
-      &#x27;Popularidade não explica o resultado. Olhem como cada teste foi feito.&#x27;,
-      &#x27;Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.&#x27;,
+      &#x27;Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.&#x27;,
+      &#x27;O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.&#x27;,
     ],
     &#x27;Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?&#x27;,
   ],
@@ -17109,31 +17097,31 @@ const cenas = {
   7: [
     [
       &#x27;Duas fontes&#x27;,
-      &#x27;dobras&#x27;,
-      &#x27;Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.&#x27;,
+      &#x27;aviao&#x27;,
+      &#x27;Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.&#x27;,
       [
-        &#x27;O vídeo do vendedor prova que o amarelo ganha.&#x27;,
-        &#x27;Na tentativa da turma, o amarelo foi mais longe.&#x27;,
-        &#x27;O amarelo sempre ganha.&#x27;,
+        &#x27;O vídeo prova que o avião preto é o mais rápido.&#x27;,
+        &#x27;Dos dois que o museu mostrou, o de foguete foi mais rápido.&#x27;,
+        &#x27;O de foguete ganha de qualquer avião.&#x27;,
       ],
       [
         [
-          &#x27;Faltou ver o outro avião.&#x27;,
-          &#x27;Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.&#x27;,
+          &#x27;Faltou ver os outros aviões.&#x27;,
+          &#x27;O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.&#x27;,
         ],
         [
-          &#x27;Você delimitou o resultado.&#x27;,
-          &#x27;A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.&#x27;,
+          &#x27;Você falou só do que dá pra ver.&#x27;,
+          &#x27;O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.&#x27;,
         ],
-        [&#x27;Uma vez é suficiente?&#x27;, &#x27;Naquela rodada, sim. Pra falar das outras, ainda falta testar.&#x27;],
+        [&#x27;De qualquer um?&#x27;, &#x27;O museu mostrou dois. Pra falar de todos, ainda falta procurar.&#x27;],
       ],
       [
-        &#x27;Mudar as dobras e a linha de partida de uma vez.&#x27;,
-        &#x27;Repetir da mesma linha com a mesma pessoa lançando.&#x27;,
+        &#x27;Ver outro vídeo do mesmo canal.&#x27;,
+        &#x27;Procurar outro lugar que também tenha comparado os aviões.&#x27;,
       ],
       [
-        &#x27;Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.&#x27;,
-        &#x27;Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.&#x27;,
+        &#x27;É a mesma pessoa falando de novo. Falta alguém que tenha comparado.&#x27;,
+        &#x27;Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.&#x27;,
       ],
       &#x27;Como vocês poderiam conferir em casa?&#x27;,
     ],
@@ -17186,23 +17174,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : &#x27;&#x27;) + abas(lista.map((x) =&gt; x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 &amp;&amp; !s.aba)
     h +=
-      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Registro da turma. Um lançamento de cada avião.&quot;&gt;&#x27; +
-      &#x27;&lt;figcaption&gt;Registro da turma · uma tentativa&lt;/figcaption&gt;&#x27; +
+      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Página do museu. A velocidade de cada avião.&quot;&gt;&#x27; +
+      &#x27;&lt;figcaption&gt;Página do museu · a maior velocidade de cada um&lt;/figcaption&gt;&#x27; +
       [
-        [&#x27;#ffcf49&#x27;, &#x27;Bico fino&#x27;, 4],
-        [&#x27;#83d7fa&#x27;, &#x27;Asa larga&#x27;, 3],
+        [&#x27;#c4d3ea&#x27;, &#x27;Avião preto, sem foguete&#x27;, &#x27;3.529 km/h&#x27;, 48.5],
+        [&#x27;#ffb258&#x27;, &#x27;Avião de foguete&#x27;, &#x27;7.274 km/h&#x27;, 100],
       ]
         .map(
-          ([cor, nome, m]) =&gt;
+          ([cor, nome, km, largura]) =&gt;
             &#x27;&lt;div&gt;&lt;b&gt;&#x27; +
             nome +
-            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;width:&#x27; +
-            m * 25 +
-            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:&#x27; +
+            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;box-sizing:border-box;width:&#x27; +
+            largura +
+            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:&#x27; +
             cor +
             &#x27;&quot;&gt;&#x27; +
-            m +
-            &#x27; m&lt;/span&gt;&lt;/div&gt;&#x27;,
+            km +
+            &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;,
         )
         .join(&#x27;&#x27;) +
       &#x27;&lt;/figure&gt;&#x27;
@@ -18955,15 +18943,12 @@ const variacoes = [
   [
     &#x27;busca&#x27;,
     &#x27;Dois resultados diferentes&#x27;,
-    &#x27;O amigo testou em casa e o outro avião foi mais longe.&#x27;,
+    &#x27;Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.&#x27;,
     &#x27;O que comparar primeiro?&#x27;,
+    [&#x27;A quantidade de curtidas de cada vídeo.&#x27;, &#x27;Quem publicou cada um e o que mostrou.&#x27;],
     [
-      &#x27;A quantidade de curtidas de cada vídeo.&#x27;,
-      &#x27;As dobras, a largada e quantas tentativas fizeram.&#x27;,
-    ],
-    [
-      &#x27;Popularidade não explica o resultado. Olhem como cada teste foi feito.&#x27;,
-      &#x27;Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.&#x27;,
+      &#x27;Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.&#x27;,
+      &#x27;O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.&#x27;,
     ],
     &#x27;Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?&#x27;,
   ],
@@ -19927,31 +19912,31 @@ const cenas = {
   7: [
     [
       &#x27;Duas fontes&#x27;,
-      &#x27;dobras&#x27;,
-      &#x27;Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.&#x27;,
+      &#x27;aviao&#x27;,
+      &#x27;Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.&#x27;,
       [
-        &#x27;O vídeo do vendedor prova que o amarelo ganha.&#x27;,
-        &#x27;Na tentativa da turma, o amarelo foi mais longe.&#x27;,
-        &#x27;O amarelo sempre ganha.&#x27;,
+        &#x27;O vídeo prova que o avião preto é o mais rápido.&#x27;,
+        &#x27;Dos dois que o museu mostrou, o de foguete foi mais rápido.&#x27;,
+        &#x27;O de foguete ganha de qualquer avião.&#x27;,
       ],
       [
         [
-          &#x27;Faltou ver o outro avião.&#x27;,
-          &#x27;Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.&#x27;,
+          &#x27;Faltou ver os outros aviões.&#x27;,
+          &#x27;O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.&#x27;,
         ],
         [
-          &#x27;Você delimitou o resultado.&#x27;,
-          &#x27;A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.&#x27;,
+          &#x27;Você falou só do que dá pra ver.&#x27;,
+          &#x27;O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.&#x27;,
         ],
-        [&#x27;Uma vez é suficiente?&#x27;, &#x27;Naquela rodada, sim. Pra falar das outras, ainda falta testar.&#x27;],
+        [&#x27;De qualquer um?&#x27;, &#x27;O museu mostrou dois. Pra falar de todos, ainda falta procurar.&#x27;],
       ],
       [
-        &#x27;Mudar as dobras e a linha de partida de uma vez.&#x27;,
-        &#x27;Repetir da mesma linha com a mesma pessoa lançando.&#x27;,
+        &#x27;Ver outro vídeo do mesmo canal.&#x27;,
+        &#x27;Procurar outro lugar que também tenha comparado os aviões.&#x27;,
       ],
       [
-        &#x27;Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.&#x27;,
-        &#x27;Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.&#x27;,
+        &#x27;É a mesma pessoa falando de novo. Falta alguém que tenha comparado.&#x27;,
+        &#x27;Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.&#x27;,
       ],
       &#x27;Como vocês poderiam conferir em casa?&#x27;,
     ],
@@ -20004,23 +19989,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : &#x27;&#x27;) + abas(lista.map((x) =&gt; x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 &amp;&amp; !s.aba)
     h +=
-      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Registro da turma. Um lançamento de cada avião.&quot;&gt;&#x27; +
-      &#x27;&lt;figcaption&gt;Registro da turma · uma tentativa&lt;/figcaption&gt;&#x27; +
+      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Página do museu. A velocidade de cada avião.&quot;&gt;&#x27; +
+      &#x27;&lt;figcaption&gt;Página do museu · a maior velocidade de cada um&lt;/figcaption&gt;&#x27; +
       [
-        [&#x27;#ffcf49&#x27;, &#x27;Bico fino&#x27;, 4],
-        [&#x27;#83d7fa&#x27;, &#x27;Asa larga&#x27;, 3],
+        [&#x27;#c4d3ea&#x27;, &#x27;Avião preto, sem foguete&#x27;, &#x27;3.529 km/h&#x27;, 48.5],
+        [&#x27;#ffb258&#x27;, &#x27;Avião de foguete&#x27;, &#x27;7.274 km/h&#x27;, 100],
       ]
         .map(
-          ([cor, nome, m]) =&gt;
+          ([cor, nome, km, largura]) =&gt;
             &#x27;&lt;div&gt;&lt;b&gt;&#x27; +
             nome +
-            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;width:&#x27; +
-            m * 25 +
-            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:&#x27; +
+            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;box-sizing:border-box;width:&#x27; +
+            largura +
+            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:&#x27; +
             cor +
             &#x27;&quot;&gt;&#x27; +
-            m +
-            &#x27; m&lt;/span&gt;&lt;/div&gt;&#x27;,
+            km +
+            &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;,
         )
         .join(&#x27;&#x27;) +
       &#x27;&lt;/figure&gt;&#x27;
@@ -21773,15 +21758,12 @@ const variacoes = [
   [
     &#x27;busca&#x27;,
     &#x27;Dois resultados diferentes&#x27;,
-    &#x27;O amigo testou em casa e o outro avião foi mais longe.&#x27;,
+    &#x27;Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.&#x27;,
     &#x27;O que comparar primeiro?&#x27;,
+    [&#x27;A quantidade de curtidas de cada vídeo.&#x27;, &#x27;Quem publicou cada um e o que mostrou.&#x27;],
     [
-      &#x27;A quantidade de curtidas de cada vídeo.&#x27;,
-      &#x27;As dobras, a largada e quantas tentativas fizeram.&#x27;,
-    ],
-    [
-      &#x27;Popularidade não explica o resultado. Olhem como cada teste foi feito.&#x27;,
-      &#x27;Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.&#x27;,
+      &#x27;Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.&#x27;,
+      &#x27;O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.&#x27;,
     ],
     &#x27;Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?&#x27;,
   ],
@@ -22745,31 +22727,31 @@ const cenas = {
   7: [
     [
       &#x27;Duas fontes&#x27;,
-      &#x27;dobras&#x27;,
-      &#x27;Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.&#x27;,
+      &#x27;aviao&#x27;,
+      &#x27;Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.&#x27;,
       [
-        &#x27;O vídeo do vendedor prova que o amarelo ganha.&#x27;,
-        &#x27;Na tentativa da turma, o amarelo foi mais longe.&#x27;,
-        &#x27;O amarelo sempre ganha.&#x27;,
+        &#x27;O vídeo prova que o avião preto é o mais rápido.&#x27;,
+        &#x27;Dos dois que o museu mostrou, o de foguete foi mais rápido.&#x27;,
+        &#x27;O de foguete ganha de qualquer avião.&#x27;,
       ],
       [
         [
-          &#x27;Faltou ver o outro avião.&#x27;,
-          &#x27;Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.&#x27;,
+          &#x27;Faltou ver os outros aviões.&#x27;,
+          &#x27;O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.&#x27;,
         ],
         [
-          &#x27;Você delimitou o resultado.&#x27;,
-          &#x27;A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.&#x27;,
+          &#x27;Você falou só do que dá pra ver.&#x27;,
+          &#x27;O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.&#x27;,
         ],
-        [&#x27;Uma vez é suficiente?&#x27;, &#x27;Naquela rodada, sim. Pra falar das outras, ainda falta testar.&#x27;],
+        [&#x27;De qualquer um?&#x27;, &#x27;O museu mostrou dois. Pra falar de todos, ainda falta procurar.&#x27;],
       ],
       [
-        &#x27;Mudar as dobras e a linha de partida de uma vez.&#x27;,
-        &#x27;Repetir da mesma linha com a mesma pessoa lançando.&#x27;,
+        &#x27;Ver outro vídeo do mesmo canal.&#x27;,
+        &#x27;Procurar outro lugar que também tenha comparado os aviões.&#x27;,
       ],
       [
-        &#x27;Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.&#x27;,
-        &#x27;Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.&#x27;,
+        &#x27;É a mesma pessoa falando de novo. Falta alguém que tenha comparado.&#x27;,
+        &#x27;Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.&#x27;,
       ],
       &#x27;Como vocês poderiam conferir em casa?&#x27;,
     ],
@@ -22822,23 +22804,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : &#x27;&#x27;) + abas(lista.map((x) =&gt; x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 &amp;&amp; !s.aba)
     h +=
-      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Registro da turma. Um lançamento de cada avião.&quot;&gt;&#x27; +
-      &#x27;&lt;figcaption&gt;Registro da turma · uma tentativa&lt;/figcaption&gt;&#x27; +
+      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Página do museu. A velocidade de cada avião.&quot;&gt;&#x27; +
+      &#x27;&lt;figcaption&gt;Página do museu · a maior velocidade de cada um&lt;/figcaption&gt;&#x27; +
       [
-        [&#x27;#ffcf49&#x27;, &#x27;Bico fino&#x27;, 4],
-        [&#x27;#83d7fa&#x27;, &#x27;Asa larga&#x27;, 3],
+        [&#x27;#c4d3ea&#x27;, &#x27;Avião preto, sem foguete&#x27;, &#x27;3.529 km/h&#x27;, 48.5],
+        [&#x27;#ffb258&#x27;, &#x27;Avião de foguete&#x27;, &#x27;7.274 km/h&#x27;, 100],
       ]
         .map(
-          ([cor, nome, m]) =&gt;
+          ([cor, nome, km, largura]) =&gt;
             &#x27;&lt;div&gt;&lt;b&gt;&#x27; +
             nome +
-            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;width:&#x27; +
-            m * 25 +
-            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:&#x27; +
+            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;box-sizing:border-box;width:&#x27; +
+            largura +
+            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:&#x27; +
             cor +
             &#x27;&quot;&gt;&#x27; +
-            m +
-            &#x27; m&lt;/span&gt;&lt;/div&gt;&#x27;,
+            km +
+            &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;,
         )
         .join(&#x27;&#x27;) +
       &#x27;&lt;/figure&gt;&#x27;
@@ -24591,15 +24573,12 @@ const variacoes = [
   [
     &#x27;busca&#x27;,
     &#x27;Dois resultados diferentes&#x27;,
-    &#x27;O amigo testou em casa e o outro avião foi mais longe.&#x27;,
+    &#x27;Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.&#x27;,
     &#x27;O que comparar primeiro?&#x27;,
+    [&#x27;A quantidade de curtidas de cada vídeo.&#x27;, &#x27;Quem publicou cada um e o que mostrou.&#x27;],
     [
-      &#x27;A quantidade de curtidas de cada vídeo.&#x27;,
-      &#x27;As dobras, a largada e quantas tentativas fizeram.&#x27;,
-    ],
-    [
-      &#x27;Popularidade não explica o resultado. Olhem como cada teste foi feito.&#x27;,
-      &#x27;Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.&#x27;,
+      &#x27;Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.&#x27;,
+      &#x27;O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.&#x27;,
     ],
     &#x27;Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?&#x27;,
   ],
@@ -25563,31 +25542,31 @@ const cenas = {
   7: [
     [
       &#x27;Duas fontes&#x27;,
-      &#x27;dobras&#x27;,
-      &#x27;Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.&#x27;,
+      &#x27;aviao&#x27;,
+      &#x27;Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.&#x27;,
       [
-        &#x27;O vídeo do vendedor prova que o amarelo ganha.&#x27;,
-        &#x27;Na tentativa da turma, o amarelo foi mais longe.&#x27;,
-        &#x27;O amarelo sempre ganha.&#x27;,
+        &#x27;O vídeo prova que o avião preto é o mais rápido.&#x27;,
+        &#x27;Dos dois que o museu mostrou, o de foguete foi mais rápido.&#x27;,
+        &#x27;O de foguete ganha de qualquer avião.&#x27;,
       ],
       [
         [
-          &#x27;Faltou ver o outro avião.&#x27;,
-          &#x27;Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.&#x27;,
+          &#x27;Faltou ver os outros aviões.&#x27;,
+          &#x27;O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.&#x27;,
         ],
         [
-          &#x27;Você delimitou o resultado.&#x27;,
-          &#x27;A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.&#x27;,
+          &#x27;Você falou só do que dá pra ver.&#x27;,
+          &#x27;O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.&#x27;,
         ],
-        [&#x27;Uma vez é suficiente?&#x27;, &#x27;Naquela rodada, sim. Pra falar das outras, ainda falta testar.&#x27;],
+        [&#x27;De qualquer um?&#x27;, &#x27;O museu mostrou dois. Pra falar de todos, ainda falta procurar.&#x27;],
       ],
       [
-        &#x27;Mudar as dobras e a linha de partida de uma vez.&#x27;,
-        &#x27;Repetir da mesma linha com a mesma pessoa lançando.&#x27;,
+        &#x27;Ver outro vídeo do mesmo canal.&#x27;,
+        &#x27;Procurar outro lugar que também tenha comparado os aviões.&#x27;,
       ],
       [
-        &#x27;Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.&#x27;,
-        &#x27;Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.&#x27;,
+        &#x27;É a mesma pessoa falando de novo. Falta alguém que tenha comparado.&#x27;,
+        &#x27;Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.&#x27;,
       ],
       &#x27;Como vocês poderiam conferir em casa?&#x27;,
     ],
@@ -25640,23 +25619,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : &#x27;&#x27;) + abas(lista.map((x) =&gt; x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 &amp;&amp; !s.aba)
     h +=
-      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Registro da turma. Um lançamento de cada avião.&quot;&gt;&#x27; +
-      &#x27;&lt;figcaption&gt;Registro da turma · uma tentativa&lt;/figcaption&gt;&#x27; +
+      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Página do museu. A velocidade de cada avião.&quot;&gt;&#x27; +
+      &#x27;&lt;figcaption&gt;Página do museu · a maior velocidade de cada um&lt;/figcaption&gt;&#x27; +
       [
-        [&#x27;#ffcf49&#x27;, &#x27;Bico fino&#x27;, 4],
-        [&#x27;#83d7fa&#x27;, &#x27;Asa larga&#x27;, 3],
+        [&#x27;#c4d3ea&#x27;, &#x27;Avião preto, sem foguete&#x27;, &#x27;3.529 km/h&#x27;, 48.5],
+        [&#x27;#ffb258&#x27;, &#x27;Avião de foguete&#x27;, &#x27;7.274 km/h&#x27;, 100],
       ]
         .map(
-          ([cor, nome, m]) =&gt;
+          ([cor, nome, km, largura]) =&gt;
             &#x27;&lt;div&gt;&lt;b&gt;&#x27; +
             nome +
-            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;width:&#x27; +
-            m * 25 +
-            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:&#x27; +
+            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;box-sizing:border-box;width:&#x27; +
+            largura +
+            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:&#x27; +
             cor +
             &#x27;&quot;&gt;&#x27; +
-            m +
-            &#x27; m&lt;/span&gt;&lt;/div&gt;&#x27;,
+            km +
+            &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;,
         )
         .join(&#x27;&#x27;) +
       &#x27;&lt;/figure&gt;&#x27;
@@ -27409,15 +27388,12 @@ const variacoes = [
   [
     &#x27;busca&#x27;,
     &#x27;Dois resultados diferentes&#x27;,
-    &#x27;O amigo testou em casa e o outro avião foi mais longe.&#x27;,
+    &#x27;Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.&#x27;,
     &#x27;O que comparar primeiro?&#x27;,
+    [&#x27;A quantidade de curtidas de cada vídeo.&#x27;, &#x27;Quem publicou cada um e o que mostrou.&#x27;],
     [
-      &#x27;A quantidade de curtidas de cada vídeo.&#x27;,
-      &#x27;As dobras, a largada e quantas tentativas fizeram.&#x27;,
-    ],
-    [
-      &#x27;Popularidade não explica o resultado. Olhem como cada teste foi feito.&#x27;,
-      &#x27;Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.&#x27;,
+      &#x27;Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.&#x27;,
+      &#x27;O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.&#x27;,
     ],
     &#x27;Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?&#x27;,
   ],
@@ -28381,31 +28357,31 @@ const cenas = {
   7: [
     [
       &#x27;Duas fontes&#x27;,
-      &#x27;dobras&#x27;,
-      &#x27;Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.&#x27;,
+      &#x27;aviao&#x27;,
+      &#x27;Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.&#x27;,
       [
-        &#x27;O vídeo do vendedor prova que o amarelo ganha.&#x27;,
-        &#x27;Na tentativa da turma, o amarelo foi mais longe.&#x27;,
-        &#x27;O amarelo sempre ganha.&#x27;,
+        &#x27;O vídeo prova que o avião preto é o mais rápido.&#x27;,
+        &#x27;Dos dois que o museu mostrou, o de foguete foi mais rápido.&#x27;,
+        &#x27;O de foguete ganha de qualquer avião.&#x27;,
       ],
       [
         [
-          &#x27;Faltou ver o outro avião.&#x27;,
-          &#x27;Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.&#x27;,
+          &#x27;Faltou ver os outros aviões.&#x27;,
+          &#x27;O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.&#x27;,
         ],
         [
-          &#x27;Você delimitou o resultado.&#x27;,
-          &#x27;A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.&#x27;,
+          &#x27;Você falou só do que dá pra ver.&#x27;,
+          &#x27;O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.&#x27;,
         ],
-        [&#x27;Uma vez é suficiente?&#x27;, &#x27;Naquela rodada, sim. Pra falar das outras, ainda falta testar.&#x27;],
+        [&#x27;De qualquer um?&#x27;, &#x27;O museu mostrou dois. Pra falar de todos, ainda falta procurar.&#x27;],
       ],
       [
-        &#x27;Mudar as dobras e a linha de partida de uma vez.&#x27;,
-        &#x27;Repetir da mesma linha com a mesma pessoa lançando.&#x27;,
+        &#x27;Ver outro vídeo do mesmo canal.&#x27;,
+        &#x27;Procurar outro lugar que também tenha comparado os aviões.&#x27;,
       ],
       [
-        &#x27;Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.&#x27;,
-        &#x27;Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.&#x27;,
+        &#x27;É a mesma pessoa falando de novo. Falta alguém que tenha comparado.&#x27;,
+        &#x27;Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.&#x27;,
       ],
       &#x27;Como vocês poderiam conferir em casa?&#x27;,
     ],
@@ -28458,23 +28434,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : &#x27;&#x27;) + abas(lista.map((x) =&gt; x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 &amp;&amp; !s.aba)
     h +=
-      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Registro da turma. Um lançamento de cada avião.&quot;&gt;&#x27; +
-      &#x27;&lt;figcaption&gt;Registro da turma · uma tentativa&lt;/figcaption&gt;&#x27; +
+      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Página do museu. A velocidade de cada avião.&quot;&gt;&#x27; +
+      &#x27;&lt;figcaption&gt;Página do museu · a maior velocidade de cada um&lt;/figcaption&gt;&#x27; +
       [
-        [&#x27;#ffcf49&#x27;, &#x27;Bico fino&#x27;, 4],
-        [&#x27;#83d7fa&#x27;, &#x27;Asa larga&#x27;, 3],
+        [&#x27;#c4d3ea&#x27;, &#x27;Avião preto, sem foguete&#x27;, &#x27;3.529 km/h&#x27;, 48.5],
+        [&#x27;#ffb258&#x27;, &#x27;Avião de foguete&#x27;, &#x27;7.274 km/h&#x27;, 100],
       ]
         .map(
-          ([cor, nome, m]) =&gt;
+          ([cor, nome, km, largura]) =&gt;
             &#x27;&lt;div&gt;&lt;b&gt;&#x27; +
             nome +
-            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;width:&#x27; +
-            m * 25 +
-            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:&#x27; +
+            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;box-sizing:border-box;width:&#x27; +
+            largura +
+            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:&#x27; +
             cor +
             &#x27;&quot;&gt;&#x27; +
-            m +
-            &#x27; m&lt;/span&gt;&lt;/div&gt;&#x27;,
+            km +
+            &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;,
         )
         .join(&#x27;&#x27;) +
       &#x27;&lt;/figure&gt;&#x27;
@@ -30402,15 +30378,12 @@ const variacoes = [
   [
     &#x27;busca&#x27;,
     &#x27;Dois resultados diferentes&#x27;,
-    &#x27;O amigo testou em casa e o outro avião foi mais longe.&#x27;,
+    &#x27;Um vídeo diz que peixe não dorme. A página de um aquário diz que dorme.&#x27;,
     &#x27;O que comparar primeiro?&#x27;,
+    [&#x27;A quantidade de curtidas de cada vídeo.&#x27;, &#x27;Quem publicou cada um e o que mostrou.&#x27;],
     [
-      &#x27;A quantidade de curtidas de cada vídeo.&#x27;,
-      &#x27;As dobras, a largada e quantas tentativas fizeram.&#x27;,
-    ],
-    [
-      &#x27;Popularidade não explica o resultado. Olhem como cada teste foi feito.&#x27;,
-      &#x27;Se as condições mudaram, os dois relatos podem ser verdadeiros. Anotem uma diferença e investiguem.&#x27;,
+      &#x27;Curtida não quer dizer que tá certo. Olhem quem publicou e o que mostrou.&#x27;,
+      &#x27;O aquário cuida de peixe todo dia. Vejam se mais alguém que estuda peixe explica a mesma coisa.&#x27;,
     ],
     &#x27;Que dúvida do seu filho merece ficar em aberto até aparecer uma pista melhor?&#x27;,
   ],
@@ -31374,31 +31347,31 @@ const cenas = {
   7: [
     [
       &#x27;Duas fontes&#x27;,
-      &#x27;dobras&#x27;,
-      &#x27;Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.&#x27;,
+      &#x27;aviao&#x27;,
+      &#x27;Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.&#x27;,
       [
-        &#x27;O vídeo do vendedor prova que o amarelo ganha.&#x27;,
-        &#x27;Na tentativa da turma, o amarelo foi mais longe.&#x27;,
-        &#x27;O amarelo sempre ganha.&#x27;,
+        &#x27;O vídeo prova que o avião preto é o mais rápido.&#x27;,
+        &#x27;Dos dois que o museu mostrou, o de foguete foi mais rápido.&#x27;,
+        &#x27;O de foguete ganha de qualquer avião.&#x27;,
       ],
       [
         [
-          &#x27;Faltou ver o outro avião.&#x27;,
-          &#x27;Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.&#x27;,
+          &#x27;Faltou ver os outros aviões.&#x27;,
+          &#x27;O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.&#x27;,
         ],
         [
-          &#x27;Você delimitou o resultado.&#x27;,
-          &#x27;A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.&#x27;,
+          &#x27;Você falou só do que dá pra ver.&#x27;,
+          &#x27;O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.&#x27;,
         ],
-        [&#x27;Uma vez é suficiente?&#x27;, &#x27;Naquela rodada, sim. Pra falar das outras, ainda falta testar.&#x27;],
+        [&#x27;De qualquer um?&#x27;, &#x27;O museu mostrou dois. Pra falar de todos, ainda falta procurar.&#x27;],
       ],
       [
-        &#x27;Mudar as dobras e a linha de partida de uma vez.&#x27;,
-        &#x27;Repetir da mesma linha com a mesma pessoa lançando.&#x27;,
+        &#x27;Ver outro vídeo do mesmo canal.&#x27;,
+        &#x27;Procurar outro lugar que também tenha comparado os aviões.&#x27;,
       ],
       [
-        &#x27;Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.&#x27;,
-        &#x27;Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.&#x27;,
+        &#x27;É a mesma pessoa falando de novo. Falta alguém que tenha comparado.&#x27;,
+        &#x27;Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.&#x27;,
       ],
       &#x27;Como vocês poderiam conferir em casa?&#x27;,
     ],
@@ -31451,23 +31424,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : &#x27;&#x27;) + abas(lista.map((x) =&gt; x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 &amp;&amp; !s.aba)
     h +=
-      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Registro da turma. Um lançamento de cada avião.&quot;&gt;&#x27; +
-      &#x27;&lt;figcaption&gt;Registro da turma · uma tentativa&lt;/figcaption&gt;&#x27; +
+      &#x27;&lt;figure style=&quot;margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff&quot; aria-label=&quot;Página do museu. A velocidade de cada avião.&quot;&gt;&#x27; +
+      &#x27;&lt;figcaption&gt;Página do museu · a maior velocidade de cada um&lt;/figcaption&gt;&#x27; +
       [
-        [&#x27;#ffcf49&#x27;, &#x27;Bico fino&#x27;, 4],
-        [&#x27;#83d7fa&#x27;, &#x27;Asa larga&#x27;, 3],
+        [&#x27;#c4d3ea&#x27;, &#x27;Avião preto, sem foguete&#x27;, &#x27;3.529 km/h&#x27;, 48.5],
+        [&#x27;#ffb258&#x27;, &#x27;Avião de foguete&#x27;, &#x27;7.274 km/h&#x27;, 100],
       ]
         .map(
-          ([cor, nome, m]) =&gt;
+          ([cor, nome, km, largura]) =&gt;
             &#x27;&lt;div&gt;&lt;b&gt;&#x27; +
             nome +
-            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;width:&#x27; +
-            m * 25 +
-            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:&#x27; +
+            &#x27;&lt;/b&gt;&lt;span style=&quot;display:block;box-sizing:border-box;width:&#x27; +
+            largura +
+            &#x27;%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:&#x27; +
             cor +
             &#x27;&quot;&gt;&#x27; +
-            m +
-            &#x27; m&lt;/span&gt;&lt;/div&gt;&#x27;,
+            km +
+            &#x27;&lt;/span&gt;&lt;/div&gt;&#x27;,
         )
         .join(&#x27;&#x27;) +
       &#x27;&lt;/figure&gt;&#x27;

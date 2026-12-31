@@ -167,6 +167,66 @@ def _rosto(x,y,cabelo):
     return (f'<circle cx="{x}" cy="{y}" r="11" fill="#ffdcb8"/><path d="M{x-11} {y-1}Q{x-10} {y-12} {x} {y-12}Q{x+10} {y-12} {x+11} {y-1}Q{x+3} {y-3} {x} {y-6}Q{x-3} {y-3} {x-11} {y-1}Z" fill="{cabelo}" stroke-width="2.6"/>'
         f'<path d="M{x-4} {y+2}v.1M{x+4} {y+2}v.1" stroke-width="3.6"/><path d="M{x-3} {y+6}q3 2.500 6 0" stroke-width="2"/>')
 
+def _ceu(id_miolo,cor='#8fd3fa'):
+    return f'<rect x="1" y="1" width="106" height="86" rx="9" fill="{cor}"/>'+id_miolo
+
+JATO='<path d="M14 0Q14 -4 8 -4H-9L-14 -9H-16L-13 0L-16 9H-14L-9 4H8Q14 4 14 0Z" fill="#fff" stroke-width="2.600"/><path d="M4 -4L-4 -15H-8L-5 -4M4 4L-4 15H-8L-5 4" fill="#d6e4f8" stroke-width="2.600"/>'
+def _risco():
+    """O risco começa um pouco atrás do avião: a água precisa esfriar antes de virar gelo."""
+    return _ceu('<path d="M15 74L38 59" stroke="#fff" stroke-width="14" opacity=".55"/><path d="M14 75L70 37" stroke="#fff" stroke-width="7.500"/>'
+      '<g transform="translate(88 25) rotate(-34) scale(.95)">'+JATO+'</g><path d="M20 27Q14 27 15 21Q16 15 22 16Q25 9 32 12Q39 12 39 18Q45 18 44 24Q43 27 39 27Z" fill="#fff" stroke-width="2.600"/>')
+def _gelinho(x,y,r):
+    return f'<path d="M{x-r} {y}H{x+r}M{x-r/2:.1f} {y-r*.87:.1f}L{x+r/2:.1f} {y+r*.87:.1f}M{x-r/2:.1f} {y+r*.87:.1f}L{x+r/2:.1f} {y-r*.87:.1f}" stroke="#fff" stroke-width="2.800"/>'
+def _motor():
+    """De trás pra frente: ar quente saindo do motor, gotas e, mais longe, os cristais de gelo."""
+    gotas=''.join(f'<path d="M{x} {y-5}Q{x+5} {y+1} {x} {y+4}Q{x-5} {y+1} {x} {y-5}Z" fill="#d9f3ff" stroke-width="1.800"/>' for x,y in [(47,33),(51,55),(41,46)])
+    gelos=''.join(_gelinho(*g) for g in [(12,30,6),(25,38,6.5),(10,52,6.5),(26,58,6),(16,69,5.5),(31,24,5)])
+    return _ceu(gelos+gotas+'<path d="M66 33Q61 30 57 33M66 44Q60 41 55 44M66 55Q61 52 57 55" stroke="#ff8a4a" stroke-width="4"/>'
+      '<path d="M70 28H92Q104 34 104 44T92 60H70Q65 52 65 44T70 28Z" fill="#fff"/><path d="M92 28Q86 44 92 60" stroke-width="3"/><path d="M77 28L82 15H97L93 28Z" fill="#c4d3ea"/>','#4b8fe0')
+FLOCO='<path d="M0 -15V15M-13 -7.500L13 7.500M-13 7.500L13 -7.500M-4 -12L0 -8L4 -12M-4 12L0 8L4 12" stroke="#2f7fd6" stroke-width="3.200"/>'
+def _pagina(x,miolo,larg=48,topo='#cfe2ff'):
+    return f'<rect x="{x}" y="6" width="{larg}" height="76" rx="7" fill="#fff"/><path d="M{x} 20V13Q{x} 6 {x+7} 6H{x+larg-7}Q{x+larg} 6 {x+larg} 13V20Z" fill="{topo}"/>'+miolo
+def _duaspaginas():
+    fumaca='<path d="M16 49Q9 49 10 42Q11 36 17 37Q20 29 28 31Q36 30 37 37Q44 37 43 44Q42 49 37 49Z" fill="#a9b1c1" stroke-width="2.600"/>'
+    linhas=lambda x: f'<path d="M{x} 60H{x+32}M{x} 70H{x+22}" stroke="#9fb2cf" stroke-width="3.500"/>'
+    return _pagina(3,fumaca+linhas(11))+_pagina(57,'<g transform="translate(81 39)">'+FLOCO+'</g>'+linhas(65))
+def _paginanuvem():
+    nuvem='<path d="M12 18Q8 18 9 14Q9 11 13 11.500Q15 8 19 9Q23 9 24 12Q28 12 27 15.500Q26 18 23 18Z" fill="#fff" stroke-width="1.800"/>'
+    return _pagina(4,nuvem+'<path d="M35 13.500H70" stroke="#142d53" stroke-width="3.500"/><rect x="12" y="27" width="50" height="38" rx="4" fill="#4b8fe0" stroke-width="2.600"/>'
+      +''.join(_gelinho(*g) for g in [(20,54,3.500),(28,50,3.500),(27,59,3)])+'<path d="M34 49L42 45" stroke="#d9f3ff" stroke-width="3" stroke-dasharray="1 4"/><g transform="translate(51 40) rotate(-26) scale(.52)">'+JATO+'</g>'
+      '<path d="M70 32H96M70 43H96M70 54H90M12 74H84" stroke="#9fb2cf" stroke-width="3.500"/>',100,'#ffd45c')
+def _congelador():
+    puf=lambda x,y,s: f'<g transform="translate({x} {y}) scale({s})"><path d="M-14 6Q-21 6 -20 0Q-19 -6 -13 -5Q-10 -12 -2 -10Q6 -12 8 -5Q15 -5 15 1Q14 6 9 6Z" fill="#fff" stroke="#9cc6e8" stroke-width="2.600"/></g>'
+    return ('<rect x="22" y="3" width="50" height="82" rx="8" fill="#e9f1fb"/><rect x="28" y="9" width="38" height="25" rx="3" fill="#7cc8f2"/><path d="M28 24H66" stroke-width="2.500"/><rect x="33" y="15" width="11" height="9" fill="#fff" stroke-width="2"/><rect x="49" y="13" width="11" height="11" fill="#ffb258" stroke-width="2"/>'
+      '<path d="M22 41H72" /><path d="M64 51V66" stroke-width="4.500"/><path d="M70 6L98 1V42L70 37Z" fill="#cfdcee"/><path d="M92 14V27" stroke-width="4"/>'+puf(38,39,.85)+puf(56,43,.95)+puf(27,50,.7)+puf(46,54,.75))
+def _preto(t='',fio=2.6):
+    """O avião preto visto de cima: corpo comprido, asa em triângulo e dois motores."""
+    return f'<g transform="{t}" stroke-width="{fio}"><path d="M8 -4L-28 -26H-36L-31 0L-36 26H-28L8 4Z" fill="#3c4964"/><path d="M50 0L26 -4.500H-6L-46 -4L-42 0L-46 4L-6 4.500H26Z" fill="#26314a"/><path d="M-6 -18L-11 -21.500H-36V-14.500H-11ZM-6 18L-11 21.500H-36V14.500H-11Z" fill="#5b6a88"/><path d="M34 -1.500L26 -1.800V1.800L34 1.500Z" fill="#9fd8ff" stroke-width="1.200"/></g>'
+def _foguete(t='',fogo=True,fio=2.6):
+    """O avião de foguete visto de cima: corpo fino, asa curtinha e fogo atrás."""
+    chama='<path d="M-40 -5L-58 -2.500L-52 0L-58 2.500L-40 5Z" fill="#ff8a4a"/><path d="M-40 -2.500L-49 0L-40 2.500Z" fill="#ffd45c" stroke="none"/>' if fogo else ''
+    return f'<g transform="{t}" stroke-width="{fio}">{chama}<path d="M4 -5L-8 -19H-17L-14 -5ZM4 5L-8 19H-17L-14 5Z" fill="#3c4964"/><path d="M-27 -5L-34 -14H-40L-38 -5ZM-27 5L-34 14H-40L-38 5Z" fill="#3c4964"/><path d="M50 0Q40 -5 28 -6H-40V6H28Q40 5 50 0Z" fill="#26314a"/><path d="M33 -2L25 -3V3L33 2Z" fill="#9fd8ff" stroke-width="1.200"/></g>'
+def _videocampeao(so_um=False):
+    brilho='<path d="M62 18V26M58 22H66M88 20V28M84 24H92M86 47V55M82 51H90" stroke="#ffd45c" stroke-width="3.200"/>'
+    vazio='<rect x="58" y="21" width="34" height="33" rx="5" stroke="#6b8fb8" stroke-dasharray="4 4" stroke-width="2.600"/>'+_texto(75,45,'?',21,'#315abe')
+    return ('<rect x="5" y="6" width="98" height="72" rx="10" fill="#315abe"/><rect x="12" y="13" width="84" height="49" rx="5" fill="#cdf1ff"/>'
+      +(_preto('translate(35 38) rotate(-90) scale(.42)',4)+vazio if so_um else brilho+_preto('translate(53 38) rotate(-14) scale(.7)',3.4))
+      +'<path d="M18 70H90" stroke="#9dc0ff"/><circle cx="34" cy="70" r="4.500" fill="#fff"/>')
+def _museu():
+    """As barras guardam a proporção das velocidades: 3.529 e 7.274 quilômetros por hora."""
+    return _pagina(4,'<path d="M10 17.500V12L18 8L26 12V17.500Z" fill="#fff" stroke-width="1.800"/><path d="M35 13.500H76" stroke="#142d53" stroke-width="3.500"/>'
+      +_preto('translate(30 36) scale(.38)',4.4)+_foguete('translate(32 64) scale(.38)',True,4.4)
+      +'<rect x="55" y="31" width="20.400" height="10" rx="3" fill="#8fa8cf" stroke-width="2.200"/><rect x="55" y="59" width="42" height="10" rx="3" fill="#ff8a4a" stroke-width="2.200"/>',100,'#8fd9c2')
+def _carona():
+    """O avião de foguete sobe preso embaixo da asa de um avião grande e é solto lá no alto."""
+    return _ceu('<path d="M8 30Q9 20 22 20H86Q101 22 103 30Q100 38 86 38H24Q11 37 8 30Z" fill="#fff"/><path d="M12 24L5 5H18L31 20Z" fill="#c4d3ea"/><path d="M95 25H88V30H100" fill="#9fd8ff" stroke-width="2.200"/>'
+      '<path d="M66 31H44L28 47H42Z" fill="#c4d3ea"/><path d="M41 47V55M50 43V55" stroke-width="2.600"/><g transform="translate(46 59) scale(.66)" stroke-width="3.600"><path d="M-22 -4L-31 -14H-37L-33 -4Z" fill="#3c4964"/><path d="M36 1Q28 -5 14 -5H-34V5H14Q28 6 36 1Z" fill="#26314a"/><path d="M2 2L-14 9H-20L-12 2Z" fill="#3c4964"/><path d="M22 -3L15 -4V0H25Z" fill="#9fd8ff" stroke-width="1.200"/></g>'
+      '<path d="M16 79Q10 79 11 74Q12 69 18 70Q21 65 27 67Q34 67 34 72Q39 73 38 77Q37 79 34 79Z" fill="#fff" stroke-width="2.600"/>')
+def _peixe():
+    return ('<rect x="4" y="12" width="100" height="72" rx="9" fill="#2f5fa8"/><path d="M6 24Q18 18 30 24T54 24T78 24T102 24V75Q102 82 95 82H13Q6 82 6 75Z" fill="#4b8fe0" stroke="none"/><path d="M8 72H100V75Q100 80 94 80H14Q8 80 8 75Z" fill="#ffe0a0" stroke="none"/>'
+      '<path d="M24 74Q20 62 25 52M30 74Q34 64 30 58" stroke="#5cc78d" stroke-width="4.500"/><path d="M80 50L95 40V62Z" fill="#ff9657"/><path d="M42 51Q56 34 74 42Q82 46 82 51Q82 57 74 60Q56 68 42 51Z" fill="#ffb258"/><circle cx="55" cy="49" r="3" fill="#142d53" stroke="none"/><path d="M66 45Q71 51 66 57" stroke-width="2.600"/>'
+      +_texto(38,40,'?',20,'#fff'))
+
 CAPITULOS={
  # A avó aprendendo o avião de papel pela chamada, e as dobras que o Dedé explica.
  'avodobra':_avo('<path d="M36 58H72V75H36Z" fill="#fff"/><path d="M54 60V74" stroke="#8fa8cf" stroke-width="2.200" stroke-dasharray="3 3"/><circle cx="87" cy="24" r="11" fill="#ffd45c"/>'+_texto(87,29.5,'?',16),'M47 50h12'),
@@ -266,6 +326,20 @@ CAPITULOS={
  'fotofoi':_foto(4,4,78,60)+'<circle cx="82" cy="62" r="21" fill="#4bbf92"/><path d="M71 62H92M84 53L93 62L84 71" stroke="#fff" stroke-width="5"/>',
  'fotovolta':_foto(4,4,78,60)+'<circle cx="82" cy="62" r="21" fill="#ffce55"/><path d="M73 57A11 11 0 1 1 72 67M73 47V58H84" stroke-width="4.6"/>',
  'fotorostos':_foto(16,2,76,54)+_rosto(17,73,'#6b3f2a')+_rosto(41,73,'#2b2440')+_rosto(65,73,'#a4562a')+'<circle cx="90" cy="73" r="11" fill="#fff" stroke-dasharray="5 4"/><path d="M86.500 69Q87 65 90.500 65Q94.500 66 93.500 69.500Q90 71.500 90 75M90 79.500v.1" stroke-width="3.200"/>',
+ # Aula 7: o risco no céu, as páginas da pesquisa e os dois aviões mais rápidos.
+ 'riscoceu':_risco(),
+ 'motorgelo':_motor(),
+ 'duaspaginas':_duaspaginas(),
+ 'paginanuvem':_paginanuvem(),
+ 'giz':'<rect x="3" y="8" width="102" height="70" rx="6" fill="#2f7d5f"/><path d="M16 56L70 28" stroke="#fff" stroke-width="5"/><g transform="translate(82 23) rotate(-27)"><rect x="-10" y="-6" width="24" height="12" rx="3" fill="#fff"/></g><path d="M3 78H105" stroke="#b9773f" stroke-width="7"/>',
+ 'faixarua':'<rect x="1" y="1" width="106" height="86" rx="9" fill="#5a6780"/><path d="M54 4V84" stroke="#fff" stroke-width="8" stroke-dasharray="17 13" stroke-linecap="butt"/><path d="M12 2V86M96 2V86" stroke="#ffd45c" stroke-width="4"/>',
+ 'tenisrisco':'<path d="M6 34Q14 40 26 36L44 25L60 45Q72 55 92 56Q103 58 103 70H6Z" fill="#659bf3"/><path d="M28 63L45 41M41 65L55 47" stroke="#fff" stroke-width="7"/><path d="M40 27L50 21M46 34L56 28" stroke="#fff" stroke-width="4"/><path d="M6 70H103V77Q103 81 98 81H11Q6 81 6 77Z" fill="#fff"/>',
+ 'congelador':_congelador(),
+ 'videocampeao':_videocampeao(),
+ 'videosoum':_videocampeao(True),
+ 'museu':_museu(),
+ 'carona':_carona(),
+ 'peixe':_peixe(),
 }
 # O personagem que a Debinha desenha na demonstração da aula 8, a partir da arte exportada do programa.
 _heroi=(Path(__file__).with_name('telas')/'heroi.svg').read_text('utf8')

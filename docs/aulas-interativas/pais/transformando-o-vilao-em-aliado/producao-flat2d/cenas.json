@@ -9506,7 +9506,7 @@
       "clipe": "video-a7-palpite",
       "aula": 7,
       "titulo": "Não sei, vamos ver?",
-      "duracaoEstimadaS": 262,
+      "duracaoEstimadaS": 297,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["tablet"],
@@ -9516,31 +9516,31 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "O Dedé dobrou dois aviões de papel.",
+          "ancora": "Era sábado de manhã, e o Dedé tava na janela.",
           "plano": "conjunto"
         },
         {
-          "ancora": "Pai, qual desses dois é melhor?",
+          "ancora": "Pai, por que o avião faz aquele risco no céu?",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Não sei, filho. Melhor pra quê?",
+          "ancora": "Não sei, filho. O que você acha que é?",
           "plano": "proximo",
           "alvo": "julio"
         },
         {
-          "ancora": "Pra ir mais longe! Eu acho que é o fininho.",
+          "ancora": "Fumaça do motor! Igual à do caminhão.",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "E eu acho que é o de asa larga. Como é que a gente descobre?",
+          "ancora": "E eu acho que é uma nuvem. Como é que a gente descobre?",
           "plano": "proximo",
           "alvo": "julio"
         },
         {
-          "ancora": "Vamos ver se tem na internet!",
+          "ancora": "Lá em cima a gente não alcança. Vamos ver na internet!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
@@ -9550,46 +9550,60 @@
           "alvo": "julio"
         },
         {
-          "ancora": "Avião de papel, longe.",
+          "ancora": "Risco branco.",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Apareceu de tudo. Avião de verdade, desenho pra colorir, até uma música.",
+          "ancora": "Apareceu de tudo. Giz, faixa de rua, até um tênis.",
           "plano": "conjunto"
         },
         {
-          "ancora": "Ih, pai. Faltou falar da asa e do bico!",
+          "ancora": "Ih, pai. Faltou falar do avião e do céu!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Aí melhorou. Só que uma pessoa dizia que o fininho ganha, e outra dizia que quem ganha é o de asa larga.",
+          "ancora": "Aí melhorou. Só que uma página dizia que o risco é fumaça, e outra dizia que é gelo.",
           "plano": "conjunto"
         },
         {
-          "ancora": "Então vamos testar os nossos!",
+          "ancora": "Gelo? No céu?",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Foram pro corredor. O Dedé lançava, e o Júlio marcava no chão onde o avião caía.",
-          "plano": "conjunto"
-        },
-        {
-          "ancora": "O fininho ganhou a primeira! Eu falei!",
-          "plano": "proximo",
-          "alvo": "dede-inventor"
-        },
-        {
-          "ancora": "E nas outras duas, quem foi mais longe?",
+          "ancora": "E quem será que estuda isso, filho?",
           "plano": "proximo",
           "alvo": "julio"
         },
         {
-          "ancora": "O de asa larga... Ih, foi o seu, pai!",
+          "ancora": "Quem estuda nuvem, ué!",
           "plano": "proximo",
           "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Procuraram mais uma vez e acharam a página de gente que estuda as nuvens e a chuva.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Então não é fumaça! É gelo, pai!",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Sai do motor, como você falou. E é nuvem, como eu falei!",
+          "plano": "proximo",
+          "alvo": "julio"
+        },
+        {
+          "ancora": "Parece a fumacinha do congelador!",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "E é parecido mesmo.",
+          "plano": "conjunto"
         },
         {
           "ancora": "Repara no Júlio. Ele falou não sei, deu o palpite dele e procurou junto.",
@@ -9643,67 +9657,67 @@
           "ancora": "E o melhor assunto é uma curiosidade que ele já tem.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Um avião de papel cruza o quadro."
+          "detalhe": "Um avião pequeno cruza o céu lá no alto."
         },
         {
-          "ancora": "O Dedé dobrou dois aviões de papel.",
+          "ancora": "Era sábado de manhã, e o Dedé tava na janela.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "O Dedé dobrou dois aviões de papel.",
+          "ancora": "Era sábado de manhã, e o Dedé tava na janela.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Os dois aviões na mão, um amarelo e um azul."
+          "detalhe": "A janela aberta. O avião passa bem pequeno, e o risco cresce atrás dele."
         },
         {
-          "ancora": "Pai, qual desses dois é melhor?",
+          "ancora": "Pai, por que o avião faz aquele risco no céu?",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "Pai, qual desses dois é melhor?",
+          "ancora": "Pai, por que o avião faz aquele risco no céu?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé mostra os dois aviões."
+          "detalhe": "Dedé aponta pra janela."
         },
         {
-          "ancora": "Não sei, filho. Melhor pra quê?",
+          "ancora": "Não sei, filho. O que você acha que é?",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "Não sei, filho. Melhor pra quê?",
+          "ancora": "Não sei, filho. O que você acha que é?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio pega um deles e olha de lado."
+          "detalhe": "Júlio chega na janela e olha pra cima."
         },
         {
-          "ancora": "Pra ir mais longe! Eu acho que é o fininho.",
+          "ancora": "Fumaça do motor! Igual à do caminhão.",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Pra ir mais longe! Eu acho que é o fininho.",
+          "ancora": "Fumaça do motor! Igual à do caminhão.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé levanta o avião amarelo."
+          "detalhe": "Dedé responde na hora, certo do que tá falando."
         },
         {
-          "ancora": "E eu acho que é o de asa larga. Como é que a gente descobre?",
+          "ancora": "E eu acho que é uma nuvem. Como é que a gente descobre?",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "E eu acho que é o de asa larga. Como é que a gente descobre?",
+          "ancora": "E eu acho que é uma nuvem. Como é que a gente descobre?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio levanta o avião azul."
+          "detalhe": "Júlio aperta os olhos pra enxergar melhor."
         },
         {
           "ancora": "E você, por onde começaria com o seu filho?",
@@ -9713,13 +9727,13 @@
           "pausaS": 4
         },
         {
-          "ancora": "Vamos ver se tem na internet!",
+          "ancora": "Lá em cima a gente não alcança. Vamos ver na internet!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Vamos ver se tem na internet!",
+          "ancora": "Lá em cima a gente não alcança. Vamos ver na internet!",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Dedé corre pro tablet."
@@ -9737,112 +9751,160 @@
           "detalhe": "Júlio senta do lado. O tablet fica com o filho."
         },
         {
-          "ancora": "Avião de papel, longe.",
+          "ancora": "Risco branco.",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Avião de papel, longe.",
+          "ancora": "Risco branco.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "As três palavras entram na busca."
+          "detalhe": "As duas palavras entram na busca."
         },
         {
-          "ancora": "Apareceu de tudo. Avião de verdade, desenho pra colorir, até uma música.",
+          "ancora": "Apareceu de tudo. Giz, faixa de rua, até um tênis.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Apareceu de tudo. Avião de verdade, desenho pra colorir, até uma música.",
+          "ancora": "Apareceu de tudo. Giz, faixa de rua, até um tênis.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Resultados fictícios, desenhados, que não respondem à pergunta."
         },
         {
-          "ancora": "Ih, pai. Faltou falar da asa e do bico!",
+          "ancora": "Ih, pai. Faltou falar do avião e do céu!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Ih, pai. Faltou falar da asa e do bico!",
+          "ancora": "Ih, pai. Faltou falar do avião e do céu!",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Dedé volta pra busca e completa as palavras."
         },
         {
-          "ancora": "Aí melhorou. Só que uma pessoa dizia que o fininho ganha, e outra dizia que quem ganha é o de asa larga.",
+          "ancora": "Aí melhorou. Só que uma página dizia que o risco é fumaça, e outra dizia que é gelo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Aí melhorou. Só que uma pessoa dizia que o fininho ganha, e outra dizia que quem ganha é o de asa larga.",
+          "ancora": "Aí melhorou. Só que uma página dizia que o risco é fumaça, e outra dizia que é gelo.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Duas páginas fictícias, uma com cada avião."
+          "detalhe": "Duas páginas fictícias, uma com fumaça e outra com um cristal de gelo."
         },
         {
-          "ancora": "Então vamos testar os nossos!",
+          "ancora": "Gelo? No céu?",
           "alvo": "dede-inventor",
           "pose": "falando",
-          "tom": "[thoughtful]"
+          "tom": "[curious]"
         },
         {
-          "ancora": "Então vamos testar os nossos!",
+          "ancora": "Gelo? No céu?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé já sai correndo com os aviões."
+          "detalhe": "Dedé arregala os olhos."
         },
         {
-          "ancora": "Foram pro corredor. O Dedé lançava, e o Júlio marcava no chão onde o avião caía.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Foram pro corredor. O Dedé lançava, e o Júlio marcava no chão onde o avião caía.",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "As marcas aparecem no chão, uma por vez."
-        },
-        {
-          "ancora": "O fininho ganhou a primeira! Eu falei!",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "O fininho ganhou a primeira! Eu falei!",
-          "alvo": "tablet",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A marca amarela aparece na frente."
-        },
-        {
-          "ancora": "E nas outras duas, quem foi mais longe?",
+          "ancora": "E quem será que estuda isso, filho?",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "E nas outras duas, quem foi mais longe?",
+          "ancora": "E quem será que estuda isso, filho?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio aponta pras marcas."
+          "detalhe": "Júlio olha pras duas páginas, sem escolher nenhuma."
         },
         {
-          "ancora": "O de asa larga... Ih, foi o seu, pai!",
+          "ancora": "Quem estuda nuvem, ué!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "O de asa larga... Ih, foi o seu, pai!",
+          "ancora": "Quem estuda nuvem, ué!",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé olha as marcas azuis e ri."
+          "detalhe": "Dedé já volta pra busca."
+        },
+        {
+          "ancora": "Procuraram mais uma vez e acharam a página de gente que estuda as nuvens e a chuva.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Procuraram mais uma vez e acharam a página de gente que estuda as nuvens e a chuva.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma página fictícia. O nome de quem publicou aparece em cima."
+        },
+        {
+          "ancora": "Do motor do avião sai um ar quente, com água misturada.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Do motor do avião sai um ar quente, com água misturada.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O ar quente sai do motor. Um pouco atrás, aparecem os pontinhos de gelo."
+        },
+        {
+          "ancora": "Então não é fumaça! É gelo, pai!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Então não é fumaça! É gelo, pai!",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé aponta pra figura e depois pra janela."
+        },
+        {
+          "ancora": "Sai do motor, como você falou. E é nuvem, como eu falei!",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[warmly]"
+        },
+        {
+          "ancora": "Sai do motor, como você falou. E é nuvem, como eu falei!",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio ri."
+        },
+        {
+          "ancora": "Parece a fumacinha do congelador!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Parece a fumacinha do congelador!",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé abre o congelador, e a fumacinha aparece."
+        },
+        {
+          "ancora": "E é parecido mesmo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E é parecido mesmo.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A fumacinha sai do congelador aberto e desce."
         },
         {
           "ancora": "Repara no Júlio. Ele falou não sei, deu o palpite dele e procurou junto.",
@@ -9857,16 +9919,16 @@
           "detalhe": "Duas colunas, a do pai e a do filho."
         },
         {
-          "ancora": "E o Dedé? Viu que a busca tava ruim, trocou as palavras e, quando olhou as marcas no chão, mudou de ideia.",
+          "ancora": "E o Dedé? Viu que a busca tava ruim e trocou as palavras.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E o Dedé? Viu que a busca tava ruim, trocou as palavras e, quando olhou as marcas no chão, mudou de ideia.",
+          "ancora": "E o Dedé? Viu que a busca tava ruim e trocou as palavras.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O palpite antigo e as marcas, lado a lado."
+          "detalhe": "O palpite antigo e a figura do gelo, lado a lado."
         },
         {
           "ancora": "E a tela fez a parte dela.",
@@ -9878,19 +9940,31 @@
           "ancora": "E a tela fez a parte dela.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O tablet de um lado e o corredor do outro."
+          "detalhe": "A janela de um lado e a página do outro."
         },
         {
-          "ancora": "Agora imagina o Júlio falando É o de asa larga, filho, eu já sei.",
+          "ancora": "E se a dúvida fosse qual avião de papel voa mais longe?",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E se a dúvida fosse qual avião de papel voa mais longe?",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dois aviões de papel no ar. Depois, o risco lá no alto do céu."
+        },
+        {
+          "ancora": "Agora imagina que o Júlio soubesse e contasse na hora.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Agora imagina o Júlio falando É o de asa larga, filho, eu já sei.",
+          "ancora": "Agora imagina que o Júlio soubesse e contasse na hora.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O pai responde e os aviões ficam parados na mesa."
+          "detalhe": "O pai responde, e o risco some do céu."
         },
         {
           "ancora": "Não sei, vamos ver?",
@@ -9902,7 +9976,7 @@
           "ancora": "Não sei, vamos ver?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Os aviões voltam a voar."
+          "detalhe": "O risco volta a crescer no céu."
         },
         {
           "ancora": "Primeiro, devolve a pergunta.",
@@ -9929,16 +10003,16 @@
           "detalhe": "A busca com um espaço em branco."
         },
         {
-          "ancora": "E, sempre que der, confere com as mãos.",
+          "ancora": "E não parem na primeira resposta.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E, sempre que der, confere com as mãos.",
+          "ancora": "E não parem na primeira resposta.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Marcas no chão. Depois, uma página ao lado da outra."
+          "detalhe": "Uma página com o nome de quem publicou. Depois, outra ao lado."
         },
         {
           "ancora": "E se você chegou do trabalho sem cabeça nenhuma pra isso?",
@@ -9962,7 +10036,7 @@
           "ancora": "E pode ser rapidinho.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Um gelo num copo com água e outro num prato."
+          "detalhe": "Um peixe parado no aquário, de noite, com um ponto de interrogação."
         },
         {
           "ancora": "Com um filho mais velho, pesquisem uma coisa que a casa vai decidir.",
@@ -9986,7 +10060,7 @@
           "ancora": "Então, guarda assim. Pesquisar junto é trocar a resposta pronta por não sei, vamos ver?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Os dois aviões e a busca."
+          "detalhe": "O risco no céu e a busca."
         },
         {
           "ancora": "A sua parte é dar o seu palpite e procurar do lado dele.",
@@ -10034,10 +10108,10 @@
         },
         {
           "funcao": "Situação",
-          "texto": "Melhor pra quê?",
-          "arte": "dobras",
+          "texto": "Que risco é aquele?",
+          "arte": "riscoceu",
           "foco": "Dedé",
-          "ancora": "O Dedé dobrou dois aviões de papel.",
+          "ancora": "Era sábado de manhã, e o Dedé tava na janela.",
           "linha": 5
         },
         {
@@ -10045,15 +10119,15 @@
           "texto": "Que palavras a gente escreve?",
           "arte": "busca",
           "foco": "Dedé",
-          "ancora": "Vamos ver se tem na internet!",
+          "ancora": "Lá em cima a gente não alcança. Vamos ver na internet!",
           "linha": 11
         },
         {
           "funcao": "Situação",
-          "texto": "Três vezes cada um",
-          "arte": "corredor",
+          "texto": "Quem é que estuda isso?",
+          "arte": "paginanuvem",
           "foco": "Dedé",
-          "ancora": "Foram pro corredor. O Dedé lançava, e o Júlio marcava no chão onde o avião caía.",
+          "ancora": "E quem será que estuda isso, filho?",
           "linha": 18
         },
         {
@@ -10062,15 +10136,23 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "Repara no Júlio. Ele falou não sei, deu o palpite dele e procurou junto.",
-          "linha": 22
+          "linha": 26
+        },
+        {
+          "funcao": "Comparação",
+          "texto": "Testar ou pesquisar?",
+          "arte": "dobras",
+          "foco": "Helena",
+          "ancora": "E se a dúvida fosse qual avião de papel voa mais longe?",
+          "linha": 29
         },
         {
           "funcao": "Comparação",
           "texto": "Eu já sei ou não sei?",
           "arte": "fala",
           "foco": "Helena",
-          "ancora": "Agora imagina o Júlio falando É o de asa larga, filho, eu já sei.",
-          "linha": 25
+          "ancora": "Agora imagina que o Júlio soubesse e contasse na hora.",
+          "linha": 30
         },
         {
           "funcao": "Passo a passo",
@@ -10078,7 +10160,7 @@
           "arte": "livro",
           "foco": "Helena",
           "ancora": "Primeiro, devolve a pergunta.",
-          "linha": 27
+          "linha": 32
         },
         {
           "funcao": "Aplicação",
@@ -10086,7 +10168,7 @@
           "arte": "relogio",
           "foco": "Helena",
           "ancora": "E se você chegou do trabalho sem cabeça nenhuma pra isso?",
-          "linha": 30
+          "linha": 35
         },
         {
           "funcao": "Aplicação",
@@ -10094,7 +10176,7 @@
           "arte": "tablet",
           "foco": "Helena",
           "ancora": "Com um filho mais velho, pesquisem uma coisa que a casa vai decidir.",
-          "linha": 32
+          "linha": 37
         },
         {
           "funcao": "Fechamento",
@@ -10102,15 +10184,15 @@
           "arte": "busca",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Pesquisar junto é trocar a resposta pronta por não sei, vamos ver?",
-          "linha": 33
+          "linha": 38
         }
       ]
     },
     {
       "clipe": "video-a7-fontes",
       "aula": 7,
-      "titulo": "E o outro, foi até onde?",
-      "duracaoEstimadaS": 241,
+      "titulo": "Mais rápido que quais?",
+      "duracaoEstimadaS": 250,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tablet"],
@@ -10120,11 +10202,11 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "Uns dias depois, o Dedé achou o vídeo de um homem que vende moldes de avião de papel.",
+          "ancora": "Uns dias depois, o Dedé achou um vídeo com música de suspense e uma letra enorme.",
           "plano": "conjunto"
         },
         {
-          "ancora": "Pai, compra esse molde? O homem falou que esse é o campeão!",
+          "ancora": "Pai, achei! Esse é o avião mais rápido do mundo!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
@@ -10133,7 +10215,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "E o outro avião, filho? Foi até onde?",
+          "ancora": "Mais rápido que quais, filho?",
           "plano": "proximo",
           "alvo": "julio"
         },
@@ -10142,41 +10224,50 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "Ué... Ele só jogou um! O outro ficou na mesa.",
+          "ancora": "Ué... Ele só mostrou um! Não falou de nenhum outro.",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Aí ele procurou alguém que tivesse jogado os dois.",
+          "ancora": "Aí ele foi atrás dos outros.",
           "plano": "conjunto"
         },
         {
-          "ancora": "Aqui o fininho ganhou. Mas eles só jogaram uma vez!",
+          "ancora": "Olha! Esse aqui é mais rápido ainda!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "E aí, filho, descobriu do outro avião?",
+          "ancora": "Só que esse tem motor de foguete.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Então depende! Sem foguete é um. Com foguete é outro!",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "E aí, filho, qual é o mais rápido?",
           "plano": "proximo",
           "alvo": "julio"
         },
         {
-          "ancora": "Ninguém sabe, pai! O homem nem jogou o outro!",
+          "ancora": "Depende, pai! Vale foguete ou não vale?",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "E o molde, a gente compra?",
+          "ancora": "Foguete? Num avião?",
           "plano": "proximo",
           "alvo": "julio"
         },
         {
-          "ancora": "Não precisa. Eu já sei dobrar os dois!",
+          "ancora": "Senta aqui que eu te mostro!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Repara que o Júlio não falou que o homem tava mentindo.",
+          "ancora": "Repara que o Júlio não falou que o vídeo tava errado.",
           "plano": "medio-da-professora"
         },
         {
@@ -10225,25 +10316,25 @@
           "detalhe": "Um vídeo com muitos enfeites. Os enfeites somem e sobra um avião só."
         },
         {
-          "ancora": "Uns dias depois, o Dedé achou o vídeo de um homem que vende moldes de avião de papel.",
+          "ancora": "Uns dias depois, o Dedé achou um vídeo com música de suspense e uma letra enorme.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Uns dias depois, o Dedé achou o vídeo de um homem que vende moldes de avião de papel.",
+          "ancora": "Uns dias depois, o Dedé achou um vídeo com música de suspense e uma letra enorme.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O vídeo mostra só o avião amarelo voando. O azul ficou em cima da mesa."
+          "detalhe": "O vídeo mostra só o avião preto, com um brilho em volta."
         },
         {
-          "ancora": "Pai, compra esse molde? O homem falou que esse é o campeão!",
+          "ancora": "Pai, achei! Esse é o avião mais rápido do mundo!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Pai, compra esse molde? O homem falou que esse é o campeão!",
+          "ancora": "Pai, achei! Esse é o avião mais rápido do mundo!",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Dedé mostra o tablet."
@@ -10268,13 +10359,13 @@
           "pausaS": 4
         },
         {
-          "ancora": "E o outro avião, filho? Foi até onde?",
+          "ancora": "Mais rápido que quais, filho?",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "E o outro avião, filho? Foi até onde?",
+          "ancora": "Mais rápido que quais, filho?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Júlio pergunta da porta."
@@ -10292,100 +10383,124 @@
           "detalhe": "A porta fecha. Dedé fica com o tablet."
         },
         {
-          "ancora": "Ué... Ele só jogou um! O outro ficou na mesa.",
+          "ancora": "Ué... Ele só mostrou um! Não falou de nenhum outro.",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Ué... Ele só jogou um! O outro ficou na mesa.",
+          "ancora": "Ué... Ele só mostrou um! Não falou de nenhum outro.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Só o Dedé em cena. Ele aponta pro avião parado."
+          "detalhe": "Só o Dedé em cena. Ele procura outro avião no vídeo."
         },
         {
-          "ancora": "Aí ele procurou alguém que tivesse jogado os dois.",
+          "ancora": "Aí ele foi atrás dos outros.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Aí ele procurou alguém que tivesse jogado os dois.",
+          "ancora": "Aí ele foi atrás dos outros.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Uma página fictícia com as duas marcas no corredor."
+          "detalhe": "Uma página fictícia de museu, com dois aviões e duas barras."
         },
         {
-          "ancora": "Aqui o fininho ganhou. Mas eles só jogaram uma vez!",
+          "ancora": "Olha! Esse aqui é mais rápido ainda!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Aqui o fininho ganhou. Mas eles só jogaram uma vez!",
+          "ancora": "Olha! Esse aqui é mais rápido ainda!",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Só o Dedé em cena. Ele compara as duas marcas."
+          "detalhe": "Só o Dedé em cena. Ele compara as duas barras."
         },
         {
-          "ancora": "E aí, filho, descobriu do outro avião?",
+          "ancora": "Só que esse tem motor de foguete.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Só que esse tem motor de foguete.",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O avião grande leva o pequeno. Lá no alto, ele se solta e acende o motor."
+        },
+        {
+          "ancora": "Então depende! Sem foguete é um. Com foguete é outro!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Então depende! Sem foguete é um. Com foguete é outro!",
+          "alvo": "tablet",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé levanta um dedo de cada mão."
+        },
+        {
+          "ancora": "E aí, filho, qual é o mais rápido?",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "E aí, filho, descobriu do outro avião?",
+          "ancora": "E aí, filho, qual é o mais rápido?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Júlio volta e pendura a chave."
         },
         {
-          "ancora": "Ninguém sabe, pai! O homem nem jogou o outro!",
+          "ancora": "Depende, pai! Vale foguete ou não vale?",
           "alvo": "dede-inventor",
           "pose": "falando",
-          "tom": "[thoughtful]"
+          "tom": "[curious]"
         },
         {
-          "ancora": "Ninguém sabe, pai! O homem nem jogou o outro!",
+          "ancora": "Depende, pai! Vale foguete ou não vale?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé conta com os dois aviões na mão."
+          "detalhe": "Dedé vira o tablet pro pai."
         },
         {
-          "ancora": "E o molde, a gente compra?",
+          "ancora": "Foguete? Num avião?",
           "alvo": "julio",
           "pose": "falando",
           "tom": "[curious]"
         },
         {
-          "ancora": "E o molde, a gente compra?",
+          "ancora": "Foguete? Num avião?",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio pergunta sorrindo."
+          "detalhe": "Júlio para no meio da sala."
         },
         {
-          "ancora": "Não precisa. Eu já sei dobrar os dois!",
+          "ancora": "Senta aqui que eu te mostro!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Não precisa. Eu já sei dobrar os dois!",
+          "ancora": "Senta aqui que eu te mostro!",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé lança um deles."
+          "detalhe": "Dedé abre espaço no sofá."
         },
         {
-          "ancora": "Repara que o Júlio não falou que o homem tava mentindo.",
+          "ancora": "Repara que o Júlio não falou que o vídeo tava errado.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Repara que o Júlio não falou que o homem tava mentindo.",
+          "ancora": "Repara que o Júlio não falou que o vídeo tava errado.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O avião azul em destaque, na mesa do vídeo."
+          "detalhe": "O vídeo com um avião só e um espaço vazio do lado."
         },
         {
           "ancora": "O resto foi com o Dedé.",
@@ -10397,7 +10512,7 @@
           "ancora": "O resto foi com o Dedé.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "As duas fontes lado a lado. Depois, um caderno."
+          "detalhe": "O vídeo e a página do museu lado a lado. Depois, um caderno."
         },
         {
           "ancora": "E a tela fez a parte dela.",
@@ -10409,7 +10524,7 @@
           "ancora": "E a tela fez a parte dela.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O vídeo volta e a segunda página abre ao lado."
+          "detalhe": "O vídeo volta, e a página do museu abre ao lado."
         },
         {
           "ancora": "Mas, Helena, e se eu não entendo nada do que ele tá pesquisando?",
@@ -10553,7 +10668,7 @@
           "ancora": "Então, guarda assim. Dar uma pista na pesquisa é perguntar do que não apareceu.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O avião azul na mesa."
+          "detalhe": "O vídeo com um avião só e o espaço vazio do lado."
         },
         {
           "ancora": "A sua parte é fazer uma pergunta, sem dizer se é verdade ou mentira.",
@@ -10594,34 +10709,34 @@
         {
           "funcao": "Situação",
           "texto": "O campeão do vídeo",
-          "arte": "dobras",
+          "arte": "videocampeao",
           "foco": "Dedé",
-          "ancora": "Uns dias depois, o Dedé achou o vídeo de um homem que vende moldes de avião de papel.",
+          "ancora": "Uns dias depois, o Dedé achou um vídeo com música de suspense e uma letra enorme.",
           "linha": 3
         },
         {
           "funcao": "Resposta",
-          "texto": "Ele só jogou um",
+          "texto": "Ele só mostrou um",
           "arte": "busca",
           "foco": "Dedé",
-          "ancora": "E o outro avião, filho? Foi até onde?",
+          "ancora": "Mais rápido que quais, filho?",
           "linha": 7
         },
         {
           "funcao": "Situação",
-          "texto": "A gente compra?",
-          "arte": "dobras",
+          "texto": "E qual é o mais rápido?",
+          "arte": "museu",
           "foco": "Dedé",
-          "ancora": "E aí, filho, descobriu do outro avião?",
-          "linha": 12
+          "ancora": "E aí, filho, qual é o mais rápido?",
+          "linha": 14
         },
         {
           "funcao": "Explicação",
           "texto": "O que essa pergunta fez?",
           "arte": "busca",
           "foco": "Helena",
-          "ancora": "Repara que o Júlio não falou que o homem tava mentindo.",
-          "linha": 16
+          "ancora": "Repara que o Júlio não falou que o vídeo tava errado.",
+          "linha": 18
         },
         {
           "funcao": "Passo a passo",
@@ -10629,7 +10744,7 @@
           "arte": "livro",
           "foco": "Helena",
           "ancora": "Mas, Helena, e se eu não entendo nada do que ele tá pesquisando?",
-          "linha": 19
+          "linha": 21
         },
         {
           "funcao": "Exemplo",
@@ -10637,7 +10752,7 @@
           "arte": "dino",
           "foco": "Debinha",
           "ancora": "Pai, acharam um dinossauro vivo numa ilha!",
-          "linha": 22
+          "linha": 24
         },
         {
           "funcao": "Comparação",
@@ -10645,7 +10760,7 @@
           "arte": "fala",
           "foco": "Helena",
           "ancora": "Se a gente fala Isso é mentira, o assunto morre ali.",
-          "linha": 26
+          "linha": 28
         },
         {
           "funcao": "Aplicação",
@@ -10653,7 +10768,7 @@
           "arte": "robo",
           "foco": "Helena",
           "ancora": "Tem outra hora ótima pra uma pista.",
-          "linha": 27
+          "linha": 29
         },
         {
           "funcao": "Aplicação",
@@ -10661,7 +10776,7 @@
           "arte": "convite",
           "foco": "Helena",
           "ancora": "Com um filho adolescente, pega aquela notícia que chegou no grupo da família.",
-          "linha": 29
+          "linha": 31
         },
         {
           "funcao": "Fechamento",
@@ -10669,7 +10784,7 @@
           "arte": "busca",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Dar uma pista na pesquisa é perguntar do que não apareceu.",
-          "linha": 30
+          "linha": 32
         }
       ]
     },
@@ -10677,7 +10792,7 @@
       "clipe": "video-a7-testar",
       "aula": 7,
       "titulo": "O que o tucano come?",
-      "duracaoEstimadaS": 246,
+      "duracaoEstimadaS": 245,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tablet"],

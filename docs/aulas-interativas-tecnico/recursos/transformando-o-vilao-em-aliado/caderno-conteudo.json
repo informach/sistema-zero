@@ -4317,7 +4317,7 @@
         "itens": [
           ["fala", "Antes", "Ele descobre o que quer saber e dá um palpite."],
           ["busca", "Durante", "Vê quem disse e o que a pessoa mostrou."],
-          ["marcas", "Depois", "Confere e conta do jeito dele."]
+          ["duaspaginas", "Depois", "Confere e conta do jeito dele."]
         ]
       },
       {
@@ -4329,12 +4329,12 @@
         "cab": ["O jeito", "O que pede de você", "Como fica"],
         "linhas": [
           [
-            "#marcas **1.** Fazer junto",
+            "#riscoceu **1.** Fazer junto",
             "Um tempo do seu dia",
-            "Os dois procuram e testam. Nenhum dos dois sabe a resposta."
+            "Os dois procuram a mesma resposta. Nenhum dos dois sabe."
           ],
           [
-            "#corredorsoum **2.** Dar uma pista",
+            "#videosoum **2.** Dar uma pista",
             "Um minutinho",
             "Você pergunta do que não apareceu e sai."
           ],
@@ -4378,34 +4378,32 @@
             "fundo": "casa",
             "bonecos": [["dede-chama", 1, 34], ["julio-ouve", 57, 44]],
             "falas": [
-              ["Dedé", "Pai, qual desses dois é melhor?", "e"],
-              ["Júlio", "Não sei, filho. Melhor pra quê?", "d"]
+              ["Dedé", "Pai, por que o avião faz aquele risco no céu?", "e"],
+              ["Júlio", "Não sei, filho. O que você acha que é?", "d"]
             ],
-            "objeto": ["dobras", 45, 30]
+            "objeto": ["riscoceu", 42, 30]
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-feliz", 1, 34], ["julio-fala", 48, 54]],
             "falas": [
-              ["Dedé", "Pra ir mais longe! Eu acho que é o fininho.", "e"],
-              ["Júlio", "E eu acho que é o de asa larga.", "d"]
+              ["Dedé", "Fumaça do motor!", "e"],
+              ["Júlio", "E eu acho que é uma nuvem.", "d"]
             ]
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-pensa", 8, 38]],
-            "falas": [["Dedé", "Faltou falar da asa e do bico!", "e"]],
+            "falas": [["Dedé", "Faltou falar do avião e do céu!", "e"]],
             "objeto": ["busca", 70, 36],
-            "legenda": "A primeira busca trouxe avião de verdade, desenho e música."
+            "legenda": "A primeira busca trouxe giz, faixa de rua e tênis."
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-surpreso", 8, 38]],
-            "falas": [
-              ["Dedé", "O fininho ganhou a primeira. Nas outras, foi o de asa larga!", "e"]
-            ],
-            "objeto": ["marcas", 70, 36],
-            "legenda": "Amarelo é o fininho. Azul é o de asa larga."
+            "falas": [["Dedé", "Então não é fumaça! É gelo, pai!", "e"]],
+            "objeto": ["motorgelo", 70, 40],
+            "legenda": "Quem explicou foi gente que estuda as nuvens."
           }
         ]
       },
@@ -4423,14 +4421,14 @@
             "O Dedé",
             "Trocou as palavras da busca e mudou de ideia. Isso é **flexibilidade cognitiva**."
           ],
-          [null, "A tela", "Trouxe ideias de gente que eles nem conheciam."]
+          [null, "A tela", "Trouxe quem já estudou isso. Da janela, ninguém ia descobrir."]
         ]
       },
       {
         "t": "dica",
-        "titulo": "E se você já sabe a resposta?",
-        "texto": "Segure um pouquinho. “O que você acha?”",
-        "icone": "fala"
+        "titulo": "O que é o risco, afinal?",
+        "texto": "Do motor sai um ar quente, com água. Lá no alto faz tanto frio que ela vira gelo na mesma hora. É uma nuvem de gelinho. Tem dia que some logo, tem dia que demora.",
+        "icone": "riscoceu"
       }
     ],
     "fields": [],
@@ -4445,20 +4443,16 @@
       {
         "t": "passos",
         "itens": [
-          [
-            "fala",
-            "Devolva a pergunta",
-            "“O que exatamente você quer descobrir?” E cada um dá um palpite."
-          ],
+          ["fala", "Devolva a pergunta", "“O que você acha que é?” E cada um dá um palpite."],
           [
             "busca",
             "Escolham juntos as palavras",
             "Veio coisa demais? “Que palavra tá faltando?” Com os pequenos, quem digita é você."
           ],
           [
-            "marcas",
-            "Confiram com as mãos",
-            "Testar, medir, experimentar. Se não der, procurem mais alguém que explique a mesma coisa."
+            "livro",
+            "Não parem na primeira resposta",
+            "Procurem quem estuda aquilo. Depois, vejam se mais alguém explica a mesma coisa."
           ]
         ]
       },
@@ -4471,7 +4465,7 @@
         "cab": ["Grande demais", "Dá pra procurar"],
         "linhas": [
           ["Falar sobre os animais", "“O que a coruja faz de noite?”"],
-          ["O melhor avião de papel", "“Qual avião de papel vai mais longe?”"],
+          ["Tudo sobre avião", "“Por que ele faz um risco no céu?”"],
           ["Energia solar", "“Funciona em dia de chuva?”"]
         ],
         "trocar": true
@@ -4489,8 +4483,8 @@
       {
         "t": "dica",
         "titulo": "Uma pesquisa de cinco minutos",
-        "texto": "“Será que o gelo derrete mais depressa na água ou no prato?” Dois palpites, uma busca e dois gelinhos.",
-        "icone": "gelo"
+        "texto": "“Será que peixe dorme?” Dois palpites e uma busca. Procure essa com ele, que a resposta é boa.",
+        "icone": "peixe"
       },
       {
         "t": "guarda",
@@ -4507,42 +4501,43 @@
     "id": "a7",
     "n": 7,
     "title": "Dá pra concluir isso?",
-    "lead": "Um teste pra fazer em casa com dois aviões de papel.",
+    "lead": "Uma pesquisa pra fazer em casa, com uma curiosidade que ninguém aí sabe responder.",
     "blocos": [
       {
         "t": "passos",
         "itens": [
-          [
-            "dobras",
-            "Façam dois modelos",
-            "Folhas iguais. O de bico fino tá na página {pag:c6-aviao}. No de asa larga, a asa começa a um dedo da dobra do meio."
-          ],
-          ["estrela", "Cada um dá o seu palpite", "“Qual vai mais longe? Por quê?”"],
-          [
-            "corredor",
-            "Lancem três vezes cada um",
-            "Da mesma linha, num lugar livre, longe do rosto. Marquem onde caiu."
-          ],
-          ["marcas", "Olhem as marcas", "“Foi em todas?” “O que a gente já pode dizer?”"]
+          ["riscoceu", "Escolham uma curiosidade", "Uma que não dá pra descobrir testando."],
+          ["estrela", "Cada um dá o seu palpite", "“O que você acha que é? Por quê?”"],
+          ["busca", "Procurem em dois lugares", "Olhem quem publicou. É alguém que estuda isso?"],
+          ["fala", "Comparem", "“Os dois falam a mesma coisa?” “O que a gente já pode dizer?”"]
+        ]
+      },
+      {
+        "t": "tabela",
+        "cab": ["Dá pra testar em casa", "Só pesquisando"],
+        "linhas": [
+          ["Qual avião de papel voa mais longe?", "Por que o avião faz um risco no céu?"],
+          ["Que bola pula mais alto?", "Peixe dorme?"],
+          ["O gelo derrete mais depressa na água?", "Por que o mar é salgado?"]
         ]
       },
       {
         "t": "dica",
         "titulo": "O palpite errou?",
-        "texto": "Melhor ainda. “O que fez você mudar de ideia?” Ele vai te explicar olhando as marcas.",
-        "icone": "volta"
+        "texto": "Melhor ainda. “O que fez você mudar de ideia?” Ele vai te explicar mostrando a página.",
+        "icone": "coracao"
       }
     ],
     "fields": [
       "O que queremos saber e qual é nosso palpite?",
       "Onde conferimos? O que já dá pra dizer? E o que ainda falta?"
     ],
-    "letra": 18
+    "letra": 16.4
   },
   {
     "id": "c7-comparar",
     "n": 7,
-    "title": "E o outro, foi até onde?",
+    "title": "Mais rápido que quais?",
     "lead": "O **segundo jeito** é dar uma pista e esperar. Serve praquela hora em que ele já achou uma resposta e vem correndo te contar.",
     "blocos": [
       {
@@ -4552,19 +4547,19 @@
           {
             "fundo": "casa",
             "bonecos": [["dede-festa", 4, 44]],
-            "falas": [["Dedé", "Pai, compra esse molde? O homem falou que esse é o campeão!", "e"]],
+            "falas": [["Dedé", "Pai, achei! Esse é o avião mais rápido do mundo!", "e"]],
             "legenda": "O Júlio tá com um pé pra fora de casa."
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-pensa", 1, 34], ["julio-fala", 48, 54]],
-            "falas": [["Júlio", "E o outro avião, filho? Foi até onde?", "d"]],
+            "falas": [["Júlio", "Mais rápido que quais, filho?", "d"]],
             "legenda": "E saiu."
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-surpreso", 8, 38]],
-            "falas": [["Dedé", "Ué... Ele só jogou um! O outro ficou na mesa.", "e"]]
+            "falas": [["Dedé", "Ué... Ele só mostrou um! Não falou de nenhum outro.", "e"]]
           }
         ]
       },
@@ -4576,14 +4571,14 @@
         "t": "comparar",
         "lados": [
           {
-            "selo": "O vídeo de quem vende",
-            "texto": "Só o de bico fino voa. O de asa larga ficou na mesa.",
-            "desenho": "corredorsoum"
+            "selo": "O vídeo",
+            "texto": "Só o avião preto. Nenhum outro apareceu.",
+            "desenho": "videosoum"
           },
           {
-            "selo": "O teste de uma turma",
-            "texto": "Os dois saíram da mesma linha. “Só que eles jogaram uma vez só!”",
-            "desenho": "corredor",
+            "selo": "A página do museu",
+            "texto": "Dois aviões, com a velocidade de cada um. “Esse aqui é mais rápido ainda!”",
+            "desenho": "museu",
             "bom": true
           }
         ]
@@ -4599,21 +4594,21 @@
           [
             null,
             "O Júlio",
-            "Perguntou do que não apareceu. Não falou que era mentira. Nem dava pra saber."
+            "Perguntou dos aviões que não apareceram. Não falou que o vídeo tava errado. Nem dava pra saber."
           ],
           [null, "O Dedé", "Voltou, viu o que faltava e comparou. Isso é **pensamento crítico**."],
-          [null, "A tela", "Deixou voltar o vídeo e achar quem fez o mesmo teste em outro lugar."]
+          [null, "A tela", "Deixou voltar o vídeo e entrar num museu que fica em outro país."]
         ]
       },
       {
         "t": "dica",
-        "titulo": "Depois, o Júlio quis saber",
-        "texto": "“E o molde, a gente compra?” “Não precisa, pai. Eu já sei dobrar os dois!”",
-        "icone": "fala"
+        "titulo": "E qual é o mais rápido, afinal?",
+        "texto": "Com piloto e motor de foguete, é o X-15, que chegou a 7.274 quilômetros por hora em 1967. Sem foguete, é o avião preto, o Blackbird, com 3.529 em 1976.",
+        "icone": "carona"
       }
     ],
     "fields": [],
-    "letra": 15.6
+    "letra": 15
   },
   {
     "id": "c7-tres-perguntas",
@@ -4623,15 +4618,15 @@
     "blocos": [
       {
         "t": "tabela",
-        "cab": ["A pergunta", "O vídeo de quem vende", "O teste da turma"],
+        "cab": ["A pergunta", "O vídeo", "A página do museu"],
         "linhas": [
-          ["Quem tá dizendo isso?", "Alguém que vende o molde.", "Gente que quis medir."],
-          ["O que essa pessoa mostrou?", "Um avião voando.", "Os dois, saindo da mesma linha."],
           [
-            "O que ainda falta saber?",
-            "Até onde vai o outro avião.",
-            "O que acontece em mais tentativas."
-          ]
+            "Quem tá dizendo isso?",
+            "Um canal que não diz quem é.",
+            "Gente que guarda e estuda aviões."
+          ],
+          ["O que essa pessoa mostrou?", "Um avião só.", "Dois, com a velocidade de cada um."],
+          ["O que ainda falta saber?", "Quanto voam os outros.", "Se vale motor de foguete."]
         ]
       },
       {
@@ -4876,7 +4871,7 @@
         "itens": [
           ["estrela", "“O que você descobriu que eu não sei?”", "Ele escolhe o que valeu a pena."],
           ["busca", "“Onde você achou isso?”", "Ele lembra de quem falou."],
-          ["volta", "“Era o que você tava pensando?”", "Ele compara com o palpite."]
+          ["fala", "“Era o que você tava pensando?”", "Ele compara com o palpite."]
         ]
       },
       {

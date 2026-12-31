@@ -127,78 +127,86 @@ w@m E sabe como você percebe que deu certo? Quando ele vai mandar uma foto, par
 w@m Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio sentou do lado e emprestou as mãos. Na mensagem pro Léo, ele deu uma pista e voltou pra louça. Na foto do tucano, ele nem tava ali, e quem deu a pista foi a atividade.|Os três exemplos lado a lado.
 c@m Nos três, quem pensou em quem tava do outro lado foi o filho.|Helena fala de perto.
 e@m E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima aula, a gente vai aproveitar esse “não sei”. Agora, faça a atividade “Quem tá do outro lado?”|Terminar com um ponto de interrogação ao lado de um avião de papel.
-# Como descobrir se a resposta faz sentido?|Pesquisar e testar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa.|Dá pra concluir isso?|Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine um jeito de conferir em casa.
-## Não sei, vamos ver?|Pesquisar e testar do lado do filho, sem entregar a resposta.|sala|tablet
+# Como descobrir se a resposta faz sentido?|Pesquisar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa.|Dá pra concluir isso?|Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine onde conferir.
+## Não sei, vamos ver?|Pesquisar do lado do filho, sem entregar a resposta.|sala|tablet
 >Explicação|Resposta não falta|busca|Helena
 w@m Hoje, qualquer pergunta tem resposta em dois segundos. Seu filho digita, fala com o celular, pergunta pra inteligência artificial e pronto. Resposta não falta.|Várias respostas aparecem ao mesmo tempo em volta de um celular.
-c@m O difícil é descobrir se ela faz sentido. E isso dá pra treinar em casa, com uma pergunta boba, num sábado de manhã.|As respostas somem. Fica só um ponto de interrogação.
+c@m O difícil é descobrir se ela faz sentido. E isso dá pra treinar em casa, com uma curiosidade qualquer, num sábado de manhã.|As respostas somem. Fica só um ponto de interrogação.
 >Explicação|Os dois sem saber|coracao|Helena
 i@m O primeiro jeito é fazer junto. Numa pesquisa, isso quer dizer que os dois procuram a mesma resposta. Você não vai dar aula. Vai procurar do lado dele.|Pai e filho olham pra mesma tela, do mesmo lado.
-w@m E o melhor assunto é uma curiosidade que ele já tem. Na casa do Dedé, adivinha? Avião.|Um avião de papel cruza o quadro.
->Situação|Melhor pra quê?|dobras|Dedé
-i@c O Dedé dobrou dois aviões de papel. Um tem o bico bem fininho. O outro tem a asa larga.|Os dois aviões na mão, um amarelo e um azul.
-d@p Pai, qual desses dois é melhor?|Dedé mostra os dois aviões.
-j@p Não sei, filho. Melhor pra quê?|Júlio pega um deles e olha de lado.
-d@p Pra ir mais longe! Eu acho que é o fininho.|Dedé levanta o avião amarelo.
-j@p E eu acho que é o de asa larga. Como é que a gente descobre?|Júlio levanta o avião azul.
-?4@p E você, por onde começaria com o seu filho?|Os dois aviões lado a lado. Nenhum resultado.
+w@m E o melhor assunto é uma curiosidade que ele já tem. Na casa do Dedé, adivinha? Avião.|Um avião pequeno cruza o céu lá no alto.
+>Situação|Que risco é aquele?|riscoceu|Dedé
+i@c Era sábado de manhã, e o Dedé tava na janela. Lá no alto passou um avião, e atrás dele foi ficando um risco branco no céu.|A janela aberta. O avião passa bem pequeno, e o risco cresce atrás dele.
+d@p Pai, por que o avião faz aquele risco no céu?|Dedé aponta pra janela.
+j@p Não sei, filho. O que você acha que é?|Júlio chega na janela e olha pra cima.
+d@p Fumaça do motor! Igual à do caminhão.|Dedé responde na hora, certo do que tá falando.
+j@p E eu acho que é uma nuvem. Como é que a gente descobre?|Júlio aperta os olhos pra enxergar melhor.
+?4@p E você, por onde começaria com o seu filho?|O risco no céu. Nenhuma resposta.
 >Resposta|Que palavras a gente escreve?|busca|Dedé
-d@p Vamos ver se tem na internet!|Dedé corre pro tablet.
+d@p Lá em cima a gente não alcança. Vamos ver na internet!|Dedé corre pro tablet.
 j@p Boa! Que palavras a gente escreve?|Júlio senta do lado. O tablet fica com o filho.
-d@p Avião de papel, longe.|As três palavras entram na busca.
-i@c Apareceu de tudo. Avião de verdade, desenho pra colorir, até uma música. Nada do que eles queriam.|Resultados fictícios, desenhados, que não respondem à pergunta.
-d@p Ih, pai. Faltou falar da asa e do bico!|Dedé volta pra busca e completa as palavras.
-i@c Aí melhorou. Só que uma pessoa dizia que o fininho ganha, e outra dizia que quem ganha é o de asa larga. E agora?|Duas páginas fictícias, uma com cada avião.
-d@p Então vamos testar os nossos!|Dedé já sai correndo com os aviões.
->Situação|Três vezes cada um|corredor|Dedé
-i@c Foram pro corredor. O Dedé lançava, e o Júlio marcava no chão onde o avião caía. Três vezes cada um, saindo da mesma linha.|As marcas aparecem no chão, uma por vez.
-d@p O fininho ganhou a primeira! Eu falei!|A marca amarela aparece na frente.
-j@p E nas outras duas, quem foi mais longe?|Júlio aponta pras marcas.
-d@p O de asa larga... Ih, foi o seu, pai!|Dedé olha as marcas azuis e ri.
+d@p Risco branco.|As duas palavras entram na busca.
+i@c Apareceu de tudo. Giz, faixa de rua, até um tênis. Nada do que eles queriam.|Resultados fictícios, desenhados, que não respondem à pergunta.
+d@p Ih, pai. Faltou falar do avião e do céu!|Dedé volta pra busca e completa as palavras.
+i@c Aí melhorou. Só que uma página dizia que o risco é fumaça, e outra dizia que é gelo. E agora?|Duas páginas fictícias, uma com fumaça e outra com um cristal de gelo.
+d@p Gelo? No céu?|Dedé arregala os olhos.
+>Situação|Quem é que estuda isso?|paginanuvem|Dedé
+j@p E quem será que estuda isso, filho?|Júlio olha pras duas páginas, sem escolher nenhuma.
+d@p Quem estuda nuvem, ué!|Dedé já volta pra busca.
+i@c Procuraram mais uma vez e acharam a página de gente que estuda as nuvens e a chuva. Ela explicava assim.|Uma página fictícia. O nome de quem publicou aparece em cima.
+i@c Do motor do avião sai um ar quente, com água misturada. Lá no alto faz tanto frio que essa água vira gelo na mesma hora. O risco é uma nuvem de gelinho.|O ar quente sai do motor. Um pouco atrás, aparecem os pontinhos de gelo.
+d@p Então não é fumaça! É gelo, pai!|Dedé aponta pra figura e depois pra janela.
+j@p Sai do motor, como você falou. E é nuvem, como eu falei!|Júlio ri.
+d@p Parece a fumacinha do congelador!|Dedé abre o congelador, e a fumacinha aparece.
+i@c E é parecido mesmo. Quando a porta abre, a água que tá no ar esfria e vira uma nuvenzinha.|A fumacinha sai do congelador aberto e desce.
 >Explicação|O que cada um fez?|coracao|Helena
 c@m Repara no Júlio. Ele falou “não sei”, deu o palpite dele e procurou junto. Em nenhum momento pegou o tablet pra resolver.|Duas colunas, a do pai e a do filho.
-w@m E o Dedé? Viu que a busca tava ruim, trocou as palavras e, quando olhou as marcas no chão, mudou de ideia. Lembra da flexibilidade cognitiva? É ela. Na escola, é o que ele precisa pra fazer uma experiência de Ciências ou corrigir uma conta que não bateu.|O palpite antigo e as marcas, lado a lado.
-i@m E a tela fez a parte dela. Trouxe ideias de gente que eles nem conheciam. Quem conferiu foram os dois, ali no corredor.|O tablet de um lado e o corredor do outro.
+w@m E o Dedé? Viu que a busca tava ruim e trocou as palavras. Quando achou uma explicação melhor, largou a ideia da fumaça. Lembra da flexibilidade cognitiva? É ela. Na escola, é o que ele precisa pra mudar de ideia numa experiência de Ciências ou corrigir uma conta que não bateu.|O palpite antigo e a figura do gelo, lado a lado.
+i@m E a tela fez a parte dela. Ninguém ali ia conseguir subir até o avião pra ver de perto. Ela trouxe quem já estudou isso.|A janela de um lado e a página do outro.
+>Comparação|Testar ou pesquisar?|dobras|Helena
+i@m E se a dúvida fosse qual avião de papel voa mais longe? Aí nem precisava de internet. Era só jogar os dois. A pesquisa entra quando não dá pra descobrir testando em casa.|Dois aviões de papel no ar. Depois, o risco lá no alto do céu.
 >Comparação|Eu já sei ou não sei?|fala|Helena
-t@m Agora imagina o Júlio falando “É o de asa larga, filho, eu já sei”. Ele até acertava. Só que a pesquisa acabava ali, e o Dedé não aprendia a descobrir nada.|O pai responde e os aviões ficam parados na mesa.
-c@m “Não sei, vamos ver?” parece pouca coisa. E é essa frase que faz seu filho procurar.|Os aviões voltam a voar.
+t@m Agora imagina que o Júlio soubesse e contasse na hora. “Ah, filho, isso é uma nuvem de gelo.” E ele tava certo. Só que a pesquisa acabava ali, e o Dedé não aprendia a descobrir nada.|O pai responde, e o risco some do céu.
+c@m “Não sei, vamos ver?” parece pouca coisa. E é essa frase que faz seu filho procurar.|O risco volta a crescer no céu.
 >Passo a passo|Como pesquisar junto em casa?|livro|Helena
-i@m Primeiro, devolve a pergunta. “O que exatamente você quer descobrir?” E cada um dá um palpite. Quem arrisca um palpite procura com vontade de saber se acertou.|Dois balões, um com cada palpite.
+i@m Primeiro, devolve a pergunta. “O que você acha que é?” E cada um dá um palpite. Quem arrisca um palpite procura com vontade de saber se acertou.|Dois balões, um com cada palpite.
 i@m Depois, escolham juntos as palavras da busca. Se vier coisa demais, pergunta “Que palavra tá faltando?” Com os pequenos, quem digita é você.|A busca com um espaço em branco.
-i@m E, sempre que der, confere com as mãos. Testa, mede, experimenta. Se não der pra testar, procurem mais alguém que explique a mesma coisa.|Marcas no chão. Depois, uma página ao lado da outra.
+i@m E não parem na primeira resposta. Procurem quem estuda aquilo e vejam se mais alguém explica a mesma coisa.|Uma página com o nome de quem publicou. Depois, outra ao lado.
 >Aplicação|E se eu tô sem cabeça pra pesquisar?|relogio|Helena
 w@m E se você chegou do trabalho sem cabeça nenhuma pra isso? Deixa ele no comando. Você só senta do lado e vai fazendo pergunta. “Por que você escolheu essa página?” “O que você acha que vai dar?” Ele pesquisa e você faz companhia.|O filho com o tablet. O adulto sentado do lado, com uma xícara.
-i@m E pode ser rapidinho. “Será que o gelo derrete mais depressa na água ou no prato?” Dois palpites, uma busca, dois gelinhos, e pronto.|Um gelo num copo com água e outro num prato.
+i@m E pode ser rapidinho. “Será que peixe dorme?” Dois palpites, uma busca, e pronto. Procura essa com ele, que a resposta é boa.|Um peixe parado no aquário, de noite, com um ponto de interrogação.
 >Aplicação|E com um filho adolescente?|tablet|Helena
 i@m Com um filho mais velho, pesquisem uma coisa que a casa vai decidir. “Que celular vale a pena?” “Qual é o melhor caminho pro passeio?” Ele procura de um lado, você procura do outro, e depois vocês comparam.|Duas telas lado a lado, com listas diferentes.
 >Fechamento|Pesquisar junto, em poucas palavras|busca|Helena
-p@m Então, guarda assim. Pesquisar junto é trocar a resposta pronta por “não sei, vamos ver?”|Os dois aviões e a busca.
+p@m Então, guarda assim. Pesquisar junto é trocar a resposta pronta por “não sei, vamos ver?”|O risco no céu e a busca.
 c@m A sua parte é dar o seu palpite e procurar do lado dele. A parte dele é dizer o que quer saber, escolher as palavras e conferir.|As duas partes aparecem lado a lado.
 w@m E sabe como você percebe que deu certo? Quando ele olha um resultado e fala “Não, não é isso que eu quero saber.”|Terminar com o filho apontando pra tela.
-## E o outro, foi até onde?|Dar uma pista quando o filho já chegou com uma resposta, mesmo sem entender do assunto.|sala|tablet
+## Mais rápido que quais?|Dar uma pista quando o filho já chegou com uma resposta, mesmo sem entender do assunto.|sala|tablet
 >Explicação|Alguém disse ou alguém mostrou?|fala|Helena
 w@m O segundo jeito é dar uma pista e esperar. Na pesquisa, ele serve praquela hora em que seu filho já achou a resposta e vem correndo te contar.|Uma criança chega com o tablet na mão.
 c@m Tem muita coisa que parece certa só porque tá bem contada. Voz bonita, vídeo bem feito, um monte de curtida. A sua pista é uma pergunta que faz ele olhar de novo. E dá pra fazer essa pergunta sem saber nada do assunto.|Um vídeo com muitos enfeites. Os enfeites somem e sobra um avião só.
->Situação|O campeão do vídeo|dobras|Dedé
-i@c Uns dias depois, o Dedé achou o vídeo de um homem que vende moldes de avião de papel. No vídeo, o avião de bico fino atravessa a sala inteirinha.|O vídeo mostra só o avião amarelo voando. O azul ficou em cima da mesa.
-d@p Pai, compra esse molde? O homem falou que esse é o campeão!|Dedé mostra o tablet.
+>Situação|O campeão do vídeo|videocampeao|Dedé
+i@c Uns dias depois, o Dedé achou um vídeo com música de suspense e uma letra enorme. “O avião mais rápido do mundo!” Era um avião preto, comprido, lindo.|O vídeo mostra só o avião preto, com um brilho em volta.
+d@p Pai, achei! Esse é o avião mais rápido do mundo!|Dedé mostra o tablet.
 i@c O Júlio tá com um pé pra fora de casa, indo buscar a Debinha. Não dá tempo nem de ver o vídeo.|Júlio na porta, com a chave na mão.
-?4@c O que você perguntaria, assim, na correria?|O vídeo parado. O avião azul continua na mesa.
->Resposta|Ele só jogou um|busca|Dedé
-j@p E o outro avião, filho? Foi até onde?|Júlio pergunta da porta.
+?4@c O que você perguntaria, assim, na correria?|O vídeo parado, com um avião só.
+>Resposta|Ele só mostrou um|busca|Dedé
+j@p Mais rápido que quais, filho?|Júlio pergunta da porta.
 e@c E saiu. O Dedé voltou o vídeo.|A porta fecha. Dedé fica com o tablet.
-d@p Ué... Ele só jogou um! O outro ficou na mesa.|Só o Dedé em cena. Ele aponta pro avião parado.
-i@c Aí ele procurou alguém que tivesse jogado os dois. E achou uma turma de escola que mediu tudo no chão.|Uma página fictícia com as duas marcas no corredor.
-d@p Aqui o fininho ganhou. Mas eles só jogaram uma vez!|Só o Dedé em cena. Ele compara as duas marcas.
->Situação|A gente compra?|dobras|Dedé
-j@p E aí, filho, descobriu do outro avião?|Júlio volta e pendura a chave.
-d@p Ninguém sabe, pai! O homem nem jogou o outro!|Dedé conta com os dois aviões na mão.
-j@p E o molde, a gente compra?|Júlio pergunta sorrindo.
-d@p Não precisa. Eu já sei dobrar os dois!|Dedé lança um deles.
+d@p Ué... Ele só mostrou um! Não falou de nenhum outro.|Só o Dedé em cena. Ele procura outro avião no vídeo.
+i@c Aí ele foi atrás dos outros. E achou a página de um museu de aviões, com a velocidade de cada um.|Uma página fictícia de museu, com dois aviões e duas barras.
+d@p Olha! Esse aqui é mais rápido ainda!|Só o Dedé em cena. Ele compara as duas barras.
+i@c Só que esse tem motor de foguete. E nem saía do chão sozinho. Subia preso embaixo da asa de um avião grandão e era solto lá no alto.|O avião grande leva o pequeno. Lá no alto, ele se solta e acende o motor.
+d@p Então depende! Sem foguete é um. Com foguete é outro!|Dedé levanta um dedo de cada mão.
+>Situação|E qual é o mais rápido?|museu|Dedé
+j@p E aí, filho, qual é o mais rápido?|Júlio volta e pendura a chave.
+d@p Depende, pai! Vale foguete ou não vale?|Dedé vira o tablet pro pai.
+j@p Foguete? Num avião?|Júlio para no meio da sala.
+d@p Senta aqui que eu te mostro!|Dedé abre espaço no sofá.
 >Explicação|O que essa pergunta fez?|busca|Helena
-c@m Repara que o Júlio não falou que o homem tava mentindo. Nem dava pra saber. Ele só perguntou do avião que não apareceu.|O avião azul em destaque, na mesa do vídeo.
-w@m O resto foi com o Dedé. Ele voltou, viu o que faltava, procurou outra pessoa e comparou. Isso é pensamento crítico. É o que ele vai usar pra fazer um trabalho da escola e, mais pra frente, pra não cair em golpe.|As duas fontes lado a lado. Depois, um caderno.
-i@m E a tela fez a parte dela. Deixou ele voltar o vídeo e achar gente que fez o mesmo teste em outro lugar.|O vídeo volta e a segunda página abre ao lado.
+c@m Repara que o Júlio não falou que o vídeo tava errado. Nem dava pra saber. Ele só perguntou dos aviões que não apareceram.|O vídeo com um avião só e um espaço vazio do lado.
+w@m O resto foi com o Dedé. Ele voltou, viu o que faltava, procurou em outro lugar e comparou. Isso é pensamento crítico. É o que ele vai usar pra fazer um trabalho da escola e, mais pra frente, pra não cair em golpe.|O vídeo e a página do museu lado a lado. Depois, um caderno.
+i@m E a tela fez a parte dela. Deixou ele voltar o vídeo e entrar num museu que fica em outro país.|O vídeo volta, e a página do museu abre ao lado.
 >Passo a passo|E se eu não entendo do assunto?|livro|Helena
 w@m “Mas, Helena, e se eu não entendo nada do que ele tá pesquisando?” Fica até melhor, porque aí você não corre o risco de responder por ele. Guarda essas três perguntas. Elas servem pra vídeo, notícia, trabalho da escola e propaganda.|Três cartões vazios.
 i@m Quem tá dizendo isso? O que essa pessoa mostrou? E o que ainda falta saber?|Os três cartões se preenchem, um por vez.
@@ -216,7 +224,7 @@ i@m Aí você pergunta “E do seu jeito, como você ia contar isso pra vó?” 
 >Aplicação|E a notícia do grupo?|convite|Helena
 w@m Com um filho adolescente, pega aquela notícia que chegou no grupo da família. “Como é que a gente sabe se isso é verdade?” E deixa ele investigar. Ele vai adorar pegar um engano dos adultos.|Uma mensagem de grupo, com um ponto de interrogação.
 >Fechamento|Dar uma pista na pesquisa, em poucas palavras|busca|Helena
-p@m Então, guarda assim. Dar uma pista na pesquisa é perguntar do que não apareceu.|O avião azul na mesa.
+p@m Então, guarda assim. Dar uma pista na pesquisa é perguntar do que não apareceu.|O vídeo com um avião só e o espaço vazio do lado.
 c@m A sua parte é fazer uma pergunta, sem dizer se é verdade ou mentira. A parte dele é olhar de novo e achar o que falta.|As duas partes aparecem lado a lado.
 w@m E sabe como você percebe que deu certo? Quando ele pergunta antes de você. “Pai, mas quem foi que falou isso?”|Terminar com a criança fazendo a pergunta.
 ## O que o tucano come?|Escolher uma atividade de pesquisa que orienta, acompanhar de longe e conversar depois sobre o que o filho descobriu.|sala|tablet
@@ -254,6 +262,6 @@ p@m Então, guarda assim. Escolher uma atividade de pesquisa é dar pro seu filh
 c@m A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é procurar, ler e comparar.|As duas partes aparecem lado a lado.
 w@m E sabe como você percebe que deu certo? Quando ele consegue te explicar com a tela desligada.|Terminar com o tablet apagado e a criança falando.
 >Fechamento|Os três jeitos numa pesquisa|coracao|Helena
-w@m Agora olha os três jeitos juntos. Com os aviões de papel, o Júlio procurou e testou do lado do Dedé. Com o vídeo do vendedor, ele fez uma pergunta e saiu. Com o tucano, quem orientou foi a atividade, e a conversa ficou pra depois.|Os três exemplos lado a lado.
+w@m Agora olha os três jeitos juntos. Com o risco no céu, o Júlio procurou do lado do Dedé. Com o avião mais rápido do mundo, ele fez uma pergunta e saiu. Com o tucano, quem orientou foi a atividade, e a conversa ficou pra depois.|Os três exemplos lado a lado.
 c@m Nos três, quem descobriu foi o filho.|Helena fala de perto.
 e@m E quando ele quer fazer uma coisa que ainda nem existe? Essa é a conversa da próxima aula. Agora, faça a atividade “Dá pra concluir isso?”|Terminar com uma folha em branco ao lado de um lápis.

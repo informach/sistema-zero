@@ -43,7 +43,7 @@ A pessoa compra o curso. **As ferramentas são um bônus de quem faz o curso** (
 - **Antes de abrir**, a ferramenta já aparece na página do curso, com cadeado e “Abre quando você concluir a aula 5”. A próxima da fila mostra quantas aulas faltam.
 - **Na hora em que abre**, a comemoração de fim de aula mostra “Você liberou uma ferramenta”, com o botão “Abrir agora”. “Próxima aula” continua sendo o botão principal.
 - **Depois de aberta, não fecha mais**, nem quando o curso acaba, nem se a aula for trocada no admin.
-- **O que conta pra concluir a aula:** os vídeos, como hoje. O Mapa de Interesses também conta, na aula 1, e a pergunta “onde ele mais precisa da sua ajuda”, na aula 2, porque o “Criar um jogo” usa as duas respostas. As outras atividades continuam opcionais.
+- **O que conta pra concluir a aula:** os vídeos, como hoje. O Mapa de Interesses também conta, na aula 1, e a pergunta “onde ele mais precisa da sua ajuda”, na aula 2, porque o “Criar um jogo” usa as duas respostas. As outras atividades continuam opcionais. Hoje a plataforma recusa uma atividade deste formato como condição da aula: isso muda junto com a liberação das ferramentas.
 
 O **Plano Telas Aliadas é ferramenta**. Ele não faz parte da aula 10, que só apresenta. A atividade da aula 10 é “Antes de ir”.
 
@@ -188,7 +188,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **O caso:** “O avestruz enfia a cabeça na areia?” Um vídeo curto, um zoológico e uma inteligência artificial respondem.
 - **Onde:** Aula 7, na última parte.
 - **Deixa no vídeo:** “Agora, faça a atividade ‘Dá pra concluir isso?’”
-- **Quando:** Depois do teste dos aviões de papel.
+- **Quando:** Depois da aula, com as três perguntas na cabeça.
 - **Quando voltar:** Quando ele trouxer uma resposta pronta da internet.
 - **Como:**
   1. Leia a resposta e diga quem falou, o que mostrou e o que falta saber.
@@ -428,7 +428,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 | 4. Assiste comigo? | Escolha uma situação e veja o que seu filho pode responder. Se ele quase nunca chama, comece por “Sem convite”. | Veja um desenho de um minuto com a Debinha. Volte na hora da pista e veja o que ela descobre sozinha. |
 | 5. Uma rodada do seu lado | Compare as duas tentativas na curva. Depois teste a sua. Se quiser montar uma partida para seu filho, escolha Criar um jogo. | O Dedé joga três rodadas, e você só olha. Descubra o que ele mudou em cada uma e leve as três perguntas pro jogo do seu filho. |
 | 6. Quem tá do outro lado? | Em cada cena, escolha o que você diria e veja o que seu filho pode responder. Se a chamada cair, comece por “A conversa ficou pra depois”. | A Debinha tem uma novidade, e a avó entendeu outra coisa. Escolha como ajudar sem contar a história por ela. |
-| 7. Dá pra concluir isso? | Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine um jeito de conferir em casa. | O Dedé fez uma pergunta e apareceram três respostas. Use três perguntas pra descobrir em qual dá pra confiar. |
+| 7. Dá pra concluir isso? | Compare o que duas fontes mostram. Escolha o que já dá para afirmar e combine onde conferir. | O Dedé fez uma pergunta e apareceram três respostas. Use três perguntas pra descobrir em qual dá pra confiar. |
 | 8. Ateliê de ideias | Monte uma proposta a partir de um interesse e de uma ação favorita. Experimente desenhar um recado que outra pessoa consiga entender. | Veja o que três crianças criaram na tela com três convites e monte um em que a ideia seja do seu filho. |
 | 9. O esconderijo do filhote | Escolha o esconderijo e duas pistas. Se quiser, faça uma previsão em segredo. Teste uma rodada e confira o que aconteceu. | Esconda o filhote em um de oito lugares, dê as pistas, teste e conserte. Depois, passe pro seu filho. |
 | 10. Antes de ir | Escolha uma situação, o que deseja proteger e quanto tempo consegue acompanhar. Adapte o convite e faça uma revisão depois de experimentar. | Responda de novo às perguntas do começo do curso e veja o que mudou. |

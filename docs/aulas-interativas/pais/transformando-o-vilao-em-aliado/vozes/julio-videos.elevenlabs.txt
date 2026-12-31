@@ -222,11 +222,11 @@
 
 [long pause]
 
-[curious] Não sei, filho. Melhor pra quê?
+[curious] Não sei, filho. O que você acha que é?
 
 [long pause]
 
-[curious] E eu acho que é o de asa larga. Como é que a gente descobre?
+[curious] E eu acho que é uma nuvem. Como é que a gente descobre?
 
 [long pause]
 
@@ -234,19 +234,23 @@
 
 [long pause]
 
-[curious] E nas outras duas, quem foi mais longe?
+[curious] E quem será que estuda isso, filho?
 
 [long pause]
 
-[curious] E o outro avião, filho? Foi até onde?
+[warmly] Sai do motor, como você falou. E é nuvem, como eu falei!
 
 [long pause]
 
-[curious] E aí, filho, descobriu do outro avião?
+[curious] Mais rápido que quais, filho?
 
 [long pause]
 
-[curious] E o molde, a gente compra?
+[curious] E aí, filho, qual é o mais rápido?
+
+[long pause]
+
+[curious] Foguete? Num avião?
 
 [long pause]
 

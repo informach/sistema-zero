@@ -314,31 +314,31 @@ const cenas = {
   7: [
     [
       'Duas fontes',
-      'dobras',
-      'Qual avião vai mais longe? O vendedor do molde mostra só o amarelo voando. Uma turma lançou cada modelo uma vez da mesma linha.',
+      'aviao',
+      'Qual é o avião mais rápido do mundo? O vídeo mostra só o avião preto. A página do museu mostra dois, com a velocidade de cada um.',
       [
-        'O vídeo do vendedor prova que o amarelo ganha.',
-        'Na tentativa da turma, o amarelo foi mais longe.',
-        'O amarelo sempre ganha.',
+        'O vídeo prova que o avião preto é o mais rápido.',
+        'Dos dois que o museu mostrou, o de foguete foi mais rápido.',
+        'O de foguete ganha de qualquer avião.',
       ],
       [
         [
-          'Faltou ver o outro avião.',
-          'Mesmo se o vendedor estiver certo, esse vídeo só mostrou um modelo. Procure a comparação.',
+          'Faltou ver os outros aviões.',
+          'O vídeo só mostrou um. Pra saber quem é o mais rápido, precisa comparar.',
         ],
         [
-          'Você delimitou o resultado.',
-          'A turma mostrou as condições e marcou as duas distâncias. Outra rodada pode mudar a resposta.',
+          'Você falou só do que dá pra ver.',
+          'O museu mostrou a velocidade dos dois. Se aparecer um terceiro, a resposta pode mudar.',
         ],
-        ['Uma vez é suficiente?', 'Naquela rodada, sim. Pra falar das outras, ainda falta testar.'],
+        ['De qualquer um?', 'O museu mostrou dois. Pra falar de todos, ainda falta procurar.'],
       ],
       [
-        'Mudar as dobras e a linha de partida de uma vez.',
-        'Repetir da mesma linha com a mesma pessoa lançando.',
+        'Ver outro vídeo do mesmo canal.',
+        'Procurar outro lugar que também tenha comparado os aviões.',
       ],
       [
-        'Se a distância mudar, vai ser difícil saber por quê. Tente mudar uma coisa por vez.',
-        'Comparem as marcas. Se o resultado mudar, o que pode ter variado? Até a força do lançamento conta.',
+        'É a mesma pessoa falando de novo. Falta alguém que tenha comparado.',
+        'Se os dois lugares dizem a mesma coisa, dá pra confiar mais. Se discordam, vocês têm uma pergunta nova.',
       ],
       'Como vocês poderiam conferir em casa?',
     ],
@@ -391,23 +391,23 @@ function conversar() {
   let h = (n === 5 ? abrirPainel() : '') + abas(lista.map((x) => x[0])) + quadro(q[1], q[0], q[2])
   if (n === 7 && !s.aba)
     h +=
-      '<figure style="margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff" aria-label="Registro da turma. Um lançamento de cada avião.">' +
-      '<figcaption>Registro da turma · uma tentativa</figcaption>' +
+      '<figure style="margin:12px 0;padding:12px 14px;border-radius:16px;background:#f1f6ff" aria-label="Página do museu. A velocidade de cada avião.">' +
+      '<figcaption>Página do museu · a maior velocidade de cada um</figcaption>' +
       [
-        ['#ffcf49', 'Bico fino', 4],
-        ['#83d7fa', 'Asa larga', 3],
+        ['#c4d3ea', 'Avião preto, sem foguete', '3.529 km/h', 48.5],
+        ['#ffb258', 'Avião de foguete', '7.274 km/h', 100],
       ]
         .map(
-          ([cor, nome, m]) =>
+          ([cor, nome, km, largura]) =>
             '<div><b>' +
             nome +
-            '</b><span style="display:block;width:' +
-            m * 25 +
-            '%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;background:' +
+            '</b><span style="display:block;box-sizing:border-box;width:' +
+            largura +
+            '%;border:2px solid #14335b;border-radius:12px;padding:4px 10px;color:#102d54;white-space:nowrap;background:' +
             cor +
             '">' +
-            m +
-            ' m</span></div>',
+            km +
+            '</span></div>',
         )
         .join('') +
       '</figure>'

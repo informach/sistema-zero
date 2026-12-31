@@ -36,7 +36,7 @@ Ensinar alguma coisa junto numa chamada, dar uma pista antes de a mensagem sair 
 
 ### Aula 7. Como descobrir se a resposta faz sentido?
 
-Pesquisar e testar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa. [Abrir aula](transformando-o-vilao-em-aliado-aula-7.md)
+Pesquisar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa. [Abrir aula](transformando-o-vilao-em-aliado-aula-7.md)
 
 ### Aula 8. Uma ideia que é dele
 

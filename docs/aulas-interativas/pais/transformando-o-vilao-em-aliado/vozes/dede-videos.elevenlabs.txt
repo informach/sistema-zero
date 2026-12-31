@@ -242,55 +242,63 @@
 
 [long pause]
 
-[curious] Pai, qual desses dois é melhor?
+[curious] Pai, por que o avião faz aquele risco no céu?
 
 [long pause]
 
-[thoughtful] Pra ir mais longe! Eu acho que é o fininho.
+[thoughtful] Fumaça do motor! Igual à do caminhão.
 
 [long pause]
 
-[thoughtful] Vamos ver se tem na internet!
+[thoughtful] Lá em cima a gente não alcança. Vamos ver na internet!
 
 [long pause]
 
-[thoughtful] Avião de papel, longe.
+[thoughtful] Risco branco.
 
 [long pause]
 
-[thoughtful] Ih, pai. Faltou falar da asa e do bico!
+[thoughtful] Ih, pai. Faltou falar do avião e do céu!
 
 [long pause]
 
-[thoughtful] Então vamos testar os nossos!
+[curious] Gelo? No céu?
 
 [long pause]
 
-[thoughtful] O fininho ganhou a primeira! Eu falei!
+[thoughtful] Quem estuda nuvem, ué!
 
 [long pause]
 
-[thoughtful] O de asa larga... Ih, foi o seu, pai!
+[thoughtful] Então não é fumaça! É gelo, pai!
 
 [long pause]
 
-[thoughtful] Pai, compra esse molde? O homem falou que esse é o campeão!
+[thoughtful] Parece a fumacinha do congelador!
 
 [long pause]
 
-[thoughtful] Ué... Ele só jogou um! O outro ficou na mesa.
+[thoughtful] Pai, achei! Esse é o avião mais rápido do mundo!
 
 [long pause]
 
-[thoughtful] Aqui o fininho ganhou. Mas eles só jogaram uma vez!
+[thoughtful] Ué... Ele só mostrou um! Não falou de nenhum outro.
 
 [long pause]
 
-[thoughtful] Ninguém sabe, pai! O homem nem jogou o outro!
+[thoughtful] Olha! Esse aqui é mais rápido ainda!
 
 [long pause]
 
-[thoughtful] Não precisa. Eu já sei dobrar os dois!
+[thoughtful] Então depende! Sem foguete é um. Com foguete é outro!
+
+[long pause]
+
+[curious] Depende, pai! Vale foguete ou não vale?
+
+[long pause]
+
+[thoughtful] Senta aqui que eu te mostro!
 
 [long pause]
 

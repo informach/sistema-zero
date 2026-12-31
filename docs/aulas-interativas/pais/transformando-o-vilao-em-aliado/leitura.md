@@ -1602,19 +1602,19 @@ E quando ele faz uma pergunta e ninguém em casa sabe a resposta? Na próxima au
 
 ## 7. Como descobrir se a resposta faz sentido?
 
-Pesquisar e testar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa.
+Pesquisar junto, dar uma pista quando o filho já achou uma resposta e escolher uma atividade em que ele treina a pesquisa.
 
 Esta aula tem três vídeos, um para cada parte.
 
 ### Parte 1 de 3 · Vídeo 1 · Não sei, vamos ver?
 
-Cerca de 4 min
+Cerca de 5 min
 
 #### Resposta não falta
 
 Hoje, qualquer pergunta tem resposta em dois segundos. Seu filho digita, fala com o celular, pergunta pra inteligência artificial e pronto. Resposta não falta.
 
-O difícil é descobrir se ela faz sentido. E isso dá pra treinar em casa, com uma pergunta boba, num sábado de manhã.
+O difícil é descobrir se ela faz sentido. E isso dá pra treinar em casa, com uma curiosidade qualquer, num sábado de manhã.
 
 #### Os dois sem saber
 
@@ -1622,73 +1622,85 @@ O primeiro jeito é fazer junto. Numa pesquisa, isso quer dizer que os dois proc
 
 E o melhor assunto é uma curiosidade que ele já tem. Na casa do Dedé, adivinha? Avião.
 
-#### Melhor pra quê?
+#### Que risco é aquele?
 
-O Dedé dobrou dois aviões de papel. Um tem o bico bem fininho. O outro tem a asa larga.
+Era sábado de manhã, e o Dedé tava na janela. Lá no alto passou um avião, e atrás dele foi ficando um risco branco no céu.
 
-Dedé pergunta “Pai, qual desses dois é melhor?”
+Dedé pergunta “Pai, por que o avião faz aquele risco no céu?”
 
-Júlio pergunta “Não sei, filho. Melhor pra quê?”
+Júlio pergunta “Não sei, filho. O que você acha que é?”
 
-Dedé diz “Pra ir mais longe! Eu acho que é o fininho.”
+Dedé diz “Fumaça do motor! Igual à do caminhão.”
 
-Júlio pergunta “E eu acho que é o de asa larga. Como é que a gente descobre?”
+Júlio pergunta “E eu acho que é uma nuvem. Como é que a gente descobre?”
 
 E você, por onde começaria com o seu filho?
 
 #### Que palavras a gente escreve?
 
-Dedé diz “Vamos ver se tem na internet!”
+Dedé diz “Lá em cima a gente não alcança. Vamos ver na internet!”
 
 Júlio pergunta “Boa! Que palavras a gente escreve?”
 
-Dedé diz “Avião de papel, longe.”
+Dedé diz “Risco branco.”
 
-Apareceu de tudo. Avião de verdade, desenho pra colorir, até uma música. Nada do que eles queriam.
+Apareceu de tudo. Giz, faixa de rua, até um tênis. Nada do que eles queriam.
 
-Dedé diz “Ih, pai. Faltou falar da asa e do bico!”
+Dedé diz “Ih, pai. Faltou falar do avião e do céu!”
 
-Aí melhorou. Só que uma pessoa dizia que o fininho ganha, e outra dizia que quem ganha é o de asa larga. E agora?
+Aí melhorou. Só que uma página dizia que o risco é fumaça, e outra dizia que é gelo. E agora?
 
-Dedé diz “Então vamos testar os nossos!”
+Dedé pergunta “Gelo? No céu?”
 
-#### Três vezes cada um
+#### Quem é que estuda isso?
 
-Foram pro corredor. O Dedé lançava, e o Júlio marcava no chão onde o avião caía. Três vezes cada um, saindo da mesma linha.
+Júlio pergunta “E quem será que estuda isso, filho?”
 
-Dedé diz “O fininho ganhou a primeira! Eu falei!”
+Dedé diz “Quem estuda nuvem, ué!”
 
-Júlio pergunta “E nas outras duas, quem foi mais longe?”
+Procuraram mais uma vez e acharam a página de gente que estuda as nuvens e a chuva. Ela explicava assim.
 
-Dedé diz “O de asa larga... Ih, foi o seu, pai!”
+Do motor do avião sai um ar quente, com água misturada. Lá no alto faz tanto frio que essa água vira gelo na mesma hora. O risco é uma nuvem de gelinho.
+
+Dedé diz “Então não é fumaça! É gelo, pai!”
+
+Júlio diz “Sai do motor, como você falou. E é nuvem, como eu falei!”
+
+Dedé diz “Parece a fumacinha do congelador!”
+
+E é parecido mesmo. Quando a porta abre, a água que tá no ar esfria e vira uma nuvenzinha.
 
 #### O que cada um fez?
 
 Repara no Júlio. Ele falou “não sei”, deu o palpite dele e procurou junto. Em nenhum momento pegou o tablet pra resolver.
 
-E o Dedé? Viu que a busca tava ruim, trocou as palavras e, quando olhou as marcas no chão, mudou de ideia. Lembra da flexibilidade cognitiva? É ela. Na escola, é o que ele precisa pra fazer uma experiência de Ciências ou corrigir uma conta que não bateu.
+E o Dedé? Viu que a busca tava ruim e trocou as palavras. Quando achou uma explicação melhor, largou a ideia da fumaça. Lembra da flexibilidade cognitiva? É ela. Na escola, é o que ele precisa pra mudar de ideia numa experiência de Ciências ou corrigir uma conta que não bateu.
 
-E a tela fez a parte dela. Trouxe ideias de gente que eles nem conheciam. Quem conferiu foram os dois, ali no corredor.
+E a tela fez a parte dela. Ninguém ali ia conseguir subir até o avião pra ver de perto. Ela trouxe quem já estudou isso.
+
+#### Testar ou pesquisar?
+
+E se a dúvida fosse qual avião de papel voa mais longe? Aí nem precisava de internet. Era só jogar os dois. A pesquisa entra quando não dá pra descobrir testando em casa.
 
 #### Eu já sei ou não sei?
 
-Agora imagina o Júlio falando “É o de asa larga, filho, eu já sei”. Ele até acertava. Só que a pesquisa acabava ali, e o Dedé não aprendia a descobrir nada.
+Agora imagina que o Júlio soubesse e contasse na hora. “Ah, filho, isso é uma nuvem de gelo.” E ele tava certo. Só que a pesquisa acabava ali, e o Dedé não aprendia a descobrir nada.
 
 “Não sei, vamos ver?” parece pouca coisa. E é essa frase que faz seu filho procurar.
 
 #### Como pesquisar junto em casa?
 
-Primeiro, devolve a pergunta. “O que exatamente você quer descobrir?” E cada um dá um palpite. Quem arrisca um palpite procura com vontade de saber se acertou.
+Primeiro, devolve a pergunta. “O que você acha que é?” E cada um dá um palpite. Quem arrisca um palpite procura com vontade de saber se acertou.
 
 Depois, escolham juntos as palavras da busca. Se vier coisa demais, pergunta “Que palavra tá faltando?” Com os pequenos, quem digita é você.
 
-E, sempre que der, confere com as mãos. Testa, mede, experimenta. Se não der pra testar, procurem mais alguém que explique a mesma coisa.
+E não parem na primeira resposta. Procurem quem estuda aquilo e vejam se mais alguém explica a mesma coisa.
 
 #### E se eu tô sem cabeça pra pesquisar?
 
 E se você chegou do trabalho sem cabeça nenhuma pra isso? Deixa ele no comando. Você só senta do lado e vai fazendo pergunta. “Por que você escolheu essa página?” “O que você acha que vai dar?” Ele pesquisa e você faz companhia.
 
-E pode ser rapidinho. “Será que o gelo derrete mais depressa na água ou no prato?” Dois palpites, uma busca, dois gelinhos, e pronto.
+E pode ser rapidinho. “Será que peixe dorme?” Dois palpites, uma busca, e pronto. Procura essa com ele, que a resposta é boa.
 
 #### E com um filho adolescente?
 
@@ -1702,7 +1714,7 @@ A sua parte é dar o seu palpite e procurar do lado dele. A parte dele é dizer 
 
 E sabe como você percebe que deu certo? Quando ele olha um resultado e fala “Não, não é isso que eu quero saber.”
 
-### Parte 2 de 3 · Vídeo 2 · E o outro, foi até onde?
+### Parte 2 de 3 · Vídeo 2 · Mais rápido que quais?
 
 Cerca de 4 min
 
@@ -1714,43 +1726,47 @@ Tem muita coisa que parece certa só porque tá bem contada. Voz bonita, vídeo 
 
 #### O campeão do vídeo
 
-Uns dias depois, o Dedé achou o vídeo de um homem que vende moldes de avião de papel. No vídeo, o avião de bico fino atravessa a sala inteirinha.
+Uns dias depois, o Dedé achou um vídeo com música de suspense e uma letra enorme. “O avião mais rápido do mundo!” Era um avião preto, comprido, lindo.
 
-Dedé diz “Pai, compra esse molde? O homem falou que esse é o campeão!”
+Dedé diz “Pai, achei! Esse é o avião mais rápido do mundo!”
 
 O Júlio tá com um pé pra fora de casa, indo buscar a Debinha. Não dá tempo nem de ver o vídeo.
 
 O que você perguntaria, assim, na correria?
 
-#### Ele só jogou um
+#### Ele só mostrou um
 
-Júlio pergunta “E o outro avião, filho? Foi até onde?”
+Júlio pergunta “Mais rápido que quais, filho?”
 
 E saiu. O Dedé voltou o vídeo.
 
-Dedé diz “Ué... Ele só jogou um! O outro ficou na mesa.”
+Dedé diz “Ué... Ele só mostrou um! Não falou de nenhum outro.”
 
-Aí ele procurou alguém que tivesse jogado os dois. E achou uma turma de escola que mediu tudo no chão.
+Aí ele foi atrás dos outros. E achou a página de um museu de aviões, com a velocidade de cada um.
 
-Dedé diz “Aqui o fininho ganhou. Mas eles só jogaram uma vez!”
+Dedé diz “Olha! Esse aqui é mais rápido ainda!”
 
-#### A gente compra?
+Só que esse tem motor de foguete. E nem saía do chão sozinho. Subia preso embaixo da asa de um avião grandão e era solto lá no alto.
 
-Júlio pergunta “E aí, filho, descobriu do outro avião?”
+Dedé diz “Então depende! Sem foguete é um. Com foguete é outro!”
 
-Dedé diz “Ninguém sabe, pai! O homem nem jogou o outro!”
+#### E qual é o mais rápido?
 
-Júlio pergunta “E o molde, a gente compra?”
+Júlio pergunta “E aí, filho, qual é o mais rápido?”
 
-Dedé diz “Não precisa. Eu já sei dobrar os dois!”
+Dedé pergunta “Depende, pai! Vale foguete ou não vale?”
+
+Júlio pergunta “Foguete? Num avião?”
+
+Dedé diz “Senta aqui que eu te mostro!”
 
 #### O que essa pergunta fez?
 
-Repara que o Júlio não falou que o homem tava mentindo. Nem dava pra saber. Ele só perguntou do avião que não apareceu.
+Repara que o Júlio não falou que o vídeo tava errado. Nem dava pra saber. Ele só perguntou dos aviões que não apareceram.
 
-O resto foi com o Dedé. Ele voltou, viu o que faltava, procurou outra pessoa e comparou. Isso é pensamento crítico. É o que ele vai usar pra fazer um trabalho da escola e, mais pra frente, pra não cair em golpe.
+O resto foi com o Dedé. Ele voltou, viu o que faltava, procurou em outro lugar e comparou. Isso é pensamento crítico. É o que ele vai usar pra fazer um trabalho da escola e, mais pra frente, pra não cair em golpe.
 
-E a tela fez a parte dela. Deixou ele voltar o vídeo e achar gente que fez o mesmo teste em outro lugar.
+E a tela fez a parte dela. Deixou ele voltar o vídeo e entrar num museu que fica em outro país.
 
 #### E se eu não entendo do assunto?
 
@@ -1864,7 +1880,7 @@ E sabe como você percebe que deu certo? Quando ele consegue te explicar com a t
 
 #### Os três jeitos numa pesquisa
 
-Agora olha os três jeitos juntos. Com os aviões de papel, o Júlio procurou e testou do lado do Dedé. Com o vídeo do vendedor, ele fez uma pergunta e saiu. Com o tucano, quem orientou foi a atividade, e a conversa ficou pra depois.
+Agora olha os três jeitos juntos. Com o risco no céu, o Júlio procurou do lado do Dedé. Com o avião mais rápido do mundo, ele fez uma pergunta e saiu. Com o tucano, quem orientou foi a atividade, e a conversa ficou pra depois.
 
 Nos três, quem descobriu foi o filho.
 
