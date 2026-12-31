@@ -1,0 +1,372 @@
+@font-face {
+  font-family: "Nunito";
+  src: url(/patio-do-sol/nunito.woff2);
+  font-weight: 700 900;
+}
+@font-face {
+  font-family: "Baloo 2";
+  src: url(/patio-do-sol/baloo-2.woff2);
+  font-weight: 800;
+}
+:root {
+  --font-display: "Baloo 2", sans-serif;
+  --font-family-sans: Nunito, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body #jogo {
+  font-family: var(--font-family-sans);
+  color: var(--sz-ink);
+  background: var(--sz-ground);
+  display: grid;
+  grid-template-rows: auto minmax(15rem, 1fr) auto;
+  gap: 1rem;
+  height: 100dvh;
+  padding: max(0.9rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1.1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  overflow: auto;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 4px;
+}
+#jogo [hidden] {
+  display: none;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: var(--fx-icone);
+  height: var(--fx-icone);
+}
+header,
+footer,
+nav,
+.nome,
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  justify-content: space-between;
+}
+.nome > svg {
+  background: var(--kz-amarelo);
+  border-radius: var(--fx-raio);
+  width: var(--fx-toque);
+  height: var(--fx-toque);
+  padding: 0.6rem;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+main,
+footer {
+  border-radius: var(--fx-raio);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  background: var(--sz-card);
+}
+main {
+  position: relative;
+  overflow: hidden;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+footer {
+  padding: 0.85rem 1rem 1rem;
+}
+footer section {
+  flex: 1;
+  min-width: min(17rem, 100%);
+}
+#passos {
+  color: var(--kz-azul);
+}
+#aviso {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: var(--fx-raio);
+  padding: 0.55rem 1rem;
+  background: var(--sz-card);
+  text-align: center;
+  width: max-content;
+  max-width: 95%;
+  pointer-events: none;
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, var(--fx-toque));
+  gap: 0.5rem;
+}
+.pad button {
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+}
+.pad #w {
+  grid-column: 2;
+}
+.pad #a {
+  grid-column: 1;
+}
+.acoes {
+  max-width: 100%;
+}
+#correr[aria-pressed="true"] {
+  outline: 3px solid var(--kz-azul);
+}
+#ajuda {
+  position: absolute;
+  inset: 0;
+  background: var(--sz-card);
+  padding: 1.25rem;
+  overflow: auto;
+}
+#ajuda p {
+  margin: 0.9rem 0;
+}
+#espera {
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+}
+#espera svg {
+  display: block;
+  margin: 0 auto 0.9rem;
+}
+#espera button {
+  margin-top: 1rem;
+}
+footer {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) auto auto auto;
+  gap: 1.2rem;
+}
+.acoes,
+.ferramentas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+.acoes {
+  grid-template-columns: 1fr 1fr;
+}
+#empurrar {
+  grid-column: 1 / -1;
+}
+@media (min-width: 1100px) {
+  .ferramentas {
+    grid-template-columns: auto auto;
+  }
+  #reset {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 1050px) {
+  body #jogo {
+    gap: 0.8rem;
+  }
+  .nome > svg,
+  nav svg {
+    display: none;
+  }
+  .nome .kz-titulo {
+    font-size: var(--fx-secao);
+  }
+  .kz-botao {
+    padding-inline: 0.6rem;
+  }
+  footer {
+    grid-template-columns: 1fr auto auto;
+    gap: 0.85rem;
+  }
+  footer section {
+    grid-row: 1 / 3;
+  }
+  .acoes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ferramentas {
+    grid-column: 2 / -1;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 790px), (max-width: 1100px) and (min-resolution: 2dppx) {
+  footer {
+    grid-template-columns: auto 1fr;
+  }
+  footer section {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .ferramentas {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 540px) {
+  header {
+    gap: 0.45rem;
+  }
+  .nome > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-direction: row-reverse;
+  }
+  footer {
+    padding: 0.65rem;
+    gap: 0.8rem;
+  }
+  nav {
+    gap: 0.65rem;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .acoes {
+    grid-template-columns: 1fr;
+  }
+  footer button.kz-botao,
+  nav button.kz-botao {
+    font-size: max(1rem, var(--fx-apoio));
+    padding-inline: 0.4rem;
+  }
+  footer button svg {
+    display: none;
+  }
+  .pad button svg {
+    display: block;
+  }
+  .ferramentas > * {
+    flex: auto;
+  }
+  .pad {
+    grid-template-columns: repeat(3, min(var(--fx-toque), 15vw));
+  }
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  body #jogo {
+    grid-template-columns: 1fr minmax(20rem, 35%);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  header {
+    grid-column: 1 / 3;
+  }
+  main {
+    grid-column: 1;
+  }
+  footer {
+    grid-column: 2;
+    overflow: auto;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+  }
+  footer section {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .acoes {
+    grid-template-columns: 1fr;
+  }
+  .ferramentas {
+    grid-column: 1 / -1;
+  }
+  .acoes svg,
+  .ferramentas svg {
+    display: none;
+  }
+  #espera {
+    grid-column: 1 / 3;
+  }
+}
+#aviso[data-orientacao="true"] {
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+}
+/* Com letra ampliada, só o painel de ações rola. O cenário permanece à vista. */
+@media (orientation: portrait) and (max-width: 790px) {
+  body #jogo {
+    grid-template-rows: auto minmax(10rem, 1fr) auto;
+  }
+  footer {
+    max-height: clamp(12rem, calc(100dvh - 21rem), 56dvh);
+    overflow: auto;
+    align-content: start;
+  }
+  #passos {
+    display: none;
+  }
+  .acoes {
+    grid-row: 2;
+  }
+  .pad {
+    grid-row: 2;
+  }
+}
+@media (orientation: portrait) and (max-width: 540px) {
+  .pad {
+    align-self: center;
+  }
+  [data-sz-large-controls="true"] .nome p {
+    display: none;
+  }
+  [data-sz-large-controls="true"] .pad {
+    grid-template-columns: repeat(2, min(var(--fx-toque), 19vw));
+  }
+  [data-sz-large-controls="true"] .pad #w {
+    grid-column: 1;
+  }
+  [data-sz-large-controls="true"] .pad #a {
+    grid-column: 2;
+  }
+  [data-sz-large-controls="true"] footer section {
+    grid-row: 2;
+  }
+  [data-sz-large-controls="true"] :is(.pad, .acoes) {
+    grid-row: 1;
+  }
+  [data-sz-large-controls="true"] .acoes button {
+    overflow-wrap: anywhere;
+  }
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  footer {
+    gap: 0.75rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 0.65rem;
+  }
+  footer section {
+    grid-row: 2;
+  }
+  footer .pad,
+  footer .acoes {
+    grid-row: 1;
+  }
+  footer button.kz-botao {
+    font-size: max(1rem, var(--fx-apoio));
+    padding-inline: 0.3rem;
+  }
+  #passos {
+    display: none;
+  }
+}
