@@ -238,7 +238,7 @@
       }
       > span {
         margin-inline: -0.375rem;
-        font-size: 0.875rem;
+        font-size: var(--fx-apoio);
       }
     }
   }
