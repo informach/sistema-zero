@@ -50,7 +50,6 @@ export function LessonCelebration({
   courseHref,
   onClose,
 }: LessonCelebrationProps) {
-  const primaryClass = 'sz-btn-gradient min-h-12 text-base'
   const backClass =
     'sz-celebration-return inline-flex min-h-11 items-center justify-center px-4 text-muted-foreground text-sm transition-colors hover:text-foreground'
   const percentAfter = progressAfter.percent
@@ -142,7 +141,7 @@ export function LessonCelebration({
             </div>
             {lastGift && (
               <Link
-                className={cn(primaryClass, 'mt-4 w-full')}
+                className="sz-btn mt-4 min-h-12 w-full"
                 aria-label={'Abrir agora · ' + t.title}
                 href={courseHref + '/ferramentas/' + t.slug}
               >
@@ -154,7 +153,7 @@ export function LessonCelebration({
         <div className="mt-7 flex flex-col items-stretch gap-3">
           <Link
             href={publicationPending ? `${courseHref}#publicar` : (nextHref ?? courseHref)}
-            className={lastGift ? backClass : primaryClass}
+            className={lastGift ? backClass : 'sz-btn-gradient min-h-12 text-base'}
           >
             {publicationPending
               ? 'Conferir publicação do projeto'
