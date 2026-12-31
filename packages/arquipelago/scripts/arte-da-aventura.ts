@@ -1,6 +1,13 @@
 import { createHash } from 'node:crypto'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
+
+import {
+  type ManifestoDaAventura,
+  type Pacote,
+  pacotesDaIlha,
+  type Setor,
+} from '../src/aventura/recursos/manifesto'
 
 const bosque = new Set(
   'cabin bunny deer duck fir log mushhouse panda sheep squirrel treehouse zoo mesaBosque lampiao sapo casco remoTemplo comporta cipo arcoSelva bichoPedra elevador tronco'.split(
@@ -13,8 +20,9 @@ const faisca = new Set(
   ),
 )
 
-export async function arteDaAventura(destino: string) {
-  const grupos: Record<string, Record<string, string>> = {
+export async function arteDaAventura() {
+  const arquivos = new Map<string, Blob>()
+  const grupos: Record<Setor, Record<string, string>> = {
     comum: {},
     faisca: {},
     bosque: {},
@@ -24,13 +32,12 @@ export async function arteDaAventura(destino: string) {
     join(import.meta.dir, '../src/aventura/modelos.json'),
   ).json()
   for (const [id, modelo] of Object.entries(dados)) {
-    if (id === 'hero') continue
+    if (id === 'hero' || id === 'reserva') throw Error('Avatar fora do acervo de cenário')
     const { d, v, n } = JSON.parse(gunzipSync(Buffer.from(modelo, 'base64')).toString())
     if (d.length !== 3 || !d.every(Number.isFinite) || !v.length || v.length !== n.length)
       throw Error('Modelo inválido ' + id)
     grupos[faisca.has(id) ? 'faisca' : bosque.has(id) ? 'bosque' : 'comum']![id] = modelo
   }
-  // Os nove quadros estáticos do protótipo não entram na distribuição.
   grupos.substituto = {
     reserva: Buffer.from(
       await Bun.file(
@@ -38,12 +45,13 @@ export async function arteDaAventura(destino: string) {
       ).arrayBuffer(),
     ).toString('base64'),
   }
-  const pacotes = []
-  for (const [setor, modelos] of Object.entries(grupos)) {
+  const pacotes: Pacote[] = []
+  for (const setor of Object.keys(grupos) as Setor[]) {
+    const modelos = grupos[setor]
     const dados = JSON.stringify(modelos)
     const hash = createHash('sha256').update(dados).digest()
     const arquivo = 'arquivo-' + hash.toString('hex').slice(0, 16) + '.json'
-    await Bun.write(join(destino, arquivo), dados)
+    arquivos.set(arquivo, new Blob([dados], { type: 'application/json' }))
     pacotes.push({
       arquivo,
       setor,
@@ -58,9 +66,13 @@ export async function arteDaAventura(destino: string) {
     target: 'browser',
     format: 'esm',
     minify: true,
-    outdir: destino,
     naming: 'parte-[hash].js',
   })
   if (!worker.success) throw new AggregateError(worker.logs)
-  return { versao: 1, pacotes, worker: worker.outputs[0]!.path.split('/').at(-1) }
+  const codigo = worker.outputs[0]!
+  const nome = basename(codigo.path)
+  arquivos.set(nome, new Blob([codigo], { type: 'text/javascript' }))
+  const manifesto: ManifestoDaAventura = { versao: 1, pacotes, worker: nome }
+  pacotesDaIlha(manifesto, 0)
+  return { arquivos, define: { ARQUIPELAGO_ARTE: JSON.stringify(manifesto) } }
 }

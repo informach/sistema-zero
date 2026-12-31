@@ -1,5 +1,6 @@
 import { basename, resolve, sep } from 'node:path'
 import { isMoradaFile } from '@sistemazero/avatar-quarto/morada/catalog'
+import { arteDaAventura } from '../scripts/arte-da-aventura'
 import { conferirPortosDaArte } from '../scripts/gerar-portos'
 import { ARTE_DA_FAISCA } from '../src/mundo/faisca/arte.generated'
 import { publicacoesDoEnsaio } from './publicacoes-do-ensaio'
@@ -35,13 +36,15 @@ const PNG_DE_UM_PONTO = Uint8Array.from(
   (c) => c.charCodeAt(0),
 )
 
-const arquivosDoJogo = new Map<string, Blob>()
+// Os endereços e os bytes das ilhas seguem o mesmo manifesto do cliente publicado.
+const arte = await arteDaAventura()
+const arquivosDoJogo = arte.arquivos
 
 async function compilar(entrada: string): Promise<Response> {
   const r = await Bun.build({
     entrypoints: [resolve(import.meta.dir, entrada)],
     target: 'browser',
-    define: { 'process.env.NODE_ENV': '"development"' },
+    define: { ...arte.define, 'process.env.NODE_ENV': '"development"' },
   })
   if (!r.success) return new Response(r.logs.join('\n'), { status: 500 })
   for (const o of r.outputs) if (o.kind === 'asset') arquivosDoJogo.set(basename(o.path), o)
