@@ -86,7 +86,7 @@ IMAGENS={
  'Por onde eu começo?':{1:perto('tablet'),2:ver('aviao busca coracao')},
  'Dá pra inventar de tudo?':{1:perto('blocos')},
  'E depois, se eu gostar?':{1:ver('jogar blocos')},
- 'Agora é a vez dele':{1:perto('jogar'),2:perto('aviao')},
+ 'E na hora de jogar?':{1:perto('jogar')},
  'Montar um jogo pro seu filho, em poucas palavras':{1:ver('aviao coracao jogar'),4:perto('chamada')},
 },
 6:{

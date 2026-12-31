@@ -221,7 +221,7 @@ Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e 
 
 ## video-a5-montar · Um jogo com a cara dele
 
-Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez. Cerca de 293 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
+Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez. Cerca de 269 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -256,18 +256,16 @@ Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele
 | 29 | “Se você gostar dessa ideia de criar jogo, aí sim.” | medio-da-professora | Júlio e o Dedé jogando um jogo pronto no sofá. Depois, Júlio na mesa, com os blocos no tablet. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
 | 30 | “E, se não quiser montar nenhum, tá tudo certo também.” | medio-da-professora | Helena fala com o responsável, com leveza. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
 | 31 | “Na primeira vez, vocês jogam juntos.” | medio-da-professora | Júlio e Dedé no sofá. Depois, Júlio de longe. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 32 | “Pai, agora eu vou fazer um pra você! E vai ser bem difícil!” | proximo | Dedé abraça o tablet, com cara de quem já teve uma ideia. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Aplicação |
-| 33 | “E deixa ele fazer.” | medio-da-professora | Dedé mexe no jogo. Um filho mais velho mostra ao adulto um jogo que ele criou. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 34 | “Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.” | medio-da-professora | Rever o avião do Dedé dentro do jogo. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 35 | “A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio.” | medio-da-professora | O adulto monta. O filho joga e depois muda a regra. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 36 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 37 | “E quando a própria conversa acontece pela tela?” | medio-da-professora | Retomar o bolo e voltar a Helena. Encerrar no convite à prática. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 32 | “Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.” | medio-da-professora | Rever o avião do Dedé dentro do jogo. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 33 | “A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio.” | medio-da-professora | O adulto monta. O filho joga, erra e tenta de outro jeito. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 34 | “E sabe como você percebe que deu certo?” | medio-da-professora | Helena sorri. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 35 | “E quando a própria conversa acontece pela tela?” | medio-da-professora | Retomar o bolo e voltar a Helena. Encerrar no convite à prática. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
 - Linha 27. “Criar um jogo”
-- Linha 36. “Faz mais um?”
-- Linha 37. “Uma rodada do seu lado”
+- Linha 34. “Faz mais um?”
+- Linha 35. “Uma rodada do seu lado”
 
 **Dedé** “Pai! Esse jogo tem o meu avião! Quem fez isso?”
 
@@ -286,7 +284,5 @@ Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele
 **Júlio** “E o que te ajudou naquele dia?”
 
 **Dedé** “Contar pra você.”
-
-**Dedé** “Pai, agora eu vou fazer um pra você! E vai ser bem difícil!”
 
 **Último quadro.** Retomar o bolo e voltar a Helena. Encerrar no convite à prática.

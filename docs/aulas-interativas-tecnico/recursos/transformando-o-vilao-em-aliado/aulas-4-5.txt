@@ -319,12 +319,10 @@ i@m Você responde três perguntas: o assunto que ele adora, o que você quer qu
 >Explicação|E depois, se eu gostar?|jogar|Helena
 w@m Se você gostar dessa ideia de criar jogo, aí sim. Depois você se dedica um pouquinho mais e aprende a montar com os blocos, igual o Júlio.|Júlio e o Dedé jogando um jogo pronto no sofá. Depois, Júlio na mesa, com os blocos no tablet.
 w@m E, se não quiser montar nenhum, tá tudo certo também. Escolher um jogo que já existe ajuda do mesmo jeito.|Helena fala com o responsável, com leveza.
->Aplicação|Agora é a vez dele|jogar|Dedé
+>Aplicação|E na hora de jogar?|jogar|Dedé
 i@m Na primeira vez, vocês jogam juntos. Depois, ele joga sozinho e você acompanha de longe, como a gente viu com o trem.|Júlio e Dedé no sofá. Depois, Júlio de longe.
-d@p Pai, agora eu vou fazer um pra você! E vai ser bem difícil!|Dedé abraça o tablet, com cara de quem já teve uma ideia.
-w@m E deixa ele fazer. Pra montar um jogo pra outra pessoa, ele precisa pensar no que ela já sabe, no que vai achar difícil e em como ajudar. Com um filho adolescente, você já pode começar por aqui. Ele monta, e quem joga é você.|Dedé mexe no jogo. Um filho mais velho mostra ao adulto um jogo que ele criou.
 >Fechamento|Montar um jogo pro seu filho, em poucas palavras|estrela|Helena
 p@m Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.|Rever o avião do Dedé dentro do jogo.
-c@m A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar, descobrir e, se quiser, mudar o jogo todo.|O adulto monta. O filho joga e depois muda a regra.
+c@m A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar e descobrir.|O adulto monta. O filho joga, erra e tenta de outro jeito.
 w@m E sabe como você percebe que deu certo? Quando ele termina e fala “Faz mais um?”|Helena sorri.
 e@m E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade “Uma rodada do seu lado”.|Retomar o bolo e voltar a Helena. Encerrar no convite à prática.

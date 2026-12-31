@@ -3488,29 +3488,19 @@
       },
       {
         "t": "onde",
-        "rotulos": ["Na primeira vez", "Nas outras", "Quando ele quiser"],
-        "itens": [
-          "Joguem juntos.",
-          "Ele joga sozinho e você acompanha de longe.",
-          "Ele monta um pra você. Aí, quem joga é você."
-        ]
-      },
-      {
-        "t": "dica",
-        "titulo": "Com um filho adolescente",
-        "texto": "Dá pra começar pelo fim. Ele monta e você testa. Pra fazer um jogo pra outra pessoa, ele precisa pensar no que ela já sabe e no que vai achar difícil.",
-        "icone": "fala"
+        "rotulos": ["Na primeira vez", "Nas outras"],
+        "itens": ["Joguem juntos.", "Ele joga sozinho e você acompanha de longe."]
       },
       {
         "t": "guarda",
         "texto": "Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.",
         "sua": "Escolher o assunto, o que ele vai exercitar e o tamanho do desafio.",
-        "dele": "Jogar, errar, descobrir e, se quiser, mudar o jogo todo.",
+        "dele": "Jogar, errar e descobrir.",
         "sinal": "Deu certo quando ele termina e fala “Faz mais um?”"
       }
     ],
     "fields": [],
-    "letra": 14.8
+    "letra": 15.6
   },
   {
     "id": "cap6",

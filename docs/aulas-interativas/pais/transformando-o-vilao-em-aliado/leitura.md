@@ -1228,7 +1228,7 @@ E dá pra ir um pouquinho além, se você quiser. Esse jogo que orienta pode ter
 
 ### Parte 4 de 4 · Vídeo 4 · Um jogo com a cara dele
 
-Cerca de 5 min
+Cerca de 4 min
 
 #### Esse avião é meu!
 
@@ -1310,19 +1310,15 @@ Se você gostar dessa ideia de criar jogo, aí sim. Depois você se dedica um po
 
 E, se não quiser montar nenhum, tá tudo certo também. Escolher um jogo que já existe ajuda do mesmo jeito.
 
-#### Agora é a vez dele
+#### E na hora de jogar?
 
 Na primeira vez, vocês jogam juntos. Depois, ele joga sozinho e você acompanha de longe, como a gente viu com o trem.
-
-Dedé diz “Pai, agora eu vou fazer um pra você! E vai ser bem difícil!”
-
-E deixa ele fazer. Pra montar um jogo pra outra pessoa, ele precisa pensar no que ela já sabe, no que vai achar difícil e em como ajudar. Com um filho adolescente, você já pode começar por aqui. Ele monta, e quem joga é você.
 
 #### Montar um jogo pro seu filho, em poucas palavras
 
 Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.
 
-A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar, descobrir e, se quiser, mudar o jogo todo.
+A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar e descobrir.
 
 E sabe como você percebe que deu certo? Quando ele termina e fala “Faz mais um?”
 

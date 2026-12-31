@@ -7309,7 +7309,7 @@
       "clipe": "video-a5-montar",
       "aula": 5,
       "titulo": "Um jogo com a cara dele",
-      "duracaoEstimadaS": 293,
+      "duracaoEstimadaS": 269,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["controle"],
@@ -7384,15 +7384,6 @@
         },
         {
           "ancora": "O jogo não resolve a raiva de ninguém, e nem é pra isso.",
-          "plano": "medio-da-professora"
-        },
-        {
-          "ancora": "Pai, agora eu vou fazer um pra você! E vai ser bem difícil!",
-          "plano": "proximo",
-          "alvo": "dede-inventor"
-        },
-        {
-          "ancora": "E deixa ele fazer.",
           "plano": "medio-da-professora"
         }
       ],
@@ -7765,30 +7756,6 @@
           "detalhe": "Júlio e Dedé no sofá. Depois, Júlio de longe."
         },
         {
-          "ancora": "Pai, agora eu vou fazer um pra você! E vai ser bem difícil!",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "Pai, agora eu vou fazer um pra você! E vai ser bem difícil!",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé abraça o tablet, com cara de quem já teve uma ideia."
-        },
-        {
-          "ancora": "E deixa ele fazer.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "E deixa ele fazer.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé mexe no jogo. Um filho mais velho mostra ao adulto um jogo que ele criou."
-        },
-        {
           "ancora": "Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.",
           "alvo": "helena",
           "pose": "apresentar",
@@ -7810,7 +7777,7 @@
           "ancora": "A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O adulto monta. O filho joga e depois muda a regra."
+          "detalhe": "O adulto monta. O filho joga, erra e tenta de outro jeito."
         },
         {
           "ancora": "E sabe como você percebe que deu certo?",
@@ -7922,7 +7889,7 @@
         },
         {
           "funcao": "Aplicação",
-          "texto": "Agora é a vez dele",
+          "texto": "E na hora de jogar?",
           "arte": "jogar",
           "foco": "Dedé",
           "ancora": "Na primeira vez, vocês jogam juntos.",
@@ -7934,7 +7901,7 @@
           "arte": "estrela",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.",
-          "linha": 34
+          "linha": 32
         }
       ]
     },
