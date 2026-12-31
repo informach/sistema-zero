@@ -55,7 +55,7 @@ function track(node,c,r){
  });
  var loco=el('i','jt-loco');loco.innerHTML=svgBox(174,134,V.loco());train.insertBefore(loco,train.firstChild);
  if(n>6){
- if(length<Math.ceil((n+1)/2))place(train,r,12,208,366,326);
+ if(length<Math.ceil((n+1)/2)){place(train,r,12,226,366,322);place(S.view.host,r,277,69,99,121);}
  var cars=Array.from(train.children);
  cars.forEach(function(car,i){
  if(i%length===0){
@@ -100,12 +100,15 @@ function prepareRoad(opts,host,c,r){
  var list=Array.from(opts.children),last=c.picked!==undefined?c.picked:(c.missed||[]).slice(-1)[0];
  var index=Math.max(0,list.findIndex(function(b){return String(last)===b.textContent;}));
  var cols=r.m?6:r.x*1013<860?9:17,rows=Math.ceil(list.length/cols);
- var W=S.view.w,H=S.view.h,gap=W/cols,diam=Math.min(gap-6,H*.106,84);
+ var W=S.view.w,H=S.view.h;
+ // Reserva a curva e a metade do corpo nas pontas, com alvos de pelo menos 44 px.
+ var edge=Math.min(rows===1?Math.min(94,H*.137):W*.062,Math.max(0,(W-cols*48)/2));
+ var gap=(W-edge*2)/cols,diam=Math.max(44,Math.min(gap-5,H*.106,84));
  var first=H*(rows>1?.486:.704),step=H*.42/(rows-1||1);
  var road='',route='',prev;
  list.forEach(function(b,i){
  var row=Math.floor(i/cols),col=i%cols;
- var x=(row%2?cols-col-.5:col+.5)*gap,y=first+row*step;
+ var x=edge+(row%2?cols-col-.5:col+.5)*gap,y=first+row*step;
  var bend=row>0&&!col,side=row%2?1:-1;
  var link=bend?' C'+(x+side*gap*.54)+' '+prev.y+' '+(x+side*gap*.54)+' '+y+' ':(i?' L':'M');
  road+=link+x+' '+y;
@@ -124,7 +127,7 @@ function prepareRoad(opts,host,c,r){
  });
  var lane=layer(opts,'jt-lane'),thick=diam+10;
  lane.innerHTML=svgBox(W,H,V.P(road,'none','stroke="#142d53" stroke-width="'+(thick+6)+'" stroke-linecap="round"')+V.P(road,'none','stroke="#fff0be" stroke-width="'+thick+'" stroke-linecap="round"')+V.P(road,'none','stroke="#be833a" stroke-width="4" stroke-dasharray="5 6"'));
- var size=rows===1?Math.min(224,H*.32):Math.min(step-diam-15,H*.116);
+ var size=rows===1?Math.min(224,H*.32,edge*2+gap):Math.min(step-diam-22,H*.116,edge*2+gap);
  size=Math.max(46,size);
  host.style.cssText='width:'+size+'px;height:'+size+'px;offset-anchor:50% 100%;offset-rotate:0deg;offset-path:path("'+route+' l.01 0")';
  if(last!==undefined){
@@ -181,13 +184,13 @@ function composePlay(root,c,stage){
  var cap=(m?long?165:126:type==='vf'?138:type==='reta'?146:102)*r.y;
  var msg=v.message;
  if(long)msg.classList.add('jt-verbose');
- for(var fs=parseFloat(window.getComputedStyle(msg).fontSize);fs>15&&msg.offsetHeight>cap;fs--)msg.style.fontSize=(fs-1)+'px';
+ if(long)for(var fs=parseFloat(window.getComputedStyle(msg).fontSize);fs>15&&msg.offsetHeight>cap;fs--)msg.style.fontSize=(fs-1)+'px';
  c.narration=v.message.textContent;
  stage.hidden=!c.piece;stage.className='szt-stage jt-scroll';
  if(c.piece){
  place(stage,r,sx,m?239:182,sw,m?220:245);
  if(type==='vf')place(stage,r,m?long?138:14:long?36:285,m?long?287:275:88,m?long?238:362:long?422:440,m?168:146);
- if(type==='digitar')place(stage,r,m?long?127:56:317,m?long?267:229:264,m?long?226:278:282,m?long?46:55:76);
+ if(type==='digitar')place(stage,r,m?long?127:56:317,m?long?271:229:264,m?long?226:278:282,m?long?43:55:76);
  if(type!=='tocar'&&type!=='vf'&&type!=='digitar')place(stage,r,sx,m?220:174,sw,m?69:94);
  stylePiece(stage,c.piece);
  }
@@ -198,7 +201,7 @@ function composePlay(root,c,stage){
  place(panel,r,m?small?102:32:282,m?small?251:214:213,m?small?276:326:360,m?small?134:157:244);
  place(typed,r,m?small?124:46:304,m?small?c.piece?310:270:c.piece?282:230:c.piece?333:254,m?small?232:298:316,m?56:102);
  fitDigits(typed);
- place(keys,r,m?15:690,m?422:198,m?360:282,m?207:338);
+ place(keys,r,m?15:690,m?416:198,m?360:282,m?225:338);
  place(row,r,m?15:690,m?663:558,m?360:282,m?59:68);
  return;
  }
@@ -248,7 +251,7 @@ export const classicCss = String.raw`
 .jt-classic .szt-host.jt-personal{animation:jt-breathe 2.6s infinite}
 .jt-classic.jt-right .szt-host.jt-personal,.jt-champion{animation:jt-pop .46s 2}
 .jt-classic.jt-wrong .szt-host.jt-personal{animation:jt-tilt .4s}
-.jt-classic .szt-stage[data-kind=plano] .szp-plane{outline:12px solid #ffe9b3;box-shadow:0 0 0 16px #142d53;margin:28px;padding:0}
+
 .jt-ordenar.jt-classic .jt-stump small{white-space:nowrap}
 .jt-classic .szt-answers,.jt-classic .szm-keys{grid-template-columns:repeat(var(--choices,3),minmax(0,1fr));align-items:center;justify-items:center;gap:calc(12 * var(--u));padding:0}
 .jt-classic .szt-ans,.jt-classic .jt-board,.jt-classic .szp-number,.jt-classic .szp-summary,.jt-award{font:inherit;background:#fff;color:#142d53;border:4px solid #142d53;border-radius:calc(20 * var(--u));box-shadow:inset 0 0 0 5px #edbe82,inset 0 0 0 8px #142d53,0 6px #142d5338;display:grid;place-items:center;position:relative;font-size:max(19px,calc(48 * var(--u)));line-height:1;padding:10px}
@@ -258,7 +261,7 @@ export const classicCss = String.raw`
 .jt-classic .szt-ans.ok{animation:jt-pop .45s;transform:scale(1.07);filter:drop-shadow(0 0 10px #ffdf4a)}
 .jt-classic .szt-ans:active{transform:translateY(4px)}
 .jt-stock{position:absolute;inset:0;pointer-events:none;z-index:0;display:block}.jt-stock svg,.jt-loco svg{overflow:visible}
-.jt-classic .szt-ans>span:not(.jt-stock),.jt-car span:not(.jt-stock){position:relative;z-index:1}
+.jt-classic .szt-ans>span:not(.jt-stock),.jt-car span:not(.jt-stock,.jt-rail){position:relative;z-index:1}
 .jt-classic .szt-ans.jt-word{font-size:max(15px,calc(21 * var(--u)));overflow-wrap:anywhere}
 .jt-classic .jt-picture .jt-art{height:calc(62 * var(--u));width:100%}
 .jt-classic .jt-picture .jt-tag{font-size:max(15px,calc(16 * var(--u)));padding:2px 5px;overflow-wrap:anywhere}
@@ -277,9 +280,8 @@ export const classicCss = String.raw`
 .jt-sequencia .jt-painted .jt-tag{position:absolute!important;top:98%;color:#142d53;font-size:max(15px,calc(16 * var(--u)));padding:2px 4px;border-width:2px;max-width:none;white-space:nowrap}
 .jt-sequencia .jt-car.jt-painted{margin-bottom:29px}
 .jt-sequencia .jt-long{row-gap:8px;border:0;box-shadow:none;align-content:space-evenly}
-.jt-rail{position:absolute;left:0;bottom:-8px;height:10px;border-top:4px solid #48302a;background:repeating-linear-gradient(90deg,#925737 0 16px,transparent 16px 22px);z-index:-1}
-.jt-sequencia .jt-long .jt-car:not(.jt-painted):not(.jt-picture){margin-bottom:14px}
-.jt-sequencia .jt-long .jt-loco{margin-bottom:14px}
+.jt-sequencia .szm-train .jt-rail{position:absolute;left:0;bottom:-8px;height:10px;border-top:4px solid #48302a;background:repeating-linear-gradient(90deg,#925737 0 16px,transparent 16px 22px);z-index:-1}
+.jt-sequencia .jt-long :is(.jt-car,.jt-loco){margin-bottom:14px}
 .jt-sequencia .jt-long:has(.jt-painted,.jt-picture) :is(.jt-car,.jt-loco){margin-bottom:34px}
 .jt-sequencia .jt-long .jt-tag{margin-top:9px}
 .jt-sequencia .szt-answers .szt-ans{padding:0;aspect-ratio:116/128}
@@ -315,7 +317,8 @@ export const classicCss = String.raw`
 .jt-vf .szt-answers .szt-ans{color:white;font-size:max(18px,calc(41 * var(--u)));background:#5e95ff;box-shadow:0 6px #142d5344,inset 0 -12px #142d532b;width:33%;max-width:none;height:95%;transform:rotate(-3deg)}
 .jt-vf .szt-answers .szt-ans+button{background:#fc924c;transform:rotate(3deg)}
 .jt-vf .szt-ans:after{content:'';position:absolute;top:100%;background:#b07845;width:9%;height:55%;border:4px solid #142d53;border-radius:0 0 7px 7px}
-.jt-vf .szt-stage:before{content:'';position:absolute;top:-40%;height:52%;left:22%;width:56%;border-inline:5px solid #142d53;z-index:-1}
+.jt-vf .szt-stage:before{content:'';position:absolute;bottom:88%;height:55%;left:22%;width:56%;border-inline:5px solid #142d53;z-index:-1}
+.jt-vf .szt-q{z-index:3}.jt-vf .szt-host.jt-personal{pointer-events:none}
 .jt-vf .szt-stage[data-kind=numero]{overflow:visible;isolation:isolate}
 .jt-vf .szt-stage .szp-number{width:100%;height:88%;margin:0;max-width:none}
 .jt-montar .szm-train{align-content:flex-end;gap:4px;align-items:end;padding:0 4%;z-index:1}
@@ -372,6 +375,7 @@ export const classicCss = String.raw`
 .jt-montar .jt-stacked .jt-coin{width:14%}
 .jt-montar .jt-coin{max-width:calc(64 * var(--u))}
 .jt-montar .jt-price .jt-board{padding:10px;font-size:17px}
+ .jt-vf .szt-stage:before{height:32%}
 .jt-vf .szt-answers .szt-ans{width:48%;height:75%;padding:3px;font-size:clamp(17px,5cqw,24px)}
 .jt-montar .jt-actions{flex-direction:row}.jt-montar .jt-actions button:first-child{width:44%}
 .jt-classic .szt-answers .szt-ans{border-radius:14px}
@@ -379,6 +383,7 @@ export const classicCss = String.raw`
 .jt-sequencia .szt-answers .szt-ans{width:87%;max-width:92px;min-height:44px}
 .jt-sequencia .jt-long .jt-car,.jt-sequencia .jt-long .jt-loco{max-height:calc(70 * var(--y))}
 .jt-sequencia .jt-long .jt-tag{margin-top:6px}
+.jt-sequencia .jt-long:has(.jt-painted,.jt-picture) :is(.jt-car,.jt-loco){margin-bottom:30px}
 .jt-sequencia .jt-long .jt-car.jt-painted .jt-tag{letter-spacing:-.35px}
 .jt-classic .jt-packed-options .szt-ans{height:calc(68 * var(--u))}
 .jt-classic .jt-packed-options{gap:6px}

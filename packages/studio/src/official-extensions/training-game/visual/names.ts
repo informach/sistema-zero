@@ -37,12 +37,25 @@ Object.assign(keys, {
   quadrado: 'quadrado',
   triangulo: 'triangulo',
 })
+// O catálogo repete a moldura em mais de 200 SVGs. No motor, cada desenho
+// carrega só o miolo e o índice da moldura, inclusive o fill específico do grupo.
+const frames: string[] = []
+const shapes = Object.fromEntries(
+  Object.entries({ ...drawings, ...common }).map(([id, svg]) => {
+    const prefix = svg.match(/^<svg[^>]+><g[^>]+>/)?.[0]
+    if (!prefix || !svg.endsWith('</g></svg>')) throw Error('Moldura desconhecida: ' + id)
+    if (!frames.includes(prefix)) frames.push(prefix)
+    return [id, [frames.indexOf(prefix), svg.slice(prefix.length, -10)]]
+  }),
+)
 export function dictionarySource(family: boolean) {
   return (
     'var JT_NAMES=' +
     JSON.stringify(family ? {} : keys) +
     ', JT_IMAGES=' +
-    JSON.stringify(family ? {} : { ...drawings, ...common }) +
+    JSON.stringify(family ? {} : shapes) +
+    ', JT_FRAMES=' +
+    JSON.stringify(family ? [] : frames) +
     ';' +
     String.raw`
 function plain(v){return String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');}
@@ -87,7 +100,7 @@ function choiceName(text){
  return d;
 }
 function artFor(d){
- var id=d.id,base=JT_IMAGES[id]||SVG[id],colour=d.colour||'#558cff';
+ var id=d.id,art=JT_IMAGES[id],base=art?JT_FRAMES[art[0]]+art[1]+'</g></svg>':SVG[id],colour=d.colour||'#558cff';
  var shapes={circulo:'<circle cx="54" cy="44" r="39"/>',quadrado:'<rect x="15" y="5" width="78" height="78" rx="9"/>',triangulo:'<path d="M54 6L99 81H9Z"/>',camiseta:'<path d="M33 7Q54 25 75 7L103 26 88 45 79 39V83H29V39L20 45 5 26Z"/>'};
  if(Object.prototype.hasOwnProperty.call(shapes,id))return '<svg viewBox="0 0 108 88" stroke="#142d53" stroke-width="4" fill="'+colour+'">'+shapes[id]+'</svg>';
  if(!base)return '';

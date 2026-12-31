@@ -46,8 +46,8 @@ function stylePiece(stage,p){
  }
  if(p.kind==='plano'){
  for(var k=0;k<=10;k++){
- var x=el('b','',k);x.style.left=k*10+'%';x.style.top='104%';node.appendChild(x);
- if(k){var y=el('b','',k);y.style.left='-8%';y.style.top=100-k*10+'%';node.appendChild(y);}
+ var x=el('b','',k);x.style.left=k*10+'%';x.style.top='calc(100% + 15px)';node.appendChild(x);
+ if(k){var y=el('b','',k);y.style.left='-17px';y.style.top=100-k*10+'%';node.appendChild(y);}
  }
  }
  if(p.kind==='grafico'){
@@ -132,9 +132,8 @@ export const questionCss = String.raw`
 .jt-classic .szp-plane{background-color:#ffe9b3;background-image:linear-gradient(#b58b59 1px,transparent 1px),linear-gradient(90deg,#b58b59 1px,transparent 1px)!important;width:calc(244 * var(--u));height:calc(174 * var(--u));margin:26px;border:3px solid}
 .jt-classic .szp-plane b{font-size:15px}
 .jt-classic .szt-stage[data-kind=plano] .szp-plane{height:calc(100% - 60px);width:min(calc(100% - 65px),calc(235 * var(--u)));margin:19px 26px 36px 34px}
-.jt-classic .szt-stage[data-kind=plano] b{font-size:14px}
-.jt-classic .szt-stage[data-kind=plano] b[style*="104%"]{top:calc(100% + 15px)!important}
-.jt-classic .szt-stage[data-kind=plano] b[style*="-8%"]{left:-17px!important}
+.jt-classic .szt-stage[data-kind=plano] b{font-size:14px;line-height:1;color:#142d53}
+
 .jt-classic .szp-dot{background:#ed5d57;outline:2px solid #142d53}
 .jt-classic .szp-bars{gap:14px;height:159px;border-bottom:4px solid}
 .jt-classic .szp-bars div{position:relative;font-size:0;border:3px solid #142d53}

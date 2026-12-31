@@ -133,7 +133,8 @@ describe('motor do Jogo de Treino', () => {
       })
     })
     expect(api).toBeDefined()
-    // Cada item aparece como botão; a resposta esperada é uma caixa por item.
+    expect(status()).toContain('cesto')
+    // No cenário inicial, cada item tem um cesto de destino.
     const items = buttons().filter((b) => b.getAttribute('aria-label')?.startsWith('Item '))
     expect(items).toHaveLength(4)
     for (const item of items) {
@@ -141,7 +142,7 @@ describe('motor do Jogo de Treino', () => {
       item.click()
       const box = name.includes('vermelho') ? 'A' : 'B'
       buttons()
-        .find((b) => b.getAttribute('aria-label') === `Caixa ${box}`)
+        .find((b) => b.getAttribute('aria-label') === `Cesto ${box}`)
         ?.click()
     }
     byText('Conferir')?.click()
@@ -244,6 +245,18 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
       expect(status(), `resposta ${right}`).toContain('Isso!')
       win.SZTreino?.disposeAll?.()
     }
+  })
+
+  test('o erro de verdadeiro ou falso repete a proposta com vírgula sem trocar o valor', () => {
+    boot((api) => api.jogo({ regra: () => api.certa(0.7), rodadas: () => api.responder('vf', 4) }))
+    const prompt = status()
+    expect(prompt).toStartWith('A resposta é ')
+    expect(prompt).not.toMatch(/\d\.\d/)
+    const truth = prompt === 'A resposta é 0,7?'
+    byText(truth ? 'Falso' : 'Verdadeiro')?.click()
+    expect(status()).toBe(prompt + ' Quase. Tente outra vez.')
+    byText(truth ? 'Verdadeiro' : 'Falso')?.click()
+    expect(status()).toBe('Isso! A resposta é 0,7.')
   })
 
   test('pausar logo depois de acertar não trava: a próxima rodada espera o Continuar', async () => {
@@ -504,6 +517,7 @@ describe('motor do Jogo de Treino: defeitos consertados', () => {
     api.resume()
     expect(ends).toBe(1)
     expect(document.body.textContent).toContain('Você jogou 1 rodada')
+    expect(document.querySelector('.jt-award p')?.textContent).toBe('1 de primeira.')
     expect(byText('Jogar de novo') === undefined).toBe(false)
   }, 10000)
 

@@ -59,7 +59,8 @@ MECH.caixas=function(root,c,respond){
  c.placed=c.placed||{};c.delivery=c.delivery||[];
  var pending=items.map(function(t,i){return i;}).filter(function(i){return !c.placed[i];});
  var scene=readyId(S.look.scene),kind=(V.LUGAR[scene]||[])[1]||'carga',basket=kind==='cesto';
- if(basket&&!c.feedback&&!c.authored)S.view.message.textContent='Me ajuda a separar? Cada coisa tem o seu cesto.';
+ if(basket&&!c.feedback&&!c.authored)c.narration=S.view.message.textContent='Me ajuda a separar? Cada coisa tem o seu cesto.';
+ else c.narration=S.view.message.textContent;
  var farm=basket&&readyId(S.look.host)==='gata';
  var air=readyId(S.look.host)==='aviao',many=items.length>4;
  if(many&&air&&!m)bubble(r,654,72,325,42,true);
@@ -69,9 +70,9 @@ MECH.caixas=function(root,c,respond){
  if(air){
  actor(r,[win,!!returned.length,many].join('-'),function(){
  if(win)return (m?'':V.P('M60 330h170M30 380h120M90 432h90M70 560h130','none','stroke="white" stroke-width="10" stroke-linecap="round" opacity=".75"'))+V.E(r.w*.5,r.h*.94,r.w*.31,16,'#000','opacity=".18"')+V.em(m?8:168,m?225:176,m?.58:1.06,V.aviao({voa:1,id:'cargo'}),{gira:-9,an:'jv-voa'});
- var a=m?12:62,y=m?176:104,s=m?.58:.74; if(returned.length&&!m){a=66;y=112;s=.74;}
- if(many){s*=.54;a=m?r.w/2-310*s:254;y=m?158:88;}
- return V.E(r.w*.5,many?m?248:242:Math.max(m?368:361,y+272*s),300*s,17*s,'#000','opacity=".2"')+V.em(a,y,s,V.aviao({id:'cargo'}),{gira:returned.length?-4:0,an:returned.length?'jv-roda':'jv-boia'})+(returned.length?V.em(m?49:many?295:400,m?175:110,m?.42:.9,V.MARCA.duvida()):'');
+ var a=m?12:73,y=m?176:140,s=m?.58:.79; if(returned.length&&!m){a=84;y=148;s=.76;}
+ if(many){s=m?.31:.52;a=m?r.w/2-310*s:246;y=m?166:98;}
+ return V.E(a+310*s,many?m?248:242:Math.max(m?368:361,y+272*s),300*s,17*s,'#000','opacity=".2"')+V.em(a,y,s,V.aviao({id:'cargo'}),{gira:returned.length?-4:0,an:returned.length?'jv-roda':'jv-boia'})+(returned.length?V.em(m?49:many?164:31,m?175:110,m?.42:.9,V.MARCA.duvida()):'');
  });
  }else if(farm)actor(r,'farm-'+win,function(){return V.em(m?262:8,m?70:240,m?.37:1.06,V.gato({cara:win?'festa':'alegre',num:''}),{an:win?'jv-voa':'jv-respira'});});
  else personalHost(r,m?84:310,m?165:80,m?222:370,m?187:235);

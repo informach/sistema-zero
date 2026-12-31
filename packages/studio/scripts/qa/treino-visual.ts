@@ -172,7 +172,13 @@ try {
       true,
     )
     await shot('JtSepara' + suffix)
+    await expect(page.getByRole('status')).toContainText('cesto')
+    expect(await page.evaluate(() => document.documentElement.dataset.spoken)).toContain('cesto')
     expect(await page.locator('.jt-item svg').count()).toBe(mobile ? 6 : 5)
+    await openGame('caixas', rules.caixas, false, true)
+    await expect(page.getByRole('status')).toContainText('cesto')
+    expect(await page.evaluate(() => document.documentElement.dataset.spoken)).toContain('cesto')
+    await shot('Cestos' + suffix)
     for (const type of ['tocar', 'sequencia', 'ordenar', 'reta', 'vf', 'digitar', 'montar']) {
       try {
         await openGame(type)
@@ -374,6 +380,7 @@ try {
           await expect(page.getByRole('status')).toContainText('Boa escolha!')
           await expect(page.getByRole('status')).toContainText('foi ficando menor')
           expect(await page.locator('.szt-host').getAttribute('data-pose')).toBe(pose)
+          await expect(button('Pensar no próximo treino')).toHaveCSS('border-top-style', 'solid')
           await take(4)
           await expect(button('Jogar de novo')).toBeVisible({ timeout: 5500 })
           await shot('Fim' + suffix)
@@ -426,9 +433,13 @@ try {
     await page.setViewportSize({ width, height })
     try {
       const spoken = () => page.evaluate(() => document.documentElement.dataset.spoken)
-      const long =
+      const groups =
         'A turma juntou seis sacolas com sete figurinhas em cada uma. Se ninguém tirou nenhuma figurinha, quantas figurinhas a turma tem ao todo?'
       for (const type of ['vf', 'digitar', 'reta']) {
+        const long =
+          type === 'reta'
+            ? 'A turma juntou seis sacolas com a mesma quantidade de figurinhas em cada uma. São 42 ao todo. Quantas figurinhas há em cada sacola?'
+            : groups
         await openGame(type, rules[type] + ';g.perguntar(' + JSON.stringify(long) + ')')
         if (type === 'vf') await tap('Falso')
         if (type === 'digitar') {
@@ -478,6 +489,7 @@ try {
           const r = el.getBoundingClientRect()
           return { x: r.left + r.width / 2, y: r.bottom }
         })
+      await photo('Inicio-' + label)
       const before = await pos()
       const wrong = button('−0,9'),
         target = await wrong.boundingBox()
@@ -531,6 +543,23 @@ try {
       await shot('Vagoes-' + label)
       for (const spec of ['"balanca",12,"?"', '"plano",5,8', '"dinheiro",37,0']) {
         await openGame('tocar', 'g.certa(12);g.mostrar(' + spec + ')')
+        if (spec.includes('plano')) {
+          const inside = await page.locator('.szp-plane').evaluate((plane) => {
+            const panel = plane.parentElement!.getBoundingClientRect()
+            return (
+              Array.from(plane.querySelectorAll('b')).every((t) => {
+                const box = t.getBoundingClientRect()
+                return (
+                  box.left > panel.left &&
+                  box.bottom < panel.bottom &&
+                  box.top > panel.top &&
+                  box.right < panel.right
+                )
+              }) && getComputedStyle(plane).outlineStyle === 'none'
+            )
+          })
+          expect(inside, 'eixos do plano').toBe(true)
+        }
         await shot('Painel-' + spec.split('"')[1] + label)
       }
     } catch (e) {
