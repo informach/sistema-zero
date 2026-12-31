@@ -188,6 +188,7 @@ export function EscolhaKids({
           ? 'flex flex-col items-start gap-3'
           : 'sz-card flex flex-col items-start gap-3 p-5 [overflow-wrap:anywhere]'
       }
+      data-escolha-kids={request || message ? undefined : true}
       aria-busy={busy}
     >
       {!request && !message ? (
@@ -391,7 +392,7 @@ function PedidosDaConta({
       setNotice(
         decision === 'later'
           ? 'Pedido encerrado. Você pode rever os acessos em Minha família.'
-          : 'Pedido conferido. O Kids vai atualizar a tela quando a criança voltar.',
+          : 'Pedido conferido. A criança já pode tentar abrir de novo.',
       )
     } catch {
       setRetry((n) => n + 1)
@@ -434,6 +435,10 @@ function PedidosDaConta({
           ) : (
             <>
               <EscolhaKids request={item} done={() => decide(item.id, 'checked')} />
+              <p className="text-sm text-muted-foreground">
+                “Já conferi” encerra o pedido sem mudar o acesso. Se escolher “Agora não”, o Kids
+                aguarda sete dias para aceitar outro pedido de acesso deste perfil.
+              </p>
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   className="sz-btn-outline"
