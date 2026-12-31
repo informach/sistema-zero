@@ -708,6 +708,7 @@ export function SceneWorkshop({
        */}
       <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden max-[899px]:flex-col max-[899px]:overflow-y-auto">
         <div
+          data-modo={mode}
           className={`mld-workshop-stage flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden max-[899px]:flex-none ${mode === 'animation' ? 'max-[899px]:h-[500px] max-[899px]:min-h-[500px]' : mode === 'paint' ? 'max-[899px]:h-[492px] max-[899px]:min-h-[492px]' : 'max-[899px]:h-[420px] max-[899px]:min-h-[420px]'}`}
         >
           <SceneWorkspaceAreas workshop={workshop} />

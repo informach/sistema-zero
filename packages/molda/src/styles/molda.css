@@ -5313,4 +5313,9 @@
   [data-molda-theme] .mld-original .mld-axis-legend {
     display: none;
   }
+  /* No tablet em pé a mesa e as peças rolam juntas: a mesa ocupa a altura toda que há. */
+  [data-molda-theme] .mld-original .mld-workshop-stage:not([data-modo="animation"]) {
+    height: 100%;
+    min-height: 0;
+  }
 }
