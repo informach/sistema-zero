@@ -2160,7 +2160,7 @@ E, já que o bichinho foi parar num jogo, na próxima aula a gente vai ver o que
 
 ## 9. O que a criança descobre quando alguém joga?
 
-Jogar o jogo que o filho inventou, dar uma pista contando a própria dúvida e escolher uma aula que ensina a criar jogos.
+Jogar na tela o jogo que o filho inventou, dar uma pista contando o que aconteceu com você e escolher uma aula que ensina a criar jogos.
 
 Esta aula tem três vídeos, um para cada parte.
 
@@ -2176,11 +2176,13 @@ Quando o André, meu filho, era pequeno, gostava muito de jogar. Um dia, o Júli
 
 Quem joga procura a resposta. Quem inventa o jogo precisa imaginar uma regra, explicar pra alguém, ver o que a pessoa entendeu e consertar. É quase tudo o que a gente viu até aqui, numa brincadeira só.
 
+E, na tela, isso acontece rapidinho. Ele inventa, você joga, ele muda uma coisa com o dedo e vocês jogam de novo.
+
 O primeiro jeito é fazer junto. E aqui a sua parte é a mais gostosa. Um jogo só existe quando alguém joga, e esse alguém é você.
 
 #### Quatro lugares pra procurar
 
-A Debinha desenhou um jogo no tablet. São quatro lugares. Duas árvores e duas pedras. Uma árvore e uma pedra ficam perto da água. O filhote tá escondido em um deles.
+A Debinha inventou um jogo no tablet. Ela desenhou quatro lugares com o dedo. Duas árvores e duas pedras. Uma árvore e uma pedra ficam perto da água. Aí ela puxou um filhote de dinossauro pra trás de um deles, e ele sumiu.
 
 Debinha diz “Pai, acha o filhote pela pista! Não vale chutar!”
 
@@ -2202,7 +2204,7 @@ Debinha diz “Achou! Agora é sua vez de esconder!”
 
 #### Agora quem esconde é o pai
 
-Júlio diz “Escondi! Ele tá atrás de uma pedra.”
+Júlio diz “Fecha o olho! Pronto, escondi. Ele tá atrás de uma pedra.”
 
 Debinha diz “Tem duas pedras, pai! Fala mais uma coisa!”
 
@@ -2216,7 +2218,7 @@ Olha quanta coisa numa brincadeira de cinco minutos. Quando a Debinha procura, e
 
 E, quando ela esconde, precisa imaginar o que o pai vai entender. Foi vendo ele em dúvida entre dois lugares que ela descobriu o que tinha faltado. Na escola, é assim que se percebe que uma explicação ficou pela metade.
 
-E a tela fez a parte dela. Deu pra desenhar os lugares, mudar uma pedra de posição e jogar de novo, sem começar tudo outra vez.
+E a tela fez a parte dela. O filhote ficou escondido de verdade, atrás do desenho. E, pra virar um jogo novo, foi só arrastar uma pedra pra outro canto. Ninguém precisou desenhar tudo outra vez.
 
 #### Avisar ou jogar?
 
@@ -2226,7 +2228,7 @@ Ele jogou de verdade e contou a dúvida dele. “Eu posso ir na pedra ou na árv
 
 #### Como jogar o jogo que ele inventou?
 
-Na sua casa, joga do jeito que ele explicar, mesmo que a regra esteja esquisita. Se ele nunca inventou um jogo, começa por esse. São quatro cartas e uma pista, na tela ou no papel.
+Na sua casa, joga do jeito que ele explicar, mesmo que a regra esteja esquisita. E, se ele nunca inventou um jogo, começa por esse. Abre no tablet ou no computador um programa de desenho ou daqueles de fazer slides. Desenhem quatro lugares e escondam um bichinho atrás de um deles.
 
 Se ficar em dúvida, conta a sua dúvida em voz alta e espera. Se ele quiser mudar a regra no meio, deixa. Muda e joga outra vez.
 
@@ -2234,7 +2236,7 @@ E troca de lugar com ele. Agora você esconde e ele procura. As crianças adoram
 
 #### E se eu não gosto de jogar?
 
-E se você não gosta de jogar nem jogo de carta? Então vira o juiz. Chama o irmão, a prima ou a avó pra jogar, senta do lado e vai perguntando sobre as decisões dele. “Por que você escondeu aí?” “E se ela achar de primeira, ganha o quê?” Pra responder, ele também precisa pensar na regra.
+E se você não gosta de jogar nem um pouquinho? Então vira o juiz. Chama o irmão, a prima ou a avó pra jogar, senta do lado e vai perguntando sobre as decisões dele. “Por que você escondeu aí?” “E se ela achar de primeira, ganha o quê?” Pra responder, ele também precisa pensar na regra.
 
 #### E com um filho adolescente?
 
@@ -2244,67 +2246,71 @@ Com um filho mais velho, pede um desafio dentro do jogo que ele já ama. Muitos 
 
 Então, guarda assim. Quando seu filho inventa um jogo, fazer junto é jogar de verdade.
 
-A sua parte é jogar e contar a sua dúvida. A parte dele é perceber o que faltou na regra.
+A sua parte é jogar e contar a sua dúvida. A parte dele é perceber o que faltou na regra. E a tela deixa mudar e jogar de novo na hora.
 
 E sabe como você percebe que deu certo? Quando ele fala “Peraí, vou mudar uma coisa” e te chama pra jogar de novo.
 
-### Parte 2 de 3 · Vídeo 2 · Em qual ilha o avião pousou?
+### Parte 2 de 3 · Vídeo 2 · Bati e nem vi no quê
 
-Cerca de 3 min
+Cerca de 4 min
 
-#### A sua dúvida é a pista
+#### O que aconteceu com você é a pista
 
-O segundo jeito é dar uma pista e esperar. Quando seu filho inventa um jogo, ele serve praquela hora em que ele te chama pra testar e você só tem um minutinho.
+O segundo jeito é dar uma pista e esperar. Ele serve praquela hora em que seu filho fez um jogo na tela, te chama pra testar e você só tem um minutinho.
 
-E a melhor pista é a sua dúvida. Você joga uma vez, conta onde ficou na dúvida e volta pro que tava fazendo. O motivo, ele descobre.
+E a melhor pista é o que aconteceu com você. Você joga uma vez, conta onde se perdeu e volta pro que tava fazendo. O motivo, ele descobre.
 
 #### Joga rapidinho, pai?
 
-O Dedé gostou da ideia da irmã e fez um jogo com avião. São quatro ilhas. Em segredo, ele escolheu onde o avião pousou.
+O Dedé tem um jogo de avião no tablet que deixa montar a própria fase. Ele puxou com o dedo uma montanha, as nuvens e a pista de pouso. Pronto, já dava pra jogar.
 
-Dedé diz “Joga rapidinho, pai? O avião pousou numa ilha que tem coqueiro!”
+Dedé diz “Pai, joga a fase que eu montei? É rapidinho!”
 
-O Júlio tá com o saco de lixo na mão, e o caminhão já entrou na rua. Ele olha pras ilhas e vê coqueiro em duas.
+O Júlio tá com o saco de lixo na mão, e o caminhão já entrou na rua. Ele joga uma vez. O avião entra numa nuvem e, lá dentro, bate numa montanha.
 
 O que você diria, sem consertar o jogo por ele?
 
-#### Uma coisa que só ela tem
+#### Mas eu sempre passo aqui
 
-Júlio diz “Filho, com essa pista eu posso ir em duas ilhas.”
+Júlio diz “Bati, filho! E eu nem vi no quê!”
 
 E desceu com o lixo.
 
-Dedé diz “Duas? Ih, essa aqui também tem coqueiro!”
+Dedé diz “Nem viu? Mas a montanha é enorme! E eu sempre passo aqui.”
 
-Dedé diz “Se eu falar que é a grande... Não, as duas são grandes.”
+Dedé diz “Deixa eu ir por onde ele foi...”
 
-Dedé diz “Já sei! Só a do avião tem farol!”
+Dedé diz “Ah! A nuvem tapou a montanha! Eu só passo porque sei que ela tá ali!”
+
+Dedé diz “Vou puxar essa nuvem pra cá!”
 
 #### De novo, pai!
 
-Dedé diz “Joga de novo, pai! Tem coqueiro e tem farol!”
+Dedé diz “Joga de novo, pai! Vê se agora você bate!”
 
-Júlio pergunta “Então só pode ser essa! Como você consertou?”
+Júlio pergunta “Opa, montanha! Desviei! O que foi que você mudou?”
 
-Dedé diz “Procurei uma coisa que só ela tem!”
+Dedé diz “Só a nuvem! Continua difícil, mas agora dá pra ver!”
 
-#### O que essa dúvida ensinou?
+#### O que essa batida ensinou?
 
-O Júlio jogou uma vez e contou a dúvida dele. Não falou que a pista tava errada nem deu outra no lugar.
+O Júlio jogou uma vez e contou o que aconteceu com ele. Não falou que a fase tava errada nem mostrou onde mexer.
 
-O resto foi com o Dedé. Ele olhou as ilhas de novo, experimentou uma pista na cabeça, viu que não resolvia e procurou outra. É o que ele precisa fazer na escola quando confere uma conta ou relê um texto antes de entregar.
+O resto foi com o Dedé. Ele refez o caminho do pai, achou o motivo e mudou uma coisa só. É o que ele precisa fazer na escola quando a conta não bate. Voltar pelo caminho até achar onde foi.
 
-E a tela fez a parte dela. Deixou as quatro ilhas ali, lado a lado, até ele achar a diferença.
+E a tela fez a parte dela. Ele passou pela mesma nuvem de novo, puxou com o dedo e testou na mesma hora. Num jogo que já vem pronto, ele só podia reclamar. Nesse, ele conserta.
 
-#### Fala do farol, filho
+#### Tira essa nuvem daí, filho
 
-Se o Júlio diz “Fala que tem farol, filho”, o jogo fica pronto na hora, e o Dedé não aprende a achar uma pista boa. E, se ele só diz “Que legal!” e sai, o Dedé nem fica sabendo que tem um problema.
+Se o Júlio diz “Tira essa nuvem daí, filho”, o jogo fica pronto na hora, e o Dedé não aprende a procurar o que deu errado. E, se ele só diz “Que legal!” e sai, o Dedé nem fica sabendo que tem um problema.
 
-Contar a sua dúvida, com carinho, ajuda muito mais. Não é crítica. É o que aconteceu quando você jogou.
+Contar o que aconteceu com você, com carinho, ajuda muito mais. Não é crítica. É só o que você viu quando jogou.
 
 #### Como dar essa pista na sua casa?
 
-Joga uma vez, do jeito que ele explicou. Depois, conta só o que aconteceu com você. “Eu fiquei na dúvida aqui.” “Eu perdi e não entendi por quê.” “Eu achei rápido demais.” Escolhe uma e deixa com ele.
+Se seu filho ainda não inventa jogo, procura com ele um que deixe montar a própria fase. Tem de corrida, de labirinto, de blocos.
+
+Quando ele te chamar, joga uma vez, do jeito que ele explicou. Depois, conta só o que aconteceu com você. “Eu fiquei na dúvida aqui.” “Eu perdi e não entendi por quê.” “Eu achei rápido demais.” Escolhe uma e deixa com ele.
 
 E, na próxima vez que jogar, repara no que mudou. “Ficou diferente! O que você fez?”
 
@@ -2318,9 +2324,9 @@ Se ele já faz jogo no computador, joga uma fase e fala “Eu caí três vezes n
 
 #### Dar uma pista no jogo dele, em poucas palavras
 
-Então, guarda assim. Quando seu filho inventa um jogo, a sua dúvida é a melhor pista.
+Então, guarda assim. No jogo que seu filho inventou, a melhor pista é contar o que aconteceu com você.
 
-A sua parte é jogar uma vez e contar onde ficou na dúvida. A parte dele é procurar o motivo e consertar.
+A sua parte é jogar uma vez e contar onde se perdeu. A parte dele é procurar o motivo e consertar. E a tela deixa testar na hora.
 
 E sabe como você percebe que deu certo? Quando você vai abrir a boca e ele fala “Não conta! Eu quero descobrir sozinho.”
 
@@ -2332,17 +2338,17 @@ Cerca de 4 min
 
 E quando seu filho quer fazer um jogo de verdade, daqueles de computador? “Mas, Helena, eu não sei programar. Como é que eu vou ensinar isso?”
 
-Você não precisa ensinar. É pra isso que serve o terceiro jeito. Você escolhe uma aula que orienta, e ele aprende enquanto faz o próprio jogo.
+Você não precisa ensinar. É pra isso que serve o terceiro jeito. Tem plataforma em que a aula fica de um lado da tela e o jogo do seu filho fica do outro. Ele aprende uma parte, já faz e já vê funcionando.
 
 #### O que é programar?
 
-Programar é dizer pro computador o que fazer, na ordem certa. E ele não adivinha o que a gente quis dizer. Faz exatamente o que tá escrito. Por isso é um treino tão bom. A criança precisa pensar direitinho no que quer.
+Programar é dizer pro computador o que fazer, na ordem certa. E ele não adivinha o que a gente quis dizer. Faz exatamente o que a gente mandou. Por isso é um treino tão bom. A criança precisa pensar direitinho no que quer.
 
 #### Cadê o passarinho?
 
-Existem plataformas com aulas assim. Olha essa aqui.
+Olha uma plataforma que tem aulas assim.
 
-A Debinha tá fazendo um esconde-esconde. O passarinho some e depois aparece. A aula ensina uma parte de cada vez, e quem monta os comandos é ela.
+De um lado, a professora ensina uma parte de cada vez. Do outro, a Debinha vai montando o jogo dela. É um esconde-esconde. O passarinho some e depois aparece.
 
 Debinha diz “Começar... sumir. Vai, passarinho!”
 
@@ -2350,7 +2356,7 @@ Debinha diz “Ué! Ele sumiu e não voltou mais!”
 
 O que você acha que faltou ela pedir pro computador?
 
-O computador fez exatamente o que ela mandou. Quando ela pede pra conferir, o aplicativo mostra o que já deu certo e o que ainda falta, com uma dica de onde mexer.
+O computador fez exatamente o que ela mandou. Quando ela pede pra conferir, a aula mostra o que já deu certo e o que ainda falta, com uma dica de onde mexer.
 
 Debinha diz “Ah! Tem que mandar ele voltar!”
 
@@ -2360,13 +2366,19 @@ Debinha diz “Voltou! Pai, vem jogar!”
 
 #### Quem ajudou a Debinha?
 
-O Júlio só entrou na hora de jogar. Antes disso, a Debinha planejou, testou, viu que o passarinho não voltava e foi atrás do motivo. Quem orientou foi a aula.
+O Júlio só entrou na hora de jogar. Quem ensinou foi a aula. Já o plano, o teste e o conserto foram da Debinha. Ela viu que o passarinho não voltava e foi atrás do motivo.
+
+E a tela fez a parte dela. Mostrou na hora o que aconteceu, sem bronca e sem nota. Ninguém precisou falar que tava errado.
 
 #### Quatro sinais de uma boa aula
 
 Na hora de escolher, procura quatro sinais. A aula deixa seu filho decidir. Mostra na hora o que aconteceu. Ajuda quando ele pede. E ensina um pedacinho de cada vez.
 
 Os três primeiros você já conhece. O quarto faz muita diferença aqui, porque programar é novidade pra ele e, muitas vezes, pra você também. Se faltar algum sinal, ele vai precisar mais de você do lado.
+
+#### E se ele travar e me chamar?
+
+E se ele travar bem no meio e vier te perguntar? Você continua sem precisar saber a resposta. Pergunta “O que você queria que acontecesse? E o que foi que aconteceu?” Muitas vezes, só de te contar, ele mesmo descobre o que faltou. Se não descobrir, voltem juntos naquele pedacinho da aula.
 
 #### A primeira vez e as outras
 
@@ -2388,9 +2400,9 @@ E sabe como você percebe que deu certo? Quando o jogo não faz o que ele queria
 
 #### Os três jeitos num jogo inventado
 
-Agora olha os três jeitos juntos. No jogo do filhote, o Júlio sentou e jogou. No jogo das ilhas, ele contou uma dúvida e desceu com o lixo. No do passarinho, quem orientou foi a aula, e ele veio jogar no fim.
+Agora olha os três jeitos juntos. No jogo do filhote, o Júlio sentou e jogou. No jogo do avião, ele contou que bateu e desceu com o lixo. No do passarinho, quem ensinou foi a aula, e ele veio jogar no fim.
 
-Nos três, quem inventou e quem consertou foi o filho.
+Nos três, quem inventou e quem consertou foi o filho. E a tela deixou ele testar na hora, quantas vezes quis.
 
 Agora você tem todas as peças. Na última aula, a gente vai juntar tudo num plano pra sua casa. Antes, faça a atividade “O esconderijo do filhote”.
 
@@ -2412,9 +2424,11 @@ Cerca de 4 min
 
 Na primeira aula, a gente trocou uma pergunta. Em vez de “Como é que eu tiro meu filho dessa tela?”, a gente passou a pensar “Como é que eu posso usar as telas pra ajudar meu filho a se desenvolver?” Hoje você vai responder isso do seu jeito, pra sua casa.
 
+E olha quanta coisa você já tem pra responder. Você viu o que dá pra fazer quando seu filho assiste, joga, conversa, pesquisa e cria na tela. E sabe três jeitos de ajudar. Fazer junto, dar uma pista ou escolher quem orienta.
+
 #### O que é um plano aqui?
 
-Quando eu falo em plano, não é uma tabela na geladeira com horário pra tudo. É decidir, antes, uma coisa pequena. Porque, na correria, ninguém lembra de nada disso na hora.
+Agora falta escolher. É pra isso que serve um plano. E não é uma tabela na geladeira com horário pra tudo. É decidir, antes, uma coisa pequena. Porque, na correria, ninguém lembra de nada disso na hora.
 
 E toda casa tem três tipos de dia. O dia com tempo, o dia corrido e o dia em que você não pode parar. Pra cada um, tem um dos três jeitos. Vamos começar pelo dia com tempo, que é o de fazer junto.
 
@@ -2424,7 +2438,7 @@ Vamos montar um plano usando o Dedé de exemplo. São cinco perguntas.
 
 A primeira. Em que momento a tela já aparece? No sábado, o Dedé pega o tablet logo depois do café. O Júlio não inventa um horário novo. Aproveita esse.
 
-A segunda. Do que ele gosta? Essa você já sabe. Avião.
+A segunda. Do que ele gosta? Essa você já sabe. Avião. E, agora, de montar fase de avião.
 
 A terceira. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e trava na hora de explicar como chegou nela. Então o Júlio quer que ele pratique a explicação.
 
@@ -2432,27 +2446,37 @@ A quarta. De que jeito dá pra participar? Hoje tem tempo. Dá pra sentar do lad
 
 E a quinta. O que ele vai dizer?
 
-Júlio pergunta “Filho, hoje eu tenho tempo. Me ensina a acertar o nome desses aviões?”
+Júlio diz “Filho, hoje eu tenho tempo. Me ensina a montar uma fase dessas? Eu mexo e você me explica.”
 
-Dedé diz “Senta aqui, pai! Começa olhando pra asa!”
+Dedé diz “Senta aqui, pai! Primeiro você puxa a pista!”
 
 #### Meia hora no sofá
 
-O Júlio chutou, errou, chutou de novo. E o Dedé parou o vídeo na asa, voltou, apontou e explicou a diferença umas cinco vezes, com o assunto que mais ama no mundo.
+Júlio diz “Puxei! Ih, meu avião passou direto!”
+
+Dedé diz “Sua pista ficou muito curta, pai! Ele precisa de espaço pra parar.”
+
+Júlio diz “Então eu puxo mais pra cá? Olha, parou!”
+
+#### Quem ensinou foi o Dedé
+
+O Júlio errou umas cinco vezes, porque ele não sabia mesmo. E, em cada uma, o Dedé precisou explicar onde mexer e por quê, com o assunto que mais ama no mundo e sem tirar o tablet da mão do pai.
 
 Era a explicação que o Júlio queria que ele praticasse. É o mesmo caminho de explicar uma conta na prova. Mostrar onde e dizer por quê.
+
+E a tela fez a parte dela. Quando a explicação ficava pela metade, o avião passava direto de novo. Aí o Dedé percebia e explicava melhor.
 
 #### Faz pra mim, pai?
 
 E quando você senta do lado e ele pede pra você fazer tudo?
 
-Debinha pergunta “Pai, eu não consigo fazer essa asa. Faz pra mim?”
+Debinha pergunta “Pai, eu não consigo fazer os dentes dele. Faz pra mim?”
 
-Júlio pergunta “Quer que eu te mostre no meu ou quer que eu segure a folha?”
+Júlio pergunta “Quer que eu te mostre num cantinho ou quer que eu aumente o desenho?”
 
-Debinha diz “Segura aqui que eu vou tentar!”
+Debinha diz “Aumenta, que eu vou tentar!”
 
-Ela sabia o que queria desenhar. O papel é que tava escorregando. Quando você não souber quanto ajudar, pergunta. Muitas vezes seu filho sabe.
+Ela sabia o que queria desenhar. A boca é que tava pequena demais pro dedo dela. Quando você não souber quanto ajudar, pergunta. Muitas vezes seu filho sabe.
 
 #### E se eu não gosto do que ele gosta?
 
@@ -2490,17 +2514,25 @@ Nesse dia, o plano é uma frase. Você dá uma pista, volta pra panela e escuta 
 
 #### As mesmas cinco perguntas
 
-O Júlio faz as mesmas cinco perguntas. O momento é a hora do jantar, quando o Dedé já vê um vídeo. O assunto é avião. O que vale a pena exercitar continua sendo a explicação.
+O Júlio faz as mesmas cinco perguntas. O momento é a hora de fazer o jantar, quando o Dedé já vê um vídeo. O assunto é avião. O que vale a pena exercitar continua sendo a explicação.
 
 O que muda é o jeito de participar. Com a panela no fogo, só dá pra deixar uma pista.
 
-Júlio diz “Filho, depois me explica como você sabe qual avião é qual? Começa pela asa!”
+Júlio pergunta “Filho, repara no que o avião faz antes de pousar e depois me explica?”
 
-Dedé diz “Fácil, pai! Eu paro o vídeo e te mostro!”
+Dedé diz “Deixa comigo, pai! Vou ver de novo, só essa parte!”
+
+#### Na hora do jantar
+
+Dedé diz “Olha! Primeiro abre um pedaço da asa. Depois desce a roda. Aí ele pousa!”
+
+Júlio pergunta “E pra que serve esse pedaço da asa?”
+
+Dedé diz “Boa pergunta! Depois eu descubro e te conto!”
 
 #### Quanto custou esse plano?
 
-Quanto custou pro Júlio? Uma frase. O Dedé viu o vídeo que já ia ver, prestou atenção na asa e, no jantar, explicou tudo usando o garfo de avião.
+Quanto custou pro Júlio? Uma frase. O Dedé já ia ver aquele vídeo. Só que, com a pista, ele prestou atenção, voltou um pedaço e contou tudo na ordem certa. É o que a escola pede quando ele explica uma experiência de Ciências.
 
 Repara que a frase tem duas partes. Onde olhar e “depois me explica”. É isso que você vai montar pra sua casa.
 
@@ -2556,7 +2588,7 @@ Cerca de 5 min
 
 #### Quando não dá nem pra uma frase
 
-E tem o dia em que não dá nem pra uma frase. Você tá no meio de uma reunião ou cuidando de outro filho com febre. Esse também existe, e o plano precisa contar com ele.
+E tem o dia em que não dá nem pra uma frase. Você tá no meio de uma reunião ou cuidando de outro filho com febre. Esse dia também existe, e o plano precisa contar com ele.
 
 Nesse dia, quem ajuda é uma atividade que orienta. E o segredo é deixar ela escolhida antes, num dia mais calmo.
 
@@ -2608,7 +2640,7 @@ Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso qua
 
 No domingo, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mudo na próxima? Se você perguntou bem na hora do pouso e ele pediu silêncio, da próxima vez espera o vídeo terminar.
 
-É o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
+É o mesmo caminho que o Dedé fez com a nuvem e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
 
 E tem dia em que o plano espera. Ele chega triste, vocês sentam um pouco na varanda e ele te conta do recreio. Seu filho vem antes do plano.
 
@@ -2632,13 +2664,19 @@ Dedé pergunta “Um avião que pousa na água! Quer ver?”
 
 Júlio diz “Na água? Essa eu quero que você me explique!”
 
-#### Uma aliada na sua casa
+#### Vilã ou aliada?
 
-É a mesma cozinha, o mesmo celular e o mesmo pedido da primeira aula. O que mudou foi o que o Júlio enxerga. E eu espero que tenha mudado aí também.
+É o mesmo fogo, o mesmo celular e o mesmo pedido da primeira aula. O que mudou foi o que o Júlio enxerga. E eu espero que tenha mudado aí também.
+
+Lembra da pergunta que eu te fiz sobre o fogo? Vilão ou aliado? Com a tela é igualzinho. Depende do uso que a gente faz e dos cuidados que a gente toma.
+
+#### Uma aliada na sua casa
 
 Lá no começo, talvez você visse só a tela. Agora você consegue olhar o que seu filho tá fazendo com ela, reconhecer o que ele tá exercitando e escolher a hora de entrar, de dar uma pista ou de deixar uma boa atividade orientar.
 
-Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.
+Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui.
+
+Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.
 
 A atividade “Antes de ir” repete as quatro perguntas do começo do curso. Ela e as ferramentas da página do curso já têm as telas desenhadas e ainda vão ser programadas.
 

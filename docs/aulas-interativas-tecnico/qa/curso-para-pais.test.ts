@@ -176,12 +176,12 @@ describe('Aula 10 do Vilão encerra a aprendizagem em família', () => {
     expect(manifesto.blocks.filter((bloco) => bloco.plannedVideo)).toHaveLength(3)
   })
 
-  test('a criação cabe no papel e antecede o plano da família', () => {
+  test('a criação é um jogo na tela e antecede o plano da família', () => {
     const jogo = readFileSync(
       resolve(pasta, 'transformando-o-vilao-em-aliado-aula-9.elevenlabs.txt'),
       'utf8',
     )
-    expect(jogo).toContain('quatro cartas')
+    expect(jogo).toContain('quatro lugares')
     expect(jogo).toContain('O esconderijo do filhote')
     expect(jogo).not.toContain('certificado')
     // Desde 31/12/2026 o plano é só ferramenta, na página do curso. A atividade da última aula é “Antes de ir”.

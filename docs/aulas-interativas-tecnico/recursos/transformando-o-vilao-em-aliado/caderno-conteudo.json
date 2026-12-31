@@ -2963,7 +2963,7 @@
         "linhas": [
           ["#blocos Construção", "Imaginar o que quer e planejar o que fazer primeiro."],
           ["#modelo Quebra-cabeça", "Testar um caminho e voltar quando não dá certo."],
-          ["#cartas Jogo da memória", "Prestar atenção e lembrar."],
+          ["#memoriatela Jogo da memória", "Prestar atenção e lembrar."],
           ["#volta Corrida", "Decidir rápido e segurar o dedo na hora certa."],
           ["#fala Jogo em equipe", "Combinar com os outros e esperar a vez."]
         ]
@@ -5648,11 +5648,11 @@
       "cena": {
         "fundo": "casa",
         "bonecos": [["debinha-fala", 2, 36], ["julio-ouve", 56, 42]],
-        "objeto": ["cartas", 46, 24]
+        "objeto": ["lugares", 46, 24]
       },
       "vai": [
         "Como jogar de verdade o jogo que ele inventou",
-        "Como a sua dúvida vira a melhor pista",
+        "Como o que aconteceu com você vira a melhor pista",
         "Como escolher uma aula que ensina a fazer jogos"
       ]
     },
@@ -5670,12 +5670,12 @@
           {
             "selo": "Quando ele joga",
             "texto": "Procura o caminho que alguém inventou.",
-            "desenho": "jogar"
+            "desenho": "jogosimples"
           },
           {
             "selo": "Quando ele inventa",
             "texto": "Pensa no que você vai entender e conserta o que não funcionou.",
-            "desenho": "cartas",
+            "desenho": "lugares",
             "bom": true
           }
         ]
@@ -5689,14 +5689,14 @@
         "cab": ["O jeito", "O que pede de você", "Como fica"],
         "linhas": [
           [
-            "#cartasagua **1.** Fazer junto",
+            "#lugaresagua **1.** Fazer junto",
             "Um tempo do seu dia",
             "Você joga de verdade e depois troca de lugar com ele."
           ],
           [
-            "#ilhascoqueiro **2.** Dar uma pista",
+            "#fasebatida **2.** Dar uma pista",
             "Um minutinho",
-            "Você joga uma vez, conta onde ficou na dúvida e sai."
+            "Você joga uma vez, conta o que aconteceu com você e sai."
           ],
           [
             "#esconde **3.** Escolher uma atividade que orienta",
@@ -5732,19 +5732,19 @@
             "fundo": "casa",
             "bonecos": [["debinha-fala", 1, 34], ["julio-ouve", 57, 44]],
             "falas": [["Debinha", "Acha o filhote! Ele tá perto da água!", "e"]],
-            "objeto": ["cartas", 45, 30]
+            "objeto": ["lugares", 45, 30]
           },
           {
             "fundo": "casa",
             "bonecos": [["debinha-pensa", 1, 34], ["julio-aponta", 48, 54]],
             "falas": [["Júlio", "Eu posso ir na pedra ou na árvore. As duas servem.", "d"]],
-            "objeto": ["cartasagua", 45, 30]
+            "objeto": ["lugaresagua", 45, 30]
           },
           {
             "fundo": "casa",
             "bonecos": [["debinha-surpresa", 8, 38]],
             "falas": [["Debinha", "Ah, eu esqueci! Ele tá atrás de uma árvore!", "e"]],
-            "objeto": ["cartasarvore", 70, 36]
+            "objeto": ["lugaresarvore", 70, 36]
           },
           {
             "fundo": "casa",
@@ -5753,7 +5753,7 @@
               ["Júlio", "Agora eu escondi! Atrás de uma pedra.", "d"],
               ["Debinha", "Tem duas pedras, pai!", "e"]
             ],
-            "objeto": ["cartaspedra", 45, 30]
+            "objeto": ["lugarespedra", 45, 30]
           }
         ]
       },
@@ -5771,7 +5771,11 @@
             "Guarda uma pista enquanto usa a outra. É a **memória de trabalho**."
           ],
           [null, "Quando esconde", "Imagina o que o pai vai entender."],
-          [null, "A tela", "Deixou mudar uma pedra de lugar e jogar de novo."]
+          [
+            null,
+            "A tela",
+            "Escondeu o filhote e deixou mudar uma pedra de lugar pra jogar de novo."
+          ]
         ]
       },
       {
@@ -5801,6 +5805,11 @@
       {
         "t": "passos",
         "itens": [
+          [
+            "lugaresnote",
+            "Se ele nunca inventou um jogo, comece por este",
+            "Num programa de desenho, façam quatro lugares e escondam um bichinho atrás de um deles."
+          ],
           ["jogar", "Jogue do jeito que ele explicou", "Mesmo que a regra esteja esquisita."],
           [
             "fala",
@@ -5832,8 +5841,16 @@
         "t": "tabela",
         "cab": ["Idade", "O jogo que ele inventa", "O que você pode dizer"],
         "linhas": [
-          ["Até 6 anos", "Esconder um brinquedo", "“Tô chegando perto ou tô ficando longe?”"],
-          ["7 a 10 anos", "Caça ao tesouro com pistas", "“Essa pista serve pra dois lugares!”"],
+          [
+            "Até 6 anos",
+            "Um bichinho escondido atrás de um desenho, no tablet",
+            "“Tô chegando perto ou tô ficando longe?”"
+          ],
+          [
+            "7 a 10 anos",
+            "Um esconde-esconde com pistas, na tela",
+            "“Essa pista serve pra dois lugares!”"
+          ],
           [
             "11 anos ou mais",
             "Uma fase no jogo preferido dele",
@@ -5850,13 +5867,13 @@
       }
     ],
     "fields": [],
-    "letra": 16.8
+    "letra": 15.6
   },
   {
     "id": "a9",
     "n": 9,
     "title": "O esconderijo do filhote",
-    "lead": "Recorte ou desenhe os quatro lugares. Um esconde o filhote, o outro tenta achar.",
+    "lead": "Abra um programa de desenho no tablet ou no computador e desenhe os quatro lugares. Um esconde o filhote, o outro tenta achar.",
     "blocos": [
       {
         "t": "quatro"
@@ -5864,7 +5881,11 @@
       {
         "t": "passos",
         "itens": [
-          ["dino", "Esconda", "Escolha um lugar em segredo e invente uma pista."],
+          [
+            "dino",
+            "Esconda",
+            "Ponha o filhote atrás de um dos lugares, sem ninguém ver, e invente uma pista."
+          ],
           [
             "busca",
             "Procure todos os lugares",
@@ -5886,7 +5907,7 @@
   {
     "id": "c9-testar",
     "n": 9,
-    "title": "Em qual ilha o avião pousou?",
+    "title": "Bati e nem vi no quê",
     "lead": "O **segundo jeito** é dar uma pista e esperar. Serve praquela hora em que ele te chama pra testar e você só tem um minutinho.",
     "blocos": [
       {
@@ -5896,21 +5917,21 @@
           {
             "fundo": "casa",
             "bonecos": [["dede-chama", 8, 38]],
-            "falas": [
-              ["Dedé", "Joga rapidinho, pai? O avião pousou numa ilha que tem coqueiro!", "e"]
-            ],
+            "falas": [["Dedé", "Pai, joga a fase que eu montei? É rapidinho!", "e"]],
             "legenda": "O Júlio tá descendo com o lixo."
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-pensa", 1, 34], ["julio-fala", 48, 54]],
-            "falas": [["Júlio", "Filho, com essa pista eu posso ir em duas ilhas.", "d"]],
+            "falas": [["Júlio", "Bati, filho! E eu nem vi no quê!", "d"]],
             "legenda": "E desceu."
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-surpreso", 8, 38]],
-            "falas": [["Dedé", "Se eu falar que é a grande... Não, as duas são grandes.", "e"]]
+            "falas": [
+              ["Dedé", "A nuvem tapou a montanha! Eu só passo porque sei que ela tá ali!", "e"]
+            ]
           }
         ]
       },
@@ -5918,14 +5939,14 @@
         "t": "comparar",
         "lados": [
           {
-            "selo": "A primeira pista",
-            "texto": "“Tem coqueiro.” Servem duas ilhas.",
-            "desenho": "ilhascoqueiro"
+            "selo": "Como tava",
+            "texto": "A nuvem escondia a montanha. Só quem montou sabia.",
+            "desenho": "fasenuvem"
           },
           {
-            "selo": "A pista que ele achou",
-            "texto": "“Tem coqueiro e tem farol.” Sobra uma só.",
-            "desenho": "ilhafarol",
+            "selo": "O que ele mudou",
+            "texto": "Puxou a nuvem pro lado. Agora dá pra ver.",
+            "desenho": "fasecerta",
             "bom": true
           }
         ]
@@ -5941,20 +5962,24 @@
           [
             null,
             "O Júlio",
-            "Jogou uma vez e contou a dúvida dele. Não falou que a pista tava errada."
+            "Jogou uma vez e contou o que aconteceu com ele. Não falou que a fase tava errada."
           ],
           [
             null,
             "O Dedé",
-            "Testou uma pista na cabeça, viu que não resolvia e procurou outra. Isso é **planejar e conferir**."
+            "Refez o caminho do pai, achou o motivo e mudou uma coisa só. Isso é **planejar e conferir**."
           ],
-          [null, "A tela", "Deixou as quatro ilhas lado a lado até ele achar a diferença."]
+          [
+            null,
+            "A tela",
+            "Deixou passar pela mesma nuvem de novo, mudar com o dedo e testar na hora."
+          ]
         ]
       },
       {
         "t": "dica",
         "titulo": "Depois, o Júlio jogou de novo",
-        "texto": "“Como você consertou?” “Procurei uma coisa que só ela tem!”",
+        "texto": "“O que foi que você mudou?” “Só a nuvem! Continua difícil, mas agora dá pra ver!”",
         "icone": "fala"
       }
     ],
@@ -5964,8 +5989,8 @@
   {
     "id": "c9-pista-casa",
     "n": 9,
-    "title": "A sua dúvida é a melhor pista",
-    "lead": "Você joga uma vez, conta só o que aconteceu com você e deixa com ele.",
+    "title": "O que aconteceu com você é a melhor pista",
+    "lead": "Você joga uma vez, conta onde se perdeu e deixa com ele.",
     "blocos": [
       {
         "t": "tabela",
@@ -5990,21 +6015,21 @@
       {
         "t": "texto",
         "p": [
-          "A primeira pista era “perto da água”. Ela consertou com “atrás de uma árvore”. “Na fileira de cima” também resolvia?"
+          "A primeira pista era “perto da água”. Ela consertou com “atrás de uma árvore”. “Do lado esquerdo” também resolvia?"
         ]
       },
       {
         "t": "comparar",
         "lados": [
           {
-            "selo": "Na fileira de cima",
-            "texto": "Sobram as mesmas duas. A pista repete o que já se sabia.",
-            "desenho": "cartasagua"
+            "selo": "Do lado esquerdo",
+            "texto": "Sobram os mesmos dois lugares. A pista repete o que já se sabia.",
+            "desenho": "lugaresagua"
           },
           {
             "selo": "Atrás de uma árvore",
             "texto": "A pedra sai. Sobra um lugar só.",
-            "desenho": "cartasarvore",
+            "desenho": "lugaresarvore",
             "bom": true
           }
         ]
@@ -6017,8 +6042,8 @@
       },
       {
         "t": "guarda",
-        "texto": "Quando seu filho inventa um jogo, a sua dúvida é a melhor pista.",
-        "sua": "Jogar uma vez e contar onde ficou na dúvida.",
+        "texto": "No jogo que seu filho inventou, a melhor pista é contar o que aconteceu com você.",
+        "sua": "Jogar uma vez e contar onde se perdeu.",
         "dele": "Procurar o motivo e consertar.",
         "sinal": "Deu certo quando você vai abrir a boca e ele fala “Não conta! Eu quero descobrir sozinho.”"
       }
@@ -6036,9 +6061,9 @@
         "t": "cartoes",
         "colunas": "tres",
         "itens": [
-          ["cartas", "Sem regra", "As quatro cartas ficam à vista."],
-          ["cartasagua", "Tem água?", "Sobram duas."],
-          ["cartasarvore", "E tem árvore também?", "Sobra uma."]
+          ["lugares", "Sem regra", "Os quatro lugares ficam à vista."],
+          ["lugaresagua", "Tem água?", "Sobram dois."],
+          ["lugaresarvore", "E tem árvore também?", "Sobra um."]
         ],
         "grande": true
       },
@@ -6058,12 +6083,12 @@
           {
             "selo": "Tem árvore?",
             "texto": "Sobram as duas árvores.",
-            "desenho": "cartasarvores"
+            "desenho": "lugaresarvores"
           },
           {
             "selo": "E tem pedra também?",
-            "texto": "Não sobra nenhuma. Cada carta tem uma árvore ou uma pedra, nunca as duas.",
-            "desenho": "cartasnenhuma",
+            "texto": "Não sobra nenhum. Cada lugar tem uma árvore ou uma pedra, nunca as duas.",
+            "desenho": "lugaresnenhuma",
             "bom": true
           }
         ]
@@ -6071,7 +6096,7 @@
       {
         "t": "texto",
         "p": [
-          "O computador fez o que foi pedido e escondeu todas. A tela mostra o problema na hora, sem bronca e sem nota. Agora é só mudar a regra e tentar de novo."
+          "O computador fez o que foi pedido e apagou todos. A tela mostra o problema na hora, sem bronca e sem nota. Agora é só mudar a regra e tentar de novo."
         ]
       },
       {
@@ -6101,7 +6126,7 @@
           ["tablet", "2. Mostra o que aconteceu", "Ela testa e vê na hora o que mudou."],
           ["busca", "3. Ajuda sem fazer por ela", "Diz o que falta e mostra onde olhar."],
           [
-            "folha",
+            "aulajogo",
             "4. Ensina um pedacinho de cada vez",
             "Primeiro o passarinho só some. O resto vem depois."
           ]
@@ -6131,7 +6156,7 @@
         "t": "dica",
         "titulo": "O quarto sinal faz muita diferença aqui",
         "texto": "Programar é novidade pra ele e, muitas vezes, pra você também.",
-        "icone": "folha"
+        "icone": "aulajogo"
       }
     ],
     "fields": [],
@@ -6150,14 +6175,14 @@
         "t": "telas",
         "itens": [
           [
-            "passaro-sumiu",
-            "Ela manda sumir",
-            "O passarinho some e não volta mais. O computador fez exatamente o que ela mandou."
+            "passaro-aula",
+            "A aula de um lado, o jogo do outro",
+            "A professora ensina uma parte, e a Debinha monta. Ela manda sumir, e o passarinho não volta mais."
           ],
           [
             "passaro-falta",
             "Ela pede pra conferir",
-            "O aplicativo mostra o que já deu certo e o que falta. A dica diz onde mexer, e quem arruma é ela."
+            "A aula mostra o que já deu certo e o que falta. A dica diz onde mexer, e quem arruma é ela."
           ],
           [
             "passaro-escondido",
@@ -6183,7 +6208,7 @@
       }
     ],
     "fields": [],
-    "letra": 16.6
+    "letra": 16
   },
   {
     "id": "c9-longe",
@@ -6267,7 +6292,7 @@
             "Depois do café.",
             "Enquanto o Júlio faz o jantar."
           ],
-          ["#coracao 2. Do que ele gosta?", "Avião.", "Avião."],
+          ["#coracao 2. Do que ele gosta?", "Avião e montar fase de avião.", "Avião."],
           [
             "#estrela 3. O que vale a pena exercitar?",
             "Explicar. Na escola, ele acerta a conta e trava nessa hora.",
@@ -6280,8 +6305,8 @@
           ],
           [
             "#fala 5. O que eu vou dizer?",
-            "“Me ensina a acertar o nome desses aviões?”",
-            "“Depois me explica como você sabe qual avião é qual? Começa pela asa!”"
+            "“Me ensina a montar uma fase dessas? Eu mexo e você me explica.”",
+            "“Repara no que o avião faz antes de pousar e depois me explica?”"
           ]
         ]
       },
@@ -6325,18 +6350,16 @@
             "fundo": "casa",
             "bonecos": [["dede-feliz", 1, 34], ["julio-feliz", 57, 44]],
             "falas": [
-              [
-                "Júlio",
-                "Filho, hoje eu tenho tempo. Me ensina a acertar o nome desses aviões?",
-                "d"
-              ]
+              ["Júlio", "Filho, hoje eu tenho tempo. Me ensina a montar uma fase dessas?", "d"]
             ]
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-chama", 1, 34], ["julio-ouve", 57, 44]],
-            "falas": [["Dedé", "Senta aqui, pai! Começa olhando pra asa!", "e"]],
-            "objeto": ["aviao", 45, 30]
+            "falas": [
+              ["Dedé", "Sua pista ficou curta, pai! Ele precisa de espaço pra parar.", "e"]
+            ],
+            "objeto": ["pistacurta", 45, 30]
           }
         ]
       },
@@ -6348,9 +6371,9 @@
         "t": "cartoes",
         "colunas": "tres",
         "itens": [
-          [null, "O Júlio", "Chutou, errou e se interessou."],
-          [null, "O Dedé", "Parou na asa e **explicou**, como na prova."],
-          [null, "A tela", "Deixou parar, voltar e mostrar."]
+          [null, "O Júlio", "Mexeu, errou e se interessou."],
+          [null, "O Dedé", "**Explicou** onde mexer e por quê, como na prova."],
+          [null, "A tela", "Mostrou na hora se a explicação deu certo."]
         ]
       },
       {
@@ -6396,15 +6419,19 @@
           {
             "fundo": "casa",
             "bonecos": [["debinha-triste", 8, 38]],
-            "falas": [["Debinha", "Pai, eu não consigo fazer essa asa. Faz pra mim?", "e"]],
-            "objeto": ["dinofolha", 70, 36]
+            "falas": [["Debinha", "Pai, eu não consigo fazer os dentes dele. Faz pra mim?", "e"]],
+            "objeto": ["dinodente", 70, 36]
           },
           {
             "fundo": "casa",
             "bonecos": [["debinha-pensa", 1, 34], ["julio-ouve", 57, 44]],
             "falas": [
-              ["Júlio", "Quer que eu te mostre no meu ou quer que eu segure a folha?", "d"],
-              ["Debinha", "Segura aqui que eu vou tentar.", "e"]
+              [
+                "Júlio",
+                "Quer que eu te mostre num cantinho ou quer que eu aumente o desenho?",
+                "d"
+              ],
+              ["Debinha", "Aumenta, que eu vou tentar!", "e"]
             ]
           }
         ]
@@ -6412,7 +6439,7 @@
       {
         "t": "texto",
         "p": [
-          "Ela sabia o que queria desenhar. A folha é que tava escorregando. Muitas vezes, seu filho sabe de que ajuda precisa."
+          "Ela sabia o que queria desenhar. A boca é que tava pequena demais pro dedo dela. Muitas vezes, seu filho sabe de que ajuda precisa."
         ]
       },
       {
@@ -6447,7 +6474,7 @@
       }
     ],
     "fields": [],
-    "letra": 18
+    "letra": 17
   },
   {
     "id": "c10-corrido",
@@ -6465,7 +6492,7 @@
             "falas": [
               [
                 "Júlio",
-                "Filho, depois me explica como você sabe qual avião é qual? Começa pela asa!",
+                "Filho, repara no que o avião faz antes de pousar e depois me explica?",
                 "d"
               ]
             ],
@@ -6475,7 +6502,7 @@
             "fundo": "casa",
             "bonecos": [["dede-mostra", -4, 46], ["julio-surpreso", 57, 44]],
             "falas": [
-              ["Dedé", "Olha, pai! Esse garfo é o grandão, com dois motores de cada lado!", "e"]
+              ["Dedé", "Primeiro abre um pedaço da asa. Depois desce a roda. Aí ele pousa!", "e"]
             ],
             "objeto": ["garfo", 45, 30],
             "legenda": "Na hora do jantar."
@@ -6516,7 +6543,7 @@
       }
     ],
     "fields": [],
-    "letra": 14.6
+    "letra": 15.2
   },
   {
     "id": "c10-nao",
@@ -6762,7 +6789,7 @@
         "t": "tabela",
         "cab": ["Aconteceu", "Da próxima vez"],
         "linhas": [
-          ["Ele explicou a diferença dos motores.", "Repita com outro assunto."],
+          ["Ele explicou como o avião pousa.", "Repita com outro assunto."],
           ["Ele pediu silêncio bem na hora do pouso.", "Espere o vídeo terminar."],
           ["Ele respondeu “sei lá”.", "Conte o que você viu antes de perguntar."],
           ["Ele não quis.", "Deixe o convite de pé."],
@@ -6771,7 +6798,7 @@
       },
       {
         "t": "helena",
-        "texto": "É o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.",
+        "texto": "É o mesmo caminho que o Dedé fez com a nuvem e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.",
         "pose": "helena-fala"
       },
       {

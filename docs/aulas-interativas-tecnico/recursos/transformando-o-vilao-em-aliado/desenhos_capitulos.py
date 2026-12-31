@@ -1,4 +1,4 @@
-"""Desenhos próprios das aulas 4 a 10: a meia, a curva, a chamada, o corredor, o mapa, as cartas e as ilhas.
+"""Desenhos próprios das aulas 4 a 10: a meia, a curva, a chamada, o corredor, o mapa, os quatro lugares e a fase do avião.
 
 Entram na galeria de `ilustracoes.py`. A caixa é a mesma (108 x 88) e o contorno vem de lá.
 """
@@ -84,10 +84,14 @@ def _jogotela():
     peca=lambda y,c,w: f'<rect x="19" y="{y}" width="{w}" height="8.500" rx="2.400" fill="{c}" stroke="none"/>'
     return _notebook('<rect x="15" y="9" width="36" height="53" fill="#eef3fc" stroke="none"/>'+peca(14,'#e8a01e',25)+peca(23,'#3f86f5',21)+peca(32,'#3f86f5',25)+peca(45,'#e8a01e',21)+peca(54,'#17966b',25)+'<rect x="51" y="9" width="42" height="53" fill="#bfe9ff" stroke="none"/><path d="M50 50Q62 44 72 49T94 47V63H50Z" fill="#7fd3a2" stroke="none"/><path d="M51 9V62" stroke-width="1.800"/><g transform="translate(55 32) scale(.21)" stroke-width="7">@HEROI@</g><g transform="translate(74 30) scale(.145)" stroke-width="9"><path fill="#ffcb47" d="M54 5L68 30L96 35L76 56L80 82L54 70L28 82L32 56L12 35L40 30Z"/></g>')
 
-def _aulatela():
+def _aulatela(jogo=False):
     """A aula de um lado, com a professora, e a ferramenta do outro. É a tela da plataforma, em desenho."""
     prof='<rect x="17.500" y="15" width="33" height="26" rx="3" fill="#cfe4fd" stroke-width="1.800"/><svg x="18.500" y="16" width="31" height="24" viewBox="18.500 16 31 24"><path d="M20 41Q20 32 28 32T36 41Z" fill="#dd9340" stroke-width="1.600"/><path d="M20 31Q17 19 28 18.500T36 31Q34 34 28 34T20 31Z" fill="#33231f" stroke-width="1.400"/><path d="M23.500 25Q24 21.500 28 21.500T32.500 25Q32.500 32 28 32T23.500 25Z" fill="#e8b083" stroke-width="1.400"/><circle cx="26" cy="26.300" r="1.700" stroke-width="1"/><circle cx="30.200" cy="26.300" r="1.700" stroke-width="1"/><rect x="38.500" y="21" width="10" height="13" rx="1.600" fill="#fff" stroke-width="1.400"/><circle cx="43.500" cy="27.500" r="3" stroke="#17966b" stroke-width="1.800"/></svg><path d="M19 46H49M19 51H44" stroke="#a9bbda" stroke-width="2.600"/><rect x="17.500" y="55" width="14" height="5" rx="2.500" fill="#3f86f5" stroke="none"/>'
     fer='<rect x="55" y="13" width="36" height="47" rx="3" fill="#fff" stroke-width="1.800"/><g stroke="none"><rect x="58" y="17" width="6" height="6" rx="1.600" fill="#e0762b"/><rect x="58" y="26" width="6" height="6" rx="1.600" fill="#7a4df0"/><rect x="58" y="35" width="6" height="6" rx="1.600" fill="#17966b"/><circle cx="62" cy="55" r="2" fill="#ff5e5e"/><circle cx="68.500" cy="55" r="2" fill="#ffca45"/><circle cx="75" cy="55" r="2" fill="#35bd79"/><circle cx="81.500" cy="55" r="2" fill="#3f86f5"/></g><circle cx="78" cy="33" r="9.500" fill="#35bd79" stroke="#17794f" stroke-width="2.800"/>'
+    if jogo:
+        bloco=lambda y,c: f'<path d="M58 {y}H62L63.500 {y+1.500}H66.500L68 {y}H76Q77.500 {y} 77.500 {y+1.500}V{y+6.500}Q77.500 {y+8} 76 {y+8}H68L66.500 {y+9.500}H63.500L62 {y+8}H58Z" fill="{c}" stroke-width="1.500"/>'
+        fer='<rect x="55" y="13" width="36" height="47" rx="3" fill="#fff" stroke-width="1.800"/>'+bloco(17,'#ffbf3d')+bloco(26.500,'#8d5cf0')+bloco(36,'#3f86f5')+'<g transform="translate(83.500 51)"><path d="M-5 1Q-5 -5 0 -5T5 0Q5 4.500 0 4.500T-5 1Z" fill="#3f86f5" stroke-width="1.500"/><path d="M5 -1L8.500 .500L5 2Z" fill="#ffca45" stroke-width="1.200"/><circle cx="2" cy="-1.500" r=".900" fill="#142d53" stroke="none"/></g>'
+        return _notebook(prof+fer,'#eaf0fa')+_mao(70,44,.9)
     return _notebook(prof+fer,'#eaf0fa')+_mao(84,40,.95)
 
 def _convitetela():
@@ -127,15 +131,89 @@ def _tresdiferentes():
 def _lapis():
     return '<path d="M0 12L3 4L11 -4Q14 -5 16 -2T15 3L7 10Z" fill="#ffca45" stroke-width="2.200" transform="translate(0 4)"/>'
 
-def _carta(x,y,bicho,agua,apagada,alvo):
-    arvore='<path d="M22 27V20" stroke="#8a5a32" stroke-width="5"/><path d="M22 3Q32 4 31 13T22 22T13 13T22 3Z" fill="#5cc78d"/>'
-    pedra='<path d="M10 27Q9 14 19 11T35 19Q37 27 34 27Z" fill="#b3bfd0"/><path d="M17 17q4-3 8-2" stroke-width="2"/>'
-    rio='<path d="M5 33q4-4 8 0t8 0t8 0t8 0" stroke="#2f8bd8" stroke-width="3"/>' if agua else '<path d="M7 32H38" stroke="#6fb36f" stroke-width="3"/>'
-    borda='#0f8f5f' if alvo else '#142d53'
-    return f'<g transform="translate({x} {y})" opacity="{.28 if apagada else 1}"><rect width="45" height="39" rx="7" fill="{"#d9f7e4" if alvo else "#fffdf4"}" stroke="{borda}" stroke-width="{4.5 if alvo else 3}"/>{arvore if bicho=="a" else pedra}{rio}</g>'
-def _cartas(fica='',fora=''):
-    lugares=[('ac',6,3,'a',True),('pc',57,3,'p',True),('ab',6,46,'a',False),('pb',57,46,'p',False)]
-    return ''.join(_carta(x,y,b,g,k in fora.split(),k in fica.split()) for k,x,y,b,g in lugares)
+def _campo(fica='',fora='',vai=None):
+    """Os quatro lugares do jogo da Debinha, desenhados numa folha só. A água fica à esquerda, perto de dois deles.
+
+    `vai` troca o lugar de um desenho e deixa a marca de onde ele estava: {'pb': (46, 49)}.
+    """
+    arvore='<path d="M0 0V-7" stroke="#8a5a32" stroke-width="4"/><path d="M0 -22Q8 -21 7.500 -14T0 -6T-7.500 -14T0 -22Z" fill="#35a86b" stroke-width="2.200"/>'
+    pedra='<path d="M-10 0Q-11 -10 -3 -12.500T9 -7Q11 0 9 0Z" fill="#b3bfd0" stroke-width="2.200"/><path d="M-4 -8q3 -2 6 -1.500" stroke-width="1.500"/>'
+    lugares={'ac':(54,37,arvore),'pc':(54,60,pedra),'ab':(83,37,arvore),'pb':(83,60,pedra)}
+    o='<rect x="27" y="15" width="70" height="49" fill="#cdeebc" stroke="none"/><path d="M27 15H37Q41 23 36.500 31T38 47T35 64H27Z" fill="#7cc8f2" stroke="none"/><path d="M29 23q2 -2 4 0M29 37q2 -2 4 0M29 52q2 -2 4 0" stroke="#fff" stroke-width="1.500"/>'
+    for k,(x,y,m) in lugares.items():
+        if vai and k in vai:
+            o+=f'<g transform="translate({x} {y}) scale(.850)" opacity=".25">{m}</g>'
+            x,y=vai[k]
+        if k in fica.split(): o+=f'<ellipse cx="{x}" cy="{y-(9.200 if m is arvore else 5)}" rx="{11 if m is arvore else 12.500}" ry="{11 if m is arvore else 9}" fill="#fff6c9" stroke="#0f8f5f" stroke-width="2.200"/>'
+        o+=f'<g transform="translate({x} {y}) scale(.850)" opacity="{.25 if k in fora.split() else 1}">{m}</g>'
+    return o
+def _filhote(x,y,e=.2):
+    """O filhote com os pés em x, y."""
+    return f'<g transform="translate({x-54*e} {y-80*e}) scale({e})" stroke-width="8.500">{DINO}</g>'
+def _lugares(fica='',fora='',vai=None,dedo='',filhote=''):
+    return _app(_campo(fica,fora,vai)+filhote,dedo,2)
+
+def _ceu_da_fase(chao=60):
+    return f'<rect x="8" y="11" width="93" height="67" fill="#bfe6fb" stroke="none"/><path d="M6 {chao}H102V80H6Z" fill="#8fd6a4" stroke-width="2"/>'
+def _aviaozinho(x,y,giro=0,e=.62):
+    return f'<g transform="translate({x} {y}) rotate({giro}) scale({e})" stroke-width="3.600"><path d="M14 0Q14 -4 8 -4H-9L-14 -9H-16L-13 0L-16 9H-14L-9 4H8Q14 4 14 0Z" fill="#ff7b52"/><path d="M4 -4L-4 -15H-8L-5 -4M4 4L-4 15H-8L-5 4" fill="#ffb199"/></g>'
+def _montanha(x,y,e=1,contorno=False):
+    """A montanha com o pé no chão, em x, y."""
+    if contorno: return f'<path transform="translate({x} {y}) scale({e})" d="M-15 0L0 -29L15 0Z" fill="#8d9ab5" fill-opacity=".45" stroke="#142d53" stroke-width="2.200" stroke-dasharray="4 3"/>'
+    return f'<g transform="translate({x} {y}) scale({e})"><path d="M-15 0L0 -29L15 0Z" fill="#8d9ab5" stroke-width="2.400"/><path d="M-5.200 -19L0 -29L5.200 -19L2 -21.500L0 -18L-2 -21.500Z" fill="#fff" stroke-width="1.700"/></g>'
+def _nuvem(x,y,e=1,clara=False):
+    """A nuvem com a base em x, y. Clara, deixa ver o que está atrás."""
+    return f'<path transform="translate({x} {y}) scale({e})" d="M-16 0Q-24 -2 -21 -10Q-20 -16 -14 -16Q-14 -27 -4 -29Q3 -36 11 -28Q20 -27 18 -16Q25 -12 21 -5Q19 0 14 0Z" fill="#fff" fill-opacity="{.55 if clara else 1}" stroke="#7fa6cf" stroke-width="2.200"/>'
+def _pista(x,y,larg):
+    return f'<rect x="{x}" y="{y-2}" width="{larg}" height="6.500" rx="1.500" fill="#5a6780" stroke-width="1.800"/><path d="M{x+3} {y+1.300}H{x+larg-2}" stroke="#fff" stroke-width="1.500" stroke-dasharray="4 3"/>'
+def _fase(miolo,dedo='',barra=False):
+    """O jogo de avião aberto no tablet. Com a barra embaixo, é a hora de montar."""
+    pe=''
+    if barra:
+        pe='<rect x="8" y="62.500" width="92" height="15" fill="#fff" stroke="none"/>'+''.join(f'<rect x="{x}" y="64.300" width="17" height="11" rx="2.600" fill="#eaf1fd" stroke="#9fb4d8" stroke-width="1.400"/>' for x in (12,32,52))+_montanha(20.500,73.600,.29)+_nuvem(40.500,73.300,.25)+'<rect x="54.500" y="68.300" width="12" height="3.400" rx="1" fill="#5a6780" stroke="none"/><circle cx="88" cy="69.800" r="5.600" fill="#35bd79" stroke="none"/><path d="M86.200 66.800V72.800L91 69.800Z" fill="#fff" stroke="none"/>'
+    return f'<rect x="1.500" y="5" width="105" height="78" rx="11" fill="#315abe"/><rect x="8" y="11.500" width="92" height="65" rx="5" fill="#bfe6fb" stroke-width="2"/><svg x="8.800" y="12.300" width="90.400" height="63.400" viewBox="8.800 12.300 90.400 63.400">{miolo}{pe}</svg><rect x="8" y="11.500" width="92" height="65" rx="5" stroke-width="2"/>{dedo}'
+def _batida(x,y):
+    return f'<path transform="translate({x} {y})" d="M0 -11L3 -4L10 -7L6 0L12 5L4 5L3 12L-2 6L-9 9L-6 2L-12 -2L-5 -4Z" fill="#ffd45c" stroke="#d9482b" stroke-width="2.200"/>'
+
+def _dinodesenho(dentes=0):
+    """O dinossauro da Debinha, com a boca aberta. Os dentes entram um por um."""
+    boca='<path d="M75 31L101 25.500Q104 34 99 40.500Q86 42.500 75 31Z" fill="#c9414b" stroke-width="2.600"/>'
+    posto=[(81,30),(87,28.700),(93,27.400),(98.400,26.300)][:dentes]
+    return DINO.replace('<path d="M78 33H99"/>','')+boca+''.join(f'<path d="M{x-2.700} {y}L{x+2.700} {y-.900}L{x+.700} {y+6}Z" fill="#fff" stroke-width="1.700"/>' for x,y in posto)
+def _dinotablet(modo):
+    if modo=='pequeno': return _app(f'<g transform="translate(29 18.500) scale(.5)" stroke-width="4.400">{_dinodesenho()}</g>',_mao(75,36,.95))
+    if modo=='pronto': return _app(f'<g transform="translate(33 18) scale(.53)" stroke-width="4.200">{_dinodesenho(4)}</g>')
+    return _app(f'<g transform="translate(-103 0) scale(1.850)" stroke-width="1.700">{_dinodesenho(2)}</g>',_mao(75,52,.95))
+
+def _planocel(linhas=5):
+    """O plano na tela do celular: cinco linhas, com quantas já estiverem preenchidas."""
+    cores=['#ffd45c','#ff9a8b','#8fd9c2','#b3a6f5','#7cc8f2']
+    o='<rect x="32" y="9" width="44" height="12" fill="#315abe" stroke="none"/>'+_texto(54,17.500,'Meu plano',7)
+    o=o.replace('fill="#142d53" stroke="none" text-anchor','fill="#fff" stroke="none" text-anchor')
+    for i,c in enumerate(cores):
+        y=26+i*10
+        o+=f'<rect x="36" y="{y}" width="6.500" height="6.500" rx="2" fill="{c if i<linhas else "#fff"}" stroke-width="1.500"/>'
+        o+=f'<path d="M47 {y+3.300}H{[70,64,71,66,68][i]}" stroke="{"#5b7196" if i<linhas else "#d5dfef"}" stroke-width="2.800"/>'
+    return _celular(o,'#fff')
+def _frasecel():
+    return _celular('<rect x="32" y="9" width="44" height="68" fill="#eaf6ff" stroke="none"/><path d="M37 22H71Q73.500 22 73.500 24.500V50Q73.500 52.500 71 52.500H50L42 60V52.500H37Q34.500 52.500 34.500 50V24.500Q34.500 22 37 22Z" fill="#fff" stroke-width="2.200"/><path d="M39.500 30H68.500M39.500 36H61" stroke="#e0a21b" stroke-width="3.200"/><path d="M39.500 43.500H66" stroke="#17966b" stroke-width="3.200"/>')
+def _perguntascel():
+    b=lambda y,a,b2,c: f'<rect x="35.500" y="{y}" width="37" height="25" rx="5" fill="{c}" stroke-width="1.800"/>'+_texto(54,y+10.500,a,6.600)+_texto(54,y+19,b2,6.600)
+    return _celular('<rect x="32" y="9" width="44" height="68" fill="#eaf6ff" stroke="none"/>'+b(15,'O que','ele fez?','#fff2c4')+b(45,'O que eu','mudo?','#d9f7e4'))
+def _separada():
+    """A atividade que já ficou escolhida, com a estrela, na tela do tablet."""
+    return '<rect x="1.500" y="5" width="105" height="78" rx="11" fill="#315abe"/><rect x="8" y="11.500" width="92" height="65" rx="5" fill="#eaf1fd" stroke-width="2"/><rect x="14" y="18" width="56" height="52" rx="6" fill="#fff" stroke-width="2.200"/><rect x="19" y="23" width="46" height="27" rx="3" fill="#cdeebc" stroke="none"/><circle cx="35" cy="36.500" r="7.500" fill="#ff7b6a" stroke-width="2"/><rect x="45" y="29" width="13" height="13" rx="3" fill="#ffca45" stroke-width="2"/><rect x="26" y="55" width="32" height="10" rx="5" fill="#35bd79" stroke="none"/><path d="M39.500 57.300V62.700L44.500 60Z" fill="#fff" stroke="none"/><path d="M85 27L88 34L95.500 34.500L89.700 39.500L91.600 47L85 43L78.400 47L80.300 39.500L74.500 34.500L82 34Z" fill="#ffd45c" stroke-width="2.200"/><path d="M78 56H93M78 63H89" stroke="#9fb4d8" stroke-width="3"/>'
+def _jogosimples():
+    """Um jogo simples de criança na tela do computador."""
+    return _notebook('<rect x="15" y="9" width="78" height="53" fill="#cdeeff" stroke="none"/><path d="M15 53H93V63H15Z" fill="#7fd08c" stroke-width="1.800"/><rect x="42" y="38" width="20" height="5" rx="2" fill="#c98a4b" stroke-width="1.600"/><rect x="70" y="28" width="18" height="5" rx="2" fill="#c98a4b" stroke-width="1.600"/><rect x="22" y="42" width="11" height="11" rx="3" fill="#ff7b6a" stroke-width="2"/><circle cx="25.500" cy="46.500" r="1" fill="#142d53" stroke="none"/><circle cx="29.500" cy="46.500" r="1" fill="#142d53" stroke="none"/><path d="M34 38Q40 26 49 33" stroke="#ff7b6a" stroke-width="1.800" stroke-dasharray="3 3"/><circle cx="52" cy="31" r="3.600" fill="#ffd45c" stroke-width="1.800"/><circle cx="79" cy="21" r="3.600" fill="#ffd45c" stroke-width="1.800"/>'+_texto(27,18,'10',7.500))
+def _labirinto():
+    return _notebook('<rect x="15" y="9" width="78" height="53" fill="#fff4de" stroke="none"/><path d="M20 14H88V57H20V24M30 14V34H44M54 14V26M30 46H54V36H66V24M78 24V46H66M42 57V46" stroke="#7a4df0" stroke-width="3"/><circle cx="25" cy="19" r="2.800" fill="#ff5e5e" stroke-width="1.500"/><path d="M83 52l-3 -4h6z" fill="#35bd79" stroke-width="1.500"/>')
+def _corrida():
+    return _notebook('<rect x="15" y="9" width="78" height="53" fill="#a9dcae" stroke="none"/><path d="M28 48Q18 34 32 24T62 22T84 34T66 50T28 48Z" stroke="#5a6780" stroke-width="10"/><path d="M28 48Q18 34 32 24T62 22T84 34T66 50T28 48Z" stroke="#fff" stroke-width="1.300" stroke-dasharray="4 4"/><rect x="45" y="16" width="10" height="6.500" rx="2.500" fill="#ff5e5e" stroke-width="1.700"/>')
+def _camadas():
+    """Um caminho de blocos sendo montado, peça por peça."""
+    b=''.join(f'<rect x="{x}" y="{y}" width="11" height="11" rx="1.500" fill="{c}" stroke-width="1.800"/>' for x,y,c in [(18,50,'#c98a4b'),(29,50,'#c98a4b'),(40,50,'#c98a4b'),(40,39,'#ffca45'),(62,50,'#c98a4b'),(73,50,'#c98a4b'),(73,39,'#ffca45'),(73,28,'#ff7b6a')])
+    return _notebook('<rect x="15" y="9" width="78" height="53" fill="#dff1ff" stroke="none"/>'+b+'<rect x="51" y="28" width="11" height="11" rx="1.500" fill="#8d5cf0" stroke-width="1.800" transform="rotate(-8 56 33)"/>')+_mao(58,34,.9)
 
 def _regua(amarelo,azul):
     chao='<rect x="1" y="1" width="106" height="86" rx="9" fill="#fff4de"/><path d="M12 8V80" stroke="#ff5e5e" stroke-width="4"/>'
@@ -213,26 +291,6 @@ def _folha(passo):
     if passo=='asa': return '<path d="M100 72L9 53.900V72Z" fill="#fff"/><path d="M100 72L22.300 39.800H9V53.900Z" fill="#ffd45c"/><path d="M100 72L9 53.900" stroke="#8fa8cf" stroke-width="2.500" stroke-dasharray="4 4"/>'+f'<path d="M28 30Q52 14 52 62M43 54L52 64L60 53" {seta}/>'
     # Pronto pra jogar: as duas asas abertas e o corpo embaixo, por onde se segura.
     return '<path d="M103 9L38 48L42 75L53 58Z" fill="#9fc0f2"/><path d="M103 9L5 33L38 48Z" fill="#fff"/><path d="M103 9L53 58L77 79Z" fill="#fff"/><path d="M8 58L22 53M14 74L29 67" stroke="#ff6d5c" stroke-width="4"/>'
-
-def _ilhas(fica='',fora='',aviao=False):
-    """Quatro ilhas do jogo do Dedé. Duas têm coqueiro, e essas duas são grandes. Só uma tem farol."""
-    def ilha(x,y,k):
-        grande,coqueiro,farol,pedra,bandeira=k
-        w=44 if grande else 29; cx=x+24
-        o=f'<ellipse cx="{cx}" cy="{y+33}" rx="{w/2}" ry="6.500" fill="#ffe0a0" stroke-width="2.600"/>'
-        if coqueiro: o+=f'<path d="M{cx-8} {y+32}Q{cx-5} {y+22} {cx-7} {y+13}" stroke="#8a5a32" stroke-width="3.500"/><path d="M{cx-7} {y+12}Q{cx-15} {y+6} {cx-19} {y+13}M{cx-7} {y+12}Q{cx+1} {y+6} {cx+5} {y+13}M{cx-7} {y+12}Q{cx-7} {y+5} {cx-3} {y+4}" stroke="#2fa06a" stroke-width="3.600"/>'
-        if farol: o+=f'<path d="M{cx+8} {y+32}L{cx+10} {y+15}H{cx+17}L{cx+19} {y+32}Z" fill="#fff" stroke-width="2.200"/><path d="M{cx+9} {y+25}H{cx+18}" stroke="#ff5e5e" stroke-width="4"/><path d="M{cx+9} {y+15}L{cx+13.5} {y+9}L{cx+18} {y+15}Z" fill="#ffd45c" stroke-width="2.200"/>'
-        if pedra: o+=f'<path d="M{cx-9} {y+31}Q{cx-9} {y+20} {cx} {y+19}Q{cx+10} {y+20} {cx+9} {y+31}Z" fill="#b3bfd0" stroke-width="2.600"/>'
-        if bandeira: o+=f'<path d="M{cx-4} {y+32}V{y+10}" stroke-width="3"/><path d="M{cx-4} {y+10}L{cx+11} {y+15}L{cx-4} {y+21}Z" fill="#ff7b6a" stroke-width="2.400"/>'
-        return o
-    # chave: grande, coqueiro, farol, pedra, bandeira
-    lugares={'cf':(4,2,(1,1,1,0,0)),'c':(57,2,(1,1,0,0,0)),'b':(4,44,(0,0,0,0,1)),'p':(57,44,(0,0,0,1,0))}
-    out='<rect x="1" y="1" width="106" height="86" rx="9" fill="#8fd3f5"/>'
-    for nome,(x,y,k) in lugares.items():
-        if nome in fica.split(): out+=f'<rect x="{x}" y="{y+1}" width="48" height="41" rx="8" fill="#d9f7e4" stroke="#0f8f5f" stroke-width="3.500"/>'
-        out+=f'<g opacity="{.3 if nome in fora.split() else 1}">{ilha(x,y,k)}</g>'
-    if aviao: out+='<g transform="translate(26 8) rotate(12) scale(.5)"><path d="M14 0Q14 -4 8 -4H-9L-14 -9H-16L-13 0L-16 9H-14L-9 4H8Q14 4 14 0Z" fill="#ff7b52"/><path d="M4 -4L-4 -15H-8L-5 -4M4 4L-4 15H-8L-5 4" fill="#ffb199"/></g>'
-    return out
 
 def _semana(*marcas):
     """Uma semana em sete quadradinhos. Cada marca é (dia, cor, desenho)."""
@@ -342,12 +400,6 @@ CAPITULOS={
  'filmedino':'<rect x="3" y="6" width="102" height="76" rx="10" fill="#315abe"/><rect x="10" y="13" width="88" height="62" rx="5" fill="#9fdcf7"/><path d="M12 60Q28 44 52 47T96 58V61H12Z" fill="#ffe0a0" stroke-width="2.600"/><g transform="translate(33 15) scale(.42)"><path fill="#5fc6a1" d="M18 51Q36 65 47 29Q53 7 72 8Q88 7 89 23Q104 24 100 36Q98 43 74 42L69 67V80H58V69L40 70V80H29L28 68Q16 64 9 43Z" stroke-width="7"/><circle fill="#193357" cx="76" cy="21" r="4" stroke="none"/></g><rect x="10" y="59" width="88" height="16" fill="#142d53" stroke="none"/>'+_texto(54,70.300,'Ilha Perdida • o filme',7,'#ffd45c'),
  # Criação: o cartaz que dá pra ler de dois jeitos e a bandeja de brigadeiro.
  'brigadeiro':'<path d="M6 60H102L93 78H15Z" fill="#cfdcf2"/><g><path d="M14 60L18 48H36L40 60ZM41 60L45 48H63L67 60ZM68 60L72 48H90L94 60Z" fill="#ff8fb0"/><circle cx="27" cy="42" r="12" fill="#6b4028"/><circle cx="54" cy="42" r="12" fill="#6b4028"/><circle cx="81" cy="42" r="12" fill="#6b4028"/></g><path d="M22 38l3 3M30 45l3 1M50 37l3 2M57 45l3-2M77 38l2 3M85 44l3-1" stroke="#ffd9b0" stroke-width="2.500"/>',
- # O jogo do Dedé: as quatro ilhas, as que têm coqueiro e a que tem coqueiro e farol.
- 'ilhas':_ilhas(),
- 'ilhascoqueiro':_ilhas('cf c','b p'),
- 'ilhafarol':_ilhas('cf','c b p',aviao=True),
- 'cartaspedra':_cartas('pc pb','ac ab'),
- 'cartaslonge':_cartas('pb','ac pc ab'),
  'lixo':'<path d="M34 26Q10 40 14 66Q17 82 54 82T94 66Q98 40 74 26Z" fill="#4d6284"/><path d="M34 26Q44 18 40 8L54 15L68 8Q64 18 74 26Q54 33 34 26Z" fill="#6c82a6"/><path d="M30 44Q26 56 31 66" stroke="#a9bad6" stroke-width="4"/>',
  # Os três dias da semana: com tempo (coração), corrido (balão) e sem poder parar (estrela).
  'semana3':_semana((1,'#ffd45c','f'),(3,'#b3a6f5','e'),(5,'#8fd9c2','c')),
@@ -393,14 +445,48 @@ CAPITULOS={
  'sofagato':_quadro(SOFA+PELUCIA,gravando=True),
  'sofamao':_quadro(SOFA,mao=True),
  'sofavazio':_quadro(SOFA),
- 'cartas':_cartas(),
- 'cartasagua':_cartas('ac pc','ab pb'),
- 'cartasarvore':_cartas('ac','pc ab pb'),
- 'cartasarvores':_cartas('ac ab','pc pb'),
- 'cartasnenhuma':_cartas('','ac pc ab pb'),
  'gatomochila':'<path d="M34 24Q34 6 54 6T74 24" stroke-width="5"/><path d="M58 24L62 8L72 17L82 10L84 28" fill="#ffae59"/><rect x="22" y="22" width="64" height="60" rx="15" fill="#4f86f0"/><rect x="31" y="49" width="46" height="25" rx="7" fill="#86adf7"/><path d="M31 57H77" stroke-width="2.500"/><path d="M22 38Q12 42 13 62M86 38Q96 42 95 62" stroke-width="5"/>',
  # O dinossauro ainda sem a asa, na folha que escorrega: é o que a Debinha não consegue desenhar.
- 'dinofolha':'<g transform="rotate(-9 54 44)"><rect x="3" y="6" width="102" height="76" rx="7" fill="#fffdf4"/><g transform="translate(9 6) scale(.84)"><path fill="#5fc6a1" d="M18 51Q36 65 47 29Q53 7 72 8Q88 7 89 23Q104 24 100 36Q98 43 74 42L69 67V80H58V69L40 70V80H29L28 68Q16 64 9 43Z"/><circle fill="#193357" cx="76" cy="21" r="2"/><path d="M78 33H99"/><path d="M20 30Q26 20 36 27" stroke="#9fb2cf" stroke-dasharray="4 5"/></g></g>',
+ 'lugares':_lugares(),
+ 'lugaresfilhote':_lugares(filhote=_filhote(68,48,.23),dedo=_mao(73,47,.9)),
+ 'lugaresagua':_lugares('ac pc','ab pb'),
+ 'lugaresarvore':_lugares('ac','pc ab pb'),
+ 'lugaresarvores':_lugares('ac ab','pc pb'),
+ 'lugaresnenhuma':_lugares('','ac pc ab pb'),
+ 'lugarespedra':_lugares('pc pb','ac ab'),
+ 'lugareslonge':_lugares('pb','ac pc ab'),
+ 'lugaresachou':_lugares(vai={'ac':(69,50)},filhote=_filhote(53,37,.23),dedo=_mao(71,45,.9)),
+ 'lugarespedraachou':_lugares(vai={'pb':(69,48)},filhote=_filhote(82,60,.23),dedo=_mao(70,45,.9)),
+ 'lugaresarrasta':_lugares(vai={'pb':(46,49)},dedo=_mao(48,46,.9)),
+ 'lugaresnovo':_lugares('','ab',vai={'pb':(46,49)}),
+ 'lugaresnote':_notebook('<g transform="translate(-16.700 -7.800) scale(1.150)" stroke-width="3">'+_campo()+'</g>'),
+ 'fasemonta':_fase(_ceu_da_fase()+_pista(70,60,27)+_nuvem(24,38,.5)+_montanha(50,40,.62),_mao(53,38,.95),True),
+ 'fasepronta':_fase(_ceu_da_fase()+_pista(82,62,16)+_montanha(57,61)+_nuvem(57,62,1.050)+_aviaozinho(20,38)),
+ 'fasebatida':_fase(_ceu_da_fase()+_pista(82,62,16)+_montanha(57,61)+_nuvem(57,62,1.050)+_aviaozinho(35,42)+_batida(48,42)),
+ 'fasenuvem':_fase(_ceu_da_fase()+_pista(82,62,16)+_montanha(57,61)+_nuvem(57,62,1.050,True)+_montanha(57,61,1,True)+'<path d="M14 42H49" stroke="#ff7b52" stroke-width="2.400" stroke-dasharray="4 4"/>'+_batida(50,43)),
+ 'fasearrasta':_fase(_ceu_da_fase()+_pista(82,62,16)+_montanha(57,61)+_nuvem(30,58,.850),_mao(35,48,.95),True),
+ 'fasecerta':_fase(_ceu_da_fase()+_pista(82,62,16)+_montanha(57,61)+_nuvem(27,58,.750)+'<path d="M12 34Q50 6 88 56" stroke="#ff7b52" stroke-width="2.400" stroke-dasharray="4 4"/>'+_aviaozinho(73,31,32,.560)),
+ 'pistacurta':_fase(_ceu_da_fase(56)+_pista(18,58,30)+'<path d="M20 57H72" stroke="#ff7b52" stroke-width="2.200" stroke-dasharray="4 4"/>'+_aviaozinho(80,54)+_texto(80,38,'!',18,'#d9482b')),
+ 'pistaponta':_fase(_ceu_da_fase(56)+_pista(18,58,30)+_aviaozinho(80,54),_mao(49,60,.78)),
+ 'pistalonga':_fase(_ceu_da_fase(56)+_pista(18,58,74)+_aviaozinho(70,53.500),_mao(91,60,.78)),
+ 'dinodente':_dinotablet('pequeno'),
+ 'dinodentegrande':_dinotablet('grande'),
+ 'dinodentes':_dinotablet('pronto'),
+ 'planocel':_planocel(),
+ 'planotres':_planocel(3),
+ 'planovazio':_planocel(0),
+ 'frasecel':_frasecel(),
+ 'perguntascel':_perguntascel(),
+ 'separada':_separada(),
+ 'jogosimples':_jogosimples(),
+ 'labirinto':_labirinto(),
+ 'corrida':_corrida(),
+ 'montablocos':_camadas(),
+ 'aulajogo':_aulatela(True),
+ 'aviaoagua':_celular('<rect x="33" y="10" width="42" height="66" fill="#cdeeff" stroke="none"/><g transform="translate(45 19) scale(.42)" stroke-width="3.400"><path d="M-14 8Q-20 8 -20 1T-12 -6Q-9 -15 1 -13T12 -4Q20 -4 20 2T14 8Z" fill="#fff" stroke="#7fa3cf"/></g><path d="M33 53H75V76H33Z" fill="#5fb7ea" stroke="none"/><path d="M33 53H75" stroke-width="2"/><g stroke-width="2"><path d="M46 44L44 51M60 44L61 51" stroke-width="2.200"/><path d="M38 51.500H67Q66 56.500 61 56.500H42Q38.500 56.500 38 51.500Z" fill="#ffd45c"/><path d="M38 33L41 25H45L46 33" fill="#ffb199"/><path d="M37 34Q39 32.500 44 32.500H60Q69 33 69 38.500T60 44H46Q40 43 37 34Z" fill="#ff7b52"/><path d="M58 34.500H62.500Q65 35.500 65.500 37.500H58Z" fill="#dff4ff" stroke-width="1.500"/><path d="M48 31H60" stroke-width="3.600"/><path d="M71.500 33.500V43.500" stroke-width="1.800"/></g><path d="M37 63Q40 60.500 43 63T49 63M57 68Q60 65.500 63 68T69 68M41 71Q43.500 69 46 71" stroke="#fff" stroke-width="1.800"/>'),
+ 'pulotela':_notebook('<g transform="translate(12.500 5) scale(.770)" stroke-width="3.600">'+_pulo(20,(62,56))+'</g>'),
+ 'caotela':_fase('<rect x="8" y="11" width="93" height="67" fill="#ffeccb" stroke="none"/><path d="M8 62H101" stroke="#d8a86b" stroke-width="2.500"/><g transform="translate(18 14) scale(.660)" stroke-width="4">'+CAO+'<path d="M42 55Q49 60 57 54L60 68Q55 77 48 70Q43 73 40 66Z" fill="#ffca45"/></g>'),
+ 'memoriatela':_fase('<rect x="8" y="11" width="93" height="67" fill="#e6ecfb" stroke="none"/>'+''.join(f'<rect x="{x}" y="{y}" width="20" height="24" rx="3.500" fill="{"#fff" if v else "#7a4df0"}" stroke-width="2"/>'+(f'<circle cx="{x+10}" cy="{y+12}" r="6" fill="#ff7b6a" stroke-width="1.800"/>' if v else f'<path d="M{x+6} {y+12}H{x+14}M{x+10} {y+8}V{y+16}" stroke="#fff" stroke-width="2"/>') for x,y,v in [(17,17,0),(44,17,1),(71,17,0),(17,47,0),(44,47,0),(71,47,1)])),
  'calendario':'<rect x="9" y="14" width="90" height="68" rx="9" fill="#fff"/><path d="M9 34V23Q9 14 18 14H90Q99 14 99 23V34Z" fill="#ff7b6a"/><path d="M30 7V21M78 7V21" stroke-width="5"/><g fill="#d8e5fb" stroke-width="2"><rect x="18" y="42" width="13" height="12" rx="3"/><rect x="38" y="42" width="13" height="12" rx="3"/><rect x="58" y="42" width="13" height="12" rx="3"/><rect x="78" y="42" width="13" height="12" rx="3"/><rect x="18" y="62" width="13" height="12" rx="3"/><rect x="38" y="62" width="13" height="12" rx="3"/><rect x="78" y="62" width="13" height="12" rx="3"/></g><rect x="57" y="60" width="16" height="16" rx="4" fill="#ffd45c"/>',
  'cartao':'<rect x="14" y="8" width="80" height="72" rx="10" fill="#fffdf4"/><rect x="24" y="19" width="14" height="14" rx="4" fill="#ffd45c"/><path d="M46 26H84M24 45H84M24 58H84M24 70H60" stroke="#7f95ba" stroke-width="4"/>',
  'foto':'<rect x="8" y="10" width="92" height="68" rx="9" fill="#fff"/><rect x="17" y="19" width="74" height="42" rx="4" fill="#bfe9ff"/><circle cx="35" cy="32" r="7" fill="#ffd45c"/><path d="M18 60L42 41L57 54L70 44L90 60" fill="#7fd3a2"/><path d="M22 70H60" stroke="#9fb2cf"/>',

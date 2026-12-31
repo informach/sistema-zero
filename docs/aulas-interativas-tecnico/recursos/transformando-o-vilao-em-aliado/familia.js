@@ -562,9 +562,9 @@ function filhote() {
       combo('p1', 'Primeira pista') +
       combo('p2', 'Segunda pista') +
       (pronto
-        ? op('previsao', 'Quantas cartas vão sobrar? (Opcional)', ['Nenhuma', 'Uma', 'Duas']) +
+        ? op('previsao', 'Quantos lugares vão sobrar? (Opcional)', ['Nenhum', 'Um', 'Dois']) +
           acao('fase', 'Esconder a resposta e jogar', 1)
-        : ajuda('Escolha uma carta e duas pistas. Experimente inclusive repetir uma informação.'))
+        : ajuda('Escolha um lugar e duas pistas. Experimente inclusive repetir uma informação.'))
     )
   if (autoria === 1)
     return (
@@ -578,18 +578,18 @@ function filhote() {
   const certa = possiveis.includes(s.carta),
     achou = s.carta === s.palpite
   const feedback = !certa
-    ? 'O esconderijo escolhido ficou fora das pistas. Volte e confira qual delas excluiu a carta.'
+    ? 'O esconderijo escolhido ficou fora das pistas. Volte e confira qual delas excluiu esse lugar.'
     : possiveis.length === 1
-      ? 'Só uma carta atende às duas pistas. Quem seguiu as duas chegou ao esconderijo.'
+      ? 'Só um lugar atende às duas pistas. Quem seguiu as duas chegou ao esconderijo.'
       : 'Existem duas respostas possíveis. Até um acerto pode ter sido por sorte. Troque só uma pista e compare.'
   return (
     quadro(
       'dino',
       possiveis.length === 0
-        ? 'Nenhuma carta serve'
+        ? 'Nenhum lugar serve'
         : possiveis.length === 1
-          ? 'Uma carta serve'
-          : 'Duas cartas servem',
+          ? 'Um lugar serve'
+          : 'Dois lugares servem',
       pista,
     ) +
     '<div class="cartas">' +
@@ -614,7 +614,7 @@ function filhote() {
     (mostrar('previsao')
       ? ajuda(
           'Sua previsão foi ' +
-            ['nenhuma carta', 'uma carta', 'duas cartas'][s.previsao] +
+            ['nenhum lugar', 'um lugar', 'dois lugares'][s.previsao] +
             '. ' +
             (possiveis.length === s.previsao
               ? 'Deu o que você esperava. O esconderijo ficou entre as opções?'
@@ -623,12 +623,12 @@ function filhote() {
       : '') +
     nota(
       'Como o computador conferiu',
-      'A primeira pista deixou duas cartas. ' +
+      'A primeira pista deixou dois lugares. ' +
         (possiveis.length === 2
-          ? 'As duas passaram pela segunda também. Ela não eliminou nenhuma.'
+          ? 'Os dois passaram pela segunda também. Ela não eliminou nenhum.'
           : possiveis.length === 1
-            ? 'Só uma passou pela segunda. A outra saiu porque não atende a “' + nomes[s.p2] + '”.'
-            : 'A segunda eliminou as duas. Nenhuma atende às duas condições ao mesmo tempo.'),
+            ? 'Só um passou pela segunda. O outro saiu porque não atende a “' + nomes[s.p2] + '”.'
+            : 'A segunda eliminou os dois. Nenhum atende às duas condições ao mesmo tempo.'),
     ) +
     nota(
       'O filhote estava aqui',

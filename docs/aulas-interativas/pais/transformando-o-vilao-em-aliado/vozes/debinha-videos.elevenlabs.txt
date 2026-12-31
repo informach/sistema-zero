@@ -258,11 +258,11 @@
 
 [long pause]
 
-[curious] Pai, eu não consigo fazer essa asa. Faz pra mim?
+[curious] Pai, eu não consigo fazer os dentes dele. Faz pra mim?
 
 [long pause]
 
-[excited] Segura aqui que eu vou tentar!
+[excited] Aumenta, que eu vou tentar!
 
 [long pause]
 

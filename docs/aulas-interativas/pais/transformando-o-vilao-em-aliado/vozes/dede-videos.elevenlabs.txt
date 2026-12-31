@@ -346,35 +346,51 @@
 
 [long pause]
 
-[thoughtful] Joga rapidinho, pai? O avião pousou numa ilha que tem coqueiro!
+[thoughtful] Pai, joga a fase que eu montei? É rapidinho!
 
 [long pause]
 
-[thoughtful] Duas? Ih, essa aqui também tem coqueiro!
+[thoughtful] Nem viu? Mas a montanha é enorme! E eu sempre passo aqui.
 
 [long pause]
 
-[thoughtful] Se eu falar que é a grande... Não, as duas são grandes.
+[thoughtful] Deixa eu ir por onde ele foi...
 
 [long pause]
 
-[thoughtful] Já sei! Só a do avião tem farol!
+[thoughtful] Ah! A nuvem tapou a montanha! Eu só passo porque sei que ela tá ali!
 
 [long pause]
 
-[thoughtful] Joga de novo, pai! Tem coqueiro e tem farol!
+[thoughtful] Vou puxar essa nuvem pra cá!
 
 [long pause]
 
-[thoughtful] Procurei uma coisa que só ela tem!
+[thoughtful] Joga de novo, pai! Vê se agora você bate!
 
 [long pause]
 
-[thoughtful] Senta aqui, pai! Começa olhando pra asa!
+[thoughtful] Só a nuvem! Continua difícil, mas agora dá pra ver!
 
 [long pause]
 
-[thoughtful] Fácil, pai! Eu paro o vídeo e te mostro!
+[thoughtful] Senta aqui, pai! Primeiro você puxa a pista!
+
+[long pause]
+
+[thoughtful] Sua pista ficou muito curta, pai! Ele precisa de espaço pra parar.
+
+[long pause]
+
+[thoughtful] Deixa comigo, pai! Vou ver de novo, só essa parte!
+
+[long pause]
+
+[thoughtful] Olha! Primeiro abre um pedaço da asa. Depois desce a roda. Aí ele pousa!
+
+[long pause]
+
+[thoughtful] Boa pergunta! Depois eu descubro e te conto!
 
 [long pause]
 

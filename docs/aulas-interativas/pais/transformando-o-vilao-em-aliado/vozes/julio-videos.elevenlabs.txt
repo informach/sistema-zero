@@ -294,7 +294,7 @@
 
 [long pause]
 
-[warmly] Escondi! Ele tá atrás de uma pedra.
+[warmly] Fecha o olho! Pronto, escondi. Ele tá atrás de uma pedra.
 
 [long pause]
 
@@ -302,23 +302,35 @@
 
 [long pause]
 
-[warmly] Filho, com essa pista eu posso ir em duas ilhas.
+[warmly] Bati, filho! E eu nem vi no quê!
 
 [long pause]
 
-[curious] Então só pode ser essa! Como você consertou?
+[curious] Opa, montanha! Desviei! O que foi que você mudou?
 
 [long pause]
 
-[curious] Filho, hoje eu tenho tempo. Me ensina a acertar o nome desses aviões?
+[warmly] Filho, hoje eu tenho tempo. Me ensina a montar uma fase dessas? Eu mexo e você me explica.
 
 [long pause]
 
-[curious] Quer que eu te mostre no meu ou quer que eu segure a folha?
+[warmly] Puxei! Ih, meu avião passou direto!
 
 [long pause]
 
-[warmly] Filho, depois me explica como você sabe qual avião é qual? Começa pela asa!
+[warmly] Então eu puxo mais pra cá? Olha, parou!
+
+[long pause]
+
+[curious] Quer que eu te mostre num cantinho ou quer que eu aumente o desenho?
+
+[long pause]
+
+[curious] Filho, repara no que o avião faz antes de pousar e depois me explica?
+
+[long pause]
+
+[curious] E pra que serve esse pedaço da asa?
 
 [long pause]
 

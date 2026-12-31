@@ -191,7 +191,7 @@ Escolher uma plataforma em que a aula ensina e a ferramenta fica do lado, acompa
 | 24 | “E sabe como você percebe que deu certo?” | medio-da-professora | Terminar com o bichinho no jogo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 25 | “Agora olha os três jeitos juntos.” | medio-da-professora | As três telas lado a lado. O celular, o tablet e o jogo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 | 26 | “Nos três, a ideia foi do filho.” | medio-da-professora | Helena fala de perto. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 27 | “E, já que o bichinho foi parar num jogo, na próxima aula a gente vai ver o que acontece quando quem inventa o jogo é a criança.” | medio-da-professora | Terminar com quatro cartas viradas pra baixo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 27 | “E, já que o bichinho foi parar num jogo, na próxima aula a gente vai ver o que acontece quando quem inventa o jogo é a criança.” | medio-da-professora | Terminar com quatro lugares desenhados na tela do tablet. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
@@ -208,4 +208,4 @@ Escolher uma plataforma em que a aula ensina e a ferramenta fica do lado, acompa
 
 **Debinha** “Eu toco e ele anda! Fui eu que fiz!”
 
-**Último quadro.** Terminar com quatro cartas viradas pra baixo.
+**Último quadro.** Terminar com quatro lugares desenhados na tela do tablet.

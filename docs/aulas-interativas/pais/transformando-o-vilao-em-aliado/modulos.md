@@ -44,7 +44,7 @@ Ajudar o filho a criar na tela sem tomar conta da ideia, dar uma pista que manda
 
 ### Aula 9. O que a criança descobre quando alguém joga?
 
-Jogar o jogo que o filho inventou, dar uma pista contando a própria dúvida e escolher uma aula que ensina a criar jogos. [Abrir aula](transformando-o-vilao-em-aliado-aula-9.md)
+Jogar na tela o jogo que o filho inventou, dar uma pista contando o que aconteceu com você e escolher uma aula que ensina a criar jogos. [Abrir aula](transformando-o-vilao-em-aliado-aula-9.md)
 
 ### Aula 10. E na minha casa, por onde eu começo?
 

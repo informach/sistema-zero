@@ -1,6 +1,8 @@
 [warmly] Na primeira aula, a gente trocou uma pergunta. Em vez de Como é que eu tiro meu filho dessa tela?, a gente passou a pensar Como é que eu posso usar as telas pra ajudar meu filho a se desenvolver? Hoje você vai responder isso do seu jeito, pra sua casa.
 
-[confident, clear, unhurried voice] Quando eu falo em plano, não é uma tabela na geladeira com horário pra tudo. É decidir, antes, uma coisa pequena. Porque, na correria, ninguém lembra de nada disso na hora.
+[interested, animated voice] E olha quanta coisa você já tem pra responder. Você viu o que dá pra fazer quando seu filho assiste, joga, conversa, pesquisa e cria na tela. E sabe três jeitos de ajudar. Fazer junto, dar uma pista ou escolher quem orienta.
+
+[confident, clear, unhurried voice] Agora falta escolher. É pra isso que serve um plano. E não é uma tabela na geladeira com horário pra tudo. É decidir, antes, uma coisa pequena. Porque, na correria, ninguém lembra de nada disso na hora.
 
 [interested, animated voice] E toda casa tem três tipos de dia. O dia com tempo, o dia corrido e o dia em que você não pode parar. Pra cada um, tem um dos três jeitos. Vamos começar pelo dia com tempo, que é o de fazer junto.
 
@@ -8,7 +10,7 @@
 
 [interested, animated voice] A primeira. Em que momento a tela já aparece? No sábado, o Dedé pega o tablet logo depois do café. O Júlio não inventa um horário novo. Aproveita esse.
 
-[interested, animated voice] A segunda. Do que ele gosta? Essa você já sabe. Avião.
+[interested, animated voice] A segunda. Do que ele gosta? Essa você já sabe. Avião. E, agora, de montar fase de avião.
 
 [confident, clear, unhurried voice] A terceira. O que vale a pena exercitar? Na escola, o Dedé acerta a conta e trava na hora de explicar como chegou nela. Então o Júlio quer que ele pratique a explicação.
 
@@ -16,23 +18,31 @@
 
 [interested, animated voice] E a quinta. O que ele vai dizer?
 
-[curious] Filho, hoje eu tenho tempo. Me ensina a acertar o nome desses aviões?
+[warmly] Filho, hoje eu tenho tempo. Me ensina a montar uma fase dessas? Eu mexo e você me explica.
 
-[thoughtful] Senta aqui, pai! Começa olhando pra asa!
+[thoughtful] Senta aqui, pai! Primeiro você puxa a pista!
 
-[warmly] O Júlio chutou, errou, chutou de novo. E o Dedé parou o vídeo na asa, voltou, apontou e explicou a diferença umas cinco vezes, com o assunto que mais ama no mundo.
+[warmly] Puxei! Ih, meu avião passou direto!
+
+[thoughtful] Sua pista ficou muito curta, pai! Ele precisa de espaço pra parar.
+
+[warmly] Então eu puxo mais pra cá? Olha, parou!
+
+[warmly] O Júlio errou umas cinco vezes, porque ele não sabia mesmo. E, em cada uma, o Dedé precisou explicar onde mexer e por quê, com o assunto que mais ama no mundo e sem tirar o tablet da mão do pai.
 
 [confident, clear, unhurried voice] Era a explicação que o Júlio queria que ele praticasse. É o mesmo caminho de explicar uma conta na prova. Mostrar onde e dizer por quê.
 
+[interested, animated voice] E a tela fez a parte dela. Quando a explicação ficava pela metade, o avião passava direto de novo. Aí o Dedé percebia e explicava melhor.
+
 [warmly] E quando você senta do lado e ele pede pra você fazer tudo?
 
-[curious] Pai, eu não consigo fazer essa asa. Faz pra mim?
+[curious] Pai, eu não consigo fazer os dentes dele. Faz pra mim?
 
-[curious] Quer que eu te mostre no meu ou quer que eu segure a folha?
+[curious] Quer que eu te mostre num cantinho ou quer que eu aumente o desenho?
 
-[excited] Segura aqui que eu vou tentar!
+[excited] Aumenta, que eu vou tentar!
 
-[confident, clear, unhurried voice] Ela sabia o que queria desenhar. O papel é que tava escorregando. Quando você não souber quanto ajudar, pergunta. Muitas vezes seu filho sabe.
+[confident, clear, unhurried voice] Ela sabia o que queria desenhar. A boca é que tava pequena demais pro dedo dela. Quando você não souber quanto ajudar, pergunta. Muitas vezes seu filho sabe.
 
 [interested, animated voice] E se o assunto dele não tem graça nenhuma pra você? Senta do lado mesmo assim e pede uma coisa só. Me mostra o melhor pedaço. Você não precisa virar fã. Dez minutos de curiosidade já valem muito.
 
@@ -56,15 +66,21 @@
 
 [confident, clear, unhurried voice] Nesse dia, o plano é uma frase. Você dá uma pista, volta pra panela e escuta depois. Cabe até no pior dia da semana.
 
-[interested, animated voice] O Júlio faz as mesmas cinco perguntas. O momento é a hora do jantar, quando o Dedé já vê um vídeo. O assunto é avião. O que vale a pena exercitar continua sendo a explicação.
+[interested, animated voice] O Júlio faz as mesmas cinco perguntas. O momento é a hora de fazer o jantar, quando o Dedé já vê um vídeo. O assunto é avião. O que vale a pena exercitar continua sendo a explicação.
 
 [interested, animated voice] O que muda é o jeito de participar. Com a panela no fogo, só dá pra deixar uma pista.
 
-[warmly] Filho, depois me explica como você sabe qual avião é qual? Começa pela asa!
+[curious] Filho, repara no que o avião faz antes de pousar e depois me explica?
 
-[thoughtful] Fácil, pai! Eu paro o vídeo e te mostro!
+[thoughtful] Deixa comigo, pai! Vou ver de novo, só essa parte!
 
-[warmly] Quanto custou pro Júlio? Uma frase. O Dedé viu o vídeo que já ia ver, prestou atenção na asa e, no jantar, explicou tudo usando o garfo de avião.
+[thoughtful] Olha! Primeiro abre um pedaço da asa. Depois desce a roda. Aí ele pousa!
+
+[curious] E pra que serve esse pedaço da asa?
+
+[thoughtful] Boa pergunta! Depois eu descubro e te conto!
+
+[warmly] Quanto custou pro Júlio? Uma frase. O Dedé já ia ver aquele vídeo. Só que, com a pista, ele prestou atenção, voltou um pedaço e contou tudo na ordem certa. É o que a escola pede quando ele explica uma experiência de Ciências.
 
 [confident, clear, unhurried voice] Repara que a frase tem duas partes. Onde olhar e depois me explica. É isso que você vai montar pra sua casa.
 
@@ -104,7 +120,7 @@
 
 [long pause]
 
-[warmly] E tem o dia em que não dá nem pra uma frase. Você tá no meio de uma reunião ou cuidando de outro filho com febre. Esse também existe, e o plano precisa contar com ele.
+[warmly] E tem o dia em que não dá nem pra uma frase. Você tá no meio de uma reunião ou cuidando de outro filho com febre. Esse dia também existe, e o plano precisa contar com ele.
 
 [confident, clear, unhurried voice] Nesse dia, quem ajuda é uma atividade que orienta. E o segredo é deixar ela escolhida antes, num dia mais calmo.
 
@@ -146,7 +162,7 @@
 
 [interested, animated voice] No domingo, para um minutinho e pensa em duas coisas. O que ele fez? O que eu mudo na próxima? Se você perguntou bem na hora do pouso e ele pediu silêncio, da próxima vez espera o vídeo terminar.
 
-[confident, clear, unhurried voice] É o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
+[confident, clear, unhurried voice] É o mesmo caminho que o Dedé fez com a nuvem e a Debinha fez com o passarinho. Tentar, olhar, mudar uma coisa e tentar de novo. Agora quem tá praticando é você.
 
 [warmly] E tem dia em que o plano espera. Ele chega triste, vocês sentam um pouco na varanda e ele te conta do recreio. Seu filho vem antes do plano.
 
@@ -166,8 +182,12 @@
 
 [warmly] Na água? Essa eu quero que você me explique!
 
-[warmly] É a mesma cozinha, o mesmo celular e o mesmo pedido da primeira aula. O que mudou foi o que o Júlio enxerga. E eu espero que tenha mudado aí também.
+[warmly] É o mesmo fogo, o mesmo celular e o mesmo pedido da primeira aula. O que mudou foi o que o Júlio enxerga. E eu espero que tenha mudado aí também.
+
+[confident, clear, unhurried voice] Lembra da pergunta que eu te fiz sobre o fogo? Vilão ou aliado? Com a tela é igualzinho. Depende do uso que a gente faz e dos cuidados que a gente toma.
 
 [confident, clear, unhurried voice] Lá no começo, talvez você visse só a tela. Agora você consegue olhar o que seu filho tá fazendo com ela, reconhecer o que ele tá exercitando e escolher a hora de entrar, de dar uma pista ou de deixar uma boa atividade orientar.
 
-[pleased, lively voice] Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade Antes de ir e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.
+[pleased, lively voice] Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui.
+
+[interested, animated voice] Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade Antes de ir e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.
