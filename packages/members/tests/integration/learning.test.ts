@@ -711,6 +711,71 @@ describe('learning activities and sections', () => {
     })
   })
 
+  test('só o banco do titular recebe o mapa, separado das próprias respostas', async () => {
+    const ctx = setup()
+    const aula = ctx.courses.lessons.find((l) => l.id === ctx.lessonIds[1])
+    const primeira = ctx.courses.lessons.find((l) => l.id === ctx.lessonId)
+    const bloco = ctx.courses.blocks.find((b) => b.id === ctx.blockId)
+    if (!aula || !primeira || !bloco) throw new Error('Missing fixture')
+    primeira.slug = 'transformando-o-vilao-em-aliado-aula-1'
+    aula.slug = 'transformando-o-vilao-em-aliado-aula-10'
+    bloco.content = {
+      kind: 'interactive',
+      title: 'Mapa de interesses do meu filho',
+      required: false,
+      hints: [],
+      instructions: 'Escolha até três assuntos.',
+      activity: content.activity,
+    }
+    ctx.learningRepository.familyMapSources.set(ctx.courseId, {
+      lessonId: primeira.id,
+      blockId: bloco.id,
+      revision: REVISION,
+    })
+    const bancoId = randomUUID()
+    ctx.courses.blocks.push({
+      id: bancoId,
+      lessonId: aula.id,
+      kind: 'interactive',
+      content: {
+        ...content,
+        required: false,
+        activity: { type: 'html', html: '<main data-mapa-interesses="7"></main>' },
+      },
+      sortOrder: 16,
+      contentRevision: REVISION,
+    })
+    const mapa = { topics: [39, 3, 0], uses: 65 }
+    const caminho = `/courses/${ctx.slug}/lessons/${aula.id}`
+    const gravar = (answers: Record<string, unknown>) =>
+      ctx.request(`/lessons/${primeira.id}/blocks/${bloco.id}/learning-progress`, 'PUT', {
+        revision: REVISION,
+        answers,
+        hintsUsed: 0,
+        positionSeconds: null,
+      })
+    const escolhas = { passo: 2, tema: 39, segundo: 3, terceiro: 0, usos: 65 }
+    const respostas = { ed: 7, ...escolhas, mapa: escolhas, participated: true }
+    expect((await gravar(respostas)).status).toBe(200)
+    expect(await (await ctx.read()).json()).toMatchObject({
+      learningProgress: { blocks: [{ blockId: bloco.id, answers: respostas }] },
+    })
+    expect((await gravar({ ...respostas, passo: 0, tema: 1 })).status).toBe(200)
+    const res = await ctx.request(caminho)
+    expect(res.status).toBe(200)
+    const view = (await res.json()) as {
+      blocks: { id: string; familyInterests?: unknown }[]
+      learningProgress: unknown
+    }
+    expect(view.blocks.filter((b) => b.familyInterests).map((b) => b.id)).toEqual([bancoId])
+    expect(view.blocks.find((b) => b.id === bancoId)?.familyInterests).toEqual(mapa)
+    expect(JSON.stringify(view.learningProgress)).not.toContain('familyInterests')
+    grantLifetime(ctx.entitlements, { userId: OTHER, courseRef: ctx.slug })
+    const outra = await ctx.request(caminho, 'GET', undefined, OTHER)
+    expect(outra.status).toBe(200)
+    expect(await outra.text()).not.toContain('familyInterests')
+  })
+
   test('Conheça a aula: o tema feito numa aula aparece como feito na outra, sem travar nada', async () => {
     const ctx = setup()
     const [aula1, aula2] = ctx.lessonIds

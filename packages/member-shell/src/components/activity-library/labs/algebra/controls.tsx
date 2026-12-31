@@ -3,7 +3,7 @@
 import { formatNumber } from '@sistemazero/core/activity-labs/client/algebra/math'
 import type { LabToolProps, ToolState } from '@sistemazero/core/activity-labs/types'
 import { type ReactNode, useId, useMemo, useState } from 'react'
-export const panel = 'rounded-2xl border-2 border-border bg-card p-4'
+export const panel = 'sz-lab-painel rounded-2xl border-2 border-border bg-card p-4'
 export const button =
   'min-h-11 min-w-11 rounded-2xl border-2 border-border bg-muted/40 px-3 py-2 text-sm font-semibold disabled:opacity-50'
 /** Mathematical positions remain stable as quantities grow or shrink. */

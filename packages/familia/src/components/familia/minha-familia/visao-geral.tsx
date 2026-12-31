@@ -248,7 +248,7 @@ function FraseDaSemana({ crianca }: { crianca: VisaoCrianca }) {
     <p>
       {frase
         ? `Nesta semana, ${frase.charAt(0).toLowerCase()}${frase.slice(1)}`
-        : 'Ainda não há atividades registradas nesta semana.'}
+        : 'Ainda não há aulas concluídas, entregas ou conquistas nesta semana.'}
     </p>
   )
 }

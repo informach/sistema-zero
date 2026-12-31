@@ -1,43 +1,41 @@
-// O tsc do pacote ainda não cobre os módulos JS em migração. Procure nomes
-// órfãos e escritas inválidas dentro dos módulos, inclusive nos ramos de UI.
-import { readdirSync } from 'node:fs'
+// O tsc verifica o pacote inteiro. Impedir o retorno de exceções por arquivo.
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
-const raiz = fileURLToPath(new URL('../src/aventura', import.meta.url))
+const pacote = fileURLToPath(new URL('../', import.meta.url))
+const raiz = join(pacote, 'src/aventura')
 const arquivos = readdirSync(raiz, { recursive: true, encoding: 'utf8' })
-  .filter((f) => f.endsWith('.js'))
-  .map((f) => join(raiz, f))
-const programa = ts.createProgram(arquivos, {
-  allowJs: true,
-  checkJs: true,
-  noResolve: true,
-  skipLibCheck: true,
-  target: ts.ScriptTarget.ESNext,
-  module: ts.ModuleKind.ESNext,
-  types: [],
-  noEmit: true,
-})
-const codigos = new Set([
-  2304, 2552, 2448, 2454, 2588, 2300, 2451, 2305, 2459, 18004, 2393, 2554, 2308,
-])
-const erros = []
-for (const arquivo of arquivos) {
-  const fonte = programa.getSourceFile(arquivo)
-  if (!fonte) throw Error(arquivo)
-  erros.push(
-    ...programa.getSyntacticDiagnostics(fonte),
-    ...programa.getSemanticDiagnostics(fonte).filter((d) => codigos.has(d.code)),
-  )
+const legado = arquivos.filter((f) => /\.[cm]?jsx?$/.test(f))
+if (legado.length) throw Error('A Aventura exige TypeScript. Revise ' + legado.join(', '))
+const formatar = {
+  getCurrentDirectory: () => pacote,
+  getNewLine: () => '\n',
+  getCanonicalFileName: (n) => n,
 }
-if (erros.length) {
-  console.error(
-    ts.formatDiagnostics(erros, {
-      getCurrentDirectory: () => process.cwd(),
-      getNewLine: () => '\n',
-      getCanonicalFileName: (n) => n,
-    }),
+const config = ts.getParsedCommandLineOfConfigFile(
+  join(pacote, 'tsconfig.json'),
+  {},
+  {
+    ...ts.sys,
+    onUnRecoverableConfigFileDiagnostic(d) {
+      throw Error(ts.formatDiagnostics([d], formatar))
+    },
+  },
+)
+if (!config || !config.options.strict || !config.options.noUncheckedIndexedAccess)
+  throw Error('Mantenha a verificação estrita do pacote.')
+if (config.options.noImplicitAny === false || config.errors.length)
+  throw Error('Confira os tipos implícitos e o tsconfig do pacote')
+const verificados = new Set(config.fileNames)
+const fontes = arquivos.filter((f) => /\.tsx?$/.test(f))
+for (const arquivo of fontes) {
+  const caminho = join(raiz, arquivo)
+  if (
+    !verificados.has(caminho) ||
+    /@ts-(?:nocheck|ignore|expect-error)/.test(readFileSync(caminho, 'utf8'))
   )
-  process.exitCode = 1
+    throw Error('Módulo fora da verificação estrita ' + arquivo)
 }
+console.log(fontes.length, 'módulos da Aventura sob verificação estrita')

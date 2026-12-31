@@ -7,6 +7,7 @@ export function relogio() {
     anterior: number | null = null
   return {
     perdidos: 0,
+    segundosCortados: 0,
     tick: 0,
     pausar() {
       epoca++
@@ -18,7 +19,9 @@ export function relogio() {
       const tempo = anterior === null ? 0 : Math.max(0, (agora - anterior) / 1000)
       anterior = agora
       this.intervalo = tempo
-      return Math.min(0.125, tempo)
+      const aceito = Math.min(0.125, tempo)
+      this.segundosCortados += tempo - aceito
+      return aceito
     },
     avancar(dt: number, simular: (dt: number) => void) {
       saldo += dt

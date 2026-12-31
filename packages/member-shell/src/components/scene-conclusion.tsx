@@ -5,6 +5,7 @@ import { Check, ChevronDown, RotateCcw } from 'lucide-react'
 import { type Ref, useEffect, useId, useRef } from 'react'
 import { SceneButton } from './exploration-stage'
 import { useLessonCopy } from './lesson-copy-context'
+import { OpcaoDaCena } from './scene-pieces'
 
 /**
  * O PASSADO e o DEPOIS da experimentação: a faixa da revisita e o que aparece quando ela descobre.
@@ -166,7 +167,7 @@ export function SceneConclusion({
             {pergunta.choices.map((choice) => {
               const escolhida = resposta === choice.id
               return (
-                <button
+                <OpcaoDaCena
                   key={choice.id}
                   id={`${id}-pergunta-${choice.id}`}
                   type="button"
@@ -186,7 +187,7 @@ export function SceneConclusion({
                   } ${bloqueada ? 'cursor-default' : 'cursor-pointer'}`}
                 >
                   {choice.label}
-                </button>
+                </OpcaoDaCena>
               )
             })}
           </div>

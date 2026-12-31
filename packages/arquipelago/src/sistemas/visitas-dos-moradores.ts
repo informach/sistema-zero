@@ -18,14 +18,8 @@ export const PAINEL_DOS_CONVIDADOS = 'convidados-da-casa'
 export const MORADORES_CONVIDAVEIS = ['capi', 'bento', 'mare', 'floco', 'jade', 'irie'] as const
 export type MoradorConvidado = (typeof MORADORES_CONVIDAVEIS)[number]
 export type TipoDeEncontro = 'visita' | 'festa'
-export const NOMES_DOS_CONVIDADOS = {
-  capi: 'Capi',
-  bento: 'Bento',
-  mare: 'Maré',
-  floco: 'Floco',
-  jade: 'Jade',
-  irie: 'Iriê',
-} as const
+export { NOMES_DOS_CONVIDADOS } from './nomes-dos-convidados'
+
 const POSTOS = { capi: 2, bento: 3, mare: 4, floco: 5, jade: 6, irie: 7 } as const
 const ENTRADA = { x: 2, z: -1 }
 const DIRECOES = [

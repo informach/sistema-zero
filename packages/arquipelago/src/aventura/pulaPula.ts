@@ -41,10 +41,10 @@ export function saltoNaLona(f: number) {
 export function montarLona(parque: T.Object3D) {
   const segmentos = 48,
     aneis = 12,
-    vertices = [],
-    triangulos = [],
+    vertices: number[] = [],
+    triangulos: number[] = [],
     pesos: number[] = [],
-    cores = []
+    cores: number[] = []
   const cor = new T.Color()
   for (let j = 0; j <= aneis; j++) {
     const r = (3.64 * j) / aneis
@@ -78,7 +78,7 @@ export function montarLona(parque: T.Object3D) {
   )
   parque.add(sombra)
   let anterior: number | undefined
-  return (f: number) => {
+  return (f: number): [number, number, number, number] => {
     const estado = saltoNaLona(f)
     if (anterior !== estado.lona) {
       anterior = estado.lona

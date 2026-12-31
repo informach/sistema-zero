@@ -26,6 +26,7 @@ import {
   prepareLearningProgress,
   sceneStartOf,
 } from '../../domain/learning/activity-preparation'
+import { needsFamilyInterests } from '../../domain/learning/family-interest-map'
 import { LearningConflictError, LearningGateError } from '../../domain/learning/learning.errors'
 import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -130,14 +131,18 @@ export class LearningService {
   async read(owner: LearningOwner, lesson: LessonWithContent) {
     // Conheça a aula: só quem tem o bloco paga a leitura dos temas já feitos em outras aulas.
     const temConheca = lesson.blocks.some((b) => b.content.kind === 'conheca')
-    const [structure, saved, conhecaFeitos] = await Promise.all([
+    const [structure, saved, conhecaFeitos, familyInterests] = await Promise.all([
       this.structure(lesson).then((stored) => playbackLessonStructure(lesson, stored)),
       this.repository.getProgress(owner, lesson.id),
       temConheca ? this.repository.listConhecaTemasFeitos(owner) : Promise.resolve([]),
+      needsFamilyInterests(owner, lesson)
+        ? this.repository.getFamilyInterests(owner, lesson.courseId)
+        : undefined,
     ])
     return {
       ...structure,
       conhecaFeitos,
+      ...(familyInterests ? { familyInterests } : {}),
       progress: {
         sectionId: structure.sections.some((s) => s.id === saved.sectionId)
           ? saved.sectionId

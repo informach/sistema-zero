@@ -8,6 +8,7 @@ import { CommercePurchaseButton } from '@sistemazero/member-shell/components/com
 import { accessText, money } from '@sistemazero/member-shell/components/commerce/commerce-copy'
 import { ArrowLeft, Check, Lock, Play } from 'lucide-react'
 import Link from 'next/link'
+import { SemanaEmFamilia } from '@/components/familia/home/semana-em-familia'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { CourseBackLink } from '@/lib/package-lock'
 
@@ -23,6 +24,7 @@ export interface PackageLockCourse {
 }
 
 export interface PackageLockViewProps {
+  viewerId?: string
   /** O título pelo recurso que ficou fechado (curso, ferramenta, Mural, Comunidade ou geral). */
   title: string
   /** O nome do curso fechado, quando o cadeado é de um curso. */
@@ -49,7 +51,7 @@ export interface PackageLockViewProps {
     /** O curso do adulto: o valor dele pode virar desconto na primeira cobrança do pacote. */
     creditoNoPacote?: boolean
   } | null
-  /** Para onde "Assinar o pacote" leva (com `?de=` para "Voltar" voltar aqui). */
+  /** Para onde "Ver planos e pagamento" leva (com `?de=` para "Voltar" voltar aqui). */
   assinarHref?: string
   /**
    * O primeiro nome do outro adulto da família, quando a leitura dos adultos deu certo ("para
@@ -71,8 +73,8 @@ export function precoDoCursoSozinho(offer: CommerceCatalogOffer): string {
 
 /**
  * O cadeado que mostra valor (proposta Família, Avulsos e cadeados; Mesa da família, lote 6,
- * prancha `Pacote`): a capa do curso com as aulas e quem apresenta, "Ainda não está na sua conta",
- * o que o pacote inclui, os preços (com a anual por mês), "Assinar o pacote" e "Voltar ao curso"
+ * prancha `Pacote`): a capa do curso com as aulas e quem apresenta, "Assinatura do Sistema Zero",
+ * o que o pacote inclui, os preços (com a anual por mês), "Ver planos e pagamento" e "Voltar ao curso"
  * com "Cancelamento pela conta, quando quiser." e, se o curso também é vendido sozinho, "Só este
  * curso" com o preço e o prazo da oferta. O quadro é o MESMO das portas do funil
  * (`FAMILY_PACKAGE_BOARD_TEXT`, Core). Sem anúncio no meio da aula: esta página só abre quando a
@@ -87,6 +89,7 @@ export function PackageLockView({
   back,
   muralShortcut,
   courseOffer = null,
+  viewerId,
   assinarHref = FAMILIA_ROUTES.assinar,
   outroAdulto = null,
 }: PackageLockViewProps) {
@@ -100,7 +103,7 @@ export function PackageLockView({
         </h2>
         <p className="text-[0.85rem] text-muted-foreground">
           {courseOffer?.creditoNoPacote
-            ? 'Dá para comprar só este curso. Se assinar o pacote depois, o valor dele pode virar desconto na primeira cobrança, dentro do limite e do prazo do curso.'
+            ? 'Dá para comprar só este curso. Se preferir assinar, confira o valor final no resumo antes de pagar.'
             : 'Dá para comprar só este curso. Quem assina o pacote já tem este curso.'}
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -192,7 +195,7 @@ export function PackageLockView({
             <span className="sz-ico">
               <Lock aria-hidden />
             </span>
-            <span className="sz-kicker text-(--parte-conta)">Ainda não está na sua conta</span>
+            <span className="sz-kicker text-(--parte-conta)">Assinatura do Sistema Zero</span>
           </span>
           <h1 id="pacote-titulo" className="sz-h1 text-[1.8rem]">
             {title}
@@ -229,6 +232,7 @@ export function PackageLockView({
             </div>
             <span className="text-[0.85rem] text-muted-foreground">{criancaExtra()}</span>
           </div>
+          {viewerId ? <SemanaEmFamilia local="pacote" viewerId={viewerId} /> : null}
           {credit ? (
             <p role="note" className="sz-soft m-0 p-4 font-bold text-[0.85rem]">
               {credit}
@@ -236,7 +240,7 @@ export function PackageLockView({
           ) : null}
           <div className="flex flex-wrap gap-2.5">
             <Link href={assinarHref} prefetch={false} className="sz-btn min-h-[2.8rem]">
-              Assinar o pacote
+              Ver planos e pagamento
             </Link>
             <Link href={back.href} prefetch={false} className="sz-btn-outline min-h-[2.8rem]">
               {back.label}

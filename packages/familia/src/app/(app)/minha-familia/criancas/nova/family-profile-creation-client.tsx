@@ -22,6 +22,8 @@ import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-d
 import { EscolhasIniciais } from '@/components/familia/crianca/escolhas-iniciais'
 import { usePilotoDaFamilia } from '@/components/familia/crianca/piloto-da-familia'
 import { SucessoCalmo } from '@/components/familia/estados'
+import { SemanaEmFamilia } from '@/components/familia/home/semana-em-familia'
+import { useTrialSource } from '@/components/familia/home/trial-source'
 import { CabecalhoDaFamilia } from '@/components/familia/minha-familia/cabecalho'
 import { apiGet } from '@/lib/api'
 import { confirmarHref } from '@/lib/confirmar'
@@ -504,6 +506,7 @@ export function FamilyProfileWorkspace({
     (item) => sourceKey(item.source) === source && item.allocated < item.profileCapacity,
   )
   const saldo = family && loadedFamilyId === family.familyId ? resumirVagas(sources) : null
+  const trialId = useTrialSource()
   const semVagaNoPacote = saldo?.kind === 'pacote' && pacoteLotado(saldo)
   const vagaPronta = Boolean(escolhida) && !sourcesLoading && !sourcesError
   const ready =
@@ -525,7 +528,11 @@ export function FamilyProfileWorkspace({
   const resumoDaCrianca = criancaPronta
     ? `${chamado}${faixa ? ` · faixa ${bandNames.label(faixa)}` : ''}`
     : undefined
-  const resumoDaVaga = escolhida ? SOURCE_LABELS[escolhida.source.kind] : undefined
+  const resumoDaVaga = escolhida
+    ? escolhida.source.kind === 'manual' && escolhida.source.id === trialId
+      ? '7 dias gratuitos'
+      : SOURCE_LABELS[escolhida.source.kind]
+    : undefined
 
   return (
     <MolduraDaNovaCrianca>
@@ -627,7 +634,10 @@ export function FamilyProfileWorkspace({
                         item.source.id === admission.source.id
                           ? 'Tentar novamente com '
                           : 'Usar '}
-                        {SOURCE_LABELS[item.source.kind]} ({sourceSummary(item)})
+                        {item.source.kind === 'manual' && item.source.id === trialId
+                          ? '7 dias gratuitos'
+                          : SOURCE_LABELS[item.source.kind]}{' '}
+                        ({sourceSummary(item)})
                       </button>
                     </li>
                   ))}
@@ -678,22 +688,55 @@ export function FamilyProfileWorkspace({
             </button>
           </CartaoDaNovaCrianca>
         </div>
+      ) : families.length === 1 &&
+        family &&
+        loadedFamilyId === family.familyId &&
+        !sourcesLoading &&
+        !sourcesError &&
+        !sources.length &&
+        passo === 1 &&
+        !name &&
+        !nickname &&
+        !birthDate &&
+        !semVagaNoPacote ? (
+        <div className="max-w-3xl flex flex-col gap-4">
+          <SemanaEmFamilia viewerId={parentId} local="kids" />
+          <CartaoDaNovaCrianca titulo="Outras formas de acesso">
+            <p>
+              Para cadastrar uma criança, você precisa de uma vaga disponível. Se recebeu um código
+              da escola, use o bilhete.
+            </p>
+            <Link className="sz-link" href="/bilhete">
+              Usar bilhete
+            </Link>
+            <Link className="sz-link" href="/conta/compras">
+              Conferir vagas e compras
+            </Link>
+          </CartaoDaNovaCrianca>
+        </div>
       ) : families.length === 0 ? (
         <div className="max-w-3xl">
-          <FamilySubscribeSetup viewerId={parentId} trial>
-            <CartaoDaNovaCrianca titulo="Confira o acesso da sua família">
-              <p>
-                Para adicionar uma criança, você precisa de uma vaga no Kids e da permissão de
-                administrar a família. Se recebeu um convite, use o link enviado pelo responsável.
-              </p>
-              <Link className="sz-btn self-start" href="/minha-familia" prefetch={false}>
-                Ver Minha família
-              </Link>
-              <Link href={PARENT_SUPPORT_HREF} prefetch={false}>
-                Pedir ajuda à equipe
-              </Link>
-            </CartaoDaNovaCrianca>
-          </FamilySubscribeSetup>
+          <SemanaEmFamilia
+            viewerId={parentId}
+            local="kids"
+            fallback={
+              <FamilySubscribeSetup viewerId={parentId} trial>
+                <CartaoDaNovaCrianca titulo="Confira o acesso da sua família">
+                  <p>
+                    Para adicionar uma criança, você precisa de uma vaga no Kids e da permissão de
+                    administrar a família. Se recebeu um convite, use o link enviado pelo
+                    responsável.
+                  </p>
+                  <Link className="sz-btn self-start" href="/minha-familia" prefetch={false}>
+                    Ver Minha família
+                  </Link>
+                  <Link href={PARENT_SUPPORT_HREF} prefetch={false}>
+                    Pedir ajuda à equipe
+                  </Link>
+                </CartaoDaNovaCrianca>
+              </FamilySubscribeSetup>
+            }
+          />
         </div>
       ) : !terms?.guardianship || !terms.ageDeclaration ? (
         <div className="max-w-3xl">
@@ -946,7 +989,9 @@ export function FamilyProfileWorkspace({
                           />
                           <span>
                             <span className="block font-bold">
-                              {SOURCE_LABELS[item.source.kind]}
+                              {item.source.kind === 'manual' && item.source.id === trialId
+                                ? '7 dias gratuitos'
+                                : SOURCE_LABELS[item.source.kind]}
                             </span>
                             <span className="text-[0.9rem] text-muted-foreground">
                               {full ? 'Sem vagas livres agora' : sourceSummary(item)}

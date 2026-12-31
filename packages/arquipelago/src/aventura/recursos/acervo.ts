@@ -1,13 +1,9 @@
 import { BufferAttribute, BufferGeometry } from 'three'
 import { type Malha, preparar } from './decodificar'
 
-interface Pacote {
-  arquivo: string
-  setor: string
-  ids?: string[]
-  integridade?: string
-}
-declare const ARQUIPELAGO_ARTE: { versao: number; pacotes: Pacote[]; worker: string }
+import { type ManifestoDaAventura, type Pacote, pacotesDaIlha } from './manifesto'
+
+declare const ARQUIPELAGO_ARTE: ManifestoDaAventura
 
 export function montarGeometrias(m: Malha) {
   const cor = new BufferAttribute(m.rgb, 3),
@@ -62,25 +58,35 @@ export async function carregarAcervo(
   destino: Record<string, ReturnType<typeof montarGeometrias>>,
   signal: AbortSignal,
   ilha: number,
-  arquivoLocal: string,
-  temAvatar: () => boolean = () => false,
+  temAvatar: () => boolean,
+  reserva: (dados: string) => Promise<void>,
 ) {
-  const manifesto = typeof ARQUIPELAGO_ARTE === 'undefined' ? null : ARQUIPELAGO_ARTE
-  const pacotes: Pacote[] = manifesto
-    ? [...manifesto.pacotes]
-    : [{ setor: 'comum', arquivo: arquivoLocal }]
-  const ordem = ['comum', ilha ? 'bosque' : 'faisca', ilha ? 'faisca' : 'bosque', 'substituto']
-  pacotes.sort((a, b) => ordem.indexOf(a.setor) - ordem.indexOf(b.setor))
+  const manifesto = ARQUIPELAGO_ARTE
+  const pacotes = pacotesDaIlha(manifesto, ilha)
+  signal.throwIfAborted()
   const inicio = performance.now()
   let worker: Worker | undefined
-  if (manifesto && typeof Worker !== 'undefined') {
+  if (typeof Worker !== 'undefined') {
     try {
-      worker = new Worker(new URL(manifesto.worker, import.meta.url), { type: 'module' })
+      // Separar da versão imutável entregue antes do isolamento do Worker.
+      const url = new URL(manifesto.worker, import.meta.url)
+      url.searchParams.set('coep', '1')
+      worker = new Worker(url, { type: 'module' })
+      // A rede pode recusar o módulo antes de chegar o primeiro pacote.
+      // Até noWorker instalar seus tratadores, cair direto na leitura local.
+      worker.onerror = () => {
+        worker?.terminate()
+        worker = undefined
+      }
     } catch {
       /* Caminho local em navegadores restritos. */
     }
   }
-  const tempos = []
+  const tempos: (Pick<Pacote, 'arquivo' | 'integridade' | 'setor'> & {
+    rede: number
+    preparacao: number
+    worker: boolean
+  })[] = []
   const fila = new AbortController()
   const cancelar = () => fila.abort(signal.reason)
   if (signal.aborted) cancelar()
@@ -89,14 +95,11 @@ export async function carregarAcervo(
     const t = performance.now()
     const r = await fetch(new URL(p.arquivo, import.meta.url), {
       signal: fila.signal,
-      integrity: p.integridade ?? '',
+      integrity: p.integridade,
     })
     if (!r.ok) throw Error('Modelos indisponíveis • ' + p.setor)
     const dados: Record<string, string> = await r.json()
-    if (
-      p.ids &&
-      (p.ids.length !== Object.keys(dados).length || p.ids.some((id) => !Object.hasOwn(dados, id)))
-    )
+    if (p.ids.length !== Object.keys(dados).length || p.ids.some((id) => !Object.hasOwn(dados, id)))
       throw Error('Pacote incompleto • ' + p.setor)
     return { dados, rede: performance.now() - t }
   }
@@ -125,25 +128,31 @@ export async function carregarAcervo(
       const instalar = (m: Malha) => {
         if (!signal.aborted && !Object.hasOwn(destino, m.id)) destino[m.id] = montarGeometrias(m)
       }
-      if (worker) {
-        try {
-          await noWorker(worker, dados, signal, instalar)
-        } catch {
-          worker.terminate()
-          worker = undefined
-          signal.throwIfAborted()
+      if (pacote.setor === 'substituto') {
+        if (!dados.reserva) throw Error('Montagem do avatar indisponível')
+        if (!temAvatar()) await reserva(dados.reserva)
+        signal.throwIfAborted()
+      } else {
+        if (worker) {
+          try {
+            await noWorker(worker, dados, signal, instalar)
+          } catch {
+            worker.terminate()
+            worker = undefined
+            signal.throwIfAborted()
+          }
         }
+        if (!worker) await preparar(dados, 2, instalar, signal)
+        if (Object.keys(dados).some((id) => !Object.hasOwn(destino, id)))
+          throw Error('Modelo ausente')
       }
-      if (!worker) await preparar(dados, 2, instalar, signal)
-      if (Object.keys(dados).some((id) => !Object.hasOwn(destino, id)))
-        throw Error('Modelo ausente')
       tempos.push({
         arquivo: pacotes[i]!.arquivo,
         integridade: pacotes[i]!.integridade,
         setor: pacotes[i]!.setor,
         rede,
         preparacao: performance.now() - t,
-        worker: !!worker,
+        worker: !!worker && !dados.reserva,
       })
     }
     return { tempos, total: performance.now() - inicio }

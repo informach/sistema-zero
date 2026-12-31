@@ -41,18 +41,18 @@ function estudou(child: ResumoCrianca): boolean {
   )
 }
 
-/** "Theo estudou em 4 dias nesta semana." / "Theo e Sofia estudaram nesta semana." / `null`. */
+/** "Theo usou o Kids em 4 dias nesta semana." / "Theo e Sofia usaram o Kids nesta semana." / `null`. */
 export function semanaFrase(children: readonly ResumoCrianca[]): string | null {
   const studied = children.filter(estudou)
   const only = studied.length === 1 ? studied[0] : undefined
   if (only) {
     const days = only.usage.state === 'ok' ? only.usage.value.activeDays : 0
     return days > 0
-      ? `${only.name} estudou em ${days} ${days === 1 ? 'dia' : 'dias'} nesta semana.`
-      : `${only.name} estudou nesta semana.`
+      ? `${only.name} usou o Kids em ${days} ${days === 1 ? 'dia' : 'dias'} nesta semana.`
+      : `${only.name} usou o Kids nesta semana.`
   }
   return studied.length > 1
-    ? `${juntarNomes(studied.map((child) => child.name))} estudaram nesta semana.`
+    ? `${juntarNomes(studied.map((child) => child.name))} usaram o Kids nesta semana.`
     : null
 }
 

@@ -339,6 +339,25 @@ describe('ProjectList em cada faixa', () => {
     }
   })
 
+  it('Realizador com o essencial da faixa: o projeto novo já nasce com o Jogo de Treino', async () => {
+    const abrir = mock((_: string) => {})
+    render(
+      lista({}, 'realizador', {
+        onOpenProject: abrir,
+        allowedExtensions: ['jogo-de-treino'],
+        initialExtensions: ['jogo-de-treino'],
+        grantedBlockIds: ['sz_jt_mechanic'],
+      }),
+    )
+    fireEvent.click((await screen.findAllByRole('button', { name: /^Novo projeto/ }))[0] as Element)
+    const janela = within(await screen.findByRole('dialog'))
+    const comeco = janela.getByRole('button', { name: /^Jogo de Treino/ })
+    expect(comeco.getAttribute('aria-pressed')).toBe('true')
+    expect(janela.queryByRole('button', { name: /^Jogo 2D/ }) === null).toBe(true)
+    fireEvent.click(janela.getByRole('button', { name: /^Criar/ }))
+    await waitFor(() => expect(abrir).toHaveBeenCalledTimes(1))
+  })
+
   it('só o Visionário e o Realizador contam as versões guardadas nos blocos', async () => {
     await persistProject({
       ...createEmptyProject(AAA, 'Nave'),

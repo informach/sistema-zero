@@ -10,10 +10,10 @@ import { FAROL_LAYOUT } from '@sistemazero/studio/arte'
 import { useEffect, useRef } from 'react'
 import { SONS } from '../lib/scene-sons'
 import {
-  BotaoGrande,
   type Cartao,
   type FotoDe,
   Frame,
+  JogarDeNovo,
   Modulo,
   semNoSeuJogo,
   useFotinhos,
@@ -155,15 +155,13 @@ export function CabanaLivre() {
             />
           </Modulo>
           <Modulo compacto titulo="Partida" icone="🔄" dica="As peças voltam ao chão.">
-            <BotaoGrande
+            <JogarDeNovo
               pulsar={
                 k.door === 'open' ||
                 (k.at === 'door' && f('none-closed') && pecas > 0 && !f('both-open'))
               }
               onClick={jogarDeNovo}
-            >
-              <span aria-hidden>🔄</span> Jogar de novo
-            </BotaoGrande>
+            />
           </Modulo>
         </>
       }

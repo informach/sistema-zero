@@ -28,7 +28,9 @@ import { salvamentoPausado } from '../sistemas/pausa'
 import { podeConstruir } from './construcao'
 import type { EstadoDoJogo, LojaDoJogo } from './loja'
 
-export const PAINEL_DA_MORADA = 'casa-morada'
+import { PAINEL_DA_MORADA } from './painel-morada'
+
+export { PAINEL_DA_MORADA }
 export interface CasaMoradaEnvelope {
   house: MoradaHouse
   revision: number

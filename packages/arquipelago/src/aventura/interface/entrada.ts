@@ -49,6 +49,37 @@ export function acionarBotao(
   const b = alvo.closest<HTMLButtonElement>('button[data-id]')
   const acao = b?.dataset.id
   if (!b || b.disabled || !acao) return
-  const [id, valor] = acao.split(':')
+  const separador = acao.indexOf(':')
+  const id = separador < 0 ? acao : acao.slice(0, separador)
+  const valor = separador < 0 ? undefined : acao.slice(separador + 1)
   if (id) executar(id, valor)
+}
+
+interface Receptores {
+  botao: (id: string, valor?: string) => void
+  interagir: () => void
+  camera: (tecla: string) => boolean
+  andar: (tecla: Tecla) => void
+  pular: () => boolean
+}
+export function receptorDeEntrada(acoes: Receptores) {
+  return (evento: EventoDeEntrada) => {
+    switch (evento.tipo) {
+      case 'botao':
+        acoes.botao(evento.id, 'valor' in evento ? evento.valor : undefined)
+        return true
+      case 'interagir':
+        acoes.interagir()
+        return true
+      case 'andar':
+        acoes.andar(evento.tecla)
+        return true
+      case 'camera':
+        return acoes.camera(evento.tecla)
+      case 'pular':
+        return acoes.pular()
+      default:
+        return evento satisfies never
+    }
+  }
 }

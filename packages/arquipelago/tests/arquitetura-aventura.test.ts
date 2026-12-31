@@ -5,7 +5,6 @@ import R from '@dimforge/rapier3d-compat'
 import { estadoDeNado } from '../src/aventura/aguas'
 import { controleResolucao } from '../src/aventura/apresentacao/resolucao'
 import { agrupar } from '../src/aventura/apresentacao/setores'
-import { amostras, distribuicao } from '../src/aventura/diagnostico/medidas'
 import { FIM_ESCADA, passosEscada, percorrerEscorregador } from '../src/aventura/escorregador'
 import { propostas } from '../src/aventura/faixas'
 import { camada, grupo } from '../src/aventura/fisica/camadas'
@@ -20,11 +19,12 @@ import {
 import { atracoes, visitas } from '../src/aventura/passeios'
 import { decodificar, preparar } from '../src/aventura/recursos/decodificar'
 import { relogio } from '../src/aventura/simulacao'
+import { amostras, distribuicao } from '../src/engine/medidas'
 
 const pasta = join(import.meta.dir, '../src/aventura')
 test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapier centralizado', () => {
   const fontes = readdirSync(pasta, { recursive: true, encoding: 'utf8' }).filter(
-    (f) => /\.(?:tsx?|js)$/.test(f) && !f.endsWith('.d.ts'),
+    (f) => /\.(?:tsx?|js)$/.test(f) && !/\.d(?:\.\w+)?\.ts$/.test(f),
   )
   const mapa = new Map<string, string[]>()
   const tsx = new Bun.Transpiler({ loader: 'tsx' }),
@@ -32,9 +32,21 @@ test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapie
   for (const arquivo of fontes) {
     const codigo = readFileSync(join(pasta, arquivo), 'utf8')
     const imports = (arquivo.endsWith('.ts') ? ts : tsx).scanImports(codigo).map((i) => i.path)
+    // O transpiler omite importações usadas apenas para tipos.
+    if (arquivo.endsWith('.ts')) {
+      for (const m of codigo.matchAll(/import type [^'"]+ from ['"]([^'"]+)['"]/g))
+        imports.push(m[1]!)
+    }
+    expect(arquivo.endsWith('.js')).toBeFalse()
+    for (const caminho of imports) {
+      expect(caminho).not.toMatch(/(?:^|\/)(?:estudio|studio|playground|scripts|tests)(?:\/|$)/)
+      expect(caminho).not.toMatch(/(?:^|\/)modelos\.json$/)
+    }
     if (arquivo !== 'fisica/mundo.ts') expect(codigo).not.toMatch(/\b(?:world|mundo)\.step\(/)
     if (
-      /^(interacoes|simulacao|escorregador|aguas|faixas|passeios|jornada|sessao)\.ts$/.test(arquivo)
+      /^(interacoes|simulacao|escorregador|aguas|faixas|passeios|jornada|sessao|sessao\/(passo|progresso)|regras\/atividades|apresentacao\/quadro)\.ts$/.test(
+        arquivo,
+      )
     ) {
       expect(imports.some((id) => /^(?:three|react|@dimforge)/.test(id))).toBe(false)
       expect(codigo).not.toMatch(/\b(?:window|document|localStorage)\./)
@@ -51,7 +63,10 @@ test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapie
     visitados.add(id)
     for (const alvo of mapa.get(id) ?? []) visitar(alvo, [...pilha, id])
   }
-  for (const id of mapa.keys()) visitar(id, [])
+  // A aventura tem uma entrada React e um Worker compilado à parte.
+  // Um arquivo isolado não pode passar pela verificação só por existir.
+  for (const raiz of ['index', 'recursos/decodificador.worker']) visitar(raiz, [])
+  expect([...mapa.keys()].filter((id) => !visitados.has(id))).toEqual([])
 })
 test('uma revisão do terreno atualiza consultas imediatamente sem integrar o mundo', async () => {
   await R.init()
@@ -170,7 +185,11 @@ test('arte real nas duas ilhas. Todos os índices, atributos e quadros são vál
       expect(q.normal.length).toBe(m.rgb.length)
     }
   })
-  expect(total).toBeGreaterThanOrEqual(168)
+  // A Capi e o filhote têm oito quadros adicionais cada. A reserva
+  // do jogador é esquelética e tem seu próprio teste de clipes.
+  expect(Object.keys(arquivos)).toHaveLength(143)
+  expect(Object.hasOwn(arquivos, 'hero')).toBe(false)
+  expect(total).toBe(Object.keys(arquivos).length + 16)
   await expect(decodificar('invalido', '?')).rejects.toThrow()
   const ab = new AbortController()
   ab.abort()

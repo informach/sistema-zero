@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { WEBKIT_WINDOW_TRACE } from './playwright.webkit-window'
 
 /**
  * MP-51: a tela de cada exemplo de referência Python no editor de verdade (a bancada do "Baixar o
@@ -58,6 +59,8 @@ export default defineConfig({
         ...devices['Desktop Safari'],
         viewport: { width: 1440, height: 1900 },
         headless: !janela,
+        // Só a linha do tempo no trace: o teclado do Playwright passa pela interface do WebKit.
+        trace: WEBKIT_WINDOW_TRACE,
       },
     },
   ],

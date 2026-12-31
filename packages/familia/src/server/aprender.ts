@@ -11,7 +11,7 @@ import {
 } from '@/lib/aprender-cursos'
 import { lessonNumbers, nextLessonOf } from '@/lib/course-outline'
 import { FALHOU, lido, type Read } from '@/lib/home-data'
-import { prazoDoCurso, soCompras } from '@/lib/inicio-adulto'
+import { prazoDoCurso } from '@/lib/inicio-adulto'
 import {
   bandTrackCards,
   continueWatching,
@@ -180,35 +180,23 @@ export async function readAprender(now: Date = new Date()): Promise<AprenderRead
     const item = porId.get(c.courseId)
     return c.hasAccess && item?.accessReason === 'direct-purchase'
       ? { ...c, compraAvulsa: true, prazo: prazoDoCurso(item) }
-      : c
+      : c.hasAccess && item?.accessReason === 'parents'
+        ? { ...c, fimDoPacote: item.access?.expiresAt }
+        : c
   })
   const watching = ordemDeContinuar(
     continueWatching(courses),
     notes.state === 'ok' ? notes.value : null,
   )
-  const conviteRead = complementos
-    .then(async ([, , family]) => {
-      if (
-        !catalogAvailable ||
-        !parentAvailable ||
-        family.temCrianca ||
-        !soCompras(matriculas) ||
-        !courses.some((c) => c.compraAvulsa && (c.progress?.completedLessons ?? 0) > 0)
-      )
-        return false
-      return (await shell.familyPlans.readFamilyPlan()).state === 'none'
-    })
-    .catch(() => false)
   if (watching.length > 1) {
     const primeiro = proximoEstudo(await tracksRead, matriculas)
     const index = watching.findIndex((c) => c.courseId === primeiro?.courseId)
     if (index > 0) watching.unshift(...watching.splice(index, 1))
   }
 
-  const [emAndamento, [savedRead, tracks, family], convite] = await Promise.all([
+  const [emAndamento, [savedRead, tracks, family]] = await Promise.all([
     Promise.all(watching.slice(0, 2).map((course) => readEmAndamento(course, notes))),
     complementos,
-    conviteRead,
   ])
   const saved: SavedCourseRef[] | null =
     savedRead?.status === 200 && Array.isArray(savedRead.body?.courses)
@@ -219,7 +207,6 @@ export async function readAprender(now: Date = new Date()): Promise<AprenderRead
     kind: 'aprender',
     data: {
       courses,
-      convite,
       catalogo: catalogAvailable ? 'ok' : 'falhou',
       paraResponsaveis: parentAvailable ? 'ok' : 'falhou',
       saved,

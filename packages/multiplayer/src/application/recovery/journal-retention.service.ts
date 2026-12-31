@@ -3,6 +3,7 @@ import type {
   CheckpointBlobLister,
   CheckpointBlobStore,
 } from '../../domain/ports/checkpoint-blob-store.port'
+import { errorLogFields } from '../../infrastructure/observability/error-fields'
 import {
   reports,
   roomCheckpoints,
@@ -101,7 +102,7 @@ export class JournalRetentionService {
         this.#failedUntil.set(id, now + FAILED_RETRY_MS)
         this.deps.log?.('retention.purge_failed', {
           roomId: id,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       }
       if (purged >= ROOMS_PER_SWEEP) break
@@ -144,7 +145,7 @@ export class JournalRetentionService {
       } catch (error) {
         this.deps.log?.('retention.compact_failed', {
           roomId: id,
-          name: error instanceof Error ? error.name : 'unknown',
+          ...errorLogFields(error),
         })
       }
     }

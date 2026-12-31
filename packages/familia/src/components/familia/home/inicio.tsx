@@ -2,7 +2,6 @@ import { purposesForWelcomeAudience } from '@sistemazero/core/family-membership/
 import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
-import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { ChildWeekSection } from '@/components/familia/home/child-week'
 import { ComunidadeCard } from '@/components/familia/home/comunidade-card'
@@ -33,7 +32,6 @@ import {
   temDecisoes,
 } from '@/lib/inicio'
 import { concluido, focoAdulto, soCompras } from '@/lib/inicio-adulto'
-import { ConviteAssinatura } from './convite-assinatura'
 import { SemanaEmFamilia } from './semana-em-familia'
 
 /**
@@ -160,13 +158,10 @@ export function Inicio({
                 </Link>
               </div>
             </section>
-          ) : (
-            <FamilySubscribeSetup viewerId={viewerId} trial>
-              <SemanaEmFamilia viewerId={viewerId} perfis={[]} convidar={resumo.decisions === 0} />
-            </FamilySubscribeSetup>
-          )
+          ) : null
         ) : home.children.length ? (
           <SemanaEmFamilia
+            temVaga={home.vagaParaCrianca}
             viewerId={viewerId}
             perfis={home.children.map(({ id, name, band }) => ({ id, name, band }))}
             convidar={resumo.decisions === 0}
@@ -375,14 +370,11 @@ function SemCrianca({
       />
     ) : null
   const junto = curso && projeto && retomada
-  const oferta =
-    avulso && !foco.agora && home.myCourses.some((c) => c.progress.completedLessons > 0)
   const sugestoes = !avulso && (retomada || !proximos.length) && alternativas.length > 0
   const esquerda =
     lista.length > 0 ||
     home.savedCourses.state === 'falhou' ||
     sugestoes ||
-    oferta ||
     (retomada && comprados.length > 0)
   const mostrarVaga = home.vagaParaCrianca && !home.diretorioFalhou && !home.boasVindas
   return (
@@ -401,6 +393,13 @@ function SemCrianca({
           {primeiroProjeto ? curso : projeto}
         </div>
       ) : null}
+      {!home.diretorioFalhou && viewerId ? (
+        <SemanaEmFamilia
+          temVaga={home.vagaParaCrianca}
+          viewerId={viewerId}
+          convidar={!home.cursosParaPaisFalharam && home.decisions.state !== 'falhou'}
+        />
+      ) : null}
       {!avulso ? (
         <PorOndeSeguir projetoEmDestaque={primeiroProjeto} comunidade={home.community} />
       ) : null}
@@ -418,7 +417,6 @@ function SemCrianca({
             ) : null}
             <MinhaLista home={home} />
             {sugestoes ? <ParaVoce capas={alternativas} /> : null}
-            {oferta ? <ConviteAssinatura /> : null}
           </div>
         ) : null}
         <div

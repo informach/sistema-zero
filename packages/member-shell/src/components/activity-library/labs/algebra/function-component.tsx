@@ -16,8 +16,8 @@ import {
   formatNumber,
 } from '@sistemazero/core/activity-labs/client/algebra/math'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
 import { useId, useMemo, useState } from 'react'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { button, Check, Frame, panel, Select, Slider, useTool } from './controls'
 
 function ExpressionEditor({
@@ -44,7 +44,7 @@ function ExpressionEditor({
           onChange={(event) => setDraft(event.target.value)}
           className="min-w-0 grow rounded border-2 border-border bg-card p-2 font-mono"
         />
-        <Button
+        <BotaoDaBancada
           variant="outline"
           type="button"
           className={button}
@@ -59,7 +59,7 @@ function ExpressionEditor({
           }}
         >
           Aplicar expressão
-        </Button>
+        </BotaoDaBancada>
       </div>
       <p className="mt-1 text-xs">
         Use x, números, +, −, *, /, ^, sqrt(...), abs(...) ou log(...) na base 10. Exemplo: 1/(x-1).

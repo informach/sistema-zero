@@ -391,6 +391,9 @@ export const trainingMechanicsRuntime = `
       b.type = 'button';
       b.onclick = function () {
         if (round.done) return;
+        // A consequência de uma escolha a repensar ocupa a pergunta só até a escolha seguinte.
+        if (round.asked === undefined) round.asked = round.question;
+        round.question = round.asked;
         if (ch.kind === 'boa') { S.storyAt = st.choices[ch.to] ? ch.to : st.order[0]; respond('boa'); }
         else { round.question = st.scenes[ch.to] || round.question; respond('repensar'); }
       };

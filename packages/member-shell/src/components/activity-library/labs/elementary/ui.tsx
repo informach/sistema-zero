@@ -1,13 +1,13 @@
 /** Adaptado de informach-apps/apps/missao-saber elementary/ui.tsx; fonte e26917c48774e10cd3587b060056de831790f597. Interface com componentes e tokens do Sistema Zero. */
 'use client'
 import type { Point } from '@sistemazero/core/activity-labs/client/elementary/geometry'
-import { Button } from '@sistemazero/ui/button'
 import type { ReactNode } from 'react'
 import { useId } from 'react'
+import { BotaoDaBancada } from '../botao-da-bancada'
 
 export const buttonClass =
   'min-h-11 min-w-11 rounded-2xl border-2 border-border bg-card px-3 py-2 font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:cursor-not-allowed disabled:opacity-40'
-export const panelClass = 'rounded-2xl border-2 border-border bg-card p-4'
+export const panelClass = 'sz-lab-painel rounded-2xl border-2 border-border bg-card p-4'
 /** These numbers identify fixed ruler ticks, board cells, or object slots. */
 export function positions(count: number): number[] {
   return Array.from({ length: count }, (_, position) => position)
@@ -36,7 +36,7 @@ export function NumberControl({
         {label}: {value}
       </label>
       <div className="flex items-center gap-2">
-        <Button
+        <BotaoDaBancada
           variant="outline"
           type="button"
           className={buttonClass}
@@ -45,7 +45,7 @@ export function NumberControl({
           aria-label={`Diminuir ${label}`}
         >
           −
-        </Button>
+        </BotaoDaBancada>
         <input
           id={id}
           type="range"
@@ -57,7 +57,7 @@ export function NumberControl({
           onChange={(event) => onChange(Number(event.target.value))}
           className="min-h-11 min-w-0 flex-1 accent-[var(--primary)]"
         />
-        <Button
+        <BotaoDaBancada
           variant="outline"
           type="button"
           className={buttonClass}
@@ -66,7 +66,7 @@ export function NumberControl({
           aria-label={`Aumentar ${label}`}
         >
           +
-        </Button>
+        </BotaoDaBancada>
       </div>
     </div>
   )

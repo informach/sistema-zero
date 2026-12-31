@@ -2,6 +2,8 @@ import type { AgeBand } from '../../../../age-bands/vocabulary'
 import { cestaDoDia, compraDoDia, diaDaOficina } from './cenarios'
 import { type Plano, pedidos, simular } from './negocio'
 
+export * from './praticas'
+export * from './tarefas'
 export { diaDaOficina }
 
 import { desafio } from './projetos'

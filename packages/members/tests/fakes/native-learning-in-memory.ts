@@ -14,6 +14,7 @@ import {
   quizPassedEvents,
   sectionProjectEvents,
 } from '../../src/domain/gamification/learning-awards'
+import { needsFamilyInterests } from '../../src/domain/learning/family-interest-map'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { sectionDraftWorkspaces } from '../../src/domain/learning/section-progress-calculation'
 import type { AvatarRepository } from '../../src/domain/ports/avatar-repository.port'
@@ -448,6 +449,9 @@ export class InMemoryLearningSectionFactsReader implements LearningSectionFactsR
           ? this.deps.certificates.findByUserAndCourse(owner.userId, lesson.courseId)
           : Promise.resolve(null),
       ])
+    const familyInterests = needsFamilyInterests(owner, lesson)
+      ? await this.deps.learning.getFamilyInterests(owner, lesson.courseId)
+      : undefined
     const conhecaFeitos = lesson.blocks.some((block) => block.kind === 'conheca')
       ? await this.deps.learning.listConhecaTemasFeitos(owner)
       : []
@@ -488,6 +492,7 @@ export class InMemoryLearningSectionFactsReader implements LearningSectionFactsR
       lessonCompleted,
       lessonState: { completedAt: lessonCompleted ? new Date(0) : null, positionSeconds },
       ...(conhecaFeitos.length ? { conhecaFeitos } : {}),
+      ...(familyInterests ? { familyInterests } : {}),
       records,
       learning,
       quizzes,

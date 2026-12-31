@@ -7,6 +7,7 @@ import type {
   SectionProgressView,
 } from '@sistemazero/core/learning'
 import {
+  type FamilyInterestMap,
   type LessonLearningProgress,
   type LessonSection,
   publicInteractiveBlock,
@@ -995,6 +996,7 @@ export interface LessonBlockView {
    * cartão aparece como feito, com "Ver de novo", em vez de pedir de novo.
    */
   conhecaJaFeito?: boolean
+  familyInterests?: FamilyInterestMap
 }
 
 /**

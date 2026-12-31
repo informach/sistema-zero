@@ -10,7 +10,7 @@ import {
   usesMoney,
 } from '@sistemazero/core/activity-labs/client/elementary/two-quantities'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, NumberControl, Options, Output, panelClass, positions } from './ui'
 
 function DrawnObjects({ state, group }: { state: TwoQuantitiesState; group: 'first' | 'second' }) {
@@ -286,7 +286,7 @@ export function TwoQuantitiesTool({ state: raw, onChange, hideResults }: LabTool
           ))}
         </ul>
       )}
-      <Button
+      <BotaoDaBancada
         variant="outline"
         type="button"
         className={buttonClass}
@@ -298,7 +298,7 @@ export function TwoQuantitiesTool({ state: raw, onChange, hideResults }: LabTool
         }
       >
         {recorded ? 'Tentativa já anotada' : 'Anotar esta tentativa'}
-      </Button>
+      </BotaoDaBancada>
       {state.trials.length > 0 && (
         <div className={panelClass}>
           <h3 className="font-semibold">Minhas últimas 12 tentativas</h3>
@@ -311,7 +311,7 @@ export function TwoQuantitiesTool({ state: raw, onChange, hideResults }: LabTool
               const trialChecks = twoQuantitiesChecks({ ...state, ...trial })
               return (
                 <li key={`${trial.first}-${trial.second}`}>
-                  <Button
+                  <BotaoDaBancada
                     variant="outline"
                     type="button"
                     className={`${buttonClass} w-full text-left`}
@@ -328,7 +328,7 @@ export function TwoQuantitiesTool({ state: raw, onChange, hideResults }: LabTool
                                 `${check.label}: ${check.actual}, precisava ${check.expected}.`,
                             )
                             .join(' '))}
-                  </Button>
+                  </BotaoDaBancada>
                 </li>
               )
             })}
@@ -341,7 +341,7 @@ export function TwoQuantitiesTool({ state: raw, onChange, hideResults }: LabTool
             Não encontrar de primeira não significa impossível. Depois de tentar, podemos conferir
             todas as quantidades que cabem nos dados do problema.
           </p>
-          <Button
+          <BotaoDaBancada
             variant="outline"
             type="button"
             className={buttonClass}
@@ -350,7 +350,7 @@ export function TwoQuantitiesTool({ state: raw, onChange, hideResults }: LabTool
             {state.enumerated
               ? 'Fechar a conferência completa'
               : 'Conferir todas as possibilidades'}
-          </Button>
+          </BotaoDaBancada>
           {state.enumerated && (
             <div className="mt-3">
               <p className="mb-3">
@@ -366,7 +366,7 @@ export function TwoQuantitiesTool({ state: raw, onChange, hideResults }: LabTool
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {solutions.map((solution) => (
-                  <Button
+                  <BotaoDaBancada
                     variant="outline"
                     key={`${solution.first}-${solution.second}`}
                     type="button"
@@ -374,7 +374,7 @@ export function TwoQuantitiesTool({ state: raw, onChange, hideResults }: LabTool
                     onClick={() => update(solution)}
                   >
                     Montar A: {solution.first}, B: {solution.second}
-                  </Button>
+                  </BotaoDaBancada>
                 ))}
               </div>
             </div>

@@ -7,7 +7,7 @@
  * pisada os tira e a saída que pede o guardião empurra enquanto ele vive.
  */
 import { afterEach, describe, expect, test } from 'bun:test'
-import type { PlayerSlot } from '@sistemazero/core/multiplayer'
+import type { KernelEffect, PlayerSlot } from '@sistemazero/core/multiplayer'
 import type { GameKitCampaignStage } from '../../game-2d-advanced/runtimeContract'
 import { labAppearance } from '../editorHost/labInputs'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
@@ -17,11 +17,15 @@ import type { LocalRoomController } from '../simulator/types'
 import {
   CAMPAIGN_BOSS_ALIVE_GLOBAL,
   CAMPAIGN_BRICK_DEFINITION,
+  CAMPAIGN_CHECKPOINT_TOUCHED,
   CAMPAIGN_COINS_GLOBAL,
   CAMPAIGN_ENEMY_DEFINITIONS,
   CAMPAIGN_FORM_FIELD,
   CAMPAIGN_HERO_DEFINITION,
   CAMPAIGN_MOVE_ACTION,
+  CAMPAIGN_NOTICE_FIELD,
+  CAMPAIGN_NOTICE_MAX,
+  CAMPAIGN_NOTICES_GLOBAL,
   CAMPAIGN_POWER_DEFINITION,
   CAMPAIGN_PRIZE_DEFINITION,
   CAMPAIGN_SHIELD_FIELD,
@@ -30,6 +34,7 @@ import {
   CAMPAIGN_TRIGGERS_GLOBAL,
   type CampaignDeclaration,
   type CampaignKernelLayout,
+  campaignNotice,
   campaignPhaseId,
   campaignSolidBoxes,
   withCampaignStages,
@@ -155,6 +160,108 @@ describe('a aventura vira regras do kernel', () => {
     expect(rules.actions.map((action) => action.id)).toContain(CAMPAIGN_MOVE_ACTION)
   })
 
+  test('os avisos da campanha ao projeto ganham o número que a porta nativa lê (MP-35)', async () => {
+    const notices = [
+      stage('campo-1', {
+        nextStage: 'campo-2',
+        secretStage: 'campo-2',
+        tiles: [
+          row(40),
+          row(40),
+          row(40),
+          `${row(5)}?${row(10)}B${row(23)}`,
+          row(40),
+          row(40),
+          row(40),
+          row(40, '#'),
+        ],
+        entities: [
+          { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+          { kind: 'coin', id: 'moeda-1', x: 9, y: 6 },
+          { kind: 'checkpoint', id: 'bandeira', x: 26, y: 6 },
+          { kind: 'gem', id: 'gema', x: 28, y: 6 },
+          { kind: 'exit', id: 'saida', x: 32, y: 6 },
+          { kind: 'portal', id: 'portal', x: 36, y: 6 },
+        ],
+      }),
+      stage('campo-2', {
+        entities: [
+          { kind: 'hero', id: 'inicio', x: 6, y: 6 },
+          { kind: 'powerup', id: 'cogumelo', x: 9, y: 6 },
+          { kind: 'boss', id: 'chefe', x: 20, y: 2 },
+          { kind: 'exit', id: 'fim', x: 32, y: 6, props: { requiresBoss: true } },
+        ],
+      }),
+    ]
+    const result = await withCampaignStages(authorRules(), {
+      campaign: { id: 'aventura-teste', firstStage: 'campo-1', requiredGems: 1 },
+      stages: notices,
+      start: null,
+    })
+    if (!result.ok) throw new Error(JSON.stringify(result.issues))
+    const { rules } = result
+    expect(rules.globals.find((g) => g.id === CAMPAIGN_NOTICES_GLOBAL)).toMatchObject({
+      scope: 'public',
+      valueType: { kind: 'number', minimum: 0, maximum: CAMPAIGN_NOTICE_MAX },
+    })
+    const noticeOf = (definitionId: string) =>
+      rules.initialState.entities
+        .filter((e) => e.definitionId === definitionId)
+        .map((e) => e.fields.find((f) => f.fieldId === CAMPAIGN_NOTICE_FIELD)?.value)
+    // Coleta: o detalhe é `fase × 128 + posição do personagem na lista da fase`.
+    expect(noticeOf('aventura-moeda')).toEqual([campaignNotice('coleta', 1)])
+    expect(noticeOf('aventura-gema')).toEqual([campaignNotice('coleta', 3)])
+    expect(noticeOf(CAMPAIGN_POWER_DEFINITION)).toEqual([campaignNotice('coleta', 128 + 1)])
+    // Os blocos, fase a fase, linha a linha (o tijolo conta porque há poder na aventura).
+    expect(noticeOf(CAMPAIGN_PRIZE_DEFINITION)).toEqual([campaignNotice('bloco', 0)])
+    expect(noticeOf(CAMPAIGN_BRICK_DEFINITION)).toEqual([campaignNotice('bloco', 1)])
+    // Os nós das regras (procurados pela forma, sem depender da ordem das chaves).
+    const nodes: Record<string, unknown>[] = []
+    const visit = (node: unknown) => {
+      if (Array.isArray(node)) for (const item of node) visit(item)
+      else if (node && typeof node === 'object') {
+        nodes.push(node as Record<string, unknown>)
+        for (const value of Object.values(node)) visit(value)
+      }
+    }
+    visit(rules.actions)
+    const literal = (node: unknown) => {
+      const value = node as { kind?: unknown; value?: unknown } | undefined
+      return value?.kind === 'literal' ? value.value : undefined
+    }
+    const notified = nodes
+      .filter((node) => node.kind === 'set-global' && node.fieldId === CAMPAIGN_NOTICES_GLOBAL)
+      .map((node) => node.value as { kind: string; value?: unknown; fieldId?: unknown })
+    const literals = notified.map(literal).filter((value) => value !== undefined)
+    // O guardião nasce com o número dele (na fase 2, pela entrada da fase).
+    expect(
+      nodes.some(
+        (node) =>
+          node.fieldId === CAMPAIGN_NOTICE_FIELD &&
+          literal(node.value) === campaignNotice('guardiao', 128 + 2),
+      ),
+    ).toBe(true)
+    // O ponto de retorno avisa uma vez por entrada na fase (o campo `tocado`).
+    expect(literals).toContain(campaignNotice('checkpoint', 2))
+    expect(
+      rules.entities.find((d) => d.id === 'aventura-retorno')!.fields.map((f) => f.id),
+    ).toEqual([CAMPAIGN_CHECKPOINT_TOUCHED])
+    // A fase nova pela saída (next) e pelo portal (warp), o fim e a saída bloqueada.
+    expect(literals).toContain(campaignNotice('fase', 1 * 4 + 1))
+    expect(literals).toContain(campaignNotice('fase', 1 * 4 + 3))
+    expect(literals).toContain(campaignNotice('fim', 1))
+    expect(literals).toContain(campaignNotice('fim', 0))
+    expect(literals).toContain(campaignNotice('saida-bloqueada', 0))
+    // A coleta, o poder e a cabeçada avisam com o número da própria peça.
+    expect(
+      notified.filter(
+        (value) => value.kind === 'entity-field' && value.fieldId === CAMPAIGN_NOTICE_FIELD,
+      ).length,
+    ).toBe(8)
+    // Todo número cabe no valor compartilhado.
+    expect(campaignNotice('guardiao', 16 * 128 - 1)).toBeLessThanOrEqual(CAMPAIGN_NOTICE_MAX)
+  })
+
   test('as peças sólidas viram poucas caixas, juntadas por linha e empilhadas', () => {
     const boxes = campaignSolidBoxes(
       { width: 6, height: 4, tiles: ['......', '.##...', '.##...', '######'] },
@@ -212,7 +319,14 @@ describe('a aventura vira regras do kernel', () => {
     const powers = rules.initialState.entities.filter(
       (e) => e.definitionId === CAMPAIGN_POWER_DEFINITION,
     )
-    expect(powers.map((e) => e.fields)).toEqual([[], [{ fieldId: 'estrela', value: true }]])
+    // Cada um leva o número do aviso `coleta` (fase × 128 + posição na fase).
+    expect(powers.map((e) => e.fields)).toEqual([
+      [{ fieldId: CAMPAIGN_NOTICE_FIELD, value: campaignNotice('coleta', 1) }],
+      [
+        { fieldId: 'estrela', value: true },
+        { fieldId: CAMPAIGN_NOTICE_FIELD, value: campaignNotice('coleta', 2) },
+      ],
+    ])
     const hero = rules.entities.find((d) => d.id === CAMPAIGN_HERO_DEFINITION)!
     expect(hero.fields.map((f) => f.id)).toContain(CAMPAIGN_FORM_FIELD)
     // O andar leva cima/baixo, correr, o pulo segurado e o aperto.
@@ -312,6 +426,8 @@ describe('a aventura vira regras do kernel', () => {
           'origem-y': 8 - 3 - 11 / PX,
           vida: 4,
           'vida-inicial': 4,
+          // O aviso `guardiao` (o sétimo personagem da fase 1) que a tela dá quando ele sai.
+          [CAMPAIGN_NOTICE_FIELD]: campaignNotice('guardiao', 6),
         },
       ],
     ])
@@ -446,11 +562,15 @@ afterEach(async () => {
   for (const room of rooms.splice(0)) await room.dispose()
 })
 
-async function openRoom(stages: unknown[], start: string | null = null) {
+async function openRoom(
+  stages: unknown[],
+  start: string | null = null,
+  slots: readonly PlayerSlot[] = [1, 2, 3, 4],
+) {
   const { rules, layout } = await compileOk(stages, start)
   const room = await createLocalRoom(await roomConfig(rules))
   rooms.push(room)
-  for (const slot of [1, 2, 3, 4] as const) await room.join(slot)
+  for (const slot of slots) await room.join(slot)
   await room.start()
   return { room, rules, layout }
 }
@@ -463,6 +583,31 @@ const heroOf = (room: LocalRoomController, slot: PlayerSlot) =>
 const tileX = (room: LocalRoomController, layout: CampaignKernelLayout, slot: PlayerSlot) => {
   const phase = layout.stages.find((s) => s.phaseId === state(room).phaseId)!
   return heroOf(room, slot).position[0] - phase.offsetX
+}
+/**
+ * Os efeitos que a sala confirmou para a tela 2, na ordem, sem repetir (cada confirmação traz os
+ * efeitos dela). `notices()` são os avisos da campanha ao projeto (`aventura-avisos`).
+ */
+function listenEffects(room: LocalRoomController) {
+  const seen = new Map<string, KernelEffect>()
+  room.view(2).subscribeConfirmations(
+    (snapshot) => {
+      for (const effect of snapshot.effects) seen.set(effect.effectId, effect)
+    },
+    () => {},
+  )
+  return {
+    effects: () => [...seen.values()],
+    notices: () =>
+      [...seen.values()]
+        .filter(
+          (effect) =>
+            effect.kind === 'shared-value' &&
+            effect.subjectId === CAMPAIGN_NOTICES_GLOBAL &&
+            effect.entityId === null,
+        )
+        .map((effect) => effect.value as number),
+  }
 }
 /** A entrada da aventura: `[x, y, correr, segurando, pulo]`. */
 const move = (x: number, held = false, press = false, y = 0) => ({
@@ -497,6 +642,7 @@ describe('a aventura na partida, no kernel qualificado', () => {
       stage('campo-1', { nextStage: 'campo-2' }),
       stage('campo-2'),
     ])
+    const heard = listenEffects(room)
     await room.step(15)
     expect(state(room).phaseId).toBe(campaignPhaseId(0))
     // Todos no chão (topo em y = 1), com o pé como o da campanha: o resolvedor de peças só vê a
@@ -526,6 +672,8 @@ describe('a aventura na partida, no kernel qualificado', () => {
     )!
     expect(coin.fields.find((f) => f.fieldId === CAMPAIGN_TAKEN_FIELD)!.value).toBe(true)
     expect(state(room).globals.find((g) => g.fieldId === CAMPAIGN_COINS_GLOBAL)!.value).toBe(1)
+    // O aviso `coleta` da moeda (o segundo personagem da fase 1), uma vez.
+    expect(heard.notices()).toEqual([campaignNotice('coleta', 1)])
 
     // Queda: sem pular, cai no buraco das colunas 20 e 21 e volta ao começo.
     await walk(room, 1, 1, () => tileX(room, layout, 1) > 20.5)
@@ -545,6 +693,13 @@ describe('a aventura na partida, no kernel qualificado', () => {
       .value as number
     expect(checkpoint - layout.stages[0]!.offsetX).toBeCloseTo(26 + 7 / PX, 5)
     await walk(room, 1, 1, () => state(room).phaseId === campaignPhaseId(1))
+    // O ponto de retorno avisou uma vez (o herói passou por cima dele em vários ticks) e a fase
+    // nova chegou pela saída (`next`).
+    expect(heard.notices()).toEqual([
+      campaignNotice('coleta', 1),
+      campaignNotice('checkpoint', 2),
+      campaignNotice('fase', 1 * 4 + 1),
+    ])
     // Todos os heróis estão no começo da fase 2, cada um na sua vaga (o herói 1 ainda andou o
     // resto do tick em que chegou à saída).
     const second = layout.stages[1]!
@@ -565,6 +720,47 @@ describe('a aventura na partida, no kernel qualificado', () => {
       () => tileX(room, layout, 1) > 18.6 && tileX(room, layout, 1) < 19.2,
     )
     expect(state(room).finished).toBe(true)
+    // Na fase 2: a moeda e o ponto de retorno dela, e o fim (sem gemas pedidas, a jornada
+    // completa).
+    expect(heard.notices().slice(3)).toEqual([
+      campaignNotice('coleta', 128 + 1),
+      campaignNotice('checkpoint', 128 + 2),
+      campaignNotice('fim', 1),
+    ])
+  }, 120_000)
+
+  test('com duas pessoas na sala (vagas 3 e 4 vazias), os espinhos machucam e a saída leva à fase seguinte (MP-35, fim)', async () => {
+    // O kernel só cria o herói de quem entra: as regras não podem ler nem mover o herói de uma
+    // vaga vazia (a regra inteira era recusada naquele tick: ninguém se machucava e a saída não
+    // trocava de fase; achado do ensaio online, run 52842654842).
+    const { room, layout } = await openRoom(
+      [stage('campo-1', { nextStage: 'campo-2' }), stage('campo-2')],
+      null,
+      [1, 2],
+    )
+    await room.step(15)
+    // Espinhos: o herói 2 anda para a esquerda, encosta e volta ao começo dele.
+    const start2 = heroOf(room, 2).position[0]
+    await walk(room, 2, -1, () => heroOf(room, 2).position[0] < start2 - 0.5)
+    let respawned = false
+    for (let tick = 0; tick < 90 && !respawned; tick++) {
+      room.view(2).sendInput(move(-1))
+      await room.step()
+      respawned = Math.abs(heroOf(room, 2).position[0] - start2) < 0.05
+    }
+    expect(respawned).toBe(true)
+    room.view(2).sendInput(move(0))
+    // A saída: o herói 1 pula o buraco e leva os dois à fase 2, cada um na sua vaga.
+    await walk(
+      room,
+      1,
+      1,
+      () => state(room).phaseId === campaignPhaseId(1),
+      900,
+      () => tileX(room, layout, 1) > 18.6 && tileX(room, layout, 1) < 19.2,
+    )
+    const second = layout.stages[1]!
+    expect(Math.abs(heroOf(room, 2).position[0] - second.spawns[1]![0])).toBeLessThan(0.5)
   }, 120_000)
 
   test('a partida começa na fase de startCampaign', async () => {
@@ -692,6 +888,7 @@ describe('a aventura na partida, no kernel qualificado', () => {
       stage('campo-2', { tiles }),
     ])
     const limit = 20 - CAMPAIGN_SIZES_PX.hero.w / PX / 2
+    const blocked = listenEffects(far.room)
     let pushed = 0
     for (let tick = 0; tick < 200; tick++) {
       for (const slot of [1, 2, 3, 4] as const) far.room.view(slot).sendInput(move(1))
@@ -706,6 +903,10 @@ describe('a aventura na partida, no kernel qualificado', () => {
     }
     expect(pushed).toBeGreaterThan(100)
     expect(boss(far.room)).toBeDefined()
+    // Cada tick em que um herói encosta na saída com o guardião vivo avisa `saida-bloqueada`.
+    const blockedNotices = blocked.notices()
+    expect(blockedNotices.length).toBeGreaterThan(50)
+    expect(new Set(blockedNotices)).toEqual(new Set([campaignNotice('saida-bloqueada', 0)]))
     // O guardião (vida 3) debaixo de onde os heróis nascem, no ar: os heróis 1 e 2 seguram o pulo
     // (o quique sobe inteiro); quem erra e encosta de lado volta ao começo e cai de novo. Ele perde
     // a vida, muda de fase e sai; aí a saída leva todos à fase seguinte.
@@ -721,6 +922,12 @@ describe('a aventura na partida, no kernel qualificado', () => {
       }),
       stage('campo-2', { tiles }),
     ])
+    const nearEffects = listenEffects(near.room)
+    // O guardião leva o número do aviso `guardiao` (o segundo personagem da fase 1).
+    const bossId = boss(near.room)!.entityId
+    expect(boss(near.room)!.fields.find((f) => f.fieldId === CAMPAIGN_NOTICE_FIELD)!.value).toBe(
+      campaignNotice('guardiao', 1),
+    )
     const healths = new Set<unknown>()
     let ticks = 0
     while (boss(near.room) && ticks < 900) {
@@ -730,6 +937,12 @@ describe('a aventura na partida, no kernel qualificado', () => {
       ticks++
     }
     expect(boss(near.room)).toBeUndefined()
+    // O kernel o tirou do mundo no passo (o efeito `despawn` que a tela lê para avisar o projeto).
+    expect(
+      nearEffects
+        .effects()
+        .some((effect) => effect.kind === 'despawn' && effect.entityId === bossId),
+    ).toBe(true)
     // A vida desceu uma de cada vez (3, 2, 1) antes de ele sair do mundo.
     expect([...healths].sort()).toEqual([1, 2, 3])
     let moved = false
@@ -739,6 +952,42 @@ describe('a aventura na partida, no kernel qualificado', () => {
       moved = state(near.room).phaseId === campaignPhaseId(1)
     }
     expect(moved).toBe(true)
+    expect(nearEffects.notices()).toContain(campaignNotice('fase', 1 * 4 + 1))
+  }, 120_000)
+
+  test('quem a saída do guardião pôs antes dela passa por ela depois que ele sai (MP-35, fim)', async () => {
+    // A saída que pede o guardião põe quem encosta do lado esquerdo dela, venha de onde vier
+    // (`hero.x = Math.min(hero.x, saida.x - hero.w)`). O herói 1 chega pela direita, fica antes
+    // dela, pega a estrela, derrota o guardião encostando nele e volta: agora ela o leva adiante.
+    const walled = [...Array.from({ length: 7 }, () => `#${row(39)}`), row(40, '#')]
+    const { room, layout } = await openRoom([
+      stage('campo-1', {
+        tiles: walled,
+        nextStage: 'campo-2',
+        entities: [
+          { kind: 'hero', id: 'inicio', x: 16, y: 6 },
+          { kind: 'exit', id: 'saida', x: 10, y: 6, props: { requiresBoss: true } },
+          { kind: 'powerup', id: 'estrela', x: 7, y: 6, variant: 'invencivel' },
+          { kind: 'boss', id: 'chefe', x: 3, y: 7 - 22 / PX, props: { health: 3 } },
+        ],
+      }),
+      stage('campo-2', { tiles: walled }),
+    ])
+    const heard = listenEffects(room)
+    const boss = () =>
+      state(room).entities.find((e) => e.definitionId === CAMPAIGN_ENEMY_DEFINITIONS.boss)
+    await room.step(10)
+    // Pela direita até a saída: ela avisa e põe o herói do lado esquerdo dela.
+    await walk(room, 1, -1, () => heard.notices().includes(campaignNotice('saida-bloqueada', 0)))
+    room.view(1).sendInput(move(0))
+    await room.step(3)
+    expect(tileX(room, layout, 1)).toBeLessThan(10)
+    // A estrela e o guardião, à esquerda: encostar com a estrela o derrota.
+    await walk(room, 1, -1, () => boss() === undefined, 900)
+    expect(state(room).phaseId).toBe(campaignPhaseId(0))
+    // De volta para a direita: sem o guardião, a saída leva todos à fase seguinte.
+    await walk(room, 1, 1, () => state(room).phaseId === campaignPhaseId(1), 900)
+    expect(heard.notices()).toContain(campaignNotice('fase', 1 * 4 + 1))
   }, 120_000)
 
   test('a cabeçada no bloco de prêmio dá a moeda; o poder deixa forte, quebra o tijolo e protege dos espinhos', async () => {

@@ -405,7 +405,10 @@ export function ScreenReaderStage({
     // ⚠️ `p-3`: no player este palco mora DENTRO da moldura da faixa de estado, que não tem recuo, e
     // o texto encostava na borda. A miniatura leva a borda num embrulho PRÓPRIO porque o player tira a
     // borda de todo `sz-scene-frame` de dentro da moldura (e ela ficava cortada no meio do cartão).
-    <div ref={raiz} className={`grid gap-3 p-3 ${duasColunas ? 'grid-cols-2' : ''}`}>
+    <div
+      ref={raiz}
+      className={`sz-cena-leitura grid gap-3 p-3 ${duasColunas ? 'grid-cols-2' : ''}`}
+    >
       <div className="min-w-0 space-y-1">
         <p className="text-xs font-semibold uppercase tracking-[.14em] text-muted-foreground">
           O que aparece na tela
@@ -481,17 +484,15 @@ export function ScreenReaderStage({
         <p className="text-xs font-semibold uppercase tracking-[.14em] text-muted-foreground">
           O que a pessoa ouve
         </p>
-        <div className="min-h-[9rem] rounded-2xl border border-[#2c4657] bg-[#12202b] p-4 text-[#cfe3f0]">
+        <div className="sz-cena-voz min-h-[9rem] rounded-2xl border p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="flex items-center gap-2 whitespace-nowrap text-xs uppercase tracking-[.14em] text-[#6f8ea3]">
+            <p className="flex items-center gap-2 whitespace-nowrap text-xs uppercase tracking-[.14em] sz-cena-voz-titulo">
               {/* ⚠️ O ícone mexe só enquanto a voz FALA, e para com menos movimento. */}
               <Ear
                 size={14}
                 aria-hidden
                 data-falando={voz.falando ? '' : undefined}
-                className={
-                  voz.falando ? 'animate-pulse text-[#cfe3f0] motion-reduce:animate-none' : ''
-                }
+                className={voz.falando ? 'animate-pulse motion-reduce:animate-none' : ''}
               />
               Leitor de tela
             </p>
@@ -502,7 +503,7 @@ export function ScreenReaderStage({
                  duas vezes com a voz ligada, e é por isso que ela desliga aqui. */
               <SceneButton
                 aria-pressed={vozLigada}
-                className="min-h-11 border-[#2c4657] bg-transparent text-[#cfe3f0] hover:bg-[#1c3242]"
+                className="sz-cena-chave-voz"
                 onClick={() => {
                   if (vozLigada) voz.parar()
                   setVozLigada(!vozLigada)
@@ -517,10 +518,10 @@ export function ScreenReaderStage({
               é literalmente o assunto da cena. */}
           <div role="status" className="mt-2 space-y-3 text-sm leading-relaxed">
             {/* Um "…" solto não dizia nada, e o leitor de tela lia "reticências". */}
-            {nada && <p className="italic text-[#9fb4c2]">Ainda em silêncio.</p>}
+            {nada && <p className="italic sz-cena-voz-nota">Ainda em silêncio.</p>}
             {heardEmpty && (
               <div data-escuta="sem-frase">
-                <p className="text-xs font-semibold uppercase tracking-[.1em] text-[#6f8ea3]">
+                <p className="text-xs font-semibold uppercase tracking-[.1em] sz-cena-voz-titulo">
                   Sem frase
                 </p>
                 <p>{SCREEN_READER_EMPTY}</p>
@@ -528,7 +529,7 @@ export function ScreenReaderStage({
             )}
             {said && (
               <div data-escuta="com-frase">
-                <p className="text-xs font-semibold uppercase tracking-[.1em] text-[#6f8ea3]">
+                <p className="text-xs font-semibold uppercase tracking-[.1em] sz-cena-voz-titulo">
                   Com a sua frase
                 </p>
                 <p className="break-words">{said}</p>
@@ -541,11 +542,7 @@ export function ScreenReaderStage({
                       key={selo.chave}
                       data-selo={selo.chave}
                       data-aceso={selo.aceso ? '' : undefined}
-                      className={`inline-flex min-h-7 items-center gap-1 rounded-full border px-2.5 ${
-                        selo.aceso
-                          ? 'border-[#5fd08a] bg-[#16382a] text-[#bff0cf]'
-                          : 'border-dashed border-[#4b6475] text-[#8aa3b3]'
-                      }`}
+                      className="sz-cena-voz-selo inline-flex min-h-7 items-center gap-1 rounded-full border px-2.5"
                     >
                       {selo.aceso ? <Check size={12} aria-hidden /> : null}
                       {selo.rotulo}: {selo.aceso ? 'sim' : 'ainda não'}
@@ -555,7 +552,7 @@ export function ScreenReaderStage({
               </div>
             )}
             {listens > 0 && !voz.temVoz && (
-              <p className="text-xs text-[#8aa3b3]">
+              <p className="text-xs sz-cena-voz-nota">
                 Este navegador não tem voz. A leitura fica escrita aqui.
               </p>
             )}

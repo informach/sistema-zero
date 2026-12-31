@@ -5,6 +5,7 @@ import type {
   RoomRuntime,
   RoomRuntimeFactory,
 } from '../../infrastructure/colyseus/room-runtime-factory'
+import { errorLogFields } from '../../infrastructure/observability/error-fields'
 import { RoomArtifactUnavailable } from '../../infrastructure/origin/durable-room-artifacts'
 import type { JournalCipher } from '../../infrastructure/storage/journal-cipher'
 import type { RoomRightsService } from '../rooms/room-rights.service'
@@ -128,7 +129,7 @@ export class RoomRecoveryService {
     } catch (error) {
       log('room.recovery_failed', {
         roomId,
-        name: error instanceof Error ? error.name : 'unknown',
+        ...errorLogFields(error),
         reason: (error as { reason?: unknown }).reason ?? null,
       })
       // Chave fora do anel: o motivo diz qual (girar a chave sem manter a anterior perde a sala).

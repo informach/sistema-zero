@@ -5,8 +5,8 @@ import {
   isCenaVivaPredictionStage,
 } from '@sistemazero/core/learning'
 import { cenaReadyArt, svgDataUrl } from '@sistemazero/studio/cena-viva-arte'
-import { Star } from 'lucide-react'
 import { escurecer, LAMPADA_APAGADA } from '../lib/luz-apagada'
+import { PlacarDaCena } from './scene-pieces'
 
 /**
  * ⭐ A Cena Viva no bloco de previsão (Explorador, 11/12/2026, prancha P5 "Aula · prever"): o palco
@@ -141,12 +141,8 @@ export function CenaVivaQuizScene({
         draggable={false}
       />
       {stage.estrelas !== undefined ? (
-        <figcaption
-          className="flex items-center gap-2 self-start rounded-full bg-[#121a30] px-3 py-1.5 font-black text-white"
-          data-sz-cena-viva-estrelas={stage.estrelas}
-        >
-          <Star className="size-5 fill-[#ffd34d] text-[#e0a800]" aria-hidden />
-          Estrelas {stage.estrelas}
+        <figcaption className="self-start" data-sz-cena-viva-estrelas={stage.estrelas}>
+          <PlacarDaCena tipo="estrelas" valor={stage.estrelas} />
         </figcaption>
       ) : null}
     </figure>

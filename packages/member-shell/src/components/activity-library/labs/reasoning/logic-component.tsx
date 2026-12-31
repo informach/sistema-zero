@@ -14,7 +14,7 @@ import {
 import { matchingTool } from '@sistemazero/core/activity-labs/client/reasoning/matching'
 import { processTool } from '@sistemazero/core/activity-labs/client/reasoning/processes'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, NumberField, panelClass, Stat, Toggle } from './controls'
 import { LaboratorioDoInventor } from './inventor-component'
 import { MatchingTool } from './matching-component'
@@ -57,7 +57,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                 {index + 1}. {animal}
               </p>
               <div className="mt-2 flex flex-wrap justify-center gap-1">
-                <Button
+                <BotaoDaBancada
                   variant="outline"
                   className={buttonClass}
                   type="button"
@@ -73,8 +73,8 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                   }
                 >
                   ←
-                </Button>
-                <Button
+                </BotaoDaBancada>
+                <BotaoDaBancada
                   variant="outline"
                   className={buttonClass}
                   type="button"
@@ -90,7 +90,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                   }
                 >
                   →
-                </Button>
+                </BotaoDaBancada>
               </div>
             </div>
           ))}
@@ -113,7 +113,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                 <p className={state.eliminated.includes(index) ? 'line-through' : ''}>
                   {order.join(' → ')}
                 </p>
-                <Button
+                <BotaoDaBancada
                   variant="outline"
                   type="button"
                   className={`${buttonClass} mt-2`}
@@ -130,7 +130,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                   {state.eliminated.includes(index)
                     ? 'Recuperar esta fila'
                     : 'Riscar: viola uma pista'}
-                </Button>
+                </BotaoDaBancada>
               </div>
             ))}
           </div>
@@ -196,7 +196,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                   className={`border-t border-border ${row.p === state.p && row.q === state.q && (!useR || row.r === state.r) ? 'bg-muted/40' : ''}`}
                 >
                   <td className="p-2">
-                    <Button
+                    <BotaoDaBancada
                       variant="outline"
                       className={buttonClass}
                       type="button"
@@ -204,7 +204,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                       onClick={() => onChange({ ...state, ...row })}
                     >
                       {index + 1}
-                    </Button>
+                    </BotaoDaBancada>
                   </td>
                   <td className="p-2">{row.p ? 'V' : 'F'}</td>
                   <td className="p-2">{row.q ? 'V' : 'F'}</td>
@@ -253,7 +253,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
         )}
         <div className="flex flex-wrap gap-2">
           {[0, 1, 2, 6, 40, 41].map((value) => (
-            <Button
+            <BotaoDaBancada
               variant="outline"
               className={buttonClass}
               type="button"
@@ -262,7 +262,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
               onClick={() => onChange({ ...state, value })}
             >
               Testar {value}
-            </Button>
+            </BotaoDaBancada>
           ))}
         </div>
         <p className="text-sm">
@@ -279,7 +279,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
           “nenhum”.
         </p>
         {quantifierChoices(launch).map((choice, selected) => (
-          <Button
+          <BotaoDaBancada
             variant="outline"
             className={`${buttonClass} text-left ${state.selected === selected ? 'bg-muted/40 ring-2 ring-primary' : ''}`}
             type="button"
@@ -288,7 +288,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
             onClick={() => onChange({ ...state, selected })}
           >
             {choice}
-          </Button>
+          </BotaoDaBancada>
         ))}
         <Stat>
           Seleção de trabalho: {quantifierChoices(launch)[state.selected]}. Registre sua conclusão
@@ -312,7 +312,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
           <div className="grid gap-2">
             <h4 className="font-bold">Peças do argumento</h4>
             {scene.cards.map((card, index) => (
-              <Button
+              <BotaoDaBancada
                 variant="outline"
                 type="button"
                 className={`${buttonClass} text-left`}
@@ -321,7 +321,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                 onClick={() => onChange({ ...state, steps: [...state.steps, index] })}
               >
                 Acrescentar: {card}
-              </Button>
+              </BotaoDaBancada>
             ))}
           </div>
           <ol className="grid gap-3" aria-label="Seu argumento ordenado">
@@ -331,7 +331,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                   {index + 1}. {scene.cards[step]}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  <Button
+                  <BotaoDaBancada
                     variant="outline"
                     className={buttonClass}
                     type="button"
@@ -347,8 +347,8 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                     }
                   >
                     Subir
-                  </Button>
-                  <Button
+                  </BotaoDaBancada>
+                  <BotaoDaBancada
                     variant="outline"
                     className={buttonClass}
                     type="button"
@@ -364,8 +364,8 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                     }
                   >
                     Descer
-                  </Button>
-                  <Button
+                  </BotaoDaBancada>
+                  <BotaoDaBancada
                     variant="outline"
                     className={buttonClass}
                     type="button"
@@ -377,7 +377,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
                     }
                   >
                     Retirar etapa {index + 1}
-                  </Button>
+                  </BotaoDaBancada>
                 </div>
               </li>
             ))}

@@ -76,7 +76,11 @@ export function LessonVideoGate({
     // A mesma célula sobrepõe o aviso ao jogo e reserva a altura do maior dos dois.
     // Um aviso absoluto transbordava quando o progresso aparecia e escondia a ação sob o rodapé.
     <div className={cn('sz-lesson-video-gate-host relative grid', gate.locked && 'min-h-[22rem]')}>
-      <div className="col-start-1 row-start-1 min-w-0 space-y-6" inert={gate.locked || undefined}>
+      <div
+        className="col-start-1 row-start-1 min-w-0 space-y-6"
+        inert={gate.locked || undefined}
+        aria-hidden={kids && gate.locked ? true : undefined}
+      >
         {children}
       </div>
       {gate.locked && videoBlockId ? (

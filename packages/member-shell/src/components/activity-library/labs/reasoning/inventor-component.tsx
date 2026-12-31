@@ -9,7 +9,7 @@ import {
   pistaQueFalta,
 } from '@sistemazero/core/activity-labs/client/inventor'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { buttonClass, Controls, NumberField, panelClass, Stat } from './controls'
 
 type Props = LabToolProps & { caso: CasoDoInventor }
@@ -40,7 +40,7 @@ function FilaDoInventor({ caso, state, onChange, hideResults }: Props) {
               {i + 1}º {pessoa}
             </p>
             <div className="mt-2 flex flex-wrap justify-center gap-1">
-              <Button
+              <BotaoDaBancada
                 variant="outline"
                 className={buttonClass}
                 type="button"
@@ -49,8 +49,8 @@ function FilaDoInventor({ caso, state, onChange, hideResults }: Props) {
                 onClick={() => troca(i, i - 1)}
               >
                 ←
-              </Button>
-              <Button
+              </BotaoDaBancada>
+              <BotaoDaBancada
                 variant="outline"
                 className={buttonClass}
                 type="button"
@@ -59,7 +59,7 @@ function FilaDoInventor({ caso, state, onChange, hideResults }: Props) {
                 onClick={() => troca(i, i + 1)}
               >
                 →
-              </Button>
+              </BotaoDaBancada>
             </div>
           </div>
         ))}
@@ -98,7 +98,7 @@ function ListaDoInventor({ caso, launch, state: raw, onChange }: Props) {
         {paresDaLista(launch, estado).map((par) => {
           const marcado = estado.selected.includes(par.id)
           return (
-            <Button
+            <BotaoDaBancada
               variant="outline"
               type="button"
               key={par.id}
@@ -115,7 +115,7 @@ function ListaDoInventor({ caso, launch, state: raw, onChange }: Props) {
             >
               {par.label}
               <span className="block text-xs">{marcado ? 'Marcado' : 'Não marcado'}</span>
-            </Button>
+            </BotaoDaBancada>
           )
         })}
       </fieldset>

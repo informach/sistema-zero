@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 import { cn } from '../../../../lib/cn'
-import { FaiscaEscala } from '../faisca-game-kit'
+import { ControleDoJogo, FaiscaEscala } from '../faisca-game-kit'
 import { LARGURA_RETRATO } from './m1-pecas'
 import { ANEL_BRANCO, ANEL_OK, ANEL_RUIM, BALOO, NUNITO, TINTA, VERDE } from './m2-comum'
 
@@ -86,6 +86,7 @@ export function Tela({
   return (
     <div
       ref={caixa}
+      data-fg-quadro=""
       className="relative mx-auto max-w-full"
       // Recortado: antes de a escala valer (o 1º quadro), o desenho largo não alarga a página.
       style={{ width: largura, aspectRatio: `${largura} / ${altura}`, overflow: 'hidden' }}
@@ -246,7 +247,9 @@ export function Cartas({
         const ruim = on && marks.has(`carta-${option}`)
         const ok = on && certa === option
         return (
-          <button
+          <ControleDoJogo
+            errado={ruim}
+            certo={ok}
             key={option}
             type="button"
             aria-label={String(option)}
@@ -282,7 +285,7 @@ export function Cartas({
             }}
           >
             {option}
-          </button>
+          </ControleDoJogo>
         )
       })}
     </fieldset>

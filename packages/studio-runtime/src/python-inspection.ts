@@ -20,6 +20,27 @@ import { verifiedPythonFileStream } from './python-file-stream'
 const RUNTIME_COPY_CONCURRENCY = 3
 const RUNTIME_COPY_BYTES = 16 * 1024 ** 2
 
+// The source compiler and the inspection/mission sandbox share this connection budget.
+// Only immutable distribution files may overlap. Never batch private project files.
+export function* pythonCopyBatches<T extends { bytes: number }>(
+  files: readonly T[],
+  kind: 'runtime' | 'project',
+) {
+  const maximum = kind === 'runtime' ? RUNTIME_COPY_CONCURRENCY : 1
+  for (let offset = 0; offset < files.length; ) {
+    let end = offset,
+      payload = 0
+    while (end < files.length && end - offset < maximum) {
+      const size = files[end]!.bytes
+      if (end > offset && payload + size > RUNTIME_COPY_BYTES) break
+      payload += size
+      end++
+    }
+    yield files.slice(offset, end)
+    offset = end
+  }
+}
+
 const failurePhases = new WeakMap<object, string>()
 function recordFailurePhase(error: unknown, phase: string) {
   if (error && typeof error === 'object' && !failurePhases.has(error))
@@ -209,16 +230,7 @@ export async function withIsolatedPythonProject<Result>(
         options.readProject,
       ],
     ] as const) {
-      for (let offset = 0; offset < files.length; ) {
-        const maximum = kind === 'runtime' ? RUNTIME_COPY_CONCURRENCY : 1
-        let end = offset,
-          payload = 0
-        while (end < files.length && end - offset < maximum) {
-          const size = files[end]!.bytes
-          if (end > offset && payload + size > RUNTIME_COPY_BYTES) break
-          payload += size
-          end++
-        }
+      for (const batch of pythonCopyBatches(files, kind)) {
         const outcome: {
           failure?: { error: unknown; phase: string; fileIndex: number; bytes: number }
         } = {}
@@ -227,7 +239,7 @@ export async function withIsolatedPythonProject<Result>(
         // Each worker catches its own failure so all owned writes drain before
         // outer cleanup; an undefined rejection must also stop the next batch.
         await Promise.all(
-          files.slice(offset, end).map(async (file) => {
+          batch.map(async (file) => {
             const ordinal = ++fileIndex
             let filePhase = `read-${kind}`
             let pendingBody: ReadableStream<Uint8Array> | undefined
@@ -280,7 +292,6 @@ export async function withIsolatedPythonProject<Result>(
           bytes = outcome.failure.bytes
           throw outcome.failure.error
         }
-        offset = end
       }
     }
     check()

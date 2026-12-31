@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/activity-labs/client/elementary/counting'
 import { twoQuantitiesMode } from '@sistemazero/core/activity-labs/client/elementary/two-quantities'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
-import { Button } from '@sistemazero/ui/button'
+import { BotaoDaBancada } from '../botao-da-bancada'
 import { TwoQuantitiesTool } from './two-quantities-components'
 import { buttonClass, NumberControl, Output, panelClass, positions } from './ui'
 
@@ -207,7 +207,7 @@ export function CountingTool(props: LabToolProps) {
                 <div key={index} className="space-y-2 rounded-2xl border-2 border-border p-2">
                   <p className="font-semibold">Bandeja {index + 1}</p>
                   <Tokens total={state.trays[index]} name={`Bandeja ${index + 1}`} />
-                  <Button
+                  <BotaoDaBancada
                     variant="outline"
                     type="button"
                     className={buttonClass}
@@ -223,8 +223,8 @@ export function CountingTool(props: LabToolProps) {
                     }
                   >
                     Colocar 1
-                  </Button>
-                  <Button
+                  </BotaoDaBancada>
+                  <BotaoDaBancada
                     variant="outline"
                     type="button"
                     className={buttonClass}
@@ -240,7 +240,7 @@ export function CountingTool(props: LabToolProps) {
                     }
                   >
                     Devolver 1
-                  </Button>
+                  </BotaoDaBancada>
                 </div>
               ))}
             </div>

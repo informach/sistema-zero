@@ -99,11 +99,12 @@ export function LivreScreenReader() {
           <Ear size={16} /> Ouvir a tela
         </SceneButton>
       </div>
-      <p className="sz-discovery-small">
-        O campo Descrição do jogo fica no palco, embaixo do que a pessoa ouve. Ele abre depois da
-        primeira escuta.
-      </p>
-      <DicaLivre />
+      {d.listens === 0 && (
+        <p className="sz-discovery-small">
+          Ouça a tela uma vez para liberar o campo Descrição do jogo.
+        </p>
+      )}
+      {!done && <DicaLivre />}
     </Frame>
   )
 }

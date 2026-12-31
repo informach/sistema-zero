@@ -85,6 +85,8 @@ export interface Game2dReplicaAppearance {
   readonly tile?: '?' | 'B'
   /** Só no Jogo 2D Avançado: a cor pela forma do herói da aventura (MP-35). */
   readonly colorByField?: Readonly<{ field: string; colors: readonly string[] }>
+  /** Só no Jogo 2D Avançado: o aviso que o guardião derrotado dá ao projeto (MP-35). */
+  readonly defeatNotice?: string
 }
 
 export interface Game2dBridgeOptions {

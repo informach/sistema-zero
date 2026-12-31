@@ -1,5 +1,6 @@
 import type { ProfileRevocation } from '@sistemazero/core/multiplayer/profile-revocation'
 import { and, eq, exists, inArray, isNotNull, ne, or, type SQL } from 'drizzle-orm'
+import { errorLogFields } from '../../infrastructure/observability/error-fields'
 import { roomParticipants, rooms } from '../../infrastructure/persistence/drizzle/schema'
 import type { MultiplayerDatabase } from '../../infrastructure/persistence/drizzle/transaction'
 
@@ -53,7 +54,7 @@ export class RevocationService<Node> {
     } catch (error) {
       this.deps.log?.('revocation.room_failed', {
         roomId,
-        name: error instanceof Error ? error.name : 'unknown',
+        ...errorLogFields(error),
       })
       return false
     }

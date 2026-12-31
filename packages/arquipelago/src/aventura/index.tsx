@@ -9,6 +9,8 @@ import { TelaCarregando } from '../interface/telas'
 import { salvamentoPausado } from '../sistemas/pausa'
 import type { Faixa } from './faixas'
 
+export const carregarIlhas = () => import('./ilhas')
+
 export function Aventura({
   faixa,
   abrirClassico,
@@ -82,7 +84,13 @@ export function Aventura({
       if (classico) abrirClassico(true)
       else plataforma.voltarParaPlataforma()
     }
-    void import('./ilhas.js')
+    function falhar(erro: unknown) {
+      if (signal.aborted) return
+      controller.abort()
+      plataforma.relatarErro(erro, 'aventura')
+      falhou(true)
+    }
+    void carregarIlhas()
       .then(async ({ montarIlhas }) => {
         if (signal.aborted) return
         await montarIlhas(el, {
@@ -93,6 +101,7 @@ export function Aventura({
           lerAparencia: plataforma.lerAparencia?.bind(plataforma),
           listarCriacoesQueCabem: plataforma.listarCriacoesQueCabem?.bind(plataforma),
           avatar: loja.getState().avatar,
+          falhar,
           falhaAvatar: (e) => plataforma.relatarErro(e, 'avatar'),
           pausa,
           cabe,
@@ -103,12 +112,7 @@ export function Aventura({
         })
         if (!signal.aborted) iniciou(true)
       })
-      .catch((e) => {
-        if (signal.aborted) return
-        controller.abort()
-        plataforma.relatarErro(e, 'aventura')
-        falhou(true)
-      })
+      .catch(falhar)
     return () => {
       off()
       controller.abort()

@@ -73,7 +73,7 @@ export function creditCourseNames(
 export function creditLine(names: readonly string[]): string | null {
   if (names.length === 0) return null
   const which = names.length === 1 ? `do seu curso “${names[0]}”` : 'de um dos seus cursos avulsos'
-  return `Quer todos os cursos? O valor ${which} pode virar desconto na primeira cobrança da assinatura, dentro do limite e do prazo do curso. O valor exato aparece antes de você confirmar.`
+  return `O prazo ${which} continua o mesmo. Confira o total da assinatura na próxima tela, antes de confirmar.`
 }
 
 export type CourseBackLink = { href: string; label: string }

@@ -6,13 +6,28 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
+import { poses } from './fotos-aventura.mjs'
 
 const dist = `${resolve(process.env.DIST || 'dist/cliente')}/`
 const modo = process.env.ROTA ?? 'parque'
 const anterior = process.env.DIST_ANTERIOR && resolve(process.env.DIST_ANTERIOR) + '/'
 if (modo === 'reversao') assert.ok(anterior, 'Informe o pacote anterior em DIST_ANTERIOR')
 assert.ok(
-  ['parque', 'projetos', 'controles', 'viagens', 'repetir', 'recuperar', 'reversao'].includes(modo),
+  [
+    'parque',
+    'projetos',
+    'controles',
+    'viagens',
+    'canoa',
+    'nado',
+    'livre',
+    'repetir',
+    'travessia',
+    'recuperar',
+    'reversao',
+    'destinos',
+    'poses',
+  ].includes(modo),
 )
 const { entrada } = JSON.parse(fs.readFileSync(`${dist}manifesto.json`))
 const bandas = [
@@ -45,6 +60,7 @@ const bandas = [
       if (/WebGL: INVALID_|WebGLProgram: Shader Error/.test(m.text())) process.exitCode = 1
       if (!m.text().includes('GPU stall')) console.log(m.text().slice(0, 450))
     })
+    const scripts = new Set()
     let falhar = false
     await p.route('http://localhost/**', (r) => {
       const f = new URL(r.request().url()).pathname.slice(1)
@@ -69,17 +85,35 @@ const bandas = [
       }
       if (modo === 'reversao' && !fs.existsSync(dist + f) && fs.existsSync(anterior + f))
         return r.fulfill({ path: anterior + f })
+      if (modo === 'livre' && f.endsWith('.js')) scripts.add(f)
       if (!fs.existsSync(dist + f)) {
         console.log('missing', f)
         return r.abort()
       }
       return r.fulfill({ path: dist + f })
     })
-    const diagnostico = ['controles', 'viagens', 'repetir'].includes(modo)
+    const diagnostico = [
+      'controles',
+      'canoa',
+      'travessia',
+      'nado',
+      'livre',
+      'viagens',
+      'repetir',
+      'destinos',
+      'poses',
+    ].includes(modo)
     await p.goto(
       'http://localhost/' +
         (diagnostico
-          ? '?depurarIlhas=1' + (modo === 'repetir' ? '&registrarCena&seguirModelo=tree:0' : '')
+          ? '?depurarIlhas=1' +
+            (modo === 'travessia'
+              ? '&semCena'
+              : modo === 'repetir'
+                ? '&registrarCena&seguirModelo=tree:0'
+                : modo === 'poses'
+                  ? '&poses'
+                  : '')
           : ''),
     )
     await p.evaluate(
@@ -165,7 +199,7 @@ const bandas = [
         }
       }, k)
     const seq = click
-    for (const f of process.env.LIST?.split(',') ?? bandas) {
+    for (const f of process.env.LIST?.split(',') ?? (modo === 'travessia' ? ['faisca'] : bandas)) {
       assert.ok(bandas.includes(f))
       if (process.env.MOBILE && !process.env.LAND)
         await p.setViewportSize(
@@ -175,7 +209,7 @@ const bandas = [
         const antiga = JSON.parse(fs.readFileSync(anterior + 'manifesto.json')).entrada
         async function iniciar(arquivo) {
           await p.evaluate(([faixa, arquivo]) => start(faixa, arquivo), [f, arquivo])
-          await p.waitForSelector('#dial button', { timeout: 180000 })
+          await p.locator('#dial button').first().waitFor({ timeout: 180000 })
           assert.equal(await p.locator('#view').count(), 1)
         }
         await iniciar(antiga)
@@ -196,7 +230,31 @@ const bandas = [
         console.log('OK reversão', f)
         continue
       }
-      if (modo === 'recuperar') falhar = true
+      if (modo === 'recuperar') {
+        // Interrompa a sessão com as duas transferências bloqueadas. Nenhuma
+        // delas pode chegar à montagem, mesmo que uma nova sessão já exista.
+        await p.evaluate(() => {
+          const buscar = window.fetch
+          window.pendentes = []
+          window.fetch = (url, init) => {
+            if (!/arquivo-[a-z0-9]+\.json$/.test(String(url))) return buscar(url, init)
+            window.pendentes.push(init.signal)
+            if (window.pendentes.length === 2) window.fetch = buscar
+            return new Promise((_, reject) => {
+              init.signal.addEventListener('abort', () => reject(init.signal.reason), {
+                once: true,
+              })
+            })
+          }
+        })
+        await p.evaluate((f) => start(f), f)
+        await p.waitForFunction(() => pendentes.length === 2, null, { timeout: 90000 })
+        assert.equal(await p.locator('#dial button').count(), 0)
+        await p.evaluate(() => running.desmontar())
+        await p.waitForFunction(() => pendentes.every((s) => s.aborted), null, { timeout: 5000 })
+        console.log('OK cancelamento', f)
+        falhar = true
+      }
       await p.evaluate((f) => start(f), f)
       if (modo === 'recuperar') {
         const tentar = p.getByRole('button', { name: 'Tentar de novo', exact: true })
@@ -205,7 +263,7 @@ const bandas = [
         await tentar.click()
         assert.equal(falhar, false)
       }
-      await p.waitForSelector('#dial button', { timeout: 180000 })
+      await p.locator('#dial button').first().waitFor({ timeout: 180000 })
       if (modo === 'recuperar') {
         assert.equal(await p.locator('#view').count(), 1)
         await seq('map place:2 parque estacao:roda embarcar exitride')
@@ -229,7 +287,31 @@ const bandas = [
         })
       }
 
-      if (modo === 'parque') {
+      if (modo === 'travessia') {
+        assert.equal(f, 'faisca')
+        await seq('quest quest quest go:l')
+        await p.waitForFunction(() => dados()?.phase === 4, null, { timeout: 30000 })
+        await seq('quest quest exitride')
+        await p.waitForFunction(() => dados()?.phase === 6, null, { timeout: 30000 })
+        const chegada = await p.evaluate(() => dados())
+        assert.ok(chegada.pos[1] < -323)
+        assert.deepEqual(chegada.livro.rotaFinal, [-1, 1])
+        await p.evaluate((faixa) => start(faixa), f)
+        await p.locator('#dial button').first().waitFor({ timeout: 90000 })
+        assert.deepEqual(await p.evaluate(() => dados().pos), chegada.pos)
+        console.log('OK Capi, Farol e travessia sem apresentação', f)
+        continue
+      }
+      if (modo === 'poses') {
+        assert.ok(vis && process.env.ANIMAR && process.env.PICS, 'Use VIS=1 ANIMAR=1 PICS=<pasta>')
+        await poses(
+          p,
+          seq,
+          f,
+          process.env.PICS,
+          process.env.AVATAR_QA_DIR ? 'personalizado' : 'substituto',
+        )
+      } else if (modo === 'parque') {
         const brinquedos = 'roda carrossel montanha trem balanco toboga pulo barco baloes'.split(
           ' ',
         )
@@ -249,7 +331,7 @@ const bandas = [
         await seq(
           'map place:9 sala:patio castelo sala:real sentar exitride castelo sala:escada subir',
         )
-        await p.waitForSelector('[data-id=descer]', { timeout: 51000 })
+        await p.locator('[data-id=descer]').first().waitFor({ timeout: 51000 })
         await seq('descer castelo sala:biblioteca castelo sala:saida')
         await p.waitForFunction(() => dados()?.brinquedos?.length === 9, null, { timeout: 50000 })
         console.log('OK', f)
@@ -281,7 +363,7 @@ const bandas = [
           })
         })
         await p.evaluate((f) => start(f), f)
-        await p.waitForSelector('#dial button', { timeout: 180000 })
+        await p.locator('#dial button').first().waitFor({ timeout: 180000 })
         assert.equal(await p.locator('[data-id="speed"]').textContent(), 'Comer')
         await seq('cuidados lanche cuidados descansoLivre levantar cuidados dancaLivre levantar')
         await seq(
@@ -498,7 +580,7 @@ const bandas = [
           a.livro.ponte = true
         })
         await p.evaluate((f) => start(f), f)
-        await p.waitForSelector('#dial button', { timeout: 225000 })
+        await p.locator('#dial button').first().waitFor({ timeout: 225000 })
 
         await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
         await p.waitForTimeout(300)
@@ -519,7 +601,291 @@ const bandas = [
             replay = JSON.parse(fs.readFileSync(await d.path()))
           return replay
         }
-        if (modo === 'repetir') {
+        if (modo === 'livre') {
+          // Conferir as requisições reais, independentemente da divisão dos módulos pelo Bun.
+          for (const arquivo of scripts) {
+            const mapa = dist + arquivo + '.map'
+            if (!fs.existsSync(mapa)) continue
+            const { sources } = JSON.parse(fs.readFileSync(mapa, 'utf8'))
+            assert.ok(
+              !sources.some((s) => s.endsWith('/morada/catalog.generated.ts')),
+              'A aventura abriu com o catálogo do mundo clássico',
+            )
+          }
+          scripts.clear()
+          const dial = p.locator('#dial')
+          const margem = dial.locator('[data-id="margem"]')
+          async function ate(tecla, condicao) {
+            await p.keyboard.down(tecla)
+            try {
+              await condicao()
+            } finally {
+              await p.keyboard.up(tecla)
+            }
+          }
+          try {
+            await seq('map place:2 parque estacao:barco')
+            // O avatar atravessa o raso e pode chegar à profundidade de nado
+            // antes de soltar a tecla. Observe a passagem, não apenas o último quadro.
+            const raso = await dial.evaluateHandle((el) => {
+              const estado = {
+                passou: false,
+                observer: new MutationObserver(() => {
+                  if (el.textContent.includes('Água rasa')) estado.passou = true
+                }),
+              }
+              estado.observer.observe(el, { childList: true, subtree: true, characterData: true })
+              return estado
+            })
+            try {
+              await ate('w', () => dial.getByText('Entrar no barco').waitFor({ timeout: 30000 }))
+              assert.ok(await raso.evaluate((e) => e.passou), 'O painel não registrou a água rasa')
+            } finally {
+              await raso.evaluate((e) => e.observer.disconnect())
+              await raso.dispose()
+            }
+            await click('embarcar')
+            await quadros()
+            await click('exitride')
+            for (const salto of [false, true]) {
+              // A seta do escorregador fica a um metro da borda norte,
+              // com o casco do lado oposto. Entrar pelo chão, sem usar Nadar.
+              await seq('parque estacao:toboga')
+              if (salto) await click('jump')
+              await ate('s', () => dial.getByText('Nadando').waitFor({ timeout: 45000 }))
+              await quadros()
+              const dados = await coletar()
+              const ponto = dados.trilha.at(-1)
+              assert.equal(ponto[6], 'nadar')
+              assert.ok(Math.hypot(ponto[0] - 94, ponto[2] - 43) < 6)
+              assert.ok(dados.registros.at(-1).p[1] < 5.9)
+              const caminho = dados.registros.filter(
+                ({ p: [x, , z] }) => Math.abs(x - 93) < 0.3 && z >= 34.95 && z < 39,
+              )
+              if (salto)
+                assert.ok(
+                  caminho.some(({ p }) => p[1] > 6.58),
+                  'O salto não saiu do chão',
+                )
+              else
+                assert.ok(
+                  caminho.some(({ p }) => p[1] > 5.88 && p[1] < 6.2),
+                  'Não pisou no raso',
+                )
+              await shot(salto ? 'mergulho' : 'laguinho')
+              if (salto) await click('margem')
+              else {
+                await ate('w', () => margem.waitFor({ state: 'detached', timeout: 45000 }))
+                await seq('parque estacao:barco')
+              }
+              await quadros()
+              assert.equal((await coletar()).trilha.at(-1)[6], 'livre')
+            }
+            await seq('parque estacao:carrossel')
+            await ate('w', () => dial.getByText('Montar no cavalo').waitFor({ timeout: 45000 }))
+            await click('embarcar')
+            await quadros()
+            await click('exitride')
+            await seq('parque estacao:roda')
+            await ate('w', () => dial.getByText('Girar a roda').waitFor({ timeout: 45000 }))
+            await seq('embarcar exitride')
+            console.log('OK livre', f)
+          } catch (e) {
+            console.log('Interação', await dial.innerText(), (await coletar()).trilha.at(-1))
+            throw e
+          }
+        } else if (modo === 'nado') {
+          const conferir = async (estado) => {
+            await quadros()
+            const { trilha } = await coletar()
+            const ponto = trilha.at(-1)
+            assert.ok(ponto.slice(0, 6).every(Number.isFinite))
+            assert.equal(ponto[6], estado)
+            return ponto
+          }
+          for (const alternar of [false, true]) {
+            if (alternar) await seq('help reduce close')
+            for (const local of ['0:5', '1:2', '0:15']) {
+              const [ilha, lugar] = local.split(':')
+              await seq(`map mapTab:${ilha} place:${lugar} nadar`)
+              await p.locator('#dial').getByText('Nadando').waitFor({ timeout: 60000 })
+              const agua = await conferir('nadar')
+              await click('margem')
+              await p.locator('[data-id="margem"]').waitFor({ state: 'detached' })
+              const terra = await conferir('livre')
+              assert.ok(Math.hypot(agua[0] - terra[0], agua[2] - terra[2]) > 0.1)
+              assert.equal(terra[2] < -300, ilha === '1')
+              console.log('OK nado', f, local, alternar ? 'alternado' : 'inicial')
+            }
+          }
+        } else if (modo === 'canoa') {
+          for (const local of ['0:5', '1:2', '0:15']) {
+            const [ilha, lugar] = local.split(':')
+            await seq(`map mapTab:${ilha} place:${lugar} activity`)
+            if (await p.locator('[data-id="remar"]').count()) await click('remar')
+            // A canoa independe do controlador da cápsula. Medir a trajetória
+            // exibida durante a remada e a volta ao roteiro automático.
+            const posicao = async () => {
+              await quadros()
+              const { trilha } = await coletar()
+              const ponto = trilha.at(-1)
+              assert.equal(ponto[6], 'sail')
+              assert.ok(ponto.slice(0, 6).every(Number.isFinite))
+              return ponto
+            }
+            const distancia = (a, b) => Math.hypot(b[0] - a[0], b[2] - a[2])
+            const inicio = await posicao()
+            await p.keyboard.down('d')
+            await quadros()
+            await p.waitForTimeout(420)
+            await p.keyboard.up('d')
+            const remada = await posicao()
+            assert.ok(distancia(inicio, remada) > 0.05, local + ' • remada')
+            await click('guiar')
+            await p.waitForTimeout(380)
+            const guia = await posicao()
+            assert.ok(distancia(remada, guia) > 0.05, local + ' • guia')
+            await click('exitride')
+            await quadros()
+            assert.equal(await p.locator('[data-id="remar"],[data-id="guiar"]').count(), 0)
+            console.log('OK canoa', f, local)
+          }
+        } else if (modo === 'destinos') {
+          const tamanho = p.viewportSize()
+          const alvos = async (seletor) => {
+            const pequenos = await p.locator(seletor).evaluateAll((els) =>
+              els.flatMap((el) => {
+                const { width, height } = el.getBoundingClientRect()
+                if (
+                  (!width && !height) ||
+                  el.disabled ||
+                  getComputedStyle(el).visibility === 'hidden'
+                )
+                  return []
+                return width < 43.99 || height < 43.99
+                  ? [[el.dataset.id ?? el.id, width, height]]
+                  : []
+              }),
+            )
+            assert.deepEqual(pequenos, [], seletor + ' • ' + f + ' • ' + JSON.stringify(pequenos))
+          }
+          for (const [width, height] of [
+            [390, 844],
+            [844, 390],
+          ]) {
+            await p.setViewportSize({ width, height })
+            await p.emulateMedia({ forcedColors: width === 390 ? 'active' : 'none' })
+            await quadros()
+            await alvos('#hud button')
+            await click('help')
+            await alvos('dialog[open] button')
+            for (const id of [
+              'qualidade',
+              'efeitos',
+              'reduce',
+              'reduce',
+              'efeitos',
+              'qualidade',
+              'qualidade',
+            ]) {
+              const botao = p.locator('dialog[open] [data-id="' + id + '"]')
+              await botao.press('Enter', { timeout: 5000 })
+              assert.ok(
+                await botao.evaluate((el) => el.getRootNode().activeElement === el),
+                'Foco perdido • ' + id,
+              )
+            }
+            await click('close')
+            await click('map')
+            await alvos('dialog[open] button')
+            await seq('mapTab:' + (width === 390 ? 0 : 1) + ' place:0 build')
+            await alvos('#edit button')
+            await click('cameraLote')
+            await alvos('#edit button')
+            await click('cancel')
+          }
+          await p.emulateMedia({ forcedColors: 'none' })
+          await p.setViewportSize(tamanho)
+          await quadros()
+
+          await p.getByText('Pausar', { exact: true }).evaluate((el) => el.click())
+          const destinos = JSON.parse(
+            fs.readFileSync(new URL('./destinos-aventura.json', import.meta.url)),
+          )
+          let conta = 0
+          for (const [i, lista] of destinos.entries()) {
+            for (const [j, ponto] of lista.entries()) {
+              await seq('map mapTab:' + i + ' place:' + j)
+              await p.getByText('+1 passo', { exact: true }).evaluate((el) => el.click())
+              await quadros()
+              conta++
+            }
+          }
+          const dados = await coletar()
+          const tr = dados.registros.slice(-conta)
+          assert.equal(tr.length, conta)
+          destinos.flat().forEach((ponto, n) => {
+            const [x, y, z] = tr[n].p
+            const delta = Math.hypot(x - ponto.x, z - ponto.z)
+            console.log(f, ponto.id, x, z, delta.toFixed(2))
+            assert.ok(delta <= 0.5, 'Desvio do desembarque ' + ponto.id + ' • ' + f + ' • ' + delta)
+          })
+          // A câmera segue a entrada do controle, mesmo sem um controle físico conectado.
+          // A aceitação da oclusão em cada ângulo exige também a leitura das imagens.
+          const locais = [
+            [0, 0],
+            [0, 9],
+            [0, 10],
+            [1, 0],
+            [1, 1],
+            [1, 4],
+            [1, 6],
+          ]
+          for (const [i, indice] of [0, 1].entries()) {
+            const [ilha, local] = locais[(bandas.indexOf(f) + indice * 3) % locais.length]
+            const [width, height] = i ? [844, 390] : [390, 844]
+            await p.setViewportSize({ width, height })
+            await seq('map mapTab:' + ilha + ' place:' + local)
+            await p.evaluate(async () => {
+              const raiz = [...document.querySelectorAll('#game *')].find((el) =>
+                el.shadowRoot?.querySelector('#dial'),
+              ).shadowRoot
+              const passo = [...raiz.querySelectorAll('button')].find(
+                (b) => b.textContent === '+1 passo',
+              )
+              const pad = { axes: [0, 0, -1, 0], buttons: [] }
+              Object.defineProperty(navigator, 'getGamepads', {
+                configurable: true,
+                value: () => [pad],
+              })
+              try {
+                for (let k = 0; k < 192; k++) {
+                  if (k === 191) delete navigator.getGamepads
+                  passo.click()
+                  await new Promise((ok) => requestAnimationFrame(ok))
+                }
+              } finally {
+                delete navigator.getGamepads
+              }
+            })
+            const giro = await coletar()
+            const passos = giro.registros.slice(-192),
+              imagens = giro.trilha.slice(-192)
+            assert.equal(imagens.length, 192)
+            assert.equal(passos.length, 192)
+            const arco = passos.at(-1).yaw - passos[0].yaw
+            assert.ok(Math.abs(arco - 190 / 30) < 1e-5, 'Giro incompleto ' + arco)
+            assert.equal(passos.at(-1).yaw, passos.at(-2).yaw)
+            assert.ok(imagens.every((a) => a.slice(0, 6).every(Number.isFinite)))
+            const raios = imagens.map(([x, y, z, cx, cy, cz]) => Math.hypot(x - cx, y - cy, z - cz))
+            assert.ok(Math.min(...raios) > 0.1)
+            assert.ok(
+              Math.max(...imagens.map((a) => a[3])) - Math.min(...imagens.map((a) => a[3])) > 1,
+            )
+            console.log('OK giro', f, ilha, local, width, arco, Math.min(...raios).toFixed(2))
+          }
+          console.log('OK destinos', f, conta)
+        } else if (modo === 'repetir') {
           await p.getByText('Pausar', { exact: true }).evaluate((el) => el.click())
           for (const ilha of [0, 1]) {
             let referencia
@@ -558,11 +924,11 @@ const bandas = [
               )
               assert.ok(dados.objeto.amostras.length >= 44)
               assert.ok(dados.referencia.formas.length > 0)
-              // Posições em mm e ordem de montagem da referência 8b63300, ponte aberta.
+              // Posições em mm e ordem de montagem do parque aberto e bacia escavada, ponte aberta.
               // A troca deliberada de cenário exige revisar as diferenças antes de mudar o hash.
               assert.equal(
                 createHash('sha256').update(JSON.stringify(dados.referencia)).digest('hex'),
-                '304f759503a13b5e20dd625432a30d1fd4895bd9fdb338a93ea532f74eb609a7',
+                '639adb0b41e2cb2b012ff462b6fcbb1980e8dd7132e9ae3d074e5c06e30f3b29',
                 'Montagem alterada. Conferir o manifesto por modelo e forma.',
               )
               const nomes = dados.referencia.itens.map((i) => i[0])
@@ -591,7 +957,7 @@ const bandas = [
                 fs.mkdirSync(process.env.EVIDENCIAS, { recursive: true })
                 fs.writeFileSync(
                   resolve(process.env.EVIDENCIAS, `${f}-${ilha}-${repeticao}.json`),
-                  JSON.stringify(dados),
+                  JSON.stringify({ ...dados, progresso: estado }),
                 )
               }
               console.log(
@@ -611,6 +977,8 @@ const bandas = [
           assert.ok(Number.isFinite(duracao) && duracao >= 0)
           const inicio = performance.now()
           await c.send('Performance.enable')
+          if (process.env.MEMORIA)
+            await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
           for (let i = 0; i < 30; i++) {
             await seq(`map mapTab:${i % 2} place:0`)
             await quadros()
@@ -640,6 +1008,21 @@ const bandas = [
             if (i % 5 === 4) {
               const dados = await coletar()
               pontos.push(dados.recursos)
+              if (process.env.MEMORIA) {
+                // A coleta forçada altera o tempo do quadro. Separar do ensaio de fluidez.
+                await c.send('HeapProfiler.collectGarbage')
+                const info = await c.send('Runtime.getHeapUsage')
+                const dom = await c.send('Memory.getDOMCounters')
+                console.log(
+                  'retido',
+                  i + 1,
+                  JSON.stringify({
+                    js: info.usedSize,
+                    buffers: info.backingStorageSize,
+                    ...dom,
+                  }),
+                )
+              }
               console.log('viagem', f, i + 1, JSON.stringify(dados.recursos))
             }
           }
@@ -696,10 +1079,37 @@ const bandas = [
               ),
           )
           console.log('recuperou', f, JSON.stringify(rec.recursos))
+          // A saída após a restauração também deve passar sem chamadas
+          // WebGL inválidas, mesmo no último perfil da bateria.
+          await p.evaluate(() => {
+            window.running.desmontar()
+            window.running = null
+          })
+          await p.locator('#view').waitFor({ state: 'detached' })
+          await quadros()
         } else {
+          let ultimoPasso = 0
           for (let nivel = 0; nivel < 3; nivel++) {
-            await click('help qualidade')
-            const qualidade = await p.locator('[data-id=qualidade]').textContent()
+            await click('help')
+            const botao = p.locator('dialog[open] [data-id=qualidade]')
+            const anterior = await botao.textContent()
+            await botao.focus()
+            const referencia = await botao.elementHandle()
+            try {
+              await p.keyboard.press('Enter')
+              const alterado = await referencia.evaluate((el) => ({
+                conectado: el.isConnected,
+                foco: el.getRootNode().activeElement === el,
+                altura: el.getBoundingClientRect().height,
+                texto: el.textContent,
+              }))
+              assert.ok(alterado.conectado && alterado.foco, 'Troca de qualidade perdeu o foco')
+              assert.ok(alterado.altura >= 44, 'Alvo de toque pequeno')
+              assert.notEqual(alterado.texto, anterior)
+            } finally {
+              await referencia.dispose()
+            }
+            const qualidade = await botao.textContent()
             await click('close')
             for (const reduce of [true, false]) {
               if (!reduce) await click('help reduce close')
@@ -730,22 +1140,24 @@ const bandas = [
                   else await p.keyboard.up('w')
                   await quadros()
                   assert.ok(diag.includes('livre'))
+                  const { registros } = await coletar()
+                  assert.ok(
+                    registros.some(
+                      (a) =>
+                        a.tick > ultimoPasso &&
+                        a.p[2] < -323 === Boolean(ilha) &&
+                        Math.hypot(a.v[0], a.v[2]) > 0.01 &&
+                        (touch ? a.joy[0] > 0.05 : a.teclas.includes('w')),
+                    ),
+                    'Sem deslocamento • ' + [f, reduce, ilha, touch, qualidade].join('/'),
+                  )
+                  ultimoPasso = registros.at(-1).tick
                   console.log('controle', f, reduce, ilha, touch, qualidade, diag.split('\n')[6])
                 }
               }
             }
             await click('help reduce close')
             const replay = await coletar()
-            const mov = replay.registros.filter((a) => Math.hypot(a.v[0], a.v[2]) > 0.01)
-            for (const bosque of [true, false])
-              for (const toque of [true, false])
-                assert.ok(
-                  mov.some(
-                    (a) =>
-                      a.p[2] < -323 === bosque &&
-                      (toque ? a.joy[0] > 0.05 : a.teclas.includes('w')),
-                  ),
-                )
             console.log('OK', f, qualidade, replay.registros.length, JSON.stringify(replay.carga))
           }
         }

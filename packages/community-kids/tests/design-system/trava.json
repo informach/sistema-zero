@@ -85,7 +85,7 @@
       "controle": 2
     },
     "packages/member-shell/src/components/activity-library/games/av-b-pecas.tsx": {
-      "controle": 3
+      "controle": 2
     },
     "packages/member-shell/src/components/activity-library/games/av-b-regua.tsx": {
       "controle": 3
@@ -141,12 +141,6 @@
     "packages/member-shell/src/components/activity-library/games/explorador/a1-lugares.tsx": {
       "controle": 3
     },
-    "packages/member-shell/src/components/activity-library/games/explorador/a1-pecas.tsx": {
-      "controle": 1
-    },
-    "packages/member-shell/src/components/activity-library/games/explorador/a2-comum.tsx": {
-      "controle": 1
-    },
     "packages/member-shell/src/components/activity-library/games/explorador/a2-fitas.tsx": {
       "controle": 2
     },
@@ -158,9 +152,6 @@
     },
     "packages/member-shell/src/components/activity-library/games/explorador/a2-passos.tsx": {
       "controle": 3
-    },
-    "packages/member-shell/src/components/activity-library/games/explorador/a3-comum.tsx": {
-      "controle": 1
     },
     "packages/member-shell/src/components/activity-library/games/explorador/a3-pares.tsx": {
       "controle": 5
@@ -191,9 +182,6 @@
     },
     "packages/member-shell/src/components/activity-library/games/explorador/aula-ct-financas.tsx": {
       "controle": 8
-    },
-    "packages/member-shell/src/components/activity-library/games/explorador/aula-exp-ano.tsx": {
-      "controle": 1
     },
     "packages/member-shell/src/components/activity-library/games/explorador/aula-exp-computacao.tsx": {
       "controle": 13
@@ -234,9 +222,6 @@
     "packages/member-shell/src/components/activity-library/games/explorador/con-partes.tsx": {
       "controle": 5
     },
-    "packages/member-shell/src/components/activity-library/games/explorador/con-pecas.tsx": {
-      "controle": 1
-    },
     "packages/member-shell/src/components/activity-library/games/explorador/con-registro.tsx": {
       "controle": 2
     },
@@ -271,7 +256,7 @@
       "controle": 5
     },
     "packages/member-shell/src/components/activity-library/games/explorador/i2-comum.tsx": {
-      "controle": 2
+      "controle": 1
     },
     "packages/member-shell/src/components/activity-library/games/explorador/i2-metro.tsx": {
       "controle": 5
@@ -290,9 +275,6 @@
     },
     "packages/member-shell/src/components/activity-library/games/explorador/i3-lanafrente.tsx": {
       "controle": 1
-    },
-    "packages/member-shell/src/components/activity-library/games/explorador/i3-pecas.tsx": {
-      "controle": 2
     },
     "packages/member-shell/src/components/activity-library/games/explorador/i3-trocas.tsx": {
       "controle": 3
@@ -313,7 +295,7 @@
       "controle": 3
     },
     "packages/member-shell/src/components/activity-library/games/explorador/i5-melhor.tsx": {
-      "controle": 6
+      "controle": 4
     },
     "packages/member-shell/src/components/activity-library/games/explorador/i5-virada.tsx": {
       "controle": 2
@@ -326,9 +308,6 @@
     },
     "packages/member-shell/src/components/activity-library/games/explorador/k1-ciclo.tsx": {
       "controle": 3
-    },
-    "packages/member-shell/src/components/activity-library/games/explorador/k1-comum.tsx": {
-      "controle": 1
     },
     "packages/member-shell/src/components/activity-library/games/explorador/k1-fracoes.tsx": {
       "controle": 2
@@ -369,9 +348,6 @@
     "packages/member-shell/src/components/activity-library/games/explorador/k4-codigo.tsx": {
       "controle": 3
     },
-    "packages/member-shell/src/components/activity-library/games/explorador/k4-comum.tsx": {
-      "controle": 1
-    },
     "packages/member-shell/src/components/activity-library/games/explorador/k4-guardar.tsx": {
       "controle": 2
     },
@@ -400,7 +376,7 @@
       "controle": 2
     },
     "packages/member-shell/src/components/activity-library/games/explorador/kit-aulas.tsx": {
-      "controle": 14
+      "controle": 13
     },
     "packages/member-shell/src/components/activity-library/games/explorador/m1-figurinhas.tsx": {
       "controle": 4
@@ -420,9 +396,6 @@
     "packages/member-shell/src/components/activity-library/games/explorador/m2-album.tsx": {
       "controle": 4
     },
-    "packages/member-shell/src/components/activity-library/games/explorador/m2-comum.tsx": {
-      "controle": 2
-    },
     "packages/member-shell/src/components/activity-library/games/explorador/m2-fitas.tsx": {
       "controle": 2
     },
@@ -439,7 +412,7 @@
       "controle": 6
     },
     "packages/member-shell/src/components/activity-library/games/explorador/m3-pecas.tsx": {
-      "controle": 2
+      "controle": 1
     },
     "packages/member-shell/src/components/activity-library/games/explorador/m3-ruas.tsx": {
       "controle": 1
@@ -468,9 +441,6 @@
     "packages/member-shell/src/components/activity-library/games/explorador/m5-calendario.tsx": {
       "controle": 4
     },
-    "packages/member-shell/src/components/activity-library/games/explorador/m5-pecas.tsx": {
-      "controle": 1
-    },
     "packages/member-shell/src/components/activity-library/games/explorador/n1-barras.tsx": {
       "controle": 2
     },
@@ -484,9 +454,6 @@
       "controle": 3
     },
     "packages/member-shell/src/components/activity-library/games/explorador/n1-sinais.tsx": {
-      "controle": 1
-    },
-    "packages/member-shell/src/components/activity-library/games/explorador/n2-comum.tsx": {
       "controle": 1
     },
     "packages/member-shell/src/components/activity-library/games/explorador/n2-urna.tsx": {
@@ -548,9 +515,6 @@
     },
     "packages/member-shell/src/components/activity-library/games/explorador/v2-codigos.tsx": {
       "controle": 5
-    },
-    "packages/member-shell/src/components/activity-library/games/explorador/v2-comum.tsx": {
-      "controle": 2
     },
     "packages/member-shell/src/components/activity-library/games/explorador/v2-giros.tsx": {
       "controle": 2
@@ -624,9 +588,6 @@
     "packages/member-shell/src/components/activity-library/games/explorador/x1-casas.tsx": {
       "controle": 3
     },
-    "packages/member-shell/src/components/activity-library/games/explorador/x1-comum.tsx": {
-      "controle": 1
-    },
     "packages/member-shell/src/components/activity-library/games/explorador/x1-saltos.tsx": {
       "controle": 4
     },
@@ -660,9 +621,6 @@
     "packages/member-shell/src/components/activity-library/games/explorador/x3-caminhos.tsx": {
       "controle": 3
     },
-    "packages/member-shell/src/components/activity-library/games/explorador/x3-comum.tsx": {
-      "controle": 1
-    },
     "packages/member-shell/src/components/activity-library/games/explorador/x3-crescer.tsx": {
       "controle": 3
     },
@@ -673,7 +631,7 @@
       "controle": 2
     },
     "packages/member-shell/src/components/activity-library/games/explorador/x4-pecas.tsx": {
-      "controle": 2
+      "controle": 1
     },
     "packages/member-shell/src/components/activity-library/games/explorador/x4-retangulos.tsx": {
       "controle": 3
@@ -705,11 +663,8 @@
     "packages/member-shell/src/components/activity-library/games/explorador/y3-mediana.tsx": {
       "controle": 1
     },
-    "packages/member-shell/src/components/activity-library/games/faisca-av-kit.tsx": {
-      "controle": 3
-    },
     "packages/member-shell/src/components/activity-library/games/faisca-game-kit.tsx": {
-      "controle": 2
+      "controle": 1
     },
     "packages/member-shell/src/components/activity-library/games/faisca-game-stage.tsx": {
       "controle": 1
@@ -848,15 +803,6 @@
     },
     "packages/member-shell/src/components/pratica-financeira.tsx": {
       "janela": 1
-    },
-    "packages/member-shell/src/components/quiz-cena-viva-scene.tsx": {
-      "cor": 3
-    },
-    "packages/member-shell/src/components/scene-found-counter.tsx": {
-      "cor": 3
-    },
-    "packages/member-shell/src/components/scene-stages.tsx": {
-      "cor": 17
     },
     "packages/member-shell/src/components/studio/studio-block.tsx": {
       "janela": 1

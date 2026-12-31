@@ -347,16 +347,21 @@ export class PythonObjectiveNamespaceService {
           throw new StudioPythonProjectCheckUnavailableError()
         return deployment
       }
-      const curate = async (id: StudioPythonSourceInputId, names: string[]) => {
+      const sdkRequest = (id: StudioPythonSourceInputId, names: string[]) => {
         const target = batch.inputs.find((item) => item.id === id)?.snapshot
         if (!target) throw new StudioPythonProjectCheckUnavailableError()
-        const request = await createStudioPythonSdkRequest({
+        return createStudioPythonSdkRequest({
           version: 1,
           contextSha256,
           curatorSha256,
           target,
           imports: StudioPythonSdkImportsSchema.parse(names),
         })
+      }
+      const attachSdk = async (
+        id: StudioPythonSourceInputId,
+        request: Awaited<ReturnType<typeof sdkRequest>>,
+      ) => {
         await check()
         // The verified canonical request includes the complete target, ordered
         // imports, curator and private compilation context. Never share by pin or
@@ -411,9 +416,38 @@ export class PythonObjectiveNamespaceService {
         captureForInput.set(id, key)
         const lease = captured.lease
         sdkLeases.set(id, lease)
-        imports.set(id, [...names])
+        imports.set(id, [...request.imports])
         await check()
         return lease
+      }
+      const curate = async (id: StudioPythonSourceInputId, names: string[]) =>
+        attachSdk(id, await sdkRequest(id, names))
+
+      // Member paths need every input. Only overlap the first two distinct producers in
+      // an empty pool. Later import discovery and eviction must stay serialized.
+      const prepareMemberSdks = async () => {
+        if (closed || pending) throw new StudioPythonProjectCheckUnavailableError()
+        const [first, second] = report.inputs
+        if (capturePool.size || !first || !second) return
+        const operation = (async () => {
+          const [a, b] = await Promise.all([sdkRequest(first.id, []), sdkRequest(second.id, [])])
+          if (a.requestSha256 === b.requestSha256) return
+          await check()
+          await source.attest()
+          // The operation lock also makes retirement wait for both owners, even if one fails.
+          const results = await Promise.allSettled([
+            attachSdk(first.id, a),
+            attachSdk(second.id, b),
+          ])
+          for (const result of results) if (result.status === 'rejected') throw result.reason
+          await check()
+        })()
+        pending = operation
+        try {
+          await operation
+        } finally {
+          if (pending === operation) pending = undefined
+        }
       }
       const resolveNamespace = async (
         id: StudioPythonSourceInputId,
@@ -1345,6 +1379,7 @@ export class PythonObjectiveNamespaceService {
               'learner',
               requests.flatMap((item) => (item.probe ? [item.probe] : [])),
             )
+            await prepareMemberSdks()
             for (const item of report.inputs) await resolveNamespace(item.id, [])
             const projects = () =>
               report.inputs.map((item) => {
@@ -1541,8 +1576,13 @@ export class PythonObjectiveNamespaceService {
                 throw new StudioPythonProjectCheckUnavailableError()
             }
             await check()
-            await source.attest()
-            for (const lease of sdkLeases.values()) await lease.attest()
+            // A model can supply both initial and solution. Check each live owner once
+            // in this fence only, with no receipt reuse across operations or requests.
+            const receipts = await Promise.allSettled([
+              source.attest(),
+              ...Array.from(new Set(sdkLeases.values()), (lease) => lease.attest()),
+            ])
+            for (const result of receipts) if (result.status === 'rejected') throw result.reason
             await check()
             return { contextSha256 }
           })()

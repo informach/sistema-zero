@@ -9,6 +9,7 @@ import { eq } from 'drizzle-orm'
 import { isCourseAccessible, type LessonWithContent } from '../../../domain/course/course'
 import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
 import type { CreationDraftState } from '../../../domain/creations/creation'
+import { needsFamilyInterests } from '../../../domain/learning/family-interest-map'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { courseInLearningSpace } from '../../../domain/learning/learning-space'
 import { sectionDraftWorkspaces } from '../../../domain/learning/section-progress-calculation'
@@ -20,7 +21,11 @@ import { learningCertificateRecord, readCertificateFact } from './certificate-st
 import { readCreationDraftStateRows } from './creation-draft-state-store'
 import { subjectCreationReadSelection } from './creation-source-gate'
 import type { Database } from './db'
-import { readConhecaTemasFeitos, readLearningProgress } from './learning-activity-store'
+import {
+  readConhecaTemasFeitos,
+  readFamilyInterests,
+  readLearningProgress,
+} from './learning-activity-store'
 import { assertLearningFactProvenance } from './learning-fact-provenance'
 import { readLearningLessonSubject } from './learning-lesson-subject'
 import { withLearningStorageRead } from './learning-storage-context'
@@ -121,6 +126,10 @@ export async function readQualifiedLearningSectionFacts(
       readLessonVideoPosition(tx, owner, lesson.id),
     ],
   )
+  const familyInterests =
+    !options.historicalReport && needsFamilyInterests(owner, lesson)
+      ? await readFamilyInterests(tx, owner, course.id)
+      : undefined
   const conhecaFeitos = lesson.blocks.some((block) => block.kind === 'conheca')
     ? await readConhecaTemasFeitos(tx, owner)
     : []
@@ -189,6 +198,7 @@ export async function readQualifiedLearningSectionFacts(
     freeOrder: cohortSectionsFreeOrder(cohortSource, mediatedSectionIds),
     ...(mediatedSectionIds?.size ? { mediatedSectionIds } : {}),
     ...(conhecaFeitos.length ? { conhecaFeitos } : {}),
+    ...(familyInterests ? { familyInterests } : {}),
   }
 }
 

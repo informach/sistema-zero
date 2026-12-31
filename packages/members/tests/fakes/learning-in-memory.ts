@@ -8,6 +8,7 @@ import type {
 } from '@sistemazero/core/learning'
 import { mergeVideoWatchAnswers } from '@sistemazero/core/learning'
 import type { CourseAudience } from '../../src/domain/course/course'
+import { confirmedFamilyInterests } from '../../src/domain/learning/family-interest-map'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import {
   type LearningOwner,
@@ -185,6 +186,18 @@ export class InMemoryLearningRepository implements LearningRepository {
         .filter(([k, p]) => k.startsWith(key(owner, '')) && p.lessonId === lessonId)
         .map(([, p]) => p),
     }
+  }
+  readonly familyMapSources = new Map<
+    string,
+    { lessonId: string; blockId: string; revision: string }
+  >()
+  async getFamilyInterests(owner: LearningOwner, courseId: string) {
+    if (owner.subjectKind !== 'adult_account' || owner.userId !== owner.accountId) return
+    const source = this.familyMapSources.get(courseId)
+    if (!source) return
+    const block = this.progresses.get(key(owner, source.blockId))
+    if (block?.lessonId === source.lessonId && block.revision === source.revision)
+      return confirmedFamilyInterests(block.answers)
   }
   async listConhecaTemasFeitos(owner: LearningOwner) {
     const temas = [...this.progresses.entries()]

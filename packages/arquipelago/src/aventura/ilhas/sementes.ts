@@ -15,6 +15,9 @@ export function sorteio(setor: keyof typeof sementes) {
   return {
     rnd,
     between: (a: number, b: number) => a + (b - a) * rnd(),
-    pick: <T>(a: readonly T[]) => a[Math.floor(rnd() * a.length)],
+    pick: <T>(a: readonly T[]) => {
+      if (!a.length) throw RangeError('Sorteio sem opções')
+      return a[Math.floor(rnd() * a.length)]!
+    },
   }
 }
