@@ -898,10 +898,20 @@ export function prepararExecucao(
       })
       ciclo.painel?.medirFisica(inicio)
     },
-    prepararPisos: () => lugaresDaIlha.projetos.prepararPisos(),
+    prepararPisos() {
+      const custos = ciclo.painel?.custosCena.quadro
+      const inicio = custos ? performance.now() : 0
+      lugaresDaIlha.projetos.prepararPisos()
+      if (custos) custos.pisos += performance.now() - inicio
+    },
     podeAndar: () => modos[modoAtual()].andar,
     integrar,
-    simularProjetos: (dt) => lugaresDaIlha.projetos.simular(user, dt, mov.onGround),
+    simularProjetos(dt) {
+      const custos = ciclo.painel?.custosCena.quadro
+      const inicio = custos ? performance.now() : 0
+      lugaresDaIlha.projetos.simular(user, dt, mov.onGround)
+      if (custos) custos.projetos += performance.now() - inicio
+    },
     simularMissao,
     jogador: user,
     inicio: bz,

@@ -10,14 +10,17 @@ export class MundoDasIlhas extends R.World {
   constructor() {
     super({ x: 0, y: -MUNDO.gravidade, z: 0 })
   }
+  medirConsulta?: (ms: number) => void
   sincronizar() {
     if (this.bodies.len() !== 0) throw new Error('Um corpo dinâmico exige integração no passo fixo')
+    const inicio = this.medirConsulta ? performance.now() : 0
     const anterior = this.timestep
     try {
       this.timestep = 0
       super.step()
     } finally {
       this.timestep = anterior
+      this.medirConsulta?.(performance.now() - inicio)
     }
   }
   criarAvatar() {
