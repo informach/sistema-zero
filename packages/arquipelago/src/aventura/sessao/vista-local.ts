@@ -31,7 +31,7 @@ interface Dependencias {
   nevoa: T.FogExp2
   opts: { reduce: boolean; fast: boolean }
 }
-export function criarAjustarVista({
+export function prepararVistaLocal({
   atividade,
   ciclo,
   indicadores,

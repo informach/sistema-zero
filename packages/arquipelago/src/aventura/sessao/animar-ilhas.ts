@@ -24,7 +24,7 @@ interface Dependencias {
   opts: { reduce: boolean; fast: boolean }
   user: C.Jogador
 }
-export function criarAnimarIlhas({
+export function prepararAnimacaoDasIlhas({
   atividade,
   ciclo,
   indicadores,

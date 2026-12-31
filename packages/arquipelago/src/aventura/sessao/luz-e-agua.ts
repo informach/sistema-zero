@@ -26,7 +26,7 @@ interface Dependencias {
   offset: (i: number) => number
   opts: { reduce: boolean; fast: boolean }
 }
-export function criarIluminarVale({
+export function prepararIluminacao({
   atividade,
   ciclo,
   lugaresDaIlha,

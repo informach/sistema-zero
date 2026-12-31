@@ -75,7 +75,6 @@ interface Dependencias {
   origemCarga: number
   perfil: PerfilAventura
   put: ReturnType<typeof objetosDaIlha>['put']
-  resize: () => void
   save: () => boolean
   scene: T.Scene<T.Object3DEventMap>
   shadows: ReturnType<typeof objetosDaIlha>['shadows']
@@ -83,7 +82,6 @@ interface Dependencias {
   signal: AbortSignal
   sim: ReturnType<typeof relogio>
   sinais: ReturnType<typeof abrirSinais>
-  sincronizar: () => void
   solid: C.Solido
   toast: (t: string) => void
   user: C.Jogador
@@ -97,8 +95,10 @@ interface Dependencias {
   proximity: (force?: boolean) => void
   remember: () => void
   renderHUD: () => void
+  resize: () => void
   safeLanding: () => void
   setup: () => void
+  sincronizar: () => void
   tick: (t: number) => void
   visit: (i: number, j: number) => true | void
 }
@@ -141,7 +141,6 @@ export function prepararMontagem({
   origemCarga,
   perfil,
   put,
-  resize,
   save,
   scene,
   shadows,
@@ -149,7 +148,6 @@ export function prepararMontagem({
   signal,
   sim,
   sinais,
-  sincronizar,
   solid,
   toast,
   user,
@@ -163,8 +161,10 @@ export function prepararMontagem({
   proximity,
   remember,
   renderHUD,
+  resize,
   safeLanding,
   setup,
+  sincronizar,
   tick,
   visit,
 }: Dependencias) {

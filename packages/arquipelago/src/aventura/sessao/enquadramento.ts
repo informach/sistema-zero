@@ -47,7 +47,7 @@ interface Dependencias {
   terrain: C.Terreno
   quadroLocal: () => void
 }
-export function criarPosicionarCamera({
+export function prepararCamera({
   atividade,
   ciclo,
   colisao,

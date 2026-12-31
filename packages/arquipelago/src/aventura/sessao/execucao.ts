@@ -9,14 +9,13 @@ import { perfisGraficos as perfis } from '../apresentacao/resolucao'
 import type { vestirReserva } from '../avatar'
 import celebrando from '../celebrating.webp'
 import type { Construcao } from '../construcao/casa'
-import { montarCasa } from '../construcao/casa'
 import { criarEditor } from '../construcao/editor'
 import { validacaoDoLote } from '../construcao/validar'
 import { apoioMovel, camada, grupo as grupos } from '../contato'
 import type * as C from '../contratos'
 import { propostas } from '../faixas'
 import { teclado } from '../fisica/comandos'
-import { criarMovimento, locomover } from '../fisica/locomocao'
+import { criarMovimento } from '../fisica/locomocao'
 import { navegacao } from '../fisica/navegacao'
 import feliz from '../happy.webp'
 import { historia } from '../historia'
@@ -38,21 +37,15 @@ import { liberarCena } from '../recursosDaCena'
 import type { PerfilAventura } from '../sessao'
 import { controleAnalogico, poseVisual, relogio } from '../simulacao'
 import { abrirSinais, lugares } from '../sinais'
-import { acaoAgua } from './acao-agua'
-import { acaoApoios } from './acao-apoios'
-import { acaoCuidados } from './acao-cuidados'
-import { acaoDescobertas } from './acao-descobertas'
-import { acaoDesembarque } from './acao-desembarque'
-import { acaoExploracao } from './acao-exploracao'
-import { acaoJornada } from './acao-jornada'
-import { acaoMissao } from './acao-missao'
-import { acaoProjetos } from './acao-projetos'
-import { criarAnimarIlhas } from './animar-ilhas'
-import { criarOrientarBusca } from './bussola'
-import { criarApresentarCorpo } from './corpo-visual'
+import { prepararAnimacao } from './animacao'
+import { prepararCasa } from './casa'
+import { comandosDeApoio } from './comandos-de-apoio'
+import { comandosDeJogo } from './comandos-de-jogo'
+import { comandosDeViagem } from './comandos-de-viagem'
+import { comporVista } from './compor-vista'
+import { prepararCorpo } from './corpo-e-passo'
 import { prepararCuidados } from './cuidados'
 import { prepararDescobertas } from './descobertas'
-import { criarPosicionarCamera } from './enquadramento'
 import { prepararEntrada } from './entrada'
 import { prepararCena } from './escala-e-cena'
 import {
@@ -69,8 +62,8 @@ import {
   IndicadoresLocais,
   RotinaDoJogador,
 } from './estado-do-jogador'
-import { criarIluminarVale } from './luz-e-agua'
-import { abs, cos, hypot, max, min, mix, sin } from './matematica'
+import { prepararJanela } from './janela'
+import { abs, cos, min, mix, sin } from './matematica'
 import { prepararMissao } from './missao'
 import { prepararMontagem } from './montar'
 import { prepararCaminhos } from './navegar'
@@ -80,10 +73,8 @@ import { criarPasso } from './passo'
 import { gravacaoDaAventura, restaurarProgresso } from './progresso'
 import { prepararProximidade } from './proximidade'
 import { criarQuadro } from './quadro'
-import { criarRenderizar } from './renderizar'
 import { prepararRetomada } from './retomada'
 import { prepararTrilha } from './trilha'
-import { criarAjustarVista } from './vista-local'
 
 const url = (path: string) => new URL(path, import.meta.url).href
 const raw = { happy: url(feliz), celebrating: url(celebrando) }
@@ -128,36 +119,6 @@ export function prepararExecucao(
   const sim = relogio(),
     pose = poseVisual(),
     controle = controleAnalogico()
-  function sincronizar() {
-    sim.pausar()
-    pose.reset()
-    colisao.braco?.reset()
-    apoio.reset()
-    ciclo.deslocando = false
-  }
-  function integrar(dt: number) {
-    pose.antes(user)
-    const x = user.x,
-      z = user.z
-    const inicio = ciclo.painel ? performance.now() : 0,
-      pulo = mov.tapJump
-    const antes = mov.molhado
-    physics(dt)
-    ciclo.painel?.medirFisica(inicio)
-    efeitos.tocar(hypot(user.x - x, user.z - z), mov.onGround, mov.molhado, antes !== mov.molhado)
-    ciclo.painel?.passo(
-      user,
-      mov.velocity,
-      io,
-      [comandos.joy[0] + controle.x, comandos.joy[1] + controle.z],
-      pulo,
-      mov.yaw,
-      mov.onGround,
-      modoAtual(),
-    )
-    pose.depois(user)
-    ciclo.deslocando = hypot(user.x - x, user.z - z) / dt > (ciclo.deslocando ? 0.055 : 0.14)
-  }
   const mov = criarMovimento(),
     entradas = teclado(),
     io = entradas.consumir()
@@ -181,21 +142,6 @@ export function prepararExecucao(
     lotZ,
     island,
   )
-  function stepAnim(o: T.Object3D, moving: boolean) {
-    if (o === visao.hero) {
-      visao.personalizado?.animar(
-        moving,
-        correr(),
-        !mov.onGround && !atividade.ride,
-        min(0.1, ciclo.time - visao.ultimoQuadro),
-        poseDoPasseio(),
-      )
-      visao.ultimoQuadro = ciclo.time
-      return
-    }
-    if (o instanceof T.Mesh)
-      o.geometry = files[o.name]!.frames[moving ? (Math.floor(ciclo.time * 11) % 8) + 1 : 0]!
-  }
   function solid(
     x: number,
     z: number,
@@ -268,30 +214,6 @@ export function prepararExecucao(
     dry,
     mix,
   })
-  function buildHouse(i: number, design = g.houses[i]!) {
-    colisao.homeSolids = []
-    montarCasa(i, design, {
-      boxGeo,
-      mesh,
-      common,
-      buildings,
-      scene,
-      world: colisao.world,
-      lotX,
-      lotZ,
-      land,
-      lots,
-      editing: editor.editing,
-      solid,
-      cube,
-      shape,
-      files,
-      ordenarCulturas: editor.ordenarCulturas,
-      homeSolids: colisao.homeSolids,
-    })
-    navegante.atualizarLote(i, colisao.homeSolids)
-    visao.camDirty = true
-  }
   const { boxOf, overlapBox, conflict, accessible } = validacaoDoLote(files)
 
   const g = restaurarProgresso(perfil, baseLot)
@@ -322,10 +244,6 @@ export function prepararExecucao(
   }
   const fotos: string[] = []
   const save = gravacaoDaAventura(perfil, g, opts, () => rotina.cuidados, toast)
-
-  // Distribuição das trilhas e dos modelos
-
-  // Primeira aventura e atividades livres
 
   const macas: T.Mesh[] = []
   const destinos = ['0:5', '1:2', '0:15']
@@ -362,7 +280,16 @@ export function prepararExecucao(
       proximity: (force?: boolean) => proximity(force),
       remember: () => remember(),
     },
-    obra: { lots, buildings, buildHouse, area, accessible, conflict, boxOf, overlapBox },
+    obra: {
+      lots,
+      buildings,
+      buildHouse: (i, design) => buildHouse(i, design),
+      area,
+      accessible,
+      conflict,
+      boxOf,
+      overlapBox,
+    },
     cena: {
       scene,
       cube,
@@ -384,7 +311,7 @@ export function prepararExecucao(
       container,
       b,
       go,
-      modal: (...args: Parameters<typeof modal>) => modal(...args),
+      modal: (id, foco, indice) => modal(id, foco, indice),
       toast,
       dlg,
     },
@@ -406,10 +333,11 @@ export function prepararExecucao(
     comandos.timer = window.setTimeout(() => ($('#note').hidden = true), 3200)
   }
 
+  const cursor = new T.Vector2()
   function ray(e: PointerEvent, c: T.Camera = cam) {
     const r = $('#view').getBoundingClientRect()
     caster.setFromCamera(
-      new T.Vector2(
+      cursor.set(
         (2 * (e.clientX - r.left)) / r.width - 1,
         1 - (2 * (e.clientY - r.top)) / r.height,
       ),
@@ -424,10 +352,10 @@ export function prepararExecucao(
     faixa,
     b,
     go,
-    modal: (...args: Parameters<typeof modal>) => modal(...args),
-    visit: (...args: Parameters<typeof visit>) => visit(...args),
-    registrar: (...args: Parameters<typeof registrar>) => registrar(...args),
-    renderHUD: (...args: Parameters<typeof renderHUD>) => renderHUD(...args),
+    modal: (id, foco, indice) => modal(id, foco, indice),
+    visit: (i, j) => visit(i, j),
+    registrar: () => registrar(),
+    renderHUD: () => renderHUD(),
     toast,
   })
   function click(chave: string, valor?: string) {
@@ -475,45 +403,6 @@ export function prepararExecucao(
   function sidePuzzle() {
     return innerHeight <= 520 && innerWidth >= 560
   }
-  function physics(dt: number) {
-    locomover(mov, dt, {
-      io,
-      joy: comandos.joy,
-      controle,
-      user,
-      toast,
-      correr,
-      naTorre: atividade.naTorre,
-      controller: colisao.controller,
-      body: colisao.body,
-      parque: lugaresDaIlha.parque,
-      apoio,
-      bz,
-      ez,
-      permitido,
-      time: ciclo.time,
-      visitandoObra: editor.visitandoObra,
-      lotX,
-      lotZ,
-      editI: editor.editI,
-      terrain,
-      opts,
-      onDeck,
-      aberta: ponteAberta(g),
-    })
-  }
-  function resize() {
-    const w = innerWidth,
-      h = max(1, innerHeight - $('#bar').offsetHeight)
-    visao.alturaDaCena = h
-    visao.renderer.setSize(w, h, false)
-    cam.aspect = w / h
-    cam.updateProjectionMatrix()
-    visao.camDirty = true
-    container.style.setProperty('--dh', $('#dial').offsetHeight + 'px')
-  }
-  // O desenho pode dormir. O avanço da atividade e o consumo de comandos
-  // ocorrem antes de decidir se há uma imagem nova a apresentar.
   function modoAtual() {
     return modoAventura(
       rotina.uso,
@@ -526,6 +415,65 @@ export function prepararExecucao(
   }
   const desenhar = cadenciaDeDesenho()
 
+  // Ligações adiantadas só são chamadas durante o uso, depois da montagem.
+  const { sincronizar, integrar } = prepararCorpo({
+    atividade,
+    ciclo,
+    colisao,
+    comandos,
+    lugaresDaIlha,
+    apoio,
+    bz,
+    controle,
+    correr,
+    editor,
+    efeitos,
+    ez,
+    g,
+    io,
+    lotX,
+    lotZ,
+    modoAtual,
+    mov,
+    onDeck,
+    opts,
+    pose,
+    sim,
+    terrain,
+    toast,
+    user,
+    permitido: (x, z) => permitido(x, z),
+  })
+  const { stepAnim } = prepararAnimacao({
+    atividade,
+    ciclo,
+    visao,
+    correr,
+    files,
+    mov,
+    poseDoPasseio: () => poseDoPasseio(),
+  })
+  const { buildHouse } = prepararCasa({
+    colisao,
+    visao,
+    boxGeo,
+    buildings,
+    common,
+    cube,
+    editor,
+    files,
+    g,
+    land,
+    lotX,
+    lotZ,
+    lots,
+    mesh,
+    navegante,
+    scene,
+    shape,
+    solid,
+  })
+  const { resize } = prepararJanela({ visao, $, cam, container })
   const { setup } = prepararCena({
     colisao,
     trilha,
@@ -565,13 +513,13 @@ export function prepararExecucao(
       onDeck,
       save,
       sinais,
-      sincronizar,
       terrain,
       toast,
       user,
-      atualizarPomar: (...args) => atualizarPomar(...args),
-      proximity: (...args) => proximity(...args),
-      renderHUD: (...args) => renderHUD(...args),
+      atualizarPomar: () => atualizarPomar(),
+      proximity: (forcar) => proximity(forcar),
+      renderHUD: () => renderHUD(),
+      sincronizar,
     })
   const { cultivarEmCasa, usarMovel, atualizarCuidados } = prepararCuidados({
     atividade,
@@ -600,7 +548,7 @@ export function prepararExecucao(
     save,
     shape,
     toast,
-    renderHUD: (...args) => renderHUD(...args),
+    renderHUD: () => renderHUD(),
   })
   const { atualizarPomar, initExtra, syncExtra, setRock, puzzleSigns } = prepararTrilha({
     atividade,
@@ -650,11 +598,11 @@ export function prepararExecucao(
     save,
     toast,
     user,
-    modal: (...args) => modal(...args),
+    modal: (id, foco, indice) => modal(id, foco, indice),
     place,
-    proximity: (...args) => proximity(...args),
+    proximity: (forcar) => proximity(forcar),
     puzzleSigns,
-    renderHUD: (...args) => renderHUD(...args),
+    renderHUD: () => renderHUD(),
     safeLanding,
     setRock,
     syncExtra,
@@ -685,15 +633,15 @@ export function prepararExecucao(
     offset,
     opts,
     save,
-    stepAnim,
     toast,
     user,
     atualizarPomar,
     chegar,
     place,
-    proximity: (...args) => proximity(...args),
-    remember: (...args) => remember(...args),
-    renderHUD: (...args) => renderHUD(...args),
+    proximity: (forcar) => proximity(forcar),
+    remember: () => remember(),
+    renderHUD: () => renderHUD(),
+    stepAnim,
     visit,
   })
   const { registrar, detectarSalto, acaoDaJornada } = prepararDescobertas({
@@ -716,10 +664,10 @@ export function prepararExecucao(
     user,
     atualizarPomar,
     desembarcar,
-    modal: (...args) => modal(...args),
+    modal: (id, foco, indice) => modal(id, foco, indice),
     place,
-    proximity: (...args) => proximity(...args),
-    renderHUD: (...args) => renderHUD(...args),
+    proximity: (forcar) => proximity(forcar),
+    renderHUD: () => renderHUD(),
     routeTo,
     visit,
   })
@@ -745,7 +693,7 @@ export function prepararExecucao(
     user,
     atualizarPomar,
     detectarSalto,
-    renderHUD: (...args) => renderHUD(...args),
+    renderHUD: () => renderHUD(),
   })
   const { renderHUD, modal } = prepararPaineis({
     atividade,
@@ -819,16 +767,16 @@ export function prepararExecucao(
     pertoDaCasa,
     raiz,
     ray,
-    resize,
     scene,
     sidePuzzle,
     signal,
-    sincronizar,
     toast,
     user,
     missionAction,
     pointWalk,
-    remember: (...args) => remember(...args),
+    remember: () => remember(),
+    resize,
+    sincronizar,
     usarMovel,
   })
   const { loadProfile, remember } = prepararRetomada({
@@ -838,7 +786,6 @@ export function prepararExecucao(
     lugaresDaIlha,
     trilha,
     $,
-    buildHouse,
     dry,
     editor,
     g,
@@ -847,6 +794,7 @@ export function prepararExecucao(
     save,
     user,
     atualizarPomar,
+    buildHouse,
     place,
     proximity,
     puzzleSigns,
@@ -892,7 +840,6 @@ export function prepararExecucao(
     origemCarga,
     perfil,
     put,
-    resize,
     save,
     scene,
     shadows,
@@ -900,7 +847,6 @@ export function prepararExecucao(
     signal,
     sim,
     sinais,
-    sincronizar,
     solid,
     toast,
     user,
@@ -914,54 +860,22 @@ export function prepararExecucao(
     proximity,
     remember,
     renderHUD,
+    resize,
     safeLanding,
     setup,
-    tick: (...args) => tick(...args),
+    sincronizar,
+    tick: (agora) => tick(agora),
     visit,
   })
-  const { animarIlhas } = criarAnimarIlhas({
-    atividade,
-    ciclo,
-    indicadores,
-    lugaresDaIlha,
-    rotina,
-    trilha,
-    buildings,
-    editor,
-    g,
-    mov,
-    opts,
-    user,
-  })
-  const { apresentarCorpo } = criarApresentarCorpo({
-    atividade,
-    ciclo,
-    descobertas,
-    lugaresDaIlha,
-    rotina,
-    visao,
-    cam,
-    editor,
-    pose,
-    stepAnim,
-    terrain,
-    user,
-  })
-  const { orientarBusca } = criarOrientarBusca({
-    atividade,
-    indicadores,
-    trilha,
-    visao,
-    bz,
-    editor,
-    ez,
-    g,
-    island,
-    marcacao,
-    mov,
-    toast,
-  })
-  const { posicionarCamera } = criarPosicionarCamera({
+  const {
+    animarIlhas,
+    apresentarCorpo,
+    orientarBusca,
+    posicionarCamera,
+    iluminarVale,
+    ajustarVista,
+    renderizar,
+  } = comporVista({
     atividade,
     ciclo,
     colisao,
@@ -972,258 +886,34 @@ export function prepararExecucao(
     trilha,
     visao,
     $,
+    ambiente,
     buildings,
     bz,
     cam,
     editor,
+    ez,
+    fundoDaCena,
+    g,
     island,
     land,
     lotX,
     lotZ,
-    mov,
-    offset,
-    opts,
-    sidePuzzle,
-    stepAnim,
-    terrain,
-    quadroLocal,
-  })
-  const { iluminarVale } = criarIluminarVale({
-    atividade,
-    ciclo,
-    lugaresDaIlha,
-    trilha,
-    visao,
-    ambiente,
-    editor,
-    fundoDaCena,
-    mov,
-    nevoa,
-    offset,
-    opts,
-  })
-  const { ajustarVista } = criarAjustarVista({
-    atividade,
-    ciclo,
-    indicadores,
-    lugaresDaIlha,
-    rotina,
-    trilha,
-    visao,
-    ambiente,
-    buildings,
-    cam,
-    editor,
-    fundoDaCena,
-    g,
     marcacao,
-    nevoa,
-    opts,
-  })
-  const { renderizar } = criarRenderizar({
-    atividade,
-    ciclo,
-    lugaresDaIlha,
-    visao,
-    editor,
     modoAtual,
     mov,
+    nevoa,
+    offset,
+    opts,
+    pose,
     scene,
+    sidePuzzle,
     sim,
+    terrain,
+    toast,
     user,
     visibilidade,
-  })
-  const { tick } = criarQuadro({
-    atividade,
-    ciclo,
-    comandos,
-    descobertas,
-    indicadores,
-    lugaresDaIlha,
-    rotina,
-    trilha,
-    visao,
-    apoio,
-    buildings,
-    controle,
-    desenhar,
-    destinos,
-    dlg,
-    editor,
-    entradas,
-    executarEntrada,
-    g,
-    island,
-    limite,
-    lotX,
-    lotZ,
-    modoAtual,
-    mov,
-    offset,
-    opts,
-    passoDaAventura: (...args) => passoDaAventura(...args),
-    perfil,
-    pose,
-    resize,
-    sim,
-    sinais,
-    sincronizar,
-    user,
-    ajustarVista,
-    animarIlhas,
-    apresentarCorpo,
-    iluminarVale,
-    orientarBusca,
-    posicionarCamera,
-    proximity,
-    remember,
-    renderizar,
-  })
-  const executarAcao = criarDespacho({
-    edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {
-      visao.camDirty = true
-    }),
-    cuidados: acaoCuidados({
-      atividade,
-      ciclo,
-      comandos,
-      rotina,
-      visao,
-      buildings,
-      entradas,
-      island,
-      livre,
-      lotX,
-      lotZ,
-      mov,
-      save,
-      toast,
-      user,
-      cultivarEmCasa,
-      levar,
-      modal,
-      proximity,
-      renderHUD,
-      safeLanding,
-      usarMovel,
-    }),
-    projetos: acaoProjetos({
-      atividade,
-      ciclo,
-      comandos,
-      indicadores,
-      lugaresDaIlha,
-      fotos,
-      g,
-      offset,
-      perfil,
-      sinais,
-      desembarcar,
-      irAoMiranteAereo,
-      remember,
-      routeTo,
-    }),
-    jornada: acaoJornada({
-      atividade,
-      descobertas,
-      indicadores,
-      lugaresDaIlha,
-      $,
-      dlg,
-      raiz,
-      roteiro,
-      acaoDaJornada,
-    }),
-    apoios: acaoApoios({
-      atividade,
-      ciclo,
-      comandos,
-      indicadores,
-      visao,
-      efeitos,
-      island,
-      limite,
-      meta,
-      mov,
-      opts,
-      perfil,
-      resize,
-      save,
-      toast,
-      modal,
-      remember,
-      renderHUD,
-      visit,
-    }),
-    exploracao: acaoExploracao({
-      atividade,
-      comandos,
-      indicadores,
-      $,
-      b,
-      click,
-      dlg,
-      editor,
-      fotos,
-      g,
-      go,
-      livro,
-      perfil,
-      save,
-      toast,
-      activity,
-      goQuest,
-      loadProfile,
-      modal,
-      place,
-      puzzleSigns,
-      renderHUD,
-      visit,
-    }),
-    agua: acaoAgua({
-      atividade,
-      comandos,
-      indicadores,
-      destinos,
-      entradas,
-      island,
-      mov,
-      user,
-      irDireto,
-      levar,
-      place,
-      proximity,
-      remember,
-      renderHUD,
-      visit,
-    }),
-    desembarque: acaoDesembarque({
-      atividade,
-      trilha,
-      concluirTravessia,
-      desembarcar,
-      goQuest,
-      proximity,
-      visit,
-    }),
-    descobertas: acaoDescobertas({
-      atividade,
-      ciclo,
-      indicadores,
-      visao,
-      editor,
-      fotos,
-      g,
-      perfil,
-      save,
-      toast,
-      chegar,
-      place,
-      proximity,
-      renderHUD,
-      syncExtra,
-    }),
-    missao: acaoMissao({ atividade, executarEntrada, opts, save, missionAction, renderHUD }),
+    quadroLocal,
+    stepAnim,
   })
   const passoDaAventura = criarPasso({
     consumir: () => entradas.consumir(),
@@ -1258,6 +948,161 @@ export function prepararExecucao(
     concluirTravessia,
     chegarNaTorre,
     desembarcar,
+  })
+  const { tick } = criarQuadro({
+    atividade,
+    ciclo,
+    comandos,
+    descobertas,
+    indicadores,
+    lugaresDaIlha,
+    rotina,
+    trilha,
+    visao,
+    apoio,
+    buildings,
+    controle,
+    desenhar,
+    destinos,
+    dlg,
+    editor,
+    entradas,
+    executarEntrada,
+    g,
+    island,
+    limite,
+    lotX,
+    lotZ,
+    modoAtual,
+    mov,
+    offset,
+    opts,
+    passoDaAventura,
+    perfil,
+    pose,
+    sim,
+    sinais,
+    user,
+    ajustarVista,
+    animarIlhas,
+    apresentarCorpo,
+    iluminarVale,
+    orientarBusca,
+    posicionarCamera,
+    proximity,
+    remember,
+    renderizar,
+    resize,
+    sincronizar,
+  })
+  const executarAcao = criarDespacho({
+    edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {
+      visao.camDirty = true
+    }),
+    ...comandosDeJogo({
+      atividade,
+      ciclo,
+      comandos,
+      descobertas,
+      indicadores,
+      lugaresDaIlha,
+      visao,
+      $,
+      dlg,
+      editor,
+      executarEntrada,
+      fotos,
+      g,
+      offset,
+      opts,
+      perfil,
+      raiz,
+      roteiro,
+      save,
+      sinais,
+      toast,
+      acaoDaJornada,
+      chegar,
+      desembarcar,
+      irAoMiranteAereo,
+      missionAction,
+      place,
+      proximity,
+      remember,
+      renderHUD,
+      routeTo,
+      syncExtra,
+    }),
+    ...comandosDeViagem({
+      atividade,
+      comandos,
+      indicadores,
+      trilha,
+      $,
+      b,
+      click,
+      destinos,
+      dlg,
+      editor,
+      entradas,
+      fotos,
+      g,
+      go,
+      island,
+      livro,
+      mov,
+      perfil,
+      save,
+      toast,
+      user,
+      activity,
+      concluirTravessia,
+      desembarcar,
+      goQuest,
+      irDireto,
+      levar,
+      loadProfile,
+      modal,
+      place,
+      proximity,
+      puzzleSigns,
+      remember,
+      renderHUD,
+      visit,
+    }),
+    ...comandosDeApoio({
+      atividade,
+      ciclo,
+      comandos,
+      indicadores,
+      rotina,
+      visao,
+      buildings,
+      efeitos,
+      entradas,
+      island,
+      limite,
+      livre,
+      lotX,
+      lotZ,
+      meta,
+      mov,
+      opts,
+      perfil,
+      save,
+      toast,
+      user,
+      cultivarEmCasa,
+      levar,
+      modal,
+      proximity,
+      remember,
+      renderHUD,
+      resize,
+      safeLanding,
+      usarMovel,
+      visit,
+    }),
   })
   ouvir(window, 'resize', () => {
     if (ciclo.loaded && !ciclo.perdido) resize()

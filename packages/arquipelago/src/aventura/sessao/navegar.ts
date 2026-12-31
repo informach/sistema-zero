@@ -13,7 +13,7 @@ import { noParque } from '../parque/exploracao'
 import type { abrirSinais } from '../sinais'
 import type { AtracoesDaSessao, VistaDasIlhas } from './estado-da-cena'
 import type { AtividadeAtual, IndicadoresLocais } from './estado-do-jogador'
-import { abs, clamp, hypot, max, PI, V } from './matematica'
+import { abs, clamp, hypot, max, PI } from './matematica'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
@@ -38,13 +38,13 @@ interface Dependencias {
   onDeck: (x: number, z: number) => boolean
   save: () => boolean
   sinais: ReturnType<typeof abrirSinais>
-  sincronizar: () => void
   terrain: C.Terreno
   toast: (t: string) => void
   user: C.Jogador
   atualizarPomar: () => void
   proximity: (force?: boolean) => void
   renderHUD: () => void
+  sincronizar: () => void
 }
 export function prepararCaminhos({
   atividade,
@@ -68,13 +68,13 @@ export function prepararCaminhos({
   onDeck,
   save,
   sinais,
-  sincronizar,
   terrain,
   toast,
   user,
   atualizarPomar,
   proximity,
   renderHUD,
+  sincronizar,
 }: Dependencias) {
   function permitido(x: number, z: number) {
     if (z < bz && z > ez && abs(x) < 2.61) return onDeck(x, z) && user.y > 1
@@ -102,8 +102,8 @@ export function prepararCaminhos({
   function pointWalk() {
     if (atividade.naTorre) {
       const ponto = caster.ray.intersectPlane(
-        new T.Plane(new V(0, 1, 0), -lugaresDaIlha.parque.piso - 9.06),
-        new V(),
+        new T.Plane(new T.Vector3(0, 1, 0), -lugaresDaIlha.parque.piso - 9.06),
+        new T.Vector3(),
       )
       if (ponto)
         mov.goal = {
@@ -129,14 +129,17 @@ export function prepararCaminhos({
     if (ponteAberta(g)) {
       const slope = (bridge.origem.y - bridge.destino.y) / (bz - ez)
       const q = caster.ray.intersectPlane(
-        new T.Plane(new V(0, 1, -slope), slope * bz - bridge.origem.y - 0.09),
-        new V(),
+        new T.Plane(new T.Vector3(0, 1, -slope), slope * bz - bridge.origem.y - 0.09),
+        new T.Vector3(),
       )
       if (q && onDeck(q.x, q.z) && (!a || q.distanceTo(cam.position) < a.distanceTo(cam.position)))
         a = q
     }
     if (user.y > 3.5) {
-      const p = caster.ray.intersectPlane(new T.Plane(new V(0, 1, 0), -rio.altura), new V())
+      const p = caster.ray.intersectPlane(
+        new T.Plane(new T.Vector3(0, 1, 0), -rio.altura),
+        new T.Vector3(),
+      )
       if (
         p &&
         sobrePassarela(p.x, p.z) &&
@@ -145,7 +148,10 @@ export function prepararCaminhos({
         return routeTo(p.x, p.z)
     }
     for (const altura of [NIVEL_PARQUE, LAGO, MAR]) {
-      const p = caster.ray.intersectPlane(new T.Plane(new V(0, 1, 0), -altura), new V())
+      const p = caster.ray.intersectPlane(
+        new T.Plane(new T.Vector3(0, 1, 0), -altura),
+        new T.Vector3(),
+      )
       if (
         p &&
         nivel(p.x, p.z) === altura &&

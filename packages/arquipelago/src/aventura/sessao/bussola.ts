@@ -21,7 +21,7 @@ interface Dependencias {
   mov: ReturnType<typeof criarMovimento>
   toast: (t: string) => void
 }
-export function criarOrientarBusca({
+export function prepararBussola({
   atividade,
   indicadores,
   trilha,

@@ -22,7 +22,7 @@ interface Dependencias {
   user: C.Jogador
   visibilidade: ReturnType<typeof instancias>
 }
-export function criarRenderizar({
+export function prepararRenderizacao({
   atividade,
   ciclo,
   lugaresDaIlha,

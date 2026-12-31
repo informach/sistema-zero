@@ -15,7 +15,6 @@ interface Dependencias {
   lugaresDaIlha: AtracoesDaSessao
   trilha: TrilhaDaMissao
   $: ReturnType<typeof montarTela>['$']
-  buildHouse: (i: number, design?: C.Estado['houses'][number]) => void
   dry: (x: number, z: number) => boolean
   editor: ReturnType<typeof criarEditor>
   g: ReturnType<typeof restaurarProgresso>
@@ -24,6 +23,7 @@ interface Dependencias {
   save: () => boolean
   user: C.Jogador
   atualizarPomar: () => void
+  buildHouse: (i: number, design?: C.Estado['houses'][number]) => void
   place: (x: number, z: number, view?: number) => void
   proximity: (force?: boolean) => void
   puzzleSigns: () => void
@@ -37,7 +37,6 @@ export function prepararRetomada({
   lugaresDaIlha,
   trilha,
   $,
-  buildHouse,
   dry,
   editor,
   g,
@@ -46,6 +45,7 @@ export function prepararRetomada({
   save,
   user,
   atualizarPomar,
+  buildHouse,
   place,
   proximity,
   puzzleSigns,

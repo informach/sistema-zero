@@ -22,7 +22,7 @@ interface Dependencias {
   terrain: C.Terreno
   user: C.Jogador
 }
-export function criarApresentarCorpo({
+export function prepararCorpoVisual({
   atividade,
   ciclo,
   descobertas,

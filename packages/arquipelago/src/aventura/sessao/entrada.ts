@@ -55,16 +55,16 @@ interface Dependencias {
   pertoDaCasa: () => boolean
   raiz: ShadowRoot
   ray: (e: PointerEvent, c?: T.Camera) => void
-  resize: () => void
   scene: T.Scene<T.Object3DEventMap>
   sidePuzzle: () => boolean
   signal: AbortSignal
-  sincronizar: () => void
   toast: (t: string) => void
   user: C.Jogador
   missionAction: (id: string, v?: string) => void
   pointWalk: () => void
   remember: () => void
+  resize: () => void
+  sincronizar: () => void
   usarMovel: (indice: number) => void
 }
 export function prepararEntrada({
@@ -97,16 +97,16 @@ export function prepararEntrada({
   pertoDaCasa,
   raiz,
   ray,
-  resize,
   scene,
   sidePuzzle,
   signal,
-  sincronizar,
   toast,
   user,
   missionAction,
   pointWalk,
   remember,
+  resize,
+  sincronizar,
   usarMovel,
 }: Dependencias) {
   function input() {

@@ -28,7 +28,6 @@ interface Dependencias {
   offset: (i: number) => number
   opts: { reduce: boolean; fast: boolean }
   save: () => boolean
-  stepAnim: (o: T.Object3D, moving: boolean) => void
   toast: (t: string) => void
   user: C.Jogador
   atualizarPomar: () => void
@@ -37,6 +36,7 @@ interface Dependencias {
   proximity: (force?: boolean) => void
   remember: () => void
   renderHUD: () => void
+  stepAnim: (o: T.Object3D, moving: boolean) => void
   visit: (i: number, j: number) => true | void
 }
 export function prepararPasseios({
@@ -55,7 +55,6 @@ export function prepararPasseios({
   offset,
   opts,
   save,
-  stepAnim,
   toast,
   user,
   atualizarPomar,
@@ -64,6 +63,7 @@ export function prepararPasseios({
   proximity,
   remember,
   renderHUD,
+  stepAnim,
   visit,
 }: Dependencias) {
   function desembarcar() {

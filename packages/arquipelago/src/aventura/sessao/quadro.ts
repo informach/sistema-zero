@@ -63,24 +63,22 @@ interface Dependencias {
   passoDaAventura: ReturnType<typeof criarPasso>
   perfil: PerfilAventura
   pose: ReturnType<typeof poseVisual>
-  resize: () => void
   sim: ReturnType<typeof relogio>
   sinais: ReturnType<typeof abrirSinais>
-  sincronizar: () => void
   user: C.Jogador
-  ajustarVista: ReturnType<typeof import('./vista-local').criarAjustarVista>['ajustarVista']
-  animarIlhas: ReturnType<typeof import('./animar-ilhas').criarAnimarIlhas>['animarIlhas']
+  ajustarVista: ReturnType<typeof import('./vista-local').prepararVistaLocal>['ajustarVista']
+  animarIlhas: ReturnType<typeof import('./animar-ilhas').prepararAnimacaoDasIlhas>['animarIlhas']
   apresentarCorpo: ReturnType<
-    typeof import('./corpo-visual').criarApresentarCorpo
+    typeof import('./corpo-visual').prepararCorpoVisual
   >['apresentarCorpo']
-  iluminarVale: ReturnType<typeof import('./luz-e-agua').criarIluminarVale>['iluminarVale']
-  orientarBusca: ReturnType<typeof import('./bussola').criarOrientarBusca>['orientarBusca']
-  posicionarCamera: ReturnType<
-    typeof import('./enquadramento').criarPosicionarCamera
-  >['posicionarCamera']
+  iluminarVale: ReturnType<typeof import('./luz-e-agua').prepararIluminacao>['iluminarVale']
+  orientarBusca: ReturnType<typeof import('./bussola').prepararBussola>['orientarBusca']
+  posicionarCamera: ReturnType<typeof import('./enquadramento').prepararCamera>['posicionarCamera']
   proximity: (force?: boolean) => void
   remember: () => void
-  renderizar: ReturnType<typeof import('./renderizar').criarRenderizar>['renderizar']
+  renderizar: ReturnType<typeof import('./renderizar').prepararRenderizacao>['renderizar']
+  resize: () => void
+  sincronizar: () => void
 }
 export function criarQuadro({
   atividade,
@@ -113,10 +111,8 @@ export function criarQuadro({
   passoDaAventura,
   perfil,
   pose,
-  resize,
   sim,
   sinais,
-  sincronizar,
   user,
   ajustarVista,
   animarIlhas,
@@ -127,6 +123,8 @@ export function criarQuadro({
   proximity,
   remember,
   renderizar,
+  resize,
+  sincronizar,
 }: Dependencias) {
   function tick(t: number) {
     if (!visao.personalizado) return
