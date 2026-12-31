@@ -49,8 +49,14 @@ await runFamiliaComponentBrowser(
     artifacts: 'bibliotecas-familia',
     sessionId,
     async api(request, url, send) {
-      assert.equal(request.headers['x-sz-viewer'], '99999999-aaaa-4999-8999-999999999999')
       assert.equal(request.headers['x-sz-session'], sessionId)
+      // A consulta da semana é da sessão da família, antes da escolha de um perfil.
+      if (url.pathname === '/api/familia/experimentar') {
+        assert.equal(request.method, 'GET')
+        assert.equal(url.searchParams.get('status'), '1')
+        return send({ state: 'hidden' })
+      }
+      assert.equal(request.headers['x-sz-viewer'], '99999999-aaaa-4999-8999-999999999999')
       if (url.pathname.endsWith('/bibliotecas/demonstracoes') && request.method === 'GET') {
         if (url.searchParams.has('after')) {
           assert.deepEqual(JSON.parse(url.searchParams.get('after')), demoCursor)
