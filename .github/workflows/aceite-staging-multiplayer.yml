@@ -6,6 +6,10 @@
 #
 # Dispara no push de uma ref própria (`qa/aceite-staging-**`): o `workflow_dispatch` só vale com o
 # arquivo na branch padrão. O push numa `qa/**` também dispara o CI focado, que pode ser cancelado.
+#
+# A ref escolhe o aceite: `qa/aceite-staging-sala-tela-js-*` e `qa/aceite-staging-sala-tela-py-*`
+# rodam a sala online pela tela (`e2e-staging/sala-pela-tela.spec.ts`) nos cinco motores JavaScript
+# ou nos cinco Python (cada grupo cabe no prazo do job); as outras, o aceite da MP-22.
 name: Aceite Multiplayer na staging
 
 on:
@@ -53,6 +57,8 @@ jobs:
         env:
           ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
           ACEITE_SALA_ABERTA_MIN: '10'
+          ACEITE_SPEC: ${{ contains(github.ref_name, 'aceite-staging-sala-tela-') && 'sala-pela-tela.spec.ts' || 'aceite-mp22.spec.ts' }}
+          ACEITE_GRUPO: ${{ contains(github.ref_name, 'aceite-staging-sala-tela-py') && 'python' || contains(github.ref_name, 'aceite-staging-sala-tela-js') && 'javascript' || 'todos' }}
         run: bunx playwright test --config playwright.aceite-staging.config.ts
 
       - name: Apagar as contas do disco
