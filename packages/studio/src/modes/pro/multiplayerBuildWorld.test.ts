@@ -74,15 +74,46 @@ describe('a foto do mundo do Mundo 3D do Pro (MP-44)', () => {
         expect(capture.project.tree?.[path]).toEqual(node)
   })
 
-  test('a árvore da foto para o compilador cabe no orçamento do autor (a cópia do motor é a da plataforma)', async () => {
-    const capture = await projectProWorldCaptureTree(await world(), [worldCaptureScript(TOKEN)], {
-      hosted: true,
+  test('a foto do laboratório com uma biblioteca além do three vai ao compilador dentro do orçamento do autor (a cópia do motor é a da plataforma)', async () => {
+    const project = await world()
+    const { engine: enginePath } = proMultiplayerCopyPaths('world-3d')
+    const manifest = JSON.parse(file(project, 'package.json')) as {
+      dependencies: Record<string, string>
+    }
+    manifest.dependencies.react = '19.2.0'
+    const withLibrary: Project = {
+      ...project,
+      tree: {
+        ...project.tree,
+        'package.json': { kind: 'file', content: JSON.stringify(manifest, null, 2) },
+      },
+    }
+    // O compilador do editor: o laboratório manda a árvore da foto a ele (a execução leve não
+    // monta a biblioteca).
+    const sent: Project[] = []
+    const game = await buildProWorldCapture(withLibrary, [worldCaptureScript(TOKEN)], {
+      async build({ project: built }) {
+        sent.push(built)
+        return {
+          artifact: {
+            id: 'a'.repeat(64),
+            sha256: 'b'.repeat(64),
+            url: `https://runtime.example.com/v1/artifacts/${'a'.repeat(64)}/index.html`,
+            expiresAt: Date.now() + 60_000,
+          },
+        }
+      },
     })
+    expect(game.kind).toBe('artifact')
+    expect(sent).toHaveLength(1)
+    const tree = sent[0]?.tree ?? {}
     const files = Object.fromEntries(
-      Object.entries(capture.project.tree ?? {}).flatMap(([path, node]) =>
+      Object.entries(tree).flatMap(([path, node]) =>
         node.kind === 'file' ? [[path, node.content] as const] : [],
       ),
     )
+    expect(files[enginePath]).toBe(file(project, enginePath))
+    expect(files[PRO_WORLD_CAPTURE_PATH]).toContain(JSON.stringify(TOKEN))
     expect(
       studioProBuildFileLimitError(files, undefined, await verifyStudioProPlatformFiles(files)),
     ).toBeNull()

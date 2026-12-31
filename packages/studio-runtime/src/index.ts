@@ -1465,7 +1465,7 @@ async function runWorld3dMap(
  * `refused` é o projeto que não compila (o erro do Vite é da criança); `failed`, o executor.
  */
 async function compileWorld3dProBuild(
-  sandbox: ReturnType<typeof getSandbox>,
+  sandbox: World3dBuildSandbox,
   cwd: string,
   build: import('./contracts').ProBuildRequest,
   started: number,
@@ -1507,6 +1507,16 @@ async function compileWorld3dProBuild(
   // Sem a mensagem de erro do Vite (tempo esgotado, contêiner caiu), é falha do executor.
   console.error('studio-runtime world3d map build failed', capOutput(output))
   return /error/i.test(output) ? 'refused' : 'failed'
+}
+
+/** O que a compilação da foto usa do contêiner. */
+interface World3dBuildSandbox {
+  mkdir(path: string, options?: { recursive?: boolean }): Promise<unknown>
+  writeFile(path: string, content: string, options?: { encoding?: string }): Promise<unknown>
+  exec(
+    command: string,
+    options?: { cwd?: string; timeout?: number },
+  ): Promise<{ success: boolean; stdout: string; stderr: string }>
 }
 
 /** O Vite da imagem, o mesmo do `/v1/check` do Pro. */

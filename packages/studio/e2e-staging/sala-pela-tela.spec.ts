@@ -37,6 +37,7 @@ import {
   salaDaEquipe,
   slug,
   trazerEAbrir,
+  ultimaSala,
 } from './estudio'
 import { mascarar, type Pessoa } from './staging'
 
@@ -475,6 +476,44 @@ const MOTORES: readonly Motor[] = [
 
 // ── A sala.
 
+/**
+ * MP-44: o jogo compilado do Pro da sala pelo BFF do Kids (`POST …/salas/:id/jogo-pro`, o pedido da
+ * página de quem joga), na sala que a equipe acabou de abrir: o studio-runtime compila a projeção.
+ */
+async function jogoProPeloBff(equipe: Pessoa) {
+  const sala = ultimaSala.get(equipe.page)
+  if (!sala) throw new Error('O aceite não viu a sala que a equipe abriu.')
+  return equipe.page.evaluate(async ({ roomId, generation }) => {
+    const sessao = document.querySelector('meta[name="sz-session"]')?.getAttribute('content') ?? ''
+    const inicio = performance.now()
+    const r = await fetch(`/api/multiplayer/salas/${roomId}/jogo-pro`, {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'idempotency-key': `aceite-${crypto.randomUUID()}`,
+        ...(sessao ? { 'x-sz-session': sessao } : {}),
+      },
+      body: JSON.stringify({ generation }),
+      cache: 'no-store',
+    })
+    const corpo = (await r.json().catch(() => null)) as {
+      artifact?: { url?: unknown }
+      revision?: unknown
+      error?: { code?: unknown; message?: unknown }
+    } | null
+    return {
+      status: r.status,
+      ms: Math.round(performance.now() - inicio),
+      artefato: typeof corpo?.artifact?.url === 'string',
+      revisao: typeof corpo?.revision === 'string',
+      codigo: typeof corpo?.error?.code === 'string' ? corpo.error.code : null,
+      mensagem:
+        typeof corpo?.error?.message === 'string' ? corpo.error.message.slice(0, 200) : null,
+    }
+  }, sala)
+}
+
 const percentil = (lista: readonly number[], p: number) => {
   if (!lista.length) return null
   const ordem = [...lista].sort((a, b) => a - b)
@@ -545,6 +584,13 @@ async function salaPelaTela(motor: Motor, equipe: Pessoa, convidada: Pessoa, min
     aberta = true
     tempos.abrirAteSala = ms(inicioDaSala)
     evidencia.abertaUtc = new Date().toISOString()
+    // MP-44: o jogo do Pro da sala compila no studio-runtime (antes, 502 `PRO_BUILD_FAILED`).
+    if (motor.grupo === 'pro') {
+      evidencia.jogoPro = await passo(equipe, 'jogo-pro pelo BFF', () => jogoProPeloBff(equipe))
+      const jogoPro = evidencia.jogoPro as { status: number; artefato: boolean; revisao: boolean }
+      if (jogoPro.status !== 200 || !jogoPro.artefato || !jogoPro.revisao)
+        throw new Error(`O jogo do Pro da sala não compilou: ${JSON.stringify(evidencia.jogoPro)}.`)
+    }
     const codigoDaSala = (await painel.locator('[data-online-code]').textContent())?.trim() ?? ''
     if (codigoDaSala) {
       mascarar(codigoDaSala)

@@ -22,7 +22,7 @@ const ROOM = { roomId: '7c9e6679-7425-40de-944b-e07fc1f90ae7', generation: 3 }
 const ARTIFACT = {
   id: 'a'.repeat(64),
   sha256: 'b'.repeat(64),
-  url: 'https://runtime.example.com/v1/artifacts/aaaa/index.html',
+  url: `https://runtime.example.com/v1/artifacts/${'a'.repeat(64)}/index.html`,
   expiresAt: Date.now() + 60 * 60_000,
 }
 
