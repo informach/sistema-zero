@@ -12,6 +12,7 @@ import {
   convidadaNoKids,
   criarProjetoPython,
   editorAberto,
+  encerrarUltimaSala,
   entrar,
   equipeNoKids,
   escreverCodigo,
@@ -729,12 +730,20 @@ async function salaPelaTela(motor: Motor, equipe: Pessoa, convidada: Pessoa, min
   } catch (erro) {
     throw Object.assign(new Error(String(erro)), { evidencia })
   } finally {
+    // A sala que a falha deixou aberta fecha antes do próximo motor (a equipe hospeda uma sala
+    // por vez): o botão "Encerrar a sala" e, se a tela não fechar, o mesmo pedido pelo BFF.
     if (aberta) {
       evidencia.fechadaUtc = new Date().toISOString()
       await painel
         .getByRole('button', { name: 'Encerrar a sala' })
         .click({ timeout: 10_000 })
         .catch(() => undefined)
+      const fechou = await esperarFase(equipe.page, 'closed', 30_000)
+        .then(() => true)
+        .catch(() => false)
+      evidencia.encerrarDepoisDaFalha = fechou
+        ? 'pela tela'
+        : await encerrarUltimaSala(equipe.page).catch((e) => limpar(String(e)).slice(0, 200))
     }
   }
 }
