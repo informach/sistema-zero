@@ -22,6 +22,31 @@ export function initialState(topics: number[] = []): ToolState {
   const legacy = topics.filter((x) => topicSchema.safeParse(x).success)
   return legacy.length ? { children: [], legacy } : { children: [] }
 }
+// Projeção só para leitura. Preserva a primeira escolha na ficha se o mapa for esvaziado.
+export function withMap(state: ToolState, topics: number[] = []): ToolState {
+  const owner = state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner
+  if (!owner) return state.mapOwner === null ? state : { ...state, ...initialState(topics) }
+  const map = initialState(topics).legacy
+  if (!map) return state
+  return {
+    ...state,
+    children: state.children.map((ch) =>
+      ch.id !== owner
+        ? ch
+        : {
+            ...ch,
+            answers: { ...ch.answers, assunto: map },
+            source: {
+              ...ch.source,
+              assunto: {
+                origin: 'activity',
+                at: ch.source.assunto?.at ?? ch.source.nome?.at ?? '',
+              },
+            },
+          },
+    ),
+  }
+}
 // A transação entrega um retrato privado e exclusivo. A operação nunca aceita um estado inteiro do cliente.
 export function changeState(state: ToolState, cmd: ToolCommand, at: string): ToolState {
   if (cmd.action === 'add') {
@@ -38,11 +63,17 @@ export function changeState(state: ToolState, cmd: ToolCommand, at: string): Too
       },
       games: [],
     }
-    return { active: id, children: [...state.children, child] }
+    return {
+      mapOwner: state.mapOwner === undefined ? (state.children[0]?.id ?? id) : state.mapOwner,
+      active: id,
+      children: [...state.children, child],
+    }
   }
   const child = state.children.find((x) => x.id === cmd.child)
   if (!child) invalid()
   if (cmd.action === 'remove') {
+    if ((state.mapOwner === undefined ? state.children[0]?.id : state.mapOwner) === child.id)
+      state.mapOwner = null
     state.children = state.children.filter((x) => x !== child)
     if (child.id === state.active) state.active = state.children[0]?.id
   } else if (cmd.action === 'select') state.active = child.id

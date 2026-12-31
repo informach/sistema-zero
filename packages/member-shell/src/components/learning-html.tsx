@@ -7,7 +7,6 @@ import {
   type ToolState,
 } from '@sistemazero/core/course-tools'
 import {
-  confirmedFamilyInterests,
   type FamilyInterestMap,
   isLearningFrameMessage,
   LEARNING_PROTOCOL,
@@ -99,13 +98,8 @@ export function LearningHtml({
         !blockId
       )
         return
-      const legacy =
-        m.event === 'state' || m.event === 'participated'
-          ? confirmedFamilyInterests(m.state ?? {})
-          : undefined
-      const result = answersSchema
-        .partial()
-        .safeParse(legacy ? { assunto: legacy.topics } : m.event === 'answer' ? m.data : null)
+      // O mapa sem ficha já é persistido no progresso da aula. O servidor o vincula à primeira ficha.
+      const result = answersSchema.partial().safeParse(m.event === 'answer' ? m.data : null)
       if (
         !result.success ||
         !Object.keys(result.data).length ||

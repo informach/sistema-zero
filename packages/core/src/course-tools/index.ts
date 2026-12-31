@@ -220,6 +220,8 @@ export interface ToolState {
   children: Child[]
   active?: string
   legacy?: number[]
+  mapOwner?: string | null
+  skillLessons?: string[]
 }
 export function currentChild(state: ToolState) {
   return state.children.find((x) => x.id === state.active)

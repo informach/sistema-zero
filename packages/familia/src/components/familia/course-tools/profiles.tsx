@@ -253,10 +253,10 @@ export function ChildSelector({
               </button>
             ))}
             <button type="button" className="sz-btn" onClick={() => change('add')}>
-              Acrescentar
+              Acrescentar outro filho
             </button>
             <button type="button" className="sz-btn-outline" onClick={() => change('edit')}>
-              Mudar a ficha de {first}
+              Mudar
             </button>
             <button className="min-h-11" type="button" onClick={() => change('remove')}>
               Apagar a ficha de {first}

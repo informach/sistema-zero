@@ -1,16 +1,12 @@
-import type { ToolCommand } from '@sistemazero/core/course-tools'
+import type { ToolCommand, ToolState } from '@sistemazero/core/course-tools'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
-import { and, eq, sql } from 'drizzle-orm'
-import {
-  changeState,
-  initialState,
-  type ToolStore,
-} from '../../../application/learning/course-tools'
+import { and, eq, isNull, sql } from 'drizzle-orm'
+import { changeState, type ToolStore, withMap } from '../../../application/learning/course-tools'
 import type { Database } from './db'
 import { readFamilyInterests } from './learning-activity-store'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
-import { adultCourseTools as tools } from './schema'
+import { activeLessonBlocks as blocks, lessons, adultCourseTools as tools } from './schema'
 export class CourseToolsRepository implements ToolStore {
   constructor(
     private db: Database,
@@ -24,18 +20,33 @@ export class CourseToolsRepository implements ToolStore {
         .select({ state: tools.state })
         .from(tools)
         .where(and(eq(tools.accountId, accountId), eq(tools.courseId, courseId)))
-      if (row) return row.state
+      return row?.state ?? { children: [] }
+    }
+    const present = async (tx: Pick<Database, 'select'>, state: ToolState) => {
       const map = await readFamilyInterests(
         tx,
         { subjectKind: 'adult_account', accountId, userId: accountId },
         courseId,
       )
-      return initialState(map?.topics)
+      const rows = await tx
+        .select({ id: lessons.id })
+        .from(blocks)
+        .innerJoin(lessons, eq(lessons.id, blocks.lessonId))
+        .where(
+          and(
+            eq(lessons.courseId, courseId),
+            eq(lessons.isPublished, true),
+            isNull(lessons.archivedAt),
+            eq(blocks.kind, 'interactive'),
+            sql`${blocks.content}->'collects' @> '["exercitar"]'::jsonb`,
+          ),
+        )
+      return { ...withMap(state, map?.topics), skillLessons: rows.map((row) => row.id) }
     }
     if (!cmd)
       return withLearningStorageRead(this.db, context, this.clock, async (tx, _, budget) => {
         await budget()
-        return read(tx)
+        return present(tx, await read(tx))
       })
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, _, at, budget) => {
       await budget()
@@ -52,7 +63,7 @@ export class CourseToolsRepository implements ToolStore {
           target: [tools.accountId, tools.courseId],
           set: { state, updatedAt: at },
         })
-      return state
+      return present(tx, state)
     })
   }
 }
