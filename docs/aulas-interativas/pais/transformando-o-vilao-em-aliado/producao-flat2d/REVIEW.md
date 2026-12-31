@@ -22,13 +22,13 @@ A porta para conversar sobre outros assuntos continua no relato de Helena sobre 
 
 As falas das aulas 1 e 2 ficaram como foram aprovadas. A aula 3 foi aprovada com uma mudança no fim: o adulto faz junto na primeira vez, continua se o filho ainda precisa e, quando ele já consegue, deixa seguir e pede “Me mostra como você fez?”. As aulas 4 a 10 foram refeitas no mesmo jeito da aula 3.
 
-* Cada parte é um vídeo e tem a mesma forma: uma cena da família, a explicação do que ela exercita, como fazer em casa em cada idade e o fechamento “Então, guarda assim”. São 28 vídeos.
+* Cada parte é um vídeo e tem a mesma forma: uma cena da família, a explicação do que ela exercita, como fazer em casa em cada idade e o fechamento “Então, guarda assim”. São 29 vídeos. A aula 5 tem um quarto, que completa o terceiro jeito.
 * Nenhuma fala cita estudo, instituição, apostila ou guia. A apostila fica só nos materiais da parte 1 da aula 1.
 * Quem não consegue assistir junto tem uma saída na própria aula, sem culpa: um palpite antes de sair, uma pergunta no jantar, uma atividade que orienta.
 * A atividade recebe só o convite, com o nome dela. Como funciona fica na tela da atividade, que pode mudar sem regravar o vídeo.
 * Os exemplos do aplicativo aparecem pela marca e pelas telas reais. A fala não diz de quem é o aplicativo.
 * Aula 4. Assistir junto, deixar uma pista rápida e ouvir depois, escolher um vídeo que ensina e pedir a explicação.
-* Aula 5. Um jeito em cada vídeo. Jogar junto, dar uma pista entre as rodadas e escolher um jogo que orienta. Tem saída pra quem não gosta de jogar e pra quem não entende de jogo. A conversa com um estranho ficou no fim.
+* Aula 5. Um jeito em cada vídeo. Jogar junto, dar uma pista entre as rodadas e escolher um jogo que orienta. Tem saída pra quem não gosta de jogar e pra quem não entende de jogo. A conversa com um estranho ficou no fim do vídeo 3. O vídeo 4 é pra quem quiser montar um jogo com o assunto do filho. É um convite, e escolher um jogo pronto vale do mesmo jeito.
 * Aula 6. Um jeito em cada vídeo. Ensinar a avó numa chamada, ler como se fosse o amigo e treinar quem pode ver uma foto.
 * Aula 7. Um jeito em cada vídeo. Testar junto sem saber a resposta, perguntar do que não apareceu e treinar a busca. A inteligência artificial entra com o pedido trocado.
 * Aula 8. Um jeito em cada vídeo. Ser o ajudante, mandar a ideia pro teste e escolher um programa que ensina a criar.
@@ -65,7 +65,7 @@ Uma pessoa sozinha consegue testar o mapa pela leitura simulada. No modo com con
 
 ## Conferência local
 
-As verificações desta edição cobrem dez roteiros, 28 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 117 páginas, 30 campos e 114 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
+As verificações desta edição cobrem dez roteiros, 29 partes, dez práticas, a ordem de falas e âncoras, a separação de vozes, as pausas, a retomada no player e o certificado no fim da aula 10. O ensaio e as práticas têm verificações nas larguras de 320, 390, 768 e 1280 px. O PDF tem 120 páginas, 30 campos e 117 links no índice. O caderno digital reconhece a edição anterior das anotações e mantém as fichas novas vazias ao importar.
 
 ## Dois resultados a verificar com as famílias
 

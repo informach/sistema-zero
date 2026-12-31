@@ -22,6 +22,7 @@ assert.ok(
     'nado',
     'livre',
     'repetir',
+    'travessia',
     'recuperar',
     'reversao',
     'destinos',
@@ -94,6 +95,7 @@ const bandas = [
     const diagnostico = [
       'controles',
       'canoa',
+      'travessia',
       'nado',
       'livre',
       'viagens',
@@ -105,11 +107,13 @@ const bandas = [
       'http://localhost/' +
         (diagnostico
           ? '?depurarIlhas=1' +
-            (modo === 'repetir'
-              ? '&registrarCena&seguirModelo=tree:0'
-              : modo === 'poses'
-                ? '&poses'
-                : '')
+            (modo === 'travessia'
+              ? '&semCena'
+              : modo === 'repetir'
+                ? '&registrarCena&seguirModelo=tree:0'
+                : modo === 'poses'
+                  ? '&poses'
+                  : '')
           : ''),
     )
     await p.evaluate(
@@ -195,7 +199,7 @@ const bandas = [
         }
       }, k)
     const seq = click
-    for (const f of process.env.LIST?.split(',') ?? bandas) {
+    for (const f of process.env.LIST?.split(',') ?? (modo === 'travessia' ? ['faisca'] : bandas)) {
       assert.ok(bandas.includes(f))
       if (process.env.MOBILE && !process.env.LAND)
         await p.setViewportSize(
@@ -283,6 +287,21 @@ const bandas = [
         })
       }
 
+      if (modo === 'travessia') {
+        assert.equal(f, 'faisca')
+        await seq('quest quest quest go:l')
+        await p.waitForFunction(() => dados()?.phase === 4, null, { timeout: 30000 })
+        await seq('quest quest exitride')
+        await p.waitForFunction(() => dados()?.phase === 6, null, { timeout: 30000 })
+        const chegada = await p.evaluate(() => dados())
+        assert.ok(chegada.pos[1] < -323)
+        assert.deepEqual(chegada.livro.rotaFinal, [-1, 1])
+        await p.evaluate((faixa) => start(faixa), f)
+        await p.locator('#dial button').first().waitFor({ timeout: 90000 })
+        assert.deepEqual(await p.evaluate(() => dados().pos), chegada.pos)
+        console.log('OK Capi, Farol e travessia sem apresentação', f)
+        continue
+      }
       if (modo === 'poses') {
         assert.ok(vis && process.env.ANIMAR && process.env.PICS, 'Use VIS=1 ANIMAR=1 PICS=<pasta>')
         await poses(
@@ -938,7 +957,7 @@ const bandas = [
                 fs.mkdirSync(process.env.EVIDENCIAS, { recursive: true })
                 fs.writeFileSync(
                   resolve(process.env.EVIDENCIAS, `${f}-${ilha}-${repeticao}.json`),
-                  JSON.stringify(dados),
+                  JSON.stringify({ ...dados, progresso: estado }),
                 )
               }
               console.log(

@@ -7464,6 +7464,17 @@ const config: GatewayConfigInput = {
     // JWT de conta ATIVA sem roles (molde payments-my): o gateway injeta os
     // x-auth-user-* e o referrals resolve o embaixador pela CONTA.
     {
+      id: 'referrals-me-family-origin',
+      methods: ['GET', 'POST'],
+      pathPattern: '/referrals/me/family-origin',
+      service: 'referrals',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: referralsInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'referrals-me-ambassador-get',
       methods: ['GET'],
       pathPattern: '/referrals/me/ambassador',

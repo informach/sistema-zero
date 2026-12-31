@@ -1,6 +1,6 @@
 # Transformando o vilão em aliado
 
-**Edição de trabalho de 30/12/2026.** Dez aulas para responsáveis. As duas primeiras têm duas partes cada. As demais têm três. **Cada parte é um vídeo**, com a sua ideia, a sua cena e o seu fechamento. A leitura e o ensaio mostram “Parte 1 de 3 · Vídeo 1” antes de cada uma. São 28 vídeos. Esta edição ainda não tem vídeos, áudio ou publicação.
+**Edição de trabalho de 31/12/2026.** Dez aulas para responsáveis. As duas primeiras têm duas partes cada, a aula 5 tem quatro e as demais têm três. **Cada parte é um vídeo**, com a sua ideia, a sua cena e o seu fechamento. A leitura e o ensaio mostram “Parte 1 de 3 · Vídeo 1” antes de cada uma. São 29 vídeos. Esta edição ainda não tem vídeos, áudio ou publicação.
 
 Para avaliar no seu computador, abra [COMECE-AQUI.html](COMECE-AQUI.html) nesta pasta com o navegador. Escolha **Começar pela aula 1** para acompanhar as cenas desde o início ou selecione uma aula para testar a prática. Depois da última fala da aula 1, **Abrir o mapa** leva à atividade. Quando terminar, escolha **Guardar meu mapa**, selecione o símbolo e a faixa de idade, guarde as respostas e siga para **Ver a aula 2**. Ao fim da primeira parte da aula 2, escolha **Fazer a atividade**. Depois da prática, selecione **Continuar a aula 2 · Parte 2** para voltar à história da Debinha. O percurso funciona sem servidor e sem login. Os links para as fontes externas precisam de internet.
 
@@ -59,25 +59,25 @@ As aulas não citam estudos nem instituições. As fontes ficam na pesquisa, par
 
 Se uma atividade tem a etiqueta “educativo”, abra [Três jeitos de ajudar](index.html#3), escolha **Jogo orientado** e experimente as duas pistas. Em uma, a marca ensina onde tocar. Na outra, é você que descobre a direção. Use [Cinco perguntas](index.html#3-perguntas) para identificar uma oportunidade de escolha, sem dar nota à atividade.
 
-Na aula 5, [Criar um jogo](index.html#5-jogo) permite montar três rodadas de completar quantidades. Escolha um tema, um total de 5, 10 ou 20 e se a criança começa com os espaços à vista ou tenta de cabeça. Não precisa instalar nada. Na [aula 10](index.html#10), a disponibilidade da semana muda o plano. O apoio continua dependendo do que seu filho precisa.
+Na aula 5, [Criar um jogo](index.html#5-jogo) permite montar três rodadas de completar quantidades. Escolha um tema, um total de 5, 10 ou 20 e se a criança começa com os espaços à vista ou tenta de cabeça. Não precisa instalar nada. É esse o jogo “bem simples” de que a Helena fala no quarto vídeo da aula 5. Na [aula 10](index.html#10), a disponibilidade da semana muda o plano. O apoio continua dependendo do que seu filho precisa.
 
 Quando a dúvida é como se aproximar, abra [Assiste comigo?](index.html#4) e escolha **Sem convite**. Você pode voltar e escolher outra fala. Observe tanto o que acontece quando o filho aceita companhia quanto quando prefere ficar sozinho.
 
 ## Materiais da família
 
-A [apostila para celular](apostila.html) permite baixar anotações e recuperá-las no próprio aparelho. A [versão em PDF](apostila.pdf) tem 117 páginas, índice clicável e 30 campos preenchíveis. São dez capítulos, um por aula. Cada um explica a aula inteira com quadrinhos, passos, exemplos por idade e um resumo no fim. O PDF fica nos materiais da parte 1 da aula 1, e nenhuma aula cita a apostila na fala. O caderno digital também lê anotações salvas nas edições anteriores. Salve uma cópia preenchida num leitor compatível. A [consulta rápida](guia.html) reúne 21 situações, também acessíveis no fim de cada prática. Não escreva nomes ou informações pessoais nas anotações. O texto livre do plano só aparece na tela da prática. Para guardá-lo, faça uma captura do cartão, copie o texto ou anote na página 114. Volte à prática depois de experimentar em casa. Entre os seis retornos possíveis estão “Pediu ajuda” e “Ficamos sem tela”. O próximo passo sugerido leva em conta o que você tentou.
+A [apostila para celular](apostila.html) permite baixar anotações e recuperá-las no próprio aparelho. A [versão em PDF](apostila.pdf) tem 120 páginas, índice clicável e 30 campos preenchíveis. São dez capítulos, um por aula. Cada um explica a aula inteira com quadrinhos, passos, exemplos por idade e um resumo no fim. O PDF fica nos materiais da parte 1 da aula 1, e nenhuma aula cita a apostila na fala. O caderno digital também lê anotações salvas nas edições anteriores. Salve uma cópia preenchida num leitor compatível. A [consulta rápida](guia.html) reúne 21 situações, também acessíveis no fim de cada prática. Não escreva nomes ou informações pessoais nas anotações. O texto livre do plano só aparece na tela da prática. Para guardá-lo, faça uma captura do cartão, copie o texto ou anote na página 114. Volte à prática depois de experimentar em casa. Entre os seis retornos possíveis estão “Pediu ajuda” e “Ficamos sem tela”. O próximo passo sugerido leva em conta o que você tentou.
 
 ## Certificado e duração
 
 A carga cadastrada de **duas horas** vem do [registro de 30/11](../../../qa/certificados-2026-11-30/vilao-producao.json). O manifesto conserva o fundo e as referências de assinatura de Júlio Felipe pela Informach e de Helena Oliveira, ministrante e engenheira de software. A prévia usa os nomes e o fundo local, sem imagens de assinatura, emissão ou código de validação. Conferir o [histórico da configuração](../../../plans/2026-11-30-certificados-producao.md) se o ambiente divergir.
 
-[Modelo de conferência](certificado-modelo.pdf). Os 28 vídeos somam cerca de 125 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. A participação nas práticas é opcional.
+[Modelo de conferência](certificado-modelo.pdf). Os 29 vídeos somam cerca de 134 minutos previstos com as pausas para pensar. Só eles já cobrem as duas horas cadastradas, sem contar as atividades. Estimativa a conferir com a voz gravada. A participação nas práticas é opcional.
 
 ## Para a equipe
 
 [Pesquisa e decisões](pesquisa.md) · [Alinhamento pedagógico](producao-flat2d/ALINHAMENTO.md) · [Direção flat 2D](producao-flat2d/README.md) · [Revisão](producao-flat2d/REVIEW.md) · [Manifestos e roteiros por aula](modulos.md)
 
-Em futura homologação, usar primeiro o cadastro existente em staging. A página de divulgação é /kids/vilao-em-aliado. Preservar condições de compra e de assinatura, acessos, progresso e certificados. Verificar a migração da edição anterior, a posição das novas aulas 6 e 7 e a conclusão na aula 10. Conferir cada uma das 28 chaves antes de qualquer associação com mídia. A lista de anexos da primeira aula permanece vazia até o envio do PDF. Conferir a leitura móvel, o download e a emissão com uma conta de teste. Convites comerciais pertencem ao fluxo próprio da plataforma e ficam fora das aulas.
+Em futura homologação, usar primeiro o cadastro existente em staging. A página de divulgação é /kids/vilao-em-aliado. Preservar condições de compra e de assinatura, acessos, progresso e certificados. Verificar a migração da edição anterior, a posição das novas aulas 6 e 7 e a conclusão na aula 10. Conferir cada uma das 29 chaves antes de qualquer associação com mídia. A lista de anexos da primeira aula permanece vazia até o envio do PDF. Conferir a leitura móvel, o download e a emissão com uma conta de teste. Convites comerciais pertencem ao fluxo próprio da plataforma e ficam fora das aulas.
 
 ## Memória da edição publicada
 

@@ -51,7 +51,7 @@ def estilo_familia(n):
 CAST=['helena','debinha-crianca','dede-inventor','dede-inventor','julio','dede-inventor','julio','debinha-crianca','helena','helena']
 # As chaves novas impedem que o editor ligue uma tomada antiga a um roteiro diferente.
 KEYS=['possibilidades interesses','organizacao raciocinio','curva explicar escolhas',
-      'avioes historia conferir','antes rodada vinculo','sorteio escuta audio','palpite fontes testar','interesse recado truque',
+      'avioes historia conferir','antes rodada vinculo montar','sorteio escuta audio','palpite fontes testar','interesse recado truque',
       'filhote pistas instrucoes','rotina convite semana']
 RETIRED = ['video-a1-tres-usos para-casa-a1 quiz-a1 video-a1-passeio video-a1-cuidados video-a1-ferramenta video-a1-mercado video-a1-lapis video-a1-aviao', 'video-a2-por-dentro video-a2-autoria para-casa-a2 quiz-a2',
            'video-a3-rotina video-a3-caminho video-a3-erro para-casa-a3 quiz-a3',
@@ -203,7 +203,7 @@ def generate():
         desc=[f'# Aula {n}. {title}',goal,f'[Percorrer as cenas](producao-flat2d/ensaio.html#{n})','| Parte | O que você vai experimentar |\n|---|---|']
         script=['# Roteiro de produção · '+slug,'<!-- vozes: elenco-flat2d -->','Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com Dedé e Debinha em flat 2D. Helena conduz a observação e explica o que mudou. Cada personagem fala com a própria voz. O texto integral guia a montagem. Grave por personagem, seguindo os turnos, as pausas e a câmera no [storyboard](producao-flat2d/aula-'+str(n)+'.storyboard.md).']
         story=[f'# Aula {n} · {title}',goal,'[Fala integral](../'+slug+'.roteiro.md) · [Direção e continuidade](README.md) · [Alinhamento](ALINHAMENTO.md)']
-        reading.extend([f'## {n}. {title}',goal,f'Esta aula tem {[0,1,"dois","três"][len(parts)]} vídeos, um para cada parte.'])
+        reading.extend([f'## {n}. {title}',goal,f'Esta aula tem {[0,1,"dois","três","quatro"][len(parts)]} vídeos, um para cada parte.'])
         manifest=dict(version=5,courseSlug=SLUG,lessonSlug=slug,title=title,blocks=[],sections=[])
         blocks=manifest['blocks']
         if n<=len(RETIRED) and RETIRED[n-1]: manifest['retireBlockKeys']=RETIRED[n-1].split()

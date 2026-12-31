@@ -8,6 +8,6 @@
     "alvoDeEdicaoSegundos": 3,
     "duracaoGarantidaPelaTag": false
   },
-  "clipes": ["video-a5-antes", "video-a5-rodada", "video-a5-vinculo"],
+  "clipes": ["video-a5-antes", "video-a5-rodada", "video-a5-vinculo", "video-a5-montar"],
   "intervencoes": []
 }

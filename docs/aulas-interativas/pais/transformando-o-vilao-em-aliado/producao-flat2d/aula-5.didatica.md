@@ -540,6 +540,196 @@ O primeiro pede mais de você. O segundo, um minutinho. O terceiro, quase nada n
 
 **Helena**
 
+E dá pra ir um pouquinho além, se você quiser. Esse jogo que orienta pode ter a cara do seu filho. É isso que a gente vai ver agora.
+
+## 32. Esse avião é meu!
+
+Parte 4 · Situação · [Ensaiar](ensaio.html#5-32)
+
+**Helena narra**
+
+Sábado de manhã, o Dedé pega o tablet e encontra um jogo que ele nunca viu.
+
+**Dedé**
+
+Pai! Esse jogo tem o meu avião! Quem fez isso?
+
+**Júlio**
+
+Fui eu.
+
+**Dedé**
+
+Você?!
+
+**Júlio**
+
+Eu mesmo! E tem uma regra secreta aí. Quero ver você descobrir.
+
+## 33. O jogo pode ter a cara dele?
+
+Parte 4 · Explicação · [Ensaiar](ensaio.html#5-33)
+
+**Helena**
+
+No terceiro jeito, quem orienta é o jogo. Só que, às vezes, você procura, procura, e não acha nenhum com o assunto do seu filho. Foi o que aconteceu com o Júlio.
+
+**Helena**
+
+Aí, se você quiser, dá pra montar um. E continua sendo o terceiro jeito, porque a sua parte vem antes. Na hora de jogar, quem orienta é o jogo que você deixou pronto.
+
+## 34. O jogo que o Júlio montou
+
+Parte 4 · Exemplo · [Ensaiar](ensaio.html#5-34)
+
+**Helena**
+
+Existem lugares em que você mesmo monta o jogo. Olha esse aqui.
+
+**Helena narra**
+
+O Júlio nunca tinha feito um jogo na vida. Aqui, ele foi encaixando blocos, como peça de montar.
+
+**Helena narra**
+
+Num bloco, ele escolheu o cenário. No outro, pôs o avião que o Dedé desenhou. E, mais embaixo, a regra.
+
+**Helena narra**
+
+No jogo, o avião vai levar mala e mochila, grande e pequena. Tem duas caixas pra separar tudo, e o jogo não conta qual é a regra.
+
+**Helena narra**
+
+Que regra você testaria primeiro?
+
+Esperar 5 segundos em silêncio.
+
+## 35. Duas ficaram, duas voltaram
+
+Parte 4 · Resposta · [Ensaiar](ensaio.html#5-35)
+
+**Dedé**
+
+Mala numa caixa, mochila na outra. Fácil!
+
+**Helena narra**
+
+Olha o que o jogo fez. Duas ficaram e duas voltaram pra ele. E não contou por quê.
+
+**Dedé**
+
+Ué... Ficaram a mala grande e a mochila pequena. Ah! É o tamanho!
+
+**Helena narra**
+
+Grande de um lado, pequena do outro. Ele testou uma ideia, viu que não servia e trocou por outra. Isso é raciocínio, e quem puxou foi um jogo que o pai dele fez.
+
+## 36. Três paredes e um tesouro
+
+Parte 4 · Exemplo · [Ensaiar](ensaio.html#5-36)
+
+**Helena narra**
+
+Dá pra exercitar outras coisas também. Nesse aqui, o robô precisa chegar no tesouro. Só que tem parede no meio, e a criança monta o caminho inteiro antes de ele andar.
+
+**Helena narra**
+
+Bateu na parede? O robô volta pro começo, e ela pensa de novo por onde ir.
+
+**Helena narra**
+
+Aí ele chega. Planejar, testar e corrigir, tudo num jogo que você montou.
+
+## 37. A corrida da Nina
+
+Parte 4 · Exemplo · [Ensaiar](ensaio.html#5-37)
+
+**Helena narra**
+
+E esse aqui é o que eu acho mais bonito. Naquela semana, o Dedé perdeu a final do campeonato e chegou em casa com uma raiva enorme. Aí o Júlio montou a história da Nina, uma gatinha que também perdeu.
+
+**Dedé**
+
+Joguei o tênis longe, e a raiva continuou. Igualzinho comigo, pai.
+
+**Júlio**
+
+E o que te ajudou naquele dia?
+
+**Dedé**
+
+Contar pra você.
+
+## 38. O jogo resolve a raiva?
+
+Parte 4 · Explicação · [Ensaiar](ensaio.html#5-38)
+
+**Helena**
+
+O jogo não resolve a raiva de ninguém, e nem é pra isso. Só que, às vezes, é mais fácil falar da Nina do que falar da gente. E, falando dela, o Dedé falou dele.
+
+## 39. Por onde eu começo?
+
+Parte 4 · Passo a passo · [Ensaiar](ensaio.html#5-39)
+
+**Helena**
+
+Se te deu vontade, são três escolhas. A primeira é o assunto. Avião, gato, futebol, o que seu filho adora. É por isso que ele vai querer jogar.
+
+**Helena**
+
+A segunda é o que você quer que ele exercite. Pode ser planejar, descobrir uma regra ou conversar sobre um sentimento. Escolhe uma coisa só.
+
+**Helena**
+
+A terceira é o tamanho do desafio. Começa fácil, pra ele conseguir. Se ficou fácil demais, na próxima vez você põe mais uma parede no caminho do robô.
+
+**Helena**
+
+E, antes de entregar pra ele, joga uma vez até o fim. Erra de propósito e olha se o jogo ajuda a pensar.
+
+## 40. E se montar jogo não é pra mim?
+
+Parte 4 · Impasse · [Ensaiar](ensaio.html#5-40)
+
+**Helena**
+
+“Mas, Helena, eu não levo jeito pra isso.” Aqui no curso mesmo você já consegue montar um bem simples, só escolhendo o assunto e o desafio. E, se não quiser, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
+
+## 41. Agora é a vez dele
+
+Parte 4 · Aplicação · [Ensaiar](ensaio.html#5-41)
+
+**Helena**
+
+Na primeira vez, vocês jogam juntos. Depois, ele joga sozinho e você acompanha de longe, como a gente viu com o trem.
+
+**Dedé**
+
+Pai, agora eu vou fazer um pra você! E vai ser bem difícil!
+
+**Helena**
+
+E deixa ele fazer. Pra montar um jogo pra outra pessoa, ele precisa pensar no que ela já sabe, no que vai achar difícil e em como ajudar. Com um filho adolescente, você já pode começar por aqui. Ele monta, e quem joga é você.
+
+## 42. Montar um jogo pro seu filho, em poucas palavras
+
+Parte 4 · Fechamento · [Ensaiar](ensaio.html#5-42)
+
+**Helena**
+
+Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.
+
+**Helena**
+
+A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio. A parte dele é jogar, errar, descobrir e, se quiser, mudar o jogo todo.
+
+**Helena**
+
+E sabe como você percebe que deu certo? Quando ele termina e fala “Faz mais um?”
+
+**Helena**
+
 E quando a própria conversa acontece pela tela? Na próxima aula, a gente vai voltar ao aniversário da avó do Dedé. Agora, faça a atividade “Uma rodada do seu lado”.
 
 [Prática · Uma rodada do seu lado](../index.html#5)

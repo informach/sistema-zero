@@ -63,15 +63,17 @@ ${REUSO.map(([a, , b, c]) => `| ${a} | ${b} | ${c} |`).join('\n')}
 
 ${FORA.map(([t, s]) => `- **${t}.** ${s}`).join('\n')}
 
-## O Jogo de Treino: aqui e num curso à parte
+## O Jogo de Treino: no vídeo, na atividade e num curso próprio
 
-Neste curso, a pessoa **usa** um jogo: escolhe por cartões e joga com o filho em cinco minutos. **Ensinar a criar** pede um curso à parte. Uma aula daqui sobre isso iria contra a promessa de ajudar sem dominar tecnologia, tiraria espaço do plano e travaria para quem comprou só este curso, que não tem o Estúdio aberto.
+Neste curso, a pessoa **usa** um jogo: escolhe por cartões e joga com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina monta um bem simples em “Criar um jogo”. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
+
+Desde 31/12/2026, todo adulto da Família começa no Estúdio com o pacote essencial do Jogo de Treino, com 16 blocos. Os três jogos do vídeo cabem nele: a regra secreta das caixas, o caminho do robô e a história da Nina. Quando mudar o pacote, conferir se os três continuam possíveis (o teste do pacote está em packages/studio).
 
 Esboço do curso “Crie jogos pro seu filho”:
 
 ${TREINO.map(([t, , c, s], i) => `${i + 1}. **${t}.** ${c}${/[?!.]$/.test(c) ? '' : '.'} ${s}`).join('\n')}
 
-Esse curso precisa de duas liberações: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto.
+Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam duas liberações: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto.
 
 ## Para quem grava
 

@@ -224,6 +224,8 @@ export interface ConversionToNotify {
 }
 
 export interface ReferralRepository {
+  rememberFamilyOrigin(accountUserId: string, codeId: string, expiresAt: Date): Promise<void>
+  findFamilyOrigin(accountUserId: string, now: Date): Promise<CodeRecord | null>
   listRedemptionsByAmbassador(
     ambassadorId: string,
     audience?: GiftAudience,

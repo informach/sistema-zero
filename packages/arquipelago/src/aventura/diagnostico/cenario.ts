@@ -1,5 +1,5 @@
 import type { Camera, InstancedMesh, Material, Matrix4 } from 'three'
-import { amostras } from './medidas'
+import { amostras } from '../../engine/medidas'
 
 interface Item {
   id: string
@@ -11,11 +11,11 @@ interface Item {
   d: number
   h: number
   dist: number
-  funcao: string
+  funcao?: string
 }
 interface Lote {
   items: Item[]
-  mesh: InstancedMesh
+  mesh?: InstancedMesh
   troncos?: InstancedMesh
 }
 interface Forma {
@@ -87,6 +87,7 @@ export function acompanhar(batch: Conjuntos, chave: string | null) {
     },
     registrar(passo: number, cam: Camera) {
       const o = estado === 'tronco' && lote.troncos ? lote.troncos : lote.mesh
+      if (!o) return
       const m = cam.matrixWorldInverse.elements
       const z = m[2]! * item.x + m[6]! * item.y + m[10]! * item.z + m[14]!
       dados.adicionar({
