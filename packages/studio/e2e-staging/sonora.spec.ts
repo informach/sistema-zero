@@ -1,0 +1,246 @@
+import { test, expect } from '@playwright/test'
+import { randomUUID } from 'node:crypto'
+import {
+  lerContas,
+  entrarNaBorda,
+  novaPessoa,
+  entrarNoKids,
+  codigoDeAcesso,
+  borda,
+  registrar,
+  RAIZ,
+  mascarar,
+} from './staging'
+
+// Somente contas de QA da staging, sem dados pessoais no relatório.
+const nomes = [
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+  'familia',
+]
+for (const [i, faixa] of nomes.entries())
+  test('Sonora ' + faixa, async ({ browser }) => {
+    const contas = lerContas()
+    if (
+      !contas.admin.email.endsWith('@teste.invalid') ||
+      contas.kids !== 'https://community-kids-staging.up.railway.app' ||
+      contas.gateway !== 'https://api-gateway-staging-9fa3.up.railway.app'
+    )
+      throw Error('Ambiente diferente do esperado')
+    const pessoa = await novaPessoa(browser, faixa)
+    const p = pessoa.page
+    const adulto = i === 7
+    const nome = 'Sonora QA ' + faixa + ' ' + String(process.env.GITHUB_RUN_ID).slice(-4)
+    let perfil = '',
+      token = '',
+      etapa = 'login'
+    const b = (t: string) => p.getByRole('button', { name: t, exact: true }).first()
+    const hit = async (t: string) => {
+      etapa = t
+      await b(t).click({ timeout: 5500 })
+    }
+    const tab = async (t: string) => {
+      etapa = t
+      await p.getByRole('tab', { name: t, exact: true }).first().click({ timeout: 5500 })
+    }
+    const editor = p.locator('.son-mesa,.sonora-piano').first()
+    const registro = (evento: string, extra = {}) =>
+      registrar('sonora', { faixa, evento, ...extra })
+    const foto = async (nome: string) => {
+      await p.waitForTimeout(420)
+      if (await editor.isVisible()) {
+        await editor.screenshot({
+          path: RAIZ + '/' + faixa + '-' + nome + '.png',
+          animations: 'disabled',
+          timeout: 8000,
+        })
+        registro(
+          nome,
+          await p.evaluate(() => ({
+            largura: innerWidth,
+            excesso: document.documentElement.scrollWidth - innerWidth,
+            abas: [...document.querySelectorAll('[role=tab]')]
+              .map((t) => t.textContent?.trim())
+              .filter((x) => x && x.length < 20),
+            modo: document.querySelector<HTMLSelectElement>('[aria-label=Modo]')?.value,
+            grade: document.querySelector<HTMLSelectElement>('[aria-label=Grade]')?.value,
+          })),
+        )
+      }
+    }
+    const rede: number[] = []
+    p.on('response', (r) => {
+      if (r.url().includes('/api/criacoes/') && r.request().method() !== 'GET')
+        rede.push(r.status())
+    })
+    try {
+      if (!adulto) {
+        token = await entrarNaBorda(contas, contas.admin, 'equipe')
+        etapa = 'perfil de QA'
+        const ano = new Date().getUTCFullYear() - [5, 7, 9, 11, 13, 15, 19][i]
+        const r = await borda(
+          contas,
+          'POST',
+          '/auth/profiles',
+          {
+            requestId: randomUUID(),
+            name: nome,
+            publicNickname: 'Som ' + faixa,
+            birthDate: ano + '-01-01',
+          },
+          token,
+        )
+        registro('perfil', {
+          status: r.status,
+          estado: r.dados?.profile?.admissionState,
+          codigo: r.dados?.error?.code,
+        })
+        if (r.status !== 201 || !r.dados?.profile?.id) throw Error('perfil')
+        perfil = r.dados.profile.id
+        mascarar(perfil)
+        etapa = 'código'
+        let codigo = ''
+        for (let n = 0; n < 3; n++) {
+          try {
+            codigo = await codigoDeAcesso(contas, token, { name: nome, profileId: perfil }, faixa)
+            break
+          } catch (e) {
+            registro('acesso', { codigo: String(e).match(/[A-Z_]{4,}/)?.[0] })
+            if (n === 2) throw e
+            await p.waitForTimeout(6000)
+          }
+        }
+        etapa = 'entrar'
+        await entrarNoKids(contas, pessoa, codigo, '/sonora')
+      } else {
+        const origem = 'https://community-staging-66f2.up.railway.app'
+        const login = await p.request.post(origem + '/api/auth/login', {
+          headers: { origin: origem },
+          data: { email: contas.admin.email, password: contas.admin.password },
+        })
+        registro('familia', { status: login.status() })
+        if (!login.ok()) throw Error('login')
+        await p.goto(origem + '/sonora')
+      }
+      etapa = 'galeria'
+      await p
+        .getByRole('button', { name: /^(Fazer música|Começar do zero|Nova música)/ })
+        .first()
+        .click({ timeout: 18000 })
+      if (i > 1) {
+        await p.getByRole('textbox', { name: 'Nome da música' }).fill(nome, { timeout: 5000 })
+        await hit('Criar')
+      }
+      etapa = 'editor'
+      await editor.waitFor({ timeout: 12000 })
+      const band = await editor.getAttribute('data-band')
+      registro('abriu', { band })
+      expect(band).toBe(adulto ? 'realizador' : faixa)
+      await foto('entrada')
+      await p.setViewportSize({ width: 390, height: 844 })
+      await foto('celular')
+      await p.setViewportSize({ width: 1440, height: 900 })
+      if (i < 2) {
+        await p
+          .getByRole('button', { name: /^Efeitos, casa 1,/ })
+          .first()
+          .click({ timeout: 5000 })
+        await hit('Pôr Pulo')
+        if (await b('Usar Pulo').isVisible()) await hit('Usar Pulo')
+        await hit('Pôr Bolha')
+        await foto('efeitos')
+        if (i === 1) {
+          await hit('Antes · Pulo')
+          await hit('Depois · Bolha')
+          await hit('Usar Bolha')
+        }
+        await hit('Desfazer')
+      } else if (i === 2) {
+        if (await b('Ouvir o pulso').isVisible()) await hit('Ouvir o pulso')
+        await hit('Dó, passo 1')
+        await hit('Alongar nota')
+        await tab('Efeitos')
+        await foto('efeitos')
+        await p.getByRole('slider', { name: 'Eco' }).first().press('ArrowRight', { timeout: 4000 })
+        await hit('Ouvir original')
+        await hit('Meu ajuste')
+        await tab('Juntar')
+      } else {
+        if (i >= 5) await hit('16 passos e força')
+        const grade = p.locator('.sheet').first()
+        await grade.click({
+          position: { x: 9, y: (await grade.evaluate((el) => el.clientHeight)) - 16 },
+        })
+        await hit('Alongar nota')
+        await foto('duracao')
+        await hit('Encurtar nota')
+        await tab('Efeitos')
+        await foto('efeitos')
+        if (i === 3) {
+          await hit('Criar variação')
+          await foto('variacao')
+        }
+        if (i >= 4) {
+          await hit('Do zero')
+          await hit('Inserir na música')
+          await hit('Duplicar parte')
+          await hit('Editar som')
+          await hit('Opções de Efeito 1')
+          await hit('Duplicar')
+          await foto('copia')
+          await hit('Opções de Efeito 1 · cópia')
+          await hit('Renomear')
+          await p.getByRole('textbox', { name: 'Nome do efeito' }).fill('Sinal', { timeout: 5500 })
+          await hit('Salvar nome')
+          await p.waitForTimeout(3000)
+          etapa = 'reabertura'
+          await p.reload()
+          if (!(await editor.isVisible()))
+            await p
+              .getByRole('button', { name: 'Abrir ' + nome })
+              .first()
+              .click({ timeout: 13000 })
+          await tab('Efeitos')
+          await hit('Sinal')
+          etapa = 'atalho'
+          await b('Usar na parte A').waitFor({ timeout: 5000 })
+          await foto('reaberto')
+          if (i >= 5) {
+            await tab('Mixagem')
+            await foto('mixagem')
+          }
+        }
+      }
+      await p.waitForTimeout(2000)
+      registro('fim', { rede, erros: pessoa.erros.filter((x) => !x.startsWith('console:')).length })
+    } catch (e) {
+      registro('interrompido', {
+        etapa,
+        rede,
+        tipo: (e as Error).name,
+        local: ['/sonora', '/perfis', '/login/aluno', '/login', '/inicio', '/'].includes(
+          new URL(p.url()).pathname,
+        )
+          ? new URL(p.url()).pathname
+          : 'outro',
+        dialogos: await p.getByRole('dialog').count(),
+      })
+      if (await editor.isVisible()) await foto('ponto')
+      throw Error('Ver etapa no registro')
+    } finally {
+      await pessoa.contexto.close()
+      if (perfil) {
+        const res = await fetch(contas.gateway + '/auth/profiles/' + perfil, {
+          method: 'DELETE',
+          headers: { authorization: 'Bearer ' + token },
+        })
+        registro('arquivado', { status: res.status })
+        expect(res.ok).toBeTruthy()
+      }
+    }
+  })
