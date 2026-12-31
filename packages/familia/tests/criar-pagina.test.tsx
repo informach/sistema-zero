@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import * as navigation from 'next/navigation'
 import { acervo } from './fixtures/ideias'
 
@@ -435,7 +435,9 @@ test('nova ideia do acervo, retorno da Comunidade e grupo com uma opção', asyn
     .getAttribute('href')!
   const url = new URL(link, 'https://example.com')
   expect(safeLoginNext(link)).toBe(link)
-  expect(lerConvite(url.searchParams.get('de'))?.href).toBe(safeLoginNext(`/criar?ideia=${id}`))
+  const destino = `/criar?ideia=${id}`
+  expect(safeLoginNext(destino)).toBe(destino)
+  expect(lerConvite(url.searchParams.get('de'))?.href).toBe(destino)
   fechar()
 })
 test('ideia retirada não reaparece nem deixa atalho sem destino', () => {
@@ -444,4 +446,19 @@ test('ideia retirada não reaparece nem deixa atalho sem destino', () => {
   expect(screen.queryByText('Quero uma ideia')).toBeNull()
   view.rerender(<CriarView dados={dados({ acervo: null })} agora={AGORA} />)
   expect(screen.getByText(/Não conseguimos buscar as ideias/)).toBeTruthy()
+})
+
+test('a espera do acervo não impede abrir o Sonora nem exibe ideias antigas', async () => {
+  const espera = Promise.withResolvers<typeof acervo>()
+  await act(async () => {
+    render(<CriarView dados={dados()} agora={AGORA} leituraDoAcervo={espera.promise} />)
+  })
+  expect(screen.getByText('Buscando ideias…')).toBeTruthy()
+  expect(document.querySelector('a[href="/sonora"]')).toBeTruthy()
+  expect(screen.queryByText('Quero uma ideia')).toBeNull()
+  await act(async () => {
+    espera.resolve(acervo)
+  })
+  expect(screen.getByText('Quero uma ideia')).toBeTruthy()
+  expect(screen.queryByText('Buscando ideias…')).toBeNull()
 })

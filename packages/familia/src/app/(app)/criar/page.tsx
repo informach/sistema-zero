@@ -19,16 +19,15 @@ export default async function CriarPage({
 }: {
   searchParams: Promise<{ ideia?: string | string[] }>
 }) {
-  const [{ dados, previa, aquecerEstudio }, query, acervo] = await Promise.all([
-    readCriar(),
-    searchParams,
-    readIdeas(),
-  ])
+  // Inicia as duas leituras juntas. A agenda não deve segurar as ferramentas.
+  const acervo = readIdeas()
+  const [{ dados, previa, aquecerEstudio }, query] = await Promise.all([readCriar(), searchParams])
   return (
     <>
       {aquecerEstudio ? <StudioWarmup /> : null}
       <CriarView
-        dados={{ ...dados, acervo, ideia: ideiaValida(query.ideia) }}
+        leituraDoAcervo={acervo}
+        dados={{ ...dados, ideia: ideiaValida(query.ideia) }}
         agora={new Date().toISOString()}
       >
         {previa ? <CourseCollectionPreview courses={previa} /> : null}

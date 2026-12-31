@@ -9,7 +9,7 @@ import {
   Users,
 } from 'lucide-react'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { type ReactNode, Suspense, use } from 'react'
 import { PageBody } from '@/components/community/page'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { COM_CRIACOES, type CriarDados, ferramentasQueFalharam, soComAssinatura } from '@/lib/criar'
@@ -37,12 +37,48 @@ function Atalho({ titulo, texto, icone }: { titulo: string; texto: string; icone
     </>
   )
 }
+type Acervo = CriarDados['acervo']
+function ComAcervo({
+  leitura,
+  inicial,
+  children,
+}: {
+  leitura?: Promise<Acervo>
+  inicial: Acervo
+  children: (itens: Acervo) => ReactNode
+}) {
+  return children(leitura ? use(leitura) : inicial)
+}
+
+function Cabecalho({ avulso, disponivel }: { avulso: boolean; disponivel: boolean }) {
+  return (
+    <header className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1">
+      <div className="sz-kicker flex items-center gap-2 text-(--parte-criar)">
+        <Sparkles size={18} aria-hidden /> Criar
+      </div>
+      {disponivel ? (
+        <a
+          className="sz-btn-outline inline-flex min-h-11 items-center gap-2 text-[0.87rem] sm:row-span-2 sm:self-end"
+          href="#ideias"
+        >
+          <Lightbulb size={18} aria-hidden />
+          Quero uma ideia
+        </a>
+      ) : null}
+      <h1 className="text-[1.55rem] font-black leading-tight tracking-tight max-sm:col-span-2 sm:text-[2rem]">
+        {avulso && disponivel ? 'Que tal experimentar uma ideia?' : 'O que você quer criar hoje?'}
+      </h1>
+    </header>
+  )
+}
 export function CriarView({
   dados,
   agora,
+  leituraDoAcervo,
   children,
 }: {
   dados: CriarDados
+  leituraDoAcervo?: Promise<Acervo>
   agora: string
   children?: ReactNode
 }) {
@@ -55,38 +91,37 @@ export function CriarView({
     dados.mural &&
     (!falhaGeral || dados.mural.state === 'ok') &&
     (dados.mural.state !== 'ok' || dados.mural.value.length > 0 || comCriancas)
-  const disponivel = Boolean(dados.acervo?.length)
   const ideias = (
-    <Ideias
-      key={dados.ideia ?? 'inicial'}
-      acesso={dados.acesso}
-      cursos={dados.cursos}
-      inicial={dados.ideia}
-      acervo={dados.acervo}
-      comCriancas={comCriancas}
-      avulso={avulso}
-    />
+    <Suspense
+      fallback={
+        <p role="status" className="sz-card p-5">
+          Buscando ideias…
+        </p>
+      }
+    >
+      <ComAcervo leitura={leituraDoAcervo} inicial={dados.acervo}>
+        {(itens) => (
+          <Ideias
+            key={dados.ideia ?? 'inicial'}
+            acesso={dados.acesso}
+            cursos={dados.cursos}
+            inicial={dados.ideia}
+            acervo={itens}
+            comCriancas={comCriancas}
+            avulso={avulso}
+          />
+        )}
+      </ComAcervo>
+    </Suspense>
   )
   const local = dados.resumos.sonora.state === 'ok' && dados.resumos.sonora.value.soNoAparelho
   return (
     <PageBody className="@container/criar gap-5 pt-4 sm:gap-6 sm:pt-6 [overflow-wrap:anywhere]">
-      <header className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1">
-        <div className="sz-kicker flex items-center gap-2 text-(--parte-criar)">
-          <Sparkles size={18} aria-hidden /> Criar
-        </div>
-        {disponivel ? (
-          <a
-            className="sz-btn-outline inline-flex min-h-11 items-center gap-2 text-[0.87rem] sm:row-span-2 sm:self-end"
-            href="#ideias"
-          >
-            <Lightbulb size={18} aria-hidden />
-            Quero uma ideia
-          </a>
-        ) : null}
-        <h1 className="text-[1.55rem] font-black leading-tight tracking-tight max-sm:col-span-2 sm:text-[2rem]">
-          {avulso && disponivel ? 'Que tal experimentar uma ideia?' : 'O que você quer criar hoje?'}
-        </h1>
-      </header>
+      <Suspense fallback={<Cabecalho avulso={avulso} disponivel={false} />}>
+        <ComAcervo leitura={leituraDoAcervo} inicial={dados.acervo}>
+          {(itens) => <Cabecalho avulso={avulso} disponivel={Boolean(itens?.length)} />}
+        </ComAcervo>
+      </Suspense>
       {dados.somenteLeitura ? (
         <p>Você está em modo de consulta. A edição fica disponível na conta da pessoa.</p>
       ) : falhaGeral ? (
