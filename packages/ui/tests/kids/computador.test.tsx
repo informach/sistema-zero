@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import {
   cestaPedida,
   combinadoDaOficina,
+  diaDaOficina,
   inicioDaOficina,
   praticaDaOficina,
   prototipo,
@@ -241,3 +242,27 @@ for (const faixa of AGE_BANDS) {
     expect(tipos.size).toBeGreaterThan(0)
   })
 }
+
+test('as ilustrações das encomendas, dos serviços e da previsão já aparecem antes de escolher', () => {
+  for (const [faixa, scenario, round, pratica, tema] of [
+    ['arquiteto', 15, 3, undefined, 'cadernos'],
+    ['arquiteto', 16, 3, undefined, 'cadernos'],
+    ['arquiteto', 17, 3, undefined, 'cadernos'],
+    ['arquiteto', 18, 3, undefined, 'cadernos'],
+    ['realizador', 16, 3, undefined, 'catalogo'],
+    ['realizador', 17, 3, undefined, 'identidade'],
+    ['realizador', 18, 3, undefined, 'campanha'],
+    ['realizador', 0, 2, undefined, 'fotos'],
+    ['visionario', 10, 1, true, 'copos'],
+    ['visionario', 10, 2, true, 'copos'],
+    ['visionario', 2, 1, true, 'copos'],
+    ['visionario', 10, 3, true, 'copos'],
+    ['visionario', 1, 1, true, 'copos'],
+    ['visionario', 2, 2, true, 'copos'],
+    ['visionario', 2, 3, true, 'copos'],
+  ] as const) {
+    const dia = diaDaOficina({ scenario, round, pratica })
+    const tela = daOficina(faixa, dia, inicioDaOficina(faixa, dia))
+    expect(tela, faixa + ' ' + scenario + ' ' + round).toContain(`data-tema="${tema}"`)
+  }
+})

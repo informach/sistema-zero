@@ -6,6 +6,7 @@ import { Desenho } from '../../icone'
 import { Ladrilho } from '../../ladrilho'
 import { BotaoDeDesenho } from '../../quadrado'
 import type { Icone } from '../../tipos'
+import { CenaDaOficina, type Tema } from './cenas'
 
 /** O que cada quadro recebe. Quem guarda as escolhas é a tela em volta: a aula, a biblioteca ou a janela. */
 export type PropsDoQuadro = {
@@ -19,11 +20,13 @@ export type PropsDoQuadro = {
 
 export const Carta = ({
   titulo,
+  cena,
   ao,
   className = '',
   children,
 }: {
   titulo?: string
+  cena?: Tema
   /** Ao lado do título, em letra menor. */
   ao?: ReactNode
   className?: string
@@ -32,6 +35,7 @@ export const Carta = ({
   <Cartao como="section" solto className={`kz-ofi-carta ${className}`} aria-label={titulo}>
     {titulo ? (
       <div className="kz-ofi-titulo">
+        {cena ? <CenaDaOficina tema={cena} /> : null}
         <h3>{titulo}</h3>
         {ao ? <span>{ao}</span> : null}
       </div>

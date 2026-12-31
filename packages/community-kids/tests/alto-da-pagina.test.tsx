@@ -54,7 +54,8 @@ describe('AltoDaPagina', () => {
     )
     expect(screen.queryByRole('heading') === null).toBe(true)
     expect(screen.getAllByRole('link').length).toBe(1)
-    expect(screen.getAllByRole('button').length).toBe(1)
+    const botoes = screen.getAllByRole('button').filter((item) => !item.closest('[popover]'))
+    expect(botoes).toEqual([screen.getByRole('button', { name: 'Apoios' })])
   })
 
   test('uma tela aberta dentro da página volta por um botão e leva o foco ao título', () => {

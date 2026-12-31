@@ -1,6 +1,12 @@
 'use client'
-
-import { Balao, Botao, Cartao, desde, Ladrilho } from '@sistemazero/member-shell/components/kids'
+import {
+  Balao,
+  Botao,
+  BotaoDeAbertura,
+  Cartao,
+  desde,
+  Ladrilho,
+} from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { ChevronDown, Flag, Trophy } from 'lucide-react'
 import { Fragment, useState } from 'react'
@@ -134,7 +140,12 @@ export function MinhaLiga({ liga, podePublicar }: { liga: LeagueMeView; podePubl
         </ol>
         {curta ? (
           <div className="kz-acoes">
-            <Botao papel="outro" icone={ChevronDown} onClick={() => setTodos(true)}>
+            <Botao
+              papel="outro"
+              icone={ChevronDown}
+              como={BotaoDeAbertura}
+              onAbrir={() => setTodos(true)}
+            >
               Ver todos
             </Botao>
           </div>
