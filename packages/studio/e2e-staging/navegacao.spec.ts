@@ -1,248 +1,5 @@
 import { test, type Page } from '@playwright/test'
-import {
-  lerContas,
-  entrarNaBorda,
-  borda,
-  registrar,
-  codigoDoErro,
-  codigoDeAcesso,
-  novaPessoa,
-} from './staging'
-const c = lerContas()
-const gateway = 'https://api-gateway-staging-9fa3.up.railway.app'
-const kidsURL = 'https://community-kids-staging.up.railway.app'
-const areas = ['digitacao', 'empreendedorismo']
-const grupoFaixas = ['inventor', 'arquiteto', 'realizador']
-const niveis = ['basico', 'intermediario', 'avancado', 'desafio-final']
-const uuid = (s: string) => /^[a-f0-9-]{36}$/i.test(s)
-function confere(cond: unknown) {
-  if (!cond) throw Error('verificar dados')
-}
-const seg = (v: any) => (typeof v === 'string' && /^[a-z_]{2,30}$/i.test(v) ? v : null)
-const api = (token: string, path: string) => borda(c, 'GET', path, undefined, token)
-async function identidades() {
-  confere(
-    c.kids === kidsURL &&
-      c.gateway === gateway &&
-      c.familia.email !== c.admin.email &&
-      c.admin.userId !== c.familia.userId,
-  )
-  const todos = []
-  for (const equipe of [true, false]) {
-    const conta = equipe ? c.admin : c.familia
-    confere(conta.email.endsWith('@teste.invalid') && uuid(conta.userId))
-    const token = await entrarNaBorda(c, conta, equipe ? 'Equipe' : 'Família')
-    const me = await api(token, '/auth/me')
-    const u = me.dados?.user
-    const perfis = await api(token, '/auth/profiles')
-    const lista = perfis.dados?.profiles ?? (Array.isArray(perfis.dados) ? perfis.dados : [])
-    const esperado = equipe ? [c.adminPerfil] : c.criancas.slice(0, 2)
-    const ok = esperado.every(
-      (x) => uuid(x.profileId) && lista.some((p: any) => (p.profileId ?? p.id) === x.profileId),
-    )
-    registrar('identidade', {
-      equipe,
-      me: me.status,
-      mesmoId: u?.id === conta.userId,
-      email: u?.email === conta.email,
-      admin: ['admin', 'superadmin'].includes(u?.role),
-      perfis: perfis.status,
-      ok,
-      n: lista.length,
-    })
-    todos.push({
-      token,
-      equipe,
-      conta,
-      esperado,
-      ok,
-      mesmo: u?.id === conta.userId && u?.email === conta.email,
-      admin: ['admin', 'superadmin'].includes(u?.role),
-    })
-  }
-  return todos
-}
-async function catalogo(token: string) {
-  const cursos: any[] = []
-  for (const area of areas) {
-    const r = await api(token, '/members/admin/courses?limit=50&q=' + area)
-    const itens = r.dados?.items ?? []
-    registrar('cursos', {
-      area,
-      status: r.status,
-      n: itens.length,
-      realizador: itens
-        .filter((i: any) => i.slug?.startsWith(area + '-realizador'))
-        .map((i: any) => ({
-          exato: i.slug === area + '-realizador',
-          aud: seg(i.audience),
-          status: seg(i.status),
-          aluno: seg(i.learner),
-          origem: seg(i.origin ?? i.courseOrigin),
-          destino: seg(i.destination),
-        })),
-    })
-    cursos.push(...itens)
-  }
-  let after = null
-  const libs: any[] = []
-  for (let n = 0; n < 25; n++) {
-    const q = new URLSearchParams({ limit: '20' })
-    if (after) q.set('after', JSON.stringify(after))
-    const r = await api(token, '/members/admin/activity-libraries?' + q)
-    if (r.status !== 200 || !Array.isArray(r.dados?.items)) {
-      registrar('falha lista', { status: r.status, codigo: seg(codigoDoErro(r.dados, r.status)) })
-      break
-    }
-    libs.push(...r.dados.items)
-    if (!r.dados.hasMore) break
-    after = r.dados.nextCursor
-    if (!after) break
-  }
-  registrar('acervo', {
-    total: libs.length,
-    ids: libs.filter((l) => uuid(l.id)).length,
-    libraryIds: libs.filter((l) => uuid(l.libraryId)).length,
-  })
-  for (const faixa of grupoFaixas)
-    for (const area of areas) {
-      const a = libs.filter(
-        (l) =>
-          niveis.includes(l.slug?.replace(area + '-' + faixa + '-', '')) &&
-          l.slug?.startsWith(area + '-' + faixa + '-'),
-      )
-      registrar('bibliotecas', {
-        area,
-        faixa,
-        n: a.length,
-        estados: a.map((i) => seg(i.status ?? i.state)),
-      })
-    }
-  return { cursos, libs }
-}
-function diagnostico(r: any) {
-  const s = String(r.dados?.error?.message ?? r.dados?.message ?? '')
-  return {
-    status: r.status,
-    codigo: seg(codigoDoErro(r.dados, r.status)),
-    tipos: [
-      'sessão própria',
-      'regular',
-      'equipe autorizada',
-      'administração',
-      'token interno',
-      'permissão insuficiente',
-      'conta inativa',
-      'sem permissão',
-      'obrigatór',
-      'não autorizado',
-      'bloqueada',
-      'direitos',
-      'negado',
-      'próprio',
-      'perfil',
-      'acesso',
-      'suporte',
-    ].filter((x) => s.toLowerCase().includes(x)),
-  }
-}
-const base = '/members/admin/access-rights/'
-test('auditar cursos, aulas e licenças Realizador em staging', async () => {
-  try {
-    const contas = await identidades()
-    const adm = contas[0]!
-    confere(adm.equipe && adm.admin && contas.every((x) => x.ok && x.mesmo))
-
-    confere(Date.now() < Date.parse('2027-01-01T00:00:00Z'))
-    const a = contas[1]!
-    confere(!a.equipe && !a.admin && a.conta.userId === c.familia.userId)
-    const vencimento = new Date(Date.now() + 24 * 3600 * 1000).toISOString()
-    const r = await borda(
-      c,
-      'POST',
-      '/members/admin/entitlements',
-      { mode: 'all_courses', userId: a.conta.userId, expiresAt: vencimento },
-      adm.token,
-    )
-    registrar('adulto de teste', {
-      ...diagnostico(r),
-      quantidade: r.dados?.granted?.length,
-      vencimento,
-    })
-    const { cursos, libs } = await catalogo(adm.token)
-    const bibliotecas = libs.filter((l) =>
-      areas.some((area) => niveis.some((n) => l.slug === area + '-realizador-' + n)),
-    )
-    for (const a of contas) {
-      for (const perfil of a.esperado) {
-        const r = await api(adm.token, base + 'profiles/' + perfil.profileId)
-        const grants = r.dados?.grants ?? []
-        registrar('licenças', {
-          equipe: a.equipe,
-          status: r.status,
-          validas: bibliotecas.filter((l) =>
-            grants.some((g: any) => g.resource?.libraryId === l.id && g.status === 'active'),
-          ).length,
-        })
-      }
-    }
-    for (const area of areas) {
-      const slug = area + '-realizador'
-      const id = cursos.find((i) => i.slug === slug)?.id
-      confere(uuid(id))
-      const ficha = await api(adm.token, '/members/admin/courses/' + id)
-      const d = ficha.dados?.course ?? ficha.dados
-      registrar('publicação', {
-        area,
-        status: seg(d.status),
-        origem: seg(d.origin),
-        trava: d.sequentialLock,
-        video: d.videoBeforeActivity,
-        aulas: ficha.dados?.modules
-          ?.flatMap((m: any) => m.lessons ?? [])
-          .filter((l: any) => l.isPublished).length,
-      })
-      for (const a of contas) {
-        const v = await api(a.token, '/members/courses/' + slug + '?audience=adult')
-        const curso = v.dados?.course ?? v.dados
-        const links = (curso?.modules ?? []).flatMap((m: any) => m.lessons ?? [])
-        registrar('curso', {
-          equipe: a.equipe,
-          area,
-          ...diagnostico(v),
-          n: links.length,
-          travadas: links.filter((l: any) => l.locked).length,
-          previa: curso?.mode === 'content_preview',
-        })
-        for (const [i, l] of links.entries()) {
-          if (l.locked || !uuid(l.id)) continue
-          const r = await api(
-            a.token,
-            '/members/courses/' + slug + '/lessons/' + l.id + '?audience=adult',
-          )
-          const aula = r.dados?.lesson ?? r.dados
-          const config = (aula?.blocks ?? [])
-            .flatMap((b: any) => b.content?.activity?.momentos ?? [])
-            .map((m: any) => m.interaction?.config)
-          registrar('aula API', {
-            area,
-            i,
-            equipe: a.equipe,
-            ...diagnostico(r),
-            secoes: aula?.sections?.length,
-            praticas: config.filter(
-              (c: any) =>
-                c?.band === 'realizador' &&
-                c.apps?.includes(area === 'digitacao' ? 'Digitação' : 'Oficina de Ideias'),
-            ).length,
-          })
-        }
-      }
-    }
-  } catch {
-    throw Error('verificar resultado da auditoria')
-  }
-})
+import { lerContas, entrarNaBorda, codigoDeAcesso, novaPessoa, borda, registrar } from './staging'
 
 const familia = 'https://community-staging-66f2.up.railway.app'
 const kids = 'https://community-kids-staging.up.railway.app'
@@ -421,7 +178,7 @@ async function go(p: Page, path: string) {
   const u = new URL(path, p.url())
   if (![familia, kids].includes(u.origin) || u.origin !== new URL(p.url()).origin) throw Error()
   const response = await p.goto(u.href, { waitUntil: 'domcontentloaded' })
-  await p.waitForTimeout(1600)
+  await p.waitForTimeout(1150)
   return response?.status()
 }
 async function entrarPeloLink(p: Page, site: string) {
@@ -498,7 +255,12 @@ async function quadro(p: Page, app: App, onde: string) {
     )
       throw Error()
     if (app === 'digitacao' && (dados.teclas < 25 || dados.maos !== 2)) throw Error()
-    if (onde === 'aula' && !dados.dentroDaAula) throw Error()
+    if (onde === 'aula') {
+      if (!dados.dentroDaAula) throw Error()
+      const nova = await p.locator('.kz-missao-momentos[data-pratica]').count()
+      registrar('barra', { app, nova })
+      if (!nova) throw Error()
+    }
   }
 
   return dados.faixa
@@ -506,6 +268,122 @@ async function quadro(p: Page, app: App, onde: string) {
 async function link(p: Page, s: string) {
   const a = p.locator(s).first()
   return (await a.count()) ? a.getAttribute('href') : null
+}
+async function aula(p: Page, app: App, faixa: string) {
+  const status = await go(p, '/cursos/' + app + '-' + faixa)
+  const prox = await link(p, 'a[href*="/aulas/"]')
+  registrar('curso', { app, status, temAula: !!prox, ...(await estado(p)) })
+  if (!prox) throw Error()
+  await go(p, prox)
+  registrar('abriu aula', await estado(p))
+  for (let i = 0; i < 3; i++) {
+    if (await p.locator(boards[app] + ':visible').count()) break
+    const next = p
+      .getByRole('button', {
+        name: /^(Faça você|Ir para a prática|Ver a prática|Praticar|Pular vídeo|Avançar|Próxima parte)/i,
+      })
+      .first()
+    if (!(await next.isVisible()) || !(await next.isEnabled())) break
+    await next.click()
+    await p.waitForTimeout(1150)
+  }
+  await quadro(p, app, 'aula')
+}
+async function trilha(p: Page, app: App, permitida: boolean) {
+  await go(p, '/trilhas')
+  const a = p.locator('a[href*="/trilhas/"]').filter({ hasText: dicas[app] }).first()
+  const target = (await a.count()) ? await a.getAttribute('href') : null
+  registrar('trilha', { app, disponivel: !!target })
+  if (!target) {
+    registrar('trilhas', await estado(p))
+    throw Error()
+  }
+  await go(p, target)
+  const lib = await link(p, 'a[href*="/biblioteca/"],a[href^="/bibliotecas/"]')
+  registrar('etapas', {
+    app,
+    biblioteca: !!lib,
+    cursos: await p.locator('a[href^="/cursos/"]').count(),
+  })
+  if (!lib) {
+    registrar('sem biblioteca', await estado(p))
+    throw Error()
+  }
+  const status = await go(p, lib)
+  registrar('biblioteca da trilha', {
+    status,
+    app,
+    etapa: lib.startsWith('/trilhas/'),
+    direta: lib.startsWith('/bibliotecas/'),
+    idNaRota: lib.split('?')[0].split('/').length === 5,
+  })
+  if (!permitida) {
+    const aviso = p.getByText('Esta biblioteca não está disponível agora', { exact: true }).first()
+    const verificar = async (onde: string) => {
+      await aviso.waitFor({ timeout: 16000 })
+      const tentar = await p.getByRole('button', { name: /Tentar de novo/i }).count()
+      const sair = await p.getByRole('link', { name: 'Voltar às trilhas' }).count()
+      const jogos = await p.locator('a[href*="/bibliotecas/atividade/"]').count()
+      registrar('autorizacao', { app, onde, tentar, sair, jogos })
+      if (tentar || !sair || jogos) throw Error()
+    }
+    await verificar('trilha')
+    const ultimo = lib.split('?')[0].split('/').pop()!
+    if (!/^[0-9a-f-]{36}$/i.test(ultimo)) throw Error()
+    await go(p, '/bibliotecas/' + ultimo)
+    await verificar('avulsa')
+    return
+  }
+  await p.locator('a[href*="/atividade/"]').first().waitFor({ state: 'attached', timeout: 15000 })
+  registrar('etapa aberta', {
+    ...(await estado(p)),
+    quadros: p.frames().length,
+    atividade: new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/'),
+    lista: await p.locator('a[href*="/bibliotecas/"]').count(),
+  })
+  let item = await link(p, 'a[href*="/bibliotecas/atividade/"]')
+  if (!item && lib.startsWith('/trilhas/')) {
+    const ultimo = lib.split('?')[0].split('/').pop()!
+    if (/^[0-9a-f-]{36}$/i.test(ultimo)) {
+      const code = await go(p, '/bibliotecas/' + ultimo)
+      await p.waitForTimeout(2500)
+      item = await link(p, 'a[href*="/bibliotecas/atividade/"]')
+      registrar('mapa sem trilha', { app, code, item: !!item, ...(await estado(p)) })
+    }
+  }
+
+  registrar('mapa', {
+    app,
+    jogos: await p.locator('a[href*="/atividade/"]').count(),
+  })
+  if (!item) {
+    if (new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/')) {
+      await abrirJogo(p, app, 'pela trilha')
+      return
+    }
+    throw Error()
+  }
+  const u = new URL(item, p.url())
+  const id = u.searchParams.get('biblioteca')
+  await go(p, u.href)
+  await abrirJogo(p, app, 'pela trilha')
+  if (id && /^[0-9a-f-]{36}$/i.test(id)) {
+    await go(p, '/bibliotecas/' + id)
+    const jogos = p.locator('a[href*="/bibliotecas/atividade/"]')
+    await jogos.first().waitFor({ state: 'attached', timeout: 10000 })
+    registrar('biblioteca avulsa', { app, jogos: await jogos.count() })
+    const alt = await jogos.last().getAttribute('href')
+    if (!alt) throw Error()
+    await go(p, alt)
+    await abrirJogo(p, app, 'avulsa')
+  }
+}
+async function abrirJogo(p: Page, app: App, nome: string) {
+  const comecar = p
+    .getByRole('button', { name: /^(Começar|Continuar de onde parei|Continuar)$/ })
+    .first()
+  if (await comecar.isVisible()) await comecar.click()
+  await quadro(p, app, nome)
 }
 async function abrirAulas(p: Page, app: App, equipe: boolean) {
   const status = await go(p, '/cursos/' + app + '-realizador')
@@ -575,12 +453,12 @@ async function conferirAcervo(p: Page, crianca: string, tudo: boolean) {
     vazio: await vazio.isVisible(),
     alertas: await p.locator('main [role=alert]').count(),
   })
-  if (!(await cards.count())) throw Error()
+  if ((await cards.count()) !== 8) throw Error()
   const todas = p.getByRole('button', { name: 'Todas as atividades', exact: true })
   if (await todas.isVisible()) await todas.click()
   await p.waitForTimeout(800)
   const destinos = new Set<string>()
-  for (let i = 0; i < 1; i++) {
+  for (let i = 0; i < (await cards.count()); i++) {
     const card = cards.nth(i)
     if ((await card.getAttribute('aria-pressed')) !== 'true') await card.click()
     await p.waitForTimeout(550)
@@ -612,146 +490,188 @@ async function conferirAcervo(p: Page, crianca: string, tudo: boolean) {
     }
   }
   registrar('links de atividades', { total: destinos.size, tudo })
-  if (!destinos.size) throw Error()
-  let falhas = 0
-  for (const [n, href] of [...destinos].entries()) {
-    try {
-      await go(p, href)
-      const alvo = p.locator('.kz-dig:visible,.kz-ofi:visible').first()
-      await alvo.waitFor({ timeout: 11000 })
-      const app = (await p.locator('.kz-dig:visible').count()) ? 'digitacao' : 'empreendedorismo'
-      const faixa = await quadro(p, app, 'avulsa')
-      if (!faixas.includes(faixa)) throw Error()
-      if (app === 'digitacao') {
-        const frase = await alvo.locator('.kz-dig-frase').first().getAttribute('aria-label')
-        if (frase && /^[a-z]$/i.test(frase[0]!)) {
-          await alvo.focus()
-          await p.keyboard.type(frase[0]!)
-          await alvo.locator('.kz-dig-letra[data-estado=feita]').first().waitFor({ timeout: 3000 })
-        }
-      } else {
-        const opcao = alvo.locator('button[aria-pressed=false]:visible').first()
-        if (await opcao.isVisible()) {
-          await opcao.click()
-          await alvo.locator('button[aria-pressed=true]').first().waitFor({ timeout: 3500 })
-        }
-      }
-      registrar('demonstracao', { n, app, faixa })
-    } catch {
-      falhas++
-      registrar('erro jogo', { n, tags: (await estado(p)).tags })
-    }
-    break
-  }
-  if (falhas) throw Error()
+  if (destinos.size !== 20) throw Error()
+  return destinos.size
 }
-test('Family autenticado', async ({ browser }) => {
+test('navegação nas duas plataformas', async ({ browser }) => {
   const c = lerContas()
-  if (c.gateway !== 'https://api-gateway-staging-9fa3.up.railway.app' || c.kids !== kids)
-    throw Error('staging obrigatório')
-  const falhas: string[] = []
-  for (const equipe of [false]) {
+  if (
+    c.kids !== kids ||
+    c.gateway !== 'https://api-gateway-staging-9fa3.up.railway.app' ||
+    !c.familia.email.endsWith('@teste.invalid')
+  )
+    throw Error('Ambiente de teste não confirmado')
+  const problemas: string[] = []
+
+  for (const perfil of ['Family', 'Kids A', 'Prévia infantil', 'Prévia adulta', 'Kids B']) {
+    const family = perfil === 'Family' || perfil === 'Prévia adulta'
+    const equipe = perfil.startsWith('Prévia')
     const conta = equipe ? c.admin : c.familia
-    if (!conta.email.endsWith('@teste.invalid')) throw Error('conta de teste obrigatória')
-    const pessoa = await novaPessoa(browser, 'Family')
+    if (!conta.email.endsWith('@teste.invalid')) throw Error('Precisa de conta de teste')
+    registrar('perfil', { perfil })
+    const sistema = family ? 'Family' : 'Kids'
+    const pessoa = await novaPessoa(browser, sistema)
     const p = pessoa.page
-    p.setDefaultTimeout(12000)
+    p.setDefaultTimeout(15000)
+    p.setDefaultNavigationTimeout(60000)
     let erros = 0
     p.on('pageerror', () => erros++)
-    p.on('response', async (r) => {
-      const path = new URL(r.url()).pathname
-      if (
-        r.status() >= 400 &&
-        (path.includes('/bibliotecas') || path.includes('/courses') || path.includes('/lessons'))
-      ) {
-        const j = await r.json().catch(() => null)
-        const msg = JSON.stringify(j ?? {}).toLowerCase()
-        const code = j?.error?.code ?? j?.code
-        registrar('resposta', {
-          codigo: typeof code === 'string' && /^[A-Z_]{2,60}$/.test(code) ? code : null,
-          sinais: [
-            'sessão',
-            'session',
-            'mudou',
-            'outro',
-            'novamente',
-            'acesso',
-            'conflito',
-            'atividade',
-            'autoriz',
-            'assinatura',
-            'criança',
-            'vínculo',
-            'disponível',
-            'revisão',
-            'atual',
-            'data',
-            'bloque',
-            'catálogo',
-            'publicada',
-            'já existe',
-            'válid',
-            'variante',
-            'faixa',
-            'idade',
-            'original',
-            'demo',
-            'matrícula',
-            'licença',
-            'versão',
-            'tentativa',
-            'tente',
-            'progresso',
-          ].filter((s) => msg.includes(s)),
-          cabecalho: Object.keys(r.request().headers()).filter((k) => k.startsWith('x-sz-')),
-          meta: await p.locator('meta[name=sz-session]').count(),
-          status: r.status(),
-          demo: path.endsWith('demonstracoes'),
-          metodo: r.request().method(),
-          biblioteca: path.includes('bibliotecas'),
+    let etapa = 'login'
+    async function conferir(nome: string, app: App, fn: () => Promise<unknown>) {
+      etapa = nome
+      try {
+        await fn()
+      } catch {
+        problemas.push(sistema + '/' + app + '/' + nome)
+        const t = await p
+          .locator('body')
+          .innerText()
+          .catch(() => '')
+        registrar('nao verificado', {
+          ...(await estado(p)),
+          sistema,
+          app,
+          nome,
+          login: new URL(p.url()).pathname.startsWith('/login'),
+          linksCurso: await p.locator('a[href*="/cursos/"]').count(),
+          linksTrilha: await p.locator('a[href*="/trilhas/"]').count(),
+          faca: /Faça você/i.test(t),
+          acesso:
+            /não tem acesso|sem acesso|pedir acesso|solicitar acesso|ainda fechada|liberar o acesso|não está liberado/i.test(
+              t,
+            ),
+          previa: /prévia|ver o conteúdo/i.test(t),
+          erro: /não deu para|algo deu errado|tente de novo/i.test(t),
+          video: await p.locator('video').count(),
+          jogo: await p.locator('.kz-dig,.kz-ofi').count(),
         })
       }
-    })
+    }
     try {
-      await entrarPeloLink(p, familia)
-      if (new URL(p.url()).origin !== familia || local(p) !== '/login') throw Error()
-      await p.locator('input[type=email]').fill(conta.email)
-      await p.locator('input[type=password]').fill(conta.password)
-      await p.getByRole('button', { name: 'Entrar', exact: true }).click()
-      await p.waitForURL((u) => u.pathname === '/meu-computador', { timeout: 30000 })
-      registrar('login Family', { equipe })
-      await go(p, '/aprender')
-      registrar('vitrine', {
-        equipe,
-        cursos: await p
-          .locator('a[href*="digitacao-realizador"], a[href*="empreendedorismo-realizador"]')
-          .count(),
-      })
+      if (!family) {
+        const token = await entrarNaBorda(c, conta, perfil)
+        const codigo = await codigoDeAcesso(
+          c,
+          token,
+          equipe ? c.adminPerfil : c.criancas[perfil === 'Kids A' ? 0 : 1]!,
+          sistema,
+        )
+        await entrarPeloLink(p, kids)
+        if (new URL(p.url()).origin !== kids || local(p) !== '/login') throw Error()
+        registrar('origem', {
+          sistema,
+          next: new URL(p.url()).searchParams.get('next') === '/meu-computador',
+        })
+        await p.getByRole('textbox', { name: 'Código de acesso' }).fill(codigo)
+        await p.getByRole('button', { name: 'Entrar', exact: true }).click()
+      } else {
+        await entrarPeloLink(p, familia)
+        if (new URL(p.url()).origin !== familia || local(p) !== '/login') throw Error()
+        registrar('origem', {
+          sistema,
+          next: new URL(p.url()).searchParams.get('next') === '/meu-computador',
+        })
+        await p.locator('input[type=email]').fill(conta.email)
+        await p.locator('input[type=password]').fill(conta.password)
+        await p.getByRole('button', { name: 'Entrar', exact: true }).click()
+      }
+      await p
+        .waitForURL((u) => u.pathname === '/meu-computador', { timeout: 30000 })
+        .catch(() => {})
+      const voltou = local(p) === '/meu-computador'
+      registrar('redirecionamento', { sistema, voltou, local: local(p) })
+      if (!voltou) throw Error()
+      let faixa = family ? 'realizador' : ''
       for (const app of apps) {
-        try {
-          await abrirAulas(p, app, equipe)
-        } catch {
-          falhas.push('curso')
-          registrar('falha curso', { app, equipe, tags: (await estado(p)).tags })
+        await conferir('Meu Computador', app, async () => {
+          await go(p, '/meu-computador')
+          await p
+            .locator('button')
+            .filter({
+              hasText: app === 'digitacao' ? 'Digitação' : 'Oficina de Ideias',
+            })
+            .first()
+            .click()
+          const f = await quadro(p, app, 'computador')
+          if (!faixas.includes(f) || (family && f !== 'realizador')) throw Error()
+          faixa = f
+
+          if (app === 'digitacao') {
+            await p.getByText('Livre', { exact: true }).first().click()
+            await p.locator('.kz-pc-projeto .kz-dig:visible').first().waitFor()
+            await quadro(p, app, 'livre')
+            const dig = p.locator('.kz-pc-projeto .kz-dig:visible').first()
+            const entrada = p.getByLabel('Seu texto para praticar')
+            await entrada.fill('casa')
+            await dig.locator('.kz-dig-frase[aria-label="casa"]').waitFor()
+            await dig.focus()
+            await p.keyboard.type('ca', { delay: 90 })
+            await dig.locator('.kz-dig-letra[data-estado="feita"]').nth(1).waitFor()
+            registrar('comando', { app, teclas: 2 })
+          } else {
+            await p.locator('.kz-ofi-rodadas:visible').first().waitFor()
+            const escolha = p.locator('.kz-ofi-grupo:visible button[aria-pressed="false"]').first()
+            if (await escolha.isVisible()) {
+              await escolha.click()
+              await p.locator('.kz-ofi-grupo:visible button[aria-pressed="true"]').first().waitFor()
+              registrar('comando', { app, escolha: true })
+            } else registrar('comando', { app, escolha: false })
+          }
+        })
+      }
+
+      if (!family) {
+        for (const app of apps) {
+          await conferir('aula', app, () => aula(p, app, faixa))
+          await conferir('trilha', app, () => trilha(p, app, equipe))
+        }
+        const status = await go(p, '/atividades')
+        registrar('entradas', {
+          status,
+          atividades: await p.locator('a[href*="/atividade/"]').count(),
+          materias: await p
+            .locator('a')
+            .filter({ hasText: /oficina de ideias|empreendedorismo|digitação/i })
+            .count(),
+        })
+      } else {
+        if (equipe) {
+          for (const app of apps)
+            await conferir('Family na aula', app, () => abrirAulas(p, app, equipe))
+        } else {
+          for (const app of apps) {
+            await go(p, '/cursos/' + app + '-realizador')
+            const count = await p.locator('a[href*="/aulas/"]').count()
+            registrar('curso comum', { app, count, tags: (await estado(p)).tags })
+            if (count) await conferir('Family na aula', app, () => abrirAulas(p, app, false))
+          }
+        }
+        p.on('response', async (r) => {
+          if (r.status() < 400 || !r.url().includes('/bibliotecas')) return
+          const j = await r.json().catch(() => null)
+          const code = j?.error?.code ?? j?.code
+          registrar('falha de resposta', {
+            status: r.status,
+            codigo: typeof code === 'string' && /^[A-Z_]{2,60}$/.test(code) ? code : null,
+          })
+        })
+        for (const [i, child] of (equipe ? [c.adminPerfil] : c.criancas.slice(0, 2)).entries()) {
+          try {
+            await conferirAcervo(p, child.profileId, !equipe && i === 0)
+          } catch {
+            registrar('falha na biblioteca', { equipe, i, tags: (await estado(p)).tags })
+            problemas.push('biblioteca')
+          }
         }
       }
-      const criancas = equipe ? [c.adminPerfil] : c.criancas.slice(0, 1)
-      for (const [i, crianca] of criancas.entries()) {
-        try {
-          await conferirAcervo(p, crianca.profileId, !equipe && i === 0)
-        } catch {
-          falhas.push('biblioteca')
-          registrar('falha biblioteca', { equipe, i, tags: (await estado(p)).tags })
-        }
-      }
+      if (erros) problemas.push(perfil + '/javascript')
     } catch {
-      falhas.push('login')
-      registrar('falha', { equipe, local: local(p) })
+      registrar('falha', { sistema, etapa, ...(await estado(p)) })
+      problemas.push(sistema + '/' + etapa)
     } finally {
+      registrar('fim', { sistema, erros })
       await pessoa.contexto.close()
-      registrar('fim', { equipe, erros })
-      if (erros) falhas.push('js')
     }
   }
-  registrar('pendentes', { n: falhas.length })
+  if (problemas.length) throw Error(problemas.join(', '))
 })
