@@ -84,7 +84,62 @@ void main(){
 
 // Recorta a malha do mar em torno das ilhas. Os vértices da borda se
 // prolongam até o horizonte sem aumentar a tesselação em mar aberto.
+type Superficie = { lago: boolean; g: T.PlaneGeometry }
+// Somente dados de CPU até todas as profundidades estarem prontas.
+// O material e seus mapas passam a pertencer à cena ao instalar o conjunto.
+export function* prepararFundos(land: C.Terreno) {
+  const geometrias: Superficie[] = []
+  let pronto = false
+  try {
+    for (const lago of [false, true]) {
+      const g = lago
+        ? new T.PlaneGeometry(63, 48, 80, 64)
+        : new T.PlaneGeometry(640, 1340, 256, 536)
+      g.rotateX(-Math.PI / 2)
+      g.translate(lago ? -92 : 0, lago ? LAGO : MAR, lago ? -762 : -350)
+      const p = g.getAttribute('position')
+      geometrias.push({ lago, g })
+      yield 'plano-agua'
+      const fundos = new Float32Array(p.count)
+      for (let j = 0; j < p.count; j++) {
+        if (j && j % 4096 === 0) yield 'profundidade'
+        let x = p.getX(j),
+          z = p.getZ(j)
+        if (!lago) {
+          if (Math.abs(x) > 319) x *= 3
+          if (z > 319 || z < -1019) z += Math.sign(z) * 640
+          p.setX(j, x)
+          p.setZ(j, z)
+        }
+        fundos[j] = Math.max(-3, Math.min(9, p.getY(j) - land(x, z)))
+      }
+      yield 'profundidade'
+      // Descarta os triângulos totalmente enterrados no interior da ilha.
+      if (!g.index) throw Error('Malha de água sem índices')
+      const indices = g.index.array
+      let n = 0
+      for (let j = 0; j < indices.length; j += 3) {
+        const a = indices[j]!,
+          b = indices[j + 1]!,
+          c = indices[j + 2]!
+        if (Math.max(fundos[a]!, fundos[b]!, fundos[c]!) < -1) continue
+        indices[n++] = a
+        indices[n++] = b
+        indices[n++] = c
+      }
+      g.setDrawRange(0, n)
+      g.setAttribute('fundo', new T.BufferAttribute(fundos, 1))
+
+      yield 'indices-agua'
+    }
+    pronto = true
+    return geometrias
+  } finally {
+    if (!pronto) for (const { g } of geometrias) g.dispose()
+  }
+}
 export function montarAgua({
+  geometrias,
   scene,
   land,
   mesh,
@@ -93,6 +148,7 @@ export function montarAgua({
   cube,
   atualizar,
 }: {
+  geometrias: Superficie[]
   scene: T.Scene
   land: C.Terreno
   mesh: C.Mesh
@@ -116,38 +172,7 @@ export function montarAgua({
     borda: { value: mapas[1] },
     fundoLuz: { value: mapas[2] },
   }
-  const superficies = [false, true].map((lago) => {
-    const g = lago ? new T.PlaneGeometry(63, 48, 80, 64) : new T.PlaneGeometry(640, 1340, 256, 536)
-    g.rotateX(-Math.PI / 2)
-    g.translate(lago ? -92 : 0, lago ? LAGO : MAR, lago ? -762 : -350)
-    const p = g.getAttribute('position')
-    const fundos = new Float32Array(p.count)
-    for (let j = 0; j < p.count; j++) {
-      let x = p.getX(j),
-        z = p.getZ(j)
-      if (!lago) {
-        if (Math.abs(x) > 319) x *= 3
-        if (z > 319 || z < -1019) z += Math.sign(z) * 640
-        p.setX(j, x)
-        p.setZ(j, z)
-      }
-      fundos[j] = Math.max(-3, Math.min(9, p.getY(j) - land(x, z)))
-    }
-    // Descarta os triângulos totalmente enterrados no interior da ilha.
-    if (!g.index) throw Error('Malha de água sem índices')
-    const indices = g.index.array
-    let n = 0
-    for (let j = 0; j < indices.length; j += 3) {
-      const a = indices[j]!,
-        b = indices[j + 1]!,
-        c = indices[j + 2]!
-      if (Math.max(fundos[a]!, fundos[b]!, fundos[c]!) < -1) continue
-      indices[n++] = a
-      indices[n++] = b
-      indices[n++] = c
-    }
-    g.setDrawRange(0, n)
-    g.setAttribute('fundo', new T.BufferAttribute(fundos, 1))
+  const superficies = geometrias.map(({ lago, g }) => {
     const o = mesh(
       g,
       new T.ShaderMaterial({

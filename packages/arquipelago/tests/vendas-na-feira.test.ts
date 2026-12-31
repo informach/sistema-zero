@@ -69,6 +69,7 @@ test('a venda passa pela fila: diário antes do serviço, pratos saem e as moeda
     observar = async () => {
       const diario = await f.armazem.ler()
       expect(diario?.venda?.itens).toEqual({ 'pao-de-queijo': 2, 'bolo-de-fuba': 1 })
+      expect(JSON.parse(f.fila.copiaLocal()).venda).toEqual(diario?.venda)
       expect(diario?.entrega).toBeUndefined()
       expect(f.estados.at(-1)).toBe('confirmando')
     }

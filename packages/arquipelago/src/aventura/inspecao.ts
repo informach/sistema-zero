@@ -22,6 +22,7 @@ type Dependencias = ReturnType<MundoDasIlhas['criarAvatar']> & {
   origemCarga: number
   meta: number
   batch: ReturnType<typeof import('./apresentacao/instancias').lotesDeInstancias>
+  files: Parameters<typeof dependenciasDaCena>[1]
   solids: Volume[]
   visibilidade: ReturnType<typeof import('./apresentacao/instancias').instancias>
   scene: T.Scene
@@ -32,6 +33,7 @@ type Dependencias = ReturnType<MundoDasIlhas['criarAvatar']> & {
   sim: ReturnType<typeof import('./simulacao').relogio>
   faixa: Faixa
   carga: Awaited<ReturnType<typeof import('./recursos/acervo').carregarAcervo>> & {
+    fatias: import('./recursos/etapas').PerfilDaMontagem
     etapasMs: Partial<Record<import('./recursos/etapas').Etapa, number>>
     montagem: number
   }
@@ -40,6 +42,8 @@ type Dependencias = ReturnType<MundoDasIlhas['criarAvatar']> & {
 import * as T from 'three'
 import { amostras, distribuicao } from '../engine/medidas'
 import { acompanhar, referencia } from './diagnostico/cenario'
+import { custosDaCena } from './diagnostico/custos'
+import { dependenciasDaCena } from './diagnostico/dependencias'
 import { registrarPose } from './diagnostico/poses'
 import { sementes } from './ilhas/sementes'
 
@@ -48,6 +52,7 @@ export function inspecao({
   origemCarga,
   meta,
   batch,
+  files,
   solids,
   visibilidade,
   scene,
@@ -66,6 +71,11 @@ export function inspecao({
   const item = acompanhar(batch, parametros.get('seguirModelo'))
   visibilidade.observar(item)
   const referenciaInicial = parametros.has('registrarCena') ? referencia(batch, solids) : undefined
+  const custosCena = custosDaCena()
+  world.medirConsulta = (ms) => {
+    custosCena.quadro.consultas += ms
+  }
+  const dependencias = referenciaInicial ? dependenciasDaCena(scene, files, batch) : undefined
   const painel = document.createElement('div')
   painel.style.cssText =
     'position:absolute;left:8px;top:62px;z-index:90;padding:8px;border-radius:12px;background:#082254ed;color:white;font:12px monospace;pointer-events:auto'
@@ -184,6 +194,7 @@ export function inspecao({
           JSON.stringify({
             versao: 3,
             referencia: referenciaInicial,
+            dependencias,
             objeto: item?.exportar(),
             cliente: import.meta.url.split('/').pop()?.split('?')[0],
             carga,
@@ -200,6 +211,7 @@ export function inspecao({
             descartados: sim.perdidos,
             pausas: sim.pausas,
             correcoes: correcoes.valores(),
+            cena: custosCena.resumo(),
             recursos: {
               ...renderer.info.memory,
               programas: renderer.info.programs?.length,
@@ -231,6 +243,7 @@ export function inspecao({
   signal.addEventListener(
     'abort',
     () => {
+      world.medirConsulta = undefined
       painel.remove()
       if (consulta) gl.deleteQuery(consulta)
     },
@@ -244,6 +257,7 @@ export function inspecao({
   const contatos: Contato[] = []
   let modo = 'livre'
   return {
+    custosCena,
     // Prova local de que a progressão não depende da apresentação da cena.
     qualidadeFixa,
     semCena: location.hostname === 'localhost' && parametros.has('semCena'),
@@ -275,6 +289,7 @@ export function inspecao({
     iniciar(dt: number) {
       if (dt) quadros.adicionar(dt * 1000)
       base = performance.now()
+      custosCena.iniciar()
       fisica = 0
     },
     medirFisica(inicio: number) {
@@ -371,17 +386,22 @@ export function inspecao({
       }
       base = performance.now()
     },
-    fim(dt: number) {
+    fim(dt: number, sombra: string) {
       if (entrada) {
         gl.endQuery(timer.TIME_ELAPSED_EXT)
         entrada = 0
       }
       desenho = performance.now() - base
+      const atualizada = !!sombra && !renderer.shadowMap.needsUpdate
+      custosCena.sombra(sombra, atualizada)
       const agora = performance.now()
       primeiraImagem ??= agora - origem
       if (anterior !== undefined && dt) apresentados.adicionar(agora - anterior)
       anterior = agora
       custos.adicionar({
+        ...custosCena.quadro,
+        sombra,
+        atualizada,
         passo: sim.tick,
         modo,
         fisica,

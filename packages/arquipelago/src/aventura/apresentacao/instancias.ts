@@ -1,4 +1,5 @@
 import type { Instancia, Ponto, Posicao } from '../contratos'
+import type { CustosDaCena } from '../diagnostico/custos'
 
 type Item = Instancia & { oculta?: boolean; distante?: boolean }
 interface Grupo {
@@ -35,6 +36,7 @@ interface Vista {
 }
 
 import * as T from 'three'
+import { atualizarMatriz, enviarFaixa } from './matrizes'
 import { agrupar } from './setores'
 
 const { hypot, max, min, abs } = Math
@@ -55,7 +57,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     return traco < 3 - limiteAngular
   }
   const maior = Math.max(...perfis.map((p) => p.detalhe))
-  function makeBatches() {
+  function* lotes() {
     for (const [id, b] of Object.entries(batch)) {
       const modelo = files[id]
       const geometria = modelo?.frames[0]
@@ -88,6 +90,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
         grupo.troncos.count = 0
         scene.add(grupo.troncos)
       }
+      yield 'lotes'
     }
   }
   let lastX = 9e5,
@@ -100,6 +103,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
   function atualizar(
     cam: T.Camera,
     { user, yaw, editing, editI, mission, projetos, qualidade, camDirty, mirante }: Vista,
+    custos?: CustosDaCena,
   ) {
     cam.updateMatrixWorld()
     const mudou =
@@ -129,7 +133,11 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     observado?.limpar()
     for (const b of grupos) {
       if (b.troncos) b.troncos.count = 0
-      let m = b.mesh,
+      const m = b.mesh
+      let inicio = Infinity,
+        fim = 0,
+        inicioTronco = Infinity,
+        fimTronco = 0,
         n = 0,
         nearest = 99999
       for (const setor of b.setores) {
@@ -139,6 +147,7 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
           (abs(setor.x - user.x) > setor.margem || abs(setor.z - user.z) > setor.margem)
         )
           continue
+        const antes = n + (b.troncos?.count ?? 0)
         for (const a of setor.itens) {
           if (
             !a.visible ||
@@ -200,29 +209,36 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
               a.y + a.h > mix(user.y + 0.85, cam.position.y, t) - (a.oculta ? 0.43 : 0.15)
             if (a.oculta) {
               if (a.collider && b.troncos) {
-                b.troncos.setMatrixAt(b.troncos.count++, a.m)
+                const k = b.troncos.count++
+                if (atualizarMatriz(b.troncos, k, a.m)) {
+                  inicioTronco = min(inicioTronco, k)
+                  fimTronco = k + 1
+                }
                 if (observado?.item === a) observado.mostrar(true)
               }
               continue
             }
           }
           nearest = min(nearest, d)
-          m.setMatrixAt(n++, a.m)
+          if (atualizarMatriz(m, n, a.m)) {
+            inicio = min(inicio, n)
+            fim = n + 1
+          }
+          n++
           if (observado?.item === a) observado.mostrar(false)
         }
+        custos?.setor(setor.x, setor.z, setor.itens.length, n + (b.troncos?.count ?? 0) - antes)
       }
       if (b.troncos) {
         b.troncos.visible = b.troncos.count > 0
-        if (b.troncos.visible) b.troncos.instanceMatrix.needsUpdate = true
+        const enviadas = enviarFaixa(b.troncos, inicioTronco, fimTronco)
+        if (custos) custos.quadro.matrizes += enviadas
       }
       m.castShadow = nearest < (m.castShadow ? 1000 : 940)
       m.count = n
       m.visible = !!n
-      if (n) {
-        m.instanceMatrix.clearUpdateRanges()
-        m.instanceMatrix.addUpdateRange(0, n * 16)
-        m.instanceMatrix.needsUpdate = true
-      }
+      const enviadas = enviarFaixa(m, inicio, fim)
+      if (custos) custos.quadro.matrizes += enviadas
     }
   }
 
@@ -230,7 +246,12 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
     observar: (alvo: Observacao | null | undefined) => {
       observado = alvo
     },
-    montar: makeBatches,
+    lotes,
+    montar() {
+      for (const _ of lotes()) {
+        /* Uso síncrono no laboratório. */
+      }
+    },
     atualizar,
     distancia: (u: Ponto) => abs(u.x - lastX) + abs(u.z - lastZ),
   }

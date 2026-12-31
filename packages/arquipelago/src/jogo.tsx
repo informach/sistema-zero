@@ -40,6 +40,7 @@ import { criarGerenteTempo } from './sistemas/gerente-tempo'
 import { trocarItensAntigos } from './sistemas/itens'
 import { lerNaAbertura } from './sistemas/leitura-inicial'
 import { salvamentoPausado } from './sistemas/pausa'
+import { fechamentosPorPerfil } from './sistemas/salvamento/fechamentos'
 import { criarFilaDeSalvamento, type FilaDeSalvamento } from './sistemas/salvar'
 import { criarSessaoTempo } from './sistemas/sessao-tempo'
 
@@ -54,26 +55,17 @@ const QUARTO_VAZIO = { theme: 'padrao', placedItems: [], pet: null }
 
 // A desmontagem do React é síncrona, mas a última gravação no IndexedDB pode
 // continuar por mais alguns quadros. Só a reabertura deste perfil deve aguardar.
-const fechamentos = new Map<string, Promise<void>>()
+const fechamentos = fechamentosPorPerfil()
 const chaveDePerfil = (p: Plataforma) => `${p.publico}:${p.perfil.id}`
 
 function fecharFila(plataforma: Plataforma, fila: FilaDeSalvamento) {
   const perfil = chaveDePerfil(plataforma)
-  const fim = fila
-    .parar()
-    .catch((erro) => {
-      plataforma.relatarErro(erro, 'salvamento')
-    })
-    .finally(() => {
-      if (fechamentos.get(perfil) === fim) fechamentos.delete(perfil)
-    })
-  fechamentos.set(perfil, fim)
+  fechamentos.registrar(perfil, fila.parar(), (erro) => plataforma.relatarErro(erro, 'salvamento'))
 }
 
 async function carregar(plataforma: Plataforma): Promise<Situacao> {
   const perfil = chaveDePerfil(plataforma)
-  const fechamento = fechamentos.get(perfil)
-  if (fechamento) await fechamento
+  await fechamentos.aguardar(perfil)
   const acessoResp = await lerNaAbertura(plataforma.servico, '/acesso')
   if (acessoResp.status !== 200) throw new Error(`acesso ${acessoResp.status}`)
   const acesso = AcessoSchema.parse(acessoResp.corpo)
@@ -124,29 +116,24 @@ async function carregar(plataforma: Plataforma): Promise<Situacao> {
   })
   if (!acesso.somenteLeitura) {
     const armazem = await criarArmazemDeSalvamento(perfil)
-    let rascunhoInicial: Awaited<ReturnType<typeof armazem.ler>>
     try {
-      rascunhoInicial = await armazem.ler()
-    } catch (erro) {
-      armazem.fechar()
-      throw erro
-    }
-    fila = criarFilaDeSalvamento({
-      conferirOperacoes: true,
-      servico: plataforma.servico,
-      guardadoInicial: guardado,
-      rascunhoInicial,
-      armazem,
-      aoAdotar: (g) => {
-        loja.getState().adotar(g)
-      },
-      aoSituacao: (s) => loja.getState().definirSituacaoSalvamento(s),
-      aoErro: (e) => plataforma.relatarErro(e, 'salvamento'),
-    })
-    try {
+      const rascunhoInicial = await armazem.ler()
+      fila = criarFilaDeSalvamento({
+        conferirOperacoes: true,
+        servico: plataforma.servico,
+        guardadoInicial: guardado,
+        rascunhoInicial,
+        armazem,
+        aoAdotar: (g) => {
+          loja.getState().adotar(g)
+        },
+        aoSituacao: (s) => loja.getState().definirSituacaoSalvamento(s),
+        aoErro: (e) => plataforma.relatarErro(e, 'salvamento'),
+      })
       await fila.retomarOperacoes()
     } catch (erro) {
-      await fila.parar()
+      if (fila) await fila.parar()
+      else armazem.fechar()
       throw erro
     }
   }

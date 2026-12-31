@@ -1,4 +1,4 @@
-import { construirParque } from '../brinquedos'
+import { construirAtracoes, type construirParque } from '../brinquedos'
 import { abrirVisita } from '../parque/visita'
 import type { CicloDeQuadros, VistaDasIlhas } from './estado-da-cena'
 import type {
@@ -27,11 +27,11 @@ interface Estado {
   rotina: Pick<RotinaDoJogador, 'cuidados'>
   visao: Pick<VistaDasIlhas, 'zoom' | 'pitch'>
 }
-export function montarParque(
+export function* montarParque(
   { cena, mundo, tela, perfil, g, opts, save, sincronizar }: Parque,
   { atividade, ciclo, comandos, indicadores, rotina, visao }: Estado,
 ) {
-  const parque = construirParque(cena)
+  const parque = yield* construirAtracoes(cena)
   parque.abrir(!!g.castelo, g.castelo === 2)
   const visitaParque = abrirVisita({
     mundo: { ...mundo, parque },

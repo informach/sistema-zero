@@ -50,3 +50,19 @@ test('não mistura o tempo de dois dias no mesmo evento', async () => {
   ])
   armazem.fechar()
 })
+
+test('suspensão e relógio atrasado preservam IDs de eventos fechados na virada de São Paulo', async () => {
+  const perfil = crypto.randomUUID()
+  const a = await criarArmazemDeTempo(perfil)
+  try {
+    for (const iso of ['2026-10-28T02:59:58Z', '2026-10-28T09:00:00+02:00', '2026-10-28T02:59:59Z'])
+      await a.somarSegundo(new Date(iso))
+    await a.fecharPendentes()
+    const eventos = await a.listar()
+    expect(new Set(eventos.map((e) => e.id)).size).toBe(3)
+    expect(eventos.map((e) => e.dia).sort()).toEqual(['2026-10-27', '2026-10-27', '2026-10-28'])
+    expect(eventos.every((e) => e.segundos === 1 && e.fechado)).toBeTrue()
+  } finally {
+    a.fechar()
+  }
+})

@@ -1,21 +1,24 @@
 import type { carregarLumis } from '../lumisDaPraca'
 import type { carregarAcervo } from '../recursos/acervo'
-import { etapasDeMontagem } from '../recursos/etapas'
+import { type Etapa, etapasDeMontagem, type PerfilDaMontagem } from '../recursos/etapas'
 
 type Luzes = Awaited<ReturnType<typeof carregarLumis>>
 type Carga = Awaited<ReturnType<typeof carregarAcervo>>
 type Diagnostico = typeof import('../inspecao')
+type Partes = Iterable<string> | void
 interface Montagem {
   signal: AbortSignal
   setup(): () => Promise<void> | undefined
-  terreno(i: 0 | 1): void
-  parque(): void
+  terreno(i: 0 | 1): Partes
+  parque(): Partes
+  lotes?(): Partes
   projetos(lumi: Luzes): void
   finalizar(
     carga: Carga,
     tempos: ReturnType<typeof etapasDeMontagem>['finalizar'],
     inicio: number,
-    diagnostico?: Diagnostico,
+    diagnostico: Diagnostico | undefined,
+    fatias: PerfilDaMontagem,
   ): void
 }
 export function iniciarQuadros(
@@ -38,34 +41,38 @@ export function prepararMontagem(m: Montagem, criarEtapas = etapasDeMontagem) {
     const inicio = performance.now()
     const etapas = criarEtapas(signal)
     const esperar = m.setup()
-    // Uma perda pode acontecer em qualquer cessão ao navegador, antes do primeiro quadro.
-    for (const etapa of ['cena', 'faisca', 'bosque', 'parque', 'projetos'] as const) {
-      await etapas.avancar(etapa)
+    // O contexto pode cair em qualquer cessão, inclusive dentro de uma ilha.
+    async function confirmar(pausa: Promise<void>) {
+      await pausa
+      signal.throwIfAborted()
       let bloqueio = esperar()
       while (bloqueio) {
         await bloqueio
         signal.throwIfAborted()
+        etapas.retomar()
         bloqueio = esperar()
       }
-      signal.throwIfAborted()
-      switch (etapa) {
-        case 'cena':
-          m.terreno(0)
-          break
-        case 'faisca':
-          m.terreno(1)
-          break
-        case 'bosque':
-          m.parque()
-          break
-        case 'parque':
-          m.projetos(lumi)
-          break
-        case 'projetos':
-          m.finalizar(carga, etapas.finalizar, inicio, diagnostico)
-          break
+    }
+    async function montar(etapa: Etapa, partes: Partes) {
+      if (!partes) return
+      for (const parte of partes) {
+        const pausa = etapas.parte(etapa, parte)
+        if (pausa) await confirmar(pausa)
+        signal.throwIfAborted()
       }
     }
+    await confirmar(etapas.avancar('cena'))
+    await montar('faisca', m.terreno(0))
+    await confirmar(etapas.avancar('faisca'))
+    await montar('bosque', m.terreno(1))
+    await confirmar(etapas.avancar('bosque'))
+    await montar('parque', m.parque())
+    await confirmar(etapas.avancar('parque'))
+    m.projetos(lumi)
+    await confirmar(etapas.avancar('projetos'))
+    await montar('finalizacao', m.lotes?.())
+    signal.throwIfAborted()
+    m.finalizar(carga, etapas.finalizar, inicio, diagnostico, etapas.perfil)
   }
   return { iniciar }
 }
