@@ -136,3 +136,14 @@ test('preferências conferem a sessão e fazem só uma ida ao Members por ação
     expect(requests - count).toBe(1)
   }
 })
+
+test('uma aba da sessão anterior não consulta mais os sete dias', async () => {
+  const before = requests
+  const req = new Request('https://test.invalid/api/familia/experimentar?status=1', {
+    headers: { 'x-sz-session': 'anterior' },
+  })
+  const res = await GET(req, undefined)
+  expect(res.status).toBe(409)
+  expect(await res.json()).toEqual({ error: { code: 'SESSION_CHANGED' } })
+  expect(requests).toBe(before)
+})

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import { toolInBand, toolOpensAtBand } from '../src/lib/tool-opens-at'
 import { kidsTools, kidsToolsInBand, staffTools } from './learner-tools-fixtures'
 import { naFaixa } from './support/plataforma'
@@ -11,8 +11,9 @@ await fingirNavegacao({
   usePathname: () => '/molda',
   useRouter: () => ({ refresh() {} }),
 })
-const { EstudioSemBlocos, FerramentaDeOutraFaixa, FerramentaForaDoAcesso, fraseDaComunidade } =
-  await import('../src/components/kids/ferramenta-fechada')
+const { EstudioSemBlocos, FerramentaDeOutraFaixa, FerramentaForaDoAcesso } = await import(
+  '../src/components/kids/ferramenta-fechada'
+)
 afterEach(cleanup)
 
 const FERRAMENTAS = ['estudio', 'pinta', 'molda', 'pensa'] as const
@@ -36,46 +37,22 @@ describe('a faixa vem da política das faixas, nunca digitada', () => {
 })
 
 describe('fora do acesso da conta', () => {
-  test('até o Explorador: mostrar para um adulto, sem a oferta', () => {
-    for (const faixa of ['faisca', 'explorador'] as const) {
-      const { container } = render(<FerramentaForaDoAcesso ferramenta="molda" />, {
-        wrapper: naFaixa(faixa),
-      })
-      expect(screen.getByRole('heading', { name: 'O Molda ainda não abre para você' })).toBeTruthy()
-      expect(screen.getByRole('button', { name: 'Mostrar para um adulto' })).toBeTruthy()
-      expect([faixa, externo()]).toEqual([faixa, null])
-      expect(container.textContent).not.toMatch(/assinatura|R\$|Comunidade/)
-      cleanup()
+  test('nenhuma faixa vê oferta ou convite para comprar ao abrir uma ferramenta sem acesso', () => {
+    for (const faixa of AGE_BANDS) {
+      for (const ferramenta of FERRAMENTAS) {
+        const { container } = render(<FerramentaForaDoAcesso ferramenta={ferramenta} />, {
+          wrapper: naFaixa(faixa),
+        })
+        expect(screen.getByRole('heading', { name: /não está disponível agora/ })).toBeTruthy()
+        for (const link of screen.getAllByRole('link', { name: 'Voltar para Criar' }))
+          expect(link.getAttribute('href')).toBe('/criar')
+        expect(externo()).toBeNull()
+        expect(container.textContent).not.toMatch(
+          /assinatura|R\$|Comunidade|comprar|tudo liberado/i,
+        )
+        cleanup()
+      }
     }
-  })
-
-  test('do Construtor em diante: o que tem dentro e o caminho da Comunidade, com o endereço medido', () => {
-    for (const ferramenta of FERRAMENTAS) {
-      render(<FerramentaForaDoAcesso ferramenta={ferramenta} />, { wrapper: naFaixa('arquiteto') })
-      expect(screen.getByRole('heading', { name: 'O que tem dentro' })).toBeTruthy()
-      expect(screen.getAllByRole('listitem')).toHaveLength(3)
-      expect(externo()).toBe(
-        `https://sistemazero.com.br/kids/comunidade-dos-criadores/oferta/continuar?utm_source=plataforma&utm_medium=app&utm_content=ferramenta-${ferramenta}&lugar=crianca-produto-fechado`,
-      )
-      cleanup()
-    }
-  })
-
-  test('o Construtor e o Inventor passam por "Um adulto está aqui"; o Realizador já é adulto', () => {
-    for (const faixa of ['construtor', 'inventor'] as const) {
-      render(<FerramentaForaDoAcesso ferramenta="pinta" />, { wrapper: naFaixa(faixa) })
-      expect([faixa, externo()]).toEqual([faixa, null])
-      fireEvent.click(screen.getByRole('button', { name: 'Ver com o meu responsável' }))
-      expect(
-        screen.getByRole('link', { name: 'Um adulto está aqui' }).getAttribute('href'),
-      ).toContain('utm_content=ferramenta-pinta')
-      cleanup()
-    }
-    const { container } = render(<FerramentaForaDoAcesso ferramenta="pinta" />, {
-      wrapper: naFaixa('realizador'),
-    })
-    expect(screen.getByRole('link', { name: 'Conhecer a Comunidade' })).toBeTruthy()
-    expect(container.textContent).not.toContain('responsável')
   })
 
   test('quem já usava lê que o que fez continua guardado, em todas as faixas', () => {
@@ -91,19 +68,22 @@ describe('fora do acesso da conta', () => {
     }
   })
 
-  test('as frases não prometem tudo de uma vez e seguem a Light Copy', () => {
-    expect(fraseDaComunidade('pensa', 'arquiteto', 'visionario')).toBe(
-      'Na Comunidade, cada faixa traz ferramentas novas. O Pensa chega na faixa Visionário. Chame o seu responsável para ver com você como entrar na Comunidade.',
-    )
-    for (const ferramenta of FERRAMENTAS)
-      for (const frase of [
-        fraseDaComunidade(ferramenta, 'construtor'),
-        fraseDaComunidade(ferramenta, 'realizador', null, true),
-      ])
-        expect({ frase, ruim: /[!?—–]|tudo liberado/iu.test(frase) }).toEqual({
-          frase,
-          ruim: false,
-        })
+  test('ao retomar criações, a ajuda respeita a autonomia da faixa', () => {
+    for (const faixa of AGE_BANDS) {
+      render(<FerramentaForaDoAcesso ferramenta="molda" earned />, { wrapper: naFaixa(faixa) })
+      if (faixa === 'realizador') {
+        expect(screen.getByRole('link', { name: 'Consultar ajuda' }).getAttribute('href')).toBe(
+          '/como-fazer',
+        )
+        expect(screen.queryByRole('button', { name: /responsável|família/ })).toBeNull()
+      } else {
+        expect(
+          screen.getByRole('button', { name: /Pedir ajuda|Avisar meu responsável/ }),
+        ).toBeTruthy()
+      }
+      expect(externo()).toBeNull()
+      cleanup()
+    }
   })
 })
 

@@ -37,6 +37,9 @@ async function trial(request: Request) {
   const hidden = () => NextResponse.json({ state: 'hidden' }, { headers })
   if (!session?.regularSessionId || session.act || session.activeProfile || session.kids)
     return hidden()
+  const page = request.headers.get('x-sz-session')
+  if (page !== null && page !== session.regularSessionId)
+    return Response.json({ error: { code: 'SESSION_CHANGED' } }, { status: 409, headers })
   const query = new URL(request.url).searchParams
   async function read(operation?: string) {
     const response = await shell.gateway.gatewayFetch<Semana>('/members/parents/family-trial', {

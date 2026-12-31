@@ -39,3 +39,18 @@ test('volta à trilha ou atividade pedida e ignora next duplicado', () => {
   }
   expect(entryRedirect(student, ['/trilhas', '/atividades'])).toBe('/')
 })
+
+test('o link do Arquipélago volta ao jogo após a entrada, sem aceitar outros destinos', () => {
+  expect(entryRedirect(null, '/arquipelago')).toBeNull()
+  expect(entryRedirect(student, '/arquipelago')).toBe('/arquipelago')
+  expect(entryRedirect(student, '/arquipelago?next=/pais#teste')).toBe('/arquipelago')
+  for (const destino of [
+    '/arquipelago/admin',
+    '/arquipelago/../pais',
+    '/arquipelago%2f..%2fpais',
+    '//outro.example/arquipelago',
+    '/api/arquipelago/acesso',
+  ]) {
+    expect(entryRedirect(student, destino)).toBe('/')
+  }
+})

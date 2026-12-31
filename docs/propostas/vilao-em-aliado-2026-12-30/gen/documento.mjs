@@ -53,6 +53,16 @@ ${CASA.map((f) => `| ${f.quando} | ${f.nome} |`).join('\n')}
 | Tenho uma dúvida que o curso não respondeu | Travou em algum ponto? |
 
 ${CASA.map((f) => ficha(f)).join('\n')}
+## Como entram no admin
+
+As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 425 ideias dentro. Quem cadastra o curso só diz onde cada uma aparece. As telas estão na página 9 do canvas.
+
+- **Na página do curso:** no admin, abra o curso e a aba “Ferramentas”. Ligue as que o curso usa, arraste para mudar a ordem e escreva o título. Embaixo fica a prévia. Vale assim que salvar.
+- **Dentro de uma aula:** abra a aula, escolha a parte, toque em “Adicionar conteúdo” e em “Ferramenta do curso”. Depois escolha qual. Neste curso são duas: “Criar um jogo” na aula 5, parte 4, depois da atividade, e “Plano Telas Aliadas” na aula 10, na parte “O dia em que você não pode parar”.
+- **É a mesma ferramenta nos dois lugares.** O jogo criado na aula 5 e o plano montado na aula 10 aparecem depois na página do curso.
+- **Usar é escolha da pessoa.** A ferramenta não entra em “Para avançar”.
+- **As atividades das aulas não mudam de cadastro:** continuam como “Exploração interativa”, dentro da aula.
+
 ## O que a gente já tem e reaproveita
 
 | O que já existe | Onde entra | O que falta fazer |
@@ -65,7 +75,7 @@ ${FORA.map(([t, s]) => `- **${t}.** ${s}`).join('\n')}
 
 ## O Jogo de Treino: no vídeo, na atividade e num curso próprio
 
-Neste curso, a pessoa **usa** um jogo: escolhe por cartões e joga com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina monta um bem simples em “Criar um jogo”. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
+Neste curso, a pessoa **usa** um jogo: responde três perguntas, e o jogo sai pronto pra jogar com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina tem os jogos de “Criar um jogo”, que mudam com o assunto, a habilidade, como ele tá hoje e a idade. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
 
 Desde 31/12/2026, todo adulto da Família começa no Estúdio com o pacote essencial do Jogo de Treino, com 16 blocos. Os três jogos do vídeo cabem nele: a regra secreta das caixas, o caminho do robô e a história da Nina. Quando mudar o pacote, conferir se os três continuam possíveis (o teste do pacote está em packages/studio).
 
@@ -96,6 +106,7 @@ ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
 - “Criar um jogo” usa o motor do Jogo de Treino, gerado por script com conferência, para não virar uma cópia que envelhece.
+- As ferramentas do curso ficam num campo do curso (quais, em que ordem e o título), com uma lista fechada das que a plataforma tem. Serve para qualquer curso. Na aula, é um tipo de bloco novo, que guarda só qual ferramenta é. O arquivo da aula leva o bloco, e a importação aceita.
 - O filho não recebe nota, e a tela não promete resultado na escola.
 
 ## Para quem atende

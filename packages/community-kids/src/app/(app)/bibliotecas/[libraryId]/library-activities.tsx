@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/activity-attempts/catalogue-page'
 import { useCataloguePage } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import { Botao, Recado } from '@sistemazero/member-shell/components/kids'
 import { useLearningEntry } from '@sistemazero/member-shell/components/learning-entry'
 import { pageSessionId } from '@sistemazero/member-shell/lib/session-fetch'
 import dynamic from 'next/dynamic'
@@ -25,6 +26,7 @@ import { separarLaboratorios } from '@/components/kids/bibliotecas/separar-labor
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
 import type { RoteiroDoMapa } from '@/components/kids/computacao/primeiras-paradas'
 import { enderecoDaAtividade, origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
+import { PedirAjuda } from '@/components/kids/moldura/pedir-ajuda'
 
 // No acesso direto, enviar a referência deste módulo no primeiro trecho do
 // HTML, enquanto o servidor ainda confere o acervo. Não iniciar outra leitura.
@@ -139,6 +141,7 @@ export function LibraryActivities({
       const inicial = !cursor ? primeira.current : undefined
       primeira.current = undefined
       const response = await (inicial ?? lerAcervo(libraryId, cursor, signal))
+      if (response.status === 403) throw new Error('Acesso à biblioteca indisponível')
       if (!response.ok) throw new Error('Não deu para abrir a biblioteca agora.')
       return ActivityCataloguePageSchema.parse(await response.json())
     },
@@ -162,6 +165,24 @@ export function LibraryActivities({
     return { items: paradas, labs }
   }, [all, libraryId, origem])
   const computacao = useMemo(() => (items ? ordemDosJogos(items) : null), [items])
+  if (!catalog.page && catalog.error === 'Acesso à biblioteca indisponível')
+    return (
+      <Recado
+        daPagina
+        titulo="Esta biblioteca não está disponível agora"
+        ouvir={['Esta biblioteca não está disponível agora. Você pode voltar às trilhas.']}
+        acoes={
+          <>
+            <PedirAjuda topic="library" />
+            <Botao papel="outro" como="a" href="/trilhas">
+              Voltar às trilhas
+            </Botao>
+          </>
+        }
+      >
+        Você pode escolher outra atividade nas trilhas.
+      </Recado>
+    )
   if (desenho?.materia === 'computacao' && !catalog.page && !catalog.error)
     return <MapaComputacao espera />
   // Só o catálogo completo confirma o mapa. Se o roteiro mudou, conservar a lista,

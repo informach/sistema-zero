@@ -13,6 +13,7 @@ import { PreferenciasDeUsoNoHtml } from '@/components/familia/account/como-prefi
 import { BandNamesProvider } from '@/components/familia/band-names-provider'
 import { PilotoDaFamilia } from '@/components/familia/crianca/piloto-da-familia'
 import { FaixaDaEquipe } from '@/components/familia/estados/faixa-da-equipe'
+import { ContaComKids } from '@/components/familia/home/conta-com-kids'
 import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
 import { readFrameChildren } from '@/server/family-children'
@@ -124,7 +125,9 @@ async function Moldura({
               ativa={ownAccount && Boolean(getEnv().ELEVENLABS_API_KEY)}
             >
               <PilotoDaFamilia value={ownAccount && pilotoMural(process.env)}>
-                {children}
+                <ContaComKids viewer={ownAccount && frame.temCrianca ? session.id : null}>
+                  {children}
+                </ContaComKids>
               </PilotoDaFamilia>
             </VozDaAplicacao>
           </PintaAccountSession>

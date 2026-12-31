@@ -3,14 +3,10 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import {
   Botao,
-  Cartao,
   type CorDeFuncao,
   Foto,
   type Icone,
-  Linha,
-  Lista,
   Recado,
-  TituloDaParte,
 } from '@sistemazero/member-shell/components/kids'
 import { defaultBandName } from '@sistemazero/member-shell/lib/learner-tools'
 import {
@@ -31,13 +27,13 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { comLugar, comunidadeContinuarUrl } from '@/lib/links'
+
 import { KidsBand } from './kids-band'
 import { AltoDaPagina } from './moldura/alto-da-pagina'
-import { ChamarAdulto } from './moldura/chamar-adulto'
+
 import { useFaixa } from './moldura/faixa'
+import { PedirAjuda } from './moldura/pedir-ajuda'
 import { PortaDaGaleria } from './moldura/porta-da-galeria'
-import { VerComAdulto } from './moldura/ver-com-adulto'
 import { voltarPara } from './nav'
 
 /**
@@ -130,105 +126,44 @@ function Arte({ de }: { de: string }) {
   return <Foto src={`/ilustra/explorador/${de}.svg`} />
 }
 
-/** O que a pessoa lê no cartão da Comunidade: o que ela ganha lá, sem prometer outra faixa. */
-export function fraseDaComunidade(
-  ferramenta: FerramentaDaPorta,
-  faixa: AgeBand | null,
-  opensAt: AgeBand | null = null,
-  earned = false,
-): string {
-  const { nome, guardado } = PORTA[ferramenta]
-  const veja =
-    faixa === 'realizador'
-      ? 'Veja como entrar na Comunidade.'
-      : 'Chame o seu responsável para ver com você como entrar na Comunidade.'
-  if (earned)
-    return `O ${nome} já faz parte das suas ferramentas. ${guardado} Com a assinatura, ele volta a abrir para você. ${veja}`
-  const chega = opensAt ? ` O ${nome} chega na faixa ${defaultBandName(opensAt)}.` : ''
-  return `Na Comunidade, cada faixa traz ferramentas novas.${chega} ${veja}`
-}
-
-/** A conta não tem a ferramenta. */
 export function FerramentaForaDoAcesso({
   ferramenta,
   opensAt = null,
   earned = false,
 }: {
   ferramenta: FerramentaDaPorta
-  /** A faixa em que ela chega (`toolOpensAtBand`), quando ainda está à frente. */
   opensAt?: AgeBand | null
-  /** Já fazia parte das ferramentas: a tela diz que o que a pessoa fez continua guardado. */
   earned?: boolean
 }) {
-  const faixa = useFaixa()
-  const { nome, faria, arte, guardado, dentro } = PORTA[ferramenta]
-  if (faixa === 'faisca' || faixa === 'explorador') {
-    const titulo = earned
-      ? `O ${nome} não abre para você agora`
-      : `O ${nome} ainda não abre para você`
-    const texto = `${earned ? guardado : faria} Mostre esta tela para um adulto.`
-    return (
-      <Pagina nome={nome} frase={`${titulo}.`}>
-        <Recado
-          daPagina
-          titulo={titulo}
-          figura={<Arte de={arte} />}
-          ouvir={[`${titulo}.`, texto]}
-          acoes={
-            <>
-              <ChamarAdulto rotulo="Mostrar para um adulto" />
-              <VoltarParaCriar />
-            </>
-          }
-        >
-          {texto}
-        </Recado>
-      </Pagina>
-    )
-  }
-  const titulo = `O ${nome} faz parte da Comunidade dos Criadores`
+  const { nome, arte, guardado } = PORTA[ferramenta]
+  if (!earned && opensAt)
+    return <FerramentaDeOutraFaixa ferramenta={ferramenta} opensAt={opensAt} />
+  const titulo = `O ${nome} não está disponível agora`
+  const texto = earned
+    ? `${guardado} Você pode voltar para Criar e escolher outra ferramenta.`
+    : 'Volte para Criar e escolha outra ferramenta.'
   return (
-    <Pagina nome={nome} frase={`${titulo}.`}>
-      <div className="grid items-start gap-(--fx-vao) lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <Cartao
-          como="section"
-          aria-labelledby="ferramenta-fechada"
-          className="flex flex-col gap-[calc(var(--fx-vao)*0.6)]"
-        >
-          <Arte de={arte} />
-          <h2 id="ferramenta-fechada" className="kz-secao">
-            {titulo}
-          </h2>
-          <p className="kz-apoio">{fraseDaComunidade(ferramenta, faixa, opensAt, earned)}</p>
-          <div className="kz-acoes justify-start">
-            <VerComAdulto
-              href={comLugar(
-                comunidadeContinuarUrl(`ferramenta-${ferramenta}`),
-                'crianca-produto-fechado',
-              )}
-            />
+    <Pagina nome={nome} frase={titulo}>
+      <Recado
+        daPagina
+        titulo={titulo}
+        figura={<Arte de={arte} />}
+        ouvir={[titulo, texto]}
+        acoes={
+          <>
+            {earned ? (
+              <PedirAjuda topic={ferramenta === 'estudio' ? 'studio' : ferramenta} />
+            ) : null}
             <VoltarParaCriar />
-          </div>
-        </Cartao>
-        <section
-          aria-labelledby="ferramenta-dentro"
-          className="flex flex-col gap-[calc(var(--fx-vao)*0.6)]"
-        >
-          <TituloDaParte id="ferramenta-dentro" ouvir={null}>
-            O que tem dentro
-          </TituloDaParte>
-          <Lista>
-            {dentro.map(([icone, cor, texto]) => (
-              <Linha key={texto} icone={icone} cor={cor} nome={texto} />
-            ))}
-          </Lista>
-        </section>
-      </div>
+          </>
+        }
+      >
+        {texto}
+      </Recado>
     </Pagina>
   )
 }
 
-/** A conta tem, mas a ferramenta chega noutra faixa. */
 export function FerramentaDeOutraFaixa({
   ferramenta,
   opensAt,

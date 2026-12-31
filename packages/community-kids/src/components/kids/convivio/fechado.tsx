@@ -90,7 +90,7 @@ function AindaNaoAbre({ lugar }: { lugar: 'Mural' | 'Clube' }) {
         faisca
           ? 'Um adulto pode ver com você.'
           : jovem
-            ? `Seus jogos continuam guardados. Com a Comunidade dos Criadores, o ${lugar} abre para você ${lugar === 'Mural' ? 'mostrar e comentar' : 'conversar'}.`
+            ? 'Seus jogos continuam guardados. Você pode voltar ao Estúdio para continuar criando.'
             : 'Seus jogos continuam guardados, e você pode mostrar para a sua família.'
       }
     >

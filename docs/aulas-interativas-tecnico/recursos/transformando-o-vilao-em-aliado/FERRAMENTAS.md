@@ -274,18 +274,18 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 ### Criar um jogo
 
 - **Pra quê:** Usar o assunto que ele adora pra exercitar uma coisa que ele precisa.
-- **A tela permite:** Ver na hora o que sobrou ou faltou e tentar de novo.
-- **O filho exercita:** O que a pessoa escolher: conta, planejamento, padrão, dedução, calma pra responder ou falar do que sente.
-- **Onde isso ajuda:** Na conta de cabeça, no caminho mais curto, numa sequência ou numa conversa sobre o que ele sentiu.
+- **A tela permite:** Ver na hora o que deu certo, mudar alguma coisa e tentar de novo.
+- **O filho exercita:** O que a pessoa escolher: memória, atenção, controle do impulso, persistência, planejamento, flexibilidade, explicar como pensou, raciocínio ou lidar com o que sente.
+- **Onde isso ajuda:** Depende da habilidade. A memória ajuda quando ele recebe dois pedidos de uma vez, e o planejamento, num trabalho com várias etapas.
 - **Onde:** Aula 5, depois da atividade. Fica também na página do curso.
 - **Quando:** Vocês têm cinco minutos, e ele topa um desafio.
 - **Quando não usar:** Pra completar a lição. Jogo não é prova escondida.
 - **Como:**
-  1. Escolha o assunto dele, o que vale a pena exercitar e como ele tá hoje.
-  2. Passe o aparelho pra ele e só olhe.
+  1. Escolha o assunto dele, o que vale a pena exercitar e como ele tá hoje. A idade já entra na conta.
+  2. Passe o aparelho pra ele e olhe como ele faz. Alguns jogos são pra vocês dois.
   3. Diga como ele resolveu. Depois deixe que ele mude o jogo.
 - **O que fica guardado:** Os jogos que você criou.
-- **Do que é feita:** O motor do Jogo de Treino, que já funciona no Estúdio.
+- **Do que é feita:** O motor do Jogo de Treino, com cinco peças novas.
 
 ### Plano Telas Aliadas
 
@@ -303,15 +303,26 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 - **O que fica guardado:** Como foi cada tentativa e o que ele fez ou disse.
 - **Do que é feita:** O Plano Telas Aliadas e as respostas de “como foi”, que o curso já tem.
 
+## Como entram no admin
+
+As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 425 ideias dentro. Quem cadastra o curso só diz onde cada uma aparece. As telas estão na página 9 do canvas.
+
+- **Na página do curso:** no admin, abra o curso e a aba “Ferramentas”. Ligue as que o curso usa, arraste para mudar a ordem e escreva o título. Embaixo fica a prévia. Vale assim que salvar.
+- **Dentro de uma aula:** abra a aula, escolha a parte, toque em “Adicionar conteúdo” e em “Ferramenta do curso”. Depois escolha qual. Neste curso são duas: “Criar um jogo” na aula 5, parte 4, depois da atividade, e “Plano Telas Aliadas” na aula 10, na parte “O dia em que você não pode parar”.
+- **É a mesma ferramenta nos dois lugares.** O jogo criado na aula 5 e o plano montado na aula 10 aparecem depois na página do curso.
+- **Usar é escolha da pessoa.** A ferramenta não entra em “Para avançar”.
+- **As atividades das aulas não mudam de cadastro:** continuam como “Exploração interativa”, dentro da aula.
+
 ## O que a gente já tem e reaproveita
 
 | O que já existe | Onde entra | O que falta fazer |
 |---|---|---|
-| Jogo de Treino, do Estúdio | “Criar um jogo”, na aula 5 e na página do curso | Rodar o motor dentro da atividade, com os desenhos do curso. Mostrar o avião que sobra quando a resposta passa de dez. |
+| Jogo de Treino, do Estúdio | “Criar um jogo”, na aula 5 e na página do curso | Rodar o motor dentro da atividade. Dos 18 jogos, seis já rodam, dois pedem um ajuste e dez pedem cinco peças novas: mostrar e esconder, procurar na cena, tocar na hora certa, ajustar e tentar de novo, e dois no mesmo aparelho. |
 | As 425 ideias por assunto | As frases do fim de cada atividade, “Ideia pra agora” e o plano | Levar o mapa, o nome e a idade pra todas as atividades. O texto tá pronto: cada ideia diz o que a tela permite e sai com “ele” ou com “ela”. |
 | Plano Telas Aliadas | Aula 10 e página do curso | Virar tela da plataforma, pra guardar a frase da pessoa e lembrar por e-mail. |
 | As cinco perguntas, os quatro sinais e os cuidados | “O que isso exercita?” | Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança. |
 | O lugar da prática no curso de finanças | As quatro ferramentas na página do curso | Usar o mesmo espaço, entre o cabeçalho e as aulas. |
+| A tela do curso e o editor de aula, no admin | O cadastro das ferramentas | Uma aba “Ferramentas” no curso, com ligar, ordem e título, e o bloco “Ferramenta do curso” na aula. As telas estão na página 9. |
 | Filhos de “Minha família” | O primeiro passo do mapa | Trazer o nome e a idade de quem já tá cadastrado e perguntar só se é menino ou menina. Quem comprou só o curso preenche os três. |
 | Falar em vez de escrever | O começo, o fim e o plano | Usar nas telas da plataforma. O microfone não funciona dentro do bloco de aula. |
 | E-mails do curso | O lembrete da semana e a pergunta depois de sete dias | Mandar no dia que a pessoa escolheu, com o jeito de parar. |
@@ -325,7 +336,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 
 ## O Jogo de Treino: no vídeo, na atividade e num curso próprio
 
-Neste curso, a pessoa **usa** um jogo: escolhe por cartões e joga com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina monta um bem simples em “Criar um jogo”. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
+Neste curso, a pessoa **usa** um jogo: responde três perguntas, e o jogo sai pronto pra jogar com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina tem os jogos de “Criar um jogo”, que mudam com o assunto, a habilidade, como ele tá hoje e a idade. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
 
 Desde 31/12/2026, todo adulto da Família começa no Estúdio com o pacote essencial do Jogo de Treino, com 16 blocos. Os três jogos do vídeo cabem nele: a regra secreta das caixas, o caminho do robô e a história da Nina. Quando mudar o pacote, conferir se os três continuam possíveis (o teste do pacote está em packages/studio).
 
@@ -370,6 +381,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
 - “Criar um jogo” usa o motor do Jogo de Treino, gerado por script com conferência, para não virar uma cópia que envelhece.
+- As ferramentas do curso ficam num campo do curso (quais, em que ordem e o título), com uma lista fechada das que a plataforma tem. Serve para qualquer curso. Na aula, é um tipo de bloco novo, que guarda só qual ferramenta é. O arquivo da aula leva o bloco, e a importação aceita.
 - O filho não recebe nota, e a tela não promete resultado na escola.
 
 ## Para quem atende

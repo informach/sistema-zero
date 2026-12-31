@@ -3,12 +3,14 @@
 import { ArrowRight, Eye, Mail } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
+import { type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { PageBand, PageBody } from '@/components/community/page'
 import { ChildAvatar, ChildTone, useChildTone } from '@/components/familia/child-tone'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { Vazio } from '@/components/familia/estados'
+import { PedidosKids } from '@/components/familia/home/acesso-kids'
+import { Viewer } from '@/components/familia/home/conta-com-kids'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES, recadoDaCriancaHref, recadoHref } from '@/lib/familia-routes'
 import { plainPreview } from '@/lib/plain-preview'
@@ -99,6 +101,7 @@ export function RecadosView({
   viewerId?: string | null
   children: ReactNode
 }) {
+  const comKids = Boolean(useContext(Viewer) && viewerId)
   const router = useRouter()
   const pathname = usePathname()
   const params = useSearchParams()
@@ -333,12 +336,14 @@ export function RecadosView({
         <PageBand
           tone="conta"
           icon={Mail}
-          kicker="Conversas com a equipe"
+          kicker={comKids ? 'Pedidos e conversas' : 'Conversas com a equipe'}
           title="Recados"
           lead={
-            criancas.length
-              ? 'Responda aos seus recados e acompanhe as conversas das crianças com a equipe.'
-              : 'Encontre as respostas às suas dúvidas e retome a aula de onde parou.'
+            comKids
+              ? 'Veja os pedidos de ajuda do Kids e acompanhe suas conversas com a equipe.'
+              : criancas.length
+                ? 'Responda aos seus recados e acompanhe as conversas das crianças com a equipe.'
+                : 'Encontre as respostas às suas dúvidas e retome a aula de onde parou.'
           }
           actions={
             novosRotulo ? (
@@ -360,18 +365,21 @@ export function RecadosView({
         />
       </div>
       <PageBody className="gap-5 pt-5">
+        {comKids && !selecionado ? <PedidosKids inbox /> : null}
         {vazia ? (
           <div className="sz-card flex flex-wrap items-center gap-4 p-6">
             <div className="flex-1 basis-64 flex flex-col items-start gap-2">
-              <h2 className="sz-h2">Ainda não há recados.</h2>
+              <h2 className="sz-h2">
+                {comKids ? 'Você ainda não tem conversas com a equipe.' : 'Ainda não há recados.'}
+              </h2>
               <p>
                 Na próxima aula, experimente perguntar algo bem específico, como “Entendi o exemplo,
                 mas como posso adaptar essa ideia à minha rotina?”
               </p>
               {criancas.length ? (
                 <p>
-                  Quando uma criança que você acompanha pedir ajuda no Kids, a conversa também
-                  aparece aqui.
+                  As conversas das crianças com a equipe também aparecem aqui quando você tem
+                  permissão para acompanhar.
                 </p>
               ) : null}
               <Link

@@ -22,7 +22,7 @@ function porQueNaoEscreve(
   canReply: boolean,
 ): string | null {
   if (!canInteract)
-    return 'Seu presente permite ver e jogar os projetos. Comentários e reações ficam disponíveis com a Comunidade dos Criadores.'
+    return 'Você pode ver e jogar os projetos. Os comentários e as reações estão desativados para este perfil.'
   if (thread.isLocked) return 'Esta conversa está fechada para novas respostas.'
   return canReply ? null : 'Aqui só a equipe escreve. Você pode reagir!'
 }
