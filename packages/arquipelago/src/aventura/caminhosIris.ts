@@ -17,7 +17,7 @@ export const vinculos = [
   [8, 2, 10, 6, 4, 0, 2, 6, 11, 9, 0, 3, 4, 2, 3, 0],
   [11, 12, 19, 14, 15, 13, 18, 1, 1, 19, 17, 16, 21, 1, 20],
 ]
-export const bilhetes = {
+export const bilhetes: Partial<Record<string, string>> = {
   '0:0': 'A placa da casa guarda a curva do rio. O que vai expor no quintal?',
   '0:1': 'Íris desenhou duas margens nesta praça. O alto pode brilhar sem acordar Búzio.',
   '0:4': 'O cata-vento tem a cor da sua pipa. Veja para onde o vento empurra o salto.',

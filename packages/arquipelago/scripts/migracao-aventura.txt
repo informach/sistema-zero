@@ -1,3 +1,2 @@
 ilhas.js
 inspecao.js
-segundoMapa.js
