@@ -50,8 +50,15 @@ familyBoards.rota=function(c,a,b){
  delay(c,flash,450);
  }
  if(c.setup){
- var count=Math.min(10,level([2,2,3,4,6,7,8,8])+Math.min(2,Math.floor(c.index/2)));
- c.target=D.custom||indices(count).map(function(_,i){return i?random(4):c.offset%4;});play();if(D.preview){c.step=Math.min(1,c.target.length-1);c.hot=c.target[c.step];}
+ var count=level([2,2,3,4,6,7,8,8]);
+ // Uma volta visita as quatro luzes sem sobrepor os números. A rota da criança é preservada.
+ c.target=D.custom||[];
+ while(!D.custom&&c.target.length<count){
+ var lap=mix(indices(4));
+ if(c.target.length&&lap[0]===c.target[c.target.length-1])lap.push(lap.shift());
+ c.target=c.target.concat(lap.slice(0,count-c.target.length));
+ }
+ play();if(D.preview){c.step=Math.min(1,c.target.length-1);c.hot=c.target[c.step];}
  }
  c.q=c.wait?'Olha as luzes acendendo.':L===8?'Repete de trás pra frente.':'Agora repete a rota.';
  var board=box(a,'route');
@@ -67,7 +74,7 @@ familyBoards.rota=function(c,a,b){
  walker.style.setProperty('--fromX',from[0]+'%');walker.style.setProperty('--fromY',from[1]+'%');walker.className+=' walking';}
  var colors=['#ffc228','#37c9ad','#fc7557','#5d8efa'],labels=['Amarela','Verde','Vermelha','Azul'];
  labels.forEach(function(x,i){
- var number=c.wait?c.target.slice(0,c.step+1).lastIndexOf(i):c.pick.lastIndexOf(i);
+ var number=c.wait?c.target.slice(0,c.step+1).lastIndexOf(i):c.pick.lastIndexOf(i);if(c.wait&&number<c.step-c.step%4)number=-1;
  var button=click(board,number>=0?String(number+1):'',function(){
  var next=L===8?c.target[c.target.length-c.pick.length-1]:c.target[c.pick.length];
  if(i!==next){play();return miss('Vamos ver de novo?',function(){play();again(c);});}

@@ -50,10 +50,13 @@ function play(game, level, age, answer, topic, rounds = 1, edit = false, custom)
     stories: [0, 1, 2].map(() => ({
       text: 'Espera',
       feeling: 'E agora?',
-      art: ['talk','help','wait'], options: ['A', 'B', 'C'],
+      art: ['talk', 'help', 'wait'],
+      options: ['A', 'B', 'C'],
       outcomes: ['D', 'E', 'F'],
     })),
-    situations: ['Sua vez'], situationArt: [topic.hero], rule:{items:topic.items,yes:topic.sortBy.yes,label:topic.sortBy.label},
+    situations: ['Sua vez'],
+    situationArt: [topic.hero],
+    rule: { items: topic.items, yes: topic.sortBy.yes, label: topic.sortBy.label },
   }
   let changed
   expect(
@@ -142,6 +145,10 @@ function play(game, level, age, answer, topic, rounds = 1, edit = false, custom)
             )
           break
         case 'rota':
+          if (!changed && !custom) {
+            expect(new Set(c.target.slice(0, 4)).size).toBe(Math.min(4, c.target.length))
+            expect(c.target.every((x, i) => i === 0 || x !== c.target[i - 1])).toBe(true)
+          }
           if (c.wait) tick()
           else
             tap(
