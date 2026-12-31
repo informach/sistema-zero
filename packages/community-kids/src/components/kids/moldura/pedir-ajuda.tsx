@@ -124,7 +124,14 @@ export function PedirAjuda({ topic }: { topic: AccessTopic }) {
         <p className="kz-apoio m-0" role="status">
           {text}
         </p>
-        {small ? <ZappyOuvirButton compacto rotulo="Ouvir recado" textos={[text]} /> : null}
+        {small ? (
+          <ZappyOuvirButton
+            textoLivre={current.state === 'ready'}
+            compacto
+            rotulo="Ouvir recado"
+            textos={[text]}
+          />
+        ) : null}
       </div>
       <div className="kz-acoes flex-wrap">
         {current.state === 'ready' ? (
