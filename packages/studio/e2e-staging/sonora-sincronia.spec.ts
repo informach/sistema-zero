@@ -151,6 +151,8 @@ for (const faixa of ['lenta', 'outra', 'normal', 'antes', 'depois', 'durante'])
           const [musica] = await ver()
           if (antecipada) {
             const contexto = await browser.newContext({
+              hasTouch: true,
+              viewport: { width: 390, height: 844 },
               storageState: { cookies: await p.context().cookies(), origins: [] },
             })
             precoce = await contexto.newPage()
@@ -258,7 +260,7 @@ for (const faixa of ['lenta', 'outra', 'normal', 'antes', 'depois', 'durante'])
             await pagina.getByText('Esta música não está mais aqui', { exact: true }).count(),
           ).toBe(0)
           expect(await pagina.locator('.sonora[data-band]').count()).toBe(0)
-          for (const width of [390, 1440]) {
+          for (const width of [1440, 390]) {
             await pagina.setViewportSize({ width, height: width === 390 ? 844 : 900 })
             await pagina.waitForTimeout(240)
             expect(
@@ -276,7 +278,28 @@ for (const faixa of ['lenta', 'outra', 'normal', 'antes', 'depois', 'durante'])
             larguras: [390, 1440],
           })
           etapa = 'continuar sem recarregar'
-          await continuar.click({ timeout: 5000 })
+          etapa = 'rolar a galeria e tocar em Continuar'
+          const toque = await pagina.context().newCDPSession(pagina)
+          for (let n = 0; n <= 8; n++) {
+            await toque.send('Input.dispatchTouchEvent', {
+              type: n === 0 ? 'touchStart' : 'touchMove',
+              touchPoints: [{ x: 145, y: 585 - n * 40 }],
+            })
+            await pagina.waitForTimeout(48)
+          }
+          await toque.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+          await toque.detach()
+          await pagina.waitForTimeout(750)
+          const livre = await continuar.evaluate((el) => {
+            const r = el.getBoundingClientRect()
+            return [0.1, 0.5, 0.9].every((t) =>
+              el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height * t)),
+            )
+          })
+          registro('rolagem', { livre })
+          await pagina.screenshot({ path: `${RAIZ}/continuar-celular.png`, animations: 'disabled' })
+          expect(livre).toBe(true)
+          await continuar.tap({ timeout: 5000 })
           await pagina
             .getByRole('button', { name: /^Efeitos, casa 1,.*Pulo/i })
             .first()

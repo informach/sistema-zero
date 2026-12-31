@@ -1,4 +1,4 @@
-name: Sonora · Retomar a música na Faísca em staging
+name: Sonora · Rolar e tocar em Continuar no celular
 
 on:
   push:
@@ -62,7 +62,7 @@ jobs:
         env:
           ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
           ACEITE_SPEC: 'sonora-sincronia.spec.ts'
-        run: bunx playwright test --config playwright.aceite-staging.config.ts
+        run: bunx playwright test --config playwright.aceite-staging.config.ts --grep "Sonora lenta"
 
       - name: Apagar as contas do disco
         if: always()
