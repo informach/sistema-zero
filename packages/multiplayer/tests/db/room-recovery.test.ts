@@ -172,6 +172,53 @@ dbTest(
 )
 
 dbTest(
+  'staging: o diário e o checkpoint aguardam a renovação local sem disputar a trava do autor',
+  async () => {
+    const { rig, roomId } = await setup()
+    const owner = (await room(rig, roomId)).process_id
+    const store = new RoomRuntimeStore({
+      db: rig.db.orm,
+      clock: rig.clock.now,
+      processId: owner,
+      stagingRenewal: true,
+    })
+    const locked = Promise.withResolvers<void>()
+    const holder = rig.db.sql.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(hashtextextended(
+        'mp.author:' || audience || ':' || author_profile_id, 0))
+        from multiplayer.rooms where id = ${roomId}`
+      locked.resolve()
+      await tx`select pg_sleep(2.3)`
+    })
+    await locked.promise
+    const batch = (seq: number) =>
+      store.appendJournal({
+        roomId,
+        generation: 1,
+        firstSeq: seq,
+        lastSeq: seq,
+        blob: blob(),
+        commands: [],
+      })
+    const [renewed, journal, checkpoint] = await Promise.allSettled([
+      store.renew(roomId, 1),
+      batch(1),
+      store.recordCheckpoint({ roomId, generation: 1, seq: 1, blob: blob() }),
+      holder,
+    ])
+    expect(renewed).toEqual({ status: 'fulfilled', value: true })
+    expect(journal.status).toBe('fulfilled')
+    expect(checkpoint.status).toBe('fulfilled')
+    expect(await reasonOf(batch(1))).toBe('journal-repeated')
+    await batch(2)
+    expect((await room(rig, roomId)).durable_tick).toBe(2)
+    advance(rig, limits.processLeaseMs + 1)
+    expect(await refusalCode(batch(3))).toBe('STALE_GENERATION')
+  },
+  30_000,
+)
+
+dbTest(
   'processo zumbi: com a posse vencida ou depois da eleição, o antigo não grava nem confirma nada',
   async () => {
     const { rig, a, store, roomId } = await setup()

@@ -39,7 +39,11 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   `RoomRuntimeStore.renew` admite até 3,5 s. O banco aguardava `WalSync` ou `WALWrite` no commit
   da transação anterior. A trava do anfitrião, a releitura após troca de anfitrião, o diário,
   os pedidos da tela e produção continuam com 1,5 s. A posse de 10 s e a geração não mudam.
-  Conferir `tests/db/room-owner.test.ts`, `room.lease_renew_failed` e `room.lock_holder`.
+  O diário e o ponteiro de checkpoint da mesma sala esperam as gravações internas anteriores
+  fora do pool. A renovação entra de imediato. Cada transação relê a sala sob as travas e só
+  confirma o lote depois do commit. A fila local não coordena processos diferentes nem cobre R2.
+  Conferir `tests/db/room-owner.test.ts`, `tests/db/room-recovery.test.ts`,
+  `room.lease_renew_failed`, `room.journal_failed`, `room.checkpoint_failed` e `room.lock_holder`.
 - **Gatilhos de guarda (migration 0002, `--custom`).** O vínculo da publicação na sala é imutável,
   sala fechada não muda, troca de processo exige geração nova, só transições válidas de estado
   (`reserved` → `lobby`/`draining`/`closed`, …), posições duráveis e versões de direito não voltam.

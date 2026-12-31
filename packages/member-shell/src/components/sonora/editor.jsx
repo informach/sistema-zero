@@ -225,6 +225,7 @@ export function Editor({ faixa, conta, musica, ajuda, semVoltar, aoAbrirMesa, Ga
         faixa={faixa}
         db={db}
         pronta={pronta}
+        aguardandoMusica={Boolean(pedida.current)}
         falhou={falhou}
         situacao={db.bloqueada ? 'aqui' : estado}
         conflito={!!conflito}

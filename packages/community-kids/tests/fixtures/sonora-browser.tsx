@@ -79,6 +79,13 @@ window.fetch = (async (entrada: RequestInfo | URL) => {
     return resposta({ checkedAt: new Date().toISOString(), removed: [], renames: [] })
   if (pathname === '/api/ajuda/assuntos') return resposta({ tutorials: [] })
   if (pathname === '/api/criacoes/livres/sonora' && cena !== 'falha' && cena !== 'aqui') {
+    if (params.has('segurarLista')) {
+      document.documentElement.dataset.buscando = 'sim'
+      await new Promise<void>((resolve) => {
+        window.addEventListener('liberar-lista', () => resolve(), { once: true })
+      })
+      delete document.documentElement.dataset.buscando
+    }
     const lista = cena === 'cheia' || cena === 'mesa' ? musicas() : []
     return resposta({
       items: lista.map(({ id, nome }, i) => ({

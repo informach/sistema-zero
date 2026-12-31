@@ -26,6 +26,7 @@ import {
 import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
 import {
   type MultiplayerDatabase,
+  type RoomTransaction,
   roomAuthorScope,
   withCurrentRoomScope,
   withRoomTransaction,
@@ -119,6 +120,7 @@ const blobColumns = (row: {
 })
 
 type Room = typeof rooms.$inferSelect
+type RoomWork<T> = (context: RoomTransaction, room: Room) => Promise<T>
 
 export interface OpenedRoom {
   readonly teamPreview?: true
@@ -167,6 +169,33 @@ export class RoomRuntimeStore implements JournalStore {
     },
   ) {}
 
+  // O commit local pode estar à espera do WAL ainda com a trava do autor.
+  // Em staging, o próximo lote/ponteiro da mesma sala aguarda fora do pool.
+  // A renovação entra de imediato (tem prazo próprio). Nenhuma chamada ao R2,
+  // captura do kernel ou solicitação da tela entra nesta espera.
+  readonly #writing = new Map<string, Promise<void>>()
+
+  private writeRoom<T>(roomId: string, work: RoomWork<T>, renewal?: 'staging-renewal'): Promise<T> {
+    if (!this.deps.stagingRenewal) return this.inRoom(roomId, work)
+    const key = roomId.toLowerCase()
+    const previous = this.#writing.get(key)
+    const run = () => this.inRoom(roomId, work, renewal)
+    const result = previous && !renewal ? previous.then(run) : run()
+    // Só a barreira absorve a falha. O chamador recebe o resultado da própria
+    // transação e a próxima confere posse, geração e posição no banco de novo.
+    const finished = result.then(
+      () => undefined,
+      () => undefined,
+    )
+    const barrier =
+      previous && renewal ? Promise.all([previous, finished]).then(() => undefined) : finished
+    this.#writing.set(key, barrier)
+    void barrier.then(() => {
+      if (this.#writing.get(key) === barrier) this.#writing.delete(key)
+    })
+    return result
+  }
+
   private async scope(roomId: string) {
     const [room] = await this.deps.db
       .select({
@@ -187,10 +216,7 @@ export class RoomRuntimeStore implements JournalStore {
    */
   private async inRoom<T>(
     roomId: string,
-    work: (
-      context: Parameters<Parameters<typeof withRoomTransaction>[2]>[0],
-      room: Room,
-    ) => Promise<T>,
+    work: RoomWork<T>,
     renewal?: 'staging-renewal',
   ): Promise<T> {
     const result = await withCurrentRoomScope(this.deps.db, roomId, work, renewal)
@@ -262,7 +288,7 @@ export class RoomRuntimeStore implements JournalStore {
 
   /** Renova a posse. `false`: a sala não é mais deste processo nesta geração. */
   renew(roomId: string, generation: number): Promise<boolean> {
-    return this.inRoom(
+    return this.writeRoom(
       roomId,
       async (context, room) => {
         const now = this.deps.clock()
@@ -276,7 +302,7 @@ export class RoomRuntimeStore implements JournalStore {
         })
         return renewed !== null
       },
-      this.deps.stagingRenewal ? 'staging-renewal' : undefined,
+      'staging-renewal',
     ).catch((error) => {
       // A vez de anfitrião passando a cada tentativa não diz nada da posse: falha passageira.
       if (error instanceof RoomRefusal && error.code !== 'SERVICE_UNAVAILABLE') return false
@@ -457,7 +483,7 @@ export class RoomRuntimeStore implements JournalStore {
     blob: JournalBlobRow
     commands: JournalCommandRow[]
   }): Promise<void> {
-    return this.inRoom(input.roomId, async (context, room) => {
+    return this.writeRoom(input.roomId, async (context, room) => {
       const now = this.deps.clock()
       if (!this.#owned(room, input.generation, now)) return refuse('STALE_GENERATION')
       if (input.firstSeq <= room.durableTick) throw new RecoveryRefusal('journal-repeated')
@@ -514,7 +540,7 @@ export class RoomRuntimeStore implements JournalStore {
     seq: number
     blob: SealedBlobRow
   }): Promise<void> {
-    return this.inRoom(input.roomId, async (context, room) => {
+    return this.writeRoom(input.roomId, async (context, room) => {
       const now = this.deps.clock()
       if (!this.#owned(room, input.generation, now)) return refuse('STALE_GENERATION')
       const [latest] = await context.db

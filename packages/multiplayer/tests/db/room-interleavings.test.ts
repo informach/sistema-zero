@@ -124,7 +124,9 @@ function world(rig: MultiplayerRig): World {
   return w as World
 }
 
-async function execute(w: World, op: Op): Promise<Outcome> {
+// A existência é decidida antes de disparar a operação, no mundo desta fase.
+// Somente ações que vão ao banco entram nas promessas concorrentes.
+function start(w: World, op: Op): Outcome | Promise<Outcome> {
   if (op.kind === 'advance') return 'ok'
   if (op.kind !== 'create') {
     const known = w.roomIds.get(op.room)
@@ -140,6 +142,10 @@ async function execute(w: World, op: Op): Promise<Outcome> {
       return 'skipped'
     }
   }
+  return execute(w, op)
+}
+
+async function execute(w: World, op: Exclude<Op, { kind: 'advance' }>): Promise<Outcome> {
   try {
     switch (op.kind) {
       case 'create': {
@@ -350,21 +356,25 @@ async function runScenario(rig: MultiplayerRig, index: number, tally: Interleavi
       for (const op of phase) if (op.kind === 'advance') w.now += op.ms
       const knownBefore = [...w.roomIds.keys()]
       const observed: Record<string, Outcome> = {}
-      if (phase.length === 1) observed[phase[0]!.id] = await execute(w, phase[0]!)
-      else {
-        // Cada operação registra o próprio desfecho. Aguarde inclusive as que
-        // terminam depois de uma rejeição antes de ler o banco ou liberar o rig.
-        const settled = await Promise.allSettled(
-          phase.map(async (op) => {
-            observed[op.id] = await execute(w, op)
-          }),
-        )
-        for (const result of settled) if (result.status === 'rejected') throw result.reason
-        for (const op of phase) {
-          if (!Object.hasOwn(observed, op.id)) throw new Error(`Sem desfecho para ${op.id}`)
-          if (observed[op.id] === 'skipped' && !w.skips.some((skip) => skip.op === op.id))
-            throw new Error(`Operação ${op.id} pulada sem registro de sala ausente`)
-        }
+      const pending: Promise<void>[] = []
+      for (const op of phase) {
+        const result = start(w, op)
+        const id = op.id
+        if (typeof result === 'string') observed[id] = result
+        else
+          pending.push(
+            result.then((value) => {
+              observed[id] = value
+            }),
+          )
+      }
+      // Até na rejeição, esperar as outras operações antes de ler ou liberar o banco.
+      for (const result of await Promise.allSettled(pending))
+        if (result.status === 'rejected') throw result.reason
+      for (const op of phase) {
+        if (!Object.hasOwn(observed, op.id)) throw new Error(`Sem desfecho para ${op.id}`)
+        if ((observed[op.id] === 'skipped') !== w.skips.some((skip) => skip.op === op.id))
+          throw new Error(`Operação ${op.id} divergiu do registro de sala ausente`)
       }
       const actual = normalized(await snapshot(rig, w))
       const candidates = linearizations(model, phase, w.now)

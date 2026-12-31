@@ -9,22 +9,28 @@ import {
 import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import {
   type ArquivoNaTela,
+  Comando,
   Programa as JanelaDoPrograma,
   NOME_DO_TIPO,
   Quadradinhos,
   type TintaDoPc,
 } from '@sistemazero/ui/kids/computador'
+import { ListChecks, PanelsTopLeft } from 'lucide-react'
 import {
   type ComponentProps,
   createContext,
+  lazy,
   type ReactNode,
+  Suspense,
   useContext,
   useEffect,
   useRef,
+  useState,
 } from 'react'
 import { desde } from '../kids'
 import { Figura } from './figura'
 import type { Programa } from './programas'
+import { aplicativos } from './realizador/modelo'
 
 /** A prévia é inerte, inclusive para os atalhos ouvidos no documento. */
 export const EmDemonstracao = createContext(false)
@@ -32,6 +38,7 @@ type PropsDaJanela = ComponentProps<typeof JanelaDoPrograma>
 
 /** O que cada programa recebe do computador. */
 export interface Tela {
+  memoriaDaMissao?: Map<string, unknown>
   historico?: readonly import('@sistemazero/core/activity-games/simulador').Command[]
   perfilLivre?: string
   bloqueada?: boolean
@@ -63,26 +70,79 @@ export interface Tela {
   >
 }
 
+const FerramentaDaMissao = lazy(() => import('./realizador/atividade'))
+
 /** A janela do programa, com os botões que o computador deu a ela. */
 export const Janela = ({
   tela,
   ...resto
 }: { tela: Tela } & Pick<PropsDaJanela, 'children'> &
-  Partial<Omit<PropsDaJanela, 'programa' | 'children'>>) => (
-  <JanelaDoPrograma programa={tela.programa} {...tela.janela} {...resto}>
-    {tela.c.treinoLivre && tela.programa.id === tela.c.apps[0] && (
-      <button
-        type="button"
-        disabled={tela.bloqueada}
-        className="kz-resposta-do-pc"
-        onClick={() => tela.abrir('Digitação')}
+  Partial<Omit<PropsDaJanela, 'programa' | 'children'>>) => {
+  const { c, programa } = tela
+  const completa =
+    tela.faixa === 'realizador' &&
+    aplicativos.some((a) => a === programa.id) &&
+    !resto.className?.includes('kz-programa--par')
+  const [guiada, alternar] = useState(
+    () =>
+      !!(
+        c.lab ||
+        c.estudo ||
+        c.workshop ||
+        c.slides?.choices ||
+        c.id === 'aq-0-12-4' ||
+        c.id === 'aq-0-13-3'
+      ),
+  )
+  const memoria = useRef(new Map())
+  const mostrar = completa && !guiada
+  const podeAlternar = completa && (programa.id !== 'Calculadora' || c.lab || c.workshop)
+  const comandos = podeAlternar ? (
+    <>
+      <Comando
+        icone={guiada ? PanelsTopLeft : ListChecks}
+        compacto
+        onClick={() => alternar(!guiada)}
       >
-        Treino opcional · {tela.c.treinoLivre}
-      </button>
-    )}
-    {resto.children}
-  </JanelaDoPrograma>
-)
+        {guiada ? `Abrir ${programa.nome}` : 'Etapas da missão'}
+      </Comando>
+      {guiada && resto.comandos}
+    </>
+  ) : (
+    resto.comandos
+  )
+  return (
+    <JanelaDoPrograma
+      programa={tela.programa}
+      {...tela.janela}
+      {...resto}
+      comandos={comandos}
+      className={mostrar ? 'kz-com-suite' : resto.className}
+    >
+      {tela.c.treinoLivre && tela.programa.id === tela.c.apps[0] && (
+        <button
+          type="button"
+          disabled={tela.bloqueada}
+          className="kz-resposta-do-pc"
+          onClick={() => tela.abrir('Digitação')}
+        >
+          Treino opcional · {tela.c.treinoLivre}
+        </button>
+      )}
+      {mostrar ? (
+        <Suspense fallback={resto.children}>
+          <FerramentaDaMissao
+            tela={tela}
+            guia={() => alternar(true)}
+            memoria={tela.memoriaDaMissao ?? memoria.current}
+          />
+        </Suspense>
+      ) : (
+        resto.children
+      )}
+    </JanelaDoPrograma>
+  )
+}
 
 export const semInternet = (s: Machine) => s.values.net === 'off'
 
@@ -185,6 +245,7 @@ export function useAtalhos(ligado: boolean, atalho: (tecla: string, e: KeyboardE
     const ouvir = (e: KeyboardEvent) => {
       const alvo = e.target
       if (e.defaultPrevented || !(alvo instanceof Element)) return
+      if (alvo.closest('.kz-suite')) return
       if (alvo !== document.body && !alvo.closest('.kz-computador')) return
       const ctrl = e.ctrlKey || e.metaKey
       const tecla = `${ctrl ? 'Ctrl ' : ''}${e.key.length === 1 ? e.key.toUpperCase() : e.key}`
