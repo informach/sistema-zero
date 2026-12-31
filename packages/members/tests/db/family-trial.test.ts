@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { sql } from 'drizzle-orm'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import { familyCourseSupplements } from '../../src/domain/access-rights/access-facts'
-import { TRIAL_MS } from '../../src/domain/access-rights/family-trial'
+import { TRIAL_MS, trialSourceId } from '../../src/domain/access-rights/family-trial'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import {
   adultFamilyPackageUntilOn,
@@ -12,6 +12,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/adult-family-package'
 import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { createFamilyTrial } from '../../src/infrastructure/persistence/drizzle/family-trial'
+import { needsPaidSeat } from '../../src/infrastructure/persistence/drizzle/family-trial-contacts'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 test.skipIf(!accessRightsDatabaseUrl)(
@@ -84,6 +85,13 @@ test.skipIf(!accessRightsDatabaseUrl)(
         db.transaction((tx) =>
           learnerFamilyPackageUntilOn(tx, familyId, profileId, new Date(at).toISOString()),
         )
+      const pending = (profiles: string[], at: number) =>
+        db.transaction((tx) =>
+          needsPaidSeat(tx, familyId, profiles, trialSourceId(familyId), new Date(at)),
+        )
+      expect(await pending(profileIds, now)).toBe(true)
+      expect(await pending([randomUUID()], now)).toBe(false)
+      expect(await pending([], now)).toBe(false)
       expect(await learnerAccess(randomUUID(), now)).toBeNull()
       for (const id of profileIds) {
         expect(await learnerAccess(id, now)).toBe(now + TRIAL_MS)

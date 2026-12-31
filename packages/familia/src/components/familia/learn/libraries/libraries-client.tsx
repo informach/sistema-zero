@@ -24,7 +24,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { useChildTone } from '@/components/familia/child-tone'
-import { useTrialSource } from '@/components/familia/home/trial-source'
+import { useActiveTrial } from '@/components/familia/home/trial-source'
 import {
   demoHref,
   type LibraryChild,
@@ -106,7 +106,7 @@ function ViewerLibrariesClient({
   bands = {},
   isCurrent,
 }: Props & { isCurrent(): boolean }) {
-  const trialId = useTrialSource()
+  const trialId = useActiveTrial()?.sourceId
   const names = useBandNames()
   const active = useRef(true)
   const current = useCallback(() => active.current && isCurrent(), [isCurrent])

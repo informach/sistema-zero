@@ -100,6 +100,20 @@ function SemanaAtual({
     }
   }, [ends, trial?.cursos])
   if (!trial) return fallback ? <p role="status">Conferindo o acesso ao Kids…</p> : null
+  if (home && trial.state === 'hidden' && trial.convertedUntil && trial.needsSeat && perfis.length)
+    return (
+      <section className="sz-card flex flex-col items-start gap-2 p-5">
+        <h2 className="sz-h3">Escolha quem vai usar o Kids na assinatura</h2>
+        <p>
+          Os 7 dias gratuitos terminam em {fimDaSemana(trial.convertedUntil)} (horário de Brasília).
+          Para a criança continuar no Kids, escolha uma das vagas que já fazem parte da sua
+          assinatura. Você não paga nada a mais.
+        </p>
+        <Link href="/conta/compras#compras-vagas" prefetch={false} className="sz-btn">
+          Conferir vagas do Kids
+        </Link>
+      </section>
+    )
   if (trial.state === 'hidden')
     return (
       <>

@@ -53,7 +53,8 @@ async function trial(request: Request) {
     if (['mute', 'resume', 'dismiss'].includes(action))
       return NextResponse.json(await read(action), { headers })
     const state = await read()
-    if (state.state === 'hidden') return hidden()
+    if (state.state === 'hidden')
+      return !action && state.convertedUntil ? NextResponse.json(state, { headers }) : hidden()
     if (!action && query.has('status')) return NextResponse.json(state, { headers })
     const kids = query.get('kids') === '1'
     const home = query.get('inicio') === '1'

@@ -61,6 +61,8 @@ export type Publico = 'just_me' | 'child_later' | 'me_and_child_now'
 export type Ideia = 'rotina' | 'chave'
 export type Semana = import('@sistemazero/core/family-commerce').FamilyTrialState & {
   sourceId?: string
+  convertedUntil?: string
+  needsSeat?: boolean
   prepare?: boolean
   muted?: boolean
   reminder?: boolean

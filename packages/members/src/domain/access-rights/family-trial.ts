@@ -8,7 +8,14 @@ export type FamilyTrialService = (
   actor: { userId: string; sessionId: string },
   action: TrialAction,
 ) => Promise<
-  FamilyTrialState & { prepare?: boolean; sourceId?: string; muted?: boolean; reminder?: boolean }
+  FamilyTrialState & {
+    prepare?: boolean
+    sourceId?: string
+    convertedUntil?: string
+    needsSeat?: boolean
+    muted?: boolean
+    reminder?: boolean
+  }
 >
 
 export const TRIAL_POLICY = 'family-kids-trial-v1'

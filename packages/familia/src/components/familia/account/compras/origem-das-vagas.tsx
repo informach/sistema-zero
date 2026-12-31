@@ -2,6 +2,7 @@
 
 import { FamilyProfileAllocationPageSchema } from '@sistemazero/core/profile-admission'
 import { FamilyProfileCreationDirectorySchema } from '@sistemazero/core/profile-admission/families'
+import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChildAvatar } from '@/components/familia/child-tone'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
@@ -152,7 +153,18 @@ export function OrigemDasVagas({ criancas }: { criancas: readonly CriancaDaFamil
                         </span>
                       </span>
                     </td>
-                    <td>{vaga ? vaga.origem : 'Sem vaga agora'}</td>
+                    <td>
+                      {vaga ? vaga.origem : 'Sem vaga agora'}
+                      {!vaga || vaga.origem === '7 dias gratuitos' ? (
+                        <Link
+                          className="sz-link block min-h-11 pt-2"
+                          prefetch={false}
+                          href={`/minha-familia/crianca/${encodeURIComponent(linha.profileId)}/acessos`}
+                        >
+                          Conferir vagas de {linha.nome}
+                        </Link>
+                      ) : null}
+                    </td>
                     <td>{vaga?.desde ? dia.format(new Date(vaga.desde)) : ''}</td>
                   </tr>
                 )),

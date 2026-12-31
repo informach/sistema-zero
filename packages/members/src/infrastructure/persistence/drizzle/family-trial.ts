@@ -16,7 +16,7 @@ import { lockAccessOperations, lockSource } from './access-source-ledger'
 import { paidFamilyPackageUntilOn } from './adult-family-package'
 import type { Database } from './db'
 import { readActiveEntitlements } from './entitlement.repository'
-import { trialContacts, usedTrialBenefit } from './family-trial-contacts'
+import { needsPaidSeat, trialContacts, usedTrialBenefit } from './family-trial-contacts'
 import { allocateProfileInSource, lockProfileAllocation } from './profile-allocation-state'
 import { familyTrials } from './schema'
 
@@ -96,7 +96,16 @@ export function createFamilyTrial(
         .select()
         .from(familyTrials)
         .where(eq(familyTrials.familyId, familyId))
-      if (await paidFamilyPackageUntilOn(tx, familyId, current().toISOString())) return hidden
+      if (await paidFamilyPackageUntilOn(tx, familyId, current().toISOString())) {
+        // O plano pago encerra o convite. O rótulo da vaga anterior precisa continuar correto
+        // enquanto o responsável decide quais perfis receberão as vagas compradas.
+        if (action !== 'read' || !prior?.startedAt || !prior.endsAt || prior.endsAt <= current())
+          return hidden
+        const sourceId = trialSourceId(familyId)
+        const needsSeat = await needsPaidSeat(tx, familyId, profileIds, sourceId, current())
+        current()
+        return { ...hidden, sourceId, convertedUntil: prior.endsAt.toISOString(), needsSeat }
+      }
       for (const id of new Set([actor.userId, ...legacyAccountIds])) {
         if (
           (await readActiveEntitlements(tx, id, current())).some(

@@ -231,7 +231,10 @@ export function componentLines(quote: Quote) {
       notes.push('Renova todo mês. Dá para pausar a renovação quando quiser.')
     return {
       componentId: component.componentId,
-      name,
+      name: name
+        .replace(/^Assinatura familiar\s*[—–]\s*mensal$/i, 'Assinatura mensal da família')
+        .replace(/^Assinatura familiar\s*[—–]\s*12 meses$/i, 'Assinatura da família por 12 meses')
+        .replace(/\s*[—–]\s*/g, ' · '),
       netCents: component.netCents,
       discountCents: component.discountCents,
       notes,
