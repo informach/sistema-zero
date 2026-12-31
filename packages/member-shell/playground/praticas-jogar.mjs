@@ -45,7 +45,7 @@ const olhar = (pg) =>
       .filter((b) => !b.closest('.kz-ofi'))
       .map((b) => b.innerText.trim()),
   }))
-/** Texto cortado ou para fora, alvo menor que 44 px e página que rola de lado. */
+/** Texto cortado ou para fora, alvo pequeno e página que rola de lado. */
 const medir = async (pg, peca, faixa) => {
   const { achados, desce } = await pg.evaluate((peca) => {
     const raiz = document.querySelector(peca)
@@ -62,9 +62,22 @@ const medir = async (pg, peca, faixa) => {
       if (r.width && (r.right > limite.right + 3 || r.left < limite.left - 3))
         achados.add(`fora "${texto}"`)
     }
+    // No teclado compacto as letras não mudam de fileira ao reduzir a janela.
+    for (const fila of raiz.querySelectorAll('.kz-dig-fileira')) {
+      const letras = [...fila.querySelectorAll('[data-tecla]')].filter(
+        (tecla) => tecla.offsetWidth && /^[a-zç]$/i.test(tecla.dataset.tecla),
+      )
+      if (
+        fila.clientWidth >= 300 &&
+        letras.length === 10 &&
+        new Set(letras.map((l) => l.offsetTop)).size > 1
+      )
+        achados.add('fileira de letras quebrada')
+    }
     for (const b of raiz.querySelectorAll('button')) {
       const r = b.getBoundingClientRect()
-      if (r.width && (r.width < 43.5 || r.height < 43.5))
+      const compacta = b.matches('.kz-dig-tecla') && limite.width < 752
+      if (r.width && (r.width < (compacta ? 23.5 : 43.5) || r.height < 43.5))
         achados.add(`alvo ${Math.round(r.width)}x${Math.round(r.height)}`)
     }
     const { scrollWidth, scrollHeight } = document.documentElement
@@ -159,7 +172,9 @@ async function digitacao(pg, m, erro) {
       return { visiveis, acendeu: acesas.length > 0, combinam: cores.join() === dedos.join() }
     })
     if (!guia.visiveis || !guia.combinam) erro(`mãos ou indicação do dedo na tecla ${letra}`)
-    if (guia.acendeu !== (m.nivel === 1 || (i === 0 && m.nivel !== 4)))
+    if (
+      guia.acendeu !== ((m.nivel === 1 && m.faixa !== 'visionario') || (i === 0 && m.nivel !== 4))
+    )
       erro(`pista fora de hora na posição ${i} do nível ${m.nivel}`)
     await tecla(pg, m.faixa === 'faisca' ? letra.toLowerCase() : letra)
   }

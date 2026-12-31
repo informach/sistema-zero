@@ -12,12 +12,13 @@ import { useState } from 'react'
 import { Desenho } from '../../icone'
 import { Feira, FRUTA_NO_BALCAO, Fruta, Moeda, VISTA } from './arte'
 import { Carta, Coluna, Combinado, Mesa, type PropsDoQuadro } from './pecas'
+import { Produto } from './produtos-da-feira'
 
 const seq = (n: number) => Array.from({ length: n }, (_, i) => i)
 const conta = (n: number) => `${n} ${n === 1 ? 'moeda' : 'moedas'}`
 
 /** A cesta de vime, com as frutas por cima e um lugar tracejado para cada uma que falta. */
-function Cesta({ cesta, cabem }: { cesta: readonly string[]; cabem: number }) {
+export function Cesta({ cesta, cabem }: { cesta: readonly string[]; cabem: number }) {
   const n = Math.max(cesta.length, cabem, 1)
   const passo = n > 2 ? 74 : 96
   const x0 = 150 - ((n - 1) * passo) / 2
@@ -33,7 +34,9 @@ function Cesta({ cesta, cabem }: { cesta: readonly string[]; cabem: number }) {
         return t ? (
           <g key={i} transform={`translate(${x - 46} 46)`}>
             <g className="kz-ofi-cai">
-              <Fruta size={92} tipo={t} />
+              <svg width="92" height="92" viewBox="0 0 52 52">
+                <Produto nome={t} />
+              </svg>
             </g>
           </g>
         ) : (

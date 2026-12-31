@@ -2,12 +2,18 @@
 
 import {
   lerPosicoes,
+  type PraticaGuiada,
   posicoesIniciais,
-  type Tarefa,
 } from '@sistemazero/core/activity-games/oficina'
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import { ArrowDown, Check, Minus, Plus, Undo2 } from 'lucide-react'
 import { useState } from 'react'
+import { Cartao } from '../../cartao'
 import { BotaoDeDesenho } from '../../quadrado'
+import { Cesta } from './feira'
+import { FiguraDoTeste } from './figura-do-teste'
+import { BancaDaPratica, BarracaDaPratica, Ilustracao, quantidadeComUnidade } from './ilustracoes'
+import { Carta } from './pecas'
 import { Produto } from './produtos-da-feira'
 
 function Linha({ texto }: { texto: string }) {
@@ -30,16 +36,20 @@ export function Pratica({
   ajuda,
   resultado,
   onEscolher,
-  pequeno,
+  faixa,
+  imagem,
 }: {
-  t: Tarefa
+  t: PraticaGuiada
   valor: string
   parada: boolean
   ajuda: boolean
   resultado?: 'certa' | 'quase'
-  pequeno: boolean
+  faixa: AgeBand
+  imagem: string
   onEscolher: (valor: string) => void
 }) {
+  const pequeno = faixa === 'faisca'
+  const feira = pequeno || faixa === 'explorador'
   const [pegou, pegar] = useState<{ indice: number; em: string } | null>(null)
   const escolha = pegou?.em === valor ? pegou.indice : null
   const atual = lerPosicoes(t, valor) ?? posicoesIniciais(t)
@@ -57,15 +67,18 @@ export function Pratica({
   }
   const total = atual[0] ?? 0
   const unidade = t.pecas[0]!
+  const medidaAtual = quantidadeComUnidade(total, unidade)
   // Na montagem livre, um pedido completo vale em qualquer ordem.
   const faltam = t.meta.slice()
-  const excesso = atual.findIndex((v) => {
+  const erros = atual.map((v, i) => {
+    if (t.tipo !== 'juntar') return v !== t.meta[i]
     if (v < 0) return false
     const pos = faltam.indexOf(v)
     if (pos < 0) return true
     faltam.splice(pos, 1)
     return false
   })
+  const excesso = erros.indexOf(true)
   const indice =
     t.tipo === 'juntar'
       ? excesso >= 0
@@ -77,6 +90,59 @@ export function Pratica({
   const pista = ajuda && pequeno && indice >= 0
   const medida = t.tipo === 'medir'
   const unica = t.tipo === 'escolher'
+  const noBalcao =
+    !medida &&
+    (pequeno ||
+      (faixa === 'explorador' && t.pecas.every((p) => /^[^ |]+(?:\|\d+ moedas?)?$/.test(p))))
+  const opcoes = medida ? null : (
+    <div className="kz-ofi-opcoes">
+      {t.pecas.map((p, i) => {
+        const selecionada = unica ? total === i : escolha === i
+        const usada = t.tipo === 'ordenar' && atual.includes(i)
+        return (
+          <Cartao
+            como="button"
+            solto
+            key={p}
+            type="button"
+            className="kz-escolha"
+            aria-pressed={unica || entrega ? selecionada : undefined}
+            data-pista={
+              (pista &&
+                escolha === null &&
+                i === proxima &&
+                (t.tipo !== 'juntar' || excesso < 0)) ||
+              undefined
+            }
+            aria-label={nome(p)}
+            data-rever={(unica && selecionada && resultado === 'quase') || undefined}
+            disabled={parada || usada || (!unica && !entrega && livre < 0)}
+            onClick={() => acao(i)}
+          >
+            {unica && faixa === 'inventor' ? <FiguraDoTeste nome={p} /> : null}
+            <Linha texto={p} />
+            {selecionada ? <Check className="kz-ofi-marca" aria-hidden /> : null}
+          </Cartao>
+        )
+      })}
+    </div>
+  )
+  const titulo = {
+    faisca: 'O pedido',
+    explorador: 'O pedido',
+    construtor: 'Na barraca',
+    inventor: 'O problema',
+    arquiteto: 'A encomenda',
+    visionario: 'Copo Circular',
+    realizador: 'Proposta de serviço',
+  }[faixa]
+  const situacao = t.cena ? (
+    <Carta titulo={titulo} className="kz-ofi-caso">
+      <div role="img" aria-label={nome(t.cena)}>
+        <Linha texto={t.cena} />
+      </div>
+    </Carta>
+  ) : null
   return (
     <div
       className="kz-ofi-pratica"
@@ -84,122 +150,109 @@ export function Pratica({
       data-figuras={pequeno || undefined}
       data-resultado={resultado}
     >
-      {t.cena ? (
-        <div
-          className="kz-carta kz-carta--branca kz-ofi-caso"
-          role="img"
-          aria-label={pequeno ? 'Pedido: ' + nome(t.cena) : nome(t.cena)}
-        >
-          <Linha texto={t.cena} />
-        </div>
-      ) : null}
-      {medida ? (
-        <div className="kz-ofi-medida">
-          <BotaoDeDesenho
-            icone={Minus}
-            rotulo="Diminuir"
-            disabled={parada || total === 0}
-            onClick={() => mudar([total - 1])}
-          />
-          <output aria-live="polite" aria-label={total + ' ' + unidade}>
-            {pequeno || unidade === 'moedas' ? (
-              <Linha texto={total ? Array(total).fill(unidade).join('|') : '0'} />
-            ) : null}
-            {!pequeno ? (
-              <strong>
-                {total} {unidade}
-              </strong>
-            ) : null}
-          </output>
-          <BotaoDeDesenho
-            icone={Plus}
-            rotulo="Aumentar"
-            disabled={parada || total === t.quantidade}
-            onClick={() => mudar([total + 1])}
-          />
-        </div>
-      ) : (
-        <>
-          <div className="kz-ofi-opcoes">
-            {t.pecas.map((p, i) => {
-              const selecionada = unica ? total === i : escolha === i
-              const usada = t.tipo === 'ordenar' && atual.includes(i)
+      <div className="kz-ofi-contexto">
+        {feira ? (
+          <BancaDaPratica t={t} imagem={imagem} atual={atual} opcoes={noBalcao ? opcoes : null} />
+        ) : faixa === 'construtor' ? (
+          <BarracaDaPratica imagem={imagem} t={t} total={total} />
+        ) : (
+          <Cartao solto className="kz-ofi-painel">
+            <Ilustracao faixa={faixa} t={t} />
+          </Cartao>
+        )}
+        {!feira && situacao}
+      </div>
+      <div className="kz-ofi-trabalho">
+        {feira && situacao}
+        {medida ? (
+          <Carta titulo={pequeno ? undefined : 'Ajuste a quantidade'}>
+            <div className="kz-ofi-medida" data-rever={resultado === 'quase' || undefined}>
+              <BotaoDeDesenho
+                icone={Minus}
+                rotulo="Diminuir"
+                disabled={parada || total === 0}
+                onClick={() => mudar([total - 1])}
+              />
+              <output aria-live="polite" aria-label={medidaAtual}>
+                {pequeno || (unidade === 'moedas' && total > 0) ? (
+                  <Linha texto={total ? Array(total).fill(unidade).join('|') : '0'} />
+                ) : null}
+                {!pequeno ? <strong>{medidaAtual}</strong> : null}
+              </output>
+              <BotaoDeDesenho
+                icone={Plus}
+                rotulo="Aumentar"
+                disabled={parada || total === t.quantidade}
+                onClick={() => mudar([total + 1])}
+              />
+            </div>
+          </Carta>
+        ) : !noBalcao ? (
+          <Carta titulo={unica ? 'Escolha uma opção' : 'Opções'}>{opcoes}</Carta>
+        ) : null}
+        {unica || medida ? null : (
+          <div className="kz-ofi-destinos">
+            {t.lugares.map((lugar, i) => {
+              const item = atual[i] ?? -1
+              const vazio = item === -1
+              const mexer = entrega ? escolha !== null : !vazio
+              const rotulo = entrega ? nome(lugar) : 'Lugar ' + (i + 1)
+              const conteudo = vazio ? 'vazio' : nome(t.pecas[item]!)
               return (
-                <button
-                  key={p}
+                <Cartao
+                  como="button"
+                  solto
+                  // biome-ignore lint/suspicious/noArrayIndexKey: o endereço do lugar é fixo.
+                  key={i}
                   type="button"
-                  className="kz-carta kz-escolha"
-                  aria-pressed={unica || entrega ? selecionada : undefined}
+                  className="kz-escolha"
+                  disabled={parada || !mexer}
+                  aria-label={
+                    entrega
+                      ? escolha === null
+                        ? rotulo + ', ' + conteudo
+                        : 'Pôr ' + nome(t.pecas[escolha]!) + ' em ' + rotulo
+                      : vazio
+                        ? rotulo
+                        : 'Tirar ' + conteudo + ' do lugar ' + (i + 1)
+                  }
                   data-pista={
                     (pista &&
-                      escolha === null &&
-                      i === proxima &&
-                      (t.tipo !== 'juntar' || excesso < 0)) ||
+                      ((entrega && escolha === proxima && indice === i) ||
+                        (t.tipo === 'juntar' && excesso === i))) ||
                     undefined
                   }
-                  aria-label={nome(p)}
-                  disabled={parada || usada || (!unica && !entrega && livre < 0)}
-                  onClick={() => acao(i)}
+                  data-rever={(resultado && erros[i]) || undefined}
+                  data-certo={(resultado && !erros[i]) || undefined}
+                  onClick={() => {
+                    if (entrega) {
+                      if (escolha !== null) por(i, escolha)
+                    } else mudar([...atual.slice(0, i), ...atual.slice(i + 1), -1])
+                  }}
                 >
-                  <Linha texto={p} />
-                  {selecionada ? <Check className="kz-ofi-marca" aria-hidden /> : null}
-                </button>
+                  {entrega ? <Linha texto={lugar} /> : t.tipo === 'ordenar' ? <b>{i + 1}</b> : null}
+                  <span className="kz-ofi-espaco" data-livre={vazio || undefined}>
+                    {vazio ? <ArrowDown aria-hidden /> : <Linha texto={t.pecas[item]!} />}
+                    {resultado ? (
+                      <span className="kz-ofi-conferencia">
+                        {erros[i] ? 'Reveja' : <Check aria-label="Certo" />}
+                      </span>
+                    ) : !entrega && !vazio ? (
+                      <Undo2 aria-hidden className="kz-ofi-marca" />
+                    ) : null}
+                  </span>
+                </Cartao>
               )
             })}
           </div>
-          {unica ? null : (
-            <div className="kz-ofi-destinos">
-              {t.lugares.map((lugar, i) => {
-                const item = atual[i] ?? -1
-                const vazio = item === -1
-                const mexer = entrega ? escolha !== null : !vazio
-                const rotulo = entrega ? nome(lugar) : 'Lugar ' + (i + 1)
-                const conteudo = vazio ? 'vazio' : nome(t.pecas[item]!)
-                return (
-                  <button
-                    // biome-ignore lint/suspicious/noArrayIndexKey: o endereço do lugar é fixo.
-                    key={i}
-                    type="button"
-                    className="kz-carta kz-carta--branca"
-                    disabled={parada || !mexer}
-                    aria-label={
-                      entrega
-                        ? escolha === null
-                          ? rotulo + ', ' + conteudo
-                          : 'Pôr ' + nome(t.pecas[escolha]!) + ' em ' + rotulo
-                        : vazio
-                          ? rotulo
-                          : 'Tirar ' + conteudo + ' do lugar ' + (i + 1)
-                    }
-                    data-pista={
-                      (pista &&
-                        ((entrega && escolha === proxima && indice === i) ||
-                          (t.tipo === 'juntar' && excesso === i))) ||
-                      undefined
-                    }
-                    data-rever={(resultado === 'quase' && indice === i) || undefined}
-                    onClick={() => {
-                      if (entrega) {
-                        if (escolha !== null) por(i, escolha)
-                      } else mudar([...atual.slice(0, i), ...atual.slice(i + 1), -1])
-                    }}
-                  >
-                    {entrega ? (
-                      <Linha texto={lugar} />
-                    ) : t.tipo === 'ordenar' ? (
-                      <b>{i + 1}</b>
-                    ) : null}
-                    <span className="kz-ofi-espaco" data-livre={vazio || undefined}>
-                      {vazio ? <ArrowDown aria-hidden /> : <Linha texto={t.pecas[item]!} />}
-                      {!entrega && !vazio ? <Undo2 aria-hidden className="kz-ofi-marca" /> : null}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          )}
-        </>
-      )}
+        )}
+
+        {noBalcao && unica && (
+          <Cartao solto className="kz-ofi-sacola">
+            <Cesta cabem={1} cesta={total < 0 ? [] : [t.pecas[total]!.split('|')[0]!]} />
+          </Cartao>
+        )}
+      </div>
     </div>
   )
 }

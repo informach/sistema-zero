@@ -36,6 +36,7 @@ export type ConviteComunidade = {
   href: string
 }
 const criacoes: Record<IdeiaDeCriar, [CanalComIdeia, string]> = {
+  musica: ['criando-jogos', 'Que som você criaria para avisar que uma nova fase começou?'],
   projeto: ['criando-jogos', 'Como escolher a primeira pista sem revelar o mistério?'],
   casa: ['criando-jogos', 'Como transformar uma casa em 3D no cenário de um desafio?'],
   rotina: ['dia-a-dia-em-casa', 'Que parte da rotina ficou mais fácil de explicar com desenhos?'],

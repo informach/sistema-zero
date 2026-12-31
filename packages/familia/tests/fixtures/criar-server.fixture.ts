@@ -204,6 +204,16 @@ mock.module('@/server/shell', () => ({
 mock.module('@/server/shell-context', () => ({
   shell: {
     members: {
+      listCreations: async (tool: string, { cursor, limit }: { cursor: string; limit: number }) => {
+        pedidos.push({ fonte: 'anteriores', detalhe: [tool, cursor, limit] })
+        return ok('anteriores', {
+          items: [
+            criacao('um', 'Estrela', '2025-01-03'),
+            criacao('outro', 'Retirado', '2025-01-02', '2025-01-03'),
+          ],
+          nextCursor: null,
+        })
+      },
       listCreationsReadonly: async (tool: string) => {
         if (tool === 'pinta' && falha('protocolo'))
           return {
@@ -313,7 +323,31 @@ beforeEach(() => {
   threads = []
 })
 
+const { GET } = await import('@/app/api/familia/criar/projetos/route')
 describe('readCriar', () => {
+  test('a busca das anteriores confere a sessão e o acesso atual, sem devolver itens retirados', async () => {
+    const busca = (tipo: string, viewer = MARIANA) =>
+      GET(
+        new Request(`https://familia.test/api/familia/criar/projetos?tipo=${tipo}&cursor=mais`, {
+          headers: { 'x-sz-viewer': viewer },
+        }),
+      )
+    expect((await busca('molda', THEO)).status).toBe(403)
+    expect((await busca('desconhecida')).status).toBe(400)
+    fechadas = { molda: 'plan' }
+    expect((await busca('molda')).ok).toBe(false)
+    expect(pedidos.some((p) => p.fonte === 'anteriores')).toBe(false)
+    fechadas = {}
+    const r = await busca('molda')
+    expect(r.status).toBe(200)
+    expect(r.headers.get('cache-control')).toContain('no-store')
+    const pagina = await r.json()
+    expect(pagina.itens).toHaveLength(1)
+    expect(pagina.itens[0].href).toBe('/molda?criacao=um')
+    expect(pedidos.find((p) => p.fonte === 'anteriores')?.detalhe).toEqual(['molda', 'mais', 24])
+    const pinta = await busca('pinta&epoch=1')
+    expect((await pinta.json()).itens[0].nome).toBe('Um desenho')
+  })
   test('a galeria causal respeita a sessão e só muda de fonte por indicação do servidor', async () => {
     falhar.add('protocolo')
     falhar.add('nova-fonte')

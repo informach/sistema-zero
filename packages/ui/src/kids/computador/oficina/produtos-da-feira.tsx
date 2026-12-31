@@ -1,7 +1,20 @@
 import { Fruta, Moeda } from './arte'
 
 /** Só ilustrações locais, com silhuetas diferentes mesmo sem a cor. */
+function Bebida({ cor }: { cor: string }) {
+  return (
+    <>
+      <path d="M23 21H77L69 93H31Z" fill="#bbdcf9" stroke="#548bba" strokeWidth="3" />
+      <path d="M30 37H70L64 87H36Z" fill={cor} />
+      <path d="M50 57L60 12L80 6" fill="none" stroke="#ea5252" strokeWidth="6" />
+      <path d="M34 44L38 78" stroke="#fff" strokeWidth="4" opacity=".7" />
+    </>
+  )
+}
 const produtos = {
+  suco: <Bebida cor="#ffad0e" />,
+  água: <Bebida cor="#47b9fa" />,
+  leite: <Bebida cor="#fff" />,
   pão: (
     <>
       <path fill="#bc5d24" d="M8 63Q9 24 57 16Q89 12 93 46Q95 79 41 85Q8 88 8 63" />
@@ -193,6 +206,14 @@ function Amigo({ nome }: { nome: string }) {
   )
 }
 export function Produto({ nome }: { nome: string }) {
+  const etiqueta = /^(Queijo|Pão|Bolo|Suco|Água|Leite) · (\d+)$/.exec(nome)
+  if (etiqueta)
+    return (
+      <>
+        <Produto nome={etiqueta[1]!.toLowerCase()} />
+        <span>{nome}</span>
+      </>
+    )
   if (['uva', 'maçã', 'banana'].includes(nome)) return <Fruta tipo={nome} />
   if (nome === 'moedas') return <Moeda />
   const desenho = ['coelho', 'gato', 'sapo'].includes(nome) ? (

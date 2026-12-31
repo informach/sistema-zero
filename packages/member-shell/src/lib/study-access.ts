@@ -76,6 +76,11 @@ export function safeStudyDestination(value: unknown): string {
   if (url.origin !== DESTINATION_BASE) return '/'
   // Barra ou ponto codificado num segmento muda de sentido conforme quem decodifica.
   if (/%2f|%5c|%2e/i.test(url.pathname)) return '/'
+  // O Sonora só abre a galeria ou a música escolhida no Criar.
+  if (url.pathname === '/sonora') {
+    const musica = url.searchParams.get('musica')
+    return musica && /^[a-z0-9-]{1,64}$/.test(musica) ? `/sonora?musica=${musica}` : '/sonora'
+  }
   // A lista de certificados e os recados da criança também podem ser abertos por link.
   // MP-45: a página do convite da sala de jogo volta depois do login (o código fica no aparelho,
   // nunca no endereço).

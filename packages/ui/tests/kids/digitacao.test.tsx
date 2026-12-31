@@ -24,6 +24,7 @@ import { RodadaDeDigitacao } from '../../src/kids/computador/rodada-de-digitacao
 import { TecladoDoPc } from '../../src/kids/computador/teclado'
 import {
   alvoDe,
+  cabeNoTeclado,
   corDoDedo,
   fileirasDa,
   maoDoShift,
@@ -241,7 +242,7 @@ test('a Faísca mostra as duas mãos e marca só o dedo da tecla atual, inclusiv
   }
 })
 
-test('as duas mãos permanecem em todas as faixas, a pista inicial depende do nível', () => {
+test('as duas mãos permanecem em todas as faixas, a pista inicial depende da faixa e do nível', () => {
   for (const faixa of FAIXAS)
     for (const nivel of [1, 2, 3, 4])
       for (const ajuda of [false, true]) {
@@ -258,10 +259,14 @@ test('as duas mãos permanecem em todas as faixas, a pista inicial depende do n�
             onFim={() => {}}
           />,
         )
+        const acesa = (nivel === 1 && faixa !== 'visionario') || ajuda
+        expect(tela.includes('A tecla acende se você demorar')).toBe(
+          faixa !== 'faisca' && !ajuda && (nivel === 2 || (nivel === 1 && faixa === 'visionario')),
+        )
         expect(tela.match(/class="kz-dig-mao"/g)).toHaveLength(2)
-        expect(tela.includes('data-dedo-ativo="2"')).toBe(nivel === 1 || ajuda)
-        expect(tela.includes('data-da-vez')).toBe(nivel === 1 || ajuda)
-        expect(tela.includes('Médio')).toBe(nivel === 1 || ajuda)
+        expect(tela.includes('data-dedo-ativo="2"')).toBe(acesa)
+        expect(tela.includes('data-da-vez')).toBe(acesa)
+        expect(tela.includes('Médio')).toBe(acesa)
       }
 })
 
@@ -305,4 +310,17 @@ test('a precisão conta sobre a frase inteira, e o ritmo nunca é infinito', () 
   expect(precisao(5, 1)).toBeGreaterThan(0)
   expect(precisao(5, 1)).toBeLessThan(100)
   expect(Number.isFinite(ritmo(5, 0) ?? 0)).toBe(true)
+})
+
+test('o treino Livre compartilha o ABNT2 e preserva o campo para textos que ele não escreve', () => {
+  for (const frase of [
+    'a',
+    'casa azul',
+    'Olá, João!',
+    'Se (x > 0), use A.',
+    'Preço unitário: R$ 12,50.',
+    'Revisar o orçamento até 30/09.',
+  ])
+    expect(cabeNoTeclado(frase), frase).toBe(true)
+  for (const frase of ['Olá 👋', 'Ω', 'A ~ B', 'çü']) expect(cabeNoTeclado(frase)).toBe(false)
 })

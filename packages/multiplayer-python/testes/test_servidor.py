@@ -110,6 +110,26 @@ class ServidorDaSala(unittest.TestCase):
             esperar(lambda o=outra: campo(ultimo(o, self.guardados), 'contador') == 2,
                     mensagem='os outros veem o mesmo placar')
 
+    def test_a_volta_antes_do_fim_do_tcp_registra_uma_unica_queda(self):
+        # O computador percebeu o silêncio e voltou antes que a sala percebesse
+        # o fim da conexão anterior. A saída tardia dela não afeta a nova.
+        self.entrar_quatro()
+        self.comecar()
+        anterior = self.conexoes[2]
+        vaga = anterior.vaga
+        nova = conectar(self.sala, chave(3))
+        self.conexoes.append(nova)
+        anterior.fechar(avisar=False)
+        self.assertEqual(nova.vaga, vaga)
+        esperar(lambda: self.entradas_da_vaga(vaga) == 2, mensagem='a volta na mesma vaga')
+        primeiro = esperar(lambda: ultimo(nova, self.guardados), mensagem='a conexão nova')
+        tick = primeiro['publicState']['tick']
+        esperar(lambda: ultimo(nova, self.guardados)['publicState']['tick'] > tick + 10,
+                mensagem='os estados depois da troca de conexão')
+        quedas = [m for m in self.sala.mensagens if m.startswith(f'Jogador {vaga} caiu.')]
+        self.assertEqual(len(quedas), 1)
+        self.assertEqual(self.sala.ler(lambda s: sorted(s.lugares)), [1, 2, 3, 4])
+
     def test_a_conexao_lenta_cai_aparece_no_terminal_e_volta_pela_chave(self):
         # Ensaio da rede de casa (28/12): a rede de um computador sumiu 30 s, os estados se
         # acumularam, a sala derrubou a conexão lenta e ele voltou pela chave, mas o terminal da sala

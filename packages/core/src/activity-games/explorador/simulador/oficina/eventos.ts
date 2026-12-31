@@ -5,6 +5,10 @@ export function eventos(n: number, r: number, b: boolean): Tarefa {
     preco = b ? 6 : 5,
     lote = q + 20,
     distancia = b ? 4 : 3
+  const previsao = [
+    { preco, usos: q },
+    { preco: preco + 1, usos: q - 20 },
+  ]
   const demanda =
     'A R$ ' +
     preco +
@@ -19,8 +23,9 @@ export function eventos(n: number, r: number, b: boolean): Tarefa {
   const custo = preco * 16 + 2
   const caixa =
     'Há R$ ' + (custo - 10) + ' em caixa. Preparar o lote custa R$ ' + custo + ' antes do evento.'
-  const vincular = () =>
-    entregar(
+  const vincular = () => ({
+    previsao,
+    ...entregar(
       'Ligue cada previsão ao preço pesquisado.',
       demanda,
       [q + ' usos', q - 20 + ' usos'],
@@ -28,7 +33,8 @@ export function eventos(n: number, r: number, b: boolean): Tarefa {
       [1, 0],
       'Mantenha cada quantidade junto do preço da consulta.',
       'A previsão depende do preço observado.',
-    )
+    ),
+  })
   const custos = () =>
     entregar(
       'Classifique cada gasto.',
@@ -39,8 +45,9 @@ export function eventos(n: number, r: number, b: boolean): Tarefa {
       'O que muda quando você inclui mais um copo?',
       'A lavagem muda com o lote. A viagem continua a mesma.',
     )
-  const capacidade = () =>
-    medir(
+  const capacidade = () => ({
+    previsao,
+    ...medir(
       'Ajuste o lote à procura prevista.',
       demanda + ' O preço escolhido é R$ ' + preco + '.',
       'dezenas de copos',
@@ -49,7 +56,8 @@ export function eventos(n: number, r: number, b: boolean): Tarefa {
       12,
       'Cada toque muda o lote em dez copos.',
       'A quantidade planejada coincide com a previsão.',
-    )
+    ),
+  })
   const campanha = () =>
     escolher(
       'Qual é a receita extra máxima?',
@@ -93,15 +101,18 @@ export function eventos(n: number, r: number, b: boolean): Tarefa {
           )
     case 2:
       return r === 0
-        ? entregar(
-            'Associe as previsões à receita prevista.',
-            demanda,
-            ['R$ ' + receita, 'R$ ' + (preco + 1) * (q - 20)],
-            ['Preço R$ ' + preco, 'Preço R$ ' + (preco + 1)],
-            [0, 1],
-            'Multiplique preço e procura no mesmo ponto.',
-            'O maior preço não garantiu a maior receita.',
-          )
+        ? {
+            previsao,
+            ...entregar(
+              'Associe as previsões à receita prevista.',
+              demanda,
+              ['R$ ' + receita, 'R$ ' + (preco + 1) * (q - 20)],
+              ['Preço R$ ' + preco, 'Preço R$ ' + (preco + 1)],
+              [0, 1],
+              'Multiplique preço e procura no mesmo ponto.',
+              'O maior preço não garantiu a maior receita.',
+            ),
+          }
         : vincular()
     case 3:
       return r === 0

@@ -182,7 +182,7 @@ await Bun.write(
 <meta name="viewport" content="width=device-width" /><title>O computador das atividades</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="kids.css" />
-<style>body{margin:0;font-family:Nunito,sans-serif;--font-display:"Baloo 2"}
+<style>html{--font-baloo:"Baloo 2";--font-nunito:Nunito}body{margin:0;font-family:var(--font-nunito),sans-serif}
 .pagina-do-pc{display:flex;width:100%}.pagina-do-pc>main{flex:1;min-width:0}
 .pagina-do-pc>aside{width:var(--fx-menu);flex:none;background:#0f1a33}
 @media (width<64rem){.pagina-do-pc{display:block;padding-block:var(--kids-topo) var(--kids-barra);background:#0f1a33}.pagina-do-pc>aside{display:none}}</style>
