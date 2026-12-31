@@ -262,6 +262,19 @@ Nenhuma mudança no Core, no Worker, em serviço ou em migration.
   `ci-pacotes` reprovou em `community-kids/tests/mural.test.tsx` ("quem só ganhou o presente vê e
   joga… (construtor)"), teste que a staging consertou logo depois em `b0e12e91a7`. A branch juntou a
   staging de novo.
+- Ref `qa/ponte-ci-20261231-b` (`ea66745a3e`, com a `origin/staging` `b0e12e91a7`), run
+  [52970867312](https://github.com/informach/sistema-zero/actions/runs/52970867312): **o agregador
+  `ci` passou** (typecheck 0 a 3, kernel, `ci-estudio`, `ci-pacotes`, `ci-banco`, `ci-multiplayer`,
+  `ci-sandbox`, `ci-demais`), e todos os outros jobs passaram, menos um:
+  - `studio-e2e-chromium-2`: passou em 17,5 min (antes 19 min no run 52886409408). O passo novo levou
+    1,5 min, com 4 de 4 casos (Clássico 13,8 s e 17,3 s; Pro 10,6 s e 11,3 s);
+  - `community-kids-e2e` reprovou em "Mesa da família, as telas comparadas às pranchas (Família)":
+    `mesa-familia-browser.mjs:445` não acha o título "Como Lia acessa o Kids". **Falha igual na
+    staging** `e027f3cf80`, run
+    [52966196742](https://github.com/informach/sistema-zero/actions/runs/52966196742), no mesmo job,
+    passo e linha. Não é desta branch, que não mexe no Família;
+  - `deploy-staging` pulado, como em toda ref `qa/`.
+- O último commit (este recibo com a seção do CI) só muda este arquivo.
 
 ## O que não foi provado
 
