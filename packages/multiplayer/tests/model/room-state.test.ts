@@ -64,6 +64,8 @@ describe('MP-56: modelo das salas', () => {
         'reserveSeat:SERVICE_UNAVAILABLE',
         'consume:TICKET_INVALID',
         'consume:STALE_GENERATION',
+        // 31/12/2026: a sala aberta fora do Colyseus de quem pede está passando de processo.
+        'open:SERVICE_UNAVAILABLE',
         'claimRecovery:claimed',
         'claimRecovery:closed',
         'claimRecovery:busy',
