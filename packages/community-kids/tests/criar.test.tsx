@@ -16,6 +16,7 @@ await fingirNavegacao({
   usePathname: () => '/criar',
   useRouter: () => ({ refresh }),
 })
+const { cenas } = await import('../src/components/kids/cena-da-ferramenta')
 const { Criar, falaDoCriar } = await import('../src/components/kids/criar/criar')
 const { escolhasDoCriar, FERRAMENTA, motivo, ORDEM } = await import(
   '../src/components/kids/criar/ferramentas'
@@ -98,13 +99,8 @@ describe('as palavras', () => {
   })
 
   test('cada escolha do Explorador tem a figura', () => {
-    for (const { explorador } of Object.values(FERRAMENTA)) {
-      const arquivo = join(
-        import.meta.dir,
-        '../public/ilustra/explorador',
-        `${explorador.arte}.svg`,
-      )
-      expect([explorador.arte, existsSync(arquivo)]).toEqual([explorador.arte, true])
+    for (const id of ORDEM) {
+      expect(existsSync(join(import.meta.dir, '../public', cenas[id]))).toBe(true)
     }
   })
 
