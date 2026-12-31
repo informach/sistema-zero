@@ -36,7 +36,6 @@ await runConsoleBrowser({
   },
   async verify({ page, origin, artifacts }) {
     const shot = async (name) => {
-      await page.addStyleTag({ path: join(import.meta.dirname, '../../ui/src/course-tools.css') })
       await page.screenshot({ fullPage: true, path: join(artifacts, name + '.png') })
     }
     await page.getByText('Falta uma informação', { exact: true }).waitFor()
