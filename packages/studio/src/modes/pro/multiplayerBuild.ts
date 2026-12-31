@@ -363,6 +363,10 @@ async function planProjection(
   // (`materializeProAssets` com `legacyRuntime`, o mesmo `buildAssetsRuntime` da prévia). Com
   // região do Pinta ou cenário do Molda, o projeto vai ao compilador.
   const assets = projection.project.assets ?? []
+  // MP-44 (31/12/2026): o cenário do Molda (o carregador, os arquivos do cenário e a colisão) só
+  // sai do compilador; a execução leve não o monta.
+  if (world && assets.some((asset) => asset.kind === 'scene3d'))
+    return { kind: 'hosted' as const, reason: 'o cenário do Molda vai ao compilador' }
   if (world && assets.length && projection.project.proMeta?.origin) {
     const { hasRegionalPintaReference } = await import('../../core/pintaRegionalReference')
     if (!assets.some(hasRegionalPintaReference) && !assets.some((a) => a.kind === 'scene3d')) {
