@@ -437,7 +437,11 @@ async function repetirInicio(p: Page, faixa: string, app: App, libraryId: string
       const id = location.pathname.match(/^\/bibliotecas\/tentativa\/([a-f0-9-]{36})\/?$/i)?.[1]
       if (location.origin !== site || !id) return { erro: 'rota' }
       const url = '/api/bibliotecas/tentativas'
-      const before = await fetch(url + '/' + id, { cache: 'no-store' })
+      // A mesma prova de sessionFetch, no documento que abriu a partida.
+      const prova = document.querySelector<HTMLMetaElement>('meta[name="sz-session"]')?.content
+      if (!prova) return { erro: 'sem sessão' }
+      const headers = { 'x-sz-session': prova }
+      const before = await fetch(url + '/' + id, { cache: 'no-store', headers, redirect: 'error' })
       if (!before.ok) return { erro: 'ler', status: before.status }
       const { attempt } = await before.json()
       if (
@@ -459,7 +463,8 @@ async function repetirInicio(p: Page, faixa: string, app: App, libraryId: string
       for (let i = 0; i < 2; i++) {
         const r = await fetch(url, {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          headers: { ...headers, 'content-type': 'application/json' },
+          redirect: 'error',
           body,
           cache: 'no-store',
         })
