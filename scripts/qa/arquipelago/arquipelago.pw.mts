@@ -1,4 +1,9 @@
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
   codigoDeAcesso,
   entrarNaBorda,
@@ -11,6 +16,27 @@ import {
 const { test } = createRequire(new URL('../../../packages/studio/package.json', import.meta.url))(
   '@playwright/test',
 ) as typeof import('../../../packages/studio/node_modules/@playwright/test')
+// Verificar somente a animação comum do catálogo que o próprio cliente leu.
+// A malha e os dados do perfil ficam fora dos artefatos e das saídas de log.
+const arquivo = 'base/animacoes-do-jogo.59d7d6813089.glb'
+function conferirPassada(clipes: Buffer) {
+  if (clipes.toString('ascii', 0, 4) !== 'glTF') throw Error()
+  const dir = mkdtempSync(join(tmpdir(), 'clipes-qa-'))
+  try {
+    mkdirSync(join(dir, 'base'))
+    writeFileSync(join(dir, arquivo), clipes, { mode: 0o600 })
+    const saida = spawnSync('bun', ['test', 'tests/ritmo-da-aventura.test.ts'], {
+      cwd: fileURLToPath(new URL('../../../packages/arquipelago/', import.meta.url)),
+      env: { PATH: process.env.PATH, HOME: process.env.HOME, AVATAR_QA_DIR: dir },
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+    if (saida.status !== 0 || !/\(pass\) clipes reais/.test(saida.stderr + saida.stdout))
+      throw Error()
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
 const familia = 'https://community-staging-66f2.up.railway.app'
 const jogo = '/arquipelago'
 for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as const) {
@@ -35,6 +61,7 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
     let erros = 0
     let workers = 0
     let avatar = 0
+    let clipes: Promise<Buffer | null> | undefined
     page.on('worker', () => {
       workers++
     })
@@ -43,6 +70,13 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
     })
     page.on('response', (r) => {
       const url = new URL(r.url())
+      if (
+        perfil === 'equipe-kids' &&
+        url.origin === contas.kids &&
+        url.pathname === '/api/avatar3d/' + arquivo &&
+        r.ok()
+      )
+        clipes ??= r.body().catch(() => null)
       if (/model\/gltf-binary/.test(r.headers()['content-type'] ?? '') && r.ok()) avatar++
       if (url.pathname.startsWith('/api/avatar3d/') && r.status() >= 400)
         etapa(`avatar ${r.status()}`)
@@ -50,7 +84,10 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
       if (!url.pathname.startsWith('/api/arquipelago/')) return
       if (r.status() >= 400) falhas.push(r.status())
       if (url.pathname.endsWith('/salvamento') && r.ok()) salvo = true
-      if (/\/entrada-[a-z0-9]+\.js$/.test(url.pathname) && r.ok()) entrada = true
+      if (/\/entrada-[a-z0-9]+\.js$/.test(url.pathname) && r.ok()) {
+        entrada = true
+        etapa(url.pathname.split('/').pop()!)
+      }
       if (url.pathname.endsWith('/acesso') || url.pathname.endsWith('/salvamento'))
         etapa(`${url.pathname} ${r.request().method()} ${r.status()}`)
     })
@@ -163,6 +200,14 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         await menu.click({ timeout: 60000 })
         await page.getByRole('button', { name: 'Continuar jogando' }).first().click()
         etapa('clássico com pausa')
+      }
+      if (perfil === 'equipe-kids') {
+        fase = 'captura do clipe comum'
+        const modelo = await clipes
+        if (!modelo) throw Error()
+        fase = 'passada no catálogo'
+        conferirPassada(modelo)
+        etapa('animação do catálogo testada')
       }
       fase = 'reabrir'
       etapa(`isolado ${await page.evaluate(() => window.crossOriginIsolated)}`)
