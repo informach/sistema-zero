@@ -17,6 +17,7 @@ import { createStudioRuntimeHosts } from '../../members/src/domain/studio/runtim
 import { createStudioRuntimePolicy } from '../../members/src/domain/studio/runtime-policy'
 import { loadStudioAuthoringPolicy } from '../../members/src/infrastructure/config/studio-authoring-policy'
 import { documentFixture } from '../../studio/src/state/fixtures/projectDocuments'
+import { hostedPythonTimings } from './hosted-python-timings'
 
 let phase = 'configuration'
 
@@ -113,7 +114,10 @@ async function main() {
   const cleanupFailed = () => {
     cleanupFailures += 1
   }
+  const timings = hostedPythonTimings()
+  const { fetchImpl } = timings
   const sourceAnalysis = new PythonObjectiveSourceAnalysisService({
+    fetchImpl,
     runtimeUrl,
     runtimeToken,
     authoring,
@@ -121,6 +125,7 @@ async function main() {
     cleanupFailed,
   })
   const namespace = new PythonObjectiveNamespaceService({
+    fetchImpl,
     runtimeUrl,
     runtimeToken,
     sourceAnalysis,
@@ -134,7 +139,7 @@ async function main() {
     namespace,
     cleanupFailed,
     async execute(options) {
-      const result = await checkStudioPythonRevision(options)
+      const result = await checkStudioPythonRevision({ ...options, fetchImpl })
       assert(result.executions?.length)
       for (const execution of result.executions) {
         assert.equal(execution.report.stopped, true)
@@ -182,7 +187,7 @@ async function main() {
   }
   const outcomes = []
   for (const correct of [true, false]) {
-    const project = structuredClone(model)
+    const project: typeof model = structuredClone(model)
     project.python.entrypoint = 'play.py'
     project.tree = {
       'play.py': { kind: 'file', content: 'import calculo as caixa\n' },
@@ -199,25 +204,32 @@ async function main() {
         signal.throwIfAborted()
       },
     })
+    timings.reset()
     const started = performance.now()
     phase = correct ? 'valid-project' : 'invalid-project'
-    const result = await checker.grade({
-      userId: scope,
-      accountId: null,
-      project,
-      checks,
-      references,
-      async authorize(signal) {
-        signal.throwIfAborted()
-        return {}
-      },
-    })
+    const result: Awaited<ReturnType<typeof checker.grade>> = await checker
+      .grade({
+        userId: scope,
+        accountId: null,
+        project,
+        checks,
+        references,
+        async authorize(signal) {
+          signal.throwIfAborted()
+          return {}
+        },
+      })
+      .catch((error: unknown) => {
+        console.error('[hosted-timings]', JSON.stringify(timings.report()))
+        throw error
+      })
     assert.equal(result.passed, correct)
     assert.equal(result.results.find((item) => item.checkId === 'calculo')?.passed, correct)
     outcomes.push({
       correct,
       passed: result.passed,
       totalMs: Math.round(performance.now() - started),
+      untilHeaders: timings.report(),
     })
   }
   phase = 'cleanup'
