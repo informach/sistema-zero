@@ -33,6 +33,7 @@ import { acionarBotao, receptorDeEntrada } from '../interface/entrada'
 import type { montarTela } from '../interface/tela'
 import { abrirLivro, animais as animal, ponteAberta } from '../jornada'
 import * as A from '../motor'
+import { parametrosDasIlhas } from '../parametros'
 import { liberarCena } from '../recursosDaCena'
 import type { PerfilAventura } from '../sessao'
 import { controleAnalogico, poseVisual, relogio } from '../simulacao'
@@ -106,7 +107,12 @@ export function prepararExecucao(
     > = {},
     mapImages: HTMLCanvasElement[] = [],
     scene = new T.Scene(),
-    cam = new T.PerspectiveCamera(47, 1, 0.09, 480),
+    cam = new T.PerspectiveCamera(
+      parametrosDasIlhas.camera.campoVerticalGraus,
+      1,
+      parametrosDasIlhas.camera.pertoM,
+      parametrosDasIlhas.camera.longeM,
+    ),
     caster = new T.Raycaster()
   const fundoDaCena = new T.Color(0x91deff),
     nevoa = new T.FogExp2(0xbeeafa, 0.0103)

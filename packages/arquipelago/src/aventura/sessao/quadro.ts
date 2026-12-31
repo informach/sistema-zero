@@ -221,6 +221,7 @@ export function criarQuadro({
       (moving || atividade.ride || atividade.running || mov.nadando) &&
       !editor.editing &&
       !ciclo.snapshot &&
+      !ciclo.painel?.qualidadeFixa &&
       dt
     ) {
       const escala = ciclo.ajustar.atualizar(

@@ -1,5 +1,7 @@
+import { PASSO_SEGUNDOS } from '../engine/tempo'
 import type { Faixa, Jogador, Objeto, Ponto, Posicao, Volume } from './contratos'
 import type { MundoDasIlhas } from './fisica/mundo'
+import { parametrosDasIlhas } from './parametros'
 
 type XYZ = [number, number, number]
 type Contato = [...XYZ, ...XYZ]
@@ -60,6 +62,7 @@ export function inspecao({
   carga,
 }: Dependencias) {
   const parametros = new URLSearchParams(location.search)
+  const qualidadeFixa = location.hostname === 'localhost' && parametros.has('qualidadeFixa')
   const item = acompanhar(batch, parametros.get('seguirModelo'))
   visibilidade.observar(item)
   const referenciaInicial = parametros.has('registrarCena') ? referencia(batch, solids) : undefined
@@ -201,7 +204,9 @@ export function inspecao({
             },
             custos: custos.valores(),
             faixa,
-            passo: 1 / 60,
+            passo: PASSO_SEGUNDOS,
+            parametros: parametrosDasIlhas.revisao,
+            qualidadeFixa,
             semente: sementes.ceu,
             sementes,
             piores: tempos
@@ -237,6 +242,7 @@ export function inspecao({
   let modo = 'livre'
   return {
     // Prova local de que a progressão não depende da apresentação da cena.
+    qualidadeFixa,
     semCena: location.hostname === 'localhost' && parametros.has('semCena'),
     get parado() {
       return pausado && !um
@@ -251,7 +257,7 @@ export function inspecao({
       atualizar = true
       um = false
       sim.pausar()
-      return 1 / 60
+      return PASSO_SEGUNDOS
     },
     restaurar(novoRenderizador: T.WebGLRenderer) {
       renderer = novoRenderizador
@@ -378,6 +384,8 @@ export function inspecao({
         gpu: gpu || null,
         chamadas: renderer.info.render.calls,
         triangulos: renderer.info.render.triangles,
+        dpr: renderer.getPixelRatio(),
+        desdeInicioMs: agora - origem,
       })
       if (dt) tempos.push(dt * 1000)
       if (tempos.length > 600) tempos.shift()

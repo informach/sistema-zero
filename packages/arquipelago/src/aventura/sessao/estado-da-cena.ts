@@ -10,6 +10,7 @@ import type { bracoCamera } from '../contato'
 import type * as C from '../contratos'
 import type { MundoDasIlhas } from '../fisica/mundo'
 import type { Morador } from '../ilhas/montagem'
+import { parametrosDasIlhas } from '../parametros'
 import type { abrirVisita } from '../parque/visita'
 import type { montarRecantos } from '../recantos'
 import type { abrirSegundoMapa } from '../segundoMapa'
@@ -56,7 +57,7 @@ export class CicloDeQuadros {
   alpha = 0
   painel: ReturnType<typeof import('../inspecao').inspecao> | undefined
   perdido = false
-  qualidade = 1
+  qualidade: number = parametrosDasIlhas.qualidade.inicial
   ajustar: ReturnType<typeof controleVisual>
   constructor(meta: 30 | 60) {
     this.ajustar = controleVisual(this.qualidade, meta)
