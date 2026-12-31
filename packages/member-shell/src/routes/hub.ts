@@ -1,4 +1,5 @@
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
+import { createWallListing } from '../server/wall-publications'
 import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
@@ -223,6 +224,12 @@ export function createHubRoutes(deps: {
       ok(await hub.listChannels((await ctx.params).slug)),
   }
 
+  const wallListing = createWallListing(async (playId, signal) => {
+    const { callStudioPublication } = await import('../server/studio-publication')
+    const status = await callStudioPublication({ operation: 'resolve-status', playId }, signal)
+    return Boolean(status && 'exists' in status && status.exists && status.disabled)
+  })
+
   const hubChannelThreads = {
     GET: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
       const id = await idFrom(ctx)
@@ -279,6 +286,10 @@ export function createHubRoutes(deps: {
         }),
         viewerId(),
       ])
+      if (audience === 'kids' && r.status === 200 && r.body && Array.isArray(r.body.items)) {
+        const body = await wallListing(r.body)
+        return okRedactedWithAvatars({ ...r, body }, vid)
+      }
       return okRedactedWithAvatars(r, vid)
     },
     POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
