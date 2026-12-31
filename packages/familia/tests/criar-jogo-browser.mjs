@@ -7,7 +7,7 @@ const browser = process.env.TRAINING_BROWSER || 'chromium'
 const id = '66666666-aaaa-4666-8666-666666666666'
 const ficha = (first, idade, pronoun) => ({
   id: first,
-  answers: { nome: { first, pronoun }, idade, assunto: [6, 0], exercitar: ['explicar'] },
+  answers: { nome: { first, pronoun }, idade, assunto: [6, 0, 51], exercitar: ['explicar'] },
   source: { exercitar: { origin: 'activity', lessonId: 'b' } },
   games: [],
 })
@@ -42,7 +42,10 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts }) => {
     const open = () => page.goto(origin + '/cursos/curso-teste/ferramentas/criar-um-jogo')
     const shoot = async (key) => {
-      await page.evaluate(() => document.fonts.ready)
+      await page.evaluate(() => {
+        window.scrollTo(0, 0)
+        return document.fonts.ready
+      })
       await page.screenshot({ path: join(artifacts, key + '.png'), fullPage: true })
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
@@ -92,6 +95,25 @@ await runFamiliaComponentBrowser(
     }
     for (const width of [1440, 1024, 390, 320]) {
       await page.setViewportSize({ width, height: width === 390 ? 706 : width === 320 ? 620 : 900 })
+      state.children = [ficha('Theo', 8, 'ele')]
+      state.active = 'Theo'
+      for (const n of [0, 1, 4]) {
+        await page.goto(origin + '/cursos/curso-teste?cards=' + n)
+        await page.getByRole('heading', { name: 'Transformando o vilão em aliado' }).waitFor()
+        const time = await page.evaluate(() => performance.now())
+        if (n) await page.getByText('Use a tela a favor do Theo').waitFor()
+        console.log(
+          browser,
+          width,
+          'curso',
+          n,
+          'título e ferramentas em ms',
+          Math.round(time),
+          Math.round(await page.evaluate(() => performance.now())),
+        )
+        assert.equal(await page.locator('.sz-tool-cards article').count(), n)
+        await shoot('curso-' + n + '-' + width)
+      }
       state.children = []
       state.active = undefined
       await open()
@@ -112,7 +134,7 @@ await runFamiliaComponentBrowser(
       await shoot('jogo-' + width)
       await page.evaluate(() => window.history.back())
       await page.locator('dialog.gj-play').waitFor({ state: 'hidden' })
-      await click('Continuar de onde parei')
+      await click('Continuar de onde parou')
       await frame()
       await leave()
       await page.locator('.gj-saved').first().waitFor()

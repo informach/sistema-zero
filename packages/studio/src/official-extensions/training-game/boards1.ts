@@ -75,7 +75,7 @@ familyBoards.mudou=function(c,a,b){
  var size=L<3?6:L<6?9:12;
  if(c.setup){
  c.target=D.custom?D.custom.slice(0,-1).map(function(n){return n%size;}):mix(indices(size)).slice(0,level([1,1,2,3,5,5,7,7]));
- c.pieces=indices(size).map(function(i){return c.order[i%8];});
+ c.pieces=indices(size).map(function(i){return (D.custom?K.items:c.order)[i%8];});
  timedSearch(c);
  }
  c.q='Compare as duas cenas. '+(c.target.length===1?'Tem uma diferença.':'São '+c.target.length+' diferenças.');
@@ -106,11 +106,12 @@ familyBoards.todos=function(c,a,b){
  if(c.setup){
  var n=level([4,6,9,16,24,24,30,30]);
  c.variants=mix(indices(n).map(function(i){return (i+c.index)%4;}));c.kind=chosen(0,c.index%4)%4;
- c.target=indices(n).filter(function(i){return c.variants[i]===c.kind||L===6&&c.variants[i]===(c.kind+1)%4;});
+ if(D.custom)c.variants=mix(indices(n).map(function(i){return i%3?chosen(1,1):c.kind;}));
+ c.target=indices(n).filter(function(i){return c.variants[i]===c.kind||!D.custom&&L===6&&c.variants[i]===(c.kind+1)%4;});
  timedSearch(c);
  }
  var patterns=['pintinhas','listras','fundo amarelo','fundo verde'];
- c.q='Toca só nos desenhos com '+patterns[c.kind]+(L===6?' ou '+patterns[(c.kind+1)%4]:'')+'.';
+ c.q='Toca só nos desenhos com '+patterns[c.kind]+(!D.custom&&L===6?' ou '+patterns[(c.kind+1)%4]:'')+'.';
  var grid=sheet(a,c.variants.length<7?2:c.variants.length<10?3:c.variants.length<=16?4:5);
  grid.className+=' little';
  c.variants.forEach(function(v,i){
@@ -120,7 +121,7 @@ familyBoards.todos=function(c,a,b){
  if(c.target.indexOf(i)===-1)return miss('Esse não tem '+patterns[c.kind]+'.',function(){c.help=true;again(c);});
  c.pick.push(i);
  if(c.pick.length===c.target.length){
- if(L===8&&!c.changed){c.changed=true;c.kind=(c.kind+1)%4;c.pick=[];c.target=indices(c.variants.length).filter(function(k){return c.variants[k]===c.kind;});}
+ if(L===8&&!D.custom&&!c.changed){c.changed=true;c.kind=(c.kind+1)%4;c.pick=[];c.target=indices(c.variants.length).filter(function(k){return c.variants[k]===c.kind;});}
  else return done('Você achou todos!');
  }
  again(c);

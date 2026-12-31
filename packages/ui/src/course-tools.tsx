@@ -19,6 +19,17 @@ export function ToolArt({ art }: { art: string }) {
             <path fill="#b5a9ff" d="M2 18h12a4 4 0 1 0 8 0h12v13H2Z" />
             <path fill="none" d="M18 11v5m0 8v7" />
           </>
+        ) : art === 'lupa' ? (
+          <>
+            <circle cx="14" cy="14" r="11" fill="#8ae3ed" />
+            <path d="m22 22 10 9" strokeWidth="6" strokeLinecap="round" />
+            <path d="M8 13q1-6 7-6" fill="none" stroke="white" strokeWidth="2" />
+          </>
+        ) : art === 'plano' ? (
+          <>
+            <path fill="white" d="M5 2h19l7 8v24H5Z" />
+            <path fill="none" d="M24 2v8h7M10 15h16M10 20h16M10 25h11" />
+          </>
         ) : (
           <path fill="#b5a9ff" d="M4 27 24 7l5 5L9 32ZM5 5v8M1 9h8m20 10v8m-4-4h8" />
         )}

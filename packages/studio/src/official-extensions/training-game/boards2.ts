@@ -25,18 +25,18 @@ function gridSetup(c){
  if(change){c.w=Math.max(4,c.w);c.h=Math.max(3,c.h);}
  c.start=c.pos=c.index%2?c.w-1:0;
  c.end=c.w*c.h-1-c.start;
- if(D.custom&&!change)c.end=c.w*(c.h-1)+chosen(0,1)%c.w;
+ if(D.custom&&!change)c.end=c.w*(c.h-1)+(chosen(0,1)?c.w-1:0);
  c.via=!change&&L===8?(c.start?0:c.w-1):-1;
  c.walls=[];c.seen=[];c.edit=-1;c.run=false;c.remaining=change?(L<=4?1:3):0;
  if(!change){
- var n=level([0,0,1,3,4,6,4,5]);
+ var n=D.custom?1:level([0,0,1,3,4,6,4,5]);
  var cells=mix(indices(c.w*c.h));if(D.custom)cells.unshift(chosen(1,1)%(c.w*c.h));
  cells.forEach(function(i){
  if(c.walls.length>=n||[c.start,c.end,c.via].indexOf(i)!==-1||c.walls.indexOf(i)!==-1)return;
- c.walls.push(i);if(!route(c,c.start,c.end)||c.via>=0&&(!route(c,c.start,c.via)||!route(c,c.via,c.end))||L===4&&plan(c).length!==7)c.walls.pop();
+ c.walls.push(i);if(!route(c,c.start,c.end)||c.via>=0&&(!route(c,c.start,c.via)||!route(c,c.via,c.end))||!D.custom&&L===4&&plan(c).length!==7)c.walls.pop();
  });
  }
- if(L===1&&!change||L===3&&!change)c.pick.push(plan(c)[0]);
+ if(!D.custom&&(L===1||L===3)&&!change)c.pick.push(plan(c)[0]);
 }
 familyBoards.caminho=familyBoards.fechou=function(c,a,b){
  if(c.setup)gridSetup(c);
@@ -104,16 +104,17 @@ familyBoards.caminho=familyBoards.fechou=function(c,a,b){
 };
 familyBoards.ordem=function(c,a,b){
  if(c.setup){
- var n=level([2,2,3,4,6,6,7,8]);
- c.target=indices(n);c.pool=mix(c.target.concat(L>=6?[8,9]:L===5?[8]:[]));
- if(L===1||L===3)c.pick=[0];
+ var n=D.custom?D.custom.length:level([2,2,3,4,6,6,7,8]);
+ c.target=indices(n);c.pool=mix(c.target.concat(D.custom?[]:L>=6?[8,9]:L===5?[8]:[]));
+ if(!D.custom&&(L===1||L===3))c.pick=[0];
  }
- var steps=D.custom?K.alternate:K.steps;
+ var steps=D.custom?D.custom.map(function(i){return K.alternate[i];}):K.steps;
+ function photo(i){return K.items[chosen(i,i)%8];}
  c.q='O que vem primeiro? Escolhe as partes na ordem.';
  var tray=box(a,'panel compact');
  if(c.pick.length){
  var last=c.pick[c.playing!==undefined?c.playing:c.pick.length-1];
- art(tray,K.items[last%8],70);box(tray,'',steps[last]);
+ art(tray,photo(last),70);box(tray,'',steps[last]);
  }else box(tray,'','A história começa aqui');
  var selected=box(tray,'row');
  c.pick.forEach(function(x,i){click(selected,String(i+1),function(){c.pick.splice(i);again(c);},'cmd','Tirar '+steps[x]).disabled=c.playing!==undefined;});
@@ -131,14 +132,14 @@ familyBoards.ordem=function(c,a,b){
  again(c);delay(c,play,1450);
  }
  delay(c,play,1450);
- },'tile');art(button,K.items[x%8],36);
+ },'tile');art(button,photo(x),36);
  });
 };
 familyBoards.regra=familyBoards.secreta=function(c,a,b){
  var secret=G==='secreta',mixed=L>=7||secret&&L>=5;
  if(c.setup){c.n=secret?(L>=6?7:4):L>=6?2:1;c.cursor=0;c.spoken=false;}
  var turn=c.index*c.n+c.cursor;
- var switches=D.custom&&!secret?(turn>=[1,3,5][chosen(1,1)]?1:0):L<=2?0:L<5?Math.floor(c.index/4):L===7?0:Math.floor(c.index/2);
+ var switches=D.custom&&!secret?(turn>=Math.max(1,Math.floor(S.rules.total*c.n*[.2,.5,.8][chosen(1,1)]))?1:0):L<=2?0:L<5?Math.floor(c.index/4):L===7?0:Math.floor(c.index/2);
  var rule=(chosen(0,0)+(secret?L<=3?0:c.index:switches))%3;
  var x=(turn*5+D.seed+(secret?chosen(1,0):0))%8;
  var id=c.order[x],color=(turn+D.seed)%2,big=Math.floor(x/2)%2,kind=x%2;
@@ -152,7 +153,7 @@ familyBoards.regra=familyBoards.secreta=function(c,a,b){
  }
  c.correct=value;
  var explain=rule===3?K.rule.label:'Separa por '+['cor','tamanho','tipo'][rule]+'.';
- if(mixed)explain+=rule===1?' Se for azul, inverte.':' Se for grande, inverte.';
+ if(mixed)explain+=rule===1?' Se for laranja, inverte.':' Se for grande, inverte.';
  c.q=secret?'Que regra será que tem aqui? Testa uma ideia.':(switches&&c.index%2===0?'A regra mudou! ':'')+explain;
  if(!secret&&L===3&&c.index===3)c.q+=' Na próxima, a regra muda.';
  if(secret&&L>=7&&!c.spoken){c.q='Fala a regra em voz alta. Depois testa.';click(b,'Já falei',function(){c.spoken=true;again(c);});}

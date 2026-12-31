@@ -13,7 +13,7 @@ import {
   Tablet,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { adapt, backdrop, definition, image, questions } from './definition'
 import { TrainingFrame } from './frame'
 import type { skillInvitation } from './invite'
@@ -200,12 +200,25 @@ export function Answer({
   )
 }
 export function BoardPreview({ game, small = false }: { game: Game; small?: boolean }) {
-  const def = useMemo(() => definition(game, '', '', 'preview'), [game])
+  const holder = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(!small)
+  useEffect(() => {
+    if (!small || !holder.current) return
+    if (typeof IntersectionObserver === 'undefined') {
+      setNear(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => setNear(entries.some((e) => e.isIntersecting)),
+      { rootMargin: '240px' },
+    )
+    observer.observe(holder.current)
+    return () => observer.disconnect()
+  }, [small])
+  const def = useMemo(() => (near ? definition(game, '', '', 'preview') : null), [game, near])
   return (
-    <div className={small ? 'gj-mini gj-small' : 'gj-mini'} aria-hidden="true">
-      <div>
-        <TrainingFrame definition={def} />
-      </div>
+    <div ref={holder} className={small ? 'gj-mini gj-small' : 'gj-mini'} aria-hidden="true">
+      <div>{def && <TrainingFrame definition={def} />}</div>
     </div>
   )
 }

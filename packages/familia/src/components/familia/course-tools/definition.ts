@@ -24,7 +24,13 @@ export function definition(
       ? Math.min(entry.rounds, game.game === 'aviao' ? 8 : game.game === 'contrario' ? 6 : 4)
       : entry.rounds
   const rounds =
-    mode === 'more' ? 1 : game.custom || mode === 'edit' ? (game.game === 'regra' ? 7 : 1) : count
+    mode === 'more'
+      ? 1
+      : game.custom || mode === 'edit'
+        ? game.game === 'regra'
+          ? Math.min(7, count)
+          : 1
+        : count
   const ids = new Set([
     t.hero,
     t.host,
@@ -89,6 +95,7 @@ export function adapt(text: string, first: string, girl: boolean, topic: number)
       .replace(/\bo Theo/g, 'a Theo')
       .replace(/\bO Theo/g, 'A Theo')
       .replace(/pro meu filho/g, 'pra minha filha')
+      .replace(/do seu filho/g, 'da sua filha')
       .replace(/seu filho/g, 'sua filha')
       .replace(/pra ele/g, 'pra ela')
       .replace(/\b(Ele|ele|dele|nele|filho|sozinho|bravo)\b/g, (x) => words[x]!)

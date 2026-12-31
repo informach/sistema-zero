@@ -11,7 +11,7 @@ familyBoards.pista=function(c,a,b){
  c.q=L<3?'Dá uma pista. Pode apontar e imitar!':'Só você olha! Dá pistas sem falar o nome.';
  art(box(a,'panel'),c.target,180);
  var words=K.clues[c.target];
- if(L>=3)box(b,'panel','Não vale falar: '+(D.custom?[words[chosen(1,0)%5]]:words.slice(0,L===3||L===5?1:L===4?3:5)).join(', ')+'.');
+ if(L>=3||D.custom)box(b,'panel','Não vale falar: '+(D.custom?[words[chosen(1,0)%5]]:words.slice(0,L===3||L===5?1:L===4?3:5)).join(', ')+'.');
  if(L===5||L>=7)box(b,'pill',L===8?'Só duas pistas.':'Só três pistas.');
  hand(c,b,'Dei a pista',D.adult,function(){c.guess=true;});
  }else{
@@ -70,7 +70,7 @@ familyBoards.quanto=function(c,a,b){
  box(b,'panel',(c.first===c.second?'Deu igual!':'Deu diferente!')+(D.answer===2||D.age>=10?' Conta um pro outro por quê.':' Como foi pra você?'));
  click(b,'Outra situação',advance);return;
  }
- art(a,D.custom?K.items[chosen(0,0)%8]:c.order[0],124);
+ if(D.custom){var pair=box(a,'row');D.custom.forEach(function(i){art(pair,K.items[i],95);});}else art(a,c.order[0],124);
  faces(b,count,function(i){
  if(c.first===undefined){c.first=i;pass(D.adult,function(){again(c);});}
  else{c.second=i;again(c);}
@@ -140,6 +140,7 @@ function familyEdit(c,a,b){
  if(G==='torre'&&step)tags=['2','3','4','5'];
  if(G==='fechou'&&!step)tags=['No primeiro passo','No segundo','No terceiro'];
  if(G==='pista'&&step)tags=K.clues[K.items[c.pick[0]]];
+ if(G==='ordem')tags=K.alternate.slice(0,8);
  if(G==='todos')tags=['Pintinhas','Listras','Amarelo','Verde'];
  if(G==='caminho'&&!step)tags=['Esquerda','Direita'];
  var choices=tags||ids;
@@ -157,6 +158,7 @@ function familyEdit(c,a,b){
  if(tags&&c.pick[step]===i)btn.className+=' hot';
  if(step&&['aviao','agora','ordem','todos'].indexOf(G)>=0&&i===c.pick[0])btn.disabled=true;
  });
+ if(G==='ordem'&&c.pick.length)box(b,'panel',K.alternate[c.pick[0]]);
  if(G==='rota')box(b,'panel',c.pick.map(function(i){return tags[i];}).join(' · '));
  }
  if(c.pick.length)click(b,'Começar de novo',function(){c.pick=[];c.variant=undefined;c.editStep=0;again(c);},'soft');
@@ -164,8 +166,9 @@ function familyEdit(c,a,b){
  var values=selected.slice();
  if(G==='pousa')values[0]=[2,5,8][values[0]];
  if(G==='torre')values[1]+=2;
+ if(G==='ordem')values.sort(function(a,b){return a-b;});
  if(G==='mudou')values=values.map(function(x){return x%(L<3?6:8);}).filter(function(v,i,arr){return arr.indexOf(v)===i;}).concat(20+c.variant);
- emit('mudou',values);D.custom=values;authoring=false;S.rules.total=D.rounds=D.game==='regra'?7:1;S.round=0;pass(D.adult,nextRound);
+ emit('mudou',values);D.custom=values;authoring=false;seed=D.seed;S.round=0;pass(D.adult,nextRound);
  }).disabled=G==='igual'?!c.picture.some(function(x){return x!==null;}):G==='mudou'?c.variant===undefined||!c.pick.length:!c.pick.length||G!=='lista'&&G!=='rota'&&c.pick.length<2;
 }
 `

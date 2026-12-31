@@ -4,6 +4,7 @@ import {
   defaultTitle,
   infoNames,
   infos,
+  readyActivities,
   type Source,
   type Tool,
   type ToolConfig,
@@ -65,7 +66,7 @@ export function ReviewTools({ courseId, id, doc }: { courseId: string; id: strin
     const controller = new AbortController()
     async function load() {
       const course = await apiGet<CourseTreeView>('/api/members/courses/' + courseId)
-      if (!course.courseTools?.enabled.length && !tools.length) return
+      if (!course.courseTools?.enabled.length && !readyActivities.length) return
       const rows = await readSources(course, controller.signal, { id, doc })
       if (!controller.signal.aborted)
         set(checkTools(course.courseTools?.enabled ?? [], rows).warnings)

@@ -23,7 +23,7 @@ const code = engine.code.replace(
   'window.readState=function(){return {S:S,plan:plan}};window.SZTreino=api',
 )
 const run = new Function('window', 'document', 'setTimeout', 'clearTimeout', code)
-function play(game, level, age, answer, topic, rounds = 1) {
+function play(game, level, age, answer, topic, rounds = 1, edit = false, custom) {
   const shell = {},
     callbacks = new Map()
   let serial = 0,
@@ -45,6 +45,7 @@ function play(game, level, age, answer, topic, rounds = 1) {
     names: labels,
     clues,
     find: topic.hero,
+    alternate: Array.from({ length: 10 }, (_, i) => 'Passo ' + i),
     steps: Array.from({ length: 10 }, (_, i) => 'Passo ' + i),
     stories: [0, 1, 2].map(() => ({
       text: 'Espera',
@@ -54,10 +55,13 @@ function play(game, level, age, answer, topic, rounds = 1) {
     })),
     situations: ['Sua vez'],
   }
+  let changed
   expect(
     api.familia(
       {
         kit,
+        mode: edit ? 'edit' : 'play',
+        custom,
         version: 1,
         game,
         seed: level * 37 + age,
@@ -71,7 +75,8 @@ function play(game, level, age, answer, topic, rounds = 1) {
         rounds,
         pair: games[game].pair,
       },
-      (e) => {
+      (e, values) => {
+        if (e === 'mudou') changed = values
         if (e === 'acabou') returned = true
       },
     ),
@@ -95,6 +100,15 @@ function play(game, level, age, answer, topic, rounds = 1) {
     input.dispatchEvent(new Event('input'))
   }
   try {
+    if (edit) {
+      const options = () => Array.from(S.root.querySelectorAll('.stage button:not(:disabled)'))
+      tap(options()[0])
+      if (game !== 'igual') tap(options().at(-1))
+      tap('Pronto!')
+      expect(changed?.length).toBeGreaterThan(0)
+      tap('Já tá comigo')
+    }
+    const snapshot = S.root.textContent
     for (let i = 0; i < 500 && !returned; i++) {
       const c = S.current,
         tiles = Array.from(S.root.querySelectorAll('button.tile'))
@@ -172,7 +186,7 @@ function play(game, level, age, answer, topic, rounds = 1) {
         }
         case 'ordem':
           if (c.playing !== undefined) tick()
-          else tap('Passo ' + c.pick.length)
+          else tap('Passo ' + ((changed ?? custom)?.[c.pick.length] ?? c.pick.length))
           break
         case 'regra':
         case 'secreta':
@@ -198,7 +212,8 @@ function play(game, level, age, answer, topic, rounds = 1) {
           break
         }
         case 'historia':
-          if (c.exit !== undefined || c.spoken) tap('Continuar')
+          if (edit || custom) tap('Já contei')
+          else if (c.exit !== undefined || c.spoken) tap('Continuar')
           else if (answer === 2) tap('Já contei')
           else tap(S.root.querySelector('.controls button'))
           break
@@ -219,6 +234,7 @@ function play(game, level, age, answer, topic, rounds = 1) {
           JSON.stringify(S.current).slice(0, 560),
       )
     expect(S.tries).toBe(0)
+    return { snapshot, changed }
   } finally {
     api.disposeAll()
   }
@@ -232,4 +248,14 @@ for (const game of Object.keys(games)) {
       for (let level = 1; level <= 8; level++)
         play(game, level, level + 4, 1, themes[level % 6], level === 4 ? games[game].rounds : 1)
   }, 15000)
+}
+
+for (const game of Object.keys(games)) {
+  test('O que a criança montou pode ser resolvido e reaberto: ' + game, () => {
+    const rounds = game === 'regra' ? 7 : 1
+    const part = play(game, 4, 8, 1, themes[0], rounds, true)
+    expect(play(game, 4, 8, 1, themes[0], rounds, false, part.changed).snapshot).toEqual(
+      part.snapshot,
+    )
+  })
 }
