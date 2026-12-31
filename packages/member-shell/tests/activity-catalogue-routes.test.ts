@@ -150,6 +150,45 @@ describe('FAM-18: catalogue BFF transport (gateway doubles)', () => {
     expect(await response.json()).toMatchObject({ libraryAccess: license })
   })
 
+  test('ficha combinada pede as duas decisões da revisão, sem confiar na biblioteca da URL', async () => {
+    const { playerView } = await import('../../community-kids/tests/fixtures/activity-player-view')
+    for (const libraryAccess of [license, null, { ...license, libraryId: randomUUID() }]) {
+      const queries: unknown[] = []
+      const routes = createActivityPlayerRoutes({
+        session,
+        storage,
+        gateway: async (_path, options) => {
+          queries.push(options.query)
+          return {
+            status: 200,
+            body: {
+              activityId: activity,
+              libraryId: library,
+              revisionId: revision,
+              number: 1,
+              current: true,
+              withdrawn: false,
+              variants: [{ id: variant, title: 'Casa' }],
+              content: playerView().content,
+              libraryAccess,
+            },
+          }
+        },
+      })
+      const response = await routes.sheet.GET(
+        new Request(`http://fixture/sheet?libraryId=${randomUUID()}&variantId=${variant}`),
+        { params: Promise.resolve({ activityId: activity, revisionId: revision }) },
+      )
+      expect(queries).toEqual([{ withAccess: 'true', variantId: variant }])
+      if (libraryAccess && libraryAccess.libraryId !== library) {
+        expect(response.status).toBe(503)
+      } else {
+        expect(response.status).toBe(200)
+        expect(await response.json()).toMatchObject({ libraryAccess })
+      }
+    }
+  })
+
   test('um 503 na conferência de início refaz a ficha do zero, só por GET e sem herdar a permissão', async () => {
     const { playerView } = await import('../../community-kids/tests/fixtures/activity-player-view')
     const view = {

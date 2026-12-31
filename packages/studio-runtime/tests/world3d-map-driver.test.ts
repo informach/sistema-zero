@@ -4,7 +4,7 @@
  * (`SZ_CHECK_CHROMIUM`), como as outras provas de navegador do executor.
  */
 import { afterEach, expect, test } from 'bun:test'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -25,7 +25,14 @@ const trusted = (answer: string, token = NONCE) => `
     ${answer}
   })();`
 
-async function capture(document: string, worldReadyMs = 8_000) {
+/**
+ * `compiled`: o que o Vite gerou (`dist/`), no modo do Pro (MP-44); senão, o documento da foto.
+ */
+async function capture(
+  document: string,
+  worldReadyMs = 8_000,
+  compiled?: Readonly<Record<string, string>>,
+) {
   const root = await mkdtemp(join(tmpdir(), 'sz-world3d-map-'))
   roots.push(root)
   const runtime = fileURLToPath(new URL('../runtime/', import.meta.url))
@@ -43,10 +50,20 @@ async function capture(document: string, worldReadyMs = 8_000) {
       )
     await writeFile(join(root, file), source)
   }
-  await writeFile(join(root, 'world.html'), document)
+  if (compiled)
+    for (const [path, content] of Object.entries(compiled)) {
+      await mkdir(dirname(join(root, 'dist', path)), { recursive: true })
+      await writeFile(join(root, 'dist', path), content)
+    }
+  else await writeFile(join(root, 'world.html'), document)
   await writeFile(
     join(root, 'world3d-options.json'),
-    JSON.stringify({ nonce: NONCE, worldReadyMs, deadlineMs: worldReadyMs + 30_000 }),
+    JSON.stringify({
+      ...(compiled ? { mode: 'pro' } : {}),
+      nonce: NONCE,
+      worldReadyMs,
+      deadlineMs: worldReadyMs + 30_000,
+    }),
   )
   const child = Bun.spawn(['node', join(root, 'world3d-map.mjs')], {
     cwd: root,
@@ -116,6 +133,35 @@ browserTest(
         `<!doctype html><script>${trusted("send({ ok: true, map: 'texto' });")}</script>`,
       ),
     ).toEqual({ ok: false, code: 'engine' })
+  },
+  60_000,
+)
+
+browserTest(
+  'MP-44: o jogo compilado pelo Vite abre pelo endereço, com os módulos dele, e a porta entrega o mapa',
+  async () => {
+    const result = await capture('', 8_000, {
+      'index.html':
+        '<!doctype html><html><head><script type="module" crossorigin src="/assets/index-abc.js"></script></head><body></body></html>',
+      'assets/index-abc.js': `import { pronto } from './mundo-abc.js';\n${trusted('send({ ok: true, map: { version: 1, pronto: pronto } });')}`,
+      'assets/mundo-abc.js': "export const pronto = 'sim';\n",
+    })
+    expect(result).toEqual({ ok: true, map: { version: 1, pronto: 'sim' } })
+  },
+  60_000,
+)
+
+browserTest(
+  'MP-44: o jogo compilado não alcança a página de cima nem a rede',
+  async () => {
+    const result = await capture('', 3_000, {
+      'index.html': `<!doctype html><script>
+        var escrita = 'bloqueada';
+        try { window.parent.__szWorldPhoto = { ok: true, map: { version: 1, forjado: true } }; escrita = 'passou'; } catch (error) {}
+        fetch('https://exemplo.com.br/').catch(function () {});
+      </script>`,
+    })
+    expect(result).toEqual({ ok: false, code: 'pending' })
   },
   60_000,
 )

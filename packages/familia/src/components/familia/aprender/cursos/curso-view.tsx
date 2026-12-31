@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { CourseAccessNote } from '@/components/community/course-access-note'
 import { CourseRatingFlow } from '@/components/community/course-rating-flow'
 import { BOTAO_PEQUENO } from '@/components/familia/aprender/cursos/aprender-blocos'
+import { CourseTools } from '@/components/familia/course-tools/profiles'
 import { SaveCourseButton } from '@/components/familia/learn/save-course-button'
 import { apiSend } from '@/lib/api'
 import { aulasDoCursoComEstado, type CursoData, type EstadoDaAula } from '@/lib/aprender-cursos'
@@ -178,6 +179,9 @@ export function CursoView({
         ) : null}
       </header>
 
+      {!!course.courseTools?.enabled.length && (
+        <CourseTools slug={course.slug} config={course.courseTools} />
+      )}
       {pratica}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section

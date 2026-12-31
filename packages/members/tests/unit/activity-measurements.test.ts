@@ -8,6 +8,7 @@ import {
   ActivityAccessDeniedError,
   ActivityAccessUnavailableError,
 } from '../../src/domain/activity-library/errors'
+import { MeasurementConfirmationExpiredError } from '../../src/domain/activity-measurements/confirmation'
 import {
   type ActivityMeasurementCounter,
   measurementCounters,
@@ -249,6 +250,45 @@ describe('ActivityMeasurementService', () => {
     await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(ActivityAccessDeniedError)
     expect(reads).toBe(3)
     expect(added).toHaveLength(0)
+  })
+
+  test('COMMIT tardio: reautoriza a mesma tentativa sem repetir a soma', async () => {
+    const { svc, added, input, repository, attempts } = await service()
+    const add = repository.add
+    repository.add = async (ctx, counters) => {
+      await add(ctx, counters)
+      throw new MeasurementConfirmationExpiredError()
+    }
+    const read = attempts.readForMeasurement
+    let reads = 0
+    attempts.readForMeasurement = async () => {
+      reads++
+      return read()
+    }
+    expect(await svc.record(input, randomUUID(), batch)).toEqual({ recorded: 1 })
+    expect(reads).toBe(2)
+    expect(added).toHaveLength(1)
+  })
+
+  test('COMMIT tardio: troca de identidade ou recusa não produz recibo', async () => {
+    for (const changed of [true, false]) {
+      const { svc, added, input, repository, attempts } = await service()
+      const other = await service()
+      const add = repository.add
+      repository.add = async (ctx, counters) => {
+        await add(ctx, counters)
+        attempts.readForMeasurement = async () => {
+          if (!changed) throw new ActivityAccessDeniedError()
+          const next = await other.attempts.readForMeasurement()
+          return { learner: next.learner, view: ctx.view as ActivityPlayerView }
+        }
+        throw new MeasurementConfirmationExpiredError()
+      }
+      await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(
+        changed ? MeasurementConfirmationExpiredError : ActivityAccessDeniedError,
+      )
+      expect(added).toHaveLength(1)
+    }
   })
 
   test('confirmação incerta após a soma nunca repete a escrita', async () => {

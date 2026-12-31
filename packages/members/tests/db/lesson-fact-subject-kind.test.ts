@@ -5,6 +5,10 @@ import path from 'node:path'
 import { and, eq } from 'drizzle-orm'
 import { HistoryClassificationConflictError } from '../../src/domain/conversations/conversation-history-classification'
 import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
+import {
+  grantPastCompletions,
+  resolveGrants,
+} from '../../src/infrastructure/persistence/drizzle/course-tool-grants'
 import { relabelLessonFactsSubjectKind } from '../../src/infrastructure/persistence/drizzle/lesson-fact-subject-kind-store'
 import {
   readLessonCompletion,
@@ -84,6 +88,63 @@ describe.skipIf(!accessRightsDatabaseUrl)('Fatos de aula por sujeito (Jornada ú
     return { courseId, lessonId, blockId }
   }
 
+  test('Bônus por conta e curso, inclusive retroativo, repetido, desligado e reconfigurado', async () => {
+    const { courseId, lessonId, blockId } = await lesson('adult')
+    const db = database.connection.db
+    const owner = { subjectKind: 'adult_account' as const, userId: randomUUID() }
+    const other = randomUUID()
+    const grants = (who: string) => db.transaction((tx) => resolveGrants(tx, who, courseId, now))
+    const config = { title: 'Bônus', enabled: ['jogo'], release: { jogo: lessonId } }
+    const configure = async (choice: string | null) =>
+      db
+        .update(courses)
+        .set({ courseTools: { ...config, release: { jogo: choice } } })
+        .where(eq(courses.id, courseId))
+    await recordLessonCompletion(db, { ...owner, userId: other }, lessonId, courseId, now)
+    const absent = randomUUID()
+    await recordLessonCompletion(db, { ...owner, userId: absent }, lessonId, courseId, now)
+    await configure(lessonId)
+    await grantPastCompletions(db, courseId, null, config, now)
+    await grantPastCompletions(db, courseId, null, config, now)
+    expect(await grants(owner.userId)).toEqual([])
+    expect(await grants(other)).toEqual(['jogo'])
+    for (const first of [true, false])
+      expect(
+        await db.transaction((tx) => recordLessonCompletion(tx, owner, lessonId, courseId, now)),
+      ).toBe(first)
+    await db.update(courses).set({ courseTools: null }).where(eq(courses.id, courseId))
+    expect(await grants(other)).toEqual([])
+    const [original] = await db.select().from(lessons).where(eq(lessons.id, lessonId))
+    const next = randomUUID()
+    await db.insert(lessons).values({ ...original!, id: next, slug: 'nova-' + next, sortOrder: 2 })
+    await configure(next)
+    expect(await grants(absent)).toEqual(['jogo'])
+    expect(await grants(owner.userId)).toEqual(['jogo'])
+    expect(await grants(other)).toEqual(['jogo'])
+    expect(await grants(randomUUID())).toEqual([])
+    await db.delete(lessonBlocks).where(eq(lessonBlocks.id, blockId))
+    const [source] = await db.select().from(courses).where(eq(courses.id, courseId))
+    const copy = await new DrizzleContentAdminRepository(db).cloneCourseTree(courseId, {
+      expectedSourceAudience: 'adult',
+      expectedSourceVersion: source!.version,
+      slug: 'copia-' + next,
+      title: 'Cópia',
+      audience: 'kids',
+      learner: 'child',
+      modality: 'recorded',
+    })
+    const cloned = await db.select().from(lessons).where(eq(lessons.courseId, copy!.id))
+    expect(cloned.some((l) => l.id === copy!.courseTools?.release.jogo && l.id !== next)).toBe(true)
+    await db.update(lessons).set({ isPublished: false }).where(eq(lessons.id, next))
+    expect(await grants(randomUUID())).toEqual(['jogo'])
+    await db
+      .update(lessons)
+      .set({ isPublished: true, archivedAt: later })
+      .where(eq(lessons.id, next))
+    expect(await grants(randomUUID())).toEqual(['jogo'])
+    await configure(null)
+    expect(await grants(randomUUID())).toEqual(['jogo'])
+  })
   test('o gravador grava o tipo do sujeito e o leitor do outro tipo não vê o fato', async () => {
     const { courseId, lessonId, blockId } = await lesson()
     const uuid = randomUUID()

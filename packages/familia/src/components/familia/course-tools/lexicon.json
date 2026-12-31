@@ -1,0 +1,1012 @@
+{
+  "gato": {
+    "name": "o gato",
+    "clues": ["gato", "miado", "bigode", "felino", "ronrona"],
+    "traits": ["patas"]
+  },
+  "jogar": {
+    "name": "o controle",
+    "clues": ["controle", "botão", "jogar", "videogame", "partida"],
+    "traits": []
+  },
+  "filme": {
+    "name": "o filme",
+    "clues": ["filme", "cinema", "câmera", "pipoca", "cena"],
+    "traits": []
+  },
+  "cavalo": {
+    "name": "o cavalo",
+    "clues": ["cavalo", "sela", "relincho", "crina", "cavalgar"],
+    "traits": ["patas"]
+  },
+  "chave": {
+    "name": "a chave",
+    "clues": ["chave", "porta", "abrir", "fechadura", "tranca"],
+    "traits": []
+  },
+  "volta": {
+    "name": "a volta",
+    "clues": ["volta", "seta", "voltar", "girar", "curva"],
+    "traits": []
+  },
+  "fala": {
+    "name": "a conversa",
+    "clues": ["conversa", "fala", "balão", "diálogo", "falar"],
+    "traits": []
+  },
+  "mapa": {
+    "name": "o mapa",
+    "clues": ["mapa", "caminho", "viagem", "lugar", "rota"],
+    "traits": []
+  },
+  "porta": {
+    "name": "a porta",
+    "clues": ["porta", "maçaneta", "abrir", "entrada", "fechar"],
+    "traits": []
+  },
+  "robo": {
+    "name": "o robô",
+    "clues": ["robô", "máquina", "metal", "programar", "antena"],
+    "traits": []
+  },
+  "caixa": {
+    "name": "a caixa",
+    "clues": ["caixa", "guardar", "papelão", "tampa", "pacote"],
+    "traits": []
+  },
+  "copo": {
+    "name": "o copo",
+    "clues": ["copo", "água", "beber", "vidro", "suco"],
+    "traits": []
+  },
+  "loja": {
+    "name": "a loja",
+    "clues": ["loja", "comprar", "venda", "vitrine", "mercado"],
+    "traits": []
+  },
+  "moedas": {
+    "name": "as moedas",
+    "clues": ["moedas", "dinheiro", "troco", "comprar", "metal"],
+    "traits": []
+  },
+  "barco": {
+    "name": "o barco",
+    "clues": ["barco", "mar", "água", "vela", "navegar"],
+    "traits": []
+  },
+  "vento": {
+    "name": "o vento",
+    "clues": ["vento", "sopro", "ar", "brisa", "voar"],
+    "traits": []
+  },
+  "mar": {
+    "name": "o mar",
+    "clues": ["mar", "água", "ondas", "oceano", "praia"],
+    "traits": []
+  },
+  "farol": {
+    "name": "o farol",
+    "clues": ["farol", "luz", "navio", "torre", "mar"],
+    "traits": []
+  },
+  "meias": {
+    "name": "as meias",
+    "clues": ["meias", "pés", "sapato", "par", "calçar"],
+    "traits": []
+  },
+  "chuva": {
+    "name": "a chuva",
+    "clues": ["chuva", "água", "gotas", "nuvem", "molhar"],
+    "traits": []
+  },
+  "blocos": {
+    "name": "os blocos",
+    "clues": ["blocos", "montar", "construir", "peças", "empilhar"],
+    "traits": []
+  },
+  "livro": {
+    "name": "o livro",
+    "clues": ["livro", "ler", "página", "capa", "história"],
+    "traits": []
+  },
+  "relogio": {
+    "name": "o relógio",
+    "clues": ["relógio", "hora", "tempo", "ponteiro", "minuto"],
+    "traits": ["redondo"]
+  },
+  "coracao": {
+    "name": "o coração",
+    "clues": ["coração", "amor", "vermelho", "peito", "gostar"],
+    "traits": []
+  },
+  "desenho": {
+    "name": "o desenho",
+    "clues": ["desenho", "papel", "lápis", "pintar", "arte"],
+    "traits": []
+  },
+  "busca": {
+    "name": "a lupa",
+    "clues": ["lupa", "aumentar", "procurar", "vidro", "detetive"],
+    "traits": []
+  },
+  "casa": {
+    "name": "a casa",
+    "clues": ["casa", "morar", "teto", "janela", "porta"],
+    "traits": []
+  },
+  "convite": {
+    "name": "o convite",
+    "clues": ["convite", "festa", "papel", "enviar", "aniversário"],
+    "traits": []
+  },
+  "aviao": {
+    "name": "o avião",
+    "clues": ["avião", "voar", "asa", "céu", "aeroporto"],
+    "traits": ["voa"]
+  },
+  "aviao2": {
+    "name": "o avião",
+    "clues": ["avião", "voo", "asa", "piloto", "transporte"],
+    "traits": ["voa"]
+  },
+  "mochila": {
+    "name": "a mochila",
+    "clues": ["mochila", "costas", "escola", "guardar", "bolsa"],
+    "traits": []
+  },
+  "fone": {
+    "name": "o fone",
+    "clues": ["fone", "ouvir", "orelha", "música", "som"],
+    "traits": []
+  },
+  "dino": {
+    "name": "o dinossauro",
+    "clues": ["dinossauro", "dino", "gigante", "fóssil", "jurássico"],
+    "traits": []
+  },
+  "agua": {
+    "name": "a água",
+    "clues": ["água", "beber", "gota", "molhar", "sede"],
+    "traits": []
+  },
+  "escudo": {
+    "name": "o escudo",
+    "clues": ["escudo", "proteger", "defesa", "metal", "brasão"],
+    "traits": []
+  },
+  "modelo": {
+    "name": "o modelo",
+    "clues": ["modelo", "exemplo", "forma", "copiar", "molde"],
+    "traits": []
+  },
+  "folha": {
+    "name": "a folha",
+    "clues": ["folha", "papel", "árvore", "verde", "planta"],
+    "traits": []
+  },
+  "poucas": {
+    "name": "o grupo",
+    "clues": ["grupo", "pessoas", "poucos", "amigos", "gente"],
+    "traits": []
+  },
+  "casainteira": {
+    "name": "a casa",
+    "clues": ["casa", "teto", "janela", "morar", "porta"],
+    "traits": []
+  },
+  "janelas": {
+    "name": "o avião",
+    "clues": ["avião", "janela", "voo", "aeroporto", "céu"],
+    "traits": ["voa"]
+  },
+  "tenis": {
+    "name": "o tênis",
+    "clues": ["tênis", "pé", "sapato", "cadarço", "calçar"],
+    "traits": []
+  },
+  "aulas": {
+    "name": "as aulas",
+    "clues": ["aulas", "escola", "quadro", "aprender", "professor"],
+    "traits": []
+  },
+  "tablet": {
+    "name": "o tablet",
+    "clues": ["tablet", "tela", "toque", "aparelho", "jogo"],
+    "traits": []
+  },
+  "totem": {
+    "name": "o painel",
+    "clues": ["painel", "tela", "botão", "menu", "escolher"],
+    "traits": []
+  },
+  "chamada": {
+    "name": "a chamada",
+    "clues": ["chamada", "vídeo", "conversar", "tela", "câmera"],
+    "traits": []
+  },
+  "quadrinhos": {
+    "name": "a animação",
+    "clues": ["animação", "desenho", "assistir", "tela", "personagem"],
+    "traits": []
+  },
+  "panela": {
+    "name": "a panela",
+    "clues": ["panela", "cozinhar", "tampa", "comida", "fogão"],
+    "traits": []
+  },
+  "chama": {
+    "name": "a chama",
+    "clues": ["chama", "fogo", "calor", "quente", "acender"],
+    "traits": []
+  },
+  "bola": {
+    "name": "a bola",
+    "clues": ["bola", "jogar", "chutar", "redonda", "futebol"],
+    "traits": ["redondo"]
+  },
+  "musica": {
+    "name": "a música",
+    "clues": ["música", "som", "nota", "cantar", "ouvir"],
+    "traits": []
+  },
+  "estrela": {
+    "name": "a estrela",
+    "clues": ["estrela", "céu", "noite", "brilho", "ponta"],
+    "traits": []
+  },
+  "risco": {
+    "name": "o risco",
+    "clues": ["risco", "linha", "traço", "papel", "lápis"],
+    "traits": []
+  },
+  "dobras": {
+    "name": "as dobras",
+    "clues": ["dobras", "dobrar", "papel", "vinco", "folha"],
+    "traits": []
+  },
+  "telefone": {
+    "name": "o telefone",
+    "clues": ["telefone", "ligação", "falar", "chamar", "celular"],
+    "traits": []
+  },
+  "gatoFora": {
+    "name": "a gata",
+    "clues": ["gata", "Nina", "miado", "bigode", "ronrona"],
+    "traits": ["patas"]
+  },
+  "garrafa": {
+    "name": "a garrafa",
+    "clues": ["garrafa", "água", "tampa", "beber", "sede"],
+    "traits": []
+  },
+  "quadrodez": {
+    "name": "o quadro",
+    "clues": ["quadro", "números", "contar", "casas", "dez"],
+    "traits": []
+  },
+  "sobrou": {
+    "name": "a sobra",
+    "clues": ["sobra", "restar", "sobrar", "parte", "pedaço"],
+    "traits": []
+  },
+  "esconde": {
+    "name": "o esconderijo",
+    "clues": ["esconderijo", "achar", "esconder", "procurar", "sumir"],
+    "traits": []
+  },
+  "cabana": {
+    "name": "a cabana",
+    "clues": ["cabana", "barraca", "pano", "montar", "abrigo"],
+    "traits": []
+  },
+  "cabanacaiu": {
+    "name": "a barraca",
+    "clues": ["barraca", "cair", "pano", "cabana", "montar"],
+    "traits": []
+  },
+  "revercabana": {
+    "name": "a barraca",
+    "clues": ["barraca", "ajustar", "pano", "cabana", "olhar"],
+    "traits": []
+  },
+  "pontacabana": {
+    "name": "a cabana",
+    "clues": ["cabana", "ponta", "pano", "prender", "barraca"],
+    "traits": []
+  },
+  "cabanafirme": {
+    "name": "a barraca",
+    "clues": ["barraca", "firme", "pano", "cabana", "pronta"],
+    "traits": []
+  },
+  "chinelos": {
+    "name": "os chinelos",
+    "clues": ["chinelos", "pés", "praia", "par", "calçar"],
+    "traits": []
+  },
+  "molhada": {
+    "name": "a roupa",
+    "clues": ["roupa", "molhada", "água", "chuva", "secar"],
+    "traits": []
+  },
+  "seca": {
+    "name": "a roupa",
+    "clues": ["roupa", "seca", "sol", "varal", "secar"],
+    "traits": []
+  },
+  "futsal": {
+    "name": "o futsal",
+    "clues": ["futsal", "bola", "quadra", "gol", "jogar"],
+    "traits": []
+  },
+  "volei": {
+    "name": "o vôlei",
+    "clues": ["vôlei", "bola", "rede", "jogar", "sacar"],
+    "traits": []
+  },
+  "natacao": {
+    "name": "a natação",
+    "clues": ["natação", "piscina", "nadar", "água", "mergulho"],
+    "traits": []
+  },
+  "patins": {
+    "name": "os patins",
+    "clues": ["patins", "rodas", "pés", "andar", "pista"],
+    "traits": ["rodas"]
+  },
+  "bicicleta": {
+    "name": "a bicicleta",
+    "clues": ["bicicleta", "rodas", "pedal", "andar", "guidão"],
+    "traits": ["rodas"]
+  },
+  "escalada": {
+    "name": "a escalada",
+    "clues": ["escalada", "subir", "pedra", "corda", "montanha"],
+    "traits": []
+  },
+  "corrida": {
+    "name": "a corrida",
+    "clues": ["corrida", "correr", "pista", "pé", "velocidade"],
+    "traits": []
+  },
+  "instrumento": {
+    "name": "o instrumento",
+    "clues": ["instrumento", "tocar", "som", "música", "nota"],
+    "traits": []
+  },
+  "canto": {
+    "name": "o canto",
+    "clues": ["canto", "cantar", "voz", "música", "microfone"],
+    "traits": []
+  },
+  "audiolivro": {
+    "name": "o audiolivro",
+    "clues": ["audiolivro", "ouvir", "livro", "história", "som"],
+    "traits": []
+  },
+  "pintura": {
+    "name": "a pintura",
+    "clues": ["pintura", "tinta", "pincel", "cores", "quadro"],
+    "traits": []
+  },
+  "dobradura": {
+    "name": "a dobradura",
+    "clues": ["dobradura", "papel", "dobrar", "origami", "folha"],
+    "traits": []
+  },
+  "programar": {
+    "name": "o código",
+    "clues": ["código", "programar", "computador", "tela", "comandos"],
+    "traits": []
+  },
+  "tabuleiro": {
+    "name": "o tabuleiro",
+    "clues": ["tabuleiro", "casas", "jogar", "peças", "partida"],
+    "traits": []
+  },
+  "serie": {
+    "name": "a série",
+    "clues": ["série", "episódio", "assistir", "tela", "temporada"],
+    "traits": []
+  },
+  "anime": {
+    "name": "o anime",
+    "clues": ["anime", "desenho", "Japão", "animação", "assistir"],
+    "traits": []
+  },
+  "conto": {
+    "name": "o conto",
+    "clues": ["conto", "história", "contar", "personagem", "livro"],
+    "traits": []
+  },
+  "escrita": {
+    "name": "a escrita",
+    "clues": ["escrita", "escrever", "lápis", "papel", "palavras"],
+    "traits": []
+  },
+  "hq": {
+    "name": "o gibi",
+    "clues": ["gibi", "quadrinhos", "ler", "história", "balão"],
+    "traits": []
+  },
+  "moto": {
+    "name": "a moto",
+    "clues": ["moto", "rodas", "acelerar", "capacete", "guidão"],
+    "traits": ["rodas"]
+  },
+  "caminhao": {
+    "name": "o caminhão",
+    "clues": ["caminhão", "carga", "estrada", "rodas", "transportar"],
+    "traits": ["rodas"]
+  },
+  "metro": {
+    "name": "o metrô",
+    "clues": ["metrô", "trilhos", "estação", "trem", "túnel"],
+    "traits": []
+  },
+  "onibus": {
+    "name": "o ônibus",
+    "clues": ["ônibus", "rodas", "passageiros", "parada", "transporte"],
+    "traits": ["rodas"]
+  },
+  "viagem": {
+    "name": "a mala",
+    "clues": ["mala", "viagem", "bagagem", "roupas", "levar"],
+    "traits": []
+  },
+  "geografia": {
+    "name": "o globo",
+    "clues": ["globo", "mundo", "planeta", "Terra", "mapa"],
+    "traits": ["redondo"]
+  },
+  "maquiagem": {
+    "name": "a maquiagem",
+    "clues": ["maquiagem", "batom", "rosto", "pintar", "espelho"],
+    "traits": []
+  },
+  "argila": {
+    "name": "a argila",
+    "clues": ["argila", "massa", "modelar", "escultura", "barro"],
+    "traits": []
+  },
+  "pipa": {
+    "name": "a pipa",
+    "clues": ["pipa", "linha", "vento", "céu", "voar"],
+    "traits": ["voa"]
+  },
+  "oceano": {
+    "name": "o peixe",
+    "clues": ["peixe", "nadar", "mar", "água", "barbatanas"],
+    "traits": []
+  },
+  "planta": {
+    "name": "a planta",
+    "clues": ["planta", "folha", "verde", "terra", "crescer"],
+    "traits": []
+  },
+  "inseto": {
+    "name": "o inseto",
+    "clues": ["inseto", "asas", "pequeno", "bicho", "voar"],
+    "traits": ["voa"]
+  },
+  "clima": {
+    "name": "o clima",
+    "clues": ["clima", "tempo", "sol", "nuvem", "chuva"],
+    "traits": []
+  },
+  "ambiente": {
+    "name": "o ambiente",
+    "clues": ["ambiente", "natureza", "reciclar", "planeta", "cuidar"],
+    "traits": []
+  },
+  "trofeu": {
+    "name": "o troféu",
+    "clues": ["troféu", "ganhar", "ouro", "taça", "prêmio"],
+    "traits": []
+  },
+  "quadra": {
+    "name": "o basquete",
+    "clues": ["basquete", "bola", "cesta", "quadra", "jogo"],
+    "traits": []
+  },
+  "skate": {
+    "name": "o skate",
+    "clues": ["skate", "rodas", "prancha", "pista", "manobra"],
+    "traits": ["rodas"]
+  },
+  "danca": {
+    "name": "a dança",
+    "clues": ["dança", "música", "mexer", "passos", "ritmo"],
+    "traits": []
+  },
+  "luta": {
+    "name": "a luta",
+    "clues": ["luta", "esporte", "golpe", "faixa", "treino"],
+    "traits": []
+  },
+  "trilha": {
+    "name": "a trilha",
+    "clues": ["trilha", "caminho", "natureza", "andar", "passeio"],
+    "traits": []
+  },
+  "arte": {
+    "name": "a arte",
+    "clues": ["arte", "desenhar", "lápis", "cores", "pintar"],
+    "traits": []
+  },
+  "artesanato": {
+    "name": "o artesanato",
+    "clues": ["artesanato", "fazer", "mãos", "cortar", "materiais"],
+    "traits": []
+  },
+  "foto": {
+    "name": "a câmera",
+    "clues": ["câmera", "foto", "fotografar", "lente", "imagem"],
+    "traits": []
+  },
+  "palco": {
+    "name": "o palco",
+    "clues": ["palco", "teatro", "cortina", "cena", "apresentar"],
+    "traits": []
+  },
+  "moda": {
+    "name": "a roupa",
+    "clues": ["roupa", "vestir", "moda", "tecido", "camiseta"],
+    "traits": []
+  },
+  "modelar": {
+    "name": "o modelo",
+    "clues": ["modelo", "volume", "forma", "objeto", "construir"],
+    "traits": []
+  },
+  "cartas": {
+    "name": "as cartas",
+    "clues": ["cartas", "baralho", "jogo", "mão", "jogar"],
+    "traits": []
+  },
+  "logica": {
+    "name": "o enigma",
+    "clues": ["enigma", "resolver", "pensar", "pista", "pergunta"],
+    "traits": []
+  },
+  "edicao": {
+    "name": "a edição",
+    "clues": ["edição", "vídeo", "cortar", "cena", "montar"],
+    "traits": []
+  },
+  "tecnica": {
+    "name": "a engrenagem",
+    "clues": ["engrenagem", "máquina", "girar", "roda", "dentes"],
+    "traits": []
+  },
+  "manga": {
+    "name": "o mangá",
+    "clues": ["mangá", "quadrinhos", "Japão", "ler", "livro"],
+    "traits": []
+  },
+  "humor": {
+    "name": "o humor",
+    "clues": ["humor", "rir", "piada", "meme", "graça"],
+    "traits": []
+  },
+  "criador": {
+    "name": "o canal",
+    "clues": ["canal", "vídeo", "criar", "assistir", "gravar"],
+    "traits": []
+  },
+  "som": {
+    "name": "o microfone",
+    "clues": ["microfone", "som", "voz", "gravar", "falar"],
+    "traits": []
+  },
+  "trem": {
+    "name": "o trem",
+    "clues": ["trem", "trilhos", "estação", "vagão", "viagem"],
+    "traits": []
+  },
+  "carro": {
+    "name": "o carro",
+    "clues": ["carro", "rodas", "dirigir", "motor", "estrada"],
+    "traits": ["rodas"]
+  },
+  "espaco": {
+    "name": "o planeta",
+    "clues": ["planeta", "espaço", "estrelas", "céu", "órbita"],
+    "traits": ["redondo"]
+  },
+  "ciencia": {
+    "name": "a ciência",
+    "clues": ["ciência", "experiência", "laboratório", "testar", "descobrir"],
+    "traits": []
+  },
+  "historia": {
+    "name": "a história",
+    "clues": ["história", "passado", "tempo", "antigo", "mistério"],
+    "traits": []
+  },
+  "cozinha": {
+    "name": "a cozinha",
+    "clues": ["cozinha", "comida", "receita", "preparar", "fogão"],
+    "traits": []
+  },
+  "lar": {
+    "name": "o lar",
+    "clues": ["lar", "casa", "morar", "quarto", "família"],
+    "traits": []
+  },
+  "amizade": {
+    "name": "a amizade",
+    "clues": ["amizade", "amigos", "brincar", "juntos", "companhia"],
+    "traits": []
+  },
+  "profissao": {
+    "name": "a profissão",
+    "clues": ["profissão", "trabalho", "emprego", "trabalhar", "fazer"],
+    "traits": []
+  },
+  "idiomas": {
+    "name": "os idiomas",
+    "clues": ["idiomas", "língua", "falar", "palavras", "traduzir"],
+    "traits": []
+  },
+  "noticia": {
+    "name": "a notícia",
+    "clues": ["notícia", "jornal", "saber", "informação", "contar"],
+    "traits": []
+  },
+  "colecao": {
+    "name": "a coleção",
+    "clues": ["coleção", "guardar", "juntar", "figurinhas", "álbum"],
+    "traits": []
+  },
+  "pecas": {
+    "name": "as peças",
+    "clues": ["peças", "blocos", "montar", "encaixar", "construir"],
+    "traits": []
+  },
+  "boneca": {
+    "name": "a boneca",
+    "clues": ["boneca", "brincar", "casinha", "roupa", "brinquedo"],
+    "traits": []
+  },
+  "fantasia": {
+    "name": "a fantasia",
+    "clues": ["fantasia", "roupa", "herói", "capa", "vestir"],
+    "traits": []
+  },
+  "carrinho": {
+    "name": "o carrinho",
+    "clues": ["carrinho", "rodas", "brincar", "pista", "carro"],
+    "traits": ["rodas"]
+  },
+  "tesouro": {
+    "name": "o tesouro",
+    "clues": ["tesouro", "baú", "ouro", "mapa", "achar"],
+    "traits": []
+  },
+  "puzzle": {
+    "name": "o quebra-cabeça",
+    "clues": ["quebra-cabeça", "peças", "encaixar", "montar", "desenho"],
+    "traits": []
+  },
+  "magica": {
+    "name": "a mágica",
+    "clues": ["mágica", "truque", "cartola", "coelho", "mágico"],
+    "traits": []
+  },
+  "passarinho": {
+    "name": "o passarinho",
+    "clues": ["passarinho", "voar", "bico", "ave", "penas"],
+    "traits": ["voa"]
+  },
+  "nuvem": {
+    "name": "a nuvem",
+    "clues": ["nuvem", "céu", "chuva", "branca", "algodão"],
+    "traits": []
+  },
+  "tempestade": {
+    "name": "a tempestade",
+    "clues": ["tempestade", "chuva", "raio", "trovão", "vento"],
+    "traits": []
+  },
+  "hangar": {
+    "name": "o hangar",
+    "clues": ["hangar", "avião", "guardar", "aeroporto", "garagem"],
+    "traits": []
+  },
+  "torre": {
+    "name": "a torre",
+    "clues": ["torre", "alta", "controle", "aeroporto", "prédio"],
+    "traits": []
+  },
+  "helicoptero": {
+    "name": "o helicóptero",
+    "clues": ["helicóptero", "voar", "hélice", "céu", "piloto"],
+    "traits": ["voa"]
+  },
+  "balao": {
+    "name": "o balão",
+    "clues": ["balão", "ar", "céu", "voar", "cesto"],
+    "traits": ["voa"]
+  },
+  "paraquedas": {
+    "name": "o paraquedas",
+    "clues": ["paraquedas", "voar", "pular", "céu", "abrir"],
+    "traits": []
+  },
+  "guardachuva": {
+    "name": "o guarda-chuva",
+    "clues": ["guarda-chuva", "chuva", "molhar", "abrir", "água"],
+    "traits": []
+  },
+  "novelo": {
+    "name": "o novelo",
+    "clues": ["novelo", "lã", "gato", "fio", "enrolar"],
+    "traits": ["redondo"]
+  },
+  "pote": {
+    "name": "o pote",
+    "clues": ["pote", "comida", "ração", "tigela", "comer"],
+    "traits": []
+  },
+  "almofada": {
+    "name": "a almofada",
+    "clues": ["almofada", "dormir", "macia", "encostar", "cama"],
+    "traits": []
+  },
+  "ratinho": {
+    "name": "o ratinho",
+    "clues": ["ratinho", "rato", "queijo", "cauda", "roer"],
+    "traits": ["patas"]
+  },
+  "ovo": {
+    "name": "o ovo",
+    "clues": ["ovo", "casca", "nascer", "ninho", "galinha"],
+    "traits": []
+  },
+  "ovolistra": {
+    "name": "o ovo",
+    "clues": ["ovo", "listras", "casca", "ninho", "nascer"],
+    "traits": []
+  },
+  "ovoliso": {
+    "name": "o ovo",
+    "clues": ["ovo", "liso", "casca", "ninho", "nascer"],
+    "traits": []
+  },
+  "osso": {
+    "name": "o osso",
+    "clues": ["osso", "cachorro", "fóssil", "esqueleto", "duro"],
+    "traits": []
+  },
+  "pegada": {
+    "name": "a pegada",
+    "clues": ["pegada", "pé", "marca", "chão", "passo"],
+    "traits": []
+  },
+  "pedra": {
+    "name": "a pedra",
+    "clues": ["pedra", "rocha", "dura", "chão", "montanha"],
+    "traits": []
+  },
+  "ninho": {
+    "name": "o ninho",
+    "clues": ["ninho", "ovo", "casa", "passarinho", "filhote"],
+    "traits": []
+  },
+  "foguete": {
+    "name": "o foguete",
+    "clues": ["foguete", "voar", "espaço", "lua", "astronauta"],
+    "traits": ["voa"]
+  },
+  "lua": {
+    "name": "a lua",
+    "clues": ["lua", "céu", "noite", "espaço", "cratera"],
+    "traits": ["redondo"]
+  },
+  "satelite": {
+    "name": "o satélite",
+    "clues": ["satélite", "espaço", "órbita", "planeta", "antena"],
+    "traits": []
+  },
+  "apito": {
+    "name": "o apito",
+    "clues": ["apito", "soprar", "juiz", "som", "jogo"],
+    "traits": []
+  },
+  "chuteira": {
+    "name": "a chuteira",
+    "clues": ["chuteira", "pé", "futebol", "sapato", "gol"],
+    "traits": []
+  },
+  "cachorro": {
+    "name": "o cachorro",
+    "clues": ["cachorro", "latir", "cão", "osso", "rabo"],
+    "traits": ["patas"]
+  },
+  "borboleta": {
+    "name": "a borboleta",
+    "clues": ["borboleta", "voar", "asas", "lagarta", "flor"],
+    "traits": ["voa"]
+  },
+  "malaAzul": {
+    "name": "a mala",
+    "clues": ["mala", "azul", "guardar", "viagem", "roupa"],
+    "traits": []
+  },
+  "malaLaranja": {
+    "name": "a mala",
+    "clues": ["mala", "laranja", "guardar", "viagem", "roupa"],
+    "traits": []
+  },
+  "malinhaAzul": {
+    "name": "a malinha",
+    "clues": ["malinha", "azul", "guardar", "viagem", "pequena"],
+    "traits": []
+  },
+  "malinhaLaranja": {
+    "name": "a malinha",
+    "clues": ["malinha", "laranja", "guardar", "viagem", "pequena"],
+    "traits": []
+  },
+  "malaVerde": {
+    "name": "a mala",
+    "clues": ["mala", "verde", "guardar", "viagem", "roupa"],
+    "traits": []
+  },
+  "malinhaVerde": {
+    "name": "a malinha",
+    "clues": ["malinha", "verde", "guardar", "viagem", "pequena"],
+    "traits": []
+  },
+  "bentoFeliz": {
+    "name": "o Bento",
+    "clues": ["Bento", "urso", "feliz", "sorriso", "marrom"],
+    "traits": []
+  },
+  "bentoBravo": {
+    "name": "o Bento",
+    "clues": ["Bento", "urso", "bravo", "raiva", "marrom"],
+    "traits": []
+  },
+  "bentoCalmo": {
+    "name": "o Bento",
+    "clues": ["Bento", "urso", "calmo", "respirar", "marrom"],
+    "traits": []
+  },
+  "ninaBrava": {
+    "name": "a Nina",
+    "clues": ["Nina", "gata", "brava", "raiva", "bigode"],
+    "traits": []
+  },
+  "ninaFeliz": {
+    "name": "a Nina",
+    "clues": ["Nina", "gata", "feliz", "sorriso", "bigode"],
+    "traits": ["patas"]
+  },
+  "cara0": {
+    "name": "o sorriso",
+    "clues": ["sorriso", "feliz", "alegre", "contente", "rosto"],
+    "traits": []
+  },
+  "cara1": {
+    "name": "a calma",
+    "clues": ["calma", "tranquilo", "bem", "rosto", "leve"],
+    "traits": []
+  },
+  "cara2": {
+    "name": "a dúvida",
+    "clues": ["dúvida", "meio", "talvez", "rosto", "pensar"],
+    "traits": []
+  },
+  "cara3": {
+    "name": "o incômodo",
+    "clues": ["incômodo", "chateado", "triste", "bravo", "rosto"],
+    "traits": []
+  },
+  "cara4": {
+    "name": "a raiva",
+    "clues": ["raiva", "bravo", "muito", "zangado", "rosto"],
+    "traits": []
+  },
+  "guia0": {
+    "name": "a Bia",
+    "traits": [],
+    "clues": ["Bia", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia1": {
+    "name": "o Beto",
+    "traits": [],
+    "clues": ["Beto", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia2": {
+    "name": "o Léo",
+    "traits": [],
+    "clues": ["Léo", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia3": {
+    "name": "a Lia",
+    "traits": [],
+    "clues": ["Lia", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia4": {
+    "name": "a Luna",
+    "traits": [],
+    "clues": ["Luna", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "guia5": {
+    "name": "o Tito",
+    "traits": [],
+    "clues": ["Tito", "rosto", "cabelo", "sorriso", "olhos"]
+  },
+  "goleiro": {
+    "name": "o goleiro",
+    "clues": ["defesa", "luvas", "trave", "goleiro", "gol"],
+    "traits": []
+  },
+  "faixa": {
+    "name": "a faixa",
+    "clues": ["faixa", "nó", "cintura", "quimono", "judô"],
+    "traits": []
+  },
+  "cesta": {
+    "name": "a cesta",
+    "clues": ["cesta", "aro", "rede", "arremesso", "basquete"],
+    "traits": []
+  },
+  "capacete": {
+    "name": "o capacete",
+    "clues": ["capacete", "cabeça", "proteção", "queda", "prender"],
+    "traits": []
+  },
+  "toalha": {
+    "name": "a toalha",
+    "clues": ["banho", "toalha", "secar", "pano", "felpuda"],
+    "traits": []
+  },
+  "bota": {
+    "name": "a bota",
+    "clues": ["bota", "cano", "sola", "calçar", "trilha"],
+    "traits": []
+  },
+  "estacao": {
+    "name": "a estação",
+    "clues": ["estação", "trem", "plataforma", "embarque", "vagão"],
+    "traits": []
+  },
+  "peao": {
+    "name": "o peão",
+    "clues": ["peão", "jogar", "tabuleiro", "andar", "casa"],
+    "traits": []
+  },
+  "bolaMar": {
+    "name": "a boia",
+    "clues": ["boia", "flutuar", "anel", "piscina", "inflar"],
+    "traits": []
+  },
+  "sol": {
+    "name": "o sol",
+    "clues": ["sol", "quente", "amarelo", "brilho", "dia"],
+    "traits": []
+  },
+  "folhaverde": {
+    "name": "a folha verde",
+    "clues": ["folha", "árvore", "natureza", "verde", "ramo"],
+    "traits": []
+  },
+  "lapis": {
+    "name": "o lápis",
+    "clues": ["lápis", "ponta", "desenhar", "escrever", "borracha"],
+    "traits": []
+  },
+  "vaso": {
+    "name": "o vaso",
+    "clues": ["vaso", "barro", "planta", "cerâmica", "terra"],
+    "traits": []
+  },
+  "tinta": {
+    "name": "a lata de tinta",
+    "clues": ["lata", "tinta", "pincel", "pintar", "cor"],
+    "traits": []
+  }
+}

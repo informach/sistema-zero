@@ -36,6 +36,7 @@ import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { statusLabel } from '@/components/admin/status-badge'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { useSortableItem } from '@/components/dnd/use-sortable-item'
+import { ToolsTab } from '@/components/editor/course-tools'
 import { ModuleAnimationUploader } from '@/components/media/module-animation-uploader'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
@@ -378,6 +379,7 @@ export function CourseEditorClient({
               ['estrutura', 'Estrutura'],
               // Trilhas por faixa (U4): a faixa, a área, a BNCC do curso e as competências.
               ['faixa', 'Faixa e marcações'],
+              ['ferramentas', 'Ferramentas'],
               ['projetos', 'Projetos'],
               // Lote 11 da melhoria do admin: as habilidades e a saúde do curso, sem sair dele.
               ['habilidades', 'Habilidades'],
@@ -405,6 +407,14 @@ export function CourseEditorClient({
 
       {notFound ? null : tab === 'saude' ? (
         <CourseHealthPanel courseId={courseId} />
+      ) : tab === 'ferramentas' ? (
+        tree ? (
+          <ToolsTab key={tree.version} course={tree} canWrite={canWrite} reload={load} />
+        ) : loading ? (
+          <Spinner />
+        ) : (
+          <LoadError what="o curso" onRetry={() => void load()} />
+        )
       ) : tab === 'faixa' ? (
         tree ? (
           <CourseBandPanel courseId={courseId} audience={tree.audience} canWrite={canWrite} />
