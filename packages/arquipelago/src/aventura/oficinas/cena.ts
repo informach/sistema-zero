@@ -1,7 +1,8 @@
-import { animar, familias, ordens, proxima, tem } from '../autoria'
+import { animar, familias, ordens, proxima, tem, valor } from '../autoria'
 import { escolherCaminho, passoSolar, salasDoSol } from '../caminhoDoSol'
 import { locais } from '../expedicoes'
 import { atracoes } from '../passeios'
+import type { Painel } from './painel'
 
 export function cena({
   e,
@@ -19,7 +20,7 @@ export function cena({
   expor,
   externo,
   caminhar,
-}) {
+}: Painel<9 | 10 | 11 | 22>) {
   if (id === 9 || id === 22) {
     const etapa = d.etapa
     if (escolherCaminho({ e, d, linha, botao, caminhar })) {
@@ -104,19 +105,19 @@ export function cena({
     ]
   }
   if (id === 10) {
-    const k = ['ceu', 'ritmo', 'fim'][e.selecionado]
+    const k = (['ceu', 'ritmo', 'fim'] as const)[e.selecionado]!
     const selecionadas = proxima(d)
     linha(
-      ordens[d.ordem].map((j, i) =>
+      ordens[d.ordem]!.map((j, i) =>
         botao(
           'ato' + j,
-          i + 1 + ' · ' + atracoes[selecionadas[j]].nome,
+          i + 1 + ' · ' + atracoes[selecionadas[j]!]!.nome,
           () => {
             e.selecionado = j
             e.recado = ''
           },
           e.selecionado === j,
-          atracoes[selecionadas[j]].icone,
+          atracoes[selecionadas[j]!]!.icone,
         ),
       ),
       botao(
@@ -131,10 +132,10 @@ export function cena({
       ),
     )
     linha(
-      familias[e.selecionado].map((x, i) =>
+      familias[e.selecionado]!.map((x, i) =>
         botao(
           k + i,
-          atracoes[x].nome,
+          atracoes[x]!.nome,
           () => {
             mudar(k, i)
             d.ensaio = 0
@@ -148,7 +149,7 @@ export function cena({
         () => {
           e.solo = e.selecionado
           e.pausa = false
-          animar(e, atracoes[selecionadas[e.selecionado]].nome + ' em cena.')
+          animar(e, atracoes[selecionadas[e.selecionado]!]!.nome + ' em cena.')
         },
         false,
         'play',
@@ -169,7 +170,7 @@ export function cena({
       botao('dia', d.dia ? 'Entardecer' : 'Dia', () => mudar('dia', 1 - d.dia), false, 'moon'),
       botao(
         'pulso',
-        ['Lento', 'Médio', 'Rápido'][d.pulso],
+        ['Lento', 'Médio', 'Rápido'][d.pulso]!,
         () => mudar('pulso', (d.pulso + 1) % 3),
         false,
         'timer',
@@ -233,7 +234,7 @@ export function cena({
       botao(
         'quadro' + i,
         d.ensaio & (1 << i)
-          ? locais[d['quadro' + i]].nome + (tem(d.versoes, i) ? ' · Estreia' : ' · Atual')
+          ? locais[valor(d, 'quadro' + i)]!.nome + (tem(d.versoes, i) ? ' · Estreia' : ' · Atual')
           : 'Quadro ' + (i + 1),
         () => {
           e.selecionado = i
@@ -249,7 +250,7 @@ export function cena({
     obras.map((p) =>
       botao(
         'pendurar' + p.id,
-        locais[p.id].nome,
+        locais[p.id]!.nome,
         () => {
           mudar('quadro' + e.selecionado, p.id)
           d.versoes &= ~(1 << e.selecionado)
@@ -258,11 +259,11 @@ export function cena({
           e.selecionado = (e.selecionado + 1) % 3
         },
         false,
-        locais[p.id].icone,
+        locais[p.id]!.icone,
       ),
     ),
   )
-  const atual = d['quadro' + e.selecionado]
+  const atual = valor(d, 'quadro' + e.selecionado)
   linha(
     tem(d.ensaio, e.selecionado) &&
       obras.some((p) => p.id === atual && p.primeira) &&
@@ -290,7 +291,7 @@ export function cena({
       'Minha bandeira',
       () => {
         e.bandeira = ((e.bandeira || 0) % 3) + 1
-        e.recado = ['Morada', 'Farol', 'Dirigível'][e.bandeira - 1]
+        e.recado = ['Morada', 'Farol', 'Dirigível'][e.bandeira - 1]!
       },
       false,
       'flag',

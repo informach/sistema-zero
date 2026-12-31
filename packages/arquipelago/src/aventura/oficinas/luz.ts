@@ -1,9 +1,22 @@
 import { animar, nomes, tem, testarRio } from '../autoria'
+import type { Painel } from './painel'
 
-export function luz({ e, rioGuardado, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
+export function luz({
+  e,
+  rioGuardado,
+  d,
+  n,
+  id,
+  linha,
+  botao,
+  testar,
+  mudar,
+  escolher,
+  bits,
+}: Painel<0 | 1 | 2>) {
   if (id === 0) {
     const avancado = n >= 4
-    const marca = (k, i) => {
+    const marca = (k: number, i: number) => {
       d.marcas |= 1 << i
       if (i === 1 && n === 1) d.final = k
     }
@@ -148,7 +161,7 @@ export function luz({ e, rioGuardado, d, n, id, linha, botao, testar, mudar, esc
   }
   if (id === 1) {
     if (rioGuardado && (e.concluido || e.revendo)) {
-      const alvo = rioGuardado.curva
+      const alvo = rioGuardado.curva ?? 0
       const nomes = ['Esquerda', 'Centro', 'Direita']
       linha(
         nomes.map((nome, i) =>
@@ -229,7 +242,7 @@ export function luz({ e, rioGuardado, d, n, id, linha, botao, testar, mudar, esc
           rioGuardado
             ? 'Onde está a estrela da curva do barco? Una os desenhos de Íris.' +
                 (n < 2
-                  ? ' Escolha ' + ['Esquerda', 'Centro', 'Direita'][rioGuardado.curva] + '.'
+                  ? ' Escolha ' + ['Esquerda', 'Centro', 'Direita'][rioGuardado.curva ?? 0] + '.'
                   : '')
             : 'O sapo passou pela sombra. Uma pegada apareceu na margem.',
           true,

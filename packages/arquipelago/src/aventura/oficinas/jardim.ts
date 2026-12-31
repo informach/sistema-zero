@@ -1,4 +1,5 @@
 import { animar, cultivos, tem } from '../autoria'
+import type { Painel } from './painel'
 
 export function jardim({
   e,
@@ -14,7 +15,7 @@ export function jardim({
   livro,
   cultivar,
   projeto,
-}) {
+}: Painel<6 | 7>) {
   if (id === 6) {
     const canteiro = livro.canteiros[e.selecionado]
     linha(
@@ -31,11 +32,11 @@ export function jardim({
         ),
       ),
     )
-    const fazer = (acao) => {
+    const fazer = (acao: string) => {
       const j = e.selecionado
       const texto = cultivar([[j, acao]])
       if (!texto) return
-      if (acao === 'colher') {
+      if (acao === 'colher' && canteiro) {
         d.cesta |= 1 << cultivos.indexOf(canteiro.planta)
         e.concluido = true
       }
@@ -77,7 +78,7 @@ export function jardim({
       testar(
         'Abrir água',
         () => {
-          const ops = livro.canteiros.flatMap((c, i) =>
+          const ops = livro.canteiros.flatMap<[number, string]>((c, i) =>
             tem(d.fluxo & d.calha, i) && c?.etapa === 1 ? [[i, 'regar']] : [],
           )
           if (!ops.length) {

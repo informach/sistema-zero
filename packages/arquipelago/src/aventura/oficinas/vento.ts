@@ -1,13 +1,26 @@
-import { animar, cores, falhaPista, passos, pista } from '../autoria'
+import { animar, cores, falhaPista, passos, valor } from '../autoria'
 import { controleDePista } from '../percursoLivre'
+import type { Painel } from './painel'
 
-export function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits, correr }) {
+export function vento({
+  e,
+  d,
+  n,
+  id,
+  linha,
+  botao,
+  testar,
+  mudar,
+  escolher,
+  bits,
+  correr,
+}: Painel<3 | 4 | 21 | 5 | 13>) {
   if (id === 3) {
     linha(
       escolher('cauda', ['Curta', 'Dupla', 'Longa']),
       botao(
         'pano',
-        'Pipa ' + cores[d.pano].toLowerCase(),
+        'Pipa ' + cores[d.pano]!.toLowerCase(),
         () => mudar('pano', (d.pano + 1) % 3),
         false,
         'palette',
@@ -18,7 +31,7 @@ export function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits
       botao('soltar', 'Dar linha', () => mudar('linha', Math.min(2, d.linha + 1)), false, 'plus'),
       botao(
         'vento',
-        ['Oeste', 'Sul', 'Leste'][d.vento],
+        ['Oeste', 'Sul', 'Leste'][d.vento]!,
         () => mudar('vento', (d.vento + 1) % 3),
         false,
         'wind',
@@ -49,7 +62,7 @@ export function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits
       'Use a cauda longa e um trecho de linha, ou a dupla com a linha inteira.',
     ]
   }
-  if (pista(id)) {
+  if (id === 4 || id === 21) {
     const j = e.selecionado
     linha(
       passos.map((v, i) =>
@@ -58,7 +71,7 @@ export function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits
           i === 0 ? 'Partida' : i === 6 ? 'Fim' : String(i),
           () => {
             e.selecionado = i
-            e.recado = passos[i]
+            e.recado = passos[i]!
           },
           i === j,
         ),
@@ -68,20 +81,20 @@ export function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits
       botao(
         'esq',
         'Esquerda',
-        () => mudar('p' + j, Math.max(0, d['p' + j] - 1)),
+        () => mudar('p' + j, Math.max(0, valor(d, 'p' + j) - 1)),
         false,
         'arrow-left',
       ),
       botao(
         'dir',
         'Direita',
-        () => mudar('p' + j, Math.min(4, d['p' + j] + 1)),
+        () => mudar('p' + j, Math.min(4, valor(d, 'p' + j) + 1)),
         false,
         'arrow-right',
       ),
       botao(
         'obstaculo',
-        ['Rampa', 'Tronco', 'Degrau'][d.obstaculo],
+        ['Rampa', 'Tronco', 'Degrau'][d.obstaculo]!,
         () => mudar('obstaculo', (d.obstaculo + 1) % 3),
         false,
         'box',
@@ -89,7 +102,7 @@ export function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits
       id === 4 &&
         botao(
           'vento',
-          ['Oeste', 'Calmo', 'Leste'][d.vento],
+          ['Oeste', 'Calmo', 'Leste'][d.vento]!,
           () => mudar('vento', (d.vento + 1) % 3),
           false,
           'wind',
@@ -103,7 +116,7 @@ export function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits
           modo,
           [id === 4 ? 'Passarela' : 'Raízes', id === 4 ? 'Com vento' : 'Copas', 'Contra o relógio'][
             i
-          ],
+          ]!,
           () => {
             if (falha >= 0) {
               e.selecionado = falha
@@ -141,7 +154,7 @@ export function vento({ e, d, n, id, linha, botao, testar, mudar, escolher, bits
     ),
   )
   linha(bits('tabuas', ['Tábua 1', 'Tábua 2', 'Tábua 3']))
-  const iniciar = (baixo) => {
+  const iniciar = (baixo: boolean) => {
     if (!baixo && (d.altura !== d.cipo || d.tabuas !== 7)) {
       animar(
         e,

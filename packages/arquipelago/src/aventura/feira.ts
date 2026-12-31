@@ -1,19 +1,24 @@
+import type { Painel } from './oficinas/painel'
+import type { Animacao, Ferramentas } from './palcos/pecas'
+
+type Feira = Painel<8>['d']
+
 import { animar, cultivos, ordens } from './autoria'
 
-const bancas = ['bancaA', 'bancaB', 'bancaC']
+const bancas = ['bancaA', 'bancaB', 'bancaC'] as const
 const nomes = ['Horta', 'Sucos', 'Flores']
 const itens = ['Cesta', 'Suco', 'Flores']
 const fregueses = ['Coelho', 'Capi', 'Ovelha']
 const cores = [0x36ba8a, 0xffab20, 0xff6994]
-export const ordemFeira = (d) => ordens[(d.fila ? [5, 1, 2] : [0, 3, 4])[d.turno]]
-export function pedido(d, n) {
+export const ordemFeira = (d: Feira) => ordens[(d.fila ? [5, 1, 2] : [0, 3, 4])[d.turno]!]!
+export function pedido(d: Feira, n: number) {
   const ordem = ordemFeira(d)
-  return [ordem[0], ordem[1], ordem[2]].slice(0, Math.min(3, n + 1))
+  return ordem.slice(0, Math.min(3, n + 1))
 }
-export function feira({ e, d, n, linha, botao, testar, mudar, livro, projeto }) {
+export function feira({ e, d, n, linha, botao, testar, mudar, livro, projeto }: Painel<8>) {
   const rota = pedido(d, n)
   const nomesDaFila = rota.map((i) => fregueses[i] + ' · ' + itens[i]).join(' → ')
-  const montar = (k, v) => {
+  const montar = (k: string, v: number) => {
     mudar(k, v)
     d.pedidos = 0
   }
@@ -52,7 +57,7 @@ export function feira({ e, d, n, linha, botao, testar, mudar, livro, projeto }) 
   linha(
     botao(
       'turno',
-      ['Manhã', 'Tarde', 'Fim de tarde'][d.turno],
+      ['Manhã', 'Tarde', 'Fim de tarde'][d.turno]!,
       () => montar('turno', (d.turno + 1) % 3),
       false,
       'sun',
@@ -72,20 +77,20 @@ export function feira({ e, d, n, linha, botao, testar, mudar, livro, projeto }) 
       let ok = 0
       for (let j = 0; j < rota.length; j++) {
         const i = d.fila ? 2 - j : j
-        if (d[bancas[i]] !== rota[j]) {
+        if (d[bancas[i]!] !== rota[j]) {
           d.pedidos = ok
           animar(
             e,
-            fregueses[rota[j]] +
+            fregueses[rota[j]!] +
               ' procura ' +
-              itens[rota[j]].toLowerCase() +
+              itens[rota[j]!]!.toLowerCase() +
               ' na banca ' +
               (i + 1) +
               '. Mude a banca ou o lado da fila.',
           )
           return
         }
-        ok |= 1 << rota[j]
+        ok |= 1 << rota[j]!
       }
       d.pedidos = ok
       if (n >= 4 && !d.ensaio) {
@@ -108,7 +113,7 @@ export function feira({ e, d, n, linha, botao, testar, mudar, livro, projeto }) 
   return ['Monte a feira do quintal.', nomesDaFila]
 }
 
-export function montarFeira({ obj, bloco }) {
+export function montarFeira({ obj, bloco }: Ferramentas) {
   const lojas = bancas.map((_, i) => {
     const x = (i - 1) * 5
     const teto = cores.map((c) => bloco(x, 2.7, 1, 4.35, 0.24, 2.4, c))
@@ -120,13 +125,13 @@ export function montarFeira({ obj, bloco }) {
     return { teto, artigos, colheita }
   })
   const fila = ['bunny', 'capi', 'sheep'].map((k) => obj(k, 0, 0.02, 5, 1.48))
-  return (d, t, a) => {
+  return (d: Feira, t: number, a?: Animacao) => {
     const turno = ordemFeira(d)
     lojas.forEach(({ teto, artigos, colheita }, i) => {
-      const tipo = d[bancas[i]]
+      const tipo = d[bancas[i]!]
       for (let j = 0; j < 3; j++) {
-        artigos[j].visible = teto[j].visible = tipo === j
-        colheita[j].visible = tipo === 0 && d.cesta === j && !!d.festa
+        artigos[j]!.visible = teto[j]!.visible = tipo === j
+        colheita[j]!.visible = tipo === 0 && d.cesta === j && !!d.festa
       }
     })
     fila.forEach((o, i) => {

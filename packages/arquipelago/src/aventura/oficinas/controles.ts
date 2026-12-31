@@ -1,4 +1,4 @@
-interface Opcao {
+export interface Opcao {
   chave: string
   nome: string
   selecionado: boolean
@@ -14,5 +14,5 @@ export interface Controles {
     icone?: string,
     principal?: boolean,
   ): Opcao
-  linha(...itens: (Opcao | false)[]): void
+  linha(...itens: (Opcao | Opcao[] | false | undefined | null | 0 | '')[]): void
 }

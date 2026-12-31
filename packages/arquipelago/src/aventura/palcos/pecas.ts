@@ -22,3 +22,13 @@ export function segmento(
   o.scale.z = v.length()
   o.quaternion.setFromUnitVectors(eixoZ, v.normalize())
 }
+
+export interface Ferramentas {
+  obj(id: string, x: number, y: number, z: number, h: number, angulo?: number): T.Object3D
+  bloco(x: number, y: number, z: number, w: number, h: number, d: number, cor: number): T.Mesh
+}
+export interface Animacao {
+  rodar?: boolean
+  reduzir?: boolean
+  tempo?: number
+}

@@ -8,7 +8,6 @@ construcao/editor.js
 estreia.js
 estufaCasa.js
 expositor.js
-feira.js
 habitats.js
 historia.js
 ilhas.js
@@ -19,12 +18,6 @@ interface/diario.js
 interface/mapa.js
 interface/painel.js
 livro.js
-oficinas.js
-oficinas/campo.js
-oficinas/cena.js
-oficinas/jardim.js
-oficinas/luz.js
-oficinas/vento.js
 palcos.js
 palcos/espetaculo.js
 palcos/montarPista.js

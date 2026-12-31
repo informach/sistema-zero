@@ -41,7 +41,13 @@ export const cores = ['Azul', 'Dourada', 'Rosa']
 export const nomes = ['Esquerda', 'Centro', 'Direita']
 export const tem = (mascara: number, i: number) => !!(mascara & (1 << i))
 export type Plano = Record<string, number>
-const modelo = <I extends number, D extends Plano>(id: I, d: D) => ({ id, d })
+function modelo<I extends number, D extends Plano>(
+  id: I,
+  d: D,
+): I extends number ? { id: I; d: D } : never
+function modelo(id: number, d: Plano) {
+  return { id, d }
+}
 function iniciar(id: number, faixa: Faixa, p?: Pecas | null) {
   const n = niveis[faixa]
   const local = locais[id]

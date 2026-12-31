@@ -1,6 +1,18 @@
 import { animar } from '../autoria'
+import type { Painel } from './painel'
 
-export function campo({ e, d, n, id, linha, botao, testar, mudar, escolher, bits }) {
+export function campo({
+  e,
+  d,
+  n,
+  id,
+  linha,
+  botao,
+  testar,
+  mudar,
+  escolher,
+  bits,
+}: Painel<12 | 14 | 15 | 16 | 17 | 18 | 19 | 20>) {
   switch (id) {
     case 12:
       linha(
@@ -78,7 +90,7 @@ export function campo({ e, d, n, id, linha, botao, testar, mudar, escolher, bits
                 'As orelhas se levantaram.',
                 'Ele olhou em volta.',
                 'O cervo voltou a pastar.',
-              ][d.espera],
+              ][d.espera]!,
             )
           },
           false,
