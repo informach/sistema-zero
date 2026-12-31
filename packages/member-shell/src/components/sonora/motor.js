@@ -230,7 +230,7 @@ export const tocarNota = (p, c, n, dur) => ({
   vol: p.vol[c] / 100,
   pan: p.pan[c] / 100,
 })
-function gains(v, pan) {
+export function gains(v, pan) {
   return [v * Math.cos(((pan + 1) * Math.PI) / 4), v * Math.sin(((pan + 1) * Math.PI) / 4)]
 }
 export function onda(p, unico = null) {
@@ -278,8 +278,14 @@ function renderizar(p, unico, pista) {
 export function wav(p, solo = null, paraJogo = false, pista = -1) {
   // Mesmo relógio e ganho da soma para todas as pistas exportadas.
   const { mix, tracks } = renderizar(p, solo, pista)
-  const // Só as faixas longas passam para 22,05 kHz, ainda em estéreo, para caber no limite do Estúdio.
-    salto = paraJogo && tracks[0].length > 1250000 ? 2 : 1,
+  return codificarWav(tracks, mix, paraJogo)
+}
+export function codificarWav(tracks, mix = tracks, paraJogo = false) {
+  const // Reduzir a taxa apenas em músicas longas destinadas ao Estúdio.
+    salto =
+      paraJogo && tracks[0].length > 1250000
+        ? Math.min(6, Math.ceil(tracks[0].length / 1250000))
+        : 1,
     n = Math.ceil(tracks[0].length / salto)
   const v = new DataView(new ArrayBuffer(44 + n * 4))
   function text(i, s) {
@@ -293,8 +299,8 @@ export function wav(p, solo = null, paraJogo = false, pista = -1) {
   u32(16, 16)
   u16(20, 1)
   u16(22, 2)
-  u32(24, SR / salto)
-  u32(28, (SR * 4) / salto)
+  u32(24, Math.round(SR / salto))
+  u32(28, Math.round(SR / salto) * 4)
   u16(32, 4)
   u16(34, 16)
   text(36, 'data')

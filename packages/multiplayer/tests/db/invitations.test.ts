@@ -787,3 +787,108 @@ dbTest(
     expect((await notify(host.accountId, [])).reached).toEqual([])
   },
 )
+
+/**
+ * Run 52898618997 do CI (a sala online do Turtle no WebKit, recibo
+ * `docs/qa/multiplayer/TURTLE-WEBKIT-20261231.md`): a operação que começa enquanto a vez de
+ * anfitrião passa adiante (`transferHost`) lia o anfitrião sem trava, esperava as travas que a troca
+ * segurava e depois procurava a sala no escopo do anfitrião VELHO. A sala sumia do escopo: a posse
+ * renovada pela sala (a cada 3 s) dizia "não é mais sua" e a sala acabava (`lease-lost`) com quem
+ * ficou nela; a volta e o pedido de entrada eram recusados como se a sala não existisse.
+ *
+ * Aqui a troca é a de verdade e para no meio de propósito: a trava de quem recebe a vez fica com o
+ * teste, então a troca segura a do autor e espera. A operação começa nesse intervalo (lê o
+ * anfitrião de antes e espera a trava do autor) e o teste solta a troca.
+ */
+async function duringHostTransfer<T>(
+  ctx: Awaited<ReturnType<typeof setup>>,
+  heir: MultiplayerActor,
+  operation: () => Promise<T>,
+): Promise<T> {
+  const { rig, host, room, store } = ctx
+  const waiting = async () => {
+    const [row] = await rig.db.sql<{ n: string }[]>`
+      select count(*)::text as n from pg_locks where locktype = 'advisory' and not granted`
+    return Number(row?.n ?? 0)
+  }
+  // Cada espera fica bem abaixo do `lock_timeout` (1,5 s) das transações de sala.
+  const until = async (count: number) => {
+    const deadline = performance.now() + 1_000
+    while ((await waiting()) < count) {
+      if (performance.now() > deadline) throw new Error(`Esperava ${count} travas em espera.`)
+      await Bun.sleep(5)
+    }
+  }
+  const locked = Promise.withResolvers<void>()
+  const release = Promise.withResolvers<void>()
+  const holder = rig.db.sql.begin(async (tx) => {
+    await tx`select pg_advisory_xact_lock(hashtextextended(${`mp.host:${heir.subjectId}`}, 0))`
+    locked.resolve()
+    await release.promise
+  })
+  await locked.promise
+  const transfer = store.transferHost(room.roomId, room.generation, host.subjectId, [
+    heir.subjectId,
+  ])
+  try {
+    await until(1)
+    const started = operation()
+    // Sem rejeição solta enquanto a troca não termina; o resultado é conferido abaixo.
+    started.catch(() => undefined)
+    await until(2)
+    release.resolve()
+    await holder
+    expect(await transfer).toEqual({ kind: 'transferred', profileId: heir.subjectId })
+    return await started
+  } finally {
+    release.resolve()
+    await holder
+  }
+}
+
+dbTest('a posse que a sala renova durante a troca de anfitrião continua com a sala', async () => {
+  const ctx = await setup()
+  const { rig, invitations, host, room, store } = ctx
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const heir = childOf(host, 'Herdeira')
+  await seated(ctx, heir, invitation.code)
+  const [before] = await rig.db.sql<{ lease_until: Date }[]>`
+    select lease_until from multiplayer.rooms where id=${room.roomId}`
+  rig.clock.set(new Date(rig.clock.now().getTime() + 1_000).toISOString())
+  expect(await duringHostTransfer(ctx, heir, () => store.renew(room.roomId, room.generation))).toBe(
+    true,
+  )
+  const [after] = await rig.db.sql<{ lease_until: Date; host_profile_id: string }[]>`
+    select lease_until, host_profile_id from multiplayer.rooms where id=${room.roomId}`
+  expect(after?.host_profile_id).toBe(heir.subjectId)
+  expect(new Date(after!.lease_until).getTime()).toBeGreaterThan(
+    new Date(before!.lease_until).getTime(),
+  )
+})
+
+dbTest('quem já joga volta durante a troca de anfitrião e conserva o lugar', async () => {
+  const ctx = await setup()
+  const { invitations, host, room, rooms } = ctx
+  const { invitation } = await invitations.issue(host, room.roomId)
+  const heir = childOf(host, 'Herdeira')
+  const player = childOf(host, 'Jogadora')
+  await seated(ctx, heir, invitation.code)
+  await seated(ctx, player, invitation.code)
+  const seat = await duringHostTransfer(ctx, heir, () =>
+    rooms.reserveSeat(player, { roomId: room.roomId, generation: room.generation }),
+  )
+  expect(seat.generation).toBe(room.generation)
+})
+
+dbTest('o pedido de entrada feito durante a troca de anfitrião chega à sala', async () => {
+  const ctx = await setup()
+  const { invitations, host } = ctx
+  const { invitation } = await invitations.issue(host, ctx.room.roomId)
+  const heir = childOf(host, 'Herdeira')
+  await seated(ctx, heir, invitation.code)
+  const newcomer = childOf(host, 'Recém-chegada')
+  const asked = await duringHostTransfer(ctx, heir, () =>
+    invitations.request(newcomer, invitation.code),
+  )
+  expect(asked.request.status).toBe('pending')
+})

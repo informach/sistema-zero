@@ -87,7 +87,7 @@ function start(){
  at=Math.max(0,steps.findIndex(s=>s.i===part-1))
  if(Number.isInteger(posicao)&&posicao>0&&steps[at+posicao-1]?.i===part-1)at+=posicao-1
  el('practice').href='../index.html#'+(n===9?'plano':n+1)
- el('practice').textContent=n===9?'Plano Telas Aliadas':'Praticar • '+a.pratica
+ el('practice').textContent=n===9?'Abrir o plano':'Praticar • '+a.pratica
  el('full').href='../leitura.html#a'+(n+1)
  draw()
 }

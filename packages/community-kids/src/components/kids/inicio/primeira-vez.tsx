@@ -21,6 +21,7 @@ import { itemHref, mainTrack } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import type { HomeAction } from '@/lib/home-model'
 import type { DadosDoInicio } from '@/lib/inicio'
+import { CenaDaFerramenta } from '../cena-da-ferramenta'
 import { casas, cenaComposta } from '../faisca/cena-art'
 import { arteDaFamilia, Familia } from '../moldura/familia'
 import { Parte } from '../moldura/parte'
@@ -135,10 +136,6 @@ function Caminho({
   )
 }
 
-const desenho = (arte: string) => (
-  <Foto src={`/ilustra/explorador/${arte}.svg`} className="bg-(--sz-card) [&>img]:object-contain" />
-)
-
 function DoExplorador({ faixa, model, temPinta, viewerId, preferencias }: DadosDoInicio) {
   const trilha = daTrilha(model.primary)
   const fala = 'Eu sou o Zappy! Aqui a gente faz jogos. Escolha por onde começar!'
@@ -159,13 +156,19 @@ function DoExplorador({ faixa, model, temPinta, viewerId, preferencias }: DadosD
         <Grade colunas={2}>
           <Caminho
             href={trilha?.href ?? '/trilhas'}
-            arte={<Foto src={trilha?.coverImageUrl ?? '/ilustra/explorador/c-robo.svg'} />}
+            arte={
+              trilha?.coverImageUrl ? (
+                <Foto src={trilha.coverImageUrl} />
+              ) : (
+                <CenaDaFerramenta ferramenta="estudio-completo" />
+              )
+            }
             nome={trilha?.title ?? 'Meu primeiro jogo'}
             frase={trilha ? trilha.description : 'Escolha uma trilha e faça o primeiro jogo.'}
           />
           <Caminho
             href={temPinta ? '/pinta' : '/criar'}
-            arte={desenho('d-monstro')}
+            arte={<CenaDaFerramenta ferramenta="pinta" />}
             nome={temPinta ? 'Desenhar um personagem' : 'Criar do meu jeito'}
             frase={temPinta ? 'Ele pode entrar no seu jogo.' : 'Escolha uma ferramenta e comece.'}
           />
@@ -213,7 +216,7 @@ function DosProjetos(props: DadosDoInicio) {
           />
           <Caminho
             href={temPinta ? '/pinta' : '/criar'}
-            arte={desenho('d-gatoheroi')}
+            arte={<CenaDaFerramenta ferramenta="pinta" />}
             selo={<Selo>Arte</Selo>}
             nome={temPinta ? 'Personagem animado' : 'Criar do seu jeito'}
             frase={
@@ -225,7 +228,7 @@ function DosProjetos(props: DadosDoInicio) {
           {temPensa ? (
             <Caminho
               href="/pensa"
-              arte={desenho('p-foguete')}
+              arte={<CenaDaFerramenta ferramenta="pensa" />}
               selo={<Selo>Plano</Selo>}
               nome="Plano do meu jogo"
               frase="Organize as partes antes de montar."

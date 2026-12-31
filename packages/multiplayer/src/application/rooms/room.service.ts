@@ -34,6 +34,7 @@ import {
   type MultiplayerDatabase,
   type RoomTransaction,
   roomAuthorScope,
+  withCurrentRoomScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import { correlationId } from '../observability/request-context'
@@ -500,15 +501,14 @@ export class RoomService {
     if (!parsed.success) return refuse('RULES_INVALID')
     const input = parsed.data
     const profileId = actor.subjectId.toLowerCase()
-    const known = await this.peek(input.roomId)
-    if (!known) return refuse('INVITE_INVALID')
-    return withRoomTransaction(
+    // A sala no escopo de agora: quem volta enquanto a vez de anfitrião passa adiante não é
+    // recusado como se a sala não existisse (`withCurrentRoomScope`); a troca que continua a cada
+    // tentativa é passageira e a pessoa tenta de novo.
+    const result = await withCurrentRoomScope(
       this.deps.db,
-      roomAuthorScope(known, [known.hostProfileId]),
-      async (context) => {
+      input.roomId,
+      async (context, room): Promise<SeatGrant> => {
         const now = this.deps.clock()
-        const room = await context.lockRoom(input.roomId)
-        if (!room) return refuse('INVITE_INVALID')
         const seats = new SeatRepository(context)
         if (room.generation !== input.generation) {
           // Depois de uma eleição (6.5/6.6), quem já tem lugar descobre a geração nova aqui: o
@@ -586,6 +586,8 @@ export class RoomService {
         return grantView(slot, reservationId, reservationUntil, room.generation)
       },
     )
+    if (result.kind === 'locked') return result.value
+    return refuse(result.kind === 'moving' ? 'SERVICE_UNAVAILABLE' : 'INVITE_INVALID')
   }
 
   /**

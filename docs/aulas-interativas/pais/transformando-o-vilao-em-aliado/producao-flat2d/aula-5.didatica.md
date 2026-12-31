@@ -674,27 +674,23 @@ Parte 4 · Passo a passo · [Ensaiar](ensaio.html#5-39)
 
 **Helena**
 
-Se te deu vontade, são três escolhas. A primeira é o assunto. Avião, gato, futebol, o que seu filho adora. É por isso que ele vai querer jogar.
+Começa pelo mais simples. Na página do curso, em cima das aulas, tem o “Criar um jogo”.
 
 **Helena**
 
-A segunda é o que você quer que ele exercite. Pode ser planejar, descobrir uma regra ou conversar sobre um sentimento. Escolhe uma coisa só.
+Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.
 
-**Helena**
-
-A terceira é o tamanho do desafio. Começa fácil, pra ele conseguir. Se ficou fácil demais, na próxima vez você põe mais uma parede no caminho do robô.
-
-**Helena**
-
-E, antes de entregar pra ele, joga uma vez até o fim. Erra de propósito e olha se o jogo ajuda a pensar.
-
-## 40. E se montar jogo não é pra mim?
+## 40. E se eu quiser inventar o meu?
 
 Parte 4 · Impasse · [Ensaiar](ensaio.html#5-40)
 
 **Helena**
 
-“Mas, Helena, eu não levo jeito pra isso.” Aqui no curso mesmo você já consegue montar um bem simples, só escolhendo o assunto e o desafio. E, se não quiser, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
+Aí você faz como o Júlio e monta peça por peça. Dá pra inventar tudo, só que você precisa aprender a mexer, e isso leva um tempinho. Deixa pra depois que vocês jogarem uns prontos.
+
+**Helena**
+
+E, se não quiser montar nenhum, tá tudo certo. Escolher um jogo que já existe ajuda do mesmo jeito.
 
 ## 41. Agora é a vez dele
 

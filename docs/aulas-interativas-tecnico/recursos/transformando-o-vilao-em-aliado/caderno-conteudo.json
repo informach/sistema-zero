@@ -416,7 +416,7 @@
     "id": "a1",
     "n": 1,
     "title": "Mapa de interesses do meu filho",
-    "lead": "Esta página é sobre o seu filho. O que você marcar no mapa da aula 1 ajuda a montar o Plano Telas Aliadas, na aula 10.",
+    "lead": "Esta página é sobre o seu filho. O que você marcar no mapa da aula 1 também serve pro Plano Telas Aliadas, na página do curso.",
     "blocos": [
       {
         "t": "titulo",
@@ -3448,38 +3448,39 @@
     "n": 5,
     "title": "Montar um jogo na sua casa",
     "curto": "Montar na sua casa",
-    "lead": "São três escolhas e um teste. Pode ser bem simples.",
+    "lead": "Comece pelo mais simples. Você responde três perguntas, e o jogo sai pronto.",
     "blocos": [
+      {
+        "t": "dica",
+        "titulo": "Onde fica",
+        "texto": "Na página do curso, em cima das aulas, abra **Criar um jogo**. Não precisa aprender a montar nada.",
+        "icone": "tablet"
+      },
       {
         "t": "passos",
         "itens": [
           [
             "coracao",
-            "O assunto",
-            "Avião, gato, futebol, o que o seu filho adora. É por isso que ele vai querer jogar."
+            "O assunto que ele adora",
+            "Avião, gato, futebol. É por isso que ele vai querer jogar."
           ],
           [
             "busca",
             "O que ele vai exercitar",
-            "Planejar, descobrir uma regra ou conversar sobre um sentimento. Uma coisa só."
+            "Lembrar, planejar ou lidar com a raiva. Uma coisa só."
           ],
           [
             "volta",
-            "O tamanho do desafio",
-            "Comece fácil, pra ele conseguir. Ficou fácil demais? Na próxima vez, ponha mais uma parede."
-          ],
-          [
-            "jogar",
-            "O teste",
-            "Jogue uma vez até o fim. Erre de propósito e olhe se o jogo ajuda a pensar."
+            "Como ele tá hoje",
+            "O desafio sai do tamanho dele. Ficou fácil demais? Na próxima vez, mude esta resposta."
           ]
         ]
       },
       {
         "t": "dica",
-        "titulo": "Dá pra começar aqui no curso",
-        "texto": "Na atividade “Uma rodada do seu lado”, escolha **Criar um jogo**. Você escolhe o assunto e o desafio, e a partida fica pronta.",
-        "icone": "tablet"
+        "titulo": "E se eu quiser inventar o meu?",
+        "texto": "Aí você monta peça por peça, como o Júlio. Dá pra inventar tudo, só que precisa aprender a mexer. Deixe pra depois que vocês jogarem uns prontos.",
+        "icone": "blocos"
       },
       {
         "t": "titulo",
@@ -6657,7 +6658,7 @@
     "id": "plano",
     "n": 10,
     "title": "Meu Plano Telas Aliadas",
-    "lead": "As cinco perguntas do plano, agora pensando na sua casa. Uma linha pra cada uma já basta.",
+    "lead": "O plano é uma ferramenta da página do curso. Se preferir escrever, use esta folha. Uma linha pra cada pergunta já basta.",
     "blocos": [
       {
         "t": "dica",
@@ -6819,7 +6820,11 @@
           ["robo", "Inteligência artificial na tarefa", "Troque o pedido na página {pag:c7-ia}."],
           ["livro", "Tarefa da escola", "Veja exemplos na página {pag:escola}."],
           ["tablet", "Dia sem tempo nenhum", "Deixe uma atividade pronta. Página {pag:c10-dias}."],
-          ["convite", "Plano Telas Aliadas", "Monte o seu na página {pag:plano}."]
+          [
+            "convite",
+            "Plano Telas Aliadas",
+            "Abra na página do curso ou escreva na página {pag:plano}."
+          ]
         ],
         "largo": true
       }

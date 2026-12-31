@@ -1,6 +1,6 @@
 /** Escreve o FERRAMENTAS.md do curso com o mesmo texto do canvas. node gen/documento.mjs */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
-import { REPO } from './base.mjs'; import { FOCO, REGUA, MEDE, ATIV, CASA, REUSO, FORA, TREINO } from './ferramentas.mjs'
+import { REPO } from './base.mjs'; import { FOCO, REGUA, NATUREZA, MEDE, ATIV, CASA, INFO, PRECISA, DESDE, FEITA, REUSO, FORA, TREINO } from './ferramentas.mjs'
 const PASTA = `${REPO}docs/aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/`
 /* lê os roteiros: as falas de cada aula e o texto que hoje descreve a atividade */
 const aulas = []; for (const a of readdirSync(PASTA).filter((x) => /^aulas-.*\.txt$/.test(x)).sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6)))) for (const l of readFileSync(PASTA + a, 'utf8').split(/\r?\n/)) {
@@ -27,6 +27,16 @@ ${REGUA.map(([t, s], i) => `${i + 1}. **${t}** ${s}`).join('\n')}
 
 Cada atividade tem **um propósito só**, traz um **caso que não está no vídeo** e fecha com o mesmo quadro: **a tela permitiu, ele exercitou, onde isso ajuda**. Depois vem uma coisa para fazer em casa. O gerador das telas reprova a que fechar sem esse quadro ou falar de tempo de tela.
 
+## Atividade ou ferramenta?
+
+Cada item é **uma coisa só**. Nada é atividade e ferramenta ao mesmo tempo (decisão de 31/12/2026).
+
+| O que é | Pra quê | Onde fica e como funciona |
+|---|---|---|
+${NATUREZA.map(([a, b, c]) => `| **${a}** | ${b} | ${c} |`).join('\n')}
+
+O **Plano Telas Aliadas é ferramenta**. Ele não faz parte da aula 10, que só apresenta. A atividade da aula 10 é “Antes de ir”.
+
 ## O que o curso promete e o que a gente mede
 
 | O que o curso promete | A pergunta | Aulas | No começo | No fim | O que mostra que mudou |
@@ -44,7 +54,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 ${ATIV.map((f) => ficha(f, `Aula ${f.n}. ${f.nome}`)).join('\n')}
 ## As quatro ferramentas para usar com o filho
 
-Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. Quem comprou só o curso usa todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
+Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. **Não entram em nenhuma aula:** a pessoa abre em qualquer dia, com o filho do lado. Quem comprou só o curso usa todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
 
 | Quando | Ferramenta |
 |---|---|
@@ -55,13 +65,37 @@ ${CASA.map((f) => `| ${f.quando} | ${f.nome} |`).join('\n')}
 ${CASA.map((f) => ficha(f)).join('\n')}
 ## Como entram no admin
 
-As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 425 ideias dentro. Quem cadastra o curso só diz onde cada uma aparece. As telas estão na página 9 do canvas.
+As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 425 ideias dentro. Servem para qualquer curso. Quem cadastra só liga as que o curso usa. As telas estão na página 9 do canvas.
 
-- **Na página do curso:** no admin, abra o curso e a aba “Ferramentas”. Ligue as que o curso usa, arraste para mudar a ordem e escreva o título. Embaixo fica a prévia. Vale assim que salvar.
-- **Dentro de uma aula:** abra a aula, escolha a parte, toque em “Adicionar conteúdo” e em “Ferramenta do curso”. Depois escolha qual. Neste curso são duas: “Criar um jogo” na aula 5, parte 4, depois da atividade, e “Plano Telas Aliadas” na aula 10, na parte “O dia em que você não pode parar”.
-- **É a mesma ferramenta nos dois lugares.** O jogo criado na aula 5 e o plano montado na aula 10 aparecem depois na página do curso.
-- **Usar é escolha da pessoa.** A ferramenta não entra em “Para avançar”.
-- **As atividades das aulas não mudam de cadastro:** continuam como “Exploração interativa”, dentro da aula.
+1. No admin, abra o curso e a aba “Ferramentas”.
+2. Ligue as que o curso usa, arraste para mudar a ordem e escreva o título. Embaixo fica a prévia.
+3. Olhe o verificador de cada uma. Ele mostra quem recolhe cada informação e a partir de qual aula a ferramenta tem tudo.
+4. Salve. Vale na página do curso na hora.
+
+### O que cada ferramenta precisa saber
+
+Cada ferramenta diz do que precisa, e cada atividade diz o que recolhe. O verificador cruza as duas coisas.
+
+| Informação | Quem recolhe neste curso | Quem usa |
+|---|---|---|
+${Object.entries(INFO).map(([k, [t, n, s]]) => `| **${t}.** ${s} | Aula ${n}, ${ATIV[n - 1].nome} | ${CASA.filter((f) => PRECISA[f.id].includes(k)).map((f) => f.nome).join(', ')} |`).join('\n')}
+
+${CASA.map((f) => `- **${f.nome}** tem tudo a partir da aula ${DESDE(f.id)}.`).join('\n')}
+
+As quatro trazem a frase “${FEITA}”. Quem monta outro curso lê essa frase e decide se a ferramenta combina com ele.
+
+### Quando falta uma informação
+
+- **No admin**, a ferramenta aparece com o aviso “Falta uma informação” e o nome dela. Se alguma atividade já pergunta isso, abra a atividade e marque em “O que esta atividade recolhe”. Se nenhuma pergunta, inclua uma ou deixe como está.
+- **O aviso não impede de salvar nem de publicar.**
+- **Para a pessoa**, a ferramenta pergunta só o que falta e continua. Acontece com quem pulou a aula 1, por exemplo. A resposta fica guardada, e a aula já abre preenchida.
+
+### As atividades
+
+- Continuam dentro da aula, no bloco “Exploração interativa”. O campo novo é “O que esta atividade recolhe”. Neste curso, ele já vem marcado quando a aula é importada.
+- A atividade da aula 10 é “Antes de ir”. Ela repete as perguntas do começo e termina com um botão para o plano, que é ferramenta e fica na página do curso.
+- “Antes de começar” e “Antes de ir” trabalham em par. Se o curso tiver uma sem a outra, o verificador avisa.
+- A atividade da aula 5 termina com um link para “Criar um jogo”. É a única atividade que leva a essa ferramenta.
 
 ## O que a gente já tem e reaproveita
 
@@ -73,9 +107,9 @@ ${REUSO.map(([a, , b, c]) => `| ${a} | ${b} | ${c} |`).join('\n')}
 
 ${FORA.map(([t, s]) => `- **${t}.** ${s}`).join('\n')}
 
-## O Jogo de Treino: no vídeo, na atividade e num curso próprio
+## O Jogo de Treino: na ferramenta, no Estúdio e num curso próprio
 
-Neste curso, a pessoa **usa** um jogo: responde três perguntas, e o jogo sai pronto pra jogar com o filho em cinco minutos. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina tem os jogos de “Criar um jogo”, que mudam com o assunto, a habilidade, como ele tá hoje e a idade. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
+São dois jeitos de fazer um jogo. **Na ferramenta “Criar um jogo”**, a pessoa responde três perguntas, e o jogo sai pronto pra jogar com o filho em cinco minutos. Ela não precisa aprender a montar nada: é o primeiro passo. **No Estúdio**, ela monta peça por peça e inventa o que quiser. Leva mais tempo e pede um pouco de prática. O quarto vídeo da aula 5 **mostra** que dá pra montar um: o Júlio faz o jogo com o avião do Dedé, com a marca da Família num canto e sem nome, preço ou convite na fala. Quem não assina tem os jogos de “Criar um jogo”, que mudam com o assunto, a habilidade, como ele tá hoje e a idade. **Ensinar a criar do começo** fica para um curso próprio, que vem depois deste.
 
 Desde 31/12/2026, todo adulto da Família começa no Estúdio com o pacote essencial do Jogo de Treino, com 16 blocos. Os três jogos do vídeo cabem nele: a regra secreta das caixas, o caminho do robô e a história da Nina. Quando mudar o pacote, conferir se os três continuam possíveis (o teste do pacote está em packages/studio).
 
@@ -95,18 +129,26 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 |---|---|---|
 ${ATIV.map((f) => `| ${f.n}. ${f.nome} | ${aulas[f.n - 1].texto} | ${f.texto} |`).join('\n')}
 
-- Na aula 10, a atividade que hoje se chama “${aulas[9].nome}” entra dentro do plano.
+- Na aula 10, a atividade de hoje, “${aulas[9].nome}”, sai. O que ela pergunta já está no plano.
+- As falas que mostram a página do curso, “Criar um jogo” e o plano são gravadas **com a tela real, depois que as ferramentas estiverem no aplicativo**. Estão no quarto vídeo da aula 5 e no terceiro da aula 10. A última fala da aula 1 cita as ferramentas sem mostrar.
 
 ## Para quem programa
 
 - O mapa, o nome, menino ou menina e a idade passam a chegar em todas as atividades. Hoje só o plano e o banco de ideias recebem o mapa.
 - Todo texto que fala do filho tem a versão com “ele” e a versão com “ela”.
 - As 425 ideias já estão revisadas em \`interesses.txt\`: o último campo diz o que a tela permite. \`ideias.ts\` lê o arquivo e faz a versão com “ela”; o sinal ~ marca o “ele” que não é o filho. “Onde isso ajuda” vem do texto por habilidade que já existe em \`mapa-interesses.js\`.
-- A aula 1 ganha uma parte antes do primeiro vídeo (“Antes de começar”), e a aula 10, uma parte no fim (“Antes de ir”).
+- A aula 1 ganha uma parte antes do primeiro vídeo (“Antes de começar”). “Antes de ir” fica na última parte da aula 10, depois do vídeo, como nas outras aulas.
+- O Plano Telas Aliadas sai de dentro das aulas. Hoje ele é um bloco que se repete nas dez, e as respostas já guardadas passam para a ferramenta.
 - As atividades rodam dentro da aula, sem internet e sem microfone. “Antes de começar”, “Antes de ir” e o plano ficam em telas da plataforma, por causa da voz, do texto guardado e do lembrete.
 - Texto escrito pela pessoa precisa de campo próprio, de botão para apagar e de entrar na exclusão da conta.
 - “Criar um jogo” usa o motor do Jogo de Treino, gerado por script com conferência, para não virar uma cópia que envelhece.
-- As ferramentas do curso ficam num campo do curso (quais, em que ordem e o título), com uma lista fechada das que a plataforma tem. Serve para qualquer curso. Na aula, é um tipo de bloco novo, que guarda só qual ferramenta é. O arquivo da aula leva o bloco, e a importação aceita.
+- As ferramentas do curso ficam num campo do curso (quais, em que ordem e o título), com uma lista fechada das que a plataforma tem. Serve para qualquer curso. Não há bloco de ferramenta dentro da aula.
+- **A lista de informações é uma só**, no código da plataforma: ${Object.values(INFO).map(([t]) => t[0].toLowerCase() + t.slice(1)).join('; ')}. A ferramenta declara as que precisa, e a atividade declara as que recolhe. Informação nova entra na lista antes de ser usada.
+- Na atividade, a declaração é um campo do bloco “Exploração interativa”. O arquivo da aula leva o campo, e a importação aceita. A atividade guarda a resposta com o nome da lista. Um teste abre cada atividade do curso e confere se ela guarda mesmo o que declara.
+- A resposta fica guardada por pessoa e por curso, e por filho quando há mais de um. Ferramenta e aula leem pelo nome da informação. Hoje o plano só reconhece o mapa deste curso, pelo endereço do curso e por uma marca dentro do HTML (\`family-interest-map.ts\`), e isso não serve para outro curso.
+- O verificador cruza as duas listas com a ordem das aulas. Ele roda na aba “Ferramentas” e em “Revisar e publicar”, junto dos avisos que a aula já tem. **Avisa e nunca impede de publicar.**
+- Antes de abrir, a ferramenta confere o que já foi respondido e pergunta só o que falta. A resposta vai para o mesmo lugar da atividade. No plano, quem pulou as aulas responde as cinco perguntas ali mesmo.
+- “Antes de começar” e “Antes de ir” são cadastrados como “Exploração interativa”, com o tipo novo “Atividade pronta da plataforma”.
 - O filho não recebe nota, e a tela não promete resultado na escola.
 
 ## Para quem atende

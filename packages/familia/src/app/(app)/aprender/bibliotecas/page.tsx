@@ -1,12 +1,13 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { ParentChildBandsSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
-import { ActivityLearningPanel } from '@sistemazero/member-shell/components/activity-library/activity-learning-panel'
 import Link from 'next/link'
 import { PageBody } from '@/components/community/page'
 import { CabecalhoAprender } from '@/components/familia/aprender/cabecalho-aprender'
+import { Acompanhamento } from '@/components/familia/learn/libraries/acompanhamento/painel'
 import { LibrariesClient } from '@/components/familia/learn/libraries/libraries-client'
 import { LIBRARY_PROMISE } from '@/components/familia/learn/libraries/library-promise'
+import { VisaoBibliotecas } from '@/components/familia/learn/libraries/visao-bibliotecas'
 import { chosenLibraryChild, type LibraryChild } from '@/lib/activity-libraries'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { canViewParentArea } from '@/lib/parent-view-session'
@@ -26,9 +27,10 @@ export const dynamic = 'force-dynamic'
 export default async function LibrariesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ crianca?: string | string[] }>
+  searchParams: Promise<{ crianca?: string | string[]; visao?: string | string[] }>
 }) {
-  const session = await getSession()
+  const [session, { crianca: requested, visao }] = await Promise.all([getSession(), searchParams])
+  const acompanhar = visao === 'acompanhamento'
   const parent = canViewParentArea(session)
   const viewerId = session?.id ?? null
   const directory = parent ? await readParentLearnerDirectory().catch(() => null) : null
@@ -39,22 +41,27 @@ export default async function LibrariesPage({
           name: entry.kind === 'legacy_profile' ? entry.profile.name : entry.profile.label,
         }))
       : []
+  const child = chosenLibraryChild(children, typeof requested === 'string' ? requested : null)
+  // O acompanhamento usa o relatório da criança e não precisa dos dados de apresentação do catálogo.
+  const catalogo = !acompanhar && child !== null
   // Os nomes das áreas (editáveis no admin): as etiquetas "Matemática · Explorador" das atividades.
   // A faixa de cada criança dá a cor do chip "Olhando para" (melhor esforço: sem ela, o marinho).
   const [bands, childBands] = await Promise.all([
-    parent ? shell.members.ageBandsReadonly().catch(() => null) : null,
-    children.length ? readChildBands(children.map((kid) => kid.id)) : {},
+    catalogo ? shell.members.ageBandsReadonly().catch(() => null) : null,
+    catalogo ? readChildBands(children.map((kid) => kid.id)) : {},
   ])
   const areaNames = Object.fromEntries((bands?.areas ?? []).map((area) => [area.slug, area.name]))
-  const requested = (await searchParams).crianca
-  const child = chosenLibraryChild(children, typeof requested === 'string' ? requested : null)
 
   return (
     <>
       <CabecalhoAprender
         atual="bibliotecas"
         titulo="Bibliotecas de atividades"
-        lead={`Escolha uma atividade para fazer em família ou envie uma sugestão ao Kids. A assinatura inclui todas as bibliotecas. ${LIBRARY_PROMISE}`}
+        lead={
+          acompanhar
+            ? 'Veja as habilidades praticadas no Kids e descubra como continuar em casa.'
+            : `Escolha uma atividade para fazer em família ou envie uma sugestão ao Kids. ${LIBRARY_PROMISE}`
+        }
         temCrianca={children.length > 0 || directory?.kind !== 'ok'}
       />
       <PageBody>
@@ -81,21 +88,25 @@ export default async function LibrariesPage({
             </Link>
           </section>
         ) : (
-          <div className="flex flex-col gap-10">
-            <LibrariesClient
-              key={`${viewerId}:${child.id}`}
-              viewerId={viewerId}
-              kids={children}
-              child={child}
-              areaNames={areaNames}
-              bands={childBands}
-            />
-            <ActivityLearningPanel
-              endpoint={`/api/familia/children/${child.id}/bibliotecas/acompanhamento`}
-              subjectKey={`${viewerId}:${child.id}`}
-              viewerId={viewerId}
-            />
-            {/* A vitrine é da conta (a compra é da família): só a sessão regular própria compra. */}
+          <div className="flex min-w-0 flex-col gap-5">
+            <VisaoBibliotecas id={child.id} acompanhar={acompanhar} />
+            {acompanhar ? (
+              <Acompanhamento
+                key={`${viewerId}:${child.id}`}
+                viewerId={viewerId}
+                child={child}
+                kids={children}
+              />
+            ) : (
+              <LibrariesClient
+                key={`${viewerId}:${child.id}`}
+                viewerId={viewerId}
+                kids={children}
+                child={child}
+                areaNames={areaNames}
+                bands={childBands}
+              />
+            )}
           </div>
         )}
       </PageBody>
