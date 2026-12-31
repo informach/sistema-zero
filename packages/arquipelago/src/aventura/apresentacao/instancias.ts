@@ -7,7 +7,7 @@ interface Grupo {
   setores: ReturnType<typeof agrupar<Item>>
 }
 interface Observacao {
-  item: Item
+  item: Pick<Item, 'id' | 'm' | 'x' | 'y' | 'z'>
   mostrar(tronco: boolean): void
   limpar(): void
 }
@@ -28,7 +28,7 @@ interface Vista {
   editing: boolean
   editI: number
   mission: boolean
-  projetos: { aerea: number; atual: number }
+  projetos: { aerea: number; atual: number | undefined }
   qualidade: number
   camDirty: boolean
 }
@@ -160,7 +160,12 @@ export function instancias({ batch, files, common, scene, lotX, lotZ, island, mi
               max(1.9, deslocamento + Math.sqrt(limiteAngular * distancia2))
             if (!view.intersectsSphere(sphere)) continue
           }
-          if (projetos?.atual >= 12 && projetos.atual <= 17 && a.h > 2.5) {
+          if (
+            projetos?.atual !== undefined &&
+            projetos.atual >= 12 &&
+            projetos.atual <= 17 &&
+            a.h > 2.5
+          ) {
             // O visor pode ficar atrás de uma copa. Não altere a colisão no passeio a pé.
             const p = sphere.center.applyMatrix4(cam.matrixWorldInverse)
             if (

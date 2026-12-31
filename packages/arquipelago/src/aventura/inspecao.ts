@@ -1,3 +1,39 @@
+import type { Faixa, Jogador, Objeto, Ponto, Posicao, Volume } from './contratos'
+import type { MundoDasIlhas } from './fisica/mundo'
+
+type XYZ = [number, number, number]
+type Contato = [...XYZ, ...XYZ]
+interface Registro {
+  tick: number
+  p: XYZ
+  v: XYZ
+  teclas: string[]
+  joy: number[]
+  salto: boolean
+  yaw: number
+  apoio: boolean
+  contatos: Contato[]
+  formas: (number | null)[]
+  modo: string
+}
+type Dependencias = ReturnType<MundoDasIlhas['criarAvatar']> & {
+  origemCarga: number
+  meta: number
+  batch: ReturnType<typeof import('./apresentacao/instancias').lotesDeInstancias>
+  solids: Volume[]
+  visibilidade: ReturnType<typeof import('./apresentacao/instancias').instancias>
+  scene: T.Scene
+  world: MundoDasIlhas
+  renderer: T.WebGLRenderer
+  container: HTMLElement
+  signal: AbortSignal
+  sim: ReturnType<typeof import('./simulacao').relogio>
+  faixa: Faixa
+  carga: Awaited<ReturnType<typeof import('./recursos/acervo').carregarAcervo>> & {
+    montagem: number
+  }
+}
+
 import * as T from 'three'
 import { amostras, distribuicao } from '../engine/medidas'
 import { acompanhar, referencia } from './diagnostico/cenario'
@@ -21,7 +57,7 @@ export function inspecao({
   sim,
   faixa,
   carga,
-}) {
+}: Dependencias) {
   const parametros = new URLSearchParams(location.search)
   const item = acompanhar(batch, parametros.get('seguirModelo'))
   visibilidade.observar(item)
@@ -32,7 +68,7 @@ export function inspecao({
   const dados = document.createElement('pre')
   painel.append(dados)
   container.append(painel)
-  const botao = (nome, acao) => {
+  const botao = (nome: string, acao: () => void) => {
     const b = document.createElement('button')
     b.textContent = nome
     b.onclick = acao
@@ -49,18 +85,19 @@ export function inspecao({
     desenho = 0,
     logica = 0,
     gpu = 0,
-    consulta,
+    consulta: WebGLQuery | null = null,
     entrada = 0
   const gl = renderer.getContext()
+  if (!('createQuery' in gl)) throw Error('A inspeção precisa de WebGL 2')
   // Cronometrar apenas a parte síncrona da submissão de shaders na CPU.
   // O tempo de execução da GPU vem de uma consulta distinta, se suportada.
   const shaders = { compilar: 0, vincular: 0, programas: 0 }
   for (const [nome, campo] of [
     ['compileShader', 'compilar'],
     ['linkProgram', 'vincular'],
-  ]) {
+  ] as const) {
     const original = gl[nome]
-    const medir = (alvo) => {
+    const medir = (alvo: WebGLShader | WebGLProgram) => {
       const inicio = performance.now()
       try {
         return original.call(gl, alvo)
@@ -83,17 +120,17 @@ export function inspecao({
     )
   }
   let timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
-  const trilha = [],
-    tempos = [],
-    registros = amostras(3600),
+  const trilha: [...XYZ, ...XYZ, string][] = [],
+    tempos: number[] = [],
+    registros = amostras<Registro>(3600),
     custos = amostras(1800)
   const quadros = distribuicao(),
     custosFisica = distribuicao(),
     apresentados = distribuicao()
-  let anterior,
+  let anterior: number | undefined,
     esperas = 0,
-    primeiraImagem,
-    primeiraEntrada
+    primeiraImagem: number | undefined,
+    primeiraEntrada: number | undefined
   const medirEntrada = () => {
     primeiraEntrada ??= performance.now() - origem
   }
@@ -125,7 +162,7 @@ export function inspecao({
     atualizar = true
     eixo.visible = linhas.visible = !linhas.visible
   })
-  let modelo, enquadramento
+  let modelo: Objeto | undefined, enquadramento: T.Camera | undefined
   if (parametros.has('poses')) {
     linhas.visible = eixo.visible = false
     botao('Fotos da pose', () => {
@@ -190,12 +227,12 @@ export function inspecao({
     },
     { once: true },
   )
-  const xyz = (p) => [p.x, p.y, p.z]
+  const xyz = (p: Posicao): XYZ => [p.x, p.y, p.z]
   const pos = new T.Vector3()
   // A ordem das formas faz parte da referência da cena. Handles do Rapier
   // podem mudar ao remontar uma região e não identificam o mesmo obstáculo.
   const ids = new WeakMap(solids.map(({ hit }, i) => [hit, i]))
-  const contatos = []
+  const contatos: Contato[] = []
   let modo = 'livre'
   return {
     // Prova local de que a progressão não depende da apresentação da cena.
@@ -208,14 +245,14 @@ export function inspecao({
       atualizar = false
       return pediu
     },
-    tempo(dt) {
+    tempo(dt: number) {
       if (!um) return dt
       atualizar = true
       um = false
       sim.pausar()
       return 1 / 60
     },
-    restaurar(novoRenderizador) {
+    restaurar(novoRenderizador: T.WebGLRenderer) {
       renderer = novoRenderizador
       consulta = null
       entrada = 0
@@ -225,22 +262,32 @@ export function inspecao({
       esperas++
       anterior = undefined
     },
-    iniciar(dt) {
+    iniciar(dt: number) {
       if (dt) quadros.adicionar(dt * 1000)
       base = performance.now()
       fisica = 0
     },
-    medirFisica(inicio) {
+    medirFisica(inicio: number) {
       const ms = performance.now() - inicio
       fisica += ms
       custosFisica.adicionar(ms)
     },
-    passo(u, v, io, joy, salto, yaw, apoio, modoAtual) {
+    passo(
+      u: Jogador,
+      v: Ponto,
+      io: object,
+      joy: number[],
+      salto: boolean,
+      yaw: number,
+      apoio: boolean,
+      modoAtual: string,
+    ) {
       contatos.length = 0
-      const formas = []
+      const formas: (number | null)[] = []
       for (let i = 0; i < controller.numComputedCollisions(); i++) {
         const c = controller.computedCollision(i)
-        formas.push(ids.get(c.collider) ?? null)
+        if (!c) continue
+        formas.push(c.collider ? (ids.get(c.collider) ?? null) : null)
         contatos.push([...xyz(c.witness1), ...xyz(c.normal1)])
       }
       registros.adicionar({
@@ -257,7 +304,7 @@ export function inspecao({
         modo: modoAtual,
       })
     },
-    antes(hero, camera, estado) {
+    antes(hero: Objeto, camera: T.Camera, estado: string) {
       modelo = hero
       enquadramento = camera
       modo = estado
@@ -274,7 +321,7 @@ export function inspecao({
         })
         const vertices = Array.from(buffers.vertices),
           cores = Array.from(buffers.colors)
-        const segmento = (a, b, r, g, az) => {
+        const segmento = (a: number[], b: number[], r: number, g: number, az: number) => {
           vertices.push(...a, ...b)
           cores.push(r, g, az, 1, r, g, az, 1)
         }
@@ -282,10 +329,10 @@ export function inspecao({
           segmento([x, y, z], [x + n, y + m, z + l], 1, 0, 0.2)
         segmento(xyz(pos), xyz(camera.position), 1, 1, 0)
         for (let i = 1; i < trilha.length; i++) {
-          const a = trilha[i - 1],
-            b = trilha[i]
+          const a = trilha[i - 1]!,
+            b = trilha[i]!
           if (Math.hypot(a[0] - b[0], a[2] - b[2]) < 2)
-            segmento(a.slice(0, 3), b.slice(0, 3), 0, 1, 1)
+            segmento([a[0], a[1], a[2]], [b[0], b[1], b[2]], 0, 1, 1)
         }
         linhas.geometry.dispose()
         linhas.geometry = new T.BufferGeometry()
@@ -303,13 +350,15 @@ export function inspecao({
         }
         if (!consulta) {
           consulta = gl.createQuery()
-          gl.beginQuery(timer.TIME_ELAPSED_EXT, consulta)
-          entrada = 1
+          if (consulta) {
+            gl.beginQuery(timer.TIME_ELAPSED_EXT, consulta)
+            entrada = 1
+          }
         }
       }
       base = performance.now()
     },
-    fim(dt) {
+    fim(dt: number) {
       if (entrada) {
         gl.endQuery(timer.TIME_ELAPSED_EXT)
         entrada = 0
@@ -334,7 +383,7 @@ export function inspecao({
       if (agora - ultimo < 300 && !pausado) return
       ultimo = agora
       const t = tempos.slice().sort((a, b) => a - b)
-      const p = (q) => (t[Math.floor(t.length * q)] || 0).toFixed(1)
+      const p = (q: number) => (t[Math.floor(t.length * q)] || 0).toFixed(1)
       const { render, memory } = renderer.info
       const r = registros.ultimo()
       dados.textContent = [
