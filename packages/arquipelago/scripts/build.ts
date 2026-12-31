@@ -20,26 +20,14 @@ await gerarIlhasMedias()
 const SAIDA = resolve(import.meta.dir, '../dist/cliente')
 await rm(SAIDA, { recursive: true, force: true })
 
-const arte = await arteDaAventura(SAIDA)
+const arte = await arteDaAventura()
+for (const [nome, arquivo] of arte.arquivos) await Bun.write(resolve(SAIDA, nome), arquivo)
 const r = await Bun.build({
   entrypoints: [resolve(import.meta.dir, '../src/entrada.tsx')],
   outdir: SAIDA,
   target: 'browser',
   format: 'esm',
   splitting: true,
-  // A versão publicada recebe o manifesto setorizado. Não empacotar também
-  // uma segunda cópia do acervo de desenvolvimento.
-  plugins: [
-    {
-      name: 'acervo-setorizado',
-      setup(build) {
-        build.onLoad({ filter: /aventura[\\/]recursos[\\/]local\.js$/ }, () => ({
-          contents: "export default ''",
-          loader: 'js',
-        }))
-      },
-    },
-  ],
   minify: true,
   sourcemap: 'linked',
   naming: {
@@ -47,7 +35,7 @@ const r = await Bun.build({
     chunk: 'parte-[hash].[ext]',
     asset: 'arquivo-[hash].[ext]',
   },
-  define: { ARQUIPELAGO_ARTE: JSON.stringify(arte), 'process.env.NODE_ENV': '"production"' },
+  define: { ...arte.define, 'process.env.NODE_ENV': '"production"' },
 })
 if (!r.success) {
   console.error(r.logs.join('\n'))

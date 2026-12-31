@@ -69,10 +69,16 @@ export function efeitosLocais(signal) {
     },
   }
 }
-export function liberarCena(scene, files) {
+// No encerramento, o dono do avatar libera as peças. Em uma perda de
+// contexto, elas continuam em cena e precisam descartar só os vínculos
+// da GPU anterior, inclusive texturas de ossos e malhas compartilhadas.
+export function liberarCena(scene, files, motivo = 'saida') {
   const descartar = new Set()
   scene.traverse((obj) => {
-    if (obj.isSkinnedMesh) return
+    if (obj.isSkinnedMesh) {
+      if (motivo !== 'contexto-perdido') return
+      if (obj.skeleton) descartar.add(obj.skeleton)
+    }
     if (obj.geometry) descartar.add(obj.geometry)
     if (obj.material)
       for (const m of Array.isArray(obj.material) ? obj.material : [obj.material]) {
