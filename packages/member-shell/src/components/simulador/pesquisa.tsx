@@ -36,7 +36,10 @@ export function Pesquisa(tela: Tela & { voltar?: () => void; rascunho?: string[]
   const y = (n: number) => 144 - (114 * (Math.max(base, n) - base)) / (max - base)
   const invalido = base > Math.min(...dados) || celulas.includes('')
   return (
-    <Janela tela={tela} titulo="Planilha · Pesquisa da feira">
+    <Janela
+      tela={{ ...tela, pesquisa: { celulas, preencher } }}
+      titulo="Planilha · Pesquisa da feira"
+    >
       <div className="kz-lab">
         {tela.voltar && (
           <>
