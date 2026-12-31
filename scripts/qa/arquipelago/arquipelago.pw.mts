@@ -61,7 +61,7 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
     let erros = 0
     let workers = 0
     let avatar = 0
-    let clipes: Promise<Buffer | null> | undefined
+    let clipeSolicitado = false
     page.on('worker', () => {
       workers++
     })
@@ -75,8 +75,10 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         url.origin === contas.kids &&
         url.pathname === '/api/avatar3d/' + arquivo &&
         r.ok()
-      )
-        clipes ??= r.body().catch(() => null)
+      ) {
+        clipeSolicitado = true
+        etapa('catálogo de animações recebido')
+      }
       if (/model\/gltf-binary/.test(r.headers()['content-type'] ?? '') && r.ok()) avatar++
       if (url.pathname.startsWith('/api/avatar3d/') && r.status() >= 400)
         etapa(`avatar ${r.status()}`)
@@ -184,15 +186,6 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         await page.keyboard.down('w')
         await page.waitForTimeout(360)
         await page.keyboard.up('w')
-        if (perfil === 'equipe-kids') {
-          fase = 'captura do clipe comum'
-          const modelo = await clipes
-          if (!modelo) throw Error()
-          fase = 'passada no catálogo'
-          conferirPassada(modelo)
-          etapa('animação do catálogo testada')
-        }
-
         fase = 'abrir pausa'
         const pausa = page.getByRole('button', { name: 'Menu da aventura', exact: true })
         await pausa.evaluate((button) => {
@@ -244,6 +237,21 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         await page.locator('.mundo #load').waitFor({ state: 'detached', timeout: 120000 })
       if (!salvo || erros > 0 || falhas.length > 0) throw Error()
       etapa('reabertura com leitura de progresso')
+      if (perfil === 'equipe-kids') {
+        fase = 'catálogo de animações'
+        if (!clipeSolicitado) throw Error()
+        const resposta = await contexto.request.get(
+          contas.kids + '/api/avatar3d/' + arquivo + '?cors=1',
+          { maxRedirects: 0 },
+        )
+        etapa('consulta do clipe ' + resposta.status())
+        if (!resposta.ok()) throw Error()
+        const modelo = await resposta.body()
+        await resposta.dispose()
+        fase = 'passada no catálogo'
+        conferirPassada(modelo)
+        etapa('animação do catálogo testada')
+      }
     } catch {
       if (canvas)
         etapa(
