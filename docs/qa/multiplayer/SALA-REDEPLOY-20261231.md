@@ -8,7 +8,7 @@ Este recibo diz o que aconteceu, por que a MP-24 não cobria o caso e o conserto
 
 - **Onde:** worktree esparsa `D:/sz-sala-redeploy-20261231-b` (só `packages/multiplayer` e os
   documentos do Multiplayer), branch `fix/multiplayer-sala-redeploy-20261231`, a partir da
-  origin/staging `5c43131506`, com a origin/staging `89af2d94c4` juntada por merge. A pasta `D:/sz-sala-redeploy-20261231` ficou de um checkout inteiro
+  origin/staging `5c43131506`, com a origin/staging `1bd100a22c` (já com o MP-44) juntada por merge. A pasta `D:/sz-sala-redeploy-20261231` ficou de um checkout inteiro
   interrompido (lento demais neste computador) e não é worktree registrada.
 - **Fontes, só leitura:** `railway logs --deployment <id>` do serviço `multiplayer` da staging nas
   implantações `c21b9a3c` (commit `381db6a814`), `d763882f` (`a4de93d731`), `97a801a9`
@@ -126,6 +126,7 @@ de verdade, sockets do SDK):
 | só os testes | `qa/multiplayer-sala-redeploy-a` | `7f6054bba0` | [53008585928](https://github.com/informach/sistema-zero/actions/runs/53008585928) (`ci-multiplayer`; o resto cancelado) | 694 passaram, 4 reprovaram: `room-owner` (recebeu `STALE_GENERATION`), `room-interleavings` (fase `open` de sala aberta: o serviço `STALE_GENERATION`, o oráculo `SERVICE_UNAVAILABLE`), a drenagem (`ServerError 4900: STALE_GENERATION`) e o dono vivo, que parou antes, em "partida": o Proxy do teste devolvia os métodos do store soltos do objeto, e o diário (membros privados `#owned`/`#writing`) falhava |
 | só os testes, com o store preso ao objeto | `qa/multiplayer-sala-redeploy-a2` | `39f999877e` | [53020347649](https://github.com/informach/sistema-zero/actions/runs/53020347649) (`ci-multiplayer`; o resto cancelado) | os mesmos 4 reprovaram; o dono vivo agora pelo motivo da staging: lugar 201 na geração 1 e **conexão 409 `STALE_GENERATION`** (esperado 503 `SERVICE_UNAVAILABLE`) |
 | o conserto, com a staging `598c81006f` | `qa/multiplayer-sala-redeploy-b` | `367e5b0944` | [53026414899](https://github.com/informach/sistema-zero/actions/runs/53026414899) | `ci-multiplayer` verde: 698 passaram e 0 reprovaram na fundação, os quatro de cima incluídos (o oráculo alcançou `open:SERVICE_UNAVAILABLE` 1.452 vezes contra o banco); reprovaram, também na reexecução, `ci-pacotes` (o `child-limits.test.tsx` do Família, consertado na staging em `c97d6b4a3d`, depois da junção) e `community-kids-telas-5` (as oficinas do Construtor a 320 px); a staging seguinte foi juntada e o CI completo rodou de novo |
+| com a staging `89af2d94c4` | `qa/multiplayer-sala-redeploy-c` | `33dbc49df4` | [53041200791](https://github.com/informach/sistema-zero/actions/runs/53041200791) | cancelado no meio (o `community-kids-telas-5` já tinha passado) para juntar a staging com o MP-44, que a coordenação implantou na staging |
 
 ## O que a produção vai precisar
 
