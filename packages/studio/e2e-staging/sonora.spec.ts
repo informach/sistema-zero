@@ -1,15 +1,16 @@
-import { test, expect } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { expect, test } from '@playwright/test'
 import {
-  lerContas,
-  entrarNaBorda,
-  novaPessoa,
-  entrarNoKids,
-  codigoDeAcesso,
   borda,
-  registrar,
-  RAIZ,
+  codigoDeAcesso,
+  entrarNaBorda,
+  entrarNoKids,
+  lerContas,
   mascarar,
+  novaPessoa,
+  RAIZ,
+  registrar,
 } from './staging'
 
 // Somente contas de QA da staging, sem dados pessoais no relatório.
@@ -48,7 +49,7 @@ for (const [i, faixa] of nomes.entries())
       etapa = t
       await p.getByRole('tab', { name: t, exact: true }).first().click({ timeout: 5500 })
     }
-    const editor = p.locator('.son-mesa,.sonora-piano').first()
+    const editor = p.locator('.sonora[data-band],.sonora-piano').first()
     const registro = (evento: string, extra = {}) =>
       registrar('sonora', { faixa, evento, ...extra })
     const foto = async (nome: string) => {
@@ -129,7 +130,7 @@ for (const [i, faixa] of nomes.entries())
       }
       etapa = 'galeria'
       await p
-        .getByRole('button', { name: /^(Fazer música|Começar do zero|Nova música)/ })
+        .getByRole('button', { name: /^(Fazer música|Começar do zero|Nova música|Novo projeto)/ })
         .first()
         .click({ timeout: 18000 })
       if (i > 1) {
@@ -182,10 +183,53 @@ for (const [i, faixa] of nomes.entries())
         await tab('Efeitos')
         await foto('efeitos')
         if (i === 3) {
+          await p.evaluate(() => {
+            const proto = AudioBufferSourceNode.prototype
+            const original = proto.start
+            proto.start = function (...args: Parameters<AudioBufferSourceNode['start']>) {
+              if (this.buffer)
+                (window as unknown as Window & { previaSonora: number[] }).previaSonora =
+                  Array.from(this.buffer.getChannelData(0))
+              return original.apply(this, args)
+            }
+          })
+          const ouvir = async () => {
+            await hit('Ouvir')
+            return await p.evaluate(
+              () =>
+                (window as unknown as Window & { previaSonora: number[] }).previaSonora as number[],
+            )
+          }
+          const original = await ouvir()
+          const download = p.waitForEvent('download', { timeout: 8500 })
+          await hit('Baixar efeito')
+          const arquivo = await readFile(await (await download).path())
+          const wav = Array.from(
+            { length: (arquivo.length - 44) / 4 },
+            (_, j) => arquivo.readInt16LE(44 + j * 4) / 32768,
+          )
+          const comparar = (a: number[], b: number[]) => {
+            const soma = (x: number[], y: number[]) =>
+              x.reduce((acc, v, j) => acc + v * (y[j] || 0), 0)
+            return +(soma(a, b) / Math.sqrt(soma(a, a) * soma(b, b))).toFixed(5)
+          }
+          registro('laser', {
+            amostras: original.length,
+            wav: wav.length,
+            similaridade: comparar(original, wav),
+          })
           await hit('Criar variação')
+          registro('sem alterar parâmetros', { similaridade: comparar(original, await ouvir()) })
           await foto('variacao')
         }
         if (i >= 4) {
+          registro('laser', {
+            duracao: await editor
+              .locator('input[aria-label*="Duração"]')
+              .first()
+              .getAttribute('value', { timeout: 700 })
+              .catch(() => null),
+          })
           await hit('Do zero')
           await hit('Inserir na música')
           await hit('Duplicar parte')
