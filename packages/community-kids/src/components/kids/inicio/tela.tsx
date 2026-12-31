@@ -105,9 +105,10 @@ function DestaqueDoDia(props: DadosDoInicio & { tudoFeito: boolean }) {
 }
 
 /** O que fica entre o destaque e o fim, na ordem de cada faixa. */
-function Miolo(props: DadosDoInicio) {
+function Miolo(props: DadosDoInicio & { quadroDoDia?: ReactNode }) {
   const { faixa, model, dia, paraRetomar, trilhas } = props
   const criacoes = <MinhasCriacoes {...props} />
+  const quadro = props.quadroDoDia ?? <SeuDia faixa={faixa} dia={dia} />
   if (desde(faixa, 'visionario')) {
     // Sem os cursos, o destaque dá lugar ao aviso: o que ele mostraria entra na lista.
     const outros =
@@ -129,7 +130,7 @@ function Miolo(props: DadosDoInicio) {
     return (
       <>
         <ParaRetomar itens={paraRetomar} />
-        <SeuDia faixa={faixa} dia={dia} />
+        {quadro}
         <TrilhaAgora faixa={faixa} trilhas={trilhas} />
         {criacoes}
         <QuerIrAlem faixa={faixa} trilhas={trilhas} />
@@ -137,7 +138,7 @@ function Miolo(props: DadosDoInicio) {
     )
   return (
     <>
-      {faixa === 'faisca' ? null : <SeuDia faixa={faixa} dia={dia} />}
+      {faixa === 'faisca' ? null : quadro}
       {criacoes}
     </>
   )
@@ -152,8 +153,14 @@ export function Inicio({
   numeros,
   avatar,
   temaDoMes,
+  quadroDoDia,
   ...dados
-}: DadosDoInicio & { numeros?: ReactNode; avatar?: ReactNode; temaDoMes?: ReactNode }) {
+}: DadosDoInicio & {
+  numeros?: ReactNode
+  avatar?: ReactNode
+  temaDoMes?: ReactNode
+  quadroDoDia?: ReactNode
+}) {
   const { faixa, nome, dia, encontro, cursosNovos, avisoDaFamilia } = dados
   const crianca = !desde(faixa, 'construtor')
   const faisca = faixa === 'faisca'
@@ -181,7 +188,7 @@ export function Inicio({
       {faisca ? <Portas avatar={avatar} /> : null}
       {faisca && chegando ? <Combinados /> : null}
       {faisca && !chegando ? <CursosNovos faixa={faixa} courses={cursosNovos} /> : null}
-      {chegando ? null : <Miolo {...dados} />}
+      {chegando ? null : <Miolo {...dados} quadroDoDia={quadroDoDia} />}
       {faixa === 'arquiteto' ? (
         <p className="kz-apoio lg:hidden">
           Para criar no Estúdio, no Molda e no Pinta, o computador dá mais espaço. No tablet dá para

@@ -69,21 +69,57 @@ test('o perfil já começa com a faixa pendente e o ranking desligado da Faísca
   expect(mes).not.toHaveBeenCalled()
 })
 
-test('a posição do mês só completa a frase depois que as portas já chegaram', async () => {
+async function abrirComLiga() {
   contexto.mockResolvedValue({ presentationBand: 'construtor' })
-  gamificacao.mockResolvedValue({ status: 503 })
-  liga.mockResolvedValue({ status: 200, body: { myPosition: 2 } })
+  gamificacao.mockResolvedValue({
+    status: 200,
+    body: { xp: 10, streak: { current: 1, best: 1 }, parentControls: { ranking: true } },
+  })
   const pagina = await abrir()
-  expect(mes).not.toHaveBeenCalled()
   const portas = Children.toArray(pagina.props.children).find(
     (item) => isValidElement(item) && item.type === Portas,
   )
-  if (!isValidElement<{ ranking: ReactNode }>(portas)) throw new Error('Portas ausentes')
-  const ranking = portas.props.ranking
-  if (!isValidElement<{ fallback: string }>(ranking))
-    throw new Error('Posição não separada da abertura')
+  if (!isValidElement<{ portaDoRanking: ReactNode }>(portas)) throw new Error('Portas ausentes')
+  const ranking = portas.props.portaDoRanking
+  if (!isValidElement<{ children: ReactNode }>(ranking))
+    throw new Error('Ranking bloqueou o perfil')
   expect(ranking.type).toBe(Suspense)
-  expect(ranking.props.fallback).toBe('2º lugar')
+  const filho = ranking.props.children
+  if (!isValidElement(filho) || typeof filho.type !== 'function') throw new Error('Porta ausente')
+  return () => (filho.type as (props: unknown) => Promise<ReactNode>)(filho.props)
+}
+
+test('as portas já chegaram com a liga pendente e a posição do mês só completa a frase', async () => {
+  let entregar!: () => void
+  liga.mockReturnValue(
+    new Promise((resolve) => {
+      entregar = () => resolve({ status: 200, body: { myPosition: 2 } })
+    }),
+  )
+  const leitura = abrirComLiga()
+  try {
+    const renderizar = await Promise.race([leitura, Bun.sleep(500).then(() => null)])
+    if (!renderizar) throw new Error('A liga reteve o perfil')
+    expect(gamificacao).toHaveBeenCalledWith({ purpose: 'required' })
+    expect(liga).toHaveBeenCalledTimes(1)
+    entregar()
+    const porta = await renderizar()
+    if (!isValidElement<{ frase: ReactNode }>(porta)) throw new Error('Sem porta')
+    const frase = porta.props.frase
+    if (!isValidElement<{ fallback: string }>(frase)) throw new Error('Sem posição')
+    expect(frase.type).toBe(Suspense)
+    expect(frase.props.fallback).toBe('2º lugar')
+    expect(mes).not.toHaveBeenCalled()
+  } finally {
+    entregar()
+  }
+})
+
+test('sem placar no plano a porta some e o mês não é consultado', async () => {
+  liga.mockResolvedValue({ status: 403, body: { error: { code: 'RANKING_NOT_IN_PLAN' } } })
+  const renderizar = await abrirComLiga()
+  expect(await renderizar()).toBeNull()
+  expect(mes).not.toHaveBeenCalled()
 })
 
 test('outra ferramenta liberada no menu não dá acesso aos blocos do Estúdio', async () => {

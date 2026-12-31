@@ -20,8 +20,8 @@ import { FogoNaFaisca } from '@/components/kids/espaco/dias'
 import { DoMeuJeitoNaFaisca } from '@/components/kids/espaco/do-meu-jeito'
 import { MinhasFaixas } from '@/components/kids/espaco/faixas'
 import { type NumerosDoPercurso, Percurso } from '@/components/kids/espaco/percurso'
-import { Portas } from '@/components/kids/espaco/portas'
-import { QuemEuSou, QuemEuSouNaFaisca } from '@/components/kids/espaco/quem-eu-sou'
+import { PortaDoRanking, Portas } from '@/components/kids/espaco/portas'
+import { QuemEuSou, QuemEuSouNaFaisca, SeloDaLiga } from '@/components/kids/espaco/quem-eu-sou'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
@@ -64,8 +64,7 @@ async function dadosDaFaixa() {
   const comPercurso = desde(faixa, 'construtor')
   const leitura = naFaisca ? lerBlocosDoPerfil() : null
   const trilhas = naFaisca || comPercurso ? bandTracksReadonly().catch(() => null) : null
-  const ligaLida = naFaisca ? null : await getLeagueReadonly().catch(() => null)
-  return { faixa, naFaisca, comPercurso, leitura, ligaLida, trilhas }
+  return { faixa, naFaisca, comPercurso, leitura, trilhas }
 }
 
 /**
@@ -82,7 +81,7 @@ export default async function MeuEspacoPage() {
   // promessas por requisição, inclusive quando o endereço é aberto diretamente.
   const [perfil, gam, avatar, catalogo, dados] = await Promise.all([
     shell.auth.getMyProfileReadonly().catch(() => null),
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     getAvatarReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
     dadosDaFaixa(),
@@ -93,7 +92,7 @@ export default async function MeuEspacoPage() {
   // A sessão da conta (sem perfil) ou um perfil que sumiu volta para a entrada do aluno.
   if (!meu || meu.id !== session.id) redirect('/perfis')
   if (!dados) return <PaginaNaoVeio pagina="Meu espaço" titulo="Seu espaço não abriu agora" />
-  const { faixa, naFaisca, comPercurso, leitura, ligaLida, trilhas } = dados
+  const { faixa, naFaisca, comPercurso, leitura, trilhas } = dados
 
   const gamification = gam?.status === 200 ? (gam.body ?? null) : null
   const comDias = gamification !== null && parentShowsStreak(gamification)
@@ -108,9 +107,8 @@ export default async function MeuEspacoPage() {
       : gamification.coins.balance.toLocaleString('pt-BR')
     : null
 
-  const liga = readScoreboard<LeagueMeView>(ligaLida)
-  const comRanking = rankingShownFor(gamification) && liga.state !== 'hidden-by-parent'
-  const foraDoAcesso = gamification?.rankingNotInPlan === true || liga.state === 'not-in-plan'
+  const comRanking = rankingShownFor(gamification)
+  const foraDoAcesso = gamification?.rankingNotInPlan === true
   const pessoa = {
     profileId: meu.id,
     nome: meu.name,
@@ -213,8 +211,8 @@ export default async function MeuEspacoPage() {
     )
   }
 
-  const naLiga = liga.state === 'ok' ? liga.data.myPosition : 0
-  const semMes = fraseDaPosicao({ naLiga, noMes: 0, comecando: !gamification?.xp })
+  // Só o selo e a porta esperam a liga. A leitura é a mesma para ambos.
+  const leituraLiga = comRanking && !foraDoAcesso ? lerLiga() : null
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
       <AltoDaPagina
@@ -228,10 +226,12 @@ export default async function MeuEspacoPage() {
         {...pessoa}
         faixa={faixa}
         comecando={comecando}
-        liga={
-          comRanking && liga.state === 'ok' && knownTier(liga.data.tier)
-            ? `Liga ${tierInfo(liga.data.tier).labelPt}`
-            : null
+        seloDaLiga={
+          leituraLiga ? (
+            <Suspense fallback={null}>
+              <SeloDoPerfil leitura={leituraLiga} />
+            </Suspense>
+          ) : null
         }
       />
       {comecando ? <PrimeiraConquista acao="Vamos!" /> : null}
@@ -264,15 +264,17 @@ export default async function MeuEspacoPage() {
             <FraseDosCertificados />
           </Suspense>
         }
-        ranking={
-          foraDoAcesso ? null : !comRanking ? (
-            'Desligada agora'
-          ) : comPercurso ? (
-            <Suspense fallback={semMes}>
-              <FraseDoMes naLiga={naLiga} comecando={!gamification?.xp} />
+        portaDoRanking={
+          foraDoAcesso ? null : leituraLiga ? (
+            <Suspense fallback={null}>
+              <PortaDoPerfil
+                leitura={leituraLiga}
+                comPercurso={comPercurso}
+                comecando={!gamification?.xp}
+              />
             </Suspense>
           ) : (
-            semMes
+            <PortaDoRanking frase="Desligada agora" />
           )
         }
         recorde={comDias && gamification ? gamification.streak.best : null}
@@ -289,9 +291,49 @@ export default async function MeuEspacoPage() {
   )
 }
 
+async function lerLiga() {
+  return readScoreboard<LeagueMeView>(await getLeagueReadonly().catch(() => null))
+}
+type LeituraLiga = ReturnType<typeof lerLiga>
+
+async function SeloDoPerfil({ leitura }: { leitura: LeituraLiga }) {
+  const liga = await leitura
+  if (liga.state !== 'ok' || !knownTier(liga.data.tier)) return null
+  return <SeloDaLiga nome={`Liga ${tierInfo(liga.data.tier).labelPt}`} />
+}
+
+async function PortaDoPerfil({
+  leitura,
+  comPercurso,
+  comecando,
+}: {
+  leitura: LeituraLiga
+  comPercurso: boolean
+  comecando: boolean
+}) {
+  const liga = await leitura
+  if (liga.state === 'not-in-plan') return null
+  if (liga.state === 'hidden-by-parent') return <PortaDoRanking frase="Desligada agora" />
+  const naLiga = liga.state === 'ok' ? liga.data.myPosition : 0
+  const semMes = fraseDaPosicao({ naLiga, noMes: 0, comecando })
+  return (
+    <PortaDoRanking
+      frase={
+        comPercurso ? (
+          <Suspense fallback={semMes}>
+            <FraseDoMes naLiga={naLiga} comecando={comecando} />
+          </Suspense>
+        ) : (
+          semMes
+        )
+      }
+    />
+  )
+}
+
 /** Na Faísca só a porta depende da liga. Se a família desligou o ranking nem há consulta. */
 async function PortaDoRankingNaFaisca() {
-  const liga = readScoreboard<LeagueMeView>(await getLeagueReadonly().catch(() => null))
+  const liga = await lerLiga()
   if (liga.state === 'hidden-by-parent' || liga.state === 'not-in-plan') return null
   return (
     <li>

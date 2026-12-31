@@ -44,6 +44,7 @@ import {
   checkCreativeToolsAccessReadonly,
   getAvatarReadonly,
   getGamificationReadonly,
+  getLeagueReadonly,
 } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -210,7 +211,7 @@ async function CelebrationChrome({ session }: { session: Session }) {
           ageBandsReadonly().catch(() => null),
           // Apenas a festa de mudança de faixa mostra a liga. Preserve a
           // verificação do plano sem fazer a página esperar pelo placar.
-          conferirLiga ? getGamificationReadonly({ withRanking: true }).catch(() => null) : null,
+          conferirLiga ? getLeagueReadonly().catch(() => null) : null,
         ])
       : [null, null, null]
   const studioAccess = studioRes?.body?.access?.['estudio-completo']
@@ -228,13 +229,7 @@ async function CelebrationChrome({ session }: { session: Session }) {
       badges={gamification?.badges}
       view={view}
       catalog={catalog}
-      rankingShown={
-        conferirLiga &&
-        placar?.status === 200 &&
-        !!placar.body &&
-        !placar.body.rankingUnavailable &&
-        rankingShownFor(placar.body)
-      }
+      rankingShown={conferirLiga && placar?.status === 200 && !!placar.body}
     />
   )
 }

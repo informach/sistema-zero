@@ -3,17 +3,24 @@ import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-tod
 import { Suspense } from 'react'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { TemaDoMes } from '@/components/kids/inicio/avisos'
+import { SeuDia } from '@/components/kids/inicio/seu-dia'
 import { Inicio } from '@/components/kids/inicio/tela'
 import { KidsAvatar } from '@/components/kids/kids-avatar'
 import { KidsBand } from '@/components/kids/kids-band'
 import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { homeModel } from '@/lib/home-model'
+import type { DadosDoInicio } from '@/lib/inicio'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
 import { cursoDoDestaque, ultimosLancamentos } from '@/lib/ultimos-lancamentos'
 import { getHomeCourseCollection, getHomeLearningData } from '@/server/home-data'
 import { getMyWallsReadonly } from '@/server/hub'
-import { lerAulaDeAgora, lerDiaDoInicio, lerParaRetomar } from '@/server/inicio'
+import {
+  completarDiaComLiga,
+  lerAulaDeAgora,
+  lerDiaDoInicio,
+  lerParaRetomar,
+} from '@/server/inicio'
 import {
   checkChallengeAccessReadonly,
   getAvatarReadonly,
@@ -50,6 +57,10 @@ async function AvatarDoPerfil() {
       className="size-full"
     />
   )
+}
+
+async function DiaComLiga({ faixa, dia }: Pick<DadosDoInicio, 'faixa' | 'dia'>) {
+  return <SeuDia faixa={faixa} dia={await completarDiaComLiga(dia)} />
 }
 
 export default async function HomePage() {
@@ -99,6 +110,11 @@ export default async function HomePage() {
           model={model}
           aula={aula}
           dia={dia}
+          quadroDoDia={
+            <Suspense fallback={<SeuDia faixa={faixa} dia={dia} />}>
+              <DiaComLiga faixa={faixa} dia={dia} />
+            </Suspense>
+          }
           criacoes={sources.creations
             .flatMap((read) => read.items)
             .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))}
