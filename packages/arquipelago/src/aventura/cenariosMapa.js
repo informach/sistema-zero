@@ -24,7 +24,7 @@ export function prepararPracas(i, flats, land) {
   }
 }
 export function matizesDaIlha(i, q) {
-  const areas = i
+  /** @type {[number,number,number,string][]} */ const areas = i
     ? [
         [-186, -48, 79, '#177c58'],
         [-29, -129, 88, '#3e923c'],

@@ -4,16 +4,16 @@ import { apoioLocal } from './parque/referencial'
 
 // Coordenadas do espelho d'água relativas ao centro da bacia.
 // A CPU lê o mesmo campo de alturas que desloca os vértices.
-export function alturaLago(x, z, t) {
+export function alturaLago(x: number, z: number, t: number) {
   return alturaDaAgua('parque', x, z, t)
 }
-export function lagoDoBarco(parque, barco) {
+export function lagoDoBarco(parque: T.Object3D, barco: T.Group) {
   const uni = {
     tempo: { value: 0 },
     sulco: { value: new T.Vector4() },
     intensidade: { value: 0 },
-    normalAgua: { value: null },
-    luzAgua: { value: null },
+    normalAgua: new T.Uniform(null as T.Texture | null),
+    luzAgua: new T.Uniform(null as T.Texture | null),
   }
   const geo = new T.RingGeometry(0.0001, 6.96, 80, 30).rotateX(-Math.PI / 2)
   const mat = new T.ShaderMaterial({
@@ -67,14 +67,19 @@ export function lagoDoBarco(parque, barco) {
   banco.name = 'encaixe-barquinho'
   banco.position.set(0, 1.23, 0.14)
   barco.add(banco)
-  function navegar(f, t = 0, reduzir = false, velocidade = 1) {
+  function navegar(
+    f: number,
+    t = 0,
+    reduzir = false,
+    velocidade = 1,
+  ): [number, number, number, number, number, T.Quaternion] {
     const a = f * 2 * Math.PI,
       dx = Math.cos(a),
       dz = -Math.sin(a),
       x = -4.45 * dz,
       z = 4.45 * dx
     const tempo = reduzir ? 0 : t
-    const altura = (frente, lado) =>
+    const altura = (frente: number, lado: number) =>
       alturaLago(x + frente * dx + lado * dz, z + frente * dz - lado * dx, tempo)
     const proa = altura(1.36, 0),
       popa = altura(-1.36, 0),
@@ -95,7 +100,7 @@ export function lagoDoBarco(parque, barco) {
   }
   return {
     navegar,
-    mapas(normal, caustica) {
+    mapas(normal: T.Texture, caustica: T.Texture) {
       uni.normalAgua.value = normal
       uni.luzAgua.value = caustica
     },

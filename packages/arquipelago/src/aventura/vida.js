@@ -242,11 +242,11 @@ export function criarRotina(id, grupo, obj) {
   return rotina
 }
 export function festa({ linha, botao, d, mudar }) {
-  for (const [k, nomes] of [
+  for (const [k, nomes] of /** @type {const} */ ([
     ['plateia', ['Famílias', 'Amigos do bosque', 'Todos']],
     ['intervalo', ['3 s', '4 s', '6 s']],
     ['finale', ['Chuva de luz', 'Onda', 'Constelação']],
-  ]) {
+  ])) {
     linha(
       nomes.map((nome, i) =>
         botao(

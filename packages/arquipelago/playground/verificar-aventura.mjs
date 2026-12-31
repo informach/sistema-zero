@@ -974,8 +974,26 @@ const bandas = [
         } else {
           let ultimoPasso = 0
           for (let nivel = 0; nivel < 3; nivel++) {
-            await click('help qualidade')
-            const qualidade = await p.locator('[data-id=qualidade]').textContent()
+            await click('help')
+            const botao = p.locator('dialog[open] [data-id=qualidade]')
+            const anterior = await botao.textContent()
+            await botao.focus()
+            const referencia = await botao.elementHandle()
+            try {
+              await p.keyboard.press('Enter')
+              const alterado = await referencia.evaluate((el) => ({
+                conectado: el.isConnected,
+                foco: el.getRootNode().activeElement === el,
+                altura: el.getBoundingClientRect().height,
+                texto: el.textContent,
+              }))
+              assert.ok(alterado.conectado && alterado.foco, 'Troca de qualidade perdeu o foco')
+              assert.ok(alterado.altura >= 44, 'Alvo de toque pequeno')
+              assert.notEqual(alterado.texto, anterior)
+            } finally {
+              await referencia.dispose()
+            }
+            const qualidade = await botao.textContent()
             await click('close')
             for (const reduce of [true, false]) {
               if (!reduce) await click('help reduce close')

@@ -42,7 +42,7 @@ export const tem = (mascara, i) => !!(mascara & (1 << i))
 export function desenho(id, faixa, p, salvo) {
   const n = niveis[faixa]
   const [a, b, c] = p || locais[id].desejo
-  let d
+  /** @type {Record<string,number>} */ let d
   switch (id) {
     case 0:
       d = {
@@ -172,6 +172,8 @@ export function desenho(id, faixa, p, salvo) {
     case 19:
       d = { banco: 0, angulo: 0, lua: 0 }
       break
+    default:
+      throw RangeError('Oficina desconhecida')
   }
   if (id >= 12 && id <= 17)
     Object.assign(d, {
@@ -243,7 +245,8 @@ export function emblemas(id, d) {
     [d.p1, d.p4, d.vento],
     [d.molde, d.angulo, 1],
   ]
-  return porId[id].map((x) => x % 3)
+  const [a, b, c] = porId[id]
+  return /** @type {[number,number,number]} */ ([a % 3, b % 3, c % 3])
 }
 export const primeiro = (m) => (tem(m, 0) ? 0 : tem(m, 1) ? 1 : 2)
 export const proxima = (d) => [d.ceu, d.ritmo, d.fim].map((v, i) => familias[i][v])

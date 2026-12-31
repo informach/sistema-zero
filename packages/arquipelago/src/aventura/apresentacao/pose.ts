@@ -1,3 +1,4 @@
+import type * as C from '../contratos'
 import { poseEscorregador } from '../escorregador'
 import { saltoNaLona } from '../pulaPula'
 
@@ -12,6 +13,16 @@ export function poseDoAvatar({
   nadando,
   molhado,
   velocity,
+}: {
+  uso: C.Uso | null
+  ride: { type: string; tipoParque?: boolean; fracao?: number } | null
+  mission: boolean
+  editing: boolean
+  time: number
+  trocaAgua: number
+  nadando: boolean
+  molhado: boolean
+  velocity: C.Ponto
 }) {
   if (uso?.jeito === 'sentar' && (uso.livre || uso.id === 'parasol')) return 'sentado_no_barco'
   if (uso)
@@ -28,7 +39,7 @@ export function poseDoAvatar({
   if (ride.type === 'escada') return 'subir_escada'
   if (ride.type === 'baloes' || ride.type === 'mirante') return 'parado_relaxado'
   if (ride.type === 'carrossel') return 'montado_largo'
-  if (ride.type === 'pulo') return saltoNaLona(ride.fracao).pose
-  if (ride.type === 'toboga') return poseEscorregador(ride.fracao)
+  if (ride.type === 'pulo') return saltoNaLona(ride.fracao ?? 0).pose
+  if (ride.type === 'toboga') return poseEscorregador(ride.fracao ?? 0)
   return 'sentado'
 }

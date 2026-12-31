@@ -1,5 +1,6 @@
 import * as T from 'three'
 import * as A from '../motor'
+import { pincel2D } from '../recursos/canvas'
 
 const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
@@ -139,7 +140,7 @@ export function montarIlha(
   }
   const tx = document.createElement('canvas')
   tx.width = tx.height = 3072
-  const q = tx.getContext('2d'),
+  const q = pincel2D(tx),
     scale = tx.width / 640
   q.scale(scale, scale)
   q.translate(320, 320)
@@ -422,7 +423,13 @@ export function montarIlha(
       const groundPart = mesh(piece, groundM.material, 0, 0, Z)
       groundPart.castShadow = false
     }
-  const col = R.ColliderDesc.trimesh(pos.array, geom.index.array).setTranslation(0, 0, Z)
+  if (!(pos.array instanceof Float32Array) || !geom.index)
+    throw Error('Geometria do terreno inválida')
+  const indices = geom.index.array
+  const col = R.ColliderDesc.trimesh(
+    pos.array,
+    indices instanceof Uint32Array ? indices : new Uint32Array(indices),
+  ).setTranslation(0, 0, Z)
   world.createCollider(col.setCollisionGroups(grupo(camada.mundo)))
   return portoes
 }

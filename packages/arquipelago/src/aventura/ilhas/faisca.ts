@@ -1,9 +1,10 @@
 import { centroDoRio } from '../aguas'
+import type * as C from '../contratos'
 
 const { abs, cos, sin, PI } = Math
 const TAU = PI * 2
 
-function farol({ main, putL, between }) {
+function farol({ main, putL, between }: C.Distrito) {
   main('light2', 10, -23, 24, 0, 0.67)
   for (let j = 0; j < 14; j++) {
     const a = j * 0.46
@@ -12,7 +13,7 @@ function farol({ main, putL, between }) {
   }
 }
 
-function praca({ main, grove, safe, putL }) {
+function praca({ main, grove, safe, putL }: C.Distrito) {
   main('home', 4, 8, 11, 0.4)
   main('shop', 23, 11, 10, -0.45)
   main('villa', -9, 8, 9, 0.4)
@@ -33,7 +34,7 @@ function praca({ main, grove, safe, putL }) {
     [25, 29],
     [-2, 27],
     [33, 15],
-  ])
+  ] as const)
     putL('lamp', x, z, 4.15, 0, 0.15)
   for (const [x, z, h] of [
     [-9, 21, 6],
@@ -50,7 +51,7 @@ function praca({ main, grove, safe, putL }) {
     [29, 49, 6],
     [24, 55, 8],
     [10, 53, 6],
-  ])
+  ] as const)
     grove(x, z, h)
   for (const [x, z] of [
     [6.9, 38],
@@ -61,14 +62,14 @@ function praca({ main, grove, safe, putL }) {
     [31, 41],
     [-15, 19],
     [-20, 23],
-  ]) {
+  ] as const) {
     putL('bush', x, z, 1.15, 0)
     putL('flowers', x, z + 1.2, 0.62, 0.18)
   }
   for (const [x, z] of [
     [32, 26],
     [38, 8],
-  ]) {
+  ] as const) {
     putL('flowers', x, z, 0.72, 0.3)
     putL('post', x - 1, z - 0.65, 3.2, 0.3)
   }
@@ -82,11 +83,11 @@ function praca({ main, grove, safe, putL }) {
     [26, 8],
     [54, 33],
     [29, 35],
-  ]) {
+  ] as const) {
     putL('bush', x, z, 1.1, 0.3)
     for (let j = 0; j < 6; j++)
       putL(
-        ['tulip', 'pink', 'red', 'daisy'][j % 4],
+        ['tulip', 'pink', 'red', 'daisy'][j % 4]!,
         x + j * 0.32 - 1,
         z + 1,
         0.54 + (j % 3) * 0.11,
@@ -95,7 +96,7 @@ function praca({ main, grove, safe, putL }) {
   }
 }
 
-function parque({ main, safe }) {
+function parque({ main, safe }: C.Distrito) {
   safe.push([72, 19, 53], [112, -100, 24])
   main('pop', 68, 33, 4, 1)
   main('ice', 101, 15, 6, -0.68)
@@ -103,31 +104,31 @@ function parque({ main, safe }) {
   main('seat', 56, 36, 1, PI)
 }
 
-function castelo({ main }) {
+function castelo({ main }: C.Distrito) {
   main('fountain', 118, -81, 3, 0, 0.55)
 }
 
-function bandeiras({ putL }) {
+function bandeiras({ putL }: C.Distrito) {
   for (let j = 0; j < 14; j++) {
     const a = (j * TAU) / 14
     putL('flag2', 72 + sin(a) * 39, 19 + cos(a) * 41, 4.2, a)
   }
 }
 
-function celeiros({ main }) {
+function celeiros({ main }: C.Distrito) {
   for (const [x, z, h] of [
     [-79, -7, 10],
     [-102, 9, 7],
     [-63, -11, 8],
-  ])
+  ] as const)
     main(x === -79 ? 'barn' : x === -102 ? 'farm' : 'green', x, z, h)
 }
 
-function moinho({ main }) {
+function moinho({ main }: C.Distrito) {
   main('mill', -139, 65, 17)
 }
 
-function horta({ main, putL }) {
+function horta({ main, putL }: C.Distrito) {
   main('cart', -70, 16, 2)
   main('pit', -87, 16, 3)
   for (let j = 0; j < 4; j++)
@@ -139,37 +140,37 @@ function horta({ main, putL }) {
   }
 }
 
-function pomar({ putL, rnd }) {
+function pomar({ putL, rnd }: C.Distrito) {
   for (let j = 0; j < 5; j++)
     for (let l = 0; l < 4; l++) putL('orchard', -113 + j * 6, -76 - l * 7, 4.2, rnd() * TAU, 0.22)
 }
 
-function rebanho({ putL, rnd }) {
+function rebanho({ putL, rnd }: C.Distrito) {
   for (let j = 0; j < 6; j++) putL('sheep', -96 + rnd() * 14, 44 + rnd() * 12, 1.25, rnd() * TAU)
 }
 
-function mirante({ main }) {
+function mirante({ main }: C.Distrito) {
   main('sakura', -151, -127, 16, 0, 0.13)
   main('arch', -151, -117, 5, 0, 0)
 }
 
-function surfe({ main }) {
+function surfe({ main }: C.Distrito) {
   main('surf', 124, 126, 7)
 }
 
-function porto({ main, putL, land }) {
+function porto({ main, putL, land }: C.Distrito) {
   main('lighthouse', 38, 198, 18)
   putL('ship', 11, 261, 13, 0.92, 0.74, -0.23 - land(11, 261), 132)
 }
 
-function praia({ grove, putL }) {
+function praia({ grove, putL }: C.Distrito) {
   for (let j = 0; j < 7; j++) {
     putL('umb', 92 + j * 5, 156 - j * 3, 3.4, j)
     grove(110 + 4 * j, 146 - 4 * j, 7, 2)
   }
 }
 
-function frota({ putL, rnd, land }) {
+function frota({ putL, rnd, land }: C.Distrito) {
   for (let j = 0; j < 6; j++) {
     const x = 25 + j * 6,
       z = 264 + rnd() * 4
@@ -177,7 +178,7 @@ function frota({ putL, rnd, land }) {
   }
 }
 
-function rio({ safe, putL, land }) {
+function rio({ safe, putL, land }: C.Distrito) {
   for (const lado of [-1, 1]) {
     for (let j = 0; j < 29; j++) {
       const z = 119 + j * 3.62 + lado * 1.4
@@ -210,7 +211,7 @@ function rio({ safe, putL, land }) {
 
 // A ordem conserva as sementes da montagem de referência. Um distrito pode
 // receber mais de uma passada, por exemplo vegetação depois das construções.
-export const faisca = [
+export const faisca: C.Passagem[] = [
   [8, farol],
   [1, praca],
   [2, parque],

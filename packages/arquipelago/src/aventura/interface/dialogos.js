@@ -6,6 +6,7 @@ import { animais as animal, ponteAberta } from '../jornada'
 import { menuDoLivro } from '../livro'
 import { atracoes } from '../passeios'
 import { atualizarTrecho } from './conteudo'
+import { restaurarFoco } from './despacho'
 export function mostrarDialogo({
   b,
   ico,
@@ -283,5 +284,5 @@ export function mostrarDialogo({
     dlg.showModal()
     dlg.scrollTop = 0
   }
-  if (foco) dlg.querySelector('[data-id="' + foco + '"]')?.focus()
+  if (foco) restaurarFoco(dlg, foco)
 }

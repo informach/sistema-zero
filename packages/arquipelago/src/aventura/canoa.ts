@@ -1,15 +1,26 @@
 import * as T from 'three'
 import { alturaDaAgua, navegavel, passeio, perfilDaAgua } from './aguas'
 import { montarRemo } from './apresentacao/remada'
+import type * as C from './contratos'
 import { direcao } from './interacoes'
 
-export function trajetoLivre(u, x, z, i, land) {
+export function trajetoLivre(u: C.Ponto, x: number, z: number, i: number, land: C.Terreno) {
   const n = Math.max(1, Math.ceil(Math.hypot(x - u.x, z - u.z) / 0.16))
   for (let j = 1; j <= n; j++)
     if (!navegavel(u.x + ((x - u.x) * j) / n, u.z + ((z - u.z) * j) / n, i, land)) return false
   return true
 }
-export function criarCanoa({ scene, shape, land, enquadrar }) {
+export function criarCanoa({
+  scene,
+  shape,
+  land,
+  enquadrar,
+}: {
+  scene: T.Scene
+  shape: C.Shape
+  land: C.Terreno
+  enquadrar: (cam: T.PerspectiveCamera, u: C.Jogador) => void
+}) {
   const casco = new T.Group()
   scene.add(casco)
   shape('casco', 0, 0, 0, 0.86, 0, casco)
@@ -17,7 +28,7 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
   const banco = new T.Vector3()
   const eixo = new T.Vector3()
   casco.visible = false
-  function iniciar(i, reduzir) {
+  function iniciar(i: number, reduzir: boolean): C.Barca {
     // O passeio do rio começa junto ao ponto de visita, acima da passarela.
     const fase = i === 2 ? 19.9 : 0
     const inicio = passeio(i, fase)
@@ -38,7 +49,7 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
   }
   // Guarda o caminho realmente percorrido. Ao ligar o guia, volta pela água
   // conhecida até o ponto de pausa, inclusive nas curvas estreitas do rio.
-  function registrar(ride, u) {
+  function registrar(ride: C.Barca, u: C.Jogador) {
     const caminho = ride.volta
     const ultimo = caminho.at(-1)
     if (ultimo && Math.hypot(ultimo.x - u.x, ultimo.z - u.z) < 0.5) return
@@ -47,12 +58,13 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
     if (indice >= 0) caminho.length = indice + 1
     else caminho.push({ x: u.x, z: u.z, chave })
   }
-  function retomar(ride, u, dt) {
+  function retomar(ride: C.Barca, u: C.Jogador, dt: number) {
     let restante = dt * 5
     const inicioX = u.x,
       inicioZ = u.z
     while (restante > 0 && ride.volta.length) {
       const p = ride.volta.at(-1)
+      if (!p) break
       const distancia = Math.hypot(p.x - u.x, p.z - u.z)
       if (distancia <= restante) {
         u.x = p.x
@@ -71,7 +83,25 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
       ride.rumo += Math.atan2(Math.sin(dif), Math.cos(dif)) * Math.min(1, dt * 9)
     }
   }
-  function simular({ u, ride, t, dt, reduzir, io, joy, aviso }) {
+  function simular({
+    u,
+    ride,
+    t,
+    dt,
+    reduzir,
+    io,
+    joy,
+    aviso,
+  }: {
+    u: C.Jogador
+    ride: C.Barca
+    t: number
+    dt: number
+    reduzir: boolean
+    io: Record<string, number>
+    joy: [number, number]
+    aviso: (s: string) => void
+  }) {
     const { i } = ride
     const { x, z } = direcao(io, joy[0], joy[1])
     const d = Math.hypot(x, z)
@@ -127,12 +157,29 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
     if (reduzir) ride.camera = 0
     ride.altura += ((ride.guiado && !reduzir ? 3.85 : 5.4) - ride.altura) * Math.min(1, dt * 5)
   }
-  function apresentar({ u, hero, cam, ride, t, reduzir, maos }) {
+  function apresentar({
+    u,
+    hero,
+    cam,
+    ride,
+    t,
+    reduzir,
+    maos,
+  }: {
+    u: C.Jogador
+    hero: C.Objeto
+    cam: T.PerspectiveCamera
+    ride: C.Barca
+    t: number
+    reduzir: boolean
+    maos: C.Avatar['maos']
+  }) {
     const tipo = perfilDaAgua(u.x, u.z)
     const tempo = reduzir ? 0 : t
     const dx = Math.sin(ride.rumo),
       dz = Math.cos(ride.rumo)
-    const altura = (f, l) => alturaDaAgua(tipo, u.x + dx * f + dz * l, u.z + dz * f - dx * l, tempo)
+    const altura = (f: number, l: number) =>
+      alturaDaAgua(tipo, u.x + dx * f + dz * l, u.z + dz * f - dx * l, tempo)
     const proa = altura(1.85, 0),
       popa = altura(-1.85, 0),
       direita = altura(0, 0.55),
@@ -165,7 +212,7 @@ export function criarCanoa({ scene, shape, land, enquadrar }) {
     iniciar,
     simular,
     apresentar,
-    atualizar(dados) {
+    atualizar(dados: Parameters<typeof simular>[0] & Parameters<typeof apresentar>[0]) {
       simular(dados)
       apresentar(dados)
     },

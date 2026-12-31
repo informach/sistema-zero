@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { desenho, emblemas, percurso, rotaRio, sequencia, tem } from './autoria'
 import { locais } from './expedicoes'
+import { pincel2D } from './recursos/canvas'
 import retratos from './retratos.json'
 
 // Apenas o projeto viaja com o perfil. A mesma ilustração é refeita no álbum e nas paredes.
@@ -12,7 +13,7 @@ function pintar(id, d) {
   const tela = document.createElement('canvas')
   tela.width = 400
   tela.height = 220
-  const c = tela.getContext('2d')
+  const c = pincel2D(tela)
   function caixa(x, y, w, h, r, col) {
     c.beginPath()
     c.roundRect(x, y, w, h, r)
@@ -241,7 +242,7 @@ export function moldura(grupo, x, y, z, w, angulo = 0) {
     if (!quadro.visible || (pg === anterior && k === versao)) return
     anterior = pg
     versao = k
-    const ctx = tela.getContext('2d'),
+    const ctx = pincel2D(tela),
       id = pg.id
     ctx.drawImage(pintar(id, desenho(id, 'construtor', pg[k], pg.desenhos?.[k])), 0, 0)
     mapa.needsUpdate = true
