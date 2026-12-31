@@ -175,17 +175,17 @@ export function abrirSegundoMapa({
     const f = qual === 'rascunho' ? (p.rascunho?.faixa ?? faixa) : faixa
     const assinatura = qual === 'rascunho' ? p.rascunho?.pecas : p[qual]
     const oficinaAtual = novaOficina(id, f, assinatura, p.desenhos?.[qual], qual === 'rascunho')
-    const d = oficinaAtual.d
-    if (!assinatura && id === 4) d.vento = pagina(3).desenhos?.atual?.vento ?? 1
-    if (!assinatura && (id === 7 || id === 8)) {
+    const { id: projetoId, d } = oficinaAtual
+    if (!assinatura && projetoId === 4) d.vento = pagina(3).desenhos?.atual?.vento ?? 1
+    if (!assinatura && (projetoId === 7 || projetoId === 8)) {
       const j = livro.colheitas.findIndex(Boolean)
       if (j >= 0) {
         d.cesta = j
         d.festa = 1
       }
     }
-    if (id === 22 && !assinatura && pagina(9).desenhos?.atual?.etapa === 4) d.etapa = 4
-    if (qual === 'rascunho' && id === 0 && d.marcas & 2) oficinaAtual.etapa = 1
+    if (projetoId === 22 && !assinatura && pagina(9).desenhos?.atual?.etapa === 4) d.etapa = 4
+    if (qual === 'rascunho' && projetoId === 0 && d.marcas & 2) oficinaAtual.etapa = 1
     if (assinatura && qual !== 'rascunho') {
       oficinaAtual.recado =
         (qual === 'primeira'
@@ -201,13 +201,13 @@ export function abrirSegundoMapa({
     ativo = { ...oficinaAtual, passo: -1, pecas: emblemas(id, d), solo: -1 }
     if (original) {
       ativo.visitante = true
-      if (circuito(id)) ativo.d.ensaio = 0
+      if (ativo.id === 4 || ativo.id === 21) ativo.d.ensaio = 0
       Object.assign(ativo, { original })
       ativo.recado = circuito(id)
         ? 'Passe o controle. Chegue pelo outro caminho.'
         : 'Passe o controle. Refaça a descoberta sem consultar a dica.'
     }
-    if (id === 10) {
+    if (projetoId === 10) {
       Object.assign(ativo, { arte: p.obras?.[qual] })
       void vitrine.mostrar(ativo)
     }
@@ -215,10 +215,10 @@ export function abrirSegundoMapa({
     parar()
     const l = locais[id]
     if (!assinatura) ativo.recado = l.convite
-    if (id === 0) place(-34, 177)
-    else if (id === 9 && d.etapa)
+    if (projetoId === 0) place(-34, 177)
+    else if (projetoId === 9 && d.etapa)
       place(...(d.etapa === 2 ? [102, -103] : d.etapa === 3 ? [122, -102] : [112, -84]))
-    else if (id === 2) place(24, 218)
+    else if (projetoId === 2) place(24, 218)
     else place(l.x, l.z + (circuito(id) ? 15 : 5))
     safeLanding()
     container.classList.add('emProjeto')

@@ -2,7 +2,7 @@ import type { Controles } from './oficinas/controles'
 
 type Campo = 'nivel' | 'passo'
 type Chave = `${Campo}${'A' | 'B'}`
-type Pista = Record<Chave, number> & { obstaculo: number }
+type Pista = Partial<Record<Chave, number>> & { obstaculo?: number }
 // Três posições por peça em grupos de quatro. Zero mantém o encaixe original.
 export function ajuste(d: Pista, campo: Campo, j: number) {
   const chave: Chave = `${campo}${j < 4 ? 'A' : 'B'}`
@@ -14,7 +14,7 @@ export function ajuste(d: Pista, campo: Campo, j: number) {
 export function formaDaPeca(d: Pista, j: number) {
   const nivel = ajuste(d, 'nivel', j).i
   const distancia = ajuste(d, 'passo', j).i
-  const base = j === 3 ? [0.28, 0.66, 1.02][d.obstaculo]! : j % 2 ? 0.58 : 0.16
+  const base = j === 3 ? [0.28, 0.66, 1.02][d.obstaculo ?? 1]! : j % 2 ? 0.58 : 0.16
   return { h: base + [0, 0.38, 0.76][nivel]!, compr: [4, 3.2, 4.8][distancia]! }
 }
 export function controleDePista({
@@ -52,8 +52,8 @@ export function controleDePista({
       'plana',
       'Nivelar peça',
       () => {
-        mudar(altura.chave, d[altura.chave] - altura.i * 3 ** (j % 4))
-        mudar(passo.chave, d[passo.chave] - passo.i * 3 ** (j % 4))
+        mudar(altura.chave, (d[altura.chave] ?? 0) - altura.i * 3 ** (j % 4))
+        mudar(passo.chave, (d[passo.chave] ?? 0) - passo.i * 3 ** (j % 4))
       },
       false,
       'undo-2',
