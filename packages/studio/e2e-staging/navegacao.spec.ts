@@ -7,7 +7,6 @@ import {
   registrar,
   borda,
   mascarar,
-  codigoDoErro,
 } from './staging'
 
 const familia = 'https://community-staging-66f2.up.railway.app'
@@ -28,8 +27,7 @@ const faixas = [
   'visionario',
   'realizador',
 ]
-let esperada = ''
-let contagem = new Set<string>()
+const porPagina = new Map<Page, { faixa: string; telas: Set<string> }>()
 function local(p: Page) {
   const path = new URL(p.url()).pathname
   return (
@@ -189,7 +187,7 @@ async function go(p: Page, path: string) {
   const u = new URL(path, p.url())
   if (![familia, kids].includes(u.origin) || u.origin !== new URL(p.url()).origin) throw Error()
   const response = await p.goto(u.href, { waitUntil: 'domcontentloaded' })
-  await p.waitForTimeout(1150)
+  await p.waitForTimeout(550)
   return response?.status()
 }
 async function entrarPeloLink(p: Page, site: string) {
@@ -201,6 +199,7 @@ async function entrarPeloLink(p: Page, site: string) {
   })
 }
 async function quadro(p: Page, app: App, onde: string) {
+  const { faixa: esperada, telas: contagem } = porPagina.get(p)!
   const el = p.locator(boards[app] + ':not([inert] *):not([data-demonstracao] *):visible').first()
   await el.waitFor({ timeout: 9500 })
   await p.evaluate(() => document.fonts.ready)
@@ -239,6 +238,11 @@ async function quadro(p: Page, app: App, onde: string) {
       altura: r.height,
       fora: Math.round(Math.max(0, -r.x, r.right - innerWidth)),
       lateral: Math.max(0, e.scrollWidth - e.clientWidth),
+      inicial: !!e.querySelector('.kz-dig-inicio .kz-dig-modelo'),
+      vogais: [...e.querySelectorAll('button[data-tecla]')]
+        .map((x) => x.getAttribute('data-tecla'))
+        .filter((v) => v && /^[aeiou123]$/.test(v))
+        .join(''),
       cartoes: e.querySelectorAll('.kz-carta').length,
       artes: e.querySelectorAll('img,svg').length,
       fontes: [...document.fonts]
@@ -251,13 +255,13 @@ async function quadro(p: Page, app: App, onde: string) {
       dentroDaAula: !!e.closest('.kz-missao-na-aula'),
     }
   })
-  registrar(onde, { app, ...dados })
+  registrar(onde, { app, esperada, ...dados, tela: p.viewportSize()?.width })
   const tela = p.viewportSize()
   if (tela) {
     let problema = false
     for (const largura of [390, 320]) {
       await p.setViewportSize({ width: largura, height: 844 })
-      await p.waitForTimeout(700)
+      await p.waitForTimeout(400)
       const compacto = await el
         .evaluate((e) => {
           const menu = document.querySelector('.kz-missao-momentos')
@@ -279,6 +283,15 @@ async function quadro(p: Page, app: App, onde: string) {
           const pv = e.closest('.kz-programa__dentro')
           return {
             min,
+            fora: Math.round(
+              Math.max(
+                0,
+                -e.getBoundingClientRect().left,
+                e.getBoundingClientRect().right - innerWidth,
+              ),
+            ),
+            quebradas: [...e.querySelectorAll('img')].filter((i) => i.complete && !i.naturalWidth)
+              .length,
             larguraApp: e.getBoundingClientRect().width,
             escala: e.getBoundingClientRect().width / e.offsetWidth,
             botoes: e.querySelectorAll('button.kz-dig-tecla:enabled').length,
@@ -295,10 +308,13 @@ async function quadro(p: Page, app: App, onde: string) {
           }
         })
         .catch(() => null)
-      registrar('celular', { onde, app, largura, compacto })
+      registrar('celular', { onde, app, esperada, largura, compacto })
       if (
         !compacto ||
         compacto.excesso ||
+        compacto.fora ||
+        compacto.quebradas ||
+        compacto.previa ||
         compacto.corte ||
         compacto.min < 24 ||
         compacto.menu > 0 ||
@@ -312,22 +328,29 @@ async function quadro(p: Page, app: App, onde: string) {
     if (
       app === 'empreendedorismo' &&
       onde === 'computador' &&
-      ['arquiteto', 'realizador'].includes(dados.faixa) &&
+      ['arquiteto', 'visionario', 'realizador'].includes(dados.faixa) &&
       !dados.vinhetas.length
     )
       throw Error()
+    if (!dados.artes || !dados.regua || !dados.texto) throw Error('identidade')
     if (!dados.band || !dados.estilos.every((v) => v.startsWith('Nunito/'))) throw Error()
     if (
       dados.fora ||
       dados.lateral ||
       dados.quebradas ||
       !dados.fontes.includes('Nunito') ||
-      !dados.cartoes
+      (!dados.cartoes &&
+        !(
+          dados.faixa === 'faisca' &&
+          app === 'digitacao' &&
+          dados.inicial &&
+          ['aeiou', '123'].includes(dados.vogais)
+        ))
     )
       throw Error()
     if (
       app === 'digitacao' &&
-      (dados.teclas < (dados.faixa === 'faisca' ? 1 : 25) || dados.maos !== 2)
+      (dados.teclas < (dados.faixa === 'faisca' ? 3 : 25) || dados.maos !== 2)
     )
       throw Error()
     if (onde === 'aula' && !dados.dentroDaAula) throw Error()
@@ -343,11 +366,50 @@ async function link(p: Page, s: string) {
 }
 async function aula(p: Page, app: App, faixa: string) {
   const status = await go(p, '/cursos/' + app + '-' + faixa)
-  const prox = await link(p, 'a[href*="/aulas/"]')
-  registrar('curso', { app, status, temAula: !!prox, ...(await estado(p)) })
+  await p
+    .locator('a[href*="/aulas/"]')
+    .first()
+    .waitFor({ state: 'attached', timeout: 6500 })
+    .catch(() => {})
+  const mais = p.getByRole('button', { name: /^Ver mais( aulas| (\d+ )?módulos?)?$/i }).first()
+  if (await mais.isVisible()) await mais.click()
+  const modulos = p.locator('main button[aria-expanded="false"]').filter({ hasText: /Módulo/i })
+  for (let i = 0; i < 10 && (await modulos.count()); i++) {
+    if (!(await modulos.first().isVisible())) break
+    await modulos.first().click()
+  }
+  const aulas = [...new Set((await links(p, 'a[href*="/aulas/"]')).map((x) => new URL(x).pathname))]
+  registrar('curso disponível', { faixa, app, status, aulas: aulas.length })
+  let erros = 0
+  for (const [n, prox] of aulas.entries()) {
+    try {
+      registrar('abrindo aula', { faixa, app, n })
+      try {
+        await umaAula(p, app, prox)
+      } catch (e) {
+        registrar('repetir aula', {
+          faixa,
+          app,
+          n,
+          linha: String((e as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
+        })
+        await umaAula(p, app, prox)
+      }
+    } catch {
+      erros++
+      registrar('problema aula', { faixa, app, n, ...(await estado(p)) })
+    }
+  }
+  if (erros || !aulas.length) throw Error()
+}
+async function umaAula(p: Page, app: App, prox: string) {
   if (!prox) throw Error()
   await go(p, prox)
-  registrar('abriu aula', await estado(p))
+  await p
+    .locator(boards[app] + ':visible, .kz-missao-na-aula, .sz-lesson-block')
+    .first()
+    .waitFor({ timeout: 4500 })
+    .catch(() => {})
   for (let i = 0; i < 3; i++) {
     if (await p.locator(boards[app] + ':visible').count()) break
     const next = p
@@ -361,95 +423,77 @@ async function aula(p: Page, app: App, faixa: string) {
   }
   await quadro(p, app, 'aula')
 }
-async function trilha(p: Page, app: App, permitida: boolean) {
+async function links(p: Page, sel: string) {
+  const result = await p
+    .locator(sel)
+    .evaluateAll((xs) => xs.map((a) => (a as HTMLAnchorElement).href))
+  return [...new Set(result.filter((x) => new URL(x).origin === kids))]
+}
+async function trilha(p: Page, app: App, faixa: string) {
   await go(p, '/trilhas')
   const a = p.locator('a[href*="/trilhas/"]').filter({ hasText: dicas[app] }).first()
-  const target = (await a.count()) ? await a.getAttribute('href') : null
-  registrar('trilha', { app, disponivel: !!target })
-  if (!target) {
-    registrar('trilhas', await estado(p))
-    throw Error()
-  }
-  await go(p, target)
-  const lib = await link(p, 'a[href*="/biblioteca/"],a[href^="/bibliotecas/"]')
-  registrar('etapas', {
-    quantidade: await p.locator('a[href*="/biblioteca/"],a[href^="/bibliotecas/"]').count(),
-    app,
-    biblioteca: !!lib,
-    cursos: await p.locator('a[href^="/cursos/"]').count(),
-  })
-  if (!lib) {
-    registrar('sem biblioteca', await estado(p))
-    throw Error()
-  }
-  const status = await go(p, lib)
-  registrar('biblioteca da trilha', {
-    status,
-    app,
-    etapa: lib.startsWith('/trilhas/'),
-    direta: lib.startsWith('/bibliotecas/'),
-    idNaRota: lib.split('?')[0].split('/').length === 5,
-  })
-  if (!permitida && !(await p.locator('a[href*="/atividade/"]').count())) {
-    const aviso = p.getByText('Esta biblioteca não está disponível agora', { exact: true }).first()
-    const verificar = async (onde: string) => {
-      await aviso.waitFor({ timeout: 16000 })
-      const tentar = await p.getByRole('button', { name: /Tentar de novo/i }).count()
-      const sair = await p.getByRole('link', { name: 'Voltar às trilhas' }).count()
-      const jogos = await p.locator('a[href*="/bibliotecas/atividade/"]').count()
-      registrar('autorizacao', { app, onde, tentar, sair, jogos })
-      if (tentar || !sair || jogos) throw Error()
+  await a.waitFor({ state: 'attached' })
+  const alvo = await a.getAttribute('href')
+  if (!alvo) throw Error()
+  await go(p, alvo)
+  const seletor = 'a[href*="/biblioteca/"],a[href^="/bibliotecas/"]'
+  await p.locator(seletor).first().waitFor({ state: 'attached' })
+  const libs = await links(p, seletor)
+  registrar('etapas', { app, faixa, total: libs.length })
+  let erros = 0
+  const vistos = new Set<string>()
+  for (const [nivel, lib] of libs.entries()) {
+    const end = new URL(lib)
+    const direto = end.pathname.startsWith('/bibliotecas/atividade/')
+    const id = direto ? end.searchParams.get('biblioteca') : end.pathname.split('/').pop()
+    if (!id || !/^[0-9a-f-]{36}$/i.test(id)) {
+      erros++
+      continue
     }
-    await verificar('trilha')
-    const ultimo = lib.split('?')[0].split('/').pop()!
-    if (!/^[0-9a-f-]{36}$/i.test(ultimo)) throw Error()
-    await go(p, '/bibliotecas/' + ultimo)
-    await verificar('avulsa')
-    return
-  }
-  await p.locator('a[href*="/atividade/"]').first().waitFor({ state: 'attached', timeout: 15000 })
-  registrar('etapa aberta', {
-    ...(await estado(p)),
-    quadros: p.frames().length,
-    atividade: new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/'),
-    lista: await p.locator('a[href*="/bibliotecas/"]').count(),
-  })
-  let item = await link(p, 'a[href*="/bibliotecas/atividade/"]')
-  if (!item && lib.startsWith('/trilhas/')) {
-    const ultimo = lib.split('?')[0].split('/').pop()!
-    if (/^[0-9a-f-]{36}$/i.test(ultimo)) {
-      const code = await go(p, '/bibliotecas/' + ultimo)
-      await p.waitForTimeout(2500)
-      item = await link(p, 'a[href*="/bibliotecas/atividade/"]')
-      registrar('mapa sem trilha', { app, code, item: !!item, ...(await estado(p)) })
+    const jogos = 'a[href*="/bibliotecas/atividade/"]'
+    for (const avulsa of [false, true]) {
+      const onde = avulsa ? 'avulsa' : 'pela trilha'
+      try {
+        await go(p, avulsa ? '/bibliotecas/' + id : lib)
+        const ficha = new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/')
+        if (!ficha) await p.locator(jogos).first().waitFor({ state: 'attached', timeout: 9000 })
+        const itens = ficha ? [p.url()] : await links(p, jogos)
+        registrar('mapa', { faixa, app, nivel, onde, itens: itens.length, ficha })
+        for (const [j, item] of itens.entries()) {
+          if (!avulsa && j > 0) break
+          try {
+            if (!ficha) await go(p, item)
+            registrar('abrindo atividade', { faixa, app, nivel, j, onde })
+            try {
+              await abrirJogo(p, app, onde)
+            } catch (e) {
+              registrar('repetir atividade', {
+                faixa,
+                app,
+                nivel,
+                j,
+                onde,
+                linha: String((e as Error).stack).match(/navegacao.spec.ts:(\d+)/)?.[1],
+                ...(await estado(p)),
+              })
+              await p.waitForTimeout(1500)
+              await go(p, item)
+              await abrirJogo(p, app, onde)
+            }
+            vistos.add(new URL(item).pathname)
+          } catch (e) {
+            erros++
+            registrar('problema atividade', { faixa, app, nivel, j, onde, ...(await estado(p)) })
+          }
+        }
+      } catch {
+        erros++
+        registrar('problema mapa', { faixa, app, nivel, onde, ...(await estado(p)) })
+      }
     }
   }
-
-  registrar('mapa', {
-    app,
-    jogos: await p.locator('a[href*="/atividade/"]').count(),
-  })
-  if (!item) {
-    if (new URL(p.url()).pathname.startsWith('/bibliotecas/atividade/')) {
-      await abrirJogo(p, app, 'pela trilha')
-      return
-    }
-    throw Error()
-  }
-  const u = new URL(item, p.url())
-  const id = u.searchParams.get('biblioteca')
-  await go(p, u.href)
-  await abrirJogo(p, app, 'pela trilha')
-  if (id && /^[0-9a-f-]{36}$/i.test(id)) {
-    await go(p, '/bibliotecas/' + id)
-    const jogos = p.locator('a[href*="/bibliotecas/atividade/"]')
-    await jogos.first().waitFor({ state: 'attached', timeout: 10000 })
-    registrar('biblioteca avulsa', { app, jogos: await jogos.count() })
-    const alt = await jogos.last().getAttribute('href')
-    if (!alt) throw Error()
-    await go(p, alt)
-    await abrirJogo(p, app, 'avulsa')
-  }
+  registrar('atividades conferidas', { faixa, app, quantidade: vistos.size, erros })
+  if (erros || !vistos.size) throw Error()
 }
 async function abrirJogo(p: Page, app: App, nome: string) {
   const comecar = p
@@ -460,42 +504,17 @@ async function abrirJogo(p: Page, app: App, nome: string) {
   const jogo = p.locator(boards[app] + ':not([inert] *):not([data-demonstracao] *):visible').first()
   await comecar.or(jogo).first().waitFor({ timeout: 12000 })
   if (await comecar.isVisible()) {
-    const tamanho = p.viewportSize()!
-    const previa = p.locator('[data-demonstracao] [inert] ' + boards[app]).first()
-    if (await previa.isVisible()) {
-      await p.setViewportSize({ width: 390, height: 844 })
-      await p.waitForTimeout(550)
-      registrar('exemplo sem interação', {
-        app,
-        nome,
-        min: await previa.evaluate((e) =>
-          Math.min(
-            1000,
-            ...[...e.querySelectorAll('.kz-dig-tecla')]
-              .filter((t) => t.getBoundingClientRect().width)
-              .map((t) => t.getBoundingClientRect().width),
-          ),
-        ),
-      })
-      await p.setViewportSize(tamanho)
-    }
     await comecar.click()
   }
   await jogo.waitFor({ timeout: 15000 })
   if (app === 'digitacao')
-    await jogo.locator('button.kz-dig-tecla:enabled').first().click({ trial: true, timeout: 7000 })
+    await jogo
+      .locator('button.kz-dig-tecla:enabled:visible')
+      .first()
+      .click({ trial: true, timeout: 7000 })
   await quadro(p, app, nome)
 }
 
-const chaves = [
-  'c49f9f79-5054-4141-90be-ffde31bb5efe',
-  '6b933a45-ff52-4ce7-a5fc-b40b14ba881c',
-  '33416c54-2952-4e7e-917e-3bf5e2ce5dbf',
-  '7e4547a7-dd36-463d-b631-beedcb72124d',
-  '3a7e2fac-aab9-4705-9e31-333360682830',
-  '1a8fcfd9-6a2c-47ef-ad39-08ffd17f5c99',
-  '847779be-3df2-4210-a4e1-1f0bc5e335fb',
-]
 const nomes = ['Brisa', 'Rubi', 'Kiwi', 'Tuca', 'Gota', 'Solar', 'Maré']
 const datas = [2021, 2019, 2017, 2015, 2013, 2011, 2007].map((y) => y + '-06-15')
 test('As sete faixas do Kids em staging', async ({ browser }) => {
@@ -535,31 +554,11 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
       alvos.set(faixa, c.adminPerfil.profileId)
       continue
     }
-    const name = 'Teste Visual ' + nomes[i]
     const publicNickname = 'Visual ' + nomes[i]
     const birthDate = datas[i]
-    let perfil = anteriores.find(
+    const perfil = anteriores.find(
       (x) => x.publicNickname === publicNickname && x.birthDate === birthDate,
     )
-    if (!perfil) {
-      const r = await borda(
-        c,
-        'POST',
-        '/auth/profiles',
-        { requestId: chaves[i], name, publicNickname, birthDate, publicProfileEnabled: false },
-        token,
-      )
-      perfil = r.dados?.profile
-      registrar('preparo', {
-        faixa,
-        status: r.status,
-        erro: perfil
-          ? undefined
-          : codigoDoErro(r.dados, r.status)
-              .replace(/[^A-Z_0-9]/g, '')
-              .slice(0, 55),
-      })
-    }
     if (
       perfil &&
       perfil.birthDate === birthDate &&
@@ -573,17 +572,18 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     }
   }
   const problemas: string[] = []
-  for (const [i, faixa] of faixas.entries()) {
-    esperada = faixa
-    contagem = new Set()
+  async function verificar(faixa: string, i: number) {
+    const contagem = new Set<string>()
     registrar('perfil', { faixa })
     const id = alvos.get(faixa)
     if (!id) {
       problemas.push(faixa + '/perfil')
-      continue
+      return
     }
     const pessoa = await novaPessoa(browser, 'Kids')
     const p = pessoa.page
+    await p.setViewportSize({ width: 1366, height: 900 })
+    porPagina.set(p, { faixa, telas: contagem })
     p.setDefaultTimeout(13500)
     p.setDefaultNavigationTimeout(50000)
     let erros = 0
@@ -591,7 +591,44 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     let etapa = 'entrada'
     let ultimos: number[] = []
     p.on('response', (r) => {
-      if (r.status() >= 400 && new URL(r.url()).origin === kids) ultimos.push(r.status())
+      if (r.status() >= 400 && new URL(r.url()).origin === kids) {
+        ultimos.push(r.status())
+        const u = new URL(r.url())
+        const via = u.pathname
+          .split('/')
+          .filter((x) =>
+            [
+              'api',
+              'atividades',
+              'tentativas',
+              'attempts',
+              'activities',
+              'bibliotecas',
+              'activity-library',
+              'cursos',
+              'aulas',
+              'start',
+              'steps',
+              'trilhas',
+              'open',
+              'missions',
+              'jogos',
+              'activity-attempts',
+              'comecar',
+              'iniciar',
+              'save',
+              'sync',
+            ].includes(x),
+          )
+          .join('/')
+        registrar('resposta', {
+          faixa,
+          etapa,
+          status: r.status(),
+          metodo: r.request().method(),
+          via,
+        })
+      }
     })
     async function conferir(app: App, nome: string, abrir: () => Promise<void>) {
       etapa = nome
@@ -611,7 +648,7 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
       }
     }
     try {
-      if (i === 4) token = await login()
+      if (i === 4 || i === 6) token = await login()
       const codigo = await codigoDeAcesso(c, token, { profileId: id, name: 'Teste' }, faixa)
       await entrarPeloLink(p, kids)
       if (new URL(p.url()).origin !== kids || local(p) !== '/login') throw Error()
@@ -635,7 +672,7 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
             await quadro(p, app, 'livre')
           })
         await conferir(app, 'aula', () => aula(p, app, faixa))
-        await conferir(app, 'biblioteca', () => trilha(p, app, true))
+        await conferir(app, 'biblioteca', () => trilha(p, app, faixa))
       }
     } catch (e) {
       registrar('falha', {
@@ -652,5 +689,13 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
       await pessoa.contexto.close()
     }
   }
+  let indice = 0
+  async function fila() {
+    while (indice < faixas.length) {
+      const i = indice++
+      await verificar(faixas[[6, 0, 1, 2, 3, 4, 5][i]], i)
+    }
+  }
+  await Promise.all([fila(), fila()])
   if (problemas.length) throw Error(problemas.join(', '))
 })

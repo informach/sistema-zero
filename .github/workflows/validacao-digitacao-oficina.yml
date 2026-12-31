@@ -8,7 +8,7 @@ jobs:
   conferir:
     if: github.repository == 'informach/sistema-zero'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
         with:
@@ -34,7 +34,7 @@ jobs:
         env:
           SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
         run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
-      - name: Conferir as duas plataformas
+      - name: Conferir as sete faixas do Kids
         working-directory: ${{ runner.temp }}/qa
         env:
           ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
