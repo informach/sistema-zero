@@ -244,7 +244,8 @@ nenhuma parte da tela pode virar só uma palavra pequena.
 
 ${tabela(['Tamanho', 'Largura', 'Onde acontece'], [
   ['Inteira', '1024 ou mais', 'Computador e tablet deitado'],
-  ['Estreita', 'de 640 a 1023', 'Tablet em pé, janela pequena no computador, ferramenta aberta dentro da aula'],
+  ['Estreita', 'de 640 a 1023', 'Tablet em pé, janela pequena no computador'],
+  ['Baixa e estreita', 'de 544 a 895 de largura e menos de 672 de altura, dentro da ferramenta', 'Ferramenta aberta dentro da aula'],
   ['Celular', 'menos de 640', 'Celular'],
   ['Celular deitado', 'tela deitada com menos de 480 de altura', 'Celular na horizontal'],
 ])}
@@ -316,6 +317,7 @@ ${tabela(['Peça', 'Estreita', 'Celular'], [
 ## Outras ferramentas
 
 - **Pinta:** nada vira parte. No tablet em pé a coluna do lado desce; no celular a página rola, com os instrumentos presos embaixo, e o que sobra entra em "Mais opções".
+- **Pinta e Molda dentro da aula** (ferramenta baixa e estreita): a coluna das cores continua ao lado, mais estreita, e as opções do instrumento ficam em cima do trabalho. A folha ou a mesa aparece inteira desde o começo, com qualquer instrumento, sem apertar Expandir. O Pinta e o Molda viram celular só abaixo de 544.
 - **Pensa, no celular:** Plano, Conversa e Carta do jogo.
 - **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.
 

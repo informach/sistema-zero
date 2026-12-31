@@ -1392,6 +1392,7 @@ export function SceneWorkshop({
         <TelaDaFerramenta
           nome={document.name}
           className="mld-original"
+          medeAltura
           barra={barra}
           avisos={avisos}
           rodape={<div className="mld-original__pe">{vistas}</div>}

@@ -32,7 +32,9 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
   `usePecasDoKids()`: o `Providers` do Kids liga, e fora dele fica o desenho da casa.
 - **Tela menor:** o que fica lado a lado no computador vira partes com `AbasDaTela`, e a barra guarda o
   resto em "Mais opções". O desenho das partes, só a palavra do Arquiteto em diante e a letra saem da peça;
-  a tela só passa nome, ícone e, na Faísca e no Explorador, o Ouvir em `aoLado`. Regra inteira em
+  a tela só passa nome, ícone e, na Faísca e no Explorador, o Ouvir em `aoLado`. Na `TelaDaFerramenta`,
+  `medeAltura` liga a conta da altura: baixa e estreita (como na aula), a coluna continua ao lado e o
+  trabalho aparece inteiro. Celular, na ferramenta, é abaixo de 34rem (`largura.ts`). Regra inteira em
   "Telas menores" (`design-system/project/8-telas-menores.md`).
 - **Falta uma peça ou uma variação?** Primeiro na proposta (`gen/pecas.mjs` e a ficha), depois aqui,
   e só então na tela. Nunca um componente com nome de faixa.

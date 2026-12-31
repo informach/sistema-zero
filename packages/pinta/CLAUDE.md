@@ -462,6 +462,12 @@ seção manda nas de baixo quando elas falarem de aparência, de régua, de cart
 - **Tela menor:** nada vira aba. No tablet em pé a coluna desce para baixo da folha; no celular a tela
   rola, a folha tem altura própria, as opções do instrumento correm numa linha e os instrumentos
   ficam presos embaixo.
+- **Na aula** (31/12/2026) a ferramenta é baixa e estreita: a coluna fica ao lado, as opções vão para
+  cima e a folha aparece inteira com qualquer instrumento. São os blocos "Baixa e estreita" do
+  `pinta.css` (`34rem <= width < 56rem` e `height < 42rem`), que só valem com `medeAltura` na
+  `TelaDaFerramenta`. O editor original abre no zoom em que a folha cabe (`useFolhaInteira`) até a
+  pessoa mexer no zoom. Botão novo num instrumento precisa passar em
+  `community-kids/e2e-scenes/aula-folha-inteira.spec.ts`.
 - **Realizador, mapas e peças:** é o editor original com a mesma tela no Kids: `BarraOriginal`, os
   instrumentos com cor e palavra (`ToolButton instrument`) e `.pin-original*` no `pinta.css`. No
   Realizador o último botão é "Ver desenho" (`VerODesenho`); nas outras faixas, "Pronto!". Fora do

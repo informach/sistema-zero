@@ -4038,13 +4038,21 @@
       --pz-acao: 2.125rem;
     }
   }
-  @container kz-ferramenta (width < 40rem) {
+  /* Sem coluna do lado, a história e a lista ocupam a largura toda da mesa. */
+  .kz-ferramenta__mesa > :is(.pz-historia, .pz-em-lista):only-child,
+  .kz-ferramenta__mesa > .pz-historia {
+    grid-column: 1 / -1;
+  }
+  /* No celular quem rola é a mesa inteira. */
+  @container kz-ferramenta (width < 34rem) {
     .kz-ferramenta__mesa > :is(.pz-historia, .pz-em-lista) {
       overflow-y: visible;
     }
     .kz-ferramenta__mesa > .pz-quadro {
       flex: 1 0 22rem;
     }
+  }
+  @container kz-ferramenta (width < 40rem) {
     .pz-historia__quem,
     .pz-historia__passos {
       grid-template-columns: minmax(0, 1fr);

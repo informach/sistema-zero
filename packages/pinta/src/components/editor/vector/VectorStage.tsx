@@ -14,6 +14,7 @@ import { FaceLayer } from '../FaceLayer'
  */
 
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX, PointerEvent, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { colorNameFor } from '../../../core/colorName'
@@ -85,6 +86,7 @@ import {
 } from '../../../vector/shapes'
 import { smoothStrokeToPathCapped } from '../../../vector/smoothing'
 import { GradientDefs, SceneDefs, ShapeElement } from '../../../vector/VectorFrameSvg'
+import { usePintaApp } from '../../appContext'
 import { Button, ToolButton } from '../../ui/Button'
 import { Dialog } from '../../ui/Dialog'
 import {
@@ -109,6 +111,7 @@ import { addPointerDragListeners } from '../pointerDrag'
 import { StageRulers } from '../StageRulers'
 import { stageCursor } from '../stageCursor'
 import { isPintaModalOpen } from '../useActionShortcuts'
+import { useFolhaInteira } from '../useFolhaInteira'
 import { useMediaQuery } from '../useMediaQuery'
 import { useWheelZoom } from '../useWheelZoom'
 import { useVectorEditor } from './VectorEditorScope'
@@ -560,6 +563,17 @@ export function VectorStage({
     observer.observe(stage)
     return () => observer.disconnect()
   }, [faiscaLayout, stageRef])
+
+  const { lesson } = usePintaApp()
+  const kids = usePecasDoKids()
+  useFolhaInteira({
+    ligado: kids && Boolean(lesson) && !faiscaLayout,
+    palco: stageRef,
+    session,
+    largura: doc.width,
+    altura: doc.height,
+    folga: 24,
+  })
 
   // Trocar de ferramenta descarta os pontos pendentes da Caneta.
   // biome-ignore lint/correctness/useExhaustiveDependencies: a dep é o GATILHO (trocou de ferramenta), não leitura

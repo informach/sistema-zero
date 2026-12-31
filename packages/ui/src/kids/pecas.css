@@ -7484,6 +7484,7 @@
     margin: 0;
   }
   .kz-rodape-da-ferramenta > .kz-botao {
+    flex: none;
     font-size: 0.875rem;
   }
   .kz-rodape-da-ferramenta > :is(.kz-rodape-da-ferramenta__teclas, .kz-botao:last-child) {
@@ -7515,6 +7516,12 @@
   }
   /* Em tela estreita não há teclado à mão, e o espaço é da dica. */
   @media (width < 64rem) {
+    .kz-rodape-da-ferramenta__teclas {
+      display: none;
+    }
+  }
+  /* Na aula a janela é larga e a ferramenta não: a dica não pode ficar com uma palavra por linha. */
+  @container kz-ferramenta (width < 56rem) {
     .kz-rodape-da-ferramenta__teclas {
       display: none;
     }
@@ -7567,6 +7574,10 @@
     min-height: 0;
     background: var(--sz-ground);
     color: var(--sz-ink);
+  }
+  /* A altura vem de quem hospeda, nunca do que está dentro: a tela também se arruma por ela. */
+  .kz-ferramenta[data-mede-altura] {
+    container-type: size;
   }
   .kz-ferramenta__mesa {
     position: relative;
@@ -7913,7 +7924,7 @@
   }
   /* Muitos instrumentos numa janela que não é alta: dois a dois, para nenhum ficar escondido. */
   @media (height < 54rem) {
-    @container kz-ferramenta (width >= 40rem) {
+    @container kz-ferramenta (width >= 34rem) {
       .kz-instrumentos[data-colunas="1"]:has(
           > :nth-child(9),
           > :nth-child(8):not(.kz-instrumento)
@@ -7945,7 +7956,7 @@
     }
   }
   /* O celular: a mesa rola inteira, com os instrumentos sempre à vista. */
-  @container kz-ferramenta (width < 40rem) {
+  @container kz-ferramenta (width < 34rem) {
     .kz-ferramenta__mesa {
       display: flex;
       flex-direction: column;
@@ -8029,7 +8040,7 @@
       }
     }
     /* No celular os instrumentos dela ficam em cima do trabalho, grandes, em duas linhas. */
-    @container kz-ferramenta (width < 40rem) {
+    @container kz-ferramenta (width < 34rem) {
       .kz-cores {
         gap: 0.5rem;
       }
@@ -8060,6 +8071,62 @@
       .kz-instrumento[aria-pressed="true"] {
         box-shadow: var(--kz-marcado);
       }
+    }
+  }
+  /* Ferramenta baixa (na coluna da aula, no celular deitado): os instrumentos ficam mais juntos. */
+  @container kz-ferramenta (width >= 34rem) and (height < 42rem) {
+    .kz-instrumentos.kz-instrumentos {
+      --kz-lado: min(var(--fx-ladrilho), 1.875rem);
+      gap: calc(var(--fx-relevo) + 0.3125rem) 0.5rem;
+      padding-block: 0.625rem 1rem;
+    }
+    .kz-instrumentos.kz-instrumentos > .kz-instrumento {
+      gap: 1px;
+      min-height: 2.75rem;
+      padding-block: 0.25rem;
+    }
+  }
+  /* Baixa e estreita: embaixo do trabalho não há altura. A coluna continua ao lado, menor, e o
+     trabalho aparece inteiro desde o começo. */
+  @container kz-ferramenta (34rem <= width < 56rem) and (height < 42rem) {
+    .kz-ferramenta__mesa.kz-ferramenta__mesa {
+      --kz-trilho: 5.75rem;
+      display: flex;
+    }
+    .kz-instrumentos.kz-instrumentos {
+      padding-inline: 0.5rem;
+    }
+    .kz-instrumentos.kz-instrumentos[data-colunas] {
+      grid-template-columns: minmax(0, 1fr);
+      width: var(--kz-trilho);
+    }
+    .kz-instrumentos.kz-instrumentos[data-colunas]:has(> :nth-child(8)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 10.25rem;
+    }
+    .kz-instrumentos.kz-instrumentos[data-colunas]:has(> :nth-child(8)) > .kz-instrumento {
+      font-size: 0.84375rem;
+    }
+    .kz-ferramenta__mesa > .kz-lado-da-ferramenta {
+      width: clamp(11rem, 30cqw, 20.5rem);
+      max-height: none;
+      padding: calc(var(--fx-vao) * 0.5);
+      box-shadow: -2px 0 0 var(--sz-line);
+    }
+    .kz-ferramenta__mesa > .kz-lado-da-ferramenta .kz-balao__caixa {
+      padding-inline: 0.625rem;
+    }
+    .kz-ferramenta__mesa .kz-cores {
+      grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+      gap: 0.5rem 0.25rem;
+    }
+    .kz-ferramenta__mesa .kz-cor {
+      width: min(100%, max(2.75rem, calc(var(--fx-ouvir) * 0.84)), 3.25rem);
+      height: auto;
+      aspect-ratio: 1;
+    }
+    .kz-ferramenta__mesa > .kz-lugar-do-painel > .kz-painel {
+      width: min(27rem, 50cqw);
     }
   }
 
