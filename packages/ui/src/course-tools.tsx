@@ -148,12 +148,13 @@ export function ToolCards({
                   <strong title={t.gate.lessonTitle}>
                     Abre quando você concluir a aula {t.gate.number}.
                   </strong>
-                  {closed[0] === t &&
-                    t.gate.remaining !== undefined &&
-                    ' ' +
-                      (t.gate.remaining === 1
+                  {closed[0] === t && t.gate.remaining !== undefined && (
+                    <span className="sz-tool-remaining">
+                      {t.gate.remaining === 1
                         ? 'Falta 1 aula.'
-                        : 'Faltam ' + t.gate.remaining + ' aulas.')}
+                        : 'Faltam ' + t.gate.remaining + ' aulas.'}
+                    </span>
+                  )}
                 </p>
                 {closed[0] === t && (
                   <footer>

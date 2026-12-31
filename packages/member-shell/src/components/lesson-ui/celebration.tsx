@@ -50,6 +50,9 @@ export function LessonCelebration({
   courseHref,
   onClose,
 }: LessonCelebrationProps) {
+  const primaryClass = 'sz-btn-gradient min-h-12 text-base'
+  const backClass =
+    'sz-celebration-return inline-flex min-h-11 items-center justify-center px-4 text-muted-foreground text-sm transition-colors hover:text-foreground'
   const percentAfter = progressAfter.percent
   const lastGift = gifts.length > 0 && !nextHref && !publicationPending && percentAfter === 100
 
@@ -112,15 +115,15 @@ export function LessonCelebration({
             <div
               className="rounded-2xl border p-4 text-left"
               style={{
-                background: 'var(--sz-tools-bg,#e6efff)',
-                borderColor: '#cbdfff',
-                color: '#101f42',
+                background: 'var(--parte-aprender-suave)',
+                borderColor: 'var(--border)',
+                color: 'var(--foreground)',
               }}
             >
               <div className="flex items-start gap-3">
                 <ToolArt art={t.art} />
                 <div>
-                  <p className="text-sm font-bold" style={{ color: '#0458af' }}>
+                  <p className="text-sm font-bold" style={{ color: 'var(--link)' }}>
                     Você liberou uma ferramenta
                   </p>
                   <h3 className="text-lg font-extrabold">{t.title}</h3>
@@ -139,7 +142,7 @@ export function LessonCelebration({
             </div>
             {lastGift && (
               <Link
-                className="sz-btn-gradient mt-4 min-h-12 w-full"
+                className={cn(primaryClass, 'mt-4 w-full')}
                 aria-label={'Abrir agora · ' + t.title}
                 href={courseHref + '/ferramentas/' + t.slug}
               >
@@ -151,11 +154,7 @@ export function LessonCelebration({
         <div className="mt-7 flex flex-col items-stretch gap-3">
           <Link
             href={publicationPending ? `${courseHref}#publicar` : (nextHref ?? courseHref)}
-            className={
-              lastGift
-                ? 'sz-link inline-flex min-h-11 items-center justify-center'
-                : 'sz-btn-gradient min-h-12 text-base'
-            }
+            className={lastGift ? backClass : primaryClass}
           >
             {publicationPending
               ? 'Conferir publicação do projeto'
@@ -168,7 +167,7 @@ export function LessonCelebration({
               href={courseHref}
               // min-h-11: alvo de toque de mão pequena (a régua da casa) — era um
               // link de texto puro de ~20px num modal que abre a cada aula concluída.
-              className="inline-flex min-h-11 items-center justify-center px-4 text-muted-foreground text-sm transition-colors hover:text-foreground"
+              className={backClass}
             >
               Voltar ao curso
             </Link>

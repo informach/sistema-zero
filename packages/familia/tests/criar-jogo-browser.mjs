@@ -191,6 +191,18 @@ await runFamiliaComponentBrowser(
         if (['closed', 'new', 'mixed'].includes(bonus)) {
           const locked = page.getByRole('article', { name: /fechada.*aula/ })
           await locked.first().waitFor()
+          const remaining = locked.locator('.sz-tool-remaining')
+          await remaining.waitFor()
+          assert(
+            await remaining.evaluate((el) => {
+              const text = el.previousElementSibling
+              return (
+                text &&
+                el.getBoundingClientRect().top >= text.getBoundingClientRect().bottom - 2 &&
+                getComputedStyle(el).whiteSpace === 'nowrap'
+              )
+            }),
+          )
           assert.equal(await locked.count(), bonus === 'mixed' ? 2 : n)
           const link = locked.getByRole('link')
           assert.equal(await link.count(), 1)
@@ -215,6 +227,20 @@ await runFamiliaComponentBrowser(
           await dialog
             .getByRole('link', { name: bonus === 'last' ? /Voltar ao curso/ : /Próxima aula/ })
             .waitFor()
+          const back = dialog.getByRole('link', { name: 'Voltar ao curso' })
+          await back.waitFor()
+          assert(
+            await back.evaluate((el) => {
+              const ref = document.createElement('span')
+              ref.style.color = 'var(--link)'
+              el.appendChild(ref)
+              const ok =
+                getComputedStyle(el).color === getComputedStyle(ref).color &&
+                getComputedStyle(el).textDecorationLine === 'none'
+              ref.remove()
+              return ok
+            }),
+          )
           if (bonus === 'two' && width === 320)
             await page.evaluate(() => {
               document.documentElement.style.fontSize = '24px'

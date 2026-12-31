@@ -1,3 +1,4 @@
+import { releaseView } from '@sistemazero/core/course-tools'
 /**
  * Dublê de transporte para os cenários HTTP V1 existentes. A coorte destas fixtures é declarada
  * pelo buildApp; isto não qualifica origem financeira, concorrência SQL ou autoridade Auth.
@@ -163,6 +164,16 @@ export function createCourseExecutionHttpFixture(input: {
           return {
             viewMode: 'content_preview',
             ...course,
+            courseTools: course.courseTools?.enabled.length
+              ? releaseView(
+                  course.courseTools,
+                  [],
+                  new Set(),
+                  course.courseTools.enabled,
+                  false,
+                  null,
+                )
+              : undefined,
             access: { accessType: 'staff_preview', expiresAt: null },
             modules: await courses.findOutline(course.id, { publishedOnly: true }),
             progress: null,

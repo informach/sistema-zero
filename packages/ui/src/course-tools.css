@@ -122,6 +122,10 @@
   color: #062e71;
   font-size: 0.95em;
 }
+.sz-tool-remaining {
+  display: block;
+  white-space: nowrap;
+}
 .sz-tool-condition footer {
   padding-top: 10px;
 }

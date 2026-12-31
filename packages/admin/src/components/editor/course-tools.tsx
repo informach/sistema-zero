@@ -111,7 +111,10 @@ export function ReviewTools({ courseId, id, doc }: { courseId: string; id: strin
   return (
     <>
       {warnings.map((text) => (
-        <p key={text} className="rounded-xl border border-warning/30 bg-warning/10 p-3">
+        <p
+          key={text}
+          className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+        >
           {text}
         </p>
       ))}
@@ -225,7 +228,7 @@ export function ToolsTab({
   if (failed) return <LoadError what="as atividades" onRetry={() => retry(attempt + 1)} />
   if (!rows) return <p role="status">Conferindo as atividades…</p>
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
       <fieldset
         disabled={!canWrite || busy}
         className="min-w-0 rounded-3xl border bg-card p-6 text-sm"
@@ -459,7 +462,7 @@ export function ToolsTab({
       <aside className="space-y-4 text-sm">
         {report.warnings.length > 0 && (
           <div className="space-y-3 rounded-3xl border border-amber-300 bg-amber-50 p-5 dark:bg-amber-950">
-            <b>O que fazer com o aviso</b>
+            <h3 className="block font-bold">O que fazer com o aviso</h3>
             <p>
               Alguma atividade já pergunta isso? Abra a atividade e marque em “O que esta atividade
               recolhe”.
@@ -468,7 +471,7 @@ export function ToolsTab({
               Nenhuma pergunta? Inclua uma atividade, ou deixe assim: a própria ferramenta pergunta
               antes de começar.
             </p>
-            <p>A informação chega depois? Escolha uma aula mais adiante pra liberar.</p>
+            <p>A informação chega depois? Escolha uma aula mais adiante para liberar.</p>
             <p>A atividade é opcional? Quem pular vai responder na ferramenta.</p>
             <p>O aviso não impede de salvar nem de publicar.</p>
             <a
@@ -482,15 +485,22 @@ export function ToolsTab({
           </div>
         )}
         <div className="space-y-3 rounded-3xl border bg-card p-5">
-          <b>O que este curso recolhe</b>
+          <h3 className="block font-bold">O que este curso recolhe</h3>
           {infos.map((k) => {
             const first = report.byInfo.get(k)?.[0]
             return (
-              <div key={k} className="flex gap-2">
+              <div
+                key={k}
+                className="grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2 leading-5"
+              >
                 {first ? (
-                  <Check size={16} className="text-emerald-700 dark:text-emerald-300" />
+                  <Check
+                    aria-hidden
+                    size={16}
+                    className="mt-0.5 text-emerald-700 dark:text-emerald-300"
+                  />
                 ) : (
-                  <Minus size={16} />
+                  <Minus aria-hidden size={16} className="mt-0.5" />
                 )}
                 <div>
                   {infoNames[k]}
