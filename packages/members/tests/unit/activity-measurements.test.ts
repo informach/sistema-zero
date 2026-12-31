@@ -5,9 +5,14 @@ import { AccountSessionLearningStorageContextSchema } from '@sistemazero/core/le
 import { ActivityMeasurementService } from '../../src/application/activity-attempts/activity-measurement.service'
 import { CurrentActivityLearner } from '../../src/domain/activity-attempts/activity-operation-context'
 import {
+  ActivityAccessDeniedError,
+  ActivityAccessUnavailableError,
+} from '../../src/domain/activity-library/errors'
+import {
   type ActivityMeasurementCounter,
   measurementCounters,
 } from '../../src/domain/activity-measurements/measurements'
+import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import type { ActivityMeasurementRepository } from '../../src/domain/ports/activity-measurement-repository.port'
 
 const build = randomUUID()
@@ -189,12 +194,13 @@ describe('ActivityMeasurementService', () => {
       report: async () => [],
     }
     const input = { subject: {}, actor: { userId: randomUUID() } } as never
+    const attempts = { readForMeasurement: async () => ({ learner, view: current }) }
     const svc = new ActivityMeasurementService({
-      attempts: { readForMeasurement: async () => ({ learner, view: current }) },
+      attempts,
       repository,
       clock: () => NOW,
     })
-    return { svc, added, input }
+    return { svc, added, input, attempts, repository }
   }
 
   test('grava pela tentativa autorizada e devolve quantos itens entraram', async () => {
@@ -204,6 +210,58 @@ describe('ActivityMeasurementService', () => {
     })
     expect(receipt).toEqual({ recorded: 1 })
     expect(added.length).toBe(1)
+  })
+
+  const batch = { items: [{ kind: 'time', afterCompletion: false, stepId: build, seconds: 10 }] }
+
+  test('janela vencida na leitura: confere de novo e soma uma vez', async () => {
+    const { svc, added, input, attempts } = await service()
+    const read = attempts.readForMeasurement
+    let reads = 0
+    attempts.readForMeasurement = async () => {
+      if (++reads === 1) throw new LearningIdentityUnavailableError()
+      return read()
+    }
+    expect(await svc.record(input, randomUUID(), batch)).toEqual({ recorded: 1 })
+    expect(reads).toBe(2)
+    expect(added).toHaveLength(1)
+  })
+
+  test('indisponibilidade persistente, recusa e cancelamento não gravam', async () => {
+    const { svc, added, input, attempts } = await service()
+    let reads = 0
+    attempts.readForMeasurement = async () => {
+      reads++
+      throw new ActivityAccessUnavailableError()
+    }
+    await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(
+      ActivityAccessUnavailableError,
+    )
+    expect(reads).toBe(2)
+    const controller = new AbortController()
+    controller.abort()
+    await expect(svc.record(input, randomUUID(), batch, controller.signal)).rejects.toThrow()
+    expect(reads).toBe(2)
+    attempts.readForMeasurement = async () => {
+      reads++
+      throw new ActivityAccessDeniedError()
+    }
+    await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(ActivityAccessDeniedError)
+    expect(reads).toBe(3)
+    expect(added).toHaveLength(0)
+  })
+
+  test('confirmação incerta após a soma nunca repete a escrita', async () => {
+    const { svc, added, input, repository } = await service()
+    const add = repository.add
+    repository.add = async (ctx, counters) => {
+      await add(ctx, counters)
+      throw new LearningIdentityUnavailableError()
+    }
+    await expect(svc.record(input, randomUUID(), batch)).rejects.toThrow(
+      LearningIdentityUnavailableError,
+    )
+    expect(added).toHaveLength(1)
   })
 
   test('pedido fora do contrato não chega à tentativa', async () => {
