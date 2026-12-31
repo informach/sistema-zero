@@ -1,5 +1,17 @@
 import * as T from 'three'
+import type {
+  Adicionar,
+  Cubo,
+  Mesh,
+  Objeto,
+  Ponto,
+  Posicao,
+  Shape,
+  Solido,
+  Terreno,
+} from './contratos'
 import { pincel2D } from './recursos/canvas'
+import type { Sinais } from './sinais'
 import { lugares, modelo } from './sinais'
 
 export const tintas = [0x165bff, 0x794cdb, 0xd14363, 0x00895e]
@@ -8,31 +20,37 @@ const destaque = [0xffad26, 0xe95474, 0x55e1e7, 0xaa78ff]
 const bases = [0x2787a2, 0xb9633f, 0x454196, 0x7c5199]
 const { cos, sin, PI } = Math
 
-export function jardins(i, put, safe, dot) {
+export function jardins(
+  i: number,
+  put: Adicionar,
+  safe: number[][],
+  dot: (x: number, z: number, w: number, d: number, c: string) => void,
+) {
   for (let n = i * 2; n < i * 2 + 2; n++) {
-    const { x, z } = lugares[n]
+    const { x, z } = lugares[n]!
     safe.push([x, z - 4, 16])
-    const p = (id, a, b, h, g = 0, c = 0) => put(id, x + a, z + b, h, g, c, 0, 62)
-    dot(x, z - 4, 11, 9, ['#f7c582', '#a3cd47', '#509d7c', '#a3b067'][n])
-    dot(x, z - 3, 7, 6, ['#ffe1a0', '#efd681', '#77b490', '#d4c6a1'][n])
+    const p = (id: string, a: number, b: number, h: number, g = 0, c = 0) =>
+      put(id, x + a, z + b, h, g, c, 0, 62)
+    dot(x, z - 4, 11, 9, ['#f7c582', '#a3cd47', '#509d7c', '#a3b067'][n]!)
+    dot(x, z - 3, 7, 6, ['#ffe1a0', '#efd681', '#77b490', '#d4c6a1'][n]!)
     for (const lado of [-1, 1]) {
       for (let j = 0; j < 6; j++) {
         const dx = lado * (5.8 + 0.6 * cos(j)),
           dz = -7.6 + j * 1.7
-        dot(x + dx, z + dz, 1.3, 1.4, ['#ffd486', '#abd042', '#60a97c', '#abbf77'][n])
-        p(['grass', 'daisy', 'leaf', 'pink'][n], dx, dz, 0.5 + 0.2 * cos(j * 2), j)
+        dot(x + dx, z + dz, 1.3, 1.4, ['#ffd486', '#abd042', '#60a97c', '#abbf77'][n]!)
+        p(['grass', 'daisy', 'leaf', 'pink'][n]!, dx, dz, 0.5 + 0.2 * cos(j * 2), j)
         p(
-          ['rock', 'sunflower', 'mush', 'magenta'][n],
+          ['rock', 'sunflower', 'mush', 'magenta'][n]!,
           dx + lado * 0.7,
           dz + 0.35,
           0.66 + 0.24 * sin(j),
           j,
         )
       }
-      p(['palm', 'orchard', 'pine', 'fantasia'][n], lado * 8.4, -6.7, 8 + lado, lado, 0.14)
-      p(['palm', 'sakura', 'pine2', 'sakura'][n], lado * 11, -8, 11 - lado, lado, 0.13)
+      p(['palm', 'orchard', 'pine', 'fantasia'][n]!, lado * 8.4, -6.7, 8 + lado, lado, 0.14)
+      p(['palm', 'sakura', 'pine2', 'sakura'][n]!, lado * 11, -8, 11 - lado, lado, 0.13)
       p(
-        ['post', 'gancho', 'lanterna', 'lanternas'][n],
+        ['post', 'gancho', 'lanterna', 'lanternas'][n]!,
         lado * 5.3,
         0,
         n === 2 ? 2 : 3.5,
@@ -41,7 +59,7 @@ export function jardins(i, put, safe, dot) {
       )
       for (let j = 0; j < 3; j++)
         p(
-          ['palm', 'tree', 'pine', 'fantasia'][n],
+          ['palm', 'tree', 'pine', 'fantasia'][n]!,
           lado * (3 + j * 4),
           -13 - (j % 2),
           8 + j + lado * 1.2,
@@ -83,21 +101,21 @@ function tecido() {
   const map = new T.CanvasTexture(canvas)
   map.colorSpace = T.SRGBColorSpace
   const material = new T.MeshBasicMaterial({ map, side: T.DoubleSide })
-  function pintar({ cor, simbolo }) {
-    ctx.fillStyle = '#' + tintas[cor].toString(16).padStart(6, '0')
+  function pintar({ cor, simbolo }: NonNullable<Sinais['bandeira']>) {
+    ctx.fillStyle = '#' + tintas[cor]!.toString(16).padStart(6, '0')
     ctx.fillRect(0, 0, 256, 176)
     ctx.strokeStyle = '#fff'
     ctx.lineWidth = 7
     ctx.strokeRect(9, 9, 238, 158)
     ctx.fillStyle = '#ffce38'
-    const disco = (x, y, r) => {
+    const disco = (x: number, y: number, r: number) => {
       ctx.beginPath()
       ctx.arc(x, y, r, 0, PI * 2)
       ctx.fill()
     }
     if (simbolo === 2) {
       disco(128, 88, 55)
-      ctx.fillStyle = '#' + tintas[cor].toString(16).padStart(6, '0')
+      ctx.fillStyle = '#' + tintas[cor]!.toString(16).padStart(6, '0')
       disco(151, 74, 46)
     } else if (simbolo === 1) {
       for (let j = 0; j < 6; j++)
@@ -118,7 +136,25 @@ function tecido() {
   return { material, pintar }
 }
 
-export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sinais }) {
+export function montarSinais({
+  scene,
+  land,
+  solid,
+  shape,
+  mesh,
+  cube,
+  paint,
+  sinais,
+}: {
+  scene: Objeto
+  land: Terreno
+  solid: Solido
+  shape: Shape
+  mesh: Mesh
+  cube: Cubo
+  paint: (cor: number) => T.Material
+  sinais: Sinais
+}) {
   const disco = new T.CylinderGeometry(1, 1, 1, 24)
   const esfera = new T.SphereGeometry(1, 12, 9)
   const luz = new T.MeshBasicMaterial({ color: 0xffed86 })
@@ -138,7 +174,7 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
   })
   const globos = [0xffe273, 0xff7857, 0x74eeea].map((color) => new T.MeshBasicMaterial({ color }))
   const festa = new T.MeshBasicMaterial({ color: 0xfffcbd })
-  const bola = (pai, x, y, z, r, mat) => {
+  const bola = (pai: Objeto, x: number, y: number, z: number, r: number, mat: T.Material) => {
     const o = mesh(esfera, mat, x, y, z, pai)
     o.scale.setScalar(r)
     o.castShadow = false
@@ -146,11 +182,13 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
   }
   const tecidoUnico = tecido()
   const pano = new T.PlaneGeometry(1.8, 1.24)
-  const mastros = [
-    [-5, 54],
-    [-5, -636],
-    [14, -15],
-  ].map(([x, z], i) => {
+  const mastros = (
+    [
+      [-5, 54],
+      [-5, -636],
+      [14, -15],
+    ] as const
+  ).map(([x, z], i) => {
     const y = land(x, z),
       h = i === 2 ? 5.4 : 3.85
     const grupo = new T.Group()
@@ -176,7 +214,7 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
   }
   const brasao = mesh(pano, tecidoUnico.material, 0, 0.05, 0.95, voo)
   brasao.scale.setScalar(0.48)
-  function voar(cam, hero, u, t, reduzir) {
+  function voar(cam: T.PerspectiveCamera, hero: Objeto, u: Posicao, t: number, reduzir: boolean) {
     const fase = reduzir ? 0 : t * 0.43
     const dx = 3.5 * sin(fase)
     const altura = u.y + 10.6 + 0.45 * sin(fase * 1.9)
@@ -198,7 +236,7 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
       const p = new T.Group()
       p.position.set(dx, 0, -4.2)
       raiz.add(p)
-      const base = mesh(disco, paint(bases[i]), 0, 0.39, 0, p)
+      const base = mesh(disco, paint(bases[i]!), 0, 0.39, 0, p)
       base.scale.set(1.09, 0.78, 1.09)
       const borda = mesh(disco, paint(0xffdda1), 0, 0.8, 0, p)
       borda.scale.set(1.15, 0.17, 1.15)
@@ -233,12 +271,12 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
           const s = shape('estrelaMar', 0, 0, 0, 0.106, 0, gr)
           s.rotation.x = PI / 2
         } else if (i === 1) {
-          const cor = [0xe34359, 0x0aabc6, 0xff9d12][j]
+          const cor = [0xe34359, 0x0aabc6, 0xff9d12][j]!
           cube(gr, 0, 0.61, 0, 0.42, 0.97, 0.12, cor)
           cube(gr, 0, 0.96, 0.02, 0.43, 0.17, 0.14, 0xffecb9)
         } else if (i === 2) {
           gr.position.set(0, 2.94 - k * 0.81, 0.28)
-          const globo = bola(gr, 0, 0, 0, 0.4, globos[j])
+          const globo = bola(gr, 0, 0, 0, 0.4, globos[j]!)
           globo.scale.y = 0.34
           const luzSuave = new T.Sprite(aura)
           luzSuave.scale.setScalar(1.85)
@@ -246,7 +284,7 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
           gr.add(luzSuave)
           for (const h of [-0.33, 0.33]) cube(gr, 0, h, 0, 0.29, 0.11, 0.27, 0x70424d)
         } else {
-          gr.position.set([0, -0.64, 0.64][k], 0.88, k ? 0.31 : -0.12)
+          gr.position.set([0, -0.64, 0.64][k]!, 0.88, k ? 0.31 : -0.12)
           const haste = mesh(disco, paint(0xffebcf), 0, k ? 0.34 : 0.67, 0, gr)
           haste.scale.set(0.15, k ? 0.7 : 1.34, 0.15)
           const topo = bola(
@@ -255,7 +293,7 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
             k ? 0.78 : 1.51,
             0,
             k ? 0.48 : 0.73,
-            paint([0xf05278, 0x6669de, 0xfca72c][j]),
+            paint([0xf05278, 0x6669de, 0xfca72c][j]!),
           )
           topo.scale.y *= 0.78
           for (let l = -1; l <= 1; l++)
@@ -304,7 +342,7 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
           0.105,
           0.28,
           0.045,
-          destaque[a % 4],
+          destaque[a % 4]!,
         )
         fita.rotation.z = 0.53 * cos(a)
       }
@@ -327,7 +365,15 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
     const animal = new T.Group()
     scene.add(animal)
     animal.position.set(sx, land(sx, sz), sz)
-    shape(['tartaruga', 'bird', 'sapo', 'bunny'][i], 0, 0, 0, [0.46, 1.07, 0.85, 1.2][i], 0, animal)
+    shape(
+      ['tartaruga', 'bird', 'sapo', 'bunny'][i]!,
+      0,
+      0,
+      0,
+      [0.46, 1.07, 0.85, 1.2][i]!,
+      0,
+      animal,
+    )
     const estrela = mesh(new T.OctahedronGeometry(0.25), luz, 0, 1.96, 0, animal)
     const corpo = solid(
       sx,
@@ -366,8 +412,8 @@ export function montarSinais({ scene, land, solid, shape, mesh, cube, paint, sin
       }
     }
   }
-  function mostrar(u, t, reduzir, aerea = -1) {
-    const emVista = (z) => aerea === (z < -323 ? 1 : 0)
+  function mostrar(u: Ponto, t: number, reduzir: boolean, aerea = -1) {
+    const emVista = (z: number) => aerea === (z < -323 ? 1 : 0)
     voo.visible = false
     for (const { grupo, x, z } of mastros)
       grupo.visible = !!sinais.bandeira && (emVista(z) || Math.hypot(u.x - x, u.z - z) < 88)

@@ -1,3 +1,10 @@
+import type { Plano } from './autoria'
+import type { Adicionar, Cubo, Objeto, Pagina, Ponto, Shape, Terreno } from './contratos'
+import type { Cena } from './palcos/pecas'
+
+type Foco = { id: number; d?: Plano; bandeira?: number; programa?: object }
+type Animar = (t: number, ativo: Foco | null) => void
+
 import * as T from 'three'
 import { centroDoRio } from './aguas'
 import { rotaRio, tem } from './autoria'
@@ -27,11 +34,11 @@ export const bilhetes = {
   '1:9': 'As pedras têm a forma da lua. Procure o segundo arco junto ao banco.',
   '1:12': 'A marca de água indica o caminho baixo. A folha alta indica o cipó.',
 }
-export function comporCaminhos(i, put) {
-  function trilha(pontos, modelo, altura, passo) {
+export function comporCaminhos(i: number, put: Adicionar) {
+  function trilha(pontos: [number, number][], modelo: string, altura: number, passo: number) {
     for (let j = 1; j < pontos.length; j++) {
-      const [ax, az] = pontos[j - 1],
-        [bx, bz] = pontos[j]
+      const [ax, az] = pontos[j - 1]!,
+        [bx, bz] = pontos[j]!
       const qtd = Math.ceil(Math.hypot(bx - ax, bz - az) / passo)
       for (let k = 0; k < qtd; k++) {
         const f = k / qtd,
@@ -53,12 +60,12 @@ export function comporCaminhos(i, put) {
   }
   if (i === 0) {
     // Orlas assimétricas deixam livre o eixo a pé e a vista de quem chega do Farol.
-    for (const [x, z, cor] of /** @type {const} */ ([
+    for (const [x, z, cor] of [
       [5, 29, 'tulip'],
       [21, 29, 'daisy'],
       [32, 24, 'sunflower'],
       [43, 36, 'tulip'],
-    ])) {
+    ] as const) {
       put('lampiao', x, z, 1.5, 0.32, 0.32, 0, 74)
       for (let j = 0; j < 9; j++)
         put(
@@ -78,7 +85,7 @@ export function comporCaminhos(i, put) {
       [-155, 23],
       [-139, 58],
       [-118, 113],
-    ]) {
+    ] as const) {
       put('girassois', x, z, 1.44, 0.22, 0, 0, 64)
       put('pipa', x - 1.8, z - 1.4, 2.52, -0.42, 0, 1.68, 95)
     }
@@ -139,7 +146,7 @@ export function comporCaminhos(i, put) {
       [-141, 53],
       [-127, 91],
       [-113, 124],
-    ])
+    ] as const)
       put('rodaVento', x, z, 1.8, 0.34)
   } else {
     // Duas voltas lentas entre os marcos. A mesma folha indica a via das copas e a de chão.
@@ -189,7 +196,7 @@ export function comporCaminhos(i, put) {
       [-158, -17],
       [-169, -82],
       [-157, -116],
-    ]) {
+    ] as const) {
       const l = x > 0 ? 1 : -1
       put(l > 0 ? 'oak' : 'pine2', x, z, 10.8, l, 0.13, -0.16, 128)
       put(
@@ -222,7 +229,7 @@ export function comporCaminhos(i, put) {
       [-165, -62],
       [151, 18],
       [196, 6],
-    ]) {
+    ] as const) {
       put('bench', x, z, 1.52, x < 0 ? 0.81 : -0.69, 0.74, 0, 82)
       put('lampiao', x + 2.12, z - 0.3, 1.11, 0.26, 0.44, 0, 60)
     }
@@ -274,29 +281,45 @@ export function comporCaminhos(i, put) {
       [212, 2],
       [223, -3],
       [159, 51],
-    ])
+    ] as const)
       put('leaf', x, z, 1.67, 1.25, 0, 4.1, 74)
   }
 }
 
 // As pequenas maquetes usam os parâmetros da edição escolhida no Diário.
-export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
-  const areas = []
-  const preparar = (x, z, criar) => {
+export function ecos({
+  scene,
+  land,
+  porId,
+  emblema,
+  shape,
+  cube,
+  luz,
+}: {
+  scene: Objeto
+  land: Terreno
+  porId: (Pagina | undefined)[]
+  emblema: Cena['emblema']
+  shape: Shape
+  cube: Cubo
+  luz: Cena['luz']
+}) {
+  const areas: (Ponto & { obj: T.Group; atualizar: Animar })[] = []
+  const preparar = (x: number, z: number, criar: (o: T.Group) => Animar) => {
     const obj = new T.Group()
     obj.position.set(x, land(x, z), z)
     scene.add(obj)
     const atualizar = criar(obj)
     areas.push({ obj, x, z, atualizar })
   }
-  const p = (id) => porId[id]
+  const p = (id: number) => porId[id]
   for (const [x, z] of [
     [-16, 62],
     [10, -13],
     [22, 25],
     [-86, -737],
     [-143, -833],
-  ]) {
+  ] as const) {
     preparar(x, z, (o) => {
       const pontos = Array.from({ length: 13 }, () => luz(o, 0, 0, 0, 0.15))
       const placa = cube(o, 0, 2, 0, 4, 2.85, 0.13, 0x16386c)
@@ -317,7 +340,7 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
     [-151, -119],
     [-175, -30],
     [-114, 146],
-  ])
+  ] as const)
     preparar(x, z, (o) => {
       const poste = cube(o, 0, 2, 2, 0.14, 4, 0.14, 0x7b3d25)
       const fita = [0x175bfa, 0xffbf24, 0xf35685].map((c) => cube(o, 0, 4, 2, 3.7, 0.6, 0.12, c))
@@ -327,9 +350,9 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
         fita.forEach((m, i) => {
           m.visible = d?.pano === i
           if (d) {
-            m.rotation.z = 0.21 * (d.vento - 1) + Math.sin(t) * 0.09
+            m.rotation.z = 0.21 * ((d.vento ?? 1) - 1) + Math.sin(t) * 0.09
             m.position.x = d.vento === 0 ? -1.8 : 1.8
-            m.scale.x = 1 + d.cauda * 0.2
+            m.scale.x = 1 + (d.cauda ?? 0) * 0.2
           }
         })
       }
@@ -337,7 +360,7 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
   for (const [x, z] of [
     [-13, 60],
     [-13, -630],
-  ]) {
+  ] as const) {
     preparar(x, z, (o) => {
       const molduras = [-1, 0, 1].map((i) => {
         const grupo = new T.Group()
@@ -347,18 +370,18 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
         cube(grupo, a, 3.16, 0.11, 3.54, 2.19, 0.1, 0xffedc8)
         cube(grupo, a, 1, 0, 0.22, 2.08, 0.21, 0x8d542c)
         const atualizar = moldura(grupo, a, 3.16, 0.18, 3.38)
-        return (pg, k) => {
+        return (pg: Pagina | undefined | null, k: 'primeira' | 'atual') => {
           grupo.visible = !!pg?.[k]
           atualizar(pg, k)
         }
       })
       return (_, ativo) => {
-        const d = ativo?.id === 11 ? ativo.d : p(11)?.desenhos?.atual
+        const d: Plano | undefined = ativo?.id === 11 ? ativo.d : p(11)?.desenhos?.atual
         molduras.forEach(
           (f, j) =>
             void f(
-              d && tem(d.ensaio, j) ? p(d['quadro' + j]) : null,
-              d && tem(d.versoes, j) ? 'primeira' : 'atual',
+              d && tem(d.ensaio ?? 0, j) ? p(d['quadro' + j] ?? -1) : null,
+              d && tem(d.versoes ?? 0, j) ? 'primeira' : 'atual',
             ),
         )
       }
@@ -386,7 +409,7 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
     return () => {
       const plano = p(20)?.desenhos?.atual
       cobertura.forEach((m, i) => {
-        m.visible = !!plano && tem(plano.telhado, i)
+        m.visible = !!plano && tem(plano.telhado ?? 0, i)
       })
       for (const b of brotos) b.visible = !!plano
     }
@@ -402,14 +425,15 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
       const sapo = j === 6 ? shape('sapo', 0, 0, 0, 0.69, 0, o) : null
       return (t) => {
         const vale = p(1)?.desenhos?.atual
-        const caminho = (vale?.tracoIris ?? 0) > 0
-        sombra.visible = caminho && tem(vale.folhas, j % 3)
+        const traco = vale?.tracoIris ?? 0
+        const caminho = traco > 0
+        sombra.visible = caminho && tem(vale?.folhas ?? 0, j % 3)
         if (!caminho) {
           for (const o of marcas) o.visible = false
           if (sapo) sapo.visible = false
           return
         }
-        const dx = (vale.tracoIris - 2) * Math.sin(f * Math.PI) * 3.2
+        const dx = (traco - 2) * Math.sin(f * Math.PI) * 3.2
         sombra.position.x = dx
         sombra.position.y = land(x + dx, z) - o.position.y + 2.46
         marcas.forEach((m, i) => {
@@ -437,7 +461,7 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
     [113, -71],
     [112, -99],
     [68, 25],
-  ]) {
+  ] as const) {
     preparar(x, z, (o) => {
       const sinal = [0, 1, 2].map((k) =>
         emblema(o, 0, z === -99 ? 17 : 3, z === -99 ? 3 : 0, k, 1.07),
@@ -478,7 +502,7 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
     return (t) => {
       const d = p(2)?.desenhos?.atual
       luzes.forEach((m, i) => {
-        m.visible = !!d && tem(i < 3 ? d.baixo : d.alto, i % 3)
+        m.visible = !!d && tem((i < 3 ? d.baixo : d.alto) ?? 0, i % 3)
       })
       convidados.forEach((m, i) => {
         m.visible = !!d
@@ -488,7 +512,7 @@ export function ecos({ scene, land, porId, emblema, shape, cube, luz }) {
       })
     }
   })
-  return (u, t, ativo) => {
+  return (u: Ponto, t: number, ativo: Foco | null) => {
     for (const a of areas) {
       a.obj.visible = ativo
         ? ativo.programa

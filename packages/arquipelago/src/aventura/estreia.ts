@@ -1,10 +1,27 @@
+import type { Plano } from './autoria'
+import type { Botao, Cubo, Faixa, Objeto, Pagina, Ponto, Shape, Solido, Terreno } from './contratos'
+import type { Mapa } from './expedicoes'
+import type { Avancar, Linha, Menu, Modal } from './interface/tipos'
+import type { Cena } from './palcos/pecas'
+export type Lumi = Awaited<ReturnType<typeof import('./lumisDaPraca').carregarLumis>>
+type Versao = 'atual' | 'primeira' | 'anterior'
+type Ato = NonNullable<Mapa['praca']>[number]
+export type CenaPreparada = ReturnType<typeof prepararAtos>[number]
+export interface Programa {
+  lista: CenaPreparada[]
+  indice: number
+  tempo: number
+  passo: number
+  fala?: number
+}
+
 import * as T from 'three'
 import { desenho, emblemas, percurso, rotaRio, sequencia, tem } from './autoria'
 import { miniatura, moldura } from './cartoes'
 import { locais, niveis } from './expedicoes'
 import { atualizarTrecho } from './interface/conteudo'
 
-export const versoes = ['atual', 'primeira', 'anterior']
+export const versoes: Versao[] = ['atual', 'primeira', 'anterior']
 const nomes = ['Atual', 'Estreia', 'Anterior']
 export const falas = [
   'Escolha uma criação e toque em Assistir. Siga a estrela!',
@@ -40,8 +57,8 @@ const entradas = [
   'Pitanga inventou um salto sobre as raízes.',
   'Os quatro Lumis abriram as cortinas do castelo.',
 ]
-export function ato(p, k, faixa) {
-  if (!p?.[k] || !versoes.includes(k)) return
+export function ato(p: Pagina, k: Versao | undefined, faixa: Faixa): Ato | undefined {
+  if (!k || !p?.[k] || !versoes.includes(k)) return
   return {
     id: p.id,
     versao: versoes.indexOf(k),
@@ -49,9 +66,9 @@ export function ato(p, k, faixa) {
     plano: desenho(p.id, faixa, p[k], p.desenhos?.[k]),
   }
 }
-export function prepararAtos(lista, faixa) {
+export function prepararAtos(lista: Ato[], faixa: Faixa) {
   return lista.map((s) => {
-    const d = desenho(s.id, faixa, s.pecas, s.plano)
+    const d: Plano = desenho(s.id, faixa, s.pecas, s.plano)
     return {
       ...s,
       d,
@@ -61,25 +78,33 @@ export function prepararAtos(lista, faixa) {
     }
   })
 }
-export function posicao(a, t) {
+export function posicao(a: CenaPreparada, t: number) {
   const f = Math.min(1, Math.max(0, t))
   const { d, id, pista } = a
-  let z
+  let z: number
   if (pista) {
     const u = f * 6,
       i = Math.min(5, Math.floor(u)),
       r = u - i
-    z = ((1 - r) * pista[i].x + r * pista[i + 1].x - locais[id].x) * 0.48
+    z = ((1 - r) * pista[i]!.x + r * pista[i + 1]!.x - locais[id]!.x) * 0.48
   } else if (id === 0) z = rotaRio(d, f) * 0.52
   else if (id === 1 || id === 2) {
     const k = Math.min(2, Math.floor(f * 3))
     z =
-      (tem(id === 2 ? d.alto : d.folhas, k) ? -1 : 1) * Math.sin((Math.PI * f * 3) % Math.PI) * 1.35
-  } else z = 1.48 * Math.sin(Math.PI * f * 2) * (a.marcas[1] - 1) + 0.46 * (a.marcas[2] - 1)
+      (tem(id === 2 ? (d.alto ?? 0) : (d.folhas ?? 0), k) ? -1 : 1) *
+      Math.sin((Math.PI * f * 3) % Math.PI) *
+      1.35
+  } else z = 1.48 * Math.sin(Math.PI * f * 2) * (a.marcas[1]! - 1) + 0.46 * (a.marcas[2]! - 1)
   return { x: 9 * f - 4.5, z }
 }
-/** @returns {import("./interface/tipos").Menu} */
-export function painelDaPraca(lista, faixa, b, go, aviso) {
+
+export function painelDaPraca(
+  lista: CenaPreparada[],
+  faixa: Faixa,
+  b: Botao,
+  go: Avancar,
+  aviso: string,
+): Menu {
   const dica = aviso || falas[niveis[faixa]]
   return [
     'Estreia dos Lumis',
@@ -94,7 +119,7 @@ export function painelDaPraca(lista, faixa, b, go, aviso) {
             '<strong>' +
             (i + 1) +
             ' · ' +
-            locais[s.id].nome +
+            locais[s.id]!.nome +
             '<small>' +
             nomes[s.versao] +
             '</small></strong>' +
@@ -117,14 +142,33 @@ export function painelDaPraca(lista, faixa, b, go, aviso) {
       b('segundoMapa', 'Voltar ao diário', 'book-open'),
   ]
 }
-export function montarEstreia({ scene, land, cube, luz, emblema, lumi, solid, shape }) {
+export function montarEstreia({
+  scene,
+  land,
+  cube,
+  luz,
+  emblema,
+  lumi,
+  solid,
+  shape,
+}: {
+  scene: Objeto
+  land: Terreno
+  cube: Cubo
+  luz: Cena['luz']
+  emblema: Cena['emblema']
+  lumi: Lumi
+  solid: Solido
+  shape: Shape
+}) {
   const palco = new T.Group(),
     x = 13,
     z = 32.8,
     y = land(x, z)
   palco.position.set(x, y, z)
   scene.add(palco)
-  const bloco = (a, h, b, w, alt, d, cor) => cube(palco, a, h, b, w, alt, d, cor)
+  const bloco = (a: number, h: number, b: number, w: number, alt: number, d: number, cor: number) =>
+    cube(palco, a, h, b, w, alt, d, cor)
   // Área de dança plana e atravessável. Apenas a moldura e as colunas são sólidas.
   for (const lado of [-1, 1]) {
     bloco(lado * 5.45, 2.42, -2.38, 0.28, 4.84, 0.28, 0x693724)
@@ -138,7 +182,7 @@ export function montarEstreia({ scene, land, cube, luz, emblema, lumi, solid, sh
         0.53,
         0.43,
         0.12,
-        [0x175bfa, 0xffbf24, 0xf35685, 0x21cbaa][j],
+        [0x175bfa, 0xffbf24, 0xf35685, 0x21cbaa][j]!,
       )
     const fio = bloco(lado * 3.8, 4.91, -2.4, 3.4, 0.06, 0.05, 0xffebb7)
     fio.rotation.z = -lado * 0.11
@@ -180,9 +224,16 @@ export function montarEstreia({ scene, land, cube, luz, emblema, lumi, solid, sh
     'tronco',
     'livro',
   ]
-  const aderecos = new Map()
-  let anterior = null
-  return (u, lista, programa, t, reduzir, ativo) => {
+  const aderecos = new Map<string, Objeto>()
+  let anterior: CenaPreparada | null | undefined = null
+  return (
+    u: Ponto,
+    lista: CenaPreparada[],
+    programa: Programa | undefined,
+    t: number,
+    reduzir: boolean,
+    ativo: boolean,
+  ) => {
     palco.visible = !!programa || (!ativo && Math.hypot(u.x - x, u.z - z) < 78)
     if (!palco.visible) return
     const cena = programa?.lista ?? lista
@@ -197,7 +248,7 @@ export function montarEstreia({ scene, land, cube, luz, emblema, lumi, solid, sh
       tela(a?.pg)
       for (const objeto of aderecos.values()) objeto.visible = false
       if (a) {
-        const nome = modelos[a.id]
+        const nome = modelos[a.id]!
         if (!aderecos.has(nome)) {
           const prop = shape(nome, 3.7, 0.06, -2, 1.3, -0.34, palco)
           prop.scale.multiplyScalar(
@@ -205,7 +256,7 @@ export function montarEstreia({ scene, land, cube, luz, emblema, lumi, solid, sh
           )
           aderecos.set(nome, prop)
         }
-        aderecos.get(nome).visible = true
+        aderecos.get(nome)!.visible = true
       }
       placas.forEach((ops, j) => {
         ops.forEach((o, k) => {
@@ -239,12 +290,32 @@ export function montarEstreia({ scene, land, cube, luz, emblema, lumi, solid, sh
     })
   }
 }
-export function producao({ faixa, mapa, pagina, liberado, concluidas, b, go, modal, guardar }) {
+export function producao({
+  faixa,
+  mapa,
+  pagina,
+  liberado,
+  concluidas,
+  b,
+  go,
+  modal,
+  guardar,
+}: Omit<ReturnType<typeof import('./oficinas/paginas').paginasDoDiario>, 'guardar'> & {
+  faixa: Faixa
+  b: Botao
+  go: Avancar
+  modal: Modal
+  guardar(roteiro: Ato[]): boolean
+}) {
   const roteiro = structuredClone(mapa().praca ?? [])
   let aviso = '',
     cartaz = prepararAtos(roteiro, faixa)
-  /** @returns {import("./interface/tipos").Menu | undefined} */
-  function menu(id, row, previa) {
+
+  function menu(
+    id: string,
+    row: Linha,
+    previa: (p: Pagina, v: Versao) => string,
+  ): Menu | undefined {
     if (id === 'montarPraca') {
       const html = painelDaPraca(prepararAtos(roteiro, faixa), faixa, b, go, aviso)
       aviso = ''
@@ -265,17 +336,17 @@ export function producao({ faixa, mapa, pagina, liberado, concluidas, b, go, mod
               '<div class="obraPraca">' +
               previa(p, 'atual') +
               '<strong>' +
-              locais[p.id].nome +
+              locais[p.id]!.nome +
               '</strong><div class="linhaProjeto">' +
               versoes
-                .map((k, i) => (p[k] ? b('inserirAto:' + (p.id * 3 + i), nomes[i]) : ''))
+                .map((k, i) => (p[k] ? b('inserirAto:' + (p.id * 3 + i), nomes[i]!) : ''))
                 .join('') +
               '</div></div>',
           )
           .join('') + b('montarPraca', 'Voltar', 'arrow-left'),
       ]
   }
-  function acao(id, v, assistir) {
+  function acao(id: string, v: string, assistir: (p: Programa) => void) {
     if (
       ![
         'montarPraca',
@@ -299,7 +370,7 @@ export function producao({ faixa, mapa, pagina, liberado, concluidas, b, go, mod
     }
     if (id === 'subirAto' && +v > 0 && roteiro[+v]) {
       const i = +v
-      ;[roteiro[i - 1], roteiro[i]] = [roteiro[i], roteiro[i - 1]]
+      ;[roteiro[i - 1], roteiro[i]] = [roteiro[i]!, roteiro[i - 1]!]
     }
     if (id === 'tirarAto') roteiro.splice(+v, 1)
     if (id === 'fixarLumis') {
@@ -317,23 +388,27 @@ export function producao({ faixa, mapa, pagina, liberado, concluidas, b, go, mod
     modal('montarPraca')
     return true
   }
-  function painel(a, trilhas, reduzir) {
+  function painel(
+    a: { programa: Programa; pausa?: boolean },
+    trilhas: HTMLElement,
+    reduzir: boolean,
+  ) {
     const p = a.programa,
-      atual = p.lista[p.indice]
+      atual = p.lista[p.indice]!
     const k = reduzir ? p.passo : Math.min(3, Math.floor(p.tempo / 3))
     const fala = [
       entradas[atual.id],
       atual.id === 0
-        ? 'Búzio virou para ' + ['a esquerda', 'o centro', 'a direita'][atual.d.curva] + '.'
+        ? 'Búzio virou para ' + ['a esquerda', 'o centro', 'a direita'][atual.d.curva ?? 1] + '.'
         : atual.id === 1 && atual.d.tracoIris
           ? 'A dobra encaixou. Olhe a pegada na sombra!'
-          : locais[atual.id].resultado,
+          : locais[atual.id]!.resultado,
       p.indice === p.lista.length - 1
         ? 'Ipê guardou os desenhos. Até os rascunhos de Íris!'
-        : 'Pitanga achou a próxima pista. ' + locais[p.lista[p.indice + 1].id].nome + '!',
+        : 'Pitanga achou a próxima pista. ' + locais[p.lista[p.indice + 1]!.id]!.nome + '!',
       'Os quatro Lumis celebram sua criação!',
     ][k]
-    const foco = trilhas.querySelector(':focus')?.dataset.id
+    const foco = trilhas.querySelector<HTMLElement>(':focus')?.dataset.id
     atualizarTrecho(
       trilhas,
       '<h2>' +
@@ -341,7 +416,7 @@ export function producao({ faixa, mapa, pagina, liberado, concluidas, b, go, mod
         ' / ' +
         p.lista.length +
         ' · ' +
-        locais[atual.id].nome +
+        locais[atual.id]!.nome +
         '</h2><p>' +
         fala +
         '</p><div class="linhaProjeto atelier">' +
@@ -356,7 +431,8 @@ export function producao({ faixa, mapa, pagina, liberado, concluidas, b, go, mod
         '</div>',
     )
     p.fala = k
-    if (foco) trilhas.querySelector('[data-id="' + foco + '"]')?.focus({ preventScroll: true })
+    if (foco)
+      trilhas.querySelector<HTMLElement>('[data-id="' + foco + '"]')?.focus({ preventScroll: true })
   }
   return {
     menu,
@@ -367,7 +443,7 @@ export function producao({ faixa, mapa, pagina, liberado, concluidas, b, go, mod
     },
   }
 }
-export function trocarAto(p, passo) {
+export function trocarAto(p: Programa, passo: number) {
   p.indice = (p.indice + passo + p.lista.length) % p.lista.length
   p.passo = 0
   p.tempo = 0

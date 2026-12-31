@@ -1,7 +1,3 @@
-caminhosIris.js
-cenariosMapa.js
-cenariosSinais.js
-estreia.js
 ilhas.js
 inspecao.js
 segundoMapa.js

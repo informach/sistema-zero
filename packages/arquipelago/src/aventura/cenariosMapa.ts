@@ -1,3 +1,36 @@
+import { type Oficina, type Plano, valor } from './autoria'
+import type {
+  Adicionar,
+  Cubo,
+  Estado,
+  Objeto,
+  Pagina,
+  Ponto,
+  Shape,
+  Solido,
+  Terreno,
+} from './contratos'
+import type { CenaPreparada, Lumi, Programa } from './estreia'
+import type { MundoDasIlhas } from './fisica/mundo'
+import type { Habitat } from './habitats'
+import type { Cena } from './palcos/pecas'
+
+type Edicao = Oficina & { programa?: never; passo: number; reduzir?: boolean }
+type Ativo = Edicao | { id: -1; programa: Programa }
+interface Montagem {
+  navegante: ReturnType<typeof import('./fisica/navegacao').navegacao>
+  scene: Objeto
+  land: Terreno
+  shape: Shape
+  cube: Cubo
+  solid: Solido
+  world: MundoDasIlhas
+  g: Estado
+  parque: Cena['parque']
+  livro: Cena['livro']
+  lumi: Lumi
+}
+
 import * as T from 'three'
 import { desenho } from './autoria'
 import { marcas, trilhasSecretas } from './bilhetes'
@@ -11,9 +44,13 @@ import { criarRotina } from './vida'
 const { PI, sin, cos } = Math
 const tinta = [0x175bfa, 0xffbf24, 0xf35685]
 const trilha = [4, 21]
-export function prepararPracas(i, flats, land) {
+export function prepararPracas(
+  i: number,
+  flats: { i: number; x: number; z: number; r: number; h: number }[],
+  land: Terreno,
+) {
   for (const id of [3, 4, 5, 9, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
-    const l = locais[id]
+    const l = locais[id]!
     if (l.ilha !== i) continue
     flats.push({
       i,
@@ -24,8 +61,8 @@ export function prepararPracas(i, flats, land) {
     })
   }
 }
-export function matizesDaIlha(i, q) {
-  /** @type {[number,number,number,string][]} */ const areas = i
+export function matizesDaIlha(i: number, q: CanvasRenderingContext2D) {
+  const areas: [number, number, number, string][] = i
     ? [
         [-186, -48, 79, '#177c58'],
         [-29, -129, 88, '#3e923c'],
@@ -50,7 +87,7 @@ export function matizesDaIlha(i, q) {
     q.fillRect(x - r, z - r, r * 2, r * 2)
   }
   for (const id of [3, 4, 5, 6, 7, 9, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
-    const l = locais[id]
+    const l = locais[id]!
     if (l.ilha !== i) continue
     const z = l.z + 700 * i
     q.beginPath()
@@ -62,7 +99,13 @@ export function matizesDaIlha(i, q) {
     q.stroke()
   }
 }
-export function decorarPracas(i, safe, put, solid, land) {
+export function decorarPracas(
+  i: number,
+  safe: number[][],
+  put: Adicionar,
+  solid: Solido,
+  land: Terreno,
+) {
   for (const [x, z, , modelo] of marcas.slice(i * 3, i * 3 + 3)) {
     safe.push([x, z + i * 700, 4])
     put(modelo, x, z + i * 700, 1.33, 0.58)
@@ -72,7 +115,8 @@ export function decorarPracas(i, safe, put, solid, land) {
     if (l.ilha !== i) continue
     const { x, z } = l,
       v = z + i * 700
-    const add = (nome, a, b, h, ang = 0, col = 0) => put(nome, x + a, v + b, h, ang, col)
+    const add = (nome: string, a: number, b: number, h: number, ang = 0, col = 0) =>
+      put(nome, x + a, v + b, h, ang, col)
     if ([3, 4, 5, 9, 18, 19, 21].includes(id)) {
       const raio = trilha.includes(id) ? 19 : 10
       safe.push([x, v, raio + 3])
@@ -172,32 +216,36 @@ export function montarPracas({
   parque,
   livro,
   lumi,
-}) {
-  const pisos = [],
-    vistas = [],
+}: Montagem) {
+  const pisos: { id: number; aplicar: ReturnType<typeof criarPiso> }[] = [],
+    vistas: {
+      grupo: T.Group
+      eraAtivo?: boolean
+      ver(t: number, a: Edicao | null, reduzir: boolean): void
+    }[] = [],
     painel = new T.Group()
   scene.add(painel)
   const disco = new T.CircleGeometry(1, 36)
-  const materiais = new Map()
-  const material = (cor) => {
+  const materiais = new Map<number, T.MeshBasicMaterial>()
+  const material = (cor: number) => {
     if (!materiais.has(cor))
       materiais.set(cor, new T.MeshBasicMaterial({ color: cor, side: T.DoubleSide }))
-    return materiais.get(cor)
+    return materiais.get(cor)!
   }
-  function bola(p, x, y, z, r, c) {
+  function bola(p: Objeto, x: number, y: number, z: number, r: number, c: number) {
     const m = new T.Mesh(disco, material(c))
     m.position.set(x, y, z)
     m.scale.setScalar(r)
     p.add(m)
     return m
   }
-  function emblema(p, x, y, z, k, r = 1) {
+  function emblema(p: Objeto, x: number, y: number, z: number, k: number, r = 1) {
     const o = new T.Group()
     p.add(o)
     o.position.set(x, y, z)
     o.scale.setScalar(r)
     bola(o, 0, 0, 0, 1, 0xffffff)
-    bola(o, 0, 0, 0.02, 0.89, tinta[k])
+    bola(o, 0, 0, 0.02, 0.89, tinta[k]!)
     if (k === 0) {
       const forma = new T.Shape()
       for (let j = 0; j <= 10; j++) {
@@ -217,19 +265,19 @@ export function montarPracas({
       cube(o, -0.05, 0, 0.05, 1.05, 0.17, 0.09, 0xffffff)
     } else {
       bola(o, 0, 0, 0.04, 0.61, 0xffffff)
-      bola(o, 0.22, 0.15, 0.06, 0.47, tinta[k])
+      bola(o, 0.22, 0.15, 0.06, 0.47, tinta[k]!)
     }
     return o
   }
-  function luz(p, x, y, z, r = 0.34) {
+  function luz(p: Objeto, x: number, y: number, z: number, r = 0.34) {
     const o = new T.Mesh(new T.SphereGeometry(r, 12, 8), material(0xffdc65))
     o.position.set(x, y, z)
     p.add(o)
     return o
   }
   // gravarPagina substitui a lista inteira, inclusive ao desfazer um salvamento.
-  const porId = new Array(locais.length)
-  let paginas
+  const porId = new Array<Pagina | undefined>(locais.length)
+  let paginas: Pagina[] | undefined
   function indexar() {
     if (paginas === g.mapa?.paginas) return
     paginas = g.mapa?.paginas
@@ -243,22 +291,18 @@ export function montarPracas({
     const grupo = new T.Group()
     grupo.position.set(x, y, z)
     painel.add(grupo)
-    const obj = (nome, a, h, b, t, ang = 0) => shape(nome, a, h, b, t, ang, grupo)
-    const bloco = (a, h, b, w, alt, d, c) => cube(grupo, a, h, b, w, alt, d, c)
+    const obj = (nome: string, a: number, h: number, b: number, t: number, ang = 0) =>
+      shape(nome, a, h, b, t, ang, grupo)
+    const bloco = (a: number, h: number, b: number, w: number, alt: number, d: number, c: number) =>
+      cube(grupo, a, h, b, w, alt, d, c)
 
     const marca = emblema(grupo, -3.3, 2, -2, id % 3, 0.42)
-    const troca =
-      (...itens) =>
-      (k) =>
-        itens.forEach((m, i) => {
-          m.visible = i === k
-        })
-    let andar
+    let andar: (d: Plano, t: number, a: Edicao | null) => void
     if (id === 3) {
       const pomar = [-1, 1].map((v) => obj('orchard', v * 4, 0, -7, 5.6))
       const pipa = new T.Group()
       grupo.add(pipa)
-      function painelDePapel(pai, pontos, cor) {
+      function painelDePapel(pai: Objeto, pontos: number[], cor: number) {
         const geometria = new T.BufferGeometry()
         geometria.setAttribute('position', new T.Float32BufferAttribute(pontos, 3))
         const m = new T.Mesh(geometria, material(cor))
@@ -271,10 +315,14 @@ export function montarPracas({
         bloco(lado * 6, 3.9, -5, 6, 0.05, 0.05, 0xffe5ba)
         for (let n = 0; n < 7; n++) {
           const x = lado * 6 + (n - 3) * 0.84
-          painelDePapel(grupo, [x - 0.36, 3.9, -5, x + 0.36, 3.9, -5, x, 3.15, -4.97], tinta[n % 3])
+          painelDePapel(
+            grupo,
+            [x - 0.36, 3.9, -5, x + 0.36, 3.9, -5, x, 3.15, -4.97],
+            tinta[n % 3]!,
+          )
         }
       }
-      const asas = []
+      const asas: T.Mesh[] = []
       for (const lado of [-1, 1]) {
         for (const y of [1.42, -2.1]) {
           const m = painelDePapel(pipa, [0, 0, 0.27, lado * 1.55, 0, 0, 0, y, 0], 0xfff4ca)
@@ -290,17 +338,17 @@ export function montarPracas({
           painelDePapel(
             no,
             [0, -0.42, 0.02, lado * 0.36, -0.21, 0, lado * 0.34, -0.63, 0],
-            tinta[j % 3],
+            tinta[j % 3]!,
           )
         return no
       })
       andar = (d, t, e) => {
-        const a = d.cauda,
-          b = d.vento,
-          c = d.pano
+        const a = valor(d, 'cauda'),
+          b = valor(d, 'vento'),
+          c = valor(d, 'pano')
         const voo = e?.rodar ? Math.min(1, e.reduzir ? 1 : t / 6) : 0
         for (const arvore of pomar) arvore.visible = !!e
-        const altura = d.linha * 2 + a
+        const altura = valor(d, 'linha') * 2 + a
 
         pipa.position.set(
           (b - 1) * (2.7 + 3 * voo) + sin(t) * 0.95,
@@ -308,13 +356,16 @@ export function montarPracas({
           -voo * (altura < 4 ? 2 : 7),
         )
         pipa.rotation.z = (b - 1) * 0.32
-        for (const asa of asas) asa.material = material(tinta[c])
+        for (const asa of asas) asa.material = material(tinta[c]!)
         fitas.forEach((o, j) => {
           o.visible = j < 3 + a * 2
           o.position.x = sin(t * 3 - j * 0.4) * j * 0.051
         })
       }
-    } else
+    }
+    // O ID do palco é o mesmo usado por desenho() e pelo filtro de oficina ativa.
+    // O callback especializado só recebe o plano restaurado desse ID.
+    else
       andar = palco({
         id,
         grupo,
@@ -332,7 +383,7 @@ export function montarPracas({
         porId,
         parque,
         solid,
-      })
+      }) as typeof andar
     if (trilha.includes(id) || id === 5 || id === 13) {
       const aplicar = criarPiso({ id, x, y, z, land, solid, world })
       aplicar(porId[id], null, false)
@@ -340,8 +391,8 @@ export function montarPracas({
     }
     const rotina = criarRotina(id, grupo, obj)
     const proteger = navegante?.habitat(grupo)
-    let pg, versao
-    function ver(t, a, reduzir) {
+    let pg: Pagina | undefined, versao: Plano | undefined
+    function ver(t: number, a: Edicao | null, reduzir: boolean) {
       const atual = porId[id]
       if (!versao || pg !== atual) {
         pg = atual
@@ -351,7 +402,8 @@ export function montarPracas({
       if (a) a.reduzir = reduzir
       rotina?.restaurar()
       andar(a?.d ?? versao, t, a)
-      rotina?.(a?.d ?? versao, t, a, !!pg?.atual, reduzir)
+      if (rotina && 'visitasCampo' in (a?.d ?? versao))
+        rotina((a?.d ?? versao) as Habitat, t, a, !!pg?.atual, reduzir)
       proteger?.()
     }
     if (trilha.includes(id) || id === 5 || id === 13) ver(0, null, false)
@@ -360,7 +412,7 @@ export function montarPracas({
   const apresentar = montarEstreia({ scene, land, cube, luz, emblema, lumi, solid, shape })
   const encontros = trilhasSecretas({ g, painel, land, shape, emblema })
   const efeitos = ecos({ scene, land, porId, emblema, shape, cube, luz })
-  const recordacoes = []
+  const recordacoes: (Ponto & { id: number; opcoes: T.Group[] })[] = []
   // A mesma lembrança acompanha o jogador em lugares que já conhece.
   for (const [j, x, z, h] of [
     [0, 27, 201, 3],
@@ -374,28 +426,36 @@ export function montarPracas({
     [11, -15, -636, 3],
     [19, -88, -750, 16],
     [22, 61, 36, 5],
-  ]) {
+  ] as const) {
     const opcoes = [0, 1, 2].map((k) => emblema(painel, x, land(x, z) + h, z, k, 1.12))
     recordacoes.push({ id: j, x, z, opcoes })
   }
   return {
-    prepararPisos(ativo, reduzir) {
+    prepararPisos(ativo: Ativo | null, reduzir: boolean) {
       indexar()
-      for (const piso of pisos) piso.aplicar(porId[piso.id], ativo, reduzir)
+      for (const piso of pisos)
+        piso.aplicar(porId[piso.id], ativo?.programa ? null : ativo, reduzir)
     },
-    atualizar(u, t, ativo, longe, reduzir, lista) {
-      apresentar(u, lista, ativo?.programa, t, reduzir, ativo)
+    atualizar(
+      u: Ponto,
+      t: number,
+      ativo: Ativo | null,
+      longe: boolean,
+      reduzir: boolean,
+      lista: CenaPreparada[],
+    ) {
+      apresentar(u, lista, ativo?.programa, t, reduzir, !!ativo)
       indexar()
       efeitos(u, t, ativo)
       encontros(u, t, longe)
       for (const { id, x, z, opcoes } of recordacoes) {
         const k = porId[id]?.atual?.[1]
         const perto = k != null && (longe || (u.x - x) ** 2 + (u.z - z) ** 2 < 70 ** 2)
-        for (let i = 0; i < opcoes.length; i++) opcoes[i].visible = perto && i === k
+        for (let i = 0; i < opcoes.length; i++) opcoes[i]!.visible = perto && i === k
       }
       for (let j = 0; j < vistas.length; j++) {
-        const v = vistas[j],
-          l = locais[j]
+        const v = vistas[j]!,
+          l = locais[j]!
         const aqui = ativo?.id === j
         const castelo = (ativo?.id === 22 || ativo?.id === 9) && j === 10
         const mostrar =
@@ -408,7 +468,7 @@ export function montarPracas({
         if (!mostrar && v.eraAtivo) v.ver(t, null, reduzir)
         v.eraAtivo = aqui
         v.grupo.visible = mostrar
-        if (mostrar) v.ver(t, aqui ? ativo : null, reduzir)
+        if (mostrar) v.ver(t, aqui && !ativo?.programa ? ativo : null, reduzir)
       }
     },
   }
