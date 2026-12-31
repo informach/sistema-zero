@@ -61,6 +61,14 @@ import {
   IndicadoresLocais,
   RotinaDoJogador,
 } from './estado-do-jogador'
+import {
+  prepararAnimacaoLocal,
+  prepararApresentacao,
+  prepararEfeitosDoQuadro,
+  prepararExibicao,
+  prepararRedesenho,
+  prepararResolucaoDoQuadro,
+} from './exibicao'
 import { prepararJanela } from './janela'
 import { min, mix } from './matematica'
 import { prepararMissao } from './missao'
@@ -74,7 +82,7 @@ import { prepararPasseios } from './passeio'
 import { criarPasso } from './passo'
 import { gravacaoDaAventura, restaurarProgresso } from './progresso'
 import { prepararProximidade } from './proximidade'
-import { criarQuadro } from './quadro'
+import { criarQuadro, prepararLeitura, prepararPassoDoQuadro } from './quadro'
 import { prepararRetomada } from './retomada'
 import { prepararTrilha } from './trilha'
 
@@ -904,51 +912,116 @@ export function prepararExecucao(
     chegarNaTorre,
     desembarcar,
   })
-  const { tick } = criarQuadro({
+  const { lerControle, interromper, consumirBotoes } = prepararLeitura({
     atividade,
     ciclo,
     comandos,
-    descobertas,
-    indicadores,
+    controle,
+    dlg,
+    entradas,
+    executarEntrada,
+    modoAtual,
+    mov,
+    perfil,
+    sim,
+    sincronizar,
+  })
+  const passo = prepararPassoDoQuadro({
+    ciclo,
+    comandos,
+    editor,
     lugaresDaIlha,
+    modoAtual,
+    passoDaAventura,
+    proximity,
+    remember,
+    interromper,
+  })
+  const precisaRedesenhar = prepararRedesenho({
+    atividade,
+    ciclo,
+    g,
+    lugaresDaIlha,
+    opts,
     rotina,
     trilha,
     visao,
-    apoio,
-    buildings,
-    controle,
-    desenhar,
-    destinos,
-    dlg,
+  })
+  const entregarEfeitos = prepararEfeitosDoQuadro({
+    atividade,
     editor,
-    entradas,
-    executarEntrada,
-    g,
+    indicadores,
+    lugaresDaIlha,
+    mov,
+    rotina,
+    sim,
+    user,
+    visao,
+  })
+  const ambienteAnimado = prepararAnimacaoLocal({
+    descobertas,
+    destinos,
+    editor,
+    indicadores,
     island,
-    limite,
-    lotX,
-    lotZ,
-    modoAtual,
+    lugaresDaIlha,
     mov,
     offset,
     opts,
-    passoDaAventura,
-    perfil,
-    pose,
-    sim,
     sinais,
     user,
+  })
+  const ajustarResolucao = prepararResolucaoDoQuadro({
+    atividade,
+    ciclo,
+    editor,
+    limite,
+    mov,
+    resize,
+    sim,
+    visao,
+  })
+  const exibir = prepararExibicao({
     ajustarVista,
     animarIlhas,
     apresentarCorpo,
+    buildings,
     iluminarVale,
+    island,
+    lotX,
+    lotZ,
     orientarBusca,
     posicionarCamera,
-    proximity,
-    remember,
     renderizar,
-    resize,
-    sincronizar,
+    visao,
+  })
+  const apresentar = prepararApresentacao({
+    apoio,
+    ciclo,
+    desenhar,
+    editor,
+    indicadores,
+    modoAtual,
+    opts,
+    pose,
+    visao,
+    ambienteAnimado,
+    ajustarResolucao,
+    exibir,
+  })
+  const { tick } = criarQuadro({
+    ciclo,
+    dlg,
+    perfil,
+    sim,
+    visao,
+    lerControle,
+    interromper,
+    consumirBotoes,
+    passo,
+    precisaRedesenhar,
+    entregarEfeitos,
+    apresentar,
   })
   const executarAcao = criarDespacho({
     edicao: receptorDoEditor(editor, mov, dlg, el, toast, () => {

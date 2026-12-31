@@ -100,3 +100,52 @@ for (const aspecto of [390 / 844, 844 / 390])
       w.free()
     }
   })
+
+for (const aspecto of [390 / 844, 844 / 390]) {
+  test(
+    'a esfera atravessa o vão e respeita teto, copa, ponte, torre e interior • ' + aspecto,
+    () => {
+      const mundo = new MundoDasIlhas()
+      try {
+        const { body } = mundo.criarAvatar()
+        const camera = new PerspectiveCamera(47, aspecto, 0.09, 480)
+        const braco = bracoCamera(R, mundo, body)
+        const u = jogador()
+        const medir = (altura: number) => {
+          mundo.sincronizar()
+          braco.reset()
+          camera.position.set(0, altura, 6)
+          return braco.ajustar(camera, u, 1.4, 1 / 60)!
+        }
+        // Duas laterais independentes, com um vão de 70 cm entre elas.
+        for (const x of [-0.6, 0.6]) mundo.criarObstaculo(x, 2, 0.5, 3, 0, true, 0, 4, false)
+        expect(medir(1.4)).toBeCloseTo(6)
+        for (const [nome, base, altura, largura, profundidade, circular, interior, alvoY] of [
+          ['teto', 2.5, 0.2, 5, 4, false, true, 5],
+          ['copa', 2.6, 2, 3, 3, true, false, 5],
+          ['ponte', 2, 0.25, 4, 4, false, false, 3],
+          ['torre', 0, 12, 1.6, 1.6, true, false, 1.4],
+          ['interior', 0, 3, 3, 0.14, false, true, 1.4],
+        ] as const) {
+          const solido = mundo.criarObstaculo(
+            0,
+            3,
+            largura,
+            profundidade,
+            0,
+            interior,
+            base,
+            altura,
+            circular,
+          )
+          expect(medir(alvoY), nome).toBeLessThan(4.5)
+          expect(camera.position.z, nome).toBeGreaterThan(0.3)
+          mundo.removeCollider(solido, false)
+          expect(medir(alvoY), nome).toBeCloseTo(Math.hypot(6, alvoY - 1.4), 5)
+        }
+      } finally {
+        mundo.free()
+      }
+    },
+  )
+}
