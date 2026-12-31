@@ -191,5 +191,19 @@ Testes rodados aqui: `publication-authorizer.test.ts` 4/4, `publications.test.ts
 - `7e2bb556c0` Estúdio: a Ponte não fica parada quando o ambiente descarta a autorização da análise
 - `d0b524e760` Estúdio (e2e): a Ponte sai de "Atualizando os blocos…" depois de instalar o motor
 - `34597c0e84` Junta a origin/staging (`08d4e2e02e`)
+- `8e36891cc3` este recibo
+- `4b916f8918` tipos dos dois testes novos (o typecheck do primeiro run recusou)
+- `6724a2d029` Junta a origin/staging (`9fafcf61a7`)
 
-CI completo: ver a seção "Run do CI" abaixo.
+## Run do CI
+
+- Ref `qa/ponte-publicacoes-20261230-a` (`8e36891cc3`), run
+  [52865272097](https://github.com/informach/sistema-zero/actions/runs/52865272097): o
+  `typecheck-0` reprovou nos dois testes novos (`controller.cancellation.test.ts`: o projeto do
+  fixture sem o tipo do Clássico; `publication-authorizer.test.ts`: `allowed` alargado para
+  `boolean`). Corrigido em `4b916f8918`; run cancelado e ref apagada.
+- Ref `qa/ponte-publicacoes-20261230-b` (`6724a2d029`, com a `origin/staging` juntada), run
+  [52868620984](https://github.com/informach/sistema-zero/actions/runs/52868620984): **verde**, 60
+  jobs, o agregador `ci` com sucesso (`typecheck-0` a `-3`, `ci-estudio`, `ci-pacotes`,
+  `ci-banco`, `ci-multiplayer`, `ci-sandbox`, `ci-demais`, os e2e do Estúdio e do Multiplayer).
+  Só o `deploy-staging` foi pulado, como em toda ref `qa/`. Nenhuma falha de outra frente.
