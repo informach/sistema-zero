@@ -523,9 +523,9 @@ export function createMembersClient(
   // literal teria referência diferente por chamada → não deduparia). layout + home/
   // perfil pedem no mesmo render. Request-scoped (não cruza requests/usuários).
   const gamificationReadonlyCached = cache(
-    (withRanking: boolean): Promise<GatewayResponse<GamificationMeView>> =>
+    (withRanking: boolean, purpose?: 'required'): Promise<GatewayResponse<GamificationMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/me', {
-        ...homeReadOptions,
+        ...(purpose === 'required' && audience === 'kids' ? { timeoutMs: 5000 } : homeReadOptions),
         query: { audience, ...(withRanking ? { ranking: 'true' } : {}) },
       }),
   )
@@ -885,8 +885,10 @@ export function createMembersClient(
      */
     getGamificationReadonly(opts?: {
       withRanking?: boolean
+      /** O Meu Computador precisa da faixa para abrir e sincronizar o disco. */
+      purpose?: 'required'
     }): Promise<GatewayResponse<GamificationMeView>> {
-      return gamificationReadonlyCached(opts?.withRanking ?? false)
+      return gamificationReadonlyCached(opts?.withRanking ?? false, opts?.purpose)
     },
 
     /**
