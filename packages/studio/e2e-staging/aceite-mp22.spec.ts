@@ -52,7 +52,9 @@ const SALA_MINUTOS = Number(process.env.ACEITE_SALA_ABERTA_MIN ?? '10')
 /** Cada sala Python jogada pela tela. */
 const SALA_PYTHON_MINUTOS = Number(process.env.ACEITE_SALA_PYTHON_MIN ?? '3')
 /** Sufixo dos projetos criados neste run (o "Novo projeto" recusa nome repetido). */
-const RODADA = (process.env.GITHUB_RUN_ID ?? String(Date.now())).slice(-6)
+// O GitHub conserva o ID ao repetir a execução. A galeria já pode ter os nomes anteriores.
+const idDaRodada = (process.env.GITHUB_RUN_ID ?? String(Date.now())).slice(-6)
+const RODADA = `${idDaRodada}-${process.env.GITHUB_RUN_ATTEMPT ?? '1'}`
 
 /** As cores de cada vaga nos programas do laboratório (`multiplayer-python-authoring/program.ts`). */
 const CORES_DAS_VAGAS: Record<number, [number, number, number]> = {
