@@ -1,4 +1,5 @@
 import type { modosGeo, NoFluxo, Ponto } from '@sistemazero/core/activity-games/simulador'
+import type { Folha, Pasta, Quadro } from '../realizador/modelo'
 import type { Editor } from './catalogo'
 
 export type Pagina = {
@@ -20,6 +21,9 @@ export type Marca = {
   preencher?: boolean
 }
 export type Dados = {
+  html?: string
+  folhas?: Folha[]
+  quadros?: Quadro[]
   titulo?: string
   texto?: string
   negrito?: boolean
@@ -56,10 +60,11 @@ export type Arquivo = Versao & {
   tipo: Editor
   nome: string
   pasta: string
+  favorito?: boolean
   lixo?: boolean
   versoes: Versao[]
 }
-export type Disco = { arquivos: Arquivo[]; pastas: string[] }
+export type Disco = { diretorios?: Pasta[]; arquivos: Arquivo[]; pastas: string[] }
 export const pagina = (): Pagina => ({ titulo: '', texto: '', notas: '' })
 export function criar(
   tipo: Editor,
@@ -69,8 +74,8 @@ export function criar(
 ): Arquivo {
   let i = 1
   const raiz = sugestao || tipo
-  let nome = sugestao || raiz + ' 1'
-  while (arquivos.some((f) => f.nome === nome)) nome = raiz + ' ' + ++i
+  let nome = sugestao || `${raiz} 1`
+  while (arquivos.some((f) => f.nome === nome)) nome = `${raiz} ${++i}`
   return { id: crypto.randomUUID(), tipo, nome, pasta: '', dados, data: Date.now(), versoes: [] }
 }
 export const rotulo = (f: Arquivo) => f.nome.trim() || f.tipo
@@ -83,7 +88,7 @@ export function dependentes(f: Arquivo, arquivos: Arquivo[]) {
   )
 }
 export function copia(f: Arquivo, arquivos: Arquivo[], dados = f.dados) {
-  return { ...criar(f.tipo, arquivos, dados, rotulo(f) + ' • cópia'), pasta: f.pasta }
+  return { ...criar(f.tipo, arquivos, dados, `${rotulo(f)} • cópia`), pasta: f.pasta }
 }
 export type Ferramenta = {
   n: number

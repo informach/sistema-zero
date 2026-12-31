@@ -25,8 +25,41 @@ const ponto = z.tuple([numero, numero]),
   pontos = z.array(ponto).min(3).max(8)
 const grade = z.array(z.array(texto).min(1).max(26)).min(1).max(201)
 const cor = z.string().regex(/^#[0-9a-f]{6}$/i)
+const formato = z
+  .object({
+    bold: z.boolean(),
+    italic: z.boolean(),
+    color: z.union([cor, z.literal('')]),
+    background: z.union([cor, z.literal('')]),
+    textAlign: z.enum(['left', 'right', 'center']),
+    number: z.enum(['currency', 'plain', 'percent']),
+  })
+  .partial()
+  .strict()
+const folha = z
+  .object({
+    name: texto,
+    rows: z.array(z.array(texto).max(26)).max(201),
+    format: z.record(z.string().regex(/^[A-Z]\d{1,3}$/), formato),
+  })
+  .strict()
+const quadro = z
+  .object({
+    title: texto,
+    body: texto,
+    layout: numero.int().min(0).max(3),
+    theme: numero.int().min(0).max(4),
+    notes: texto,
+    image: texto.refine((v) => !v || /^data:image\/(?:png|jpeg|webp|gif|svg\+xml);/i.test(v)),
+    center: z.boolean().optional(),
+    size: numero.min(1).max(20).optional(),
+  })
+  .strict()
 const arquivoDados = z
   .object({
+    html: texto,
+    folhas: z.array(folha).min(1),
+    quadros: z.array(quadro).min(1),
     titulo: texto,
     texto,
     negrito: z.boolean(),
@@ -97,12 +130,27 @@ const arquivoDados = z
 const versaoArquivo = z.object({ data: numero, dados: arquivoDados }).strict()
 const discoSchema = z
   .object({
+    diretorios: z
+      .array(
+        z
+          .object({
+            id: texto.min(1),
+            name: texto,
+            parent: texto,
+            time: numero,
+            star: z.boolean().optional(),
+            trash: z.boolean().optional(),
+          })
+          .strict(),
+      )
+      .optional(),
     pastas: z.array(texto),
     arquivos: z.array(
       versaoArquivo.extend({
         id,
         nome: texto,
         pasta: texto,
+        favorito: z.boolean().optional(),
         lixo: z.boolean().optional(),
         tipo: z.enum(['Desenho', 'Texto', 'Slides', 'Geometria', 'Fluxograma', 'Planilha']),
         versoes: z.array(versaoArquivo).max(12),
@@ -138,7 +186,7 @@ export function rotaDoDisco(
         process.env.RAILWAY_ENVIRONMENT_ID ?? 'local',
         publico,
         encodeURIComponent(aluno.learnerId),
-        arquivo + '.json.gz',
+        `${arquivo}.json.gz`,
       ].join('/')
     const key = publico === 'kids' ? caminho('v2', 'perfil') : caminho('v1', banda)
     const tag = req.headers.get('x-sz-revisao')

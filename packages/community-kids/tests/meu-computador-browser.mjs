@@ -127,11 +127,11 @@ async function abrirPessoal(page, nome) {
 }
 async function conferirPlanilha(page) {
   await abrirPessoal(page, 'Planilha')
-  const cabecalho = page.locator('.kz-pc-tabela th').first()
+  const cabecalho = page.locator('.kz-pc-tabela th, .kz-suite .kz-suite-board th').first()
   await cabecalho.waitFor()
   await page.evaluate(() => document.fonts.ready)
   const fixo = await cabecalho.evaluate(async (th) => {
-    const grade = th.closest('.kz-pc-tabela')
+    const grade = th.closest('.kz-pc-tabela, .kz-suite .kz-suite-board')
     const texto = document.createRange()
     texto.selectNodeContents(th)
     if (texto.getClientRects().length !== 1) return false
