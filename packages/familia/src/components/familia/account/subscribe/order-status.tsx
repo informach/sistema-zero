@@ -17,6 +17,7 @@ import {
   openPix,
   phaseCopy,
 } from '@/lib/family-subscribe'
+import { nomeDaCompra } from '@/lib/nome-da-compra'
 
 /**
  * O andamento do pedido pela conta: a fase (Pix a pagar, em andamento, liberando, liberada,
@@ -117,7 +118,7 @@ export function OrderStatus({
             className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
           >
             <span className="flex min-w-0 flex-col">
-              <span className="font-bold">{component.description}</span>
+              <span className="font-bold">{nomeDaCompra(component.description)}</span>
               {component.delivered && component.period ? (
                 <span className="text-muted-foreground text-sm">
                   {component.period.endsAt

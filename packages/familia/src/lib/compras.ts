@@ -2,6 +2,7 @@ import type { GrantSource } from '@sistemazero/core/access-rights'
 import { familyGraceAccessEnd } from '@sistemazero/core/family-commerce'
 import { confirmarHref } from '@/lib/confirmar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { nomeDaCompra } from '@/lib/nome-da-compra'
 import {
   type FamilySubscriptionItemView,
   type FamilySubscriptionsView,
@@ -251,7 +252,11 @@ export function descricaoDaCompra(compra: {
   description?: string | null
   kind?: PaymentKind
 }): string {
-  return compra.description ?? (compra.kind ? COMPRA_POR_TIPO[compra.kind] : 'Compra')
+  return compra.description != null
+    ? nomeDaCompra(compra.description)
+    : compra.kind
+      ? COMPRA_POR_TIPO[compra.kind]
+      : 'Compra'
 }
 
 /**
