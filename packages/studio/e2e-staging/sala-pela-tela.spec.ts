@@ -50,11 +50,16 @@ import { mascarar, type Pessoa } from './staging'
  * Antes de 31/12/2026 a CSP dos apps recusava o socket da borda (`connect-src 'self' https:`); o
  * `multiplayerConnectSrc` (member-shell) acrescenta a origem WSS de `MULTIPLAYER_SOCKET_URL`.
  *
- * Grupos (`ACEITE_GRUPO`): `javascript` (os cinco motores JS, com os projetos de
- * `projetos-sala.ts`), `python` (os cinco motores Python, criados pela tela) ou `todos`.
+ * O grupo (`ACEITE_GRUPO`) é `javascript` (os cinco motores JS, com os projetos de
+ * `projetos-sala.ts`), `python` (os cinco Python, criados pela tela), o começo do item de um motor
+ * (`mp38`) ou `todos`. Sem ele, vem da ref do workflow: `qa/aceite-staging-sala-tela-js-*`,
+ * `-py-*` ou `-mp38-*`.
  */
 
-const GRUPO = process.env.ACEITE_GRUPO ?? 'todos'
+const DA_REF = /sala-tela-(js|py|mp\d{2})-/.exec(process.env.GITHUB_REF_NAME ?? '')?.[1]
+const GRUPO =
+  process.env.ACEITE_GRUPO ??
+  (DA_REF === 'js' ? 'javascript' : DA_REF === 'py' ? 'python' : (DA_REF ?? 'todos'))
 const MINUTOS = Number(process.env.ACEITE_SALA_TELA_MIN ?? '3')
 
 type Posicao = readonly [number, number]
@@ -71,7 +76,12 @@ interface Tela {
 interface Leitor {
   readonly limiar: number
   posicao(tela: Tela, vaga: number): Promise<Posicao | null>
-  reconhecer?(tela: Tela, vaga: number, mover: () => Promise<() => Promise<void>>): Promise<Json>
+  reconhecer?(
+    tela: Tela,
+    vaga: number,
+    mover: () => Promise<() => Promise<void>>,
+    propria: () => Promise<Posicao | null>,
+  ): Promise<Json>
 }
 
 // ── Leitores.
@@ -108,8 +118,8 @@ const leitorJs = (limiar: number): Leitor => ({ limiar, posicao: posicaoDoProjet
 /**
  * Mundo 3D: a própria pessoa pelo projeto; a outra pela cena do motor. O `three` avisa as cenas que
  * cria ao gancho das ferramentas dele (`__THREE_DEVTOOLS__`), que o aceite põe em cada quadro antes
- * de carregar; a réplica da outra pessoa é o objeto que anda quando só ela aperta a seta (os que se
- * mexem sozinhos, medidos antes com ninguém apertando, ficam de fora).
+ * de carregar; a réplica da outra pessoa é o objeto que anda quando só ela aperta a seta. O que se
+ * mexe sozinho (medido antes, 3 s com ninguém apertando) só conta se andar bem mais do que andava.
  */
 function leitorMundo3d(): Leitor {
   const reconhecidos = new Map<string, string>()
@@ -147,7 +157,7 @@ function leitorMundo3d(): Leitor {
         }, uuid)
         .catch(() => null)
     },
-    async reconhecer(tela, vaga, mover) {
+    async reconhecer(tela, vaga, mover, propria) {
       const quadro = await quadroDaCena(tela)
       if (!quadro) throw new Error(`A tela da ${tela.nome} não tem cena do three para ler.`)
       const fotografar = () =>
@@ -182,27 +192,31 @@ function leitorMundo3d(): Leitor {
               const d = Math.hypot((e[12] ?? 0) - (antes[0] ?? 0), (e[14] ?? 0) - (antes[2] ?? 0))
               if (d > l) saida.push({ uuid: o.uuid, tipo: o.type, d })
             })
-          return saida.sort((a, b) => b.d - a.d).slice(0, 40)
+          return saida.sort((a, b) => b.d - a.d)
         }, limiar)
       // Com ninguém apertando, o que se mexe sozinho (efeitos, nuvens) fica de fora.
       const objetos = await fotografar()
       await tela.pessoa.page.waitForTimeout(3_000)
-      const sozinhos = new Set((await andaram(0.02)).map((o) => o.uuid))
+      const sozinhos = new Map((await andaram(0.005)).map((o) => [o.uuid, o.d]))
       await fotografar()
+      const daOutraAntes = await propria()
       const inicio = performance.now()
       const parar = await mover()
+      let vistos: { uuid: string; tipo: string; d: number }[] = []
       try {
         let achado: { uuid: string; tipo: string; d: number } | undefined
-        await expect
-          .poll(
-            async () => {
-              achado = (await andaram(0.3)).find((o) => !sozinhos.has(o.uuid))
-              return Boolean(achado)
-            },
-            { timeout: 20_000, intervals: [150, 250, 400] },
+        const prazo = performance.now() + 20_000
+        while (!achado && performance.now() < prazo) {
+          await tela.pessoa.page.waitForTimeout(250)
+          vistos = await andaram(0.3)
+          achado = vistos.find((o) => o.d > 3 * (sozinhos.get(o.uuid) ?? 0) + 0.1)
+        }
+        if (!achado) {
+          const daOutraDepois = await propria()
+          throw new Error(
+            `Nada andou na cena da ${tela.nome} com a outra pessoa apertando a seta (${objetos} objetos, ${sozinhos.size} se mexem sozinhos; os que andaram: ${JSON.stringify(vistos.slice(0, 8).map((o) => ({ tipo: o.tipo, d: Number(o.d.toFixed(2)), sozinho: Number((sozinhos.get(o.uuid) ?? 0).toFixed(2)) })))}; a outra pessoa na própria tela: ${JSON.stringify(daOutraAntes)} -> ${JSON.stringify(daOutraDepois)}).`,
           )
-          .toBe(true)
-        if (!achado) throw new Error('Nada andou na cena.')
+        }
         reconhecidos.set(chave(tela, vaga), achado.uuid)
         return { objetos, sozinhos: sozinhos.size, tipo: achado.tipo, ms: ms(inicio) }
       } finally {
@@ -610,11 +624,16 @@ async function salaPelaTela(motor: Motor, equipe: Pessoa, convidada: Pessoa, min
           })
           .toBe(true)
         if (leitor.reconhecer && !(await leitor.posicao(tela, vagaDe(outra)))) {
-          reconhecimento[tela.nome] = await leitor.reconhecer(tela, vagaDe(outra), async () => {
-            await focarTela(outra.iframe)
-            await outra.pessoa.page.keyboard.down('ArrowRight')
-            return () => outra.pessoa.page.keyboard.up('ArrowRight')
-          })
+          reconhecimento[tela.nome] = await leitor.reconhecer(
+            tela,
+            vagaDe(outra),
+            async () => {
+              await focarTela(outra.iframe)
+              await outra.pessoa.page.keyboard.down('ArrowRight')
+              return () => outra.pessoa.page.keyboard.up('ArrowRight')
+            },
+            () => leitor.posicao(outra, vagaDe(outra)),
+          )
         }
         await expect
           .poll(async () => Boolean(await leitor.posicao(tela, vagaDe(outra))), {
@@ -752,7 +771,9 @@ async function salaPelaTela(motor: Motor, equipe: Pessoa, convidada: Pessoa, min
 
 test.describe.configure({ mode: 'default' })
 
-for (const motor of MOTORES.filter((m) => GRUPO === 'todos' || m.grupo === GRUPO))
+for (const motor of MOTORES.filter(
+  (m) => GRUPO === 'todos' || m.grupo === GRUPO || m.item.startsWith(`${GRUPO}-`),
+))
   test(`${motor.nome}: a sala online pela tela, com duas pessoas jogando`, async ({ browser }) => {
     test.setTimeout((14 + MINUTOS) * 60_000)
     const evidencia: Json = { motor: motor.nome, minutos: MINUTOS }
