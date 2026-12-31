@@ -11,7 +11,7 @@ import { loteDaObra } from './entrada'
 import { type Aresta, arestasDaAbertura, chaveDaAresta, chavesDosTrechos } from './grade'
 import { type Celula, chaveDaCelula, type Lote, naArea, noFixo, ocupante } from './lote'
 import type { Resultado } from './obra'
-import { celulasDoObjeto } from './projeto-azul'
+import { celulasDoObjeto } from './ocupacao'
 
 /**
  * Os móveis da cozinha, da sala e do banheiro no modo Construir (V20, 30/10/2026): a arte de

@@ -34,6 +34,24 @@ beforeEach(() => {
   meUnavailable = false
   network.length = 0
 })
+let originReads = 0
+let unavailableOrigin = false
+beforeEach(() => {
+  originReads = 0
+  unavailableOrigin = false
+})
+mock.module('@/server/shell-context', () => ({
+  shell: {
+    gateway: {
+      gatewayFetch: async (path: string, options: { method: string }) => {
+        expect(path).toBe('/referrals/me/family-origin')
+        expect(options.method).toBe('GET')
+        originReads++
+        return unavailableOrigin ? { status: 503 } : { status: 200, body: { code: 'origem-qa' } }
+      },
+    },
+  },
+}))
 mock.module('server-only', () => ({}))
 mock.module('@/server/session', () => ({ getSession: async () => session }))
 mock.module('@/server/auth', () => ({
@@ -49,7 +67,7 @@ mock.module('@/server/auth', () => ({
 let cabecalhos: Record<string, string> = {}
 mock.module('next/headers', () => ({ headers: async () => new Headers(cabecalhos) }))
 const page = (await import('../../src/app/(checkout)/conta/assinar/page')).default
-const renderPage = async (pedido?: string | string[], de?: string) =>
+const renderPage = async (pedido?: string | string[], de?: string, indicacao?: string) =>
   renderToStaticMarkup(
     await page({
       searchParams: Promise.resolve({
@@ -57,6 +75,7 @@ const renderPage = async (pedido?: string | string[], de?: string) =>
         ...(de === undefined ? {} : { de }),
         plano: 'anual',
         porta: 'pais',
+        indicacao,
       }),
     }),
   )
@@ -72,6 +91,7 @@ test('pedido válido abre acompanhamento sem preparar família, inclusive sem le
     expect(html).not.toContain(orderId)
     expect(network).toEqual([])
   }
+  expect(originReads).toBe(0)
   expect(meReads).toBe(2)
 })
 test('novo pedido ou identificador inválido continua exigindo setup explícito, sem mutação SSR', async () => {
@@ -106,6 +126,7 @@ test('pedido na URL não ultrapassa a guarda regular própria da página', async
     expect(html).toContain('A assinatura é feita na conta do próprio adulto')
     expect(html).not.toContain('Conferindo o seu pedido…')
     expect(html).not.toContain('Preparar sua família')
+    expect(originReads).toBe(0)
     expect(meReads).toBe(0)
     expect(network).toEqual([])
   }
@@ -130,4 +151,15 @@ test('fora da moldura: "Voltar" vai ao `de`, ao Referer da mesma origem ou a Com
   html = await renderPage(undefined, 'https://outro.example/x')
   expect(html).toContain('href="/conta/compras"')
   cabecalhos = {}
+})
+
+test('só consulta a origem para um pedido novo sem link e não perde a indicação se o serviço não responder', async () => {
+  await renderPage(undefined, undefined, 'link-qa')
+  expect(originReads).toBe(0)
+  await renderPage()
+  expect(originReads).toBe(1)
+  unavailableOrigin = true
+  expect(await renderPage()).toContain('Atualize a página')
+  expect(originReads).toBe(3)
+  expect(network).toEqual([])
 })

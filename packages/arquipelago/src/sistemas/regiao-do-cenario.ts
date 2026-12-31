@@ -1,4 +1,4 @@
-import { Plane, Vector3 } from 'three'
+import { planoEntre } from '../geometria/regiao'
 import { ARQUIPELAGO, ilhaDoArquipelago, type TerritorioId } from './geografia-do-arquipelago'
 
 /** Limites entre os centros já aprovados; não altera costa, relevo, tamanho ou localização.
@@ -6,17 +6,7 @@ import { ARQUIPELAGO, ilhaDoArquipelago, type TerritorioId } from './geografia-d
 export function regiaoDoCenario(id: TerritorioId) {
   const ilha = ilhaDoArquipelago(id)
   const planos = ARQUIPELAGO.filter((i) => i.id !== id).map((vizinha) => {
-    const normal = new Vector3(
-      ilha.centro.x - vizinha.centro.x,
-      0,
-      ilha.centro.z - vizinha.centro.z,
-    ).normalize()
-    const meio = new Vector3(
-      (ilha.centro.x + vizinha.centro.x) / 2,
-      0,
-      (ilha.centro.z + vizinha.centro.z) / 2,
-    )
-    return new Plane(normal, -normal.dot(meio))
+    return planoEntre(ilha.centro, vizinha.centro)
   })
   function contem(x: number, z: number) {
     if (!Number.isFinite(x) || !Number.isFinite(z)) return false

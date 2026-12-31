@@ -1,6 +1,4 @@
-// O primeiro tsc verifica o pacote TS inteiro com strict e noUncheckedIndexedAccess.
-// Aqui verificamos também o JavaScript em migração, com resolução dos módulos
-// reais e todos os diagnósticos de sintaxe, de tipos inferidos e de nulidade.
+// O tsc verifica o pacote inteiro. Impedir o retorno de exceções por arquivo.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,16 +7,8 @@ import ts from 'typescript'
 const pacote = fileURLToPath(new URL('../', import.meta.url))
 const raiz = join(pacote, 'src/aventura')
 const arquivos = readdirSync(raiz, { recursive: true, encoding: 'utf8' })
-  .filter((f) => f.endsWith('.js'))
-  .sort()
-const lista = readFileSync(new URL('./migracao-aventura.txt', import.meta.url), 'utf8').trim()
-if (
-  arquivos
-    .map((f) => f.replaceAll('\\', '/'))
-    .sort()
-    .join('\n') !== lista
-)
-  throw Error('Use TypeScript nos módulos novos. Remova da lista os módulos já migrados.')
+const legado = arquivos.filter((f) => /\.[cm]?jsx?$/.test(f))
+if (legado.length) throw Error('A Aventura exige TypeScript. Revise ' + legado.join(', '))
 const formatar = {
   getCurrentDirectory: () => pacote,
   getNewLine: () => '\n',
@@ -36,29 +26,16 @@ const config = ts.getParsedCommandLineOfConfigFile(
 )
 if (!config || !config.options.strict || !config.options.noUncheckedIndexedAccess)
   throw Error('Mantenha a verificação estrita do pacote.')
-const programa = ts.createProgram(
-  [...arquivos.map((f) => join(raiz, f)), ...config.fileNames.filter((f) => f.endsWith('.d.ts'))],
-  {
-    ...config.options,
-    checkJs: true,
-    // Exceções restritas aos JS enumerados acima. A assinatura de cada módulo
-    // migrado e todos os acessos em TS continuam sob o primeiro tsc.
-    noImplicitAny: false,
-    noUncheckedIndexedAccess: false,
-  },
-)
-const erros = [
-  ...config.errors,
-  ...programa.getOptionsDiagnostics(),
-  ...programa.getGlobalDiagnostics(),
-]
-for (const arquivo of arquivos) {
-  const fonte = programa.getSourceFile(join(raiz, arquivo))
-  if (!fonte || fonte.isDeclarationFile || /@ts-(?:nocheck|ignore|expect-error)/.test(fonte.text))
-    throw Error('Módulo sem verificação completa: ' + arquivo)
-  erros.push(...programa.getSyntacticDiagnostics(fonte), ...programa.getSemanticDiagnostics(fonte))
+if (config.options.noImplicitAny === false || config.errors.length)
+  throw Error('Confira os tipos implícitos e o tsconfig do pacote')
+const verificados = new Set(config.fileNames)
+const fontes = arquivos.filter((f) => /\.tsx?$/.test(f))
+for (const arquivo of fontes) {
+  const caminho = join(raiz, arquivo)
+  if (
+    !verificados.has(caminho) ||
+    /@ts-(?:nocheck|ignore|expect-error)/.test(readFileSync(caminho, 'utf8'))
+  )
+    throw Error('Módulo fora da verificação estrita ' + arquivo)
 }
-if (erros.length) {
-  console.error(ts.formatDiagnostics(erros, formatar))
-  process.exitCode = 1
-} else console.log(arquivos.length, 'módulos JS da aventura conferidos com checkJs')
+console.log(fontes.length, 'módulos da Aventura sob verificação estrita')

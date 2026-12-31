@@ -48,7 +48,7 @@ function laboratorio(exercicio) {
     w.free()
   }
 }
-test('10 s a 30, 60 e 120 Hz com o mesmo salto e a mesma distância', () => {
+test('10 s a 30, 60, 90, 120 e 144 Hz com o mesmo salto e a mesma distância', () => {
   const repetir = (fps) =>
     laboratorio(({ u, andar }) => {
       const r = relogio()
@@ -65,7 +65,7 @@ test('10 s a 30, 60 e 120 Hz com o mesmo salto e a mesma distância', () => {
       return [u.x, pico]
     })
   const referencia = repetir(60)
-  for (const f of [30, 120]) expect(repetir(f)).toEqual(referencia)
+  for (const f of [30, 90, 120, 144]) expect(repetir(f)).toEqual(referencia)
 })
 test('100 bordas, inclusive comandos mantidos e zona morta', () => {
   const c = controleAnalogico()

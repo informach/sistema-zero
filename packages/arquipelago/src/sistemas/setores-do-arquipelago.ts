@@ -1,4 +1,4 @@
-import { ShapeUtils, Vector2 } from 'three'
+import { triangularRecorte } from '../geometria/recorte'
 import { RECORTE_DA_COLINA } from './colina-da-faisca'
 import { alturaDoTerritorio, type IlhaDoArquipelago } from './geografia-do-arquipelago'
 import { LAGO_DA_FAISCA } from './lago-da-faisca'
@@ -146,15 +146,7 @@ export function malhaDoSetor(
       indices.push(a, b, a + 1, a + 1, b, b + 1)
     }
   if (temRecorte) {
-    const r = recorte,
-      borda: Vector2[] = []
-    for (let x = r.minX; x < r.maxX; x += passo) borda.push(new Vector2(x, r.minZ))
-    for (let z = r.minZ; z < r.maxZ; z += passo) borda.push(new Vector2(r.maxX, z))
-    for (let x = r.maxX; x > r.minX; x -= passo) borda.push(new Vector2(x, r.maxZ))
-    for (let z = r.maxZ; z > r.minZ; z -= passo) borda.push(new Vector2(r.minX, z))
-    const furo = abertura!.furo.map((p) => new Vector2(p.x, p.z))
-    const faces = ShapeUtils.triangulateShape(borda, [furo]),
-      pontos = [...borda, ...furo]
+    const { faces, pontos } = triangularRecorte(recorte, passo, abertura!.furo)
     const base = vertices.length / 3,
       adicionais = pontos.flatMap((p) => [p.x, alturaDoTerritorio(ilha, p.x, p.y), p.y])
     for (const face of faces) {

@@ -66,8 +66,8 @@ export function importsDe(texto: string): string[] {
  * `import()` e `require()` contam. Um `import { type A } from` continua contando (sob
  * `verbatimModuleSyntax` ele sobra como `import {} from`, que carrega o módulo).
  */
-export function importsQueRodam(texto: string): string[] {
-  const fonte = ts.createSourceFile('modulo.ts', texto, ts.ScriptTarget.Latest, true)
+export function importsQueRodam(texto: string, arquivo = 'modulo.ts'): string[] {
+  const fonte = ts.createSourceFile(arquivo, texto, ts.ScriptTarget.Latest, true)
   const rodam = new Set<string>()
   const visitar = (no: ts.Node) => {
     if (
@@ -263,4 +263,52 @@ describe('fronteira do jogo', () => {
     }
     expect(fora).toEqual([])
   }, 60_000)
+})
+
+test('o cliente e o Worker têm grafo executável acíclico e regras sem apresentação', () => {
+  const raiz = join(import.meta.dir, '..', 'src')
+  const fontes = new Set(arquivos(raiz).map((f) => relative(raiz, f).replaceAll('\\', '/')))
+  const grafo = new Map<string, string[]>()
+  const erros = new Set<string>()
+  for (const id of fontes) {
+    const fonte = readFileSync(join(raiz, id), 'utf8')
+    const deps: string[] = []
+    const puro = /^(?:engine|aventura\/regras|sistemas)\//.test(id)
+    if (puro && /\b(?:window|document|localStorage)\./.test(fonte)) erros.add(id + ' → DOM')
+    for (const nome of importsQueRodam(fonte, id)) {
+      if (puro && /^(?:three|react|@react-three|@dimforge)(?:\/|$)/.test(nome))
+        erros.add(id + ' → ' + nome)
+      if (!nome.startsWith('.')) continue
+      const caminho = join(dirname(id), nome).replaceAll('\\', '/')
+      const alvo = ['', '.ts', '.tsx', '.js', '/index.ts', '/index.tsx', '/index.js']
+        .map((s) => caminho + s)
+        .find((f) => fontes.has(f))
+      if (!alvo) continue
+      // Configurações, medidas numéricas e dados exportados pela arte.
+      const dados = [
+        'mundo/medidas.ts',
+        'mundo/mundo-do-jogo.ts',
+        'mundo/mundo-escolhido.ts',
+        'mundo/faisca/arte.generated.ts',
+      ]
+      if (
+        puro &&
+        !dados.includes(alvo) &&
+        /^(?:mundo|interface|personagem|aventura\/apresentacao|plataforma)\//.test(alvo)
+      )
+        erros.add(id + ' → ' + alvo)
+      if (id.startsWith('engine/') && !alvo.startsWith('engine/')) erros.add(id + ' → ' + alvo)
+      deps.push(alvo)
+    }
+    grafo.set(id, deps)
+  }
+  const vistos = new Set<string>()
+  function visitar(id: string, pilha: string[]) {
+    if (pilha.includes(id)) erros.add([...pilha.slice(pilha.indexOf(id)), id].join(' → '))
+    if (vistos.has(id)) return
+    vistos.add(id)
+    for (const dep of grafo.get(id) ?? []) visitar(dep, [...pilha, id])
+  }
+  for (const id of fontes) visitar(id, [])
+  expect([...erros]).toEqual([])
 })

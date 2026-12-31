@@ -153,3 +153,26 @@ export async function criarArmazemDeSalvamento(
     },
   }
 }
+
+/** Uma cadeia por sessão. A próxima tentativa também roda após falha de armazenamento. */
+export function escritaSequencial(
+  armazem: Pick<ArmazemDeSalvamento, 'gravar'>,
+  falha: (erro: unknown) => void,
+  sucesso: () => void,
+) {
+  let gravacao = Promise.resolve()
+  return {
+    aguardar: () => gravacao,
+    gravar(dado: RascunhoDoJogo | null) {
+      gravacao = gravacao.then(async () => {
+        try {
+          await armazem.gravar(dado)
+          sucesso()
+        } catch (erro) {
+          falha(erro)
+        }
+      })
+      return gravacao
+    },
+  }
+}

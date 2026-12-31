@@ -1,5 +1,6 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
-import { Elysia } from 'elysia'
+import { sanitizeReferralCode } from '@sistemazero/core/referrals'
+import { Elysia, t } from 'elysia'
 import type {
   AmbassadorAdminService,
   AmbassadorView,
@@ -96,7 +97,52 @@ export function meRoutes(deps: MeRoutesDeps) {
     return body
   }
 
+  // Mesmo prazo da origem de navegação do funil. Só um link explícito renova o prazo.
+  async function familyOrigin(headers: Record<string, string | undefined>, input?: string) {
+    const id = identity(headers)
+    if (id.impersonated) throw new ForbiddenError('Use a própria conta para consultar a indicação.')
+    const now = new Date()
+    const value = sanitizeReferralCode(input)
+    const record =
+      input === undefined
+        ? await deps.repo.findFamilyOrigin(id.accountUserId, now)
+        : value
+          ? await deps.repo.findCodeByCode(value)
+          : null
+    if (
+      record?.status !== 'active' ||
+      record.ownerKind !== 'ambassador' ||
+      record.audience !== 'kids' ||
+      !record.ambassadorId
+    )
+      return { code: null }
+    const owner = await deps.repo.findAmbassadorById(record.ambassadorId)
+    if (
+      owner?.status !== 'active' ||
+      owner.accountUserId === id.accountUserId ||
+      owner.email === id.email.trim().toLowerCase()
+    )
+      return { code: null }
+    if (value)
+      await deps.repo.rememberFamilyOrigin(
+        id.accountUserId,
+        record.id,
+        new Date(now.getTime() + 30 * 86400000),
+      )
+    return { code: record.code }
+  }
+
   return new Elysia({ prefix: '/referrals/me' })
+    .get('/family-origin', ({ headers, set }) => {
+      set.headers['cache-control'] = 'private, no-store'
+      return familyOrigin(headers)
+    })
+    .post('/family-origin', ({ headers, body }) => familyOrigin(headers, body.code), {
+      body: t.Object(
+        { code: t.String({ minLength: 4, maxLength: 32 }) },
+        { additionalProperties: false },
+      ),
+    })
     .get('/ambassador', async ({ headers }) => {
       const id = identity(headers)
       return enrolledView(id.accountUserId, id.impersonated)
