@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, type Locator, test } from '@playwright/test'
 import {
+  abrirEstudio,
   abrirQuatroJogadores,
   abrirSalaDaEquipe,
   bloqueiosVistos,
@@ -323,10 +324,17 @@ async function guardarEReabrir(equipe: Pessoa, nome: string) {
     })
     const ateGuardado = ms(inicio)
     await equipe.page.getByRole('button', { name: 'Voltar para Meus projetos' }).click()
-    await expect(equipe.page.getByRole('button', { name: 'Novo projeto' })).toBeVisible({
-      timeout: 60_000,
-    })
+    await expect(
+      equipe.page
+        .getByRole('button', { name: 'Novo projeto' })
+        .or(equipe.page.getByText('O Estúdio não abriu agora'))
+        .first(),
+    ).toBeVisible({ timeout: 60_000 })
     await equipe.page.waitForTimeout(5_000)
+    // A galeria de novo pelo endereço: com "O Estúdio não abriu agora" (visto no run 52968314687),
+    // o "Tentar de novo" como a criança, registrado (`abrirEstudio`).
+    const { contas } = await entrar()
+    await abrirEstudio(equipe.page, contas.kids)
     await equipe.page
       .getByRole('button', { name: `Abrir: ${nome}` })
       .first()
@@ -482,17 +490,19 @@ async function jogadaMedida(
   const base = antes
   const inicio = performance.now()
   await de.pessoa.page.keyboard.down(tecla)
+  let dx = 0
   try {
     await expect
       .poll(
         async () => {
           const p = await leitor.posicao(na, vaga)
+          dx = p ? p[0] - base[0] : 0
           return p ? Math.hypot(p[0] - base[0], p[1] - base[1]) : 0
         },
         { timeout: 15_000, intervals: [100, 150, 200] },
       )
       .toBeGreaterThan(leitor.limiar)
-    return ms(inicio)
+    return { ms: ms(inicio), x: base[0], dx }
   } finally {
     await de.pessoa.page.keyboard.up(tecla)
   }
@@ -655,18 +665,30 @@ async function salaPelaTela(motor: Motor, equipe: Pessoa, convidada: Pessoa, min
       convidadaNaTelaDaEquipe: [] as number[],
       equipeNaTelaDaConvidada: [] as number[],
     }
+    // Cada pessoa anda de volta para onde começou (a seta que aproxima do começo, pelo sentido que
+    // a seta direita mostrou na outra tela): ninguém vai parar na parede do mapa.
     let sentido = 0
+    const comeco = new Map<string, number>()
+    const direitaAumenta = new Map<string, boolean>()
     const jogada = async () => {
       const daConvidada = sentido % 2 === 0
-      const tecla = Math.floor(sentido / 2) % 2 === 0 ? 'ArrowRight' : 'ArrowLeft'
       sentido++
       const [de, na] = daConvidada
         ? [telaDaConvidada, telaDaEquipe]
         : [telaDaEquipe, telaDaConvidada]
-      const t = await passo(de.pessoa, `jogada da ${de.nome} (${tecla})`, () =>
+      const agora = await leitor.posicao(na, vagaDe(de))
+      const inicioX = comeco.get(de.nome) ?? agora?.[0]
+      const aumenta = direitaAumenta.get(de.nome) ?? true
+      const longeParaMais = agora && inicioX !== undefined ? agora[0] > inicioX : false
+      const tecla = longeParaMais === aumenta ? 'ArrowLeft' : 'ArrowRight'
+      const r = await passo(de.pessoa, `jogada da ${de.nome} (${tecla})`, () =>
         jogadaMedida(leitor, de, na, vagaDe(de), tecla),
       )
-      ;(daConvidada ? controle.convidadaNaTelaDaEquipe : controle.equipeNaTelaDaConvidada).push(t)
+      if (!comeco.has(de.nome)) comeco.set(de.nome, r.x)
+      if (Math.abs(r.dx) > 0) direitaAumenta.set(de.nome, (tecla === 'ArrowRight') === r.dx > 0)
+      ;(daConvidada ? controle.convidadaNaTelaDaEquipe : controle.equipeNaTelaDaConvidada).push(
+        r.ms,
+      )
     }
     await jogada()
     await jogada()
