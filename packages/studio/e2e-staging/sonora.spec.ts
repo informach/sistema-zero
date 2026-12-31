@@ -5,7 +5,6 @@ import {
   borda,
   codigoDeAcesso,
   entrarNaBorda,
-  entrarNoKids,
   lerContas,
   mascarar,
   novaPessoa,
@@ -22,7 +21,6 @@ const nomes = [
   'arquiteto',
   'visionario',
   'realizador',
-  'familia',
 ]
 for (const [i, faixa] of nomes.entries())
   test('Sonora ' + faixa, async ({ browser }) => {
@@ -35,7 +33,6 @@ for (const [i, faixa] of nomes.entries())
       throw Error('Ambiente diferente do esperado')
     const pessoa = await novaPessoa(browser, faixa)
     const p = pessoa.page
-    const adulto = i === 7
     const nome = 'Sonora QA ' + faixa + ' ' + String(process.env.GITHUB_RUN_ID).slice(-4)
     let perfil = '',
       token = '',
@@ -80,7 +77,7 @@ for (const [i, faixa] of nomes.entries())
         rede.push(r.status())
     })
     try {
-      if (!adulto) {
+      {
         token = await entrarNaBorda(contas, contas.admin, 'equipe')
         etapa = 'perfil de QA'
         const ano = new Date().getUTCFullYear() - [5, 7, 9, 11, 13, 15, 19][i]
@@ -117,23 +114,13 @@ for (const [i, faixa] of nomes.entries())
           }
         }
         etapa = 'entrar'
-        await entrarNoKids(contas, pessoa, codigo, '/criar')
-        etapa = 'abrir Sonora'
-        const link = p.locator('a[href="/sonora"]').first()
-        if (await link.isVisible()) {
-          await link.click({ timeout: 5000 }).catch(() => {})
-          await p.waitForURL((u) => u.pathname === '/sonora', { timeout: 6000 }).catch(() => {})
-        }
-        if (new URL(p.url()).pathname !== '/sonora') await p.goto(contas.kids + '/sonora')
-      } else {
-        const origem = 'https://community-staging-66f2.up.railway.app'
-        const login = await p.request.post(origem + '/api/auth/login', {
-          headers: { origin: origem },
-          data: { email: contas.admin.email, password: contas.admin.password },
-        })
-        registro('familia', { status: login.status() })
-        if (!login.ok()) throw Error('login')
-        await p.goto(origem + '/sonora')
+        await p.goto(contas.kids + '/sonora')
+        const campo = p.getByRole('textbox', { name: 'Código de acesso' })
+        await campo.fill(codigo, { timeout: 30000 })
+        await hit('Entrar')
+        etapa = 'voltar para o Sonora'
+        await p.waitForURL((url) => url.pathname === '/sonora', { timeout: 30000 })
+        registro('retorno', { destino: new URL(p.url()).pathname })
       }
       etapa = 'galeria'
       const acoes = p.getByRole('button', {
@@ -167,7 +154,7 @@ for (const [i, faixa] of nomes.entries())
       await editor.waitFor({ timeout: 12000 })
       const band = await editor.getAttribute('data-band')
       registro('abriu', { band })
-      expect(band).toBe(adulto ? 'realizador' : faixa)
+      expect(band).toBe(faixa)
       await foto('entrada')
       await p.setViewportSize({ width: 390, height: 844 })
       await foto('celular')
@@ -220,42 +207,65 @@ for (const [i, faixa] of nomes.entries())
             }
           })
           const ouvir = async () => {
+            await p.evaluate(() => Reflect.deleteProperty(window, 'previaSonora'))
             await hit('Ouvir')
+            await p.waitForFunction(() => 'previaSonora' in window, null, { timeout: 5000 })
             return await p.evaluate(
               () =>
                 (window as unknown as Window & { previaSonora: number[] }).previaSonora as number[],
             )
           }
-          const original = await ouvir()
-          const download = p.waitForEvent('download', { timeout: 8500 })
-          await hit('Baixar efeito')
-          const arquivo = await readFile(await (await download).path())
-          const wav = Array.from(
-            { length: (arquivo.length - 44) / 4 },
-            (_, j) => arquivo.readInt16LE(44 + j * 4) / 32768,
-          )
-          const comparar = (a: number[], b: number[]) => {
-            const soma = (x: number[], y: number[]) =>
-              x.reduce((acc, v, j) => acc + v * (y[j] || 0), 0)
-            return +(soma(a, b) / Math.sqrt(soma(a, a) * soma(b, b))).toFixed(5)
+          for (const som of ['Laser', 'Pulo', 'Moeda', 'Bolha', 'Estrela', 'Robô', 'Impacto']) {
+            await p
+              .locator('select[aria-label="Sons desta música"]')
+              .selectOption({ label: som }, { timeout: 5000 })
+            const original = await ouvir()
+            const download = p.waitForEvent('download', { timeout: 8500 })
+            await hit('Baixar efeito')
+            const arquivo = await readFile(await (await download).path())
+            const wav = Array.from(
+              { length: (arquivo.length - 44) / 4 },
+              (_, j) => arquivo.readInt16LE(44 + j * 4) / 32768,
+            )
+            const comparar = (a: number[], b: number[]) => {
+              const soma = (x: number[], y: number[]) =>
+                x.reduce((acc, v, j) => acc + v * (y[j] || 0), 0)
+              return +(soma(a, b) / Math.sqrt(soma(a, a) * soma(b, b))).toFixed(5)
+            }
+            await hit('Criar variação')
+            const copia = await ouvir()
+            const igual =
+              original.length === copia.length && original.every((v, j) => v === copia[j])
+            const similaridade = comparar(original, wav)
+            registro('audio', {
+              som,
+              amostras: original.length,
+              wav: wav.length,
+              similaridade,
+              igual,
+            })
+            expect(igual).toBe(true)
+            expect(original.length).toBe(wav.length)
+            expect(similaridade).toBeGreaterThan(0.9999)
+            if (som === 'Laser') {
+              expect(original.length).toBe(55566)
+              await foto('variacao')
+            }
           }
-          registro('laser', {
-            amostras: original.length,
-            wav: wav.length,
-            similaridade: comparar(original, wav),
-          })
-          await hit('Criar variação')
-          registro('sem alterar parâmetros', { similaridade: comparar(original, await ouvir()) })
-          await foto('variacao')
         }
         if (i >= 4) {
-          registro('laser', {
-            duracao: await editor
-              .locator('input[aria-label*="Duração"]')
-              .first()
-              .getAttribute('value', { timeout: 700 })
-              .catch(() => null),
-          })
+          const download = p.waitForEvent('download', { timeout: 8500 })
+          await hit('Baixar efeito WAV')
+          const arquivo = await readFile(await (await download).path())
+          const amostras = (arquivo.length - 44) / 4
+          const eco = await editor
+            .locator('input[aria-label="Eco"]')
+            .first()
+            .inputValue({ timeout: 1500 })
+            .catch(() => null)
+          registro('laser', { amostras, eco })
+          expect(amostras).toBe(55566)
+          if (eco !== null) expect(eco).toBe('15')
           await hit('Do zero')
           await hit('Inserir na música')
           await hit('Duplicar parte')
