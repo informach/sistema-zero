@@ -38,22 +38,36 @@ export class ActivityMeasurementService {
   ): Promise<ActivityMeasurementsReceipt> {
     const parsed = ActivityMeasurementsCommandSchema.safeParse(raw)
     if (!parsed.success) throw new ValidationError('Medição inválida para esta atividade.')
-    // Só a leitura pode ser repetida. Depois de chamar add, até um erro de confirmação
-    // pode corresponder a contadores já somados pelo banco.
-    const read = () => this.deps.attempts.readForMeasurement(input, attemptId)
-    signal?.throwIfAborted()
-    const current = await read().catch(async (error) => {
-      if (
-        !(
-          error instanceof LearningIdentityUnavailableError ||
-          error instanceof ActivityAccessUnavailableError
-        )
-      )
-        throw error
-      await delay(350, undefined, { signal })
-      signal?.throwIfAborted()
-      return read()
-    })
+    // Só repetir leituras. Compartilhar o limite entre a leitura inicial e a eventual
+    // confirmação, reservando tempo para o banco dentro dos 15 s da borda.
+    const started = performance.now()
+    let retries = 0
+    const read = async () => {
+      for (;;) {
+        signal?.throwIfAborted()
+        try {
+          return await this.deps.attempts.readForMeasurement(input, attemptId)
+        } catch (error) {
+          if (
+            !(
+              error instanceof LearningIdentityUnavailableError ||
+              error instanceof ActivityAccessUnavailableError
+            )
+          )
+            throw error
+          const elapsed = performance.now() - started
+          // Uma fila de auditoria pode consumir duas janelas consecutivas de 2 s.
+          // Não amplificar indisponibilidades imediatas com uma terceira consulta.
+          const pause = retries === 0 ? 350 : 1000
+          if (retries >= 2 || (retries === 1 && elapsed < 2000) || elapsed + pause >= 10000)
+            throw error
+          retries++
+          await delay(pause, undefined, { signal })
+          if (performance.now() - started >= 10000) throw error
+        }
+      }
+    }
+    const current = await read()
     signal?.throwIfAborted()
     const counters = measurementCounters(current.view, parsed.data, this.deps.clock())
     const deadline = Date.parse(current.learner.validUntil)
