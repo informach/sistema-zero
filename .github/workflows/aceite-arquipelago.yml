@@ -19,6 +19,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - working-directory: packages/studio
         run: bunx playwright install --with-deps chromium
+      - working-directory: packages/arquipelago
+        run: bun run build
       - name: Contas mascaradas de staging
         env:
           SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}

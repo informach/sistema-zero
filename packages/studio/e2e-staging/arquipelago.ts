@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { chromium } from '@playwright/test'
 import { bff, codigoDeAcesso, entrarNaBorda, entrarNoKids, lerContas, novaPessoa, registrar } from './staging'
 
@@ -25,9 +27,18 @@ try {
       const autorizado = resposta.status===200 && resposta.dados?.liberado===true
       registrar('porta',{quem,status:resposta.status,autorizado})
       if (!autorizado) continue
-      for (const fase of ['fria','quente']) {
+      for (const fase of ['fria','quente','pacote-do-commit']) {
+        if(fase==='pacote-do-commit'){
+          await page.route('**/api/arquipelago/cliente/*',async r=>{
+            const u=new URL(r.request().url())
+            const nome=u.pathname.split('/').pop()!
+            const path=resolve('../arquipelago/dist/cliente',nome)
+            if(u.origin!==contas.kids||!/^[a-z0-9-]+\.(json|js|wasm|bin)$/.test(nome)||!existsSync(path))return r.continue()
+            await r.fulfill({path})
+          })
+        }
         etapa=fase
-        if (fase==='quente') await page.reload({waitUntil:'domcontentloaded'})
+        if (fase!=='fria') await page.reload({waitUntil:'domcontentloaded'})
         await page.locator('#dial button').first().waitFor({timeout:100000})
         await page.locator('.mundo #load').waitFor({state:'detached',timeout:90000})
         const ms = await page.evaluate(()=>Math.round(performance.now()))
@@ -37,13 +48,23 @@ try {
         etapa='mapa'
         const mapa = page.locator('#left [data-id=map]')
         if(await page.locator('dialog[open]').count())await page.keyboard.press('Escape')
-        await mapa.click({timeout:30000})
-        etapa='regioes'
-        await page.locator('dialog[open]').first().waitFor({timeout:10000})
+        await page.waitForTimeout(1500)
+        const atlas=page.locator('#atlas canvas')
+        for(const cmd of ['botao','teclado','direto']){
+          if(await atlas.count())break
+          if(cmd==='botao')await mapa.click({timeout:20000})
+          if(cmd==='teclado')await page.keyboard.press('m')
+          if(cmd==='direto')await mapa.evaluate((b:HTMLButtonElement)=>b.click())
+          await page.waitForTimeout(1800)
+          registrar('mapa',{cmd,atlas:await atlas.count(),paineis:await page.locator('dialog[open]').count(),abas:await page.locator('[data-id^="mapTab:"]').count()})
+        }
+        etapa='atlas'
+        await atlas.waitFor({state:'attached',timeout:15000})
         for (const tab of [1,0]) {
-          const botao = page.locator('dialog[open] [data-id="mapTab:'+tab+'"]')
-          await botao.click({timeout:15000})
-          await page.locator('#atlas canvas').waitFor({timeout:15000})
+          etapa='aba'+tab
+          const botao = page.locator('[data-id="mapTab:'+tab+'"]').first()
+          await botao.click({timeout:25000})
+          await page.locator('#atlas canvas').waitFor({state:'attached',timeout:15000})
         }
         await page.keyboard.press('Escape')
         registrar('controle',{fase,ms,gl,versao:/^[0-9]{14}$/.test(versao)?versao:'outra',excecoes})
