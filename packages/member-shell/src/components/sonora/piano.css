@@ -355,6 +355,7 @@
 }
 .sonora-piano .block i {
   position: absolute;
+  top: 0;
   right: 0;
   width: 18px;
   height: 100%;
@@ -365,9 +366,14 @@
 .sonora-piano .block i:after {
   content: "";
   width: 3px;
-  height: 45%;
+  height: 55%;
   border-radius: 3px;
   background: #ffffffa6;
+}
+.sonora-piano .block:is(.chosen, :hover, :focus-visible) i:after {
+  height: 70%;
+  background: var(--sz-ink);
+  opacity: 0.75;
 }
 @container (width < 44px) {
   .sonora-piano .block span {
