@@ -1,3 +1,4 @@
+import zappy from '../art.generated.json' with { type: 'json' }
 import { boxesCss, boxesRuntime } from './boxes'
 import { classicCss, classicRuntime } from './classic'
 import illustrations from './illustrations.generated.json'
@@ -8,7 +9,9 @@ import { stageCss, stageRuntime } from './stage'
 import { storyCss, storyRuntime } from './story'
 export function visualRuntime(family: boolean) {
   return (
-    'var V=' +
+    'var celebrateZappy=' +
+    JSON.stringify(family ? '' : zappy.celebrating.dataUrl) +
+    ', V=' +
     illustrations +
     ';' +
     dictionarySource(family) +

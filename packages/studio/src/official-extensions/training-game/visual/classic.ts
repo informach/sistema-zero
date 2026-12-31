@@ -2,10 +2,11 @@
 export const classicRuntime = String.raw`
 function mascot(target,pose){
  var id=readyId(S.look.host),happy=pose==='festa',body;
+ if(id==='zappy'&&happy)body=svgBox(300,300,'<image width="300" height="300" href="'+celebrateZappy+'"/>');
  if(id==='robo')body=svgBox(180,184,V.em(25,10,1,V.robo(happy?'festa':'normal')));
  if(id==='gata')body=svgBox(300,452,V.gato({cara:happy?'festa':pose==='duvida'?'duvida':'alegre',num:/^pronta:(pista|campo)$/.test(S.look.scene)?'7':''}));
  if(id==='aviao')body=svgBox(625,290,V.aviao({voa:happy,id:'pilot'}));
- if(id==='coruja')body=svgBox(240,314,V.coruja(happy?'festa':'normal'));
+ if(id==='coruja')body=svgBox(240,314,V.coruja(happy?'festa':pose==='duvida'?'pensa':'normal'));
  if(id==='dino')body=svgBox(330,440,V.dino());
  if(body)target.innerHTML=body;else ART.paintHost(target,S.look.host);
 }
@@ -13,9 +14,14 @@ function celebrate(over){
  var v=S.view;
  if(!v)return;
  S.root.classList.add('jt-finish');
- var hero=layer(S.root,'jt-champion');hero.setAttribute('aria-hidden','true');
+ var hero=layer(S.root,'jt-champion jt-'+pieceName(readyId(S.look.host)||S.look.host).motion);hero.setAttribute('aria-hidden','true');
  mascot(hero,'festa');
- if(!S.calm){v.party.style.display='block';v.party.innerHTML=svgBox(v.w,v.h,V.festa(v.w,v.h,56));v.party.classList.add('jt-rain');}
+ v.party.remove();
+ if(!S.calm){
+ v.party=layer(S.root,'jt-party jt-rain');
+ v.party.setAttribute('aria-hidden','true');
+ v.party.innerHTML=svgBox(v.w,v.h,V.festa(v.w,v.h,48));
+ }
  over.classList.add('jt-award');
 }
 function badge(node,text){
@@ -275,6 +281,13 @@ export const classicCss = String.raw`
 .jt-finish .jt-award{position:absolute;inset:24% 6% 24% 41%;display:flex;justify-content:center;gap:18px;padding:20px;border-radius:30px;box-shadow:0 9px #142d5344}
 .jt-award .szt-btn{background:#21a672;border:3px solid #142d53;font-size:23px;box-shadow:inset 0 -7px #142d532c,0 5px #142d5326}
 .jt-finish .jt-rain:not(:empty){animation:jt-clear 2s both}
+.jt-champion.jt-fly{animation:jt-flight .48s 2 alternate}
+.jt-champion.jt-ride{animation:jt-ride-in .46s}
+@keyframes jt-flight{to{transform:translate(8%,-15%) rotate(-6deg)}}
+@keyframes jt-ride-in{from{transform:translateX(-50%)}}
+.jt-classic.jt-wrong .szt-ans.no{opacity:.56}
+.jt-classic.jt-right .szt-ans.no{animation:none;opacity:.92}
+
 @container(max-width:699px){
 .jt-classic .szt-msg{font-size:18px}
 .jt-vf .szt-answers .szt-ans{width:48%;height:75%;padding:3px;font-size:clamp(17px,5cqw,24px)}

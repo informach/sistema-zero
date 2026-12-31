@@ -375,19 +375,22 @@ const trainingEngineSource = `
     }
   }
   /** Fim da partida: avisa (fala e quandoTerminar) uma vez só; depois só redesenha. */
+  function endTitle() {
+    return S.rules.total===1?'Você jogou 1 rodada':'Você jogou as ' + S.rules.total + ' rodadas';
+  }
   function finish() {
     S.current = null;
     if (S.finished) return drawEnd();
     S.finished = true;
     drawEnd();
-    speak('Você jogou as ' + S.rules.total + ' rodadas.');
+    speak(endTitle()+'.');
     S.events.end.forEach(function (fn) { lifecycleRun(fn); });
   }
   function drawEnd() {
     if(S.view){S.view.game.textContent='';S.view.top.remove();S.view.question.style.display='none';}
     S.root.className = 'szt' + (S.calm ? ' calm' : '');
     var over = el('div', 'szt-over');
-    over.appendChild(el('h2', '', 'Você jogou as ' + S.rules.total + ' rodadas'));
+    over.appendChild(el('h2', '', endTitle()));
     over.appendChild(el('p', '', S.firstTry + ' de primeira e ' + S.retries + ' depois de tentar de novo.'));
     var again = el('button', 'szt-btn', 'Jogar de novo');
     again.type = 'button';

@@ -195,7 +195,8 @@ export const boxesCss = String.raw`
 .jt-pile .jt-art{max-width:98%}.jt-pile .jt-art svg{object-fit:contain}
 .jt-tag{font-size:max(15px,calc(17 * var(--u)));font-weight:800;line-height:1.05;border:3px solid #142d53;border-radius:12px;background:#fff;max-width:100%;padding:4px 10px;box-shadow:0 3px #142d5333}
 .jt-plate{padding:14px 6px;border-bottom-width:6px}
-.jt-front{position:absolute;inset:0;pointer-events:none}.jt-front svg{overflow:visible}
+.jt-boxes .jt-packed:has(.jt-tag){border-bottom:9px solid #e8b36a}
+.jt-front{z-index:2;position:absolute;inset:0;pointer-events:none}.jt-front svg{overflow:visible}
 .jt-packed{display:grid;position:absolute;inset:0 9% 31%;align-items:stretch;gap:0}
 .jt-parcel{border-bottom:4px solid #e8b36a;min-width:0}
 

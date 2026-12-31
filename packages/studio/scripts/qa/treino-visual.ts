@@ -49,14 +49,20 @@ const scenes: Record<string, string> = {
   caminho: 'espaco',
   historia: 'pista',
 }
-async function openGame(type: string, rule = rules[type], full = false, farm = false) {
+async function openGame(
+  type: string,
+  rule = rules[type],
+  full = false,
+  farm = false,
+  zappy = false,
+) {
   await page.goto('about:blank')
   await page.setContent(
     `<!doctype html><html lang="pt-BR"><style>@font-face{font-family:"Baloo 2"; font-weight:400 800;src:url(data:font/woff2;base64,${FONTE.base64})}</style><body></body></html>`,
   )
   await page.addScriptTag({
     content: `Math.random=()=>${type === 'vf' ? 0.25 : 0.999};window.SZGameUIFont={family:'"Baloo 2",sans-serif'};performance.mark('engine');${trainingGameRuntime}
-SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${farm ? 'gata' : people[type] || 'robo'}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
+SZTreino.runProject(function(){var g=SZTreino;g.jogo({visual:function(){g.cenario('pronta:${farm ? 'fazenda' : scenes[type] || 'feira'}');g.objeto('pronta:${type === 'tocar' ? 'peixe' : 'maca'}');g.personagem('pronta:${zappy ? 'zappy' : farm ? 'gata' : people[type] || 'robo'}')},regra:function(){${rule}},rodadas:function(){g.responder('${type}',${full ? 8 : 4});g.rodadas(${zappy ? 1 : type === 'historia' ? 2 : farm || ['caixas', 'caminho'].includes(type) ? 3 : 5})}})})`,
   })
   times[type] = await page.evaluate(async () => {
     await document.fonts.ready
@@ -151,6 +157,11 @@ try {
         await shot('Grupo' + ++index)
       }
     }
+    await openGame('tocar', rules.tocar, false, false, true)
+    await tap('12')
+    await expect(button('Jogar de novo')).toBeVisible({ timeout: 5500 })
+    await shot('Zappy' + suffix)
+    await expect(page.locator('.jt-champion image')).toHaveCount(1)
     const fruit = 'vaca,banana,pato,morango,porco' + (mobile ? ',uva' : '')
     await openGame(
       'caixas',
@@ -345,6 +356,10 @@ try {
           await take(4)
           await expect(button('Jogar de novo')).toBeVisible({ timeout: 5500 })
           await shot('Fim' + suffix)
+          await expect(page.locator('.jt-rain')).toHaveCSS('opacity', '1', { timeout: 600 })
+          await tap('Jogar de novo')
+          await expect(page.getByRole('status')).toContainText('Que raiva!')
+          continue
         }
         expect(await host?.evaluate((n) => n.isConnected)).toBe(true)
         expect(await bg?.evaluate((n) => n.isConnected)).toBe(true)
@@ -362,7 +377,7 @@ try {
     [1440, 900],
   ] as const) {
     await page.setViewportSize({ width, height })
-    for (const type of ['caixas', 'historia', 'caminho']) {
+    for (const type of Object.keys(rules)) {
       await openGame(type)
       if (type === 'caminho') for (let i = 0; i < 3; i++) await tap('Andar para a direita')
       await shot('quadro-' + width + '-' + type)
