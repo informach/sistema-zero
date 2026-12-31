@@ -38,8 +38,10 @@ MECH.historia=function(root,c,respond){
  if(!c.authored&&!c.rethink&&!c.done&&S.round>1)q='E agora?';
  var panel=v.message;
  panel.classList.add('szm-story');
- panel.textContent=scene;panel.appendChild(el('strong','',' '+q));c.narration=scene+' '+q;
+ panel.textContent=scene;panel.appendChild(el('strong','',' '+q));c.narration=S.storySpoken===id?q:scene+' '+q;
  storyFigure(root,c,r,scene);
+ // Durante a celebração ainda não se pode jogar a próxima rodada.
+ if(c.transition)c.narration=scene;
  var list=layer(root,'jt-options jt-scroll');
  if(c.rethink)S.root.classList.add('jt-reflect');
  if(choices.length>2||choices.some(function(ch){return ch.text.length>30;}))S.root.classList.add('jt-list');
@@ -49,7 +51,10 @@ MECH.historia=function(root,c,respond){
  if(c.done||retry)return;
  if(ch.kind==='boa'){
  c.rethink=null;c.thrown=null;
- if(st.choices[ch.to])c.successText=c.authored?c.question:'E agora?';
+ if(st.choices[ch.to]){
+ c.successText=c.authored?c.question:'E agora?';
+ c.transition=true;
+ }
  S.storyAt=st.choices[ch.to]?ch.to:st.order[0];
  respond('boa');
  }else{
@@ -61,6 +66,7 @@ MECH.historia=function(root,c,respond){
  }
  });
  b.disabled=retry||!!c.done;
+ if(c.transition)list.hidden=true;
  var image=choiceName(ch.text);
  if(image.id||image.project)token(b,image);
  b.appendChild(el('span','',ch.text));
@@ -83,7 +89,7 @@ MECH.historia=function(root,c,respond){
 export const storyCss = String.raw`
 .jt-story .szm-story{margin:0;padding:calc(18 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u));font-size:max(15px,calc(25 * var(--u)));line-height:1.19}
 .jt-story strong{display:block;color:#4038c9;font-size:.88em;margin-top:4px}
-.jt-options{display:flex;gap:calc(16 * var(--u));overflow:visible;align-items:stretch}
+.jt-options[hidden]{display:none}.jt-options{display:flex;gap:calc(16 * var(--u));overflow:visible;align-items:stretch}
 .jt-story .szm-choice{display:flex;align-items:center;justify-content:center;text-align:center;flex:1;flex-direction:column;gap:10px;font-size:max(15px,calc(21 * var(--u)));padding:6px 8px;border-radius:22px;min-width:0}
 .jt-story .szm-choice .jt-art{width:min(60%,calc(117 * var(--u)));height:45%;flex:none}
 .jt-story .szm-choice:disabled{background:#edf2ff;border-style:dashed;color:#536482}

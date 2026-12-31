@@ -78,5 +78,5 @@ export const stageCss = String.raw`
 .jv-boia,.jv-respira{animation:jt-breathe 2.5s ease-in-out infinite}
 .jv-roda{animation:jt-tilt .45s ease}.jv-voa,.jv-pulsa{animation:jt-pop .46s ease}
 .jv-treme{animation:jt-bump .35s ease}.jv-cai{animation:jt-fall 2s ease-in both;animation-delay:0s!important}
-.jt-scene .jt-party{z-index:1}.jt-party:not(:empty){animation:jt-clear 2s both}@keyframes jt-clear{0%,78%{opacity:1}100%{opacity:0}}
+.jt-scene .jt-party{z-index:1}.jt-scene .szt-q{z-index:2}.jt-party:not(:empty){animation:jt-clear 2s both}@keyframes jt-clear{0%,78%{opacity:1}100%{opacity:0}}
 `

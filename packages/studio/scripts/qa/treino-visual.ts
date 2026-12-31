@@ -159,6 +159,8 @@ try {
           if (!mobile) await take(2)
           await tap('Contar pra alguém')
           await expect(page.getByRole('status')).toContainText('E agora?')
+          await expect(page.locator('.szt-pill').first()).toContainText('Rodada 2 de 2')
+          await expect(button('Pensar no próximo treino')).toBeEnabled()
           if (!mobile) await take(3)
         }
         expect(await host?.evaluate((n) => n.isConnected)).toBe(true)

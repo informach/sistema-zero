@@ -322,6 +322,7 @@ const trainingEngineSource = `
     }
     render();
     speak(c.narration||c.question);
+    S.storySpoken=null;
   }
   /** Caixas: roda a regra de novo para cada item e anota a caixa que a regra escolhe. */
   function classify(c) {
@@ -352,6 +353,7 @@ const trainingEngineSource = `
       c.feedback = { kind: 'ok', text: c.successText || 'Isso! A resposta é ' + c.answer + '.' };
       beep(true);
       render();
+      if(c.transition)S.storySpoken=S.storyAt;
       speak(c.narration||c.feedback.text);
       reportRound(true);
       S.events.hit.forEach(function (fn) { lifecycleRun(fn); });
