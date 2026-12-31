@@ -30,6 +30,8 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto'] as const) {
     })
     page.on('response', (r) => {
       const url = new URL(r.url())
+      if (url.pathname.startsWith('/api/avatar3d/') && !r.ok()) etapa('avatar ' + r.status())
+      if (url.pathname.startsWith('/api/study/')) etapa('entrada no Kids ' + r.status())
       if (!url.pathname.startsWith('/api/arquipelago/')) return
       if (r.status() >= 400) falhas.push(r.status())
       if (url.pathname.endsWith('/salvamento') && r.ok()) salvo = true
@@ -69,13 +71,16 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto'] as const) {
           perfil,
         )
         fase = 'abrir-no-kids'
-        await entrarNoKids(contas, pessoa, codigo, jogo)
+        await entrarNoKids(contas, pessoa, codigo, '/')
+        fase = 'navegar após a entrada'
+        await page.goto(contas.kids + jogo, { waitUntil: 'domcontentloaded' })
       }
       fase = 'acesso'
       const resp = await acesso
       if (!resp) throw Error()
       const { liberado, motivo } = await resp.json()
       if (!liberado) {
+        if (['publico-desligado', 'fora-da-lista'].includes(motivo)) etapa(motivo)
         if (
           perfil !== 'equipe-kids' &&
           ['publico-desligado', 'fora-da-lista'].includes(motivo) &&
