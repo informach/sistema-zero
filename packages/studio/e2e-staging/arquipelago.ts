@@ -14,6 +14,18 @@ try {
     const pessoa = await novaPessoa(browser,quem)
     const {page} = pessoa
     let etapa = 'login'
+    await page.addInitScript(()=>{
+      const dev=(window as any).__THREE_DEVTOOLS__=new EventTarget()
+      dev.addEventListener('observe', ((e:CustomEvent)=>{
+        const r=e.detail
+        if(!r.isWebGLRenderer)return
+        const render=r.render
+        r.render=function(scene,cam){
+          if (r.domElement.id==='view') (window as any).cameraQA=cam
+          return render.call(this,scene,cam)
+        }
+      }) as EventListener)
+    })
     let excecoes = 0
     page.on('pageerror',()=>excecoes++)
     try {
@@ -66,7 +78,39 @@ try {
           await botao.click({timeout:25000})
           await page.locator('#atlas canvas').waitFor({state:'attached',timeout:15000})
         }
-        await page.keyboard.press('Escape')
+        if(fase==='pacote-do-commit'){
+          etapa='castelo'
+          const opcao=page.locator('#atlas [data-id="place:9"]')
+          await opcao.click({timeout:30000})
+          await page.waitForTimeout(2000)
+          const ler=()=>page.evaluate(()=>{
+            const c=(window as any).cameraQA
+            if(!c)throw Error('camera')
+            return Math.atan2(c.matrixWorld.elements[8],c.matrixWorld.elements[10])
+          })
+          const antes=await ler()
+          await page.waitForTimeout(2200)
+          const parado=await ler()
+          etapa='soltura'
+          await page.keyboard.down('q')
+          await page.waitForTimeout(560)
+          await page.locator('#view').evaluate(el=>{
+            el.addEventListener('keyup',e=>e.stopPropagation(),{once:true})
+            el.dispatchEvent(new KeyboardEvent('keyup',{key:'q',code:'KeyQ',bubbles:true,composed:true}))
+          })
+          await page.waitForTimeout(800)
+          const depois=await ler()
+          await page.waitForTimeout(2600)
+          const fim=await ler()
+          await page.keyboard.up('q')
+          const repouso=Math.abs(antes-parado),giro=Math.abs(depois-parado),residuo=Math.abs(fim-depois)
+          registrar('castelo',{repouso,giro,residuo,excecoes})
+          if(!(repouso<.001 && giro>.015 && residuo<.001))throw Error('rotação')
+          etapa='volta'
+          await mapa.click({timeout:30000})
+          await page.locator('#atlas [data-id="place:0"]').click({timeout:30000})
+          await page.waitForTimeout(1700)
+        }else await page.keyboard.press('Escape')
         registrar('controle',{fase,ms,gl,versao:/^[0-9]{14}$/.test(versao)?versao:'outra',excecoes})
         if (!gl || excecoes) throw Error('falha do cliente')
       }
