@@ -139,7 +139,7 @@ export function LessonCelebration({
             </div>
             {lastGift && (
               <Link
-                className="sz-btn-gradient mt-4 min-h-12 w-full"
+                className="sz-btn mt-4 min-h-12 w-full"
                 aria-label={'Abrir agora · ' + t.title}
                 href={courseHref + '/ferramentas/' + t.slug}
               >
