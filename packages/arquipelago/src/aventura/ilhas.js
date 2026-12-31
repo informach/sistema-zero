@@ -2830,6 +2830,7 @@ export async function montarIlhas(el, perfil) {
       })
       painel?.medirFisica(inicio)
     }
+    projetos.prepararPisos()
     if (modos[modoAtual()].andar) integrar(dt)
     projetos.simular(user, dt, mov.onGround)
     simularMissao()

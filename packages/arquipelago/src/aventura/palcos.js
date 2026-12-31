@@ -3,6 +3,7 @@ import { centroDoRio, onda } from './aguas'
 import { rotaRio, tem } from './autoria'
 import { moldura } from './cartoes'
 import { montarFeira } from './feira'
+import { alturaDoElevador } from './fisica/pisos'
 import { espetaculo } from './palcos/espetaculo'
 import { montarPista } from './palcos/montarPista'
 import { natureza } from './palcos/natureza'
@@ -227,10 +228,6 @@ export function palco(c) {
     const trilha = lista(15, (i) =>
       ponto(-5 + (i * 10) / 14, 0.1, 3 + 1.6 * sin((i * PI) / 14), 0.26, 0xffdf60),
     )
-    const hit = lista(5, (i) =>
-      c.solid(x, z, i < 2 ? 3.4 : 1.5, i < 2 ? 3.4 : 2, 0, false, y, 0.26),
-    )
-    let ultimo = ''
     return (d, t, a) => {
       const topo = 1.1 + d.altura * 1.82
       cascas.forEach((o, i) => {
@@ -238,8 +235,8 @@ export function palco(c) {
         o.position.set(3.55 + 0.17 * i, (topo + 2) * (1 - ((t * 0.42 + i / 3) % 1)), 1.75)
       })
       const f = a?.travessia === 'copa' ? avanco(a, 7) : null
-      const b = f === null ? topo : Math.min(topo, 0.2 + ((topo + 0.2) * f) / 0.28)
-      const fim = f === null ? topo : Math.min(topo, 0.2 + ((topo + 0.2) * (1 - f)) / 0.24)
+      const b = f === null ? topo : alturaDoElevador(topo, f, 0.28)
+      const fim = f === null ? topo : alturaDoElevador(topo, 1 - f, 0.24)
       plataformas[0].position.y = b
       plataformas[1].position.y = fim
       cipo.position.y = 0.32 + d.cipo * 1.82 + 0.1 * sin(t)
@@ -247,21 +244,6 @@ export function palco(c) {
         m.visible = tem(d.tabuas, i)
         m.position.y = topo + 0.07
       })
-      const chave = [topo, b, fim, d.tabuas].join('/')
-      if (ultimo !== chave) {
-        ultimo = chave
-        const pisos = [...plataformas, ...segmentos]
-        hit.forEach((o, j) => {
-          const m = pisos[j]
-          o.setEnabled(m.visible)
-          ;(o.moverPara ?? o.setTranslation.bind(o))({
-            x: x + m.position.x,
-            y: y + m.position.y + (j < 2 ? 0.07 : 0),
-            z,
-          })
-        })
-        c.world.sincronizar()
-      }
       const cruzar = d.tabuas === 7 && d.cipo === d.altura
       const k = cruzar ? (a ? avanco(a, 7) : 0.5 - 0.5 * cos(t)) : 0
       esquilo.position.set(-4 + 8 * k, topo + 0.23, 0)

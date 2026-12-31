@@ -79,6 +79,9 @@ export function abrirSegundoMapa({
     parque,
     livro,
   })
+  function prepararPisos() {
+    pracas.prepararPisos(ativo, opts.reduce)
+  }
   function passageiro(avatar) {
     const a = ativo
     if (a?.id !== 5 || !a.travessia) return
@@ -215,6 +218,7 @@ export function abrirSegundoMapa({
     parar()
     const l = locais[id]
     if (!assinatura) ativo.recado = l.convite
+    prepararPisos()
     if (projetoId === 0) place(-34, 177)
     else if (projetoId === 9 && d.etapa)
       place(...(d.etapa === 2 ? [102, -103] : d.etapa === 3 ? [122, -102] : [112, -84]))
@@ -234,6 +238,7 @@ export function abrirSegundoMapa({
       vitrine.retirar()
     }
     ativo = null
+    prepararPisos()
     $('#view').classList.remove('grayscale')
     container.classList.remove('emProjeto', 'emCircuito', 'emVoo')
     trilhas.hidden = true
@@ -548,6 +553,7 @@ export function abrirSegundoMapa({
     return { x, z: p.z, y: land(x, p.z) + (ativo.chao ? 0 : p.h) }
   }
   function reposicionar() {
+    prepararPisos()
     const p = ponto(ativo.passo)
     place(p.x, p.z)
     guiar(p, 'inicio')
@@ -1172,6 +1178,7 @@ export function abrirSegundoMapa({
     passageiro,
     acao,
     simular,
+    prepararPisos,
     apresentar,
     proximidade,
     camera,

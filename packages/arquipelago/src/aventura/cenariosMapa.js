@@ -4,6 +4,7 @@ import { marcas, trilhasSecretas } from './bilhetes'
 import { comporCaminhos, ecos } from './caminhosIris'
 import { montarEstreia } from './estreia'
 import { locais } from './expedicoes'
+import { criarPiso } from './fisica/pisos'
 import { palco } from './palcos'
 import { criarRotina } from './vida'
 
@@ -172,7 +173,8 @@ export function montarPracas({
   livro,
   lumi,
 }) {
-  const vistas = [],
+  const pisos = [],
+    vistas = [],
     painel = new T.Group()
   scene.add(painel)
   const disco = new T.CircleGeometry(1, 36)
@@ -330,8 +332,12 @@ export function montarPracas({
         porId,
         parque,
         solid,
-        world,
       })
+    if (trilha.includes(id) || id === 5 || id === 13) {
+      const aplicar = criarPiso({ id, x, y, z, land, solid, world })
+      aplicar(porId[id], null, false)
+      pisos.push({ id, aplicar })
+    }
     const rotina = criarRotina(id, grupo, obj)
     const proteger = navegante?.habitat(grupo)
     let pg, versao
@@ -373,6 +379,10 @@ export function montarPracas({
     recordacoes.push({ id: j, x, z, opcoes })
   }
   return {
+    prepararPisos(ativo, reduzir) {
+      indexar()
+      for (const piso of pisos) piso.aplicar(porId[piso.id], ativo, reduzir)
+    },
     atualizar(u, t, ativo, longe, reduzir, lista) {
       apresentar(u, lista, ativo?.programa, t, reduzir, ativo)
       indexar()
