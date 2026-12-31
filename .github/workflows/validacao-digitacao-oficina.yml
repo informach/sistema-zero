@@ -1,27 +1,45 @@
-name: Verificação das demonstrações privadas em staging
+name: Verificação de Digitação e Oficina de Ideias em staging
 on:
   push:
     branches: ['validacao/digitacao-oficina-0b73d27']
 permissions:
   contents: read
 jobs:
-  confirmar:
-    if: github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/validacao/digitacao-oficina-0b73d27'
+  conferir:
+    if: github.repository == 'informach/sistema-zero'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
           sparse-checkout: |
-            .github/actions/setup-railway
-            .railway
+            scripts/qa
             scripts/ci
-            scripts/release
-      - uses: ./.github/actions/setup-railway
-      - name: Conferir a implantação única de cada serviço e a origem vazia antes da inicialização de staging
+            packages/studio/e2e-staging
+          fetch-depth: 1
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Preparar o Chromium com a versão de testes do Estúdio
+        run: |
+          mkdir "$RUNNER_TEMP/qa"
+          cp -r packages/studio/{e2e-staging,playwright.aceite-staging.config.ts} "$RUNNER_TEMP/qa/"
+          cd "$RUNNER_TEMP/qa"
+          echo '{"type":"module","private":true}' > package.json
+          npm install --ignore-scripts --no-audit --no-fund @playwright/test@1.65.1
+          ./node_modules/.bin/playwright install chromium
+      - name: Preparar somente as contas fictícias do ambiente de testes
         env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
-          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
-        run: node conferir-runtime.mjs
+          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
+        run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
+      - name: Conferir as duas plataformas
+        working-directory: ${{ runner.temp }}/qa
+        env:
+          ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
+          ACEITE_SPEC: navegacao.spec.ts
+        run: ./node_modules/.bin/playwright test --config playwright.aceite-staging.config.ts
+      - name: Limpar os dados de acesso
+        if: always()
+        run: rm -f "$RUNNER_TEMP/contas-staging.json"
