@@ -4,14 +4,16 @@ import {
   type FamilyAccessMessage,
 } from '@sistemazero/core/family-identity/access-help'
 import { FamilyProfileAllocationReceiptSchema } from '@sistemazero/core/profile-admission'
+import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { collectCreationFamilies } from '@/app/(app)/minha-familia/criancas/nova/family-profile-recovery'
 import { collectFamilyProfileSources } from '@/app/(app)/minha-familia/criancas/nova/family-profile-sources'
 import { apiGet, apiSend } from '@/lib/api'
 import { readAllocations } from '@/lib/kids-seats'
 import { fimDaSemana } from '@/lib/semana-em-familia'
+import { Viewer } from './conta-com-kids'
 import { useTrialSeat } from './trial-source'
 
 const base = '/api/familia/ajuda-kids'
@@ -293,16 +295,6 @@ export function EscolhaKids({
   )
 }
 
-const Viewer = createContext<string | null>(null)
-export function ContaComKids({
-  viewer,
-  children,
-}: {
-  viewer: string | null
-  children: React.ReactNode
-}) {
-  return <Viewer.Provider value={viewer}>{children}</Viewer.Provider>
-}
 export function PedidosKids({
   profile,
   compact = false,
@@ -352,7 +344,7 @@ function PedidosDaConta({
       reading = true
       const n = ++serial.current
       try {
-        const r = await fetch(base, { cache: 'no-store', signal: control.signal })
+        const r = await sessionFetch(base, { cache: 'no-store', signal: control.signal })
         if (!r.ok) throw Error()
         const value = await r.json()
         if (value?.viewer !== viewer || !Array.isArray(value.items)) throw Error()
@@ -385,7 +377,7 @@ function PedidosDaConta({
     setBusy(true)
     setNotice('')
     try {
-      const r = await fetch(base, {
+      const r = await sessionFetch(base, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-sz-viewer': result.viewer },
         body: JSON.stringify({ id, decision }),

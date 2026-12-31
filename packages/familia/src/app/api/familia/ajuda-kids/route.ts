@@ -11,6 +11,9 @@ async function handle(request: Request) {
   const session = await getSession()
   const error = (status: number) => new Response(null, { status, headers })
   if (!isOwnCheckoutSession(session)) return error(403)
+  const page = request.headers.get('x-sz-session')
+  if (page !== null && page !== session.regularSessionId)
+    return Response.json({ error: { code: 'SESSION_CHANGED' } }, { status: 409, headers })
   const url = new URL(request.url)
   if (request.method === 'GET' && url.searchParams.has('perfis')) {
     const dir = await readParentLearnerDirectory()

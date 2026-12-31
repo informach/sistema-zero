@@ -1,7 +1,8 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
-import { ContaComKids, PedidosKids } from '../src/components/familia/home/acesso-kids'
+import { PedidosKids } from '../src/components/familia/home/acesso-kids'
+import { ContaComKids } from '../src/components/familia/home/conta-com-kids'
 
 const original = globalThis.fetch
 const viewer = crypto.randomUUID()

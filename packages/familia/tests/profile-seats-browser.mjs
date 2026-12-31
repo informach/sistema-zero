@@ -20,6 +20,11 @@ await runFamiliaComponentBrowser(
     sessionId,
     api: async (request, url, send) => {
       assert.equal(request.headers['x-sz-session'], sessionId)
+      if (url.pathname === '/api/familia/experimentar') {
+        assert.equal(request.method, 'GET')
+        assert.equal(url.searchParams.get('status'), '1')
+        return send({ state: 'hidden' })
+      }
       let raw = ''
       for await (const chunk of request) raw += chunk
       const body = raw ? JSON.parse(raw) : null

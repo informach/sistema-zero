@@ -1,11 +1,15 @@
 'use client'
+import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 
 import { useEffect, useState } from 'react'
 import type { Semana } from '@/lib/semana-em-familia'
 
 async function trialSeat(signal: AbortSignal) {
   try {
-    const r = await fetch('/api/familia/experimentar?status=1', { cache: 'no-store', signal })
+    const r = await sessionFetch('/api/familia/experimentar?status=1', {
+      cache: 'no-store',
+      signal,
+    })
     if (!r.ok) return
     const trial: Semana = await r.json()
     if (
