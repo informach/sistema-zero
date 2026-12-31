@@ -1974,3 +1974,27 @@
     }
   }
 }
+
+/* As estrelas das outras rodadas são indicativas. Preservar o espaço do título e do botão Rever. */
+@layer utilities {
+  @container pratica (max-width: 22rem) {
+    .kz-missao-na-aula:has(.kz-dig, .kz-ofi) .kz-missao-momentos {
+      gap: 0.25rem;
+      ol {
+        gap: 0.25rem;
+      }
+      li:not([aria-current]) {
+        min-width: 0;
+        padding-inline: 0;
+        border: 0;
+        background: transparent;
+        flex: none;
+      }
+      .fg-rever {
+        padding-inline: 0.5rem;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+      }
+    }
+  }
+}
