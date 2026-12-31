@@ -18,18 +18,10 @@ import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
 
-export default async function RankingPage() {
-  const session = await getSession()
-  if (!session) redirect('/login')
-  if (!session.activeProfile) redirect('/perfis')
-
-  const [studioRes, gamRes, unlocksRes] = await Promise.all([
-    // Reutilizar as leituras do menu nesta requisição. O cartão de XP do Mural
-    // ainda exige acesso ao Estúdio livre e as ferramentas da faixa.
-    checkCreativeToolsAccessReadonly().catch(() => null),
-    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
-    getStudioUnlocksReadonly().catch(() => null),
-  ])
+// Só a leitura do perfil é pré-requisito da liga. As permissões do Estúdio
+// são usadas no cartão do Mural e podem terminar em paralelo.
+async function lerLigaDoPerfil() {
+  const gamRes = await getGamificationReadonly({ purpose: 'required' }).catch(() => null)
   const gamification = gamRes?.status === 200 ? gamRes.body : null
   // A faixa e o controle da família já vieram com o menu. Não consultar a
   // liga desligada, nem transformar essa escolha em erro de carregamento.
@@ -38,6 +30,21 @@ export default async function RankingPage() {
     : !rankingShownFor(gamification)
       ? { state: 'hidden-by-parent' as const }
       : readScoreboard<LeagueMeView>(await getLeagueReadonly().catch(() => null))
+  return { gamification, liga }
+}
+
+export default async function RankingPage() {
+  const session = await getSession()
+  if (!session) redirect('/login')
+  if (!session.activeProfile) redirect('/perfis')
+
+  const [studioRes, { gamification, liga }, unlocksRes] = await Promise.all([
+    // Reutilizar as leituras do menu nesta requisição. O cartão de XP do Mural
+    // ainda exige acesso ao Estúdio livre e as ferramentas da faixa.
+    checkCreativeToolsAccessReadonly().catch(() => null),
+    lerLigaDoPerfil(),
+    getStudioUnlocksReadonly().catch(() => null),
+  ])
   const quadro = rankingFrame({
     viewerId: session.id,
     ranking: null,
