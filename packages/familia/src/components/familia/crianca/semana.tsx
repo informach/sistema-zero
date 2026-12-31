@@ -27,6 +27,7 @@ import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { Read } from '@/lib/home-data'
 import { diaDaAnotacao, naDia } from '@/lib/inicio'
 import type { ParentReportPrefsView } from '@/lib/types'
+import { useInterativo } from '@/lib/use-interativo'
 import { NaoDeuParaLer, Secao } from './partes'
 import { PedidosDoMural } from './pedido-mural'
 
@@ -769,6 +770,7 @@ export function ResumoPorEmail({
   inicial: Read<ParentReportPrefsView>
   className?: string
 }) {
+  const pronto = useInterativo()
   const [prefs, setPrefs] = useState(inicial.state === 'ok' ? inicial.value : null)
   const [saving, setSaving] = useState(false)
   if (inicial.state !== 'ok' || !prefs) return null
@@ -808,7 +810,7 @@ export function ResumoPorEmail({
         role="switch"
         aria-checked={on}
         aria-label="Receber o resumo da semana por e-mail"
-        disabled={saving}
+        disabled={!pronto || saving}
         onClick={() => void toggle(!on)}
         className="sz-switch before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-[''] disabled:cursor-wait disabled:opacity-60"
       />

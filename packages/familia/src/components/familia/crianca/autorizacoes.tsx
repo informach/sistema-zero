@@ -18,6 +18,7 @@ import {
   PURPOSE_LABELS,
   registrarPermissao,
 } from '@/app/(app)/minha-familia/_components/consent-card'
+import { BotaoDeAbertura } from '@/components/familia/botao-de-abertura'
 import { childInitial, useChildTone } from '@/components/familia/child-tone'
 import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
@@ -334,9 +335,9 @@ function PrecisaDeVoce({
           </p>
         ) : null}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <button type="button" className="sz-btn" onClick={onDecidir}>
+          <BotaoDeAbertura aviso="Abrindo a permissão…" className="sz-btn" onAbrir={onDecidir}>
             Ler e decidir
-          </button>
+          </BotaoDeAbertura>
           <span className="text-[0.85rem] text-muted-foreground">
             Até você decidir de novo, esta autorização fica pendente.
           </span>
@@ -460,15 +461,15 @@ function TudoOQuePode({
                     <b className="[overflow-wrap:anywhere]">{item.purposeLabel}</b>
                     <span className="text-[0.85rem] text-muted-foreground">
                       {paraQueServe(item.purpose, name)}{' '}
-                      <button
-                        type="button"
-                        onClick={() => onLer(item)}
+                      <BotaoDeAbertura
+                        aviso="Abrindo a permissão…"
+                        onAbrir={() => onLer(item)}
                         // O alvo de 44 px pelo enchimento, sem esticar a linha do texto.
                         className="-my-3 inline-block py-3 font-bold text-(--link) underline-offset-4 hover:underline"
                       >
                         {item.state === 'pending' ? 'Decidir agora' : 'Ver permissão'}
                         <span className="sr-only">: {item.purposeLabel}</span>
-                      </button>
+                      </BotaoDeAbertura>
                     </span>
                   </div>
                   <span className="text-[0.9rem]">
