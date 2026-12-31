@@ -1,4 +1,5 @@
 import type { AccessDecision, LearnerAccessDecisionRequest } from '@sistemazero/core/access-rights'
+import type { LearnerLibraryAccessSchema } from '@sistemazero/core/activity-attempts'
 import {
   type LearnerActivityContent,
   toLearnerActivityContent,
@@ -15,6 +16,8 @@ import type {
 
 type Actor = LearnerAccessDecisionRequest['actor']
 
+type LibraryAccess = ReturnType<typeof LearnerLibraryAccessSchema.parse>
+
 export type LearnerActivityRevision = Readonly<{
   activityId: string
   libraryId: string
@@ -25,6 +28,7 @@ export type LearnerActivityRevision = Readonly<{
   withdrawn: boolean
   variants: readonly Readonly<{ id: string; title: string }>[]
   content: LearnerActivityContent
+  libraryAccess?: LibraryAccess | null
 }>
 
 /**
@@ -81,19 +85,30 @@ export class ActivityLearnerService {
     revisionId: string,
     variantId: string | null,
     supplement?: (id: string) => Promise<string | null>,
+    sheet?: { activityId: string; start: (libraryId: string) => Promise<LibraryAccess | null> },
   ): Promise<LearnerActivityRevision> {
     const pinned = await this.deps.repository.pinnedRevision(revisionId)
     if (!pinned) throw new ActivityAccessDeniedError()
-    await this.assertReadable(
-      actor,
-      pinned.revision.libraryId,
-      pinned.revision.current && !pinned.revision.withdrawal ? supplement : undefined,
-    )
-    if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
+    const { revision } = pinned
+    // As duas decisões continuam independentes. Só a revisão fixada indica a biblioteca.
+    // Assim as auditorias podem compartilhar um INSERT sem estender a sessão de estudo.
+    const [read, start] = await Promise.allSettled([
+      this.assertReadable(
+        actor,
+        revision.libraryId,
+        revision.current && !revision.withdrawal ? supplement : undefined,
+      ),
+      sheet && sheet.activityId === revision.activityId && !revision.withdrawal?.blocksExecution
+        ? sheet.start(revision.libraryId)
+        : null,
+    ])
+    if (read.status === 'rejected') throw read.reason
+    if (revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     const home = pinned.content.variants.filter((variant) => variant.audience === 'home')
     const selected = variantId ? home.find((variant) => variant.id === variantId) : home[0]
     const content = selected ? toLearnerActivityContent(pinned.content, selected.id) : null
     if (!content) throw new ActivityAccessDeniedError()
+    if (start.status === 'rejected') throw start.reason
     return {
       activityId: pinned.revision.activityId,
       libraryId: pinned.revision.libraryId,
@@ -103,6 +118,7 @@ export class ActivityLearnerService {
       withdrawn: pinned.revision.withdrawal !== null,
       variants: home.map(({ id, title }) => ({ id, title })),
       content,
+      ...(sheet ? { libraryAccess: start.value } : {}),
     }
   }
 }

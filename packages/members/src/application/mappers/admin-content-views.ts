@@ -57,6 +57,7 @@ export interface CourseView {
   /** Trava sequencial das aulas (estilo Duolingo) ligada para este curso. */
   sequentialLock: boolean
   /** Atividade da seção abre só depois que o aluno assiste ao vídeo uma vez. */
+  courseTools?: import('@sistemazero/core/course-tools').ToolConfig | null
   videoBeforeActivity: boolean
   /** Carga horária do certificado, em horas inteiras (1 a 200). */
   workloadHours: number
@@ -105,6 +106,7 @@ export function toCourseView(c: Course): CourseView {
     level: c.level,
     track: c.track,
     sequentialLock: c.sequentialLock,
+    courseTools: c.courseTools,
     videoBeforeActivity: c.videoBeforeActivity,
     workloadHours: c.workloadHours,
     modality: c.modality,

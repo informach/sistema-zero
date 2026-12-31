@@ -1,4 +1,5 @@
 import type { CallOpts } from '@sistemazero/member-shell/server/gateway'
+import { retryCreationList } from '@/lib/retry-creation-list'
 import 'server-only'
 import { learningDeliveryActor } from '@sistemazero/member-shell/lib/learning-delivery-actor'
 import { createPintaCausalRoutes } from '@sistemazero/member-shell/routes/pinta-causal'
@@ -40,6 +41,11 @@ export const listOwnCreationIndex = cache(
 )
 
 const readOwnCreationIndex = cache(async (tool: RotaDoIndice, limit: number, cursor?: string) => {
+  const read = () => readIndexPage(tool, limit, cursor)
+  return cursor === undefined ? retryCreationList(read) : read()
+})
+
+async function readIndexPage(tool: RotaDoIndice, limit: number, cursor?: string) {
   const causalCursor = tool === 'pinta' ? causalIndexCursor(cursor) : null
   const legacy = await shell.gateway.gatewayFetchReadonly(`/members/creations/${tool}`, {
     timeoutMs: 1500,
@@ -122,4 +128,4 @@ const readOwnCreationIndex = cache(async (tool: RotaDoIndice, limit: number, cur
       return { status: response.status, body: await response.json() }
     },
   })
-})
+}

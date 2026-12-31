@@ -10,7 +10,8 @@ import {
 import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { ChevronDown, House, Medal, Route } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState, useTransition } from 'react'
 import { useRankingDoMes } from '@/components/kids/use-ranking-do-mes'
 import { type ApiError, apiGet } from '@/lib/api'
 import { SITUACAO, type SituacaoDoPlacar } from '@/lib/situacao-do-placar'
@@ -87,6 +88,26 @@ function useMesAoAbrir(
   return fechado ? { situacao: liga.situacao, dados: null } : mes
 }
 
+// Só a tela do placar pode repetir uma indisponibilidade temporária do servidor.
+// A nova leitura passa pelas mesmas verificações. O mês continua acessível.
+function useRecuperarLiga(ativa: boolean) {
+  const router = useRouter()
+  const [tentou, marcar] = useState(false)
+  const [pendente, iniciar] = useTransition()
+  useEffect(() => {
+    if (!ativa || tentou) return
+    const timer = setTimeout(
+      () => {
+        marcar(true)
+        if (document.visibilityState !== 'hidden') iniciar(() => router.refresh())
+      },
+      900 + Math.random() * 1200,
+    )
+    return () => clearTimeout(timer)
+  }, [ativa, tentou, router])
+  return ativa && (!tentou || pendente)
+}
+
 /**
  * Ranking e liga, nas sete faixas. Abre em "Minha liga", que é o grupo menor e recomeça toda
  * semana; o ranking do mês fica na outra aba.
@@ -94,11 +115,13 @@ function useMesAoAbrir(
 export function RankingELiga({
   liga,
   mes: inicial,
+  tentarLiga = false,
   faixaEsperada,
   podePublicar,
 }: {
   liga: Placar<LeagueMeView>
   mes?: Mes
+  tentarLiga?: boolean
   faixaEsperada?: LeagueMeView['band']
   /** Pode pôr jogo no Mural: só assim ele é dito como fonte de XP. */
   podePublicar: boolean
@@ -117,13 +140,20 @@ export function RankingELiga({
   const bloqueio = mes?.situacao === 'desligado' || mes?.situacao === 'fora' ? mes.situacao : null
   const nenhum = !!bloqueio || (liga.situacao !== 'ok' && !!mes && mes.situacao !== 'ok')
   const situacao = bloqueio ?? (aba === 'liga' ? liga.situacao : mes?.situacao)
+  const buscandoLiga = useRecuperarLiga(
+    tentarLiga && aba === 'liga' && situacao === 'ok' && !liga.dados,
+  )
   const naFaisca = useFaixa() === 'faisca'
   const abas = nenhum ? null : (
     <Abas
       rotulo="Qual placar mostrar"
       abas={ABAS}
       aberta={aba}
-      onAbrir={setAba}
+      onAbrir={(proxima) => {
+        if (tentarLiga || window.location.hash === '#mes')
+          window.history.replaceState(window.history.state, '', `#${proxima}`)
+        setAba(proxima)
+      }}
       className="self-start"
     />
   )
@@ -150,7 +180,11 @@ export function RankingELiga({
       ) : situacao !== 'ok' ? (
         <SemPlacar situacao={situacao} />
       ) : aba === 'liga' ? (
-        !liga.dados ? (
+        buscandoLiga ? (
+          <p className="kz-apoio" role="status">
+            Sua liga está demorando um pouco. Vou buscar de novo.
+          </p>
+        ) : !liga.dados ? (
           <NaoVeio aba="liga" />
         ) : liga.dados.entries.length ? (
           <MinhaLiga liga={liga.dados} podePublicar={podePublicar} />

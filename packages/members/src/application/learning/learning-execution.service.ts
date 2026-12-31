@@ -916,6 +916,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       gamification: gamification
         ? { ...gamification, unitCompleted: completion.unitCompleted }
         : null,
+      ...(completion.releasedTools?.length ? { releasedTools: completion.releasedTools } : {}),
       showcase,
     }
   }

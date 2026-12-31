@@ -9,6 +9,7 @@ import { chromium } from 'playwright-core'
 import { cameraNoCastelo } from './camera-castelo.mjs'
 import { poses } from './fotos-aventura.mjs'
 import { medir } from './medir-aventura.mjs'
+import { observarTerrenos } from './texturas-terreno.mjs'
 
 const dist = `${resolve(process.env.DIST || 'dist/cliente')}/`
 const modo = process.env.ROTA ?? 'parque'
@@ -632,6 +633,7 @@ const bandas = [
           a.phase = 6
           a.livro.ponte = true
         })
+        const verificarTerrenos = modo === 'controles' ? await observarTerrenos(p) : undefined
         const inicioQuente = performance.now()
         await p.evaluate((f) => start(f), f)
         await p.locator('#dial button').first().waitFor({ timeout: 225000 })
@@ -1250,6 +1252,7 @@ const bandas = [
             const replay = await coletar()
             console.log('OK', f, qualidade, replay.registros.length, JSON.stringify(replay.carga))
           }
+          await verificarTerrenos()
           await cameraNoCastelo(p, seq, coletar)
         }
         await c.detach()

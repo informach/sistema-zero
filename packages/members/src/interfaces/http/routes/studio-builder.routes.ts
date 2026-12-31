@@ -51,6 +51,9 @@ export function studioBuilderRoutes(deps: {
             accountId: t.String({ format: 'uuid' }),
             userId: t.String({ format: 'uuid' }),
             privileged: t.Boolean(),
+            studioGrant: t.Optional(
+              t.Union([t.Literal('family-admin'), t.Literal('staff-preview')]),
+            ),
             audience: t.Optional(t.Union([t.Literal('adult'), t.Literal('kids')])),
           }),
           query: t.Unknown(),
@@ -98,6 +101,9 @@ export function studioBuilderRoutes(deps: {
             accountId: t.String({ format: 'uuid' }),
             userId: t.String({ format: 'uuid' }),
             privileged: t.Boolean(),
+            studioGrant: t.Optional(
+              t.Union([t.Literal('family-admin'), t.Literal('staff-preview')]),
+            ),
             audience: t.Optional(t.Union([t.Literal('adult'), t.Literal('kids')])),
           }),
           command: t.Unknown(),

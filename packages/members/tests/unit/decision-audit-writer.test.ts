@@ -339,3 +339,44 @@ test('três gravações lentas concentram a fila do perfil, sem bloquear outra c
   await Promise.all([...pending, one, two])
   expect(batches.slice(4)).toEqual([[a.id, b.id]])
 })
+
+test('curso e aula compartilham a gravação e aguardam a confirmação das duas decisões', async () => {
+  for (const resource of [
+    { kind: 'course', courseId: randomUUID() },
+    { kind: 'journey', audience: 'kids' },
+  ] as const) {
+    const writes: string[][] = []
+    const committed = Promise.withResolvers<void>()
+    const writer = new DecisionAuditWriter(async (rows) => {
+      writes.push(rows.map((r) => r.id))
+      await committed.promise
+    })
+    const first = { ...row(), resource },
+      next = { ...row(), resource }
+    let returned = 0
+    const a = writer.append(first).then(() => returned++)
+    await Bun.sleep(4)
+    const b = writer.append(next).then(() => returned++)
+    expect(writes).toEqual([[first.id, next.id]])
+    expect(returned).toBe(0)
+    committed.resolve()
+    await Promise.all([a, b])
+    expect(returned).toBe(2)
+  }
+})
+
+test('uma falha ao gravar o par não libera a aula nem afeta outro perfil', async () => {
+  const resource = { kind: 'course' as const, courseId: randomUUID() }
+  const writes: number[] = []
+  const writer = new DecisionAuditWriter(async (rows) => {
+    writes.push(rows.length)
+    if (rows[0]?.profileId === profileId) throw new Error('SQL')
+  })
+  const results = await Promise.allSettled(
+    [row(), row(actorUserId, randomUUID()), row()].map((item) =>
+      writer.append({ ...item, resource }),
+    ),
+  )
+  expect(results.map((r) => r.status)).toEqual(['rejected', 'fulfilled', 'rejected'])
+  expect(writes).toEqual([2, 1])
+})

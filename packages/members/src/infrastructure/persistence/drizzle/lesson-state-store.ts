@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto'
+import { lessonTools, type ToolConfig } from '@sistemazero/core/course-tools'
 import { and, eq, sql } from 'drizzle-orm'
+import { persistGrants } from './course-tool-grants'
 import type { Database } from './db'
 import type { LessonFactOwner } from './learning-subject-coordinates'
-import { lessonCompletions, lessonProgress } from './schema'
+import { courses, lessonCompletions, lessonProgress } from './schema'
 
 type Store = Pick<Database, 'select' | 'insert' | 'update'>
 
@@ -21,6 +23,7 @@ export async function recordLessonCompletion(
   lessonId: string,
   courseId: string,
   at: Date,
+  config?: ToolConfig | null,
 ): Promise<boolean> {
   const inserted = await store
     .insert(lessonCompletions)
@@ -35,6 +38,18 @@ export async function recordLessonCompletion(
     })
     .onConflictDoNothing()
     .returning({ id: lessonCompletions.id })
+  if (owner.subjectKind === 'adult_account') {
+    const tools =
+      config === undefined
+        ? (
+            await store
+              .select({ config: courses.courseTools })
+              .from(courses)
+              .where(eq(courses.id, courseId))
+          )[0]?.config
+        : config
+    await persistGrants(store, owner.userId, courseId, lessonTools(tools, lessonId), at)
+  }
   if (inserted.length > 0) return true
   await store
     .update(lessonCompletions)

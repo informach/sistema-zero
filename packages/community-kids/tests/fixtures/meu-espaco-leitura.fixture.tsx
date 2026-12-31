@@ -26,6 +26,7 @@ mock.module('@/server/members', () => ({
   getAvatarReadonly: async () => ({ status: 503 }),
   bandTracksReadonly: trilhas,
 }))
+const { default: abrirRanking } = await import('../../src/app/(app)/ranking/page')
 const { default: abrir } = await import('../../src/app/(app)/perfil/page')
 const { BlocosDoPerfil, lerBlocosDoPerfil } = await import('../../src/app/(app)/perfil/blocos')
 const { Portas } = await import('../../src/components/kids/espaco/portas')
@@ -184,3 +185,26 @@ for (const faixa of ['faisca', 'construtor']) {
     }
   })
 }
+
+test('a liga espera os controles da família, sem esperar o Estúdio ou consultar o mês', async () => {
+  const liberarEstudio = Promise.withResolvers<null>()
+  const liberarPerfil = Promise.withResolvers<unknown>()
+  acesso.mockReturnValue(liberarEstudio.promise)
+  gamificacao.mockReturnValue(liberarPerfil.promise)
+  const pagina = abrirRanking()
+  await Bun.sleep(0)
+  expect(acesso).toHaveBeenCalledTimes(1)
+  expect(liga).not.toHaveBeenCalled()
+  liberarPerfil.resolve({ status: 200, body: { parentControls: { ranking: true } } })
+  await Bun.sleep(0)
+  expect(liga).toHaveBeenCalledTimes(1)
+  liberarEstudio.resolve(null)
+  await pagina
+  expect(mes).not.toHaveBeenCalled()
+})
+
+test('o acesso direto ao ranking desligado não consulta os placares', async () => {
+  await abrirRanking()
+  expect(liga).not.toHaveBeenCalled()
+  expect(mes).not.toHaveBeenCalled()
+})

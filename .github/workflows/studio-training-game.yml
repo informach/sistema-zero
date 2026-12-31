@@ -1,10 +1,15 @@
 name: Jogo de Treino em navegador
 on:
   push:
-    branches: [staging, review/jogo-treino-20261204]
+    branches: [staging, review/jogo-treino-20261204, qa/criar-um-jogo]
     paths:
       - 'packages/studio/src/official-extensions/training-game/**'
       - 'packages/studio/scripts/qa/training-game-browser.ts'
+      - 'packages/familia/src/components/familia/course-tools/**'
+      - 'packages/familia/tests/criar-jogo-browser.mjs'
+      - 'packages/admin/tests/curso-ferramentas-browser.mjs'
+      - 'packages/admin/tests/fixtures/curso-ferramentas.tsx'
+      - 'packages/admin/src/components/editor/course-tools.tsx'
       - 'packages/studio/scripts/gen-training-art.ts'
       - 'packages/community-kids/public/zappy/speaking.webp'
       - 'packages/studio/e2e/guided-metadata.spec.ts'
@@ -16,6 +21,11 @@ on:
     paths:
       - 'packages/studio/src/official-extensions/training-game/**'
       - 'packages/studio/scripts/qa/training-game-browser.ts'
+      - 'packages/familia/src/components/familia/course-tools/**'
+      - 'packages/familia/tests/criar-jogo-browser.mjs'
+      - 'packages/admin/tests/curso-ferramentas-browser.mjs'
+      - 'packages/admin/tests/fixtures/curso-ferramentas.tsx'
+      - 'packages/admin/src/components/editor/course-tools.tsx'
       - 'packages/studio/scripts/gen-training-art.ts'
       - 'packages/community-kids/public/zappy/speaking.webp'
       - 'packages/studio/e2e/guided-metadata.spec.ts'
@@ -40,6 +50,14 @@ jobs:
       - name: Preparar Chromium remoto
         working-directory: packages/studio
         run: bun node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Conferir o cadastro, o aviso e a coleta no Admin
+        run: node packages/admin/tests/curso-ferramentas-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ferramentas-admin
+          path: .cache/fase1-familias/ferramentas-do-curso
+          include-hidden-files: true
       - name: Preservar trabalho guiado e edição comum no editor real
         working-directory: packages/studio
         run: bun node_modules/@playwright/test/cli.js test --project=chromium guided-metadata.spec.ts
@@ -49,6 +67,14 @@ jobs:
           name: training-game-guided-editor
           path: packages/studio/.cache/playwright-results
           include-hidden-files: true
+      - name: Conferir contratos e cópias do Jogo de Treino antes da integração
+        if: always() && github.ref == 'refs/heads/qa/criar-um-jogo'
+        run: |
+          node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.release.json
+          bun --no-env-file run --cwd packages/studio check:pro-engine-copies
+          bun --no-env-file run --cwd packages/studio check:family-training
+          bun --no-env-file test scripts/ci/member-shell-read-boundary.test.ts scripts/ci/ci-paralelo.test.ts
+          (cd packages/studio && bun --no-env-file test ./src/official-extensions/training-game/__tests__)
   training-game:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -68,7 +94,21 @@ jobs:
       - name: Preparar navegador remoto
         working-directory: packages/studio
         run: bun node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.browser }}
-      - name: Exercitar as dez mecânicas e as seis receitas
+      - name: Jogar em família nas quatro larguras
+        working-directory: packages/familia
+        env:
+          TRAINING_BROWSER: ${{ matrix.browser }}
+        run: |
+          bun --no-env-file ../edisvg/scripts/sync-assets.ts public
+          node tests/criar-jogo-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: criar-um-jogo-${{ matrix.browser }}
+          path: .cache/familia-mesa/jogo-${{ matrix.browser }}
+          include-hidden-files: true
+      - name: Exercitar as mecânicas e as onze receitas
+        if: always()
         working-directory: packages/studio
         env:
           TRAINING_BROWSER: ${{ matrix.browser }}

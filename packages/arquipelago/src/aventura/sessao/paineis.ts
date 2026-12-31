@@ -55,7 +55,7 @@ interface Dependencias {
   island: (z?: number) => 0 | 1
   livre: () => boolean
   livro: ReturnType<typeof abrirLivro>
-  mapImages: HTMLCanvasElement[]
+  imagemDoMapa(i: number): CanvasImageSource
   mov: ReturnType<typeof criarMovimento>
   offset: (i: number) => number
   opts: { reduce: boolean; fast: boolean }
@@ -97,7 +97,7 @@ export function prepararPaineis({
   island,
   livre,
   livro,
-  mapImages,
+  imagemDoMapa,
   mov,
   offset,
   opts,
@@ -188,7 +188,7 @@ export function prepararPaineis({
       $,
       activeMap: comandos.activeMap,
       geo,
-      mapImages,
+      imagemDoMapa,
       atSite: indicadores.atSite,
       mission: atividade.mission,
       island,

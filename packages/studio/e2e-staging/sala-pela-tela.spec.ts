@@ -278,9 +278,10 @@ function programaDoLaboratorio(chave: string) {
 /**
  * O Pygame Zero da sala: as regras do laboratório (`pgzero`) e as naves como `Actor` do desenho
  * `jogador` (o desenho do Pinta que o exemplo de referência traz ao projeto), cada uma com a marca da
- * cor da vaga ao lado, desenhada pelo jogo na pose que a ligação confirmou. O `update` vazio faz o
- * Pygame Zero desenhar a cada quadro: sem ele, o `draw` só roda quando chega um evento à janela, e
- * a marca da outra pessoa ficaria parada na tela de quem não aperta nada (visto no run 52957831471).
+ * cor da vaga ao lado, desenhada pelo jogo na pose que a ligação confirmou. Sem `update`, como o
+ * exemplo de referência: o Pygame Zero só chama o `draw` quando algo muda, e a pose que a sala
+ * confirma pede o quadro (PGZERO-REDESENHO-20261231). Antes do conserto, a marca da outra pessoa
+ * ficava parada na tela de quem não apertava nada (run 52957831471).
  */
 function programaPygameZero() {
   const laboratorio = programaDoLaboratorio('pgzero')
@@ -312,10 +313,6 @@ def draw():
     for jogador, nave in naves.items():
         screen.draw.filled_rect(Rect((nave.x + 50, nave.y - 10), (20, 20)), CORES[jogador])
         nave.draw()
-
-
-def update():
-    pass
 
 
 pgzrun.go()

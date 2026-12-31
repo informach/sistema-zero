@@ -1,3 +1,5 @@
+import { collectedSchema, type Info, readyActivities } from '../course-tools'
+
 /** Shared learning contracts. No framework, persistence or editor dependency. */
 
 export * from './art-slots'
@@ -184,6 +186,10 @@ export interface LearningPrediction {
   revealOn?: string
 }
 /** Uma experiência autoral em HTML, isolada num iframe. */
+export interface PlatformActivity {
+  type: 'platform'
+  readyId: string
+}
 export interface HtmlActivity {
   type: 'html'
   html: string
@@ -204,11 +210,13 @@ export interface ProjectPlayActivity {
  * da Faísca (as rodadas do motor das bibliotecas, dentro da aula: `./faisca-game-activity`).
  */
 export type LearningActivity =
+  | PlatformActivity
   | HtmlActivity
   | SceneActivity
   | ProjectPlayActivity
   | FaiscaGameActivity
 export interface InteractiveBlock {
+  collects?: Info[]
   kind: 'interactive'
   title: string
   instructions: string
@@ -255,6 +263,7 @@ export function learningHints(block: Pick<InteractiveBlock, 'activity' | 'hints'
  *  `correctChoiceId` da pergunta anexa, tratado abaixo. O jogo da Faísca carrega (a solução de
  *  cada rodada) e chega ao navegador sem ela. */
 export type PublicLearningActivity =
+  | PlatformActivity
   | HtmlActivity
   | SceneActivity
   | ProjectPlayActivity
@@ -302,6 +311,7 @@ const PUBLIC_ACTIVITY_FIELDS: Record<string, readonly string[]> = {
     'setup',
     'pilha',
   ],
+  platform: ['type', 'readyId'],
   html: ['type', 'html'],
   'project-play': ['type', 'project', 'stage', 'targets', 'completion'],
 }
@@ -401,6 +411,9 @@ export function publicInteractiveBlock(block: InteractiveBlock): PublicInteracti
     kind: 'interactive',
     title: block.title,
     instructions: block.instructions,
+    ...(block.collects && collectedSchema.safeParse(block.collects).success
+      ? { collects: block.collects }
+      : {}),
     hints: block.hints,
     required: block.required,
     activity,
@@ -649,6 +662,7 @@ function interactiveBlockCheck(value: unknown, publico: boolean): boolean {
   if (
     !record(value) ||
     value.kind !== 'interactive' ||
+    (value.collects !== undefined && !collectedSchema.safeParse(value.collects).success) ||
     !text(value.title, 200) ||
     !text(value.instructions) ||
     !strings(value.hints, 10) ||
@@ -724,11 +738,24 @@ function interactiveBlockCheck(value: unknown, publico: boolean): boolean {
       // mexer, prever, e então enunciar a regra com as próprias palavras. Sem ela, a regra só
       // cabia numa seção separada, com outra atividade.
       return isSceneActivity(a)
+    case 'platform': {
+      const definition = readyActivities.find((r) => r.id === a.readyId)
+      return (
+        !!definition &&
+        Array.isArray(value.collects) &&
+        value.collects.length === definition.collects.length &&
+        value.collects.every((k) => definition.collects.includes(k))
+      )
+    }
     case 'html':
-      // ⚠️ HTML é código de terceiro num iframe: ele pode dizer "participei" sozinho. Se o
-      // bloco é ESSENCIAL para concluir a seção, a prova tem de vir de uma pergunta que o
-      // servidor corrige — senão a criança avança sem que ninguém tenha conferido nada.
-      return text(a.html, 500_000) && (!value.required || value.checkpoint !== undefined)
+      // O HTML de coleta registra participação, inclusive quando a resposta é “ainda não sei”.
+      // Nos demais casos essenciais o servidor continua exigindo uma pergunta corrigível.
+      return (
+        text(a.html, 500_000) &&
+        (!value.required ||
+          value.checkpoint !== undefined ||
+          (Array.isArray(value.collects) && value.collects.length > 0))
+      )
     case 'project-play': {
       if (value.checkpoint !== undefined || value.prediction !== undefined) return false
       if (
@@ -877,6 +904,13 @@ export function evaluateLearning(
       momento: conferido.momento,
     }
   }
+  if (a.type === 'platform' && readyActivities.some((r) => r.id === a.readyId))
+    return {
+      passed: answers.completed === true,
+      participated: answers.completed === true,
+      feedback: '',
+      verifiedBy: 'server',
+    }
   if (a.type !== 'html')
     return {
       passed: false,

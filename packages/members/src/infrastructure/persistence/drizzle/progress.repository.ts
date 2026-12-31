@@ -19,7 +19,9 @@ export class DrizzleProgressRepository implements ProgressRepository {
     now: Date,
     subjectKind: LessonFactKind,
   ): Promise<boolean> {
-    return recordLessonCompletion(this.db, { userId, subjectKind }, lessonId, courseId, now)
+    return this.db.transaction((tx) =>
+      recordLessonCompletion(tx, { userId, subjectKind }, lessonId, courseId, now),
+    )
   }
 
   async countCompleted(userId: string, courseId: string): Promise<number> {

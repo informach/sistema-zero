@@ -1,3 +1,4 @@
+import { readyActivities } from '@sistemazero/core/course-tools'
 import type { InteractiveBlock, LearningActivity } from '@sistemazero/core/learning'
 import { newProjectPlayActivity } from './project-play-authoring'
 import { textoAoTrocarCena } from './scene-authoring-rules'
@@ -11,6 +12,11 @@ export function newLearningActivity(type: LearningActivity['type']): LearningAct
     case 'faisca-game':
       // Só chega pelo manifesto do curso (seção "Faça você"): o editor não oferece este tipo.
       return { type, momentos: [] }
+    case 'platform': {
+      const ready = readyActivities[0]
+      if (!ready) throw new Error('Não há atividade pronta disponível.')
+      return { type, readyId: ready.id }
+    }
     case 'html':
       return {
         type,

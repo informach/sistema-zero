@@ -12,7 +12,7 @@ import type { RankingCohortFactsRepository } from '../../../domain/ports/ranking
 import { RankingCohortFactsUnavailableError } from '../../../domain/profile/ranking-cohort-facts.errors'
 import type { Database } from './db'
 import { readLearnerFamilyOrigin } from './learner-legacy-origin-facts'
-import { readSubjectFinancialFactsOn } from './subject-financial-facts.reader'
+import { readCohortSources, readSubjectFinancialFactsOn } from './subject-financial-facts.reader'
 
 /** Uma fotografia readonly e um único prazo para todo o batch, sem renovar por alvo. */
 export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRepository {
@@ -40,8 +40,9 @@ export class DrizzleRankingCohortFactsRepository implements RankingCohortFactsRe
             assertCurrent()
           }
           const records: Array<RankingCohortFacts['records'][number]> = []
+          const sources = await readCohortSources(tx, request.targets, beforeSql)
           for (const target of request.targets) {
-            const result = await readSubjectFinancialFactsOn(tx, target, beforeSql)
+            const result = await readSubjectFinancialFactsOn(tx, target, beforeSql, sources)
             assertCurrent()
             let qualified: RankingCohortFacts['records'][number]['result'] = result
             if (

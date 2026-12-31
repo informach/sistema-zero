@@ -1,4 +1,5 @@
 'use client'
+import { tools } from '@sistemazero/core/course-tools'
 
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
@@ -165,7 +166,7 @@ function ResumedLessonPlayer({
 
   const [celebration, setCelebration] = useState<{
     progress: CourseProgressView
-    progressAfter: CourseProgressView
+    progressAfter: LessonCompleteResult
     publicationPending: boolean
     gamification: GamificationDelta | null
   } | null>(null)
@@ -474,6 +475,9 @@ function ResumedLessonPlayer({
       />
       {celebration ? (
         <LessonCelebration
+          gifts={celebration.progressAfter.releasedTools?.flatMap((id) =>
+            tools.filter((t) => t.id === id),
+          )}
           progressBefore={celebration.progress}
           progressAfter={celebration.progressAfter}
           publicationPending={celebration.publicationPending}

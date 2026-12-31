@@ -91,6 +91,36 @@ test('forwarding over MessageChannel does not invent a result; only kernel confi
   }
 })
 
+test('the owner learns once that the room changed what Python reads, never for a tick alone', async () => {
+  const data = await fixture()
+  try {
+    expect(data.owner.takeChange()).toBe(false)
+    value(await data.backend.request('request_action', '["update",[7,0]]'))
+    await data.confirm()
+    // Pygame Zero draws only on a change: the shared value is one (PGZERO-REDESENHO-20261231).
+    expect(data.owner.takeChange()).toBe(true)
+    expect(data.owner.takeChange()).toBe(false)
+    // The same value again: only the tick and the revision move.
+    value(await data.backend.request('request_action', '["update",[7,0]]'))
+    await data.confirm()
+    expect(data.owner.takeChange()).toBe(false)
+    // Events delivered to the program's callbacks are a change too.
+    value(data.backend.subscribe('when_started', null, 1))
+    data.owner.start()
+    expect(data.owner.takeChange()).toBe(false)
+    expect(value(data.backend.poll()).events).toEqual([1])
+    expect(data.owner.takeChange()).toBe(true)
+    expect(value(data.backend.poll()).events).toEqual([])
+    expect(data.owner.takeChange()).toBe(false)
+    // The poll the program reads keeps its shape.
+    expect(Object.keys(value(data.backend.poll())).sort()).toEqual(['connected', 'events'])
+    expect(Object.keys(data.backend)).not.toContain('takeChange')
+    expect(data.errors).toEqual([])
+  } finally {
+    await data.close()
+  }
+})
+
 test('start callbacks are queued once and late registration waits for Python collection', async () => {
   const data = await fixture()
   try {
