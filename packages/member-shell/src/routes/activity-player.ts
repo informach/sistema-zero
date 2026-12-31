@@ -20,6 +20,7 @@ import {
   RecordActivityInteractionCommandSchema,
   SharedLearningSessionListSchema,
   SharedLearningSessionViewSchema,
+  StartActivityAttemptCommandSchema,
   SubmitActivityInteractionsCommandSchema,
 } from '@sistemazero/core/activity-attempts'
 import { ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT } from '@sistemazero/core/activity-attempts/catalogue-page'
@@ -443,7 +444,10 @@ export function createActivityPlayerRoutes(deps: {
     body?: unknown,
     query?: Record<string, string>,
   ) {
-    const result = await call(request, path, method, body, query)
+    return validated(await call(request, path, method, body, query), schema)
+  }
+
+  function validated(result: Awaited<ReturnType<ActivityGateway>>, schema: z.ZodType) {
     if (result.status >= 400) return upstreamError(result)
     const parsed = schema.safeParse(result.body)
     if (!parsed.success) return UNAVAILABLE()
@@ -728,8 +732,33 @@ export function createActivityPlayerRoutes(deps: {
         if (body instanceof Response) return body
         return guarded(
           request,
-          () =>
-            forward(request, '/members/activity-attempts', 'POST', ActivityPlayerViewSchema, body),
+          async () => {
+            const path = '/members/activity-attempts'
+            const deadline = performance.now() + 20_000
+            const first = await call(request, path, 'POST', body)
+            if (first.status !== 503 || first.retryAfter)
+              return validated(first, ActivityPlayerViewSchema)
+            // Só o início da biblioteca tem esta recuperação. O Members refaz a autorização
+            // e identifica a partida por perfil + operationId, inclusive se a resposta se perdeu.
+            const command = StartActivityAttemptCommandSchema.safeParse(body)
+            if (
+              !command.success ||
+              !['family_library', 'current_library'].includes(command.data.origin.kind)
+            )
+              return upstreamError(first)
+            if (deadline - performance.now() < 1200) return upstreamError(first)
+            await delay(150, undefined, { signal: request.signal })
+            const timeoutMs = Math.floor(deadline - performance.now())
+            if (timeoutMs <= 0) return upstreamError(first)
+            request.signal.throwIfAborted()
+            const second = await deps.gateway(path, {
+              method: 'POST',
+              body,
+              signal: request.signal,
+              timeoutMs,
+            })
+            return validated(second, ActivityPlayerViewSchema)
+          },
           'activity.start_failed',
         )
       },
