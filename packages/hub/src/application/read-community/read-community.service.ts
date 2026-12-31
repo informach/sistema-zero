@@ -21,6 +21,7 @@ import type {
   AccessResolutionService,
   AccountCommunityAccess,
   Actor,
+  SpaceAccessDecision,
 } from '../access/access-resolution.service'
 import { requireHubGeneralActor } from '../access/general-actor'
 import {
@@ -95,17 +96,28 @@ export class ReadCommunityService {
     const space = await this.read.findActiveSpaceBySlug(slug)
     if (!space) throw new SpaceNotFoundError()
     let allowed: boolean
+    let decision: SpaceAccessDecision | undefined
     try {
+      if (
+        slug === CREATORS_WALL_SLUG &&
+        space.wallKind === 'criadores' &&
+        !space.institution &&
+        space.audience === 'kids' &&
+        actor.currentIdentity?.kind === 'learner_profile' &&
+        !actor.privileged
+      ) {
+        const wall = await this.access.creatorsWallPermissions(actor, space)
+        decision = { accessible: wall.read, canInteract: wall.interact, unavailable: false }
+      }
       allowed = await this.access.cohortAllows(actor, space)
     } catch {
       throw new AccessUnavailableError()
     }
     if (!allowed) throw new SpaceNotFoundError()
-    return space
+    return { space, decision: decision ?? (await this.access.decideSpaceAccess(actor, space)) }
   }
   private async getSpaceOperation(actor: Actor, slug: string): Promise<SpacePublicView> {
-    const space = await this.spaceForViewer(actor, slug)
-    const decision = await this.access.decideSpaceAccess(actor, space)
+    const { space, decision } = await this.spaceForViewer(actor, slug)
     if (!decision.accessible) {
       // Mural de instituição sem acesso: 404, nunca 403 nem teaser (seção 3.3).
       if (space.institution) throw new SpaceNotFoundError()
@@ -130,8 +142,7 @@ export class ReadCommunityService {
     actor: Actor,
     slug: string,
   ): Promise<{ items: ChannelPublicView[] }> {
-    const space = await this.spaceForViewer(actor, slug)
-    const decision = await this.access.decideSpaceAccess(actor, space)
+    const { space, decision } = await this.spaceForViewer(actor, slug)
     if (!decision.accessible) {
       if (space.institution) throw new SpaceNotFoundError()
       if (decision.unavailable && space.teaserWhenLocked) throw new AccessUnavailableError()

@@ -300,7 +300,7 @@ export class AccessResolutionService {
     }
   }
 
-  /** Uma prova por pedido de my-walls. A faixa e os dois conjuntos de permissões
+  /** Uma prova por pedido da lista de murais ou do detalhe dos Criadores. A faixa e os dois conjuntos de permissões
    * vêm da mesma resposta do Members, sem guardar a licença para outro pedido. */
   async creatorsWallPermissions(actor: Actor, space: Space) {
     if (space.institution || space.audience !== 'kids' || space.slug !== MURAL_SLUG)
@@ -316,6 +316,13 @@ export class AccessResolutionService {
       undefined,
       this.communityTargets([space], refs),
     )
+    // O detalhe e os canais voltam a conferir a faixa no mesmo pedido.
+    // Reaproveitar só os fatos pessoais dessa autoridade, nunca a licença.
+    const operation = actor.currentAccess
+    if (operation && !this.personalFacts.has(operation)) {
+      const { personalBand, liveMural } = access
+      this.personalFacts.set(operation, Promise.resolve({ personalBand, liveMural }))
+    }
     const account = this.accountOf(access, refs, space)
     const band = access.personalBand ?? null
     if (actor.currentIdentity?.kind !== 'learner_profile' || !this.bandAllows(band, space, 'read'))

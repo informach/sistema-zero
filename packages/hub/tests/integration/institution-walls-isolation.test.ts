@@ -486,19 +486,40 @@ describe('my-walls sem permissão guardada (o Kids lê em toda página)', () => 
     // Não há cache de permissão: cada leitura consulta a fonte qualificada de novo.
     const perRead = (ctx.members.calls - before) / 2
     expect(perRead).toBe(1)
-    // O detalhe consulta a faixa e a oficina uma vez e a autorização do espaço uma vez.
+    // O detalhe também usa uma única prova, sem herdar as permissões da listagem.
     const detailCalls = ctx.members.calls
     const detail = await ctx.app.handle(
       jsonRequest('GET', '/hub/spaces/mural-dos-criadores', { headers: child.headers }),
     )
     expect(detail.status).toBe(200)
-    expect(ctx.members.calls - detailCalls).toBe(2)
+    expect(ctx.members.calls - detailCalls).toBe(1)
+    expect(await detail.json()).toMatchObject({
+      audienceBand: 'construtor',
+      locked: false,
+      canInteract: true,
+    })
+    const detailNow = async (status = 200) => {
+      const calls = ctx.members.calls
+      const response = await ctx.app.handle(
+        jsonRequest('GET', '/hub/spaces/mural-dos-criadores', { headers: child.headers }),
+      )
+      expect(response.status).toBe(status)
+      expect(ctx.members.calls - calls).toBe(1)
+      return response.json()
+    }
     ctx.members.communitiesByUser.set(child.accountId, new Set(['mural-dos-criadores-visitante']))
     expect(await read()).toMatchObject({ creators: 'open', walls: [{ canPublish: false }] })
+    expect(await detailNow()).toMatchObject({ locked: false, canInteract: false })
     // A licença do Mural acaba: a leitura seguinte já responde fechado, sem esperar o TTL.
     ctx.members.communitiesByUser.set(child.accountId, new Set(['estudio-completo']))
     const beforeRevocationRead = ctx.members.calls
     expect(await read()).toEqual({ creators: 'locked', walls: [], defaultWall: null })
     expect(ctx.members.calls - beforeRevocationRead).toBe(1)
+    expect(await detailNow()).toMatchObject({ locked: true, canInteract: false })
+    ctx.members.communitiesByUser.set(child.accountId, new Set(['mural-dos-criadores']))
+    ctx.members.personalBands.set(child.profileId, null)
+    await detailNow(404)
+    ctx.members.personalBands.set(child.profileId, 'faisca')
+    expect(await detailNow()).toMatchObject({ audienceBand: 'faisca', locked: false })
   })
 })
