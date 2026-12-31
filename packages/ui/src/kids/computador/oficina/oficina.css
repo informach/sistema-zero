@@ -985,6 +985,32 @@
     }
   }
 
+  /* Na ficha estreita, manter o protótipo e o gráfico dentro do cartão sem reduzir a letra. */
+  @container kz-ofi (width < 20rem) {
+    .kz-ofi-ideia {
+      --lado: min(32cqi, calc(6.5rem * var(--ofi-ideia, 1)));
+      column-gap: 12cqi;
+    }
+    .kz-ofi-grupo > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kz-ofi-opcao.kz-ofi-opcao {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+      min-height: 3rem;
+      overflow-wrap: anywhere;
+    }
+    .kz-ofi-opcao > .kz-ofi-figura {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    .kz-ofi .kz-ofi-caixa dl > div:not(:last-child) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+  }
+
   /* O andamento da partida acompanha o título da janela. */
   .kz-programa__nome:has(.kz-ofi-rodadas) {
     flex: 1;
