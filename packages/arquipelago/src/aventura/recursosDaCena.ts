@@ -16,11 +16,12 @@ export function liberarCena(
   scene: Object3D,
   files: Record<string, { frames: BufferGeometry[] }>,
   motivo: 'saida' | 'contexto-perdido' = 'saida',
+  fontes: readonly Object3D[] = [],
 ) {
   const descartar = new Set<Descartavel>()
-  scene.traverse((obj: Desenhavel) => {
+  function recolher(obj: Desenhavel) {
     if (obj instanceof SkinnedMesh) {
-      if (motivo !== 'contexto-perdido') return
+      if (motivo !== 'contexto-perdido' && !fontes.length) return
       if (obj.skeleton) descartar.add(obj.skeleton)
     }
     if (obj.geometry) descartar.add(obj.geometry)
@@ -30,7 +31,9 @@ export function liberarCena(
         for (const valor of Object.values(m)) if (valor instanceof Texture) descartar.add(valor)
       }
     if (obj instanceof InstancedMesh) obj.dispose()
-  })
+  }
+  scene.traverse(recolher)
+  for (const fonte of fontes) fonte.traverse(recolher)
   for (const f of Object.values(files)) for (const geom of f.frames) descartar.add(geom)
   for (const recurso of descartar) recurso.dispose()
 }
