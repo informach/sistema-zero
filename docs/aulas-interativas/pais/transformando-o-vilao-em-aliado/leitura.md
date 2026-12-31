@@ -1358,7 +1358,9 @@ Dedé pergunta “Pai, me ajuda a ensinar a vó?”
 
 Júlio diz “Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.”
 
-Dedé diz “Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!”
+Dedé diz “Vó, deixa a folha em pé. Dobra no meio, que nem um livro.”
+
+Dedé diz “Agora abre e dobra esse pedacinho aqui!”
 
 A avó olhou pro papel dela, olhou pra tela e perguntou “Que pedacinho, meu filho?”
 
@@ -1368,13 +1370,31 @@ O que você acha que faltou na explicação?
 
 Júlio pergunta “Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?”
 
-Dedé diz “Não, pai! É o de cima! Vó, leva o canto de cima até o meio!”
+Dedé diz “Não! É o canto de cima! Vó, leva ele até o risco do meio!”
 
 Júlio diz “Assim, ó. Vou chegar o papel bem perto da câmera.”
 
 Dedé pergunta “Agora faz igual do outro lado, vó. Ficou um bico?”
 
-Ficou! A avó levantou o avião dela, meio torto, e jogou. Ele foi parar em cima da geladeira.
+Ficou! E a avó já levantou a folha, pronta pra jogar.
+
+#### Ainda não voa!
+
+Dedé diz “Peraí, vó! Ainda não voa!”
+
+Júlio pergunta “Ué, e o que falta?”
+
+Dedé diz “Leva os dois lados do bico até o risco do meio, mais uma vez.”
+
+Dedé diz “Isso! Agora fecha o livro de novo.”
+
+Júlio pergunta “E a asa, filho? De onde é que ela sai?”
+
+Dedé diz “Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.”
+
+Dedé diz “Isso é a asa! Vira e faz a outra!”
+
+A avó abriu as asas do avião dela, meio tortas, e jogou. Ele foi parar em cima da geladeira.
 
 Dedé diz “Voou, vó! Voou!”
 

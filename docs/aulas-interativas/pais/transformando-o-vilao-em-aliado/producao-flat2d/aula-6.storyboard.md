@@ -6,7 +6,7 @@ Ensinar alguma coisa junto numa chamada, dar uma pista antes de a mensagem sair 
 
 ## video-a6-sorteio · Dobra esse pedacinho, vó!
 
-Conversar do mesmo lado que o filho, emprestando as mãos e deixando as palavras com ele. Cerca de 290 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor.
+Conversar do mesmo lado que o filho, emprestando as mãos e deixando as palavras com ele. Cerca de 318 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -17,56 +17,81 @@ Conversar do mesmo lado que o filho, emprestando as mãos e deixando as palavras
 | 5 | “Lembra do aniversário da avó do Dedé?” | conjunto | A mesma chamada da primeira aula. A avó aparece com uma folha em branco na mão. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
 | 6 | “Pai, me ajuda a ensinar a vó?” | proximo | Dedé olha pro pai, com o avião na mão. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
 | 7 | “Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.” | proximo | Júlio senta ao lado e pega uma folha. O celular fica apoiado na mesa. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 8 | “Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!” | proximo | Dedé aponta pra folha do pai. O dedo dele fica fora do que a câmera mostra. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
-| 9 | “A avó olhou pro papel dela, olhou pra tela e perguntou Que pedacinho, meu filho?” | conjunto | A avó com cara de dúvida, segurando a folha com um vinco no meio. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
-| 10 | “O que você acha que faltou na explicação?” | conjunto | A folha da avó e a folha do pai, lado a lado. Sem revelar o canto. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Situação |
-| 11 | “Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?” | proximo | Júlio segura o canto de baixo da folha, esperando. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 12 | “Não, pai! É o de cima! Vó, leva o canto de cima até o meio!” | proximo | Dedé explica olhando pra câmera, sem apontar. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 13 | “Assim, ó. Vou chegar o papel bem perto da câmera.” | proximo | Júlio dobra o canto de cima e aproxima a folha da câmera. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 14 | “Agora faz igual do outro lado, vó. Ficou um bico?” | proximo | Na tela, a avó dobra o segundo canto. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 15 | “Ficou! A avó levantou o avião dela, meio torto, e jogou.” | conjunto | A avó ri. O avião sai do quadro da chamada. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Resposta |
-| 16 | “Voou, vó! Voou!” | proximo | Dedé comemora com os braços pra cima. Júlio ri junto. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
-| 17 | “Repara na parte de cada um.” | medio-da-professora | Duas colunas, a do pai e a do filho. A expressão antiga troca pela nova. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 18 | “Pra trocar uma palavra pela outra, ele precisou lembrar a ordem das dobras e imaginar o que a avó tava vendo.” | medio-da-professora | Um caderno e um balão de fala aparecem ao lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 19 | “E a tela fez a parte dela.” | medio-da-professora | A chamada inteira, com os dois aviões prontos. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 20 | “Agora imagina o Júlio falando Dá aqui, filho, que eu explico pra ela.” | medio-da-professora | O pai toma a frente da câmera e o filho some do quadro. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Comparação |
-| 21 | “A gente faz isso sem perceber.” | medio-da-professora | O quadro volta a mostrar os dois do mesmo lado. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Comparação |
-| 22 | “Na sua casa, dá pra fazer assim.” | medio-da-professora | Três ideias, uma por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 23 | “Depois, combina a parte de cada um.” | medio-da-professora | O celular na mão do pai e o objeto na mão do filho. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 24 | “E, no fim, deixa ele conferir.” | medio-da-professora | A avó mostra o avião pra câmera. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 25 | “E se ele se esconde quando a câmera liga?” | medio-da-professora | Só o avião de papel aparece na câmera, segurado por uma mão pequena. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 26 | “E, se quem não gosta de câmera é você, nem precisa aparecer.” | medio-da-professora | As mãos do adulto em quadro. O rosto não aparece. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 27 | “Um filho mais velho pode ensinar a avó a usar um aplicativo novo.” | medio-da-professora | Um celular com três botões sem nome. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 28 | “Então, guarda assim. Fazer junto numa chamada é ficar do mesmo lado que o seu filho, ajudando quem tá longe a entender o que ele quer contar.” | medio-da-professora | Os três na chamada, com dois aviões. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 29 | “A sua parte é emprestar as mãos e avisar quando não entendeu.” | medio-da-professora | As duas partes aparecem lado a lado. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 30 | “E sabe como você percebe que deu certo?” | medio-da-professora | Terminar com a avó sorrindo na tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 8 | “Vó, deixa a folha em pé. Dobra no meio, que nem um livro.” | proximo | A folha em pé na mesa. Júlio junta os dois lados compridos e passa o dedo na dobra. A fala espera a dobra ficar pronta. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 9 | “Agora abre e dobra esse pedacinho aqui!” | proximo | Júlio abre a folha. Fica um risco no meio, de cima até embaixo. Dedé aponta pra folha do pai, e o dedo dele fica fora do que a câmera mostra. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Situação |
+| 10 | “A avó olhou pro papel dela, olhou pra tela e perguntou Que pedacinho, meu filho?” | conjunto | A avó com cara de dúvida, segurando a folha com um vinco no meio. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Situação |
+| 11 | “O que você acha que faltou na explicação?” | conjunto | A folha da avó e a folha do pai, lado a lado. Sem revelar o canto. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Dedé em cena | Tudo, sem pista ou som | Situação |
+| 12 | “Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?” | proximo | Júlio segura o canto de baixo da folha, esperando. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 13 | “Não! É o canto de cima! Vó, leva ele até o risco do meio!” | proximo | Dedé explica olhando pra câmera, sem apontar. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 14 | “Assim, ó. Vou chegar o papel bem perto da câmera.” | proximo | Júlio leva o canto de cima até o risco do meio e aproxima a folha da câmera. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 15 | “Agora faz igual do outro lado, vó. Ficou um bico?” | proximo | Na tela, a avó leva o segundo canto até o risco. Os dois cantos se encontram no meio e formam um bico. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Resposta |
+| 16 | “Ficou! E a avó já levantou a folha, pronta pra jogar.” | conjunto | A avó segura a folha com o bico, animada. Ainda não tem asa. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Resposta |
+| 17 | “Peraí, vó! Ainda não voa!” | proximo | Dedé faz sinal de esperar. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Passo a passo |
+| 18 | “Ué, e o que falta?” | proximo | Júlio olha pra folha dele, que tá igual à da avó. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Passo a passo |
+| 19 | “Leva os dois lados do bico até o risco do meio, mais uma vez.” | proximo | Júlio leva um lado do bico até o risco, depois o outro. O bico fica fininho. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Passo a passo |
+| 20 | “Isso! Agora fecha o livro de novo.” | proximo | Júlio fecha a folha pelo risco do meio. As dobras ficam pra dentro. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Passo a passo |
+| 21 | “E a asa, filho? De onde é que ela sai?” | proximo | Júlio vira a folha fechada de lado, com a dobra do meio embaixo, e para. | Júlio fala. Só a boca de quem fala se move. | Boca dos ouvintes | Passo a passo |
+| 22 | “Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.” | proximo | Júlio abaixa um lado da folha até a dobra do meio. A fala espera. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Passo a passo |
+| 23 | “Isso é a asa! Vira e faz a outra!” | proximo | Júlio vira a folha e abaixa o outro lado. As duas asas ficam do mesmo tamanho. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Passo a passo |
+| 24 | “A avó abriu as asas do avião dela, meio tortas, e jogou.” | conjunto | Na tela, a avó abre as duas asas, segura por baixo e joga. O avião sai do quadro da chamada. | Helena narra fora de quadro. Júlio e Dedé em cena | Cenário e objetos fora do gesto | Passo a passo |
+| 25 | “Voou, vó! Voou!” | proximo | Dedé comemora com os braços pra cima. Júlio ri junto. | Dedé fala. Só a boca de quem fala se move. | Boca dos ouvintes | Passo a passo |
+| 26 | “Repara na parte de cada um.” | medio-da-professora | Duas colunas, a do pai e a do filho. A expressão antiga troca pela nova. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 27 | “Pra trocar uma palavra pela outra, ele precisou lembrar a ordem das dobras e imaginar o que a avó tava vendo.” | medio-da-professora | Um caderno e um balão de fala aparecem ao lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 28 | “E a tela fez a parte dela.” | medio-da-professora | A chamada inteira, com os dois aviões prontos. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 29 | “Agora imagina o Júlio falando Dá aqui, filho, que eu explico pra ela.” | medio-da-professora | O pai toma a frente da câmera e o filho some do quadro. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 30 | “A gente faz isso sem perceber.” | medio-da-professora | O quadro volta a mostrar os dois do mesmo lado. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Comparação |
+| 31 | “Na sua casa, dá pra fazer assim.” | medio-da-professora | Três ideias, uma por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 32 | “Depois, combina a parte de cada um.” | medio-da-professora | O celular na mão do pai e o objeto na mão do filho. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 33 | “E, no fim, deixa ele conferir.” | medio-da-professora | A avó mostra o avião pra câmera. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 34 | “E se ele se esconde quando a câmera liga?” | medio-da-professora | Só o avião de papel aparece na câmera, segurado por uma mão pequena. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 35 | “E, se quem não gosta de câmera é você, nem precisa aparecer.” | medio-da-professora | As mãos do adulto em quadro. O rosto não aparece. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 36 | “Um filho mais velho pode ensinar a avó a usar um aplicativo novo.” | medio-da-professora | Um celular com três botões sem nome. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 37 | “Então, guarda assim. Fazer junto numa chamada é ficar do mesmo lado que o seu filho, ajudando quem tá longe a entender o que ele quer contar.” | medio-da-professora | Os três na chamada, com dois aviões. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 38 | “A sua parte é emprestar as mãos e avisar quando não entendeu.” | medio-da-professora | As duas partes aparecem lado a lado. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 39 | “E sabe como você percebe que deu certo?” | medio-da-professora | Terminar com a avó sorrindo na tela. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 9. “Que pedacinho, meu filho?”
-- Linha 17. “Esse pedacinho”
-- Linha 17. “o canto de cima”
-- Linha 20. “Dá aqui, filho, que eu explico pra ela”
-- Linha 23. “Você fala e eu seguro o celular.”
-- Linha 23. “Você explica e eu mostro.”
-- Linha 24. “Deu pra fazer, vó?”
-- Linha 25. “Vó, ele fez uma coisa. Mostra, filho?”
-- Linha 27. “Faz de conta que eu nunca vi essa tela. Onde é que eu aperto?”
-- Linha 30. “Peraí, vó, deixa eu explicar de outro jeito.”
+- Linha 10. “Que pedacinho, meu filho?”
+- Linha 26. “Esse pedacinho”
+- Linha 26. “o canto de cima”
+- Linha 29. “Dá aqui, filho, que eu explico pra ela”
+- Linha 32. “Você fala e eu seguro o celular.”
+- Linha 32. “Você explica e eu mostro.”
+- Linha 33. “Deu pra fazer, vó?”
+- Linha 34. “Vó, ele fez uma coisa. Mostra, filho?”
+- Linha 36. “Faz de conta que eu nunca vi essa tela. Onde é que eu aperto?”
+- Linha 39. “Peraí, vó, deixa eu explicar de outro jeito.”
 
 **Dedé** “Pai, me ajuda a ensinar a vó?”
 
 **Júlio** “Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.”
 
-**Dedé** “Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!”
+**Dedé** “Vó, deixa a folha em pé. Dobra no meio, que nem um livro.”
+
+**Dedé** “Agora abre e dobra esse pedacinho aqui!”
 
 **Júlio** “Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?”
 
-**Dedé** “Não, pai! É o de cima! Vó, leva o canto de cima até o meio!”
+**Dedé** “Não! É o canto de cima! Vó, leva ele até o risco do meio!”
 
 **Júlio** “Assim, ó. Vou chegar o papel bem perto da câmera.”
 
 **Dedé** “Agora faz igual do outro lado, vó. Ficou um bico?”
+
+**Dedé** “Peraí, vó! Ainda não voa!”
+
+**Júlio** “Ué, e o que falta?”
+
+**Dedé** “Leva os dois lados do bico até o risco do meio, mais uma vez.”
+
+**Dedé** “Isso! Agora fecha o livro de novo.”
+
+**Júlio** “E a asa, filho? De onde é que ela sai?”
+
+**Dedé** “Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.”
+
+**Dedé** “Isso é a asa! Vira e faz a outra!”
 
 **Dedé** “Voou, vó! Voou!”
 

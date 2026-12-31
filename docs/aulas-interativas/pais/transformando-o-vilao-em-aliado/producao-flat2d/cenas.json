@@ -7909,7 +7909,7 @@
       "clipe": "video-a6-sorteio",
       "aula": 6,
       "titulo": "Dobra esse pedacinho, vó!",
-      "duracaoEstimadaS": 290,
+      "duracaoEstimadaS": 318,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["celular"],
@@ -7933,7 +7933,7 @@
           "alvo": "julio"
         },
         {
-          "ancora": "Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!",
+          "ancora": "Vó, deixa a folha em pé. Dobra no meio, que nem um livro.",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
@@ -7947,7 +7947,7 @@
           "alvo": "julio"
         },
         {
-          "ancora": "Não, pai! É o de cima! Vó, leva o canto de cima até o meio!",
+          "ancora": "Não! É o canto de cima! Vó, leva ele até o risco do meio!",
           "plano": "proximo",
           "alvo": "dede-inventor"
         },
@@ -7962,7 +7962,36 @@
           "alvo": "dede-inventor"
         },
         {
-          "ancora": "Ficou! A avó levantou o avião dela, meio torto, e jogou.",
+          "ancora": "Ficou! E a avó já levantou a folha, pronta pra jogar.",
+          "plano": "conjunto"
+        },
+        {
+          "ancora": "Peraí, vó! Ainda não voa!",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "Ué, e o que falta?",
+          "plano": "proximo",
+          "alvo": "julio"
+        },
+        {
+          "ancora": "Leva os dois lados do bico até o risco do meio, mais uma vez.",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "E a asa, filho? De onde é que ela sai?",
+          "plano": "proximo",
+          "alvo": "julio"
+        },
+        {
+          "ancora": "Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.",
+          "plano": "proximo",
+          "alvo": "dede-inventor"
+        },
+        {
+          "ancora": "A avó abriu as asas do avião dela, meio tortas, e jogou.",
           "plano": "conjunto"
         },
         {
@@ -8061,16 +8090,28 @@
           "detalhe": "Júlio senta ao lado e pega uma folha. O celular fica apoiado na mesa."
         },
         {
-          "ancora": "Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!",
+          "ancora": "Vó, deixa a folha em pé. Dobra no meio, que nem um livro.",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!",
+          "ancora": "Vó, deixa a folha em pé. Dobra no meio, que nem um livro.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé aponta pra folha do pai. O dedo dele fica fora do que a câmera mostra."
+          "detalhe": "A folha em pé na mesa. Júlio junta os dois lados compridos e passa o dedo na dobra. A fala espera a dobra ficar pronta."
+        },
+        {
+          "ancora": "Agora abre e dobra esse pedacinho aqui!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Agora abre e dobra esse pedacinho aqui!",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio abre a folha. Fica um risco no meio, de cima até embaixo. Dedé aponta pra folha do pai, e o dedo dele fica fora do que a câmera mostra."
         },
         {
           "ancora": "A avó olhou pro papel dela, olhou pra tela e perguntou Que pedacinho, meu filho?",
@@ -8104,13 +8145,13 @@
           "detalhe": "Júlio segura o canto de baixo da folha, esperando."
         },
         {
-          "ancora": "Não, pai! É o de cima! Vó, leva o canto de cima até o meio!",
+          "ancora": "Não! É o canto de cima! Vó, leva ele até o risco do meio!",
           "alvo": "dede-inventor",
           "pose": "falando",
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "Não, pai! É o de cima! Vó, leva o canto de cima até o meio!",
+          "ancora": "Não! É o canto de cima! Vó, leva ele até o risco do meio!",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
           "detalhe": "Dedé explica olhando pra câmera, sem apontar."
@@ -8125,7 +8166,7 @@
           "ancora": "Assim, ó. Vou chegar o papel bem perto da câmera.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Júlio dobra o canto de cima e aproxima a folha da câmera."
+          "detalhe": "Júlio leva o canto de cima até o risco do meio e aproxima a folha da câmera."
         },
         {
           "ancora": "Agora faz igual do outro lado, vó. Ficou um bico?",
@@ -8137,19 +8178,115 @@
           "ancora": "Agora faz igual do outro lado, vó. Ficou um bico?",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Na tela, a avó dobra o segundo canto."
+          "detalhe": "Na tela, a avó leva o segundo canto até o risco. Os dois cantos se encontram no meio e formam um bico."
         },
         {
-          "ancora": "Ficou! A avó levantou o avião dela, meio torto, e jogou.",
+          "ancora": "Ficou! E a avó já levantou a folha, pronta pra jogar.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Ficou! A avó levantou o avião dela, meio torto, e jogou.",
+          "ancora": "Ficou! E a avó já levantou a folha, pronta pra jogar.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A avó ri. O avião sai do quadro da chamada."
+          "detalhe": "A avó segura a folha com o bico, animada. Ainda não tem asa."
+        },
+        {
+          "ancora": "Peraí, vó! Ainda não voa!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Peraí, vó! Ainda não voa!",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Dedé faz sinal de esperar."
+        },
+        {
+          "ancora": "Ué, e o que falta?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "Ué, e o que falta?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio olha pra folha dele, que tá igual à da avó."
+        },
+        {
+          "ancora": "Leva os dois lados do bico até o risco do meio, mais uma vez.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Leva os dois lados do bico até o risco do meio, mais uma vez.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio leva um lado do bico até o risco, depois o outro. O bico fica fininho."
+        },
+        {
+          "ancora": "Isso! Agora fecha o livro de novo.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Isso! Agora fecha o livro de novo.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio fecha a folha pelo risco do meio. As dobras ficam pra dentro."
+        },
+        {
+          "ancora": "E a asa, filho? De onde é que ela sai?",
+          "alvo": "julio",
+          "pose": "falando",
+          "tom": "[curious]"
+        },
+        {
+          "ancora": "E a asa, filho? De onde é que ela sai?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio vira a folha fechada de lado, com a dobra do meio embaixo, e para."
+        },
+        {
+          "ancora": "Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio abaixa um lado da folha até a dobra do meio. A fala espera."
+        },
+        {
+          "ancora": "Isso é a asa! Vira e faz a outra!",
+          "alvo": "dede-inventor",
+          "pose": "falando",
+          "tom": "[thoughtful]"
+        },
+        {
+          "ancora": "Isso é a asa! Vira e faz a outra!",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Júlio vira a folha e abaixa o outro lado. As duas asas ficam do mesmo tamanho."
+        },
+        {
+          "ancora": "A avó abriu as asas do avião dela, meio tortas, e jogou.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "A avó abriu as asas do avião dela, meio tortas, e jogou.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Na tela, a avó abre as duas asas, segura por baixo e joga. O avião sai do quadro da chamada."
         },
         {
           "ancora": "Voou, vó! Voou!",
@@ -8365,7 +8502,15 @@
           "arte": "aviao",
           "foco": "Dedé",
           "ancora": "Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?",
-          "linha": 11
+          "linha": 12
+        },
+        {
+          "funcao": "Passo a passo",
+          "texto": "Ainda não voa!",
+          "arte": "aviao",
+          "foco": "Dedé",
+          "ancora": "Peraí, vó! Ainda não voa!",
+          "linha": 17
         },
         {
           "funcao": "Explicação",
@@ -8373,7 +8518,7 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "Repara na parte de cada um.",
-          "linha": 17
+          "linha": 26
         },
         {
           "funcao": "Comparação",
@@ -8381,7 +8526,7 @@
           "arte": "fala",
           "foco": "Helena",
           "ancora": "Agora imagina o Júlio falando Dá aqui, filho, que eu explico pra ela.",
-          "linha": 20
+          "linha": 29
         },
         {
           "funcao": "Passo a passo",
@@ -8389,7 +8534,7 @@
           "arte": "chamada",
           "foco": "Helena",
           "ancora": "Na sua casa, dá pra fazer assim.",
-          "linha": 22
+          "linha": 31
         },
         {
           "funcao": "Aplicação",
@@ -8397,7 +8542,7 @@
           "arte": "gato",
           "foco": "Helena",
           "ancora": "E se ele se esconde quando a câmera liga?",
-          "linha": 25
+          "linha": 34
         },
         {
           "funcao": "Aplicação",
@@ -8405,7 +8550,7 @@
           "arte": "tablet",
           "foco": "Helena",
           "ancora": "Um filho mais velho pode ensinar a avó a usar um aplicativo novo.",
-          "linha": 27
+          "linha": 36
         },
         {
           "funcao": "Fechamento",
@@ -8413,7 +8558,7 @@
           "arte": "chamada",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Fazer junto numa chamada é ficar do mesmo lado que o seu filho, ajudando quem tá longe a entender o que ele quer contar.",
-          "linha": 28
+          "linha": 37
         }
       ]
     },

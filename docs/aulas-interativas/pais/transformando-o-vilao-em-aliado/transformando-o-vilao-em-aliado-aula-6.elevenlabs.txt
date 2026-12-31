@@ -12,7 +12,9 @@
 
 [warmly] Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.
 
-[thoughtful] Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!
+[thoughtful] Vó, deixa a folha em pé. Dobra no meio, que nem um livro.
+
+[thoughtful] Agora abre e dobra esse pedacinho aqui!
 
 [interested, animated voice] A avó olhou pro papel dela, olhou pra tela e perguntou Que pedacinho, meu filho?
 
@@ -20,13 +22,29 @@
 
 [curious] Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?
 
-[thoughtful] Não, pai! É o de cima! Vó, leva o canto de cima até o meio!
+[thoughtful] Não! É o canto de cima! Vó, leva ele até o risco do meio!
 
 [warmly] Assim, ó. Vou chegar o papel bem perto da câmera.
 
 [curious] Agora faz igual do outro lado, vó. Ficou um bico?
 
-[engaging, energetic, conversational voice] Ficou! A avó levantou o avião dela, meio torto, e jogou. Ele foi parar em cima da geladeira.
+[engaging, energetic, conversational voice] Ficou! E a avó já levantou a folha, pronta pra jogar.
+
+[thoughtful] Peraí, vó! Ainda não voa!
+
+[curious] Ué, e o que falta?
+
+[thoughtful] Leva os dois lados do bico até o risco do meio, mais uma vez.
+
+[thoughtful] Isso! Agora fecha o livro de novo.
+
+[curious] E a asa, filho? De onde é que ela sai?
+
+[thoughtful] Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.
+
+[thoughtful] Isso é a asa! Vira e faz a outra!
+
+[engaging, energetic, conversational voice] A avó abriu as asas do avião dela, meio tortas, e jogou. Ele foi parar em cima da geladeira.
 
 [thoughtful] Voou, vó! Voou!
 

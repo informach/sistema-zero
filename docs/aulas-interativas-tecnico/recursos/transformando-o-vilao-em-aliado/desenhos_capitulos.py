@@ -100,11 +100,27 @@ def _pulo(sai,cai,passou=False):
 {dino.format('72 33',0) if passou else dino.format('51 57',14)}'''
 
 def _folha(passo):
-    """As dobras do avião da avó. O amarelo mostra o pedaço que vai dobrar."""
-    vinco='<path d="M54 6V82" stroke="#8fa8cf" stroke-width="2.500" stroke-dasharray="4 4"/>'
-    if passo=='meio': return '<rect x="24" y="6" width="60" height="76" rx="3" fill="#fff"/>'+vinco+'<path d="M36 44H66M58 36L68 44L58 52" stroke="#ff6d5c" stroke-width="5"/>'
-    if passo=='canto': return '<rect x="24" y="6" width="60" height="76" rx="3" fill="#fff"/>'+vinco+'<path d="M24 6H54L24 36Z" fill="#ffd45c"/><path d="M30 14Q46 16 48 32M41 28L49 35L53 25" stroke="#ff6d5c" stroke-width="4.500"/>'
-    return '<path d="M54 6L84 38V82H24V38Z" fill="#fff"/>'+vinco+'<path d="M54 6V38H24ZM54 6V38H84Z" fill="#cfe2ff"/>'
+    """As dobras do avião da avó, na ordem em que se dobra. O amarelo mostra o pedaço que vai dobrar.
+
+    A folha tem a proporção de uma A4 em pé, e cada dobra cai no lugar em que cai no papel de verdade:
+    os cantos chegam ao risco em 45 graus, e os lados do bico chegam de novo, na metade disso.
+    """
+    folha='<rect x="26" y="5" width="56" height="79" rx="2" fill="#fff"/>'
+    risco='<path d="M54 {}V84" stroke="#8fa8cf" stroke-width="2.500" stroke-dasharray="4 4"/>'
+    seta='stroke="#ff6d5c" stroke-width="4.500"'
+    bico='<path d="M54 5L82 33V84H26V33Z" fill="#fff"/><path d="M54 5V33H26ZM54 5V33H82Z" fill="#cfe2ff"/>'
+    fino='<path d="M54 5L82 72.600V84H26V72.600Z" fill="#fff"/><path d="M54 5V44.600L26 72.600ZM54 5V44.600L82 72.600Z" fill="#cfe2ff"/>'
+    if passo=='meio': return folha+risco.format(5)+f'<path d="M35 47Q54 28 72 45M73 33V46H60" {seta}/>'
+    if passo=='aberta': return folha+risco.format(5)
+    if passo=='canto': return folha+risco.format(5)+f'<path d="M26 5H54L26 33Z" fill="#ffd45c"/><path d="M31 13Q45 15 48 31M40 26L48.500 33L53 23" {seta}/>'
+    if passo=='cantos': return folha+risco.format(5)+f'<path d="M26 5H54L26 33ZM82 5H54L82 33Z" fill="#ffd45c"/><path d="M31 15L46 29M36.500 30.500L47 30L46.500 19.500M77 15L62 29M71.500 30.500L61 30L61.500 19.500" {seta}/>'
+    if passo=='bico': return bico+risco.format(33)
+    if passo=='lados': return bico+f'<path d="M54 5L26 33V72.600ZM54 5L82 33V72.600Z" fill="#ffd45c"/>'+risco.format(33)+f'<path d="M31 47L46 53M39 58L47 53.500L42 45M77 47L62 53M69 58L61 53.500L66 45" {seta}/>'
+    if passo=='fecha': return fino+'<path d="M54 5L82 72.600V84H54Z" fill="#ffd45c"/>'+risco.format(5)+f'<path d="M72 63Q54 44 37 61M36 49V62H49" {seta}/>'
+    if passo=='fechada': return '<path d="M100 72L22.300 39.800H9V72Z" fill="#fff"/><path d="M9 72H100" stroke-width="5"/>'
+    if passo=='asa': return '<path d="M100 72L9 53.900V72Z" fill="#fff"/><path d="M100 72L22.300 39.800H9V53.900Z" fill="#ffd45c"/><path d="M100 72L9 53.900" stroke="#8fa8cf" stroke-width="2.500" stroke-dasharray="4 4"/>'+f'<path d="M28 30Q52 14 52 62M43 54L52 64L60 53" {seta}/>'
+    # Pronto pra jogar: as duas asas abertas e o corpo embaixo, por onde se segura.
+    return '<path d="M103 9L38 48L42 75L53 58Z" fill="#9fc0f2"/><path d="M103 9L5 33L38 48Z" fill="#fff"/><path d="M103 9L53 58L77 79Z" fill="#fff"/><path d="M8 58L22 53M14 74L29 67" stroke="#ff6d5c" stroke-width="4"/>'
 
 def _ilhas(fica='',fora='',aviao=False):
     """Quatro ilhas do jogo do Dedé. Duas têm coqueiro, e essas duas são grandes. Só uma tem farol."""
@@ -142,10 +158,19 @@ def _semana(*marcas):
 CAPITULOS={
  # A avó aprendendo o avião de papel pela chamada, e as dobras que o Dedé explica.
  'avodobra':_avo('<path d="M36 58H72V75H36Z" fill="#fff"/><path d="M54 60V74" stroke="#8fa8cf" stroke-width="2.200" stroke-dasharray="3 3"/><circle cx="87" cy="24" r="11" fill="#ffd45c"/>'+_texto(87,29.5,'?',16),'M47 50h12'),
- 'avoaviao':_avo('<path d="M28 71L74 55L52 77L48 69Z" fill="#fff"/><path d="M48 69L74 55" stroke-width="2.200"/>'),
+ 'avobico':_avo('<path d="M80 26L97 43V70H63V43Z" fill="#fff"/><path d="M80 26V43H63ZM80 26V43H97Z" fill="#cfe2ff" stroke-width="2.600"/><path d="M80 45V69" stroke="#8fa8cf" stroke-width="2.200" stroke-dasharray="3 3"/>'),
+ 'avoaviao':_avo('<g transform="translate(43 44) scale(.44)" stroke-width="6.500"><path d="M103 9L38 48L42 75L53 58Z" fill="#9fc0f2"/><path d="M103 9L5 33L38 48Z" fill="#fff"/><path d="M103 9L53 58L77 79Z" fill="#fff"/></g>'),
  'folhameio':_folha('meio'),
+ 'folhaaberta':_folha('aberta'),
  'folhacanto':_folha('canto'),
+ 'folhacantos':_folha('cantos'),
  'folhabico':_folha('bico'),
+ 'folhalados':_folha('lados'),
+ 'folhafecha':_folha('fecha'),
+ 'folhafechada':_folha('fechada'),
+ 'folhaasa':_folha('asa'),
+ 'folhaoutraasa':'<g transform="matrix(-1 0 0 1 108 0)">'+_folha('asa')+'</g>',
+ 'folhapronta':_folha('pronta'),
  'recadonovo':'<rect x="6" y="3" width="96" height="82" rx="11" fill="#315abe"/><rect x="12" y="10" width="84" height="66" rx="5" fill="#eaf6ff"/><path d="M16 15H92V63H46L36 72V63H16Z" fill="#c9f3d6"/>'+_texto(54,26.500,'Hoje não vou,',7.200)+_texto(54,37,'tô com dor de',7.200)+_texto(54,47.500,'cabeça. Amanhã',7.200)+_texto(54,58,'eu jogo!',7.200),
  # Pesquisa: dois gelinhos pra comparar e o "dinossauro da ilha", que tem nome de filme.
  'gelo':'<path d="M8 22H46L42 78H12Z" fill="#dff4ff"/><path d="M10 40H44L42 78H12Z" fill="#7cc8f2"/><rect x="19" y="34" width="17" height="16" rx="4" fill="#fff" transform="rotate(-9 27 42)"/><ellipse cx="80" cy="66" rx="25" ry="10" fill="#fff"/><ellipse cx="80" cy="64" rx="15" ry="5" fill="#dfe8f6" stroke-width="2"/><rect x="71" y="45" width="18" height="17" rx="4" fill="#d6f2ff"/>',

@@ -46,7 +46,11 @@ Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.
 
 **Dedé**
 
-Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!
+Vó, deixa a folha em pé. Dobra no meio, que nem um livro.
+
+**Dedé**
+
+Agora abre e dobra esse pedacinho aqui!
 
 **Helena narra**
 
@@ -68,7 +72,7 @@ Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?
 
 **Dedé**
 
-Não, pai! É o de cima! Vó, leva o canto de cima até o meio!
+Não! É o canto de cima! Vó, leva ele até o risco do meio!
 
 **Júlio**
 
@@ -80,15 +84,51 @@ Agora faz igual do outro lado, vó. Ficou um bico?
 
 **Helena narra**
 
-Ficou! A avó levantou o avião dela, meio torto, e jogou. Ele foi parar em cima da geladeira.
+Ficou! E a avó já levantou a folha, pronta pra jogar.
+
+## 5. Ainda não voa!
+
+Parte 1 · Passo a passo · [Ensaiar](ensaio.html#6-5)
+
+**Dedé**
+
+Peraí, vó! Ainda não voa!
+
+**Júlio**
+
+Ué, e o que falta?
+
+**Dedé**
+
+Leva os dois lados do bico até o risco do meio, mais uma vez.
+
+**Dedé**
+
+Isso! Agora fecha o livro de novo.
+
+**Júlio**
+
+E a asa, filho? De onde é que ela sai?
+
+**Dedé**
+
+Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.
+
+**Dedé**
+
+Isso é a asa! Vira e faz a outra!
+
+**Helena narra**
+
+A avó abriu as asas do avião dela, meio tortas, e jogou. Ele foi parar em cima da geladeira.
 
 **Dedé**
 
 Voou, vó! Voou!
 
-## 5. A parte de cada um
+## 6. A parte de cada um
 
-Parte 1 · Explicação · [Ensaiar](ensaio.html#6-5)
+Parte 1 · Explicação · [Ensaiar](ensaio.html#6-6)
 
 **Helena**
 
@@ -102,9 +142,9 @@ Pra trocar uma palavra pela outra, ele precisou lembrar a ordem das dobras e ima
 
 E a tela fez a parte dela. Juntou os três, mesmo com a avó longe. E, como ela só via o que cabia na câmera, o Dedé teve que caprichar na explicação.
 
-## 6. E se o pai explicasse?
+## 7. E se o pai explicasse?
 
-Parte 1 · Comparação · [Ensaiar](ensaio.html#6-6)
+Parte 1 · Comparação · [Ensaiar](ensaio.html#6-7)
 
 **Helena**
 
@@ -114,9 +154,9 @@ Agora imagina o Júlio falando “Dá aqui, filho, que eu explico pra ela”. O 
 
 A gente faz isso sem perceber. O silêncio dura dois segundos e a gente já responde pelo filho. Nessa hora, empresta as mãos e deixa as palavras com ele.
 
-## 7. Como fazer isso na próxima chamada?
+## 8. Como fazer isso na próxima chamada?
 
-Parte 1 · Passo a passo · [Ensaiar](ensaio.html#6-7)
+Parte 1 · Passo a passo · [Ensaiar](ensaio.html#6-8)
 
 **Helena**
 
@@ -130,9 +170,9 @@ Depois, combina a parte de cada um. “Você fala e eu seguro o celular.” “V
 
 E, no fim, deixa ele conferir. “Deu pra fazer, vó?” Se não deu, ele tenta explicar de outro jeito.
 
-## 8. E se ele tem vergonha?
+## 9. E se ele tem vergonha?
 
-Parte 1 · Aplicação · [Ensaiar](ensaio.html#6-8)
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#6-9)
 
 **Helena**
 
@@ -142,17 +182,17 @@ E se ele se esconde quando a câmera liga? Acontece muito. Aí você começa e d
 
 E, se quem não gosta de câmera é você, nem precisa aparecer. Fica do lado, segura o celular e vai dobrando o papel.
 
-## 9. E com um filho adolescente?
+## 10. E com um filho adolescente?
 
-Parte 1 · Aplicação · [Ensaiar](ensaio.html#6-9)
+Parte 1 · Aplicação · [Ensaiar](ensaio.html#6-10)
 
 **Helena**
 
 Um filho mais velho pode ensinar a avó a usar um aplicativo novo. E você entra como ajudante, pra treinar antes. “Faz de conta que eu nunca vi essa tela. Onde é que eu aperto?” Sem poder apontar com o dedo, ele precisa achar as palavras.
 
-## 10. Conversar junto pela tela, em poucas palavras
+## 11. Conversar junto pela tela, em poucas palavras
 
-Parte 1 · Fechamento · [Ensaiar](ensaio.html#6-10)
+Parte 1 · Fechamento · [Ensaiar](ensaio.html#6-11)
 
 **Helena**
 
@@ -166,9 +206,9 @@ A sua parte é emprestar as mãos e avisar quando não entendeu. A parte dele é
 
 E sabe como você percebe que deu certo? Quando ele para no meio e fala “Peraí, vó, deixa eu explicar de outro jeito.”
 
-## 11. O que não vai junto na mensagem?
+## 12. O que não vai junto na mensagem?
 
-Parte 2 · Explicação · [Ensaiar](ensaio.html#6-11)
+Parte 2 · Explicação · [Ensaiar](ensaio.html#6-12)
 
 **Helena**
 
@@ -178,9 +218,9 @@ O segundo jeito é dar uma pista e esperar. Na conversa pela tela, ele serve pra
 
 E quase sempre a confusão tem o mesmo motivo. Numa mensagem, a pessoa não vê a cara de quem escreveu. No áudio, ela escuta a voz e não vê o que a gente tá apontando. Sempre falta um pedaço. A sua pista ajuda seu filho a achar esse pedaço.
 
-## 12. Ficou bravo comigo?
+## 13. Ficou bravo comigo?
 
-Parte 2 · Situação · [Ensaiar](ensaio.html#6-12)
+Parte 2 · Situação · [Ensaiar](ensaio.html#6-13)
 
 **Helena narra**
 
@@ -200,9 +240,9 @@ Que pista você daria, sem dizer o que ele tem que escrever?
 
 Esperar 4 segundos em silêncio.
 
-## 13. Parece que eu briguei
+## 14. Parece que eu briguei
 
-Parte 2 · Resposta · [Ensaiar](ensaio.html#6-13)
+Parte 2 · Resposta · [Ensaiar](ensaio.html#6-14)
 
 **Júlio**
 
@@ -220,9 +260,9 @@ Não vou... Ih, parece que eu briguei com ele!
 
 Eu só tô com dor de cabeça. Vou escrever isso!
 
-## 14. Ele foi contar
+## 15. Ele foi contar
 
-Parte 2 · Situação · [Ensaiar](ensaio.html#6-14)
+Parte 2 · Situação · [Ensaiar](ensaio.html#6-15)
 
 **Dedé**
 
@@ -236,9 +276,9 @@ Que bom, filho! E o que foi que você escreveu?
 
 Que eu tava com dor de cabeça e que amanhã eu jogo!
 
-## 15. O que aconteceu nesse minuto?
+## 16. O que aconteceu nesse minuto?
 
-Parte 2 · Explicação · [Ensaiar](ensaio.html#6-15)
+Parte 2 · Explicação · [Ensaiar](ensaio.html#6-16)
 
 **Helena**
 
@@ -252,17 +292,17 @@ O resto foi com o Dedé. Ele se colocou no lugar do amigo, achou o que faltava e
 
 E a tela fez a parte dela. Falou, já foi. Na mensagem, o que ele escreveu fica ali, e dá pra ler quantas vezes ele quiser.
 
-## 16. Escreve assim, filho
+## 17. Escreve assim, filho
 
-Parte 2 · Comparação · [Ensaiar](ensaio.html#6-16)
+Parte 2 · Comparação · [Ensaiar](ensaio.html#6-17)
 
 **Helena**
 
 Agora, na correria, o mais fácil é ditar. “Escreve assim. Oi, Léo, hoje não posso.” Resolve a mensagem de hoje. Só que, na próxima, ele vai precisar de você outra vez.
 
-## 17. E se eu não entendo essas conversas?
+## 18. E se eu não entendo essas conversas?
 
-Parte 2 · Impasse · [Ensaiar](ensaio.html#6-17)
+Parte 2 · Impasse · [Ensaiar](ensaio.html#6-18)
 
 **Helena**
 
@@ -284,9 +324,9 @@ Filha, escuta esse áudio como se você fosse a tia.
 
 O Júlio nem sabia que convite era aquele. E a pista funcionou, porque a Debinha ouviu o próprio recado com os ouvidos da tia. Apagou e gravou de novo, com o lugar e a hora.
 
-## 18. Como dar essa pista na sua casa?
+## 19. Como dar essa pista na sua casa?
 
-Parte 2 · Passo a passo · [Ensaiar](ensaio.html#6-18)
+Parte 2 · Passo a passo · [Ensaiar](ensaio.html#6-19)
 
 **Helena**
 
@@ -300,9 +340,9 @@ Depois, faz uma pergunta. “Se você recebesse isso, ia entender o quê?” “
 
 E volta pro que você tava fazendo. Mais tarde, você quer saber “E aí, o que o Léo respondeu?”
 
-## 19. E se a resposta é sempre “foi boa”?
+## 20. E se a resposta é sempre “foi boa”?
 
-Parte 2 · Aplicação · [Ensaiar](ensaio.html#6-19)
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#6-20)
 
 **Helena**
 
@@ -312,17 +352,17 @@ Tem também a criança que não conta nada. A avó pergunta como foi a escola, e
 
 Aí a sua pista vem antes da ligação. Enquanto o telefone chama, você diz “Da última vez, a vó tava plantando uma muda. Será que pegou?” E pronto, ele já entra na conversa querendo saber.
 
-## 20. E com um filho mais velho?
+## 21. E com um filho mais velho?
 
-Parte 2 · Aplicação · [Ensaiar](ensaio.html#6-20)
+Parte 2 · Aplicação · [Ensaiar](ensaio.html#6-21)
 
 **Helena**
 
 Com um filho adolescente, que vive em grupo de mensagem, experimenta “Se alguém de fora lesse isso, ia entender que é brincadeira?” Ele mesmo percebe quando uma piada pode machucar.
 
-## 21. Dar uma pista numa conversa, em poucas palavras
+## 22. Dar uma pista numa conversa, em poucas palavras
 
-Parte 2 · Fechamento · [Ensaiar](ensaio.html#6-21)
+Parte 2 · Fechamento · [Ensaiar](ensaio.html#6-22)
 
 **Helena**
 
@@ -336,9 +376,9 @@ A sua parte é fazer uma pergunta e deixar com ele. A parte dele é achar o que 
 
 E sabe como você percebe que deu certo? Quando ele escreve uma mensagem, para, apaga e escreve de outro jeito, sem ninguém pedir.
 
-## 22. E quando você não tá perto?
+## 23. E quando você não tá perto?
 
-Parte 3 · Explicação · [Ensaiar](ensaio.html#6-22)
+Parte 3 · Explicação · [Ensaiar](ensaio.html#6-23)
 
 **Helena**
 
@@ -348,9 +388,9 @@ Agora, o terceiro jeito. Um dia, seu filho vai mandar uma mensagem ou uma foto s
 
 O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta. Na conversa de verdade, mandou, já foi. No treino, ele escolhe, vê o que aconteceu e tenta de outro jeito, sem nenhuma foto de verdade sair do celular.
 
-## 23. A foto do tucano
+## 24. A foto do tucano
 
-Parte 3 · Exemplo · [Ensaiar](ensaio.html#6-23)
+Parte 3 · Exemplo · [Ensaiar](ensaio.html#6-24)
 
 **Helena**
 
@@ -386,17 +426,17 @@ Depois vem outra foto, e agora o Dedé aparece junto. Só que ele pediu pra não
 
 Eu tiro ele da foto, ué. O tucano fica!
 
-## 24. Quem ajudou a Debinha?
+## 25. Quem ajudou a Debinha?
 
-Parte 3 · Explicação · [Ensaiar](ensaio.html#6-24)
+Parte 3 · Explicação · [Ensaiar](ensaio.html#6-25)
 
 **Helena**
 
 Reparou que o Júlio nem apareceu? A atividade mostrou o que ia acontecer, e a Debinha mudou de ideia sozinha. Pensou em quem ia ver e respeitou o pedido do irmão. É uma escolha que ela vai fazer muitas vezes na vida.
 
-## 25. Como escolher uma atividade assim?
+## 26. Como escolher uma atividade assim?
 
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-25)
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-26)
 
 **Helena**
 
@@ -406,9 +446,9 @@ E como é que você escolhe? Começa pelo que ele já gosta de mandar. Foto, áu
 
 E olha mais uma. Treino bom não tem desconhecido do outro lado. Confere se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.
 
-## 26. A primeira vez e as outras
+## 27. A primeira vez e as outras
 
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#6-26)
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#6-27)
 
 **Helena**
 
@@ -418,9 +458,9 @@ Na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continu
 
 Com um filho adolescente, deixa o aplicativo arrumado com ele. Abram as configurações uma vez e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.
 
-## 27. Como acompanhar de longe?
+## 28. Como acompanhar de longe?
 
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-27)
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-28)
 
 **Helena**
 
@@ -430,9 +470,9 @@ Daí em diante, a sua parte é acompanhar de longe. É saber com quem ele conver
 
 No fim do dia ou no fim de semana, puxa o assunto. “Quem te mandou a coisa mais engraçada hoje?” “E a foto do tucano, quem é que pôde ver?” “Teve alguma mensagem em que você pensou duas vezes?” Quando você pergunta com gosto, ele conta até o que você não perguntou.
 
-## 28. Treinar antes de mandar, em poucas palavras
+## 29. Treinar antes de mandar, em poucas palavras
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-28)
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-29)
 
 **Helena**
 
@@ -446,9 +486,9 @@ A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é
 
 E sabe como você percebe que deu certo? Quando ele vai mandar uma foto e pergunta antes “Você deixa eu mostrar essa?”
 
-## 29. Os três jeitos numa conversa
+## 30. Os três jeitos numa conversa
 
-Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-29)
+Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-30)
 
 **Helena**
 

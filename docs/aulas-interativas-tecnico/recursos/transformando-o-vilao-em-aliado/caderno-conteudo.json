@@ -3506,6 +3506,7 @@
     "id": "cap6",
     "n": 6,
     "title": "Quando a conversa acontece pela tela",
+    "curto": "A conversa pela tela",
     "abertura": {
       "cena": {
         "fundo": "sala",
@@ -3524,6 +3525,7 @@
     "id": "c6-visao",
     "n": 6,
     "title": "O que muda quando a pessoa tá longe?",
+    "curto": "Quando a pessoa tá longe",
     "lead": "Em casa, ele fala pela metade e você entende. Quem tá do outro lado não viu o que ele viu.",
     "blocos": [
       {
@@ -3574,7 +3576,7 @@
     "id": "c6-contar",
     "n": 6,
     "title": "Dobra esse pedacinho, vó!",
-    "lead": "O **primeiro jeito** é fazer junto. Você e seu filho ficam do mesmo lado, falando com alguém que tá longe.",
+    "lead": "O **primeiro jeito** é fazer junto. Você e seu filho ficam do mesmo lado, falando com quem tá longe.",
     "blocos": [
       {
         "t": "titulo",
@@ -3597,19 +3599,20 @@
             "falas": [
               ["Júlio", "Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?", "d"]
             ],
-            "objeto": ["folhameio", 45, 30]
+            "objeto": ["folhaaberta", 45, 30]
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-mostra", 4, 44]],
-            "falas": [["Dedé", "Não! É o de cima! Vó, leva o canto de cima até o meio!", "e"]],
+            "falas": [["Dedé", "Não! É o canto de cima! Vó, leva ele até o risco do meio!", "e"]],
             "objeto": ["folhacanto", 70, 36]
           },
           {
             "fundo": "casa",
             "bonecos": [["dede-festa", -2, 43], ["julio-feliz", 57, 44]],
             "falas": [["Dedé", "Voou, vó! Voou!", "e"]],
-            "objeto": ["avoaviao", 45, 30]
+            "objeto": ["avoaviao", 45, 30],
+            "legenda": "Antes, ele ensinou a fazer as asas."
           }
         ]
       },
@@ -3643,7 +3646,7 @@
         "lados": [
           {
             "selo": "Explicar por ele",
-            "texto": "“Dá aqui, filho, que eu explico pra ela.” Fica pronto mais rápido, e quem ensina é você."
+            "texto": "“Dá aqui, filho, que eu explico pra ela.” Aí quem ensina é você."
           },
           {
             "selo": "Emprestar as mãos",
@@ -3729,6 +3732,68 @@
     ],
     "fields": [],
     "letra": 14.2
+  },
+  {
+    "id": "c6-aviao",
+    "n": 6,
+    "title": "O avião da avó, dobra por dobra",
+    "curto": "O avião da avó",
+    "lead": "Um assunto pronto pra próxima chamada. Seu filho fala o que fazer, e você vai dobrando na frente da câmera.",
+    "blocos": [
+      {
+        "t": "passos",
+        "grande": true,
+        "itens": [
+          [
+            "folhameio",
+            "Um risco no meio",
+            "Com a folha em pé, juntem os dois lados compridos. Passem o dedo na dobra e abram."
+          ],
+          [
+            "folhacantos",
+            "Os dois cantos de cima",
+            "Cada canto vai até o risco do meio. Os dois juntos formam um bico."
+          ],
+          [
+            "folhalados",
+            "Mais uma vez, até o meio",
+            "Os dois lados do bico vão até o risco de novo. Ele fica fininho."
+          ],
+          ["folhafecha", "Fecha que nem um livro", "As dobras ficam pra dentro."],
+          [
+            "folhaasa",
+            "Uma asa de cada lado",
+            "Com a dobra do meio embaixo, abaixem um lado até encostar nela. Virem e façam o outro."
+          ],
+          [
+            "folhapronta",
+            "Abre as asas e joga",
+            "Segurem por baixo e joguem de leve, num lugar livre, longe do rosto."
+          ]
+        ]
+      },
+      {
+        "t": "titulo",
+        "texto": "Empreste as mãos e deixe as palavras com ele"
+      },
+      {
+        "t": "tabela",
+        "cab": ["Se ele fala", "Você pergunta e espera"],
+        "linhas": [
+          ["“Dobra esse pedacinho.”", "“Qual deles?”"],
+          ["“Agora faz a asa.”", "“De onde é que ela sai?”"],
+          ["“Não é assim!”", "“O que eu fiz de diferente?”"]
+        ]
+      },
+      {
+        "t": "dica",
+        "titulo": "Caiu de bico?",
+        "texto": "Levantem um tiquinho a parte de trás das asas e joguem outra vez. “O que será que vai mudar?”",
+        "icone": "folhapronta"
+      }
+    ],
+    "fields": [],
+    "letra": 15
   },
   {
     "id": "c6-ouvir",
@@ -4446,7 +4511,7 @@
           [
             "dobras",
             "Façam dois modelos",
-            "Folhas iguais. Um com o bico fino e outro com a asa larga."
+            "Folhas iguais. O de bico fino tá na página {pag:c6-aviao}. No de asa larga, a asa começa a um dedo da dobra do meio."
           ],
           ["estrela", "Cada um dá o seu palpite", "“Qual vai mais longe? Por quê?”"],
           [

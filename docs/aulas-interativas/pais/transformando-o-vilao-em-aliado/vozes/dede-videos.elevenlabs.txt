@@ -182,15 +182,39 @@
 
 [long pause]
 
-[thoughtful] Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!
+[thoughtful] Vó, deixa a folha em pé. Dobra no meio, que nem um livro.
 
 [long pause]
 
-[thoughtful] Não, pai! É o de cima! Vó, leva o canto de cima até o meio!
+[thoughtful] Agora abre e dobra esse pedacinho aqui!
+
+[long pause]
+
+[thoughtful] Não! É o canto de cima! Vó, leva ele até o risco do meio!
 
 [long pause]
 
 [curious] Agora faz igual do outro lado, vó. Ficou um bico?
+
+[long pause]
+
+[thoughtful] Peraí, vó! Ainda não voa!
+
+[long pause]
+
+[thoughtful] Leva os dois lados do bico até o risco do meio, mais uma vez.
+
+[long pause]
+
+[thoughtful] Isso! Agora fecha o livro de novo.
+
+[long pause]
+
+[thoughtful] Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.
+
+[long pause]
+
+[thoughtful] Isso é a asa! Vira e faz a outra!
 
 [long pause]
 

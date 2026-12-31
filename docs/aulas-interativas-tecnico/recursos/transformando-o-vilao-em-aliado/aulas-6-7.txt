@@ -10,15 +10,25 @@ w@m E fica bem mais fácil quando o assunto é uma coisa que ele adora. O do Ded
 i@c Lembra do aniversário da avó do Dedé? Depois dos parabéns, ele mostrou na câmera um avião de papel que tinha feito. A avó adorou, pegou uma folha e pediu pra aprender.|A mesma chamada da primeira aula. A avó aparece com uma folha em branco na mão.
 d@p Pai, me ajuda a ensinar a vó?|Dedé olha pro pai, com o avião na mão.
 j@p Ajudo! Você explica e eu vou dobrando aqui, na frente da câmera.|Júlio senta ao lado e pega uma folha. O celular fica apoiado na mesa.
-d@p Vó, dobra no meio e abre. Agora dobra esse pedacinho aqui!|Dedé aponta pra folha do pai. O dedo dele fica fora do que a câmera mostra.
+d@p Vó, deixa a folha em pé. Dobra no meio, que nem um livro.|A folha em pé na mesa. Júlio junta os dois lados compridos e passa o dedo na dobra. A fala espera a dobra ficar pronta.
+d@p Agora abre e dobra esse pedacinho aqui!|Júlio abre a folha. Fica um risco no meio, de cima até embaixo. Dedé aponta pra folha do pai, e o dedo dele fica fora do que a câmera mostra.
 i@c A avó olhou pro papel dela, olhou pra tela e perguntou “Que pedacinho, meu filho?”|A avó com cara de dúvida, segurando a folha com um vinco no meio.
 ?4@c O que você acha que faltou na explicação?|A folha da avó e a folha do pai, lado a lado. Sem revelar o canto.
 >Resposta|O canto de cima|aviao|Dedé
 j@p Eu também fiquei na dúvida, filho. É esse canto aqui de baixo?|Júlio segura o canto de baixo da folha, esperando.
-d@p Não, pai! É o de cima! Vó, leva o canto de cima até o meio!|Dedé explica olhando pra câmera, sem apontar.
-j@p Assim, ó. Vou chegar o papel bem perto da câmera.|Júlio dobra o canto de cima e aproxima a folha da câmera.
-d@p Agora faz igual do outro lado, vó. Ficou um bico?|Na tela, a avó dobra o segundo canto.
-e@c Ficou! A avó levantou o avião dela, meio torto, e jogou. Ele foi parar em cima da geladeira.|A avó ri. O avião sai do quadro da chamada.
+d@p Não! É o canto de cima! Vó, leva ele até o risco do meio!|Dedé explica olhando pra câmera, sem apontar.
+j@p Assim, ó. Vou chegar o papel bem perto da câmera.|Júlio leva o canto de cima até o risco do meio e aproxima a folha da câmera.
+d@p Agora faz igual do outro lado, vó. Ficou um bico?|Na tela, a avó leva o segundo canto até o risco. Os dois cantos se encontram no meio e formam um bico.
+e@c Ficou! E a avó já levantou a folha, pronta pra jogar.|A avó segura a folha com o bico, animada. Ainda não tem asa.
+>Passo a passo|Ainda não voa!|aviao|Dedé
+d@p Peraí, vó! Ainda não voa!|Dedé faz sinal de esperar.
+j@p Ué, e o que falta?|Júlio olha pra folha dele, que tá igual à da avó.
+d@p Leva os dois lados do bico até o risco do meio, mais uma vez.|Júlio leva um lado do bico até o risco, depois o outro. O bico fica fininho.
+d@p Isso! Agora fecha o livro de novo.|Júlio fecha a folha pelo risco do meio. As dobras ficam pra dentro.
+j@p E a asa, filho? De onde é que ela sai?|Júlio vira a folha fechada de lado, com a dobra do meio embaixo, e para.
+d@p Deixa a dobra do meio embaixo. Agora abaixa um lado até encostar nela.|Júlio abaixa um lado da folha até a dobra do meio. A fala espera.
+d@p Isso é a asa! Vira e faz a outra!|Júlio vira a folha e abaixa o outro lado. As duas asas ficam do mesmo tamanho.
+e@c A avó abriu as asas do avião dela, meio tortas, e jogou. Ele foi parar em cima da geladeira.|Na tela, a avó abre as duas asas, segura por baixo e joga. O avião sai do quadro da chamada.
 d@p Voou, vó! Voou!|Dedé comemora com os braços pra cima. Júlio ri junto.
 >Explicação|A parte de cada um|coracao|Helena
 c@m Repara na parte de cada um. O Júlio emprestou as mãos. Dobrou na frente da câmera e, quando não entendeu, falou que não entendeu. O Dedé escolheu as palavras. “Esse pedacinho” virou “o canto de cima”.|Duas colunas, a do pai e a do filho. A expressão antiga troca pela nova.

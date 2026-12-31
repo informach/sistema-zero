@@ -92,9 +92,10 @@ IMAGENS={
 6:{
  'O que muda quando a pessoa tá longe?':{1:ver('avo audio recado'),2:ver('avoduvida')},
  'Os dois do mesmo lado':{1:perto('telefone'),2:perto('dobras')},
- 'Me ensina a fazer um?':{1:ver('chamada avo'),2:perto('dobras'),3:perto('folhameio'),4:perto('folhameio'),5:ver('avodobra'),6:ver('avodobra folhameio')},
- 'O canto de cima':{1:perto('folhameio'),2:perto('folhacanto'),3:perto('folhacanto'),4:perto('folhabico'),5:ver('avoaviao'),6:perto('avoaviao')},
- 'A parte de cada um':{1:ver('folhameio folhacanto'),2:ver('avodobra livro'),3:ver('avoaviao')},
+ 'Me ensina a fazer um?':{1:ver('chamada avo'),2:perto('dobras'),3:perto('dobras'),4:perto('folhameio'),5:perto('folhaaberta'),6:ver('avodobra'),7:ver('avodobra folhaaberta')},
+ 'O canto de cima':{1:perto('folhaaberta'),2:perto('folhacanto'),3:perto('folhacanto'),4:perto('folhabico'),5:ver('avobico')},
+ 'Ainda não voa!':{1:perto('folhabico'),2:perto('folhabico'),3:perto('folhalados'),4:perto('folhafecha'),5:perto('folhafechada'),6:perto('folhaasa'),7:perto('folhaoutraasa'),8:ver('avoaviao'),9:perto('avoaviao')},
+ 'A parte de cada um':{1:ver('folhaaberta folhacanto'),2:ver('avodobra livro'),3:ver('avoaviao')},
  'E se o pai explicasse?':{1:perto('folhacanto'),2:perto('fala')},
  'Como fazer isso na próxima chamada?':{1:ver('dino dobras jogar'),2:ver('telefone fala'),3:ver('avoaviao')},
  'E se ele tem vergonha?':{1:ver('dobras'),2:ver('telefone folhabico')},
