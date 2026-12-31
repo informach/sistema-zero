@@ -61,7 +61,7 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
     let erros = 0
     let workers = 0
     let avatar = 0
-    let clipeSolicitado = false
+    let clipe: Promise<Buffer | null> | undefined
     page.on('worker', () => {
       workers++
     })
@@ -70,18 +70,14 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
     })
     page.on('response', (r) => {
       const url = new URL(r.url())
-      if (url.pathname.includes('animacoes-do-jogo'))
-        etapa(
-          'resposta do catálogo ' + r.status() + ' mesmo portal ' + (url.origin === contas.kids),
-        )
-      if (
-        perfil === 'equipe-kids' &&
-        url.origin === contas.kids &&
-        url.pathname === '/api/avatar3d/' + arquivo &&
-        r.ok()
-      ) {
-        clipeSolicitado = true
-        etapa('catálogo de animações recebido')
+      if (perfil === 'equipe-kids' && r.ok() && url.pathname.includes('animacoes-do-jogo')) {
+        let origem = r.request()
+        while (origem.redirectedFrom()) origem = origem.redirectedFrom()!
+        const inicial = new URL(origem.url())
+        if (inicial.origin === contas.kids && inicial.pathname === '/api/avatar3d/' + arquivo) {
+          clipe ??= r.body().catch(() => null)
+          etapa('animações recebidas pelo portal')
+        }
       }
       if (/model\/gltf-binary/.test(r.headers()['content-type'] ?? '') && r.ok()) avatar++
       if (url.pathname.startsWith('/api/avatar3d/') && r.status() >= 400)
@@ -182,15 +178,8 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         const dialogo = page.locator('.mundo dialog[open]')
         if (perfil === 'equipe-kids') {
           fase = 'catálogo de animações'
-          etapa('clipe no cliente ' + String(clipeSolicitado))
-          const resposta = await contexto.request.get(
-            contas.kids + '/api/avatar3d/' + arquivo + '?cors=1',
-            { maxRedirects: 0 },
-          )
-          etapa('consulta do clipe ' + resposta.status())
-          if (!resposta.ok()) throw Error()
-          const modelo = await resposta.body()
-          await resposta.dispose()
+          const modelo = await clipe
+          if (!modelo) throw Error()
           fase = 'passada no catálogo'
           conferirPassada(modelo)
           etapa('animação do catálogo testada')
