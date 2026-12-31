@@ -1,13 +1,18 @@
 import * as T from 'three'
+import type { Animacao, Cena, Marca, Molde, PontoDeLuz } from './pecas'
 
 import { lista, segmento } from './pecas'
 
 const { sin, cos, PI } = Math
 // Cada instalação é montada uma vez. Os marcadores são visuais e não entram
 // na física da canoa nem nas rotas dos brinquedos.
-export function teatro({ id, x, y, z, bloco, obj, parque }, marca, linhas) {
+export function teatro(
+  { id, x, y, z, bloco, obj, parque }: Cena,
+  marca: Marca,
+  linhas: (n: number, c: number) => T.Mesh[],
+) {
   const espelho = bloco(-3, 2, 1, 2.6, 3, 0.2, 0x81dcff)
-  const feixe = linhas(1, 0xffcd25)[0]
+  const feixe = linhas(1, 0xffcd25)[0]!
   const piso = parque.piso - y
   const janela = marca(112 - x, piso + 6, -94 - z, 0, 1.1)
   const livro = obj('livro', 102 - x, piso + 1, -102 - z, 1.45)
@@ -16,7 +21,7 @@ export function teatro({ id, x, y, z, bloco, obj, parque }, marca, linhas) {
   const luneta = new T.Group()
   sombraDaTorre()
   function sombraDaTorre() {
-    espelho.parent.add(luneta)
+    espelho.parent!.add(luneta)
     const linha = []
     for (let j = 0; j <= 10; j++) {
       const r = j % 2 ? 0.18 : 0.38,
@@ -34,7 +39,7 @@ export function teatro({ id, x, y, z, bloco, obj, parque }, marca, linhas) {
   const palco = bloco(112 - x, piso + 0.21, -80 - z, 7, 0.36, 3.4, 0x9b6438)
   const sombras = lista(3, (i) => marca(112 - x, piso + 0.45, -80 - z, i, 1.55))
   for (const o of sombras) o.rotation.x = -PI / 2
-  return (d, t, a) => {
+  return (d: Molde<9 | 22>, t: number, a?: Animacao | null) => {
     espelho.rotation.y = (d.angulo - 1) * 0.71
     espelho.visible = id === 9 && d.etapa === 0
     feixe.visible = id === 9 && !!a && d.etapa <= 1

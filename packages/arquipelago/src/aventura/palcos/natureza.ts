@@ -1,20 +1,25 @@
 import * as T from 'three'
 import { tem } from '../autoria'
 import { flutuar } from '../habitats'
+import type { Animacao, Cena, Marca, Molde, PontoDeLuz } from './pecas'
 
 import { avanco, lista } from './pecas'
 
 const { sin, cos, PI } = Math
 // Cada instalação é montada uma vez. Os marcadores são visuais e não entram
 // na física da canoa nem nas rotas dos brinquedos.
-export function natureza({ id, bloco, obj, luz, grupo, x, y, z, solid }, ponto, marca) {
+export function natureza(
+  { id, bloco, obj, luz, grupo, x, y, z, solid }: Cena,
+  ponto: PontoDeLuz,
+  marca: Marca,
+) {
   if (id === 12) {
     const pata = obj('duck', 0, 0.08, -2, 1.26)
     const patinhos = [-1, 1].map((v) => obj('duck', v, 0.08, -1.5, 0.62))
     const pena = obj('leaf', 0, 0, -1, 0.65)
     const visor = obj('visor', 0, 0.03, -0.8, 0.95)
     for (let k = 0; k < 6; k++) obj('grass', 3 + sin(k) * 0.7, -0.32, -4.1 + cos(k) * 0.7, 1.42)
-    return (d, t, a) => {
+    return (d: Molde<12>, t: number, a?: Animacao | null) => {
       const f = d.filhotes ? (a ? avanco(a) : 0.5 - 0.5 * cos(t)) : 0
       visor.position.x = (d.visor - 1) * 3
       flutuar(pata, -4 + f * 5, -0.82, t)
@@ -44,12 +49,12 @@ export function natureza({ id, bloco, obj, luz, grupo, x, y, z, solid }, ponto, 
           ponto(lado * (1.4 + j * 0.41), 0.15, 0.43 + (j % 2) * 0.35, 0.132, 0x98683d)
     const coelhos = [-1, 1].map((v) => obj('bunny', v * 2.6, 0.05, 1, 1.18))
     const pocos = lista(3, (i) => ponto((i - 1) * 2.6, 0.11, 0, 1.24, 0x60bbe3))
-    return (d, t, a) => {
+    return (d: Molde<14 | 20>, t: number, a?: Animacao | null) => {
       folhas.forEach((m, i) => {
         m.visible = tem(d.telhado, i) && !(id === 14 && (a?.campo || d.protecao))
         m.rotation.z = (i - 1) * 0.26
         if (id === 14) m.rotation.x = 1.12
-        pocos[i].visible = !m.visible && !!d.chuva && !(id === 14 && d.protecao)
+        pocos[i]!.visible = !m.visible && !!d.chuva && !(id === 14 && d.protecao)
       })
       nuvem.forEach((m, i) => {
         m.visible = !!d.chuva
@@ -85,9 +90,9 @@ export function natureza({ id, bloco, obj, luz, grupo, x, y, z, solid }, ponto, 
     )
     solid(x + 4, z + 2, 2.2, 1.88, 0.31, false, y, 2.03)
     const visor = obj('visor', 0, 0, 2, 1)
-    return (d) => {
-      visor.position.x = [0, -4, 4][d.posto]
-      cervo.rotation.y = [-0.6, 0.11, 0.46, 0.1][d.espera]
+    return (d: Molde<15>) => {
+      visor.position.x = [0, -4, 4][d.posto]!
+      cervo.rotation.y = [-0.6, 0.11, 0.46, 0.1][d.espera]!
       cervo.rotation.x = d.espera === 3 ? 0.56 : 0
       orelhas.forEach((o, i) => {
         o.visible = d.espera > 0 && d.espera < 3
@@ -102,7 +107,7 @@ export function natureza({ id, bloco, obj, luz, grupo, x, y, z, solid }, ponto, 
     bloco(0, 1, -1.9, 1.35, 3, 0.62, 0x985933)
     solid(x, z - 1.9, 1.35, 0.62, 0, false, y, 2.58)
     const petalas = lista(9, (i) => ponto(-4 + i * 0.48, 0.13, 3 - i * 0.38, 0.25, 0xff6292))
-    return (d, _t, a) => {
+    return (d: Molde<16>, _t: number, a?: Animacao | null) => {
       toldo.visible = !d.protecao && !a?.campo
       toldo.position.x = (d.sombra - 1) * 3
       panda.position.x = d.petalas === 3 ? toldo.position.x : 0
@@ -118,10 +123,10 @@ export function natureza({ id, bloco, obj, luz, grupo, x, y, z, solid }, ponto, 
     obj('bunny', 3.6, 0, 1.62, 1.16)
     const o = obj('sheep', -3, 0.1, 2, 1.37)
     const placas = [-3, 3].map((v) => marca(v, 1.63, 1, 1, 0.59))
-    return (d, t, a) => {
+    return (d: Molde<17>, t: number, a?: Animacao | null) => {
       const f = a ? avanco(a) : 0.5 - 0.5 * cos(t)
-      placas[0].rotation.z = (d.entrada - 1) * 1.35
-      placas[1].rotation.z = -d.saida * 0.71
+      placas[0]!.rotation.z = (d.entrada - 1) * 1.35
+      placas[1]!.rotation.z = -d.saida * 0.71
       o.position.set(
         -3 + 6 * (d.saida === 2 ? f : Math.min(0.55, f)),
         0.11,
@@ -142,7 +147,7 @@ export function natureza({ id, bloco, obj, luz, grupo, x, y, z, solid }, ponto, 
         )
       return marcas
     })
-    return (d) =>
+    return (d: Molde<18>) =>
       rastros.forEach((r, i) => {
         r.forEach((m) => {
           m.visible = tem(d.molhado, i)
@@ -163,11 +168,11 @@ export function natureza({ id, bloco, obj, luz, grupo, x, y, z, solid }, ponto, 
     const reflexo = marca(0, 0.17, -1.1, 2, 0.95)
     reflexo.rotation.x = -PI / 2
     const agua = ponto(0, 0.12, 0, 3.2, 0x4dc4df)
-    return (d) => {
+    return (d: Molde<19>) => {
       lado.position.x = (d.angulo - 1) * 2
-      metades[0].position.set(lado.position.x, 2.86, 1)
-      metades[1].position.set(0, 2.47, -3.7)
-      metades[1].scale.setScalar(12.7 / 8)
+      metades[0]!.position.set(lado.position.x, 2.86, 1)
+      metades[1]!.position.set(0, 2.47, -3.7)
+      metades[1]!.scale.setScalar(12.7 / 8)
       reflexo.visible = !!d.banco && d.angulo === 1
       agua.scale.x = d.banco ? 3.5 : 2.7
     }

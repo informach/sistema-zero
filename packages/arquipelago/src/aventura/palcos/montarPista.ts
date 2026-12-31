@@ -1,17 +1,18 @@
 import * as T from 'three'
 import { percurso } from '../autoria'
 import { codigoDaPista } from '../fisica/pisos'
+import type { Animacao, Cena, Marca, Molde, PontoDeLuz } from './pecas'
 
 import { cor, lista } from './pecas'
 
 const { sin, PI } = Math
 // Cada instalação é montada uma vez. Os marcadores são visuais e não entram
 // na física da canoa nem nas rotas dos brinquedos.
-export function montarPista({ id, x, y, z, bloco, obj, land, grupo }, ponto) {
+export function montarPista({ id, x, y, z, bloco, obj, land, grupo }: Cena, ponto: PontoDeLuz) {
   const folhas = id === 21
   const pads = lista(7, (i) => {
     const m = bloco(0, 0, 0, 3.5, 0.26, 2.7, folhas ? 0x8e523c : 0x215fda)
-    const fita = bloco(0, 0, 0, 1.17, 0.23, 0.05, cor[i % 4])
+    const fita = bloco(0, 0, 0, 1.17, 0.23, 0.05, cor[i % 4]!)
     const poste = bloco(0, 0, 0, 0.08, 1.41, 0.08, 0xaa6536)
     const disco = ponto(0, 0, 0, 0.62, 0xfffaf4)
     const foco = ponto(0, 0, 0, 0.96, 0xffbd16)
@@ -26,11 +27,12 @@ export function montarPista({ id, x, y, z, bloco, obj, land, grupo }, ponto) {
   const rastro = new T.Float32BufferAttribute(new Float32Array(90 * 3), 3)
   linha.geometry.setAttribute('position', rastro)
   linha.frustumCulled = false
-  let anterior, ultimaAmostra
-  return (d, t, a) => {
+  let anterior: ReturnType<typeof codigoDaPista> | undefined,
+    ultimaAmostra: import('../contratos').Posicao | undefined
+  return (d: Molde<4 | 21>, t: number, a?: Animacao | null) => {
     const atual = codigoDaPista(d)
     pads.forEach(({ fita, foco }, j) => {
-      foco.visible = (a?.passo >= 0 ? a.passo : a?.selecionado) === j
+      foco.visible = (a?.passo !== undefined && a.passo >= 0 ? a.passo : a?.selecionado) === j
       fita.rotation.z = 0.14 * sin(4 * t + j) + (folhas ? 0.05 : (d.vento - 1) * 0.23)
     })
     const caminho = a?.rastro
@@ -41,7 +43,7 @@ export function montarPista({ id, x, y, z, bloco, obj, land, grupo }, ponto) {
     if (ultimaAmostra !== amostra) {
       ultimaAmostra = amostra
       for (let j = 0; j < tamanho; j++) {
-        const p = caminho[j]
+        const p = caminho![j]!
         rastro.setXYZ(j, p.x - x, p.y - y + 0.11, p.z - z)
       }
       linha.geometry.setDrawRange(0, tamanho)
@@ -55,7 +57,7 @@ export function montarPista({ id, x, y, z, bloco, obj, land, grupo }, ponto) {
     )
     vao.geometry.computeBoundingSphere()
     pontos.forEach(({ x: a, z: b, h }, j) => {
-      const p = pads[j],
+      const p = pads[j]!,
         topo = land(a, b) + h,
         dx = a - x,
         dz = b - z,
@@ -70,8 +72,8 @@ export function montarPista({ id, x, y, z, bloco, obj, land, grupo }, ponto) {
       p.lateral.position.set(7 + dx * 0.45, land(x + 7 + dx * 0.45, b) - y + 0.07, dz)
       if (p.tronco) p.tronco.position.set(dx, dy - 0.7, dz)
     })
-    catavento.position.z = pontos[6].z - z
-    catavento.position.x = pontos[6].x - x + 2.6
+    catavento.position.z = pontos[6]!.z - z
+    catavento.position.x = pontos[6]!.x - x + 2.6
     catavento.rotation.y = (d.vento - 1) * 1.2
   }
 }

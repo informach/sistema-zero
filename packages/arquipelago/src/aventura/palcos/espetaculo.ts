@@ -2,31 +2,35 @@ import * as T from 'three'
 import { proxima, sequencia, tem } from '../autoria'
 import { atracoes } from '../passeios'
 import { arquibancada } from '../vida'
+import type { Animacao, Cena, Marca, Molde, PontoDeLuz } from './pecas'
 
 import { cor, lista, segmento } from './pecas'
 
 const { sin, cos, PI } = Math
 // Cada instalação é montada uma vez. Os marcadores são visuais e não entram
 // na física da canoa nem nas rotas dos brinquedos.
-export function espetaculo({ grupo, bloco, luz, material, x, y, z, obj, parque }, marca) {
+export function espetaculo(
+  { grupo, bloco, luz, material, x, y, z, obj, parque }: Cena,
+  marca: Marca,
+) {
   const publico = arquibancada(obj, bloco, marca)
   const cabines = lista(3, (i) => marca(0, 0, 0, i, 1.24))
   const brilhos = lista(9, () => lista(15, () => luz(grupo, 0, 0, 0, 0.48)))
-  const cauda = []
+  const cauda: [number, number, number][] = []
   const convidados = ['sheep', 'bunny', 'capi'].map((k) => obj(k, 0, 0, 0, 1.9))
   const sombra = lista(3, (i) => marca(0, 0, 0, i, 1.9))
   const onda = lista(6, () => bloco(0, 0, 0, 1.4, 0.52, 0.62, 0x3cbcff))
-  const fitas = lista(3, (i) => bloco(0, 0, 0, 1, 5, 0.24, cor[i]))
+  const fitas = lista(3, (i) => bloco(0, 0, 0, 1, 5, 0.24, cor[i]!))
   const trilho = bloco(0, 0, 0, 1, 0.33, 1, 0xff5793)
   let inicio = -1
-  return (d, t, a) => {
-    const escala = [0.72, 1, 1.48][d.pulso]
+  return (d: Molde<10>, t: number, a?: Animacao | null) => {
+    const escala = [0.72, 1, 1.48][d.pulso] ?? 1
     const tt = t * escala
     const atos = sequencia(d)
-    const individual = a?.solo >= 0 ? proxima(d)[a.solo] : -1
-    const intervalo = [3, 4, 6][d.intervalo],
+    const individual = a?.solo !== undefined && a.solo >= 0 ? (proxima(d)[a.solo] ?? -1) : -1
+    const intervalo = [3, 4, 6][d.intervalo] ?? 4,
       final = tt % (3 * intervalo) > 2.5 * intervalo
-    const ato = individual >= 0 ? individual : atos[Math.floor(tt / intervalo) % 3]
+    const ato = individual >= 0 ? individual : atos[Math.floor(tt / intervalo) % 3]!
     const tocando = !a || a.rodar
     publico(d, tt, tocando, a?.reduzir, atos.indexOf(ato), individual < 0 && final)
     fitas.forEach((m) => {
@@ -50,8 +54,8 @@ export function espetaculo({ grupo, bloco, luz, material, x, y, z, obj, parque }
     if (t < inicio) cauda.length = 0
     inicio = t
     atos.forEach((n, i) => {
-      const k = atracoes[n].id
-      const tempo = tt / atracoes[n].segundos
+      const k = atracoes[n]!.id
+      const tempo = tt / atracoes[n]!.segundos
       const f = tempo - Math.floor(tempo)
       const [cx, cy, cz] = parque.ensaiar(k, f)
       const px = cx - x,
@@ -60,7 +64,7 @@ export function espetaculo({ grupo, bloco, luz, material, x, y, z, obj, parque }
       const foco = tem(d.fontes, proxima(d).indexOf(n))
       const aceso =
         tocando && (individual === n || (individual < 0 && (a?.reduzir || ato === n || final)))
-      const cabine = cabines[i]
+      const cabine = cabines[i]!
       cabine.position.set(px, py + 1, pz)
       cabine.visible = foco
       if (!aceso) return
@@ -95,10 +99,10 @@ export function espetaculo({ grupo, bloco, luz, material, x, y, z, obj, parque }
           m.position.set(px + 1.25 * j, py + sin(tt * 4 + j), pz)
         })
       const r = n === 6 ? 1 + 7 * ((tt * 2) % 1) : n === 4 ? 3 + 1.8 * sin(tt * 5) : 4
-      brilhos[n].forEach((m, j) => {
+      brilhos[n]!.forEach((m, j) => {
         const v = (2 * PI * j) / 15
         m.visible = foco
-        m.material = material(d.dia ? 0xfff5ad : cor[i])
+        m.material = material(d.dia ? 0xfff5ad : cor[i]!)
         if (n === 2) {
           m.position.set(...(cauda[j] ?? [px, py, pz]))
           return
