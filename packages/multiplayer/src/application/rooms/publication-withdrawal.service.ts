@@ -1,5 +1,6 @@
 import type { PublicationWithdrawal } from '@sistemazero/core/multiplayer/publication-withdrawal'
 import { and, eq, inArray } from 'drizzle-orm'
+import { errorLogFields } from '../../infrastructure/observability/error-fields'
 import { rooms } from '../../infrastructure/persistence/drizzle/schema'
 import type { MultiplayerDatabase } from '../../infrastructure/persistence/drizzle/transaction'
 
@@ -59,7 +60,7 @@ export class PublicationWithdrawalService<Node> {
     } catch (error) {
       this.deps.log?.('publication.room_failed', {
         roomId,
-        name: error instanceof Error ? error.name : 'unknown',
+        ...errorLogFields(error),
       })
       return false
     }
