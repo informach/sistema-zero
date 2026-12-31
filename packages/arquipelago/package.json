@@ -13,6 +13,7 @@
     "check:fix": "biome check --write .",
     "test:entrada": "bun scripts/orcamento-de-entrada.ts",
     "test:aventura": "node playground/verificar-aventura.mjs",
+    "test:patio": "node playground/patio/verificar.mjs",
     "test:tempo-browser": "node playground/verificar-tempo-browser.mjs",
     "test:qualidade-browser": "bun build playground/verificar-qualidade-browser.ts --target=node --external playwright-core --outfile .cache/verificar-qualidade-browser.mjs && node .cache/verificar-qualidade-browser.mjs",
     "test:capi-browser": "bun build playground/verificar-presente-capi-browser.ts --target=node --external playwright-core --outfile .cache/verificar-presente-capi-browser.mjs && node .cache/verificar-presente-capi-browser.mjs",
@@ -33,6 +34,8 @@
     "zustand": "^5.0.0"
   },
   "devDependencies": {
+    "@fontsource/baloo-2": "5.3.0",
+    "@fontsource/nunito": "5.3.0",
     "@happy-dom/global-registrator": "^20.10.2",
     "@types/bun": "^1.3.14",
     "@types/node": "24.19.0",
