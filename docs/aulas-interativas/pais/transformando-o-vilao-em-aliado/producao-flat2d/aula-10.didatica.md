@@ -384,7 +384,7 @@ Esperar 6 segundos em silêncio.
 
 **Helena**
 
-Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso. Você responde cinco perguntas e sai com a frase da semana. Depois, ele te pergunta como foi.
+Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula. Você responde cinco perguntas e sai com a frase da semana. Depois, ele te pergunta como foi.
 
 ## 24. O que aconteceu de verdade?
 
@@ -456,7 +456,7 @@ Lá no começo, talvez você visse só a tela. Agora você consegue olhar o que 
 
 **Helena**
 
-Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, abra o seu plano e escolha por onde começar.
+Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.
 
 [Prática · Meu combinado da semana](../index.html#10)
 

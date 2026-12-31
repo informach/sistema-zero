@@ -260,7 +260,7 @@
 
 [interested, animated voice] Montando peça por peça, como o Júlio fez, dá pra inventar de tudo. Só que, pra fazer desse jeito, você precisa aprender a mexer, e isso leva um tempinho.
 
-[interested, animated voice] Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas. É o Criar um jogo.
+[interested, animated voice] Então, pra você já começar, eu tenho um presente. Quando você concluir esta aula, vai liberar uma ferramenta na página do curso, em cima das aulas. É o Criar um jogo.
 
 [interested, animated voice] Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.
 

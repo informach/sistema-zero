@@ -454,7 +454,7 @@
       "clipe": "video-a1-interesses",
       "aula": 1,
       "titulo": "Os interesses do seu filho",
-      "duracaoEstimadaS": 193,
+      "duracaoEstimadaS": 196,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["caderno"],
@@ -7309,7 +7309,7 @@
       "clipe": "video-a5-montar",
       "aula": 5,
       "titulo": "Um jogo com a cara dele",
-      "duracaoEstimadaS": 269,
+      "duracaoEstimadaS": 273,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["controle"],
@@ -7696,16 +7696,16 @@
           "detalhe": "Júlio à noite, encaixando os blocos no tablet."
         },
         {
-          "ancora": "Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.",
+          "ancora": "Então, pra você já começar, eu tenho um presente.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.",
+          "ancora": "Então, pra você já começar, eu tenho um presente.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da página do curso. Aproximar da ferramenta, que fica em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
+          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
         },
         {
           "ancora": "Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje.",
@@ -7876,7 +7876,7 @@
           "texto": "Por onde eu começo?",
           "arte": "busca",
           "foco": "Helena",
-          "ancora": "Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.",
+          "ancora": "Então, pra você já começar, eu tenho um presente.",
           "linha": 27
         },
         {
@@ -14719,7 +14719,7 @@
       "clipe": "video-a10-semana",
       "aula": 10,
       "titulo": "O dia em que você não pode parar",
-      "duracaoEstimadaS": 285,
+      "duracaoEstimadaS": 289,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tablet"],
@@ -15010,13 +15010,13 @@
           "pausaS": 6
         },
         {
-          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso.",
+          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso.",
+          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Tela real da ferramenta. As cinco perguntas e a frase da semana. Gravar só quando ela estiver pronta no aplicativo."

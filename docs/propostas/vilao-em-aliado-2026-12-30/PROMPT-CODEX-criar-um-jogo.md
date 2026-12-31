@@ -9,6 +9,9 @@ Você vai programar três coisas neste repositório, até ficarem prontas para u
 O desenho já está aprovado. Os prints anexados mandam no visual e nos textos. Este arquivo explica o que os prints não mostram.
 Leia o arquivo inteiro antes de começar e volte a ele no começo de cada fase.
 
+> **Regra nova, de 31/12/2026:** a ferramenta é bônus de quem faz o curso e abre quando a pessoa conclui a aula escolhida no admin. O que muda está em
+> [`RECADO-CODEX-liberar-ferramentas.md`](RECADO-CODEX-liberar-ferramentas.md). Onde os dois divergem, vale o recado.
+
 ## 1. Para que serve
 
 O curso “Transformando o vilão em aliado” é para quem tem filho. O foco dele é um só: **a pessoa passa a enxergar a tela como uma

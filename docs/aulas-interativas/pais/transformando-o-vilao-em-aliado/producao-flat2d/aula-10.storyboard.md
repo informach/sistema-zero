@@ -120,7 +120,7 @@ Montar uma frase que dá uma pista e pede pra ouvir depois, e saber o que fazer 
 
 ## video-a10-semana · O dia em que você não pode parar
 
-Deixar uma atividade que orienta escolhida antes, conversar no fim do dia e fechar o plano da primeira semana. Cerca de 285 s com as pausas. Cenário `sala`. Grupo de objetos `tablet`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Deixar uma atividade que orienta escolhida antes, conversar no fim do dia e fechar o plano da primeira semana. Cerca de 289 s com as pausas. Cenário `sala`. Grupo de objetos `tablet`. Elenco helena, julio, dede-inventor, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -143,7 +143,7 @@ Deixar uma atividade que orienta escolhida antes, conversar no fim do dia e fech
 | 17 | “Então, a sua primeira semana pode ser assim.” | medio-da-professora | Uma semana com três dias marcados. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
 | 18 | “Não precisa fazer os três logo de cara.” | medio-da-professora | Só um dos dias continua marcado. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Passo a passo |
 | 19 | “Qual dos três dias você vai experimentar primeiro?” | medio-da-professora | A semana com os três dias. Nenhum marcado. Pausa de 6 s após a fala. | Helena em escuta, curiosa | Tudo, sem pista ou som | Passo a passo |
-| 20 | “Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso.” | medio-da-professora | Tela real da ferramenta. As cinco perguntas e a frase da semana. Gravar só quando ela estiver pronta no aplicativo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 20 | “Pra te ajudar nisso, tem o Plano Telas Aliadas.” | medio-da-professora | Tela real da ferramenta. As cinco perguntas e a frase da semana. Gravar só quando ela estiver pronta no aplicativo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
 | 21 | “No domingo, para um minutinho e pensa em duas coisas.” | medio-da-professora | Um cartão com duas perguntas. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
 | 22 | “É o mesmo caminho que o Dedé fez na curva e a Debinha fez com a cabana.” | medio-da-professora | A curva, a cabana e o cartão. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
 | 23 | “E tem dia em que o plano espera.” | medio-da-professora | A varanda, sem nenhum aparelho. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |

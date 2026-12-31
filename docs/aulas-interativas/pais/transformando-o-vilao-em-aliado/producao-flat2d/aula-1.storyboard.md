@@ -57,7 +57,7 @@ Distinguir o meio daquilo que a criança faz com ele e imaginar como participar.
 
 ## video-a1-interesses · Os interesses do seu filho
 
-Identificar o que desperta a curiosidade do seu filho, dar espaço pra ele explicar e registrar esses interesses. Cerca de 193 s com as pausas. Cenário `sala`. Grupo de objetos `caderno`. Elenco helena, julio, dede-inventor.
+Identificar o que desperta a curiosidade do seu filho, dar espaço pra ele explicar e registrar esses interesses. Cerca de 196 s com as pausas. Cenário `sala`. Grupo de objetos `caderno`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|

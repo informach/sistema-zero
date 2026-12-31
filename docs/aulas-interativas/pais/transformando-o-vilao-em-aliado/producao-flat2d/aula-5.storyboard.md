@@ -221,7 +221,7 @@ Escolher um jogo que orienta, fazer a primeira vez junto, acompanhar de longe e 
 
 ## video-a5-montar · Um jogo com a cara dele
 
-Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez. Cerca de 269 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
+Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele precisa praticar, e jogar junto na primeira vez. Cerca de 273 s com as pausas. Cenário `sala`. Grupo de objetos `controle`. Elenco helena, julio, dede-inventor.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
@@ -251,7 +251,7 @@ Montar, se quiser, um jogo simples com o assunto do filho e a habilidade que ele
 | 24 | “O jogo não resolve a raiva de ninguém, e nem é pra isso.” | medio-da-professora | Júlio e Dedé conversam no sofá. O tablet já está de lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
 | 25 | “É por isso que é tão legal você mesmo criar um jogo pro seu filho.” | medio-da-professora | Os três jogos do Júlio, um por vez: o avião, o robô e a Nina. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Explicação |
 | 26 | “Montando peça por peça, como o Júlio fez, dá pra inventar de tudo.” | medio-da-professora | Júlio à noite, encaixando os blocos no tablet. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Impasse |
-| 27 | “Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.” | medio-da-professora | Tela real da página do curso. Aproximar da ferramenta, que fica em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 27 | “Então, pra você já começar, eu tenho um presente.” | medio-da-professora | Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
 | 28 | “Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje.” | medio-da-professora | Tela real da ferramenta. As três perguntas, uma por vez, e o jogo pronto no fim. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
 | 29 | “Se você gostar dessa ideia de criar jogo, aí sim.” | medio-da-professora | Júlio e o Dedé jogando um jogo pronto no sofá. Depois, Júlio na mesa, com os blocos no tablet. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
 | 30 | “E, se não quiser montar nenhum, tá tudo certo também.” | medio-da-professora | Helena fala com o responsável, com leveza. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |

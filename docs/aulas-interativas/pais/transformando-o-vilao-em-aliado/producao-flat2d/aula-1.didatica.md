@@ -266,7 +266,7 @@ Se ainda estiver na dúvida, repara no que ele procura por conta própria ou naq
 
 **Helena**
 
-Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. Na página do curso, tem ferramentas pra você usar com ele em casa, e elas já vão saber do que ele gosta.
+Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. E, conforme você conclui as aulas, vai liberando ferramentas pra usar com ele em casa, na página do curso. Elas já vão saber do que ele gosta.
 
 **Helena**
 

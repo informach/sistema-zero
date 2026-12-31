@@ -140,7 +140,7 @@ E aí na sua casa, o que mais interessa ao seu filho? Se você não souber respo
 
 Se ainda estiver na dúvida, repara no que ele procura por conta própria ou naquele assunto que sempre volta nas brincadeiras.
 
-Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. Na página do curso, tem ferramentas pra você usar com ele em casa, e elas já vão saber do que ele gosta.
+Se você tem mais de um filho, escolha um deles pra começar. O que você marcar no Mapa de Interesses vai ficar guardado. E, conforme você conclui as aulas, vai liberando ferramentas pra usar com ele em casa, na página do curso. Elas já vão saber do que ele gosta.
 
 Agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.
 
@@ -1228,7 +1228,7 @@ E dá pra ir um pouquinho além, se você quiser. Esse jogo que orienta pode ter
 
 ### Parte 4 de 4 · Vídeo 4 · Um jogo com a cara dele
 
-Cerca de 4 min
+Cerca de 5 min
 
 #### Esse avião é meu!
 
@@ -1300,7 +1300,7 @@ Montando peça por peça, como o Júlio fez, dá pra inventar de tudo. Só que, 
 
 #### Por onde eu começo?
 
-Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.
+Então, pra você já começar, eu tenho um presente. Quando você concluir esta aula, vai liberar uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.
 
 Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.
 
@@ -2546,7 +2546,7 @@ Não precisa fazer os três logo de cara. Quem resolve mudar tudo na segunda-fei
 
 Qual dos três dias você vai experimentar primeiro?
 
-Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso. Você responde cinco perguntas e sai com a frase da semana. Depois, ele te pergunta como foi.
+Pra te ajudar nisso, tem o Plano Telas Aliadas. Ele abre na página do curso quando você concluir esta aula. Você responde cinco perguntas e sai com a frase da semana. Depois, ele te pergunta como foi.
 
 #### O que aconteceu de verdade?
 
@@ -2582,7 +2582,7 @@ Júlio diz “Na água? Essa eu quero que você me explique!”
 
 Lá no começo, talvez você visse só a tela. Agora você consegue olhar o que seu filho tá fazendo com ela, reconhecer o que ele tá exercitando e escolher a hora de entrar, de dar uma pista ou de deixar uma boa atividade orientar.
 
-Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, abra o seu plano e escolha por onde começar.
+Você tem uma ferramenta poderosa nas mãos. E sabe usar essa ferramenta a favor do seu filho. Obrigada por me acompanhar até aqui. Ao concluir as aulas, você já pode emitir o seu certificado. Agora, faça a atividade “Antes de ir” e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.
 
 A atividade “Antes de ir” repete as quatro perguntas do começo do curso. Ela e as ferramentas da página do curso já têm as telas desenhadas e ainda vão ser programadas.
 

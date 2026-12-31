@@ -686,7 +686,7 @@ Parte 4 · Passo a passo · [Ensaiar](ensaio.html#5-40)
 
 **Helena**
 
-Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.
+Então, pra você já começar, eu tenho um presente. Quando você concluir esta aula, vai liberar uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.
 
 **Helena**
 

@@ -8,7 +8,7 @@ tecnologia ajudando em casa. A segunda versão reviu cada atividade e cada ferra
 **O foco do curso:** a pessoa passa a enxergar a tela como uma ferramenta poderosa e sabe usar essa ferramenta no desenvolvimento do
 filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, mede ou aconselha sobre horário, limite ou hora de parar.
 
-**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (125 pranchas em 11 páginas; as artes enviadas estão em `gen/blobs.json`).
+**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (131 pranchas em 11 páginas; as artes enviadas estão em `gen/blobs.json`).
 
 **Guia de onde, quando e como usar:** [`FERRAMENTAS.md`](../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), na pasta do curso.
 
@@ -29,15 +29,18 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - **Dez atividades, uma por aula.** Cada uma mostra o propósito no alto e usa um caso que não está no vídeo. A da aula 10 é “Antes de ir”: as perguntas do começo do curso, com as duas respostas
   lado a lado.
 - **Quatro ferramentas**, só na página do curso, acima das aulas: Ideia pra agora, O que isso exercita?, Criar um jogo e Plano Telas Aliadas. Nenhuma entra dentro de uma aula (decisão de
-  31/12/2026). O plano se monta na própria ferramenta, com cinco perguntas, e já tem tudo de que precisa a partir da aula 3. A atividade da aula 5 termina com um link para “Criar um jogo”, e a da
-  aula 10, com um para o plano.
+  31/12/2026). O plano se monta na própria ferramenta, com cinco perguntas, e já tem tudo de que precisa a partir da aula 3.
+- **A ferramenta é bônus de quem faz o curso** (decisão de 31/12/2026). Cada uma abre quando a pessoa conclui uma aula, escolhida no admin em “Libera ao concluir”: Ideia pra agora na 1,
+  Criar um jogo na 5, O que isso exercita? na 9 e Plano Telas Aliadas na 10. Antes disso, ela aparece com cadeado e o nome da aula que libera. Na hora em que abre, a comemoração de fim de
+  aula mostra “Você liberou uma ferramenta”. Depois de aberta, não fecha mais. O mapa da aula 1 e a pergunta “onde ele mais precisa” da aula 2 contam para concluir a aula. O recado ao
+  Codex é [`RECADO-CODEX-liberar-ferramentas.md`](RECADO-CODEX-liberar-ferramentas.md).
 - **Criar um jogo**, refeito em 31/12/2026: a pessoa responde três perguntas (o assunto, o que vale a pena exercitar e como ele tá hoje) e o jogo sai pronto. Ele muda com
   as três respostas e com a idade do filho. São nove habilidades, dois jogos em cada uma: as oito da aula 2, com a que a pessoa marcou lá em primeiro, e “Lidar com o que sente”.
   O botão “Outro jogo” troca pelo segundo jogo da mesma habilidade. As telas dos 18 jogos estão na página 6 do canvas. O código fica em `gen/criar-jogo.mjs` (as três perguntas),
   `gen/jogos.mjs` (os jogos) e `gen/arte-jogos.mjs` (desenhos, cenários e o conjunto de cada assunto). O Estúdio aparece só no quarto vídeo da aula 5, na tela em que o Júlio monta o jogo.
 - **O cadastro no admin**, desenhado em 31/12/2026 (página 9 do canvas, `gen/t7-admin.mjs`): as ferramentas são programadas na plataforma, servem para qualquer curso e são ligadas na aba nova
   “Ferramentas” do curso. **Cada ferramenta diz do que precisa saber** (nome, idade, assunto, o que exercitar), **cada atividade diz o que recolhe**, e o verificador cruza as duas coisas: mostra
-  quem recolhe, a partir de qual aula a ferramenta tem tudo e o que falta. Ele avisa e não impede de publicar. Quando falta alguma coisa, a própria ferramenta pergunta à pessoa. As atividades
+  quem recolhe, o que falta e o que só chega depois de a ferramenta abrir. Ele avisa e não impede de publicar. Quando falta alguma coisa, a própria ferramenta pergunta à pessoa. As atividades
   continuam como “Exploração interativa”.
 - **O visual dos jogos**, desenhado em 31/12/2026 e aprovado no mesmo dia (página 10 do canvas, `gen/t8-visual.mjs`, `gen/t9-tipos.mjs`, `gen/arte-treino.mjs` e
   `gen/cenarios-treino.mjs`). O pedido ao Codex é [`PROMPT-CODEX-visual-dos-jogos.md`](PROMPT-CODEX-visual-dos-jogos.md) e vem depois do “Criar um jogo”. Tem os dez tipos de jogo, os 18 cenários e as
@@ -57,6 +60,7 @@ o Jogo de Treino completo e a ferramenta “Criar um jogo”.
 - “Criar um jogo” fora do Estúdio. Dos 18 jogos, seis já rodam no motor do Jogo de Treino, dois pedem um ajuste pequeno e dez pedem cinco peças novas (quadro
   “O que já roda e o que falta”). Cada um dos 85 assuntos precisa do seu conjunto: personagem, oito objetos, cenário, destino, obstáculo e três histórias. As artes nascem no Pinta.
 - A frase da semana, o “Como foi?” e o lembrete por e-mail.
+- A liberação da ferramenta pela conclusão da aula: o campo no admin, o cartão fechado, o “Você liberou uma ferramenta” na comemoração e a trava no servidor.
 - O campo das ferramentas no curso, com a aba do admin. Hoje a prática do curso de finanças é fixa no código, pelo endereço do curso.
 - A lista única de informações, o campo “O que esta atividade recolhe” (no admin e no arquivo da aula), o verificador e a ferramenta que pergunta o que falta. Hoje as respostas ficam guardadas por
   pessoa e por curso, só que o plano reconhece o mapa deste curso pelo endereço e por uma marca no HTML (`packages/members/src/domain/learning/family-interest-map.ts`).

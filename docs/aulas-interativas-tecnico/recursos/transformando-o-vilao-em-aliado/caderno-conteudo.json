@@ -416,7 +416,7 @@
     "id": "a1",
     "n": 1,
     "title": "Mapa de interesses do meu filho",
-    "lead": "Esta página é sobre o seu filho. O que você marcar no mapa da aula 1 também serve pro Plano Telas Aliadas, na página do curso.",
+    "lead": "Esta página é sobre o seu filho. O que você marcar no mapa da aula 1 também serve pro Plano Telas Aliadas, que abre quando você concluir a aula 10.",
     "blocos": [
       {
         "t": "titulo",
@@ -3453,7 +3453,7 @@
       {
         "t": "dica",
         "titulo": "Onde fica",
-        "texto": "Na página do curso, em cima das aulas, abra **Criar um jogo**. Não precisa aprender a montar nada.",
+        "texto": "Quando você conclui a aula 5, o **Criar um jogo** abre na página do curso, em cima das aulas. Não precisa aprender a montar nada.",
         "icone": "tablet"
       },
       {
@@ -6648,7 +6648,7 @@
     "id": "plano",
     "n": 10,
     "title": "Meu Plano Telas Aliadas",
-    "lead": "O plano é uma ferramenta da página do curso. Se preferir escrever, use esta folha. Uma linha pra cada pergunta já basta.",
+    "lead": "O plano é uma ferramenta da página do curso e abre quando você conclui a aula 10. Se preferir escrever, use esta folha. Uma linha pra cada pergunta já basta.",
     "blocos": [
       {
         "t": "dica",

@@ -511,7 +511,7 @@
       "clipe": "video-a1-interesses",
       "aula": 1,
       "titulo": "Os interesses do seu filho",
-      "duracaoEstimadaS": 193,
+      "duracaoEstimadaS": 196,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["caderno"],
@@ -885,7 +885,7 @@
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-1.roteiro.md",
-      "hashFala": "9b34a99a515bae0d54e5f82dfe05aa14397fc10524aa52f3d22242640cdd31b3",
+      "hashFala": "6fc9b3664ffb8ba28ca07e073bfa7f366181fcad1fb078b645771781b7c8a63c",
       "locutor": "helena",
       "direcao": "Encerrar a fala aqui. Em seguida, a atividade da aula. Sem recapitulação, chamada para outro material ou prévia da próxima aula."
     },
@@ -7712,7 +7712,7 @@
       "clipe": "video-a5-montar",
       "aula": 5,
       "titulo": "Um jogo com a cara dele",
-      "duracaoEstimadaS": 293,
+      "duracaoEstimadaS": 273,
       "elenco": ["helena", "julio", "dede-inventor"],
       "cenario": "sala",
       "objetos": ["controle"],
@@ -7802,17 +7802,6 @@
         },
         {
           "ancora": "O jogo não resolve a raiva de ninguém, e nem é pra isso.",
-          "plano": "medio-da-professora",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Pai, agora eu vou fazer um pra você! E vai ser bem difícil!",
-          "plano": "proximo",
-          "alvo": "dede-inventor",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "E deixa ele fazer.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         }
@@ -8135,16 +8124,16 @@
           "detalhe": "Júlio à noite, encaixando os blocos no tablet."
         },
         {
-          "ancora": "Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.",
+          "ancora": "Então, pra você já começar, eu tenho um presente.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.",
+          "ancora": "Então, pra você já começar, eu tenho um presente.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da página do curso. Aproximar da ferramenta, que fica em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
+          "detalhe": "Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo."
         },
         {
           "ancora": "Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje.",
@@ -8195,30 +8184,6 @@
           "detalhe": "Júlio e Dedé no sofá. Depois, Júlio de longe."
         },
         {
-          "ancora": "Pai, agora eu vou fazer um pra você! E vai ser bem difícil!",
-          "alvo": "dede-inventor",
-          "pose": "falando",
-          "tom": "[thoughtful]"
-        },
-        {
-          "ancora": "Pai, agora eu vou fazer um pra você! E vai ser bem difícil!",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé abraça o tablet, com cara de quem já teve uma ideia."
-        },
-        {
-          "ancora": "E deixa ele fazer.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "E deixa ele fazer.",
-          "alvo": "controle",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Dedé mexe no jogo. Um filho mais velho mostra ao adulto um jogo que ele criou."
-        },
-        {
           "ancora": "Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.",
           "alvo": "helena",
           "pose": "apresentar",
@@ -8240,7 +8205,7 @@
           "ancora": "A sua parte é escolher o assunto, o que ele vai exercitar e o tamanho do desafio.",
           "alvo": "controle",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O adulto monta. O filho joga e depois muda a regra."
+          "detalhe": "O adulto monta. O filho joga, erra e tenta de outro jeito."
         },
         {
           "ancora": "E sabe como você percebe que deu certo?",
@@ -8339,7 +8304,7 @@
           "texto": "Por onde eu começo?",
           "arte": "busca",
           "foco": "Helena",
-          "ancora": "Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas.",
+          "ancora": "Então, pra você já começar, eu tenho um presente.",
           "linha": 27
         },
         {
@@ -8352,7 +8317,7 @@
         },
         {
           "funcao": "Aplicação",
-          "texto": "Agora é a vez dele",
+          "texto": "E na hora de jogar?",
           "arte": "jogar",
           "foco": "Dedé",
           "ancora": "Na primeira vez, vocês jogam juntos.",
@@ -8364,11 +8329,11 @@
           "arte": "estrela",
           "foco": "Helena",
           "ancora": "Então, guarda assim. Montar um jogo pro seu filho é deixar uma ajuda sua lá dentro, esperando por ele.",
-          "linha": 34
+          "linha": 32
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-5.roteiro.md",
-      "hashFala": "3bd69851840458fa103edb35a8557e77ef85f408da903096e3f3eb3e42074884",
+      "hashFala": "e0bfa4dd25820b33ad9cc42b9b5f04f976c6bb6ed300299f96f9e2c0ad36a144",
       "locutor": "helena",
       "direcao": "Retomar o bolo e voltar a Helena. Encerrar no convite à prática."
     },
@@ -15516,7 +15481,7 @@
       "clipe": "video-a10-semana",
       "aula": 10,
       "titulo": "O dia em que você não pode parar",
-      "duracaoEstimadaS": 285,
+      "duracaoEstimadaS": 289,
       "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["tablet"],
@@ -15827,13 +15792,13 @@
           }
         },
         {
-          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso.",
+          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas, na página do curso.",
+          "ancora": "Pra te ajudar nisso, tem o Plano Telas Aliadas.",
           "alvo": "tablet",
           "mecanismo": "troca-de-estado",
           "detalhe": "Tela real da ferramenta. As cinco perguntas e a frase da semana. Gravar só quando ela estiver pronta no aplicativo."
@@ -16084,7 +16049,7 @@
         }
       ],
       "origem": "docs/aulas-interativas/pais/transformando-o-vilao-em-aliado/transformando-o-vilao-em-aliado-aula-10.roteiro.md",
-      "hashFala": "30647efd193492bd162050658c4367f99c4adefd453c48d02cbfc38ce2b257dc",
+      "hashFala": "65c152e1886026c2ffd0a37ba5c063fe98382100872efc7ac02bf08419a4976b",
       "locutor": "helena",
       "direcao": "Helena em quadro, com calma. Encerrar no convite à atividade e ao plano."
     }

@@ -314,7 +314,7 @@ p@m É por isso que é tão legal você mesmo criar um jogo pro seu filho. O jog
 >Impasse|Dá pra inventar de tudo?|blocos|Helena
 i@m Montando peça por peça, como o Júlio fez, dá pra inventar de tudo. Só que, pra fazer desse jeito, você precisa aprender a mexer, e isso leva um tempinho.|Júlio à noite, encaixando os blocos no tablet.
 >Passo a passo|Por onde eu começo?|busca|Helena
-i@m Então, pra você já começar, eu deixei uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.|Tela real da página do curso. Aproximar da ferramenta, que fica em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo.
+i@m Então, pra você já começar, eu tenho um presente. Quando você concluir esta aula, vai liberar uma ferramenta na página do curso, em cima das aulas. É o “Criar um jogo”.|Tela real da comemoração de fim de aula, com “Você liberou uma ferramenta”. Depois, a página do curso, com a ferramenta em cima da lista de aulas. Gravar só quando ela estiver pronta no aplicativo.
 i@m Você responde três perguntas: o assunto que ele adora, o que você quer que ele exercite e como ele tá hoje. E o jogo sai pronto. Não precisa aprender a montar nada.|Tela real da ferramenta. As três perguntas, uma por vez, e o jogo pronto no fim.
 >Explicação|E depois, se eu gostar?|jogar|Helena
 w@m Se você gostar dessa ideia de criar jogo, aí sim. Depois você se dedica um pouquinho mais e aprende a montar com os blocos, igual o Júlio.|Júlio e o Dedé jogando um jogo pronto no sofá. Depois, Júlio na mesa, com os blocos no tablet.

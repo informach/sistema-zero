@@ -26,7 +26,24 @@ Cada item é **uma coisa só**. Nada é atividade e ferramenta ao mesmo tempo (d
 | O que é | Pra quê | Onde fica e como funciona |
 |---|---|---|
 | **Atividade** | Pra aprender | Fica dentro da aula, junto do vídeo. Tem começo, meio e fim. |
-| **Ferramenta** | Pra usar com o filho | Fica na página do curso, acima das aulas. A pessoa abre quando quiser, e ela continua depois do curso. |
+| **Ferramenta** | Pra usar com o filho | Fica na página do curso, acima das aulas. É bônus de quem faz o curso: abre quando a pessoa conclui a aula escolhida, e não fecha mais. |
+
+## Quando cada ferramenta abre
+
+A pessoa compra o curso. **As ferramentas são um bônus de quem faz o curso** (decisão de 31/12/2026). Cada uma abre quando a pessoa conclui uma aula:
+
+| Ferramenta | Abre quando a pessoa conclui a |
+|---|---|
+| Ideia pra agora | aula 1 |
+| Criar um jogo | aula 5 |
+| O que isso exercita? | aula 9 |
+| Plano Telas Aliadas | aula 10 |
+
+- **Uma condição só:** concluir a aula escolhida no admin. As aulas deste curso abrem uma de cada vez, então quem concluiu a aula 5 passou pelas quatro anteriores.
+- **Antes de abrir**, a ferramenta já aparece na página do curso, com cadeado e “Abre quando você concluir a aula 5”. A próxima da fila mostra quantas aulas faltam.
+- **Na hora em que abre**, a comemoração de fim de aula mostra “Você liberou uma ferramenta”, com o botão “Abrir agora”. “Próxima aula” continua sendo o botão principal.
+- **Depois de aberta, não fecha mais**, nem quando o curso acaba, nem se a aula for trocada no admin.
+- **O que conta pra concluir a aula:** os vídeos, como hoje. O Mapa de Interesses também conta, na aula 1, e a pergunta “onde ele mais precisa da sua ajuda”, na aula 2, porque o “Criar um jogo” usa as duas respostas. As outras atividades continuam opcionais.
 
 O **Plano Telas Aliadas é ferramenta**. Ele não faz parte da aula 10, que só apresenta. A atividade da aula 10 é “Antes de ir”.
 
@@ -55,7 +72,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **O filho exercita:** Depende do assunto e do uso. O mapa já mostra o primeiro exemplo.
 - **Onde isso ajuda:** As outras atividades e as quatro ferramentas usam o mapa.
 - **O caso:** Em três passos: quem é o filho, do que ele gosta e o que ele faz com isso na tela.
-- **Onde:** Aula 1, na última parte, depois do vídeo.
+- **Onde:** Aula 1, na última parte, depois do vídeo. Conta pra concluir a aula.
 - **Deixa no vídeo:** “Agora, abre o mapa e marca os assuntos que interessam ao seu filho e o que ele costuma fazer nas telas.”
 - **Quando:** Antes da aula 2, porque as outras aulas usam este mapa.
 - **Quando voltar:** Quando ele mudar de assunto preferido, ou pra acrescentar outro filho.
@@ -74,7 +91,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **O filho exercita:** Memória de trabalho, controle inibitório, flexibilidade cognitiva e planejamento.
 - **Onde isso ajuda:** Entender um problema, esperar a vez, refazer uma conta, montar um trabalho.
 - **O caso:** Quatro crianças usando a tela: jogo da memória, corrida, labirinto e vídeo.
-- **Onde:** Aula 2, na primeira parte, entre os dois vídeos. No fim da aula, uma pergunta curta: onde ele mais precisa da sua ajuda.
+- **Onde:** Aula 2, na primeira parte, entre os dois vídeos. No fim da aula, uma pergunta curta: onde ele mais precisa da sua ajuda. Essa pergunta conta pra concluir a aula.
 - **Deixa no vídeo:** “Agora é a sua vez. Faça a atividade ‘O que entrou em ação?’”
 - **Quando:** Logo depois do primeiro vídeo, com as habilidades ainda na cabeça.
 - **Quando voltar:** Quando quiser lembrar o que é cada habilidade.
@@ -131,7 +148,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **O filho exercita:** Flexibilidade, persistência e planejamento.
 - **Onde isso ajuda:** Quando a conta não bate e ele precisa achar onde errou.
 - **O caso:** Três rodadas de um jogo novo. O Dedé cai duas vezes e muda uma coisa em cada uma.
-- **Onde:** Aula 5, na última parte, depois do vídeo em que o Júlio monta um jogo pro Dedé. No fim, um link leva pra “Criar um jogo”, na página do curso.
+- **Onde:** Aula 5, na última parte, depois do vídeo em que o Júlio monta um jogo pro Dedé. No fim, ela lembra que o “Criar um jogo” abre quando a pessoa concluir a aula.
 - **Deixa no vídeo:** “Agora, faça a atividade ‘Uma rodada do seu lado’.”
 - **Quando:** Depois da cena da curva.
 - **Quando voltar:** Quando ele perder e quiser desistir, ou quando mudar de jogo.
@@ -227,7 +244,7 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 - **Onde isso ajuda:** O lugar da escola ou da vida em que essa habilidade faz falta.
 - **O caso:** As mesmas perguntas do começo do curso, agora com o que ela aprendeu.
 - **Onde:** Aula 10, na última parte, depois do vídeo. É a única atividade da aula.
-- **Deixa no vídeo:** “Agora, faça a atividade ‘Antes de ir’ e veja o que mudou. Depois, abra o seu plano e escolha por onde começar.”
+- **Deixa no vídeo:** “Agora, faça a atividade ‘Antes de ir’ e veja o que mudou. Depois, conclua a aula, abra o seu plano e escolha por onde começar.”
 - **Quando:** Logo depois do último vídeo, antes de abrir o plano.
 - **Quando voltar:** Sete dias depois. A quarta pergunta aparece no plano, na página do curso.
 - **Como:**
@@ -239,13 +256,13 @@ O cadastro é o primeiro passo do mapa, na aula 1: **primeiro nome** (ou apelido
 
 ## As quatro ferramentas para usar com o filho
 
-Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. **Não entram em nenhuma aula:** a pessoa abre em qualquer dia, com o filho do lado. Quem comprou só o curso usa todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
+Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prática do curso de finanças. **Não entram em nenhuma aula.** Depois de liberada, a pessoa abre em qualquer dia, com o filho do lado. Quem comprou só o curso libera todas. “Aconteceu algo estranho” fica ao lado das aulas: é o texto de segurança que o curso já tem, não uma ferramenta.
 
 | Quando | Ferramenta |
 |---|---|
 | Ele tá assistindo, jogando ou criando, e você tem um minutinho. | Ideia pra agora |
-| Ele adora um jogo que você não conhece, ou apareceu um novo. | O que isso exercita? |
 | Vocês têm cinco minutos, e ele topa um desafio. | Criar um jogo |
+| Ele adora um jogo que você não conhece, ou apareceu um novo. | O que isso exercita? |
 | Quando quiser escolher a frase da semana, e logo depois de tentar. | Plano Telas Aliadas |
 | Um desconhecido pediu foto, contato, dinheiro ou segredo | Aconteceu algo estranho |
 | Tenho uma dúvida que o curso não respondeu | Travou em algum ponto? |
@@ -256,7 +273,7 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 - **A tela permite:** Usar o vídeo, o jogo ou o desenho que já tá aberto.
 - **O filho exercita:** A pessoa escolhe entre as habilidades que o assunto dele permite.
 - **Onde isso ajuda:** Cada ideia diz onde a habilidade é usada.
-- **Onde:** Página do curso, acima das aulas.
+- **Onde:** Página do curso, acima das aulas. Abre quando a pessoa conclui a aula 1.
 - **Quando:** Ele tá assistindo, jogando ou criando, e você tem um minutinho.
 - **Quando não usar:** Quando ele pediu silêncio ou tá no melhor da história. Espere a pausa.
 - **Como:**
@@ -266,29 +283,13 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 - **O que fica guardado:** A ideia que você marcou “Vou tentar”.
 - **Do que é feita:** As 425 ideias por assunto e uso, que o curso já tem.
 
-### O que isso exercita?
-
-- **Pra quê:** Descobrir o que um jogo, vídeo ou aplicativo ajuda seu filho a desenvolver.
-- **A tela permite:** Decidir, ver na hora, tentar de outro jeito e receber pista. A ferramenta confere um por um.
-- **O filho exercita:** Sai do que ele mais faz ali: construir, escolher caminhos, procurar, contar.
-- **Onde isso ajuda:** O resultado diz onde a habilidade aparece na escola.
-- **Onde:** Página do curso, acima das aulas. A aula 5 apresenta, e a aula 9 completa.
-- **Quando:** Ele adora um jogo que você não conhece, ou apareceu um novo.
-- **Quando não usar:** No meio da partida. Primeiro olhe uma rodada.
-- **Como:**
-  1. Diga o que é e o que ele mais faz ali.
-  2. Olhe uma rodada e responda cinco perguntas.
-  3. Veja o que aquilo exercita e onde você entra. No fim, confira três cuidados de segurança.
-- **O que fica guardado:** O que aquele jogo exercita, pra consultar depois.
-- **Do que é feita:** As cinco perguntas da aula 5, os quatro sinais da aula 9 e os cuidados de segurança, que o curso já tem.
-
 ### Criar um jogo
 
 - **Pra quê:** Usar o assunto que ele adora pra exercitar uma coisa que ele precisa.
 - **A tela permite:** Ver na hora o que deu certo, mudar alguma coisa e tentar de novo.
 - **O filho exercita:** O que a pessoa escolher: memória, atenção, controle do impulso, persistência, planejamento, flexibilidade, explicar como pensou, raciocínio ou lidar com o que sente.
 - **Onde isso ajuda:** Depende da habilidade. A memória ajuda quando ele recebe dois pedidos de uma vez, e o planejamento, num trabalho com várias etapas.
-- **Onde:** Página do curso, acima das aulas. A aula 5 apresenta, e a atividade dela termina com um link pra cá.
+- **Onde:** Página do curso, acima das aulas. Abre quando a pessoa conclui a aula 5, que apresenta a ferramenta no quarto vídeo.
 - **Quando:** Vocês têm cinco minutos, e ele topa um desafio.
 - **Quando não usar:** Pra completar a lição. Jogo não é prova escondida.
 - **Como:**
@@ -298,13 +299,29 @@ Ficam na página do curso, entre o cabeçalho e as aulas, no mesmo lugar da prá
 - **O que fica guardado:** Os jogos que você criou.
 - **Do que é feita:** O motor do Jogo de Treino, com cinco peças novas.
 
+### O que isso exercita?
+
+- **Pra quê:** Descobrir o que um jogo, vídeo ou aplicativo ajuda seu filho a desenvolver.
+- **A tela permite:** Decidir, ver na hora, tentar de outro jeito e receber pista. A ferramenta confere um por um.
+- **O filho exercita:** Sai do que ele mais faz ali: construir, escolher caminhos, procurar, contar.
+- **Onde isso ajuda:** O resultado diz onde a habilidade aparece na escola.
+- **Onde:** Página do curso, acima das aulas. Abre quando a pessoa conclui a aula 9. As perguntas vêm da aula 5, e os sinais, da aula 9.
+- **Quando:** Ele adora um jogo que você não conhece, ou apareceu um novo.
+- **Quando não usar:** No meio da partida. Primeiro olhe uma rodada.
+- **Como:**
+  1. Diga o que é e o que ele mais faz ali.
+  2. Olhe uma rodada e responda cinco perguntas.
+  3. Veja o que aquilo exercita e onde você entra. No fim, confira três cuidados de segurança.
+- **O que fica guardado:** O que aquele jogo exercita, pra consultar depois.
+- **Do que é feita:** As cinco perguntas da aula 5, os quatro sinais da aula 9 e os cuidados de segurança, que o curso já tem.
+
 ### Plano Telas Aliadas
 
 - **Pra quê:** Usar a tela a favor dele uma vez por semana e ajustar com o que aconteceu.
 - **A tela permite:** O recurso que o plano escolheu, como voltar o vídeo.
 - **O filho exercita:** A habilidade que a pessoa marcou na aula 2.
 - **Onde isso ajuda:** O resultado diz onde ela aparece na escola.
-- **Onde:** Página do curso, acima das aulas, e no lembrete por e-mail. A aula 10 apresenta.
+- **Onde:** Página do curso, acima das aulas, e no lembrete por e-mail. Abre quando a pessoa conclui a aula 10, que apresenta a ferramenta no último vídeo.
 - **Quando:** Quando quiser escolher a frase da semana, e logo depois de tentar.
 - **Quando não usar:** Na frente dele, como se fosse uma avaliação.
 - **Como:**
@@ -321,8 +338,9 @@ As ferramentas já vêm prontas na plataforma, com os desenhos, os jogos e as 42
 
 1. No admin, abra o curso e a aba “Ferramentas”.
 2. Ligue as que o curso usa, arraste para mudar a ordem e escreva o título. Embaixo fica a prévia.
-3. Olhe o verificador de cada uma. Ele mostra quem recolhe cada informação e a partir de qual aula a ferramenta tem tudo.
-4. Salve. Vale na página do curso na hora.
+3. Em “Libera ao concluir”, escolha a aula que libera cada uma. Para não esperar nenhuma aula, escolha “Desde o começo do curso”.
+4. Olhe o verificador de cada uma. Ele mostra quem recolhe cada informação e avisa quando ela só chega depois de a ferramenta abrir.
+5. Salve. Vale na página do curso na hora. Quem já concluiu a aula escolhida encontra a ferramenta aberta.
 
 ### O que cada ferramenta precisa saber
 
@@ -330,31 +348,33 @@ Cada ferramenta diz do que precisa, e cada atividade diz o que recolhe. O verifi
 
 | Informação | Quem recolhe neste curso | Quem usa |
 |---|---|---|
-| **Nome do filho, menino ou menina.** O texto fala do Theo ou da Lara, com “ele” ou “ela”. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, O que isso exercita?, Criar um jogo, Plano Telas Aliadas |
-| **Idade do filho.** O desafio sai do tamanho certo. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, O que isso exercita?, Criar um jogo, Plano Telas Aliadas |
+| **Nome do filho, menino ou menina.** O texto fala do Theo ou da Lara, com “ele” ou “ela”. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, O que isso exercita?, Plano Telas Aliadas |
+| **Idade do filho.** O desafio sai do tamanho certo. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, O que isso exercita?, Plano Telas Aliadas |
 | **Assunto que ele adora.** A ideia, o jogo e o plano usam o interesse dele. | Aula 1, Mapa de interesses do meu filho | Ideia pra agora, Criar um jogo, Plano Telas Aliadas |
 | **O que vale a pena ele exercitar.** A habilidade que a pessoa marcou aparece primeiro. | Aula 2, O que entrou em ação? | Criar um jogo, Plano Telas Aliadas |
 | **Jeito de participar.** O plano cabe no tempo que a pessoa tem. | Aula 3, Três jeitos de ajudar | Plano Telas Aliadas |
 
-- **Ideia pra agora** tem tudo a partir da aula 1.
-- **O que isso exercita?** tem tudo a partir da aula 1.
-- **Criar um jogo** tem tudo a partir da aula 2.
-- **Plano Telas Aliadas** tem tudo a partir da aula 3.
+- **Ideia pra agora** tem tudo a partir da aula 1 e abre na aula 1.
+- **Criar um jogo** tem tudo a partir da aula 2 e abre na aula 5.
+- **O que isso exercita?** tem tudo a partir da aula 1 e abre na aula 9.
+- **Plano Telas Aliadas** tem tudo a partir da aula 3 e abre na aula 10.
 
 As quatro trazem a frase “Feita para cursos de quem tem filho”. Quem monta outro curso lê essa frase e decide se a ferramenta combina com ele.
 
 ### Quando falta uma informação
 
 - **No admin**, a ferramenta aparece com o aviso “Falta uma informação” e o nome dela. Se alguma atividade já pergunta isso, abra a atividade e marque em “O que esta atividade recolhe”. Se nenhuma pergunta, inclua uma ou deixe como está.
+- **Quando a informação chega depois**, o aviso é “Uma informação chega depois”. Escolha uma aula mais adiante em “Libera ao concluir”.
+- **Quando a atividade é opcional**, o verificador escreve “opcional” ao lado. Quem pular responde na ferramenta.
 - **O aviso não impede de salvar nem de publicar.**
-- **Para a pessoa**, a ferramenta pergunta só o que falta e continua. Acontece com quem pulou a aula 1, por exemplo. A resposta fica guardada, e a aula já abre preenchida.
+- **Para a pessoa**, a ferramenta pergunta só o que falta e continua. Acontece com quem acrescenta outro filho ou pula uma atividade opcional. A resposta fica guardada no mesmo lugar das aulas.
 
 ### As atividades
 
 - Continuam dentro da aula, no bloco “Exploração interativa”. O campo novo é “O que esta atividade recolhe”. Neste curso, ele já vem marcado quando a aula é importada.
-- A atividade da aula 10 é “Antes de ir”. Ela repete as perguntas do começo e termina com um botão para o plano, que é ferramenta e fica na página do curso.
+- A atividade da aula 10 é “Antes de ir”. Ela repete as perguntas do começo e, no fim, lembra que concluir a aula libera o plano.
 - “Antes de começar” e “Antes de ir” trabalham em par. Se o curso tiver uma sem a outra, o verificador avisa.
-- A atividade da aula 5 termina com um link para “Criar um jogo”. É a única atividade que leva a essa ferramenta.
+- A atividade da aula 5 lembra que concluir a aula libera o “Criar um jogo”. Quem volta depois de concluir encontra ali o link “Abrir o Criar um jogo”.
 
 ## O que a gente já tem e reaproveita
 
@@ -365,7 +385,7 @@ As quatro trazem a frase “Feita para cursos de quem tem filho”. Quem monta o
 | Plano Telas Aliadas | A ferramenta de mesmo nome, na página do curso | Juntar num lugar só as cinco perguntas, a frase e o “como foi”. Guardar o que a pessoa escreve e lembrar por e-mail. As partes do plano que hoje aparecem em cada aula saem. |
 | As cinco perguntas, os quatro sinais e os cuidados | “O que isso exercita?” | Juntar tudo num resultado só: o que desenvolve, onde a pessoa entra e, no fim, a segurança. |
 | O lugar da prática no curso de finanças | As quatro ferramentas na página do curso | Usar o mesmo espaço, entre o cabeçalho e as aulas. |
-| A tela do curso e o editor de aula, no admin | O cadastro das ferramentas | Uma aba “Ferramentas” no curso, com ligar, ordem, título e o verificador. Na atividade, o campo “O que esta atividade recolhe”. As telas estão na página 9. |
+| A tela do curso e o editor de aula, no admin | O cadastro das ferramentas | Uma aba “Ferramentas” no curso, com ligar, ordem, título, a aula que libera e o verificador. Na atividade, o campo “O que esta atividade recolhe”. As telas estão na página 9. |
 | Filhos de “Minha família” | O primeiro passo do mapa | Trazer o nome e a idade de quem já tá cadastrado e perguntar só se é menino ou menina. Quem comprou só o curso preenche os três. |
 | Falar em vez de escrever | O começo, o fim e o plano | Usar nas telas da plataforma. O microfone não funciona dentro do bloco de aula. |
 | E-mails do curso | O lembrete da semana e a pergunta depois de sete dias | Mandar no dia que a pessoa escolheu, com o jeito de parar. |
@@ -414,7 +434,7 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 | 10. Antes de ir | Escolha uma situação, o que deseja proteger e quanto tempo consegue acompanhar. Adapte o convite e faça uma revisão depois de experimentar. | Responda de novo às perguntas do começo do curso e veja o que mudou. |
 
 - Na aula 10, a atividade de hoje, “Meu combinado da semana”, sai. O que ela pergunta já está no plano.
-- As falas que mostram a página do curso, “Criar um jogo” e o plano são gravadas **com a tela real, depois que as ferramentas estiverem no aplicativo**. Estão no quarto vídeo da aula 5 e no terceiro da aula 10. A última fala da aula 1 cita as ferramentas sem mostrar.
+- As falas que mostram a página do curso, “Criar um jogo” e o plano são gravadas **com a tela real, depois que as ferramentas estiverem no aplicativo**. Estão no quarto vídeo da aula 5 e no terceiro da aula 10. O quarto vídeo da aula 5 e o terceiro da aula 10 avisam que a ferramenta abre ao concluir a aula. Uma das falas da aula 1 cita as ferramentas sem mostrar.
 
 ## Para quem programa
 
@@ -431,14 +451,18 @@ Quem assina a Família já tem o Estúdio. Para vender o curso sozinho, faltam d
 - Na atividade, a declaração é um campo do bloco “Exploração interativa”. O arquivo da aula leva o campo, e a importação aceita. A atividade guarda a resposta com o nome da lista. Um teste abre cada atividade do curso e confere se ela guarda mesmo o que declara.
 - A resposta fica guardada por pessoa e por curso, e por filho quando há mais de um. Ferramenta e aula leem pelo nome da informação. Hoje o plano só reconhece o mapa deste curso, pelo endereço do curso e por uma marca dentro do HTML (`family-interest-map.ts`), e isso não serve para outro curso.
 - O verificador cruza as duas listas com a ordem das aulas. Ele roda na aba “Ferramentas” e em “Revisar e publicar”, junto dos avisos que a aula já tem. **Avisa e nunca impede de publicar.**
-- Antes de abrir, a ferramenta confere o que já foi respondido e pergunta só o que falta. A resposta vai para o mesmo lugar da atividade. No plano, quem pulou as aulas responde as cinco perguntas ali mesmo.
+- Antes de começar, a ferramenta confere o que já foi respondido e pergunta só o que falta. A resposta vai para o mesmo lugar da atividade.
+- **Quem decide se a ferramenta está aberta é o servidor**, pela conclusão da aula que ele já guarda. A liberação fica registrada por pessoa e por curso, e não volta atrás. O endereço direto e a rota da ferramenta também respondem “ainda não abriu”.
+- A resposta dada nas aulas continua sendo guardada antes de a ferramenta abrir.
+- Se a aula escolhida sair do ar ou for apagada, ninguém fica preso: a ferramenta fica aberta e o admin avisa.
 - “Antes de começar” e “Antes de ir” são cadastrados como “Exploração interativa”, com o tipo novo “Atividade pronta da plataforma”.
 - O filho não recebe nota, e a tela não promete resultado na escola.
 
 ## Para quem atende
 
-- “Não sei por onde começar”: aula 1, até o mapa. Depois, “Ideia pra agora”.
+- “Não sei por onde começar”: aula 1, até o mapa. Depois de concluir a aula, “Ideia pra agora”.
 - “Tenho dois filhos”: toque no nome do filho, no alto da atividade, e em “Acrescentar outro filho”. Cada um tem o próprio mapa e o próprio plano.
+- “A ferramenta tá com cadeado”: ela abre quando a pessoa conclui a aula escrita no cartão. Confira se ela tocou em “Concluir aula”.
 - “Ele não quis”: “Plano Telas Aliadas”, na página do curso, opção “Não quis agora”. A resposta sugere outra hora ou outro assunto.
 - “Mudei de ideia sobre o que marquei”: “Fazer de novo” na atividade da aula. O plano acompanha.
 - Relato de perigo com a criança: mande abrir “Aconteceu algo estranho” na hora.
