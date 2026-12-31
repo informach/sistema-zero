@@ -55,12 +55,14 @@ export function CriarView({
     dados.mural &&
     (!falhaGeral || dados.mural.state === 'ok') &&
     (dados.mural.state !== 'ok' || dados.mural.value.length > 0 || comCriancas)
+  const disponivel = Boolean(dados.acervo?.length)
   const ideias = (
     <Ideias
       key={dados.ideia ?? 'inicial'}
       acesso={dados.acesso}
       cursos={dados.cursos}
       inicial={dados.ideia}
+      acervo={dados.acervo}
       comCriancas={comCriancas}
       avulso={avulso}
     />
@@ -72,22 +74,24 @@ export function CriarView({
         <div className="sz-kicker flex items-center gap-2 text-(--parte-criar)">
           <Sparkles size={18} aria-hidden /> Criar
         </div>
-        <a
-          className="sz-btn-outline inline-flex min-h-11 items-center gap-2 text-[0.87rem] sm:row-span-2 sm:self-end"
-          href="#ideias"
-        >
-          <Lightbulb size={18} aria-hidden />
-          Quero uma ideia
-        </a>
+        {disponivel ? (
+          <a
+            className="sz-btn-outline inline-flex min-h-11 items-center gap-2 text-[0.87rem] sm:row-span-2 sm:self-end"
+            href="#ideias"
+          >
+            <Lightbulb size={18} aria-hidden />
+            Quero uma ideia
+          </a>
+        ) : null}
         <h1 className="text-[1.55rem] font-black leading-tight tracking-tight max-sm:col-span-2 sm:text-[2rem]">
-          {avulso ? 'Que tal experimentar uma ideia?' : 'O que você quer criar hoje?'}
+          {avulso && disponivel ? 'Que tal experimentar uma ideia?' : 'O que você quer criar hoje?'}
         </h1>
       </header>
       {dados.somenteLeitura ? (
         <p>Você está em modo de consulta. A edição fica disponível na conta da pessoa.</p>
       ) : falhaGeral ? (
         <FalhaParcial texto="Não foi possível carregar seus projetos e confirmar o acesso às ferramentas.">
-          Você ainda pode explorar as ideias e os exemplos.
+          Você ainda pode explorar os exemplos.
         </FalhaParcial>
       ) : dados.acessoFalhou ? (
         <FalhaParcial parte="o acesso às ferramentas" />

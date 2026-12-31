@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import * as navigation from 'next/navigation'
+import { acervo } from './fixtures/ideias'
 
 // O "Tentar de novo" relê a página pelo roteador; o registro de módulos do Bun é um só, então
 // este arquivo também troca o `next/navigation`.
@@ -45,6 +46,7 @@ const item = (ferramenta: ItemCriado['ferramenta'], nome: string, mudouEm: strin
 
 function dados(parcial: Partial<CriarDados> = {}): CriarDados {
   return {
+    acervo,
     acesso: {
       pensa: { kind: 'aberta' },
       pinta: { kind: 'aberta' },
@@ -417,4 +419,29 @@ describe('o Tema do mês', () => {
     expect(screen.getByText('Não deu para ler agora')).toBeTruthy()
     expect(screen.queryByRole('heading', { name: 'Como participar' }) === null).toBe(true)
   })
+})
+
+test('nova ideia do acervo, retorno da Comunidade e grupo com uma opção', async () => {
+  const { safeLoginNext } = await import('../src/lib/login-next')
+  const { lerConvite } = await import('../src/lib/convite-comunidade')
+  const id = crypto.randomUUID()
+  const nova = { ...acervo[0]!, id, titulo: 'O mapa das minhas ideias' }
+  render(<CriarView dados={dados({ acervo: [nova], ideia: id })} agora={AGORA} />)
+  expect(screen.getByRole('heading', { level: 3, name: nova.titulo })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Outra ideia' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Para a rotina' })).toBeNull()
+  const link = abrir('Ver passo a passo')
+    .getByRole('link', { name: /Explorar o assunto/ })
+    .getAttribute('href')!
+  const url = new URL(link, 'https://example.com')
+  expect(safeLoginNext(link)).toBe(link)
+  expect(lerConvite(url.searchParams.get('de'))?.href).toBe(safeLoginNext(`/criar?ideia=${id}`))
+  fechar()
+})
+test('ideia retirada não reaparece nem deixa atalho sem destino', () => {
+  const view = render(<CriarView dados={dados({ acervo: [], ideia: 'juntos' })} agora={AGORA} />)
+  expect(screen.getByText(/Essa ideia não está disponível/)).toBeTruthy()
+  expect(screen.queryByText('Quero uma ideia')).toBeNull()
+  view.rerender(<CriarView dados={dados({ acervo: null })} agora={AGORA} />)
+  expect(screen.getByText(/Não conseguimos buscar as ideias/)).toBeTruthy()
 })

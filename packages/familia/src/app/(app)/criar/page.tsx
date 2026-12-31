@@ -3,6 +3,7 @@ import { StudioWarmup } from '@sistemazero/member-shell/components/creator/studi
 import { CriarView } from '@/components/familia/criar/criar-view'
 import { ideiaValida } from '@/lib/criar'
 import { readCriar } from '@/server/criar'
+import { readIdeas } from '@/server/ideias'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,12 +19,16 @@ export default async function CriarPage({
 }: {
   searchParams: Promise<{ ideia?: string | string[] }>
 }) {
-  const [{ dados, previa, aquecerEstudio }, query] = await Promise.all([readCriar(), searchParams])
+  const [{ dados, previa, aquecerEstudio }, query, acervo] = await Promise.all([
+    readCriar(),
+    searchParams,
+    readIdeas(),
+  ])
   return (
     <>
       {aquecerEstudio ? <StudioWarmup /> : null}
       <CriarView
-        dados={{ ...dados, ideia: ideiaValida(query.ideia) }}
+        dados={{ ...dados, acervo, ideia: ideiaValida(query.ideia) }}
         agora={new Date().toISOString()}
       >
         {previa ? <CourseCollectionPreview courses={previa} /> : null}
