@@ -1,0 +1,35 @@
+name: Verificação de Digitação e Oficina de Ideias em staging
+on:
+  push:
+    branches: ['validacao/digitacao-oficina-0b73d27']
+permissions:
+  contents: read
+jobs:
+  conferir:
+    if: github.repository == 'informach/sistema-zero'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+        working-directory: packages/studio
+      - name: Preparar somente as contas fictícias do ambiente de testes
+        env:
+          SZ_STAGE_TEST_ACCOUNTS: ${{ secrets.SZ_STAGE_TEST_ACCOUNTS }}
+        run: node scripts/qa/aceite-staging-contas.mjs "$RUNNER_TEMP/contas-staging.json"
+      - name: Conferir as duas plataformas
+        working-directory: packages/studio
+        env:
+          ACEITE_CONTAS: ${{ runner.temp }}/contas-staging.json
+          ACEITE_SPEC: navegacao.spec.ts
+        run: bunx playwright test --config playwright.aceite-staging.config.ts
+      - name: Limpar os dados de acesso
+        if: always()
+        run: rm -f "$RUNNER_TEMP/contas-staging.json"
