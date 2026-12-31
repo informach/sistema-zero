@@ -2,7 +2,6 @@ import { createRequire } from 'node:module'
 import {
   codigoDeAcesso,
   entrarNaBorda,
-  entrarNoKids,
   lerContas,
   novaPessoa,
 } from '../../../packages/studio/e2e-staging/staging'
@@ -88,9 +87,22 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
           perfil,
         )
         fase = 'abrir-no-kids'
-        await entrarNoKids(contas, pessoa, codigo, '/')
-        fase = 'navegar após a entrada'
-        await page.goto(contas.kids + jogo, { waitUntil: 'domcontentloaded' })
+        await page.goto(contas.kids + jogo)
+        const destino = new URL(page.url())
+        if (
+          destino.origin !== contas.kids ||
+          destino.pathname !== '/login/aluno' ||
+          destino.searchParams.get('next') !== jogo
+        )
+          throw Error()
+        await page.getByRole('textbox', { name: 'Código de acesso' }).fill(codigo)
+        await page.getByRole('button', { name: 'Entrar', exact: true }).click()
+        fase = 'retorno do login'
+        await page.waitForURL((url) => url.origin === contas.kids && url.pathname === jogo, {
+          waitUntil: 'domcontentloaded',
+          timeout: 60000,
+        })
+        etapa('link direto preservado')
       }
       fase = 'acesso'
       const resp = await acesso
@@ -119,15 +131,28 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
       await ajuda.or(menu).or(pular).first().waitFor({ timeout: 90000 })
       etapa(`cena em ms ${Date.now() - inicio}`)
       if (await ajuda.isVisible()) {
-        fase = 'apoios e movimento'
+        fase = 'montagem'
+        await page.locator('.mundo #load').waitFor({ state: 'detached', timeout: 120000 })
         await page.locator('#dial button').first().waitFor({ timeout: 90000 })
-        await ajuda.click()
-        await page.locator('dialog[open] [data-id=close]').first().click()
+        etapa('montagem concluída')
+        const fechar = page.locator('dialog[open] [data-id=close]').first()
+        const dialogo = page.locator('.mundo dialog[open]')
+        fase = 'abrir apoios'
+        await ajuda.click({ timeout: 60000 })
+        fase = 'confirmar apoios'
+        await page.locator('dialog[open] [data-id=qualidade]').waitFor()
+        await fechar.click()
+        await dialogo.waitFor({ state: 'hidden' })
+        fase = 'teclado'
         await page.keyboard.down('w')
         await page.waitForTimeout(360)
         await page.keyboard.up('w')
-        await page.locator('button[data-id=pause]').first().click()
-        await page.locator('dialog[open] [data-id=close]').first().click()
+        fase = 'abrir pausa'
+        await page.locator('button[data-id=pause]').first().click({ timeout: 60000 })
+        fase = 'confirmar pausa'
+        await page.locator('dialog[open] [data-id=classico]').waitFor()
+        await fechar.click()
+        await dialogo.waitFor({ state: 'hidden' })
         etapa('aventura com apoios, teclado e pausa')
       } else {
         fase = 'menu clássico'
@@ -146,9 +171,19 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
       await page.reload({ waitUntil: 'domcontentloaded' })
       await vista.waitFor({ timeout: 90000 })
       await ajuda.or(menu).or(pular).first().waitFor({ timeout: 90000 })
+      if (await ajuda.isVisible())
+        await page.locator('.mundo #load').waitFor({ state: 'detached', timeout: 120000 })
       if (!salvo || erros > 0 || falhas.length > 0) throw Error()
       etapa('reabertura com leitura de progresso')
     } catch {
+      if (canvas)
+        etapa(
+          JSON.stringify({
+            carregando: await page.locator('.mundo #load').count(),
+            dialogos: await page.locator('dialog[open]').count(),
+            acoes: await page.locator('#dial button').count(),
+          }),
+        )
       throw Error(`Verificar etapa ${fase}`)
     } finally {
       etapa(JSON.stringify({ entrada, canvas, salvo, erros, falhas, workers, avatar }))
