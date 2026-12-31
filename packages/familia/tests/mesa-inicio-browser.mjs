@@ -85,6 +85,24 @@ await runFamiliaComponentBrowser(
     async api(_request, url, send) {
       // O Início chega pronto do servidor; a moldura lê o número de decisões e os recados.
       if (url.pathname === '/api/familia/pendencias') return send({ count: 0, items: [] })
+      if (url.pathname === '/api/familia/experimentar') {
+        const nome = new URL(_request.headers.referer ?? 'http://local').searchParams.get(
+          'variacao',
+        )
+        if (nome !== 'compra-concluida') return send({ state: 'hidden' })
+        if (_request.method === 'POST') {
+          let body = ''
+          for await (const chunk of _request) body += chunk
+          assert.equal(JSON.parse(body).action, 'show')
+        }
+        return send({
+          state: 'available',
+          publico: 'just_me',
+          invite: true,
+          marco: true,
+          ideia: 'rotina',
+        })
+      }
       if (url.pathname.includes('unread')) {
         const cenario = new URL(_request.headers.referer ?? 'http://local').searchParams.get(
           'variacao',
@@ -354,12 +372,16 @@ await runFamiliaComponentBrowser(
         if (nome === 'compra-dupla')
           assert.equal(await main.getByRole('link', { name: 'Começar o curso' }).count(), 1)
         const compra = nome.startsWith('compra')
-        assert.equal(await main.locator('#mais-familia').count(), compra ? 1 : 0)
+        // A compra sozinha não cria uma oferta. O convite só aparece no marco confirmado.
+        const convite = main.getByRole('button', { name: 'Ver como funcionam os 7 dias' })
+        if (nome === 'compra-concluida') await convite.waitFor()
+        assert.equal(await convite.count(), nome === 'compra-concluida' ? 1 : 0)
+        assert.equal(await main.locator('#mais-familia').count(), 0)
         assert.equal(
           await main.getByText(/Acesso até/).count(),
           nome === 'compra-dupla' ? 2 : compra ? 1 : 0,
         )
-        if (compra) assert.equal(await main.locator('a[href="/pacote"]').count(), 1)
+        if (compra) assert.equal(await main.locator('a[href="/pacote"]').count(), 0)
         if (nome === 'projeto' || nome === 'estudar' || nome === 'formacao' || compra)
           assert.equal(await main.locator('a[href="/minha-familia/criancas/nova"]').count(), 0)
         if (largura < 768)
