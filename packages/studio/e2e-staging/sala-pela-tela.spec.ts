@@ -625,6 +625,8 @@ async function salaPelaTela(motor: Motor, equipe: Pessoa, convidada: Pessoa, min
     }
     tempos.jogandoAteAsDuasPecas = ms(inicioDasPecas)
     if (Object.keys(reconhecimento).length) evidencia.reconhecimento = reconhecimento
+    // A tela da sala fica embaixo do editor: a foto mostra a tela, não só o editor.
+    await telaDaEquipe.iframe.scrollIntoViewIfNeeded().catch(() => undefined)
     await foto(equipe.page, `sala-${slug(motor.nome)}-equipe`)
     await foto(convidada.page, `sala-${slug(motor.nome)}-convidada`)
 
