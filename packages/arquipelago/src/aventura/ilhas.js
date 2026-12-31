@@ -19,6 +19,7 @@ import {
 } from './aguas'
 import { efeitosLocais } from './apresentacao/audio'
 import { enquadrar } from './apresentacao/camera'
+import { atoresDaMissao } from './apresentacao/capi'
 import { instancias } from './apresentacao/instancias'
 import { poseDoAvatar } from './apresentacao/pose'
 import { criarRenderizador, observarContexto } from './apresentacao/renderizador'
@@ -59,7 +60,7 @@ import {
   restaurarFoco,
 } from './interface/despacho'
 import { mostrarDialogo } from './interface/dialogos'
-import { acionarBotao, interpretar } from './interface/entrada'
+import { acionarBotao, interpretar, receptorDeEntrada } from './interface/entrada'
 import { desenharAtlas } from './interface/mapa'
 import { exibirMissao } from './interface/missao'
 import { atualizarPainel } from './interface/painel'
@@ -513,6 +514,7 @@ export async function montarIlhas(el, perfil) {
     scene.add(hero)
     capi = actor('capi', 1.67)
     pup = actor('dog', 0.8)
+    apresentarMissao = atoresDaMissao(capi, pup, files.capi.d[1], files.dog.d[1], land, stepAnim)
   }
 
   function onDeck(x, z) {
@@ -781,9 +783,11 @@ export async function montarIlhas(el, perfil) {
   function usarMovel(indice) {
     const i = island(),
       decor = g.houses[i].decor[indice]
-    if (!livre() || !pertoDaCasa() || !decor || !moveis[decor[0]]) return
+    if (!livre() || !pertoDaCasa() || !decor) return
+    const interacao = moveis[decor[0]]
+    if (!interacao) return
     const [id, x, z, dir] = decor,
-      [acao, jeito, h, frente] = moveis[id],
+      [acao, jeito, h, frente] = interacao,
       a = (dir * PI) / 2
     mov.goal = null
     entradas.limpar()
@@ -1278,40 +1282,7 @@ export async function montarIlhas(el, perfil) {
     save()
     renderHUD()
   }
-  function walkMission() {
-    const a = running
-    capi.scale.setScalar((mission ? 3.54 : 1.67) / files.capi.d[1])
-    pup.scale.setScalar((mission ? 2.03 : 0.8) / files.dog.d[1])
-    if (!mission) {
-      capi.rotation.y = pup.rotation.y = 0
-      const z = g.phase >= 4 || ponteAberta(g) ? -709 : -675
-      capi.position.set(9, land(9, z), z)
-      pup.position.set(11, land(11, z), z)
-      stepAnim(capi, false)
-      stepAnim(pup, false)
-      return
-    }
-    const t = a ? faseCapi(a, time, opts.reduce) : 0
-    function follow(o, k) {
-      const points = a
-          ? a.pts
-          : [
-              [10, 25],
-              [10, 24],
-            ],
-        f = clamp(t * (points.length - 1) - k * 0.24, 0, points.length - 1),
-        j = min(points.length - 2, Math.floor(f)),
-        [x, z] = points[j],
-        [xx, zz] = points[j + 1],
-        u = mix(x, xx, f - j) + k * 1.3,
-        v = mix(z, zz, f - j) - 700
-      o.position.set(u, land(u, v), v)
-      o.rotation.y = a ? atan2(xx - x, zz - z) : 0
-      stepAnim(o, !!a && !opts.reduce)
-    }
-    follow(capi, 0)
-    follow(pup, 1)
-  }
+  let apresentarMissao
   function simularMissao() {
     const a = running
     if (mission && a && faseCapi(a, time, opts.reduce) === 1) {
@@ -2354,32 +2325,25 @@ export async function montarIlhas(el, perfil) {
     proximity(true)
   }
   /** @param {import('./interface/entrada').EventoDeEntrada} evento */
-  function executarEntrada(evento) {
-    switch (evento.tipo) {
-      case 'botao':
-        click(evento.id, 'valor' in evento ? evento.valor : undefined)
-        break
-      case 'interagir':
-        $('#dial button:not(:disabled)')?.click()
-        break
-      case 'camera':
-        if (!editor.vista.acao(evento.tecla)) return false
-        camDirty = true
-        editor.ghost.visible = false
-        break
-      case 'andar':
-        mov.goal = null
-        entradas.receber(evento.tecla, true)
-        break
-      case 'pular':
-        if (naTorre || mov.salto || mov.molhado || ride || !modos[modoAtual()].andar) return false
-        mov.tapJump = true
-        break
-      default:
-        return false
-    }
-    return true
-  }
+  const executarEntrada = receptorDeEntrada({
+    botao: click,
+    interagir: () => $('#dial button:not(:disabled)')?.click(),
+    camera(tecla) {
+      if (!editor.vista.acao(tecla)) return false
+      camDirty = true
+      editor.ghost.visible = false
+      return true
+    },
+    andar(tecla) {
+      mov.goal = null
+      entradas.receber(tecla, true)
+    },
+    pular() {
+      if (naTorre || mov.salto || mov.molhado || ride || !modos[modoAtual()].andar) return false
+      mov.tapJump = true
+      return true
+    },
+  })
   function input() {
     $('[data-id=pause]').innerHTML = ico('arrow-left')
     $('.mark').innerHTML = ico('compass')
@@ -2989,7 +2953,7 @@ export async function montarIlhas(el, perfil) {
         o.rotation.y = (dir * PI) / 2 + (opts.reduce || editor.editing ? 0 : sin(time * 1.6) * 0.68)
     recantos.mostrar(user.x, user.z, projetos.aerea)
     cenario.mostrar(user, time, opts.reduce, projetos.aerea)
-    walkMission()
+    apresentarMissao(mission, g.phase >= 4 || ponteAberta(g), running, time, opts.reduce)
     if (ponteAberta(g) && time - started < 10) {
       const phase = A.estadoDaPonte(true, started, time)
       spans.forEach((o, j) => {

@@ -1,14 +1,14 @@
 import * as T from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { type GLTF, GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MODELO_DO_LUMI } from '../mundo/modelos-dos-lumis'
 
 // Os quatro intérpretes são os mesmos modelos articulados da história original.
 // Cada ator compartilha a geometria, mas mantém o seu próprio relógio e pose.
-export async function carregarLumis(signal) {
+export async function carregarLumis(signal: AbortSignal) {
   const loader = new GLTFLoader()
-  const modelos = new Map()
+  const modelos = new Map<string, GLTF & { altura: number; base: number }>()
   await Promise.all(
-    ['estrelinha', 'buzio', 'pitanga', 'ipe'].map(async (nome) => {
+    (['estrelinha', 'buzio', 'pitanga', 'ipe'] as const).map(async (nome) => {
       const resposta = await fetch(MODELO_DO_LUMI[nome], { signal })
       if (!resposta.ok) throw Error('Lumi indisponível · ' + nome)
       const glb = await loader.parseAsync(await resposta.arrayBuffer(), '')
@@ -16,8 +16,9 @@ export async function carregarLumis(signal) {
       modelos.set(nome, { ...glb, altura: limites.max.y - limites.min.y, base: limites.min.y })
     }),
   )
-  return (grupo, nome, h) => {
+  return (grupo: T.Object3D, nome: string, h: number) => {
     const modelo = modelos.get(nome)
+    if (!modelo) throw Error('Lumi desconhecido: ' + nome)
     const raiz = new T.Group(),
       ator = modelo.scene.clone()
     grupo.add(raiz)
@@ -26,8 +27,8 @@ export async function carregarLumis(signal) {
     ator.scale.setScalar(h / modelo.altura)
     ator.position.y = -modelo.base * ator.scale.y
     const mixer = new T.AnimationMixer(ator)
-    let ultimo
-    return (x, y, z, angulo, gesto, tempo) => {
+    let ultimo: string | undefined
+    return (x: number, y: number, z: number, angulo: number, gesto: string, tempo: number) => {
       raiz.position.set(x, y, z)
       raiz.rotation.y = angulo
       if (ultimo !== gesto) {

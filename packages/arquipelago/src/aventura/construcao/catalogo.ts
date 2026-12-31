@@ -1,3 +1,6 @@
+import type { Estado } from '../contratos'
+export type Casa = Estado['houses'][number]
+export type Movel = Casa['decor'][number][0]
 export const furniture = {
   bed: [1.56, 'Cama'],
   desk: [1.38, 'Mesa'],
@@ -17,7 +20,8 @@ export const furniture = {
   tent: [2.7, 'Barraca'],
   mush: [1.1, 'Cogumelo'],
   rodaVento: [2.8, 'Cata-vento do Moinho'],
-}
+} as const satisfies Record<Movel, readonly [number, string]>
+const ids = Object.keys(furniture) as Movel[]
 export const roofs = [
   ['#ef5338', '#ae3223', '#ffe29b'],
   ['#129d99', '#086672', '#fff2c2'],
@@ -40,7 +44,7 @@ export const catalogue = [
     ['ladrilho', 'Ladrilho', 'grid-3x3'],
     ['azulejo', 'Azulejo', 'grid-3x3'],
   ],
-  Object.keys(furniture)
+  ids
     .slice(0, 8)
     .map((id, j) => [
       id,
@@ -50,7 +54,7 @@ export const catalogue = [
   [
     ['fence', 'Cerca', 'fence'],
     ['path', 'Caminho', 'route'],
-    ...Object.keys(furniture)
+    ...ids
       .slice(8)
       .map((id, j) => [
         id,

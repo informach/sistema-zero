@@ -121,6 +121,7 @@ export function criarEditor({
   function endBuild(commit) {
     let semCopia = false
     if (commit) {
+      if (editI !== 0 && editI !== 1) throw RangeError('Lote desconhecido')
       if (!accessible(temp, buildings[editI].plan))
         return toast('Um cômodo ficou sem acesso. Coloque uma porta ou libere a passagem.')
       try {
@@ -154,6 +155,7 @@ export function criarEditor({
     proximity(true)
     remember()
     if (commit) {
+      if (editI !== 0 && editI !== 1) throw RangeError('Lote desconhecido')
       toast('Guardando a casa…')
       perfil
         .confirmar()

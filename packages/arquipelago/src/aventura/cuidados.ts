@@ -1,9 +1,12 @@
 import { descansar } from '../sistemas/descanso'
+import type { Necessidades } from '../sistemas/necessidades'
 import { comer, passarTempo } from '../sistemas/necessidades'
+import type { Casa, furniture, Movel } from './construcao/catalogo'
 
 // Altura da superfície de contato em metros e distância até a borda
 // dianteira útil. A origem do clipe do avatar não é o apoio do quadril.
-export const moveis = {
+type Acao = 'plantar' | 'sentar' | 'deitar' | 'brincar' | 'comer'
+export const moveis: Partial<Record<Movel, [string, Acao, number, number]>> = {
   pot: ['Cultivar', 'plantar', 0, 0],
   bed: ['Dormir', 'deitar', 0.98, 0],
   sofa: ['Sentar', 'sentar', 0.69, 0.55],
@@ -17,14 +20,20 @@ export const moveis = {
   tent: ['Tirar uma soneca', 'deitar', 0.12, 0.48],
   parasol: ['Descansar à sombra', 'sentar', 0, 0.94],
 }
-export function cuidar(n, dt, jeito, correndo, brincando) {
+export function cuidar(
+  n: Necessidades,
+  dt: number,
+  jeito: Acao | undefined,
+  correndo: boolean,
+  brincando: boolean,
+) {
   if (jeito === 'deitar' || jeito === 'sentar') return descansar(n, jeito, dt)
   const prox = passarTempo(n, dt, correndo)
   if (jeito === 'plantar' || brincando || jeito === 'brincar')
     prox.diversao = Math.min(100, prox.diversao + dt * (jeito === 'brincar' ? 2 : 0.22))
   return prox
 }
-export function lanche(n, mesa = false) {
+export function lanche(n: Necessidades, mesa = false) {
   return comer(n, {
     id: 'lanche',
     nome: 'Lanche',
@@ -32,10 +41,10 @@ export function lanche(n, mesa = false) {
     comida: { fome: mesa ? 55 : 26, energia: mesa ? 12 : 4, diversao: mesa ? 5 : 1 },
   })
 }
-export function indicadores(n) {
+export function indicadores(n: Necessidades) {
   return Object.entries({ fome: 'Alimentação', energia: 'Energia', diversao: 'Diversão' })
     .map(([k, label]) => {
-      const v = Math.round(n[k])
+      const v = Math.round(n[k as keyof Necessidades])
       return (
         '<label class="nivelCuidado">' +
         label +
@@ -48,7 +57,13 @@ export function indicadores(n) {
     })
     .join('')
 }
-export function menuCuidados(row, n, decor, catalogo, perto) {
+export function menuCuidados(
+  row: (id: string, titulo: string, dica: string, icone: string) => string,
+  n: Necessidades,
+  decor: Casa['decor'],
+  catalogo: typeof furniture,
+  perto: boolean,
+) {
   let html =
     indicadores(n) +
     (motivos(n) ? '<p>' + motivos(n) + '</p>' : '') +
@@ -77,12 +92,17 @@ export function menuCuidados(row, n, decor, catalogo, perto) {
   return ['Meus cuidados', html + '<p>Brincar no parque, dançar e criar também dão alegria.</p>']
 }
 
-export function folego(n, anterior, segundos, correndo) {
+export function folego(
+  n: Necessidades,
+  anterior: { pausa: number; esforco: number },
+  segundos: number,
+  correndo: boolean,
+) {
   const esforco = n.energia <= 20 && correndo && !anterior.pausa ? anterior.esforco + segundos : 0
   const pausa = n.energia > 20 ? 0 : esforco >= 6 ? 3 : Math.max(0, anterior.pausa - segundos)
   return { esforco: pausa ? 0 : esforco, pausa }
 }
-export function motivos(n, pausa) {
+export function motivos(n: Necessidades, pausa = 0) {
   const avisos = []
   if (n.fome <= 20) avisos.push('Com fome. Coma uma fruta para voltar a correr.')
   if (n.energia <= 20)

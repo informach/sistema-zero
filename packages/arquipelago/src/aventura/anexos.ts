@@ -1,9 +1,17 @@
 import { planta } from '../sistemas/construcao/comodos'
+import type { Lote } from '../sistemas/construcao/lote'
 import { chaveDaCelula } from '../sistemas/construcao/lote'
 import { esticarParede, porAbertura, trocarPiso } from '../sistemas/construcao/obra'
+import type { Casa, Movel } from './construcao/catalogo'
 
 // Uma única transação do editor. A planta continua editável, inclusive as aberturas.
-export function projetarAnexo(obra, lote, x0, z0, estufa) {
+export function projetarAnexo(
+  obra: Casa['obra'],
+  lote: Lote,
+  x0: number,
+  z0: number,
+  estufa: boolean,
+) {
   const x1 = x0 + 8,
     z1 = z0 + 12
   const ret = lote.area
@@ -19,7 +27,7 @@ export function projetarAnexo(obra, lote, x0, z0, estufa) {
   ]
   let o = obra
   for (let i = 0; i < 4; i++) {
-    const r = esticarParede(o, lote, pontos[i], pontos[(i + 1) % 4])
+    const r = esticarParede(o, lote, pontos[i]!, pontos[(i + 1) % 4]!)
     if (!r.ok) return null
     o = r.obra
   }
@@ -28,13 +36,13 @@ export function projetarAnexo(obra, lote, x0, z0, estufa) {
     ['janela-grande', x0 + 3, z0, 'x'],
     ['janela-grande', x0, z0 + 4, 'z'],
     ['janela-grande', x1, z0 + 4, 'z'],
-  ]) {
+  ] as const) {
     const r = porAbertura(o, lote, tipo, { x, z, eixo })
     if (!r.ok || r.aviso) return null
     o = r.obra
   }
   const piso = trocarPiso(o, lote, { x: x0 + 3, z: z0 + 5 }, estufa ? 'azulejo' : 'ladrilho')
-  const decor = estufa
+  const decor: [Movel, number, number][] = estufa
     ? [
         ['pot', 2, 2],
         ['pot', 4, 2],
@@ -49,6 +57,6 @@ export function projetarAnexo(obra, lote, x0, z0, estufa) {
       ]
   return {
     obra: piso.ok ? piso.obra : o,
-    decor: decor.map(([id, x, z]) => [id, x0 + x, z0 + z, 0]),
+    decor: decor.map<Casa['decor'][number]>(([id, x, z]) => [id, x0 + x, z0 + z, 0]),
   }
 }
