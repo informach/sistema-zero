@@ -264,7 +264,14 @@ export function ToolsTab({
                             : 'bg-emerald-50 dark:bg-emerald-950')
                         }
                       >
-                        <strong className="flex items-center gap-2">
+                        <strong
+                          className={
+                            'flex items-center gap-2 ' +
+                            (n
+                              ? 'text-amber-900 dark:text-amber-200'
+                              : 'text-emerald-900 dark:text-emerald-200')
+                          }
+                        >
                           {n ? <TriangleAlert size={16} /> : <Check size={16} />}
                           {n === 1
                             ? 'Falta uma informação'
@@ -274,23 +281,38 @@ export function ToolsTab({
                         </strong>
                         <div className="mt-3 grid gap-3 md:grid-cols-2">
                           {t.requires.map((k) => (
-                            <div key={k}>
-                              {infoNames[k]}
+                            <div key={k} className="grid grid-cols-[16px_minmax(0,1fr)] gap-x-2">
                               {report.byInfo.get(k)?.length ? (
-                                report.byInfo.get(k)?.map((source) => (
-                                  <a
-                                    key={source.href + source.title}
-                                    className="block text-xs text-primary"
-                                    href={source.href}
-                                  >
-                                    Aula {source.lesson} · {source.title}
-                                  </a>
-                                ))
+                                <Check
+                                  aria-hidden
+                                  size={16}
+                                  className="mt-0.5 text-emerald-700 dark:text-emerald-300"
+                                />
                               ) : (
-                                <small className="block">
-                                  Nenhuma atividade deste curso recolhe
-                                </small>
+                                <TriangleAlert
+                                  aria-hidden
+                                  size={16}
+                                  className="mt-0.5 text-amber-700 dark:text-amber-300"
+                                />
                               )}
+                              <div>
+                                {infoNames[k]}
+                                {report.byInfo.get(k)?.length ? (
+                                  report.byInfo.get(k)?.map((source) => (
+                                    <a
+                                      key={source.href + source.title}
+                                      className="block text-xs text-primary"
+                                      href={source.href}
+                                    >
+                                      Aula {source.lesson} · {source.title}
+                                    </a>
+                                  ))
+                                ) : (
+                                  <small className="block">
+                                    Nenhuma atividade deste curso recolhe
+                                  </small>
+                                )}
+                              </div>
                             </div>
                           ))}
                         </div>
@@ -332,7 +354,10 @@ export function ToolsTab({
               antes de começar.
             </p>
             <p>O aviso não impede de salvar nem de publicar.</p>
-            <a className="block font-bold" href="?aba=estrutura">
+            <a
+              className="inline-flex items-center rounded-xl border bg-card px-3 py-2 font-bold hover:bg-muted"
+              href="?aba=estrutura"
+            >
               Ver as atividades do curso
             </a>
           </div>
@@ -343,7 +368,11 @@ export function ToolsTab({
             const first = report.byInfo.get(k)?.[0]
             return (
               <div key={k} className="flex gap-2">
-                {first ? <Check size={16} /> : <Minus size={16} />}
+                {first ? (
+                  <Check size={16} className="text-emerald-700 dark:text-emerald-300" />
+                ) : (
+                  <Minus size={16} />
+                )}
                 <div>
                   {infoNames[k]}
                   <small className="block">
