@@ -306,6 +306,7 @@ async function abrir() {
           y: user.y,
           z: user.z,
           yaw: mov.yaw,
+          azimute: desenhar ? vista.cam.rotation.clone().reorder('YXZ').y : undefined,
           face: c.face()?.d,
           ocupado: c.ocupado,
           estado: c.estado,

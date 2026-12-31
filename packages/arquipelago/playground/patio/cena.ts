@@ -280,6 +280,7 @@ export async function montar(
     direita = new T.Vector3()
   const meioX = ((r.w - 1) * unidade) / 2,
     meioZ = ((r.h - 1) * unidade) / 2
+  const orientacao = new T.Quaternion()
   const alvoCam = new T.Vector3(),
     raio = new T.Raycaster(),
     chao = new T.Plane(new T.Vector3(0, 1, 0), -piso)
@@ -288,6 +289,7 @@ export async function montar(
   function tamanho() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight
+    if (!w || !h) return
     renderer.setSize(w, h, false)
     cam.aspect = w / h
     cam.updateProjectionMatrix()
@@ -331,8 +333,11 @@ export async function montar(
       alvoCam.z + Math.cos(a) * h * inclinacao,
     )
     cam.lookAt(alvoCam)
-    // Na vista alta, erguer a linha de visada até a crista dos muros.
+    // Na ilha o braço olha para a cápsula ao encurtar. Aqui o alvo inclui o
+    // recinto. Preservar a direção escolhida mesmo durante o retorno do braço.
+    orientacao.copy(cam.quaternion)
     braco.ajustar(cam, u, 2.7, dt)
+    cam.quaternion.copy(orientacao)
     mostrar.ajustar(cam, alvoCam.set(u.x, u.y + 0.55, u.z), dt)
     renderer.render(cena, cam)
   }
