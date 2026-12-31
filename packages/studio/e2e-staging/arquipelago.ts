@@ -1,5 +1,3 @@
-import { existsSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { chromium } from '@playwright/test'
 import { bff, codigoDeAcesso, entrarNaBorda, entrarNoKids, lerContas, novaPessoa, registrar } from './staging'
 
@@ -39,16 +37,7 @@ try {
       const autorizado = resposta.status===200 && resposta.dados?.liberado===true
       registrar('porta',{quem,status:resposta.status,autorizado})
       if (!autorizado) continue
-      for (const fase of ['fria','quente','pacote-do-commit']) {
-        if(fase==='pacote-do-commit'){
-          await page.route('**/api/arquipelago/cliente/*',async r=>{
-            const u=new URL(r.request().url())
-            const nome=u.pathname.split('/').pop()!
-            const path=resolve('../arquipelago/dist/cliente',nome)
-            if(u.origin!==contas.kids||!/^[a-z0-9-]+\.(json|js|wasm|bin)$/.test(nome)||!existsSync(path))return r.continue()
-            await r.fulfill({path})
-          })
-        }
+      for (const fase of ['fria','quente']) {
         etapa=fase
         if (fase!=='fria') await page.reload({waitUntil:'domcontentloaded'})
         await page.locator('#dial button').first().waitFor({timeout:100000})
@@ -57,6 +46,7 @@ try {
         const versao = (await bff(page,'/api/arquipelago/cliente/manifesto.json')).dados?.versao
         const gl = await page.locator('#view').evaluate((t: HTMLCanvasElement)=>!t.getContext('webgl2')?.isContextLost() && t.width>0)
         registrar('abertura',{fase,ms,gl,versao:/^[0-9]{14}$/.test(versao)?versao:'outra',excecoes})
+        if(!/^[0-9]{14}$/.test(versao)||versao<'20261231192618')throw Error('cliente antigo')
         etapa='mapa'
         const mapa = page.locator('#left [data-id=map]')
         if(await page.locator('dialog[open]').count())await page.keyboard.press('Escape')
@@ -64,7 +54,16 @@ try {
         const atlas=page.locator('#atlas canvas')
         for(const cmd of ['botao','teclado','direto']){
           if(await atlas.count())break
-          if(cmd==='botao')await mapa.click({timeout:20000})
+          if(cmd==='botao'){
+            await mapa.evaluate(el=>{
+              const w=window as any
+              w.contagem=[]
+              for(const ev of ['pointerdown','pointerup','click'])el.addEventListener(ev,()=>w.contagem.push(ev),{once:true})
+            })
+            await mapa.click({timeout:20000})
+            await atlas.waitFor({state:'attached',timeout:5000}).catch(()=>{})
+            registrar('mouse',{fase,eventos:await page.evaluate(()=>(window as any).contagem)})
+          }
           if(cmd==='teclado')await page.keyboard.press('m')
           if(cmd==='direto')await mapa.evaluate((b:HTMLButtonElement)=>b.click())
           await page.waitForTimeout(1800)
@@ -78,7 +77,7 @@ try {
           await botao.click({timeout:25000})
           await page.locator('#atlas canvas').waitFor({state:'attached',timeout:15000})
         }
-        if(fase==='pacote-do-commit'){
+        {
           etapa='castelo'
           const opcao=page.locator('#atlas [data-id="place:9"]')
           await opcao.click({timeout:30000})
@@ -104,13 +103,13 @@ try {
           const fim=await ler()
           await page.keyboard.up('q')
           const repouso=Math.abs(antes-parado),giro=Math.abs(depois-parado),residuo=Math.abs(fim-depois)
-          registrar('castelo',{repouso,giro,residuo,excecoes})
+          registrar('castelo',{fase,versao,repouso,giro,residuo,excecoes})
           if(!(repouso<.001 && giro>.015 && residuo<.001))throw Error('rotação')
           etapa='volta'
           await mapa.click({timeout:30000})
           await page.locator('#atlas [data-id="place:0"]').click({timeout:30000})
           await page.waitForTimeout(1700)
-        }else await page.keyboard.press('Escape')
+        }
         registrar('controle',{fase,ms,gl,versao:/^[0-9]{14}$/.test(versao)?versao:'outra',excecoes})
         if (!gl || excecoes) throw Error('falha do cliente')
       }
