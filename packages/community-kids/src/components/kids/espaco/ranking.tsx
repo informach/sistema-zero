@@ -1,6 +1,12 @@
 'use client'
-
-import { Abas, Balao, Botao, Cartao, Recado } from '@sistemazero/member-shell/components/kids'
+import {
+  Abas,
+  Balao,
+  Botao,
+  BotaoDeAbertura,
+  Cartao,
+  Recado,
+} from '@sistemazero/member-shell/components/kids'
 import { ChevronDown, House, Medal, Route } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -249,7 +255,8 @@ function RankingDoMes({
                 papel="outro"
                 icone={ChevronDown}
                 ocupado={loadingMore ? 'Buscando' : false}
-                onClick={() => (aberto ? void loadMore() : setAberto(true))}
+                como={BotaoDeAbertura}
+                onAbrir={() => (aberto ? void loadMore() : setAberto(true))}
               >
                 Ver mais
               </Botao>
