@@ -6,11 +6,13 @@ import { dinamica, precisaCCD } from './fixtures/dinamica-das-ilhas'
 
 await R.init()
 const g = dinamica.agua.gravidade
-function mundo(id, experimento) {
+type Caixa = (massa: number | undefined, x: number, y: number, z: number, l?: number) => R.RigidBody
+type Fixo = (x: number, y: number, z: number, l: number, a: number, p: number) => R.Collider
+function mundo(id: string, experimento: (mundo: R.World, caixa: Caixa, fixo: Fixo) => void) {
   test(id, () => {
     const mundo = new R.World({ x: 0, y: -g, z: 0 })
     mundo.timestep = 1 / 60
-    const caixa = (massa = dinamica.caixa.massaKg, x, y, z, l = 0.5) => {
+    const caixa: Caixa = (massa = dinamica.caixa.massaKg, x, y, z, l = 0.5) => {
       const config = dinamica.caixa
       const corpo = mundo.createRigidBody(
         R.RigidBodyDesc.dynamic()
@@ -28,7 +30,7 @@ function mundo(id, experimento) {
       )
       return corpo
     }
-    const fixo = (x, y, z, l, a, p) =>
+    const fixo: Fixo = (x, y, z, l, a, p) =>
       mundo.createCollider(R.ColliderDesc.cuboid(l / 2, a / 2, p / 2).setTranslation(x, y, z))
     try {
       experimento(mundo, caixa, fixo)
@@ -56,12 +58,12 @@ mundo('F10 impulso igual, massas de 1 e 5 kg', (w, caixa) => {
   for (const o of [a, b]) o.applyImpulse({ x: 5, y: 0, z: 0 }, true)
   assert(Math.abs(a.linvel().x / b.linvel().x - 5) < 0.001)
 })
-mundo('F11 vão de 80 cm e peça de 120 cm', (w, caixa, fixo) => {
+mundo('F11 vão de 80 cm e peça de 120 cm', (w, _caixa, fixo) => {
   for (const i of [-1, 1]) fixo(i * 1.4, 1, 0, 2, 3, 0.12)
   w.step()
   const p = { x: 0, y: 1, z: -2 },
     d = { x: 0, y: 0, z: 4 }
-  const testa = (a) =>
+  const testa = (a: number) =>
     w.castShape(
       p,
       { x: 0, y: Math.sin(a / 2), z: 0, w: Math.cos(a / 2) },
@@ -86,7 +88,7 @@ mundo('F12 cinco caixas em repouso por 30 s', (w, caixa, fixo) => {
 })
 // Cubo de 1 m³. Cada coluna representa 1/4 do volume. A velocidade
 // local inclui o movimento angular do casco em torno do centro de massa.
-function flutuar(corpo, correnteX = 0) {
+function flutuar(corpo: R.RigidBody, correnteX = 0) {
   const { densidade, gravidade, arrasto, limiteMS2 } = dinamica.agua
   const orientacao = new Quaternion().copy(corpo.rotation())
   corpo.resetForces(true)
