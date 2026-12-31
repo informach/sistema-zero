@@ -43,6 +43,8 @@ const proteger = createMemberProxy({
     '/pinta',
     '/sonora',
     '/meu-computador',
+    // A sincronização continua com a página aberta, mesmo após vencer o acesso.
+    '/api/meu-computador',
     '/molda',
     '/pensa',
     '/como-fazer',
