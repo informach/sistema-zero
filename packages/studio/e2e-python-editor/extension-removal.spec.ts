@@ -128,6 +128,8 @@ for (const kind of ['classic', 'pro'] as const)
       '# R20: import is inspected, not executed\nfrom turtle import Turtle as Pen\nprint("preserved")\n'
     await page.evaluate((source) => studioFreeProbe.source(source), inUse)
     await page.keyboard.press('Control+s')
+    // A conferência vale para o código salvo: com o Turtle ainda em uso, ele precisa estar salvo.
+    await expect.poll(savedState).toMatchObject({ source: inUse })
     await openExtensions()
     await extensions.getByRole('button', { name: 'Remover Turtle', exact: true }).click()
     await confirmation.getByRole('button', { name: 'Remover', exact: true }).click()
@@ -143,6 +145,7 @@ for (const kind of ['classic', 'pro'] as const)
     const independent = '# Turtle is no longer required\nprint("preserved")\n'
     await page.evaluate((source) => studioFreeProbe.source(source), independent)
     await page.keyboard.press('Control+s')
+    await expect.poll(savedState).toMatchObject({ source: independent })
     await openExtensions()
     await extensions.getByRole('button', { name: 'Remover Turtle', exact: true }).click()
     await confirmation.getByRole('button', { name: 'Remover', exact: true }).click()
