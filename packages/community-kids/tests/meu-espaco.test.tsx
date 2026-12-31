@@ -13,7 +13,7 @@ import { DiarioCurto, MeuDiario } from '../src/components/kids/espaco/diario'
 import { DoMeuJeito, DoMeuJeitoNaFaisca } from '../src/components/kids/espaco/do-meu-jeito'
 import { MeusBlocos } from '../src/components/kids/espaco/ferramentas'
 import { Percurso } from '../src/components/kids/espaco/percurso'
-import { Portas } from '../src/components/kids/espaco/portas'
+import { PortaDoRanking, Portas } from '../src/components/kids/espaco/portas'
 import { PlatformSupports } from '../src/components/kids/platform-supports'
 import { CONQUISTAS } from '../src/lib/conquistas'
 import { chaveDoDiario } from '../src/lib/diario-de-testes'
@@ -123,7 +123,7 @@ describe('Meu percurso e as portas', () => {
           criacoes="24 criações"
           conquistas={{ ganhas: 8, total: 35 }}
           certificados="2 cursos"
-          ranking={ranking}
+          portaDoRanking={ranking ? <PortaDoRanking frase={ranking} /> : null}
           recorde={recorde}
         />,
       )
