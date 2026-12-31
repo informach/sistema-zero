@@ -184,8 +184,40 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         await page.keyboard.down('w')
         await page.waitForTimeout(360)
         await page.keyboard.up('w')
+        if (perfil === 'equipe-kids') {
+          fase = 'captura do clipe comum'
+          const modelo = await clipes
+          if (!modelo) throw Error()
+          fase = 'passada no catálogo'
+          conferirPassada(modelo)
+          etapa('animação do catálogo testada')
+        }
+
         fase = 'abrir pausa'
-        await page.locator('button[data-id=pause]').first().click({ timeout: 60000 })
+        const pausa = page.getByRole('button', { name: 'Menu da aventura', exact: true })
+        await pausa.evaluate((button) => {
+          const root = button.getRootNode() as ShadowRoot
+          button.dataset.pressionado = '0'
+          button.addEventListener(
+            'click',
+            () => {
+              button.dataset.pressionado = '1'
+              queueMicrotask(() => {
+                button.dataset.abriu = String(!!root.querySelector('dialog[open]'))
+              })
+            },
+            { once: true },
+          )
+        })
+        await pausa.click({ timeout: 60000 })
+        etapa(
+          JSON.stringify(
+            await pausa.evaluate((b) => ({
+              pressionado: b.dataset.pressionado,
+              abriu: b.dataset.abriu,
+            })),
+          ),
+        )
         fase = 'confirmar pausa'
         await page.locator('dialog[open] [data-id=classico]').waitFor()
         await fechar.click()
@@ -200,14 +232,6 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         await menu.click({ timeout: 60000 })
         await page.getByRole('button', { name: 'Continuar jogando' }).first().click()
         etapa('clássico com pausa')
-      }
-      if (perfil === 'equipe-kids') {
-        fase = 'captura do clipe comum'
-        const modelo = await clipes
-        if (!modelo) throw Error()
-        fase = 'passada no catálogo'
-        conferirPassada(modelo)
-        etapa('animação do catálogo testada')
       }
       fase = 'reabrir'
       etapa(`isolado ${await page.evaluate(() => window.crossOriginIsolated)}`)
