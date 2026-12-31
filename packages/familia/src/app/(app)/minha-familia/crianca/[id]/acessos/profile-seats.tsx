@@ -159,7 +159,7 @@ export function ProfileSeats({
       setState('loading')
       setMessage(
         command.kind === 'allocate'
-          ? 'Vaga atribuída. Atualizando os acessos.'
+          ? 'Acesso confirmado. Atualizando a lista.'
           : 'Vaga liberada. O trabalho da criança foi preservado.',
       )
       setRevision((value) => value + 1)
@@ -193,11 +193,11 @@ export function ProfileSeats({
       </Link>
       <ParentPageTitle
         title={`Acessos de ${label}`}
-        text="Escolha as vagas da família destinadas a esta criança. Cada vaga libera somente os recursos que inclui."
+        text="Veja o que a criança pode usar no Kids e até quando."
       />
       <p className="sz-card p-5 text-sm">
-        Assumir ou acompanhar um perfil não atribui automaticamente uma vaga paga. Os acessos da
-        escola e de outras fontes continuam seguindo suas próprias regras.
+        O perfil guarda as atividades e criações. Para usar o Kids, a criança precisa de um acesso
+        ativo. Autorizar o aparelho é uma etapa separada.
       </p>
       {message && (
         <p role="status" className="sz-card p-5">
@@ -210,7 +210,7 @@ export function ProfileSeats({
       {families && families.length > 0 && (
         <div className="flex max-w-xl flex-col gap-2">
           <label htmlFor={selectId} className="font-bold">
-            Família que fornece a vaga
+            Quem oferece o acesso
           </label>
           <select
             id={selectId}
@@ -231,7 +231,7 @@ export function ProfileSeats({
           </select>
         </div>
       )}
-      {state === 'loading' && <p role="status">Consultando as vagas atuais…</p>}
+      {state === 'loading' && <p role="status">Conferindo os acessos…</p>}
       {state === 'error' && (
         <div role="alert" className="sz-card flex flex-col items-start gap-3 p-5">
           <p>
@@ -291,7 +291,7 @@ export function ProfileSeats({
               </p>
             ) : null}
             {allocations.length === 0 && (
-              <p>Nenhuma vaga desta família está atribuída a este perfil.</p>
+              <p>Este perfil ainda não usa nenhum acesso desta família.</p>
             )}
             {allocations.map((item) => (
               <div key={item.id} className="sz-card flex flex-col items-start gap-3 p-5">
@@ -348,9 +348,11 @@ export function ProfileSeats({
               </div>
             ))}
           </ParentSection>
-          <ParentSection title="Atribuir uma vaga">
+          <ParentSection title="Usar um acesso da família">
             <fieldset disabled={disabled} className="flex flex-col gap-3">
-              <legend className="mb-3 text-sm">Escolha uma vaga livre e confirme abaixo.</legend>
+              <legend className="mb-3 text-sm">
+                Escolha o acesso que quer usar e confirme abaixo.
+              </legend>
               {sources.length === 0 && <p>Sua família ainda não tem vagas disponíveis.</p>}
               {sources.map((item, index) => {
                 const free = Math.max(0, item.profileCapacity - item.allocated)
@@ -376,7 +378,7 @@ export function ProfileSeats({
                         {item.source.kind === 'manual' && item.source.id === trialId
                           ? '7 dias gratuitos'
                           : SOURCE_NAMES[item.source.kind]}{' '}
-                        · opção {index + 1}
+                        {sources.length > 1 ? '· opção ' + (index + 1) : null}
                       </span>
                       <span>
                         {[...new Set(item.resources.map((ref) => resourceName(ref, item)))].join(
@@ -390,8 +392,13 @@ export function ProfileSeats({
                         </span>
                       )}
                       <span className="text-muted-foreground text-sm">
-                        {free} de {item.profileCapacity} vagas livres
-                        {assigned ? ' · já atribuída a este perfil' : ''}
+                        {assigned
+                          ? 'Este perfil já usa este acesso'
+                          : free === 0
+                            ? 'Todos os lugares estão em uso'
+                            : free === 1
+                              ? 'Há espaço para mais uma criança'
+                              : `Há espaço para mais ${free} crianças`}
                         {item.endsAt
                           ? ` · até ${new Date(item.endsAt).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`
                           : ''}
@@ -414,10 +421,10 @@ export function ProfileSeats({
                   })
               }}
             >
-              Atribuir a {label}
+              Confirmar acesso de {label}
             </button>
             <p className="text-muted-foreground text-sm">
-              Esta escolha usa uma vaga existente. Não altera seu plano nem gera cobrança.
+              Você só usa um acesso que já tem. Seu plano continua igual e não há cobrança extra.
             </p>
           </ParentSection>
         </>

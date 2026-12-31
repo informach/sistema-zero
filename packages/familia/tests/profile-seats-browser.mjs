@@ -100,7 +100,7 @@ await runFamiliaComponentBrowser(
     const radio = page.getByRole('radio')
     await radio.waitFor()
     await assertFonts()
-    const assign = page.getByRole('button', { name: 'Atribuir a Lia', exact: true })
+    const assign = page.getByRole('button', { name: 'Confirmar acesso de Lia', exact: true })
     assert.equal(await assign.isDisabled(), true)
     await radio.check()
     await assign.click()
@@ -126,7 +126,7 @@ await runFamiliaComponentBrowser(
     await page.getByRole('button', { name: 'Retirar este acesso', exact: true }).click()
     await page.getByRole('button', { name: 'Confirmar retirada', exact: true }).click()
     await page
-      .getByText('Nenhuma vaga desta família está atribuída a este perfil.', { exact: true })
+      .getByText('Este perfil ainda não usa nenhum acesso desta família.', { exact: true })
       .waitFor()
     assert.equal(await radio.isEnabled(), true)
     unavailable = true

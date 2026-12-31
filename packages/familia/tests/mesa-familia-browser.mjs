@@ -442,7 +442,7 @@ await runFamiliaComponentBrowser(
           })
           await page.setViewportSize(janela)
           await main.getByRole('button', { name: 'Continuar para o passo 2' }).click()
-          await main.getByRole('heading', { name: 'De onde vem a vaga de Lia' }).waitFor()
+          await main.getByRole('heading', { name: 'Como Lia acessa o Kids' }).waitFor()
           assert.equal(
             await main.getByRole('radio', { name: /Compra da família/ }).isDisabled(),
             true,
