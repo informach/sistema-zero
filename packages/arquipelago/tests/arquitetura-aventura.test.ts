@@ -44,7 +44,9 @@ test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapie
     }
     if (arquivo !== 'fisica/mundo.ts') expect(codigo).not.toMatch(/\b(?:world|mundo)\.step\(/)
     if (
-      /^(interacoes|simulacao|escorregador|aguas|faixas|passeios|jornada|sessao)\.ts$/.test(arquivo)
+      /^(interacoes|simulacao|escorregador|aguas|faixas|passeios|jornada|sessao|sessao\/(passo|progresso)|regras\/atividades|apresentacao\/quadro)\.ts$/.test(
+        arquivo,
+      )
     ) {
       expect(imports.some((id) => /^(?:three|react|@dimforge)/.test(id))).toBe(false)
       expect(codigo).not.toMatch(/\b(?:window|document|localStorage)\./)

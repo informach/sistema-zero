@@ -246,7 +246,7 @@ O navegador lê os dispositivos, acumula o intervalo e chama `sessao/passo.ts` a
 A composição do terreno usa os patamares de `ilhas/relevo.ts`. A instalação das malhas e dos volumes usa `ilhas/objetos.ts`. Preserve a ordem das chamadas e das sementes. O editor tem prioridade na cadeia de comandos e os gestos de câmera e de edição entram por `interface/ponteiros.ts`.
 
 ```sh
-bun run build && bun run test:entrada
+bun run build
 bun test tests/sessao-ilhas.test.ts tests/arquitetura-aventura.test.ts
 ROTA=travessia LIST=faisca bun run test:aventura
 DIST="$BASE" ROTA=repetir LIST=construtor EVIDENCIAS=.cache/referencia bun run test:aventura

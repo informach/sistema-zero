@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "dev": "bun playground/servidor.ts",
-    "build": "bun scripts/build.ts",
+    "build": "bun scripts/build.ts && bun run test:entrada",
     "typecheck": "tsc --noEmit && node scripts/verificar-modulos.mjs",
     "test": "bun test",
     "check": "biome check .",
