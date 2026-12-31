@@ -189,6 +189,76 @@ describe('Python extension actions', () => {
       expect(store.getState().project).toBe(expected)
       expect(listProSessionApplications(store, project.id)).toEqual([])
     })
+
+    // O retrato da autoridade segue o último recibo: depois de uma execução ele traz `execute`,
+    // `publish` e `python-repl`, e o recibo da análise da própria remoção não as repete (a política
+    // do Members). Antes, isso contava como "a autorização mudou" e a remoção do Turtle no Pro (e no
+    // Clássico com a prévia rodando) não acontecia nem avisava (extension-removal.spec.ts).
+    test(`${kind}: the removal analysis receipt without execution capabilities does not fence its own removal`, async () => {
+      const { project, environment } = await pythonEnvironmentFixture(kind)
+      const store = createProjectStore()
+      const expected = {
+        ...project,
+        installedExtensions: [{ ...TURTLE_EXTENSION, installedAt: 1 }],
+      }
+      store.getState().setProject(expected)
+      const executed = {
+        available: true,
+        pythonAuthoring: [],
+        grantedExtensionIds: [TURTLE_EXTENSION.id],
+        capabilities: [
+          'assist' as const,
+          'edit' as const,
+          'execute' as const,
+          'export-source' as const,
+          'pause' as const,
+          'publish' as const,
+          'python-repl' as const,
+        ],
+        curation: null,
+        releaseStatus: 'active' as const,
+      }
+      const authority = createStudioRuntimeAuthority(executed)
+      environment.authority = authority.authority
+      const base = removalAnalysis()
+      await changePythonExtension({
+        store,
+        expected,
+        policy: () => ({ environment }),
+        extension: TURTLE_EXTENSION,
+        action: 'remove',
+        analysis: {
+          async run(input) {
+            // O recibo da análise é instalado enquanto ela roda.
+            authority.update({
+              ...executed,
+              capabilities: ['assist', 'edit', 'export-source'],
+            })
+            return base.run(input)
+          },
+        },
+      })
+      expect(store.getState().project!.installedExtensions).toEqual([])
+      // Perder a edição continua sendo mudança de autorização.
+      const again = { ...expected }
+      store.getState().setProject(again)
+      authority.update(executed)
+      const lost = await changePythonExtension({
+        store,
+        expected: again,
+        policy: () => ({ environment }),
+        extension: TURTLE_EXTENSION,
+        action: 'remove',
+        analysis: {
+          async run(input) {
+            authority.update({ ...executed, capabilities: ['assist', 'export-source'] })
+            return base.run(input)
+          },
+        },
+      }).catch((error: unknown) => error)
+      expect(lost).toBeInstanceOf(Error)
+      expect(store.getState().project).toBe(again)
+    })
   }
   for (const kind of ['classic', 'pro'] as const) {
     test(`${kind}: install/remove preserve canonical source and runtime; source stays editable`, async () => {
