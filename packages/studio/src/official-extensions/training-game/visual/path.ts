@@ -13,6 +13,9 @@ function drawPath(root,c,r,pos,isWall){
  var cx=function(k){return x0+(k-1)*(tw+gap)+tw/2;},cy=function(l){return y0+(l-1)*pass+th/2;};
  grid.setAttribute('role','img');
  grid.setAttribute('aria-label','Labirinto de '+r.rows+' por '+r.cols+'. Robô na linha '+pos[0]+' coluna '+pos[1]+'. Tesouro na linha '+r.goal[0]+' coluna '+r.goal[1]+'.');
+ function proportion(x,y,body){
+ return '<g transform="translate('+x+' '+y+') scale('+b.unit/b.x+' '+b.unit/b.y+') translate('+(-x)+' '+(-y)+')">'+body+'</g>';
+ }
  var tiles=V.E(b.w/2,y0+pass*r.rows-4,b.w*.4,22,'#1D0F3A','opacity=".5"'),objects='',trailMap=c.trace||[];
  for(var row=1;row<=r.rows;row++)for(var col=1;col<=r.cols;col++){
  var X=cx(col),Y=cy(row),x=X-tw/2,y=Y-th/2,u=Y+th*.27,active=pos[0]===row&&pos[1]===col;
@@ -20,18 +23,18 @@ function drawPath(root,c,r,pos,isWall){
  var radius=Math.min(m?14:20,th*.24);
  tiles+=V.traco(V.R(x,y+Math.min(th*.18,m?8:14),tw,th,radius,on||target?'#D98A1F':'#B0653F')+V.R(x,y,tw,th,radius,target?'#FFE27A':on?'#FFD88A':'#FBD9B0')+(target?'':V.P('M'+(x+tw*.11)+' '+(y+th*.15)+'h'+tw*.3,'none','stroke="#fff" stroke-width="4" opacity=".8"')),Math.min(4,tw*.045));
  if(on&&!active)tiles+=V.em(X,Y+8*s,s,V.E(-13,-9,9,5.5,'#8A4B26','opacity=".55"')+V.E(11,9,9,5.5,'#8A4B26','opacity=".55"'));
- if(isWall(row,col))objects+=V.em(X-62*s,u-104*s,s,V.pedra(row+col));
- if(target)objects+=win?V.em(X-6*s,u-118*s,s*1.1,V.bau(1)):V.em(X-66*s,u-106*s,s,V.bau(0));
+ if(isWall(row,col))objects+=proportion(X,u,V.em(X-62*s,u-104*s,s,V.pedra(row+col)));
+ if(target)objects+=proportion(X,u,win?V.em(X-6*s,u-118*s,s*1.1,V.bau(1)):V.em(X-66*s,u-106*s,s,V.bau(0)));
  }
  grid.innerHTML=svgBox(b.w,b.h,tiles+objects,'none');
  var ax=cx(pos[1]),ay=cy(pos[0]);
- actor(b,[r.rows,r.cols,pos.join(),!!crash,win,alone].join('-'),function(){
+ actor(b,[b.x,b.y,r.rows,r.cols,pos.join(),!!crash,win,alone].join('-'),function(){
  var art=win?V.em(ax-122*s,ay-134*s,s*.98,V.robo('festa'),{an:'jv-voa'}):V.em(ax-(crash?80:58)*s,ay-120*s,crash?.95*s:.9*s,V.robo(crash?'tonto':'normal'),{an:crash?'jv-treme':'jv-boia',gira:crash?-5:0});
  if(crash){
  var side=ax>b.w*.72?-1:1;
  art+=V.em(ax+side*88*s,ay-74*s,s,V.traco(V.P('M0-52l14 26 28-16-6 30 32 4-24 20 20 24-32-2 2 32-26-20-18 26-10-30-30 10 12-28-28-14 30-12-16-28 30 6z','#FFCB45'),4.5)+'<text x="9" y="12" text-anchor="middle" font-weight="800" font-size="25" fill="#142d53">TUM!</text>');
  }
- return art;
+ return proportion(ax,ay,art);
  });
  if(m)bubble(b,14,78,alone?270:276,40,true);
  else if(crash)bubble(b,66,74,340,270);

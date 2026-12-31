@@ -183,6 +183,17 @@ try {
       await shot('quadro-' + width + '-' + type)
     }
   }
+  await page.setViewportSize({ width: 390, height: 740 })
+  await openGame('historia')
+  const nina = await page.locator('.szt-host svg').boundingBox()
+  expect(nina?.height).toBeGreaterThan(700)
+  await expect(page.locator('.szm-story')).toHaveCSS('text-align', 'left')
+  await openGame('caixas')
+  await tap('Item mochila grande')
+  await tap('Caixa A')
+  await expect(button('Item mochila grande')).toHaveCount(0)
+  await button('Item mala pequena').dragTo(page.locator('.szt-icon').first())
+  await expect(button('Item mala pequena')).toBeVisible()
   const metrics = {
     bytes: Buffer.byteLength(trainingGameRuntime),
     gzip: gzipSync(trainingGameRuntime).length,

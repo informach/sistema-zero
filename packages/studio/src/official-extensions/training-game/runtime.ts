@@ -366,7 +366,7 @@ const trainingEngineSource = `
           : 'Quase. Tente outra vez.';
       c.feedback = { kind: 'try', text: hint };
       render();
-      speak(c.narration||hint);
+      speak(c.narration||S.view.message.textContent);
       S.events.miss.forEach(function (fn) { lifecycleRun(fn); });
     }
   }

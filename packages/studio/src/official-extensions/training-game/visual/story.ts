@@ -38,7 +38,7 @@ MECH.historia=function(root,c,respond){
  if(!c.authored&&!c.rethink&&!c.done&&S.round>1)q='E agora?';
  var panel=v.message;
  panel.classList.add('szm-story');
- panel.textContent=scene;panel.appendChild(el('strong','',q));c.narration=scene+' '+q;
+ panel.textContent=scene;panel.appendChild(el('strong','',' '+q));c.narration=scene+' '+q;
  storyFigure(root,c,r,scene);
  var list=layer(root,'jt-options jt-scroll');
  if(c.rethink)S.root.classList.add('jt-reflect');
@@ -49,6 +49,7 @@ MECH.historia=function(root,c,respond){
  if(c.done||retry)return;
  if(ch.kind==='boa'){
  c.rethink=null;c.thrown=null;
+ if(st.choices[ch.to])c.successText=c.authored?c.question:'E agora?';
  S.storyAt=st.choices[ch.to]?ch.to:st.order[0];
  respond('boa');
  }else{

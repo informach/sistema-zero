@@ -141,7 +141,7 @@ describe('motor do Jogo de Treino', () => {
         ?.click()
     }
     byText('Conferir')?.click()
-    expect(status()).toContain('Tudo na caixa certa')
+    expect(status()).toContain('Isso! Vermelho de um lado, azul do outro.')
   })
 
   test('o robô chega ao tesouro pelos comandos', async () => {
