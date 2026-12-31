@@ -3,6 +3,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
 import type { ReactNode } from 'react'
 import { Cartao } from '../../cartao'
 import { Feira, Fruta, Moeda, Suco } from './arte'
+import { CenaDaOficina } from './cenas'
 import { Produto } from './produtos-da-feira'
 
 /** A placa da feira mostra o que já foi separado, sem revelar a resposta. */
@@ -453,6 +454,7 @@ export function Ilustracao({ faixa, t }: { faixa: AgeBand; t: PraticaGuiada }) {
   if (previsao)
     return (
       <div className="kz-ofi-grafico" aria-hidden>
+        <CenaDaOficina tema="copos" />
         {previsao.map(({ preco, usos }) => (
           <div key={preco}>
             <span>

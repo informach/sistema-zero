@@ -56,9 +56,8 @@ export default async function EstudioPage({
     // dos dois lados).
     checkCreativeToolsAccessReadonly(),
     getSession(),
-    // Política/earned do perfil → capacidades do editor. `withRanking:true` casa a chave do
-    // React.cache com a da (app)/layout (dedup, sem ida extra). Best-effort.
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    // Mesma leitura da faixa e das capacidades usada pelo menu e pela página Criar.
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     // Paleta pelo CURRÍCULO: bônus concluídos + cursos da jornada concluídos e publicados.
     // É a paleta INTEIRA (sem reserva), então falhar aqui é "indisponível", nunca "sem blocos".
     getStudioUnlocksReadonly().catch(() => null),

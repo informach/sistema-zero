@@ -1,10 +1,19 @@
 'use client'
-
-import { Abas, Balao, Botao, Cartao, Recado } from '@sistemazero/member-shell/components/kids'
+import {
+  Abas,
+  Balao,
+  Botao,
+  BotaoDeAbertura,
+  Cartao,
+  Recado,
+} from '@sistemazero/member-shell/components/kids'
+import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { ChevronDown, House, Medal, Route } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useRankingDoMes } from '@/components/kids/use-ranking-do-mes'
+import { type ApiError, apiGet } from '@/lib/api'
+import { SITUACAO, type SituacaoDoPlacar } from '@/lib/situacao-do-placar'
 import type { LeagueMeView, RankingEntryView, RankingLeaderboardView } from '@/lib/types'
 import { xpSources } from '@/lib/xp-sources'
 import { KidsBand } from '../kids-band'
@@ -22,12 +31,6 @@ const ABAS = [
   { id: 'mes', nome: 'Ranking do mês' },
 ] as const
 
-/**
- * Por que o placar não aparece: a família desligou, não faz parte do acesso da conta ou a equipe
- * precisa conferir. Nenhum dos três é falha, então não há "Tentar de novo".
- */
-export type SituacaoDoPlacar = 'ok' | 'desligado' | 'fora' | 'conferir'
-
 export interface Placar<T> {
   situacao: SituacaoDoPlacar
   /** `null` com a situação `ok`: não veio agora. */
@@ -40,17 +43,63 @@ function recarregar(aba: Aba) {
   window.location.reload()
 }
 
+type Mes = Placar<RankingLeaderboardView>
+type Liga = Placar<LeagueMeView>
+
+async function lerMes(faixa: LeagueMeView['band'], signal: AbortSignal): Promise<Mes> {
+  try {
+    const dados = await apiGet<RankingLeaderboardView>(
+      '/api/members/gamification/ranking?limit=20',
+      undefined,
+      { signal },
+    )
+    return {
+      situacao: 'ok',
+      dados:
+        Array.isArray(dados?.items) && (faixa === undefined || dados.band === faixa) ? dados : null,
+    }
+  } catch (error) {
+    const falha = error as ApiError | null
+    const motivo = readScoreboard({ status: falha?.status ?? 0, body: { error: falha } })
+    return { situacao: SITUACAO[motivo.state], dados: null }
+  }
+}
+
+/** O mês só é pedido ao abrir a aba. Ao trocar de perfil ou atualizar a liga,
+ * a resposta da tela antiga deixa de valer, mesmo se chegar depois. */
+function useMesAoAbrir(
+  aba: Aba,
+  liga: Liga,
+  inicial: Mes | undefined,
+  faixa: LeagueMeView['band'],
+) {
+  const [leitura, guardar] = useState<{ origem: Liga; mes: Mes } | null>(null)
+  const mes = inicial ?? (leitura?.origem === liga ? leitura.mes : undefined)
+  const fechado = liga.situacao === 'desligado' || liga.situacao === 'fora'
+  useEffect(() => {
+    if (aba !== 'mes' || mes || fechado) return
+    const pedido = new AbortController()
+    void lerMes(faixa, pedido.signal).then((resultado) => {
+      if (!pedido.signal.aborted) guardar({ origem: liga, mes: resultado })
+    })
+    return () => pedido.abort()
+  }, [aba, liga, mes, faixa, fechado])
+  return fechado ? { situacao: liga.situacao, dados: null } : mes
+}
+
 /**
  * Ranking e liga, nas sete faixas. Abre em "Minha liga", que é o grupo menor e recomeça toda
  * semana; o ranking do mês fica na outra aba.
  */
 export function RankingELiga({
   liga,
-  mes,
+  mes: inicial,
+  faixaEsperada,
   podePublicar,
 }: {
   liga: Placar<LeagueMeView>
-  mes: Placar<RankingLeaderboardView>
+  mes?: Mes
+  faixaEsperada?: LeagueMeView['band']
   /** Pode pôr jogo no Mural: só assim ele é dito como fonte de XP. */
   podePublicar: boolean
 }) {
@@ -59,8 +108,15 @@ export function RankingELiga({
   useEffect(() => {
     if (window.location.hash === '#mes') setAba('mes')
   }, [])
-  const nenhum = liga.situacao !== 'ok' && mes.situacao !== 'ok'
-  const { situacao } = aba === 'liga' ? liga : mes
+  const mes = useMesAoAbrir(
+    aba,
+    liga,
+    inicial,
+    faixaEsperada === undefined ? liga.dados?.band : faixaEsperada,
+  )
+  const bloqueio = mes?.situacao === 'desligado' || mes?.situacao === 'fora' ? mes.situacao : null
+  const nenhum = !!bloqueio || (liga.situacao !== 'ok' && !!mes && mes.situacao !== 'ok')
+  const situacao = bloqueio ?? (aba === 'liga' ? liga.situacao : mes?.situacao)
   const naFaisca = useFaixa() === 'faisca'
   const abas = nenhum ? null : (
     <Abas
@@ -87,7 +143,11 @@ export function RankingELiga({
       </AltoDaPagina>
       {/* Com as letras da Faísca, o título e as abas não cabem na mesma linha. */}
       {naFaisca ? abas : null}
-      {situacao !== 'ok' ? (
+      {!situacao ? (
+        <p className="kz-apoio" role="status">
+          Buscando o ranking do mês…
+        </p>
+      ) : situacao !== 'ok' ? (
         <SemPlacar situacao={situacao} />
       ) : aba === 'liga' ? (
         !liga.dados ? (
@@ -97,7 +157,7 @@ export function RankingELiga({
         ) : (
           <SoComecando />
         )
-      ) : mes.dados ? (
+      ) : mes?.dados ? (
         <RankingDoMes ranking={mes.dados} podePublicar={podePublicar} />
       ) : (
         <NaoVeio aba="mes" />
@@ -249,7 +309,8 @@ function RankingDoMes({
                 papel="outro"
                 icone={ChevronDown}
                 ocupado={loadingMore ? 'Buscando' : false}
-                onClick={() => (aberto ? void loadMore() : setAberto(true))}
+                como={BotaoDeAbertura}
+                onAbrir={() => (aberto ? void loadMore() : setAberto(true))}
               >
                 Ver mais
               </Botao>

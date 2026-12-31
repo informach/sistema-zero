@@ -36,7 +36,7 @@ interface Montagem {
   solid: Solido
   solids: Volume[]
   shadows: [number, number, number][]
-  mapImages: HTMLCanvasElement[]
+  prepararMapa(textura: T.CanvasTexture): void
   mesh: Mesh
   ground: T.Mesh[]
   world: MundoDasIlhas
@@ -44,7 +44,7 @@ interface Montagem {
 
 import * as T from 'three'
 import * as A from '../motor'
-import { pincel2D } from '../recursos/canvas'
+import { pincel2D, texturaDeCor } from '../recursos/canvas'
 
 const { sin, cos, PI, hypot, max, min, abs, atan2 } = Math
 const TAU = PI * 2
@@ -78,7 +78,7 @@ export function* montarIlha(
     solid,
     solids,
     shadows,
-    mapImages,
+    prepararMapa,
     mesh,
     ground,
     world,
@@ -435,10 +435,8 @@ export function* montarIlha(
     dot(x, z, r * 1.4, r * 1.4, gr)
   }
   yield 'sombras'
-  const tex = new T.CanvasTexture(tx)
-  tex.colorSpace = T.SRGBColorSpace
+  const tex = texturaDeCor(tx)
   tex.anisotropy = 4
-  mapImages.push(tx)
   const seg = 320,
     geom = new T.PlaneGeometry(640, 640, seg, seg)
   geom.rotateX(-PI / 2)
@@ -448,6 +446,10 @@ export function* montarIlha(
   groundM.visible = false
   ground.push(groundM)
   yield 'plano'
+  // O material já pertence à cena. A montagem pode ceder ou ser cancelada
+  // entre o envio do mapa e o cálculo do relevo.
+  prepararMapa(tex)
+  yield 'textura-terreno'
   const pos = geom.getAttribute('position')
   for (let j = 0; j < pos.count; j++) {
     if (j && j % 2048 === 0) yield 'relevo'

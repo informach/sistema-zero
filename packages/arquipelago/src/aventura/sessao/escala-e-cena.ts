@@ -9,7 +9,7 @@ import type { objetosDaIlha } from '../ilhas/objetos'
 import { sorteio } from '../ilhas/sementes'
 import type { montarTela } from '../interface/tela'
 import type { carregarAcervo } from '../recursos/acervo'
-import { pincel2D } from '../recursos/canvas'
+import { pincel2D, texturaDeCor } from '../recursos/canvas'
 import type { ColisaoDasIlhas, TrilhaDaMissao, VistaDasIlhas } from './estado-da-cena'
 import { cos, PI, sin, TAU } from './matematica'
 
@@ -124,7 +124,7 @@ export function prepararCena({
     visao.shadow = mesh(
       new T.PlaneGeometry(1.58, 1.18),
       new T.MeshBasicMaterial({
-        map: new T.CanvasTexture(texture),
+        map: texturaDeCor(texture),
         transparent: true,
         depthWrite: false,
       }),

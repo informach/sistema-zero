@@ -2,6 +2,7 @@
 
 import {
   Botao,
+  BotaoDeAbertura,
   Cartao,
   Comeco,
   desde,
@@ -168,7 +169,12 @@ function EscolhaFechada({ escolha }: { escolha: Escolha }) {
           {crianca ? 'Ver os cursos' : 'Ir para as trilhas'}
         </Botao>
       ) : escolha.estado === 'falhou' ? (
-        <Botao papel="denovo" cheio={crianca} onClick={() => router.refresh()}>
+        <Botao
+          papel="denovo"
+          cheio={crianca}
+          como={BotaoDeAbertura}
+          onAbrir={() => router.refresh()}
+        >
           Tentar de novo
         </Botao>
       ) : null}

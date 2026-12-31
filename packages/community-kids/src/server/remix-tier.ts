@@ -21,7 +21,7 @@ import {
 export async function loadRemixTier(): Promise<RemixTier | null> {
   const [studioRes, gamRes, unlocksRes, python, catalog] = await Promise.all([
     checkStudioAccessReadonly().catch(() => null),
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getGamificationReadonly({ purpose: 'required' }).catch(() => null),
     // Paleta do CURRÍCULO: com ela o remix pergunta "o que você conquistou cobre este
     // jogo?" em vez de "seu nível cobre?" — mais exato agora que a paleta não vem do nível.
     getStudioUnlocksReadonly().catch(() => null),

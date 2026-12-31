@@ -1,15 +1,16 @@
 import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
-import { readScoreboard, type ScoreboardRead } from '@sistemazero/member-shell/lib/scoreboard'
+import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { redirect } from 'next/navigation'
-import { RankingELiga, type SituacaoDoPlacar } from '@/components/kids/espaco/ranking'
+import { RankingELiga } from '@/components/kids/espaco/ranking'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
+import { rankingShownFor } from '@/lib/gamification-label'
+import { SITUACAO } from '@/lib/situacao-do-placar'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
-import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
+import type { LeagueMeView } from '@/lib/types'
 import {
-  checkStudioAccessReadonly,
+  checkCreativeToolsAccessReadonly,
   getGamificationReadonly,
   getLeagueReadonly,
-  getRankingReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
 import { rankingFrame } from '@/server/ranking-frame'
@@ -17,13 +18,19 @@ import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
 
-const SITUACAO: Readonly<Record<ScoreboardRead<unknown>['state'], SituacaoDoPlacar>> = {
-  ok: 'ok',
-  // Não veio agora: a tela oferece "Tentar de novo".
-  unavailable: 'ok',
-  'hidden-by-parent': 'desligado',
-  'not-in-plan': 'fora',
-  'classification-required': 'conferir',
+// Só a leitura do perfil é pré-requisito da liga. As permissões do Estúdio
+// são usadas no cartão do Mural e podem terminar em paralelo.
+async function lerLigaDoPerfil() {
+  const gamRes = await getGamificationReadonly({ purpose: 'required' }).catch(() => null)
+  const gamification = gamRes?.status === 200 ? gamRes.body : null
+  // A faixa e o controle da família já vieram com o menu. Não consultar a
+  // liga desligada, nem transformar essa escolha em erro de carregamento.
+  const liga = gamification?.rankingNotInPlan
+    ? { state: 'not-in-plan' as const }
+    : !rankingShownFor(gamification)
+      ? { state: 'hidden-by-parent' as const }
+      : readScoreboard<LeagueMeView>(await getLeagueReadonly().catch(() => null))
+  return { gamification, liga }
 }
 
 export default async function RankingPage() {
@@ -31,36 +38,32 @@ export default async function RankingPage() {
   if (!session) redirect('/login')
   if (!session.activeProfile) redirect('/perfis')
 
-  const [rankingRes, leagueRes, studioRes, gamRes, unlocksRes] = await Promise.all([
-    getRankingReadonly({ limit: 20 }).catch(() => null),
-    getLeagueReadonly().catch(() => null),
-    // O jogo publicado no Mural só aparece como fonte de XP para quem abre o Estúdio livre: produto
-    // vendido à parte não vira caminho para quem não o tem. São as mesmas leituras do layout, uma
-    // vez por pedido, e sem resposta o cartão só some.
-    checkStudioAccessReadonly().catch(() => null),
-    getGamificationReadonly().catch(() => null),
+  const [studioRes, { gamification, liga }, unlocksRes] = await Promise.all([
+    // Reutilizar as leituras do menu nesta requisição. O cartão de XP do Mural
+    // ainda exige acesso ao Estúdio livre e as ferramentas da faixa.
+    checkCreativeToolsAccessReadonly().catch(() => null),
+    lerLigaDoPerfil(),
     getStudioUnlocksReadonly().catch(() => null),
   ])
-  const mes = readScoreboard<RankingLeaderboardView>(rankingRes)
-  const liga = readScoreboard<LeagueMeView>(leagueRes)
-  const gamification = gamRes?.status === 200 ? gamRes.body : null
   const quadro = rankingFrame({
     viewerId: session.id,
-    ranking: mes.state === 'ok' ? mes.data : null,
+    ranking: null,
     league: liga.state === 'ok' ? liga.data : null,
     ...(gamification?.platform?.state === 'ready'
       ? { presentationBand: gamification.platform.presentationBand }
       : {}),
   })
-  // A chave da família vale para os dois placares.
-  const desligado = [mes.state, liga.state].includes('hidden-by-parent')
   return (
     <>
       <FocusRefresh />
       <RankingELiga
         key={quadro.key}
-        liga={{ situacao: desligado ? 'desligado' : SITUACAO[liga.state], dados: quadro.league }}
-        mes={{ situacao: desligado ? 'desligado' : SITUACAO[mes.state], dados: quadro.ranking }}
+        liga={{ situacao: SITUACAO[liga.state], dados: quadro.league }}
+        faixaEsperada={
+          gamification?.platform?.state === 'ready'
+            ? gamification.platform.presentationBand
+            : quadro.league?.band
+        }
         podePublicar={canOpenFreeStudio(
           studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true,
           learnerTools(gamification),

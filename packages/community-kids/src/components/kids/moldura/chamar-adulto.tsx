@@ -1,7 +1,13 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { Botao, desde, Janela, TelaDoAdulto } from '@sistemazero/member-shell/components/kids'
+import {
+  Botao,
+  BotaoDeAbertura,
+  desde,
+  Janela,
+  TelaDoAdulto,
+} from '@sistemazero/member-shell/components/kids'
 import { ArrowLeft, Users } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { useFaixa } from './faixa'
@@ -94,7 +100,14 @@ export function ChamarAdulto({
       {gatilho ? (
         gatilho(abrir)
       ) : (
-        <Botao papel="adulto" grande={grande} cheio={cheio} className={className} onClick={abrir}>
+        <Botao
+          papel="adulto"
+          grande={grande}
+          cheio={cheio}
+          className={className}
+          como={BotaoDeAbertura}
+          onAbrir={abrir}
+        >
           {rotulo}
         </Botao>
       )}

@@ -9,6 +9,7 @@ import {
 import {
   AvisoDeFalha,
   Botao,
+  BotaoDeAbertura,
   Campo,
   EsperaCurta,
   Janela,
@@ -70,7 +71,7 @@ export function MudarNome({ rotulo = 'Mudar meu nome', ...props }: Props & { rot
   const [aberta, setAberta] = useState(false)
   return (
     <>
-      <Botao papel="outro" icone={Pencil} onClick={() => setAberta(true)}>
+      <Botao papel="outro" icone={Pencil} como={BotaoDeAbertura} onAbrir={() => setAberta(true)}>
         {rotulo}
       </Botao>
       {aberta ? (

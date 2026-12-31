@@ -22,8 +22,9 @@ export function montarTela(el: HTMLElement, signal: AbortSignal) {
     alvo: EventTarget,
     nome: K,
     acao: (evento: (WindowEventMap & DocumentEventMap)[K]) => void,
+    captura = false,
   ) {
-    alvo.addEventListener(nome, acao as EventListener, { signal })
+    alvo.addEventListener(nome, acao as EventListener, { signal, capture: captura })
   }
   function $(s: '#view'): HTMLCanvasElement
   function $(s: 'dialog'): HTMLDialogElement
