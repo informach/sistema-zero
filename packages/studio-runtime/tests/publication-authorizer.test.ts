@@ -110,7 +110,7 @@ test('pedidos simultâneos perguntam cada um por si, e nada fica guardado entre 
   const b = authorize(publicPlay(playId))
   release()
   const approved = {
-    allowed: true,
+    allowed: true as const,
     revision: 'a'.repeat(64),
     expiresAt: now + STUDIO_PUBLIC_ARTIFACT_DECISION_MS,
   }

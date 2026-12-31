@@ -140,6 +140,7 @@ test('a autorização da análise descartada pelo host refaz a análise e a Pont
 
 test('o ambiente de verdade: a execução autorizada depois responde antes e a análise não fica presa', async () => {
   const { project, environment: approved } = await pythonEnvironmentFixture('classic')
+  if (project.kind !== 'classic') throw new Error('Esperava um projeto do Clássico.')
   const scope = {
     userId: '11111111-1111-4111-8111-111111111111',
     lessonId: '22222222-2222-4222-8222-222222222222',
