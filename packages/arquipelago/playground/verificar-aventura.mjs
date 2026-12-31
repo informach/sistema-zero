@@ -7,6 +7,7 @@ import fs from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import { poses } from './fotos-aventura.mjs'
+import { medir } from './medir-aventura.mjs'
 
 const dist = `${resolve(process.env.DIST || 'dist/cliente')}/`
 const modo = process.env.ROTA ?? 'parque'
@@ -22,6 +23,7 @@ assert.ok(
     'nado',
     'livre',
     'repetir',
+    'medir',
     'travessia',
     'recuperar',
     'reversao',
@@ -29,7 +31,7 @@ assert.ok(
     'poses',
   ].includes(modo),
 )
-const { entrada } = JSON.parse(fs.readFileSync(`${dist}manifesto.json`))
+const { entrada, versao } = JSON.parse(fs.readFileSync(`${dist}manifesto.json`))
 const bandas = [
   'faisca',
   'explorador',
@@ -42,14 +44,14 @@ const bandas = [
 ;(async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH,
-    args: ['--enable-unsafe-swiftshader'],
+    args: process.env.GPU_NATIVA ? [] : ['--enable-unsafe-swiftshader'],
   })
   try {
     const p = await browser.newPage({
       isMobile: !!process.env.MOBILE,
       hasTouch: true,
       viewport: { width: +(process.env.W || 1120), height: +(process.env.H || 790) },
-      reducedMotion: process.env.ANIMAR ? 'no-preference' : 'reduce',
+      reducedMotion: process.env.ANIMAR && !process.env.REDUZIR ? 'no-preference' : 'reduce',
     })
     const vis = !!process.env.VIS
     p.on('pageerror', (e) => {
@@ -100,6 +102,7 @@ const bandas = [
       'livre',
       'viagens',
       'repetir',
+      'medir',
       'destinos',
       'poses',
     ].includes(modo)
@@ -107,6 +110,7 @@ const bandas = [
       'http://localhost/' +
         (diagnostico
           ? '?depurarIlhas=1' +
+            (modo === 'medir' && process.env.FIXA ? '&qualidadeFixa' : '') +
             (modo === 'travessia'
               ? '&semCena'
               : modo === 'repetir'
@@ -255,6 +259,7 @@ const bandas = [
         console.log('OK cancelamento', f)
         falhar = true
       }
+      const inicioFrio = performance.now()
       await p.evaluate((f) => start(f), f)
       if (modo === 'recuperar') {
         const tentar = p.getByRole('button', { name: 'Tentar de novo', exact: true })
@@ -271,6 +276,8 @@ const bandas = [
         console.log('OK recuperação', f)
         continue
       }
+      if (modo === 'medir') await p.locator('.mundo #load').waitFor({ state: 'detached' })
+      const fria = performance.now() - inicioFrio
       console.log('open', f, await p.locator('#band').innerText())
 
       const shot = async (nome, delay = 330) => {
@@ -579,8 +586,11 @@ const bandas = [
           a.phase = 6
           a.livro.ponte = true
         })
+        const inicioQuente = performance.now()
         await p.evaluate((f) => start(f), f)
         await p.locator('#dial button').first().waitFor({ timeout: 225000 })
+        if (modo === 'medir') await p.locator('.mundo #load').waitFor({ state: 'detached' })
+        const quente = performance.now() - inicioQuente
 
         await p.getByText('Formas', { exact: true }).evaluate((b) => b.click())
         await p.waitForTimeout(300)
@@ -601,7 +611,10 @@ const bandas = [
             replay = JSON.parse(fs.readFileSync(await d.path()))
           return replay
         }
-        if (modo === 'livre') {
+        if (modo === 'medir') {
+          assert.ok(vis && process.env.ANIMAR)
+          await medir({ p, c, seq, coletar, faixa: f, versao, fria, quente })
+        } else if (modo === 'livre') {
           // Conferir as requisições reais, independentemente da divisão dos módulos pelo Bun.
           for (const arquivo of scripts) {
             const mapa = dist + arquivo + '.map'
