@@ -1,9 +1,9 @@
 import type { Consulta, Objeto, Ponto, Posicao } from './contratos'
 import type { Diario, Modal } from './interface/tipos'
 import { cameraDasOficinas } from './oficinas/camera'
+import { corridaDaOficina } from './oficinas/corrida'
 import type { Contexto } from './oficinas/painel'
 import { criarPainelProjeto } from './oficinas/painelProjeto'
-import { finalizarPista, ponto } from './oficinas/pista'
 import { publicacao } from './oficinas/publicacao'
 import { type Ativo, animal, type Edicao, emPista, ordem } from './oficinas/sessao'
 import { tocarNoProjeto } from './oficinas/toque'
@@ -30,7 +30,7 @@ type Dependencias = Parameters<typeof montarPracas>[0] &
     chegarNaSala(sala: string): void
   }
 
-import { pista as circuito, emblemas, falhaPista, novaOficina, percurso, resumo } from './autoria'
+import { pista as circuito, emblemas, novaOficina, resumo } from './autoria'
 import { marcas } from './bilhetes'
 import { passoSolar, salasDoSol } from './caminhoDoSol'
 import { bilhetes, vinculos } from './caminhosIris'
@@ -42,7 +42,6 @@ import { atualizarTrecho } from './interface/conteudo'
 import { diario } from './interface/diario'
 import { cultivar, ponteAberta } from './jornada'
 import { paginasDoDiario } from './oficinas/paginas'
-import { pousou } from './regras/atividades'
 
 export function abrirSegundoMapa({
   navegante,
@@ -130,10 +129,7 @@ export function abrirSegundoMapa({
   let ativo: Ativo | null = null,
     perto: number | string = -1,
     area = -1,
-    visao = 0,
-    tempo = 0,
-    passoInicio = 0,
-    contar = false
+    visao = 0
   const { mapa, pagina, liberado, concluidas, guardar } = paginasDoDiario(g, save)
   let proximaCena = false
   const praca = producao({
@@ -244,7 +240,7 @@ export function abrirSegundoMapa({
       Object.assign(ativo, { arte: qual === 'novo' ? undefined : p.obras?.[qual] })
       void vitrine.mostrar(ativo)
     }
-    tempo = 0
+    pista.reiniciarRelogio()
     parar()
     const l = locais[id]!
     if (!assinatura) ativo.recado = l.convite
@@ -296,7 +292,7 @@ export function abrirSegundoMapa({
       },
       livro,
       paginas: concluidas(),
-      correr: corrida,
+      correr: pista.iniciar,
       caminhar() {
         if (!rascunho()) return
         if (ativo.id !== 9 && ativo.id !== 22) return
@@ -343,50 +339,17 @@ export function abrirSegundoMapa({
   function desenhar() {
     painelProjeto(ativo, area, visao)
   }
-  function corrida(tipo: string) {
-    const a = ativo
-    if (!a || (a.id !== 4 && a.id !== 21)) return
-    a.passo = 0
-    a.chao = tipo === 'andar'
-    contar = tipo === 'tempo'
-    passoInicio = tempo
-    if (a.id === 4 && a.inverterVento) {
-      const novoVento = a.d.vento === 2 ? 0 : 2
-      if (falhaPista(a.id, a.d, novoVento) < 0) a.d.vento = novoVento
-      a.inverterVento = false
-    }
-    a.trajeto = percurso(a.id, a.d)
-    const alto = a.trajeto.findIndex((p, i, lista) => {
-      if (!i) return false
-      const anterior = lista[i - 1]!
-      return land(p.x, p.z) + p.h - land(anterior.x, anterior.z) - anterior.h > 1.22
-    })
-    if (alto > 0 && !a.chao) {
-      a.passo = -1
-      a.selecionado = alto
-      a.recado = 'A peça ' + alto + ' ficou alta no terreno. Abaixe ou eleve a anterior.'
-      desenhar()
-      return
-    }
-    a.rastro = []
-    container.classList.add('emCircuito')
-    reposicionar()
-    desenhar()
-  }
-  function reposicionar() {
-    if (!emPista(ativo)) return
-    prepararPisos()
-    const p = ponto(land, ativo, ativo.passo)
-    place(p.x, p.z)
-    guiar(p, 'inicio')
-  }
-  function voltarPista() {
-    if (!ativo || ativo.programa) return
-    container.classList.remove('emCircuito')
-    parar()
-    ativo.passo = -1
-    desenhar()
-  }
+  const pista = corridaDaOficina({
+    atual: () => ativo,
+    land,
+    pagina,
+    prepararPisos,
+    place,
+    guiar,
+    parar,
+    desenhar,
+    exibirCircuito: (v) => container.classList.toggle('emCircuito', v),
+  })
   function acao(id: string, v = '') {
     if (ativo?.programa) {
       if (['sairProjeto', 'pause', 'montarPraca', 'voltarMapa'].includes(id)) {
@@ -516,7 +479,7 @@ export function abrirSegundoMapa({
     const a = ativo
     if (['sairProjeto', 'voltarMapa', 'pause'].includes(id)) {
       if (emPista(a)) {
-        voltarPista()
+        pista.voltar()
         return true
       }
       if (a?.mudou && !a.visitante && !a.sair) {
@@ -539,29 +502,7 @@ export function abrirSegundoMapa({
       return true
     }
     if (!a) return false
-    if (id === 'fimPista') {
-      voltarPista()
-      return true
-    }
-    if (id === 'reiniciarMapa') {
-      reposicionar()
-      return true
-    }
-    if (id === 'passoMapa') {
-      if (emPista(a) && a.passo < 6)
-        guiar(
-          ponto(land, a, a.passo + 1),
-          a.chao
-            ? 'andar'
-            : a.id === 21 && a.passo === 2
-              ? 'cipo'
-              : a.id === 4
-                ? 'impulso'
-                : 'saltar',
-          a.d.vento - 1,
-        )
-      return true
-    }
+    if (pista.acao(id)) return true
     if (a.passo >= 0) return true
     if (id === 'descartar') {
       sair(a.sair === 'voltarMapa')
@@ -734,33 +675,7 @@ export function abrirSegundoMapa({
     }
   }
   function simular(u: Posicao, dt: number, piso: boolean) {
-    tempo += dt
-    if (emPista(ativo)) {
-      const a = ativo,
-        alvo = ponto(land, a, a.passo + 1)
-      if (pousou(u, alvo, piso)) {
-        a.passo++
-        a.tentativa = 0
-        if (a.passo === 6) {
-          finalizarPista(a, pagina(a.id), tempo - passoInicio, contar)
-          voltarPista()
-        } else desenhar()
-      } else if (
-        Math.hypot(u.x - locais[a.id]!.x, u.z - locais[a.id]!.z) > 20 ||
-        (!a.chao &&
-          piso &&
-          u.y < land(u.x, u.z) + 0.065 &&
-          Math.hypot(u.x - ponto(land, a, a.passo).x, u.z - ponto(land, a, a.passo).z) > 1.65)
-      )
-        reposicionar()
-      if (
-        !a.rastro.length ||
-        Math.hypot(u.x - a.rastro.at(-1)!.x, u.z - a.rastro.at(-1)!.z) > 0.45
-      ) {
-        a.rastro.push({ x: u.x, z: u.z, y: u.y })
-        if (a.rastro.length > 90) a.rastro.shift()
-      }
-    }
+    pista.simular(u, dt, piso)
     if (ativo) {
       const a = ativo
       if (!a.pausa) a.tempo += dt

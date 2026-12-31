@@ -12,6 +12,9 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
 
 **Guia de onde, quando e como usar:** [`FERRAMENTAS.md`](../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), na pasta do curso.
 
+**Quem programa:** o Codex, uma ferramenta por vez. O primeiro pedido é [`PROMPT-CODEX-criar-um-jogo.md`](PROMPT-CODEX-criar-um-jogo.md): o cadastro no admin,
+o Jogo de Treino completo e a ferramenta “Criar um jogo”.
+
 ## O que a proposta tem
 
 - **A régua.** Todo item responde a quatro perguntas: que uso da tela é este, o que a tela permite aqui, o que a criança exercita e onde

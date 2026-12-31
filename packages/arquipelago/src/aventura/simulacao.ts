@@ -1,6 +1,8 @@
+import { PASSO_SEGUNDOS } from '../engine/tempo'
+import { parametrosDasIlhas } from './parametros'
 // O renderizador interpola, as regras de colisão e o salvamento só leem a pose física.
-export const passo = 1 / 60
-const maximo = 5
+export const passo = PASSO_SEGUNDOS
+const { maximoDePassos: maximo, intervaloMaximoS } = parametrosDasIlhas.relogio
 export function relogio() {
   let epoca = 0
   let saldo = 0,
@@ -19,7 +21,7 @@ export function relogio() {
       const tempo = anterior === null ? 0 : Math.max(0, (agora - anterior) / 1000)
       anterior = agora
       this.intervalo = tempo
-      const aceito = Math.min(0.125, tempo)
+      const aceito = Math.min(intervaloMaximoS, tempo)
       this.segundosCortados += tempo - aceito
       return aceito
     },

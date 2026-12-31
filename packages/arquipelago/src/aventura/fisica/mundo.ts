@@ -1,5 +1,6 @@
 import R from '@dimforge/rapier3d-compat'
 import { CORPO, MUNDO, RECUO_OBSTACULO } from '../motor'
+import { parametrosDasIlhas } from '../parametros'
 import { camada, grupo } from './camadas'
 
 // As ilhas usam colisores avulsos e o controlador de cápsula. Em Rapier
@@ -22,8 +23,8 @@ export class MundoDasIlhas extends R.World {
   criarAvatar() {
     const controller = this.createCharacterController(CORPO.folga)
     controller.setMaxSlopeClimbAngle((MUNDO.sobeAte * Math.PI) / 180)
-    controller.enableAutostep(MUNDO.degrau, 0.16, false)
-    controller.enableSnapToGround(0.26)
+    controller.enableAutostep(MUNDO.degrau, parametrosDasIlhas.corpo.larguraMinimaDegrauM, false)
+    controller.enableSnapToGround(parametrosDasIlhas.corpo.aderenciaM)
     const body = this.createCollider(
       R.ColliderDesc.capsule(CORPO.meiaAltura, CORPO.raio).setCollisionGroups(grupo(camada.corpo)),
     )

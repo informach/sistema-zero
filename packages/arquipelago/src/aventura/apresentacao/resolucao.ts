@@ -1,4 +1,5 @@
 import { type MetaDeQuadros, orcamentoMs } from '../../engine/orcamento'
+import { parametrosDasIlhas } from '../parametros'
 
 // Acima do limite por vários quadros, reduzir. Deixar uma faixa neutra
 // para que uma tela de 60 Hz não oscile perto de 16,7 ms.
@@ -9,6 +10,7 @@ function limites(meta: MetaDeQuadros) {
 // Janelas em segundos. Uma troca de qualidade não deve oscilar com o FPS.
 export function controleResolucao(meta: MetaDeQuadros = 30) {
   const { maximo, recuperacao } = limites(meta)
+  const { reduzirAposS, recuperarAposS, dprMinimo } = parametrosDasIlhas.qualidade
   let lento = 0,
     rapido = 0
   return (dt: number, atual: number, teto: number) => {
@@ -18,8 +20,11 @@ export function controleResolucao(meta: MetaDeQuadros = 30) {
     }
     lento = dt > maximo ? lento + dt : Math.max(0, lento - dt * 2)
     rapido = dt < recuperacao ? rapido + dt : 0
-    if (lento < 2 && rapido < 4) return atual
-    const escala = Math.min(teto, Math.max(0.85, atual + (lento >= 2 ? -0.15 : 0.1)))
+    if (lento < reduzirAposS && rapido < recuperarAposS) return atual
+    const escala = Math.min(
+      teto,
+      Math.max(dprMinimo, atual + (lento >= reduzirAposS ? -0.15 : 0.1)),
+    )
     lento = rapido = 0
     return escala
   }
