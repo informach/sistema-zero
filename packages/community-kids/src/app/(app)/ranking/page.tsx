@@ -25,12 +25,15 @@ async function lerLigaDoPerfil() {
   const gamification = gamRes?.status === 200 ? gamRes.body : null
   // A faixa e o controle da família já vieram com o menu. Não consultar a
   // liga desligada, nem transformar essa escolha em erro de carregamento.
+  const resposta = rankingShownFor(gamification)
+    ? await getLeagueReadonly().catch(() => null)
+    : null
   const liga = gamification?.rankingNotInPlan
     ? { state: 'not-in-plan' as const }
     : !rankingShownFor(gamification)
       ? { state: 'hidden-by-parent' as const }
-      : readScoreboard<LeagueMeView>(await getLeagueReadonly().catch(() => null))
-  return { gamification, liga }
+      : readScoreboard<LeagueMeView>(resposta)
+  return { gamification, liga, tentarLiga: resposta?.status === 503 && !resposta.retryAfter }
 }
 
 export default async function RankingPage() {
@@ -38,7 +41,7 @@ export default async function RankingPage() {
   if (!session) redirect('/login')
   if (!session.activeProfile) redirect('/perfis')
 
-  const [studioRes, { gamification, liga }, unlocksRes] = await Promise.all([
+  const [studioRes, { gamification, liga, tentarLiga }, unlocksRes] = await Promise.all([
     // Reutilizar as leituras do menu nesta requisição. O cartão de XP do Mural
     // ainda exige acesso ao Estúdio livre e as ferramentas da faixa.
     checkCreativeToolsAccessReadonly().catch(() => null),
@@ -58,6 +61,7 @@ export default async function RankingPage() {
       <FocusRefresh />
       <RankingELiga
         key={quadro.key}
+        tentarLiga={tentarLiga}
         liga={{ situacao: SITUACAO[liga.state], dados: quadro.league }}
         faixaEsperada={
           gamification?.platform?.state === 'ready'
