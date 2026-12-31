@@ -518,6 +518,30 @@ describe('BFFs do player', () => {
       signal,
     })
 
+  test('na retomada, consulta a mesma partida uma vez após 503 e respeita a nova decisão', async () => {
+    for (const final of [200, 403, 503]) {
+      const calls: string[] = []
+      const view = playerView()
+      const routes = createActivityPlayerRoutes({
+        session: sessionOf(student),
+        storage: memoryStorage().storage,
+        gateway: async (path, options) => {
+          calls.push(`${options.method} ${path}`)
+          const status = calls.length === 1 ? 503 : final
+          return {
+            status,
+            body: status === 200 ? view : { error: { code: 'ERROR', message: 'Falhou' } },
+          }
+        },
+      })
+      const url = `http://kids.test/api/bibliotecas/tentativas/${ID}`
+      const res = await routes.attempt.GET(new Request(url), params({ attemptId: ID }))
+      expect(res.status).toBe(final)
+      expect(calls).toEqual(Array(2).fill(`GET /members/activity-attempts/${ID}`))
+      if (final === 200) expect(await res.json()).toEqual(view)
+    }
+  })
+
   test('recupera o início da biblioteca após um 503 com a mesma operação e o tempo restante', async () => {
     const calls: unknown[] = []
     const budgets: number[] = []
