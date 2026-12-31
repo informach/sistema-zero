@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import {
   borda,
@@ -47,6 +47,14 @@ for (const [i, faixa] of nomes.entries())
       await p.getByRole('tab', { name: t, exact: true }).first().click({ timeout: 5500 })
     }
     const editor = p.locator('.sonora[data-band],.sonora-piano').first()
+    const modelos = ['Laser', 'Pulo', 'Moeda', 'Bolha', 'Estrela', 'Robô', 'Impacto']
+    const gravar = async (arquivo: Buffer, som: string) => {
+      const k = modelos.indexOf(som)
+      await writeFile(RAIZ + '/' + faixa + '-som' + k + '.wav', arquivo)
+      const amostras = (arquivo.length - 44) / 4
+      expect(amostras).toBe([55566, 16758, 22932, 12348, 62622, 21168, 18963][k])
+      return amostras
+    }
     const registro = (evento: string, extra = {}) =>
       registrar('sonora', { faixa, evento, ...extra })
     const foto = async (nome: string) => {
@@ -223,6 +231,7 @@ for (const [i, faixa] of nomes.entries())
             const download = p.waitForEvent('download', { timeout: 8500 })
             await hit('Baixar efeito')
             const arquivo = await readFile(await (await download).path())
+            await gravar(arquivo, som)
             const wav = Array.from(
               { length: (arquivo.length - 44) / 4 },
               (_, j) => arquivo.readInt16LE(44 + j * 4) / 32768,
@@ -254,18 +263,21 @@ for (const [i, faixa] of nomes.entries())
           }
         }
         if (i >= 4) {
-          const download = p.waitForEvent('download', { timeout: 8500 })
-          await hit('Baixar efeito WAV')
-          const arquivo = await readFile(await (await download).path())
-          const amostras = (arquivo.length - 44) / 4
-          const eco = await editor
-            .locator('input[aria-label="Eco"]')
-            .first()
-            .inputValue({ timeout: 1500 })
-            .catch(() => null)
-          registro('laser', { amostras, eco })
-          expect(amostras).toBe(55566)
-          if (eco !== null) expect(eco).toBe('15')
+          for (const som of modelos) {
+            if (som !== 'Laser') await hit(som)
+            const download = p.waitForEvent('download', { timeout: 8500 })
+            await hit('Baixar efeito WAV')
+            const arquivo = await readFile(await (await download).path())
+            const amostras = await gravar(arquivo, som)
+            const eco = await editor
+              .locator('input[aria-label="Eco"]')
+              .first()
+              .inputValue({ timeout: 3000 })
+            registro('modelo', { som, amostras, eco })
+            if (som === 'Laser') expect(eco).toBe('15')
+            if (som === 'Estrela') expect(eco).toBe('28')
+          }
+          await hit('Laser')
           await hit('Do zero')
           await hit('Inserir na música')
           await hit('Duplicar parte')
