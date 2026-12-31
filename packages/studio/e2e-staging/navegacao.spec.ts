@@ -642,15 +642,27 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     const relogio = { beat: 0, pause: 0, picoMinuto: 0, lidos: 0, avancou: false, falhas: 0 }
     let inicio: number | null = null
     const rotaTempo = kids + '/api/usage/heartbeat'
-    p.on('request', (r) => {
-      if (r.url() !== rotaTempo || r.method() !== 'POST') return
-      const acao = r.postDataJSON()?.action
-      if (acao === 'beat' || acao === 'pause') relogio[acao as 'beat' | 'pause']++
-      const agora = Date.now()
-      janela.push(agora)
-      while (janela.length && janela[0] <= agora - 60_000) janela.shift()
-      relogio.picoMinuto = Math.max(relogio.picoMinuto, janela.length)
-    })
+    // O Chromium transfere o keepalive para fora da página durante a navegação.
+    // Anotar só instante e ação na própria aba de teste, sem alterar o envio.
+    await p.addInitScript((rota) => {
+      if (window !== window.top || location.origin !== new URL(rota).origin) return
+      const original = window.fetch
+      window.fetch = function (resource, options) {
+        const resposta = original.call(window, resource, options)
+        try {
+          const destino = resource instanceof Request ? resource.url : String(resource)
+          if (new URL(destino, location.href).href === rota && typeof options?.body === 'string') {
+            const action = JSON.parse(options.body).action
+            if (action === 'beat' || action === 'pause') {
+              const log = JSON.parse(sessionStorage.getItem('qa-uso') ?? '[]')
+              log.push([Date.now(), action])
+              sessionStorage.setItem('qa-uso', JSON.stringify(log))
+            }
+          }
+        } catch {}
+        return resposta
+      }
+    }, rotaTempo)
     p.on('response', (r) => {
       const url = new URL(r.url())
       if (r.url() === rotaTempo) {
@@ -786,6 +798,18 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
       })
       problemas.push(faixa + '/' + etapa)
     } finally {
+      const log = await p
+        .evaluate(
+          () =>
+            JSON.parse(sessionStorage.getItem('qa-uso') ?? '[]') as [number, 'beat' | 'pause'][],
+        )
+        .catch(() => [])
+      for (const [agora, acao] of log) {
+        relogio[acao]++
+        janela.push(agora)
+        while (janela.length && janela[0] <= agora - 60_000) janela.shift()
+        relogio.picoMinuto = Math.max(relogio.picoMinuto, janela.length)
+      }
       registrar('relogio', { faixa, ...relogio })
       if (!relogio.beat || !relogio.pause || relogio.falhas || !relogio.avancou)
         problemas.push(faixa + '/tempo')
