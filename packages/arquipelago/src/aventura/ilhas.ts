@@ -12,7 +12,6 @@ import {
   centroDoRio,
   dentroDaBoia,
   LAGO,
-  leito,
   MAR,
   margemDoLago,
   NIVEL_PARQUE,
@@ -28,20 +27,18 @@ import {
 import { efeitosLocais } from './apresentacao/audio'
 import { enquadrar } from './apresentacao/camera'
 import { atoresDaMissao } from './apresentacao/capi'
-import { instancias, lotesDeInstancias } from './apresentacao/instancias'
+import { instancias } from './apresentacao/instancias'
 import { marcadores } from './apresentacao/marcadores'
 import { poseDoAvatar } from './apresentacao/pose'
 import { criarRenderizador, observarContexto } from './apresentacao/renderizador'
 import { controleVisual, perfisGraficos as perfis } from './apresentacao/resolucao'
 import { vestirAvatar, vestirReserva } from './avatar'
 import { construirParque } from './brinquedos'
-import { invadeLote } from './cameraDoLote'
 import { criarCanoa } from './canoa'
 import celebrando from './celebrating.webp'
 import { montarSinais } from './cenariosSinais'
 import { consolidate, montarCasa } from './construcao/casa'
 import { criarEditor } from './construcao/editor'
-import { casaInicial } from './construcao/inicial'
 import { validacaoDoLote } from './construcao/validar'
 import { acessoMovel, apoioMovel, bracoCamera, camada, grupo as grupos } from './contato'
 import { cuidar, folego, lanche, motivos, moveis } from './cuidados'
@@ -58,6 +55,8 @@ import { historia } from './historia'
 import glyphs from './icones.json'
 import { destino, gems, sites } from './ilhas/geografia'
 import { montarIlha } from './ilhas/montagem'
+import { objetosDaIlha } from './ilhas/objetos'
+import { relevoDasIlhas } from './ilhas/relevo'
 import { sorteio } from './ilhas/sementes'
 import { modoAventura, modos } from './interacoes'
 import { acaoLocal, encaminhar } from './interface/acoes'
@@ -102,6 +101,7 @@ import { pincel2D } from './recursos/canvas'
 import { liberarCena } from './recursosDaCena'
 import { atravessar, avancarPasseio, faseCapi } from './regras/atividades'
 import { abrirSegundoMapa } from './segundoMapa'
+import { gravacaoDaAventura, restaurarProgresso } from './sessao/progresso'
 import { controleAnalogico, poseVisual, relogio } from './simulacao'
 import { abrirSinais, lugares } from './sinais'
 import { montarAgua } from './superficie'
@@ -176,7 +176,6 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
     solids: C.Volume[] = [],
     homeSolids: C.Volume[] = [],
     pals: Morador[] = [],
-    batch = lotesDeInstancias(),
     time = 0,
     loaded = false,
     camDirty = true
@@ -238,89 +237,16 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
       return mix(bridge.origem.y, bridge.destino.y, (bz - z) / bridge.comprimento) + 0.09
     return land(x, z)
   }
-  function land(x: number, z: number) {
-    let i = island(z),
-      v = z - offset(i),
-      h = A.alturaDoTerritorio(geo[i]!, x, v)
-    if (abs(x) < 56 && abs(v - 36) < 70)
-      h = mix(i ? 19 : 6.2, h, smooth(max((abs(x) - 33) / 22, (abs(v - 36) - 40) / 28)))
-    if (i && abs(x - 10) < 36 && abs(v + 10) < 38)
-      h = mix(19, h, smooth(max((abs(x - 10) - 20) / 16, (abs(v + 10) - 21) / 17)))
-    for (const f of flats) {
-      if (f.i !== i || abs(x - f.x) > f.r + 8 || abs(v - f.z) > f.r + 8) continue
-      const d = hypot(x - f.x, v - f.z)
-      h = mix(f.h, h, smooth((d - f.r) / 8))
-    }
-    if (!i) {
-      const borda = max(abs(x - 72) - 38, abs(z - 19) - 39)
-      if (borda < 6) h = mix(6.2, h, smooth(borda / 6))
-    }
-    if (i) {
-      const r = hypot((x + 92) * 0.78, v + 62)
-      h = mix(14, h, smooth((r - 25) / 15))
-    }
-    return leito(x, z, h)
-  }
-  const common = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
-    boxGeo = new T.BoxGeometry(),
-    paints: Record<string, T.MeshLambertMaterial> = {}
-  function paint(c: number | string) {
-    paints[c] ??= new T.MeshLambertMaterial({ color: c })
-    return paints[c]
-  }
-
-  function mesh<M extends T.Material>(
-    geo: T.BufferGeometry,
-    mat: M,
-    x: number,
-    y: number,
-    z: number,
-    parent: T.Object3D = scene,
-  ) {
-    const o = new T.Mesh(geo, mat)
-    o.position.set(x, y, z)
-    o.castShadow = o.receiveShadow = true
-    parent.add(o)
-    return o
-  }
-  function cube(
-    parent: T.Object3D,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    col: number | string,
-    angle = 0,
-  ) {
-    const o = mesh(boxGeo, paint(col), x, y, z, parent)
-    o.scale.set(w, h, d)
-    o.rotation.y = angle
-    return o
-  }
-
-  function shape(
-    id: string,
-    x: number,
-    y: number,
-    z: number,
-    h: number,
-    dir = 0,
-    parent: T.Object3D = scene,
-  ) {
-    const f = files[id]!,
-      o = mesh(f.frames[0]!, common, x, y, z, parent)
-    o.scale.setScalar(h / f.d[1]!)
-    o.rotation.y = dir
-    o.name = id
-    return o
-  }
-  function actor(id: string, h: number) {
-    const o = shape(id, 0, 0, 0, h)
-    o.frustumCulled = false
-    return o
-  }
+  const land = relevoDasIlhas(flats, geo, island, offset)
+  const { common, boxGeo, paint, mesh, cube, shape, actor, put, batch, shadows } = objetosDaIlha(
+    scene,
+    files,
+    land,
+    solid,
+    lotX,
+    lotZ,
+    island,
+  )
   let personalizado: C.Avatar | Awaited<ReturnType<typeof vestirReserva>> | null = null,
     ultimoQuadro = 0
   function stepAnim(o: T.Object3D, moving: boolean) {
@@ -363,105 +289,6 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
     if (!home) navegante.inserir(dados)
     return hit
   }
-  const mtx = new T.Object3D()
-  function put(id: string, x: number, z: number, h: number, a = 0, block = 0, off = 0, idist = 0) {
-    const f = files[id]!,
-      k = h / f.d[1]!,
-      y = land(x, z) + off,
-      w = f.d[0]! * k,
-      d = f.d[2]! * k
-    mtx.position.set(x, y, z)
-    mtx.scale.setScalar(k)
-    mtx.rotation.set(0, a, 0)
-    mtx.updateMatrix()
-    const item: C.Instancia = {
-      id,
-      x,
-      y,
-      z,
-      h,
-      w,
-      d,
-      copa: ['tree', 'oak', 'pine', 'pine2', 'palm', 'sakura', 'orchard', 'bush'].includes(id),
-      m: mtx.matrix.clone(),
-      dist: idist || clamp(max(h, w) * 8, 12, 136),
-      visible: true,
-    }
-    const lz = z - lotZ(island(z))
-    if (abs(x - lotX) < 16 && lz > -16 && lz < 12) return item
-    if (
-      [
-        'tree',
-        'oak',
-        'orchard',
-        'sakura',
-        'pine',
-        'pine2',
-        'palm',
-        'bush',
-        'rock',
-        'pink',
-        'red',
-        'flowers',
-        'post',
-        'fence',
-        'stone',
-      ].includes(id) &&
-      invadeLote(x - lotX, lz, w, d, a, 0.16)
-    )
-      return item
-    if (!block && h > 0.45) {
-      block =
-        {
-          tree: 0.14,
-          oak: 0.14,
-          pine: 0.17,
-          pine2: 0.17,
-          palm: 0.12,
-          sakura: 0.13,
-          orchard: 0.14,
-          bench: 0.72,
-          lamp: 0.13,
-          rock: 0.52,
-          fence: 0.82,
-        }[id] ?? 0
-    }
-    if (!block && h > 0.24 && ['post', 'seat', 'stone', 'flag2', 'umb', 'parasol'].includes(id))
-      block = id === 'seat' ? 0.76 : id === 'stone' ? 0.53 : 0.16
-    if (id === 'arch') {
-      // Intervalos medidos na malha do arco, preservando o vão central.
-      for (const lado of [-1, 1]) {
-        item.collider = solid(
-          x + lado * w * 0.375 * cos(a),
-          z - lado * w * 0.375 * sin(a),
-          0.22 * w,
-          0.82 * d,
-          a,
-          false,
-          y,
-          0.74 * h,
-        )
-      }
-      solid(x, z, 0.84 * w, 0.72 * d, a, false, y + 0.71 * h, h * 0.29)
-    } else if (block)
-      item.collider = solid(
-        x,
-        z,
-        max(0.23, block * w),
-        max(0.23, block * d),
-        a,
-        false,
-        y,
-        max(0.42, h),
-      )
-    item.funcao = item.collider ? 'sólido' : 'decoração'
-    batch[id] ??= { items: [] }
-    batch[id].items.push(item)
-    if (h > 1.6 && y > 0) shadows.push([x, z, min(w, d) * 0.56])
-    return item
-  }
-  const shadows: [number, number, number][] = []
-
   let painel: ReturnType<typeof import('./inspecao').inspecao> | undefined,
     perdido = false,
     qualidade = 1
@@ -521,6 +348,7 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
       120,
     )
     sky.add(clouds)
+    const mtx = new T.Object3D()
     const { between } = sorteio('ceu')
     for (let k = 0; k < 24; k++) {
       const a = (k * TAU) / 24,
@@ -739,30 +567,7 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
   }
   const { boxOf, overlapBox, conflict, accessible } = validacaoDoLote(files)
 
-  function fresh(): C.Estado {
-    return {
-      phase: 0,
-      houses: [casaInicial(baseLot, 0), casaInicial(baseLot, 1)],
-      pos: null,
-      found: [],
-      pets: [],
-      farm: 0,
-      fruit: 0,
-      rides: 0,
-      dirs: [0, 0],
-      weather: false,
-      mark: 0,
-      mode: '',
-      signal: false,
-    }
-  }
-
-  const g = structuredClone(perfil.estado ?? fresh())
-  // Uma mudança de faixa preserva os lotes e as descobertas. Só uma sequência
-  // ainda incompleta precisa recomeçar se o conjunto de placas mudar.
-  if (g.phase === 3 && g.faixaDaTrilha !== faixa) {
-    Object.assign(g, { phase: 2, dirs: [0, 0], mode: '', etapa: 0, weather: false, signal: false })
-  }
+  const g = restaurarProgresso(perfil, baseLot)
   let cuidados = { ...perfil.necessidades },
     uso: UsoEmCurso | null = null,
     ritmo = { esforco: 0, pausa: 0 },
@@ -923,22 +728,9 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
   let mission = false,
     ride: C.Viagem | null = null,
     running: C.Corrida | null = null,
-    activeMap = 0,
-    ultimo = ''
+    activeMap = 0
   const fotos: string[] = []
-  function save() {
-    if (perfil.somenteLeitura || signal.aborted || perfil.pausa()) return false
-    g.reduce = opts.reduce
-    g.fast = opts.fast
-    const atual = JSON.stringify([g, cuidados])
-    if (atual === ultimo) return true
-    if (!perfil.guardar(g, { ...cuidados })) {
-      toast('Não foi possível guardar. Confira o espaço disponível.')
-      return false
-    }
-    ultimo = atual
-    return true
-  }
+  const save = gravacaoDaAventura(perfil, g, opts, () => cuidados, toast)
   function place(x: number, z: number, view = 0) {
     mov.margemSegura = null
     mov.entradaGuiada = null
@@ -3065,7 +2857,7 @@ export async function montarIlhas(el: HTMLElement, perfil: PerfilAventura) {
       !(u.z < bz && u.z > ez)
     ) {
       let dst = Infinity,
-        heading
+        heading = 0
       for (const [indice, t] of tokens.entries()) {
         if (g.found.includes(indice) || island(t.z) !== i) continue
         const dx = t.x - u.x,
