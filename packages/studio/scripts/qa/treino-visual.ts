@@ -503,6 +503,21 @@ try {
           a.pause()
           a.currentTime = time
         }, t)
+      if (width < 700) {
+        // Entre as duas fileiras o personagem precisa passar à frente da estrada.
+        await seek(396)
+        await photo('Curva-' + label)
+        const front = await robot.evaluate((el) => {
+          const r = el.getBoundingClientRect()
+          const above = (n: Element) => Number(getComputedStyle(n).zIndex)
+          return (
+            r.left >= 0 &&
+            r.right <= innerWidth &&
+            above(el.closest('.szt-q')!) > above(document.querySelector('.jt-play')!)
+          )
+        })
+        expect(front, 'curva sem cortes').toBe(true)
+      }
       await seek(925)
       const middle = await pos()
       await photo('Ida-' + label)

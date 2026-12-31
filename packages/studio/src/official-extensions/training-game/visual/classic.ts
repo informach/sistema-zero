@@ -119,7 +119,8 @@ function prepareRoad(opts,host,c,r){
  if(i<=index){
  if(!i)route='M'+x+' '+py;
  else{
- var mid=(prev.x+x)/2,peak=py-Math.min(44,step*.38),segment=bend?' C'+(x+side*gap*.45)+' '+prev.py+' '+(x+side*gap*.45)+' '+py+' ':' Q'+mid+' '+peak+' ';
+ var curve=x+side*Math.min(gap*.45,edge*.45);
+ var mid=(prev.x+x)/2,peak=py-Math.min(44,step*.38),segment=bend?' C'+curve+' '+prev.py+' '+curve+' '+py+' ':' Q'+mid+' '+peak+' ';
  route+=segment+x+' '+py;
  }
  }
@@ -127,7 +128,7 @@ function prepareRoad(opts,host,c,r){
  });
  var lane=layer(opts,'jt-lane'),thick=diam+10;
  lane.innerHTML=svgBox(W,H,V.P(road,'none','stroke="#142d53" stroke-width="'+(thick+6)+'" stroke-linecap="round"')+V.P(road,'none','stroke="#fff0be" stroke-width="'+thick+'" stroke-linecap="round"')+V.P(road,'none','stroke="#be833a" stroke-width="4" stroke-dasharray="5 6"'));
- var size=rows===1?Math.min(224,H*.32,edge*2+gap):Math.min(step-diam-22,H*.116,edge*2+gap);
+ var size=rows===1?Math.min(224,H*.32,edge*2+gap):Math.min(step-diam-22,H*.116,edge+gap);
  size=Math.max(46,size);
  host.style.cssText='width:'+size+'px;height:'+size+'px;offset-anchor:50% 100%;offset-rotate:0deg;offset-path:path("'+route+' l.01 0")';
  if(last!==undefined){
@@ -304,6 +305,7 @@ export const classicCss = String.raw`
 .jt-ordenar .szt-ans{height:calc(83 * var(--u));font-size:max(20px,calc(36 * var(--u)))}
 .jt-right .jt-stump{animation:jt-light .4s both}.jt-wrong .jt-stump{animation:jt-bump .3s}
 @keyframes jt-light{to{filter:drop-shadow(0 0 8px #ffdf44)}}
+.jt-reta .szt-q{z-index:3}
 .jt-reta .szt-answers,.jt-lane{position:absolute;inset:0;display:block;pointer-events:none}
 .jt-lane{z-index:-1}
 .jt-reta.jt-classic .szt-answers .szt-ans{position:absolute;max-width:none;border-radius:50%;padding:0;box-shadow:0 3px #c58a3d;font-size:max(16px,calc(23 * var(--u)));border-width:3px;animation:none;transform:none}
