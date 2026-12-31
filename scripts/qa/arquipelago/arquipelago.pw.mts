@@ -205,7 +205,10 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
           alteracoes.observe(dialogo, { attributes: true, attributeFilter: ['open'] })
           root.addEventListener(
             'click',
-            () => {
+            (e) => {
+              button.dataset.alvo = String(e.composedPath().includes(button))
+              button.dataset.tag = (e.target as Element).tagName
+              button.dataset.preparando = String(!!document.querySelector('.arq-dica'))
               button.dataset.pressionado = '1'
               button.dataset.abriu = String(dialogo.open)
               button.dataset.conteudo = String(!!dialogo.querySelector('[data-id=classico]'))
@@ -217,6 +220,9 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
         etapa(
           JSON.stringify(
             await pausa.evaluate((b) => ({
+              alvo: b.dataset.alvo,
+              tag: b.dataset.tag,
+              preparando: b.dataset.preparando,
               pressionado: b.dataset.pressionado,
               abriu: b.dataset.abriu,
               conteudo: b.dataset.conteudo,
@@ -226,6 +232,20 @@ for (const perfil of ['equipe-kids', 'crianca', 'adulto', 'equipe-familia'] as c
           ),
         )
         fase = 'confirmar pausa'
+        if (!(await dialogo.isVisible())) {
+          await page.waitForTimeout(1800)
+          await pausa.click()
+          etapa('segundo clique ' + (await dialogo.isVisible()))
+          if (!(await dialogo.isVisible())) {
+            await page.keyboard.press('Escape')
+            etapa('escape ' + (await dialogo.isVisible()))
+          }
+          if (!(await dialogo.isVisible())) {
+            await ajuda.click()
+            etapa('ajuda ' + (await dialogo.isVisible()))
+          }
+          throw Error()
+        }
         await page.locator('dialog[open] [data-id=classico]').waitFor()
         await fechar.click()
         await dialogo.waitFor({ state: 'hidden' })
