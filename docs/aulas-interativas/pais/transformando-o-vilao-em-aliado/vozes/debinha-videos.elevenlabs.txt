@@ -162,10 +162,6 @@
 
 [long pause]
 
-[excited] Eu tiro ele da foto, ué. O tucano fica!
-
-[long pause]
-
 [excited] Pai, acharam um dinossauro vivo numa ilha!
 
 [long pause]

@@ -166,51 +166,55 @@ Helena apresenta e orienta os responsáveis. Júlio demonstra as situações com
 
 **Clipe:** `video-a6-audio`
 
-**Na tela:** No "Agora, o terceiro jeito.", [na edição: Um relógio e um celular na mesa.] No "O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta.", [na edição: Um envio que não volta. Depois, uma seta que volta pro começo.] No "Existem plataformas com atividades assim.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela.", [na edição: Tela real da atividade, sem nenhuma escolha feita.] No "Todo mundo! Aí mais gente vê meu tucano!", [na edição: Tela real. Debinha toca em Todo mundo.] No "Quem você acha que vai conseguir ver essa foto?", [na edição: Tela real. O botão Todo mundo marcado, antes do recado. Pausa de 4 s após a fala.] No "Repara no que a atividade fez.", [na edição: Tela real com o recado da atividade. Aproximar da lista de quem vê.] No "Gente que eu nem conheço? Então não. Só a turma!", [na edição: Tela real. A lista agora só tem a turma.] No "Depois vem outra foto, e agora o Dedé aparece junto.", [na edição: Tela real da segunda rodada, com o pedido do Dedé.] No "Eu tiro ele da foto, ué. O tucano fica!", [na edição: Tela real. A foto fica só com a Debinha e o desenho.] No "Reparou que o Júlio nem apareceu?", [na edição: Rever a primeira escolha e a última. Ao fundo, Júlio trabalha na mesa.] No "E como é que você escolhe?", [na edição: As três coisas, uma por vez.] No "E olha mais uma.", [na edição: Um escudo ao lado de um balão de conversa.] No "Na primeira vez, faz com ele.", [na edição: Os três momentos, um por vez.] No "Com um filho adolescente, deixa o aplicativo arrumado com ele.", [na edição: Uma tela de configurações, com duas escolhas feitas.] No "Daí em diante, a sua parte é acompanhar de longe.", [na edição: Helena fala de perto. Um celular descansa na mesa.] No "No fim do dia ou no fim de semana, puxa o assunto.", [na edição: Um calendário e um balão de conversa.] No "Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.", [na edição: A tela da atividade e uma estrela.] No "A sua parte é escolher bem, acompanhar de longe e querer saber.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com o celular na mão da criança, ainda sem enviar.] No "Agora olha os três jeitos juntos.", [na edição: Os três exemplos lado a lado.] No "Nos três, quem pensou em quem tava do outro lado foi o filho.", [na edição: Helena fala de perto.] No "E quando ele faz uma pergunta e ninguém em casa sabe a resposta?", [na edição: Terminar com um ponto de interrogação ao lado de um avião de papel.]
+**Na tela:** No "E quando não dá pra sentar do lado nem pra dar uma pista?", [na edição: Um relógio e um celular na mesa. Ao fundo, Júlio trabalha.] No "Só que, numa conversa pela tela, essa ajuda precisa chegar antes.", [na edição: Um envio que não volta. Depois, uma seta que volta pro começo.] No "É que nem andar de bicicleta.", [na edição: Uma bicicleta de criança numa praça.] No "Existem plataformas com atividades assim.", [na edição: Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração.] No "A Debinha desenhou um tucano e quer mostrar a foto só pra quem estuda com ela.", [na edição: Tela real da atividade, sem nenhuma escolha feita. Destacar um botão por vez.] No "Todo mundo! Aí mais gente vê meu tucano!", [na edição: Tela real. Debinha toca em Todo mundo.] No "Se você tivesse do lado dela, o que ia dizer agora?", [na edição: Tela real. O botão Todo mundo marcado, antes do recado. Pausa de 4 s após a fala.] No "Só que você não tá.", [na edição: Tela real com o recado da atividade. Aproximar da fila de rostos e parar na interrogação.] No "Gente que eu nem conheço? Então não. Só a turma!", [na edição: Tela real. Debinha troca pra Turma. A interrogação some da fila.] No "Reparou que o Júlio nem apareceu?", [na edição: Rever a primeira escolha e a última. Ao fundo, Júlio trabalha na mesa.] No "E agora ela tem uma pergunta pra levar pra foto de verdade.", [na edição: A pergunta aparece ao lado de uma foto que ainda não foi enviada.] No "E a tela fez a parte dela.", [na edição: A escolha volta pro começo.] No "Toma cuidado com o que você manda, hein?", [na edição: Um balão com um ponto de interrogação.] No "No treino, ela enxerga.", [na edição: Os rostos aparecem embaixo da foto, um por um.] No "Na sua casa, fica assim.", [na edição: Primeiro, a foto, o áudio e o desenho. Depois, as três coisas, uma por vez.] No "Depois, na primeira vez, faz com ele.", [na edição: Os três momentos, um por vez.] No "Daí em diante, a sua parte é acompanhar de longe.", [na edição: Um calendário e um balão de conversa.] No "Aí o seu cuidado continua.", [na edição: Um escudo ao lado de um balão de conversa.] No "Com um filho adolescente, abram as configurações juntos, uma vez, e escolham quem pode ver as fotos e quem pode mandar mensagem.", [na edição: Uma tela de configurações, com duas escolhas feitas.] No "Então, guarda assim. Quando você não pode tá do lado, escolhe uma atividade em que seu filho treina antes de mandar de verdade.", [na edição: A tela da atividade e uma estrela.] No "A sua parte é escolher bem e conversar depois.", [na edição: As duas partes aparecem lado a lado.] No "E sabe como você percebe que deu certo?", [na edição: Terminar com o celular na mão da criança, ainda sem enviar.] No "Agora olha os três jeitos juntos.", [na edição: Os três exemplos lado a lado.] No "Nos três, quem pensou em quem tava do outro lado foi o filho.", [na edição: Helena fala de perto.] No "E quando ele faz uma pergunta e ninguém em casa sabe a resposta?", [na edição: Terminar com um ponto de interrogação ao lado de um avião de papel.]
 
 **Fala para ElevenLabs:**
 ```text
-[warmly] Agora, o terceiro jeito. Um dia, seu filho vai mandar uma mensagem ou uma foto sem você por perto. E tudo bem, não dá mesmo pra ficar do lado toda hora.
+[warmly] E quando não dá pra sentar do lado nem pra dar uma pista? Aí entra o terceiro jeito. Você escolhe uma atividade que orienta, e é ela que ajuda seu filho no seu lugar.
 
-[confident, clear, unhurried voice] O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta. Na conversa de verdade, mandou, já foi. No treino, ele escolhe, vê o que aconteceu e tenta de outro jeito, sem nenhuma foto de verdade sair do celular.
+[confident, clear, unhurried voice] Só que, numa conversa pela tela, essa ajuda precisa chegar antes. Na mensagem de verdade, ele aperta o botão e mandou, já foi. Então ele treina primeiro com uma foto de mentirinha. Se errar, é só tentar de novo.
+
+[warmly] É que nem andar de bicicleta. Primeiro na pracinha, depois na rua.
 
 [engaging, energetic, conversational voice] Existem plataformas com atividades assim. Olha essa aqui.
 
-[interested, animated voice] A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela. Dá pra escolher entre só ela, a turma ou todo mundo.
+[interested, animated voice] A Debinha desenhou um tucano e quer mostrar a foto só pra quem estuda com ela. Agora ela escolhe quem pode ver. Só ela, a turma ou todo mundo.
 
 [excited] Todo mundo! Aí mais gente vê meu tucano!
 
-[curious] Quem você acha que vai conseguir ver essa foto? [short pause]
+[curious] Se você tivesse do lado dela, o que ia dizer agora? [short pause]
 
-[confident, clear, unhurried voice] Repara no que a atividade fez. Mostrou quem ia ver a foto e avisou que, com aquele botão, gente de fora também vê. E deixou a Debinha escolher de novo.
+[confident, clear, unhurried voice] Só que você não tá. Olha quem fala no seu lugar. A atividade mostra os rostos de quem ia ver a foto e avisa que gente de fora também vê. É essa interrogação aqui, no fim da fila.
 
 [excited] Gente que eu nem conheço? Então não. Só a turma!
 
-[interested, animated voice] Depois vem outra foto, e agora o Dedé aparece junto. Só que ele pediu pra não ser mostrado.
+[confident, clear, unhurried voice] Reparou que o Júlio nem apareceu? Quem deu a pista foi a atividade. Ela mostrou o que ia acontecer e deixou a Debinha escolher de novo. Quem pensou e decidiu foi a Debinha.
 
-[excited] Eu tiro ele da foto, ué. O tucano fica!
+[warmly] E agora ela tem uma pergunta pra levar pra foto de verdade. Quem vai ver isso? Parar pra pensar antes de apertar é aquele freio de novo, o controle inibitório. Ela vai usar isso a vida inteira, em cada foto e em cada mensagem.
 
-[warmly] Reparou que o Júlio nem apareceu? A atividade mostrou o que ia acontecer, e a Debinha mudou de ideia sozinha. Pensou em quem ia ver e respeitou o pedido do irmão. É uma escolha que ela vai fazer muitas vezes na vida.
+[interested, animated voice] E a tela fez a parte dela. Deixou a Debinha errar e tentar de novo, sem nenhuma foto de verdade sair do celular.
 
-[interested, animated voice] E como é que você escolhe? Começa pelo que ele já gosta de mandar. Foto, áudio, desenho. E faz uma rodada você mesmo, olhando aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
+[thoughtful] Toma cuidado com o que você manda, hein? A gente fala isso, e tá certo. Só que, pra criança, fica uma dúvida. Cuidado com o quê?
 
-[confident, clear, unhurried voice] E olha mais uma. Treino bom não tem desconhecido do outro lado. Confere se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.
+[confident, clear, unhurried voice] No treino, ela enxerga. Aperta um botão, e aparecem os rostos de quem ia receber. Aí ela entende do que você tava falando.
 
-[warmly] Na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continua por perto. Se já consegue, pode deixar seguir sozinho. Já na conversa de verdade, com os pequenos, é você que escolhe com quem eles falam.
+[interested, animated voice] Na sua casa, fica assim. Primeiro, escolhe uma atividade em que ele treina mandar foto, recado ou áudio. Faz uma rodada você mesmo e olha aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
 
-[interested, animated voice] Com um filho adolescente, deixa o aplicativo arrumado com ele. Abram as configurações uma vez e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.
+[interested, animated voice] Depois, na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continua por perto. Quando já der, deixa seguir sozinho.
 
-[confident, clear, unhurried voice] Daí em diante, a sua parte é acompanhar de longe. É saber com quem ele conversa e querer ouvir as novidades.
+[interested, animated voice] Daí em diante, a sua parte é acompanhar de longe. No fim do dia ou no fim de semana, puxa o assunto. Quem é que podia ver a foto do tucano? E se fosse uma foto sua, pra quem você mandava? Ele te conta o que pensou, e vocês já combinam como vai ser na conversa de verdade.
 
-[interested, animated voice] No fim do dia ou no fim de semana, puxa o assunto. Quem te mandou a coisa mais engraçada hoje? E a foto do tucano, quem é que pôde ver? Teve alguma mensagem em que você pensou duas vezes? Quando você pergunta com gosto, ele conta até o que você não perguntou.
+[warmly] Aí o seu cuidado continua. Com os pequenos, é você que escolhe com quem eles falam. E olha se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.
 
-[pleased, lively voice] Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.
+[interested, animated voice] Com um filho adolescente, abram as configurações juntos, uma vez, e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.
 
-[confident, clear, unhurried voice] A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é pensar em quem vai receber e decidir.
+[pleased, lively voice] Então, guarda assim. Quando você não pode tá do lado, escolhe uma atividade em que seu filho treina antes de mandar de verdade.
 
-[warmly] E sabe como você percebe que deu certo? Quando ele vai mandar uma foto e pergunta antes Você deixa eu mostrar essa?
+[confident, clear, unhurried voice] A sua parte é escolher bem e conversar depois. A parte dele é pensar em quem vai receber e decidir.
 
-[warmly] Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio emprestou as mãos. Na mensagem pro Léo, ele deixou uma pista e voltou pra louça. Na foto do tucano, quem orientou foi a atividade, e a conversa ficou pra depois.
+[warmly] E sabe como você percebe que deu certo? Quando ele vai mandar uma foto, para e pergunta Peraí, quem é que vai ver isso?
+
+[warmly] Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio sentou do lado e emprestou as mãos. Na mensagem pro Léo, ele deu uma pista e voltou pra louça. Na foto do tucano, ele nem tava ali, e quem deu a pista foi a atividade.
 
 [confident, clear, unhurried voice] Nos três, quem pensou em quem tava do outro lado foi o filho.
 

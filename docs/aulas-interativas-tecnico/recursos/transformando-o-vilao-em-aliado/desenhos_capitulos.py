@@ -155,6 +155,18 @@ def _semana(*marcas):
         if i=='e': o+=f'<path d="M{x+5.7:.1f} 49L{x+7.2:.1f} 53.500H{x+10.5:.1f}L{x+8:.1f} 56.500L{x+9:.1f} 61L{x+5.7:.1f} 58.500L{x+2.5:.1f} 61L{x+3.5:.1f} 56.500L{x+1:.1f} 53.500H{x+4.3:.1f}Z" fill="#fff" stroke-width="1.400"/>'
     return o
 
+def _foto(x,y,w,h):
+    """A foto de mentirinha: o desenho do tucano, com moldura de foto."""
+    e=h/72
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#fff"/><rect x="{x+7*e:.1f}" y="{y+7*e:.1f}" width="{w-14*e:.1f}" height="{h-20*e:.1f}" rx="4" fill="#bfe9ff"/>'
+        f'<g transform="translate({x+w/2-5*e:.1f} {y+34*e:.1f}) scale({e:.3f})"><path d="M-14 14L-21 26L-6 21Z" fill="#183458"/><path d="M-15 16Q-20 -5 -4 -15Q10 -21 14 -6Q15 14 2 21Q-8 24 -15 16Z" fill="#26456e"/>'
+        '<path d="M0 -2Q12 -4 12 5Q10 15 2 15Q-5 7 0 -2Z" fill="#fff" stroke-width="2.4"/><path d="M12 -13Q35 -17 38 1Q36 7 30 4Q26 -2 13 -1Z" fill="#ff9657"/><path d="M34 -5Q39 0 36 5" stroke-width="5"/>'
+        '<circle cx="4" cy="-8" r="4.4" fill="#fff" stroke-width="2.4"/><path d="M4.500 -8v.1" stroke-width="4"/></g>')
+
+def _rosto(x,y,cabelo):
+    return (f'<circle cx="{x}" cy="{y}" r="11" fill="#ffdcb8"/><path d="M{x-11} {y-1}Q{x-10} {y-12} {x} {y-12}Q{x+10} {y-12} {x+11} {y-1}Q{x+3} {y-3} {x} {y-6}Q{x-3} {y-3} {x-11} {y-1}Z" fill="{cabelo}" stroke-width="2.6"/>'
+        f'<path d="M{x-4} {y+2}v.1M{x+4} {y+2}v.1" stroke-width="3.6"/><path d="M{x-3} {y+6}q3 2.500 6 0" stroke-width="2"/>')
+
 CAPITULOS={
  # A avó aprendendo o avião de papel pela chamada, e as dobras que o Dedé explica.
  'avodobra':_avo('<path d="M36 58H72V75H36Z" fill="#fff"/><path d="M54 60V74" stroke="#8fa8cf" stroke-width="2.200" stroke-dasharray="3 3"/><circle cx="87" cy="24" r="11" fill="#ffd45c"/>'+_texto(87,29.5,'?',16),'M47 50h12'),
@@ -244,6 +256,16 @@ CAPITULOS={
  'cartao':'<rect x="14" y="8" width="80" height="72" rx="10" fill="#fffdf4"/><rect x="24" y="19" width="14" height="14" rx="4" fill="#ffd45c"/><path d="M46 26H84M24 45H84M24 58H84M24 70H60" stroke="#7f95ba" stroke-width="4"/>',
  'foto':'<rect x="8" y="10" width="92" height="68" rx="9" fill="#fff"/><rect x="17" y="19" width="74" height="42" rx="4" fill="#bfe9ff"/><circle cx="35" cy="32" r="7" fill="#ffd45c"/><path d="M18 60L42 41L57 54L70 44L90 60" fill="#7fd3a2"/><path d="M22 70H60" stroke="#9fb2cf"/>',
  'comando':'<path d="M8 14H34L39 20H49L54 14H92Q98 14 98 20V34Q98 40 92 40H54L49 46H39L34 40H8Z" fill="#8d5cf0"/><path d="M8 48H34L39 54H49L54 48H92Q98 48 98 54V68Q98 74 92 74H54L49 80H39L34 74H8Z" fill="#ff8a3d"/>'+_texto(53,33,'Sumir',13,'#fff')+_texto(53,67,'Esperar',13,'#fff'),
+    # A mesma bicicleta do mapa de interesses, com rodinhas, pra pracinha da aula 6.
+    'bicicleta':'''<ellipse fill="#ade6da" cx="54" cy="80" rx="48" ry="5"/>
+        <circle cx="25" cy="57" r="20" fill="#b3e7ff"/><circle cx="84" cy="57" r="20" fill="#b3e7ff"/>
+        <path d="M25 57L42 27H73L52 57Z" fill="#74e0cb"/><path d="M52 57L37 17M28 17H46M84 57L69 11H85V18"/>
+        <circle cx="52" cy="57" r="5" fill="#ff9657"/><path d="M25 57L35 70"/><circle cx="36" cy="73" r="7" fill="#ffce55"/>''',
+ # A foto do tucano da aula 6: sozinha, indo embora, voltando pro começo e com a fila de quem ia ver.
+ 'fototucano':_foto(6,8,96,72),
+ 'fotofoi':_foto(4,4,78,60)+'<circle cx="82" cy="62" r="21" fill="#4bbf92"/><path d="M71 62H92M84 53L93 62L84 71" stroke="#fff" stroke-width="5"/>',
+ 'fotovolta':_foto(4,4,78,60)+'<circle cx="82" cy="62" r="21" fill="#ffce55"/><path d="M73 57A11 11 0 1 1 72 67M73 47V58H84" stroke-width="4.6"/>',
+ 'fotorostos':_foto(16,2,76,54)+_rosto(17,73,'#6b3f2a')+_rosto(41,73,'#2b2440')+_rosto(65,73,'#a4562a')+'<circle cx="90" cy="73" r="11" fill="#fff" stroke-dasharray="5 4"/><path d="M86.500 69Q87 65 90.500 65Q94.500 66 93.500 69.500Q90 71.500 90 75M90 79.500v.1" stroke-width="3.200"/>',
 }
 # O personagem que a Debinha desenha na demonstração da aula 8, a partir da arte exportada do programa.
 _heroi=(Path(__file__).with_name('telas')/'heroi.svg').read_text('utf8')

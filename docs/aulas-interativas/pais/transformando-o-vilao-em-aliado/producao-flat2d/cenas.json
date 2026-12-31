@@ -9102,17 +9102,17 @@
       "clipe": "video-a6-audio",
       "aula": 6,
       "titulo": "Quem pode ver essa foto?",
-      "duracaoEstimadaS": 244,
-      "elenco": ["helena", "julio", "dede-inventor", "debinha-crianca"],
+      "duracaoEstimadaS": 268,
+      "elenco": ["helena", "julio", "debinha-crianca"],
       "cenario": "sala",
       "objetos": ["celular"],
       "planos": [
         {
-          "ancora": "Agora, o terceiro jeito.",
+          "ancora": "E quando não dá pra sentar do lado nem pra dar uma pista?",
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela.",
+          "ancora": "A Debinha desenhou um tucano e quer mostrar a foto só pra quem estuda com ela.",
           "plano": "detalhe",
           "alvo": "celular"
         },
@@ -9122,22 +9122,12 @@
           "alvo": "debinha-crianca"
         },
         {
-          "ancora": "Repara no que a atividade fez.",
+          "ancora": "Só que você não tá.",
           "plano": "detalhe",
           "alvo": "celular"
         },
         {
           "ancora": "Gente que eu nem conheço? Então não. Só a turma!",
-          "plano": "proximo",
-          "alvo": "debinha-crianca"
-        },
-        {
-          "ancora": "Depois vem outra foto, e agora o Dedé aparece junto.",
-          "plano": "detalhe",
-          "alvo": "celular"
-        },
-        {
-          "ancora": "Eu tiro ele da foto, ué. O tucano fica!",
           "plano": "proximo",
           "alvo": "debinha-crianca"
         },
@@ -9148,28 +9138,40 @@
       ],
       "eventos": [
         {
-          "ancora": "Agora, o terceiro jeito.",
+          "ancora": "E quando não dá pra sentar do lado nem pra dar uma pista?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Agora, o terceiro jeito.",
+          "ancora": "E quando não dá pra sentar do lado nem pra dar uma pista?",
           "alvo": "celular",
           "mecanismo": "aparecer",
-          "detalhe": "Um relógio e um celular na mesa."
+          "detalhe": "Um relógio e um celular na mesa. Ao fundo, Júlio trabalha."
         },
         {
-          "ancora": "O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta.",
+          "ancora": "Só que, numa conversa pela tela, essa ajuda precisa chegar antes.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta.",
+          "ancora": "Só que, numa conversa pela tela, essa ajuda precisa chegar antes.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
           "detalhe": "Um envio que não volta. Depois, uma seta que volta pro começo."
+        },
+        {
+          "ancora": "É que nem andar de bicicleta.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "É que nem andar de bicicleta.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma bicicleta de criança numa praça."
         },
         {
           "ancora": "Existem plataformas com atividades assim.",
@@ -9184,16 +9186,16 @@
           "detalhe": "Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração."
         },
         {
-          "ancora": "A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela.",
+          "ancora": "A Debinha desenhou um tucano e quer mostrar a foto só pra quem estuda com ela.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela.",
+          "ancora": "A Debinha desenhou um tucano e quer mostrar a foto só pra quem estuda com ela.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da atividade, sem nenhuma escolha feita."
+          "detalhe": "Tela real da atividade, sem nenhuma escolha feita. Destacar um botão por vez."
         },
         {
           "ancora": "Todo mundo! Aí mais gente vê meu tucano!",
@@ -9208,23 +9210,23 @@
           "detalhe": "Tela real. Debinha toca em Todo mundo."
         },
         {
-          "ancora": "Quem você acha que vai conseguir ver essa foto?",
+          "ancora": "Se você tivesse do lado dela, o que ia dizer agora?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 4
         },
         {
-          "ancora": "Repara no que a atividade fez.",
+          "ancora": "Só que você não tá.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "Repara no que a atividade fez.",
+          "ancora": "Só que você não tá.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real com o recado da atividade. Aproximar da lista de quem vê."
+          "detalhe": "Tela real com o recado da atividade. Aproximar da fila de rostos e parar na interrogação."
         },
         {
           "ancora": "Gente que eu nem conheço? Então não. Só a turma!",
@@ -9236,37 +9238,13 @@
           "ancora": "Gente que eu nem conheço? Então não. Só a turma!",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. A lista agora só tem a turma."
-        },
-        {
-          "ancora": "Depois vem outra foto, e agora o Dedé aparece junto.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "Depois vem outra foto, e agora o Dedé aparece junto.",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real da segunda rodada, com o pedido do Dedé."
-        },
-        {
-          "ancora": "Eu tiro ele da foto, ué. O tucano fica!",
-          "alvo": "debinha-crianca",
-          "pose": "falando",
-          "tom": "[excited]"
-        },
-        {
-          "ancora": "Eu tiro ele da foto, ué. O tucano fica!",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Tela real. A foto fica só com a Debinha e o desenho."
+          "detalhe": "Tela real. Debinha troca pra Turma. A interrogação some da fila."
         },
         {
           "ancora": "Reparou que o Júlio nem apareceu?",
           "alvo": "helena",
           "pose": "apresentar",
-          "expressao": "neutra"
+          "expressao": "atencao"
         },
         {
           "ancora": "Reparou que o Júlio nem apareceu?",
@@ -9275,97 +9253,133 @@
           "detalhe": "Rever a primeira escolha e a última. Ao fundo, Júlio trabalha na mesa."
         },
         {
-          "ancora": "E como é que você escolhe?",
+          "ancora": "E agora ela tem uma pergunta pra levar pra foto de verdade.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "E como é que você escolhe?",
+          "ancora": "E agora ela tem uma pergunta pra levar pra foto de verdade.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "As três coisas, uma por vez."
+          "detalhe": "A pergunta aparece ao lado de uma foto que ainda não foi enviada."
         },
         {
-          "ancora": "E olha mais uma.",
+          "ancora": "E a tela fez a parte dela.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "E a tela fez a parte dela.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "A escolha volta pro começo."
+        },
+        {
+          "ancora": "Toma cuidado com o que você manda, hein?",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Toma cuidado com o que você manda, hein?",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um balão com um ponto de interrogação."
+        },
+        {
+          "ancora": "No treino, ela enxerga.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "E olha mais uma.",
+          "ancora": "No treino, ela enxerga.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Um escudo ao lado de um balão de conversa."
+          "detalhe": "Os rostos aparecem embaixo da foto, um por um."
         },
         {
-          "ancora": "Na primeira vez, faz com ele.",
+          "ancora": "Na sua casa, fica assim.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Na primeira vez, faz com ele.",
+          "ancora": "Na sua casa, fica assim.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Primeiro, a foto, o áudio e o desenho. Depois, as três coisas, uma por vez."
+        },
+        {
+          "ancora": "Depois, na primeira vez, faz com ele.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Depois, na primeira vez, faz com ele.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
           "detalhe": "Os três momentos, um por vez."
         },
         {
-          "ancora": "Com um filho adolescente, deixa o aplicativo arrumado com ele.",
+          "ancora": "Daí em diante, a sua parte é acompanhar de longe.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "neutra"
         },
         {
-          "ancora": "Com um filho adolescente, deixa o aplicativo arrumado com ele.",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Uma tela de configurações, com duas escolhas feitas."
-        },
-        {
           "ancora": "Daí em diante, a sua parte é acompanhar de longe.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "Daí em diante, a sua parte é acompanhar de longe.",
-          "alvo": "celular",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "Helena fala de perto. Um celular descansa na mesa."
-        },
-        {
-          "ancora": "No fim do dia ou no fim de semana, puxa o assunto.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "neutra"
-        },
-        {
-          "ancora": "No fim do dia ou no fim de semana, puxa o assunto.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
           "detalhe": "Um calendário e um balão de conversa."
         },
         {
-          "ancora": "Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.",
+          "ancora": "Aí o seu cuidado continua.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Aí o seu cuidado continua.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Um escudo ao lado de um balão de conversa."
+        },
+        {
+          "ancora": "Com um filho adolescente, abram as configurações juntos, uma vez, e escolham quem pode ver as fotos e quem pode mandar mensagem.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "neutra"
+        },
+        {
+          "ancora": "Com um filho adolescente, abram as configurações juntos, uma vez, e escolham quem pode ver as fotos e quem pode mandar mensagem.",
+          "alvo": "celular",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "Uma tela de configurações, com duas escolhas feitas."
+        },
+        {
+          "ancora": "Então, guarda assim. Quando você não pode tá do lado, escolhe uma atividade em que seu filho treina antes de mandar de verdade.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.",
+          "ancora": "Então, guarda assim. Quando você não pode tá do lado, escolhe uma atividade em que seu filho treina antes de mandar de verdade.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
           "detalhe": "A tela da atividade e uma estrela."
         },
         {
-          "ancora": "A sua parte é escolher bem, acompanhar de longe e querer saber.",
+          "ancora": "A sua parte é escolher bem e conversar depois.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
         },
         {
-          "ancora": "A sua parte é escolher bem, acompanhar de longe e querer saber.",
+          "ancora": "A sua parte é escolher bem e conversar depois.",
           "alvo": "celular",
           "mecanismo": "troca-de-estado",
           "detalhe": "As duas partes aparecem lado a lado."
@@ -9427,7 +9441,7 @@
           "texto": "E quando você não tá perto?",
           "arte": "relogio",
           "foco": "Helena",
-          "ancora": "Agora, o terceiro jeito.",
+          "ancora": "E quando não dá pra sentar do lado nem pra dar uma pista?",
           "linha": 1
         },
         {
@@ -9436,7 +9450,7 @@
           "arte": "kids-logo",
           "foco": "Debinha",
           "ancora": "Existem plataformas com atividades assim.",
-          "linha": 3
+          "linha": 4
         },
         {
           "funcao": "Explicação",
@@ -9444,39 +9458,39 @@
           "arte": "estrela",
           "foco": "Helena",
           "ancora": "Reparou que o Júlio nem apareceu?",
-          "linha": 11
+          "linha": 10
+        },
+        {
+          "funcao": "Comparação",
+          "texto": "E se eu só falar “toma cuidado”?",
+          "arte": "fala",
+          "foco": "Helena",
+          "ancora": "Toma cuidado com o que você manda, hein?",
+          "linha": 13
         },
         {
           "funcao": "Passo a passo",
-          "texto": "Como escolher uma atividade assim?",
+          "texto": "Como fazer isso na sua casa?",
           "arte": "busca",
           "foco": "Helena",
-          "ancora": "E como é que você escolhe?",
-          "linha": 12
+          "ancora": "Na sua casa, fica assim.",
+          "linha": 15
         },
         {
           "funcao": "Aplicação",
-          "texto": "A primeira vez e as outras",
+          "texto": "E na conversa de verdade?",
           "arte": "coracao",
           "foco": "Helena",
-          "ancora": "Na primeira vez, faz com ele.",
-          "linha": 14
-        },
-        {
-          "funcao": "Passo a passo",
-          "texto": "Como acompanhar de longe?",
-          "arte": "calendario",
-          "foco": "Helena",
-          "ancora": "Daí em diante, a sua parte é acompanhar de longe.",
-          "linha": 16
+          "ancora": "Aí o seu cuidado continua.",
+          "linha": 18
         },
         {
           "funcao": "Fechamento",
           "texto": "Treinar antes de mandar, em poucas palavras",
           "arte": "estrela",
           "foco": "Helena",
-          "ancora": "Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.",
-          "linha": 18
+          "ancora": "Então, guarda assim. Quando você não pode tá do lado, escolhe uma atividade em que seu filho treina antes de mandar de verdade.",
+          "linha": 20
         },
         {
           "funcao": "Fechamento",
@@ -9484,7 +9498,7 @@
           "arte": "coracao",
           "foco": "Helena",
           "ancora": "Agora olha os três jeitos juntos.",
-          "linha": 21
+          "linha": 23
         }
       ]
     },

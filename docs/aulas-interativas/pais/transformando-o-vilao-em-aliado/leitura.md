@@ -1532,61 +1532,65 @@ Cerca de 4 min
 
 #### E quando você não tá perto?
 
-Agora, o terceiro jeito. Um dia, seu filho vai mandar uma mensagem ou uma foto sem você por perto. E tudo bem, não dá mesmo pra ficar do lado toda hora.
+E quando não dá pra sentar do lado nem pra dar uma pista? Aí entra o terceiro jeito. Você escolhe uma atividade que orienta, e é ela que ajuda seu filho no seu lugar.
 
-O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta. Na conversa de verdade, mandou, já foi. No treino, ele escolhe, vê o que aconteceu e tenta de outro jeito, sem nenhuma foto de verdade sair do celular.
+Só que, numa conversa pela tela, essa ajuda precisa chegar antes. Na mensagem de verdade, ele aperta o botão e mandou, já foi. Então ele treina primeiro com uma foto de mentirinha. Se errar, é só tentar de novo.
+
+É que nem andar de bicicleta. Primeiro na pracinha, depois na rua.
 
 #### A foto do tucano
 
 Existem plataformas com atividades assim. Olha essa aqui.
 
-A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela. Dá pra escolher entre só ela, a turma ou todo mundo.
+A Debinha desenhou um tucano e quer mostrar a foto só pra quem estuda com ela. Agora ela escolhe quem pode ver. Só ela, a turma ou todo mundo.
 
 Debinha diz “Todo mundo! Aí mais gente vê meu tucano!”
 
-Quem você acha que vai conseguir ver essa foto?
+Se você tivesse do lado dela, o que ia dizer agora?
 
-Repara no que a atividade fez. Mostrou quem ia ver a foto e avisou que, com aquele botão, gente de fora também vê. E deixou a Debinha escolher de novo.
+Só que você não tá. Olha quem fala no seu lugar. A atividade mostra os rostos de quem ia ver a foto e avisa que gente de fora também vê. É essa interrogação aqui, no fim da fila.
 
 Debinha diz “Gente que eu nem conheço? Então não. Só a turma!”
 
-Depois vem outra foto, e agora o Dedé aparece junto. Só que ele pediu pra não ser mostrado.
-
-Debinha diz “Eu tiro ele da foto, ué. O tucano fica!”
-
 #### Quem ajudou a Debinha?
 
-Reparou que o Júlio nem apareceu? A atividade mostrou o que ia acontecer, e a Debinha mudou de ideia sozinha. Pensou em quem ia ver e respeitou o pedido do irmão. É uma escolha que ela vai fazer muitas vezes na vida.
+Reparou que o Júlio nem apareceu? Quem deu a pista foi a atividade. Ela mostrou o que ia acontecer e deixou a Debinha escolher de novo. Quem pensou e decidiu foi a Debinha.
 
-#### Como escolher uma atividade assim?
+E agora ela tem uma pergunta pra levar pra foto de verdade. “Quem vai ver isso?” Parar pra pensar antes de apertar é aquele freio de novo, o controle inibitório. Ela vai usar isso a vida inteira, em cada foto e em cada mensagem.
 
-E como é que você escolhe? Começa pelo que ele já gosta de mandar. Foto, áudio, desenho. E faz uma rodada você mesmo, olhando aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
+E a tela fez a parte dela. Deixou a Debinha errar e tentar de novo, sem nenhuma foto de verdade sair do celular.
 
-E olha mais uma. Treino bom não tem desconhecido do outro lado. Confere se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.
+#### E se eu só falar “toma cuidado”?
 
-#### A primeira vez e as outras
+“Toma cuidado com o que você manda, hein?” A gente fala isso, e tá certo. Só que, pra criança, fica uma dúvida. Cuidado com o quê?
 
-Na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continua por perto. Se já consegue, pode deixar seguir sozinho. Já na conversa de verdade, com os pequenos, é você que escolhe com quem eles falam.
+No treino, ela enxerga. Aperta um botão, e aparecem os rostos de quem ia receber. Aí ela entende do que você tava falando.
 
-Com um filho adolescente, deixa o aplicativo arrumado com ele. Abram as configurações uma vez e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.
+#### Como fazer isso na sua casa?
 
-#### Como acompanhar de longe?
+Na sua casa, fica assim. Primeiro, escolhe uma atividade em que ele treina mandar foto, recado ou áudio. Faz uma rodada você mesmo e olha aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
 
-Daí em diante, a sua parte é acompanhar de longe. É saber com quem ele conversa e querer ouvir as novidades.
+Depois, na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continua por perto. Quando já der, deixa seguir sozinho.
 
-No fim do dia ou no fim de semana, puxa o assunto. “Quem te mandou a coisa mais engraçada hoje?” “E a foto do tucano, quem é que pôde ver?” “Teve alguma mensagem em que você pensou duas vezes?” Quando você pergunta com gosto, ele conta até o que você não perguntou.
+Daí em diante, a sua parte é acompanhar de longe. No fim do dia ou no fim de semana, puxa o assunto. “Quem é que podia ver a foto do tucano?” “E se fosse uma foto sua, pra quem você mandava?” Ele te conta o que pensou, e vocês já combinam como vai ser na conversa de verdade.
+
+#### E na conversa de verdade?
+
+Aí o seu cuidado continua. Com os pequenos, é você que escolhe com quem eles falam. E olha se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.
+
+Com um filho adolescente, abram as configurações juntos, uma vez, e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.
 
 #### Treinar antes de mandar, em poucas palavras
 
-Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.
+Então, guarda assim. Quando você não pode tá do lado, escolhe uma atividade em que seu filho treina antes de mandar de verdade.
 
-A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é pensar em quem vai receber e decidir.
+A sua parte é escolher bem e conversar depois. A parte dele é pensar em quem vai receber e decidir.
 
-E sabe como você percebe que deu certo? Quando ele vai mandar uma foto e pergunta antes “Você deixa eu mostrar essa?”
+E sabe como você percebe que deu certo? Quando ele vai mandar uma foto, para e pergunta “Peraí, quem é que vai ver isso?”
 
 #### Os três jeitos numa conversa
 
-Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio emprestou as mãos. Na mensagem pro Léo, ele deixou uma pista e voltou pra louça. Na foto do tucano, quem orientou foi a atividade, e a conversa ficou pra depois.
+Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio sentou do lado e emprestou as mãos. Na mensagem pro Léo, ele deu uma pista e voltou pra louça. Na foto do tucano, ele nem tava ali, e quem deu a pista foi a atividade.
 
 Nos três, quem pensou em quem tava do outro lado foi o filho.
 

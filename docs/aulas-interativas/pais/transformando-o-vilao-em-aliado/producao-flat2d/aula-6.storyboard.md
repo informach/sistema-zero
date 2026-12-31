@@ -172,47 +172,48 @@ Dar uma pista quando o filho mostra uma mensagem ou um áudio, voltar pro que es
 
 ## video-a6-audio · Quem pode ver essa foto?
 
-Escolher uma atividade em que o filho treina antes de mandar de verdade, acompanhar de longe e conversar depois com interesse. Cerca de 244 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, dede-inventor, debinha-crianca.
+Escolher uma atividade que orienta, pro filho treinar antes de mandar de verdade, e conversar com ele depois. Cerca de 268 s com as pausas. Cenário `sala`. Grupo de objetos `celular`. Elenco helena, julio, debinha-crianca.
 
 | Ordem | Âncora literal | Plano | Movimento | Atuação | Fica parado | Função |
 |---|---|---|---|---|---|---|
-| 1 | “Agora, o terceiro jeito.” | medio-da-professora | Um relógio e um celular na mesa. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 2 | “O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta.” | medio-da-professora | Um envio que não volta. Depois, uma seta que volta pro começo. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
-| 3 | “Existem plataformas com atividades assim.” | medio-da-professora | Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
-| 4 | “A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela.” | detalhe | Tela real da atividade, sem nenhuma escolha feita. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 5 | “Todo mundo! Aí mais gente vê meu tucano!” | proximo | Tela real. Debinha toca em Todo mundo. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
-| 6 | “Quem você acha que vai conseguir ver essa foto?” | proximo | Tela real. O botão Todo mundo marcado, antes do recado. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Exemplo |
-| 7 | “Repara no que a atividade fez.” | detalhe | Tela real com o recado da atividade. Aproximar da lista de quem vê. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 8 | “Gente que eu nem conheço? Então não. Só a turma!” | proximo | Tela real. A lista agora só tem a turma. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
-| 9 | “Depois vem outra foto, e agora o Dedé aparece junto.” | detalhe | Tela real da segunda rodada, com o pedido do Dedé. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
-| 10 | “Eu tiro ele da foto, ué. O tucano fica!” | proximo | Tela real. A foto fica só com a Debinha e o desenho. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
-| 11 | “Reparou que o Júlio nem apareceu?” | medio-da-professora | Rever a primeira escolha e a última. Ao fundo, Júlio trabalha na mesa. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
-| 12 | “E como é que você escolhe?” | medio-da-professora | As três coisas, uma por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 13 | “E olha mais uma.” | medio-da-professora | Um escudo ao lado de um balão de conversa. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Passo a passo |
-| 14 | “Na primeira vez, faz com ele.” | medio-da-professora | Os três momentos, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 15 | “Com um filho adolescente, deixa o aplicativo arrumado com ele.” | medio-da-professora | Uma tela de configurações, com duas escolhas feitas. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
-| 16 | “Daí em diante, a sua parte é acompanhar de longe.” | medio-da-professora | Helena fala de perto. Um celular descansa na mesa. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Passo a passo |
-| 17 | “No fim do dia ou no fim de semana, puxa o assunto.” | medio-da-professora | Um calendário e um balão de conversa. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
-| 18 | “Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.” | medio-da-professora | A tela da atividade e uma estrela. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
-| 19 | “A sua parte é escolher bem, acompanhar de longe e querer saber.” | medio-da-professora | As duas partes aparecem lado a lado. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 20 | “E sabe como você percebe que deu certo?” | medio-da-professora | Terminar com o celular na mão da criança, ainda sem enviar. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 21 | “Agora olha os três jeitos juntos.” | medio-da-professora | Os três exemplos lado a lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
-| 22 | “Nos três, quem pensou em quem tava do outro lado foi o filho.” | medio-da-professora | Helena fala de perto. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
-| 23 | “E quando ele faz uma pergunta e ninguém em casa sabe a resposta?” | medio-da-professora | Terminar com um ponto de interrogação ao lado de um avião de papel. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 1 | “E quando não dá pra sentar do lado nem pra dar uma pista?” | medio-da-professora | Um relógio e um celular na mesa. Ao fundo, Júlio trabalha. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 2 | “Só que, numa conversa pela tela, essa ajuda precisa chegar antes.” | medio-da-professora | Um envio que não volta. Depois, uma seta que volta pro começo. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 3 | “É que nem andar de bicicleta.” | medio-da-professora | Uma bicicleta de criança numa praça. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 4 | “Existem plataformas com atividades assim.” | medio-da-professora | Mostrar só a marca do aplicativo, inteira, por dois segundos. Depois, a tela da atividade. A narração não diz o nome nem de quem é o aplicativo. A marca continua pequena num canto até o fim da demonstração. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Exemplo |
+| 5 | “A Debinha desenhou um tucano e quer mostrar a foto só pra quem estuda com ela.” | detalhe | Tela real da atividade, sem nenhuma escolha feita. Destacar um botão por vez. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 6 | “Todo mundo! Aí mais gente vê meu tucano!” | proximo | Tela real. Debinha toca em Todo mundo. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 7 | “Se você tivesse do lado dela, o que ia dizer agora?” | proximo | Tela real. O botão Todo mundo marcado, antes do recado. Pausa de 4 s após a fala. | Helena narra fora de quadro. Júlio e Debinha em cena | Tudo, sem pista ou som | Exemplo |
+| 8 | “Só que você não tá.” | detalhe | Tela real com o recado da atividade. Aproximar da fila de rostos e parar na interrogação. | Helena narra fora de quadro. Júlio e Debinha em cena | Cenário e objetos fora do gesto | Exemplo |
+| 9 | “Gente que eu nem conheço? Então não. Só a turma!” | proximo | Tela real. Debinha troca pra Turma. A interrogação some da fila. | Debinha fala. Só a boca de quem fala se move. | Boca dos ouvintes | Exemplo |
+| 10 | “Reparou que o Júlio nem apareceu?” | medio-da-professora | Rever a primeira escolha e a última. Ao fundo, Júlio trabalha na mesa. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Explicação |
+| 11 | “E agora ela tem uma pergunta pra levar pra foto de verdade.” | medio-da-professora | A pergunta aparece ao lado de uma foto que ainda não foi enviada. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 12 | “E a tela fez a parte dela.” | medio-da-professora | A escolha volta pro começo. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Explicação |
+| 13 | “Toma cuidado com o que você manda, hein?” | medio-da-professora | Um balão com um ponto de interrogação. | Helena em pensar, neutra | Cenário e objetos fora do gesto | Comparação |
+| 14 | “No treino, ela enxerga.” | medio-da-professora | Os rostos aparecem embaixo da foto, um por um. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Comparação |
+| 15 | “Na sua casa, fica assim.” | medio-da-professora | Primeiro, a foto, o áudio e o desenho. Depois, as três coisas, uma por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 16 | “Depois, na primeira vez, faz com ele.” | medio-da-professora | Os três momentos, um por vez. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 17 | “Daí em diante, a sua parte é acompanhar de longe.” | medio-da-professora | Um calendário e um balão de conversa. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Passo a passo |
+| 18 | “Aí o seu cuidado continua.” | medio-da-professora | Um escudo ao lado de um balão de conversa. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 19 | “Com um filho adolescente, abram as configurações juntos, uma vez, e escolham quem pode ver as fotos e quem pode mandar mensagem.” | medio-da-professora | Uma tela de configurações, com duas escolhas feitas. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Aplicação |
+| 20 | “Então, guarda assim. Quando você não pode tá do lado, escolhe uma atividade em que seu filho treina antes de mandar de verdade.” | medio-da-professora | A tela da atividade e uma estrela. | Helena em apresentar, satisfeita | Cenário e objetos fora do gesto | Fechamento |
+| 21 | “A sua parte é escolher bem e conversar depois.” | medio-da-professora | As duas partes aparecem lado a lado. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 22 | “E sabe como você percebe que deu certo?” | medio-da-professora | Terminar com o celular na mão da criança, ainda sem enviar. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 23 | “Agora olha os três jeitos juntos.” | medio-da-professora | Os três exemplos lado a lado. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
+| 24 | “Nos três, quem pensou em quem tava do outro lado foi o filho.” | medio-da-professora | Helena fala de perto. | Helena em apresentar, atencao | Cenário e objetos fora do gesto | Fechamento |
+| 25 | “E quando ele faz uma pergunta e ninguém em casa sabe a resposta?” | medio-da-professora | Terminar com um ponto de interrogação ao lado de um avião de papel. | Helena em apresentar, neutra | Cenário e objetos fora do gesto | Fechamento |
 
 **Exemplos que a Helena propõe ao público.** Os diálogos da família têm vozes próprias.
 
-- Linha 17. “Quem te mandou a coisa mais engraçada hoje?”
-- Linha 17. “E a foto do tucano, quem é que pôde ver?”
-- Linha 17. “Teve alguma mensagem em que você pensou duas vezes?”
-- Linha 20. “Você deixa eu mostrar essa?”
-- Linha 23. “não sei”
-- Linha 23. “Quem tá do outro lado?”
+- Linha 11. “Quem vai ver isso?”
+- Linha 13. “Toma cuidado com o que você manda, hein?”
+- Linha 17. “Quem é que podia ver a foto do tucano?”
+- Linha 17. “E se fosse uma foto sua, pra quem você mandava?”
+- Linha 22. “Peraí, quem é que vai ver isso?”
+- Linha 25. “não sei”
+- Linha 25. “Quem tá do outro lado?”
 
 **Debinha** “Todo mundo! Aí mais gente vê meu tucano!”
 
 **Debinha** “Gente que eu nem conheço? Então não. Só a turma!”
-
-**Debinha** “Eu tiro ele da foto, ué. O tucano fica!”
 
 **Último quadro.** Terminar com um ponto de interrogação ao lado de um avião de papel.

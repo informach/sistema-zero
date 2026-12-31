@@ -382,11 +382,15 @@ Parte 3 · Explicação · [Ensaiar](ensaio.html#6-23)
 
 **Helena**
 
-Agora, o terceiro jeito. Um dia, seu filho vai mandar uma mensagem ou uma foto sem você por perto. E tudo bem, não dá mesmo pra ficar do lado toda hora.
+E quando não dá pra sentar do lado nem pra dar uma pista? Aí entra o terceiro jeito. Você escolhe uma atividade que orienta, e é ela que ajuda seu filho no seu lugar.
 
 **Helena**
 
-O que dá pra fazer é deixar ele treinar antes, numa atividade que orienta. Na conversa de verdade, mandou, já foi. No treino, ele escolhe, vê o que aconteceu e tenta de outro jeito, sem nenhuma foto de verdade sair do celular.
+Só que, numa conversa pela tela, essa ajuda precisa chegar antes. Na mensagem de verdade, ele aperta o botão e mandou, já foi. Então ele treina primeiro com uma foto de mentirinha. Se errar, é só tentar de novo.
+
+**Helena**
+
+É que nem andar de bicicleta. Primeiro na pracinha, depois na rua.
 
 ## 24. A foto do tucano
 
@@ -398,7 +402,7 @@ Existem plataformas com atividades assim. Olha essa aqui.
 
 **Helena narra**
 
-A Debinha quer mostrar uma foto dela, com o tucano que desenhou, só pra quem estuda com ela. Dá pra escolher entre só ela, a turma ou todo mundo.
+A Debinha desenhou um tucano e quer mostrar a foto só pra quem estuda com ela. Agora ela escolhe quem pode ver. Só ela, a turma ou todo mundo.
 
 **Debinha**
 
@@ -406,25 +410,17 @@ Todo mundo! Aí mais gente vê meu tucano!
 
 **Helena narra**
 
-Quem você acha que vai conseguir ver essa foto?
+Se você tivesse do lado dela, o que ia dizer agora?
 
 Esperar 4 segundos em silêncio.
 
 **Helena narra**
 
-Repara no que a atividade fez. Mostrou quem ia ver a foto e avisou que, com aquele botão, gente de fora também vê. E deixou a Debinha escolher de novo.
+Só que você não tá. Olha quem fala no seu lugar. A atividade mostra os rostos de quem ia ver a foto e avisa que gente de fora também vê. É essa interrogação aqui, no fim da fila.
 
 **Debinha**
 
 Gente que eu nem conheço? Então não. Só a turma!
-
-**Helena narra**
-
-Depois vem outra foto, e agora o Dedé aparece junto. Só que ele pediu pra não ser mostrado.
-
-**Debinha**
-
-Eu tiro ele da foto, ué. O tucano fica!
 
 ## 25. Quem ajudou a Debinha?
 
@@ -432,43 +428,55 @@ Parte 3 · Explicação · [Ensaiar](ensaio.html#6-25)
 
 **Helena**
 
-Reparou que o Júlio nem apareceu? A atividade mostrou o que ia acontecer, e a Debinha mudou de ideia sozinha. Pensou em quem ia ver e respeitou o pedido do irmão. É uma escolha que ela vai fazer muitas vezes na vida.
-
-## 26. Como escolher uma atividade assim?
-
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-26)
+Reparou que o Júlio nem apareceu? Quem deu a pista foi a atividade. Ela mostrou o que ia acontecer e deixou a Debinha escolher de novo. Quem pensou e decidiu foi a Debinha.
 
 **Helena**
 
-E como é que você escolhe? Começa pelo que ele já gosta de mandar. Foto, áudio, desenho. E faz uma rodada você mesmo, olhando aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
+E agora ela tem uma pergunta pra levar pra foto de verdade. “Quem vai ver isso?” Parar pra pensar antes de apertar é aquele freio de novo, o controle inibitório. Ela vai usar isso a vida inteira, em cada foto e em cada mensagem.
 
 **Helena**
 
-E olha mais uma. Treino bom não tem desconhecido do outro lado. Confere se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.
+E a tela fez a parte dela. Deixou a Debinha errar e tentar de novo, sem nenhuma foto de verdade sair do celular.
 
-## 27. A primeira vez e as outras
+## 26. E se eu só falar “toma cuidado”?
 
-Parte 3 · Aplicação · [Ensaiar](ensaio.html#6-27)
-
-**Helena**
-
-Na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continua por perto. Se já consegue, pode deixar seguir sozinho. Já na conversa de verdade, com os pequenos, é você que escolhe com quem eles falam.
+Parte 3 · Comparação · [Ensaiar](ensaio.html#6-26)
 
 **Helena**
 
-Com um filho adolescente, deixa o aplicativo arrumado com ele. Abram as configurações uma vez e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.
-
-## 28. Como acompanhar de longe?
-
-Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-28)
+“Toma cuidado com o que você manda, hein?” A gente fala isso, e tá certo. Só que, pra criança, fica uma dúvida. Cuidado com o quê?
 
 **Helena**
 
-Daí em diante, a sua parte é acompanhar de longe. É saber com quem ele conversa e querer ouvir as novidades.
+No treino, ela enxerga. Aperta um botão, e aparecem os rostos de quem ia receber. Aí ela entende do que você tava falando.
+
+## 27. Como fazer isso na sua casa?
+
+Parte 3 · Passo a passo · [Ensaiar](ensaio.html#6-27)
 
 **Helena**
 
-No fim do dia ou no fim de semana, puxa o assunto. “Quem te mandou a coisa mais engraçada hoje?” “E a foto do tucano, quem é que pôde ver?” “Teve alguma mensagem em que você pensou duas vezes?” Quando você pergunta com gosto, ele conta até o que você não perguntou.
+Na sua casa, fica assim. Primeiro, escolhe uma atividade em que ele treina mandar foto, recado ou áudio. Faz uma rodada você mesmo e olha aquelas três coisas. O que ele precisa descobrir, o que acontece quando ele erra e o que aparece quando ele pede ajuda.
+
+**Helena**
+
+Depois, na primeira vez, faz com ele. Se ele é pequeno ou ainda não dá conta, continua por perto. Quando já der, deixa seguir sozinho.
+
+**Helena**
+
+Daí em diante, a sua parte é acompanhar de longe. No fim do dia ou no fim de semana, puxa o assunto. “Quem é que podia ver a foto do tucano?” “E se fosse uma foto sua, pra quem você mandava?” Ele te conta o que pensou, e vocês já combinam como vai ser na conversa de verdade.
+
+## 28. E na conversa de verdade?
+
+Parte 3 · Aplicação · [Ensaiar](ensaio.html#6-28)
+
+**Helena**
+
+Aí o seu cuidado continua. Com os pequenos, é você que escolhe com quem eles falam. E olha se o aplicativo não abre conversa com estranhos nem pede foto, telefone ou endereço.
+
+**Helena**
+
+Com um filho adolescente, abram as configurações juntos, uma vez, e escolham quem pode ver as fotos e quem pode mandar mensagem. Aquilo fica ali, ajudando a proteger, quando você não tá.
 
 ## 29. Treinar antes de mandar, em poucas palavras
 
@@ -476,15 +484,15 @@ Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-29)
 
 **Helena**
 
-Então, guarda assim. Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.
+Então, guarda assim. Quando você não pode tá do lado, escolhe uma atividade em que seu filho treina antes de mandar de verdade.
 
 **Helena**
 
-A sua parte é escolher bem, acompanhar de longe e querer saber. A parte dele é pensar em quem vai receber e decidir.
+A sua parte é escolher bem e conversar depois. A parte dele é pensar em quem vai receber e decidir.
 
 **Helena**
 
-E sabe como você percebe que deu certo? Quando ele vai mandar uma foto e pergunta antes “Você deixa eu mostrar essa?”
+E sabe como você percebe que deu certo? Quando ele vai mandar uma foto, para e pergunta “Peraí, quem é que vai ver isso?”
 
 ## 30. Os três jeitos numa conversa
 
@@ -492,7 +500,7 @@ Parte 3 · Fechamento · [Ensaiar](ensaio.html#6-30)
 
 **Helena**
 
-Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio emprestou as mãos. Na mensagem pro Léo, ele deixou uma pista e voltou pra louça. Na foto do tucano, quem orientou foi a atividade, e a conversa ficou pra depois.
+Agora olha os três jeitos juntos. Na chamada com a avó, o Júlio sentou do lado e emprestou as mãos. Na mensagem pro Léo, ele deu uma pista e voltou pra louça. Na foto do tucano, ele nem tava ali, e quem deu a pista foi a atividade.
 
 **Helena**
 

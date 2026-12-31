@@ -4124,7 +4124,7 @@
     "id": "c6-escolher",
     "n": 6,
     "title": "Treinar antes de mandar",
-    "lead": "O **terceiro jeito** é escolher uma atividade em que ele treina, sem nenhuma foto de verdade sair do celular.",
+    "lead": "O **terceiro jeito** é pra quando você não tá perto. Você escolhe uma atividade que orienta, e ele treina antes com uma foto de mentirinha.",
     "blocos": [
       {
         "t": "comparar",
@@ -4132,12 +4132,12 @@
           {
             "selo": "Na conversa de verdade",
             "texto": "Mandou, já foi. Não dá pra voltar atrás.",
-            "desenho": "telefone"
+            "desenho": "fotofoi"
           },
           {
             "selo": "No treino",
             "texto": "Ele escolhe, vê o que aconteceu e tenta de outro jeito.",
-            "desenho": "volta",
+            "desenho": "fotovolta",
             "bom": true
           }
         ]
@@ -4216,7 +4216,7 @@
           [
             "foto-protegida",
             "E respeita o irmão",
-            "O Dedé pediu pra não aparecer. Ela tira ele da foto e o tucano fica."
+            "Na rodada seguinte, o Dedé pediu pra não aparecer. Ela tira ele da foto e o tucano fica."
           ]
         ]
       },
@@ -4258,11 +4258,15 @@
         "colunas": "tres",
         "itens": [
           ["fala", "“Quem te mandou a coisa mais engraçada hoje?”", "Ele conta com quem conversa."],
-          ["foto", "“E a foto do tucano, quem é que pôde ver?”", "Ele explica a escolha dele."],
+          [
+            "fototucano",
+            "“E a foto do tucano, quem é que pôde ver?”",
+            "Ele explica a escolha dele."
+          ],
           [
             "relogio",
-            "“Teve mensagem em que você pensou duas vezes?”",
-            "Ele percebe o próprio freio."
+            "“E se fosse uma foto sua, pra quem você mandava?”",
+            "Ele leva a ideia pra foto de verdade."
           ]
         ]
       },
@@ -4274,10 +4278,10 @@
       },
       {
         "t": "guarda",
-        "texto": "Escolher uma atividade que orienta é deixar seu filho treinar antes, num lugar onde errar não machuca ninguém.",
-        "sua": "Escolher bem, acompanhar de longe e querer saber.",
+        "texto": "Quando você não pode tá do lado, escolha uma atividade em que seu filho treina antes de mandar de verdade.",
+        "sua": "Escolher bem e conversar depois.",
         "dele": "Pensar em quem vai receber e decidir.",
-        "sinal": "Deu certo quando ele vai mandar uma foto e pergunta antes “Você deixa eu mostrar essa?”"
+        "sinal": "Deu certo quando ele vai mandar uma foto, para e pergunta “Peraí, quem é que vai ver isso?”"
       }
     ],
     "fields": [],
