@@ -1,7 +1,13 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { desde, ItemDoMenu, MenuAberto, passo } from '@sistemazero/member-shell/components/kids'
+import {
+  BotaoDeAbertura,
+  desde,
+  ItemDoMenu,
+  MenuAberto,
+  passo,
+} from '@sistemazero/member-shell/components/kids'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import {
   Award,
@@ -268,14 +274,14 @@ export function MenuDaConta({
   const gatilho = {
     'aria-haspopup': 'dialog',
     'aria-expanded': aberta === 'menu',
-    onClick: () => setAberta('menu'),
+    onAbrir: () => setAberta('menu'),
   } as const
   return (
     <div ref={lugar} className="shrink-0">
       {no === 'menu' ? (
         <ItemDoMenu
           {...gatilho}
-          como="button"
+          como={BotaoDeAbertura}
           className="kz-menu__item--pessoa"
           figura={
             <Rosto user={user} foto={foto} className="size-[calc(var(--fx-ladrilho)*1.05)]" />
@@ -286,9 +292,8 @@ export function MenuDaConta({
           {faixaNome || linhas[0] ? <small>{faixaNome ?? linhas[0]}</small> : null}
         </ItemDoMenu>
       ) : (
-        <button
+        <BotaoDeAbertura
           {...gatilho}
-          type="button"
           aria-label={`Menu da conta, ${nome}`}
           className="flex rounded-full"
         >
@@ -297,7 +302,7 @@ export function MenuDaConta({
             foto={foto}
             className={faixa === 'faisca' ? 'size-11 sm:max-lg:size-13' : 'size-11'}
           />
-        </button>
+        </BotaoDeAbertura>
       )}
       {/* No `<body>`: dentro do menu, a janela sumiria junto com ele quando o tablet gira. */}
       {aberta ? createPortal(janelas[aberta](), document.body) : null}

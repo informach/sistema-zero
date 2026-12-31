@@ -10,10 +10,10 @@ import type { objetosDaIlha } from '../ilhas/objetos'
 import { type abrirLivro, ponteAberta } from '../jornada'
 import * as A from '../motor'
 import { montarRecantos } from '../recantos'
-import { pincel2D } from '../recursos/canvas'
+import { pincel2D, texturaDeCor } from '../recursos/canvas'
 import { pomar } from '../regras/entorno'
 import type { abrirSinais } from '../sinais'
-import { montarAgua } from '../superficie'
+import { montarAgua, prepararFundos } from '../superficie'
 import type {
   AtracoesDaSessao,
   ColisaoDasIlhas,
@@ -25,6 +25,8 @@ import { cos, sin } from './matematica'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
+  registrarRecurso: import('../recursos/escopo').Escopo['registrar']
+
   atividade: AtividadeAtual
   colisao: ColisaoDasIlhas
   indicadores: IndicadoresLocais
@@ -52,6 +54,7 @@ interface Dependencias {
   solid: C.Solido
 }
 export function prepararTrilha({
+  registrarRecurso,
   atividade,
   colisao,
   indicadores,
@@ -85,15 +88,19 @@ export function prepararTrilha({
     })
     visao.camDirty = true
   }
-  function initExtra() {
+  function* initExtra() {
     lugaresDaIlha.cenario = montarSinais({ scene, land, solid, shape, mesh, cube, paint, sinais })
+    yield 'sinais'
     lugaresDaIlha.recantos = montarRecantos({ scene, land, solid, shape, cube, mesh, paint, livro })
     for (const { x, z } of pomar) {
       macas.push(shape('berry', x, land(x, z) + 0.9, z, 1.12))
     }
     atualizarPomar()
     scene.add(trilha.trail)
+    yield 'recantos'
+    const geometrias = yield* prepararFundos(land)
     visao.aguas = montarAgua({
+      geometrias,
       scene,
       land,
       mesh,
@@ -104,6 +111,7 @@ export function prepararTrilha({
         visao.camDirty = true
       },
     })
+    registrarRecurso(() => visao.aguas.soltar())
     visao.aguas.conectarParque(lugaresDaIlha.parque)
     lugaresDaIlha.canoa = criarCanoa({ scene, shape, land, enquadrar: visao.aguas.enquadrar })
     const pts = []
@@ -117,6 +125,7 @@ export function prepararTrilha({
     )
     scene.add(visao.stars)
 
+    yield 'agua'
     for (const p of A.modulosDaPonte(bridge)) {
       const o = new T.Group()
       o.position.set(p.x, p.y, p.z)
@@ -140,6 +149,7 @@ export function prepararTrilha({
         for (const y of [0.5, 1.1]) cube(o, k, y, 0, 0.1, 0.13, p.comprimento + 0.03, '#ffe3a1')
       }
       consolidate(o, boxGeo, mesh, common)
+      yield 'ponte'
     }
     trilha.beam = mesh(
       new T.SphereGeometry(1.56, 16, 12),
@@ -161,6 +171,7 @@ export function prepararTrilha({
       trilha.tokens.push({ x, z, o, j })
     }
     syncExtra()
+    yield 'consultas'
   }
   function syncExtra() {
     const opened = ponteAberta(g)
@@ -234,8 +245,7 @@ export function prepararTrilha({
         q.lineWidth = 5
         q.strokeText(text, symbol ? 169 : 128, 113)
       }
-      const t = new T.CanvasTexture(c)
-      t.colorSpace = T.SRGBColorSpace
+      const t = texturaDeCor(c)
       if (symbol) {
         const im = new Image()
         im.onload = () => {

@@ -3,7 +3,7 @@
 O host Kids informa a faixa efetiva do perfil ao montar o cliente. O jogo usa o mundo anterior quando a página não fornece essa informação. Quem já jogava também pode entrar nesse mundo pelo menu da aventura.
 
 - `index.tsx` integra a tela ao contexto do jogo. Usa as mesmas permissões, revisão de salvamento, recuperação de conflitos, pausa e limite de tempo. O campo opcional `aventura` mantém os lotes da aventura independentes da Morada anterior. O diário grava os animais descobertos. As capturas de tela ficam na sessão.
-- `motor.ts` seleciona a escala macro e reutiliza os módulos de movimento, geografia, pontes, grade e construção. `ilhas.ts` compõe a tela, a sessão e a carga. O AbortSignal encerra ouvintes, animação e recursos gráficos. A inicialização do WASM pode ser compartilhada. O mundo, a câmera, os comandos e os recursos do avatar pertencem a cada sessão.
+- `fisica/corpo.ts` seleciona a escala macro e os parâmetros da cápsula. `motor.ts` mantém os atalhos de geografia, pontes, grade e construção para o restante da cena. `ilhas.ts` compõe a tela, a sessão e a carga. O AbortSignal encerra ouvintes, animação e recursos gráficos. A inicialização do WASM pode ser compartilhada. O mundo, a câmera, os comandos e os recursos do avatar pertencem a cada sessão.
 - `faixas.ts` define a proposta de cada faixa. Uma mudança de faixa durante a trilha reinicia as placas sem apagar os lotes ou os baús. A ponte já liberada continua aberta.
 - `avatar.ts` usa as peças do avatar da conta. Se a conexão com o catálogo falhar, continua disponível o personagem de partida.
 - `modelos.json` contém os modelos otimizados da versão 3D aprovada, derivados dos pacotes de informach/artes-3d e dos personagens da plataforma. Cada chave identifica uma malha compactada em gzip, codificada em base64, com dimensões, posições, índices, normais e cores. O playground e a publicação separam o material comum e as duas ilhas, com hash e integridade por arquivo. Não há acesso ao GitHub durante o jogo. Os ícones em `icones.json` vêm do Lucide, com a licença nesta pasta.
@@ -23,7 +23,7 @@ A Ilha Faísca oferece as mesmas nove atrações às sete faixas desde o início
 No castelo, a porta central dá acesso ao salão. Entre pelas aberturas laterais ou use Salas para visitar o trono, a biblioteca e a escada. Na passarela, use os controles de caminhada ou toque no piso. A estante usa uma sequência por faixa, com dica opcional e tentativa sem perda dos símbolos corretos.
 
 - A ordem de `atracoes` em `passeios.ts` identifica os selos já salvos. Preserve os índices. As chaves opcionais `brinquedos` e `castelo` ficam dentro de `aventura`. Castelo 1 indica a passagem aberta e 2 indica o tesouro encontrado.
-- `brinquedos.ts` agrupa as partes rígidas por pivô, separa as cestas do modelo de balões e calcula o ponto do passageiro na mesma curva do veículo. As posições salvas permanecem em terra firme.
+- `brinquedos.ts` coordena as fábricas de `parque/`. A montagem agrupa as partes rígidas por pivô, separa as cestas do modelo de balões e calcula o ponto do passageiro na mesma curva do veículo. As posições salvas permanecem em terra firme.
 - Rode `bun test tests/parque.test.ts tests/parque-cena.test.js` em packages/arquipelago para verificar as estações, as trajetórias, as duas câmeras, as pistas e a abertura da passagem. No navegador, confira também o desembarque antecipado, o retorno ao perfil, o movimento na torre e o acesso ao Bosque.
 
 ## Objetos da horta, dos percursos e do piquenique
@@ -141,7 +141,7 @@ Dentro de `packages/arquipelago`, use a versão do Bun da CI e instale o Chromiu
 
 ```sh
 bun run typecheck
-bun test tests/contexto-aventura.test.js tests/migracao-aventura.test.ts tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.js tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.js tests/aguas.test.ts
+bun test tests/contexto-aventura.test.js tests/migracao-aventura.test.ts tests/arquitetura-aventura.test.ts tests/corpos-rapier.test.ts tests/apoios-do-parque.test.js tests/laboratorio-ilhas.test.ts tests/aguas.test.ts
 bun run build
 node node_modules/playwright-core/cli.js install chromium
 ROTA=parque bun run test:aventura
@@ -220,7 +220,7 @@ Para regenerar a reserva, execute `node scripts/gerar-reserva.mjs <pasta>` com a
 
 ### Remada
 
-O casco calcula o movimento e a câmera. O módulo `apresentacao/remada.ts` orienta a pá e posiciona os braços nos encaixes da haste usando os comprimentos reais do esqueleto. A correção é visual e é retirada antes de cada atualização da animação. O modo de movimento reduzido mantém a pegada em repouso. Se a arte do remo mudar, rever o eixo, o centro, a folga no casco e os alcances em `tests/remada.test.ts`. O ensaio `ROTA=canoa` mede a mudança da posição do avatar no modo manual e na retomada do passeio guiado nos três pontos de embarque.
+Em `fisica/remar.ts`, o passo manual e a volta guiada retornam a próxima pose sem consumir o estado recebido. A simulação aplica essa pose uma vez por passo. `fisica/casco.ts` verifica o trecho navegável e amostra a altura nos quatro extremos. `canoa.ts` aplica a pose visual, a remada e a câmera. O módulo `apresentacao/remada.ts` orienta a pá e posiciona os braços nos encaixes da haste usando os comprimentos reais do esqueleto. A correção é visual e é retirada antes de cada atualização da animação. O modo de movimento reduzido mantém a pegada em repouso. Se a arte do remo mudar, rever o eixo, o centro, a folga no casco e os alcances em `tests/remada.test.ts`. O ensaio `ROTA=canoa` mede a mudança da posição do avatar no modo manual e na retomada do passeio guiado nos três pontos de embarque.
 
 ### Conferência antes da homologação em aparelhos
 
@@ -240,6 +240,25 @@ O casco calcula o movimento e a câmera. O módulo `apresentacao/remada.ts` orie
 
 
 ### Verificação da sessão
+
+#### Montagem e encerramento
+
+`ilhas.ts` abre um escopo por perfil. Cada aquisição registra sua liberação em `recursos/escopo.ts`. Falha de montagem e saída cancelam o sinal local antes de percorrer a pilha na ordem inversa. Uma segunda saída é inofensiva. A inicialização do Rapier é compartilhada entre sessões. Cada sessão cria e libera seu próprio mundo.
+
+| Recursos | Responsável e momento da liberação |
+| --- | --- |
+| Nós da tela, ouvintes, áudio, avatar e transferências | O sinal local desliga os adaptadores. `recursos/acervo.ts` encerra o Worker e rejeita a operação interrompida. O avatar que chega tarde é liberado sem substituir o atual. |
+| Animação, captura e temporizador da interface | `sessao/montar.ts` cancela o último RAF e remove a captura. `sessao/execucao.ts` limpa o temporizador e fecha o diálogo. |
+| Mundo WASM e sombra | `sessao/escala-e-cena.ts` registra ambos durante a criação. O mundo só admite sincronização das consultas com zero corpos rígidos. |
+| Água, malhas, materiais, texturas e renderizador | `sessao/trilha.ts` registra a liberação dos mapas dos uniformes. `recursosDaCena.ts` deduplica os recursos da cena, dos quadros e das fontes dos Lumis. O renderizador ativo é liberado por último. |
+
+`sessao/canvas.ts` acompanha a geração WebGL desde a criação da cena. Ao perder o contexto, a montagem espera a restauração antes de avançar. Os dados de CPU continuam disponíveis. O cancelamento libera também a espera. Para exercitar essa passagem no Chromium, compile o cliente e rode `ROTA=contexto LIST=construtor VIS=1 bun run test:aventura`.
+
+Use `node scripts/medir-sessao.mjs` ao revisar os contratos. O relatório conta pares de arquivo e módulo externo à sessão, membros diretos e os campos públicos do primeiro nível de objetos. Tipos da plataforma também entram nessa última soma. Revise contratos acima de 12 membros e considere todos os participantes da operação ao comparar uma extração.
+
+#### Passo e apresentação
+
+`sessao/quadro.ts` agenda a leitura, o avanço, os efeitos e a apresentação. `sessao/exibicao.ts` separa a proximidade de projetos das decisões de redesenho, resolução e câmera. A proximidade continua ativa com o desenho desligado.
 
 O navegador lê os dispositivos, acumula o intervalo e chama `sessao/passo.ts` a 60 Hz. Cada passo consome as entradas, atualiza os cuidados, trata a canoa, prepara os pisos, integra o personagem e resolve projetos, missão e viagem. As regras de conclusão ficam em `regras/atividades.ts`. Somente depois disso `apresentacao/quadro.ts` decide se o desenho pode dormir. A opção local de diagnóstico `semCena` permite testar esse limite.
 
@@ -297,3 +316,23 @@ Use `ILHA=1` para medir movimento no Bosque, `REDUZIR=1` para movimento reduzido
 Cada `medida.json` registra intervalos entre callbacks de animação, custos dos quadros do jogo, métricas do DOM, tarefas longas, recursos e passos descartados. O indicador `custosLimitados` informa quando a janela dos custos internos atingiu 1.800 amostras. Os intervalos do navegador cobrem toda a medição e não garantem apresentação física na tela. GPU sem consulta válida fica sem amostras. A coleta de lixo forçada pertence ao ensaio separado de viagens.
 
 Em `comparacao.json`, a variação é a mediana das diferenças relativas de cada par. Investigue quando superar tanto 5% quanto o desvio absoluto mediano relativo da base. Confira também o pior valor e os limites em milissegundos. A ausência de regressão relativa não comprova que o aparelho alcançou a meta. Reduza `PARES`, `AQUECER` e `MEDIR` apenas para conferir a instrumentação.
+
+## Registro de aceite
+
+O parque separa primitivas, montagem dos volumes, câmera e fábricas por atração. As duas atrações sobre trilhos compartilham a fábrica. Em `oficinas/`, `abrir.ts` valida o projeto antes de trocar a cena, `acoes.ts` encaminha comandos, `quadro.ts` simula a atividade e `proximidade.ts` produz pistas. O editor de lote usa `construcao/comandos.ts` e `alteracao.ts` para validar a proposta antes de gravar o histórico.
+
+Em localhost ou nos hosts de staging autorizados em `diagnostico/ativacao.ts`, use `?depurarIlhas=1` e o botão **Formas**. A linha laranja mede uma consulta vertical independente da decisão de apoio. O segmento verde marca o apoio registrado, o vermelho mostra a normal, o branco projeta 250 ms de velocidade e a cruz rosa identifica um sensor. As amostras azuis comparam o leito com o nível de nado. Massa e forças externas em unidades SI ficam nos testes da bancada Rapier. Os registros de diagnóstico não devem conter identificação ou dados de contas.
+
+`node playground/relatorio-aventura.mjs` produz 66 linhas. Para anexar decisões, forneça uma lista JSON em `ACEITE`. Use os IDs F01 a F20, R01 a R14 e C01 a C32, estes últimos na ordem dos critérios do catálogo. Exemplo de entrada para uma verificação em aberto:
+
+```json
+[{"id":"R13","resultado":"pendente","teste":"Sessão de 45 minutos","dispositivo":"Chromium local","versao":"local","evidencia":"viagens.log","justificativa":"Falta medir a sessão inteira no aparelho de referência"}]
+```
+
+Aceitam-se `aprovado`, `falhou`, `pendente` e `inaplicável`. Justifique todas as decisões exceto aprovações. A CI exige que a versão informada coincida com `GITHUB_SHA`. Ausência de registro deixa o item pendente. O resumo de baterias é independente da tabela individual.
+
+```sh
+ROTA=progresso LIST=construtor SEM_CENA=1 bun run test:aventura
+ROTA=reversao DIST_ANTERIOR="$BASE" LIST=faisca bun run test:aventura
+ACEITE=.cache/aceite.json node playground/relatorio-aventura.mjs > .cache/relatorio.md
+```

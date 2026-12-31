@@ -18,6 +18,7 @@ interface Dependencias {
   island: (z?: number) => 0 | 1
   mov: ReturnType<typeof criarMovimento>
   user: C.Jogador
+  chegar: (x: number, z: number, alcance?: number) => C.Ponto | null
   irDireto: (x: number, z: number) => void
   levar: (x: number, z: number) => void
   place: (x: number, z: number, view?: number) => void
@@ -35,6 +36,7 @@ export function acaoAgua({
   island,
   mov,
   user,
+  chegar,
   irDireto,
   levar,
   place,
@@ -77,7 +79,10 @@ export function acaoAgua({
         return
       }
       if (mov.margemSegura && island(mov.margemSegura.z) === island()) {
-        place(mov.margemSegura.x, mov.margemSegura.z, mov.margemSegura.yaw)
+        const { x, z, yaw } = mov.margemSegura
+        const margem = chegar(x, z, 3)
+        if (!margem) return
+        place(margem.x, margem.z, yaw)
         proximity(true)
         remember()
         return

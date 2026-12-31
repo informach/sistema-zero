@@ -10,6 +10,7 @@ import {
   useConfirmarQueEVoce,
 } from '@/components/familia/confirmar/confirmar-dialogo'
 import { aquiAgora, confirmarHref } from '@/lib/confirmar'
+import { useInterativo } from '@/lib/use-interativo'
 import type { LearnerRemovalClient } from './removal-client'
 import { useLearnerRemoval } from './use-learner-removal'
 
@@ -29,6 +30,7 @@ export function LearnerRemovalPanel({
   /** O nome da criança, para o "Você pediu" do "Confirme que é você". */
   name?: string | null
 }) {
+  const pronto = useInterativo()
   const flow = useLearnerRemoval(scope, client)
   const [open, setOpen] = useState(false),
     [understood, setUnderstood] = useState(false)
@@ -109,7 +111,7 @@ export function LearnerRemovalPanel({
         <Button
           className="min-h-11 rounded-full px-4"
           variant="secondary"
-          disabled={flow.busy}
+          disabled={!pronto || flow.busy}
           onClick={() => {
             setUltimo('cancel')
             void flow.write('cancel', removal.operationId)
@@ -137,7 +139,7 @@ export function LearnerRemovalPanel({
       <Button
         className="min-h-11 rounded-full px-4"
         variant="secondary"
-        disabled={flow.busy}
+        disabled={!pronto || flow.busy}
         onClick={() => {
           setOpen(false)
           setUnderstood(false)
@@ -154,7 +156,11 @@ export function LearnerRemovalPanel({
         title={title}
         footer={
           <div className="flex flex-wrap justify-end gap-2 [&_button]:min-h-11 [&_button]:rounded-full [&_button]:px-4">
-            <Button variant="secondary" disabled={flow.busy} onClick={() => setOpen(false)}>
+            <Button
+              variant="secondary"
+              disabled={!pronto || flow.busy}
+              onClick={() => setOpen(false)}
+            >
               Voltar
             </Button>
             <Button
@@ -179,7 +185,7 @@ export function LearnerRemovalPanel({
           <input
             type="checkbox"
             checked={understood}
-            disabled={flow.busy}
+            disabled={!pronto || flow.busy}
             onChange={(event) => setUnderstood(event.target.checked)}
           />
           <span>Entendi o prazo de 7 dias e que não há volta após o início do apagamento.</span>

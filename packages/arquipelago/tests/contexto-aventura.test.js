@@ -37,7 +37,12 @@ test('o avatar preserva as peças ao perder WebGL e recria a textura de ossos se
   }
   // Ao sair, apenas o adaptador de avatar libera os seus recursos.
   esqueleto.computeBoneTexture()
-  liberarCena(grupo, {})
+  const exclusivo = new Skeleton([new Bone()])
+  exclusivo.computeBoneTexture()
+  const fonte = new SkinnedMesh()
+  fonte.bind(exclusivo)
+  liberarCena(grupo, {}, 'saida', [fonte])
+  expect(exclusivo.boneTexture).toBeNull()
   expect(esqueleto.boneTexture).not.toBeNull()
   expect(removidos).toHaveLength(6)
   esqueleto.dispose()

@@ -82,3 +82,11 @@ e ele só é marcado quando passa pela definição de pronto abaixo.
 - Uma entrega por vez por área de arquivos; trabalhos em paralelo só em pastas diferentes.
 - O que a outra sessão cuida (deploy, Railway, gateway, menu e cartão dos pais) não é tocado aqui.
 - Cada ajuste anotado na revisão vira item na página de acompanhamento, para não se perder.
+
+## Decisões de engenharia das ilhas e do clássico
+
+- **Física.** Em ambos os mundos, o controlador decide posição, contato e velocidade. Desenho, câmera e som consomem o resultado. A Aventura usa colisores avulsos. Apenas a bancada das ilhas integra caixas dinâmicas. O clássico mantém seus corpos no mundo do React Three Rapier.
+- **Tempo.** Compartilhar o passo em segundos, os percentis e o orçamento por quadro em `src/engine`. Cada mundo conserva o próprio agendador. Pausa e troca de mundo invalidam o saldo anterior. Medir antes de extrair um pacote compartilhado.
+- **Residência.** A sessão das ilhas é dona dos lotes, recursos compartilhados e Worker. Ocultar uma região preserva as referências comuns. Descartar no encerramento e comparar a mesma margem nas viagens 5/15/25 e 10/20/30.
+- **Persistência.** O rascunho de oficina, a obra publicada e a casa da Morada têm ciclos distintos. Validar antes de alterar o histórico. Manter perfil, revisão, permissões e confirmação do host na fronteira de salvamento. Verificar leitura e nova gravação pelo cliente anterior.
+- **Dependências.** O verificador do TypeScript percorre tipos, valores, reexportações e cargas dinâmicas. As referências circulares de tipo anteriores do clássico estão delimitadas em `scripts/fronteiras.mjs`. Não ampliar esses grupos. Manter o diagnóstico e o cliente clássico fora do carregamento inicial.

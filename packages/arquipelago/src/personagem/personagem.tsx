@@ -1,16 +1,12 @@
-import { useFrame } from '@react-three/fiber'
 import {
   CapsuleCollider,
   type RapierCollider,
-  type RapierRigidBody,
   RigidBody,
   useBeforePhysicsStep,
-  useRapier,
 } from '@react-three/rapier'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { type Group, MathUtils } from 'three'
-import { type LugarDeDescanso, useEstado, useJogo } from '../estado/contexto'
-import { lojaDoFarol } from '../estado/farol'
+import type { Group } from 'three'
+import { useEstado, useJogo } from '../estado/contexto'
 import { GRUPO_DE_NINGUEM } from '../mundo/grupos'
 import { maisPerto } from '../mundo/interativos'
 import { IrTocando } from '../mundo/ir-tocando'
@@ -24,18 +20,14 @@ import {
 } from '../mundo/medidas'
 import { DESCER_DO_BALAO, podeDescerDoBalao } from '../sistemas/balao'
 import { comLanterna } from '../sistemas/borroes'
-import { CIPO, type Ponto } from '../sistemas/cipo'
+import type { Ponto } from '../sistemas/cipo'
 import { CORPO } from '../sistemas/corpo'
 import { AVISO_DA_CORRENTEZA, CORRENTEZA } from '../sistemas/correnteza'
-import { ESCALADA } from '../sistemas/escalada'
-import { corpoQueSegura } from '../sistemas/espaco-dos-bichos'
 import {
-  alturaNaSela,
   comecarGesto,
   criarGestoEmAndamento,
   type ObjetoDoGesto,
   passoDoGesto,
-  progressoDoGesto,
   selaBaixa,
 } from '../sistemas/gestos'
 import { comandoCancela, passoDaIda } from '../sistemas/ir-tocando'
@@ -44,27 +36,8 @@ import {
   DURACAO_DO_CLIPE,
   type EntradaDaLocomocao,
 } from '../sistemas/locomocao'
-import {
-  avancoNaParede,
-  avancoNoEmpurrao,
-  type ComoSeEmpurra,
-  comoSeEmpurra,
-  DESENHO_NA_AGUA,
-  desenhoPenduradoNaBorda,
-  jeitoDeEmpurrar,
-} from '../sistemas/lugares-dos-clipes'
-import { mostrarAvatarNoMergulho } from '../sistemas/mergulho'
-import {
-  type AvisoDeModo,
-  atenderPedido,
-  criarEstadoDoCorpo,
-  type EntradaDoPasso,
-  MODOS,
-  mudarModo,
-} from '../sistemas/modos'
-import { BORDA } from '../sistemas/modos/borda'
-import { passoComColisao } from '../sistemas/modos/colisao'
-import { inclinacaoNoDesenho } from '../sistemas/modos/equilibrio'
+import { type ComoSeEmpurra, comoSeEmpurra, jeitoDeEmpurrar } from '../sistemas/lugares-dos-clipes'
+import { criarEstadoDoCorpo, type EntradaDoPasso } from '../sistemas/modos'
 import { MONTARIA } from '../sistemas/montaria'
 import { ritmo } from '../sistemas/necessidades'
 import { comPatins } from '../sistemas/patins'
@@ -72,37 +45,19 @@ import { jogoPausado } from '../sistemas/pausa'
 import { temPlanador } from '../sistemas/planador'
 import { falaDaSaida, obraVisivel, saiuDaVisita } from '../sistemas/visitas'
 import { AvatarDoJogo } from './avatar-do-jogo'
-import { CORDA_NO_CORPO, INCLINACAO_NO_CIPO } from './bracos'
 import { lugarSeguro } from './chegada-na-casa'
+import { useIntegracaoCinematica } from './integracao-cinematica'
 import { type ApoioDasMaos, apoioDaEscada } from './maos-no-apoio'
-import { AJUSTE_MAXIMO, type AlturaDoChao } from './pes-no-chao'
 import { PlanadorAberto } from './planador-aberto'
-import { criarPoseDoCorpo, pesoVisual } from './pose-do-corpo'
+import { usePoseClassica } from './pose-classica'
 
 const MEIA_ALTURA = CORPO.meiaAltura
 const RAIO = CORPO.raio
 const DO_CENTRO_AO_PE = CORPO.doCentroAoPe
 /** A folga que o controlador do Rapier deixa embaixo da cápsula (`CORPO.folga`). */
 const FOLGA_DO_CONTROLADOR = CORPO.folga
-/** O quanto o avatar inclina para dentro da curva (radianos por radiano/segundo de giro). */
-const INCLINACAO_NA_CURVA = 0.035
-const INCLINACAO_MAXIMA = 0.14
-/** No planador, o corpo pende um pouco para a frente, pendurado na barra (radianos). */
-const INCLINACAO_NO_PLANADOR = 0.25
-/** Pendurada na borda, onde a origem do desenho fica (as mãos do clipe caem na quina). */
-const NA_BORDA = desenhoPenduradoNaBorda(BORDA)
-/** Escalando, quanto o desenho anda para a casca (o corpo fica a raio + folga dela). */
-const AVANCO_NA_CASCA = avancoNaParede(CORPO.raio + ESCALADA.folga)
-/**
- * Empurrando, quanto o desenho anda (recua): a face encosta na cápsula, a raio + folga do meio; o
- * clipe (de pé ou agachada) e o objeto redondo mudam onde a face fica no desenho.
- */
-const avancoNoEmpurraoDe = (objeto: ComoSeEmpurra | null) =>
-  avancoNoEmpurrao(CORPO.raio + FOLGA_DO_CONTROLADOR, objeto)
 /** A sela do dino é baixa o bastante para o montar e o desmontar da arte? (Não: 0,70 m nativos.) */
 const SELA_BAIXA = selaBaixa(MONTARIA.sela)
-/** O peso (kg) com que a criança empurra e pisa o que é dinâmico. */
-const MASSA_DA_CRIANCA = 30
 /** Depois do último contato, os passos de quem empurra seguram isto (s): sem piscar entre passos. */
 const SEGURA_O_EMPURRAO = 0.25
 /**
@@ -119,23 +74,13 @@ export function Personagem({
   interior?: (x: number, z: number) => boolean
 } = {}) {
   const { controle, loja, rastro, interativos, pedidos, movimento } = useJogo()
-  const { noCorpo, centroDesenhado, corpoDesenhado, noMundo } = useMemo(criarPoseDoCorpo, [])
   const calcados = useEstado((s) => comPatins(s.patins, s.salvamento.inventario))
   const lanterna = useEstado((s) => comLanterna(s.lanterna, s.salvamento.inventario))
   const comPlanador = useEstado((s) => temPlanador(s.salvamento))
   const montado = useEstado((s) => s.modo === 'montar')
-  const { world, rapier } = useRapier()
-  const corpo = useRef<RapierRigidBody>(null)
-  const corpoDoPersonagem = corpo
   const colisor = useRef<RapierCollider>(null)
   /** Montada no dino do Vale, o colisor maior (dela com ele) que o controlador usa no lugar do dela. */
   const colisorMontado = useRef<RapierCollider>(null)
-  /** Quanto o desenho está acima do chão por causa da sela (m), para subir e descer suave. */
-  const naSela = useRef(0)
-  /** De 0 (no chão) a 1 (agarrada na casca), para o desenho chegar à casca suave. */
-  const naCasca = useRef(0)
-  /** De 0 a 1, empurrando: o desenho recua para a face do objeto (`avancoNoEmpurraoDe`). */
-  const naEmpurrao = useRef(0)
   const planando = useEstado((s) => s.modo === 'planar')
   const visual = useRef<Group>(null)
   const usosAtendidos = useRef(controle.usar)
@@ -152,11 +97,6 @@ export function Personagem({
   const v = useRef(criarEstadoDoCorpo()).current
   /** O Zappy já avisou da correnteza desde que o jogo abriu. */
   const avisouDaCorrenteza = useRef(false)
-  /** De 0 (de pé) a 1 (no assento ou no colchão), e o último lugar, para o desenho voltar suave. */
-  const emDescanso = useRef(0)
-  /** O quanto o desenho está na água (0 a 1) e pendurado na borda, para a origem dele mudar suave. */
-  const naAgua = useRef(0)
-  const naBorda = useRef(0)
   /** Os acenos dos moradores já respondidos e o quanto falta do aceno dela (s). */
   /** Para onde a ida manda andar agora (escrito a cada passo, sem criar lixo). */
   const rumoDaIda = useRef({ x: 0, z: 0, correr: false }).current
@@ -171,7 +111,6 @@ export function Personagem({
   const empurrando = useRef(0)
   /** O último objeto empurrado (a altura dele escolhe o clipe; `null`: não disse como é). */
   const empurrado = useRef<ComoSeEmpurra | null>(null)
-  const ultimoDescanso = useRef<LugarDeDescanso | null>(null)
   /** O gesto em andamento (`sistemas/gestos`) e o modo do passo anterior (levantar, descer da sela). */
   const [gesto] = useState(() => criarGestoEmAndamento(movimento.gestos))
   const modoAntes = useRef(v.modo)
@@ -225,83 +164,12 @@ export function Personagem({
     [loja, rastro, pedidos, interior],
   )
 
-  // Plataformas cinemáticas carregam o corpo; os bichos seguram o corpo dela (espaço dos bichos).
-  const aceitaColisorDoMundo = useMemo(
-    () => (colisor: RapierCollider) => {
-      const corpo = colisor.parent()
-      // Os colisores do próprio corpo (o dela e o de montada) nunca seguram ele mesmo.
-      if (corpo && corpo.handle === corpoDoPersonagem.current?.handle) return false
-      // Montando, o colisor do dino parado (que some no quadro seguinte) não empurra a sela.
-      if (v.modo === 'montar' && (corpo?.userData as { montaria?: boolean })?.montaria) return false
-      if (v.modo === 'barco' && (corpo?.userData as { barco?: boolean })?.barco) return false
-      // No balão, o cesto parado (que segura quem anda em volta) não segura quem entra nele.
-      if (v.modo === 'balao' && (corpo?.userData as { balao?: boolean })?.balao) return false
-      // Sentado no trenó, o colisor dele (que fica no platô) não segura quem desce.
-      if (v.modo === 'escorregar' && (corpo?.userData as { peca?: string })?.peca === 'treno')
-        return false
-      // Plataformas e pontes cinemáticas carregam; os bichos seguram só no modo chão. ⚠️ Nada de
-      // `corpo.isKinematic()` aqui: dentro da consulta ele lança e o Rapier conta como sólido.
-      return corpoQueSegura(corpo?.userData, v.modo)
-    },
-    [v.modo],
+  const { corpo, integrar, tratarChegada, kcc, chaoDosPes } = useIntegracaoCinematica(
+    colisorMontado,
+    visual,
+    v,
+    modoAntes,
   )
-  // O chão embaixo de cada pé, para o desenho assentar os pés (`pes-no-chao.ts`): um raio para
-  // baixo com o mesmo filtro do controlador (o que segura o corpo é o que o pé pisa).
-  const raioDoPe = useMemo(
-    () => new rapier.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }),
-    [rapier],
-  )
-  const chaoDosPes = useMemo<AlturaDoChao>(
-    () => (x, z, deY) => {
-      raioDoPe.origin.x = x
-      raioDoPe.origin.y = deY
-      raioDoPe.origin.z = z
-      const hit = world.castRay(
-        raioDoPe,
-        AJUSTE_MAXIMO * 3,
-        true,
-        rapier.QueryFilterFlags.EXCLUDE_SENSORS,
-        undefined,
-        undefined,
-        corpoDoPersonagem.current ?? undefined,
-        aceitaColisorDoMundo,
-      )
-      return hit ? deY - hit.timeOfImpact : null
-    },
-    [world, rapier, raioDoPe, aceitaColisorDoMundo],
-  )
-  const kcc = useMemo(() => {
-    const c = world.createCharacterController(FOLGA_DO_CONTROLADOR)
-    c.enableAutostep(CORPO.degrau, 0.25, true)
-    c.enableSnapToGround(CORPO.grudaAte)
-    c.setMaxSlopeClimbAngle(MathUtils.degToRad(CORPO.sobeAte))
-    c.setMinSlopeSlideAngle(MathUtils.degToRad(CORPO.escorregaAcimaDe))
-    // Empurra o que é dinâmico (o tronco do lago) com o peso de uma criança: andando contra, ele
-    // desliza; em pé numa ponta, ele afunda daquele lado.
-    c.setApplyImpulsesToDynamicBodies(true)
-    c.setCharacterMass(MASSA_DA_CRIANCA)
-    return c
-  }, [world])
-  useEffect(() => () => world.removeCharacterController(kcc), [world, kcc])
-  // No cipó, sem subir degrau nem grudar no chão: o balanço passa a `folgaDosPes` do chão, e o
-  // grudar puxaria o corpo para baixo (o jogo acharia que bateu e frearia o balanço).
-  const kccNoCipo = useMemo(() => {
-    const c = world.createCharacterController(FOLGA_DO_CONTROLADOR)
-    c.setApplyImpulsesToDynamicBodies(false)
-    return c
-  }, [world])
-  useEffect(() => () => world.removeCharacterController(kccNoCipo), [world, kccNoCipo])
-
-  // Quando o modo muda: a loja (a dica e os botões).
-  const aviso = useMemo<AvisoDeModo>(
-    () => (modo) => {
-      movimento.modo = modo
-      loja.getState().definirModo(modo)
-      loja.getState().definirDescanso(modo === 'descanso' ? (v.descanso?.jeito ?? null) : null)
-    },
-    [movimento, loja, v],
-  )
-
   /** O que chega a cada passo (um objeto só, reescrito: o laço da física não aloca). */
   const entrada = useRef<EntradaDoPasso>({
     dt: PASSO_DA_FISICA,
@@ -337,32 +205,7 @@ export function Personagem({
     const agora = performance.now()
     const parado = jogoPausado(estado)
 
-    if (pedidos.teleporte) {
-      if (v.modo !== 'chao') mudarModo(v, 'chao', agora, aviso)
-      // Levada para outro lugar não é levantar nem descer da sela: nenhum gesto de saída.
-      modoAntes.current = v.modo
-      b.setNextKinematicTranslation(pedidos.teleporte)
-      v.velY = 0
-      v.embalo.x = 0
-      v.embalo.z = 0
-      v.vel.x = 0
-      v.vel.z = 0
-      if (pedidos.olharPara !== null) {
-        v.direcao = pedidos.olharPara
-        // A câmera vai para as costas (ela olha para `-(sin g, cos g)`).
-        rastro.giro = pedidos.olharPara + Math.PI
-        if (visual.current) visual.current.rotation.y = pedidos.olharPara
-        pedidos.olharPara = null
-      }
-      pedidos.teleporte = null
-      movimento.ida = null
-      return
-    }
-    if (pedidos.chaoChegando.size > 0 && v.modo !== 'barco') {
-      v.velY = 0
-      return
-    }
-
+    if (tratarChegada(b, agora)) return
     const p = b.translation()
     // O relógio do modo (encaixes, a descida da entrada no mergulho) para com o jogo pausado.
     if (!parado) v.noModo += dt
@@ -423,48 +266,8 @@ export function Personagem({
     e.conversa = pedidos.conversa
 
     // Pedido de um interativo ("Pegar o cipó", "Escalar o tronco").
-    const pedido = movimento.pedido
-    movimento.pedido = null
-    if (pedido && !parado) atenderPedido(v, pedido, movimento, e.p, agora, aviso)
 
-    // O modo ativo; o cipó e o tronco somem com a ilha, e aí o corpo volta ao chão.
-    let modo = MODOS[v.modo]
-    if (!modo.valendo(v, movimento)) {
-      mudarModo(v, 'chao', agora, aviso)
-      modo = MODOS.chao
-      // O assento ou a sela sumiram: sem levantar (o desenho ficaria onde o assento estava).
-      modoAntes.current = 'chao'
-    }
-    // Todo percurso consulta o mundo, inclusive escada, borda e escalada. Os guiados
-    // usam o controlador sem snap/degrau; sensores e o bicho não bloqueiam o caminho.
-    // Montada, quem mede o caminho é o colisor dela com o dino (o dela fica dentro dele).
-    const colDoPasso = v.modo === 'montar' && colisorMontado.current ? colisorMontado.current : col
-    const gastouUsar = passoComColisao(
-      modo,
-      v,
-      e,
-      movimento,
-      colDoPasso,
-      kcc,
-      kccNoCipo,
-      rapier.QueryFilterFlags.EXCLUDE_SENSORS,
-      aceitaColisorDoMundo,
-      aviso,
-    )
-    b.setNextKinematicTranslation(v.prox)
-    // Pegou um cipó ou grudou no tronco neste passo: no ar e na casca ela está sempre "andando".
-    // (Montada, a velocidade é a do dino: o desenho dele anda, corre ou para por ela.)
-    if (
-      v.modo !== 'chao' &&
-      v.modo !== 'barco' &&
-      v.modo !== 'mergulho' &&
-      v.modo !== 'montar' &&
-      v.modo !== 'balao'
-    )
-      v.velPedida = 1
-    movimento.noChao = v.modo === 'chao' && v.noChao
-    movimento.beira = v.beira
-    const usou = e.usou && !gastouUsar
+    const usou = integrar(b, col, e, agora, parado)
     const prox = v.prox
     const nadando = v.nadando
 
@@ -622,167 +425,7 @@ export function Personagem({
     }
   })
 
-  // O desenho, a cada quadro: para onde o avatar olha (vira suave), a inclinação na curva, no cipó
-  // e no nado, onde os pés encostam, o corpo que as cordas enxergam e o `rastro` (a câmera e o
-  // Zappy seguem a posição suavizada, sem tremer entre passos).
-  useFrame(({ camera }, dtBruto) => {
-    const dt = Math.min(dtBruto, 0.1)
-    const suave = pesoVisual(8 / 60, dt),
-      rapido = pesoVisual(12 / 60, dt)
-    const vis = visual.current
-    const corpoDoRapier = vis?.parent
-    if (!vis || !corpoDoRapier) return
-    corpoDoRapier.getWorldPosition(centroDesenhado)
-    const centro = centroDesenhado
-    if (jogoPausado(loja.getState())) {
-      // A física fica suspensa; gestos feitos dentro dos painéis não viram pulo/uso na retomada.
-      pulosAtendidos.current = controle.pulos
-      usosAtendidos.current = controle.usar
-      if (pedidos.conversa) {
-        v.direcao = Math.atan2(pedidos.conversa.x - centro.x, pedidos.conversa.z - centro.z)
-      }
-    }
-    const nadando = v.nadando
-    const m = animacao.current
-    let delta = v.direcao - vis.rotation.y
-    delta = Math.atan2(Math.sin(delta), Math.cos(delta))
-    const giro = delta * rapido
-    vis.rotation.y += giro
-    // No cipó o corpo pende junto com a corda (as mãos para o pivô); no planador, para a frente.
-    // Nadando e boiando o clipe da arte já vem deitado: o desenho não inclina.
-    const inclinar =
-      v.modo === 'cipo' && v.cipo
-        ? -v.cipo.balanco.angulo - INCLINACAO_NO_CIPO
-        : v.modo === 'planar'
-          ? INCLINACAO_NO_PLANADOR
-          : 0
-    vis.rotation.x = MathUtils.lerp(
-      vis.rotation.x,
-      inclinar,
-      pesoVisual(v.modo === 'cipo' ? 0.35 : 0.15, dt),
-    )
-    const curva =
-      v.modo === 'chao' && !nadando
-        ? MathUtils.clamp(
-            (-giro / Math.max(dt, 1e-3)) * INCLINACAO_NA_CURVA * Math.min(1, m.velocidade / 3),
-            -INCLINACAO_MAXIMA,
-            INCLINACAO_MAXIMA,
-          )
-        : 0
-    // No tronco caído, o corpo pende para o lado pedido (e volta sozinho, `sistemas/modos`).
-    const deLado = v.modo === 'equilibrio' ? inclinacaoNoDesenho(v) : curva
-    vis.rotation.z = MathUtils.lerp(vis.rotation.z, deLado, suave)
-    // No chão, os pés no fim da cápsula. No cipó, o corpo pende das mãos: o ponto do clipe em que
-    // as mãos seguram a corda fica em cima das mãos do jogo, com o giro e a inclinação do balanço.
-    v.noCipo += ((v.modo === 'cipo' ? 1 : 0) - v.noCipo) * pesoVisual(10 / 60, dt)
-    noCorpo.copy(CORDA_NO_CORPO).applyEuler(vis.rotation)
-    const k = v.noCipo
-    vis.position.set(
-      -noCorpo.x * k,
-      (-DO_CENTRO_AO_PE - FOLGA_DO_CONTROLADOR) * (1 - k) +
-        (CIPO.maosAcimaDoCentro - noCorpo.y) * k,
-      -noCorpo.z * k,
-    )
-    // Na água, a origem do desenho é a superfície (é onde ela está nos clipes de nadar e boiar): sobe
-    // dos pés até a cintura, que é o que o corpo do jogo põe na linha d'água.
-    naAgua.current += ((nadando ? 1 : 0) - naAgua.current) * suave
-    vis.position.y += DESENHO_NA_AGUA.sobe * naAgua.current * (1 - k)
-    // Pendurada na borda, a origem do desenho vai para onde as mãos do clipe caem na quina; subindo,
-    // volta aos pés no mesmo passo em que o corpo sobe (o clipe de subir vem sem a subida).
-    const penduradaAlvo = v.modo === 'borda' ? 1 - v.subindoNaBorda : 0
-    if (v.modo === 'borda' && v.subindoNaBorda > 0) naBorda.current = penduradaAlvo
-    else naBorda.current += (penduradaAlvo - naBorda.current) * rapido
-    if (naBorda.current > 0.001) {
-      const b = naBorda.current
-      vis.position.x -= Math.sin(vis.rotation.y) * NA_BORDA.recua * b
-      vis.position.y += NA_BORDA.sobe * b
-      vis.position.z -= Math.cos(vis.rotation.y) * NA_BORDA.recua * b
-    }
-    // Descansando, o desenho vai para o assento ou o colchão (o corpo do Rapier fica de pé ao
-    // lado, fora do móvel): a origem do desenho (os pés no clipe) no lugar do descanso.
-    // Levantando, o desenho fica no assento ou no colchão até o fim do clipe (o `levantar` da arte
-    // começa sentado e termina de pé um pouco à frente); depois volta ao corpo.
-    const lugar = v.descanso
-    const levantando = gesto.qual === 'Levantar' || gesto.qual === 'LevantarDaCama'
-    if (lugar) {
-      ultimoDescanso.current = lugar
-      emDescanso.current += (1 - emDescanso.current) * pesoVisual(6 / 60, dt)
-    } else if (levantando) emDescanso.current = 1
-    else emDescanso.current += (0 - emDescanso.current) * suave
-    const d = emDescanso.current
-    const ultimo = ultimoDescanso.current
-    if (ultimo && d > 0.001) {
-      vis.position.x += (ultimo.desenho.x - centro.x - vis.position.x) * d
-      vis.position.y += (ultimo.desenho.y - centro.y - vis.position.y) * d
-      vis.position.z += (ultimo.desenho.z - centro.z - vis.position.z) * d
-    }
-    // Montada, o desenho sobe até a sela (a origem do clipe `montado` é a sela, com a bacia logo
-    // acima): o corpo do Rapier continua no chão, dentro do colisor de montada. Subindo e descendo,
-    // acompanha o `montar` e o `desmontar` (`alturaNaSela`).
-    const sela = alturaNaSela(MONTARIA.subidaDoDesenho, {
-      montada: v.modo === 'montar',
-      noModo: v.noModo,
-      desmontando: gesto.qual === 'Desmontar' ? progressoDoGesto(gesto) : null,
-    })
-    naSela.current += (sela - naSela.current) * suave
-    if (naSela.current > 0.001) vis.position.y += naSela.current
-    // Escalando, o desenho vai para a casca a distância que o clipe `escalar` tem da parede.
-    naCasca.current += ((v.modo === 'escalada' ? 1 : 0) - naCasca.current) * suave
-    if (naCasca.current > 0.001) {
-      const c = naCasca.current * AVANCO_NA_CASCA
-      vis.position.x += Math.sin(vis.rotation.y) * c
-      vis.position.z += Math.cos(vis.rotation.y) * c
-    }
-    // Empurrando, o desenho recua até a face do objeto cair onde o clipe `empurrar` a espera.
-    naEmpurrao.current += ((m.empurrando ? 1 : 0) - naEmpurrao.current) * suave
-    if (naEmpurrao.current > 0.001) {
-      const c = naEmpurrao.current * avancoNoEmpurraoDe(empurrado.current)
-      vis.position.x += Math.sin(vis.rotation.y) * c
-      vis.position.z += Math.cos(vis.rotation.y) * c
-    }
-    // No balão, o desenho vai no cesto como ele está desenhado (com o clipe `flutuar`).
-    const voo = v.balao
-    if (v.modo === 'balao' && voo?.fase === 'voo') {
-      vis.position.set(voo.visual.x - centro.x, voo.visual.y - centro.y, voo.visual.z - centro.z)
-    }
-    const viagem = v.barco
-    if (viagem && (viagem.fase === 'viagem' || viagem.fase === 'espera')) {
-      vis.position.set(
-        viagem.visual.x - centro.x,
-        viagem.visual.y - centro.y,
-        viagem.visual.z - centro.z,
-      )
-    }
-    // O corpo desenhado, no mundo, para as cordas encostarem nele (o desenho é filho do corpo
-    // do Rapier, que está em `centro`).
-    vis.updateMatrix()
-    noMundo(corpoDesenhado.de, CORPO.desenho.de, vis.matrix, centro)
-    noMundo(corpoDesenhado.ate, CORPO.desenho.ate, vis.matrix, centro)
-    noMundo(corpoDesenhado.cabeca, CORPO.desenho.cabeca, vis.matrix, centro)
-    movimento.corpoDesenhado = corpoDesenhado
-
-    // Em túneis a sonda pode aproximar a câmera até o corpo. Só o desenho some;
-    // a cápsula, as animações e os comandos continuam iguais.
-    const final = lojaDoFarol(loja).getState().etapa
-    vis.visible =
-      final !== 'fachos' &&
-      final !== 'fim' &&
-      (v.modo !== 'mergulho' ||
-        mostrarAvatarNoMergulho(
-          Math.hypot(
-            camera.position.x - centro.x,
-            camera.position.y - centro.y,
-            camera.position.z - centro.z,
-          ),
-          vis.visible,
-        ))
-    rastro.x = centro.x
-    rastro.y = centro.y
-    rastro.z = centro.z
-    rastro.direcao = v.direcao
-    // O Zappy olha para onde ela vai: no cipó e no tronco ela está sempre "andando".
-    rastro.velocidade = v.velPedida
-  })
+  usePoseClassica({ visual, pulosAtendidos, usosAtendidos, v, animacao, gesto, empurrado })
 
   return (
     <>

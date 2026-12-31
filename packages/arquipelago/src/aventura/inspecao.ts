@@ -22,16 +22,19 @@ type Dependencias = ReturnType<MundoDasIlhas['criarAvatar']> & {
   origemCarga: number
   meta: number
   batch: ReturnType<typeof import('./apresentacao/instancias').lotesDeInstancias>
+  files: Parameters<typeof dependenciasDaCena>[1]
   solids: Volume[]
   visibilidade: ReturnType<typeof import('./apresentacao/instancias').instancias>
   scene: T.Scene
   world: MundoDasIlhas
+  terreno: import('./contratos').Terreno
   renderer: T.WebGLRenderer
   container: HTMLElement
   signal: AbortSignal
   sim: ReturnType<typeof import('./simulacao').relogio>
   faixa: Faixa
   carga: Awaited<ReturnType<typeof import('./recursos/acervo').carregarAcervo>> & {
+    fatias: import('./recursos/etapas').PerfilDaMontagem
     etapasMs: Partial<Record<import('./recursos/etapas').Etapa, number>>
     montagem: number
   }
@@ -40,6 +43,9 @@ type Dependencias = ReturnType<MundoDasIlhas['criarAvatar']> & {
 import * as T from 'three'
 import { amostras, distribuicao } from '../engine/medidas'
 import { acompanhar, referencia } from './diagnostico/cenario'
+import { custosDaCena } from './diagnostico/custos'
+import { dependenciasDaCena } from './diagnostico/dependencias'
+import { desenharMedidas, ehSensor, marcarSensor } from './diagnostico/formas'
 import { registrarPose } from './diagnostico/poses'
 import { sementes } from './ilhas/sementes'
 
@@ -48,10 +54,12 @@ export function inspecao({
   origemCarga,
   meta,
   batch,
+  files,
   solids,
   visibilidade,
   scene,
   world,
+  terreno,
   renderer,
   container,
   signal,
@@ -66,6 +74,11 @@ export function inspecao({
   const item = acompanhar(batch, parametros.get('seguirModelo'))
   visibilidade.observar(item)
   const referenciaInicial = parametros.has('registrarCena') ? referencia(batch, solids) : undefined
+  const custosCena = custosDaCena()
+  world.medirConsulta = (ms) => {
+    custosCena.quadro.consultas += ms
+  }
+  const dependencias = referenciaInicial ? dependenciasDaCena(scene, files, batch) : undefined
   const painel = document.createElement('div')
   painel.style.cssText =
     'position:absolute;left:8px;top:62px;z-index:90;padding:8px;border-radius:12px;background:#082254ed;color:white;font:12px monospace;pointer-events:auto'
@@ -126,6 +139,7 @@ export function inspecao({
   let timer = gl.getExtension('EXT_disjoint_timer_query_webgl2')
   const trilha: [...XYZ, ...XYZ, string][] = [],
     tempos: number[] = [],
+    correcoes = amostras<{ tick: number; posicao: number[]; piso: number; modo: string }>(64),
     registros = amostras<Registro>(3600),
     custos = amostras(1800)
   const quadros = distribuicao(),
@@ -162,12 +176,18 @@ export function inspecao({
   linhas.renderOrder = 999
   const eixo = new T.AxesHelper(1.6)
   scene.add(linhas, eixo)
+  const legenda = document.createElement('small')
+  legenda.textContent =
+    'Sonda laranja · normal vermelha · apoio verde · velocidade em ¼ s branca · água azul · sensor rosa'
+  painel.append(legenda)
   botao('Formas', () => {
     atualizar = true
     eixo.visible = linhas.visible = !linhas.visible
+    legenda.hidden = !linhas.visible
   })
   let modelo: Objeto | undefined, enquadramento: T.Camera | undefined
   if (parametros.has('poses')) {
+    legenda.hidden = true
     linhas.visible = eixo.visible = false
     botao('Fotos da pose', () => {
       if (modelo && enquadramento && !renderer.getContext().isContextLost())
@@ -183,6 +203,7 @@ export function inspecao({
           JSON.stringify({
             versao: 3,
             referencia: referenciaInicial,
+            dependencias,
             objeto: item?.exportar(),
             cliente: import.meta.url.split('/').pop()?.split('?')[0],
             carga,
@@ -198,6 +219,8 @@ export function inspecao({
             apresentados: apresentados.resumo(),
             descartados: sim.perdidos,
             pausas: sim.pausas,
+            correcoes: correcoes.valores(),
+            cena: custosCena.resumo(),
             recursos: {
               ...renderer.info.memory,
               programas: renderer.info.programs?.length,
@@ -229,6 +252,7 @@ export function inspecao({
   signal.addEventListener(
     'abort',
     () => {
+      world.medirConsulta = undefined
       painel.remove()
       if (consulta) gl.deleteQuery(consulta)
     },
@@ -242,6 +266,7 @@ export function inspecao({
   const contatos: Contato[] = []
   let modo = 'livre'
   return {
+    custosCena,
     // Prova local de que a progressão não depende da apresentação da cena.
     qualidadeFixa,
     semCena: location.hostname === 'localhost' && parametros.has('semCena'),
@@ -273,12 +298,16 @@ export function inspecao({
     iniciar(dt: number) {
       if (dt) quadros.adicionar(dt * 1000)
       base = performance.now()
+      custosCena.iniciar()
       fisica = 0
     },
     medirFisica(inicio: number) {
       const ms = performance.now() - inicio
       fisica += ms
       custosFisica.adicionar(ms)
+    },
+    corrigirQueda(u: Ponto & { y: number }, piso: number, modo: string) {
+      correcoes.adicionar({ tick: sim.tick, posicao: [u.x, u.y, u.z], piso, modo })
     },
     passo(
       u: Jogador,
@@ -323,9 +352,13 @@ export function inspecao({
       trilha.push([...xyz(pos), ...xyz(camera.position), modo])
       if (trilha.length > 300) trilha.shift()
       if (linhas.visible) {
+        const sensores: import('@dimforge/rapier3d-compat').Collider[] = []
         const buffers = world.debugRender(undefined, (c) => {
           const p = c.translation()
-          return c === body || (Math.hypot(p.x - pos.x, p.z - pos.z) < 27 && c.shapeType() !== 6)
+          if (c === body) return true
+          if (Math.hypot(p.x - pos.x, p.z - pos.z) >= 27 || c.shapeType() === 6) return false
+          if (ehSensor(c)) sensores.push(c)
+          return true
         })
         const vertices = Array.from(buffers.vertices),
           cores = Array.from(buffers.colors)
@@ -333,6 +366,9 @@ export function inspecao({
           vertices.push(...a, ...b)
           cores.push(r, g, az, 1, r, g, az, 1)
         }
+        const ultimoPasso = registros.ultimo()
+        if (ultimoPasso) desenharMedidas(world, body, terreno, ultimoPasso, segmento)
+        for (const sensor of sensores) marcarSensor(sensor, segmento)
         for (const [x, y, z, n, m, l] of contatos)
           segmento([x, y, z], [x + n, y + m, z + l], 1, 0, 0.2)
         segmento(xyz(pos), xyz(camera.position), 1, 1, 0)
@@ -366,17 +402,22 @@ export function inspecao({
       }
       base = performance.now()
     },
-    fim(dt: number) {
+    fim(dt: number, sombra: string) {
       if (entrada) {
         gl.endQuery(timer.TIME_ELAPSED_EXT)
         entrada = 0
       }
       desenho = performance.now() - base
+      const atualizada = !!sombra && !renderer.shadowMap.needsUpdate
+      custosCena.sombra(sombra, atualizada)
       const agora = performance.now()
       primeiraImagem ??= agora - origem
       if (anterior !== undefined && dt) apresentados.adicionar(agora - anterior)
       anterior = agora
       custos.adicionar({
+        ...custosCena.quadro,
+        sombra,
+        atualizada,
         passo: sim.tick,
         modo,
         fisica,

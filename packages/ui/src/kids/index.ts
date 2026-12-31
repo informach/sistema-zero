@@ -3,6 +3,7 @@
  * Kids". Antes de criar uma peça numa tela, use a daqui; se faltar, ela nasce primeiro no design
  * system, nas sete faixas. Regras e exceções: `packages/ui/CLAUDE.md`, "As peças do Kids".
  */
+export * from './abertura'
 export * from './adulto'
 export * from './apoios'
 export * from './avisos'
@@ -59,4 +60,5 @@ export * from './tabela'
 export * from './tela-cheia'
 export * from './tela-da-ferramenta'
 export * from './tipos'
+export * from './use-interativo'
 export * from './ver-mais'

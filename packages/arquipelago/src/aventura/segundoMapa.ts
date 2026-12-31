@@ -5,7 +5,7 @@ import { corridaDaOficina } from './oficinas/corrida'
 import type { Contexto } from './oficinas/painel'
 import { criarPainelProjeto } from './oficinas/painelProjeto'
 import { publicacao } from './oficinas/publicacao'
-import { type Ativo, animal, type Edicao, emPista, ordem } from './oficinas/sessao'
+import { type Ativo, type Edicao, emPista } from './oficinas/sessao'
 import { tocarNoProjeto } from './oficinas/toque'
 import type { PerfilAventura } from './sessao'
 
@@ -30,10 +30,9 @@ type Dependencias = Parameters<typeof montarPracas>[0] &
     chegarNaSala(sala: string): void
   }
 
-import { pista as circuito, emblemas, novaOficina, resumo } from './autoria'
 import { marcas } from './bilhetes'
 import { passoSolar, salasDoSol } from './caminhoDoSol'
-import { bilhetes, vinculos } from './caminhosIris'
+import { bilhetes } from './caminhosIris'
 import { montarPracas } from './cenariosMapa'
 import { producao, trocarAto } from './estreia'
 import { locais } from './expedicoes'
@@ -41,8 +40,11 @@ import { expositor } from './expositor'
 import { atualizarTrecho } from './interface/conteudo'
 import { diario } from './interface/diario'
 import { cultivar, ponteAberta } from './jornada'
+import { posicionarEdicao, prepararEdicao } from './oficinas/abrir'
+import { acoesDaEdicao } from './oficinas/acoes'
 import { paginasDoDiario } from './oficinas/paginas'
-
+import { pistasDoMapa } from './oficinas/proximidade'
+import { pertoDaCena, posicionarPassageiro, simularOficina } from './oficinas/quadro'
 export function abrirSegundoMapa({
   navegante,
   perfil,
@@ -97,23 +99,7 @@ export function abrirSegundoMapa({
     pracas.prepararPisos(ativo, opts.reduce)
   }
   function passageiro(avatar: Objeto) {
-    const a = ativo
-    if (a?.id !== 5 || !a.travessia) return
-    const l = locais[5]!,
-      f = opts.reduce ? 1 : Math.min(1, a.tempo / 7)
-    const h = 1.3 + a.d.altura * 1.82
-    avatar.visible = true
-    if (a.travessia === 'trilha') {
-      const x = l.x - 5 + 10 * f,
-        z = l.z + 3 + 1.6 * Math.sin(f * Math.PI)
-      avatar.position.set(x, land(x, z), z)
-    } else
-      avatar.position.set(
-        l.x - 4 + 8 * Math.max(0, Math.min(1, (f - 0.28) / 0.48)),
-        land(l.x, l.z) + Math.min(h, 0.4 + (h * f) / 0.28, 0.4 + (h * (1 - f)) / 0.24),
-        l.z + 0.7,
-      )
-    avatar.rotation.y = 1.57
+    posicionarPassageiro(avatar, ativo, land, opts.reduce)
   }
   const trilhas = document.createElement('aside')
   trilhas.id = 'projetoIris'
@@ -124,13 +110,12 @@ export function abrirSegundoMapa({
   dica.id = 'pistaIris'
   $('#view').parentElement!.appendChild(dica)
   const { cam, enquadrar } = cameraDasOficinas(trilhas, land, parque)
-  let caminhada: number | null = null,
-    localSolar = ''
+  let caminhada: number | null = null
   let ativo: Ativo | null = null,
-    perto: number | string = -1,
     area = -1,
     visao = 0
-  const { mapa, pagina, liberado, concluidas, guardar } = paginasDoDiario(g, save)
+  const paginas = paginasDoDiario(g, save)
+  const { mapa, pagina, liberado, concluidas, guardar } = paginas
   let proximaCena = false
   const praca = producao({
     faixa,
@@ -153,7 +138,6 @@ export function abrirSegundoMapa({
       return true
     },
   })
-  let localDeEntrada = ''
   const { previa, menu } = diario({
     praca,
     faixa,
@@ -168,6 +152,8 @@ export function abrirSegundoMapa({
     go,
     leitura,
   })
+
+  const pistas = pistasDoMapa({ dica, b, go, g, previa, paginas, leitura })
   function abrir(id: number, versao?: string, original?: Edicao) {
     if (!liberado(id)) {
       modal('bloqueio')
@@ -177,81 +163,23 @@ export function abrirSegundoMapa({
       toast('Este perfil está em modo de leitura.')
       return
     }
+
+    const nova = prepararEdicao(id, versao, original, faixa, pagina, livro)
+    if (!nova) return
     if (ativo?.id === 10) {
       parque.zerar()
       vitrine.retirar()
     }
     caminhada = null
-    const p = pagina(id)
-    if (
-      versao !== undefined &&
-      versao !== 'atual' &&
-      versao !== 'primeira' &&
-      versao !== 'anterior' &&
-      versao !== 'novo' &&
-      versao !== 'rascunho'
-    )
-      return
-    const qual = versao ?? (p.rascunho ? 'rascunho' : 'atual')
-    if (qual === 'rascunho' && !p.rascunho) return
-    const f = qual === 'rascunho' ? (p.rascunho?.faixa ?? faixa) : faixa
-    const assinatura =
-      qual === 'rascunho' ? p.rascunho?.pecas : qual === 'novo' ? undefined : p[qual]
-    const oficinaAtual = novaOficina(
-      id,
-      f,
-      assinatura,
-      qual === 'novo' ? undefined : p.desenhos?.[qual],
-      qual === 'rascunho',
-    )
-    const { id: projetoId, d } = oficinaAtual
-    if (!assinatura && projetoId === 4) d.vento = pagina(3).desenhos?.atual?.vento ?? 1
-    if (!assinatura && (projetoId === 7 || projetoId === 8)) {
-      const j = livro.colheitas.findIndex(Boolean)
-      if (j >= 0) {
-        d.cesta = j
-        d.festa = 1
-      }
-    }
-    if (projetoId === 22 && !assinatura && pagina(9).desenhos?.atual?.etapa === 4) d.etapa = 4
-    if (qual === 'rascunho' && projetoId === 0 && d.marcas & 2) oficinaAtual.etapa = 1
-    if (assinatura && qual !== 'rascunho') {
-      oficinaAtual.recado =
-        (qual === 'primeira'
-          ? 'Estreia'
-          : qual === 'anterior'
-            ? 'Versão anterior'
-            : 'Minha criação') +
-        ' · ' +
-        resumo(id, d)
-      oficinaAtual.rodar = true
-      oficinaAtual.revendo = true
-    }
-    ativo = { ...oficinaAtual, acoes: new Map(), passo: -1, pecas: emblemas(id, d), solo: -1 }
-    if (original) {
-      ativo.visitante = true
-      if (ativo.id === 4 || ativo.id === 21) ativo.d.ensaio = 0
-      Object.assign(ativo, { original })
-      ativo.recado = circuito(id)
-        ? 'Passe o controle. Chegue pelo outro caminho.'
-        : 'Passe o controle. Refaça a descoberta sem consultar a dica.'
-    }
-    if (projetoId === 10) {
-      Object.assign(ativo, { arte: qual === 'novo' ? undefined : p.obras?.[qual] })
-      void vitrine.mostrar(ativo)
-    }
+
+    ativo = nova.ativo
+    if (ativo.id === 10) void vitrine.mostrar(ativo)
     pista.reiniciarRelogio()
     parar()
     const l = locais[id]!
-    if (!assinatura) ativo.recado = l.convite
+    if (!nova.assinatura) ativo.recado = l.convite
     prepararPisos()
-    if (projetoId === 0) place(-34, 177)
-    else if (projetoId === 9 && d.etapa) {
-      const [x, z]: [number, number] =
-        d.etapa === 2 ? [102, -103] : d.etapa === 3 ? [122, -102] : [112, -84]
-      place(x, z)
-    } else if (projetoId === 2) place(24, 218)
-    else place(l.x, l.z + (circuito(id) ? 15 : 5))
+    posicionarEdicao(ativo, place)
     safeLanding()
     container.classList.add('emProjeto')
     dica.hidden = true
@@ -271,7 +199,7 @@ export function abrirSegundoMapa({
     container.classList.remove('emProjeto', 'emCircuito', 'emVoo')
     trilhas.hidden = true
     atualizarTrecho(trilhas, '')
-    perto = -1
+    pistas.invalidar()
     atualizarTrecho(dica, '')
     parar()
     retomar()
@@ -350,6 +278,27 @@ export function abrirSegundoMapa({
     desenhar,
     exibirCircuito: (v) => container.classList.toggle('emCircuito', v),
   })
+
+  const editar = acoesDaEdicao({
+    sair,
+    abrir,
+    atual: () => ativo,
+    rascunho,
+    publicar,
+    toast,
+    foto,
+    trilhas,
+    vitrine,
+    desenhar,
+    devolver(original) {
+      ativo = original
+      ativo.mais = false
+      if (ativo.id === 10) {
+        parque.zerar()
+        void vitrine.mostrar(ativo)
+      }
+    },
+  })
   function acao(id: string, v = '') {
     if (ativo?.programa) {
       if (['sairProjeto', 'pause', 'montarPraca', 'voltarMapa'].includes(id)) {
@@ -379,7 +328,7 @@ export function abrirSegundoMapa({
       return true
     if (id === 'lerEco') {
       const j = Number(v)
-      if (perto !== 'eco' + j || !marcas[j] || leitura || ativo) return true
+      if (pistas.perto !== 'eco' + j || !marcas[j] || leitura || ativo) return true
       const antes = g.mapa,
         mask = (mapa().bilhetes ?? 0) | (1 << j)
       g.mapa = { ...mapa(), bilhetes: mask }
@@ -389,14 +338,14 @@ export function abrirSegundoMapa({
       }
       if (antes?.bilhetes !== mask) void perfil.confirmar()
       invalidar()
-      perto = -1
+      pistas.invalidar()
       modal('bilheteIris', undefined, j)
       return true
     }
     if (caminhada !== null && id === 'pausarSol') {
       caminhada = null
       dica.hidden = true
-      perto = -1
+      pistas.invalidar()
       toast('Pista guardada no Teatro de sombras.')
       return true
     }
@@ -405,14 +354,14 @@ export function abrirSegundoMapa({
       return true
     }
     if (caminhada !== null && id === 'tocarSol') {
-      if (localSolar !== salasDoSol[caminhada]!.sala) return true
+      if (pistas.sala !== salasDoSol[caminhada]!.sala) return true
       const passo = caminhada
       if (passo === 0) {
         const p = pagina(9)
         const d = { ...p.desenhos?.rascunho, achados: 1 }
         if (!guardar({ ...p, desenhos: { ...p.desenhos, rascunho: d } })) return true
         caminhada = 1
-        perto = -1
+        pistas.invalidar()
         toast('Uma ponta da estrela aponta para os livros.')
         return true
       }
@@ -446,8 +395,8 @@ export function abrirSegundoMapa({
     if (id === 'pistaLocal') {
       abrir(+v)
       if (ativo) {
-        ativo.recado = bilhetes[localDeEntrada] ?? locais[+v]!.convite
-        if (localDeEntrada === '1:1') ativo.visor = 1
+        ativo.recado = bilhetes[pistas.entrada] ?? locais[+v]!.convite
+        if (pistas.entrada === '1:1') ativo.visor = 1
       }
       desenhar()
       return true
@@ -503,69 +452,8 @@ export function abrirSegundoMapa({
     }
     if (!a) return false
     if (pista.acao(id)) return true
-    if (a.passo >= 0) return true
-    if (id === 'descartar') {
-      sair(a.sair === 'voltarMapa')
-      return true
-    }
-    if (id === 'continuar') a.sair = null
-    if (id === 'rascunhoMapa') {
-      if (rascunho()) {
-        sair(a.sair === 'voltarMapa')
-        toast('Rascunho guardado no Diário.')
-        return true
-      }
-      a.sair = null
-    }
-    if (id === 'estrearMapa') publicar()
-    if (id === 'maisMapa') {
-      a.mais = !a.mais
-      trilhas.scrollTop = 0
-    }
-    if (id === 'monoMapa') a.mono = !a.mono
-    if (id === 'vistaMapa') a.visor = (a.visor + 1) % 3
-    if (id === 'dicaMapa') a.dica = !a.dica
-    if (id === 'fotoMapa' && animal(a.id)) foto(ordem[a.id - 12]!)
-    if (id === 'versaoMapa' || id === 'refazerMapa' || id === 'familia' || id === 'quadro') {
-      if (a.mudou && !a.visitante && !rascunho()) {
-        desenhar()
-        return true
-      }
-      const alvo = id === 'quadro' ? a.exposicao : a.id
-      if (alvo == null) return true
-      if (a.visitante) {
-        if (id !== 'familia') return true
-        // A dupla usa uma cópia. Devolver o controle restaura até a seleção e o ensaio.
-        if (!a.original) return true
-        ativo = a.original
-        ativo.mais = false
-        if (ativo.id === 10) {
-          parque.zerar()
-          void vitrine.mostrar(ativo)
-        }
-        trilhas.scrollTop = 0
-      } else if (id === 'familia') abrir(alvo, 'atual', a)
-      else abrir(alvo, id === 'refazerMapa' ? 'novo' : v)
-    }
-    if (id === 'oficina') {
-      if (v.startsWith('pad')) a.rastro = []
-      const antes = JSON.stringify(a.d)
-      if (!a.mudou) a.recado = ''
-      a.acoes.get(v)?.()
-      if (v === 'testar' && a === ativo && a.concluido) trilhas.scrollTop = 0
-      if (a.id === 10 && v === 'testar') vitrine.tocar(a)
-      if (ativo !== a) return true
-      if (antes !== JSON.stringify(a.d) || a.concluido) a.mudou = true
-      if (!a.rodar) {
-        a.travessia = null
-        a.chegou = false
-        a.revendo = false
-      }
-      if (a.visitante && a.concluido)
-        a.recado = 'Você conseguiu! Devolva o controle. A criação original continua guardada.'
-    }
-    desenhar()
-    return true
+
+    return editar(a, id, v)
   }
   function tocar(ev: PointerEvent, view: HTMLElement) {
     tocarNoProjeto(ev, view, ativo, cam, land, acao, desenhar, invalidar)
@@ -577,122 +465,12 @@ export function abrirSegundoMapa({
     sala: string,
     torre: boolean,
   ) {
-    localSolar = sala
-    if (!livreParaJogar || ativo || area >= 0 || leitura) {
-      if (!dica.hidden) dica.hidden = true
-      return
-    }
-    if (caminhada !== null) {
-      const passo = salasDoSol[caminhada]!
-      const chegou = sala === passo.sala
-      const chave = 'castelo-' + caminhada + sala
-      if (dica.hidden) dica.hidden = false
-      if (chave !== perto) {
-        perto = chave
-        atualizarTrecho(
-          dica,
-          (chegou ? go('tocarSol', passo.acao, 'star') : b('irSol', passo.pista, 'compass')) +
-            b('pausarSol', 'Pausar', 'pause'),
-        )
-      }
-      return
-    }
-    if (torre) {
-      if (!dica.hidden) dica.hidden = true
-      return
-    }
-    const eco = marcas.findIndex(
-      ([x, z], j) => (j < 3 || ponteAberta(g)) && Math.hypot(u.x - x, u.z - z) < 6.4,
-    )
-    if (eco !== -1) {
-      const chave = 'eco' + eco
-      if (dica.hidden) dica.hidden = false
-      if (chave !== perto) {
-        perto = chave
-        atualizarTrecho(
-          dica,
-          b(
-            'lerEco:' + eco,
-            ((mapa().bilhetes ?? 0) & (1 << eco) ? 'Reler · ' : 'Investigar · ') + marcas[eco]![2],
-            'star',
-          ),
-        )
-      }
-      return
-    }
-    if (Math.hypot(u.x - 13, u.z - 32.8) < 8.8) {
-      if (dica.hidden) dica.hidden = false
-      if (perto !== 'praca') {
-        perto = 'praca'
-        atualizarTrecho(
-          dica,
-          b('montarPraca', 'Estreia dos Lumis', 'sparkles') +
-            b('abrirProjeto:2', 'Festa das margens', 'star'),
-        )
-      }
-      return
-    }
-    let r = Infinity,
-      j = -1
-    for (const [i, l] of locais.entries()) {
-      const d = Math.hypot(u.x - l.x, u.z - l.z)
-      if (d < r && d < (i === 0 ? 25 : 14) && liberado(i)) {
-        j = i
-        r = d
-      }
-    }
-    const [ilha = -1, destino = -1] = local.split(':').map(Number)
-    const vinculo = vinculos[ilha]?.[destino]
-    const casa = local === '0:0' || local === '1:0'
-    const porLocal = j < 0 && vinculo !== undefined && liberado(vinculo)
-    if (porLocal) j = vinculo
-    const dobra = (local === '1:2' || local === '1:9') && !!pagina(0).atual && liberado(1)
-    const chave = local + '/' + j + '/' + porLocal + dobra
-    const ocultar = j < 0 && !casa && !dobra
-    if (dica.hidden !== ocultar) dica.hidden = ocultar
-    if (chave !== perto) {
-      perto = chave
-      localDeEntrada = local
-      const ultima = mapa().ultima
-      atualizarTrecho(
-        dica,
-        casa
-          ? b(
-              'boasVindas',
-              ultima === undefined
-                ? 'Escolher aventura'
-                : previa(pagina(ultima)) + 'Continuar aventura',
-              ultima === undefined ? 'book-open' : '',
-            )
-          : j < 0
-            ? ''
-            : b(
-                (porLocal ? 'pistaLocal:' : 'abrirProjeto:') + j,
-                locais[j]!.nome,
-                locais[j]!.icone,
-              ),
-      )
-      if (dobra) dica.innerHTML += b('abrirProjeto:1', 'Dobra de Íris', 'star')
-    }
+    pistas.proximidade(u, livreParaJogar && !ativo && area < 0, local, sala, torre, caminhada)
   }
   function simular(u: Posicao, dt: number, piso: boolean) {
     pista.simular(u, dt, piso)
-    if (ativo) {
-      const a = ativo
-      if (!a.pausa) a.tempo += dt
-      if (!a.programa) {
-        if (a.travessia && (opts.reduce || a.tempo >= 7)) a.chegou = true
-        a.elevador = a.travessia === 'copa' ? Math.min(1, opts.reduce ? 1 : a.tempo / 7) : null
-      }
-    }
-    if (ativo?.programa && !opts.reduce && !ativo.pausa) {
-      const p = ativo.programa
-      p.tempo += dt
-      if (p.tempo >= 12) {
-        trocarAto(p, 1)
-        desenhar()
-      } else if (Math.floor(p.tempo / 3) !== p.fala) desenhar()
-    }
+
+    simularOficina(ativo, dt, opts.reduce, desenhar)
   }
   function apresentar(u: Ponto, t: number) {
     if (ativo && !ativo.programa && ativo.fotoPendente != null) {
@@ -700,11 +478,8 @@ export function abrirSegundoMapa({
       if (!a.visitante) foto(ativo.fotoPendente)
       delete a.fotoPendente
     }
-    proximaCena =
-      !ativo &&
-      area < 0 &&
-      (Math.hypot(u.x - 13, u.z - 32.8) < 28 ||
-        locais.some((l, i) => i >= 12 && i <= 17 && Math.hypot(u.x - l.x, u.z - l.z) < 21))
+
+    proximaCena = !ativo && area < 0 && pertoDaCena(u)
     pracas.atualizar(
       u,
       opts.reduce ? 0.4 : ativo ? ativo.tempo : t,

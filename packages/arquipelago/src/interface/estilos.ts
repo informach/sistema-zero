@@ -220,15 +220,17 @@ button.arq-item:focus-visible{outline:3px solid #5fd3c4;outline-offset:2px}
 .arq-relogio small{font-size:11px}
 .arq-tempo-livre{min-height:30px;padding:0 10px;font-size:12px}
 .arq-botao-icone{width:46px;min-height:46px;border-radius:14px}
-.arq-agora{left:10px;top:96px;width:auto;max-width:calc(100% - 20px);display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px}
+/* O humor ocupa uma quarta linha no retrato. Reservar 46 px para o lembrete e 44 px para a câmera. */
+.arq-hud{--arq-topo-agora:110px;--arq-topo-camera:calc(var(--arq-topo-agora) + 54px);--arq-topo-guia:calc(var(--arq-topo-camera) + 52px)}
+.arq-agora{left:10px;top:var(--arq-topo-agora);width:auto;min-height:46px;max-width:calc(100% - 20px);display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:999px}
 .arq-agora h2{margin:0}
 .arq-agora li{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .arq-agora-marca{display:inline-block;vertical-align:-1px;margin:0 6px 0 0}
 .arq-agora li:not(:first-child){display:none}
-.arq-cantinho{left:10px;right:auto;bottom:auto;top:134px}
-.arq-hud:has(.arq-obra) .arq-cantinho{top:134px}
-.arq-hud:has(.arq-obra) .arq-dica{top:186px}
-.arq-rotina-andando{top:186px}
+.arq-cantinho{left:10px;right:auto;bottom:auto;top:var(--arq-topo-camera)}
+.arq-hud:has(.arq-obra) .arq-cantinho{top:var(--arq-topo-camera)}
+.arq-hud:has(.arq-obra) .arq-dica{top:var(--arq-topo-guia)}
+.arq-rotina-andando{top:var(--arq-topo-guia)}
 .arq-cantinho .arq-modos .arq-botao{min-height:40px;padding:6px 10px;font-size:14px}
 .arq-cantinho .arq-botao-icone{width:44px;min-height:44px}
 .arq-cronometro.arq-vidro{top:74px;gap:10px;padding:5px 5px 5px 12px}
@@ -447,12 +449,14 @@ button.arq-item:focus-visible{outline:3px solid #5fd3c4;outline-offset:2px}
 .arq-guia-rodape small{display:none}
 .arq-guia-tarefa{padding:6px 8px}
 .arq-guia-tarefa kbd{min-width:26px;height:26px;font-size:12px}
-.arq-hud:has(.arq-obra) .arq-guia{top:186px;width:calc(100% - 20px)}
-.arq-guia,.arq-dica{top:186px;bottom:auto;left:10px;width:auto;max-width:calc(100% - 20px)}
+.arq-hud:has(.arq-obra) .arq-guia{top:var(--arq-topo-guia);width:calc(100% - 20px)}
+.arq-guia,.arq-dica{top:var(--arq-topo-guia);bottom:auto;left:10px;width:auto;max-width:calc(100% - 20px)}
 .arq-dica{padding:8px 12px 8px 8px;gap:8px;font-size:14px;line-height:1.3}
 .arq-dica .arq-zappy{width:26px;height:26px}
 .arq-guia-fala{font-size:15px}
-.arq-agora-passos button{min-height:28px;padding:2px 8px 2px 2px;font-size:13px}
+.arq-agora-ir{min-height:44px;align-items:center}
+.arq-guia-link{min-height:44px}
+.arq-agora-passos button{min-height:44px;padding:2px 8px 2px 2px;font-size:13px}
 .arq-passos-fim{place-items:start center;padding-top:70px}
 .arq-passos-fim-cartao{margin-bottom:0;padding:18px}
 .arq-passos-fim-cartao h2{font-size:24px}

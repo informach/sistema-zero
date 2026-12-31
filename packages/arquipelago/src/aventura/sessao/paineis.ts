@@ -23,17 +23,18 @@ import type {
   IndicadoresLocais,
   RotinaDoJogador,
 } from './estado-do-jogador'
+import { modeloDoPainel } from './modelo-painel'
 import type { restaurarProgresso } from './progresso'
 
 interface Dependencias {
   atividade: AtividadeAtual
-  ciclo: CicloDeQuadros
+  ciclo: Pick<CicloDeQuadros, 'qualidade'>
   comandos: ComandosDaTela
   descobertas: Descobertas
   indicadores: IndicadoresLocais
-  lugaresDaIlha: AtracoesDaSessao
+  lugaresDaIlha: Pick<AtracoesDaSessao, 'projetos' | 'visitaParque'>
   rotina: RotinaDoJogador
-  visao: VistaDasIlhas
+  visao: Pick<VistaDasIlhas, 'camDirty'>
   $: ReturnType<typeof montarTela>['$']
   b: C.Botao
   band: 0 | 2 | 1
@@ -113,48 +114,27 @@ export function prepararPaineis({
     if (editor.editing || editor.visitandoObra || lugaresDaIlha.projetos?.ocupado) return
     visao.camDirty = true
     return atualizarPainel({
+      ...modeloDoPainel({ atividade, indicadores, mov, descobertas, rotina }),
       container,
       band,
       island,
-      atSite: indicadores.atSite,
       $,
       ico,
       proposta,
-      mission: atividade.mission,
-      nearLabel: indicadores.nearLabel,
       b,
       g,
       livre,
-      cuidados: rotina.cuidados,
-      ritmo: rotina.ritmo,
       opts,
       correr,
-      naTorre: atividade.naTorre,
-      ride: atividade.ride,
-      molhado: mov.molhado,
       go,
       missionUI,
-      nadando: mov.nadando,
       user,
-      emPista: descobertas.emPista,
       livro,
-      plataforma: descobertas.plataforma,
-      salto: mov.salto,
-      paginaPerto: descobertas.paginaPerto,
-      lembrancaPerto: descobertas.lembrancaPerto,
       sinais,
-      nearPet: indicadores.nearPet,
-      localSinal: descobertas.localSinal,
       roteiro,
-      challenge: indicadores.challenge,
-      frutaPerto: indicadores.frutaPerto,
       faixa,
-      nearToken: indicadores.nearToken,
-      localAtual: indicadores.localAtual,
       painelLocal: lugaresDaIlha.visitaParque.painelLocal,
       destinos,
-      quiet: indicadores.quiet,
-      uso: rotina.uso,
       buildings,
       raw,
     })

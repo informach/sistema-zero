@@ -9,11 +9,12 @@ import type { objetosDaIlha } from '../ilhas/objetos'
 import { sorteio } from '../ilhas/sementes'
 import type { montarTela } from '../interface/tela'
 import type { carregarAcervo } from '../recursos/acervo'
-import { pincel2D } from '../recursos/canvas'
+import { pincel2D, texturaDeCor } from '../recursos/canvas'
 import type { ColisaoDasIlhas, TrilhaDaMissao, VistaDasIlhas } from './estado-da-cena'
 import { cos, PI, sin, TAU } from './matematica'
 
 interface Dependencias {
+  registrarRecurso: import('../recursos/escopo').Escopo['registrar']
   colisao: ColisaoDasIlhas
   trilha: TrilhaDaMissao
   visao: VistaDasIlhas
@@ -30,6 +31,7 @@ interface Dependencias {
   stepAnim: (o: T.Object3D, moving: boolean) => void
 }
 export function prepararCena({
+  registrarRecurso,
   colisao,
   trilha,
   visao,
@@ -51,6 +53,7 @@ export function prepararCena({
     scene.fog = nevoa
     scene.add(ambiente)
     visao.sun = new T.DirectionalLight(0xfff4d5, 2.28)
+    registrarRecurso(() => visao.sun.shadow.dispose())
     visao.sun.castShadow = true
     visao.sun.shadow.mapSize.set(1024, 1024)
     Object.assign(visao.sun.shadow.camera, {
@@ -106,6 +109,7 @@ export function prepararCena({
       }
     }
     colisao.world = new MundoDasIlhas()
+    registrarRecurso(() => colisao.world.free())
     ;({ controller: colisao.controller, body: colisao.body } = colisao.world.criarAvatar())
     colisao.braco = bracoCamera(R, colisao.world, colisao.body)
     const texture = document.createElement('canvas')
@@ -120,7 +124,7 @@ export function prepararCena({
     visao.shadow = mesh(
       new T.PlaneGeometry(1.58, 1.18),
       new T.MeshBasicMaterial({
-        map: new T.CanvasTexture(texture),
+        map: texturaDeCor(texture),
         transparent: true,
         depthWrite: false,
       }),

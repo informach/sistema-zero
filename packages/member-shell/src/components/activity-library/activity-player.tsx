@@ -69,9 +69,7 @@ export function useActivityMeasurement(
       queue.flush(true)
     }
     const interval = setInterval(() => {
-      const slice = timer.sample()
-      if (slice) queue.push(slice)
-      queue.flush()
+      queue.sample(timer.sample())
     }, 10_000)
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', onPageHide)

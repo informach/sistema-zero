@@ -9,6 +9,7 @@ import { MessageCircle, RotateCcw, ShieldCheck, Sparkles, Video } from 'lucide-r
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useBandNames } from '@/components/familia/band-names-provider'
+import { BotaoDeAbertura } from '@/components/familia/botao-de-abertura'
 import { LinhaDaChave, NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { usePilotoDaFamilia } from '@/components/familia/crianca/piloto-da-familia'
 import {
@@ -31,6 +32,7 @@ import {
   mediaDosDiasDeUso,
 } from '@/lib/crianca-tempo'
 import { FALHOU, lido, type Read } from '@/lib/home-data'
+import { useInterativo } from '@/lib/use-interativo'
 
 /** A leitura das chaves: `ausente` quando o perfil ainda não tem chaves (tentar de novo não resolve). */
 export type LeituraDasChaves = Read<ControlesDaCrianca> | { state: 'ausente' }
@@ -289,6 +291,7 @@ export function useChaves(
 /** "Tempo por dia" (prancha CriancaLimites): os botões do limite, "Outro", o aviso e o "salvo". */
 function TempoPorDia({ chaves, name }: { chaves: Chaves; name: string }) {
   const { leitura, uso, saving } = chaves
+  const pronto = useInterativo()
   const outroId = useId()
   const [outroAberto, setOutroAberto] = useState(false)
   if (leitura.state !== 'ok') return null
@@ -331,7 +334,7 @@ function TempoPorDia({ chaves, name }: { chaves: Chaves; name: string }) {
               key={minutos ?? 'sem'}
               type="button"
               aria-pressed={on}
-              disabled={ocupado}
+              disabled={!pronto || ocupado}
               onClick={() => {
                 setOutroAberto(false)
                 void chaves.salvarLimite(minutos)
@@ -342,24 +345,24 @@ function TempoPorDia({ chaves, name }: { chaves: Chaves; name: string }) {
             </button>
           )
         })}
-        <button
-          type="button"
+        <BotaoDeAbertura
+          aviso="Abrindo as opções de tempo…"
           aria-pressed={mostraOutro}
           aria-expanded={mostraOutro}
           aria-controls={outroId}
           disabled={ocupado}
-          onClick={() => setOutroAberto(true)}
+          onAbrir={() => setOutroAberto(true)}
           className={cn(BOTAO_DO_LIMITE, mostraOutro && BOTAO_LIGADO)}
         >
           Outro
-        </button>
+        </BotaoDeAbertura>
       </div>
       {mostraOutro ? (
         <label id={outroId} className="flex flex-wrap items-center gap-3 text-[0.9rem]">
           <span className="font-bold">Outro limite por dia</span>
           <select
             value={atual === 'outro' ? (controls.dailyLimitMinutes ?? '') : ''}
-            disabled={ocupado}
+            disabled={!pronto || ocupado}
             onChange={(event) => {
               if (event.target.value === '') return
               void chaves.salvarLimite(Number(event.target.value)).then(() => setOutroAberto(false))

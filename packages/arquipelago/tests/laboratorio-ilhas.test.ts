@@ -18,10 +18,26 @@ import { controleAnalogico, poseVisual, relogio } from '../src/aventura/simulaca
 beforeAll(async () => {
   await R.init()
 })
-function laboratorio(exercicio) {
+interface Bancada {
+  w: R.World
+  u: { x: number; y: number; z: number; vy: number; angle: number }
+  caixa(
+    x: number,
+    y: number,
+    z: number,
+    a: number,
+    b: number,
+    c: number,
+    tipo?: number,
+  ): R.Collider & { funcao?: string }
+  corpo: R.Collider
+  andar(dt: number, x: number, z: number): void
+  motor: R.KinematicCharacterController
+}
+function laboratorio<T>(exercicio: (b: Bancada) => T) {
   const w = new R.World({ x: 0, y: -MUNDO.gravidade, z: 0 })
   try {
-    const caixa = (x, y, z, a, b, c, tipo = camada.mundo) =>
+    const caixa: Bancada['caixa'] = (x, y, z, a, b, c, tipo = camada.mundo) =>
       w.createCollider(
         R.ColliderDesc.cuboid(a, b, c).setTranslation(x, y, z).setCollisionGroups(grupo(tipo)),
       )
@@ -34,7 +50,7 @@ function laboratorio(exercicio) {
     motor.enableAutostep(MUNDO.degrau, 0.16, false)
     motor.setMaxSlopeClimbAngle((MUNDO.sobeAte * Math.PI) / 180)
     const u = { x: 0, y: 0.02, z: 0, vy: 0, angle: 0 }
-    const andar = (dt, x, z) => {
+    const andar: Bancada['andar'] = (dt, x, z) => {
       u.vy -= MUNDO.gravidade * dt
       const d = moverCapsula(motor, corpo, u, { x, z }, dt, CORPO.doCentroAoPe)
       u.x += d.x
@@ -49,7 +65,7 @@ function laboratorio(exercicio) {
   }
 }
 test('10 s a 30, 60, 90, 120 e 144 Hz com o mesmo salto e a mesma distância', () => {
-  const repetir = (fps) =>
+  const repetir = (fps: number) =>
     laboratorio(({ u, andar }) => {
       const r = relogio()
       let pico = 0
@@ -127,6 +143,7 @@ test('porta e parede entre avatar, câmera e móvel, nos dois sentidos', () =>
       w.step()
       camera.position.set(0, 1.4, 6)
       const d = braco.ajustar(camera, u, 1.38, 1 / 60)
+      if (d === undefined) throw Error('Braço da câmera sem comprimento')
       expect(d).toBeLessThan(1.8)
       expect(d).toBeGreaterThan(1)
       expect(acessoMovel(R, w, corpo, u, ponto)).toBe(false)
@@ -163,6 +180,7 @@ test('o pé acompanha translação e rotação uma única vez e solta ao desativ
     w.step()
     const p = { x: 1, z: 0 },
       d = apoio.deslocar(p)
+    if (!d) throw Error('O apoio foi perdido')
     expect(d.x).toBeCloseTo(-0.9)
     expect(d.y).toBeCloseTo(0.1)
     expect(d.z).toBeCloseTo(-1)
@@ -193,4 +211,46 @@ test('degrau baixo, rampa e canto fechado conservam o apoio', () =>
     expect(u.x).toBeGreaterThan(4.8)
     expect(u.x).toBeLessThan(5.9)
     expect(u.z).toBeLessThan(1.9)
+  }))
+
+test('F04 no ar, a parede bloqueia apenas a componente normal', () =>
+  laboratorio(({ w, caixa, u, andar }) => {
+    caixa(0.7, 2, 0, 0.05, 2, 4)
+    w.step()
+    u.y = 1.5
+    u.vy = 2
+    for (let i = 0; i < 20; i++) andar(1 / 60, 3, 2)
+    expect(u.x).toBeLessThan(0.65 - CORPO.raio)
+    expect(u.z).toBeCloseTo((2 * 20) / 60, 3)
+    expect(u.y).toBeGreaterThan(1)
+  }))
+
+test('F05 descer três degraus de 15 cm conserva a altura dentro da aderência', () =>
+  laboratorio(({ w, caixa, u, andar }) => {
+    for (let j = 0; j < 3; j++) caixa(j, (3 - j) * 0.075, 0, 0.5, (3 - j) * 0.075, 1)
+    w.step()
+    u.y = 0.47
+    for (let i = 0; i < 120; i++) {
+      const antes = u.y
+      andar(1 / 60, 1.6, 0)
+      expect(u.y - antes).toBeLessThan(0.01)
+      expect(antes - u.y).toBeLessThan(0.18)
+    }
+    expect(u.x).toBeGreaterThan(3)
+    expect(u.y).toBeLessThan(0.04)
+  }))
+
+test('F07 a rampa de 65 graus supera o limite de subida do avatar', () =>
+  laboratorio(({ w, caixa, u, andar }) => {
+    const a = (65 * Math.PI) / 180
+    caixa(1 + 2 * Math.cos(a), 2 * Math.sin(a), 0, 2, 0.09, 2).setRotation({
+      x: 0,
+      y: 0,
+      z: Math.sin(a / 2),
+      w: Math.cos(a / 2),
+    })
+    w.step()
+    for (let i = 0; i < 150; i++) andar(1 / 60, 2, 0)
+    expect(u.x).toBeLessThan(1.4)
+    expect(u.y).toBeLessThan(0.25)
   }))
