@@ -187,7 +187,8 @@ async function go(p: Page, path: string) {
   const u = new URL(path, p.url())
   if (![familia, kids].includes(u.origin) || u.origin !== new URL(p.url()).origin) throw Error()
   const response = await p.goto(u.href, { waitUntil: 'domcontentloaded' })
-  await p.waitForTimeout(550)
+  const faixa = porPagina.get(p)?.faixa
+  await p.waitForTimeout(faixa === 'construtor' || faixa === 'arquiteto' ? 350 : 550)
   return response?.status()
 }
 async function entrarPeloLink(p: Page, site: string) {
@@ -637,8 +638,37 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
     p.on('pageerror', () => erros++)
     let etapa = 'entrada'
     let ultimos: number[] = []
+    const janela: number[] = []
+    const relogio = { beat: 0, pause: 0, picoMinuto: 0, lidos: 0, avancou: false, falhas: 0 }
+    let inicio: number | null = null
+    const rotaTempo = kids + '/api/usage/heartbeat'
+    p.on('request', (r) => {
+      if (r.url() !== rotaTempo || r.method() !== 'POST') return
+      const acao = r.postDataJSON()?.action
+      if (acao === 'beat' || acao === 'pause') relogio[acao as 'beat' | 'pause']++
+      const agora = Date.now()
+      janela.push(agora)
+      while (janela.length && janela[0] <= agora - 60_000) janela.shift()
+      relogio.picoMinuto = Math.max(relogio.picoMinuto, janela.length)
+    })
     p.on('response', (r) => {
       const url = new URL(r.url())
+      if (r.url() === rotaTempo) {
+        if (!r.ok()) relogio.falhas++
+        else if (r.request().postDataJSON()?.action === 'beat') {
+          // Algumas páginas saem antes de o Playwright ler o corpo. Os códigos de
+          // todas as pausas, inclusive na saída, também são conferidos no Railway.
+          void r
+            .json()
+            .then((dados) => {
+              if (typeof dados?.todaySeconds !== 'number' || !dados.counted) return
+              relogio.lidos++
+              inicio ??= dados.todaySeconds
+              if (dados.todaySeconds > inicio!) relogio.avancou = true
+            })
+            .catch(() => {})
+        }
+      }
       if (
         url.origin === kids &&
         url.pathname.startsWith('/api/bibliotecas/') &&
@@ -658,6 +688,8 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
               'api',
               'atividades',
               'tentativas',
+              'usage',
+              'heartbeat',
               'measurements',
               'fichas',
               'attempts',
@@ -754,6 +786,9 @@ test('As sete faixas do Kids em staging', async ({ browser }) => {
       })
       problemas.push(faixa + '/' + etapa)
     } finally {
+      registrar('relogio', { faixa, ...relogio })
+      if (!relogio.beat || !relogio.pause || relogio.falhas || !relogio.avancou)
+        problemas.push(faixa + '/tempo')
       registrar('fim', { faixa, erros, telas: contagem.size })
       if (erros || contagem.size !== 9) problemas.push(faixa + '/cobertura')
       await pessoa.contexto.close()
