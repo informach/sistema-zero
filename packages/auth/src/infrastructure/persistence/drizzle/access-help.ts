@@ -159,14 +159,20 @@ export class AccessHelp {
         )
         .orderBy(asc(requests.createdAt))
       const items: FamilyAccessMessage[] = []
+      if (reply && !pending.some((row) => row.requestId === reply.id)) return denied()
       if (!pending.length) return { items }
-      const allowed = await recipients(tx, now, { userId: c.sub })
+      const allowed = new Map(
+        (await recipients(tx, now, { userId: c.sub })).map((r) => [r.profileId, r]),
+      )
+      let answered = false
       for (const row of pending) {
-        const r = allowed.find((v) => v.profileId === row.profileId)
+        const r = allowed.get(row.profileId)
         if (!r || binding(r) !== row.binding) continue
         check(now, session.expiresAt, r)
         if (reply?.id === row.requestId) {
-          await tx
+          // Uma segunda aba pode ter respondido depois da leitura. Só a que gravou
+          // de fato pode confirmar a decisão, sem uma consulta adicional.
+          const [saved] = await tx
             .update(requests)
             .set({
               state: reply.decision,
@@ -174,11 +180,16 @@ export class AccessHelp {
             })
             .where(
               and(
+                eq(requests.profileId, row.profileId),
                 eq(requests.requestId, row.requestId),
+                eq(requests.binding, row.binding),
                 eq(requests.state, 'pending'),
                 eq(requests.recipient, c.sub),
               ),
             )
+            .returning({ id: requests.requestId })
+          if (!saved) return denied()
+          answered = true
           check(now, session.expiresAt, r)
         } else
           items.push({
@@ -190,6 +201,7 @@ export class AccessHelp {
             createdAt: row.createdAt.toISOString(),
           })
       }
+      if (reply && !answered) return denied()
       return { items }
     })
   }

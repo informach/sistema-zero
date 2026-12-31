@@ -10108,7 +10108,12 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       expect(
         (await service.parent({ ...parent, sub: other, sid: parentSessions.get(other) })).items,
       ).toHaveLength(0)
-      await service.parent(parent, { id: msg.id, decision: 'checked' })
+      const answers = await Promise.allSettled([
+        service.parent(parent, { id: msg.id, decision: 'checked' }),
+        service.parent(parent, { id: msg.id, decision: 'checked' }),
+      ])
+      expect(answers.filter((a) => a.status === 'fulfilled')).toHaveLength(1)
+      await expect(service.parent(parent, { id: msg.id, decision: 'later' })).rejects.toThrow()
       expect((await service.student(student)).state).toBe('checked')
       setSystemTime(new Date(now.getTime() + 61000))
       expect((await service.student(student)).state).toBe('ready')
@@ -10116,11 +10121,14 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       const next = (await service.parent(parent)).items[0]
       if (!next) throw new Error('Novo pedido ausente.')
       expect(next.id).not.toBe(msg.id)
+      await expect(service.parent(parent, { id: msg.id, decision: 'later' })).rejects.toThrow()
+      expect((await service.student(student)).state).toBe('pending')
       await current()
         .db.update(familyMembers)
         .set({ version: 2 })
         .where(eq(familyMembers.userId, principalId))
       expect((await service.parent(parent)).items).toHaveLength(0)
+      await expect(service.parent(parent, { id: next.id, decision: 'checked' })).rejects.toThrow()
       await expect(service.student(student, send)).rejects.toThrow()
     } finally {
       setSystemTime()
