@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O Zappy e as extensões em construção (MP-52, 30/12/2026)
+
+- `server/studio-team-preview.ts` é a regra ÚNICA da prévia da equipe do Estúdio
+  (`studioTeamPreviewTools`: a equipe num perfil, na staging, com o `teamPreview` do Members, recebe
+  `catalog: 'all'`) e do laboratório (`studioTeamLab`: catálogo inteiro e papel de equipe). As
+  páginas do Kids (`community-kids/src/server/studio-preview.ts`) e o Zappy usam as duas.
+- A rota do Zappy (`routes/studio-zappy.ts`, mensagem) aplica a prévia no Kids antes do tier, como
+  a página do Estúdio: o Zappy vê a paleta que o editor mostra. Antes o Zappy usava só as ferramentas
+  do perfil e recusava (`FORBIDDEN_EXTENSION`) o Multiplayer que a equipe abriu pelo laboratório.
+- `unreleasedExtensionsRefused`: projeto com extensão de `STUDIO_UNRELEASED_EXTENSION_IDS` (core) só
+  passa pelo laboratório, no Clássico, no Pro e no Python (`environment.extensions`). Recusa =
+  `FORBIDDEN_EXTENSION` 403, antes de reservar uso da IA. Quando o id sair da lista, nada muda aqui e
+  vale a regra de sempre (Clássico JavaScript: as extensões dos blocos conquistados; Pro e Python,
+  as deles). ⚠️ Nunca afrouxe a regra dos blocos conquistados por causa disto.
+- `createStudioZappyRoutes({ unreleasedExtensionIds })` existe só para os testes provarem o
+  lançamento. Testes: `tests/studio-zappy-multiplayer-concessao.test.ts` e
+  `tests/studio-team-preview.test.ts`.
+
 ## A sala online no Pro (MP-44, 30/12/2026)
 
 `StudioProClient` recebe `multiplayerLab` e `multiplayerRooms` (a página decide, como no Clássico) e

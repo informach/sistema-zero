@@ -1,5 +1,26 @@
 # @sistemazero/studio
 
+## A análise Python e o "Atualizando os blocos…" da Ponte (30/12/2026)
+
+Recibo: `docs/qa/multiplayer/PONTE-E-PUBLICACOES-20261230.md`. O que não pode regredir:
+
+- **`AbortError` do `createPythonAnalysisController` quer dizer "o SEU pedido não vale mais"**
+  (pedido mais novo, `current()` falso, troca do dono, `dispose`). Quem pede ignora esse erro: o
+  `refresh` do `PythonBlocklyEditor` fica em "Atualizando os blocos a partir do código…" até a
+  análise nova, a gravação dos blocos fica em "Aplicando…". Nunca repasse um `AbortError` que veio
+  de FORA com o pedido ainda valendo.
+- **O ambiente contextual descarta a autorização mais velha com `AbortError`** ("O contexto do
+  projeto mudou.", `runtime/contextEnvironmentCore.ts`) quando outra mais nova do mesmo ambiente (a
+  execução da prévia, outra análise) chega antes. O controlador refaz o pedido com o mesmo dono
+  (até 3 vezes; depois recusa com o motivo). O ambiente encerrado (`signal` abortado) recusa com o
+  motivo dele ou "O ambiente Python deste editor foi encerrado. Reabra o Estúdio para continuar.".
+- Na troca do dono (projeto, manifesto, ambiente, vez de escrever) quem pede é REMONTADO: o efeito
+  do `PythonBlocklyEditor` depende do ambiente e da vez de escrever, e o `PythonClassicMode`
+  desmonta o editor quando o `runtime` ou as extensões mudam. Mudou essa dependência, confira.
+- Testes: `python/language/controller.cancellation.test.ts` (a Ponte simulada, com o ambiente de
+  aula de verdade). O happy-dom não monta o Blockly (`FocusManager` do Blockly 12 quebra no
+  `addEventListener`): a prova no editor é o e2e `e2e-python-editor/extension-removal.spec.ts`.
+
 ## MP-38 e MP-44: o cenário do Molda no Mundo 3D e o Mundo 3D do Pro (29/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-38-44-MUNDO-MOLDA-PRO-20261229.md`. O que não pode regredir:
@@ -248,6 +269,20 @@ Recibo: `docs/qa/multiplayer/PASSO3-FISICA-LOTE-C-20261225.md`. O que não pode 
   `aventura-guardiao-vivo`, refeito só no tick em que um herói encosta nela (cada escrita de um
   valor público é um aviso às telas), e, com guardião vivo, põe o herói antes dela. A régua tick a tick é `tests/multiplayer/controller-parity-inimigos.test.ts`
   (dez trechos, o herói e cada inimigo a 1 px). Não mude o compilador sem rodar ela.
+- **Os avisos da campanha ao projeto chegam na partida** (MP-35, fim, 30/12, recibo
+  `docs/qa/multiplayer/MP-35-FIM-20261230.md`): coleta, bloco, ponto de retorno, fase, fim,
+  guardião e saída bloqueada, além dos gatilhos. As regras escrevem `aventura-avisos` com
+  `campaignNotice(tipo, detalhe)` (`tipo + 8 × detalhe`; o detalhe de um personagem é
+  `fase × 128 + posição na lista da fase`, o do bloco é a posição entre os blocos que a cabeçada
+  tira, o da fase é `fase × 4 + motivo`) no tick em que a partida decide; a ponte manda cada número
+  à porta nativa (`campaign.notify`), que acha o personagem, o bloco ou a fase pelas fases do
+  próprio motor e chama os ouvintes com os dados da campanha. Moedas, gemas, poderes, blocos e o
+  guardião levam o número no campo `aviso`; o ponto de retorno avisa uma vez por entrada na fase
+  (`tocado`, zerado em `enter`). O guardião sai do mundo no passo do kernel: a ponte guarda o
+  número da réplica que sai (`defeatNotice`) e avisa quando o efeito `despawn` confirma a saída
+  NA FASE MOSTRADA (a troca de fase também tira os inimigos e não avisa). Mudou a ordem das fases,
+  dos personagens ou dos blocos no compilador: mude a porta junto (`multiplayerHost.test.ts`
+  confere a leitura de cada número).
 - **A física é a da campanha, medida.** O herói da aventura é um corpo de peças
   (`tile-platformer`, lote C2 de 26/12, `multiplayer-sim/native/src/tiles2d.rs`): o kernel o
   resolve contra as caixas paradas com o MESMO resolvedor de peças da campanha (60 Hz, sonda de
@@ -1151,6 +1186,16 @@ O build de produção roda em uma etapa anterior ao Playwright, no mesmo runner.
 confere SHA, execução, tentativa e porta, e exige o index gerado. Não há fallback para um
 artefato de outra execução. `E2E_PREBUILT=1` escolhe a fase de preview; a prontidão continua
 com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo comando.
+
+**WebKit com janela (xvfb, `PLAYWRIGHT_WEBGL_WINDOW=1`) e o trace (MP-35, 30/12/2026):** o teclado
+e o mouse do Playwright passam pelo processo da interface do WebKit (`MiniBrowser`). Com telas de
+jogo animadas, gravar as imagens da tela e as fotos do DOM no trace ocupa esse processo e cada
+`keyboard.down/up` chega à página 0,3 a 0,8 s atrasado (a "soltura da seta atrasada" das quatro
+telas Pygame Zero). As configurações dos exemplos de referência (as quatro telas animadas numa
+página) usam `WEBKIT_WINDOW_TRACE` (`playwright.webkit-window.ts`: só a linha do tempo, a rede e o
+console); `tests/multiplayer/webkit-window-trace.test.ts` confere. As salas online (uma tela por
+janela) seguem com o trace inteiro: lá as imagens mantêm a janela de trás pintando, e os e2e que
+esperam com `polling: 'raf'` nela dependem disso. Recibo: `docs/qa/multiplayer/MP-35-FIM-20261230.md`.
 
 ## Versões nomeadas dentro do projeto de blocos (Explorador e Construtor, 11/12/2026)
 

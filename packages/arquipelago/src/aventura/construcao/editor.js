@@ -563,12 +563,12 @@ export function criarEditor({
           z1 = max(f.z, p.z),
           x = Math.floor((x0 + x1 - 1) / 2),
           z = Math.floor((z0 + z1 - 1) / 2)
-        for (const ar of [
+        for (const ar of /** @type {const} */ ([
           { x, z: z1, eixo: 'x' },
           { x: x1, z, eixo: 'z' },
           { x: x0, z, eixo: 'z' },
           { x, z: z0, eixo: 'x' },
-        ]) {
+        ])) {
           const r = A.porAbertura(o, l, 'porta', ar)
           if (!r.ok || r.aviso) continue
           const proposal = { ...temp, obra: r.obra },
@@ -592,7 +592,7 @@ export function criarEditor({
       return mutate((tool === 'wall' ? A.esticarParede : A.esticarCerca)(o, l, f, p))
     }
     if (tool === 'porta' || tool === 'janela-grande') return mutate(A.porAbertura(o, l, tool, ar))
-    if (['tabua', 'ladrilho', 'azulejo'].includes(tool)) {
+    if (tool === 'tabua' || tool === 'ladrilho' || tool === 'azulejo') {
       const plan = buildings[editI].plan,
         j = plan.comodoDe.get(A.chaveDaCelula(c))
       if (plan.comodos[j]?.quarto) return mutate({ ...temp, baseFloor: tool })

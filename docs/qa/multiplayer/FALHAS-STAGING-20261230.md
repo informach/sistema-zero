@@ -11,7 +11,7 @@ código. Só leitura no Railway e na Cloudflare: nenhum deploy, nenhuma variáve
 | Item | Causa | Defeito de código? | Conserto |
 | --- | --- | --- | --- |
 | 1a. Worker responde 404 sem CORS ao runtime Python | o cache do catálogo Python compartilhava, entre pedidos, a leitura do R2 em andamento; quando o pedido que a começou era cancelado pelo navegador, o isolado ficava "envenenado" e respondia 404 a todo pedido seguinte; o 404 saía sem CORS | **sim** (studio-runtime) | nesta branch; precisa de deploy do Worker |
-| 1b. Editor preso | com o Worker recusando: o analisador desiste em 35 s e mostra "Tentar de novo" (não fica preso). A Ponte em "Atualizando os blocos…" **sem nenhum erro no console** (runs `-f`, `-h`, `-i`, `-j`) é outro defeito, **não provado** | em aberto | nenhum |
+| 1b. Editor preso | com o Worker recusando: o analisador desiste em 35 s e mostra "Tentar de novo" (não fica preso). A Ponte em "Atualizando os blocos…" **sem nenhum erro no console** (runs `-f`, `-h`, `-i`, `-j`): o ambiente descarta com `AbortError` a autorização de análise mais velha quando outra mais nova chega antes, e o controlador da análise repassava esse erro ao editor, que o ignora | **sim** (studio) | **resolvido** em [PONTE-E-PUBLICACOES-20261230](PONTE-E-PUBLICACOES-20261230.md); precisa de deploy de Kids, Família e Admin |
 | 2. `jogo-pro` 502 `PRO_BUILD_FAILED` | o Worker de staging roda o runtime da `main` (implantado às 03:30 UTC), sem os carregadores da MP-58; o carregador novo do Mundo 3D conta como arquivo do autor e passa do teto de 256.000 caracteres | não (deploy fora de ordem) | deploy do studio-runtime da staging |
 | 3. `/fim` 503 | o `close` esperou mais de 1,5 s pela trava do autor/anfitrião (`lock_timeout`) e o serviço respondeu 503; quem segura a trava não está provado | provável, origem não provada | nenhum (instrumentar primeiro) |
 | 4. `ROOM_OUTPUT_EXCEEDED` | o aceite mandava a coleta 3D de 8 faíscas (297 KiB/s); o teto aprovado da MP-58 é 256 KiB/s; desde `459c9fea8f` a fixture usa 4 faíscas | não | nenhum |
@@ -107,6 +107,14 @@ isolados novos do deploy e um aceite que abre e troca muitos quadros Python.
   instalar um motor, nem reproduzi a parada sem navegador. Para provar: o aceite registrar, quando
   a Ponte parar, a fase do editor e o motivo da última análise cancelada (um `data-` na tela de
   blocos), ou um e2e no GitHub que instale um motor e meça a Ponte.
+- **Resolvido em [PONTE-E-PUBLICACOES-20261230](PONTE-E-PUBLICACOES-20261230.md):** a troca do
+  dono remonta o editor e não prende a Ponte. O que prende é o `AbortError` que vem de fora com o
+  pedido ainda valendo: o `contextEnvironmentCore` descarta a autorização de análise mais velha
+  quando outra mais nova do mesmo ambiente (a execução da prévia) chega antes, e o ambiente
+  encerrado também chegava como `AbortError`. O controlador agora refaz o pedido (até 3 vezes) e
+  recusa com o motivo quando o ambiente acaba. Teste que reprovava antes:
+  `studio/src/python/language/controller.cancellation.test.ts` (inclusive com o ambiente de aula
+  de verdade).
 
 ## 2. `jogo-pro` respondeu 502 `PRO_BUILD_FAILED`
 
@@ -205,6 +213,9 @@ com a frase da criança. Se esses jogos precisarem abrir na produção, é decis
 - O autorizador das publicações do Worker (`studio-runtime/src/publications.ts:1073`,
   `createPublicationAuthorizer`) também guarda promessas de `fetch` em andamento num `Map` do
   isolado: é o mesmo risco do item 1a, em `/v1/published/`. Não houve falha medida; fica para
-  conferir.
+  conferir. **Resolvido em [PONTE-E-PUBLICACOES-20261230](PONTE-E-PUBLICACOES-20261230.md):** cada
+  pedido pergunta ao host com o seu sinal, nada compartilhado nem guardado entre pedidos
+  (`studio-runtime/tests/publication-authorizer.test.ts` reprovava 4 de 4 antes); precisa de deploy
+  do Worker.
 - O Worker não tem Workers Logs ligado (`wrangler.jsonc` sem `observability`), e os `catch` das rotas
   Python engolem o erro. A prova do item 1a veio da analítica (status, tempo, cancelamentos).

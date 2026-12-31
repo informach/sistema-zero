@@ -53,12 +53,12 @@ export function comporCaminhos(i, put) {
   }
   if (i === 0) {
     // Orlas assimétricas deixam livre o eixo a pé e a vista de quem chega do Farol.
-    for (const [x, z, cor] of [
+    for (const [x, z, cor] of /** @type {const} */ ([
       [5, 29, 'tulip'],
       [21, 29, 'daisy'],
       [32, 24, 'sunflower'],
       [43, 36, 'tulip'],
-    ]) {
+    ])) {
       put('lampiao', x, z, 1.5, 0.32, 0.32, 0, 74)
       for (let j = 0; j < 9; j++)
         put(

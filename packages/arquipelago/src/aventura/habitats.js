@@ -2,7 +2,7 @@ import { LAGO, onda } from './aguas'
 
 // O ensaio não apaga o último abrigo que funcionou. As três condições
 // podem ser comparadas sem esperar a hora do dia mudar.
-export const cuidadosDoBosque = [
+/** @type {[string,string[],string[],number,string][]} */ export const cuidadosDoBosque = [
   [
     'Faça um berçário longe das ondas.',
     ['Juncos na curva', 'Ninho aberto', 'Juncos na enseada'],

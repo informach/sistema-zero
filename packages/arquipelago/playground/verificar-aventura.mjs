@@ -20,6 +20,7 @@ assert.ok(
     'viagens',
     'canoa',
     'nado',
+    'livre',
     'repetir',
     'recuperar',
     'reversao',
@@ -92,6 +93,7 @@ const bandas = [
       'controles',
       'canoa',
       'nado',
+      'livre',
       'viagens',
       'repetir',
       'destinos',
@@ -578,7 +580,74 @@ const bandas = [
             replay = JSON.parse(fs.readFileSync(await d.path()))
           return replay
         }
-        if (modo === 'nado') {
+        if (modo === 'livre') {
+          const dial = p.locator('#dial')
+          const margem = dial.locator('[data-id="margem"]')
+          async function ate(tecla, condicao) {
+            await p.keyboard.down(tecla)
+            try {
+              await condicao()
+            } finally {
+              await p.keyboard.up(tecla)
+            }
+          }
+          try {
+            await seq('map place:2 parque estacao:barco')
+            await ate('w', () => dial.getByText('Entrar no barco').waitFor({ timeout: 30000 }))
+            // O casco é uma parada estável no raso. Ao atravessar a outra
+            // margem correndo, o texto pode mudar entre consultas do navegador.
+            await dial.getByText('Água rasa').waitFor({ timeout: 30000 })
+            await click('embarcar')
+            await quadros()
+            await click('exitride')
+            for (const salto of [false, true]) {
+              // A seta do escorregador fica a um metro da borda norte,
+              // com o casco do lado oposto. Entrar pelo chão, sem usar Nadar.
+              await seq('parque estacao:toboga')
+              if (salto) await click('jump')
+              await ate('s', () => dial.getByText('Nadando').waitFor({ timeout: 45000 }))
+              await quadros()
+              const dados = await coletar()
+              const ponto = dados.trilha.at(-1)
+              assert.equal(ponto[6], 'nadar')
+              assert.ok(Math.hypot(ponto[0] - 94, ponto[2] - 43) < 6)
+              assert.ok(dados.registros.at(-1).p[1] < 5.9)
+              const caminho = dados.registros.filter(
+                ({ p: [x, , z] }) => Math.abs(x - 93) < 0.3 && z >= 34.95 && z < 39,
+              )
+              if (salto)
+                assert.ok(
+                  caminho.some(({ p }) => p[1] > 6.58),
+                  'O salto não saiu do chão',
+                )
+              else
+                assert.ok(
+                  caminho.some(({ p }) => p[1] > 5.88 && p[1] < 6.2),
+                  'Não pisou no raso',
+                )
+              await shot(salto ? 'mergulho' : 'laguinho')
+              if (salto) await click('margem')
+              else {
+                await ate('w', () => margem.waitFor({ state: 'detached', timeout: 45000 }))
+                await seq('parque estacao:barco')
+              }
+              await quadros()
+              assert.equal((await coletar()).trilha.at(-1)[6], 'livre')
+            }
+            await seq('parque estacao:carrossel')
+            await ate('w', () => dial.getByText('Montar no cavalo').waitFor({ timeout: 45000 }))
+            await click('embarcar')
+            await quadros()
+            await click('exitride')
+            await seq('parque estacao:roda')
+            await ate('w', () => dial.getByText('Girar a roda').waitFor({ timeout: 45000 }))
+            await seq('embarcar exitride')
+            console.log('OK livre', f)
+          } catch (e) {
+            console.log('Interação', await dial.innerText(), (await coletar()).trilha.at(-1))
+            throw e
+          }
+        } else if (modo === 'nado') {
           const conferir = async (estado) => {
             await quadros()
             const { trilha } = await coletar()
@@ -808,11 +877,11 @@ const bandas = [
               )
               assert.ok(dados.objeto.amostras.length >= 44)
               assert.ok(dados.referencia.formas.length > 0)
-              // Posições em mm e ordem de montagem da referência 8b63300, ponte aberta.
+              // Posições em mm e ordem de montagem do parque aberto e bacia escavada, ponte aberta.
               // A troca deliberada de cenário exige revisar as diferenças antes de mudar o hash.
               assert.equal(
                 createHash('sha256').update(JSON.stringify(dados.referencia)).digest('hex'),
-                '304f759503a13b5e20dd625432a30d1fd4895bd9fdb338a93ea532f74eb609a7',
+                '639adb0b41e2cb2b012ff462b6fcbb1980e8dd7132e9ae3d074e5c06e30f3b29',
                 'Montagem alterada. Conferir o manifesto por modelo e forma.',
               )
               const nomes = dados.referencia.itens.map((i) => i[0])
@@ -974,8 +1043,26 @@ const bandas = [
         } else {
           let ultimoPasso = 0
           for (let nivel = 0; nivel < 3; nivel++) {
-            await click('help qualidade')
-            const qualidade = await p.locator('[data-id=qualidade]').textContent()
+            await click('help')
+            const botao = p.locator('dialog[open] [data-id=qualidade]')
+            const anterior = await botao.textContent()
+            await botao.focus()
+            const referencia = await botao.elementHandle()
+            try {
+              await p.keyboard.press('Enter')
+              const alterado = await referencia.evaluate((el) => ({
+                conectado: el.isConnected,
+                foco: el.getRootNode().activeElement === el,
+                altura: el.getBoundingClientRect().height,
+                texto: el.textContent,
+              }))
+              assert.ok(alterado.conectado && alterado.foco, 'Troca de qualidade perdeu o foco')
+              assert.ok(alterado.altura >= 44, 'Alvo de toque pequeno')
+              assert.notEqual(alterado.texto, anterior)
+            } finally {
+              await referencia.dispose()
+            }
+            const qualidade = await botao.textContent()
             await click('close')
             for (const reduce of [true, false]) {
               if (!reduce) await click('help reduce close')

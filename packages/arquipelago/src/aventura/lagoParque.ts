@@ -1,21 +1,22 @@
 import * as T from 'three'
-import { alturaDaAgua } from './aguas'
+import { alturaLocalDoParque, LAGUINHO } from './aguas'
 import { apoioLocal } from './parque/referencial'
 
 // Coordenadas do espelho d'água relativas ao centro da bacia.
 // A CPU lê o mesmo campo de alturas que desloca os vértices.
-export function alturaLago(x, z, t) {
-  return alturaDaAgua('parque', x, z, t)
+export function alturaLago(x: number, z: number, t: number) {
+  return alturaLocalDoParque(x, z, t)
 }
-export function lagoDoBarco(parque, barco) {
+export function lagoDoBarco(parque: T.Object3D, barco: T.Group) {
   const uni = {
     tempo: { value: 0 },
+    nadador: { value: new T.Vector4(0, 0, 0, 0) },
     sulco: { value: new T.Vector4() },
     intensidade: { value: 0 },
-    normalAgua: { value: null },
-    luzAgua: { value: null },
+    normalAgua: new T.Uniform(null as T.Texture | null),
+    luzAgua: new T.Uniform(null as T.Texture | null),
   }
-  const geo = new T.RingGeometry(0.0001, 6.96, 80, 30).rotateX(-Math.PI / 2)
+  const geo = new T.RingGeometry(0.0001, LAGUINHO.raio, 80, 30).rotateX(-Math.PI / 2)
   const mat = new T.ShaderMaterial({
     uniforms: uni,
     vertexShader: `
@@ -34,7 +35,7 @@ export function lagoDoBarco(parque, barco) {
  varying vec3 mundo;
  uniform float tempo,intensidade;
  uniform sampler2D normalAgua,luzAgua;
- uniform vec4 sulco;
+ uniform vec4 sulco,nadador;
  void main(){
  vec2 uv=p*.165;
  vec2 onda=texture2D(normalAgua,uv+vec2(.041,.023)*tempo).rg+texture2D(normalAgua,uv.yx*1.4-vec2(.019,.044)*tempo).gr-1.;
@@ -52,6 +53,9 @@ export function lagoDoBarco(parque, barco) {
  float d=abs(r-4.45);
  float esteira=1.-smoothstep(.04,.28,abs(d-(.88+.14*recuo)+onda.x*.53));
  float espuma=intensidade*esteira*smoothstep(-.85,.96,recuo)*(1.-smoothstep(1.3,6.2,recuo));
+ float distancia=length(p-nadador.xy);
+ float anel=1.-smoothstep(.03,.13,abs(distancia-.32-1.24*nadador.z));
+ espuma+=anel*nadador.w*(1.-smoothstep(.2,1.,nadador.z));
  espuma+=smoothstep(6.55,6.92,r+.1*sin(4.*p.x+tempo)+onda.y*.26);
  gl_FragColor=vec4(mix(cor,vec3(.9,1.,1.),clamp(espuma,0.,1.)),1.);
  #include <colorspace_fragment>
@@ -59,7 +63,7 @@ export function lagoDoBarco(parque, barco) {
   })
   const plano = new T.Mesh(geo, mat)
   plano.name = 'água-do-barquinho'
-  plano.position.set(94, 0.64, 43)
+  plano.position.set(LAGUINHO.x, LAGUINHO.linha, LAGUINHO.z)
   parque.add(plano)
   const banco = new T.Object3D(),
     pos = new T.Vector3(),
@@ -67,20 +71,25 @@ export function lagoDoBarco(parque, barco) {
   banco.name = 'encaixe-barquinho'
   banco.position.set(0, 1.23, 0.14)
   barco.add(banco)
-  function navegar(f, t = 0, reduzir = false, velocidade = 1) {
+  function navegar(
+    f: number,
+    t = 0,
+    reduzir = false,
+    velocidade = 1,
+  ): [number, number, number, number, number, T.Quaternion] {
     const a = f * 2 * Math.PI,
       dx = Math.cos(a),
       dz = -Math.sin(a),
-      x = -4.45 * dz,
-      z = 4.45 * dx
+      x = -LAGUINHO.orbita * dz,
+      z = LAGUINHO.orbita * dx
     const tempo = reduzir ? 0 : t
-    const altura = (frente, lado) =>
+    const altura = (frente: number, lado: number) =>
       alturaLago(x + frente * dx + lado * dz, z + frente * dz - lado * dx, tempo)
     const proa = altura(1.36, 0),
       popa = altura(-1.36, 0),
       dir = altura(0, 0.83),
       esq = altura(0, -0.83)
-    barco.position.set(94 + x, (proa + popa + dir + esq) / 4 - 0.74, 43 + z)
+    barco.position.set(LAGUINHO.x + x, (proa + popa + dir + esq) / 4 - 0.74, LAGUINHO.z + z)
     barco.rotation.set(
       reduzir ? 0 : Math.atan2(popa - proa, 2.72),
       a + Math.PI / 2,
@@ -95,7 +104,15 @@ export function lagoDoBarco(parque, barco) {
   }
   return {
     navegar,
-    mapas(normal, caustica) {
+    ondular(x: number, z: number, idade: number) {
+      uni.nadador.value.set(
+        x - LAGUINHO.x,
+        z - LAGUINHO.z,
+        idade,
+        idade >= 0 && idade < 1 ? 0.88 : 0,
+      )
+    },
+    mapas(normal: T.Texture, caustica: T.Texture) {
       uni.normalAgua.value = normal
       uni.luzAgua.value = caustica
     },

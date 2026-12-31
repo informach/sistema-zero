@@ -93,6 +93,13 @@ export interface GameKitNativeCampaign {
    * `onCampaignEvent` recebem o nome e o gatilho, como na campanha. Sem o gatilho, `false`.
    */
   emit(number: number): boolean
+  /**
+   * Avisa o projeto de um aviso da campanha que a partida decidiu (MP-35): coleta, bloco, ponto de
+   * retorno, fase, fim, guardião e saída bloqueada. `number` é `tipo + 8 × detalhe`
+   * (`campaignNotice` do compilador); os ouvintes de `onCampaignEvent` recebem o nome e os dados que
+   * a campanha manda. Número que a aventura não conhece: `false`.
+   */
+  notify(number: number): boolean
   hide(): void
 }
 /** Instalado pelo bootstrap oficial antes do motor e retirado antes do código autoral. */

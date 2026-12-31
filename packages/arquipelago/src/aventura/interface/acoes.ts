@@ -38,6 +38,13 @@ export function acaoLocal(
       if (indice >= limites[id]) return
       return { tipo: 'destino', id, indice }
     }
+    case 'cavalo':
+    case 'incluirPlanta':
+    case 'usarMovel': {
+      if (!valor || !/^(0|[1-9]\d*)$/.test(valor) || !Number.isSafeInteger(Number(valor))) return
+      if (id === 'cavalo' && Number(valor) >= 6) return
+      return { tipo: 'extensao', id, valor }
+    }
     case 'jump':
     case 'activity':
     case 'map':

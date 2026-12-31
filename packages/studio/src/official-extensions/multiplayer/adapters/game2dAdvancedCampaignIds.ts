@@ -37,6 +37,42 @@ export const CAMPAIGN_TRIGGER_FIRED = 'disparado'
 export const CAMPAIGN_TRIGGER_NUMBER = 'numero'
 /** O número do último gatilho disparado: cada mudança chega às telas, que avisam o projeto. */
 export const CAMPAIGN_TRIGGERS_GLOBAL = 'aventura-gatilhos'
+/**
+ * Os avisos da campanha ao projeto (`onCampaignEvent`) que a partida decide (MP-35): cada aviso é
+ * um número neste valor compartilhado; cada escrita chega a todas as telas, e cada tela avisa o
+ * projeto pela porta nativa (`campaign.notify`). Os gatilhos seguem em `aventura-gatilhos`.
+ */
+export const CAMPAIGN_NOTICES_GLOBAL = 'aventura-avisos'
+/** O número do aviso que o guardião dá ao sair do mundo derrotado (a ponte o lê na réplica). */
+export const CAMPAIGN_NOTICE_FIELD = 'aviso'
+/** O ponto de retorno avisa uma vez por entrada na fase (a campanha o desliga ao ser tocado). */
+export const CAMPAIGN_CHECKPOINT_TOUCHED = 'tocado'
+/**
+ * O tipo de cada aviso: `número = tipo + 8 × detalhe`. O detalhe dos avisos de um personagem é
+ * `fase × 128 + posição dele na lista da fase` (a fase aceita até 128 personagens); o do bloco, a
+ * posição dele entre os blocos que a cabeçada tira, fase a fase, linha a linha; o da fase, `fase ×
+ * 4 + motivo` (`CAMPAIGN_STAGE_REASONS`); o do fim, 1 com a jornada completa.
+ */
+export const CAMPAIGN_NOTICE_KINDS = Object.freeze({
+  coleta: 1,
+  bloco: 2,
+  checkpoint: 3,
+  fase: 4,
+  fim: 5,
+  guardiao: 6,
+  'saida-bloqueada': 7,
+} as const)
+export type CampaignNoticeKind = keyof typeof CAMPAIGN_NOTICE_KINDS
+export const CAMPAIGN_NOTICE_BASE = 8
+export const CAMPAIGN_STAGE_ENTITY_SLOTS = 128
+/** Os motivos de `proLoadStage`, na ordem do detalhe do aviso `fase`. */
+export const CAMPAIGN_STAGE_REASONS = Object.freeze(['start', 'next', 'go', 'warp'] as const)
+/** O maior número de aviso: 16 fases × 128 personagens, ou 16 × 128 blocos. */
+export const CAMPAIGN_NOTICE_MAX =
+  CAMPAIGN_NOTICE_BASE * 16 * CAMPAIGN_STAGE_ENTITY_SLOTS + CAMPAIGN_NOTICE_BASE - 1
+export function campaignNotice(kind: CampaignNoticeKind, detail: number): number {
+  return CAMPAIGN_NOTICE_KINDS[kind] + CAMPAIGN_NOTICE_BASE * detail
+}
 export const CAMPAIGN_COINS_GLOBAL = 'aventura-moedas'
 export const CAMPAIGN_GEMS_GLOBAL = 'aventura-gemas'
 /** O herói volta aqui (o começo da fase ou o último ponto de retorno que ele tocou). */
@@ -112,7 +148,10 @@ export function isCampaignScenery(definitionId: string): boolean {
 
 /** Aparência das definições da aventura na tela da partida (as cores da campanha). */
 export const CAMPAIGN_APPEARANCE: Readonly<
-  Record<string, { readonly color: string; readonly hiddenWhen?: string }>
+  Record<
+    string,
+    { readonly color: string; readonly hiddenWhen?: string; readonly defeatNotice?: string }
+  >
 > = Object.freeze({
   [CAMPAIGN_COIN_DEFINITION]: { color: '#ffd84a', hiddenWhen: `field.${CAMPAIGN_TAKEN_FIELD}` },
   [CAMPAIGN_GEM_DEFINITION]: { color: '#66f5ff', hiddenWhen: `field.${CAMPAIGN_TAKEN_FIELD}` },
@@ -123,7 +162,11 @@ export const CAMPAIGN_APPEARANCE: Readonly<
   [CAMPAIGN_ENEMY_DEFINITIONS.spiky]: { color: '#cf4454' },
   [CAMPAIGN_ENEMY_DEFINITIONS.shell]: { color: '#7a4c2a' },
   [CAMPAIGN_ENEMY_DEFINITIONS.flyer]: { color: '#5b73d6' },
-  [CAMPAIGN_ENEMY_DEFINITIONS.boss]: { color: '#8e3b9c' },
+  // O guardião derrotado avisa o projeto (`guardiao`) com o número que leva no campo.
+  [CAMPAIGN_ENEMY_DEFINITIONS.boss]: {
+    color: '#8e3b9c',
+    defeatNotice: `field.${CAMPAIGN_NOTICE_FIELD}`,
+  },
   'aventura-retorno': { color: '#55e37b' },
   'aventura-saida': { color: '#63f5ad' },
   'aventura-saida-secreta': { color: '#b96cff' },

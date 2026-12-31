@@ -1,6 +1,6 @@
 import { niveis } from './expedicoes'
 // Cada marca tem uma irmã na outra ilha. Nenhuma depende da ordem da visita.
-export const marcas = [
+/** @type {[number,number,string,string,string,string,string][]} */ export const marcas = [
   [
     143,
     112,

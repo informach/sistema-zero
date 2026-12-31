@@ -11,6 +11,7 @@ import {
   perfilDaAgua,
   rio,
 } from './aguas'
+import type * as C from './contratos'
 
 const vertice = `
 uniform float tempo, forca;
@@ -83,7 +84,23 @@ void main(){
 
 // Recorta a malha do mar em torno das ilhas. Os vértices da borda se
 // prolongam até o horizonte sem aumentar a tesselação em mar aberto.
-export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar }) {
+export function montarAgua({
+  scene,
+  land,
+  mesh,
+  shape,
+  solid,
+  cube,
+  atualizar,
+}: {
+  scene: T.Scene
+  land: C.Terreno
+  mesh: C.Mesh
+  shape: C.Shape
+  solid: C.Solido
+  cube: C.Cubo
+  atualizar: () => void
+}) {
   const mapas = [normal, espuma, caustica].map((path) => {
     const m = new T.TextureLoader().load(new URL(path, import.meta.url).href, atualizar)
     m.wrapS = m.wrapT = T.RepeatWrapping
@@ -103,7 +120,7 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     const g = lago ? new T.PlaneGeometry(63, 48, 80, 64) : new T.PlaneGeometry(640, 1340, 256, 536)
     g.rotateX(-Math.PI / 2)
     g.translate(lago ? -92 : 0, lago ? LAGO : MAR, lago ? -762 : -350)
-    const p = g.attributes.position
+    const p = g.getAttribute('position')
     const fundos = new Float32Array(p.count)
     for (let j = 0; j < p.count; j++) {
       let x = p.getX(j),
@@ -117,13 +134,14 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
       fundos[j] = Math.max(-3, Math.min(9, p.getY(j) - land(x, z)))
     }
     // Descarta os triângulos totalmente enterrados no interior da ilha.
+    if (!g.index) throw Error('Malha de água sem índices')
     const indices = g.index.array
     let n = 0
     for (let j = 0; j < indices.length; j += 3) {
-      const a = indices[j],
-        b = indices[j + 1],
-        c = indices[j + 2]
-      if (Math.max(fundos[a], fundos[b], fundos[c]) < -1) continue
+      const a = indices[j]!,
+        b = indices[j + 1]!,
+        c = indices[j + 2]!
+      if (Math.max(fundos[a]!, fundos[b]!, fundos[c]!) < -1) continue
       indices[n++] = a
       indices[n++] = b
       indices[n++] = c
@@ -165,9 +183,9 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
  #include <colorspace_fragment>
  }`,
   })
-  function cascata(x, y, z, w, h) {
+  function cascata(x: number, y: number, z: number, w: number, h: number) {
     const geo = new T.PlaneGeometry(w, h, 32, 16)
-    const p = geo.attributes.position
+    const p = geo.getAttribute('position')
     for (let j = 0; j < p.count; j++) {
       const t = p.getY(j) / h + 0.5
       p.setZ(j, 1.65 * Math.sqrt(Math.max(0, 1 - t)) + 0.08 * Math.sin(p.getX(j) * 11))
@@ -226,9 +244,30 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
   let anterior = false,
     passou = -10,
     ultimo = -10
-  function animar({ u, t, reduzir, noite, molhado, barco, velocidade, aerea, gotas = 28 }) {
+  let ondular: ((x: number, z: number, idade: number) => void) | undefined
+  function animar({
+    u,
+    t,
+    reduzir,
+    noite,
+    molhado,
+    barco,
+    velocidade,
+    aerea,
+    gotas = 28,
+  }: {
+    u: C.Jogador
+    t: number
+    reduzir: boolean
+    noite: boolean
+    molhado: boolean
+    barco: boolean
+    velocidade: number
+    aerea: number | undefined
+    gotas?: number
+  }) {
     const agora = reduzir ? 0 : t
-    superficies[1].visible = aerea === 1 || Math.hypot(u.x + 92, u.z + 762) < 148
+    superficies[1]!.visible = aerea === 1 || Math.hypot(u.x + 92, u.z + 762) < 148
 
     uni.tempo.value = agora
     uni.noite.value = +noite
@@ -247,6 +286,7 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     }
     anterior = molhado
     uni.anel.value.z = reduzir ? 2 : t - ultimo
+    ondular?.(uni.anel.value.x, uni.anel.value.y, uni.anel.value.z)
     const idade = t - passou
     respingos.visible = !reduzir && (idade < 0.61 || (desliza && velocidade > 0.55))
     if (respingos.visible) {
@@ -279,7 +319,7 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
     }
   }
   // Baixa a câmera antes da travessia, mantendo a ponte e os pilares na cena.
-  function enquadrar(cam, u) {
+  function enquadrar(cam: T.PerspectiveCamera, u: C.Jogador) {
     if (Math.abs(u.x - rio.x) > 28 || Math.abs(u.z - rio.z) > 32) return
     const c = cam.position
     const peso = 1 - T.MathUtils.smoothstep(distanciaDaPassarela(u.x, u.z), 11, 19)
@@ -295,7 +335,12 @@ export function montarAgua({ scene, land, mesh, shape, solid, cube, atualizar })
   }
   return {
     piso,
-    conectarParque: (parque) => parque.mapas(mapas[0], mapas[2]),
+    conectarParque: (
+      parque: Pick<ReturnType<typeof import('./brinquedos').construirParque>, 'mapas' | 'ondular'>,
+    ) => {
+      parque.mapas(mapas[0]!, mapas[2]!)
+      ondular = parque.ondular
+    },
     enquadrar,
     animar,
     soltar() {

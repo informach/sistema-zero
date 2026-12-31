@@ -151,7 +151,7 @@ export function inspecao({
             versao: 3,
             referencia: referenciaInicial,
             objeto: item?.exportar(),
-            cliente: import.meta.url.split('/').pop().split('?')[0],
+            cliente: import.meta.url.split('/').pop()?.split('?')[0],
             carga,
             shaders,
             primeiraImagem,

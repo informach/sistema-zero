@@ -17,10 +17,20 @@ export function distanciaDaPassarela(x: number, z: number) {
   return Math.abs((x - rio.x) * sen + (z - rio.z) * cos)
 }
 export const margemDoLago = { x: -89, z: -739 }
-export const nomes = ['Mar da Faísca', 'Lago da Lua', 'Rio das Estrelas']
+// A bacia faz parte do terreno da Faísca. Posições de nado e efeitos são
+// globais. A malha da atração e o casco usam o referencial local do parque.
+export const LAGUINHO = { x: 94, z: 43, raio: 6.96, piso: 6.2, linha: 0.16, orbita: 4.45 } as const
+export const NIVEL_PARQUE = LAGUINHO.piso + LAGUINHO.linha
+export function noLaguinho(x: number, z: number) {
+  const dx = x - LAGUINHO.x,
+    dz = z - LAGUINHO.z
+  return dx * dx + dz * dz <= LAGUINHO.raio ** 2
+}
+export const nomes = ['Mar da Faísca', 'Lago da Lua', 'Rio das Estrelas', 'Laguinho do parque']
 export const centroDoRio = (z: number) => rio.x + 5.6 * Math.sin((z - rio.z) / 16)
 export const raioDoLago = (x: number, z: number) => Math.hypot((x + 92) * 0.78, z + 762)
-export const nivel = (x: number, z: number) => (z < -730 && raioDoLago(x, z) < 24 ? LAGO : MAR)
+export const nivel = (x: number, z: number) =>
+  noLaguinho(x, z) ? NIVEL_PARQUE : z < -730 && raioDoLago(x, z) < 24 ? LAGO : MAR
 
 function rampa(d: number) {
   const t = Math.max(0, Math.min(1, d))
@@ -28,6 +38,12 @@ function rampa(d: number) {
 }
 // A mesma bacia alimenta a malha renderizada, o colisor, a espuma e o calado.
 export function leito(x: number, z: number, altura: number) {
+  // Declive contínuo, sem um degrau vertical na saída. O solo chega à
+  // mesma cota da praça ao longo de toda a margem.
+  if (noLaguinho(x, z)) {
+    const r = Math.hypot(x - LAGUINHO.x, z - LAGUINHO.z)
+    return altura - 1.47 * rampa((LAGUINHO.raio - r) / 3.36)
+  }
   if (z >= 101 && z < 253 && x > -86 && x < -18) {
     const d = Math.hypot(x - centroDoRio(z), Math.max(0, 124 - z))
     const base = -2.25 + 6.25 * rampa((d - 4.5) / 13.5)
@@ -48,6 +64,7 @@ export function onda(x: number, z: number, t: number, lago = false) {
   )
 }
 export function trecho(x: number, z: number) {
+  if (noLaguinho(x, z)) return 3
   if (nivel(x, z) === LAGO) return 1
   return z > 99 && z < 246 && Math.abs(x - centroDoRio(z)) < 17 ? 2 : 0
 }
@@ -92,7 +109,7 @@ export function superficieDeNado(x: number, z: number, t: number, reduzir: boole
   const agua = nivel(x, z)
   return {
     agua,
-    flutuar: alturaDaAgua(agua === LAGO ? 'lago' : 'mar', x, z, reduzir ? 0 : t) - 0.82,
+    flutuar: alturaDaAgua(perfilDaAgua(x, z), x, z, reduzir ? 0 : t) - 0.82,
   }
 }
 export function estadoDeNado(y: number, agua: number, molhado: boolean, nadando: boolean) {
@@ -100,20 +117,22 @@ export function estadoDeNado(y: number, agua: number, molhado: boolean, nadando:
   return { dentro, fundo: dentro && y < agua - (nadando ? 0.54 : 0.65) }
 }
 
-// O lago artificial usa coordenadas locais e não faz parte da bacia de nado.
 export type Superficie = 'mar' | 'lago' | 'rio' | 'parque'
+export function alturaLocalDoParque(x: number, z: number, t: number) {
+  return (
+    LAGUINHO.linha +
+    0.058 * Math.sin(1.3 * x + 0.78 * z + 1.81 * t) +
+    0.039 * Math.sin(2.16 * z - 0.54 * x - 1.28 * t)
+  )
+}
 export function alturaDaAgua(tipo: Superficie, x: number, z: number, t: number) {
   if (tipo === 'parque')
-    return (
-      0.64 +
-      0.058 * Math.sin(1.3 * x + 0.78 * z + 1.81 * t) +
-      0.039 * Math.sin(2.16 * z - 0.54 * x - 1.28 * t)
-    )
+    return LAGUINHO.piso + alturaLocalDoParque(x - LAGUINHO.x, z - LAGUINHO.z, t)
   return (tipo === 'lago' ? LAGO : MAR) + onda(x, z, t, tipo === 'lago')
 }
 export function perfilDaAgua(x: number, z: number): Superficie {
   const i = trecho(x, z)
-  return i === 1 ? 'lago' : i === 2 ? 'rio' : 'mar'
+  return i === 3 ? 'parque' : i === 1 ? 'lago' : i === 2 ? 'rio' : 'mar'
 }
 export function amostraDaAgua(tipo: Superficie, x: number, z: number, t: number, piso: number) {
   const altura = alturaDaAgua(tipo, x, z, t)

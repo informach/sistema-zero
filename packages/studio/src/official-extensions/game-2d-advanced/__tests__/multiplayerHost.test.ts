@@ -430,4 +430,95 @@ describe('a aventura na partida (MP-35, lote C)', () => {
     native.dispose()
     expect(native.campaign.emit(2)).toBe(false)
   })
+
+  test('os outros avisos que a partida decidiu avisam o projeto como a campanha (MP-35)', async () => {
+    const { h, native } = await adventure()
+    // A fase 1 com coleta, ponto de retorno e guardião; o bloco de prêmio e o tijolo (com poder
+    // na aventura, o tijolo também conta) na fase 2.
+    h.api.defineCampaignStage({
+      ...stage('campo-1', 3, 'campo-2'),
+      entities: [
+        { kind: 'hero', id: 'inicio', x: 2, y: 4 },
+        { kind: 'coin', id: 'moeda-1', x: 5, y: 4 },
+        { kind: 'checkpoint', id: 'bandeira', x: 8, y: 4 },
+        { kind: 'boss', id: 'chefe', x: 12, y: 2 },
+      ],
+    })
+    h.api.defineCampaignStage({
+      ...stage('campo-2', 11),
+      tiles: [
+        '................',
+        '..?.....B.......',
+        '................',
+        '...........#....',
+        '.....?..........',
+        '################',
+      ],
+      entities: [
+        { kind: 'hero', id: 'inicio', x: 2, y: 4 },
+        { kind: 'powerup', id: 'estrela', x: 4, y: 4, variant: 'invencivel' },
+        { kind: 'gem', id: 'gema', x: 6, y: 4 },
+      ],
+    })
+    const heard: unknown[] = []
+    for (const name of [
+      'coleta',
+      'bloco',
+      'checkpoint',
+      'fase',
+      'fim',
+      'guardiao',
+      'saida-bloqueada',
+    ])
+      h.api.onCampaignEvent(name, (payload: unknown) =>
+        heard.push([h.api.campaignEventValue('event'), payload]),
+      )
+    heard.length = 0
+    // `tipo + 8 × detalhe`; o detalhe de um personagem é `fase × 128 + posição na fase`.
+    const notice = (kind: number, detail: number) => kind + 8 * detail
+    expect(native.campaign.notify(notice(1, 1))).toBe(true) // a moeda da fase 1
+    expect(native.campaign.notify(notice(1, 128 + 1))).toBe(true) // a estrela da fase 2
+    expect(native.campaign.notify(notice(1, 128 + 2))).toBe(true) // a gema da fase 2
+    expect(native.campaign.notify(notice(3, 2))).toBe(true) // o ponto de retorno
+    expect(native.campaign.notify(notice(6, 3))).toBe(true) // o guardião
+    // Os blocos, fase a fase, linha a linha: (2, 1), o tijolo (8, 1) e (5, 4), todos na fase 2.
+    expect(native.campaign.notify(notice(2, 0))).toBe(true)
+    expect(native.campaign.notify(notice(2, 1))).toBe(true)
+    expect(native.campaign.notify(notice(2, 2))).toBe(true)
+    expect(native.campaign.notify(notice(2, 3))).toBe(false)
+    // A fase: `fase × 4 + motivo` (start, next, go, warp).
+    expect(native.campaign.notify(notice(4, 1 * 4 + 1))).toBe(true)
+    expect(native.campaign.notify(notice(4, 0 * 4 + 3))).toBe(true)
+    expect(native.campaign.notify(notice(5, 1))).toBe(true)
+    expect(native.campaign.notify(notice(5, 0))).toBe(true)
+    expect(native.campaign.notify(notice(7, 0))).toBe(true)
+    // O que a aventura não conhece.
+    for (const number of [
+      0,
+      notice(1, 9),
+      notice(1, 2 * 128),
+      notice(4, 2 * 4),
+      notice(5, 2),
+      -8,
+      1.5,
+    ])
+      expect(native.campaign.notify(number)).toBe(false)
+    expect(heard).toEqual([
+      ['coleta', { kind: 'coin', id: 'moeda-1' }],
+      ['coleta', { kind: 'powerup', id: 'estrela' }],
+      ['coleta', { kind: 'gem', id: 'gema' }],
+      ['checkpoint', { id: 'bandeira' }],
+      ['guardiao', { id: 'chefe' }],
+      ['bloco', { kind: 'surpresa', column: 2, row: 1 }],
+      ['bloco', { kind: 'quebrado', column: 8, row: 1 }],
+      ['bloco', { kind: 'surpresa', column: 5, row: 4 }],
+      ['fase', { stageId: 'campo-2', reason: 'next' }],
+      ['fase', { stageId: 'campo-1', reason: 'warp' }],
+      ['fim', { complete: true, journey: 2 }],
+      ['fim', { complete: false, journey: 1 }],
+      ['saida-bloqueada', { boss: true }],
+    ])
+    native.dispose()
+    expect(native.campaign.notify(notice(7, 0))).toBe(false)
+  })
 })
