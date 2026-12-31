@@ -98,16 +98,23 @@ async function caso(item: string, evidencia: Json, corpo: () => Promise<void>) {
 // ── Sessões.
 
 let acesso: { contas: Contas; familia: string; admin: string } | null = null
+// A rodada dura mais que os 15 minutos da sessão na borda. Renovar antes de
+// iniciar outro fluxo, inclusive a aprovação da família na prova de sala.
+let renovarEm = 0
 async function entrar() {
-  if (acesso) return acesso
-  const contas = lerContas()
-  for (const nome of [contas.adminPerfil.name, ...contas.criancas.map((c) => c.name)])
-    nomesDosPerfis.push(nome)
+  const agora = performance.now()
+  if (acesso && agora < renovarEm) return acesso
+  const contas = acesso?.contas ?? lerContas()
+  if (!acesso) {
+    for (const nome of [contas.adminPerfil.name, ...contas.criancas.map((c) => c.name)])
+      nomesDosPerfis.push(nome)
+  }
   acesso = {
     contas,
     familia: await entrarNaBorda(contas, contas.familia, 'familia'),
     admin: await entrarNaBorda(contas, contas.admin, 'admin'),
   }
+  renovarEm = agora + 8 * 60_000
   return acesso
 }
 const nomesDosPerfis: string[] = []
@@ -1057,7 +1064,7 @@ async function salaPython(
   motor: { chave: 'main.py' | 'raylib2d' | 'raylib3d'; nome: string; extensao?: string },
   minutos: number,
 ) {
-  const { contas, familia } = await entrar()
+  const { contas } = await entrar()
   const fonte = (
     JSON.parse(
       readFileSync(
@@ -1187,6 +1194,7 @@ async function salaPython(
       if (pedido.http !== 201 && pedido.http !== 200)
         throw new Error(`O pedido para entrar respondeu ${pedido.http}.`)
       if (pedido.status === 'guardian_pending') {
+        const { familia } = await entrar()
         const aprovou = await fetch(
           `${contas.gateway}/multiplayer/v1/guardian/admissions/${pedido.id}/approve`,
           {
