@@ -25,6 +25,7 @@ test('Todos os interesses com arte, regra, histórias e escolhas que cabem na te
     for (const id of t.stepArt) expect(id in images).toBe(true)
     expect(new Set(material(t, 8).rule.items)).toEqual(new Set(t.items))
     const variants = [0, 1, 2, 3].map((i) => decodeURIComponent(searchArt(t.find, i)))
+    for (const variant of variants) expect(variant).toMatch(/,<svg [\s\S]+<\/svg>$/)
     expect(new Set(variants).size).toBe(4)
     for (const svg of variants) if (svg.includes('<pattern')) expect(svg).toContain('url(#print)')
     expect(t.scene in backgrounds).toBe(true)

@@ -32,7 +32,7 @@ export function searchArt(id: string, index: number) {
         /fill="(?!#142d53|#183458|#ade6da|#154164)(?:#[0-9a-f]+|white)"/gi,
         'fill="url(#print)"',
       )
-      .replace(/<svg[^>]*>/, 'export function definition(' + pattern),
+      .replace(/<svg[^>]*>/, (root) => root + pattern),
   )
 }
 
