@@ -32,14 +32,12 @@ test('dependências locais sem ciclos, domínio sem renderizador, passo de Rapie
   for (const arquivo of fontes) {
     const codigo = readFileSync(join(pasta, arquivo), 'utf8')
     const imports = (arquivo.endsWith('.ts') ? ts : tsx).scanImports(codigo).map((i) => i.path)
-    // O transpiler omite os contratos de tipos referenciados em JSDoc.
+    // O transpiler omite importações usadas apenas para tipos.
     if (arquivo.endsWith('.ts')) {
       for (const m of codigo.matchAll(/import type [^'"]+ from ['"]([^'"]+)['"]/g))
         imports.push(m[1]!)
     }
-    if (arquivo.endsWith('.js')) {
-      for (const m of codigo.matchAll(/@param\s+\{import\(['"]([^'"]+)['"]\)/g)) imports.push(m[1]!)
-    }
+    expect(arquivo.endsWith('.js')).toBeFalse()
     for (const caminho of imports) {
       expect(caminho).not.toMatch(/(?:^|\/)(?:estudio|studio|playground|scripts|tests)(?:\/|$)/)
       expect(caminho).not.toMatch(/(?:^|\/)modelos\.json$/)

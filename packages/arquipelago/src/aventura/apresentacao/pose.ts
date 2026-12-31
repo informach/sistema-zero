@@ -26,9 +26,13 @@ export function poseDoAvatar({
 }) {
   if (uso?.jeito === 'sentar' && (uso.livre || uso.id === 'parasol')) return 'sentado_no_barco'
   if (uso)
-    return { deitar: 'deitado', sentar: 'sentado', brincar: 'dancar', comer: 'comemorar' }[
-      uso.jeito
-    ]
+    return {
+      plantar: undefined,
+      deitar: 'deitado',
+      sentar: 'sentado',
+      brincar: 'dancar',
+      comer: 'comemorar',
+    }[uso.jeito]
   if (ride?.type === 'sail') return 'sentado_no_barco'
   if (!ride && !mission && !editing) {
     if (time - trocaAgua < 0.36 && !nadando) return molhado ? 'entrar_na_agua' : 'sair_da_agua'

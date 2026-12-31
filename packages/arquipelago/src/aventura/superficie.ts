@@ -256,7 +256,7 @@ export function montarAgua({
     aerea,
     gotas = 28,
   }: {
-    u: C.Jogador
+    u: Omit<C.Jogador, 'vy'>
     t: number
     reduzir: boolean
     noite: boolean
@@ -319,7 +319,7 @@ export function montarAgua({
     }
   }
   // Baixa a câmera antes da travessia, mantendo a ponte e os pilares na cena.
-  function enquadrar(cam: T.PerspectiveCamera, u: C.Jogador) {
+  function enquadrar(cam: T.PerspectiveCamera, u: Omit<C.Jogador, 'vy'>) {
     if (Math.abs(u.x - rio.x) > 28 || Math.abs(u.z - rio.z) > 32) return
     const c = cam.position
     const peso = 1 - T.MathUtils.smoothstep(distanciaDaPassarela(u.x, u.z), 11, 19)

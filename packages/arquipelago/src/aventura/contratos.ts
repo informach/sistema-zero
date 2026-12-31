@@ -129,7 +129,7 @@ export interface Barca {
 }
 export interface Uso extends Posicao {
   a: number
-  jeito: 'sentar' | 'deitar' | 'brincar' | 'comer'
+  jeito: 'plantar' | 'sentar' | 'deitar' | 'brincar' | 'comer'
   livre?: boolean
   id?: string
   vaso?: number

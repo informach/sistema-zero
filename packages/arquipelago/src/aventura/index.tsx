@@ -9,7 +9,7 @@ import { TelaCarregando } from '../interface/telas'
 import { salvamentoPausado } from '../sistemas/pausa'
 import type { Faixa } from './faixas'
 
-export const carregarIlhas = () => import('./ilhas.js')
+export const carregarIlhas = () => import('./ilhas')
 
 export function Aventura({
   faixa,

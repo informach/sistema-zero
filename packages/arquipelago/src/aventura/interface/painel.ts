@@ -374,6 +374,7 @@ export function atualizarPainel({
   }
   if (uso) {
     h = {
+      plantar: 'Cultivando',
       deitar: 'Dormindo',
       sentar: 'Sentado',
       comer: 'Hora do lanche',

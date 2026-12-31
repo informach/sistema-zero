@@ -91,7 +91,7 @@ export function mostrarFerramentas({
         soLote ? 'selected' : '',
       )
   }
-  const scroll = $('#edit .tools>div:nth-child(2)')?.scrollLeft || 0
+  const scroll = $('#edit').querySelector<HTMLElement>('.tools>div:nth-child(2)')?.scrollLeft || 0
   atualizarTrecho(
     $('#edit'),
     '<div class="row"><div>' +
