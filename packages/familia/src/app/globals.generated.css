@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: cf443bfdd1a0f4ef73487612db56d4b35be46f16ad6a1a8824a1e11fece8b459
+ * Fontes SHA-256: 2e6647937f676a8677613f725cb9e58986d09d9e3047817f5ec91859e8aef33d
  */
 @import "tailwindcss";
 @import "./lesson-navigation.css";
@@ -1158,6 +1158,16 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
   --snes-b: var(--pen-sucesso);
   --snes-x: var(--primary);
   --snes-y: var(--pen-alerta);
+}
+
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-modal .sz-celebration-return {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+}
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-modal .sz-celebration-return:hover {
+  color: var(--link-hover);
+  text-decoration: none;
 }
 
 /* ============================================================================
