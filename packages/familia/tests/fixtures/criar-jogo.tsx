@@ -2,6 +2,7 @@ import {
   defaultTitle,
   games,
   gameTool,
+  releaseView,
   type Tool,
   tools,
   topicIds,
@@ -41,16 +42,38 @@ const count = Number(new URLSearchParams(location.search).get('cards') ?? -1)
 const data = cursoDataDeExemplo()
 const params = new URLSearchParams(location.search)
 const mode = params.get('bonus')
-const gate = {
-  open: false,
-  lessonId: 'e',
-  number: 5,
-  lessonTitle: 'Quando ele quer jogar',
-  remaining: 2,
-  started: true,
-  nextId: 'd',
-  sequential: true,
-}
+const names = [
+  'A tela é mesmo a vilã?',
+  'O que meu filho precisa desenvolver?',
+  'Como ajudar meu filho a desenvolver essas habilidades?',
+  'Quando ele diz “vem ver esse vídeo”',
+  'Quando ele quer jogar',
+  'Quando a conversa acontece pela tela',
+  'Como descobrir se a resposta faz sentido?',
+  'Uma ideia que é dele',
+  'O que a criança descobre quando alguém joga?',
+  'E na minha casa, por onde eu começo?',
+]
+const done =
+  mode === 'new'
+    ? 0
+    : mode === 'closed' || mode === 'direct'
+      ? 3
+      : mode === 'last'
+        ? 10
+        : mode === 'mixed' || !mode
+          ? 6
+          : 5
+const lessons = names.map((title, i) => ({
+  title,
+  id: String.fromCharCode(97 + i),
+  slug: 'aula-' + (i + 1),
+  sortOrder: i,
+  completed: i < done,
+  locked: i > done,
+  estimatedMinutes: null,
+}))
+const finished = new Set(lessons.slice(0, done).map((l) => l.id))
 const progress = (n: number) => ({
   completedLessons: n,
   totalLessons: 10,
@@ -95,24 +118,29 @@ if (count >= 0) {
         ? [gameTool]
         : []
   if (count === 4) (tools as Tool[]).push(...list.filter((x) => x.id !== 'jogo'))
+  const release = Object.fromEntries(
+    list.map((t) => [
+      t.id,
+      ({ ideia: 'a', jogo: 'e', lupa: 'i', plano: 'j' } as Record<string, string>)[t.id] ?? null,
+    ]),
+  )
+  data.course.modules[0]!.lessons = lessons
+  data.course.progress = progress(done)
+  data.course.continueLessonId = done ? (lessons[done]?.id ?? null) : null
+  data.course.presenterPhotoUrl = '/ilustra/helena-flat-rosto.webp'
+  data.course.materialLessonIds = []
+  data.course.hasCertificate = false
+  data.nota = { state: 'ok', value: null }
+  data.saved = null
   if (count)
-    data.course.courseTools = {
-      title: defaultTitle,
-      enabled: list.map((t) => t.id),
-      release: Object.fromEntries(list.map((t) => [t.id, gate.lessonId])),
-      gates: Object.fromEntries(
-        list.map((t, i) => [
-          t.id,
-          mode === 'mixed' && i > 1
-            ? { ...gate, number: 7 + i, remaining: 1 + i }
-            : mode === 'new'
-              ? { ...gate, started: false, number: i + 1, remaining: i + 1, nextId: 'a' }
-              : mode === 'closed'
-                ? gate
-                : { ...gate, open: true },
-        ]),
-      ),
-    }
+    data.course.courseTools = releaseView(
+      { title: defaultTitle, enabled: list.map((t) => t.id), release },
+      lessons,
+      finished,
+      mode ? [] : list.map((t) => t.id),
+      true,
+      data.course.continueLessonId,
+    )
   data.course.subtitle = null
 }
 function Fixture() {
@@ -156,7 +184,11 @@ function Fixture() {
           >
             <PageBody>
               {mode === 'direct' ? (
-                <LockedGame gate={gate} slug="curso-teste" title={data.course.title} />
+                <LockedGame
+                  gate={data.course.courseTools!.gates.jogo!}
+                  slug="curso-teste"
+                  title={data.course.title}
+                />
               ) : count >= 0 ? (
                 <CursoView data={data} />
               ) : (

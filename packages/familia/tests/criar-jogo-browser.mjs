@@ -45,12 +45,12 @@ await runFamiliaComponentBrowser(
   },
   async ({ page, origin, artifacts }) => {
     const open = () => page.goto(origin + '/cursos/curso-teste/ferramentas/criar-um-jogo')
-    const shoot = async (key) => {
+    const shoot = async (key, fullPage = true) => {
       await page.evaluate(() => {
         window.scrollTo(0, 0)
         return document.fonts.ready
       })
-      await page.screenshot({ path: join(artifacts, key + '.png'), fullPage: true })
+      await page.screenshot({ path: join(artifacts, key + '.png'), fullPage })
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
         true,
@@ -196,12 +196,8 @@ await runFamiliaComponentBrowser(
           assert.equal(await link.count(), 1)
           assert.equal(
             await link.getAttribute('href'),
-            '/cursos/' +
-              (await page.evaluate(
-                () => document.querySelector('.sz-locked-card a').pathname.split('/')[2],
-              )) +
-              '/aulas/' +
-              (bonus === 'new' ? 'a' : 'd'),
+            '/cursos/transformando-o-vilao-em-aliado/aulas/' +
+              (bonus === 'new' ? 'a' : bonus === 'mixed' ? 'g' : 'd'),
           )
           if (bonus !== 'new') await page.getByText('Use a tela a favor do Theo').waitFor()
         } else if (bonus === 'direct') {
@@ -224,6 +220,10 @@ await runFamiliaComponentBrowser(
               document.documentElement.style.fontSize = '24px'
             })
           await page.waitForTimeout(500)
+          await dialog
+            .locator('img')
+            .first()
+            .evaluate((img) => img.decode())
           if (bonus === 'two') {
             const stay = dialog.getByText('Ficar nesta aula')
             await stay.scrollIntoViewIfNeeded()
@@ -235,7 +235,7 @@ await runFamiliaComponentBrowser(
             })
           }
         }
-        await shoot('bonus-' + bonus + '-' + width)
+        await shoot('bonus-' + bonus + '-' + width, ['new', 'mixed', 'closed'].includes(bonus))
       }
       state.children = []
       state.active = undefined
