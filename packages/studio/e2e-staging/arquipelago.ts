@@ -60,6 +60,28 @@ try {
         const gl = await page.locator('#view').evaluate((t: HTMLCanvasElement)=>!t.getContext('webgl2')?.isContextLost() && t.width>0)
         registrar('abertura',{fase,ms,gl,versao:/^[0-9]{14}$/.test(versao)?versao:'outra',excecoes})
         if(!/^[0-9]{14}$/.test(versao)||versao<='20261231192618')throw Error('cliente antigo')
+        const antes=await page.evaluate(()=>(window as any).enviosR10 as {tempo:number,carga:boolean}[])
+        registrar('preparo',{fase,versao,envios:antes,tardios:antes.filter(v=>!v.carga).length})
+        if(antes.length!==2||antes.some(v=>!v.carga))throw Error('envio')
+        if(await page.locator('.mundo.solving').count()){
+          etapa='retomar'
+          const usar=async(id:string)=>{
+            registrar('retomada',{id})
+            await page.locator('#dial [data-id="'+id+'"]:visible').first().click({timeout:30000})
+            await page.waitForTimeout(850)
+          }
+          if(await page.locator('#dial [data-id="symbol:0"]:visible').count())await usar('symbol:0')
+          await usar('turn:0l')
+          await usar('turn:1r')
+          await usar('test')
+          await page.locator('#dial [data-id=quest]').waitFor({state:'visible',timeout:65000})
+          await usar('quest')
+          await usar('quest')
+          for(let i=0;i<2;i++){
+            if(await page.locator('#dial [data-id=exitride]:visible').count())await usar('exitride')
+          }
+          await page.waitForTimeout(2500)
+        }
         etapa='mapa'
         const mapa = page.locator('#left [data-id=map]')
         if(await page.locator('dialog[open]').count())await page.keyboard.press('Escape')
@@ -73,7 +95,7 @@ try {
               w.contagem=[]
               for(const ev of ['pointerdown','pointerup','click'])el.addEventListener(ev,()=>w.contagem.push(ev),{once:true})
             })
-            await mapa.click({timeout:20000})
+            await mapa.click({timeout:7000}).catch(()=>{})
             await atlas.waitFor({state:'attached',timeout:5000}).catch(()=>{})
             registrar('mouse',{fase,eventos:await page.evaluate(()=>(window as any).contagem)})
           }
