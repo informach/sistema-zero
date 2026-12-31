@@ -8,7 +8,7 @@ tecnologia ajudando em casa. A segunda versão reviu cada atividade e cada ferra
 **O foco do curso:** a pessoa passa a enxergar a tela como uma ferramenta poderosa e sabe usar essa ferramenta no desenvolvimento do
 filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, mede ou aconselha sobre horário, limite ou hora de parar.
 
-**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (101 pranchas em 10 páginas; as artes enviadas estão em `gen/blobs.json`).
+**Canvas:** https://claude.ai/artifact/W3R2zqkmFd3pb4evUkTRHg (102 pranchas em 10 páginas; as artes enviadas estão em `gen/blobs.json`).
 
 **Guia de onde, quando e como usar:** [`FERRAMENTAS.md`](../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), na pasta do curso.
 
@@ -18,12 +18,16 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
   isso ajuda, e o que a pessoa faz em casa. Toda atividade fecha com o quadro “A tela permitiu, ele exercitou, onde isso ajuda”.
   `gen/monta.mjs` reprova a tela que fechar sem ele ou falar de tempo de tela.
 - **A medida.** Quatro perguntas sobre o adulto, na ordem da promessa: como enxerga as telas, como usaria o que o filho adora, se sabe
-  dizer o que ele exercita e quantas vezes aproveitou um vídeo ou jogo para ajudar. São feitas antes do primeiro vídeo e depois do plano.
+  dizer o que ele exercita e quantas vezes aproveitou um vídeo ou jogo para ajudar. São feitas antes do primeiro vídeo e depois do último.
   A quarta volta sete dias depois.
 - **O filho.** Primeiro nome, menino ou menina e idade, no primeiro passo do mapa (aula 1). Os textos falam do Theo ou da Lara.
-- **Dez atividades, uma por aula.** Cada uma mostra o propósito no alto e usa um caso que não está no vídeo.
+- **Atividade ou ferramenta, nunca as duas** (decisão de 31/12/2026). A atividade é pra aprender: fica dentro da aula e tem fim. A ferramenta é pra usar com o filho: fica na página do curso e
+  continua depois dele. O Plano Telas Aliadas é só ferramenta.
+- **Dez atividades, uma por aula.** Cada uma mostra o propósito no alto e usa um caso que não está no vídeo. A da aula 10 é “Antes de ir”: as perguntas do começo do curso, com as duas respostas
+  lado a lado.
 - **Quatro ferramentas**, só na página do curso, acima das aulas: Ideia pra agora, O que isso exercita?, Criar um jogo e Plano Telas Aliadas. Nenhuma entra dentro de uma aula (decisão de
-  31/12/2026). Montar o plano é a atividade da aula 10, e a ferramenta mostra o plano pronto toda semana. A atividade da aula 5 termina com um link para “Criar um jogo”.
+  31/12/2026). O plano se monta na própria ferramenta, com cinco perguntas, e já tem tudo de que precisa a partir da aula 3. A atividade da aula 5 termina com um link para “Criar um jogo”, e a da
+  aula 10, com um para o plano.
 - **Criar um jogo**, refeito em 31/12/2026: a pessoa responde três perguntas (o assunto, o que vale a pena exercitar e como ele tá hoje) e o jogo sai pronto. Ele muda com
   as três respostas e com a idade do filho. São nove habilidades, dois jogos em cada uma: as oito da aula 2, com a que a pessoa marcou lá em primeiro, e “Lidar com o que sente”.
   O botão “Outro jogo” troca pelo segundo jogo da mesma habilidade. As telas dos 18 jogos estão na página 6 do canvas. O código fica em `gen/criar-jogo.mjs` (as três perguntas),
@@ -47,7 +51,7 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
 - O campo das ferramentas no curso, com a aba do admin. Hoje a prática do curso de finanças é fixa no código, pelo endereço do curso.
 - A lista única de informações, o campo “O que esta atividade recolhe” (no admin e no arquivo da aula), o verificador e a ferramenta que pergunta o que falta. Hoje as respostas ficam guardadas por
   pessoa e por curso, só que o plano reconhece o mapa deste curso pelo endereço e por uma marca no HTML (`packages/members/src/domain/learning/family-interest-map.ts`).
-- O tipo “Atividade pronta da plataforma”, para “Antes de começar”, o plano e “Antes de ir”.
+- O tipo “Atividade pronta da plataforma”, para “Antes de começar” e “Antes de ir”.
 - Para vender o curso próprio a quem não assina: o Estúdio aberto na conta do adulto que comprou e o bloco do Estúdio aceito em curso para adulto
   (`packages/core/src/course/learner.ts` recusa hoje).
 
@@ -60,6 +64,7 @@ filho. Tempo de tela é só uma citação breve na aula 1. Nada mais pergunta, m
   começar”, “Antes de ir” e o plano são telas da plataforma.
 - **Roteiros e apostila já estão no foco.** As aulas 3 e 4 foram refeitas em 30/12/2026 e as aulas 5 a 10, em 31/12/2026, com um jeito de ajudar por vídeo. A apostila acompanhou. A fala só
   chama a atividade pelo nome, sem explicar, então a atividade pode mudar sem nova gravação. Os textos estão no `FERRAMENTAS.md`.
+- **As cenas que mostram as ferramentas** (quarto vídeo da aula 5 e terceiro da aula 10) só são gravadas depois que elas estiverem no aplicativo, com a tela real.
 - **Títulos antigos de aula** ainda aparecem em `packages/familia/src/lib/entrada-curso.ts` e `packages/core/src/skills/index.ts`.
   Atualizar junto.
 

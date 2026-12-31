@@ -184,8 +184,9 @@ describe('Aula 10 do Vilão encerra a aprendizagem em família', () => {
     expect(jogo).toContain('quatro cartas')
     expect(jogo).toContain('O esconderijo do filhote')
     expect(jogo).not.toContain('certificado')
-    // Desde 30/12/2026 a última aula chama uma atividade só, o plano da família.
-    expect(fala).toContain('abra o Plano Telas Aliadas')
+    // Desde 31/12/2026 o plano é só ferramenta, na página do curso. A atividade da última aula é “Antes de ir”.
+    expect(fala).toContain('tem o Plano Telas Aliadas, na página do curso')
+    expect(fala).toContain('faça a atividade Antes de ir')
     expect(fala).not.toContain('Meu combinado da semana')
     expect(fala).toContain('emitir o seu certificado')
     expect(fala).not.toMatch(/ativar|presente|resgatar|assinar/i)

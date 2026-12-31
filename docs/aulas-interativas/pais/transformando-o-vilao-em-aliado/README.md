@@ -8,6 +8,8 @@ Para avaliar no seu computador, abra [COMECE-AQUI.html](COMECE-AQUI.html) nesta 
 
 ## Plano Telas Aliadas
 
+O plano é uma **ferramenta**, e não uma atividade da aula. A atividade é pra aprender e fica dentro da aula. A ferramenta é pra usar com o filho, fica na página do curso e continua depois dele. A Helena apresenta o plano no último vídeo, e a atividade da aula 10 é “Antes de ir”. As telas novas estão na [proposta](../../../propostas/vilao-em-aliado-2026-12-30/README.md) e no [guia das ferramentas](../../../aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/FERRAMENTAS.md), e ainda vão ser programadas. Até lá, vale o que está descrito aqui embaixo: os registros dentro das aulas e o plano que se abre pelo link.
+
 [Abrir o plano](index.html#plano) · [Começar pelo mapa](index.html#1) · [Ler a análise e as fontes](pesquisa.md)
 
 Na primeira aula, pense em um filho por vez. Confirme os interesses e os usos em **Ver meu resultado**. Em **Guardar meu mapa**, escolha um símbolo que lembre seu filho e marque a faixa de idade. O símbolo serve para reconhecer as respostas sem pedir o nome. Nas aulas seguintes, confira o símbolo, a faixa de idade e os interesses no alto de **Respostas da família**.
@@ -16,7 +18,7 @@ Se você tem mais de um filho, use **Outro filho** e **Adicionar outro filho** p
 
 Na segunda aula, escolha até duas situações de casa. Na terceira, indique o que cabe hoje. Você pode combinar os três jeitos na mesma brincadeira. Da quarta à nona, vale registrar os formatos que fazem sentido para o seu filho. O que você escolhe no lugar de Júlio nas cenas serve só para ensaiar.
 
-Na décima aula, escolha um momento e uma ideia. A partir dos sete anos, você pode comparar os três jeitos de ajudar no plano sem alterar o que marcou na aula 3. Você pode voltar às respostas, guardar o plano como página para usar sem internet ou imprimir em PDF. Depois de experimentar, use **Contar como foi**. O plano guarda as dez respostas mais recentes daquele filho. O [combinado da semana](index.html#10) é um ensaio opcional, que a aula não cita na fala.
+No fim do curso, abra o plano e escolha um momento e uma ideia. A partir dos sete anos, você pode comparar os três jeitos de ajudar no plano sem alterar o que marcou na aula 3. Você pode voltar às respostas, guardar o plano como página para usar sem internet ou imprimir em PDF. Depois de experimentar, use **Contar como foi**. O plano guarda as dez respostas mais recentes daquele filho. O [combinado da semana](index.html#10) é um ensaio opcional, que a aula não cita na fala.
 
 Na prévia, abra sempre o mesmo arquivo no mesmo navegador. A cópia que você baixar serve para consulta. Para editar, volte às respostas no curso. Se o navegador bloquear o armazenamento, mantenha a página aberta e baixe o plano antes de sair. Apagar as respostas de um filho e apagar o mapa são ações separadas. Quem usa o mesmo navegador pode ver os registros. Na sala do curso, as escolhas acompanham o progresso da conta do responsável.
 
@@ -37,7 +39,7 @@ A primeira aula parte do que desperta a curiosidade do filho. Na segunda, o adul
 | [7. Como descobrir se a resposta faz sentido?](leitura.html#a7) | [Comparar duas fontes e descobrir o que ainda falta conferir](index.html#7) | [Páginas 70 a 80](apostila.html#cap7) |
 | [8. Uma ideia que é dele](leitura.html#a8) | [Testar uma ideia no mapa, com ou sem convidado](index.html#8) | [Páginas 81 a 93](apostila.html#cap8) |
 | [9. O que a criança descobre quando alguém joga?](leitura.html#a9) | [Prever, testar as pistas e rever uma regra](index.html#9) | [Páginas 94 a 104](apostila.html#cap9) |
-| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | [Montar um plano que caiba no tempo da família](index.html#plano) | [Páginas 105 a 116](apostila.html#cap10) |
+| [10. E na minha casa, por onde eu começo?](leitura.html#a10) | “Antes de ir”, ainda por programar. Depois, [abrir o Plano Telas Aliadas](index.html#plano) | [Páginas 105 a 116](apostila.html#cap10) |
 
 ## Como usar o curso quando há pouco tempo
 
@@ -59,7 +61,7 @@ As aulas não citam estudos nem instituições. As fontes ficam na pesquisa, par
 
 Se uma atividade tem a etiqueta “educativo”, abra [Três jeitos de ajudar](index.html#3), escolha **Jogo orientado** e experimente as duas pistas. Em uma, a marca ensina onde tocar. Na outra, é você que descobre a direção. Use [Cinco perguntas](index.html#3-perguntas) para identificar uma oportunidade de escolha, sem dar nota à atividade.
 
-Na aula 5, [Criar um jogo](index.html#5-jogo) permite montar três rodadas de completar quantidades. Escolha um tema, um total de 5, 10 ou 20 e se a criança começa com os espaços à vista ou tenta de cabeça. Não precisa instalar nada. É esse o jogo “bem simples” de que a Helena fala no quarto vídeo da aula 5. Na [aula 10](index.html#10), a disponibilidade da semana muda o plano. O apoio continua dependendo do que seu filho precisa.
+Na aula 5, [Criar um jogo](index.html#5-jogo) permite montar três rodadas de completar quantidades. Escolha um tema, um total de 5, 10 ou 20 e se a criança começa com os espaços à vista ou tenta de cabeça. Não precisa instalar nada. É uma versão provisória. O “Criar um jogo” que a Helena mostra no quarto vídeo da aula 5 é a ferramenta da página do curso, com três perguntas e o jogo pronto, que ainda vai ser programada. Na [aula 10](index.html#10), a disponibilidade da semana muda o plano. O apoio continua dependendo do que seu filho precisa.
 
 Quando a dúvida é como se aproximar, abra [Assiste comigo?](index.html#4) e escolha **Sem convite**. Você pode voltar e escolher outra fala. Observe tanto o que acontece quando o filho aceita companhia quanto quando prefere ficar sozinho.
 
