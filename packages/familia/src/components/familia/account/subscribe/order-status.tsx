@@ -5,7 +5,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Check, LoaderCircle } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
-import { useTrialSeat } from '@/components/familia/home/trial-source'
+import { ContinuarNoKids } from '@/components/familia/home/acesso-kids'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
   dayText,
@@ -73,7 +73,7 @@ export function OrderStatus({
         </p>
       ) : null}
 
-      {phase === 'done' && kind === 'subscription' ? <ConferirVaga /> : null}
+      {phase === 'done' && kind === 'subscription' ? <ContinuarNoKids home /> : null}
       {pix ? (
         <div className="flex flex-col items-center gap-3.5 text-center">
           {pix.qrCodeBase64 ? (
@@ -230,23 +230,6 @@ function PixCopy({ value }: { value: string }) {
           {copied ? 'Copiado' : 'Copiar'}
         </Button>
       </div>
-    </div>
-  )
-}
-
-function ConferirVaga() {
-  const trial = useTrialSeat()
-  if (trial?.state !== 'converted' || !trial.needsSeat) return null
-  return (
-    <div className="sz-soft flex flex-col gap-2 p-4">
-      <b>Falta escolher a vaga do Kids</b>
-      <p>
-        A criança ainda está usando os 7 dias gratuitos. Para ela continuar no Kids depois, escolha
-        uma vaga em “Compra da família” e confirme. Você não paga nada a mais.
-      </p>
-      <Link className="sz-link" href="/conta/compras#compras-vagas" prefetch={false}>
-        Conferir vagas do Kids
-      </Link>
     </div>
   )
 }

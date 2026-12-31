@@ -10062,6 +10062,71 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(currentGuardian !== null).toBe(accepted.status === 'fulfilled')
   })
 
+  test('pedidos do Kids ficam com o responsável vigente e respeitam a decisão e o prazo', async () => {
+    const { AccessHelp } = await import('../../src/infrastructure/persistence/drizzle/access-help')
+    const { setSystemTime } = await import('bun:test')
+    const { profileId, principalId } = await household()
+    const { claim } = await openStudySession(principalId, profileId)
+    const service = new AccessHelp(current().db)
+    const parent: AccessTokenClaims = {
+      sub: principalId,
+      sid: parentSessions.get(principalId),
+      email: '',
+      firstName: '',
+      lastName: '',
+      role: 'customer',
+      status: 'active',
+    }
+    const student: AccessTokenClaims = {
+      ...parent,
+      sid: undefined,
+      sub: profileId,
+      pfl: { accountId: principalId },
+      kids: claim,
+    }
+    const other = await newUser()
+    try {
+      setSystemTime(now)
+      const ready = await service.student(student)
+      expect(ready.state).toBe('ready')
+      if (!ready.binding) throw new Error('Vínculo ausente.')
+      await expect(service.student({ ...student, act: { sub: other } })).rejects.toThrow()
+      await expect(
+        service.student(student, { topic: 'pinta', binding: '0'.repeat(64) }),
+      ).rejects.toThrow()
+      const send = { topic: 'molda' as const, binding: ready.binding }
+      const responses = await Promise.all([
+        service.student(student, send),
+        service.student(student, send),
+      ])
+      expect(responses.map((v) => v.state)).toEqual(['pending', 'pending'])
+      const { items } = await service.parent(parent)
+      expect(items).toHaveLength(1)
+      const msg = items[0]
+      if (!msg) throw new Error('Pedido ausente.')
+      expect(msg.topic).toBe('molda')
+      expect(
+        (await service.parent({ ...parent, sub: other, sid: parentSessions.get(other) })).items,
+      ).toHaveLength(0)
+      await service.parent(parent, { id: msg.id, decision: 'checked' })
+      expect((await service.student(student)).state).toBe('checked')
+      setSystemTime(new Date(now.getTime() + 61000))
+      expect((await service.student(student)).state).toBe('ready')
+      await service.student(student, send)
+      const next = (await service.parent(parent)).items[0]
+      if (!next) throw new Error('Novo pedido ausente.')
+      expect(next.id).not.toBe(msg.id)
+      await current()
+        .db.update(familyMembers)
+        .set({ version: 2 })
+        .where(eq(familyMembers.userId, principalId))
+      expect((await service.parent(parent)).items).toHaveLength(0)
+      await expect(service.student(student, send)).rejects.toThrow()
+    } finally {
+      setSystemTime()
+    }
+  })
+
   async function openStudySession(
     accountUserId: string,
     profileId: string,
